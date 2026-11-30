@@ -140,3 +140,12 @@ Home › shortcut 「Text To Video」 › 「Try It Now」 twice left the Text t
 (about 1 min each, also after a relaunch; system Back did nothing, the page source held only
 `progress_hud_spinnerImageView`). From AI Magic › 「Text To Video」 the page loaded in about 15 s. Seen on one day only;
 reach Text to Video from AI Magic when the Home entry is not the row's subject.
+
+## KP-157 Intro pages before the Launcher after a reset
+- kind: fact · platform: android · use: analysis, run · tags: launch, intro, reset
+- source: Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-8 · verified: 16.9.0 build 2611201 (2026-11-23)
+
+On the second launch after `pm clear` (en-US) the app shows 「Welcome to PowerDirector」 「Get Started」 (Open intro),
+then an AI Mini Drama intro (「Turn your ideas and characters into captivating mini dramas.」 「Continue」, then 「Try It
+Now」 with 「Don't show again」); its back arrow goes on to the next launch page (a campaign interstitial, else the
+Launcher). Rows that start from a launch walk past these pages first.
