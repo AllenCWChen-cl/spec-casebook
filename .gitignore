@@ -77,6 +77,10 @@ library/*/*/*/runs/*/.session
 library/*/*/*/runs/*/.case
 library/*/*/*/runs/*/.window
 library/*/*/*/runs/*/.devices.json
+library/*/*/*/runs/*/.serial
+library/*/*/*/runs/*/.uia2-started
+# QR review pages carry the run's screenshots inline (2026-11-30), so they stay local like the screenshots
+library/*/*/*/runs/*/qr-review.html
 # Full pulled app logs attached to eBugs (may hold tokens) stay local; excerpts in ebugs/*/logs are checked first
 library/*/*/*/ebugs/*/full_logs/
 # Unpacked eBug log extracts (generators write them, may hold full session logs); the reviewed ZIP beside them is shared

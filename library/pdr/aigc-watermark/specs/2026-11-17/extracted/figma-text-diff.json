@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-11-30T03:08:55.358Z",
+  "set": "2026-11-17",
+  "boards": [
+    {
+      "board": "AIGC Watermark settings",
+      "id": "3815:9037",
+      "group": "d-aigc",
+      "baseline": "none"
+    },
+    {
+      "board": "pm-rules",
+      "id": "0:1/pm-rules",
+      "group": "pm-a",
+      "baseline": "figma-snapshot",
+      "added": [
+        {
+          "text": "Note​",
+          "inPhone": false,
+          "reqs": []
+        },
+        {
+          "text": "已下載過的 AI Content，不會因為 Preference 改變設定而動態更新​",
+          "inPhone": false,
+          "reqs": [
+            "R-018",
+            "R-019",
+            "R-020",
+            "R-021",
+            "R-024",
+            "R-025",
+            "R-055",
+            "R-035",
+            "R-037",
+            "R-038",
+            "R-039",
+            "R-048"
+          ]
+        }
+      ],
+      "removed": [
+        {
+          "text": "Note",
+          "reqs": []
+        },
+        {
+          "text": "已下載過的 AI Content，不會因為 Preference 改變設定而動態更新",
+          "reqs": [
+            "R-018",
+            "R-019",
+            "R-020",
+            "R-021",
+            "R-024",
+            "R-025",
+            "R-055",
+            "R-035",
+            "R-037",
+            "R-038",
+            "R-039",
+            "R-048"
+          ]
+        }
+      ],
+      "reqs": [
+        "R-012",
+        "R-014",
+        "R-015",
+        "R-055",
+        "R-018",
+        "R-019",
+        "R-020",
+        "R-021",
+        "R-024",
+        "R-025",
+        "R-035",
+        "R-037",
+        "R-038",
+        "R-039",
+        "R-048",
+        "R-040",
+        "R-013"
+      ]
+    }
+  ],
+  "no_texts": []
+}

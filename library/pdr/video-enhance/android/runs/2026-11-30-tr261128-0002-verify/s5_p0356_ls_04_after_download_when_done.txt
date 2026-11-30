@@ -1,0 +1,36 @@
+# after download once the update finished — 2026-11-30 15:40:10
+## ls -laR /sdcard/Movies (mp4 / drama lines)
+/sdcard/Movies:
+/sdcard/Movies/.thumbnails:
+/sdcard/Movies/U_VIDEO:
+-rwxrwx--- 1 u0_a261 media_rw 1512870 2026-07-13 15:12 U_1620580704931375023.mp4
+-rwxrwx--- 1 u0_a261 media_rw  770566 2025-02-24 16:34 U_20250224163404216.mp4
+-rwxrwx--- 1 u0_a261 media_rw 1922991 2025-02-27 11:35 U_20250227113507836.mp4
+-rwxrwx--- 1 u0_a261 media_rw 1911362 2025-02-27 13:06 U_20250227130611330.mp4
+-rwxrwx--- 1 u0_a261 media_rw 2033640 2025-06-06 10:47 U_20250606104702135.mp4
+/sdcard/Movies/VE test:
+/sdcard/Movies/casebook-ve:
+-rw-rw---- 1 u0_a261 media_rw    434016 2026-11-30 11:01 ve-000300-720p30.mp4
+-rw-rw---- 1 u0_a261 media_rw    465158 2026-11-30 11:01 ve-000320-720p30.mp4
+-rw-rw---- 1 u0_a261 media_rw  30748316 2026-11-30 11:01 ve-0130-1080p60.mp4
+-rw-rw---- 1 u0_a261 media_rw 189963425 2026-11-30 11:01 ve-1230-1080p30.mp4
+-rw-rw---- 1 u0_a261 media_rw 256179106 2026-11-30 11:00 ve-1230-1080p60.mp4
+/sdcard/Movies/cyberlink:
+/sdcard/Movies/cyberlink/PowerDirector:
+drwxrws--- 2 u0_a261 media_rw   3452 2026-11-30 15:40 Mini Drama
+-rw-rw---- 1 u0_a261 media_rw 822424 2026-11-30 14:18 Project_11-30(2)_Full HD 1080p_MEDIUM_FR30.mp4
+-rw-rw---- 1 u0_a261 media_rw  96729 2026-11-30 14:44 Project_11-30(3)_Full HD 1080p_MEDIUM_FR30.mp4
+/sdcard/Movies/cyberlink/PowerDirector/Mini Drama:
+-rwxrwx--- 1 u0_a261 media_rw 57921278 2026-11-30 15:27 Corner_Stall_Rivalry - 1796023629539.mp4
+-rwxrwx--- 1 u0_a261 media_rw 57921278 2026-11-30 15:28 Corner_Stall_Rivalry - 1796023686404.mp4
+-rwxrwx--- 1 u0_a261 media_rw 57921879 2026-11-30 15:40 Corner_Stall_Rivalry - 1796024408477.mp4
+/sdcard/Movies/cyberlink/PowerDirector/Slow Motion:
+/sdcard/Movies/cyberlink/PowerDirector/Video Enhance:
+-rwxrwx--- 1 u0_a261 media_rw 1910437 2026-11-30 13:48 VideoEnhance - Nov 30 - 1 - 1796017684239.mp4
+-rwxrwx--- 1 u0_a261 media_rw 2075244 2026-11-30 13:48 VideoEnhance - Nov 30 - 2 - 1796017737250.mp4
+/sdcard/Movies/cyberlink/PowerDirector/Video Upscaler:
+## find /sdcard -iname *drama*
+## files under /sdcard newer than the S5 start marker (excluding Android/)
+/sdcard/Movies/cyberlink/PowerDirector/Mini Drama/Corner_Stall_Rivalry - 1796023629539.mp4
+/sdcard/Movies/cyberlink/PowerDirector/Mini Drama/Corner_Stall_Rivalry - 1796023686404.mp4
+/sdcard/Movies/cyberlink/PowerDirector/Mini Drama/Corner_Stall_Rivalry - 1796024408477.mp4

@@ -1,0 +1,27 @@
+{
+  "boards": {
+    "107:2283": {
+      "hash": "87f4aaaa",
+      "overlay": "",
+      "at": "2026-11-23T03:47:10.015Z",
+      "group": "d-cinestory",
+      "box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "holder": "107:2283"
+    }
+  },
+  "files": {
+    "design": {
+      "key": "w2cTi3WTU9vGDE3laY1H1t",
+      "page": "48:7599",
+      "others": [
+        "112:33773"
+      ],
+      "checked_at": "2026-11-30T03:02:28.161Z"
+    }
+  }
+}

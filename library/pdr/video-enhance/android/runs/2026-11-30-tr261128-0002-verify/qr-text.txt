@@ -1,0 +1,177 @@
+=== Template
+Standard Report
+
+=== Short Description
+16.9.0.2611271 - Bug verify report (ETHAN_HSU)
+
+=== Test Result
+PDR-A - Bug verification [OK=23, Fail=1]
+
+=== Testing Date
+2026/11/30
+
+=== Product Version
+16.9.0
+
+=== Build Day
+1127
+
+=== Build No.
+2611271
+
+=== Operation System
+Android 17
+
+=== Test Result Details
+a. Device: Samsung Galaxy A55 (SM-A5560) / Android 17
+
+b. Build: 16.9.0.2611271 (TR261128-0002), APK from the TR's OneDrive folder (MD5 checked), fresh install (the Google Play copy was uninstalled)
+
+c. Server: Stage
+
+d. Account: qaapp.pdra@gmail.com (Pro)
+
+e. Tested by: AI agent (Claude Opus 5.5) driving the phone over Appium; verdicts and evidence reviewed by ETHAN_HSU
+
+f. Scope: the eBugs created by ETHAN_HSU in this TR's verify list
+
+g. OK (23)
+g1. DRA262610P0325 - the first outline card is titled 「Story Outline & Characters Result」
+g2. DRA262610P0341 - after Generate on the storyboard and on the video card the input bar shows only the mic, during the whole job
+g3. DRA262611P0073 - the badge shows the source fps and every fps chip can be chosen for a gallery file, a Pexels clip and a Timeline clip
+g4. DRA262611P0074 - the Preview shows 「00:00/12:30」 as soon as the panel opens
+g5. DRA262611P0075 - a selection reading 「02:30」 switches to Professional; 「02:31」 still shows the 2:30 toast
+g6. DRA262611P0081 - Recent task opened from the panel shows ‹ and ⌂; ‹ and system Back return to the panel, ⌂ opens the Launcher
+g7. DRA262611P0082 - the Recent task notice reads 「…for 1 Year…」 and the button beside it reads 「Manage」
+g8. DRA262611P0087 - the trim handles stop 1 s apart from either side; the selection never reads 「00:00」
+g9. DRA262611P0098 - no file is written to the phone when a task finishes; each Save Result writes exactly one
+g10. DRA262611P0214 - the AIGC Watermark sheet has the title, the text and 「Got it」 with no X; Got it, a tap outside and a drag down close it
+g11. DRA262611P0215 - 「Add to Timeline」 puts the image without the AI label on the timeline
+g12. DRA262611P0216 - a second save writes a new file that follows the switch (Off: label, On: no label)
+g13. DRA262611P0217 - an image shared with the switch Off carries the AI label and the CyberLink Content Credentials, like the saved copy
+g14. DRA262611P0218 - an image saved with the switch On is signed by CyberLink (C2PA), with no Google manifest
+g15. DRA262611P0219 - the full-screen player of an Image to Video result shows no 「AI」 badge over its first seconds
+g16. DRA262611P0223 - a project with an AI Music Generator song shows the 「AIGC Watermark」 dialog on Export and the video has the AI label over 0–2 s
+g17. DRA262611P0226 - AI Cartoon (Elf) and AI Sketch results of a portrait camera photo stay upright, also after undo/redo, compare and reopening
+g18. DRA262611P0230 - Play with the playhead at the selection end plays from the selection start
+g19. DRA262611P0231 - with full media access and no videos, Add Media shows 「No videos yet」
+g20. DRA262611P0232 - with notifications off, 「Turn on notifications」 appears once after the first upload; Later goes to Recent task
+g21. DRA262611P0289 - Add Media opened from a template has a 「?」 left of the camera that opens that template's photo tips
+g22. DRA262611P0317 - in Arabic, Persian and Hebrew each photo tips heading sits beside its coloured bar
+g23. DRA262611P0318 - in Danish 「Bevægelsesfornemmelse」 is shown whole on one line
+
+h. FAIL (1)
+h1. DRA262610P0356 - during a scene update the old video card's download icon in the chat still saves the old video; the video room download is fixed
+
+i. Other observations, not filed (5)
+i1. AI Mini Drama: the blue ■ stop button still shows beside the mic during the free outline Generate (storyboard and video Generate show only the mic).
+i2. AI Mini Drama: captions failed on two full videos (「Captions couldn't be added」); the caption upload failed in the log.
+i3. AI Style Transfer: the first AI Cartoon (Elf) result showed a black preview and exported a black video, once in two runs on a slow network; the second run was fine.
+i4. Text to Image: 「Add to Timeline」 still saves a labelled copy to the gallery (the timeline image itself has no label).
+i5. Content Credentials read 「AI-generated」 for saves with the switch Off and 「composite with AI」 for saves with it On.
+
+j. Evidence: screenshots and logs are attached to each eBug and named in its Reason.
+
+=== DRA262610P0325  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262610P0325_02_header.png}
+
+=== DRA262610P0341  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262610P0341_02_storyboard_after_generate.png} {16.9.0.2611271_DRA262610P0341_03_storyboard_during.png} {16.9.0.2611271_DRA262610P0341_05_video_after_generate.png} {16.9.0.2611271_DRA262610P0341_06_video_during.png} {16.9.0.2611271_DRA262610P0341_log.txt}
+
+=== DRA262611P0073  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0073_01_gallery_60fps_chip120.png} {16.9.0.2611271_DRA262611P0073_02_pexels_30fps_chips.png} {16.9.0.2611271_DRA262611P0073_03_timeline_60fps.png}
+
+=== DRA262610P0356  [Fail]
+Verify Fail with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+
+Result:
+While a scene updates, the old video card's download icon in the chat still shows 「Saved to Gallery」 and saves the old video; only the video room's download shows the still-updating message.
+
+Expected Result:
+Every download during a video update, the chat card's included, shows 「Your video is still updating. Try again when it's done.」 and saves nothing.
+
+Evidence: {16.9.0.2611271_DRA262610P0356_04_update_running.png} {16.9.0.2611271_DRA262610P0356_06_toast_during_update.png} {16.9.0.2611271_DRA262610P0356_08_room_toast_during_update.png} {16.9.0.2611271_DRA262610P0356_log.txt} {16.9.0.2611271_DRA262610P0356_folder.txt}
+
+=== DRA262611P0074  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0074_02_time_before_play.png}
+
+=== DRA262611P0075  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0075_01_selected_0230.png} {16.9.0.2611271_DRA262611P0075_02_professional_switched.png} {16.9.0.2611271_DRA262611P0075_04_0231_professional_toast.png}
+
+=== DRA262611P0081  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0081_01_recent_from_panel.png} {16.9.0.2611271_DRA262611P0081_02_back_arrow_to_panel.png} {16.9.0.2611271_DRA262611P0081_03_system_back_to_panel.png}
+
+=== DRA262611P0082  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0082_01_notice_empty_recent.png} {16.9.0.2611271_DRA262611P0082_02_recent_from_panel_manage.png}
+
+=== DRA262611P0087  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0087_02_right_onto_left.png} {16.9.0.2611271_DRA262611P0087_03_left_onto_right.png}
+
+=== DRA262611P0098  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0098_02_view_save_result.png} {16.9.0.2611271_DRA262611P0098_03_result_after_save.png} {16.9.0.2611271_DRA262611P0098_folder.txt}
+
+=== DRA262611P0214  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0214_01_sheet.png} {16.9.0.2611271_DRA262611P0214_02_after_outside.png} {16.9.0.2611271_DRA262611P0214_03_after_drag.png}
+
+=== DRA262611P0215  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0215_01_timeline_0000.png} {16.9.0.2611271_DRA262611P0215_02_timeline_end.png}
+
+=== DRA262611P0216  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0216_02_off_save_toast.png} {16.9.0.2611271_DRA262611P0216_03_on_save_toast.png} {16.9.0.2611271_DRA262611P0216_04_off_vs_on_topleft.png} {16.9.0.2611271_DRA262611P0216_folder.txt}
+
+=== DRA262611P0217  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0217_01_share_sheet.png} {16.9.0.2611271_DRA262611P0217_05_shared_file_topleft.png}
+
+=== DRA262611P0218  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0218_02_new_result_switch_on.png} {16.9.0.2611271_DRA262611P0218_c2pa.txt}
+
+=== DRA262611P0219  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0219_02_result_page.png} {16.9.0.2611271_DRA262611P0219_03_player_frames_0-2s.png}
+
+=== DRA262611P0223  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0223_02_aigc_dialog.png} {16.9.0.2611271_DRA262611P0223_03_frames_0.0_1.0_1.9_2.1.png}
+
+=== DRA262611P0226  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0226_01_original_on_timeline.png} {16.9.0.2611271_DRA262611P0226_15_elf_applied.png} {16.9.0.2611271_DRA262611P0226_08_sketch_applied.png} {16.9.0.2611271_DRA262611P0226_18_elf_reopened.png}
+
+=== DRA262611P0230  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0230_01_playhead_at_end.png} {16.9.0.2611271_DRA262611P0230_02_playing_after_3s.png}
+
+=== DRA262611P0231  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0231_01_no_videos_yet.png}
+
+=== DRA262611P0232  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0232_02_dialog.png} {16.9.0.2611271_DRA262611P0232_03_later_recent.png} {16.9.0.2611271_DRA262611P0232_05_second_no_dialog.png} {16.9.0.2611271_DRA262611P0232_log.txt}
+
+=== DRA262611P0289  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0289_02_add_media_header_question.png} {16.9.0.2611271_DRA262611P0289_03_micro_cinema_tips.png} {16.9.0.2611271_DRA262611P0289_04_one_take_shot_tips.png}
+
+=== DRA262611P0317  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0317_01_ar_sheet.png} {16.9.0.2611271_DRA262611P0317_02_fa_sheet.png} {16.9.0.2611271_DRA262611P0317_03_he_sheet.png}
+
+=== DRA262611P0318  [OK]
+Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2611271_DRA262611P0318_02_da_fast_cut_sheet.png} {16.9.0.2611271_DRA262611P0318_03_caption_zoom.png}
+

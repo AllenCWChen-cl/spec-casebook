@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-30T03:02:28.161Z",
+  "set": "2026-11-23",
+  "unchanged": [
+    {
+      "id": "107:2283",
+      "group": "d-cinestory",
+      "box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "holder": "107:2283"
+    }
+  ],
+  "changed": [],
+  "removed": [],
+  "baseline": [],
+  "new_boards": [],
+  "missed_arrows": [],
+  "reread": [],
+  "shots": []
+}

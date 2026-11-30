@@ -1,0 +1,41 @@
+c2patool 0.29.0 — Text to Image (Nano Banana 2 / Gemini 3.1), build 16.9.0.2611271, 2026-11-30
+
+== p0216_off_save.jpg
+manifests: 1
+signer: CyberLink / issuer: CyberLink
+claim_generator: PowerDirector Mobile for Android 16.9.0
+ingredients: none
+actions: [('c2pa.created', 'trainedAlgorithmicMedia')]
+validation failures: ['signingCredential.untrusted']
+
+== p0217_shared_off.jpg
+manifests: 1
+signer: CyberLink / issuer: CyberLink
+claim_generator: PowerDirector Mobile for Android 16.9.0
+ingredients: none
+actions: [('c2pa.created', 'trainedAlgorithmicMedia')]
+validation failures: ['signingCredential.untrusted']
+
+== p0216_on_save.png
+manifests: 1
+signer: CyberLink / issuer: CyberLink
+claim_generator: PowerDirector Mobile for Android 16.9.0
+ingredients: none
+actions: [('c2pa.created', 'compositeWithTrainedAlgorithmicMedia')]
+validation failures: ['signingCredential.untrusted']
+
+== p0218_on_new.png
+manifests: 1
+signer: CyberLink / issuer: CyberLink
+claim_generator: PowerDirector Mobile for Android 16.9.0
+ingredients: none
+actions: [('c2pa.created', 'compositeWithTrainedAlgorithmicMedia')]
+validation failures: ['signingCredential.untrusted']
+
+== p0223_export.mp4
+manifests: 1
+signer: CyberLink / issuer: CyberLink
+claim_generator: PowerDirector Mobile for Android 16.9.0
+ingredients: none
+actions: [('c2pa.created', 'compositeWithTrainedAlgorithmicMedia')]
+validation failures: ['signingCredential.untrusted']

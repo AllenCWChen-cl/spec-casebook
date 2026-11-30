@@ -1,0 +1,129 @@
+==============================================================================
+DRA262610P0325  —  1 comment(s)   hints: by design / spec, fixed outside the app
+  2026-10-30T11:14  ALLENCW_CHEN
+    [QA Re-verify 2026-10-29] PowerDirector 16.8.0 build 2610212 / Samsung Galaxy A53 (SM-A536O) Android 12 / Stage server / English
+    
+    ■ Spec（仍可重現／無法判定／受阻）
+    [違反spec]
+    Spec 原文：「Story Outline & Characters Result」
+    說明：PM 與 Design 的大綱卡標題都是「Story Outline & Characters Result」，spec 中找不到「Story Outline Result」；今日首張大綱卡標題偏離 spec。
+    出處（spec set 2026-10-27）：
+    - PM Spec, Main flow board：https://www.figma.com/design/44RyrcOcWi2MvhGci9bO5F/AI-Mini-Drama?node-id=2016-2
+    - Design Spec UI_26.10GM, Characters board、Recent Task board：https://www.figma.com/design/dZk5HLzZTdcZwWwvN9aZfZ/AI-Mini-Drama?node-id=116-7873
+    
+    ■ 觀察與證據
+    結果：仍可重現（Reproduced），信心 High，測 2 次
+    信心理由：依原步驟（同一點子、English、Yes captions）操作，兩個聊天的第一張大綱卡標題都是 Story Outline Result
+    觀察到：第一張大綱卡標題顯示「Story Outline Result」，卡內小標「Story Outline」
+    預期：標題應為「Story Outline & Characters Result」
+    與原步驟差異：無
+    證據截圖（已上傳附件）：20261029_reverify_format_selected.png、20261029_reverify_header.png、20261029_reverify_outline_top.png
+==============================================================================
+DRA262610P0341  —  0 comment(s)
+==============================================================================
+DRA262610P0356  —  0 comment(s)
+==============================================================================
+DRA262611P0073  —  1 comment(s)   hints: duplicate
+  2026-11-11T11:34  SAM_CHANG
+    Note:
+    Video from 3rd-party have the same issue (getting images/Pexels/pixaboy)
+==============================================================================
+DRA262611P0074  —  0 comment(s)
+==============================================================================
+DRA262611P0075  —  0 comment(s)
+==============================================================================
+DRA262611P0081  —  0 comment(s)
+==============================================================================
+DRA262611P0082  —  0 comment(s)
+==============================================================================
+DRA262611P0087  —  0 comment(s)
+==============================================================================
+DRA262611P0098  —  2 comment(s)   hints: by design / spec
+  2026-11-11T17:54  SAM_CHANG
+    是否需要支援Auto Save
+  2026-11-17T16:12  GARY_HSIEH
+    Please follow below behavior（依 Figma Video Enhance Design spec「Routing Logic」board 3293-14560：Save Result → 存到手機）
+    - 任務完成時不自動寫入手機（Movies 資料夾），成品只保存在雲端／Recent
+    - 使用者按 Save Result 才存一份到手機
+==============================================================================
+DRA262611P0214  —  0 comment(s)
+==============================================================================
+DRA262611P0215  —  0 comment(s)
+==============================================================================
+DRA262611P0216  —  1 comment(s)
+  2026-11-21T12:04  SEAN_KAO
+    [RD note]
+    known issue: "第二次儲存顯示「Saved to Gallery」卻沒寫入新檔"
+==============================================================================
+DRA262611P0217  —  0 comment(s)
+==============================================================================
+DRA262611P0218  —  0 comment(s)
+==============================================================================
+DRA262611P0219  —  2 comment(s)   hints: by design / spec, PM decision, fixed
+  2026-11-19T08:53  SEAN_KAO
+    [RD note]
+    The spec mentions "My Artwork video View has no watermark," which I believe refers to the "My Artwork" page itself not displaying any watermarks (see attached evidence1, a screenshot from the spec).
+    
+    However, the spec clearly illustrates that upon entering the result page, the thumbnail should have a watermark in the top-left corner(evidence2). Therefore, tapping the thumbnail to enter full preview is also expected to include the watermark.
+    
+    Proposed NAB, or need PM to clarify and confirm the expected behavior.
+  2026-11-20T09:37  GARY_HSIEH
+    以spec文字描述為主。
+    View: 不帶 watermark
+    ====
+    已修改figma上的截veiw page的圖。
+==============================================================================
+DRA262611P0223  —  2 comment(s)   hints: by design / spec
+  2026-11-19T09:08  SEAN_KAO
+    [RD note]
+    Per our previous discussion with PM, we do not need to handle the "AI Music Generator" case. Adding the AIGC watermark is strictly scoped to the following 15 features:
+    
+    Video Edit by Chat
+    Image to Video
+    Cinematic Reel Creator
+    Character Motion Swap
+    AI Storytelling
+    Text to Video
+    AI Art
+    Text to Image
+    AI Anime Video
+    AI Anime
+    AI Cartoon
+    AI Sketch
+    Voice Changer
+    AI Text to Speech
+    Talking Avatar
+    
+    (No Video Object Removal, Music Generator)
+    
+    Proposed NAB
+  2026-11-19T15:12  REMUS_CHIANG
+    spec.的＝>
+    純 Audio 類:
+    ......
+    Export, Share : 會根據 Preference 設定來決定，Project 0~2 秒有沒有 icon 的 watermark
+    <=
+    
+    也就是說在PDR裡跟video/image 一起render的情況下要有AI watermark.
+==============================================================================
+DRA262611P0226  —  1 comment(s)
+  2026-11-19T10:43  SEAN_KAO
+    [RD note]
+    This is a known issue
+==============================================================================
+DRA262611P0230  —  0 comment(s)
+==============================================================================
+DRA262611P0231  —  0 comment(s)
+==============================================================================
+DRA262611P0232  —  0 comment(s)
+==============================================================================
+DRA262611P0289  —  1 comment(s)   hints: by design / spec
+  2026-11-25T14:42  REMUS_CHIANG
+    PM spec. 更新
+    
+    點”?”開啟Recommendation page
+    https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=1190-5705&t=Q8czhuuE0Vi31kPs-0
+==============================================================================
+DRA262611P0317  —  0 comment(s)
+==============================================================================
+DRA262611P0318  —  0 comment(s)

@@ -1,0 +1,454 @@
+{
+  "tr": "TR261128-0002",
+  "product": "PowerDirector Mobile for Android",
+  "tester": "ETHAN_HSU",
+  "template": "Standard Report",
+  "testingDate": "2026/11/30",
+  "version": "16.9.0",
+  "build": "2611271",
+  "buildDay": "1127",
+  "os": "Android 17",
+  "env": {
+    "device": "Samsung Galaxy A55 (SM-A5560) / Android 17",
+    "server": "Stage",
+    "account": "qaapp.pdra@gmail.com (Pro)",
+    "testedBy": "AI agent (Claude Opus 5.5) driving the phone over Appium; verdicts and evidence reviewed by ETHAN_HSU",
+    "install": "APK from the TR's OneDrive folder (MD5 checked), fresh install (the Google Play copy was uninstalled)",
+    "scope": "the eBugs created by ETHAN_HSU in this TR's verify list"
+  },
+  "observations": [
+    "AI Mini Drama: the blue ■ stop button still shows beside the mic during the free outline Generate (storyboard and video Generate show only the mic).",
+    "AI Mini Drama: captions failed on two full videos (「Captions couldn't be added」); the caption upload failed in the log.",
+    "AI Style Transfer: the first AI Cartoon (Elf) result showed a black preview and exported a black video, once in two runs on a slow network; the second run was fine.",
+    "Text to Image: 「Add to Timeline」 still saves a labelled copy to the gallery (the timeline image itself has no label).",
+    "Content Credentials read 「AI-generated」 for saves with the switch Off and 「composite with AI」 for saves with it On."
+  ],
+  "rows": [
+    {
+      "bug": "DRA262610P0325",
+      "result": "OK",
+      "summary": "the first outline card is titled 「Story Outline & Characters Result」",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262610P0325_02_header.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: First outline card is titled 「Story Outline Result」",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262610P0341",
+      "result": "OK",
+      "summary": "after Generate on the storyboard and on the video card the input bar shows only the mic, during the whole job",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262610P0341_02_storyboard_after_generate.png",
+        "screenshots/16.9.0.2611271_DRA262610P0341_03_storyboard_during.png",
+        "screenshots/16.9.0.2611271_DRA262610P0341_05_video_after_generate.png",
+        "screenshots/16.9.0.2611271_DRA262610P0341_06_video_during.png"
+      ],
+      "logs": [
+        "16.9.0.2611271_DRA262610P0341_log.txt"
+      ],
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Stop button stays in the input bar after Generate (10/22: only the mic)",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0073",
+      "result": "OK",
+      "summary": "the badge shows the source fps and every fps chip can be chosen for a gallery file, a Pexels clip and a Timeline clip",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0073_01_gallery_60fps_chip120.png",
+        "screenshots/16.9.0.2611271_DRA262611P0073_02_pexels_30fps_chips.png",
+        "screenshots/16.9.0.2611271_DRA262611P0073_03_timeline_60fps.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Badge reads 「0fps」 and fps chips are disabled for stock and Timeline clips",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262610P0356",
+      "result": "Fail",
+      "summary": "during a scene update the old video card's download icon in the chat still saves the old video; the video room download is fixed",
+      "observed": "While a scene updates, the old video card's download icon in the chat still shows 「Saved to Gallery」 and saves the old video; only the video room's download shows the still-updating message.",
+      "expected": "Every download during a video update, the chat card's included, shows 「Your video is still updating. Try again when it's done.」 and saves nothing.",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262610P0356_04_update_running.png",
+        "screenshots/16.9.0.2611271_DRA262610P0356_06_toast_during_update.png",
+        "screenshots/16.9.0.2611271_DRA262610P0356_08_room_toast_during_update.png"
+      ],
+      "logs": [
+        "16.9.0.2611271_DRA262610P0356_log.txt",
+        "16.9.0.2611271_DRA262610P0356_folder.txt"
+      ],
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Download during a scene video update saves the old clips at once",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0074",
+      "result": "OK",
+      "summary": "the Preview shows 「00:00/12:30」 as soon as the panel opens",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0074_02_time_before_play.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Panel Preview shows no 「00:00/12:30」 time until play is tapped",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0075",
+      "result": "OK",
+      "summary": "a selection reading 「02:30」 switches to Professional; 「02:31」 still shows the 2:30 toast",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0075_01_selected_0230.png",
+        "screenshots/16.9.0.2611271_DRA262611P0075_02_professional_switched.png",
+        "screenshots/16.9.0.2611271_DRA262611P0075_04_0231_professional_toast.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: A selection shown as 「02:30」 cannot switch to Professional",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0081",
+      "result": "OK",
+      "summary": "Recent task opened from the panel shows ‹ and ⌂; ‹ and system Back return to the panel, ⌂ opens the Launcher",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0081_01_recent_from_panel.png",
+        "screenshots/16.9.0.2611271_DRA262611P0081_02_back_arrow_to_panel.png",
+        "screenshots/16.9.0.2611271_DRA262611P0081_03_system_back_to_panel.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Recent task has no ‹ and system Back exits to the Launcher, not the panel",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0082",
+      "result": "OK",
+      "summary": "the Recent task notice reads 「…for 1 Year…」 and the button beside it reads 「Manage」",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0082_01_notice_empty_recent.png",
+        "screenshots/16.9.0.2611271_DRA262611P0082_02_recent_from_panel_manage.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task notice reads 「1 year」 and 「Select」, not 「1 Year」 and 「Manage」",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0087",
+      "result": "OK",
+      "summary": "the trim handles stop 1 s apart from either side; the selection never reads 「00:00」",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0087_02_right_onto_left.png",
+        "screenshots/16.9.0.2611271_DRA262611P0087_03_left_onto_right.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Trim handles can meet, leaving a 「00:00」 selection under the 1 s minimum",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0098",
+      "result": "OK",
+      "summary": "no file is written to the phone when a task finishes; each Save Result writes exactly one",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0098_02_view_save_result.png",
+        "screenshots/16.9.0.2611271_DRA262611P0098_03_result_after_save.png"
+      ],
+      "logs": [
+        "16.9.0.2611271_DRA262611P0098_folder.txt"
+      ],
+      "title": "PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Each finished task is auto-saved to Movies; Save Result makes a second copy",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0214",
+      "result": "OK",
+      "summary": "the AIGC Watermark sheet has the title, the text and 「Got it」 with no X; Got it, a tap outside and a drag down close it",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0214_01_sheet.png",
+        "screenshots/16.9.0.2611271_DRA262611P0214_02_after_outside.png",
+        "screenshots/16.9.0.2611271_DRA262611P0214_03_after_drag.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Settings (AIGC Watermark): Info sheet shows an X close button the Design does not draw",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0215",
+      "result": "OK",
+      "summary": "「Add to Timeline」 puts the image without the AI label on the timeline",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0215_01_timeline_0000.png",
+        "screenshots/16.9.0.2611271_DRA262611P0215_02_timeline_end.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] Text to Image: 「Add to Timeline」 puts the labelled saved image on the timeline",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0216",
+      "result": "OK",
+      "summary": "a second save writes a new file that follows the switch (Off: label, On: no label)",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0216_02_off_save_toast.png",
+        "screenshots/16.9.0.2611271_DRA262611P0216_03_on_save_toast.png",
+        "screenshots/16.9.0.2611271_DRA262611P0216_04_off_vs_on_topleft.png"
+      ],
+      "logs": [
+        "16.9.0.2611271_DRA262611P0216_folder.txt"
+      ],
+      "title": "PDR-A 16.9.0 - [AIAgent] Text to Image: A second save of a result writes no new file; the switch change is lost",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0217",
+      "result": "OK",
+      "summary": "an image shared with the switch Off carries the AI label and the CyberLink Content Credentials, like the saved copy",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0217_01_share_sheet.png",
+        "screenshots/16.9.0.2611271_DRA262611P0217_05_shared_file_topleft.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] Text to Image: Image shared with the switch Off has no AI label; saved copy has one",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0218",
+      "result": "OK",
+      "summary": "an image saved with the switch On is signed by CyberLink (C2PA), with no Google manifest",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0218_02_new_result_switch_on.png"
+      ],
+      "logs": [
+        "16.9.0.2611271_DRA262611P0218_c2pa.txt"
+      ],
+      "title": "PDR-A 16.9.0 - [AIAgent] Text to Image: Image saved with the switch On is signed by Google, not CyberLink (C2PA)",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0219",
+      "result": "OK",
+      "summary": "the full-screen player of an Image to Video result shows no 「AI」 badge over its first seconds",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0219_02_result_page.png",
+        "screenshots/16.9.0.2611271_DRA262611P0219_03_player_frames_0-2s.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Full-screen player of a video result shows the 「AI」 badge over the first ~1 s",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0223",
+      "result": "OK",
+      "summary": "a project with an AI Music Generator song shows the 「AIGC Watermark」 dialog on Export and the video has the AI label over 0–2 s",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0223_02_aigc_dialog.png",
+        "screenshots/16.9.0.2611271_DRA262611P0223_03_frames_0.0_1.0_1.9_2.1.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] Export: Project with an AI Music Generator song exports with no AIGC dialog or AI label",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0226",
+      "result": "OK",
+      "summary": "AI Cartoon (Elf) and AI Sketch results of a portrait camera photo stay upright, also after undo/redo, compare and reopening",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0226_01_original_on_timeline.png",
+        "screenshots/16.9.0.2611271_DRA262611P0226_15_elf_applied.png",
+        "screenshots/16.9.0.2611271_DRA262611P0226_08_sketch_applied.png",
+        "screenshots/16.9.0.2611271_DRA262611P0226_18_elf_reopened.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] Editor (AI Style Transfer): AI Cartoon and AI Sketch results of a portrait photo are turned 90°",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0230",
+      "result": "OK",
+      "summary": "Play with the playhead at the selection end plays from the selection start",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0230_01_playhead_at_end.png",
+        "screenshots/16.9.0.2611271_DRA262611P0230_02_playing_after_3s.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Play does nothing when the playhead sits at the selection's end",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0231",
+      "result": "OK",
+      "summary": "with full media access and no videos, Add Media shows 「No videos yet」",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0231_01_no_videos_yet.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Empty gallery: Add Media shows the partial-access prompt, not an empty state",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0232",
+      "result": "OK",
+      "summary": "with notifications off, 「Turn on notifications」 appears once after the first upload; Later goes to Recent task",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0232_02_dialog.png",
+        "screenshots/16.9.0.2611271_DRA262611P0232_03_later_recent.png",
+        "screenshots/16.9.0.2611271_DRA262611P0232_05_second_no_dialog.png"
+      ],
+      "logs": [
+        "16.9.0.2611271_DRA262611P0232_log.txt"
+      ],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: With notifications off, no 「Turn on notifications」 dialog after the upload",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0289",
+      "result": "OK",
+      "summary": "Add Media opened from a template has a 「?」 left of the camera that opens that template's photo tips",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0289_02_add_media_header_question.png",
+        "screenshots/16.9.0.2611271_DRA262611P0289_03_micro_cinema_tips.png",
+        "screenshots/16.9.0.2611271_DRA262611P0289_04_one_take_shot_tips.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Add Media opened from a template has no 「?」 for the photo tips",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0317",
+      "result": "OK",
+      "summary": "in Arabic, Persian and Hebrew each photo tips heading sits beside its coloured bar",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0317_01_ar_sheet.png",
+        "screenshots/16.9.0.2611271_DRA262611P0317_02_fa_sheet.png",
+        "screenshots/16.9.0.2611271_DRA262611P0317_03_he_sheet.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips headings are split from their bars in Arabic, Persian and Hebrew",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0318",
+      "result": "OK",
+      "summary": "in Danish 「Bevægelsesfornemmelse」 is shown whole on one line",
+      "images": [
+        "screenshots/16.9.0.2611271_DRA262611P0318_02_da_fast_cut_sheet.png",
+        "screenshots/16.9.0.2611271_DRA262611P0318_03_caption_zoom.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Danish photo tips caption 「Bevægelsesfornemmelse」 breaks mid-word",
+      "creator": "ETHAN_HSU"
+    }
+  ],
+  "uploaded": {
+    "DRA262610P0325": [
+      "16.9.0.2611271_DRA262610P0325_02_header.png"
+    ],
+    "DRA262610P0341": [
+      "16.9.0.2611271_DRA262610P0341_02_storyboard_after_generate.png",
+      "16.9.0.2611271_DRA262610P0341_03_storyboard_during.png",
+      "16.9.0.2611271_DRA262610P0341_05_video_after_generate.png",
+      "16.9.0.2611271_DRA262610P0341_06_video_during.png",
+      "16.9.0.2611271_DRA262610P0341_log.txt"
+    ],
+    "DRA262611P0073": [
+      "16.9.0.2611271_DRA262611P0073_01_gallery_60fps_chip120.png",
+      "16.9.0.2611271_DRA262611P0073_02_pexels_30fps_chips.png",
+      "16.9.0.2611271_DRA262611P0073_03_timeline_60fps.png"
+    ],
+    "DRA262610P0356": [
+      "16.9.0.2611271_DRA262610P0356_04_update_running.png",
+      "16.9.0.2611271_DRA262610P0356_06_toast_during_update.png",
+      "16.9.0.2611271_DRA262610P0356_08_room_toast_during_update.png",
+      "16.9.0.2611271_DRA262610P0356_log.txt",
+      "16.9.0.2611271_DRA262610P0356_folder.txt"
+    ],
+    "DRA262611P0074": [
+      "16.9.0.2611271_DRA262611P0074_02_time_before_play.png"
+    ],
+    "DRA262611P0075": [
+      "16.9.0.2611271_DRA262611P0075_01_selected_0230.png",
+      "16.9.0.2611271_DRA262611P0075_02_professional_switched.png",
+      "16.9.0.2611271_DRA262611P0075_04_0231_professional_toast.png"
+    ],
+    "DRA262611P0081": [
+      "16.9.0.2611271_DRA262611P0081_01_recent_from_panel.png",
+      "16.9.0.2611271_DRA262611P0081_02_back_arrow_to_panel.png",
+      "16.9.0.2611271_DRA262611P0081_03_system_back_to_panel.png"
+    ],
+    "DRA262611P0082": [
+      "16.9.0.2611271_DRA262611P0082_01_notice_empty_recent.png",
+      "16.9.0.2611271_DRA262611P0082_02_recent_from_panel_manage.png"
+    ],
+    "DRA262611P0087": [
+      "16.9.0.2611271_DRA262611P0087_02_right_onto_left.png",
+      "16.9.0.2611271_DRA262611P0087_03_left_onto_right.png"
+    ],
+    "DRA262611P0098": [
+      "16.9.0.2611271_DRA262611P0098_02_view_save_result.png",
+      "16.9.0.2611271_DRA262611P0098_03_result_after_save.png",
+      "16.9.0.2611271_DRA262611P0098_folder.txt"
+    ],
+    "DRA262611P0214": [
+      "16.9.0.2611271_DRA262611P0214_01_sheet.png",
+      "16.9.0.2611271_DRA262611P0214_02_after_outside.png",
+      "16.9.0.2611271_DRA262611P0214_03_after_drag.png"
+    ],
+    "DRA262611P0215": [
+      "16.9.0.2611271_DRA262611P0215_01_timeline_0000.png",
+      "16.9.0.2611271_DRA262611P0215_02_timeline_end.png"
+    ],
+    "DRA262611P0216": [
+      "16.9.0.2611271_DRA262611P0216_02_off_save_toast.png",
+      "16.9.0.2611271_DRA262611P0216_03_on_save_toast.png",
+      "16.9.0.2611271_DRA262611P0216_04_off_vs_on_topleft.png",
+      "16.9.0.2611271_DRA262611P0216_folder.txt"
+    ],
+    "DRA262611P0217": [
+      "16.9.0.2611271_DRA262611P0217_01_share_sheet.png",
+      "16.9.0.2611271_DRA262611P0217_05_shared_file_topleft.png"
+    ],
+    "DRA262611P0218": [
+      "16.9.0.2611271_DRA262611P0218_02_new_result_switch_on.png",
+      "16.9.0.2611271_DRA262611P0218_c2pa.txt"
+    ],
+    "DRA262611P0219": [
+      "16.9.0.2611271_DRA262611P0219_02_result_page.png",
+      "16.9.0.2611271_DRA262611P0219_03_player_frames_0-2s.png"
+    ],
+    "DRA262611P0223": [
+      "16.9.0.2611271_DRA262611P0223_02_aigc_dialog.png",
+      "16.9.0.2611271_DRA262611P0223_03_frames_0.0_1.0_1.9_2.1.png"
+    ],
+    "DRA262611P0226": [
+      "16.9.0.2611271_DRA262611P0226_01_original_on_timeline.png",
+      "16.9.0.2611271_DRA262611P0226_15_elf_applied.png",
+      "16.9.0.2611271_DRA262611P0226_08_sketch_applied.png",
+      "16.9.0.2611271_DRA262611P0226_18_elf_reopened.png"
+    ],
+    "DRA262611P0230": [
+      "16.9.0.2611271_DRA262611P0230_01_playhead_at_end.png",
+      "16.9.0.2611271_DRA262611P0230_02_playing_after_3s.png"
+    ],
+    "DRA262611P0231": [
+      "16.9.0.2611271_DRA262611P0231_01_no_videos_yet.png"
+    ],
+    "DRA262611P0232": [
+      "16.9.0.2611271_DRA262611P0232_02_dialog.png",
+      "16.9.0.2611271_DRA262611P0232_03_later_recent.png",
+      "16.9.0.2611271_DRA262611P0232_05_second_no_dialog.png",
+      "16.9.0.2611271_DRA262611P0232_log.txt"
+    ],
+    "DRA262611P0289": [
+      "16.9.0.2611271_DRA262611P0289_02_add_media_header_question.png",
+      "16.9.0.2611271_DRA262611P0289_03_micro_cinema_tips.png",
+      "16.9.0.2611271_DRA262611P0289_04_one_take_shot_tips.png"
+    ],
+    "DRA262611P0317": [
+      "16.9.0.2611271_DRA262611P0317_01_ar_sheet.png",
+      "16.9.0.2611271_DRA262611P0317_02_fa_sheet.png",
+      "16.9.0.2611271_DRA262611P0317_03_he_sheet.png"
+    ],
+    "DRA262611P0318": [
+      "16.9.0.2611271_DRA262611P0318_02_da_fast_cut_sheet.png",
+      "16.9.0.2611271_DRA262611P0318_03_caption_zoom.png"
+    ]
+  }
+}

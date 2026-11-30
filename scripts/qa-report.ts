@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, rmSyn
 import { createHash } from 'node:crypto';
 import { dirname, join, basename, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { PYTHON } from './lib/python.ts';
 
 // Only OK and Fail go on a QR; a bug not fully verified is Hold: left off the report and left alone (user, 2026-11-03).
@@ -249,13 +250,30 @@ function upload(d: Draft, draftPath: string, send: boolean) {
   if (failed) process.exit(1);
 }
 
+// The review page carries its images inline (user, 2026-11-30): it is opened as a static snapshot in the browser pane
+// and sent as a lone file card, where relative paths load nothing. 900 px JPEG copies (sips on macOS, as
+// ebug-review.ts does), else the file as it is; the full files stay in the run folder and go to the eBugs unchanged.
+function inline(p: string): string {
+  if (!existsSync(p)) return '';
+  const out = join(tmpdir(), `qr-thumb-${process.pid}.jpg`);
+  let buf: Buffer, mime = /\.png$/i.test(p) ? 'image/png' : 'image/jpeg';
+  try {
+    execFileSync('sips', ['-Z', '900', '-s', 'format', 'jpeg', '-s', 'formatOptions', '70', p, '--out', out], { stdio: 'ignore' });
+    buf = readFileSync(out); mime = 'image/jpeg'; rmSync(out, { force: true });
+  } catch { buf = readFileSync(p); }
+  return `data:${mime};base64,${buf.toString('base64')}`;
+}
+
 function render(d: Draft, draftPath: string) {
   const base = dirname(draftPath);
   const data = {
     tr: d.tr, build: full(d), tester: d.tester, template: d.template, shortDescription: shortDescription(d),
     testResult: testResult(d), details: details(d), evidence: d.evidence ?? null, perBug: perBug(d), errors: check(d, base),
-    rows: d.rows.map(r => ({ ...r, reason: r.result === 'Hold' ? '' : reason(d, r) })),
+    rows: d.rows.map(r => ({ ...r, reason: r.result === 'Hold' ? '' : reason(d, r),
+      inline: r.images.map(f => inline(join(base, f))) })),
   };
+  const missing = data.rows.flatMap(r => r.images.filter((_, i) => !r.inline[i]));
+  if (missing.length) console.error(`✗ images not found (shown as broken on the page): ${missing.join(', ')}`);
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const html = readFileSync(join(import.meta.dirname, 'qa-report-page.tpl'), 'utf8')
     .replace('/*__DATA__*/null', json).replaceAll('__TITLE__', esc(`${d.tr} QA Report`));

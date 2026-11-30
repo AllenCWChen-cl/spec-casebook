@@ -1,0 +1,21 @@
+# DRA262610P0356 — 16.9.0.2611271, SM-A5560 (Android 17), Stage, session 261130_130945_171cf597
+# Excerpt from logcat (MiniDrama turn lines and toasts); prompt text and member tokens left out.
+2026-11-30 15:25:05.607 22588  8243 D MiniDrama Log: [USER] AnswerCreateStoryboardAfterDescriptionUpdate
+2026-11-30 15:25:42.510 22588  9469 D MiniDrama Log: [TURN] turn_complete: final_state=complete
+2026-11-30 15:25:57.547 22588  8244 D MiniDrama Log: [USER] AnswerCreateRestVideo15
+2026-11-30 15:26:52.145 22588  8243 D MiniDrama Log: [TOOL] RefToVideo duration=15, aspect_ratio=9:16, resolution=720p, model=dreamina-seedance-2-0-260128, style_id=(none), audio=native, create_thumbnail=false, images=3,
+2026-11-30 15:27:09.699 22588 22588 I Toast   : show: caller = ynl.a:27 
+2026-11-30 15:27:09.745  2983  2983 V ToastPresenter: Text: Tave in android.widget.ToastPresenter@5964773
+2026-11-30 15:28:06.561 22588 22588 I Toast   : show: caller = ynl.a:27 
+2026-11-30 15:28:06.578  2983  2983 V ToastPresenter: Text: Tave in android.widget.ToastPresenter@7af4d87
+2026-11-30 15:28:52.997 22588 22588 I Toast   : show: caller = xad.invoke:132 
+2026-11-30 15:28:53.015  2983  2983 V ToastPresenter: Text: Zour in android.widget.ToastPresenter@df30326
+2026-11-30 15:39:20.319 22588 10584 D MiniDrama Log: [TURN] turn_complete: final_state=complete
+2026-11-30 15:39:26.941 22588 22588 D MiniDrama Log: [STT] reply released session=261130_130945_171cf597
+2026-11-30 15:40:08.630 22588 22588 I Toast   : show: caller = ynl.a:27 
+2026-11-30 15:40:08.654  2983  2983 V ToastPresenter: Text: Tave in android.widget.ToastPresenter@8a8183c
+
+# Files written to /sdcard/Movies/cyberlink/PowerDirector/Mini Drama/ (md5, size, mtime)
+385f1cd65858f7b1296c0171b5ef4831  57921278 2026-11-30 15:27:09.684000000 +0800  Corner_Stall_Rivalry - 1796023629539.mp4
+71172042554352a44ef1294ffd276a81  57921278 2026-11-30 15:28:06.548000000 +0800  Corner_Stall_Rivalry - 1796023686404.mp4
+671b9421ea610057b7480173eb74218f  57921879 2026-11-30 15:40:08.616000000 +0800  Corner_Stall_Rivalry - 1796024408477.mp4

@@ -75,7 +75,7 @@ for (const r of D.rows) {
   const note = el('textarea', { 'aria-label': 'Reviewer note for ' + r.bug, placeholder: 'Reviewer note (optional)', style: 'min-height:40px' });
   note.value = s.note || '';
   note.oninput = () => { saved[r.bug] = { ...state(r), note: note.value }; store(); };
-  const imgs = el('div', { class: 'imgs' }, ...r.images.map(src => el('figure', {}, el('img', { src, alt: src, loading: 'lazy' }), el('figcaption', { title: src }, src.split('/').pop()))));
+  const imgs = el('div', { class: 'imgs' }, ...r.images.map((src, i) => el('figure', {}, el('img', { src: (r.inline || [])[i] || src, alt: src, loading: 'lazy' }), el('figcaption', { title: src }, src.split('/').pop()))));
   const meta = [r.creator, r.severity && 'S' + r.severity].filter(Boolean).join(' · ');
   $('#rows').append(el('section', { class: 'card', id: r.bug },
     el('div', { class: 'row-head' }, el('h2', {}, r.bug + ' ', el('span', { class: 'pill ' + r.result }, 'agent: ' + r.result)), sel),

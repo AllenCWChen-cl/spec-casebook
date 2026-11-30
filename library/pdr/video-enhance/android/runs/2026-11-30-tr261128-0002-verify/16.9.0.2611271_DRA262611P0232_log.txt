@@ -1,0 +1,54 @@
+# DRA262611P0232 / P0098 log excerpt, build 16.9.0.2611271, SM-A5560 Android 17, notifications OFF (2026-11-30). Lines shortened; no keys or URLs.
+2026-11-30 13:45:54.886 20054 20054 I WindowManager: WindowManagerGlobal#addView, ty=2, view=com.android.internal.policy.DecorView{5a6f0c4}[VideoEnhanceSetupActivity]
+2026-11-30 13:45:56.034 20054 20223 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=944)
+2026-11-30 13:45:56.369 20054 20223 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=944)
+2026-11-30 13:45:58.115 20054 20223 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=941)
+2026-11-30 13:45:59.470 20054 20223 E Upload to S3: start
+2026-11-30 13:45:59.953 20054 20212 D AIVideoAnime:  upload response code->200
+2026-11-30 13:45:59.953 20054 20223 E Upload to S3: finish
+2026-11-30 13:46:00.588 20054 20054 I WindowManager: WindowManagerGlobal#removeView, ty=2, view=com.android.internal.policy.DecorView{5a6f0c4}[VideoEnhanceSetupActivity]
+2026-11-30 13:46:00.656 20054 20054 I WindowManager: WindowManagerGlobal#addView, ty=2, view=com.android.internal.policy.DecorView{bd9d810}[VideoEnhanceSetupActivity]
+2026-11-30 13:46:08.773 20054 20054 I WindowManager: WindowManagerGlobal#removeView, ty=2, view=com.android.internal.policy.DecorView{bd9d810}[VideoEnhanceSetupActivity]
+2026-11-30 13:46:08.826 20054 20054 V VideoEnhanceRecentTasksActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:46:26.897 20054 20054 V Project2Activity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:46:27.079 20054 20054 V DemoShortcutActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:46:27.429 20054 20422 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=941)
+2026-11-30 13:46:33.595 20054 20054 V Project2Activity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:46:33.786 20054 20054 V MediaPickerActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:46:42.523 20054 20054 V VideoEnhanceSetupActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:46:43.155 20054 21158 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=941)
+2026-11-30 13:46:52.613 20054 20054 I WindowManager: WindowManagerGlobal#addView, ty=2, view=com.android.internal.policy.DecorView{bf4ec99}[VideoEnhanceSetupActivity]
+2026-11-30 13:46:52.849 20054 21199 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=941)
+2026-11-30 13:46:53.398 20054 21199 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=941)
+2026-11-30 13:46:54.516 20054 21156 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=937)
+2026-11-30 13:46:55.953 20054 21156 E Upload to S3: start
+2026-11-30 13:46:56.615 20054 20212 D AIVideoAnime:  upload response code->200
+2026-11-30 13:46:56.616 20054 21156 E Upload to S3: finish
+2026-11-30 13:46:57.121 20054 20054 I WindowManager: WindowManagerGlobal#removeView, ty=2, view=com.android.internal.policy.DecorView{bf4ec99}[VideoEnhanceSetupActivity]
+2026-11-30 13:46:57.240 20054 20054 V VideoEnhanceRecentTasksActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:04.833 20054 20054 D Activity: onKeyDown(KEYCODE_BACK), activity=com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity@c642bde
+2026-11-30 13:47:04.848 20054 20054 D Activity: onBackInvoked, activity=com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity@c642bde
+2026-11-30 13:47:04.931 20054 20054 V Project2Activity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:12.747 20054 20054 V DemoShortcutActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:17.442 20054 20054 V Project2Activity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:17.540 20054 20054 I WindowManager: WindowManagerGlobal#addView, ty=2, view=com.android.internal.policy.DecorView{f6b4672}[Project2Activity]
+2026-11-30 13:47:17.666 20054 20054 V MediaPickerActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:18.151 20054 20054 I WindowManager: WindowManagerGlobal#removeView, ty=2, view=com.android.internal.policy.DecorView{f6b4672}[Project2Activity]
+2026-11-30 13:47:21.937 20054 20054 V VideoEnhanceSetupActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:22.371 20054 20231 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=937)
+2026-11-30 13:47:30.124 20054 20054 V VideoEnhanceRecentTasksActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:46.397 20054 20054 D Activity: onBackInvoked, activity=com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity@2debaf4
+2026-11-30 13:47:46.458 20054 20054 V VideoEnhanceSetupActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:47.072 20054 20231 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=937)
+2026-11-30 13:47:50.201 20054 20054 V VideoEnhanceRecentTasksActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:47:53.779 20054 20054 V VideoEnhanceResultActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:48:04.353 20054 21059 D MediaScannerConnection: Scanned /storage/emulated/0/Movies/cyberlink/PowerDirector/Video Enhance/VideoEnhance - Nov 30 - 1 - 1796017684239.mp4 to content://media/external_primary/video/media/1
+2026-11-30 13:48:04.356 20054 20054 I Toast   : show: caller = opm.emit:22 
+2026-11-30 13:48:04.356 20054 20054 I Toast   : show: contextDispId = 0 mCustomDisplayId = -1 focusedDisplayId = 0 isActivityContext = true
+2026-11-30 13:48:35.977 20054 20054 D Activity: onKeyDown(KEYCODE_BACK), activity=com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceResultActivity@76b7a6a
+2026-11-30 13:48:35.990 20054 20054 D Activity: onBackInvoked, activity=com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceResultActivity@76b7a6a
+2026-11-30 13:48:36.042 20054 20054 V VideoEnhanceRecentTasksActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:48:47.990 20054 20054 V VideoEnhanceResultActivity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-11-30 13:48:57.335 20054 21059 D MediaScannerConnection: Scanned /storage/emulated/0/Movies/cyberlink/PowerDirector/Video Enhance/VideoEnhance - Nov 30 - 2 - 1796017737250.mp4 to content://media/external_primary/video/media/1
+2026-11-30 13:48:57.339 20054 20054 I Toast   : show: caller = opm.emit:22 
+2026-11-30 13:48:57.339 20054 20054 I Toast   : show: contextDispId = 0 mCustomDisplayId = -1 focusedDisplayId = 0 isActivityContext = true

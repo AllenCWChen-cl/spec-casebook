@@ -1,0 +1,285 @@
+==============================================================================
+DRA262610P0325  —  1 resolve note(s)   resolved in 2611201
+  newest:
+  Root cause:
+    The outline card header used "Story Outline Result" when the card had no characters yet, which is always true for the first card.
+  Solution / Workaround:
+    The header always uses "Story Outline & Characters Result".
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama outline card header only.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3178
+==============================================================================
+DRA262610P0341  —  1 resolve note(s)
+  newest:
+  Root cause:
+    not implement
+  Solution / Workaround:
+    fix by commit https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/commit/d084266f9e9bb93dffc90a636e4e6770164d1f19
+    
+    - Add 'isChargingTurnInFlightState' in MiniDramaActivity
+    
+    - In MiniDramaActivity.updateInputEnabled() hide send button when charing in flight
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    commit: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/commit/d084266f9e9bb93dffc90a636e4e6770164d1f19
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3030
+==============================================================================
+DRA262610P0356  —  1 resolve note(s)   resolved in 16.9.0.2611161
+  newest:
+  Root cause:
+    The video room download had no check for a running scene update.
+  Solution / Workaround:
+    While a video update runs, download shows "Your video is still updating. Try again when it's done." and saves nothing.
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama video room download.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3182
+==============================================================================
+DRA262611P0073  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    The Timeline passes the clip without a frame rate, so the Setup page saw 0 fps, disabled every fps option and showed "0fps".
+  Solution / Workaround:
+    Read the frame rate from the file when the Setup page gets 0
+  Function / Behavior / OS / HW might impact:
+    Low. A clip without a cached format result is read from the file on the main thread when the Setup page opens.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3540
+==============================================================================
+DRA262611P0074  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    The Preview time was written only when the playback position changed, and a video opening at its start never changes it.
+  Solution / Workaround:
+    Show the Preview time as soon as the panel opens.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects the Video Enhance setup panel only: Preview time, Selected Length text, trim handle minimum and the ⓘ touch area and bubble position.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3562
+==============================================================================
+DRA262611P0075  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    Selected Length rounded down while the Mode limit rounds up, so 2:30.4 read 02:30 but counted as 151 s.
+  Solution / Workaround:
+    Show Selected Length rounded up to whole seconds, the way the limit and billing count it; the playhead still shows its position rounded down.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects the Video Enhance setup panel only: Preview time, Selected Length text, trim handle minimum and the ⓘ touch area and bubble position.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3562
+==============================================================================
+DRA262611P0081  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    The panel's History button opened Recent as a shortcut entry, which shows only ⌂ and sends system Back to the Launcher.
+  Solution / Workaround:
+    The History button opens Recent as a feature page: ‹ and system Back return to the panel, ⌂ opens the Launcher.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects Video Enhance only: Recent opened from the panel (no Create another one there), its notice and Manage label, and saving finished results to the phone.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3558
+==============================================================================
+DRA262611P0082  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    Video Enhance's Recent used the shared notice (1 year) and multi-select label (Select) instead of its design's.
+  Solution / Workaround:
+    Video Enhance's Recent shows the 1 Year notice and Manage; the shared layout and other features are unchanged.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects Video Enhance only: Recent opened from the panel (no Create another one there), its notice and Manage label, and saving finished results to the phone.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3558
+==============================================================================
+DRA262611P0087  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    The trim handles kept only 0.1 s apart, so a selection could read 00:00.
+  Solution / Workaround:
+    Keep the trim handles at least 1 s apart.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects the Video Enhance setup panel only: Preview time, Selected Length text, trim handle minimum and the ⓘ touch area and bubble position.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3562
+==============================================================================
+DRA262611P0098  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    The shared AI feature repository copies every finished result to Movies automatically, and Save Result copies it again.
+  Solution / Workaround:
+    Video Enhance turns off the automatic Movies copy, so only Save Result writes the result to the phone; add unit tests.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects Video Enhance only: Recent opened from the panel (no Create another one there), its notice and Manage label, and saving finished results to the phone.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3558
+==============================================================================
+DRA262611P0214  —  1 resolve note(s)   resolved in 2611201
+  newest:
+  Root cause:
+    The design guideline was updated: the sheet closes with Got it or a tap outside it, with no close button
+  Solution / Workaround:
+    Delete button_aigc_watermark_info_close from sheet_aigc_watermark_info.xml and its listener in AigcWatermarkInfoSheetFragment; the title keeps its top and height and its side margins now match the description; dragging the sheet down still dismisses it
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    commit: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/commit/2e0122e3c516a737e1d4abeeeccee0a80429f796
+    
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3267
+==============================================================================
+DRA262611P0215  —  1 resolve note(s)   resolved in 2611201
+  newest:
+  Root cause:
+    Add to Timeline and the three Import buttons of the Text to Image result screens also save the result to the gallery, whose copy has the AIGC badge burned in and is C2PA signed
+  Solution / Workaround:
+    - Add feature/texttoimage/TTITimelineMedia: pathFor() keeps the app's own result while it exists (the gallery copy only when it is gone) 
+    
+    - registerForImport() registers the imported paths in AigcPendingMediaRecords, which the editor records when it imports them
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    commit: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/commit/b3ef8315a83db2b6029d03dcefb4e3dac0557067
+    
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3267
+==============================================================================
+DRA262611P0216  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    Existing-file skipping was added in 9595c99e23 (2023-11-29), with a saved toast added in b8acd2102b (2024-07-03); this longstanding TTI defect predates AIGC integration in 8ee479ea59 and is not an AIGC regression
+  Solution / Workaround:
+    Use timestamped filenames for Save/Download so each save applies current watermark settings, preserving existing Import and Add to Timeline behavior
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3310
+==============================================================================
+DRA262611P0217  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    Share must follow Save for the visible AI badge preference and C2PA signing; 8ee479ea5973990d411c93a2785dd1728494d607 added preparation only to Save while the four sharing paths still delivered the original image.
+  Solution / Workaround:
+    Route all four Text to Image sharing paths through Save's image preparer off the main thread, copy its temporary output into unique retained share cache files, and launch readable FileProvider URIs only while the original fragment view remains started.
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3291
+==============================================================================
+DRA262611P0218  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    The gallery signing integration in 8ee479e passes PNG bytes cached as .jpg to the native JPEG parser when Remove AIGC Watermark is on, so CyberLink signing fails.
+  Solution / Workaround:
+    Stage mismatched PNG/JPEG files losslessly before signing without a badge, derive MediaStore metadata from the delivered image in all four gallery callers, retain TTI existing-export lookup, and add format, signing-fallback and cleanup regression tests.
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3346
+==============================================================================
+DRA262611P0219  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    - PM changed the spec on 11-23: in-app previews (result-page thumbnails and the full-screen player) show no AI badge whatever the Remove AIGC Watermark switch says
+    
+    - While saved, shared, exported and transcoded files keep it; F5-F14 drew the badge over every preview when the switch was off
+  Solution / Workaround:
+    - Add AigcBadgeOverlayView.IN_APP_BADGE_ENABLED = false: the view starts GONE and showBadge does nothing.
+    
+    - AigcResultPreviewBadge is left as it is because SuperSlowMotion and AIVideoAnime also use it to decide whether Save burns the badge.
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3326
+==============================================================================
+DRA262611P0223  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    Expected behavior changed
+    
+    PM changed the spec on 11-23: an AI Music Generator song on the timeline is AI-generated content like Voice Changer and Talking Avatar, so Export and Share must show the reminder, put the AI badge on 0-2 s
+  Solution / Workaround:
+    - Add AigcFeature.AI_MUSIC_GENERATOR ("AIMusicGenerator") to the policy and map ShortcutType.AIMusicGenerator to it
+    
+    - Like Voice Changer, recognise the song from the clip itself
+    
+    - The generator's Download (saving the m4a) is not signed, as decided.
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3327
+==============================================================================
+DRA262611P0226  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    This is not an AIGC watermark/C2PA side effect: image path swaps already retained source orientation and dimensions in 3fcbf4bcc93aa19f71305cc214cb536ef49e3b85 (master photos), d01190dd3189b9f26405d3a182c45aa18472440f (PiP compare), and efa4a48aae4400213c3832499d66ebf77a43d397 (landscape), before 8ee479ea5973990d411c93a2785dd1728494d607 added provenance.
+  Solution / Workaround:
+    Prepare image source metadata off the main thread and apply path, dimensions and orientation together for style results, removal, undo/redo, comparison and reopened rooms; the reported EXIF-90 source now switches to the upright result's orientation instead of rotating it again
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3289
+==============================================================================
+DRA262611P0230  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    The selection end is in microseconds but the player seeks in whole milliseconds, so a playhead at the end read as just short of it; Play did not return to the selection start and stopped at once.
+  Solution / Workaround:
+    Check the selection end in the player's milliseconds with the same truncation as seekTo before playing; add unit tests.
+  Function / Behavior / OS / HW might impact:
+    Low. Only the "at selection end" check before Play changes.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3328
+==============================================================================
+DRA262611P0231  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    Add Media showed the partial-access prompt for any empty list on Android 14+ without checking the access level, so a phone with full access and no videos got the wrong hint.
+  Solution / Workaround:
+    Pick the hint text by storage access and page: full access on the Video page shows "No videos yet" on all Android versions, partial access keeps the prompt; move the choice into MediaPickerEmptyHint with unit tests.
+  Function / Behavior / OS / HW might impact:
+    Low. Only the empty-list hint on Add Media changes; the "No videos yet" text needs translation.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3336
+==============================================================================
+DRA262611P0232  —  1 resolve note(s)   resolved in 16.9.0.2611251
+  newest:
+  Root cause:
+    The Setup page went straight to Recent task after a successful upload and never asked for notifications; it also never queried the credit balance, so the top-bar credit pill stayed blank.
+  Solution / Workaround:
+    After the first successful upload with notifications off, show a one-time dark "Turn on notifications" dialog (Turn On asks for POST_NOTIFICATIONS or opens the app notification settings; Later goes on), both landing on Recent task; refresh the credit balance on resume like CineStory and Image to Image; add unit tests.
+  Function / Behavior / OS / HW might impact:
+    Medium. New dialog on the upload-success path; please check with notifications off that it shows once only, Turn On on Android 13+ (allow / deny / denied before → settings) and below 13 (settings), Later, back from settings lands on Recent task, no dialog when notifications are on or the upload fails, and that the credit pill shows the balance when entering the page.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3342
+==============================================================================
+DRA262611P0289  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    PM spec update (Figma CineStory 95-3191): Add Media opened from a CineStory template needs a "?" left of the camera that opens the selected template's photo tips
+  Solution / Workaround:
+    CineStoryActivity resolves the template's photo tips and passes them to MediaPickerActivity, which shows a "?" (ic_question) left of the camera and opens CineStoryPhotoTipsSheetFragment
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3553
+==============================================================================
+DRA262611P0317  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    The app is LTR-only (supportsRtl="false"), so the heading bars stay on the left, while the headings' default start gravity followed the right-to-left text and drew it at the right edge of the row
+  Solution / Workaround:
+    Force gravity="left" on the photo tips intro and the Recommendation / Avoid headings in sheet_cine_story_photo_tips.xml (same approach as DRA262610P0316)
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3760
+==============================================================================
+DRA262611P0318  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    The caption is a fixed-width TextView, and the Danish word is about as wide as it, so on some screen sizes and fonts Android has to break the word in the middle
+  Solution / Workaround:
+    Shrink a photo tip caption in 0.5dp steps down to t10dp only when one of its unbreakable words (locale line-break rules) is wider than the caption
+  Function / Behavior / OS / HW might impact:
+    none
+  Changeset (SVN number or Trac / Git URL):
+    PR: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3759

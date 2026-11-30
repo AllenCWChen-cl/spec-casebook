@@ -1,0 +1,16 @@
+# DRA262610P0341, 16.9.0.2611271, SM-A5560 — turns of drama session 261130_130945_171cf597 (no stop/cancel from the input bar; leaving the chat releases the agent, reopening resumes)
+2026-11-30 13:10:47.978 11433 11522 D MiniDrama Log: [TURN] turn_complete: final_state=complete
+2026-11-30 13:16:49.707 11433 11898 D MiniDrama Log: [TURN] turn_complete: final_state=complete
+2026-11-30 13:18:29.040 11433 11470 D MiniDrama Log: [TURN] turn_complete: final_state=complete
+2026-11-30 13:22:11.456 11433 11433 D MiniDrama Log: [SYS] screen closing; releasing agent with turns in flight: [261130_130945_171cf597]
+2026-11-30 13:22:11.481 11433 13169 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261130_130945_171cf597/host_inputs/blueprint.json"},"call_id":"261130_13
+2026-11-30 13:22:45.680 11433 12393 D MiniDrama Log: [EVENT] {"sessions":[{"chat_title":"Florist and baker stall rivalry","first_user_message":"A florist and a baker fight over the same corner stall\n\nSelected video settings:\n- Video lang
+2026-11-30 13:22:57.695 11433 13167 D MiniDrama Log: [SYS] restored session 261130_130945_171cf597 (chars=3, shots=6)
+2026-11-30 13:22:57.697 11433 13161 D MiniDrama Log: [EVENT] {"sessions":[{"chat_title":"Florist and baker stall rivalry","first_user_message":"A florist and a baker fight over the same corner stall\n\nSelected video settings:\n- Video lang
+2026-11-30 13:22:57.733 11433 13167 D MiniDrama Log: [DECISION] restored approval for interrupted turn: {VIDEO=6}
+2026-11-30 13:22:57.808 11433 13167 D MiniDrama Log: [SYS] pending_resume detected, resuming turn for session 261130_130945_171cf597
+2026-11-30 13:22:57.809 11433 13167 D MiniDrama Log: [SYS] session_resume -> 0 for 261130_130945_171cf597
+2026-11-30 13:23:21.482 11433 11433 D MiniDrama Log: [SYS] screen closing; releasing agent with turns in flight: [261130_130945_171cf597]
+2026-11-30 13:23:21.488 11433 13161 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261130_130945_171cf597/host_inputs/blueprint.json","failures":[],"module
+2026-11-30 13:23:21.488 11433 13161 D MiniDrama Log: [EVENT] {"call_id":"261130_130945_171cf597_t4_i1_d1_ai-mini-drama","error":"turn cancelled during the request","ok":false,"session_id":"261130_130945_171cf597","skill":"video-generation-b
+2026-11-30 13:23:21.489 11433 13161 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261130_130945_171cf597/host_inputs/blueprint.json","failures":[],"module

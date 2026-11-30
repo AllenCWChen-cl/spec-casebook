@@ -184,7 +184,15 @@ through `ebug-tr-filer` only if the user asks).
 2. **Check and render.** `node scripts/qa-report.ts check <draft>` (must pass), then `render` (`qr-review.html`) and
    `text` (every field exactly as it will be typed). Then `upload <draft>` (dry run): it lists, per bug, the
    files that will be added and those already on the page.
-3. **Review.** Open `qr-review.html` in the browser pane and look at every image yourself before showing it. The
+3. **Review.** Open `qr-review.html` in the browser pane and look at every image yourself before showing it.
+   **Images must show (user, 2026-11-30).** `render` puts every image into the page as a 900 px JPEG copy, so the
+   page works on its own (a lone file card, a copy elsewhere); it prints `✗ images not found` for a missing file:
+   fix the draft and render again. Never hand it over as a `file://` page: the pane opens a local file as a
+   static snapshot and refuses a large one (TR261128-0002's 4 MB page). Serve the run folder on this computer,
+   `python3 -m http.server 8765 --bind 127.0.0.1` (background, from the run folder), open
+   `http://127.0.0.1:8765/qr-review.html`, and check in the page that every image loaded before showing it:
+   `[...document.querySelectorAll('.imgs img')]` all `complete` with `naturalWidth > 0` (set `loading = 'eager'`
+   first). Look at it at about 1100 px and 375 px (`page-checks.md`). Stop the server once the QR is filed. The
    user changes verdicts or Reasons there and pastes **Copy decisions** back, or approves in chat. Apply the
    changes to the draft, re-run step 2 and get the changed rows approved again. Nothing goes to ECL before a clear
    "file it" on this exact revision.

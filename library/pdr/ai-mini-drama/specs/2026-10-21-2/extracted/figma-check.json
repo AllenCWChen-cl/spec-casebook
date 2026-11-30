@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-05T05:47:42.237Z",
+  "checked_at": "2026-11-30T03:05:23.992Z",
   "set": "2026-10-21-2",
   "unchanged": [
     {
@@ -410,6 +410,17 @@
       "holder": "5212:27212"
     },
     {
+      "id": "5318:2605",
+      "group": "q14",
+      "box": [
+        30113,
+        33293,
+        1751,
+        1300
+      ],
+      "holder": "5318:2605"
+    },
+    {
       "id": "3746:20983",
       "group": "q2",
       "box": [
@@ -699,7 +710,58 @@
   "changed": [],
   "removed": [],
   "baseline": [],
-  "new_boards": [],
+  "new_boards": [
+    {
+      "id": "5363:51025",
+      "name": "image 1009",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51026",
+      "name": "image 1010",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51029",
+      "name": "image 1011",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51032",
+      "name": "Group 1430104213",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51038",
+      "name": "image 1012",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51039",
+      "name": "Group 1430104214",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51045",
+      "name": "image 1013",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51046",
+      "name": "Group 1430104215",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51052",
+      "name": "Caption Height (reference video w/ style",
+      "file": "pm"
+    },
+    {
+      "id": "5363:51053",
+      "name": "Caption Safe Area 9:16（Portrait） Caption",
+      "file": "pm"
+    }
+  ],
   "missed_arrows": [],
   "reread": [],
   "shots": [
