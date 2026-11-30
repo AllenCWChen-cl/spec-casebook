@@ -1,0 +1,769 @@
+{
+  "built_at": "2026-11-30T07:30:00.586Z",
+  "spec_set": "2026-11-23",
+  "file": {
+    "fileKey": "w2cTi3WTU9vGDE3laY1H1t",
+    "page": "48:7599",
+    "url": "https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=107-2283",
+    "account": "qa-dm@cyberlink.com (Dev seat, CyberLink DC)"
+  },
+  "phases": "drafts/20261126-111221/phases.json",
+  "skip": [],
+  "skip_reason": null,
+  "skip_reasons": {},
+  "scope_review": {
+    "at": "2026-11-30",
+    "by": "user",
+    "ids": [
+      "361:16292",
+      "1106:5162",
+      "185:13809",
+      "107:2500",
+      "229:16457",
+      "107:2556",
+      "240:6516",
+      "107:2615",
+      "107:2821",
+      "107:2804",
+      "110:15624",
+      "107:2653",
+      "107:2675",
+      "111:24942",
+      "111:24460"
+    ]
+  },
+  "scope_included": [
+    "361:16292",
+    "240:6516",
+    "110:15624",
+    "107:2675",
+    "111:24942",
+    "111:24460"
+  ],
+  "source_gaps": {
+    "unread": [],
+    "incomplete": [],
+    "listed": [],
+    "page_listed": true
+  },
+  "not_screens": [],
+  "as_screens": [],
+  "casebook": true,
+  "counts": {
+    "screens": 15,
+    "routed": 15,
+    "figma_paths": 6,
+    "gaps": 6,
+    "no_route": 0,
+    "excluded": 0
+  },
+  "by_case": {
+    "TC-001": [
+      "1106:5162",
+      "107:2500"
+    ],
+    "TC-010": [
+      "185:13809",
+      "107:2556",
+      "107:2615",
+      "107:2821",
+      "107:2804",
+      "107:2653"
+    ],
+    "TC-054": [
+      "229:16457"
+    ]
+  },
+  "screens": [
+    {
+      "id": "361:16292",
+      "name": "Launcher_2026_v1",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        0,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "361:16292",
+      "status": "routed",
+      "gap": true,
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "CineStory",
+            "control": "(bring about 「Launcher_2026_v1」 here)",
+            "variant_of": "185:13809"
+          }
+        ],
+        "edge": "(bring about 「Launcher_2026_v1」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "CineStory › (bring about 「Launcher_2026_v1」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant",
+        "gap"
+      ]
+    },
+    {
+      "id": "1106:5162",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        474,
+        -1825,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "1106:5162",
+      "status": "routed",
+      "route": {
+        "case": "TC-001",
+        "how": "on",
+        "via": "C-d6256d",
+        "fit": "high",
+        "edge": "round/ic_check_circle",
+        "segment": "",
+        "section": "View photo tips chip",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. Launcher › 「Cinematic Reel Creator」 open on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「View photo tips」 on that card",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005"
+      ],
+      "flags": []
+    },
+    {
+      "id": "185:13809",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        475,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "185:13809",
+      "status": "routed",
+      "route": {
+        "case": "TC-010",
+        "how": "on",
+        "via": "K-12a236",
+        "fit": "high",
+        "edge": "Import a Photo",
+        "segment": "",
+        "section": "Media room ?",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. Launcher › 「Cinematic Reel Creator」 open on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「Import a Photo」\n3. Tap 「?」 in the Add Media header",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-011",
+        "TC-012",
+        "TC-013",
+        "TC-014"
+      ],
+      "flags": []
+    },
+    {
+      "id": "107:2500",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        950,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "107:2500",
+      "status": "routed",
+      "route": {
+        "case": "TC-001",
+        "how": "on",
+        "via": "K-48aa43",
+        "fit": "high",
+        "edge": "View photo tips",
+        "segment": "",
+        "section": "View photo tips chip",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. Launcher › 「Cinematic Reel Creator」 open on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「View photo tips」 on that card",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005"
+      ],
+      "flags": []
+    },
+    {
+      "id": "229:16457",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        950,
+        -1828,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "229:16457",
+      "status": "routed",
+      "route": {
+        "case": "TC-054",
+        "how": "quoted",
+        "via": "229:16457",
+        "fit": "high",
+        "edge": "no videos yet. choose a template to create!",
+        "segment": "",
+        "section": "Entry › AI Magic tab › Cinematic Reel Creator",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. The Launcher shown on its Home tab\n5. Cinematic Reel Creator opened from Launcher › 「AI Magic」 tab › 「Cinematic Reel Creator」, on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「View photo tips」 on that card\n3. Tap 「Got it」\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「View photo tips」 on that card\n6. Swipe the 「Avoid」 row left\n7. Swipe the 「Avoid」 row back right\n8. Tap the dimmed page above the sheet\n9. If the sheet is still open, swipe it down from its first sentence\n10. If the sheet is still open, tap 「Got it」\n11. Tap 「View photo tips」 on the same card again\n12. Tap 「Got it」\n13. Swipe the template cards to the 「One-Take Shot」 card\n14. Tap 「View photo tips」 on that card\n15. Tap 「Got it」\n16. Swipe the template cards to the 「Time Lapse」 card\n17. Tap 「View photo tips」 on that card\n18. Tap 「Got it」\n19. Swipe the template cards to the 「Handheld Camera」 card\n20. Tap 「View photo tips」 on that card\n21. Tap 「Got it」\n22. Swipe the template cards to the 「Fast Cut」 card\n23. Tap 「View photo tips」 on that card\n24. Tap 「Got it」\n25. Tap 「?」 in the template page header\n26. Close the tutorial with its X\n27. Tap the history icon in the header\n28. Tap the task list's top-left control",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-058",
+        "TC-062",
+        "TC-066"
+      ],
+      "flags": []
+    },
+    {
+      "id": "107:2556",
+      "name": "Add Media",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        1425,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "107:2556",
+      "status": "routed",
+      "route": {
+        "case": "TC-010",
+        "how": "on",
+        "via": "C-f31456",
+        "fit": "high",
+        "edge": "thumb_media",
+        "segment": "",
+        "section": "Media room ?",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. Launcher › 「Cinematic Reel Creator」 open on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「Import a Photo」\n3. Tap 「?」 in the Add Media header",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-011",
+        "TC-012",
+        "TC-013",
+        "TC-014"
+      ],
+      "flags": []
+    },
+    {
+      "id": "240:6516",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        1425,
+        -1828,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "240:6516",
+      "status": "routed",
+      "gap": true,
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "CineStory",
+            "control": "Action Button_M",
+            "arrow": "111:21605"
+          },
+          {
+            "screen": "CineStory",
+            "control": "icon",
+            "arrow": "230:3698"
+          },
+          {
+            "screen": "CineStory",
+            "control": "(bring about 「CineStory」 here)",
+            "variant_of": "229:16457"
+          }
+        ],
+        "edge": "(bring about 「CineStory」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "CineStory › Action Button_M › CineStory › icon › CineStory › (bring about 「CineStory」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant",
+        "gap"
+      ]
+    },
+    {
+      "id": "107:2615",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        1900,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "107:2615",
+      "status": "routed",
+      "route": {
+        "case": "TC-010",
+        "how": "on",
+        "via": "K-c59fef",
+        "fit": "mid",
+        "edge": "round/ic_chevron_left",
+        "segment": "",
+        "section": "Media room ?",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. Launcher › 「Cinematic Reel Creator」 open on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「Import a Photo」\n3. Tap 「?」 in the Add Media header",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-011",
+        "TC-012",
+        "TC-013",
+        "TC-014"
+      ],
+      "flags": []
+    },
+    {
+      "id": "107:2821",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        2375,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "107:2821",
+      "status": "routed",
+      "route": {
+        "case": "TC-010",
+        "how": "on",
+        "via": "K-f1b40b",
+        "fit": "high",
+        "edge": "round/ic_image",
+        "segment": "",
+        "section": "Media room ?",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. Launcher › 「Cinematic Reel Creator」 open on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「Import a Photo」\n3. Tap 「?」 in the Add Media header",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-011",
+        "TC-012",
+        "TC-013",
+        "TC-014"
+      ],
+      "flags": []
+    },
+    {
+      "id": "107:2804",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        2850,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "107:2804",
+      "status": "routed",
+      "route": {
+        "case": "TC-010",
+        "how": "on",
+        "via": "K-f1b40b",
+        "fit": "high",
+        "edge": "round/ic_image",
+        "segment": "",
+        "section": "Media room ?",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. Launcher › 「Cinematic Reel Creator」 open on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「Import a Photo」\n3. Tap 「?」 in the Add Media header",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-011",
+        "TC-012",
+        "TC-013",
+        "TC-014"
+      ],
+      "flags": []
+    },
+    {
+      "id": "110:15624",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        3325,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "110:15624",
+      "status": "routed",
+      "gap": true,
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "CineStory",
+            "control": "Action Button_M",
+            "arrow": "111:17798"
+          }
+        ],
+        "edge": "Action Button_M",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "CineStory › Action Button_M",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "gap"
+      ]
+    },
+    {
+      "id": "107:2653",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        3800,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "107:2653",
+      "status": "routed",
+      "route": {
+        "case": "TC-010",
+        "how": "on",
+        "via": "K-c59fef",
+        "fit": "mid",
+        "edge": "round/ic_chevron_left",
+        "segment": "",
+        "section": "Media room ?",
+        "precondition": "1. PowerDirector signed in on the test account\n2. App language English\n3. The Cinematic Reel Creator tutorial was dismissed before (its template page opens directly)\n4. Launcher › 「Cinematic Reel Creator」 open on its template page",
+        "action": "1. Swipe the template cards to the 「Horror Movie」 card\n2. Tap 「Import a Photo」\n3. Tap 「?」 in the Add Media header",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-011",
+        "TC-012",
+        "TC-013",
+        "TC-014"
+      ],
+      "flags": []
+    },
+    {
+      "id": "107:2675",
+      "name": "CineStory",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        4275,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "107:2675",
+      "status": "routed",
+      "gap": true,
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "CineStory",
+            "control": "Action Button_M",
+            "arrow": "111:17798"
+          },
+          {
+            "screen": "CineStory",
+            "control": "(arrow without a control)",
+            "arrow": "111:24458"
+          },
+          {
+            "screen": "CineStory",
+            "control": "cards",
+            "arrow": "111:23476"
+          }
+        ],
+        "edge": "cards",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "CineStory › Action Button_M › CineStory › (arrow without a control) › CineStory › cards",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "gap"
+      ]
+    },
+    {
+      "id": "111:24942",
+      "name": "Title_template",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        4275,
+        -1828,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "111:24942",
+      "status": "routed",
+      "gap": true,
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "CineStory",
+            "control": "Action Button_M",
+            "arrow": "111:17798"
+          },
+          {
+            "screen": "CineStory",
+            "control": "(arrow without a control)",
+            "arrow": "111:24458"
+          },
+          {
+            "screen": "CineStory",
+            "control": "cards",
+            "arrow": "111:23476"
+          },
+          {
+            "screen": "CineStory",
+            "control": "tool_button",
+            "arrow": "111:26343"
+          }
+        ],
+        "edge": "tool_button",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "CineStory › Action Button_M › CineStory › (arrow without a control) › CineStory › cards › CineStory › tool_button",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "gap"
+      ]
+    },
+    {
+      "id": "111:24460",
+      "name": "Music library",
+      "board": "107:2283",
+      "board_name": "26.07_v2",
+      "abs": [
+        4747,
+        -1828,
+        375,
+        812
+      ],
+      "board_box": [
+        -124,
+        -3240,
+        5764,
+        2416
+      ],
+      "board_png": "specs/2026-11-23/extracted/figma/cinestory-26-07-v2.png",
+      "inventory_screen": "111:24460",
+      "status": "routed",
+      "gap": true,
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "CineStory",
+            "control": "Action Button_M",
+            "arrow": "111:17798"
+          },
+          {
+            "screen": "CineStory",
+            "control": "(arrow without a control)",
+            "arrow": "111:24458"
+          },
+          {
+            "screen": "CineStory",
+            "control": "cards",
+            "arrow": "111:23476"
+          },
+          {
+            "screen": "CineStory",
+            "control": "tool_button",
+            "arrow": "111:28894"
+          }
+        ],
+        "edge": "tool_button",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "CineStory › Action Button_M › CineStory › (arrow without a control) › CineStory › cards › CineStory › tool_button",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "gap"
+      ]
+    }
+  ]
+}

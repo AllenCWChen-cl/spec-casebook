@@ -200,11 +200,17 @@ TC-041,Persistence,The account has Image to Video or Text to Video tasks generat
 No card shows an empty tag
 Every card is 120 pt tall",P3,R-041,Q-2: the spec does not say whether older tasks get the tag; record which.
 TC-042,Appearance,"1. The app shows the dark appearance (phone in dark theme)
-2. Tagged cards exist (TC-003 …)","1. Open AI Magic › 「My Artwork」
-2. Tap 「Image to Video」","The model tag is a grey filled tag with readable text on the dark card, as on the Dark board",P3,R-050,Phone setting changed and restored by the run.
+2. Tagged cards exist (TC-003 …)
+3. A template card exists (TC-029)","1. Open AI Magic › 「My Artwork」
+2. Tap 「Image to Video」","The model tag is a grey filled tag with readable text on the dark card, as on the Dark board
+The template card shows no model tag and no line for one, and is as tall as a tagged card, as on the Dark board",P3,"R-050, R-020","Phone setting changed and restored by the run.
+Design 1786:18192 (card with a model, dark) and Design 1786:18208 (card without a model, dark): the design check captures both cards here."
 TC-043,Appearance,"1. The app shows the light appearance (phone in light theme)
-2. Tagged cards exist (TC-003 …)","1. Open AI Magic › 「My Artwork」
-2. Tap 「Image to Video」","The model tag is a grey filled tag with readable text on the light card, as on the Light board",P3,R-050,Phone setting changed and restored by the run.
+2. Tagged cards exist (TC-003 …)
+3. A template card exists (TC-029)","1. Open AI Magic › 「My Artwork」
+2. Tap 「Image to Video」","The model tag is a grey filled tag with readable text on the light card, as on the Light board
+The template card shows no model tag and no line for one, and is as tall as a tagged card, as on the Light board",P3,"R-050, R-020","Phone setting changed and restored by the run.
+Design 1789:3717 (card with a model, light) and Design 1789:3720 (card without a model, light): the design check captures both cards here."
 TC-070,Entry › Mine › My Artwork,Signed in with the test account (fixtures.md),"1. Tap 「Mine」 in the bottom bar (「Pro」 on a Pro account)
 2. Tap 「My Artwork」
 3. Tap the 「Image to Video」 card row

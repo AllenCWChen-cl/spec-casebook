@@ -146,12 +146,12 @@ TC-029,沒有模型的卡片,"1. 以測試帳號登入（fixtures.md）
 3. 開啟 AI Magic › 「My Artwork」
 4. 點「Image to Video」","範本任務的卡片顯示日期、長度與名稱，沒有模型標籤
 標籤原本的位置不會留下空行或空隙
-卡片高度與有標籤的卡片相同（120 pt）",P1,"R-020, R-016",Q-3：若範本讓使用者選模型，請記錄卡片是否顯示該模型。,修改,第 12 輪（REQ-004）：只從 Template 分頁開始；從首頁「What's Trending」開始的另有自己的區塊
+卡片高度與有標籤的卡片相同（120 pt）",P1,"R-020, R-016",Q-3：若範本讓使用者選模型，請記錄卡片是否顯示該模型。,未變更,第 12 輪（REQ-004）：只從 Template 分頁開始；從首頁「What's Trending」開始的另有自己的區塊
 TC-030,沒有模型的卡片,以測試帳號登入（fixtures.md）,"1. 從 Template 分頁開始一個 Text to Video 範本
 2. 產生並等到完成
 3. 開啟 AI Magic › 「My Artwork」
 4. 點「Text to Video」","範本任務的卡片沒有模型標籤，也沒有空行
-卡片高度與有標籤的卡片相同（120 pt）",P2,"R-020, R-016",Q-3 同 TC-029。若此版本沒有 Text to Video 範本，記錄為 Blocked（test-data）。,修改,第 12 輪（REQ-004）：只從 Template 分頁開始；從首頁「What's Trending」開始的另有自己的區塊
+卡片高度與有標籤的卡片相同（120 pt）",P2,"R-020, R-016",Q-3 同 TC-029。若此版本沒有 Text to Video 範本，記錄為 Blocked（test-data）。,未變更,第 12 輪（REQ-004）：只從 Template 分頁開始；從首頁「What's Trending」開始的另有自己的區塊
 TC-031,沒有模型的卡片,帳號至少有一個已完成的 Cinematic Reel Creator 任務,"1. 開啟 AI Magic › 「My Artwork」
 2. 點「Cinematic Reel Creator」","Cinematic Reel Creator 的 Recent 頁上，沒有任何卡片顯示模型標籤
 沒有任何卡片為標籤留空行
@@ -164,7 +164,7 @@ TC-034,卡片狀態,"1. 以測試帳號登入（fixtures.md）
 2. 圖庫裡有一張相片","1. 用這張相片從 Template 分頁開始一個 Image to Video 範本並點 Generate
 2. 開啟 AI Magic › 「My Artwork」
 3. 在任務處理中時點「Image to Video」","處理中的卡片（「processing...」、剩餘時間、進度條）沒有模型標籤
-卡片高度與其他卡片相同",P2,"R-030, R-020",可以直接用 TC-029 的產生任務，在它執行時查看。,修改,第 12 輪（REQ-004）：只從 Template 分頁開始；從首頁「What's Trending」開始的另有自己的區塊
+卡片高度與其他卡片相同",P2,"R-030, R-020",可以直接用 TC-029 的產生任務，在它執行時查看。,未變更,第 12 輪（REQ-004）：只從 Template 分頁開始；從首頁「What's Trending」開始的另有自己的區塊
 TC-035,卡片狀態,Image to Video 的 Recent 頁有帶標籤的卡片（TC-003）和範本卡片（TC-029）,"1. 開啟 AI Magic › 「My Artwork」
 2. 點「Image to Video」
 3. 點「Manage」","步驟 3：每張卡片右上角都出現一個空的核取方塊
@@ -200,11 +200,17 @@ TC-041,資料保留,帳號有在安裝此版本之前、指定了模型所產生
 沒有任何卡片顯示空標籤
 每張卡片高度皆為 120 pt",P3,R-041,Q-2：規格沒有說舊任務是否也會有標籤；請記錄實際狀況。,未變更,
 TC-042,外觀,"1. App 顯示深色外觀（手機設為深色主題）
-2. 已有帶標籤的卡片（TC-003 …）","1. 開啟 AI Magic › 「My Artwork」
-2. 點「Image to Video」",模型標籤為灰底標籤，在深色卡片上文字清楚可讀，與 Dark 板一致,P3,R-050,手機設定由執行時更改並於結束後還原。,未變更,
+2. 已有帶標籤的卡片（TC-003 …）
+3. 已有範本卡片（TC-029）","1. 開啟 AI Magic › 「My Artwork」
+2. 點「Image to Video」","模型標籤為灰底標籤，在深色卡片上文字清楚可讀，與 Dark 板一致
+範本卡片不顯示模型標籤，也不留空行，高度與帶標籤的卡片相同，與 Dark 板一致",P3,"R-050, R-020","手機設定由執行時更改並於結束後還原。
+Design 1786:18192（有模型的卡片，深色）與 Design 1786:18208（無模型的卡片，深色）：設計檢查在這一列擷取這兩張卡片。",修改,REQ-009：設計檢查把 1006 板上的 Card/RecentTask 特寫（有模型與無模型）對應到這一列
 TC-043,外觀,"1. App 顯示淺色外觀（手機設為淺色主題）
-2. 已有帶標籤的卡片（TC-003 …）","1. 開啟 AI Magic › 「My Artwork」
-2. 點「Image to Video」",模型標籤為灰底標籤，在淺色卡片上文字清楚可讀，與 Light 板一致,P3,R-050,手機設定由執行時更改並於結束後還原。,未變更,
+2. 已有帶標籤的卡片（TC-003 …）
+3. 已有範本卡片（TC-029）","1. 開啟 AI Magic › 「My Artwork」
+2. 點「Image to Video」","模型標籤為灰底標籤，在淺色卡片上文字清楚可讀，與 Light 板一致
+範本卡片不顯示模型標籤，也不留空行，高度與帶標籤的卡片相同，與 Light 板一致",P3,"R-050, R-020","手機設定由執行時更改並於結束後還原。
+Design 1789:3717（有模型的卡片，淺色）與 Design 1789:3720（無模型的卡片，淺色）：設計檢查在這一列擷取這兩張卡片。",修改,REQ-009：設計檢查把 1006 板上的 Card/RecentTask 特寫（有模型與無模型）對應到這一列
 TC-070,入口 › Mine › My Artwork,以測試帳號登入（fixtures.md）,"1. 點底部的「Mine」（Pro 帳號顯示為「Pro」）
 2. 點「My Artwork」
 3. 點「Image to Video」卡片列
@@ -219,7 +225,7 @@ TC-070,入口 › Mine › My Artwork,以測試帳號登入（fixtures.md）,"1.
 步驟 5：開啟 Text to Video 的 Recent 頁，標題為「Text to Video」，卡片由新到舊排列
 步驟 7：開啟 Text to Image 的 Recent 頁，項目沒有 model 標籤（Q-1）
 步驟 9：開啟 Cinematic Reel Creator 的 Recent 頁，所有卡片都沒有 model 標籤，也沒有空行（R-021）
-步驟 4、6、8、10：再次顯示 My Artwork",P1,"R-001, R-021, R-022, R-090",入口 Mine › 「My Artwork」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 Mine › 「My Artwork」確認落點與每一列功能
+步驟 4、6、8、10：再次顯示 My Artwork",P1,"R-001, R-021, R-022, R-090",入口 Mine › 「My Artwork」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 Mine › 「My Artwork」確認落點與每一列功能
 TC-071,入口 › Mine › My Artwork,"1. TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在
 2. TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在","1. 點底部的「Mine」（Pro 帳號顯示為「Pro」）
 2. 點「My Artwork」
@@ -232,7 +238,7 @@ TC-071,入口 › Mine › My Artwork,"1. TC-003、TC-006 – TC-014 產生的 I
 步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt
 步驟 7：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-016、TC-019 – TC-026 記錄的為準），名稱與模型選單一致
 步驟 7：範本卡片沒有標籤，也沒有空行
-步驟 7：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-090",入口 Mine › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 Mine › 「My Artwork」核對每個標籤與任務自己的模型
+步驟 7：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-090",入口 Mine › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 Mine › 「My Artwork」核對每個標籤與任務自己的模型
 TC-072,入口 › Mine › My Artwork,"1. TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在
 2. TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在
 3. 帳號有一個已完成的 Text to Image 任務（TC-033）","1. 點底部的「Mine」（Pro 帳號顯示為「Pro」）
@@ -261,11 +267,11 @@ TC-072,入口 › Mine › My Artwork,"1. TC-003、TC-006 – TC-014 產生的 I
 步驟 9：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 10：所有核取方塊都是空的
 步驟 11：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-030, R-090",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 Mine › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 Mine › 「My Artwork」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-030, R-090",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 Mine › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 Mine › 「My Artwork」每個控制項點一次
 TC-073,入口 › Mine › My Artwork,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 點底部的「Mine」（Pro 帳號顯示為「Pro」）
 2. 點「My Artwork」
 3. 點「Image to Video」卡片列
-4. 在 Recent 任務頁點 ‹",步驟 4：再次顯示 My Artwork,P2,"R-002, R-090",入口 Mine › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 Mine › 「My Artwork」每個離開方式各一次
+4. 在 Recent 任務頁點 ‹",步驟 4：再次顯示 My Artwork,P2,"R-002, R-090",入口 Mine › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 Mine › 「My Artwork」每個離開方式各一次
 TC-074,入口 › 首頁 › ☰ › My Artwork,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 點左上角的 ☰
 3. 點「My Artwork」
@@ -281,7 +287,7 @@ TC-074,入口 › 首頁 › ☰ › My Artwork,以測試帳號登入（fixtures
 步驟 6：開啟 Text to Video 的 Recent 頁，標題為「Text to Video」，卡片由新到舊排列
 步驟 8：開啟 Text to Image 的 Recent 頁，項目沒有 model 標籤（Q-1）
 步驟 10：開啟 Cinematic Reel Creator 的 Recent 頁，所有卡片都沒有 model 標籤，也沒有空行（R-021）
-步驟 5、7、9、11：再次顯示 My Artwork",P1,"R-001, R-021, R-022, R-091",入口 首頁（Home）› ☰ › 「My Artwork」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› ☰ › 「My Artwork」確認落點與每一列功能
+步驟 5、7、9、11：再次顯示 My Artwork",P1,"R-001, R-021, R-022, R-091",入口 首頁（Home）› ☰ › 「My Artwork」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› ☰ › 「My Artwork」確認落點與每一列功能
 TC-075,入口 › 首頁 › ☰ › My Artwork,"1. TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在
 2. TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在","1. 開啟首頁（Home）
 2. 點左上角的 ☰
@@ -295,7 +301,7 @@ TC-075,入口 › 首頁 › ☰ › My Artwork,"1. TC-003、TC-006 – TC-014 �
 步驟 5：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt
 步驟 8：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-016、TC-019 – TC-026 記錄的為準），名稱與模型選單一致
 步驟 8：範本卡片沒有標籤，也沒有空行
-步驟 8：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-091",入口 首頁（Home）› ☰ › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› ☰ › 「My Artwork」核對每個標籤與任務自己的模型
+步驟 8：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-091",入口 首頁（Home）› ☰ › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› ☰ › 「My Artwork」核對每個標籤與任務自己的模型
 TC-076,入口 › 首頁 › ☰ › My Artwork,"1. TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在
 2. TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在
 3. 帳號有一個已完成的 Text to Image 任務（TC-033）","1. 開啟首頁（Home）
@@ -325,23 +331,23 @@ TC-076,入口 › 首頁 › ☰ › My Artwork,"1. TC-003、TC-006 – TC-014 �
 步驟 10：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 11：所有核取方塊都是空的
 步驟 12：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-030, R-091",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› ☰ › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› ☰ › 「My Artwork」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-030, R-091",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› ☰ › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› ☰ › 「My Artwork」每個控制項點一次
 TC-077,入口 › 首頁 › ☰ › My Artwork,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟首頁（Home）
 2. 點左上角的 ☰
 3. 點「My Artwork」
 4. 點「Image to Video」卡片列
 5. 在 Recent 任務頁點 ‹
 6. 用 My Artwork 的 ‹ 離開","步驟 5：再次顯示 My Artwork
-步驟 6：再次顯示 ☰ 頁面",P2,"R-002, R-091",入口 首頁（Home）› ☰ › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› ☰ › 「My Artwork」每個離開方式各一次
+步驟 6：再次顯示 ☰ 頁面",P2,"R-002, R-091",入口 首頁（Home）› ☰ › 「My Artwork」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› ☰ › 「My Artwork」每個離開方式各一次
 TC-078,入口 › AI Magic › Image to Video › 工具頁的 Recent 任務,以測試帳號登入（fixtures.md）,"1. 開啟 AI Magic › 「Image to Video」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 1：開啟「Image to Video」頁，沒有錯誤
 步驟 2：開啟 Image to Video 的 Recent 任務，標題為「Image to Video」，由新到舊排列
-步驟 2：列出帳號所有的 Image to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-092",入口 AI Magic › 「Image to Video」 › Recent 任務。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Image to Video」 › Recent 任務確認落點與列出的任務
+步驟 2：列出帳號所有的 Image to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-092",入口 AI Magic › 「Image to Video」 › Recent 任務。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Image to Video」 › Recent 任務確認落點與列出的任務
 TC-079,入口 › AI Magic › Image to Video › 工具頁的 Recent 任務,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟 AI Magic › 「Image to Video」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 3. 逐一查看每張 Image to Video 卡片的標籤","步驟 3：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-003、TC-006 – TC-014 記錄的為準），名稱與模型選單一致
 步驟 3：範本卡片沒有標籤，也沒有空行
-步驟 3：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-092",入口 AI Magic › 「Image to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Image to Video」 › Recent 任務核對每個標籤與任務自己的模型
+步驟 3：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-092",入口 AI Magic › 「Image to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Image to Video」 › Recent 任務核對每個標籤與任務自己的模型
 TC-080,入口 › AI Magic › Image to Video › 工具頁的 Recent 任務,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟 AI Magic › 「Image to Video」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 3. 點一張卡片的 model 標籤
@@ -359,21 +365,21 @@ TC-080,入口 › AI Magic › Image to Video › 工具頁的 Recent 任務,TC-
 步驟 8：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 9：所有核取方塊都是空的
 步驟 10：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-092",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 AI Magic › 「Image to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Image to Video」 › Recent 任務每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-092",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 AI Magic › 「Image to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Image to Video」 › Recent 任務每個控制項點一次
 TC-081,入口 › AI Magic › Image to Video › 工具頁的 Recent 任務,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟 AI Magic › 「Image to Video」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 3. 在 Recent 任務頁點 ‹
 4. 在「Image to Video」頁點 ‹","步驟 3：再次顯示「Image to Video」頁
-步驟 4：再次顯示 AI Magic",P2,"R-002, R-092",入口 AI Magic › 「Image to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Image to Video」 › Recent 任務每個離開方式各一次
+步驟 4：再次顯示 AI Magic",P2,"R-002, R-092",入口 AI Magic › 「Image to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Image to Video」 › Recent 任務每個離開方式各一次
 TC-082,入口 › AI Magic › Text to Video › 工具頁的 Recent 任務,以測試帳號登入（fixtures.md）,"1. 開啟 AI Magic › 「Text to Video」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 1：開啟「Text to Video」頁，沒有錯誤
 步驟 2：開啟 Text to Video 的 Recent 任務，標題為「Text to Video」，由新到舊排列
-步驟 2：列出帳號所有的 Text to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-092",入口 AI Magic › 「Text to Video」 › Recent 任務。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Video」 › Recent 任務確認落點與列出的任務
+步驟 2：列出帳號所有的 Text to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-092",入口 AI Magic › 「Text to Video」 › Recent 任務。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Video」 › Recent 任務確認落點與列出的任務
 TC-083,入口 › AI Magic › Text to Video › 工具頁的 Recent 任務,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟 AI Magic › 「Text to Video」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 3. 逐一查看每張 Text to Video 卡片的標籤","步驟 3：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-016、TC-019 – TC-026 記錄的為準），名稱與模型選單一致
 步驟 3：範本卡片沒有標籤，也沒有空行
-步驟 3：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-092",入口 AI Magic › 「Text to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Video」 › Recent 任務核對每個標籤與任務自己的模型
+步驟 3：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-092",入口 AI Magic › 「Text to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Video」 › Recent 任務核對每個標籤與任務自己的模型
 TC-084,入口 › AI Magic › Text to Video › 工具頁的 Recent 任務,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟 AI Magic › 「Text to Video」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 3. 點一張卡片的 model 標籤
@@ -391,40 +397,40 @@ TC-084,入口 › AI Magic › Text to Video › 工具頁的 Recent 任務,TC-0
 步驟 8：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 9：所有核取方塊都是空的
 步驟 10：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-092",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 AI Magic › 「Text to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Video」 › Recent 任務每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-092",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 AI Magic › 「Text to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Video」 › Recent 任務每個控制項點一次
 TC-085,入口 › AI Magic › Text to Video › 工具頁的 Recent 任務,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟 AI Magic › 「Text to Video」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 3. 在 Recent 任務頁點 ‹
 4. 在「Text to Video」頁點 ‹","步驟 3：再次顯示「Text to Video」頁
-步驟 4：再次顯示 AI Magic",P2,"R-002, R-092",入口 AI Magic › 「Text to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Video」 › Recent 任務每個離開方式各一次
+步驟 4：再次顯示 AI Magic",P2,"R-002, R-092",入口 AI Magic › 「Text to Video」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Video」 › Recent 任務每個離開方式各一次
 TC-086,入口 › AI Magic › Text to Image › 工具頁的 Recent 任務,以測試帳號登入（fixtures.md）,"1. 開啟 AI Magic › 「Text to Image」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 1：開啟「Text to Image」頁，沒有錯誤
 步驟 2：開啟 Text to Image 的 Recent 任務，標題為「Text to Image」，由新到舊排列
-步驟 2：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-092",入口 AI Magic › 「Text to Image」 › Recent 任務。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Image」 › Recent 任務確認落點與列出的任務
+步驟 2：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-092",入口 AI Magic › 「Text to Image」 › Recent 任務。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Image」 › Recent 任務確認落點與列出的任務
 TC-087,入口 › AI Magic › Text to Image › 工具頁的 Recent 任務,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 開啟 AI Magic › 「Text to Image」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 3. 點一個 Text to Image 項目
 4. 在預覽頁點 ‹","步驟 3：開啟它的預覽（結果）頁，沒有錯誤
 步驟 4：再次顯示 Text to Image 的 Recent 任務，所有項目都沒有 model 標籤（Q-1）
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-092",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 AI Magic › 「Text to Image」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Image」 › Recent 任務每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-092",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 AI Magic › 「Text to Image」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Image」 › Recent 任務每個控制項點一次
 TC-088,入口 › AI Magic › Text to Image › 工具頁的 Recent 任務,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 開啟 AI Magic › 「Text to Image」
 2. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 3. 在 Recent 任務頁點 ‹
 4. 在「Text to Image」頁點 ‹","步驟 3：再次顯示「Text to Image」頁
-步驟 4：再次顯示 AI Magic",P2,"R-002, R-092",入口 AI Magic › 「Text to Image」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Image」 › Recent 任務每個離開方式各一次
+步驟 4：再次顯示 AI Magic",P2,"R-002, R-092",入口 AI Magic › 「Text to Image」 › Recent 任務：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 AI Magic › 「Text to Image」 › Recent 任務每個離開方式各一次
 TC-089,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Image to Video」
 4. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 3：開啟「Image to Video」頁，沒有錯誤
 步驟 4：開啟 Image to Video 的 Recent 任務，標題為「Image to Video」，由新到舊排列
-步驟 4：列出帳號所有的 Image to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-8），本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」確認落點與列出的任務
+步驟 4：列出帳號所有的 Image to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-8），本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」確認落點與列出的任務
 TC-090,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Image to Video」
 4. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 5. 逐一查看每張 Image to Video 卡片的標籤","步驟 5：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-003、TC-006 – TC-014 記錄的為準），名稱與模型選單一致
 步驟 5：範本卡片沒有標籤，也沒有空行
-步驟 5：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」核對每個標籤與任務自己的模型
+步驟 5：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」核對每個標籤與任務自己的模型
 TC-091,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Image to Video」
@@ -444,7 +450,7 @@ TC-091,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video
 步驟 10：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 11：所有核取方塊都是空的
 步驟 12：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-093",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-093",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」每個控制項點一次
 TC-092,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,"1. 以測試帳號登入（fixtures.md）
 2. 圖庫裡有一張相片","1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
@@ -461,27 +467,27 @@ TC-092,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video
 步驟 8：開啟新任務的結果頁，沒有錯誤
 步驟 9：再次顯示 Recent 任務
 步驟 10：再次顯示「Image to Video」頁
-步驟 11：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P1,"R-002, R-010, R-012, R-093",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」產生一次並確認結果的去向
+步驟 11：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P1,"R-002, R-010, R-012, R-093",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」產生一次並確認結果的去向
 TC-093,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Image to Video」
 4. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 5. 在 Recent 任務頁點 ‹
 6. 在「Image to Video」頁點 ‹","步驟 5：再次顯示「Image to Video」頁
-步驟 6：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P2,"R-002, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」每個離開方式各一次
+步驟 6：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P2,"R-002, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Image to Video」每個離開方式各一次
 TC-094,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Video」
 4. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 3：開啟「Text to Video」頁，沒有錯誤
 步驟 4：開啟 Text to Video 的 Recent 任務，標題為「Text to Video」，由新到舊排列
-步驟 4：列出帳號所有的 Text to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-8），本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」確認落點與列出的任務
+步驟 4：列出帳號所有的 Text to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-8），本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」確認落點與列出的任務
 TC-095,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Video」
 4. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 5. 逐一查看每張 Text to Video 卡片的標籤","步驟 5：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-016、TC-019 – TC-026 記錄的為準），名稱與模型選單一致
 步驟 5：範本卡片沒有標籤，也沒有空行
-步驟 5：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」核對每個標籤與任務自己的模型
+步驟 5：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」核對每個標籤與任務自己的模型
 TC-096,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Video」
@@ -501,7 +507,7 @@ TC-096,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,
 步驟 10：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 11：所有核取方塊都是空的
 步驟 12：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-093",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-093",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」每個控制項點一次
 TC-097,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Video」
@@ -517,20 +523,20 @@ TC-097,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,
 步驟 8：開啟新任務的結果頁，沒有錯誤
 步驟 9：再次顯示 Recent 任務
 步驟 10：再次顯示「Text to Video」頁
-步驟 11：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P1,"R-002, R-011, R-012, R-093",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」產生一次並確認結果的去向
+步驟 11：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P1,"R-002, R-011, R-012, R-093",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」產生一次並確認結果的去向
 TC-098,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Video」
 4. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 5. 在 Recent 任務頁點 ‹
 6. 在「Text to Video」頁點 ‹","步驟 5：再次顯示「Text to Video」頁
-步驟 6：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P2,"R-002, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」每個離開方式各一次
+步驟 6：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P2,"R-002, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Video」每個離開方式各一次
 TC-099,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Image」
 4. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 3：開啟「Text to Image」頁，沒有錯誤
 步驟 4：開啟 Text to Image 的 Recent 任務，標題為「Text to Image」，由新到舊排列
-步驟 4：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-8），本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」確認落點與列出的任務
+步驟 4：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-8），本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」確認落點與列出的任務
 TC-100,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Image」
@@ -538,7 +544,7 @@ TC-100,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,
 5. 點一個 Text to Image 項目
 6. 在預覽頁點 ‹","步驟 5：開啟它的預覽（結果）頁，沒有錯誤
 步驟 6：再次顯示 Text to Image 的 Recent 任務，所有項目都沒有 model 標籤（Q-1）
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-093",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-093",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」每個控制項點一次
 TC-101,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Image」
@@ -552,14 +558,14 @@ TC-101,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,
 步驟 7：開啟新任務的結果頁，沒有錯誤
 步驟 8：再次顯示 Recent 任務
 步驟 9：再次顯示「Text to Image」頁
-步驟 10：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P1,"R-002, R-022, R-093",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」產生一次並確認結果的去向
+步驟 10：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P1,"R-002, R-022, R-093",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」產生一次並確認結果的去向
 TC-102,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 在編輯器開啟一個專案，不選取任何素材
 2. 點工具列上的「AI Magic」
 3. 點「Text to Image」
 4. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 5. 在 Recent 任務頁點 ‹
 6. 在「Text to Image」頁點 ‹","步驟 5：再次顯示「Text to Image」頁
-步驟 6：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P2,"R-002, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」每個離開方式各一次
+步驟 6：回到編輯器，專案維持原樣（時間軸沒有多也沒有少任何素材）",P2,"R-002, R-093",入口 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-8）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Global 工具列 › 「AI Magic」 › 「Text to Image」每個離開方式各一次
 TC-103,入口 › 編輯器 › 相片工具列 › 工具 › Text to Image,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個主軌上有相片的專案
 2. 點該相片選取它
 3. 點「Tools」
@@ -567,7 +573,7 @@ TC-103,入口 › 編輯器 › 相片工具列 › 工具 › Text to Image,以
 5. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 3：「Tools」裡有「Text to Image」
 步驟 4：開啟「Text to Image」頁，沒有錯誤
 步驟 5：開啟 Text to Image 的 Recent 任務，標題為「Text to Image」，由新到舊排列
-步驟 5：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-094",入口 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-9），本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」確認落點與列出的任務
+步驟 5：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-094",入口 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-9），本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」確認落點與列出的任務
 TC-104,入口 › 編輯器 › 相片工具列 › 工具 › Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 在編輯器開啟一個主軌上有相片的專案
 2. 點該相片選取它
 3. 點「Tools」
@@ -576,7 +582,7 @@ TC-104,入口 › 編輯器 › 相片工具列 › 工具 › Text to Image,帳
 6. 點一個 Text to Image 項目
 7. 在預覽頁點 ‹","步驟 6：開啟它的預覽（結果）頁，沒有錯誤
 步驟 7：再次顯示 Text to Image 的 Recent 任務，所有項目都沒有 model 標籤（Q-1）
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-094",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-094",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」每個控制項點一次
 TC-105,入口 › 編輯器 › 相片工具列 › 工具 › Text to Image,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個主軌上有相片的專案
 2. 點該相片選取它
 3. 點「Tools」
@@ -592,7 +598,7 @@ TC-105,入口 › 編輯器 › 相片工具列 › 工具 › Text to Image,以
 步驟 9：再次顯示 Recent 任務
 步驟 10：再次顯示「Text to Image」頁
 步驟 11：回到編輯器，相片仍是選取狀態
-步驟 11：記錄選取的相片怎麼了（不變、被結果取代，或多了一個新素材），不論結果如何都記為 Fail（question）交給 PM（Q-9）",P1,"R-002, R-022, R-094",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」產生一次並確認結果的去向
+步驟 11：記錄選取的相片怎麼了（不變、被結果取代，或多了一個新素材），不論結果如何都記為 Fail（question）交給 PM（Q-9）",P1,"R-002, R-022, R-094",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」產生一次並確認結果的去向
 TC-106,入口 › 編輯器 › 相片工具列 › 工具 › Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 在編輯器開啟一個主軌上有相片的專案
 2. 點該相片選取它
 3. 點「Tools」
@@ -600,7 +606,7 @@ TC-106,入口 › 編輯器 › 相片工具列 › 工具 › Text to Image,帳
 5. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 6. 在 Recent 任務頁點 ‹
 7. 在「Text to Image」頁點 ‹","步驟 6：再次顯示「Text to Image」頁
-步驟 7：回到編輯器，相片仍是選取狀態",P2,"R-002, R-094",入口 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」每個離開方式各一次
+步驟 7：回到編輯器，相片仍是選取狀態",P2,"R-002, R-094",入口 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › Photo 工具列 › 「Tools」 › 「Text to Image」每個離開方式各一次
 TC-107,入口 › 編輯器 › 子母畫面相片工具列 › 工具 › AI Text to Image,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個子母畫面（PIP）軌上有相片的專案
 2. 點該子母畫面相片選取它
 3. 點「Tools」
@@ -608,7 +614,7 @@ TC-107,入口 › 編輯器 › 子母畫面相片工具列 › 工具 › AI Te
 5. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 3：「Tools」裡有「AI Text to Image」
 步驟 4：開啟「AI Text to Image」頁，沒有錯誤
 步驟 5：開啟 Text to Image 的 Recent 任務，標題為「Text to Image」，由新到舊排列
-步驟 5：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-095",入口 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-9），本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」確認落點與列出的任務
+步驟 5：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-095",入口 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM（Q-9），本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」確認落點與列出的任務
 TC-108,入口 › 編輯器 › 子母畫面相片工具列 › 工具 › AI Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 在編輯器開啟一個子母畫面（PIP）軌上有相片的專案
 2. 點該子母畫面相片選取它
 3. 點「Tools」
@@ -617,7 +623,7 @@ TC-108,入口 › 編輯器 › 子母畫面相片工具列 › 工具 › AI Te
 6. 點一個 Text to Image 項目
 7. 在預覽頁點 ‹","步驟 6：開啟它的預覽（結果）頁，沒有錯誤
 步驟 7：再次顯示 Text to Image 的 Recent 任務，所有項目都沒有 model 標籤（Q-1）
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-095",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-095",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」每個控制項點一次
 TC-109,入口 › 編輯器 › 子母畫面相片工具列 › 工具 › AI Text to Image,以測試帳號登入（fixtures.md）,"1. 在編輯器開啟一個子母畫面（PIP）軌上有相片的專案
 2. 點該子母畫面相片選取它
 3. 點「Tools」
@@ -633,7 +639,7 @@ TC-109,入口 › 編輯器 › 子母畫面相片工具列 › 工具 › AI Te
 步驟 9：再次顯示 Recent 任務
 步驟 10：再次顯示「AI Text to Image」頁
 步驟 11：回到編輯器，子母畫面相片仍是選取狀態
-步驟 11：記錄選取的相片怎麼了（不變、被結果取代，或多了一個新素材），不論結果如何都記為 Fail（question）交給 PM（Q-9）",P1,"R-002, R-022, R-095",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」產生一次並確認結果的去向
+步驟 11：記錄選取的相片怎麼了（不變、被結果取代，或多了一個新素材），不論結果如何都記為 Fail（question）交給 PM（Q-9）",P1,"R-002, R-022, R-095",請記錄結果頁是否提供把結果加入這個專案的選項。入口 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」產生一次並確認結果的去向
 TC-110,入口 › 編輯器 › 子母畫面相片工具列 › 工具 › AI Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 在編輯器開啟一個子母畫面（PIP）軌上有相片的專案
 2. 點該子母畫面相片選取它
 3. 點「Tools」
@@ -641,18 +647,18 @@ TC-110,入口 › 編輯器 › 子母畫面相片工具列 › 工具 › AI Te
 5. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 6. 在 Recent 任務頁點 ‹
 7. 在「AI Text to Image」頁點 ‹","步驟 6：再次顯示「AI Text to Image」頁
-步驟 7：回到編輯器，子母畫面相片仍是選取狀態",P2,"R-002, R-095",入口 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,新增,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」每個離開方式各一次
+步驟 7：回到編輯器，子母畫面相片仍是選取狀態",P2,"R-002, R-095",入口 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」：規格只畫了 AI Magic › My Artwork，此列假設行為相同（Q-9）。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 編輯器 › PIP Photo 工具列 › 「Tools」 › 「AI Text to Image」每個離開方式各一次
 TC-111,入口 › 首頁 › 捷徑 › Image to Video,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 點「Image to Video」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 2：開啟「Image to Video」頁，沒有錯誤
 步驟 3：開啟 Image to Video 的 Recent 任務，標題為「Image to Video」，由新到舊排列
-步驟 3：列出帳號所有的 Image to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-096",入口 首頁（Home）› 「Image to Video」捷徑圖示。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示確認落點與列出的任務
+步驟 3：列出帳號所有的 Image to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-096",入口 首頁（Home）› 「Image to Video」捷徑圖示。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示確認落點與列出的任務
 TC-112,入口 › 首頁 › 捷徑 › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟首頁（Home）
 2. 點「Image to Video」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 逐一查看每張 Image to Video 卡片的標籤","步驟 4：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-003、TC-006 – TC-014 記錄的為準），名稱與模型選單一致
 步驟 4：範本卡片沒有標籤，也沒有空行
-步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-096",入口 首頁（Home）› 「Image to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示核對每個標籤與任務自己的模型
+步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-096",入口 首頁（Home）› 「Image to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示核對每個標籤與任務自己的模型
 TC-113,入口 › 首頁 › 捷徑 › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟首頁（Home）
 2. 點「Image to Video」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
@@ -671,7 +677,7 @@ TC-113,入口 › 首頁 › 捷徑 › Image to Video,TC-003、TC-006 – TC-01
 步驟 9：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 10：所有核取方塊都是空的
 步驟 11：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-096",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› 「Image to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-096",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› 「Image to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示每個控制項點一次
 TC-114,入口 › 首頁 › 捷徑 › Image to Video,"1. 以測試帳號登入（fixtures.md）
 2. 圖庫裡有一張相片","1. 開啟首頁（Home）
 2. 點「Image to Video」捷徑圖示
@@ -687,24 +693,24 @@ TC-114,入口 › 首頁 › 捷徑 › Image to Video,"1. 以測試帳號登入
 步驟 7：開啟新任務的結果頁，沒有錯誤
 步驟 8：再次顯示 Recent 任務
 步驟 9：再次顯示「Image to Video」頁
-步驟 10：再次顯示首頁（Home）",P1,"R-002, R-010, R-012, R-096",入口 首頁（Home）› 「Image to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示產生一次並確認結果的去向
+步驟 10：再次顯示首頁（Home）",P1,"R-002, R-010, R-012, R-096",入口 首頁（Home）› 「Image to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示產生一次並確認結果的去向
 TC-115,入口 › 首頁 › 捷徑 › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟首頁（Home）
 2. 點「Image to Video」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 在 Recent 任務頁點 ‹
 5. 在「Image to Video」頁點 ‹","步驟 4：再次顯示「Image to Video」頁
-步驟 5：再次顯示首頁（Home）",P2,"R-002, R-096",入口 首頁（Home）› 「Image to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示每個離開方式各一次
+步驟 5：再次顯示首頁（Home）",P2,"R-002, R-096",入口 首頁（Home）› 「Image to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Image to Video」捷徑圖示每個離開方式各一次
 TC-116,入口 › 首頁 › 捷徑 › Text to Video,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 點「Text to Video」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 2：開啟「Text to Video」頁，沒有錯誤
 步驟 3：開啟 Text to Video 的 Recent 任務，標題為「Text to Video」，由新到舊排列
-步驟 3：列出帳號所有的 Text to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-096",入口 首頁（Home）› 「Text to Video」捷徑圖示。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示確認落點與列出的任務
+步驟 3：列出帳號所有的 Text to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-096",入口 首頁（Home）› 「Text to Video」捷徑圖示。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示確認落點與列出的任務
 TC-117,入口 › 首頁 › 捷徑 › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟首頁（Home）
 2. 點「Text to Video」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 逐一查看每張 Text to Video 卡片的標籤","步驟 4：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-016、TC-019 – TC-026 記錄的為準），名稱與模型選單一致
 步驟 4：範本卡片沒有標籤，也沒有空行
-步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-096",入口 首頁（Home）› 「Text to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示核對每個標籤與任務自己的模型
+步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-096",入口 首頁（Home）› 「Text to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示核對每個標籤與任務自己的模型
 TC-118,入口 › 首頁 › 捷徑 › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟首頁（Home）
 2. 點「Text to Video」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
@@ -723,7 +729,7 @@ TC-118,入口 › 首頁 › 捷徑 › Text to Video,TC-016、TC-019 – TC-026
 步驟 9：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 10：所有核取方塊都是空的
 步驟 11：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-096",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› 「Text to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-096",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› 「Text to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示每個控制項點一次
 TC-119,入口 › 首頁 › 捷徑 › Text to Video,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 點「Text to Video」捷徑圖示
 3. 輸入一段簡短提示詞
@@ -738,25 +744,25 @@ TC-119,入口 › 首頁 › 捷徑 › Text to Video,以測試帳號登入（fi
 步驟 7：開啟新任務的結果頁，沒有錯誤
 步驟 8：再次顯示 Recent 任務
 步驟 9：再次顯示「Text to Video」頁
-步驟 10：再次顯示首頁（Home）",P1,"R-002, R-011, R-012, R-096",入口 首頁（Home）› 「Text to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示產生一次並確認結果的去向
+步驟 10：再次顯示首頁（Home）",P1,"R-002, R-011, R-012, R-096",入口 首頁（Home）› 「Text to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示產生一次並確認結果的去向
 TC-120,入口 › 首頁 › 捷徑 › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟首頁（Home）
 2. 點「Text to Video」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 在 Recent 任務頁點 ‹
 5. 在「Text to Video」頁點 ‹","步驟 4：再次顯示「Text to Video」頁
-步驟 5：再次顯示首頁（Home）",P2,"R-002, R-096",入口 首頁（Home）› 「Text to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示每個離開方式各一次
+步驟 5：再次顯示首頁（Home）",P2,"R-002, R-096",入口 首頁（Home）› 「Text to Video」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Video」捷徑圖示每個離開方式各一次
 TC-121,入口 › 首頁 › 捷徑 › Text to Image,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 點「Text to Image」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 2：開啟「Text to Image」頁，沒有錯誤
 步驟 3：開啟 Text to Image 的 Recent 任務，標題為「Text to Image」，由新到舊排列
-步驟 3：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-096",入口 首頁（Home）› 「Text to Image」捷徑圖示。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Image」捷徑圖示確認落點與列出的任務
+步驟 3：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-096",入口 首頁（Home）› 「Text to Image」捷徑圖示。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Image」捷徑圖示確認落點與列出的任務
 TC-122,入口 › 首頁 › 捷徑 › Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 開啟首頁（Home）
 2. 點「Text to Image」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 點一個 Text to Image 項目
 5. 在預覽頁點 ‹","步驟 4：開啟它的預覽（結果）頁，沒有錯誤
 步驟 5：再次顯示 Text to Image 的 Recent 任務，所有項目都沒有 model 標籤（Q-1）
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-096",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 首頁（Home）› 「Text to Image」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Image」捷徑圖示每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-096",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 首頁（Home）› 「Text to Image」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Image」捷徑圖示每個控制項點一次
 TC-123,入口 › 首頁 › 捷徑 › Text to Image,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 點「Text to Image」捷徑圖示
 3. 輸入一段簡短提示詞
@@ -769,24 +775,24 @@ TC-123,入口 › 首頁 › 捷徑 › Text to Image,以測試帳號登入（fi
 步驟 6：開啟新任務的結果頁，沒有錯誤
 步驟 7：再次顯示 Recent 任務
 步驟 8：再次顯示「Text to Image」頁
-步驟 9：再次顯示首頁（Home）",P1,"R-002, R-022, R-096",入口 首頁（Home）› 「Text to Image」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Image」捷徑圖示產生一次並確認結果的去向
+步驟 9：再次顯示首頁（Home）",P1,"R-002, R-022, R-096",入口 首頁（Home）› 「Text to Image」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Image」捷徑圖示產生一次並確認結果的去向
 TC-124,入口 › 首頁 › 捷徑 › Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 開啟首頁（Home）
 2. 點「Text to Image」捷徑圖示
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 在 Recent 任務頁點 ‹
 5. 在「Text to Image」頁點 ‹","步驟 4：再次顯示「Text to Image」頁
-步驟 5：再次顯示首頁（Home）",P2,"R-002, R-096",入口 首頁（Home）› 「Text to Image」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Image」捷徑圖示每個離開方式各一次
+步驟 5：再次顯示首頁（Home）",P2,"R-002, R-096",入口 首頁（Home）› 「Text to Image」捷徑圖示：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「Text to Image」捷徑圖示每個離開方式各一次
 TC-125,入口 › 首頁 › AI 創作推薦區 › Image to Video,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Image to Video」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 2：開啟「Image to Video」頁，沒有錯誤
 步驟 3：開啟 Image to Video 的 Recent 任務，標題為「Image to Video」，由新到舊排列
-步驟 3：列出帳號所有的 Image to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」確認落點與列出的任務
+步驟 3：列出帳號所有的 Image to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」確認落點與列出的任務
 TC-126,入口 › 首頁 › AI 創作推薦區 › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Image to Video」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 逐一查看每張 Image to Video 卡片的標籤","步驟 4：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-003、TC-006 – TC-014 記錄的為準），名稱與模型選單一致
 步驟 4：範本卡片沒有標籤，也沒有空行
-步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」核對每個標籤與任務自己的模型
+步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」核對每個標籤與任務自己的模型
 TC-127,入口 › 首頁 › AI 創作推薦區 › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Image to Video」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
@@ -805,7 +811,7 @@ TC-127,入口 › 首頁 › AI 創作推薦區 › Image to Video,TC-003、TC-0
 步驟 9：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 10：所有核取方塊都是空的
 步驟 11：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-097",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-097",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」每個控制項點一次
 TC-128,入口 › 首頁 › AI 創作推薦區 › Image to Video,"1. 以測試帳號登入（fixtures.md）
 2. 圖庫裡有一張相片","1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Image to Video」卡片
@@ -821,24 +827,24 @@ TC-128,入口 › 首頁 › AI 創作推薦區 › Image to Video,"1. 以測試
 步驟 7：開啟新任務的結果頁，沒有錯誤
 步驟 8：再次顯示 Recent 任務
 步驟 9：再次顯示「Image to Video」頁
-步驟 10：再次顯示首頁（Home）",P1,"R-002, R-010, R-012, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」產生一次並確認結果的去向
+步驟 10：再次顯示首頁（Home）",P1,"R-002, R-010, R-012, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」產生一次並確認結果的去向
 TC-129,入口 › 首頁 › AI 創作推薦區 › Image to Video,TC-003、TC-006 – TC-014 產生的 Image to Video 任務（每個模型一個）和 TC-029 的範本任務都在,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Image to Video」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 在 Recent 任務頁點 ‹
 5. 在「Image to Video」頁點 ‹","步驟 4：再次顯示「Image to Video」頁
-步驟 5：再次顯示首頁（Home）",P2,"R-002, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」每個離開方式各一次
+步驟 5：再次顯示首頁（Home）",P2,"R-002, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Image to Video」每個離開方式各一次
 TC-130,入口 › 首頁 › AI 創作推薦區 › Text to Video,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Video」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 2：開啟「Text to Video」頁，沒有錯誤
 步驟 3：開啟 Text to Video 的 Recent 任務，標題為「Text to Video」，由新到舊排列
-步驟 3：列出帳號所有的 Text to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」確認落點與列出的任務
+步驟 3：列出帳號所有的 Text to Video 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」確認落點與列出的任務
 TC-131,入口 › 首頁 › AI 創作推薦區 › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Video」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 逐一查看每張 Text to Video 卡片的標籤","步驟 4：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-016、TC-019 – TC-026 記錄的為準），名稱與模型選單一致
 步驟 4：範本卡片沒有標籤，也沒有空行
-步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」核對每個標籤與任務自己的模型
+步驟 4：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」核對每個標籤與任務自己的模型
 TC-132,入口 › 首頁 › AI 創作推薦區 › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Video」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
@@ -857,7 +863,7 @@ TC-132,入口 › 首頁 › AI 創作推薦區 › Text to Video,TC-016、TC-01
 步驟 9：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 10：所有核取方塊都是空的
 步驟 11：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-097",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-097",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」每個控制項點一次
 TC-133,入口 › 首頁 › AI 創作推薦區 › Text to Video,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Video」卡片
 3. 輸入一段簡短提示詞
@@ -872,25 +878,25 @@ TC-133,入口 › 首頁 › AI 創作推薦區 › Text to Video,以測試帳�
 步驟 7：開啟新任務的結果頁，沒有錯誤
 步驟 8：再次顯示 Recent 任務
 步驟 9：再次顯示「Text to Video」頁
-步驟 10：再次顯示首頁（Home）",P1,"R-002, R-011, R-012, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」產生一次並確認結果的去向
+步驟 10：再次顯示首頁（Home）",P1,"R-002, R-011, R-012, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」產生一次並確認結果的去向
 TC-134,入口 › 首頁 › AI 創作推薦區 › Text to Video,TC-016、TC-019 – TC-026 產生的 Text to Video 任務（每個模型一個）和 TC-030 的範本任務都在,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Video」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 在 Recent 任務頁點 ‹
 5. 在「Text to Video」頁點 ‹","步驟 4：再次顯示「Text to Video」頁
-步驟 5：再次顯示首頁（Home）",P2,"R-002, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」每個離開方式各一次
+步驟 5：再次顯示首頁（Home）",P2,"R-002, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Video」每個離開方式各一次
 TC-135,入口 › 首頁 › AI 創作推薦區 › Text to Image,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Image」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）","步驟 2：開啟「Text to Image」頁，沒有錯誤
 步驟 3：開啟 Text to Image 的 Recent 任務，標題為「Text to Image」，由新到舊排列
-步驟 3：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」確認落點與列出的任務
+步驟 3：列出帳號所有的 Text to Image 任務，包含從 AI Magic 和其他入口開始的，不只是從這裡開始的",P1,"R-001, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」確認落點與列出的任務
 TC-136,入口 › 首頁 › AI 創作推薦區 › Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Image」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 點一個 Text to Image 項目
 5. 在預覽頁點 ‹","步驟 4：開啟它的預覽（結果）頁，沒有錯誤
 步驟 5：再次顯示 Text to Image 的 Recent 任務，所有項目都沒有 model 標籤（Q-1）
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-097",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-097",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」每個控制項點一次
 TC-137,入口 › 首頁 › AI 創作推薦區 › Text to Image,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Image」卡片
 3. 輸入一段簡短提示詞
@@ -903,13 +909,13 @@ TC-137,入口 › 首頁 › AI 創作推薦區 › Text to Image,以測試帳�
 步驟 6：開啟新任務的結果頁，沒有錯誤
 步驟 7：再次顯示 Recent 任務
 步驟 8：再次顯示「Text to Image」頁
-步驟 9：再次顯示首頁（Home）",P1,"R-002, R-022, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」產生一次並確認結果的去向
+步驟 9：再次顯示首頁（Home）",P1,"R-002, R-022, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」產生一次並確認結果的去向
 TC-138,入口 › 首頁 › AI 創作推薦區 › Text to Image,帳號有一個已完成的 Text to Image 任務（TC-033）,"1. 開啟首頁（Home）
 2. 在「AI-Powered Creation」點「Text to Image」卡片
 3. 開啟該頁的 Recent 任務（歷史紀錄或「Recent」按鈕）
 4. 在 Recent 任務頁點 ‹
 5. 在「Text to Image」頁點 ‹","步驟 4：再次顯示「Text to Image」頁
-步驟 5：再次顯示首頁（Home）",P2,"R-002, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」每個離開方式各一次
+步驟 5：再次顯示首頁（Home）",P2,"R-002, R-097",入口 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「AI-Powered Creation」 › 「Text to Image」每個離開方式各一次
 TC-139,入口 › 首頁 › What's Trending › 範本,"1. 以測試帳號登入（fixtures.md）
 2. 圖庫裡有一張相片","1. 開啟首頁（Home）
 2. 在「What's Trending」點一個 Image to Video範本
@@ -918,7 +924,7 @@ TC-139,入口 › 首頁 › What's Trending › 範本,"1. 以測試帳號登�
 5. 開啟 AI Magic › 「My Artwork」
 6. 點「Image to Video」","步驟 2：開啟範本頁，沒有錯誤
 步驟 6：範本任務出現在清單中，沒有 model 標籤，標籤的位置也沒有空行
-步驟 6：卡片高度為 120 pt，和有標籤的卡片相同",P2,"R-020, R-016, R-098",檢查清單：主要入口的 TC-029（適用 Q-3）。入口 首頁（Home）› 「What's Trending」 › 範本：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「What's Trending」 › 範本開始一次 Image to Video 範本
+步驟 6：卡片高度為 120 pt，和有標籤的卡片相同",P2,"R-020, R-016, R-098",檢查清單：主要入口的 TC-029（適用 Q-3）。入口 首頁（Home）› 「What's Trending」 › 範本：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「What's Trending」 › 範本開始一次 Image to Video 範本
 TC-140,入口 › 首頁 › What's Trending › 範本,以測試帳號登入（fixtures.md）,"1. 開啟首頁（Home）
 2. 在「What's Trending」點一個 Text to Video範本
 3. 開始這個範本
@@ -926,7 +932,7 @@ TC-140,入口 › 首頁 › What's Trending › 範本,以測試帳號登入（
 5. 開啟 AI Magic › 「My Artwork」
 6. 點「Text to Video」","步驟 2：開啟範本頁，沒有錯誤
 步驟 6：範本任務出現在清單中，沒有 model 標籤，標籤的位置也沒有空行
-步驟 6：卡片高度為 120 pt，和有標籤的卡片相同",P2,"R-020, R-016, R-098",檢查清單：主要入口的 TC-030（適用 Q-3）。入口 首頁（Home）› 「What's Trending」 › 範本：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「What's Trending」 › 範本開始一次 Text to Video 範本
+步驟 6：卡片高度為 120 pt，和有標籤的卡片相同",P2,"R-020, R-016, R-098",檢查清單：主要入口的 TC-030（適用 Q-3）。入口 首頁（Home）› 「What's Trending」 › 範本：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由 首頁（Home）› 「What's Trending」 › 範本開始一次 Text to Video 範本
 TC-141,入口 › 完成通知橫幅 › Image to Video,"1. 以測試帳號登入（fixtures.md）
 2. 圖庫裡有一張相片","1. 開啟 AI Magic › 「Image to Video」
 2. 加入相片
@@ -937,10 +943,10 @@ TC-141,入口 › 完成通知橫幅 › Image to Video,"1. 以測試帳號登�
 步驟 5：開啟該任務的結果頁，沒有錯誤
 步驟 6：開啟 Image to Video 的 Recent 任務，標題為「Image to Video」，由新到舊排列
 步驟 6：新任務排在最前面，標籤為「Vidu Q2」
-步驟 6：清單裡也有從其他入口開始的 Image to Video 任務",P1,"R-001, R-002, R-010, R-012, R-099",入口「Image to Video」的完成通知橫幅 › 「View」 › ‹。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Image to Video」的完成通知橫幅 › 「View」 › ‹確認落點與新任務
+步驟 6：清單裡也有從其他入口開始的 Image to Video 任務",P1,"R-001, R-002, R-010, R-012, R-099",入口「Image to Video」的完成通知橫幅 › 「View」 › ‹。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Image to Video」的完成通知橫幅 › 「View」 › ‹確認落點與新任務
 TC-142,入口 › 完成通知橫幅 › Image to Video,TC-141 開啟的 Image to Video Recent 任務還在畫面上,逐一查看每張 Image to Video 卡片的標籤,"步驟 1：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-003、TC-006 – TC-014 記錄的為準），名稱與模型選單一致
 步驟 1：範本卡片沒有標籤，也沒有空行
-步驟 1：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-099",入口「Image to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Image to Video」的完成通知橫幅 › 「View」 › ‹核對每個標籤與任務自己的模型
+步驟 1：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-099",入口「Image to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Image to Video」的完成通知橫幅 › 「View」 › ‹核對每個標籤與任務自己的模型
 TC-143,入口 › 完成通知橫幅 › Image to Video,TC-141 開啟的 Image to Video Recent 任務還在畫面上,"1. 點一張卡片的 model 標籤
 2. 點一張有標籤的卡片上的「View」
 3. 在結果頁點 ‹
@@ -956,10 +962,10 @@ TC-143,入口 › 完成通知橫幅 › Image to Video,TC-141 開啟的 Image t
 步驟 6：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 7：所有核取方塊都是空的
 步驟 8：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-099",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口「Image to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Image to Video」的完成通知橫幅 › 「View」 › ‹每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-099",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口「Image to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Image to Video」的完成通知橫幅 › 「View」 › ‹每個控制項點一次
 TC-144,入口 › 完成通知橫幅 › Image to Video,TC-141 開啟的 Image to Video Recent 任務還在畫面上,"1. 在 Recent 任務頁點 ‹
 2. 在「Image to Video」頁點 ‹","步驟 1：再次顯示「Image to Video」頁
-步驟 2：再次顯示 AI Magic",P2,"R-002, R-099",入口「Image to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Image to Video」的完成通知橫幅 › 「View」 › ‹每個離開方式各一次
+步驟 2：再次顯示 AI Magic",P2,"R-002, R-099",入口「Image to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Image to Video」的完成通知橫幅 › 「View」 › ‹每個離開方式各一次
 TC-145,入口 › 完成通知橫幅 › Text to Video,以測試帳號登入（fixtures.md）,"1. 開啟 AI Magic › 「Text to Video」
 2. 輸入一段簡短提示詞
 3. 選擇模型「Wan 2.7」
@@ -969,10 +975,10 @@ TC-145,入口 › 完成通知橫幅 › Text to Video,以測試帳號登入（f
 步驟 5：開啟該任務的結果頁，沒有錯誤
 步驟 6：開啟 Text to Video 的 Recent 任務，標題為「Text to Video」，由新到舊排列
 步驟 6：新任務排在最前面，標籤為「Wan 2.7」
-步驟 6：清單裡也有從其他入口開始的 Text to Video 任務",P1,"R-001, R-002, R-011, R-012, R-099",入口「Text to Video」的完成通知橫幅 › 「View」 › ‹。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Text to Video」的完成通知橫幅 › 「View」 › ‹確認落點與新任務
+步驟 6：清單裡也有從其他入口開始的 Text to Video 任務",P1,"R-001, R-002, R-011, R-012, R-099",入口「Text to Video」的完成通知橫幅 › 「View」 › ‹。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Text to Video」的完成通知橫幅 › 「View」 › ‹確認落點與新任務
 TC-146,入口 › 完成通知橫幅 › Text to Video,TC-145 開啟的 Text to Video Recent 任務還在畫面上,逐一查看每張 Text to Video 卡片的標籤,"步驟 1：每張卡片的標籤都是該任務自己產生時用的模型（以 TC-016、TC-019 – TC-026 記錄的為準），名稱與模型選單一致
 步驟 1：範本卡片沒有標籤，也沒有空行
-步驟 1：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-099",入口「Text to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Text to Video」的完成通知橫幅 › 「View」 › ‹核對每個標籤與任務自己的模型
+步驟 1：每個標籤都是單行，放不下時才以「…」截斷，不會蓋到「View」，每張卡片高度都是 120 pt",P1,"R-010, R-011, R-012, R-013, R-014, R-016, R-020, R-099",入口「Text to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Text to Video」的完成通知橫幅 › 「View」 › ‹核對每個標籤與任務自己的模型
 TC-147,入口 › 完成通知橫幅 › Text to Video,TC-145 開啟的 Text to Video Recent 任務還在畫面上,"1. 點一張卡片的 model 標籤
 2. 點一張有標籤的卡片上的「View」
 3. 在結果頁點 ‹
@@ -988,10 +994,10 @@ TC-147,入口 › 完成通知橫幅 › Text to Video,TC-145 開啟的 Text to 
 步驟 6：所有核取方塊都被勾選，按鈕文字變成「Deselect All」
 步驟 7：所有核取方塊都是空的
 步驟 8：離開編輯模式，每張卡片再次顯示「View」，標籤與先前相同
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-099",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口「Text to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Text to Video」的完成通知橫幅 › 「View」 › ‹每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-030, R-099",檢查清單：主要入口 TC-005、TC-035 – TC-037 用到的控制項（control-trace.json：卡片、model 標籤、「View」、「Manage」、核取方塊、「Select All」、「Deselect All」、「Cancel」；千萬不要點「Delete」）。Recent 頁沒有畫 ⋯ 選單、篩選、分頁或分享；如果版本有，點一次並記錄它的作用。入口「Text to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Text to Video」的完成通知橫幅 › 「View」 › ‹每個控制項點一次
 TC-148,入口 › 完成通知橫幅 › Text to Video,TC-145 開啟的 Text to Video Recent 任務還在畫面上,"1. 在 Recent 任務頁點 ‹
 2. 在「Text to Video」頁點 ‹","步驟 1：再次顯示「Text to Video」頁
-步驟 2：再次顯示 AI Magic",P2,"R-002, R-099",入口「Text to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Text to Video」的完成通知橫幅 › 「View」 › ‹每個離開方式各一次
+步驟 2：再次顯示 AI Magic",P2,"R-002, R-099",入口「Text to Video」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Text to Video」的完成通知橫幅 › 「View」 › ‹每個離開方式各一次
 TC-149,入口 › 完成通知橫幅 › Text to Image,以測試帳號登入（fixtures.md）,"1. 開啟 AI Magic › 「Text to Image」
 2. 輸入一段簡短提示詞
 3. 點 Generate，停在這裡等到產生完成
@@ -1000,14 +1006,14 @@ TC-149,入口 › 完成通知橫幅 › Text to Image,以測試帳號登入（f
 步驟 4：開啟該任務的結果頁，沒有錯誤
 步驟 5：開啟 Text to Image 的 Recent 任務，標題為「Text to Image」，由新到舊排列
 步驟 5：新任務排在最前面，沒有 model 標籤（Q-1）
-步驟 5：清單裡也有從其他入口開始的 Text to Image 任務",P1,"R-001, R-022, R-099",入口「Text to Image」的完成通知橫幅 › 「View」 › ‹。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Text to Image」的完成通知橫幅 › 「View」 › ‹確認落點與新任務
+步驟 5：清單裡也有從其他入口開始的 Text to Image 任務",P1,"R-001, R-022, R-099",入口「Text to Image」的完成通知橫幅 › 「View」 › ‹。是否存在：若此版本沒有這個入口，記錄實際看到的畫面；缺少入口會在階段收尾時當作問題交給 PM，本區其他列記為 Blocked。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Text to Image」的完成通知橫幅 › 「View」 › ‹確認落點與新任務
 TC-150,入口 › 完成通知橫幅 › Text to Image,TC-149 開啟的 Text to Image Recent 任務還在畫面上,"1. 點一個 Text to Image 項目
 2. 在預覽頁點 ‹","步驟 1：開啟它的預覽（結果）頁，沒有錯誤
 步驟 2：再次顯示 Text to Image 的 Recent 任務，所有項目都沒有 model 標籤（Q-1）
-每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-099",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口「Text to Image」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Text to Image」的完成通知橫幅 › 「View」 › ‹每個控制項點一次
+每一步：App 都有正常回應，沒有錯誤、閃退、卡住或空白畫面",P2,"R-002, R-022, R-099",檢查清單：主要入口的 TC-033，以及 Design 的 Text to Image 流程（My Artwork › Recent task › Preview 頁，1794:3221）。如果頁面還有其他控制項（⋯、分享、篩選），各點一次並記錄它的作用。入口「Text to Image」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Text to Image」的完成通知橫幅 › 「View」 › ‹每個控制項點一次
 TC-151,入口 › 完成通知橫幅 › Text to Image,TC-149 開啟的 Text to Image Recent 任務還在畫面上,"1. 在 Recent 任務頁點 ‹
 2. 在「Text to Image」頁點 ‹","步驟 1：再次顯示「Text to Image」頁
-步驟 2：再次顯示 AI Magic",P2,"R-002, R-099",入口「Text to Image」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Text to Image」的完成通知橫幅 › 「View」 › ‹每個離開方式各一次
+步驟 2：再次顯示 AI Magic",P2,"R-002, R-099",入口「Text to Image」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,未變更,第 12 輪 UI 檢查（REQ-004）：經由「Text to Image」的完成通知橫幅 › 「View」 › ‹每個離開方式各一次
 TC-044,MUI 多國語系,"1. App 語言設為繁體中文（`launch --lang zh-Hant-TW`）
 2. 這列跑完後用一般的 `launch`把語言改回來
 3. 以測試帳號登入（fixtures.md）

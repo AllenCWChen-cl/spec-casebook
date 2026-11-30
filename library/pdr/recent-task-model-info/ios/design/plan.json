@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-23T04:05:28.383Z",
+  "built_at": "2026-11-30T07:35:39.092Z",
   "spec_set": "2026-11-23",
   "file": {
     "fileKey": "1LZzcJyrhE2DjB8a8b92rt",
@@ -19,7 +19,28 @@
     "1789:3721": "spec notes (rules text and Guideline link), not app UI",
     "1804:11": "spec notes (rules text and Guideline link), not app UI"
   },
-  "scope_review": null,
+  "scope_review": {
+    "at": "2026-11-30",
+    "by": "user",
+    "ids": [
+      "1786:18192",
+      "1786:18208",
+      "1789:3717",
+      "1789:3720",
+      "1036:2960",
+      "1285:13428",
+      "1036:3088",
+      "1285:13513",
+      "1036:3224",
+      "1285:13586",
+      "1036:3106",
+      "1285:13531",
+      "1036:3124",
+      "1285:13549",
+      "1036:3142",
+      "1285:13567"
+    ]
+  },
   "scope_included": [],
   "source_gaps": {
     "unread": [],
@@ -34,16 +55,45 @@
     "1789:3717",
     "1789:3720"
   ],
-  "casebook": false,
+  "casebook": true,
   "counts": {
     "screens": 16,
-    "routed": 6,
-    "figma_paths": 6,
+    "routed": 16,
+    "figma_paths": 0,
     "gaps": 0,
-    "no_route": 10,
+    "no_route": 0,
     "excluded": 0
   },
-  "by_case": {},
+  "by_case": {
+    "TC-042": [
+      "1786:18192",
+      "1786:18208"
+    ],
+    "TC-043": [
+      "1789:3717",
+      "1789:3720"
+    ],
+    "TC-001": [
+      "1036:2960",
+      "1285:13428",
+      "1036:3088"
+    ],
+    "TC-035": [
+      "1285:13513"
+    ],
+    "TC-005": [
+      "1036:3224",
+      "1285:13586"
+    ],
+    "TC-004": [
+      "1036:3106",
+      "1285:13531",
+      "1036:3124",
+      "1285:13549",
+      "1036:3142",
+      "1285:13567"
+    ]
+  },
   "screens": [
     {
       "id": "1786:18192",
@@ -67,8 +117,21 @@
       "partial": true,
       "phone_w": 375,
       "promoted": true,
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-042",
+        "how": "cited",
+        "via": "1786:18192",
+        "fit": "high",
+        "edge": "",
+        "segment": "",
+        "section": "Appearance",
+        "precondition": "1. The app shows the dark appearance (phone in dark theme)\n2. Tagged cards exist (TC-003 …)\n3. A template card exists (TC-029)",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [],
       "flags": [
         "partial"
       ]
@@ -95,8 +158,21 @@
       "partial": true,
       "phone_w": 375,
       "promoted": true,
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-042",
+        "how": "cited",
+        "via": "1786:18208",
+        "fit": "high",
+        "edge": "",
+        "segment": "",
+        "section": "Appearance",
+        "precondition": "1. The app shows the dark appearance (phone in dark theme)\n2. Tagged cards exist (TC-003 …)\n3. A template card exists (TC-029)",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [],
       "flags": [
         "partial"
       ]
@@ -123,8 +199,21 @@
       "partial": true,
       "phone_w": 375,
       "promoted": true,
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-043",
+        "how": "cited",
+        "via": "1789:3717",
+        "fit": "high",
+        "edge": "",
+        "segment": "",
+        "section": "Appearance",
+        "precondition": "1. The app shows the light appearance (phone in light theme)\n2. Tagged cards exist (TC-003 …)\n3. A template card exists (TC-029)",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [],
       "flags": [
         "partial"
       ]
@@ -151,8 +240,21 @@
       "partial": true,
       "phone_w": 375,
       "promoted": true,
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-043",
+        "how": "cited",
+        "via": "1789:3720",
+        "fit": "high",
+        "edge": "",
+        "segment": "",
+        "section": "Appearance",
+        "precondition": "1. The app shows the light appearance (phone in light theme)\n2. Tagged cards exist (TC-003 …)\n3. A template card exists (TC-029)",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [],
       "flags": [
         "partial"
       ]
@@ -178,19 +280,24 @@
       "inventory_screen": "1036:2960",
       "status": "routed",
       "route": {
-        "case": "",
-        "how": "figma",
-        "fit": "entry",
-        "steps": [],
-        "edge": "",
+        "case": "TC-001",
+        "how": "on",
+        "via": "K-11e55b",
+        "fit": "high",
+        "edge": "+ 4",
         "segment": "",
-        "section": "",
-        "precondition": "",
-        "action": "the first screen of its flow",
-        "result": "",
+        "section": "My Artwork entry",
+        "precondition": "Signed in with the test account (fixtures.md)",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap the 「Image to Video」 card row",
+        "result": "Not run",
         "run": ""
       },
-      "alternatives": [],
+      "alternatives": [
+        "TC-002",
+        "TC-029",
+        "TC-031",
+        "TC-033"
+      ],
       "flags": []
     },
     {
@@ -214,28 +321,25 @@
       "inventory_screen": "1285:13428",
       "status": "routed",
       "route": {
-        "case": "",
-        "how": "figma",
-        "fit": "variant",
-        "steps": [
-          {
-            "screen": "My Artwork",
-            "control": "(bring about 「My Artwork」 here)",
-            "variant_of": "1036:2960"
-          }
-        ],
-        "edge": "(bring about 「My Artwork」 here)",
+        "case": "TC-001",
+        "how": "on",
+        "via": "K-11e55b",
+        "fit": "high",
+        "edge": "+ 4",
         "segment": "",
-        "section": "",
-        "precondition": "",
-        "action": "My Artwork › (bring about 「My Artwork」 here)",
-        "result": "",
+        "section": "My Artwork entry",
+        "precondition": "Signed in with the test account (fixtures.md)",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap the 「Image to Video」 card row",
+        "result": "Not run",
         "run": ""
       },
-      "alternatives": [],
-      "flags": [
-        "variant"
-      ]
+      "alternatives": [
+        "TC-002",
+        "TC-029",
+        "TC-031",
+        "TC-033"
+      ],
+      "flags": []
     },
     {
       "id": "1036:3088",
@@ -258,25 +362,24 @@
       "inventory_screen": "1036:3088",
       "status": "routed",
       "route": {
-        "case": "",
-        "how": "figma",
-        "fit": "path",
-        "steps": [
-          {
-            "screen": "My Artwork",
-            "control": "img",
-            "arrow": "1036:3983"
-          }
-        ],
-        "edge": "img",
+        "case": "TC-001",
+        "how": "arrow",
+        "via": "1036-3983",
+        "fit": "high",
+        "edge": "Recent video: My Artwork · 「+ 4」 → Recent",
         "segment": "",
-        "section": "",
-        "precondition": "",
-        "action": "My Artwork › img",
-        "result": "",
+        "section": "My Artwork entry",
+        "precondition": "Signed in with the test account (fixtures.md)",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap the 「Image to Video」 card row",
+        "result": "Not run",
         "run": ""
       },
-      "alternatives": [],
+      "alternatives": [
+        "TC-035",
+        "TC-004",
+        "TC-005",
+        "TC-018"
+      ],
       "flags": []
     },
     {
@@ -300,33 +403,25 @@
       "inventory_screen": "1285:13513",
       "status": "routed",
       "route": {
-        "case": "",
-        "how": "figma",
-        "fit": "variant",
-        "steps": [
-          {
-            "screen": "My Artwork",
-            "control": "img",
-            "arrow": "1036:3983"
-          },
-          {
-            "screen": "Recent",
-            "control": "(bring about 「Recent」 here)",
-            "variant_of": "1036:3088"
-          }
-        ],
-        "edge": "(bring about 「Recent」 here)",
+        "case": "TC-035",
+        "how": "on",
+        "via": "K-75cbf2",
+        "fit": "high",
+        "edge": "Manage",
         "segment": "",
-        "section": "",
-        "precondition": "",
-        "action": "My Artwork › img › Recent › (bring about 「Recent」 here)",
-        "result": "",
+        "section": "Card states",
+        "precondition": "The Image to Video Recent page holds tagged cards (TC-003) and a template card (TC-029)",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」\n3. Tap 「Manage」",
+        "result": "Not run",
         "run": ""
       },
-      "alternatives": [],
-      "flags": [
-        "variant"
-      ]
+      "alternatives": [
+        "TC-004",
+        "TC-005",
+        "TC-018",
+        "TC-040"
+      ],
+      "flags": []
     },
     {
       "id": "1036:3224",
@@ -349,30 +444,21 @@
       "inventory_screen": "1036:3224",
       "status": "routed",
       "route": {
-        "case": "",
-        "how": "figma",
-        "fit": "path",
-        "steps": [
-          {
-            "screen": "My Artwork",
-            "control": "img",
-            "arrow": "1036:3983"
-          },
-          {
-            "screen": "Recent",
-            "control": "Button/Pill",
-            "arrow": "1036:3984"
-          }
-        ],
-        "edge": "Button/Pill",
+        "case": "TC-005",
+        "how": "arrow",
+        "via": "1036-3984",
+        "fit": "high",
+        "edge": "Recent video: Recent · 「View」 → CineStory_Preview",
         "segment": "",
-        "section": "",
-        "precondition": "",
-        "action": "My Artwork › img › Recent › Button/Pill",
-        "result": "",
+        "section": "Image to Video — model tag",
+        "precondition": "The Image to Video Recent page shows the finished task of TC-003",
+        "action": "1. Tap 「View」 on that card\n2. Tap ‹",
+        "result": "Not run",
         "run": ""
       },
-      "alternatives": [],
+      "alternatives": [
+        "TC-040"
+      ],
       "flags": []
     },
     {
@@ -396,38 +482,22 @@
       "inventory_screen": "1285:13586",
       "status": "routed",
       "route": {
-        "case": "",
-        "how": "figma",
-        "fit": "variant",
-        "steps": [
-          {
-            "screen": "My Artwork",
-            "control": "img",
-            "arrow": "1036:3983"
-          },
-          {
-            "screen": "Recent",
-            "control": "Button/Pill",
-            "arrow": "1036:3984"
-          },
-          {
-            "screen": "CineStory_Preview",
-            "control": "(bring about 「CineStory_Preview」 here)",
-            "variant_of": "1036:3224"
-          }
-        ],
-        "edge": "(bring about 「CineStory_Preview」 here)",
+        "case": "TC-005",
+        "how": "on",
+        "via": "K-9cfe06",
+        "fit": "mid",
+        "edge": "round/ic_chevron_left",
         "segment": "",
-        "section": "",
-        "precondition": "",
-        "action": "My Artwork › img › Recent › Button/Pill › CineStory_Preview › (bring about 「CineStory_Preview」 here)",
-        "result": "",
+        "section": "Image to Video — model tag",
+        "precondition": "The Image to Video Recent page shows the finished task of TC-003",
+        "action": "1. Tap 「View」 on that card\n2. Tap ‹",
+        "result": "Not run",
         "run": ""
       },
-      "alternatives": [],
-      "flags": [
-        "variant"
-      ]
+      "alternatives": [
+        "TC-040"
+      ],
+      "flags": []
     },
     {
       "id": "1036:3106",
@@ -448,8 +518,26 @@
       ],
       "board_png": "specs/2026-11-23/extracted/figma/recent-edit-mode.png",
       "inventory_screen": "1036:3106",
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-004",
+        "how": "on",
+        "via": "K-733527",
+        "fit": "mid",
+        "edge": "2026/08/16 · 0:12",
+        "segment": "",
+        "section": "Image to Video — model tag",
+        "precondition": "The Image to Video task of TC-003 has finished",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-005",
+        "TC-018",
+        "TC-036",
+        "TC-040"
+      ],
       "flags": []
     },
     {
@@ -471,8 +559,26 @@
       ],
       "board_png": "specs/2026-11-23/extracted/figma/recent-edit-mode.png",
       "inventory_screen": "1285:13531",
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-004",
+        "how": "on",
+        "via": "K-733527",
+        "fit": "mid",
+        "edge": "2026/08/16 · 00:12",
+        "segment": "",
+        "section": "Image to Video — model tag",
+        "precondition": "The Image to Video task of TC-003 has finished",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-005",
+        "TC-018",
+        "TC-036",
+        "TC-040"
+      ],
       "flags": []
     },
     {
@@ -494,8 +600,26 @@
       ],
       "board_png": "specs/2026-11-23/extracted/figma/recent-edit-mode.png",
       "inventory_screen": "1036:3124",
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-004",
+        "how": "on",
+        "via": "K-733527",
+        "fit": "mid",
+        "edge": "2026/08/16 · 0:12",
+        "segment": "",
+        "section": "Image to Video — model tag",
+        "precondition": "The Image to Video task of TC-003 has finished",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-005",
+        "TC-018",
+        "TC-036",
+        "TC-040"
+      ],
       "flags": []
     },
     {
@@ -517,8 +641,26 @@
       ],
       "board_png": "specs/2026-11-23/extracted/figma/recent-edit-mode.png",
       "inventory_screen": "1285:13549",
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-004",
+        "how": "on",
+        "via": "K-733527",
+        "fit": "mid",
+        "edge": "2026/08/16 · 00:12",
+        "segment": "",
+        "section": "Image to Video — model tag",
+        "precondition": "The Image to Video task of TC-003 has finished",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-005",
+        "TC-018",
+        "TC-036",
+        "TC-040"
+      ],
       "flags": []
     },
     {
@@ -540,8 +682,26 @@
       ],
       "board_png": "specs/2026-11-23/extracted/figma/recent-edit-mode.png",
       "inventory_screen": "1036:3142",
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-004",
+        "how": "on",
+        "via": "K-733527",
+        "fit": "mid",
+        "edge": "2026/08/16 · 0:12",
+        "segment": "",
+        "section": "Image to Video — model tag",
+        "precondition": "The Image to Video task of TC-003 has finished",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-005",
+        "TC-018",
+        "TC-036",
+        "TC-040"
+      ],
       "flags": []
     },
     {
@@ -563,8 +723,26 @@
       ],
       "board_png": "specs/2026-11-23/extracted/figma/recent-edit-mode.png",
       "inventory_screen": "1285:13567",
-      "status": "no-route",
-      "why": "no Design flow arrow leads to it",
+      "status": "routed",
+      "route": {
+        "case": "TC-004",
+        "how": "on",
+        "via": "K-733527",
+        "fit": "mid",
+        "edge": "2026/08/16 · 00:12",
+        "segment": "",
+        "section": "Image to Video — model tag",
+        "precondition": "The Image to Video task of TC-003 has finished",
+        "action": "1. Open AI Magic › 「My Artwork」\n2. Tap 「Image to Video」",
+        "result": "Not run",
+        "run": ""
+      },
+      "alternatives": [
+        "TC-005",
+        "TC-018",
+        "TC-036",
+        "TC-040"
+      ],
       "flags": []
     }
   ]

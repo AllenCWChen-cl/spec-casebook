@@ -1,0 +1,904 @@
+{
+ "screens": {
+  "1036:2960": {
+   "missing:1036:2976": {
+    "verdict": "n/a",
+    "note": "At capture the account held only Image to Video tasks, so My Artwork showed only the Image to Video row; the Cinematic Reel Creator, Text to Video and Text to Image rows (and the 「+ 4」 count) had nothing to list. R1 checks the rows with tasks present (TC-001).",
+    "note_zh": "擷取時帳號只有 Image to Video 任務，My Artwork 只顯示 Image to Video 一列；Cinematic Reel Creator、Text to Video、Text to Image 各列（及「+ 4」）沒有內容可列。各列在有任務時由 R1 檢查（TC-001）。"
+   },
+   "missing:I1036:2977;12368:14898": {
+    "verdict": "n/a",
+    "note": "At capture the account held only Image to Video tasks, so My Artwork showed only the Image to Video row; the Cinematic Reel Creator, Text to Video and Text to Image rows (and the 「+ 4」 count) had nothing to list. R1 checks the rows with tasks present (TC-001).",
+    "note_zh": "擷取時帳號只有 Image to Video 任務，My Artwork 只顯示 Image to Video 一列；Cinematic Reel Creator、Text to Video、Text to Image 各列（及「+ 4」）沒有內容可列。各列在有任務時由 R1 檢查（TC-001）。"
+   },
+   "missing:1036:2980": {
+    "verdict": "n/a",
+    "note": "At capture the account held only Image to Video tasks, so My Artwork showed only the Image to Video row; the Cinematic Reel Creator, Text to Video and Text to Image rows (and the 「+ 4」 count) had nothing to list. R1 checks the rows with tasks present (TC-001).",
+    "note_zh": "擷取時帳號只有 Image to Video 任務，My Artwork 只顯示 Image to Video 一列；Cinematic Reel Creator、Text to Video、Text to Image 各列（及「+ 4」）沒有內容可列。各列在有任務時由 R1 檢查（TC-001）。"
+   },
+   "missing:1036:2988": {
+    "verdict": "n/a",
+    "note": "At capture the account held only Image to Video tasks, so My Artwork showed only the Image to Video row; the Cinematic Reel Creator, Text to Video and Text to Image rows (and the 「+ 4」 count) had nothing to list. R1 checks the rows with tasks present (TC-001).",
+    "note_zh": "擷取時帳號只有 Image to Video 任務，My Artwork 只顯示 Image to Video 一列；Cinematic Reel Creator、Text to Video、Text to Image 各列（及「+ 4」）沒有內容可列。各列在有任務時由 R1 檢查（TC-001）。"
+   },
+   "missing:I1036:2997;1187:7886;1187:7876;138:5129": {
+    "verdict": "ok",
+    "note": "「AI Magic」 is on the screen as the left header tab (read on the screenshot); the page source exposes it without text, so the match failed.",
+    "note_zh": "「AI Magic」位於畫面左上分頁（截圖可讀到），只是頁面原始碼未提供文字，因此未配對。"
+   },
+   "position:1036:2984": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift comes from the different content above it.",
+    "note_zh": "本次檢查不判定文字本身的位置；位移來自上方內容不同。"
+   },
+   "size:1036:2984": {
+    "verdict": "ok",
+    "note": "The app sets 18 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 18 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 18 dp（固定 dp，不隨手機字級縮放），與 Figma 的 18 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "weight:1036:2984": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The feature row title 「Image to Video」 (and every My Artwork row title) is drawn Bold (700); Figma uses SF Pro Semibold, whose Android equivalent in the PDRM guideline is Roboto Medium (500), so the title looks heavier than designed.",
+    "note_zh": "功能列標題「Image to Video」（My Artwork 各列標題皆同）以粗體 Bold（700）繪製；Figma 為 SF Pro Semibold，PDRM 規範中 Android 對應 Roboto Medium（500），標題比設計更粗。"
+   },
+   "position:I1036:2991;11856:6755;186:3495;186:3127": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift comes from the different content above it.",
+    "note_zh": "本次檢查不判定文字本身的位置；位移來自上方內容不同。"
+   },
+   "size:I1036:2991;11856:6755;186:3495;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets 11 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 11 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 11 dp（固定 dp，不隨手機字級縮放），與 Figma 的 11 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:2991;11856:6756;186:3386;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets 11 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 11 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 11 dp（固定 dp，不隨手機字級縮放），與 Figma 的 11 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:2991;11856:6795;11856:6417;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets 11 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 11 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 11 dp（固定 dp，不隨手機字級縮放），與 Figma 的 11 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:2991;11856:6757;186:3496;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets 11 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 11 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 11 dp（固定 dp，不隨手機字級縮放），與 Figma 的 11 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:2991;11856:6758;11856:6474;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets 11 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 11 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 11 dp（固定 dp，不隨手機字級縮放），與 Figma 的 11 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:2998;1187:7885;1187:7874;138:5126": {
+    "verdict": "ok",
+    "note": "The app sets 16 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 16 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 16 dp（固定 dp，不隨手機字級縮放），與 Figma 的 16 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "weight:I1036:2998;1187:7885;1187:7874;138:5126": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The selected header tab 「My Artwork」 is drawn Bold (700); Figma uses SF Pro Semibold, whose Android equivalent in the PDRM guideline is Roboto Medium (500), so the title looks heavier than designed.",
+    "note_zh": "選中的頁首分頁「My Artwork」以粗體 Bold（700）繪製；Figma 為 SF Pro Semibold，PDRM 規範中 Android 對應 Roboto Medium（500），標題比設計更粗。"
+   },
+   "control:1036:2981": {
+    "verdict": "n/a",
+    "note": "At capture the account held only Image to Video tasks, so My Artwork showed only the Image to Video row; the Cinematic Reel Creator, Text to Video and Text to Image rows (and the 「+ 4」 count) had nothing to list. R1 checks the rows with tasks present (TC-001).",
+    "note_zh": "擷取時帳號只有 Image to Video 任務，My Artwork 只顯示 Image to Video 一列；Cinematic Reel Creator、Text to Video、Text to Image 各列（及「+ 4」）沒有內容可列。各列在有任務時由 R1 檢查（TC-001）。"
+   },
+   "control:1036:2985": {
+    "verdict": "n/a",
+    "note": "At capture the account held only Image to Video tasks, so My Artwork showed only the Image to Video row; the Cinematic Reel Creator, Text to Video and Text to Image rows (and the 「+ 4」 count) had nothing to list. R1 checks the rows with tasks present (TC-001).",
+    "note_zh": "擷取時帳號只有 Image to Video 任務，My Artwork 只顯示 Image to Video 一列；Cinematic Reel Creator、Text to Video、Text to Image 各列（及「+ 4」）沒有內容可列。各列在有任務時由 R1 檢查（TC-001）。"
+   },
+   "control:1036:2990": {
+    "verdict": "n/a",
+    "note": "At capture the account held only Image to Video tasks, so My Artwork showed only the Image to Video row; the Cinematic Reel Creator, Text to Video and Text to Image rows (and the 「+ 4」 count) had nothing to list. R1 checks the rows with tasks present (TC-001).",
+    "note_zh": "擷取時帳號只有 Image to Video 任務，My Artwork 只顯示 Image to Video 一列；Cinematic Reel Creator、Text to Video、Text to Image 各列（及「+ 4」）沒有內容可列。各列在有任務時由 R1 檢查（TC-001）。"
+   }
+  },
+  "1036:3088": {
+   "state:1036:3088": {
+    "verdict": "ok",
+    "note": "Right page and state: the Image to Video Recent page (Figma draws the same layout for Cinematic Reel Creator) with two tasks instead of five samples; most Figma texts are sample dates and names.",
+    "note_zh": "頁面與狀態正確：Image to Video 的 Recent 頁（Figma 以 Cinematic Reel Creator 畫同一版面），只有兩筆任務而非五筆範例；多數 Figma 文字為範例日期與名稱。"
+   },
+   "missing:I1036:3090;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task names (「Breakthrough 1」, 「Custom 1」) sit where Figma draws its sample names.",
+    "note_zh": "範例內容：App 的任務名稱（「Breakthrough 1」、「Custom 1」）位於 Figma 範例名稱的位置。"
+   },
+   "missing:I1036:3091;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task names (「Breakthrough 1」, 「Custom 1」) sit where Figma draws its sample names.",
+    "note_zh": "範例內容：App 的任務名稱（「Breakthrough 1」、「Custom 1」）位於 Figma 範例名稱的位置。"
+   },
+   "missing:I1036:3092;12395:9339": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3092;12395:9340": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3092;12395:9342;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3093;12395:9339": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3093;12395:9340": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3093;12395:9342;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3094;12395:9339": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3094;12395:9340": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3094;12395:9342;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "copy:I1036:3099;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001); wording is not judged here.",
+    "note_zh": "標題為所開啟 Recent 頁的功能名稱（R-001）；用字不在本次判定範圍。"
+   },
+   "copy:1036:3101": {
+    "verdict": "ok",
+    "note": "Only 「Year」 / 「year」 capitalisation differs; wording is not judged in this check.",
+    "note_zh": "僅「Year」／「year」大小寫不同；本次檢查不判定用字。"
+   },
+   "missing:1036:3105": {
+    "verdict": "ok",
+    "note": "The app shows 「Select」 in the same place, as the edit-mode board's note says (「點擊 Select 進入編輯狀態」); wording is not judged here.",
+    "note_zh": "App 在同位置顯示「Select」，與編輯模式畫板註記「點擊 Select 進入編輯狀態」一致；用字不在本次判定範圍。"
+   },
+   "size:I1036:3090;12395:9339": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "position:I1036:3090;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift comes from the different content above it.",
+    "note_zh": "本次檢查不判定文字本身的位置；位移來自上方內容不同。"
+   },
+   "size:I1036:3090;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "The app sets 14 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 14 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 14 dp（固定 dp，不隨手機字級縮放），與 Figma 的 14 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:3091;12395:9339": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "position:I1036:3091;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift comes from the different content above it.",
+    "note_zh": "本次檢查不判定文字本身的位置；位移來自上方內容不同。"
+   },
+   "size:I1036:3091;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "The app sets 14 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 14 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 14 dp（固定 dp，不隨手機字級縮放），與 Figma 的 14 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "position:1036:3101": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift comes from the different content above it.",
+    "note_zh": "本次檢查不判定文字本身的位置；位移來自上方內容不同。"
+   },
+   "size:1036:3101": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "control:I1036:3092;12902:5601": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "control:I1036:3093;12902:5601": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "control:I1036:3094;12902:5601": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3092;12395:9342": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3093;12395:9342": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3094;12395:9342": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      16,
+      56,
+      24,
+      24
+     ]
+    },
+    "note": "The Recent page's top-left control is a close cross ✕ in the app; Figma draws a back chevron ‹. Same on every Recent page and in edit mode.",
+    "note_zh": "Recent 頁左上角控制項在 App 為關閉叉號 ✕，Figma 畫的是返回箭頭 ‹。所有 Recent 頁及編輯模式皆同。"
+   }
+  },
+  "1036:3106": {
+   "state:1036:3106": {
+    "verdict": "ok",
+    "note": "Right page and state: the Image to Video Recent page (Figma draws the same layout for Cinematic Reel Creator) with two tasks instead of five samples; most Figma texts are sample dates and names.",
+    "note_zh": "頁面與狀態正確：Image to Video 的 Recent 頁（Figma 以 Cinematic Reel Creator 畫同一版面），只有兩筆任務而非五筆範例；多數 Figma 文字為範例日期與名稱。"
+   },
+   "missing:I1036:3108;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task names (「Breakthrough 1」, 「Custom 1」) sit where Figma draws its sample names.",
+    "note_zh": "範例內容：App 的任務名稱（「Breakthrough 1」、「Custom 1」）位於 Figma 範例名稱的位置。"
+   },
+   "missing:I1036:3108;12395:9370;576:13056": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "missing:I1036:3109;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task names (「Breakthrough 1」, 「Custom 1」) sit where Figma draws its sample names.",
+    "note_zh": "範例內容：App 的任務名稱（「Breakthrough 1」、「Custom 1」）位於 Figma 範例名稱的位置。"
+   },
+   "missing:I1036:3109;12395:9370;576:13056": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "missing:I1036:3110;12395:9367": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3110;12395:9368": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3110;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3111;12395:9367": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3111;12395:9368": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3111;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3112;12395:9367": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3112;12395:9368": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3112;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "copy:I1036:3118;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001); wording is not judged here.",
+    "note_zh": "標題為所開啟 Recent 頁的功能名稱（R-001）；用字不在本次判定範圍。"
+   },
+   "missing:1036:3121": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Edit mode shows no 「Select All」 / 「Deselect All」 button beside 「Cancel」 in any selection state (none, one or all cards selected), so the user must tick cards one by one. Same OS ticket already exists: DRA262609-0033 (QA Propose Won't Fix); recorded for the Design comparison, not to be refiled.",
+    "note_zh": "編輯模式在任何選取狀態（未選、選一張、全選）都沒有「Select All」／「Deselect All」按鈕，使用者只能逐張勾選。同 OS 已有工單 DRA262609-0033（QA Propose Won't Fix），此處僅供設計比對，不重複開單。"
+   },
+   "size:I1036:3108;12395:9367": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:3109;12395:9367": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:3114;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The 「Delete」 label is 10 dp in the app against 11 pt in Figma (the app's fixed dp size; the sp figure has the 1.1 font scale taken out).",
+    "note_zh": "「Delete」標籤 App 為 10 dp，Figma 為 11 pt（App 為固定 dp；sp 數字已扣除 1.1 字級）。"
+   },
+   "weight:I1036:3114;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The 「Delete」 label in the bottom bar is drawn Regular (400); Figma uses SF Pro Semibold, whose Android equivalent is Roboto Medium (500), so it reads lighter than designed.",
+    "note_zh": "底部列的「Delete」標籤以 Regular（400）繪製；Figma 為 SF Pro Semibold，Android 對應 Roboto Medium（500），看起來比設計細。"
+   },
+   "position:1036:3123": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift comes from the different content above it.",
+    "note_zh": "本次檢查不判定文字本身的位置；位移來自上方內容不同。"
+   },
+   "weight:1036:3123": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is drawn Regular (400); Figma uses SF Pro Semibold, whose Android equivalent is Roboto Medium (500), so it reads lighter than designed.",
+    "note_zh": "「Cancel」以 Regular（400）繪製；Figma 為 SF Pro Semibold，Android 對應 Roboto Medium（500），看起來比設計細。"
+   },
+   "control:I1036:3110;12902:5607": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "control:I1036:3110;12395:9530": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "control:I1036:3111;12902:5607": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "control:I1036:3111;12395:9530": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "control:I1036:3112;12902:5607": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "control:I1036:3112;12395:9530": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:1036:3123": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE, the same blue as 「Select」); the Design draws it white, as a plain header action. Repeats in every edit-mode state.",
+    "note_zh": "「Cancel」為藍色（#2589FE，與「Select」同色）；Design 畫為白色的一般頁首操作。所有編輯模式狀態皆同。"
+   },
+   "colour:I1036:3108;12395:9370": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "colour:I1036:3109;12395:9370": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "colour:I1036:3110;12395:9370": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3111;12395:9370": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3112;12395:9370": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      96,
+      278,
+      28
+     ]
+    },
+    "note": "In edit mode Figma replaces the cloud-storage notice row with 「Select All」 and 「Cancel」; the app keeps the notice and puts 「Cancel」 beside it. Same in every edit-mode state.",
+    "note_zh": "編輯模式下 Figma 以「Select All」與「Cancel」取代雲端儲存提示列；App 保留提示文字，並把「Cancel」放在旁邊。所有編輯模式狀態皆同。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      327,
+      148,
+      24,
+      24
+     ]
+    },
+    "note": "Empty checkboxes at each card's top right and the greyed 「Delete」 bar with nothing selected match the Design.",
+    "note_zh": "各卡片右上角的空白勾選框，以及未選取時呈灰色的「Delete」列，皆與 Design 相符。"
+   }
+  },
+  "1036:3124": {
+   "state:1036:3124": {
+    "verdict": "ok",
+    "note": "Right page and state: the Image to Video Recent page (Figma draws the same layout for Cinematic Reel Creator) with two tasks instead of five samples; most Figma texts are sample dates and names.",
+    "note_zh": "頁面與狀態正確：Image to Video 的 Recent 頁（Figma 以 Cinematic Reel Creator 畫同一版面），只有兩筆任務而非五筆範例；多數 Figma 文字為範例日期與名稱。"
+   },
+   "missing:I1036:3126;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task names (「Breakthrough 1」, 「Custom 1」) sit where Figma draws its sample names.",
+    "note_zh": "範例內容：App 的任務名稱（「Breakthrough 1」、「Custom 1」）位於 Figma 範例名稱的位置。"
+   },
+   "missing:I1036:3126;12395:9390;576:13056": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "missing:I1036:3127;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task names (「Breakthrough 1」, 「Custom 1」) sit where Figma draws its sample names.",
+    "note_zh": "範例內容：App 的任務名稱（「Breakthrough 1」、「Custom 1」）位於 Figma 範例名稱的位置。"
+   },
+   "missing:I1036:3127;12395:9370;576:13056": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "missing:I1036:3128;12395:9367": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3128;12395:9368": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3128;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3129;12395:9367": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3129;12395:9368": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3129;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3130;12395:9367": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3130;12395:9368": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3130;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "copy:I1036:3136;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001); wording is not judged here.",
+    "note_zh": "標題為所開啟 Recent 頁的功能名稱（R-001）；用字不在本次判定範圍。"
+   },
+   "missing:1036:3139": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Edit mode shows no 「Select All」 / 「Deselect All」 button beside 「Cancel」 in any selection state (none, one or all cards selected), so the user must tick cards one by one. Same OS ticket already exists: DRA262609-0033 (QA Propose Won't Fix); recorded for the Design comparison, not to be refiled.",
+    "note_zh": "編輯模式在任何選取狀態（未選、選一張、全選）都沒有「Select All」／「Deselect All」按鈕，使用者只能逐張勾選。同 OS 已有工單 DRA262609-0033（QA Propose Won't Fix），此處僅供設計比對，不重複開單。"
+   },
+   "size:I1036:3126;12395:9387": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:3127;12395:9367": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:3132;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The 「Delete」 label is 10 dp in the app against 11 pt in Figma (the app's fixed dp size; the sp figure has the 1.1 font scale taken out).",
+    "note_zh": "「Delete」標籤 App 為 10 dp，Figma 為 11 pt（App 為固定 dp；sp 數字已扣除 1.1 字級）。"
+   },
+   "weight:I1036:3132;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The 「Delete」 label in the bottom bar is drawn Regular (400); Figma uses SF Pro Semibold, whose Android equivalent is Roboto Medium (500), so it reads lighter than designed.",
+    "note_zh": "底部列的「Delete」標籤以 Regular（400）繪製；Figma 為 SF Pro Semibold，Android 對應 Roboto Medium（500），看起來比設計細。"
+   },
+   "position:1036:3141": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift comes from the different content above it.",
+    "note_zh": "本次檢查不判定文字本身的位置；位移來自上方內容不同。"
+   },
+   "weight:1036:3141": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is drawn Regular (400); Figma uses SF Pro Semibold, whose Android equivalent is Roboto Medium (500), so it reads lighter than designed.",
+    "note_zh": "「Cancel」以 Regular（400）繪製；Figma 為 SF Pro Semibold，Android 對應 Roboto Medium（500），看起來比設計細。"
+   },
+   "colour:1036:3141": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE, the same blue as 「Select」); the Design draws it white, as a plain header action. Repeats in every edit-mode state.",
+    "note_zh": "「Cancel」為藍色（#2589FE，與「Select」同色）；Design 畫為白色的一般頁首操作。所有編輯模式狀態皆同。"
+   },
+   "padding:I1036:3126;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The date, name and tag column starts 8 dp after the thumbnail in the app (layout margin t8dp), Figma leaves 12 pt, so the text sits about 4 pt nearer the thumbnail. Same on every Recent task card.",
+    "note_zh": "日期、名稱與標籤欄在 App 中距縮圖 8 dp（版面邊距 t8dp），Figma 為 12 pt，文字約靠近縮圖 4 pt。所有 Recent 任務卡片皆同。"
+   },
+   "border:I1036:3126;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card: Figma draws it with a blue outline; the app keeps the same dark grey 1 pt outline (#1B1D21) as an unselected card and only dims it, so selection shows mainly through the tick.",
+    "note_zh": "已選取卡片：Figma 以藍色外框標示；App 維持與未選取相同的深灰 1 pt 外框（#1B1D21），只把卡片調暗，選取狀態主要靠勾選框辨識。"
+   },
+   "colour:I1036:3126;12395:9390": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "colour:I1036:3127;12395:9370": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "colour:I1036:3128;12395:9370": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3129;12395:9370": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3130;12395:9370": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      150,
+      742,
+      75,
+      40
+     ]
+    },
+    "note": "With one card selected the 「Delete」 icon and label turn white, as in the Design, and the ticked checkbox is blue.",
+    "note_zh": "選取一張卡片時「Delete」圖示與標籤轉為白色，與 Design 相同，勾選框為藍色。"
+   }
+  },
+  "1036:3142": {
+   "state:1036:3142": {
+    "verdict": "ok",
+    "note": "Right page and state: the Image to Video Recent page (Figma draws the same layout for Cinematic Reel Creator) with two tasks instead of five samples; most Figma texts are sample dates and names.",
+    "note_zh": "頁面與狀態正確：Image to Video 的 Recent 頁（Figma 以 Cinematic Reel Creator 畫同一版面），只有兩筆任務而非五筆範例；多數 Figma 文字為範例日期與名稱。"
+   },
+   "missing:I1036:3144;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task names (「Breakthrough 1」, 「Custom 1」) sit where Figma draws its sample names.",
+    "note_zh": "範例內容：App 的任務名稱（「Breakthrough 1」、「Custom 1」）位於 Figma 範例名稱的位置。"
+   },
+   "missing:I1036:3144;12395:9390;576:13056": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "missing:I1036:3145;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task names (「Breakthrough 1」, 「Custom 1」) sit where Figma draws its sample names.",
+    "note_zh": "範例內容：App 的任務名稱（「Breakthrough 1」、「Custom 1」）位於 Figma 範例名稱的位置。"
+   },
+   "missing:I1036:3145;12395:9390;576:13056": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "missing:I1036:3146;12395:9387": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3146;12395:9388": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3146;12395:9390;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3147;12395:9387": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3147;12395:9388": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3147;12395:9390;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3148;12395:9387": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3148;12395:9388": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "missing:I1036:3148;12395:9390;576:13056": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "copy:I1036:3154;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001); wording is not judged here.",
+    "note_zh": "標題為所開啟 Recent 頁的功能名稱（R-001）；用字不在本次判定範圍。"
+   },
+   "missing:1036:3157": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Edit mode shows no 「Select All」 / 「Deselect All」 button beside 「Cancel」 in any selection state (none, one or all cards selected), so the user must tick cards one by one. Same OS ticket already exists: DRA262609-0033 (QA Propose Won't Fix); recorded for the Design comparison, not to be refiled.",
+    "note_zh": "編輯模式在任何選取狀態（未選、選一張、全選）都沒有「Select All」／「Deselect All」按鈕，使用者只能逐張勾選。同 OS 已有工單 DRA262609-0033（QA Propose Won't Fix），此處僅供設計比對，不重複開單。"
+   },
+   "size:I1036:3144;12395:9387": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:3145;12395:9387": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1036:3150;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The 「Delete」 label is 10 dp in the app against 11 pt in Figma (the app's fixed dp size; the sp figure has the 1.1 font scale taken out).",
+    "note_zh": "「Delete」標籤 App 為 10 dp，Figma 為 11 pt（App 為固定 dp；sp 數字已扣除 1.1 字級）。"
+   },
+   "weight:I1036:3150;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The 「Delete」 label in the bottom bar is drawn Regular (400); Figma uses SF Pro Semibold, whose Android equivalent is Roboto Medium (500), so it reads lighter than designed.",
+    "note_zh": "底部列的「Delete」標籤以 Regular（400）繪製；Figma 為 SF Pro Semibold，Android 對應 Roboto Medium（500），看起來比設計細。"
+   },
+   "position:1036:3159": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift comes from the different content above it.",
+    "note_zh": "本次檢查不判定文字本身的位置；位移來自上方內容不同。"
+   },
+   "weight:1036:3159": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is drawn Regular (400); Figma uses SF Pro Semibold, whose Android equivalent is Roboto Medium (500), so it reads lighter than designed.",
+    "note_zh": "「Cancel」以 Regular（400）繪製；Figma 為 SF Pro Semibold，Android 對應 Roboto Medium（500），看起來比設計細。"
+   },
+   "colour:1036:3159": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE, the same blue as 「Select」); the Design draws it white, as a plain header action. Repeats in every edit-mode state.",
+    "note_zh": "「Cancel」為藍色（#2589FE，與「Select」同色）；Design 畫為白色的一般頁首操作。所有編輯模式狀態皆同。"
+   },
+   "padding:I1036:3144;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The date, name and tag column starts 8 dp after the thumbnail in the app (layout margin t8dp), Figma leaves 12 pt, so the text sits about 4 pt nearer the thumbnail. Same on every Recent task card.",
+    "note_zh": "日期、名稱與標籤欄在 App 中距縮圖 8 dp（版面邊距 t8dp），Figma 為 12 pt，文字約靠近縮圖 4 pt。所有 Recent 任務卡片皆同。"
+   },
+   "padding:I1036:3145;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The date, name and tag column starts 8 dp after the thumbnail in the app (layout margin t8dp), Figma leaves 12 pt, so the text sits about 4 pt nearer the thumbnail. Same on every Recent task card.",
+    "note_zh": "日期、名稱與標籤欄在 App 中距縮圖 8 dp（版面邊距 t8dp），Figma 為 12 pt，文字約靠近縮圖 4 pt。所有 Recent 任務卡片皆同。"
+   },
+   "border:I1036:3144;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card: Figma draws it with a blue outline; the app keeps the same dark grey 1 pt outline (#1B1D21) as an unselected card and only dims it, so selection shows mainly through the tick.",
+    "note_zh": "已選取卡片：Figma 以藍色外框標示；App 維持與未選取相同的深灰 1 pt 外框（#1B1D21），只把卡片調暗，選取狀態主要靠勾選框辨識。"
+   },
+   "border:I1036:3145;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card: Figma draws it with a blue outline; the app keeps the same dark grey 1 pt outline (#1B1D21) as an unselected card and only dims it, so selection shows mainly through the tick.",
+    "note_zh": "已選取卡片：Figma 以藍色外框標示；App 維持與未選取相同的深灰 1 pt 外框（#1B1D21），只把卡片調暗，選取狀態主要靠勾選框辨識。"
+   },
+   "colour:I1036:3144;12395:9390": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "colour:I1036:3145;12395:9390": {
+    "verdict": "question",
+    "note": "In edit mode the app hides 「View」 on every card, while the Video · 編輯模式 board (drawn before the model tag) keeps it. The card state table in Design Guideline · Cards decides whether unselect / select show a button; confirm with Design.",
+    "note_zh": "編輯模式下 App 隱藏所有卡片的「View」，而 Video · 編輯模式 畫板（早於 model 標籤）仍保留。卡片在 unselect / select 狀態是否顯示按鈕，以 Design Guideline · Cards 的狀態表為準，需與 Design 確認。"
+   },
+   "colour:I1036:3146;12395:9390": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3147;12395:9390": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   },
+   "colour:I1036:3148;12395:9390": {
+    "verdict": "n/a",
+    "note": "Only two tasks were on the account at capture (Breakthrough 1, Custom 1); the third to fifth cards Figma draws have no counterpart. Not a defect.",
+    "note_zh": "擷取時帳號只有兩筆任務（Breakthrough 1、Custom 1），Figma 畫的第三到第五張卡片在 App 上沒有對應，不是缺陷。"
+   }
+  },
+  "1036:3224": {
+   "extra:more": {
+    "verdict": "n/a",
+    "note": "Other screen: the Image to Video result page against the Cinematic Reel Creator frame.",
+    "note_zh": "不同畫面：Image to Video 結果頁對 Cinematic Reel Creator 畫面。"
+   },
+   "unspecced:report_button": {
+    "verdict": "n/a",
+    "note": "The capture is the Image to Video result page; the frame draws the Cinematic Reel Creator result page (other feature's page, a different layout), so its controls are not comparable.",
+    "note_zh": "擷取的是 Image to Video 結果頁，畫面為 Cinematic Reel Creator 結果頁（另一功能、不同版面），控制項無法比較。"
+   }
+  },
+  "1786:18192": {
+   "missing:I1786:18192;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task name sits where Figma draws 「Template name 0816」.",
+    "note_zh": "範例內容：App 的任務名稱位於 Figma「Template name 0816」的位置。"
+   },
+   "missing:I1786:18192;14604:2658;623:14754": {
+    "verdict": "ok",
+    "note": "Sample model name: the app's tag reads 「Kling 4.0」, the model chosen for Custom 1, in the same grey tag under the name.",
+    "note_zh": "範例模型名稱：App 標籤顯示 Custom 1 所選模型「Kling 4.0」，同樣位於名稱下方的灰色標籤。"
+   },
+   "size:I1786:18192;12395:9339": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1786:18192;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "The app sets 14 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 14 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 14 dp（固定 dp，不隨手機字級縮放），與 Figma 的 14 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "extra:kling #": {
+    "verdict": "ok",
+    "note": "「Kling 4.0」 is this card's model tag (the Figma sample shows 「GPT-Image-2.5 Sunburst」).",
+    "note_zh": "「Kling 4.0」為本卡片的模型標籤（Figma 範例為「GPT-Image-2.5 Sunburst」）。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      120,
+      52,
+      134,
+      20
+     ]
+    },
+    "note": "The model tag matches the Design: dark grey fill #252C36, 20 pt high, 4 pt corners, 60 pt minimum width, 10 pt Regular light grey text #CCD5E1, 6 pt under the name; the card stays 120 pt tall.",
+    "note_zh": "模型標籤與 Design 相符：深灰底 #252C36、高 20 pt、圓角 4 pt、最小寬 60 pt、10 pt Regular 淺灰文字 #CCD5E1、距名稱 6 pt；卡片維持 120 pt 高。"
+   }
+  },
+  "1786:18208": {
+   "missing:I1786:18208;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the app's task name sits where Figma draws 「Template name 0816」.",
+    "note_zh": "範例內容：App 的任務名稱位於 Figma「Template name 0816」的位置。"
+   },
+   "size:I1786:18208;12395:9339": {
+    "verdict": "ok",
+    "note": "The app sets 12 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 12 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 12 dp（固定 dp，不隨手機字級縮放），與 Figma 的 12 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "size:I1786:18208;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "The app sets 14 dp (a fixed dp size, not scaled with the phone's font size), the same as Figma's 14 pt; the lower sp figure only reflects the phone's 1.1 font scale being taken out.",
+    "note_zh": "App 設定為 14 dp（固定 dp，不隨手機字級縮放），與 Figma 的 14 pt 相同；量測到較小的 sp 只是扣掉手機 1.1 字級後的數字。"
+   },
+   "extra:kling #": {
+    "verdict": "ok",
+    "note": "「Kling 4.0」 belongs to the Custom 1 card below; the template card (Breakthrough 1) correctly shows no tag.",
+    "note_zh": "「Kling 4.0」屬於下方 Custom 1 卡片；範本卡片（Breakthrough 1）正確地沒有標籤。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      0,
+      0,
+      343,
+      120
+     ]
+    },
+    "note": "The template card (Breakthrough 1) has no model line and no empty gap, and keeps the 120 pt height, as the 「無 model」 card in the Design.",
+    "note_zh": "範本卡片（Breakthrough 1）沒有模型列也沒有空行，維持 120 pt 高，與 Design 的「無 model」卡片相同。"
+   }
+  }
+ }
+}

@@ -1,0 +1,490 @@
+{
+ "screens": {
+  "1106:5162": {
+   "copy:I1106:5166;48:7582": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet, which covers it on both sides. Its words and place are judged on the template page screen (107:2500), where it is visible.",
+    "note_zh": "這段文字在照片建議面板下方的範本卡片上，兩邊都被面板蓋住。文字與位置在看得到它的範本頁畫面（107:2500）上判定。"
+   },
+   "copy:I1106:5166;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet, which covers it on both sides. Its words and place are judged on the template page screen (107:2500), where it is visible.",
+    "note_zh": "這段文字在照片建議面板下方的範本卡片上，兩邊都被面板蓋住。文字與位置在看得到它的範本頁畫面（107:2500）上判定。"
+   },
+   "position:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "The chip follows the template card behind the dimmed backdrop: the app draws the card narrower and about 15 pt higher than Figma (also on the template page), and the chip sits in the card's top-left corner as drawn. No own offset; the card's size is a template page matter.",
+    "note_zh": "這個標籤跟著暗化背景後方的範本卡片：App 畫的卡片比 Figma 窄、約高 15 pt（範本頁也一樣），標籤位在卡片左上角，和 Design 相同。本身沒有偏移；卡片尺寸屬範本頁的問題。"
+   },
+   "size:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet's dimmed backdrop; it is judged on the template page (107:2500).",
+    "note_zh": "這段文字在照片建議面板的暗色遮罩下方的範本卡片上；改在範本頁（107:2500）判斷。"
+   },
+   "position:I1106:5166;48:7581": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet, which covers it on both sides. Its words and place are judged on the template page screen (107:2500), where it is visible.",
+    "note_zh": "這段文字在照片建議面板下方的範本卡片上，兩邊都被面板蓋住。文字與位置在看得到它的範本頁畫面（107:2500）上判定。"
+   },
+   "size:I1106:5166;48:7581": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet's dimmed backdrop; it is judged on the template page (107:2500).",
+    "note_zh": "這段文字在照片建議面板的暗色遮罩下方的範本卡片上；改在範本頁（107:2500）判斷。"
+   },
+   "position:I1106:5166;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet, which covers it on both sides. Its words and place are judged on the template page screen (107:2500), where it is visible.",
+    "note_zh": "這段文字在照片建議面板下方的範本卡片上，兩邊都被面板蓋住。文字與位置在看得到它的範本頁畫面（107:2500）上判定。"
+   },
+   "size:I1106:5166;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet's dimmed backdrop; it is judged on the template page (107:2500).",
+    "note_zh": "這段文字在照片建議面板的暗色遮罩下方的範本卡片上；改在範本頁（107:2500）判斷。"
+   },
+   "size:I1106:5373;13177:18038": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "size:I1106:5373;13177:18042": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "size:I1106:5373;13177:18046": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "position:I1106:5373;13177:18049": {
+    "verdict": "ok",
+    "note": "The caption is centred under its photo as in Figma. It is 6 pt further left only because the app's photo tiles are about 3 pt narrower (135 pt against 138 pt), so the second and third columns start a little further left; the caption follows its tile. Down, the difference is the measured box height, not the place.",
+    "note_zh": "圖說和 Figma 一樣置中在照片下方。偏左 6 pt 只是因為 App 的照片圖塊窄了約 3 pt（135 pt 對 138 pt），第二、三欄因此稍微往左；圖說跟著圖塊走。上下的差異來自量測框高度，不是位置。"
+   },
+   "size:I1106:5373;13177:18049": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "position:I1106:5373;13177:18052": {
+    "verdict": "ok",
+    "note": "The 「Avoid」 heading starts where the Design puts it (about 1 pt right of Figma, after the same red bar). The measured box also took in the red bar, which made it look 11 pt left. Down it is within 4 pt.",
+    "note_zh": "「Avoid」標題的起點和 Design 相同（在同樣的紅色線條後，比 Figma 偏右約 1 pt）。量測框把紅色線條也算進去，才像偏左 11 pt。上下差在 4 pt 內。"
+   },
+   "size:I1106:5373;13177:18052": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "size:I1106:5373;13177:18056": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "position:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "The caption is centred under its photo as in Figma. It is 6 pt further left only because the app's photo tiles are about 3 pt narrower (135 pt against 138 pt), so the second and third columns start a little further left; the caption follows its tile. Down, the difference is the measured box height, not the place.",
+    "note_zh": "圖說和 Figma 一樣置中在照片下方。偏左 6 pt 只是因為 App 的照片圖塊窄了約 3 pt（135 pt 對 138 pt），第二、三欄因此稍微往左；圖說跟著圖塊走。上下的差異來自量測框高度，不是位置。"
+   },
+   "size:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "size:I1106:5373;13177:18062": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "size:I1106:5373;13177:18063;315:8365": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "padding:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "Measured on the pixels, the 「View photo tips」 chip keeps the Design's insets: about 25 pt from the chip's left edge to the words (lightbulb icon included) against 27 pt, and 8 pt on the right against 9.5 pt.",
+    "note_zh": "以像素量測，「View photo tips」標籤的內距與 Design 一致：左緣到文字（含燈泡圖示）約 25 pt（Design 27 pt），右側 8 pt（Design 9.5 pt）。"
+   },
+   "padding:I1106:5166;48:7581": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet's dimmed backdrop; it is judged on the template page (107:2500).",
+    "note_zh": "這段文字在照片建議面板的暗色遮罩下方的範本卡片上；改在範本頁（107:2500）判斷。"
+   },
+   "align:I1106:5166;48:7582": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet's dimmed backdrop; it is judged on the template page (107:2500).",
+    "note_zh": "這段文字在照片建議面板的暗色遮罩下方的範本卡片上；改在範本頁（107:2500）判斷。"
+   },
+   "padding:I1106:5166;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "This text is on the template card under the photo tips sheet's dimmed backdrop; it is judged on the template page (107:2500).",
+    "note_zh": "這段文字在照片建議面板的暗色遮罩下方的範本卡片上；改在範本頁（107:2500）判斷。"
+   },
+   "align:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "Centred under its picture in both (centre about 236 pt in the app against the picture's 237.5 pt); the measure compared it with the Design's picture position.",
+    "note_zh": "兩者都置中於圖片下方（App 文字中心約 236 pt，圖片中心 237.5 pt）；量測是拿 Design 的圖片位置比較。"
+   }
+  },
+  "185:13809": {
+   "state:185:13809": {
+    "verdict": "ok",
+    "note": "The capture is this frame's state: the 「What is Cinematic Reel Creator?」 tutorial sheet is open over the template page, with the same title, subtitle and close button. The Figma texts not found are on the card behind the sheet.",
+    "note_zh": "擷取畫面就是此畫面的狀態：範本頁上方開著「What is Cinematic Reel Creator?」教學面板，標題、副標與關閉鈕都相同。找不到的 Figma 文字位於面板後方的卡片上。"
+   },
+   "copy:I185:13813;48:7581": {
+    "verdict": "n/a",
+    "note": "Template card text behind the 「What is Cinematic Reel Creator?」 tutorial, which covers it. The frame draws the 「Soulful Indie Cinema」 sample template, which is not in the app (the app shows Micro Cinema). The card's words are judged on the template page screen (107:2500).",
+    "note_zh": "範本卡片文字位於「What is Cinematic Reel Creator?」教學畫面後方，被它蓋住。frame 畫的是範例範本「Soulful Indie Cinema」，App 中沒有這個範本（App 顯示 Micro Cinema）。卡片文字在範本頁畫面（107:2500）上判定。"
+   },
+   "missing:I185:13813;48:7582": {
+    "verdict": "ok",
+    "note": "The Design's description belongs to the Soulful Indie Cinema template behind the sheet; the app shows another template there: sample content.",
+    "note_zh": "Design 的描述屬於面板後方的 Soulful Indie Cinema 範本；App 在該處顯示另一個範本：屬範例內容。"
+   },
+   "copy:I185:13813;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "Template card text behind the 「What is Cinematic Reel Creator?」 tutorial, which covers it. The frame draws the 「Soulful Indie Cinema」 sample template, which is not in the app (the app shows Micro Cinema). The card's words are judged on the template page screen (107:2500).",
+    "note_zh": "範本卡片文字位於「What is Cinematic Reel Creator?」教學畫面後方，被它蓋住。frame 畫的是範例範本「Soulful Indie Cinema」，App 中沒有這個範本（App 顯示 Micro Cinema）。卡片文字在範本頁畫面（107:2500）上判定。"
+   },
+   "size:I185:13813;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "This text is on the template card covered by the tutorial sheet; it is judged on the template page (107:2500).",
+    "note_zh": "這段文字在被教學面板蓋住的範本卡片上；改在範本頁（107:2500）判斷。"
+   },
+   "padding:I185:13813;48:7581": {
+    "verdict": "n/a",
+    "note": "Measured against a different template's text behind the tutorial sheet; not comparable here.",
+    "note_zh": "量測對象是教學面板後方另一個範本的文字，此處無法比較。"
+   },
+   "align:I185:13813;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "This text is on the template card covered by the tutorial sheet; it is judged on the template page (107:2500).",
+    "note_zh": "這段文字在被教學面板蓋住的範本卡片上；改在範本頁（107:2500）判斷。"
+   },
+   "visual:r1": {
+    "verdict": "bug",
+    "note": "The tutorial video is wider than drawn: about 24 pt from each side of the sheet against 32 pt in the Design, and correspondingly taller (about 436 pt against 414 pt).",
+    "note_zh": "教學影片比 Design 寬：距面板兩側約 24 pt（Design 為 32 pt），高度也相應變高（約 436 pt，Design 414 pt）。",
+    "severity": "cosmetic",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      32,
+      331,
+      311,
+      414
+     ]
+    }
+   }
+  },
+  "107:2500": {
+   "copy:I107:2504;48:7582": {
+    "verdict": "ok",
+    "note": "Template description, CMS content: the app ends it with a full stop, as the newer CMS template description sheet (2026-11-25) writes it; the Figma frame drew it without one. Same words otherwise.",
+    "note_zh": "範本描述屬 CMS 內容：App 句尾有句號，和較新的 CMS 範本描述表（2026-11-25）一致；Figma frame 畫的沒有句號。其餘文字相同。"
+   },
+   "copy:I107:2504;52:7643;11115:4628": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The template card's button reads 「Import a photo」 in sentence case; the Design (and the iOS app) write it in title case, 「Import a Photo」. Same on every template card in the carousel.",
+    "note_zh": "範本卡片的按鈕顯示「Import a photo」（句首大寫）；Design（以及 iOS App）寫的是每字首大寫的「Import a Photo」。輪播中每張範本卡片都一樣。"
+   },
+   "size:I107:2504;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "size:I107:2504;48:7581": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "size:I107:2504;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Drawn at the Design's size: the app fixes this text's size to Figma's points, so it reads the same as the frame; the lower number only reflects the phone's font scale 1.1 not being applied.",
+    "note_zh": "畫出來的大小與 Design 相同：App 把這段文字固定為 Figma 的點數，看起來與畫面一致；數字較小只是因為沒有套用手機的字型縮放 1.1。"
+   },
+   "unspecced:btn_mute": {
+    "verdict": "ok",
+    "note": "This is the preview's sound button, which the Design draws at the preview's bottom-right; it sits a little higher because the app's preview is shorter.",
+    "note_zh": "這是預覽的聲音按鈕，Design 畫在預覽右下角；因 App 的預覽較矮而略高。"
+   },
+   "unspecced:176,704": {
+    "verdict": "ok",
+    "note": "These are the page dots under the card, which the Design draws; the app shows 6 dots because the CMS has 6 templates (5 in the Design): content.",
+    "note_zh": "這些是卡片下方的頁面圓點，Design 有畫；App 顯示 6 個是因 CMS 有 6 個範本（Design 為 5 個）：屬內容。"
+   },
+   "unspecced:184,704": {
+    "verdict": "ok",
+    "note": "These are the page dots under the card, which the Design draws; the app shows 6 dots because the CMS has 6 templates (5 in the Design): content.",
+    "note_zh": "這些是卡片下方的頁面圓點，Design 有畫；App 顯示 6 個是因 CMS 有 6 個範本（Design 為 5 個）：屬內容。"
+   },
+   "unspecced:200,704": {
+    "verdict": "ok",
+    "note": "These are the page dots under the card, which the Design draws; the app shows 6 dots because the CMS has 6 templates (5 in the Design): content.",
+    "note_zh": "這些是卡片下方的頁面圓點，Design 有畫；App 顯示 6 個是因 CMS 有 6 個範本（Design 為 5 個）：屬內容。"
+   },
+   "unspecced:216,704": {
+    "verdict": "ok",
+    "note": "These are the page dots under the card, which the Design draws; the app shows 6 dots because the CMS has 6 templates (5 in the Design): content.",
+    "note_zh": "這些是卡片下方的頁面圓點，Design 有畫；App 顯示 6 個是因 CMS 有 6 個範本（Design 為 5 個）：屬內容。"
+   },
+   "padding:I107:2504;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "Measured on the pixels, the 「View photo tips」 chip keeps the Design's insets: about 25 pt from the chip's left edge to the words (lightbulb icon included) against 27 pt, and 8 pt on the right against 9.5 pt.",
+    "note_zh": "以像素量測，「View photo tips」標籤的內距與 Design 一致：左緣到文字（含燈泡圖示）約 25 pt（Design 27 pt），右側 8 pt（Design 9.5 pt）。"
+   },
+   "padding:I107:2504;48:7581": {
+    "verdict": "ok",
+    "note": "The measure took the full-width title area as the box. The title sits about 18 pt under the preview against 15 pt in the Design, which follows from the card's other proportions (raised on the card).",
+    "note_zh": "量測把整列標題區當成外框。標題距預覽約 18 pt（Design 15 pt），這是卡片比例不同造成的（已在卡片項目提出）。"
+   },
+   "align:I107:2504;48:7582": {
+    "verdict": "ok",
+    "note": "The description is left-aligned in both, about 13 pt in from the card edge against 16 pt; the Design does not centre it. The narrower card makes it wrap one word earlier.",
+    "note_zh": "描述在兩者都靠左對齊，距卡片邊緣約 13 pt（Design 16 pt）；Design 並未置中。卡片較窄使換行提早一個字。"
+   },
+   "align:I107:2504;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "The icon and label are centred together in the pill in both; insets match (about 18 pt left of the icon and 16 pt right of the label, as in the Design).",
+    "note_zh": "兩者的圖示與文字都一起置中於膠囊按鈕；內距一致（圖示左側約 18 pt、文字右側約 16 pt，與 Design 相同）。"
+   },
+   "visual:1": {
+    "verdict": "bug",
+    "note": "The template card is narrower than drawn: about 274 pt wide against 298 pt, with nearly the same height, so the preview is shorter (about 371 pt against 400 pt) and the neighbouring cards show more at the sides. The app seems to size the card from the screen height rather than its width.",
+    "note_zh": "範本卡片比 Design 窄：寬約 274 pt（Design 298 pt），高度幾乎相同，因此預覽較矮（約 371 pt，Design 400 pt），兩側相鄰卡片露出較多。App 似乎依螢幕高度而非寬度決定卡片大小。",
+    "severity": "minor",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      37.5,
+      132.5,
+      300,
+      561.5
+     ]
+    }
+   }
+  },
+  "229:16457": {},
+  "107:2556": {
+   "visual:r2": {
+    "verdict": "question",
+    "note": "The Design draws this Add Media room on a dark navy background (about #0B1A2E); the app uses the standard near-black media room. Is the navy look intended for the Cinematic Reel Creator entry, or does the shared room's look apply?",
+    "note_zh": "Design 將此 Add Media 畫面畫成深藍底（約 #0B1A2E）；App 使用一般媒體庫的近黑底。深藍外觀是 Cinematic Reel Creator 入口專用，還是沿用共用媒體庫的外觀？",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      0,
+      375,
+      812
+     ]
+    }
+   },
+   "visual:r3": {
+    "verdict": "ok",
+    "note": "The app adds a 「?」 button beside the camera button, which this Design does not draw; it is the photo tips entry the newer PM spec adds (R-004), so it is expected.",
+    "note_zh": "App 在相機鈕旁多了「?」按鈕，此 Design 沒有畫；這是較新的 PM 規格加入的照片建議入口（R-004），屬預期。",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      285,
+      46,
+      24,
+      24
+     ]
+    }
+   }
+  },
+  "361:16292": {
+   "state:361:16292": {
+    "verdict": "ok",
+    "note": "Only the sale countdown kept ticking; the Cinematic Reel Creator tile, this feature's part of the Launcher, was still and is shown with the same icon and two-line label. The rest of the Launcher (seasonal layout) is other features.",
+    "note_zh": "只有特賣倒數在跳動；本功能在 Launcher 上的部分「Cinematic Reel Creator」圖塊是靜止的，圖示與兩行標籤都相同。Launcher 其他部分（節慶版面）屬其他功能。"
+   },
+   "visual:r4": {
+    "verdict": "ok",
+    "note": "The Design puts a 「NEW」 badge on the Cinematic Reel Creator tile; the app shows none (the badge is on AI Mini Drama). Launcher HOT / NEW badges are set from the server per campaign, so this is content, not layout.",
+    "note_zh": "Design 在 Cinematic Reel Creator 圖塊上放了「NEW」標記；App 沒有（標記在 AI Mini Drama）。Launcher 的 HOT / NEW 標記由伺服器依活動設定，屬內容而非版面。",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      282,
+      207,
+      74,
+      93
+     ]
+    }
+   }
+  },
+  "240:6516": {
+   "visual:r5": {
+    "verdict": "question",
+    "note": "The Design draws an 「Edit another one」 button at the bottom of the task list; the app's task list (opened from the history button, one finished task) has none. 107:2653, the same list without the button, matches the app; which entry should show the button?",
+    "note_zh": "Design 在任務清單底部畫了「Edit another one」按鈕；App 的任務清單（從歷史按鈕開啟，一個已完成任務）沒有。沒有此按鈕的同一清單 107:2653 與 App 相符；哪個入口應顯示此按鈕？",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      722,
+      294,
+      43
+     ]
+    }
+   },
+   "visual:r6": {
+    "verdict": "bug",
+    "note": "The task card stacks date, template name and length on three lines in the Design (「2026/06/06」, name, 「00:12」); the app puts the length on the date line (「2026/11/30 · 0:08」) and shows two lines. Same on 107:2653 and 110:15624.",
+    "note_zh": "任務卡片在 Design 中分三行顯示日期、範本名稱與長度（「2026/06/06」、名稱、「00:12」）；App 把長度放在日期那一行（「2026/11/30 · 0:08」），只顯示兩行。 107:2653 與 110:15624 相同。",
+    "severity": "cosmetic",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      136,
+      152,
+      129,
+      53
+     ]
+    }
+   }
+  },
+  "107:2653": {
+   "visual:r7": {
+    "verdict": "bug",
+    "note": "The task card stacks date, template name and length on three lines in the Design (「2026/06/06」, name, 「00:12」); the app puts the length on the date line (「2026/11/30 · 0:08」) and shows two lines. Same on 110:15624 and 240:6516.",
+    "note_zh": "任務卡片在 Design 中分三行顯示日期、範本名稱與長度（「2026/06/06」、名稱、「00:12」）；App 把長度放在日期那一行（「2026/11/30 · 0:08」），只顯示兩行。 110:15624 與 240:6516 相同。",
+    "severity": "cosmetic",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      136,
+      152,
+      129,
+      53
+     ]
+    }
+   },
+   "visual:r8": {
+    "verdict": "bug",
+    "note": "The storage note and the task card start about 16 pt lower than drawn (the note's first line at about 118 pt against 102 pt under the same title bar). Same on 110:15624 and 240:6516.",
+    "note_zh": "儲存說明與任務卡片比 Design 低約 16 pt（同樣的標題列下，說明第一行約在 118 pt，Design 為 102 pt）。110:15624 與 240:6516 相同。",
+    "severity": "cosmetic",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      96,
+      272,
+      27
+     ]
+    }
+   }
+  },
+  "110:15624": {
+   "visual:r6": {
+    "verdict": "bug",
+    "note": "The task card stacks date, template name and length on three lines in the Design (「2026/06/06」, name, 「00:12」); the app puts the length on the date line (「2026/11/30 · 0:08」) and shows two lines. The processing state (「Processing…」 over the thumbnail, progress bar, minutes left) otherwise matches. Same on 107:2653 and 240:6516.",
+    "note_zh": "任務卡片在 Design 中分三行顯示日期、範本名稱與長度（「2026/06/06」、名稱、「00:12」）；App 把長度放在日期那一行（「2026/11/30 · 0:08」），只顯示兩行。 處理中狀態（縮圖上的「Processing…」、進度條、剩餘分鐘）其餘相符。107:2653 與 240:6516 相同。",
+    "severity": "cosmetic",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      136,
+      152,
+      129,
+      53
+     ]
+    }
+   }
+  },
+  "107:2615": {
+   "unspecced:btn_mute": {
+    "verdict": "ok",
+    "note": "This is the preview's sound button, which the Design draws at the preview's bottom-right; same control, slightly higher because the preview ends higher.",
+    "note_zh": "這是預覽的聲音按鈕，Design 畫在預覽右下角；同一個控制項，因預覽較早結束而略高。"
+   },
+   "visual:r9": {
+    "verdict": "bug",
+    "note": "The 「Generate」 button is wider than drawn: about 24 pt from each screen edge against 43 pt in the Design (327 pt wide against 293 pt).",
+    "note_zh": "「Generate」按鈕比 Design 寬：距螢幕兩側約 24 pt（Design 43 pt），寬約 327 pt（Design 293 pt）。",
+    "severity": "cosmetic",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      43,
+      732,
+      293,
+      43
+     ]
+    }
+   }
+  },
+  "107:2821": {},
+  "107:2804": {},
+  "107:2675": {
+   "visual:r10": {
+    "verdict": "question",
+    "note": "「Share to」 offers YouTube, Facebook and More in a panel that hugs them; the Design draws a full-width scrolling row of Shorts, Youtube, TikTok, IG Reels and Instagram. Does the Android list depend on the apps installed or the region, or should it match the Design?",
+    "note_zh": "「Share to」只提供 YouTube、Facebook 與 More，面板依內容縮窄；Design 畫的是滿版可捲動的一列：Shorts、Youtube、TikTok、IG Reels、Instagram。Android 清單是否依已安裝的 App 或地區而定，還是應與 Design 相同？",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      565,
+      359,
+      79
+     ]
+    }
+   }
+  },
+  "111:24942": {
+   "visual:r11": {
+    "verdict": "question",
+    "note": "The preview behind 「Tap to Edit」 is black with only the PowerDirector watermark; the Design shows the generated video's frame. Check whether the clip fails to draw when Add Text is opened from the result page, or the playhead is on a black frame.",
+    "note_zh": "「Tap to Edit」後方的預覽是黑色，只有 PowerDirector 浮水印；Design 顯示生成影片的畫面。請確認從結果頁開啟 Add Text 時影片是否沒有繪出，或播放位置剛好在黑畫面。",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      68,
+      44,
+      239,
+      425
+     ]
+    }
+   },
+   "visual:r12": {
+    "verdict": "question",
+    "note": "The Design starts the title template categories with a search button and a divider before 「Favorite」; the app's row starts at 「Favorites」 with no search. This is the editor's shared title panel: is search dropped there on purpose?",
+    "note_zh": "Design 的標題範本分類列以搜尋鈕與分隔線開頭，接著是「Favorite」；App 的分類列從「Favorites」開始，沒有搜尋。這是編輯器共用的標題面板：是否刻意移除搜尋？",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      20,
+      575,
+      20,
+      22
+     ]
+    }
+   }
+  },
+  "111:24460": {
+   "visual:r13": {
+    "verdict": "bug",
+    "note": "The By Theme and By Mood tile grids do not reach the right margin: 16 pt on the left but about 25 pt on the right, while the Design (and the Personal Library row below) keeps 16 pt on both sides. The tiles' content (themes and moods) is from the server.",
+    "note_zh": "By Theme 與 By Mood 圖塊格線沒有延伸到右邊界：左側 16 pt，右側約 25 pt；Design（以及下方的 Personal Library 列）兩側都是 16 pt。圖塊內容（主題、情緒）來自伺服器。",
+    "severity": "cosmetic",
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      244,
+      342,
+      132
+     ]
+    }
+   }
+  }
+ }
+}

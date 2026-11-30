@@ -1104,7 +1104,7 @@ function scope() {
       n++;
     }
     const plan = buildPlan(feature, pl, { skip: [...skip], skipReason: old.skip_reason ?? undefined, reasons,
-      review: reviewed ? { at: day, by: 'user', ids: old.screens.map((s: any) => s.id) } : old.scope_review, included: [...included] });
+      review: reviewed ? { at: day, by: 'user', ids: old.screens.map((s: any) => s.id) } : old.scope_review, included: [...included], asScreens: old.as_screens });
     console.log(`${pl}: ${n} change(s)${reviewed ? ', scope marked reviewed' : ''}; ${summary(plan)}`);
   }
 }

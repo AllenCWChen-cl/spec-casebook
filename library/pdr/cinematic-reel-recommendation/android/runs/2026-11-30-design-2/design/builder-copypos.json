@@ -1,0 +1,72 @@
+{
+ "screens": {
+  "107:2500": {
+   "copy:I107:2504;48:7582": {
+    "verdict": "ok",
+    "note": "The template description comes from the CMS (R-031); the app's text is Figma's word for word plus a closing full stop, which is content, not app copy.",
+    "note_zh": "範本描述來自 CMS（R-031）；App 的文字與 Figma 逐字相同，只多了句號，屬於內容而非 App 文案。"
+   },
+   "copy:I107:2504;52:7643;11115:4628": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The template card's button reads 「Import a photo」; the Design (and the spec) write 「Import a Photo」 with a capital P. Same on every template card.",
+    "note_zh": "範本卡片的按鈕寫「Import a photo」；Design（及規格）寫「Import a Photo」（大寫 P）。每張範本卡片皆同。"
+   }
+  },
+  "185:13809": {
+   "copy:I185:13813;48:7581": {
+    "verdict": "ok",
+    "note": "Template card behind the tutorial sheet: Figma shows the sample template 「Soulful Indie Cinema」, the app another template's card (sample content), mostly covered by the sheet.",
+    "note_zh": "教學底板後方的範本卡片：Figma 顯示範例範本「Soulful Indie Cinema」，App 顯示另一個範本的卡片（範例內容），大部分被底板遮住。"
+   },
+   "copy:I185:13813;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Same 「Import a photo」 label on the template card behind the sheet, dimmed; the capitalisation is reported once, on the template page 107:2500.",
+    "note_zh": "與被底板遮住、變暗的範本卡片上同一個「Import a photo」按鈕；大小寫差異只在範本頁 107:2500 回報一次。"
+   }
+  },
+  "1106:5162": {
+   "copy:I1106:5166;48:7582": {
+    "verdict": "ok",
+    "note": "The template description comes from the CMS (R-031); the app's text is Figma's word for word plus a closing full stop, which is content, not app copy.",
+    "note_zh": "範本描述來自 CMS（R-031）；App 的文字與 Figma 逐字相同，只多了句號，屬於內容而非 App 文案。"
+   },
+   "copy:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Same 「Import a photo」 label on the template card behind the sheet, dimmed; the capitalisation is reported once, on the template page 107:2500.",
+    "note_zh": "與被底板遮住、變暗的範本卡片上同一個「Import a photo」按鈕；大小寫差異只在範本頁 107:2500 回報一次。"
+   },
+   "position:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "「View photo tips」 is on the template card behind the photo-tips sheet; it moved because the card is narrower and its text area taller than Figma's, both already reported on the template page 107:2500.",
+    "note_zh": "「View photo tips」位於照片提示底板後方的範本卡片上；位移是因為卡片比 Figma 窄、文字區較高，兩者已在範本頁 107:2500 回報。"
+   },
+   "position:I1106:5166;48:7581": {
+    "verdict": "ok",
+    "note": "「Micro Cinema」 is on the template card behind the photo-tips sheet; it moved because the card is narrower and its text area taller than Figma's, both already reported on the template page 107:2500.",
+    "note_zh": "「Micro Cinema」位於照片提示底板後方的範本卡片上；位移是因為卡片比 Figma 窄、文字區較高，兩者已在範本頁 107:2500 回報。"
+   },
+   "position:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "「Import a photo」 is on the template card behind the photo-tips sheet; it moved because the card is narrower and its text area taller than Figma's, both already reported on the template page 107:2500.",
+    "note_zh": "「Import a photo」位於照片提示底板後方的範本卡片上；位移是因為卡片比 Figma 窄、文字區較高，兩者已在範本頁 107:2500 回報。"
+   },
+   "position:I1106:5373;13177:18049": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "In the photo-tips sheet the second column sits about 4–6 pt left of Figma's: each photo tile is about 135 pt wide where Figma draws 138 pt (same 12 pt gap), so 「Rich Visual Details」 and 「Visible Text or Logos」, centred under their tiles, move left with them.",
+    "note_zh": "照片提示底板的第二欄比 Figma 偏左約 4–6 pt：每張照片方塊寬約 135 pt，Figma 為 138 pt（間距同為 12 pt），因此置中於方塊下方的「Rich Visual Details」與「Visible Text or Logos」跟著左移。"
+   },
+   "position:I1106:5373;13177:18052": {
+    "verdict": "ok",
+    "note": "「Avoid」 is where Figma puts it: on the screenshot its letters start about 34 pt from the left as in Figma (33 pt); the flagged shift is the text view's box, which is wider than its letters.",
+    "note_zh": "「Avoid」位置與 Figma 相同：截圖上文字起點距左約 34 pt，Figma 為 33 pt；標出的偏移是文字元件框比字形寬所致。"
+   },
+   "position:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "「Visible Text or Logos」 moved left with its narrower photo tile; reported once, on 「Rich Visual Details」.",
+    "note_zh": "「Visible Text or Logos」隨較窄的照片方塊左移；已在「Rich Visual Details」項目回報一次。"
+   }
+  }
+ }
+}

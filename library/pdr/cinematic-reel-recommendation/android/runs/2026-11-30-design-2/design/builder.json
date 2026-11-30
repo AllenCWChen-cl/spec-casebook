@@ -1,0 +1,282 @@
+{
+ "screens": {
+  "1106:5162": {
+   "copy:I1106:5166;48:7582": {
+    "verdict": "ok",
+    "note": "The template description comes from the CMS (R-031); the app's text is Figma's word for word plus a closing full stop, which is content, not app copy.",
+    "note_zh": "範本描述來自 CMS（R-031）；App 的文字與 Figma 逐字相同，只多了句號，屬於內容而非 App 文案。"
+   },
+   "copy:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Same 「Import a photo」 label on the template card behind the sheet, dimmed; the capitalisation is reported once, on the template page 107:2500.",
+    "note_zh": "與被底板遮住、變暗的範本卡片上同一個「Import a photo」按鈕；大小寫差異只在範本頁 107:2500 回報一次。"
+   },
+   "position:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "「View photo tips」 is on the template card behind the photo-tips sheet; it moved because the card is narrower and its text area taller than Figma's, both already reported on the template page 107:2500.",
+    "note_zh": "「View photo tips」位於照片提示底板後方的範本卡片上；位移是因為卡片比 Figma 窄、文字區較高，兩者已在範本頁 107:2500 回報。"
+   },
+   "size:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 11 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 11 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "position:I1106:5166;48:7581": {
+    "verdict": "ok",
+    "note": "「Micro Cinema」 is on the template card behind the photo-tips sheet; it moved because the card is narrower and its text area taller than Figma's, both already reported on the template page 107:2500.",
+    "note_zh": "「Micro Cinema」位於照片提示底板後方的範本卡片上；位移是因為卡片比 Figma 窄、文字區較高，兩者已在範本頁 107:2500 回報。"
+   },
+   "size:I1106:5166;48:7581": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 18 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 18 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "position:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "「Import a photo」 is on the template card behind the photo-tips sheet; it moved because the card is narrower and its text area taller than Figma's, both already reported on the template page 107:2500.",
+    "note_zh": "「Import a photo」位於照片提示底板後方的範本卡片上；位移是因為卡片比 Figma 窄、文字區較高，兩者已在範本頁 107:2500 回報。"
+   },
+   "size:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 14 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 14 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "size:I1106:5373;13177:18038": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 14 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 14 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "size:I1106:5373;13177:18042": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 16 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 16 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "size:I1106:5373;13177:18046": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 12 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 12 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "position:I1106:5373;13177:18049": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "In the photo-tips sheet the second column sits about 4–6 pt left of Figma's: each photo tile is about 135 pt wide where Figma draws 138 pt (same 12 pt gap), so 「Rich Visual Details」 and 「Visible Text or Logos」, centred under their tiles, move left with them.",
+    "note_zh": "照片提示底板的第二欄比 Figma 偏左約 4–6 pt：每張照片方塊寬約 135 pt，Figma 為 138 pt（間距同為 12 pt），因此置中於方塊下方的「Rich Visual Details」與「Visible Text or Logos」跟著左移。"
+   },
+   "size:I1106:5373;13177:18049": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 12 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 12 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "position:I1106:5373;13177:18052": {
+    "verdict": "ok",
+    "note": "「Avoid」 is where Figma puts it: on the screenshot its letters start about 34 pt from the left as in Figma (33 pt); the flagged shift is the text view's box, which is wider than its letters.",
+    "note_zh": "「Avoid」位置與 Figma 相同：截圖上文字起點距左約 34 pt，Figma 為 33 pt；標出的偏移是文字元件框比字形寬所致。"
+   },
+   "size:I1106:5373;13177:18052": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 16 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 16 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "size:I1106:5373;13177:18056": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 12 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 12 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "position:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "「Visible Text or Logos」 moved left with its narrower photo tile; reported once, on 「Rich Visual Details」.",
+    "note_zh": "「Visible Text or Logos」隨較窄的照片方塊左移；已在「Rich Visual Details」項目回報一次。"
+   },
+   "size:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 12 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 12 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "size:I1106:5373;13177:18062": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 12 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 12 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "size:I1106:5373;13177:18063;315:8365": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 17 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 17 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "padding:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "This is the template card behind the photo-tips sheet, dimmed; it is judged on the template page (107:2500), not again here.",
+    "note_zh": "這是照片小提示面板後方、變暗的範本卡片；已在範本頁（107:2500）判定，此處不重複。"
+   },
+   "padding:I1106:5166;48:7581": {
+    "verdict": "ok",
+    "note": "This is the template card behind the photo-tips sheet, dimmed; it is judged on the template page (107:2500), not again here.",
+    "note_zh": "這是照片小提示面板後方、變暗的範本卡片；已在範本頁（107:2500）判定，此處不重複。"
+   },
+   "align:I1106:5166;48:7582": {
+    "verdict": "ok",
+    "note": "This is the template card behind the photo-tips sheet, dimmed; it is judged on the template page (107:2500), not again here.",
+    "note_zh": "這是照片小提示面板後方、變暗的範本卡片；已在範本頁（107:2500）判定，此處不重複。"
+   },
+   "padding:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "This is the template card behind the photo-tips sheet, dimmed; it is judged on the template page (107:2500), not again here.",
+    "note_zh": "這是照片小提示面板後方、變暗的範本卡片；已在範本頁（107:2500）判定，此處不重複。"
+   },
+   "align:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "Measured against the template card behind the sheet, not the label's own place. 「Visible Text or Logos」 is centred under its photo as Figma draws it.",
+    "note_zh": "量測誤用面板後方的範本卡片作為外框。「Visible Text or Logos」如 Figma 所畫，置中於其照片下方。"
+   }
+  },
+  "185:13809": {
+   "state:185:13809": {
+    "verdict": "ok",
+    "note": "The capture is this frame's state: the 「What is Cinematic Reel Creator?」 tutorial sheet open over the template page, from the ? button. The texts the check looked for are the template card hidden behind the sheet, which shows another sample template.",
+    "note_zh": "此擷取即本畫面狀態：由 ? 按鈕開啟、蓋在範本頁上的「What is Cinematic Reel Creator?」教學面板。檢查尋找的文字屬於面板後方被遮住的範本卡片，顯示的是另一個範例範本。"
+   },
+   "copy:I185:13813;48:7581": {
+    "verdict": "ok",
+    "note": "Template card behind the tutorial sheet: Figma shows the sample template 「Soulful Indie Cinema」, the app another template's card (sample content), mostly covered by the sheet.",
+    "note_zh": "教學底板後方的範本卡片：Figma 顯示範例範本「Soulful Indie Cinema」，App 顯示另一個範本的卡片（範例內容），大部分被底板遮住。"
+   },
+   "missing:I185:13813;48:7582": {
+    "verdict": "ok",
+    "note": "Template card behind the tutorial sheet: Figma shows the sample template 「Soulful Indie Cinema」, the app another template (sample content), mostly covered by the sheet. Not this sheet's design.",
+    "note_zh": "教學面板後方的範本卡片：Figma 為範例範本「Soulful Indie Cinema」，App 為另一個範本（範例內容），且大多被面板遮住。不屬於此面板的設計。"
+   },
+   "copy:I185:13813;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Same 「Import a photo」 label on the template card behind the sheet, dimmed; the capitalisation is reported once, on the template page 107:2500.",
+    "note_zh": "與被底板遮住、變暗的範本卡片上同一個「Import a photo」按鈕；大小寫差異只在範本頁 107:2500 回報一次。"
+   },
+   "size:I185:13813;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 14 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 14 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "padding:I185:13813;48:7581": {
+    "verdict": "ok",
+    "note": "Template card behind the tutorial sheet: Figma shows the sample template 「Soulful Indie Cinema」, the app another template (sample content), mostly covered by the sheet. Not this sheet's design.",
+    "note_zh": "教學面板後方的範本卡片：Figma 為範例範本「Soulful Indie Cinema」，App 為另一個範本（範例內容），且大多被面板遮住。不屬於此面板的設計。"
+   },
+   "align:I185:13813;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Template card behind the tutorial sheet: Figma shows the sample template 「Soulful Indie Cinema」, the app another template (sample content), mostly covered by the sheet. Not this sheet's design.",
+    "note_zh": "教學面板後方的範本卡片：Figma 為範例範本「Soulful Indie Cinema」，App 為另一個範本（範例內容），且大多被面板遮住。不屬於此面板的設計。"
+   }
+  },
+  "107:2500": {
+   "copy:I107:2504;48:7582": {
+    "verdict": "ok",
+    "note": "The template description comes from the CMS (R-031); the app's text is Figma's word for word plus a closing full stop, which is content, not app copy.",
+    "note_zh": "範本描述來自 CMS（R-031）；App 的文字與 Figma 逐字相同，只多了句號，屬於內容而非 App 文案。"
+   },
+   "copy:I107:2504;52:7643;11115:4628": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The template card's button reads 「Import a photo」; the Design (and the spec) write 「Import a Photo」 with a capital P. Same on every template card.",
+    "note_zh": "範本卡片的按鈕寫「Import a photo」；Design（及規格）寫「Import a Photo」（大寫 P）。每張範本卡片皆同。"
+   },
+   "size:I107:2504;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 11 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 11 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "size:I107:2504;48:7581": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 18 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 18 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "size:I107:2504;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "The app sets this text at a fixed size that the phone's font scale 1.1 does not enlarge; drawn, it is 14 pt, the same as Figma (the reading in sp is divided by the font scale). Fine.",
+    "note_zh": "App 以固定字級顯示此文字，不隨手機字型縮放 1.1 放大；實際繪製為 14 pt，與 Figma 相同（sp 讀數已除以字型縮放）。沒問題。"
+   },
+   "unspecced:btn_mute": {
+    "verdict": "ok",
+    "note": "Figma draws this volume button at the preview's lower right; the app's sits higher only because its preview is shorter.",
+    "note_zh": "Figma 在預覽右下角畫有此音量按鈕；App 的位置較高只因預覽較短。"
+   },
+   "unspecced:176,704": {
+    "verdict": "ok",
+    "note": "A dot of the page indicator, which Figma draws under the card. The app has 6 dots for its 6 templates (Figma 5): sample content.",
+    "note_zh": "這是卡片下方的頁面指示點，Figma 有畫。App 有 6 個範本故 6 個點（Figma 5 個）：範例內容。"
+   },
+   "unspecced:184,704": {
+    "verdict": "ok",
+    "note": "A dot of the page indicator, which Figma draws under the card. The app has 6 dots for its 6 templates (Figma 5): sample content.",
+    "note_zh": "這是卡片下方的頁面指示點，Figma 有畫。App 有 6 個範本故 6 個點（Figma 5 個）：範例內容。"
+   },
+   "unspecced:200,704": {
+    "verdict": "ok",
+    "note": "A dot of the page indicator, which Figma draws under the card. The app has 6 dots for its 6 templates (Figma 5): sample content.",
+    "note_zh": "這是卡片下方的頁面指示點，Figma 有畫。App 有 6 個範本故 6 個點（Figma 5 個）：範例內容。"
+   },
+   "unspecced:216,704": {
+    "verdict": "ok",
+    "note": "A dot of the page indicator, which Figma draws under the card. The app has 6 dots for its 6 templates (Figma 5): sample content.",
+    "note_zh": "這是卡片下方的頁面指示點，Figma 有畫。App 有 6 個範本故 6 個點（Figma 5 個）：範例內容。"
+   },
+   "padding:I107:2504;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "Mismeasured: the light-bulb icon was taken for text. On the screenshot the words start about 25 pt from the chip's left edge, as in Figma (26 pt), and the right inset matches.",
+    "note_zh": "誤量：燈泡圖示被當成文字。截圖上文字距標籤左緣約 25 pt，與 Figma（26 pt）相同，右側內距也一致。"
+   },
+   "padding:I107:2504;48:7581": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The card's text area is about 24 pt taller than Figma's: the gap between the description and 「Import a photo」 is about 52 pt where Figma has 29 pt, so the button sits low with empty space above it. The title's top inset (17 pt, Figma 15 pt) is fine. Same on every template card.",
+    "note_zh": "卡片文字區比 Figma 高約 24 pt：說明文字與「Import a photo」之間約 52 pt，Figma 為 29 pt，按鈕偏低、上方留白過多。標題上方內距（17 pt，Figma 15 pt）沒問題。所有範本卡片皆同。"
+   },
+   "align:I107:2504;48:7582": {
+    "verdict": "ok",
+    "note": "The description is left-aligned in both, with the same left inset (16 pt, Figma 17 pt); it only wraps a little narrower, which moves its centre. Same two lines.",
+    "note_zh": "說明文字兩邊都靠左對齊，左內距相同（16 pt，Figma 17 pt）；只是換行寬度稍窄使中心偏移。同樣兩行。"
+   },
+   "align:I107:2504;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "The pill hugs its content and Roboto sets the words narrower; icon-side inset 45 pt (Figma 47) and right inset 16 pt (Figma 17) match, so the label is placed as Figma draws it.",
+    "note_zh": "膠囊按鈕依內容寬度縮放，Roboto 字較窄；圖示側內距 45 pt（Figma 47）、右內距 16 pt（Figma 17）一致，標籤位置與 Figma 相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      37.5,
+      132.5,
+      300,
+      561.5
+     ]
+    },
+    "note": "The template card is narrower than Figma's: about 279 pt wide instead of 300 pt, with a preview about 371 pt tall instead of 399 pt, so the neighbouring cards show about 40 pt at each side instead of about 28 pt. Same on every template card.",
+    "note_zh": "範本卡片比 Figma 窄：寬約 279 pt（Figma 300 pt），預覽高約 371 pt（Figma 399 pt），兩側相鄰卡片露出約 40 pt（Figma 約 28 pt）。所有範本卡片皆同。"
+   }
+  },
+  "361:16292": {
+   "state:361:16292": {
+    "verdict": "ok",
+    "note": "The capture is the Launcher's Home tab, the frame's screen; it only kept changing because the seasonal sale countdown ticks every second. The app shows the seasonal Launcher layout, and every area of this screen belongs to other features, so nothing of Photo Tips is measured here.",
+    "note_zh": "此擷取即本畫面的 Launcher 首頁分頁；畫面持續變動只因季節特賣倒數每秒跳動。App 顯示季節版 Launcher，此畫面所有區域都屬其他功能，故此處無照片小提示的量測項目。"
+   }
+  },
+  "107:2615": {
+   "unspecced:btn_mute": {
+    "verdict": "ok",
+    "note": "Figma draws this volume button at the preview's lower right, where the app has it.",
+    "note_zh": "Figma 在預覽右下角畫有此音量按鈕，App 位置相同。"
+   }
+  },
+  "229:16457": {},
+  "107:2556": {},
+  "240:6516": {},
+  "107:2821": {},
+  "107:2804": {},
+  "110:15624": {},
+  "107:2653": {},
+  "107:2675": {},
+  "111:24942": {},
+  "111:24460": {}
+ }
+}

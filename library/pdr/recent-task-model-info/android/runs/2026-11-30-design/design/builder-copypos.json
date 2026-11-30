@@ -1,0 +1,156 @@
+{
+ "screens": {
+  "1036:2960": {
+   "position:1036:2984": {
+    "verdict": "ok",
+    "note": "「Image to Video」 is much higher than Figma's because the account had only Image to Video tasks, so My Artwork lists no Cinematic Reel Creator or Text to Video row above it (those rows are n/a for the same reason).",
+    "note_zh": "「Image to Video」比 Figma 高很多，因為帳號只有 Image to Video 任務，My Artwork 上方沒有 Cinematic Reel Creator 與 Text to Video 列（這些列同理為 n/a）。"
+   },
+   "position:I1036:2991;11856:6755;186:3495;186:3127": {
+    "verdict": "n/a",
+    "note": "other feature: 「Home」 is the app's bottom navigation bar, shared by every Launcher tab; its place is not part of this feature's design.",
+    "note_zh": "其他功能：「Home」屬於 App 底部導覽列，各 Launcher 分頁共用；其位置不屬於本功能的設計範圍。"
+   }
+  },
+  "1285:13428": {
+   "position:1285:13452": {
+    "verdict": "ok",
+    "note": "「Image to Video」 is much higher than Figma's because the account had only Image to Video tasks, so My Artwork lists no Cinematic Reel Creator or Text to Video row above it (those rows are n/a for the same reason).",
+    "note_zh": "「Image to Video」比 Figma 高很多，因為帳號只有 Image to Video 任務，My Artwork 上方沒有 Cinematic Reel Creator 與 Text to Video 列（這些列同理為 n/a）。"
+   },
+   "position:I1285:13459;11856:6755;186:3495;186:3127": {
+    "verdict": "n/a",
+    "note": "other feature: 「Home」 is the app's bottom navigation bar, shared by every Launcher tab; its place is not part of this feature's design.",
+    "note_zh": "其他功能：「Home」屬於 App 底部導覽列，各 Launcher 分頁共用；其位置不屬於本功能的設計範圍。"
+   }
+  },
+  "1036:3088": {
+   "copy:I1036:3099;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001). The account held only Image to Video tasks, so the capture is the Image to Video Recent page and its title is 「Image to Video」 where the frame draws the Cinematic Reel Creator page; the title is right for the page shown.",
+    "note_zh": "標題顯示所開啟 Recent 頁面的功能名稱（R-001）。帳號只有 Image to Video 任務，所以擷取到的是 Image to Video 的 Recent 頁，標題為「Image to Video」，而 Figma 畫的是 Cinematic Reel Creator 頁；就畫面所示頁面而言標題正確。"
+   },
+   "copy:1036:3101": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The cloud-storage notice reads 「…for 1 year.…」 in the app; the Design writes 「…for 1 Year.…」 with a capital Y. App and Design should use the same wording; lowercase 「year」 is the usual English, so the Design text may be the one to change (PM / Design to confirm).",
+    "note_zh": "App 的雲端儲存提示寫「…for 1 year.…」，Design 寫「…for 1 Year.…」（大寫 Y）。App 與 Design 應一致；英文一般用小寫「year」，可能應改的是 Design 的文字（請 PM / Design 確認）。"
+   },
+   "position:I1036:3090;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "「View」 is where Figma puts it: its raw place on the screen is within 1 pt horizontally and inside 4 pt vertically; the flagged shift comes from the check's horizontal fit (−6.8 pt), which this text does not follow.",
+    "note_zh": "「View」的位置與 Figma 相同：畫面上的實際位置水平差不到 1 pt、垂直差在 4 pt 內；標出的偏移來自檢查的水平對齊推算（−6.8 pt），此文字本身並未偏移。"
+   },
+   "position:I1036:3091;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "「View」 is where Figma puts it: its raw place on the screen is within 1 pt horizontally and inside 4 pt vertically; the flagged shift comes from the check's horizontal fit (−6.8 pt), which this text does not follow.",
+    "note_zh": "「View」的位置與 Figma 相同：畫面上的實際位置水平差不到 1 pt、垂直差在 4 pt 內；標出的偏移來自檢查的水平對齊推算（−6.8 pt），此文字本身並未偏移。"
+   },
+   "position:1036:3101": {
+    "verdict": "ok",
+    "note": "「Tasks are stored on the cloud for 1 year. …」 is where Figma puts it: its raw place on the screen is within 1 pt horizontally and inside 4 pt vertically; the flagged shift comes from the check's horizontal fit (−6.8 pt), which this text does not follow.",
+    "note_zh": "「Tasks are stored on the cloud for 1 year. …」的位置與 Figma 相同：畫面上的實際位置水平差不到 1 pt、垂直差在 4 pt 內；標出的偏移來自檢查的水平對齊推算（−6.8 pt），此文字本身並未偏移。"
+   }
+  },
+  "1285:13513": {
+   "copy:I1285:13524;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001). The account held only Image to Video tasks, so the capture is the Image to Video Recent page and its title is 「Image to Video」 where the frame draws the Cinematic Reel Creator page; the title is right for the page shown.",
+    "note_zh": "標題顯示所開啟 Recent 頁面的功能名稱（R-001）。帳號只有 Image to Video 任務，所以擷取到的是 Image to Video 的 Recent 頁，標題為「Image to Video」，而 Figma 畫的是 Cinematic Reel Creator 頁；就畫面所示頁面而言標題正確。"
+   },
+   "copy:1285:13526": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The cloud-storage notice reads 「…for 1 year.…」 in the app; the Design writes 「…for 1 Year.…」 with a capital Y. App and Design should use the same wording; lowercase 「year」 is the usual English, so the Design text may be the one to change (PM / Design to confirm).",
+    "note_zh": "App 的雲端儲存提示寫「…for 1 year.…」，Design 寫「…for 1 Year.…」（大寫 Y）。App 與 Design 應一致；英文一般用小寫「year」，可能應改的是 Design 的文字（請 PM / Design 確認）。"
+   },
+   "position:I1285:13515;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "「View」 is where Figma puts it: its raw place on the screen is within 1 pt horizontally and inside 4 pt vertically; the flagged shift comes from the check's horizontal fit (−6.8 pt), which this text does not follow.",
+    "note_zh": "「View」的位置與 Figma 相同：畫面上的實際位置水平差不到 1 pt、垂直差在 4 pt 內；標出的偏移來自檢查的水平對齊推算（−6.8 pt），此文字本身並未偏移。"
+   },
+   "position:I1285:13516;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "「View」 is where Figma puts it: its raw place on the screen is within 1 pt horizontally and inside 4 pt vertically; the flagged shift comes from the check's horizontal fit (−6.8 pt), which this text does not follow.",
+    "note_zh": "「View」的位置與 Figma 相同：畫面上的實際位置水平差不到 1 pt、垂直差在 4 pt 內；標出的偏移來自檢查的水平對齊推算（−6.8 pt），此文字本身並未偏移。"
+   },
+   "position:1285:13526": {
+    "verdict": "ok",
+    "note": "「Tasks are stored on the cloud for 1 year. …」 is where Figma puts it: its raw place on the screen is within 1 pt horizontally and inside 4 pt vertically; the flagged shift comes from the check's horizontal fit (−6.8 pt), which this text does not follow.",
+    "note_zh": "「Tasks are stored on the cloud for 1 year. …」的位置與 Figma 相同：畫面上的實際位置水平差不到 1 pt、垂直差在 4 pt 內；標出的偏移來自檢查的水平對齊推算（−6.8 pt），此文字本身並未偏移。"
+   }
+  },
+  "1036:3106": {
+   "copy:I1036:3118;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001). The account held only Image to Video tasks, so the capture is the Image to Video Recent page and its title is 「Image to Video」 where the frame draws the Cinematic Reel Creator page; the title is right for the page shown.",
+    "note_zh": "標題顯示所開啟 Recent 頁面的功能名稱（R-001）。帳號只有 Image to Video 任務，所以擷取到的是 Image to Video 的 Recent 頁，標題為「Image to Video」，而 Figma 畫的是 Cinematic Reel Creator 頁；就畫面所示頁面而言標題正確。"
+   },
+   "position:1036:3123": {
+    "verdict": "ok",
+    "note": "「Cancel」 sits about 13 pt lower because the app keeps the cloud-storage notice row in edit mode and puts 「Cancel」 beside it, where the Design replaces that row with 「Select All」 and 「Cancel」; that layout difference is already its own visual item.",
+    "note_zh": "「Cancel」低了約 13 pt，因為 App 在編輯模式保留雲端儲存提示列並把「Cancel」放在旁邊，而 Design 以「Select All」與「Cancel」取代該列；此版面差異已另列為 visual 項目。"
+   }
+  },
+  "1285:13531": {
+   "copy:I1285:13543;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001). The account held only Image to Video tasks, so the capture is the Image to Video Recent page and its title is 「Image to Video」 where the frame draws the Cinematic Reel Creator page; the title is right for the page shown.",
+    "note_zh": "標題顯示所開啟 Recent 頁面的功能名稱（R-001）。帳號只有 Image to Video 任務，所以擷取到的是 Image to Video 的 Recent 頁，標題為「Image to Video」，而 Figma 畫的是 Cinematic Reel Creator 頁；就畫面所示頁面而言標題正確。"
+   },
+   "position:1285:13548": {
+    "verdict": "ok",
+    "note": "「Cancel」 sits about 13 pt lower because the app keeps the cloud-storage notice row in edit mode and puts 「Cancel」 beside it, where the Design replaces that row with 「Select All」 and 「Cancel」; that layout difference is already its own visual item.",
+    "note_zh": "「Cancel」低了約 13 pt，因為 App 在編輯模式保留雲端儲存提示列並把「Cancel」放在旁邊，而 Design 以「Select All」與「Cancel」取代該列；此版面差異已另列為 visual 項目。"
+   }
+  },
+  "1036:3124": {
+   "copy:I1036:3136;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001). The account held only Image to Video tasks, so the capture is the Image to Video Recent page and its title is 「Image to Video」 where the frame draws the Cinematic Reel Creator page; the title is right for the page shown.",
+    "note_zh": "標題顯示所開啟 Recent 頁面的功能名稱（R-001）。帳號只有 Image to Video 任務，所以擷取到的是 Image to Video 的 Recent 頁，標題為「Image to Video」，而 Figma 畫的是 Cinematic Reel Creator 頁；就畫面所示頁面而言標題正確。"
+   },
+   "position:1036:3141": {
+    "verdict": "ok",
+    "note": "「Cancel」 sits about 13 pt lower because the app keeps the cloud-storage notice row in edit mode and puts 「Cancel」 beside it, where the Design replaces that row with 「Select All」 and 「Cancel」; that layout difference is already its own visual item.",
+    "note_zh": "「Cancel」低了約 13 pt，因為 App 在編輯模式保留雲端儲存提示列並把「Cancel」放在旁邊，而 Design 以「Select All」與「Cancel」取代該列；此版面差異已另列為 visual 項目。"
+   }
+  },
+  "1285:13549": {
+   "copy:I1285:13561;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001). The account held only Image to Video tasks, so the capture is the Image to Video Recent page and its title is 「Image to Video」 where the frame draws the Cinematic Reel Creator page; the title is right for the page shown.",
+    "note_zh": "標題顯示所開啟 Recent 頁面的功能名稱（R-001）。帳號只有 Image to Video 任務，所以擷取到的是 Image to Video 的 Recent 頁，標題為「Image to Video」，而 Figma 畫的是 Cinematic Reel Creator 頁；就畫面所示頁面而言標題正確。"
+   },
+   "position:1285:13566": {
+    "verdict": "ok",
+    "note": "「Cancel」 sits about 13 pt lower because the app keeps the cloud-storage notice row in edit mode and puts 「Cancel」 beside it, where the Design replaces that row with 「Select All」 and 「Cancel」; that layout difference is already its own visual item.",
+    "note_zh": "「Cancel」低了約 13 pt，因為 App 在編輯模式保留雲端儲存提示列並把「Cancel」放在旁邊，而 Design 以「Select All」與「Cancel」取代該列；此版面差異已另列為 visual 項目。"
+   }
+  },
+  "1036:3142": {
+   "copy:I1036:3154;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001). The account held only Image to Video tasks, so the capture is the Image to Video Recent page and its title is 「Image to Video」 where the frame draws the Cinematic Reel Creator page; the title is right for the page shown.",
+    "note_zh": "標題顯示所開啟 Recent 頁面的功能名稱（R-001）。帳號只有 Image to Video 任務，所以擷取到的是 Image to Video 的 Recent 頁，標題為「Image to Video」，而 Figma 畫的是 Cinematic Reel Creator 頁；就畫面所示頁面而言標題正確。"
+   },
+   "position:1036:3159": {
+    "verdict": "ok",
+    "note": "「Cancel」 sits about 13 pt lower because the app keeps the cloud-storage notice row in edit mode and puts 「Cancel」 beside it, where the Design replaces that row with 「Select All」 and 「Cancel」; that layout difference is already its own visual item.",
+    "note_zh": "「Cancel」低了約 13 pt，因為 App 在編輯模式保留雲端儲存提示列並把「Cancel」放在旁邊，而 Design 以「Select All」與「Cancel」取代該列；此版面差異已另列為 visual 項目。"
+   }
+  },
+  "1285:13567": {
+   "copy:I1285:13579;12383:9233": {
+    "verdict": "ok",
+    "note": "The title names the feature whose Recent page is open (R-001). The account held only Image to Video tasks, so the capture is the Image to Video Recent page and its title is 「Image to Video」 where the frame draws the Cinematic Reel Creator page; the title is right for the page shown.",
+    "note_zh": "標題顯示所開啟 Recent 頁面的功能名稱（R-001）。帳號只有 Image to Video 任務，所以擷取到的是 Image to Video 的 Recent 頁，標題為「Image to Video」，而 Figma 畫的是 Cinematic Reel Creator 頁；就畫面所示頁面而言標題正確。"
+   },
+   "position:1285:13584": {
+    "verdict": "ok",
+    "note": "「Cancel」 sits about 13 pt lower because the app keeps the cloud-storage notice row in edit mode and puts 「Cancel」 beside it, where the Design replaces that row with 「Select All」 and 「Cancel」; that layout difference is already its own visual item.",
+    "note_zh": "「Cancel」低了約 13 pt，因為 App 在編輯模式保留雲端儲存提示列並把「Cancel」放在旁邊，而 Design 以「Select All」與「Cancel」取代該列；此版面差異已另列為 visual 項目。"
+   }
+  }
+ }
+}

@@ -1,0 +1,942 @@
+{
+ "screens": {
+  "1036:2960": {
+   "missing:1036:2976": {
+    "verdict": "n/a",
+    "note": "My Artwork lists only the features the account has tasks for; the test account has only Image to Video tasks, so 「Cinematic Reel Creator」 has no section here.",
+    "note_zh": "My Artwork 只列出帳號有任務的功能；測試帳號只有 Image to Video 任務，所以這裡沒有「Cinematic Reel Creator」區塊。"
+   },
+   "missing:I1036:2977;12368:14898": {
+    "verdict": "n/a",
+    "note": "My Artwork lists only the features the account has tasks for; the test account has only Image to Video tasks, so 「+ 4」 has no section here.",
+    "note_zh": "My Artwork 只列出帳號有任務的功能；測試帳號只有 Image to Video 任務，所以這裡沒有「+ 4」區塊。"
+   },
+   "missing:1036:2980": {
+    "verdict": "n/a",
+    "note": "My Artwork lists only the features the account has tasks for; the test account has only Image to Video tasks, so 「Text to Video」 has no section here.",
+    "note_zh": "My Artwork 只列出帳號有任務的功能；測試帳號只有 Image to Video 任務，所以這裡沒有「Text to Video」區塊。"
+   },
+   "missing:1036:2988": {
+    "verdict": "n/a",
+    "note": "My Artwork lists only the features the account has tasks for; the test account has only Image to Video tasks, so 「Text to Image」 has no section here.",
+    "note_zh": "My Artwork 只列出帳號有任務的功能；測試帳號只有 Image to Video 任務，所以這裡沒有「Text to Image」區塊。"
+   },
+   "missing:I1036:2997;1187:7886;1187:7876;138:5129": {
+    "verdict": "ok",
+    "note": "The 「AI Magic」 tab is on the screen beside 「My Artwork」; it is only left out of the matched list.",
+    "note_zh": "「AI Magic」分頁確實顯示在「My Artwork」旁邊，只是未列入比對清單。"
+   },
+   "position:1036:2984": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the shift comes from the phone's wider 384 dp screen and, in edit mode, the notice row the app keeps.",
+    "note_zh": "文字本身的位置不判斷；偏移來自手機較寬的 384 dp 螢幕，以及編輯模式下 App 保留的提示列。"
+   },
+   "size:1036:2984": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "weight:1036:2984": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Image to Video」 is Bold (700); Figma's Semibold maps to Medium (500) on Android, so it reads heavier than designed. The 「AI Magic」 tab is Bold too.",
+    "note_zh": "「Image to Video」為粗體 (700)；Figma 的 Semibold 在 Android 對應 Medium (500)，看起來比設計粗。「AI Magic」分頁也是粗體。"
+   },
+   "position:I1036:2991;11856:6755;186:3495;186:3127": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the shift comes from the phone's wider 384 dp screen and, in edit mode, the notice row the app keeps.",
+    "note_zh": "文字本身的位置不判斷；偏移來自手機較寬的 384 dp 螢幕，以及編輯模式下 App 保留的提示列。"
+   },
+   "size:I1036:2991;11856:6755;186:3495;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:2991;11856:6756;186:3386;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:2991;11856:6795;11856:6417;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:2991;11856:6757;186:3496;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:2991;11856:6758;11856:6474;186:3127": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:2998;1187:7885;1187:7874;138:5126": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "weight:I1036:2998;1187:7885;1187:7874;138:5126": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「My Artwork」 is Bold (700); Figma's Semibold maps to Medium (500) on Android, so it reads heavier than designed. The 「AI Magic」 tab is Bold too.",
+    "note_zh": "「My Artwork」為粗體 (700)；Figma 的 Semibold 在 Android 對應 Medium (500)，看起來比設計粗。「AI Magic」分頁也是粗體。"
+   },
+   "control:1036:2981": {
+    "verdict": "n/a",
+    "note": "The account has no tasks for this feature, so My Artwork does not list its card.",
+    "note_zh": "帳號沒有此功能的任務，所以 My Artwork 不列出它的卡片。"
+   },
+   "control:1036:2985": {
+    "verdict": "ok",
+    "note": "The Image to Video card is there and tappable; it sits higher only because the sections above it are absent for this account.",
+    "note_zh": "Image to Video 卡片存在且可點；位置較高只是因為此帳號沒有上方的區塊。"
+   },
+   "control:1036:2990": {
+    "verdict": "n/a",
+    "note": "The account has no tasks for this feature, so My Artwork does not list its card.",
+    "note_zh": "帳號沒有此功能的任務，所以 My Artwork 不列出它的卡片。"
+   }
+  },
+  "1036:3088": {
+   "state:1036:3088": {
+    "verdict": "ok",
+    "note": "The capture is the right state; few texts match only because the task names, dates and number of tasks are sample content (the account has two Image to Video tasks).",
+    "note_zh": "截圖狀態正確；對到的文字少，只是因為任務名稱、日期與任務數量都是範例內容（帳號只有兩個 Image to Video 任務）。"
+   },
+   "missing:I1036:3090;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0816」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0816」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1036:3091;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0813」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0813」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1036:3092;12395:9339": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3092;12395:9340": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3092;12395:9342;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3093;12395:9339": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3093;12395:9340": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3093;12395:9342;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3094;12395:9339": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3094;12395:9340": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3094;12395:9342;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "copy:I1036:3099;12383:9233": {
+    "verdict": "ok",
+    "note": "The page is the Image to Video Recent page, while the frame is drawn for Cinematic Reel Creator; the title is the feature's name, not a defect.",
+    "note_zh": "此頁是 Image to Video 的 Recent 頁，畫面則以 Cinematic Reel Creator 繪製；標題是功能名稱，不是缺陷。"
+   },
+   "copy:1036:3101": {
+    "verdict": "ok",
+    "note": "「1 year」 against 「1 Year」 is wording only, which this check does not judge.",
+    "note_zh": "「1 year」與「1 Year」只是用字差異，本檢查不判斷用字。"
+   },
+   "missing:1036:3105": {
+    "verdict": "ok",
+    "note": "The app shows 「Select」 where Figma draws 「Manage」, same place and same blue; only the wording differs, which this check does not judge.",
+    "note_zh": "App 在 Figma 畫「Manage」的位置顯示「Select」，位置與藍色相同；只是用字不同，本檢查不判斷用字。"
+   },
+   "size:I1036:3090;12395:9339": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "position:I1036:3090;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the shift comes from the phone's wider 384 dp screen and, in edit mode, the notice row the app keeps.",
+    "note_zh": "文字本身的位置不判斷；偏移來自手機較寬的 384 dp 螢幕，以及編輯模式下 App 保留的提示列。"
+   },
+   "size:I1036:3090;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:3091;12395:9339": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "position:I1036:3091;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the shift comes from the phone's wider 384 dp screen and, in edit mode, the notice row the app keeps.",
+    "note_zh": "文字本身的位置不判斷；偏移來自手機較寬的 384 dp 螢幕，以及編輯模式下 App 保留的提示列。"
+   },
+   "size:I1036:3091;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "position:1036:3101": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the shift comes from the phone's wider 384 dp screen and, in edit mode, the notice row the app keeps.",
+    "note_zh": "文字本身的位置不判斷；偏移來自手機較寬的 384 dp 螢幕，以及編輯模式下 App 保留的提示列。"
+   },
+   "size:1036:3101": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "control:I1036:3092;12902:5601": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "control:I1036:3093;12902:5601": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "control:I1036:3094;12902:5601": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "colour:I1036:3092;12395:9342": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "colour:I1036:3093;12395:9342": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "colour:I1036:3094;12395:9342": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The top-left button is an X (close) icon; Figma draws a back chevron ‹. The page returns to My Artwork, which the chevron says. Repeats in edit mode.",
+    "note_zh": "左上按鈕是 X（關閉）圖示；Figma 畫的是返回箭頭 ‹。此頁會回到 My Artwork，箭頭才符合。編輯模式也一樣。",
+    "figma": {
+     "box": [
+      16,
+      56,
+      24,
+      24
+     ]
+    }
+   }
+  },
+  "1036:3106": {
+   "state:1036:3106": {
+    "verdict": "ok",
+    "note": "The capture is the right state; few texts match only because the task names, dates and number of tasks are sample content (the account has two Image to Video tasks).",
+    "note_zh": "截圖狀態正確；對到的文字少，只是因為任務名稱、日期與任務數量都是範例內容（帳號只有兩個 Image to Video 任務）。"
+   },
+   "missing:I1036:3108;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0816」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0816」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1036:3108;12395:9370;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides the 「View」 button on every card; Figma keeps it on each card (dimmed on selected ones). Repeats on all edit-mode states.",
+    "note_zh": "編輯模式下 App 把每張卡片的「View」按鈕都隱藏；Figma 每張卡片都保留（選取的卡片變暗）。所有編輯模式狀態都一樣。"
+   },
+   "missing:I1036:3109;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0813」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0813」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1036:3109;12395:9370;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides the 「View」 button on every card; Figma keeps it on each card (dimmed on selected ones). Repeats on all edit-mode states.",
+    "note_zh": "編輯模式下 App 把每張卡片的「View」按鈕都隱藏；Figma 每張卡片都保留（選取的卡片變暗）。所有編輯模式狀態都一樣。"
+   },
+   "missing:I1036:3110;12395:9367": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3110;12395:9368": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3110;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3111;12395:9367": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3111;12395:9368": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3111;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3112;12395:9367": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3112;12395:9368": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3112;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "copy:I1036:3118;12383:9233": {
+    "verdict": "ok",
+    "note": "The page is the Image to Video Recent page, while the frame is drawn for Cinematic Reel Creator; the title is the feature's name, not a defect.",
+    "note_zh": "此頁是 Image to Video 的 Recent 頁，畫面則以 Cinematic Reel Creator 繪製；標題是功能名稱，不是缺陷。"
+   },
+   "missing:1036:3121": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Edit mode has no 「Select All」 button: only 「Cancel」 is shown, so the user cannot select or clear every card at once. The cloud-storage notice stays in its place instead.",
+    "note_zh": "編輯模式沒有「Select All」按鈕，只有「Cancel」，使用者無法一次全選或全部取消。原位置仍顯示雲端儲存提示。"
+   },
+   "size:I1036:3108;12395:9367": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:3109;12395:9367": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:3114;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 under the trash icon is set at 10 dp, Figma 11 pt: about 9 % smaller. Repeats on every edit-mode state.",
+    "note_zh": "垃圾桶下方的「Delete」字級為 10 dp，Figma 為 11 pt，約小 9%。所有編輯模式狀態都一樣。"
+   },
+   "weight:I1036:3114;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 is Regular (400); Figma's Semibold maps to Medium (500) on Android, so it reads lighter than designed. Repeats on every edit-mode state.",
+    "note_zh": "「Delete」為 Regular (400)；Figma 的 Semibold 在 Android 對應 Medium (500)，看起來比設計細。所有編輯模式狀態都一樣。"
+   },
+   "position:1036:3123": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the shift comes from the phone's wider 384 dp screen and, in edit mode, the notice row the app keeps.",
+    "note_zh": "文字本身的位置不判斷；偏移來自手機較寬的 384 dp 螢幕，以及編輯模式下 App 保留的提示列。"
+   },
+   "weight:1036:3123": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is Regular (400); Figma's Semibold maps to Medium (500) on Android, so it reads lighter than designed. Repeats on every edit-mode state.",
+    "note_zh": "「Cancel」為 Regular (400)；Figma 的 Semibold 在 Android 對應 Medium (500)，看起來比設計細。所有編輯模式狀態都一樣。"
+   },
+   "control:I1036:3110;12902:5607": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "control:I1036:3110;12395:9530": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "control:I1036:3111;12902:5607": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "control:I1036:3111;12395:9530": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "control:I1036:3112;12902:5607": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "control:I1036:3112;12395:9530": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this control does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個控制項。"
+   },
+   "colour:1036:3123": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE) in the app; Figma draws it white (#FFFFFF) in edit mode, keeping blue for 「Manage」 only.",
+    "note_zh": "App 的「Cancel」為藍色 (#2589FE)；Figma 在編輯模式畫成白色 (#FFFFFF)，藍色只用於「Manage」。"
+   },
+   "colour:I1036:3108;12395:9370": {
+    "verdict": "n/a",
+    "note": "No 「View」 button is drawn here in edit mode (see the missing 「View」 item), so the sample is the card background, not a button colour.",
+    "note_zh": "編輯模式下這裡沒有「View」按鈕（見「View」缺少項目），取樣到的是卡片背景，不是按鈕顏色。"
+   },
+   "colour:I1036:3109;12395:9370": {
+    "verdict": "n/a",
+    "note": "No 「View」 button is drawn here in edit mode (see the missing 「View」 item), so the sample is the card background, not a button colour.",
+    "note_zh": "編輯模式下這裡沒有「View」按鈕（見「View」缺少項目），取樣到的是卡片背景，不是按鈕顏色。"
+   },
+   "colour:I1036:3110;12395:9370": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "colour:I1036:3111;12395:9370": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "colour:I1036:3112;12395:9370": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "In edit mode the cloud-storage notice stays on screen; Figma replaces that row with 「Select All」 and 「Cancel」 and hides the notice. Same in every edit-mode state.",
+    "note_zh": "編輯模式下雲端儲存提示仍顯示；Figma 以「Select All」與「Cancel」取代該列並隱藏提示。所有編輯模式狀態都一樣。",
+    "figma": {
+     "box": [
+      16,
+      96,
+      278,
+      28
+     ]
+    }
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "ok",
+    "note": "The checkbox is at the card's top right, white outline when unselected, as in Figma; it is drawn about 3 pt larger, too little to matter.",
+    "note_zh": "核取方塊位於卡片右上角，未選取時為白色外框，與 Figma 相同；尺寸約大 3 pt，影響不大。",
+    "figma": {
+     "box": [
+      327,
+      148,
+      24,
+      24
+     ]
+    }
+   },
+   "visual:r1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "No bottom action bar behind 「Delete」: Figma draws a dark grey bar (#14161A) with a top line; the app shows the page background.",
+    "note_zh": "「Delete」後方沒有底部操作列：Figma 畫有深灰底列 (#14161A) 與頂端線；App 只有頁面背景。",
+    "figma": {
+     "box": [
+      0,
+      740,
+      375,
+      72
+     ]
+    }
+   }
+  },
+  "1036:3124": {
+   "state:1036:3124": {
+    "verdict": "ok",
+    "note": "The capture is the right state; few texts match only because the task names, dates and number of tasks are sample content (the account has two Image to Video tasks).",
+    "note_zh": "截圖狀態正確；對到的文字少，只是因為任務名稱、日期與任務數量都是範例內容（帳號只有兩個 Image to Video 任務）。"
+   },
+   "missing:I1036:3126;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0816」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0816」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1036:3126;12395:9390;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides the 「View」 button on every card; Figma keeps it on each card (dimmed on selected ones). Repeats on all edit-mode states.",
+    "note_zh": "編輯模式下 App 把每張卡片的「View」按鈕都隱藏；Figma 每張卡片都保留（選取的卡片變暗）。所有編輯模式狀態都一樣。"
+   },
+   "missing:I1036:3127;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0813」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0813」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1036:3127;12395:9370;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides the 「View」 button on every card; Figma keeps it on each card (dimmed on selected ones). Repeats on all edit-mode states.",
+    "note_zh": "編輯模式下 App 把每張卡片的「View」按鈕都隱藏；Figma 每張卡片都保留（選取的卡片變暗）。所有編輯模式狀態都一樣。"
+   },
+   "missing:I1036:3128;12395:9367": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3128;12395:9368": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3128;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3129;12395:9367": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3129;12395:9368": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3129;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3130;12395:9367": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3130;12395:9368": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3130;12395:9370;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "copy:I1036:3136;12383:9233": {
+    "verdict": "ok",
+    "note": "The page is the Image to Video Recent page, while the frame is drawn for Cinematic Reel Creator; the title is the feature's name, not a defect.",
+    "note_zh": "此頁是 Image to Video 的 Recent 頁，畫面則以 Cinematic Reel Creator 繪製；標題是功能名稱，不是缺陷。"
+   },
+   "missing:1036:3139": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Edit mode has no 「Select All」 button: only 「Cancel」 is shown, so the user cannot select or clear every card at once. The cloud-storage notice stays in its place instead.",
+    "note_zh": "編輯模式沒有「Select All」按鈕，只有「Cancel」，使用者無法一次全選或全部取消。原位置仍顯示雲端儲存提示。"
+   },
+   "size:I1036:3126;12395:9387": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:3127;12395:9367": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:3132;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 under the trash icon is set at 10 dp, Figma 11 pt: about 9 % smaller. Repeats on every edit-mode state.",
+    "note_zh": "垃圾桶下方的「Delete」字級為 10 dp，Figma 為 11 pt，約小 9%。所有編輯模式狀態都一樣。"
+   },
+   "weight:I1036:3132;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 is Regular (400); Figma's Semibold maps to Medium (500) on Android, so it reads lighter than designed. Repeats on every edit-mode state.",
+    "note_zh": "「Delete」為 Regular (400)；Figma 的 Semibold 在 Android 對應 Medium (500)，看起來比設計細。所有編輯模式狀態都一樣。"
+   },
+   "position:1036:3141": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the shift comes from the phone's wider 384 dp screen and, in edit mode, the notice row the app keeps.",
+    "note_zh": "文字本身的位置不判斷；偏移來自手機較寬的 384 dp 螢幕，以及編輯模式下 App 保留的提示列。"
+   },
+   "weight:1036:3141": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is Regular (400); Figma's Semibold maps to Medium (500) on Android, so it reads lighter than designed. Repeats on every edit-mode state.",
+    "note_zh": "「Cancel」為 Regular (400)；Figma 的 Semibold 在 Android 對應 Medium (500)，看起來比設計細。所有編輯模式狀態都一樣。"
+   },
+   "colour:1036:3141": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE) in the app; Figma draws it white (#FFFFFF) in edit mode, keeping blue for 「Manage」 only.",
+    "note_zh": "App 的「Cancel」為藍色 (#2589FE)；Figma 在編輯模式畫成白色 (#FFFFFF)，藍色只用於「Manage」。"
+   },
+   "padding:I1036:3126;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The gap between the thumbnail and the date / name column is about 8 dp in the app, 12 pt in Figma, so the text sits 4 pt too close to the thumbnail. Same on every card and state.",
+    "note_zh": "縮圖與日期／名稱欄之間的間距 App 約 8 dp，Figma 為 12 pt，文字離縮圖近了 4 pt。所有卡片與狀態都一樣。"
+   },
+   "border:I1036:3126;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card keeps the grey 1 pt outline (#1B1D21) and is only dimmed; Figma marks a selected card with a 2 pt blue outline (#2589FE), so selection is much harder to see.",
+    "note_zh": "選取的卡片仍是灰色 1 pt 外框 (#1B1D21)，只是變暗；Figma 以 2 pt 藍色外框 (#2589FE) 標示選取，App 的選取狀態不易辨識。"
+   },
+   "colour:I1036:3126;12395:9390": {
+    "verdict": "n/a",
+    "note": "No 「View」 button is drawn here in edit mode (see the missing 「View」 item), so the sample is the card background, not a button colour.",
+    "note_zh": "編輯模式下這裡沒有「View」按鈕（見「View」缺少項目），取樣到的是卡片背景，不是按鈕顏色。"
+   },
+   "colour:I1036:3127;12395:9370": {
+    "verdict": "n/a",
+    "note": "No 「View」 button is drawn here in edit mode (see the missing 「View」 item), so the sample is the card background, not a button colour.",
+    "note_zh": "編輯模式下這裡沒有「View」按鈕（見「View」缺少項目），取樣到的是卡片背景，不是按鈕顏色。"
+   },
+   "colour:I1036:3128;12395:9370": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "colour:I1036:3129;12395:9370": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "colour:I1036:3130;12395:9370": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The trash icon and 「Delete」 sit on the plain page background; Figma puts them on a bottom bar (dark grey #14161A with a grey top line #30353C), so the action area does not stand apart from the list.",
+    "note_zh": "垃圾桶圖示與「Delete」直接放在頁面背景上；Figma 將它們放在底部列（深灰 #14161A，頂端灰線 #30353C），App 的操作區與列表沒有區隔。",
+    "figma": {
+     "box": [
+      150,
+      742,
+      75,
+      40
+     ]
+    }
+   }
+  },
+  "1036:3142": {
+   "state:1036:3142": {
+    "verdict": "ok",
+    "note": "The capture is the right state; few texts match only because the task names, dates and number of tasks are sample content (the account has two Image to Video tasks).",
+    "note_zh": "截圖狀態正確；對到的文字少，只是因為任務名稱、日期與任務數量都是範例內容（帳號只有兩個 Image to Video 任務）。"
+   },
+   "missing:I1036:3144;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0816」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0816」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1036:3144;12395:9390;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides the 「View」 button on every card; Figma keeps it on each card (dimmed on selected ones). Repeats on all edit-mode states.",
+    "note_zh": "編輯模式下 App 把每張卡片的「View」按鈕都隱藏；Figma 每張卡片都保留（選取的卡片變暗）。所有編輯模式狀態都一樣。"
+   },
+   "missing:I1036:3145;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0813」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0813」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1036:3145;12395:9390;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides the 「View」 button on every card; Figma keeps it on each card (dimmed on selected ones). Repeats on all edit-mode states.",
+    "note_zh": "編輯模式下 App 把每張卡片的「View」按鈕都隱藏；Figma 每張卡片都保留（選取的卡片變暗）。所有編輯模式狀態都一樣。"
+   },
+   "missing:I1036:3146;12395:9387": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3146;12395:9388": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3146;12395:9390;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3147;12395:9387": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3147;12395:9388": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3147;12395:9390;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3148;12395:9387": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3148;12395:9388": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "missing:I1036:3148;12395:9390;576:13056": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this card does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這張卡片。"
+   },
+   "copy:I1036:3154;12383:9233": {
+    "verdict": "ok",
+    "note": "The page is the Image to Video Recent page, while the frame is drawn for Cinematic Reel Creator; the title is the feature's name, not a defect.",
+    "note_zh": "此頁是 Image to Video 的 Recent 頁，畫面則以 Cinematic Reel Creator 繪製；標題是功能名稱，不是缺陷。"
+   },
+   "missing:1036:3157": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Edit mode has no 「Deselect All」 button: only 「Cancel」 is shown, so the user cannot select or clear every card at once. The cloud-storage notice stays in its place instead.",
+    "note_zh": "編輯模式沒有「Deselect All」按鈕，只有「Cancel」，使用者無法一次全選或全部取消。原位置仍顯示雲端儲存提示。"
+   },
+   "size:I1036:3144;12395:9387": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:3145;12395:9387": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1036:3150;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 under the trash icon is set at 10 dp, Figma 11 pt: about 9 % smaller. Repeats on every edit-mode state.",
+    "note_zh": "垃圾桶下方的「Delete」字級為 10 dp，Figma 為 11 pt，約小 9%。所有編輯模式狀態都一樣。"
+   },
+   "weight:I1036:3150;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 is Regular (400); Figma's Semibold maps to Medium (500) on Android, so it reads lighter than designed. Repeats on every edit-mode state.",
+    "note_zh": "「Delete」為 Regular (400)；Figma 的 Semibold 在 Android 對應 Medium (500)，看起來比設計細。所有編輯模式狀態都一樣。"
+   },
+   "position:1036:3159": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the shift comes from the phone's wider 384 dp screen and, in edit mode, the notice row the app keeps.",
+    "note_zh": "文字本身的位置不判斷；偏移來自手機較寬的 384 dp 螢幕，以及編輯模式下 App 保留的提示列。"
+   },
+   "weight:1036:3159": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is Regular (400); Figma's Semibold maps to Medium (500) on Android, so it reads lighter than designed. Repeats on every edit-mode state.",
+    "note_zh": "「Cancel」為 Regular (400)；Figma 的 Semibold 在 Android 對應 Medium (500)，看起來比設計細。所有編輯模式狀態都一樣。"
+   },
+   "colour:1036:3159": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE) in the app; Figma draws it white (#FFFFFF) in edit mode, keeping blue for 「Manage」 only.",
+    "note_zh": "App 的「Cancel」為藍色 (#2589FE)；Figma 在編輯模式畫成白色 (#FFFFFF)，藍色只用於「Manage」。"
+   },
+   "padding:I1036:3144;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The gap between the thumbnail and the date / name column is about 8 dp in the app, 12 pt in Figma, so the text sits 4 pt too close to the thumbnail. Same on every card and state.",
+    "note_zh": "縮圖與日期／名稱欄之間的間距 App 約 8 dp，Figma 為 12 pt，文字離縮圖近了 4 pt。所有卡片與狀態都一樣。"
+   },
+   "padding:I1036:3145;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The gap between the thumbnail and the date / name column is about 8 dp in the app, 12 pt in Figma, so the text sits 4 pt too close to the thumbnail. Same on every card and state.",
+    "note_zh": "縮圖與日期／名稱欄之間的間距 App 約 8 dp，Figma 為 12 pt，文字離縮圖近了 4 pt。所有卡片與狀態都一樣。"
+   },
+   "border:I1036:3144;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card keeps the grey 1 pt outline (#1B1D21) and is only dimmed; Figma marks a selected card with a 2 pt blue outline (#2589FE), so selection is much harder to see.",
+    "note_zh": "選取的卡片仍是灰色 1 pt 外框 (#1B1D21)，只是變暗；Figma 以 2 pt 藍色外框 (#2589FE) 標示選取，App 的選取狀態不易辨識。"
+   },
+   "border:I1036:3145;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card keeps the grey 1 pt outline (#1B1D21) and is only dimmed; Figma marks a selected card with a 2 pt blue outline (#2589FE), so selection is much harder to see.",
+    "note_zh": "選取的卡片仍是灰色 1 pt 外框 (#1B1D21)，只是變暗；Figma 以 2 pt 藍色外框 (#2589FE) 標示選取，App 的選取狀態不易辨識。"
+   },
+   "colour:I1036:3144;12395:9390": {
+    "verdict": "n/a",
+    "note": "No 「View」 button is drawn here in edit mode (see the missing 「View」 item), so the sample is the card background, not a button colour.",
+    "note_zh": "編輯模式下這裡沒有「View」按鈕（見「View」缺少項目），取樣到的是卡片背景，不是按鈕顏色。"
+   },
+   "colour:I1036:3145;12395:9390": {
+    "verdict": "n/a",
+    "note": "No 「View」 button is drawn here in edit mode (see the missing 「View」 item), so the sample is the card background, not a button colour.",
+    "note_zh": "編輯模式下這裡沒有「View」按鈕（見「View」缺少項目），取樣到的是卡片背景，不是按鈕顏色。"
+   },
+   "colour:I1036:3146;12395:9390": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "colour:I1036:3147;12395:9390": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "colour:I1036:3148;12395:9390": {
+    "verdict": "n/a",
+    "note": "Figma draws five cards; the account has two tasks, so this button does not exist on the phone.",
+    "note_zh": "Figma 畫了五張卡片；帳號只有兩個任務，手機上沒有這個按鈕。"
+   },
+   "visual:r1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "No bottom action bar behind 「Delete」: Figma draws a dark grey bar (#14161A) with a top line; the app shows the page background.",
+    "note_zh": "「Delete」後方沒有底部操作列：Figma 畫有深灰底列 (#14161A) 與頂端線；App 只有頁面背景。",
+    "figma": {
+     "box": [
+      0,
+      740,
+      375,
+      72
+     ]
+    }
+   }
+  },
+  "1036:3224": {
+   "extra:more": {
+    "verdict": "n/a",
+    "note": "The capture is the Image to Video result page, not the Cinematic Reel Creator result page this frame draws, so its controls are not compared.",
+    "note_zh": "此截圖是 Image to Video 的結果頁，不是此畫面所畫的 Cinematic Reel Creator 結果頁，控制項不比對。"
+   },
+   "unspecced:report_button": {
+    "verdict": "n/a",
+    "note": "The capture is the Image to Video result page, not the Cinematic Reel Creator result page this frame draws, so its controls are not compared.",
+    "note_zh": "此截圖是 Image to Video 的結果頁，不是此畫面所畫的 Cinematic Reel Creator 結果頁，控制項不比對。"
+   }
+  },
+  "1786:18192": {
+   "missing:I1786:18192;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0816」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0816」的位置顯示任務自己的名稱。"
+   },
+   "missing:I1786:18192;14604:2658;623:14754": {
+    "verdict": "ok",
+    "note": "The tag shows the task's own model 「Kling 4.0」 in place of the sample name 「GPT-Image-2.5 Sunburst」.",
+    "note_zh": "標籤顯示此任務的模型「Kling 4.0」，取代範例名稱「GPT-Image-2.5 Sunburst」。"
+   },
+   "size:I1786:18192;12395:9339": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1786:18192;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "extra:kling #": {
+    "verdict": "ok",
+    "note": "「Kling 4.0」 is the model tag of this card, standing in for the sample model name Figma draws.",
+    "note_zh": "「Kling 4.0」是這張卡片的模型標籤，對應 Figma 的範例模型名稱。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The model tag matches Figma's grey fill (#252C36), 4 pt corners, 20 pt height and 10 pt light-grey text, but its text sits about 11 dp in from each side against Figma's 8 pt, so the tag is about 6 pt wider than its words need.",
+    "note_zh": "模型標籤的灰底 (#252C36)、4 pt 圓角、20 pt 高與 10 pt 淺灰字都與 Figma 相同，但文字左右各內縮約 11 dp，Figma 為 8 pt，標籤比文字所需寬約 6 pt。",
+    "figma": {
+     "box": [
+      120,
+      52,
+      134,
+      20
+     ]
+    }
+   }
+  },
+  "1786:18208": {
+   "missing:I1786:18208;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample task name: the app shows the task's own name where Figma draws 「Template name 0816」.",
+    "note_zh": "範例任務名稱：App 在 Figma 畫「Template name 0816」的位置顯示任務自己的名稱。"
+   },
+   "size:I1786:18208;12395:9339": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "size:I1786:18208;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "The app sets this text in dp at exactly Figma's size (e.g. 12 dp for 12 pt), so it draws the same size on the phone; the lower sp figure only reflects the phone's 1.1 font scale, which dp text ignores.",
+    "note_zh": "App 以 dp 設定此文字，數值與 Figma 完全相同（例如 12 pt 對 12 dp），在手機上畫出的大小一致；sp 數值較小只是因為手機字型縮放 1.1，而 dp 文字不隨之縮放。"
+   },
+   "extra:kling #": {
+    "verdict": "n/a",
+    "note": "「Kling 4.0」 belongs to the other card (Custom 1); this close-up is the template card without a tag.",
+    "note_zh": "「Kling 4.0」屬於另一張卡片（Custom 1）；此特寫是沒有標籤的範本卡片。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "note": "The template card without a model is 120 pt tall like the tagged card, leaves no empty tag line, and keeps 「View」 at the bottom right as Figma draws.",
+    "note_zh": "沒有模型的範本卡片與有標籤的卡片同為 120 pt 高，沒有留下空白標籤列，「View」位於右下，與 Figma 相同。",
+    "figma": {
+     "box": [
+      0,
+      0,
+      343,
+      120
+     ]
+    }
+   }
+  }
+ }
+}

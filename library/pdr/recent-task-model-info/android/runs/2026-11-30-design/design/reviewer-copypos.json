@@ -1,0 +1,154 @@
+{
+  "screens": {
+    "1036:2960": {
+      "position:1036:2984": {
+        "verdict": "ok",
+        "note": "My Artwork lists only the tools that have tasks. The test account only had Image to Video tasks, so 「Image to Video」 is the first section, right under Recent, instead of the third as in the frame's sample content. Its left edge is where the Design puts it (about 3 pt off).",
+        "note_zh": "My Artwork 只列出有任務的工具。測試帳號只有 Image to Video 的任務，所以「Image to Video」是 Recent 下方的第一個區塊，而不是 frame 範例內容中的第三個。左緣位置和 Design 相同（差約 3 pt）。"
+      },
+      "position:I1036:2991;11856:6755;186:3495;186:3127": {
+        "verdict": "n/a",
+        "note": "Other feature: the bottom navigation bar of the app, shared by every tab. The app spreads its five tabs across the full width (Figma leaves 8 pt on each side), so 「Home」 sits about 6 pt further left; not part of this feature.",
+        "note_zh": "其他功能：App 底部導覽列，各分頁共用。App 把五個分頁平均分在整個寬度上（Figma 兩側各留 8 pt），所以「Home」約偏左 6 pt；不屬於本功能。"
+      }
+    },
+    "1285:13428": {
+      "position:1285:13452": {
+        "verdict": "ok",
+        "note": "My Artwork lists only the tools that have tasks. The test account only had Image to Video tasks, so 「Image to Video」 is the first section, right under Recent, instead of the third as in the frame's sample content. Its left edge is where the Design puts it (about 3 pt off). The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "My Artwork 只列出有任務的工具。測試帳號只有 Image to Video 的任務，所以「Image to Video」是 Recent 下方的第一個區塊，而不是 frame 範例內容中的第三個。左緣位置和 Design 相同（差約 3 pt）。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      },
+      "position:I1285:13459;11856:6755;186:3495;186:3127": {
+        "verdict": "n/a",
+        "note": "Other feature: the bottom navigation bar of the app, shared by every tab. The app spreads its five tabs across the full width (Figma leaves 8 pt on each side), so 「Home」 sits about 6 pt further left; not part of this feature. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "其他功能：App 底部導覽列，各分頁共用。App 把五個分頁平均分在整個寬度上（Figma 兩側各留 8 pt），所以「Home」約偏左 6 pt；不屬於本功能。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      }
+    },
+    "1036:3088": {
+      "copy:I1036:3099;12383:9233": {
+        "verdict": "n/a",
+        "note": "The page title names the tool whose Recent page is open. The capture is the Recent page of 「Image to Video」 (the test account only had Image to Video tasks), while the frame draws the one of 「Cinematic Reel Creator」, so the title is right for the page shown. Capture the Cinematic Reel Creator Recent page to check it.",
+        "note_zh": "頁面標題是目前開啟的 Recent 頁所屬的工具名稱。擷取的是「Image to Video」的 Recent 頁（測試帳號只有 Image to Video 的任務），frame 畫的是「Cinematic Reel Creator」的，所以標題對所顯示的頁面是正確的。要檢查請擷取 Cinematic Reel Creator 的 Recent 頁。"
+      },
+      "copy:1036:3101": {
+        "verdict": "ok",
+        "note": "Only the capital letter differs: the Design writes 「1 Year」 in the middle of a sentence, the app 「1 year」, which is the usual sentence case. Every other word matches. The Design capital reads as a typo, and the same notice is shared by the other AI tools' Recent pages (exploration already found the app matching word for word apart from this letter).",
+        "note_zh": "只有大小寫不同：Design 在句中寫「1 Year」，App 寫「1 year」，是一般句子的寫法，其餘文字都相同。Design 的大寫看起來是筆誤；其他 AI 工具的 Recent 頁也共用同一句提示（探索測試已確認除了這個字母外逐字相同）。"
+      },
+      "position:I1036:3090;12395:9342;576:13056": {
+        "verdict": "ok",
+        "note": "The 「View」 button is where the Design puts it (within 1 pt across). The 7 pt comes from the card texts the page is aligned on: the date and title start about 7 pt further left than in Figma, so the button only looks moved against them. Down, it is within 2 pt.",
+        "note_zh": "「View」按鈕的位置和 Design 相同（左右差不到 1 pt）。7 pt 是因為對齊基準的卡片文字：日期和標題比 Figma 偏左約 7 pt，按鈕相對它們才像是移動了。上下差在 2 pt 內。"
+      },
+      "position:I1036:3091;12395:9342;576:13056": {
+        "verdict": "ok",
+        "note": "The 「View」 button is where the Design puts it (within 1 pt across). The 7 pt comes from the card texts the page is aligned on: the date and title start about 7 pt further left than in Figma, so the button only looks moved against them. Down, it is within 2 pt.",
+        "note_zh": "「View」按鈕的位置和 Design 相同（左右差不到 1 pt）。7 pt 是因為對齊基準的卡片文字：日期和標題比 Figma 偏左約 7 pt，按鈕相對它們才像是移動了。上下差在 2 pt 內。"
+      },
+      "position:1036:3101": {
+        "verdict": "ok",
+        "note": "The notice starts at Figma's left edge (16.7 pt against 16.5 pt). The 7 pt across comes from the card texts the page is aligned on, which start about 7 pt further left; down it is within 4 pt of the rest of the page. No own offset.",
+        "note_zh": "提示文字從 Figma 的左緣開始（16.7 pt 對 16.5 pt）。左右的 7 pt 來自對齊基準的卡片文字（它們偏左約 7 pt）；上下和頁面其他內容相比在 4 pt 內。本身沒有偏移。"
+      }
+    },
+    "1036:3106": {
+      "copy:I1036:3118;12383:9233": {
+        "verdict": "n/a",
+        "note": "The page title names the tool whose Recent page is open. The capture is the Recent page of 「Image to Video」 (the test account only had Image to Video tasks), while the frame draws the one of 「Cinematic Reel Creator」, so the title is right for the page shown. Capture the Cinematic Reel Creator Recent page to check it.",
+        "note_zh": "頁面標題是目前開啟的 Recent 頁所屬的工具名稱。擷取的是「Image to Video」的 Recent 頁（測試帳號只有 Image to Video 的任務），frame 畫的是「Cinematic Reel Creator」的，所以標題對所顯示的頁面是正確的。要檢查請擷取 Cinematic Reel Creator 的 Recent 頁。"
+      },
+      "position:1036:3123": {
+        "verdict": "ok",
+        "note": "On the screen 「Cancel」 is within 2–6 pt of where the Design draws it. It only looks 13 pt high because the cards below sit about 19 pt lower: in edit mode the app keeps the storage notice and shows no 「Select All」, where the Design replaces the notice with a 「Select All」 / 「Cancel」 row. That layout difference belongs to the missing 「Select All」, not to Cancel's own place.",
+        "note_zh": "「Cancel」在畫面上距離 Design 畫的位置只有 2–6 pt。看起來高了 13 pt，是因為下方卡片低了約 19 pt：編輯模式下 App 保留儲存提示且沒有「Select All」，Design 則以「Select All」/「Cancel」一列取代提示。這是缺少「Select All」造成的版面差異，不是 Cancel 本身的位置。"
+      }
+    },
+    "1285:13531": {
+      "copy:I1285:13543;12383:9233": {
+        "verdict": "n/a",
+        "note": "The page title names the tool whose Recent page is open. The capture is the Recent page of 「Image to Video」 (the test account only had Image to Video tasks), while the frame draws the one of 「Cinematic Reel Creator」, so the title is right for the page shown. Capture the Cinematic Reel Creator Recent page to check it. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "頁面標題是目前開啟的 Recent 頁所屬的工具名稱。擷取的是「Image to Video」的 Recent 頁（測試帳號只有 Image to Video 的任務），frame 畫的是「Cinematic Reel Creator」的，所以標題對所顯示的頁面是正確的。要檢查請擷取 Cinematic Reel Creator 的 Recent 頁。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      },
+      "position:1285:13548": {
+        "verdict": "ok",
+        "note": "On the screen 「Cancel」 is within 2–6 pt of where the Design draws it. It only looks 13 pt high because the cards below sit about 19 pt lower: in edit mode the app keeps the storage notice and shows no 「Select All」, where the Design replaces the notice with a 「Select All」 / 「Cancel」 row. That layout difference belongs to the missing 「Select All」, not to Cancel's own place. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "「Cancel」在畫面上距離 Design 畫的位置只有 2–6 pt。看起來高了 13 pt，是因為下方卡片低了約 19 pt：編輯模式下 App 保留儲存提示且沒有「Select All」，Design 則以「Select All」/「Cancel」一列取代提示。這是缺少「Select All」造成的版面差異，不是 Cancel 本身的位置。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      }
+    },
+    "1036:3124": {
+      "copy:I1036:3136;12383:9233": {
+        "verdict": "n/a",
+        "note": "The page title names the tool whose Recent page is open. The capture is the Recent page of 「Image to Video」 (the test account only had Image to Video tasks), while the frame draws the one of 「Cinematic Reel Creator」, so the title is right for the page shown. Capture the Cinematic Reel Creator Recent page to check it.",
+        "note_zh": "頁面標題是目前開啟的 Recent 頁所屬的工具名稱。擷取的是「Image to Video」的 Recent 頁（測試帳號只有 Image to Video 的任務），frame 畫的是「Cinematic Reel Creator」的，所以標題對所顯示的頁面是正確的。要檢查請擷取 Cinematic Reel Creator 的 Recent 頁。"
+      },
+      "position:1036:3141": {
+        "verdict": "ok",
+        "note": "On the screen 「Cancel」 is within 2–6 pt of where the Design draws it. It only looks 13 pt high because the cards below sit about 19 pt lower: in edit mode the app keeps the storage notice and shows no 「Select All」, where the Design replaces the notice with a 「Select All」 / 「Cancel」 row. That layout difference belongs to the missing 「Select All」, not to Cancel's own place.",
+        "note_zh": "「Cancel」在畫面上距離 Design 畫的位置只有 2–6 pt。看起來高了 13 pt，是因為下方卡片低了約 19 pt：編輯模式下 App 保留儲存提示且沒有「Select All」，Design 則以「Select All」/「Cancel」一列取代提示。這是缺少「Select All」造成的版面差異，不是 Cancel 本身的位置。"
+      }
+    },
+    "1285:13549": {
+      "copy:I1285:13561;12383:9233": {
+        "verdict": "n/a",
+        "note": "The page title names the tool whose Recent page is open. The capture is the Recent page of 「Image to Video」 (the test account only had Image to Video tasks), while the frame draws the one of 「Cinematic Reel Creator」, so the title is right for the page shown. Capture the Cinematic Reel Creator Recent page to check it. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "頁面標題是目前開啟的 Recent 頁所屬的工具名稱。擷取的是「Image to Video」的 Recent 頁（測試帳號只有 Image to Video 的任務），frame 畫的是「Cinematic Reel Creator」的，所以標題對所顯示的頁面是正確的。要檢查請擷取 Cinematic Reel Creator 的 Recent 頁。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      },
+      "position:1285:13566": {
+        "verdict": "ok",
+        "note": "On the screen 「Cancel」 is within 2–6 pt of where the Design draws it. It only looks 13 pt high because the cards below sit about 19 pt lower: in edit mode the app keeps the storage notice and shows no 「Select All」, where the Design replaces the notice with a 「Select All」 / 「Cancel」 row. That layout difference belongs to the missing 「Select All」, not to Cancel's own place. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "「Cancel」在畫面上距離 Design 畫的位置只有 2–6 pt。看起來高了 13 pt，是因為下方卡片低了約 19 pt：編輯模式下 App 保留儲存提示且沒有「Select All」，Design 則以「Select All」/「Cancel」一列取代提示。這是缺少「Select All」造成的版面差異，不是 Cancel 本身的位置。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      }
+    },
+    "1036:3142": {
+      "copy:I1036:3154;12383:9233": {
+        "verdict": "n/a",
+        "note": "The page title names the tool whose Recent page is open. The capture is the Recent page of 「Image to Video」 (the test account only had Image to Video tasks), while the frame draws the one of 「Cinematic Reel Creator」, so the title is right for the page shown. Capture the Cinematic Reel Creator Recent page to check it.",
+        "note_zh": "頁面標題是目前開啟的 Recent 頁所屬的工具名稱。擷取的是「Image to Video」的 Recent 頁（測試帳號只有 Image to Video 的任務），frame 畫的是「Cinematic Reel Creator」的，所以標題對所顯示的頁面是正確的。要檢查請擷取 Cinematic Reel Creator 的 Recent 頁。"
+      },
+      "position:1036:3159": {
+        "verdict": "ok",
+        "note": "On the screen 「Cancel」 is within 2–6 pt of where the Design draws it. It only looks 13 pt high because the cards below sit about 19 pt lower: in edit mode the app keeps the storage notice and shows no 「Select All」, where the Design replaces the notice with a 「Select All」 / 「Cancel」 row. That layout difference belongs to the missing 「Select All」, not to Cancel's own place.",
+        "note_zh": "「Cancel」在畫面上距離 Design 畫的位置只有 2–6 pt。看起來高了 13 pt，是因為下方卡片低了約 19 pt：編輯模式下 App 保留儲存提示且沒有「Select All」，Design 則以「Select All」/「Cancel」一列取代提示。這是缺少「Select All」造成的版面差異，不是 Cancel 本身的位置。"
+      }
+    },
+    "1285:13567": {
+      "copy:I1285:13579;12383:9233": {
+        "verdict": "n/a",
+        "note": "The page title names the tool whose Recent page is open. The capture is the Recent page of 「Image to Video」 (the test account only had Image to Video tasks), while the frame draws the one of 「Cinematic Reel Creator」, so the title is right for the page shown. Capture the Cinematic Reel Creator Recent page to check it. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "頁面標題是目前開啟的 Recent 頁所屬的工具名稱。擷取的是「Image to Video」的 Recent 頁（測試帳號只有 Image to Video 的任務），frame 畫的是「Cinematic Reel Creator」的，所以標題對所顯示的頁面是正確的。要檢查請擷取 Cinematic Reel Creator 的 Recent 頁。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      },
+      "position:1285:13584": {
+        "verdict": "ok",
+        "note": "On the screen 「Cancel」 is within 2–6 pt of where the Design draws it. It only looks 13 pt high because the cards below sit about 19 pt lower: in edit mode the app keeps the storage notice and shows no 「Select All」, where the Design replaces the notice with a 「Select All」 / 「Cancel」 row. That layout difference belongs to the missing 「Select All」, not to Cancel's own place. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "「Cancel」在畫面上距離 Design 畫的位置只有 2–6 pt。看起來高了 13 pt，是因為下方卡片低了約 19 pt：編輯模式下 App 保留儲存提示且沒有「Select All」，Design 則以「Select All」/「Cancel」一列取代提示。這是缺少「Select All」造成的版面差異，不是 Cancel 本身的位置。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      }
+    },
+    "1285:13513": {
+      "copy:I1285:13524;12383:9233": {
+        "verdict": "n/a",
+        "note": "The page title names the tool whose Recent page is open. The capture is the Recent page of 「Image to Video」 (the test account only had Image to Video tasks), while the frame draws the one of 「Cinematic Reel Creator」, so the title is right for the page shown. Capture the Cinematic Reel Creator Recent page to check it. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "頁面標題是目前開啟的 Recent 頁所屬的工具名稱。擷取的是「Image to Video」的 Recent 頁（測試帳號只有 Image to Video 的任務），frame 畫的是「Cinematic Reel Creator」的，所以標題對所顯示的頁面是正確的。要檢查請擷取 Cinematic Reel Creator 的 Recent 頁。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      },
+      "copy:1285:13526": {
+        "verdict": "ok",
+        "note": "Only the capital letter differs: the Design writes 「1 Year」 in the middle of a sentence, the app 「1 year」, which is the usual sentence case. Every other word matches. The Design capital reads as a typo, and the same notice is shared by the other AI tools' Recent pages (exploration already found the app matching word for word apart from this letter). The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "只有大小寫不同：Design 在句中寫「1 Year」，App 寫「1 year」，是一般句子的寫法，其餘文字都相同。Design 的大寫看起來是筆誤；其他 AI 工具的 Recent 頁也共用同一句提示（探索測試已確認除了這個字母外逐字相同）。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      },
+      "position:I1285:13515;12395:9342;576:13056": {
+        "verdict": "ok",
+        "note": "The 「View」 button is where the Design puts it (within 1 pt across). The 7 pt comes from the card texts the page is aligned on: the date and title start about 7 pt further left than in Figma, so the button only looks moved against them. Down, it is within 2 pt. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "「View」按鈕的位置和 Design 相同（左右差不到 1 pt）。7 pt 是因為對齊基準的卡片文字：日期和標題比 Figma 偏左約 7 pt，按鈕相對它們才像是移動了。上下差在 2 pt 內。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      },
+      "position:I1285:13516;12395:9342;576:13056": {
+        "verdict": "ok",
+        "note": "The 「View」 button is where the Design puts it (within 1 pt across). The 7 pt comes from the card texts the page is aligned on: the date and title start about 7 pt further left than in Figma, so the button only looks moved against them. Down, it is within 2 pt. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "「View」按鈕的位置和 Design 相同（左右差不到 1 pt）。7 pt 是因為對齊基準的卡片文字：日期和標題比 Figma 偏左約 7 pt，按鈕相對它們才像是移動了。上下差在 2 pt 內。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      },
+      "position:1285:13526": {
+        "verdict": "ok",
+        "note": "The notice starts at Figma's left edge (16.7 pt against 16.5 pt). The 7 pt across comes from the card texts the page is aligned on, which start about 7 pt further left; down it is within 4 pt of the rest of the page. No own offset. The light frame was captured dark (the app keeps Recent dark), which does not change words or places.",
+        "note_zh": "提示文字從 Figma 的左緣開始（16.7 pt 對 16.5 pt）。左右的 7 pt 來自對齊基準的卡片文字（它們偏左約 7 pt）；上下和頁面其他內容相比在 4 pt 內。本身沒有偏移。淺色 frame 擷取時為深色（App 的 Recent 不跟淺色主題），不影響文字和位置。"
+      }
+    }
+  }
+}

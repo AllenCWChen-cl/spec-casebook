@@ -336,7 +336,10 @@ the Design tab's token use).
 Verdicts: `bug` (the app departs from the frame), `ok` (sample content such as names, credits or generated text; a
 wider phone's reflow that keeps the same lines), `n/a` (the capture is not the frame's state), `question`. A bug's
 severity: `major` (missing text, a missing control, truncation), `minor` (padding, centring, border, spacing, size,
-colour, wrapping), `cosmetic`. Wording and a text's own place are not bugs here (user, 2026-11-06). The frame is the spec under the casebook's rules: a dated frame older than the newest PM file loses to it,
+colour, wrapping), `cosmetic`. In the full check (the default since 2026-11-19) `copy` and `position` items are judged
+like any other, with the severities of the table in §3 (`copy` major, minor when one text holds the other or only a
+number's format differs; `position` minor); only a run checked `--standard` leaves wording and a text's own place out
+(user, 2026-11-06). The frame is the spec under the casebook's rules: a dated frame older than the newest PM file loses to it,
 a superseded frame is not the spec, and a conflict is a question (AGENTS.md *Design vs PM*).
 
 ## 5. Decisions and eBugs
@@ -393,7 +396,8 @@ Everything the Figma Agent's QA covers is covered here, by a different route:
 - **Capture and arrival**: captures in runs or a design pass, scrolled parts, the `state` check.
 - **Measurement**: presence (texts and icon controls), padding and centring in each box, borders, gaps between
   buttons, font size and weight, colour, radius, wrapping, truncation, unspecified text; the rest visual, on the sheet.
-  Text content and a text's own position are left out on purpose (user, 2026-11-06).
+  Text content (`copy`) and a text's own position (`position`) too, in the default full check (user, 2026-11-19);
+  a `--standard` check leaves them out (user, 2026-11-06).
 - **Independent review**: builder and reviewer passes, every candidate answered, splits to the user.
 - **Report and decisions**: the Design tab with filters, zoom, boxes and per-item decisions.
 - **eBugs and fix verification**: `ebugs` into the casebook's eBug flow; `--recheck` on the next build.

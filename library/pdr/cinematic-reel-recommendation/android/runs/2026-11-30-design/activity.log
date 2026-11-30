@@ -1,0 +1,106 @@
+2026-11-30T07:54:48.062Z start R5CTB22S05Y
+2026-11-30T07:54:52.139Z restart 
+2026-11-30T07:54:57.921Z build 
+2026-11-30T07:54:58.188Z texts 
+2026-11-30T07:55:07.125Z back 
+2026-11-30T07:55:07.373Z texts 
+2026-11-30T07:55:11.450Z texts 
+2026-11-30T07:55:12.279Z shot s0
+2026-11-30T07:55:18.532Z case TC-081
+2026-11-30T07:55:18.750Z design 361:16292 Launcher Home tab, where Cinematic Reel Creator is entered
+2026-11-30T07:55:47.947Z design 361:16292 Launcher Home tab
+2026-11-30T07:56:32.546Z lbl Cinematic Reel Creator
+2026-11-30T07:56:37.439Z texts 
+2026-11-30T07:56:40.340Z texts 
+2026-11-30T07:56:40.546Z els 
+2026-11-30T07:56:49.621Z texts 
+2026-11-30T07:56:49.853Z shot s1
+2026-11-30T07:56:58.704Z design 185:13809 tutorial What is Cinematic Reel Creator? shown on entry
+2026-11-30T07:57:02.422Z texts 
+2026-11-30T07:57:10.928Z tap 78 750
+2026-11-30T07:57:13.352Z texts 
+2026-11-30T07:57:16.688Z shot s2
+2026-11-30T07:57:22.649Z fingerdrag 900 1300 200 1300
+2026-11-30T07:57:25.446Z texts 
+2026-11-30T07:57:30.041Z design 107:2500 template page on the Micro Cinema card, as the frame draws
+2026-11-30T07:57:33.462Z shot s3
+2026-11-30T07:57:39.928Z tap 310 388
+2026-11-30T07:57:42.452Z texts 
+2026-11-30T07:57:52.694Z design 1106:5162 Micro Cinema photo tips sheet, pictures loaded
+2026-11-30T07:57:56.174Z lbl Got it
+2026-11-30T07:57:57.615Z lbl Import a photo
+2026-11-30T07:58:01.080Z texts 
+2026-11-30T07:58:06.932Z case TC-086
+2026-11-30T07:58:07.068Z texts 
+2026-11-30T07:58:07.515Z shot s4
+2026-11-30T07:58:18.801Z design 107:2556 Add Media opened from Micro Cinema Import a photo
+2026-11-30T07:58:22.952Z case TC-010
+2026-11-30T07:58:23.083Z tap 200 760
+2026-11-30T07:58:26.683Z texts 
+2026-11-30T07:58:26.926Z shot s5
+2026-11-30T07:58:35.181Z design 107:2615 preview with Generate (Micro Cinema; frame draws Soulful Indie Cinema, 
+2026-11-30T07:58:38.739Z lbl Generate
+2026-11-30T07:58:40.651Z texts 
+2026-11-30T07:58:44.017Z texts 
+2026-11-30T07:58:47.077Z shot s6
+2026-11-30T07:58:57.787Z design 107:2804 Analyzing & Generating, step 1 done, Planning video idea in progress
+2026-11-30T07:59:11.315Z lbl View later
+2026-11-30T07:59:13.677Z texts 
+2026-11-30T07:59:14.477Z shot s7
+2026-11-30T07:59:20.549Z design 110:15624 task list with the new Micro Cinema task processing
+2026-11-30T07:59:31.624Z waitfor View 540
+2026-11-30T08:09:32.827Z texts 
+2026-11-30T08:09:40.601Z texts 
+2026-11-30T08:09:45.262Z design 107:2653 task list, Micro Cinema task completed with View
+2026-11-30T08:09:48.174Z lbl View
+2026-11-30T08:09:51.594Z texts 
+2026-11-30T08:09:51.825Z shot s8
+2026-11-30T08:09:58.233Z case -
+2026-11-30T08:09:58.378Z design 107:2675 result viewer with Share to and Quick actions
+2026-11-30T08:10:05.123Z lbl Add Text
+2026-11-30T08:10:10.550Z texts 
+2026-11-30T08:10:10.739Z shot s9
+2026-11-30T08:10:17.347Z tap 540 2100
+2026-11-30T08:10:20.646Z texts 
+2026-11-30T08:10:21.374Z shot s10
+2026-11-30T08:10:28.120Z waitfor Trending 60
+2026-11-30T08:13:39.278Z texts 
+2026-11-30T08:13:44.916Z shot s11
+2026-11-30T08:13:49.851Z lbl Style
+2026-11-30T08:13:52.406Z lbl Template
+2026-11-30T08:14:01.041Z texts 
+2026-11-30T08:14:11.717Z design 111:24942 Add Text title room on Template tab (after a Style/Template switch: fi
+2026-11-30T08:14:28.531Z design 111:24942 Add Text title room on Template tab, thumbnails loaded
+2026-11-30T08:14:36.278Z back 
+2026-11-30T08:14:38.644Z texts 
+2026-11-30T08:14:43.089Z back 
+2026-11-30T08:14:46.383Z texts 
+2026-11-30T08:14:52.805Z back 
+2026-11-30T08:14:56.135Z texts 
+2026-11-30T08:15:00.464Z lbl View
+2026-11-30T08:15:03.869Z lbl Edit Music
+2026-11-30T08:15:10.283Z texts 
+2026-11-30T08:15:20.364Z texts 
+2026-11-30T08:15:20.766Z shot s12
+2026-11-30T08:15:25.383Z design 111:24460 Music library from viewer Edit Music
+2026-11-30T08:15:28.675Z back 
+2026-11-30T08:15:31.958Z texts 
+2026-11-30T08:15:36.142Z back 
+2026-11-30T08:15:39.473Z texts 
+2026-11-30T08:15:39.685Z shot s13
+2026-11-30T08:15:45.789Z back 
+2026-11-30T08:15:49.540Z texts 
+2026-11-30T08:15:53.334Z tap 1000 156
+2026-11-30T08:15:56.642Z texts 
+2026-11-30T08:16:13.336Z case TC-085
+2026-11-30T08:16:13.468Z design 240:6516 history page opened from the template page's history icon, with one fin
+2026-11-30T08:16:24.272Z lbl Select
+2026-11-30T08:16:27.594Z els 
+2026-11-30T08:16:31.265Z tap 967 533
+2026-11-30T08:16:32.642Z tap 540 2150
+2026-11-30T08:16:35.044Z texts 
+2026-11-30T08:16:38.289Z els 
+2026-11-30T08:16:42.640Z tap 725 1336
+2026-11-30T08:16:46.032Z texts 
+2026-11-30T08:16:55.573Z design 229:16457 empty task list (No videos yet) after deleting this pass's own Micro C
+2026-11-30T08:17:03.552Z case -

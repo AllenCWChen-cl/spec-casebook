@@ -1,0 +1,968 @@
+{
+ "screens": {
+  "1285:13428": {
+   "missing:1285:13444": {
+    "verdict": "ok",
+    "note": "Sample content: the account has only Image to Video tasks, so My Artwork lists only that feature's row; Figma draws every feature with tasks.",
+    "note_zh": "範例內容：帳號只有 Image to Video 任務，所以 My Artwork 只列出該功能；Figma 畫的是每個功能都有任務。"
+   },
+   "missing:I1285:13445;12368:14898": {
+    "verdict": "ok",
+    "note": "Sample content: the account has only Image to Video tasks, so My Artwork lists only that feature's row; Figma draws every feature with tasks.",
+    "note_zh": "範例內容：帳號只有 Image to Video 任務，所以 My Artwork 只列出該功能；Figma 畫的是每個功能都有任務。"
+   },
+   "missing:1285:13448": {
+    "verdict": "ok",
+    "note": "Sample content: the account has only Image to Video tasks, so My Artwork lists only that feature's row; Figma draws every feature with tasks.",
+    "note_zh": "範例內容：帳號只有 Image to Video 任務，所以 My Artwork 只列出該功能；Figma 畫的是每個功能都有任務。"
+   },
+   "missing:1285:13456": {
+    "verdict": "ok",
+    "note": "Sample content: the account has only Image to Video tasks, so My Artwork lists only that feature's row; Figma draws every feature with tasks.",
+    "note_zh": "範例內容：帳號只有 Image to Video 任務，所以 My Artwork 只列出該功能；Figma 畫的是每個功能都有任務。"
+   },
+   "missing:I1285:13465;1187:7886;1187:7876;138:5129": {
+    "verdict": "ok",
+    "note": "The 「AI Magic」 tab is there at the top left beside 「My Artwork」 (in the page source); it was paired with the bottom bar's label instead.",
+    "note_zh": "「AI Magic」分頁在左上方「My Artwork」旁（頁面原始資料中有）；只是被配對到底部列的同名標籤。"
+   },
+   "position:1285:13452": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift follows the longer notice and taller header on Android.",
+    "note_zh": "本檢查不判定文字本身位置；位移來自 Android 上較長的說明與較高的標題列。"
+   },
+   "size:1285:13452": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "weight:1285:13452": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Image to Video」 is Bold; the Design's Semibold maps to Medium on Android (Roboto, KP-066), so it reads heavier than designed. The 「AI Magic」 tab beside it is Bold too.",
+    "note_zh": "「Image to Video」為 Bold；Design 的 Semibold 在 Android 對應 Medium（Roboto，KP-066），看起來比設計粗。旁邊的「AI Magic」分頁也是 Bold。"
+   },
+   "position:I1285:13459;11856:6755;186:3495;186:3127": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift follows the longer notice and taller header on Android.",
+    "note_zh": "本檢查不判定文字本身位置；位移來自 Android 上較長的說明與較高的標題列。"
+   },
+   "size:I1285:13459;11856:6755;186:3495;186:3127": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13459;11856:6756;186:3386;186:3127": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13459;11856:6795;11856:6417;186:3127": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13459;11856:6757;186:3496;186:3127": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13459;11856:6758;11856:6474;186:3127": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13466;1187:7885;1187:7874;138:5126": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "weight:I1285:13466;1187:7885;1187:7874;138:5126": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「My Artwork」 is Bold; the Design's Semibold maps to Medium on Android (Roboto, KP-066), so it reads heavier than designed. The 「AI Magic」 tab beside it is Bold too.",
+    "note_zh": "「My Artwork」為 Bold；Design 的 Semibold 在 Android 對應 Medium（Roboto，KP-066），看起來比設計粗。旁邊的「AI Magic」分頁也是 Bold。"
+   }
+  },
+  "1285:13531": {
+   "appearance:1285:13531": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "With the phone in light theme My Artwork turns light, but this page stays dark; the Design draws it light (R-050: dark and light appearance). One fix covers the Recent page, its edit mode and its cards.",
+    "note_zh": "手機為淺色主題時 My Artwork 會變淺色，但此頁仍是深色；Design 畫的是淺色（R-050：深色與淺色外觀）。Recent 頁、編輯模式與卡片是同一個修正。"
+   },
+   "state:1285:13531": {
+    "verdict": "ok",
+    "note": "The capture is this frame's state; few texts match only because the account has two tasks with their own names instead of Figma's five placeholder cards.",
+    "note_zh": "擷取即為此畫面的狀態；比對到的文字少，只因帳號只有兩個任務且名稱不同，Figma 畫的是五張示意卡片。"
+   },
+   "missing:I1285:13533;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13533;12395:9370;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides each card's 「View」 button; the Design keeps 「View」 on every card beside the checkbox in edit mode (none, one and all selected).",
+    "note_zh": "編輯模式下 App 隱藏每張卡片的「View」按鈕；Design 在編輯模式（未選、單選、全選）每張卡片仍保留「View」與勾選框。"
+   },
+   "missing:I1285:13534;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13534;12395:9370;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides each card's 「View」 button; the Design keeps 「View」 on every card beside the checkbox in edit mode (none, one and all selected).",
+    "note_zh": "編輯模式下 App 隱藏每張卡片的「View」按鈕；Design 在編輯模式（未選、單選、全選）每張卡片仍保留「View」與勾選框。"
+   },
+   "missing:I1285:13535;12395:9367": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13535;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13535;12395:9370;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13536;12395:9367": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13536;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13536;12395:9370;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13537;12395:9367": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13537;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13537;12395:9370;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "copy:I1285:13543;12383:9233": {
+    "verdict": "ok",
+    "note": "Wording is not judged here: the frame is the shared Recent page drawn for Cinematic Reel Creator, captured on Image to Video; 「1 Year」/「1 year」 is capitalisation only.",
+    "note_zh": "本檢查不判定用字：此畫面是以 Cinematic Reel Creator 為例的共用 Recent 頁，擷取於 Image to Video；「1 Year」/「1 year」僅大小寫不同。"
+   },
+   "missing:1285:13546": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Edit mode has no 「Select All」: the Design draws it left of 「Cancel」 (R-080 names it); the app shows only 「Cancel」, so cards can only be selected one by one.",
+    "note_zh": "編輯模式沒有「Select All」：Design 畫在「Cancel」左邊（R-080 亦列出）；App 只有「Cancel」，只能逐張選取。"
+   },
+   "size:I1285:13533;12395:9367": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13534;12395:9367": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13539;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 under the trash icon is set at 9 sp (about 10 pt drawn at this phone's text size), smaller than the Design's 11 pt; the other texts on this page match in size.",
+    "note_zh": "垃圾桶下的「Delete」設為 9 sp（此手機字級下約 10 pt），比 Design 的 11 pt 小；本頁其他文字字級一致。"
+   },
+   "weight:I1285:13539;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 is Regular; the Design's Semibold maps to Medium on Android (Roboto, KP-066), so it should be Medium.",
+    "note_zh": "「Delete」為 Regular；Design 的 Semibold 在 Android 對應 Medium（Roboto，KP-066），應為 Medium。"
+   },
+   "position:1285:13548": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift follows the longer notice and taller header on Android.",
+    "note_zh": "本檢查不判定文字本身位置；位移來自 Android 上較長的說明與較高的標題列。"
+   },
+   "weight:1285:13548": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is Regular; the Design's Semibold maps to Medium on Android (Roboto, KP-066), so it should be Medium.",
+    "note_zh": "「Cancel」為 Regular；Design 的 Semibold 在 Android 對應 Medium（Roboto，KP-066），應為 Medium。"
+   },
+   "colour:I1285:13533;12395:9367": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13534;12395:9367": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13539;186:3543;186:3495;186:3127": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:1285:13548": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE) in both appearances; the Design draws it in the primary text colour (black on light, white on dark), like a plain text action.",
+    "note_zh": "「Cancel」在深淺兩種外觀都是藍色（#2589FE）；Design 用主要文字色（淺色為黑、深色為白）。"
+   },
+   "colour:I1285:13533;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13534;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13535;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13536;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13537;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "In edit mode the Design replaces the cloud-storage notice with 「Select All」 and 「Cancel」; the app keeps the notice and shows only 「Cancel」 beside it.",
+    "note_zh": "編輯模式下 Design 以「Select All」與「Cancel」取代雲端儲存說明；App 保留說明，旁邊只有「Cancel」。",
+    "figma": {
+     "box": [
+      16,
+      96,
+      343,
+      28
+     ]
+    }
+   }
+  },
+  "1285:13549": {
+   "appearance:1285:13549": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "With the phone in light theme My Artwork turns light, but this page stays dark; the Design draws it light (R-050: dark and light appearance). One fix covers the Recent page, its edit mode and its cards.",
+    "note_zh": "手機為淺色主題時 My Artwork 會變淺色，但此頁仍是深色；Design 畫的是淺色（R-050：深色與淺色外觀）。Recent 頁、編輯模式與卡片是同一個修正。"
+   },
+   "state:1285:13549": {
+    "verdict": "ok",
+    "note": "The capture is this frame's state; few texts match only because the account has two tasks with their own names instead of Figma's five placeholder cards.",
+    "note_zh": "擷取即為此畫面的狀態；比對到的文字少，只因帳號只有兩個任務且名稱不同，Figma 畫的是五張示意卡片。"
+   },
+   "missing:I1285:13551;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13551;12395:9390;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides each card's 「View」 button; the Design keeps 「View」 on every card beside the checkbox in edit mode (none, one and all selected).",
+    "note_zh": "編輯模式下 App 隱藏每張卡片的「View」按鈕；Design 在編輯模式（未選、單選、全選）每張卡片仍保留「View」與勾選框。"
+   },
+   "missing:I1285:13552;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13552;12395:9370;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides each card's 「View」 button; the Design keeps 「View」 on every card beside the checkbox in edit mode (none, one and all selected).",
+    "note_zh": "編輯模式下 App 隱藏每張卡片的「View」按鈕；Design 在編輯模式（未選、單選、全選）每張卡片仍保留「View」與勾選框。"
+   },
+   "missing:I1285:13553;12395:9367": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13553;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13553;12395:9370;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13554;12395:9367": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13554;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13554;12395:9370;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13555;12395:9367": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13555;12395:9368": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13555;12395:9370;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "copy:I1285:13561;12383:9233": {
+    "verdict": "ok",
+    "note": "Wording is not judged here: the frame is the shared Recent page drawn for Cinematic Reel Creator, captured on Image to Video; 「1 Year」/「1 year」 is capitalisation only.",
+    "note_zh": "本檢查不判定用字：此畫面是以 Cinematic Reel Creator 為例的共用 Recent 頁，擷取於 Image to Video；「1 Year」/「1 year」僅大小寫不同。"
+   },
+   "missing:1285:13564": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Edit mode has no 「Select All」: the Design draws it left of 「Cancel」 (R-080 names it); the app shows only 「Cancel」, so cards can only be selected one by one.",
+    "note_zh": "編輯模式沒有「Select All」：Design 畫在「Cancel」左邊（R-080 亦列出）；App 只有「Cancel」，只能逐張選取。"
+   },
+   "size:I1285:13551;12395:9387": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13552;12395:9367": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13557;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 under the trash icon is set at 9 sp (about 10 pt drawn at this phone's text size), smaller than the Design's 11 pt; the other texts on this page match in size.",
+    "note_zh": "垃圾桶下的「Delete」設為 9 sp（此手機字級下約 10 pt），比 Design 的 11 pt 小；本頁其他文字字級一致。"
+   },
+   "weight:I1285:13557;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 is Regular; the Design's Semibold maps to Medium on Android (Roboto, KP-066), so it should be Medium.",
+    "note_zh": "「Delete」為 Regular；Design 的 Semibold 在 Android 對應 Medium（Roboto，KP-066），應為 Medium。"
+   },
+   "position:1285:13566": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift follows the longer notice and taller header on Android.",
+    "note_zh": "本檢查不判定文字本身位置；位移來自 Android 上較長的說明與較高的標題列。"
+   },
+   "weight:1285:13566": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is Regular; the Design's Semibold maps to Medium on Android (Roboto, KP-066), so it should be Medium.",
+    "note_zh": "「Cancel」為 Regular；Design 的 Semibold 在 Android 對應 Medium（Roboto，KP-066），應為 Medium。"
+   },
+   "colour:I1285:13551;12395:9387": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13552;12395:9367": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13557;186:3543;186:3495;186:3127": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:1285:13566": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE) in both appearances; the Design draws it in the primary text colour (black on light, white on dark), like a plain text action.",
+    "note_zh": "「Cancel」在深淺兩種外觀都是藍色（#2589FE）；Design 用主要文字色（淺色為黑、深色為白）。"
+   },
+   "padding:I1285:13551;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The date and task name start about 7 pt closer to the thumbnail than in the Design: the gap is 8 dp in the app, 12 pt in Figma. Same on every card.",
+    "note_zh": "日期與任務名稱比 Design 更靠近縮圖約 7 pt：App 間距 8 dp，Figma 為 12 pt。每張卡片皆同。"
+   },
+   "border:I1285:13551;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card keeps its thin dark-grey outline (#1B1D21); the Design marks a selected card with a blue outline. The selection reads only from the checkbox.",
+    "note_zh": "選取的卡片仍是細深灰外框（#1B1D21）；Design 以藍色外框標示選取卡片，目前只能從勾選框看出選取。"
+   },
+   "colour:I1285:13551;12395:9390": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13552;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13553;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13554;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13555;12395:9370": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "Selected card: the Design tints it light blue with a blue outline; the app dims the card's content under a dark overlay and keeps the grey outline, so it looks disabled rather than selected.",
+    "note_zh": "選取的卡片：Design 以淺藍底色加藍框；App 以深色遮罩讓內容變暗並保留灰框，看起來像停用而非已選取。",
+    "figma": {
+     "box": [
+      16,
+      140,
+      343,
+      120
+     ]
+    }
+   }
+  },
+  "1285:13567": {
+   "appearance:1285:13567": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "With the phone in light theme My Artwork turns light, but this page stays dark; the Design draws it light (R-050: dark and light appearance). One fix covers the Recent page, its edit mode and its cards.",
+    "note_zh": "手機為淺色主題時 My Artwork 會變淺色，但此頁仍是深色；Design 畫的是淺色（R-050：深色與淺色外觀）。Recent 頁、編輯模式與卡片是同一個修正。"
+   },
+   "state:1285:13567": {
+    "verdict": "ok",
+    "note": "The capture is this frame's state; few texts match only because the account has two tasks with their own names instead of Figma's five placeholder cards.",
+    "note_zh": "擷取即為此畫面的狀態；比對到的文字少，只因帳號只有兩個任務且名稱不同，Figma 畫的是五張示意卡片。"
+   },
+   "missing:I1285:13569;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13569;12395:9390;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides each card's 「View」 button; the Design keeps 「View」 on every card beside the checkbox in edit mode (none, one and all selected).",
+    "note_zh": "編輯模式下 App 隱藏每張卡片的「View」按鈕；Design 在編輯模式（未選、單選、全選）每張卡片仍保留「View」與勾選框。"
+   },
+   "missing:I1285:13570;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13570;12395:9390;576:13056": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In edit mode the app hides each card's 「View」 button; the Design keeps 「View」 on every card beside the checkbox in edit mode (none, one and all selected).",
+    "note_zh": "編輯模式下 App 隱藏每張卡片的「View」按鈕；Design 在編輯模式（未選、單選、全選）每張卡片仍保留「View」與勾選框。"
+   },
+   "missing:I1285:13571;12395:9387": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13571;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13571;12395:9390;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13572;12395:9387": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13572;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13572;12395:9390;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13573;12395:9387": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13573;12395:9388": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13573;12395:9390;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "copy:I1285:13579;12383:9233": {
+    "verdict": "ok",
+    "note": "Wording is not judged here: the frame is the shared Recent page drawn for Cinematic Reel Creator, captured on Image to Video; 「1 Year」/「1 year」 is capitalisation only.",
+    "note_zh": "本檢查不判定用字：此畫面是以 Cinematic Reel Creator 為例的共用 Recent 頁，擷取於 Image to Video；「1 Year」/「1 year」僅大小寫不同。"
+   },
+   "missing:1285:13582": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "With every card selected the Design shows 「Deselect All」 left of 「Cancel」; the app shows none, so there is no one-tap way to clear the selection.",
+    "note_zh": "全選時 Design 在「Cancel」左邊顯示「Deselect All」；App 沒有，無法一次取消全選。"
+   },
+   "size:I1285:13569;12395:9387": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13570;12395:9387": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13575;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 under the trash icon is set at 9 sp (about 10 pt drawn at this phone's text size), smaller than the Design's 11 pt; the other texts on this page match in size.",
+    "note_zh": "垃圾桶下的「Delete」設為 9 sp（此手機字級下約 10 pt），比 Design 的 11 pt 小；本頁其他文字字級一致。"
+   },
+   "weight:I1285:13575;186:3543;186:3495;186:3127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Delete」 is Regular; the Design's Semibold maps to Medium on Android (Roboto, KP-066), so it should be Medium.",
+    "note_zh": "「Delete」為 Regular；Design 的 Semibold 在 Android 對應 Medium（Roboto，KP-066），應為 Medium。"
+   },
+   "position:1285:13584": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift follows the longer notice and taller header on Android.",
+    "note_zh": "本檢查不判定文字本身位置；位移來自 Android 上較長的說明與較高的標題列。"
+   },
+   "weight:1285:13584": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is Regular; the Design's Semibold maps to Medium on Android (Roboto, KP-066), so it should be Medium.",
+    "note_zh": "「Cancel」為 Regular；Design 的 Semibold 在 Android 對應 Medium（Roboto，KP-066），應為 Medium。"
+   },
+   "colour:I1285:13569;12395:9387": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13570;12395:9387": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13575;186:3543;186:3495;186:3127": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:1285:13584": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Cancel」 is blue (#2589FE) in both appearances; the Design draws it in the primary text colour (black on light, white on dark), like a plain text action.",
+    "note_zh": "「Cancel」在深淺兩種外觀都是藍色（#2589FE）；Design 用主要文字色（淺色為黑、深色為白）。"
+   },
+   "padding:I1285:13569;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The date and task name start about 7 pt closer to the thumbnail than in the Design: the gap is 8 dp in the app, 12 pt in Figma. Same on every card.",
+    "note_zh": "日期與任務名稱比 Design 更靠近縮圖約 7 pt：App 間距 8 dp，Figma 為 12 pt。每張卡片皆同。"
+   },
+   "padding:I1285:13570;12395:9387": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The date and task name start about 7 pt closer to the thumbnail than in the Design: the gap is 8 dp in the app, 12 pt in Figma. Same on every card.",
+    "note_zh": "日期與任務名稱比 Design 更靠近縮圖約 7 pt：App 間距 8 dp，Figma 為 12 pt。每張卡片皆同。"
+   },
+   "border:I1285:13569;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card keeps its thin dark-grey outline (#1B1D21); the Design marks a selected card with a blue outline. The selection reads only from the checkbox.",
+    "note_zh": "選取的卡片仍是細深灰外框（#1B1D21）；Design 以藍色外框標示選取卡片，目前只能從勾選框看出選取。"
+   },
+   "border:I1285:13570;12395:9553": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "A selected card keeps its thin dark-grey outline (#1B1D21); the Design marks a selected card with a blue outline. The selection reads only from the checkbox.",
+    "note_zh": "選取的卡片仍是細深灰外框（#1B1D21）；Design 以藍色外框標示選取卡片，目前只能從勾選框看出選取。"
+   },
+   "colour:I1285:13569;12395:9390": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13570;12395:9390": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13571;12395:9390": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13572;12395:9390": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13573;12395:9390": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "All cards selected: same as one selected; the cards are dimmed under a dark overlay instead of the Design's light-blue tint and blue outline.",
+    "note_zh": "全選：與單選相同；卡片被深色遮罩變暗，而非 Design 的淺藍底色與藍框。",
+    "figma": {
+     "box": [
+      16,
+      140,
+      343,
+      252
+     ]
+    }
+   }
+  },
+  "1285:13586": {
+   "appearance:1285:13586": {
+    "verdict": "n/a",
+    "note": "The capture is the Image to Video result page TC-005 reaches; this frame draws the Cinematic Reel Creator result page, so its look cannot be compared here.",
+    "note_zh": "擷取的是 TC-005 到達的 Image to Video 結果頁；此畫面畫的是 Cinematic Reel Creator 結果頁，外觀無法在此比較。"
+   },
+   "unspecced:report_button": {
+    "verdict": "n/a",
+    "note": "The report button sits on the Image to Video result page; this frame draws the Cinematic Reel Creator result page, another feature's page.",
+    "note_zh": "回報按鈕在 Image to Video 結果頁；此畫面畫的是 Cinematic Reel Creator 結果頁，屬另一頁面。"
+   }
+  },
+  "1285:13513": {
+   "appearance:1285:13513": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "With the phone in light theme My Artwork turns light, but this page stays dark; the Design draws it light (R-050: dark and light appearance). One fix covers the Recent page, its edit mode and its cards.",
+    "note_zh": "手機為淺色主題時 My Artwork 會變淺色，但此頁仍是深色；Design 畫的是淺色（R-050：深色與淺色外觀）。Recent 頁、編輯模式與卡片是同一個修正。"
+   },
+   "state:1285:13513": {
+    "verdict": "ok",
+    "note": "The capture is this frame's state; few texts match only because the account has two tasks with their own names instead of Figma's five placeholder cards.",
+    "note_zh": "擷取即為此畫面的狀態；比對到的文字少，只因帳號只有兩個任務且名稱不同，Figma 畫的是五張示意卡片。"
+   },
+   "missing:I1285:13515;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13516;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13517;12395:9339": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13517;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13517;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13518;12395:9339": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13518;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13518;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13519;12395:9339": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13519;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1285:13519;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "copy:I1285:13524;12383:9233": {
+    "verdict": "ok",
+    "note": "Wording is not judged here: the frame is the shared Recent page drawn for Cinematic Reel Creator, captured on Image to Video; 「1 Year」/「1 year」 is capitalisation only.",
+    "note_zh": "本檢查不判定用字：此畫面是以 Cinematic Reel Creator 為例的共用 Recent 頁，擷取於 Image to Video；「1 Year」/「1 year」僅大小寫不同。"
+   },
+   "copy:1285:13526": {
+    "verdict": "ok",
+    "note": "Wording is not judged here: the frame is the shared Recent page drawn for Cinematic Reel Creator, captured on Image to Video; 「1 Year」/「1 year」 is capitalisation only.",
+    "note_zh": "本檢查不判定用字：此畫面是以 Cinematic Reel Creator 為例的共用 Recent 頁，擷取於 Image to Video；「1 Year」/「1 year」僅大小寫不同。"
+   },
+   "missing:1285:13530": {
+    "verdict": "ok",
+    "note": "The control is there, labelled 「Select」 where Figma writes 「Manage」; wording is not judged in this check (left to the casebook's text rows).",
+    "note_zh": "控制項存在，Figma 寫「Manage」、App 顯示「Select」；本檢查不判定用字（由測試表的文字列處理）。"
+   },
+   "size:I1285:13515;12395:9339": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "position:I1285:13515;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift follows the longer notice and taller header on Android.",
+    "note_zh": "本檢查不判定文字本身位置；位移來自 Android 上較長的說明與較高的標題列。"
+   },
+   "size:I1285:13515;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1285:13516;12395:9339": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "position:I1285:13516;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift follows the longer notice and taller header on Android.",
+    "note_zh": "本檢查不判定文字本身位置；位移來自 Android 上較長的說明與較高的標題列。"
+   },
+   "size:I1285:13516;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "position:1285:13526": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged in this check; the shift follows the longer notice and taller header on Android.",
+    "note_zh": "本檢查不判定文字本身位置；位移來自 Android 上較長的說明與較高的標題列。"
+   },
+   "size:1285:13526": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "colour:I1285:13515;12395:9339": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13516;12395:9339": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:1285:13526": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13515;12395:9342": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13516;12395:9342": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13517;12395:9342": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13518;12395:9342": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1285:13519;12395:9342": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The top-left control is an ✕ (close); the Design draws a ‹ back chevron, and the page behaves as back to My Artwork (R-090).",
+    "note_zh": "左上角是 ✕（關閉）；Design 畫的是 ‹ 返回箭頭，且此頁行為是返回 My Artwork（R-090）。",
+    "figma": {
+     "box": [
+      16,
+      56,
+      24,
+      24
+     ]
+    }
+   }
+  },
+  "1789:3717": {
+   "appearance:1789:3717": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "With the phone in light theme My Artwork turns light, but this page stays dark; the Design draws it light (R-050: dark and light appearance). One fix covers the Recent page, its edit mode and its cards.",
+    "note_zh": "手機為淺色主題時 My Artwork 會變淺色，但此頁仍是深色；Design 畫的是淺色（R-050：深色與淺色外觀）。Recent 頁、編輯模式與卡片是同一個修正。"
+   },
+   "missing:I1789:3717;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "missing:I1789:3717;14604:2658;623:14754": {
+    "verdict": "ok",
+    "note": "Sample content: the tag reads the task's own model 「Kling 4.0」 where Figma's sample reads 「GPT-Image-2.5 Sunburst」; the tag itself is there.",
+    "note_zh": "範例內容：標籤顯示此任務自己的模型「Kling 4.0」，Figma 範例為「GPT-Image-2.5 Sunburst」；標籤本身存在。"
+   },
+   "size:I1789:3717;12395:9339": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1789:3717;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "colour:I1789:3717;12395:9339": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1789:3717;12395:9342": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "note": "The model tag is there as designed: a grey filled tag about 20 pt high under the task name, one line (「Kling 4.0」); its light colours could not be judged because the page stayed dark.",
+    "note_zh": "模型標籤符合設計：任務名稱下方約 20 pt 高的灰色實心標籤，單行（「Kling 4.0」）；因頁面維持深色，無法判斷淺色版顏色。",
+    "figma": {
+     "box": [
+      120,
+      52,
+      134,
+      20
+     ]
+    }
+   }
+  },
+  "1789:3720": {
+   "appearance:1789:3720": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "With the phone in light theme My Artwork turns light, but this page stays dark; the Design draws it light (R-050: dark and light appearance). One fix covers the Recent page, its edit mode and its cards.",
+    "note_zh": "手機為淺色主題時 My Artwork 會變淺色，但此頁仍是深色；Design 畫的是淺色（R-050：深色與淺色外觀）。Recent 頁、編輯模式與卡片是同一個修正。"
+   },
+   "missing:I1789:3720;12395:9340": {
+    "verdict": "ok",
+    "note": "Sample content: the test account has two Image to Video tasks (「Breakthrough 1」, 「Custom 1」), Figma draws five placeholder cards; names and dates are the account's own.",
+    "note_zh": "範例內容：測試帳號只有兩個 Image to Video 任務（「Breakthrough 1」、「Custom 1」），Figma 畫的是五張示意卡片；名稱與日期為帳號本身的資料。"
+   },
+   "size:I1789:3720;12395:9339": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "size:I1789:3720;12395:9342;576:13056": {
+    "verdict": "ok",
+    "note": "Same size: the app sets this text in dp equal to Figma's pt (e.g. 12 dp for 12 pt); the smaller sp figure only divides out the phone's 1.1 font scale, which this fixed-dp text does not follow.",
+    "note_zh": "字級相同：App 以 dp 設定，數值等於 Figma 的 pt（例如 12 pt 對 12 dp）；較小的 sp 數字只是扣掉手機 1.1 字級縮放，而此 dp 文字本來就不隨縮放。"
+   },
+   "colour:I1789:3720;12395:9339": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "colour:I1789:3720;12395:9342": {
+    "verdict": "n/a",
+    "note": "Captured in dark because the page does not follow the light theme (see the appearance item); in dark the app uses the dark board's colours. Recheck in light once fixed.",
+    "note_zh": "因頁面未跟隨淺色主題而以深色擷取（見外觀項目）；深色下 App 用的是深色版的顏色。修正後以淺色再檢查。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "note": "The template card 「Breakthrough 1」 has no tag line and no empty gap; it is the same height as the card with a tag (about 117 pt measured against 120), as R-016 asks.",
+    "note_zh": "範本卡片「Breakthrough 1」沒有標籤列也沒有空行；與有標籤的卡片同高（量測約 117 pt，設計 120），符合 R-016。",
+    "figma": {
+     "box": [
+      0,
+      0,
+      343,
+      120
+     ]
+    }
+   }
+  }
+ }
+}

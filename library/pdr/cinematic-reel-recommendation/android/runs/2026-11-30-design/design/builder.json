@@ -1,0 +1,531 @@
+{
+ "screens": {
+  "1106:5162": {
+   "copy:I1106:5166;48:7582": {
+    "verdict": "ok",
+    "note": "Wording is not judged in this check: only the final period or the capital letter differs (「Dreamy close-ups turn a single image into a poetic cinematic video」 / 「Dreamy close-ups turn a single image into a poetic cinematic video.」).",
+    "note_zh": "本次檢查不判斷文字內容：只差在句尾句號或大小寫（「Dreamy close-ups turn a single image into a poetic cinematic video」／「Dreamy close-ups turn a single image into a poetic cinematic video.」）。"
+   },
+   "copy:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Wording is not judged in this check: only the final period or the capital letter differs (「Import a Photo」 / 「Import a photo」).",
+    "note_zh": "本次檢查不判斷文字內容：只差在句尾句號或大小寫（「Import a Photo」／「Import a photo」）。"
+   },
+   "position:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the card sits a little higher on this taller Android screen and everything inside it moves with it.",
+    "note_zh": "文字本身的位置不列入判斷；卡片在這支較高的 Android 螢幕上略為上移，內容隨之一起移動。"
+   },
+   "size:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 11 dp (@dimen/t11dp), the Design's 11 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 11 dp（@dimen/t11dp）設定，等於 Design 的 11 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "position:I1106:5166;48:7581": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the card sits a little higher on this taller Android screen and everything inside it moves with it.",
+    "note_zh": "文字本身的位置不列入判斷；卡片在這支較高的 Android 螢幕上略為上移，內容隨之一起移動。"
+   },
+   "size:I1106:5166;48:7581": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 18 dp (@dimen/t18dp), the Design's 18 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 18 dp（@dimen/t18dp）設定，等於 Design 的 18 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "position:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the card sits a little higher on this taller Android screen and everything inside it moves with it.",
+    "note_zh": "文字本身的位置不列入判斷；卡片在這支較高的 Android 螢幕上略為上移，內容隨之一起移動。"
+   },
+   "size:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 14 dp (@dimen/t14dp), the Design's 14 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 14 dp（@dimen/t14dp）設定，等於 Design 的 14 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "size:I1106:5373;13177:18038": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 14 dp (@dimen/t14dp), the Design's 14 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 14 dp（@dimen/t14dp）設定，等於 Design 的 14 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "size:I1106:5373;13177:18042": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 16 dp (@dimen/t16dp), the Design's 16 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 16 dp（@dimen/t16dp）設定，等於 Design 的 16 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "size:I1106:5373;13177:18046": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 12 dp (@dimen/t12dp), the Design's 12 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 12 dp（@dimen/t12dp）設定，等於 Design 的 12 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "position:I1106:5373;13177:18049": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the card sits a little higher on this taller Android screen and everything inside it moves with it.",
+    "note_zh": "文字本身的位置不列入判斷；卡片在這支較高的 Android 螢幕上略為上移，內容隨之一起移動。"
+   },
+   "size:I1106:5373;13177:18049": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 12 dp (@dimen/t12dp), the Design's 12 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 12 dp（@dimen/t12dp）設定，等於 Design 的 12 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "position:I1106:5373;13177:18052": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the card sits a little higher on this taller Android screen and everything inside it moves with it.",
+    "note_zh": "文字本身的位置不列入判斷；卡片在這支較高的 Android 螢幕上略為上移，內容隨之一起移動。"
+   },
+   "size:I1106:5373;13177:18052": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 16 dp (@dimen/t16dp), the Design's 16 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 16 dp（@dimen/t16dp）設定，等於 Design 的 16 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "size:I1106:5373;13177:18056": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 12 dp (@dimen/t12dp), the Design's 12 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 12 dp（@dimen/t12dp）設定，等於 Design 的 12 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "position:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "A text's own place is not judged; the card sits a little higher on this taller Android screen and everything inside it moves with it.",
+    "note_zh": "文字本身的位置不列入判斷；卡片在這支較高的 Android 螢幕上略為上移，內容隨之一起移動。"
+   },
+   "size:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 12 dp (@dimen/t12dp), the Design's 12 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 12 dp（@dimen/t12dp）設定，等於 Design 的 12 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "size:I1106:5373;13177:18062": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 12 dp (@dimen/t12dp), the Design's 12 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 12 dp（@dimen/t12dp）設定，等於 Design 的 12 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "size:I1106:5373;13177:18063;315:8365": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 17 dp (@dimen/t17dp), the Design's 17 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 17 dp（@dimen/t17dp）設定，等於 Design 的 17 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "padding:I1106:5166;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "Measured against the wrong box. On the screenshot the 「View photo tips」 chip keeps the Design's insets: about 26 pt from the chip's left edge to the text (the bulb icon in between) and about 9 pt on the right, as drawn.",
+    "note_zh": "量到錯誤的外框。截圖上「View photo tips」標籤的內距與 Design 相同：從標籤左緣到文字約 26 pt（中間是燈泡圖示），右側約 9 pt。"
+   },
+   "padding:I1106:5166;48:7581": {
+    "verdict": "ok",
+    "note": "The title has no filled box of its own; the measure used the text view's line box. The gap from the title to the description is about 12 pt in both, as drawn.",
+    "note_zh": "標題本身沒有底色外框，量測用的是文字元件的行高框。標題到說明文字的間距兩邊都約 12 pt，與 Design 相同。"
+   },
+   "align:I1106:5166;48:7582": {
+    "verdict": "ok",
+    "note": "The description is left-aligned in both the Design and the app, not centred; the check took it as centred because the Design's lines fill the text box. (Its narrower column is the card width, raised separately on 107:2500.)",
+    "note_zh": "說明文字在 Design 與 App 都是靠左對齊，不是置中；檢查誤判為置中是因為 Design 的文字填滿了文字框。（欄寬較窄是卡片寬度問題，已在 107:2500 另列。）"
+   },
+   "padding:I1106:5166;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "The 「Import a photo」 button is narrower only because Roboto sets the words narrower (about 90 pt against 100 pt); the icon and text keep about 45 pt on the left and 16 pt on the right inside the pill, close to the Design's 47 / 17 pt.",
+    "note_zh": "「Import a photo」按鈕較窄只是因為 Roboto 字寬較窄（約 90 pt 對 100 pt）；膠囊內圖示與文字左側約 45 pt、右側約 16 pt，接近 Design 的 47／17 pt。"
+   },
+   "align:I1106:5373;13177:18059": {
+    "verdict": "ok",
+    "note": "On the screenshot the caption 「Visible Text or Logos」 is centred under its picture, as in the Design; the measure took a wider box.",
+    "note_zh": "截圖上「Visible Text or Logos」說明文字置中於圖片下方，與 Design 相同；量測取到較寬的外框。"
+   }
+  },
+  "185:13809": {
+   "state:185:13809": {
+    "verdict": "ok",
+    "note": "The capture is the frame's state: the 「What is Cinematic Reel Creator?」 tutorial sheet over the template page. The Figma texts not found are those of the sample template card dimmed behind the sheet, which shows another template in the app.",
+    "note_zh": "擷取畫面就是此 frame 的狀態：範本頁上方的「What is Cinematic Reel Creator?」教學面板。找不到的 Figma 文字是面板後方變暗的範例範本卡片，App 那裡是另一個範本。"
+   },
+   "copy:I185:13813;48:7581": {
+    "verdict": "ok",
+    "note": "Sample content: the template card behind the tutorial sheet shows another template (the Design draws 「Soulful Indie Cinema」, which this build does not have), and the card is covered by the sheet in both.",
+    "note_zh": "範例內容：教學面板後方的範本卡片是另一個範本（Design 畫的「Soulful Indie Cinema」此版本沒有），且兩邊都被面板蓋住。"
+   },
+   "missing:I185:13813;48:7582": {
+    "verdict": "ok",
+    "note": "Sample content: 「Capturing cinematic poetry in four photo segments」 is the description of the Design's sample template on the card behind the tutorial sheet; the app's card there is another template, and the sheet covers it in both.",
+    "note_zh": "範例內容：「Capturing cinematic poetry in four photo segments」是 Design 範例範本在教學面板後方卡片上的說明；App 那張卡片是另一個範本，兩邊都被面板蓋住。"
+   },
+   "copy:I185:13813;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Wording is not judged in this check: only the final period or the capital letter differs (「Import a Photo」 / 「Import a photo」).",
+    "note_zh": "本次檢查不判斷文字內容：只差在句尾句號或大小寫（「Import a Photo」／「Import a photo」）。"
+   },
+   "size:I185:13813;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "The 「Import a photo」 button here sits under the tutorial sheet in both the Design and the app; its size is judged on the template page (107:2500), where it matches.",
+    "note_zh": "此處的「Import a photo」按鈕在 Design 與 App 中都被教學面板蓋住；字級在範本頁（107:2500）判斷，結果相符。"
+   },
+   "padding:I185:13813;48:7581": {
+    "verdict": "n/a",
+    "note": "Measured on the template card under the tutorial sheet, paired with another template's text; not visible in either. The card is judged on 107:2500.",
+    "note_zh": "量測的是教學面板下方的範本卡片，且配對到另一個範本的文字；兩邊都看不到。卡片在 107:2500 判斷。"
+   },
+   "padding:I185:13813;52:7643;11115:4628": {
+    "verdict": "n/a",
+    "note": "Measured on the template card under the tutorial sheet, paired with another template's text; not visible in either. The card is judged on 107:2500.",
+    "note_zh": "量測的是教學面板下方的範本卡片，且配對到另一個範本的文字；兩邊都看不到。卡片在 107:2500 判斷。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "figma": {
+     "box": [
+      32,
+      331,
+      311,
+      414
+     ]
+    },
+    "note": "The demo video in the tutorial sheet is larger than drawn: about 327 × 436 pt with 24 pt side margins, against the Design's 311 × 414 pt with 32 pt margins. The demo clip itself (a phone camera view) is content and fine.",
+    "note_zh": "教學面板中的示範影片比 Design 大：約 327 × 436 pt、左右邊距 24 pt，Design 為 311 × 414 pt、邊距 32 pt。示範影片內容本身（手機相機畫面）屬於內容，沒有問題。",
+    "severity": "minor"
+   }
+  },
+  "107:2500": {
+   "copy:I107:2504;48:7582": {
+    "verdict": "ok",
+    "note": "Wording is not judged in this check: only the final period or the capital letter differs (「Dreamy close-ups turn a single image into a poetic cinematic video」 / 「Dreamy close-ups turn a single image into a poetic cinematic video.」).",
+    "note_zh": "本次檢查不判斷文字內容：只差在句尾句號或大小寫（「Dreamy close-ups turn a single image into a poetic cinematic video」／「Dreamy close-ups turn a single image into a poetic cinematic video.」）。"
+   },
+   "copy:I107:2504;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Wording is not judged in this check: only the final period or the capital letter differs (「Import a Photo」 / 「Import a photo」).",
+    "note_zh": "本次檢查不判斷文字內容：只差在句尾句號或大小寫（「Import a Photo」／「Import a photo」）。"
+   },
+   "size:I107:2504;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 11 dp (@dimen/t11dp), the Design's 11 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 11 dp（@dimen/t11dp）設定，等於 Design 的 11 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "size:I107:2504;48:7581": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 18 dp (@dimen/t18dp), the Design's 18 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 18 dp（@dimen/t18dp）設定，等於 Design 的 18 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "size:I107:2504;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "Same size on screen as the Design: the app sets this text at a fixed 14 dp (@dimen/t14dp), the Design's 14 pt. The sp figure is lower only because this phone runs at font scale 1.1 and a dp size does not follow it.",
+    "note_zh": "螢幕上的字級與 Design 相同：App 以固定的 14 dp（@dimen/t14dp）設定，等於 Design 的 14 pt。sp 數字較小只是因為這支手機的字型縮放為 1.1，而 dp 字級不隨之縮放。"
+   },
+   "unspecced:btn_mute": {
+    "verdict": "ok",
+    "note": "The Design draws this volume button at the bottom-right of the video; it was only left out of the measure as an icon area.",
+    "note_zh": "Design 在影片右下角有畫這個音量按鈕；只是量測時以圖示區域排除。"
+   },
+   "unspecced:176,704": {
+    "verdict": "ok",
+    "note": "These are the page dots under the cards; the Design draws them too (five for its five sample templates, the app six for its six templates).",
+    "note_zh": "這些是卡片下方的分頁圓點；Design 也有畫（Design 範例 5 個範本畫 5 點，App 有 6 個範本顯示 6 點）。"
+   },
+   "unspecced:184,704": {
+    "verdict": "ok",
+    "note": "These are the page dots under the cards; the Design draws them too (five for its five sample templates, the app six for its six templates).",
+    "note_zh": "這些是卡片下方的分頁圓點；Design 也有畫（Design 範例 5 個範本畫 5 點，App 有 6 個範本顯示 6 點）。"
+   },
+   "unspecced:200,704": {
+    "verdict": "ok",
+    "note": "These are the page dots under the cards; the Design draws them too (five for its five sample templates, the app six for its six templates).",
+    "note_zh": "這些是卡片下方的分頁圓點；Design 也有畫（Design 範例 5 個範本畫 5 點，App 有 6 個範本顯示 6 點）。"
+   },
+   "unspecced:216,704": {
+    "verdict": "ok",
+    "note": "These are the page dots under the cards; the Design draws them too (five for its five sample templates, the app six for its six templates).",
+    "note_zh": "這些是卡片下方的分頁圓點；Design 也有畫（Design 範例 5 個範本畫 5 點，App 有 6 個範本顯示 6 點）。"
+   },
+   "padding:I107:2504;1106:4762;1106:4755": {
+    "verdict": "ok",
+    "note": "Measured against the wrong box. On the screenshot the 「View photo tips」 chip keeps the Design's insets: about 26 pt from the chip's left edge to the text (the bulb icon in between) and about 9 pt on the right, as drawn.",
+    "note_zh": "量到錯誤的外框。截圖上「View photo tips」標籤的內距與 Design 相同：從標籤左緣到文字約 26 pt（中間是燈泡圖示），右側約 9 pt。"
+   },
+   "padding:I107:2504;48:7581": {
+    "verdict": "ok",
+    "note": "The title has no filled box of its own; the measure used the text view's line box. The gap from the title to the description is about 12 pt in both, as drawn.",
+    "note_zh": "標題本身沒有底色外框，量測用的是文字元件的行高框。標題到說明文字的間距兩邊都約 12 pt，與 Design 相同。"
+   },
+   "align:I107:2504;48:7582": {
+    "verdict": "ok",
+    "note": "The description is left-aligned in both the Design and the app, not centred; the check took it as centred because the Design's lines fill the text box. (Its narrower column is the card width, raised separately on 107:2500.)",
+    "note_zh": "說明文字在 Design 與 App 都是靠左對齊，不是置中；檢查誤判為置中是因為 Design 的文字填滿了文字框。（欄寬較窄是卡片寬度問題，已在 107:2500 另列。）"
+   },
+   "align:I107:2504;52:7643;11115:4628": {
+    "verdict": "ok",
+    "note": "The icon and the words are centred together in the pill, as in the Design; the words alone sit right of centre in both because of the icon.",
+    "note_zh": "圖示與文字一起在膠囊按鈕中置中，與 Design 相同；只看文字的話因為左側有圖示，兩邊都偏右。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "figma": {
+     "box": [
+      38,
+      132,
+      298,
+      560
+     ]
+    },
+    "note": "The template card is narrower than drawn: about 279 pt wide against the Design's 300 pt (the preview 279 × 372 pt against 300 × 400 pt). The text column inside narrows with it, so the description breaks one word earlier (「…into」 / 「a poetic cinematic video.」). Same on every template card.",
+    "note_zh": "範本卡片比 Design 窄：約 279 pt 寬，Design 為 300 pt（預覽 279 × 372 pt 對 300 × 400 pt）。卡片內文字欄跟著變窄，說明文字提早一個字換行（「…into」／「a poetic cinematic video.」）。所有範本卡片都一樣。",
+    "severity": "minor"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "question",
+    "figma": {
+     "box": [
+      150,
+      712,
+      72,
+      10
+     ]
+    },
+    "note": "The lit page dot is the 2nd of six while 「Micro Cinema」 is the 3rd card in the row (Handheld Camera, Horror Movie, Micro Cinema, Fast Cut, One-Take Shot, Time Lapse). If the dots follow the card order, the indicator is one page behind; worth checking by swiping through the cards.",
+    "note_zh": "亮起的分頁圓點是 6 點中的第 2 點，但「Micro Cinema」是第 3 張卡片（Handheld Camera、Horror Movie、Micro Cinema、Fast Cut、One-Take Shot、Time Lapse）。若圓點依卡片順序，指示會落後一頁；建議滑動卡片確認。"
+   }
+  },
+  "229:16457": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      16,
+      300,
+      343,
+      210
+     ]
+    },
+    "note": "The empty state matches: the folder illustration, 「No videos yet. Choose a template to create!」 and the 「Create Now」 pill, centred as drawn. The title reads the feature's current name instead of the Design's 「CineStory」 (wording, not judged here).",
+    "note_zh": "空狀態相符：資料夾插圖、「No videos yet. Choose a template to create!」與「Create Now」膠囊按鈕，皆依 Design 置中。標題為功能目前的名稱，而非 Design 的「CineStory」（文字內容，不在此判斷）。"
+   }
+  },
+  "107:2556": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      250,
+      52,
+      40,
+      40
+     ]
+    },
+    "note": "The 「?」 button beside the camera is not in this older frame; it is the photo tips entry added by the newer photo tips spec (0820 add photo tips), so it belongs there.",
+    "note_zh": "相機旁的「?」按鈕不在這個較舊的 frame 中；它是較新的照片技巧規格（0820 add photo tips）加入的入口，應該存在。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "n/a",
+    "figma": {
+     "box": [
+      0,
+      104,
+      375,
+      110
+     ]
+    },
+    "note": "The rest of Add Media is the shared media picker: its navy page and darker 「Photo」 button in this frame, and its source tabs (Recents, My Cloud, getty images, …) against the app's black page and All, getty images, Pexels, belong to the shared picker, not this feature.",
+    "note_zh": "Add Media 其他部分是共用的媒體選擇器：此 frame 中的深藍頁面與較深的「Photo」按鈕，以及來源分頁（Recents、My Cloud、getty images…）與 App 的黑色頁面及 All、getty images、Pexels 的差異，屬於共用選擇器，不是本功能。"
+   }
+  },
+  "361:16292": {
+   "state:361:16292": {
+    "verdict": "n/a",
+    "note": "The app shows the seasonal Launcher (sale countdown in the top bar, Kling banner, three large tiles), not the Launcher_2026_v1 layout drawn, and the countdown kept ticking during the capture. Only this feature's 「Cinematic Reel Creator」 tile is judged, as a visual item.",
+    "note_zh": "App 顯示的是季節版 Launcher（頂列特賣倒數、Kling 橫幅、三個大圖塊），不是 Design 畫的 Launcher_2026_v1 版面，且倒數在擷取時持續跳動。只以視覺項目判斷本功能的「Cinematic Reel Creator」圖塊。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "question",
+    "figma": {
+     "box": [
+      282,
+      205,
+      75,
+      95
+     ]
+    },
+    "note": "The 「Cinematic Reel Creator」 tile is there with the same clapper icon and a two-line label, but without the pink 「NEW」 badge the Design draws on it (the app shows 「NEW」 on AI Mini Drama instead). The badge may be switched by the server or the seasonal layout; Design or PM to confirm whether it should show.",
+    "note_zh": "「Cinematic Reel Creator」圖塊存在，圖示與兩行標籤相同，但沒有 Design 畫的粉紅「NEW」標記（App 改在 AI Mini Drama 顯示「NEW」）。標記可能由伺服器或季節版面控制；請 Design 或 PM 確認是否應顯示。"
+   }
+  },
+  "240:6516": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "figma": {
+     "box": [
+      40,
+      722,
+      295,
+      44
+     ]
+    },
+    "note": "The 「Edit another one」 button the Design draws at the bottom of the task history page is missing: with a finished task the page ends after the card, so there is no way from here to start another reel except ‹ or Home.",
+    "note_zh": "Design 在工作紀錄頁底部畫的「Edit another one」按鈕不見了：有已完成工作時，頁面在卡片後就結束，除了 ‹ 或 Home 之外無法從這裡再建立一支影片。",
+    "severity": "major"
+   }
+  },
+  "107:2615": {
+   "unspecced:btn_mute": {
+    "verdict": "ok",
+    "note": "The Design draws this volume button at the bottom-right of the video; it was only left out of the measure as an icon area.",
+    "note_zh": "Design 在影片右下角有畫這個音量按鈕；只是量測時以圖示區域排除。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "figma": {
+     "box": [
+      43,
+      732,
+      295,
+      44
+     ]
+    },
+    "note": "The 「Generate」 button is wider and taller than drawn: about 327 × 49 pt reaching 24 pt from each side, against the Design's 295 × 44 pt with 40 pt margins (the size the Design uses for its other main buttons, such as 「Create another one」, which the app does follow).",
+    "note_zh": "「Generate」按鈕比 Design 寬且高：約 327 × 49 pt、距兩側 24 pt，Design 為 295 × 44 pt、邊距 40 pt（Design 其他主要按鈕如「Create another one」也是此尺寸，App 那些按鈕有照做）。",
+    "severity": "minor"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      0,
+      92,
+      375,
+      500
+     ]
+    },
+    "note": "Sample content: the preview shows Micro Cinema and its price 48 because the Design's 「Soulful Indie Cinema」 template is not in this build; layout of the preview, the template name and the photo thumbnail with its swap badge match.",
+    "note_zh": "範例內容：預覽顯示 Micro Cinema 與價格 48，因為此版本沒有 Design 的「Soulful Indie Cinema」範本；預覽版面、範本名稱及照片縮圖與替換標記都相符。"
+   }
+  },
+  "107:2821": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      21,
+      132,
+      334,
+      352
+     ]
+    },
+    "note": "The three step cards, their icons and spinners, the note and both buttons match the Design in size and spacing (buttons 295 pt wide, cards 16 pt apart).",
+    "note_zh": "三張步驟卡片、圖示與轉圈、提示文字和兩個按鈕的尺寸與間距都與 Design 相符（按鈕寬 295 pt，卡片間距 16 pt）。"
+   }
+  },
+  "107:2804": {
+   "unspecced:btnBack": {
+    "verdict": "n/a",
+    "note": "The capture is the task list, not the Analyzing & Generating page with step 1 done that this frame draws; its controls cannot be compared here.",
+    "note_zh": "擷取到的是工作清單，不是此 frame 畫的「Analyzing & Generating」第 1 步完成狀態；無法在此比對其控制項。"
+   },
+   "unspecced:btnHome": {
+    "verdict": "n/a",
+    "note": "The capture is the task list, not the Analyzing & Generating page with step 1 done that this frame draws; its controls cannot be compared here.",
+    "note_zh": "擷取到的是工作清單，不是此 frame 畫的「Analyzing & Generating」第 1 步完成狀態；無法在此比對其控制項。"
+   },
+   "unspecced:btnMultiselect": {
+    "verdict": "n/a",
+    "note": "The capture is the task list, not the Analyzing & Generating page with step 1 done that this frame draws; its controls cannot be compared here.",
+    "note_zh": "擷取到的是工作清單，不是此 frame 畫的「Analyzing & Generating」第 1 步完成狀態；無法在此比對其控制項。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "n/a",
+    "figma": {
+     "box": [
+      0,
+      0,
+      375,
+      812
+     ]
+    },
+    "note": "Not captured in the frame's state: the screenshot is the task list, not the Analyzing & Generating page with 「Analyzing your photo」 done and 「Planning video idea」 in progress. Needs a capture while step 2 is running.",
+    "note_zh": "未擷取到此 frame 的狀態：截圖是工作清單，不是「Analyzing your photo」已完成、「Planning video idea」進行中的「Analyzing & Generating」頁。需在第 2 步進行時重新擷取。"
+   }
+  },
+  "110:15624": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "question",
+    "figma": {
+     "box": [
+      28,
+      152,
+      96,
+      96
+     ]
+    },
+    "note": "The app adds a small video-camera badge at the bottom-left of the task thumbnail that the Design does not draw, and puts the duration on the date line (「2026/11/30 · 0:08」) instead of its own line under the name. Design to confirm whether this is the intended newer card.",
+    "note_zh": "App 在工作縮圖左下角多了一個 Design 沒畫的小攝影機標記，並把影片長度放在日期那一行（「2026/11/30 · 0:08」），而不是名稱下方獨立一行。請 Design 確認這是否為較新的卡片設計。"
+   }
+  },
+  "107:2653": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "question",
+    "figma": {
+     "box": [
+      28,
+      152,
+      96,
+      96
+     ]
+    },
+    "note": "Same as on the processing card: a video-camera badge on the thumbnail the Design does not draw, and the duration moved onto the date line. The 「View」 button matches.",
+    "note_zh": "與處理中卡片相同：縮圖上多了 Design 沒畫的攝影機標記，影片長度移到日期那一行。「View」按鈕相符。"
+   }
+  },
+  "107:2675": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "n/a",
+    "figma": {
+     "box": [
+      16,
+      564,
+      359,
+      80
+     ]
+    },
+    "note": "The result page's share row and quick actions are the shared result page (scope review: other feature). For information: the app lists only YouTube, Facebook and More where the Design draws Shorts, YouTube, TikTok, IG Reels and Instagram; the share targets may depend on the apps installed on the phone.",
+    "note_zh": "結果頁的分享列與快速動作屬於共用結果頁（範圍審查：其他功能）。僅供參考：App 只列出 YouTube、Facebook 與 More，Design 畫的是 Shorts、YouTube、TikTok、IG Reels 與 Instagram；分享目標可能取決於手機上安裝的 App。"
+   }
+  },
+  "111:24942": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "n/a",
+    "figma": {
+     "box": [
+      0,
+      0,
+      375,
+      812
+     ]
+    },
+    "note": "The Add Text title room is another feature's screen reached by the Design's arrow from the result page; its panel and preview are out of this feature's part (the black preview is the reel's first frame).",
+    "note_zh": "Add Text 標題介面是其他功能的畫面，由 Design 從結果頁的箭頭到達；其面板與預覽不屬於本功能（預覽為黑色是影片第一格）。"
+   }
+  },
+  "111:24460": {
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "n/a",
+    "figma": {
+     "box": [
+      0,
+      0,
+      375,
+      812
+     ]
+    },
+    "note": "The Music library is another feature's screen reached by the Design's arrow from 「Edit Music」; its sections and tiles are out of this feature's part.",
+    "note_zh": "音樂庫是其他功能的畫面，由 Design 從「Edit Music」的箭頭到達；其區塊與圖塊不屬於本功能。"
+   }
+  }
+ }
+}

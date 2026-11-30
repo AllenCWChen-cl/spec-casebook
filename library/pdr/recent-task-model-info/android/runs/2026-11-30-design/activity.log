@@ -1,0 +1,318 @@
+2026-11-30T07:38:53.113Z start R5CTB22S05Y
+2026-11-30T07:38:57.488Z restart R5CTB22S05Y
+2026-11-30T07:39:04.270Z build 
+2026-11-30T07:39:04.564Z texts 
+2026-11-30T07:39:08.002Z appstate 
+2026-11-30T07:39:08.646Z shot _s01
+2026-11-30T07:39:15.476Z lbl Get Started
+2026-11-30T07:39:15.860Z wait 4
+2026-11-30T07:39:20.100Z texts 
+2026-11-30T07:39:23.248Z wait 5
+2026-11-30T07:39:28.481Z els 
+2026-11-30T07:39:28.705Z shot _s02
+2026-11-30T07:39:32.147Z id permission_allow_button
+2026-11-30T07:39:32.356Z wait 4
+2026-11-30T07:39:36.587Z els 
+2026-11-30T07:39:39.665Z tap 540 1967
+2026-11-30T07:39:39.923Z wait 4
+2026-11-30T07:39:44.152Z els 
+2026-11-30T07:39:46.605Z id btn_close
+2026-11-30T07:39:47.448Z wait 3
+2026-11-30T07:39:50.675Z texts 
+2026-11-30T07:39:55.243Z lbl Mine
+2026-11-30T07:39:56.531Z wait 3
+2026-11-30T07:39:59.768Z els 
+2026-11-30T07:40:03.172Z lbl User Sign in
+2026-11-30T07:40:03.600Z wait 4
+2026-11-30T07:40:07.829Z els 
+2026-11-30T07:40:10.383Z wait 4
+2026-11-30T07:40:14.605Z shot _s03
+2026-11-30T07:40:20.816Z tap 414 1358
+2026-11-30T07:40:21.075Z wait 6
+2026-11-30T07:40:27.318Z texts 
+2026-11-30T07:40:27.558Z shot _s04
+2026-11-30T07:40:34.178Z wait 4
+2026-11-30T07:40:38.403Z texts 
+2026-11-30T07:40:41.740Z lbl Got it
+2026-11-30T07:40:42.098Z wait 4
+2026-11-30T07:40:46.320Z texts 
+2026-11-30T07:40:50.644Z case TC-001
+2026-11-30T07:40:50.806Z lbl My Artwork
+2026-11-30T07:40:51.804Z wait 3
+2026-11-30T07:40:55.024Z texts 
+2026-11-30T07:41:00.652Z case TC-003
+2026-11-30T07:41:00.779Z back 
+2026-11-30T07:41:01.020Z lbl AI Magic
+2026-11-30T07:41:01.996Z wait 2
+2026-11-30T07:41:04.220Z scrollto Image to Video
+2026-11-30T07:41:06.055Z lbl Image to Video
+2026-11-30T07:41:06.616Z wait 4
+2026-11-30T07:41:10.849Z texts 
+2026-11-30T07:41:14.438Z lbl Try It Now
+2026-11-30T07:41:14.763Z wait 4
+2026-11-30T07:41:19.058Z texts 
+2026-11-30T07:41:19.657Z shot _s05
+2026-11-30T07:41:26.735Z tap 202 970
+2026-11-30T07:41:27.407Z wait 3
+2026-11-30T07:41:30.630Z shot _s06
+2026-11-30T07:41:36.561Z lbl Next
+2026-11-30T07:41:36.890Z wait 3
+2026-11-30T07:41:40.115Z els 
+2026-11-30T07:41:43.614Z tap 540 1967
+2026-11-30T07:41:43.955Z wait 2
+2026-11-30T07:41:46.175Z els 
+2026-11-30T07:41:46.395Z tap 540 1967
+2026-11-30T07:41:46.743Z wait 2
+2026-11-30T07:41:48.972Z els 
+2026-11-30T07:41:49.230Z tap 540 1967
+2026-11-30T07:41:49.602Z wait 2
+2026-11-30T07:41:51.829Z els 
+2026-11-30T07:41:54.719Z shot _s07
+2026-11-30T07:42:01.469Z lbl Continue
+2026-11-30T07:42:01.857Z wait 3
+2026-11-30T07:42:05.075Z shot _s08
+2026-11-30T07:42:12.614Z tap 500 700
+2026-11-30T07:42:13.145Z wait 4
+2026-11-30T07:42:17.367Z texts 
+2026-11-30T07:42:17.974Z shot _s09
+2026-11-30T07:42:22.438Z lbl Generate
+2026-11-30T07:42:23.718Z wait 5
+2026-11-30T07:42:28.957Z texts 
+2026-11-30T07:42:32.668Z tap 540 1180
+2026-11-30T07:42:33.494Z type The girl smiles and waves at the camera.
+2026-11-30T07:42:35.864Z hidekb 
+2026-11-30T07:42:36.637Z wait 1
+2026-11-30T07:42:37.852Z lbl Generate
+2026-11-30T07:42:39.696Z wait 5
+2026-11-30T07:42:44.944Z texts 
+2026-11-30T07:42:54.092Z case TC-029
+2026-11-30T07:42:54.222Z lbl Create another one
+2026-11-30T07:42:54.618Z wait 3
+2026-11-30T07:42:57.842Z lbl Template
+2026-11-30T07:42:58.294Z wait 3
+2026-11-30T07:43:01.523Z shot _s10
+2026-11-30T07:43:08.826Z tap 540 960
+2026-11-30T07:43:09.230Z wait 3
+2026-11-30T07:43:12.458Z tapif Continue
+2026-11-30T07:43:12.837Z wait 3
+2026-11-30T07:43:16.065Z texts 
+2026-11-30T07:43:19.386Z tap 500 700
+2026-11-30T07:43:20.034Z wait 4
+2026-11-30T07:43:24.254Z texts 
+2026-11-30T07:43:27.140Z shot _s11
+2026-11-30T07:43:33.434Z tap 540 2138
+2026-11-30T07:43:33.864Z wait 5
+2026-11-30T07:43:39.090Z texts 
+2026-11-30T07:44:36.686Z case -
+2026-11-30T07:44:36.834Z waitfor View --timeout 900 --every 30
+2026-11-30T07:46:38.179Z texts 
+2026-11-30T07:46:45.056Z waitfor Processing --gone --timeout 900 --every 30
+2026-11-30T07:47:46.298Z texts 
+2026-11-30T07:47:46.559Z shot _s12
+2026-11-30T07:47:53.759Z back 
+2026-11-30T07:47:54.004Z wait 2
+2026-11-30T07:47:56.225Z texts 
+2026-11-30T07:47:59.895Z back 
+2026-11-30T07:48:00.694Z wait 2
+2026-11-30T07:48:02.916Z texts 
+2026-11-30T07:48:05.752Z lbl Close
+2026-11-30T07:48:06.637Z wait 2
+2026-11-30T07:48:08.842Z texts 
+2026-11-30T07:48:13.825Z case TC-001
+2026-11-30T07:48:13.953Z texts 
+2026-11-30T07:48:31.317Z lbl My Artwork
+2026-11-30T07:48:34.322Z wait 3
+2026-11-30T07:48:37.559Z texts 
+2026-11-30T07:48:38.984Z shot _s13
+2026-11-30T07:48:45.777Z design 1036:2960 retake: auto capture had matched the AI Magic tab
+2026-11-30T07:48:52.938Z tap 540 1040
+2026-11-30T07:48:54.447Z wait 3
+2026-11-30T07:48:57.673Z texts 
+2026-11-30T07:49:01.986Z design 1036:3088
+2026-11-30T07:49:04.797Z case TC-042
+2026-11-30T07:49:04.943Z texts 
+2026-11-30T07:49:07.683Z design 1786:18192 card with model: Custom 1 / Kling 4.0
+2026-11-30T07:49:10.444Z design 1786:18208 template card without model: Breakthrough 1
+2026-11-30T07:49:17.325Z case TC-004
+2026-11-30T07:49:17.455Z lbl Select
+2026-11-30T07:49:18.751Z wait 2
+2026-11-30T07:49:20.985Z els 
+2026-11-30T07:49:21.238Z shot _s14
+2026-11-30T07:49:29.972Z design 1036:3106 edit mode, none selected (app shows no Select All)
+2026-11-30T07:49:32.725Z tap 967 533
+2026-11-30T07:49:33.061Z wait 1
+2026-11-30T07:49:34.273Z els task_check_box
+2026-11-30T07:49:34.538Z design 1036:3124 edit mode, first card selected
+2026-11-30T07:49:37.249Z tap 967 905
+2026-11-30T07:49:37.622Z wait 1
+2026-11-30T07:49:38.843Z els check_box\|delete
+2026-11-30T07:49:39.123Z design 1036:3142 edit mode, all cards selected (app shows no Deselect All)
+2026-11-30T07:49:41.843Z shot _s15
+2026-11-30T07:49:45.884Z els check_box
+2026-11-30T07:49:46.140Z els delete
+2026-11-30T07:49:50.295Z lbl Cancel
+2026-11-30T07:49:51.585Z case TC-005
+2026-11-30T07:49:51.712Z tap 916 1102
+2026-11-30T07:49:52.100Z wait 4
+2026-11-30T07:49:56.331Z texts 
+2026-11-30T07:49:56.607Z shot _s16
+2026-11-30T07:50:11.320Z design 1036:3224 Image to Video result page of the Custom 1 task (Design draws the Cine
+2026-11-30T07:50:26.759Z back 
+2026-11-30T07:50:27.476Z wait 2
+2026-11-30T07:50:29.704Z case -
+2026-11-30T07:50:33.175Z texts 
+2026-11-30T07:50:33.425Z shot _s17
+2026-11-30T07:50:41.575Z launch 
+2026-11-30T07:50:42.929Z wait 5
+2026-11-30T07:50:48.142Z texts 
+2026-11-30T07:50:48.712Z shot _s18
+2026-11-30T07:50:52.254Z wait 5
+2026-11-30T07:50:57.476Z texts 
+2026-11-30T07:51:00.347Z shot _s19
+2026-11-30T07:51:08.768Z tap 134 134
+2026-11-30T07:51:09.002Z wait 3
+2026-11-30T07:51:12.211Z tapif Close
+2026-11-30T07:51:13.068Z texts 
+2026-11-30T07:51:18.697Z texts 
+2026-11-30T07:51:19.904Z lbl AI Magic
+2026-11-30T07:51:21.776Z wait 2
+2026-11-30T07:51:24.032Z case TC-001
+2026-11-30T07:51:24.160Z lbl My Artwork
+2026-11-30T07:51:28.535Z wait 3
+2026-11-30T07:51:31.766Z texts 
+2026-11-30T07:51:32.105Z shot _s20
+2026-11-30T07:51:38.974Z design 1285:13428 retake: auto capture had matched the AI Magic tab
+2026-11-30T07:51:41.952Z case TC-035
+2026-11-30T07:51:42.078Z tap 540 1040
+2026-11-30T07:51:42.490Z wait 3
+2026-11-30T07:51:45.718Z texts 
+2026-11-30T07:51:45.968Z shot _s21
+2026-11-30T07:51:56.830Z design 1285:13513
+2026-11-30T07:52:02.735Z design 1285:13513 --anyway app ignores light mode: phone in light theme (cmd uimode nig
+2026-11-30T07:52:05.480Z case TC-043
+2026-11-30T07:52:05.610Z texts 
+2026-11-30T07:52:08.336Z design 1789:3717 --anyway app ignores light mode: phone in light theme (cmd uimode nigh
+2026-11-30T07:52:11.112Z design 1789:3720 --anyway app ignores light mode: phone in light theme (cmd uimode nigh
+2026-11-30T07:52:20.481Z case TC-004
+2026-11-30T07:52:20.608Z lbl Select
+2026-11-30T07:52:21.894Z wait 2
+2026-11-30T07:52:24.122Z els check_box
+2026-11-30T07:52:24.355Z design 1285:13531 --anyway app ignores light mode: phone in light theme (cmd uimode nig
+2026-11-30T07:52:27.112Z tap 967 533
+2026-11-30T07:52:27.486Z wait 1
+2026-11-30T07:52:28.705Z els check_box
+2026-11-30T07:52:28.920Z design 1285:13549 --anyway app ignores light mode: phone in light theme (cmd uimode nig
+2026-11-30T07:52:31.675Z tap 967 905
+2026-11-30T07:52:32.081Z wait 1
+2026-11-30T07:52:33.308Z els check_box
+2026-11-30T07:52:33.577Z design 1285:13567 --anyway app ignores light mode: phone in light theme (cmd uimode nig
+2026-11-30T07:52:36.386Z lbl Cancel
+2026-11-30T07:52:41.382Z case TC-005
+2026-11-30T07:52:41.517Z tap 916 1102
+2026-11-30T07:52:41.932Z wait 4
+2026-11-30T07:52:46.155Z texts 
+2026-11-30T07:52:46.443Z design 1285:13586 Image to Video result page of the Custom 1 task (Design draws the Cin
+2026-11-30T07:52:52.923Z design 1285:13586 --anyway app ignores light mode: phone in light theme (cmd uimode nig
+2026-11-30T07:52:56.291Z back 
+2026-11-30T07:52:56.525Z case -
+2026-11-30T07:39:10.039Z file screenshots/_s01.png
+2026-11-30T07:39:29.377Z file screenshots/_s02.png
+2026-11-30T07:40:15.050Z file screenshots/_s03.png
+2026-11-30T07:40:28.031Z file screenshots/_s04.png
+2026-11-30T07:41:20.277Z file screenshots/_s05.png
+2026-11-30T07:41:31.283Z file screenshots/_s06.png
+2026-11-30T07:41:55.529Z file screenshots/_s07.png
+2026-11-30T07:42:06.348Z file screenshots/_s08.png
+2026-11-30T07:42:18.576Z file screenshots/_s09.png
+2026-11-30T07:43:02.788Z file screenshots/_s10.png
+2026-11-30T07:43:28.146Z file screenshots/_s11.png
+2026-11-30T07:47:47.112Z file screenshots/_s12.png
+2026-11-30T07:48:39.649Z file screenshots/_s13.png
+2026-11-30T07:48:48.650Z file screenshots/design/1036-2960.png
+2026-11-30T07:48:48.651Z file screenshots/design/1036-2960.xml
+2026-11-30T07:48:48.653Z file screenshots/design/1036-2960.viewdump.json
+2026-11-30T07:48:48.654Z file screenshots/design/1036-2960.views.json
+2026-11-30T07:49:04.631Z file screenshots/design/1036-3088.png
+2026-11-30T07:49:04.632Z file screenshots/design/1036-3088.xml
+2026-11-30T07:49:04.633Z file screenshots/design/1036-3088.viewdump.json
+2026-11-30T07:49:04.633Z file screenshots/design/1036-3088.views.json
+2026-11-30T07:49:10.285Z file screenshots/design/1786-18192.png
+2026-11-30T07:49:10.286Z file screenshots/design/1786-18192.xml
+2026-11-30T07:49:10.287Z file screenshots/design/1786-18192.viewdump.json
+2026-11-30T07:49:10.288Z file screenshots/design/1786-18192.views.json
+2026-11-30T07:49:13.079Z file screenshots/design/1786-18208.png
+2026-11-30T07:49:13.080Z file screenshots/design/1786-18208.xml
+2026-11-30T07:49:13.081Z file screenshots/design/1786-18208.viewdump.json
+2026-11-30T07:49:13.082Z file screenshots/design/1786-18208.views.json
+2026-11-30T07:49:21.785Z file screenshots/_s14.png
+2026-11-30T07:49:32.558Z file screenshots/design/1036-3106.png
+2026-11-30T07:49:32.559Z file screenshots/design/1036-3106.xml
+2026-11-30T07:49:32.561Z file screenshots/design/1036-3106.viewdump.json
+2026-11-30T07:49:32.561Z file screenshots/design/1036-3106.views.json
+2026-11-30T07:49:37.091Z file screenshots/design/1036-3124.png
+2026-11-30T07:49:37.092Z file screenshots/design/1036-3124.xml
+2026-11-30T07:49:37.093Z file screenshots/design/1036-3124.viewdump.json
+2026-11-30T07:49:37.094Z file screenshots/design/1036-3124.views.json
+2026-11-30T07:49:41.685Z file screenshots/design/1036-3142.png
+2026-11-30T07:49:41.687Z file screenshots/design/1036-3142.xml
+2026-11-30T07:49:41.688Z file screenshots/design/1036-3142.viewdump.json
+2026-11-30T07:49:41.688Z file screenshots/design/1036-3142.views.json
+2026-11-30T07:49:42.392Z file screenshots/_s15.png
+2026-11-30T07:49:57.656Z file screenshots/_s16.png
+2026-11-30T07:50:14.455Z file screenshots/design/1036-3224.png
+2026-11-30T07:50:14.456Z file screenshots/design/1036-3224.xml
+2026-11-30T07:50:14.458Z file screenshots/design/1036-3224.viewdump.json
+2026-11-30T07:50:14.459Z file screenshots/design/1036-3224.views.json
+2026-11-30T07:50:33.968Z file screenshots/_s17.png
+2026-11-30T07:50:49.203Z file screenshots/_s18.png
+2026-11-30T07:51:01.645Z file screenshots/_s19.png
+2026-11-30T07:51:32.765Z file screenshots/_s20.png
+2026-11-30T07:51:41.787Z file screenshots/design/1285-13428.png
+2026-11-30T07:51:41.789Z file screenshots/design/1285-13428.xml
+2026-11-30T07:51:41.792Z file screenshots/design/1285-13428.viewdump.json
+2026-11-30T07:51:41.792Z file screenshots/design/1285-13428.views.json
+2026-11-30T07:51:46.511Z file screenshots/_s21.png
+2026-11-30T07:52:05.319Z file screenshots/design/1285-13513.png
+2026-11-30T07:52:05.322Z file screenshots/design/1285-13513.xml
+2026-11-30T07:52:05.323Z file screenshots/design/1285-13513.viewdump.json
+2026-11-30T07:52:05.323Z file screenshots/design/1285-13513.views.json
+2026-11-30T07:52:10.949Z file screenshots/design/1789-3717.png
+2026-11-30T07:52:10.950Z file screenshots/design/1789-3717.xml
+2026-11-30T07:52:10.952Z file screenshots/design/1789-3717.viewdump.json
+2026-11-30T07:52:10.952Z file screenshots/design/1789-3717.views.json
+2026-11-30T07:52:13.739Z file screenshots/design/1789-3720.png
+2026-11-30T07:52:13.740Z file screenshots/design/1789-3720.xml
+2026-11-30T07:52:13.742Z file screenshots/design/1789-3720.viewdump.json
+2026-11-30T07:52:13.742Z file screenshots/design/1789-3720.views.json
+2026-11-30T07:52:26.948Z file screenshots/design/1285-13531.png
+2026-11-30T07:52:26.949Z file screenshots/design/1285-13531.xml
+2026-11-30T07:52:26.950Z file screenshots/design/1285-13531.viewdump.json
+2026-11-30T07:52:26.951Z file screenshots/design/1285-13531.views.json
+2026-11-30T07:52:31.517Z file screenshots/design/1285-13549.png
+2026-11-30T07:52:31.517Z file screenshots/design/1285-13549.xml
+2026-11-30T07:52:31.519Z file screenshots/design/1285-13549.viewdump.json
+2026-11-30T07:52:31.519Z file screenshots/design/1285-13549.views.json
+2026-11-30T07:52:36.246Z file screenshots/design/1285-13567.png
+2026-11-30T07:52:36.246Z file screenshots/design/1285-13567.xml
+2026-11-30T07:52:36.247Z file screenshots/design/1285-13567.viewdump.json
+2026-11-30T07:52:36.247Z file screenshots/design/1285-13567.views.json
+2026-11-30T07:52:56.128Z file screenshots/design/1285-13586.png
+2026-11-30T07:52:56.129Z file screenshots/design/1285-13586.xml
+2026-11-30T07:52:56.131Z file screenshots/design/1285-13586.viewdump.json
+2026-11-30T07:52:56.132Z file screenshots/design/1285-13586.views.json
+2026-11-30T08:17:48.655Z file screenshots/design/1036-2960-sheet.png
+2026-11-30T08:17:48.739Z file screenshots/design/1036-3088-sheet.png
+2026-11-30T08:17:48.812Z file screenshots/design/1786-18208-sheet.png
+2026-11-30T08:17:48.885Z file screenshots/design/1786-18192-sheet.png
+2026-11-30T08:17:48.962Z file screenshots/design/1036-3106-sheet.png
+2026-11-30T08:17:49.045Z file screenshots/design/1036-3124-sheet.png
+2026-11-30T08:17:49.122Z file screenshots/design/1036-3142-sheet.png
+2026-11-30T08:17:49.249Z file screenshots/design/1036-3224-sheet.png
+2026-11-30T08:17:49.339Z file screenshots/design/1285-13428-sheet.png
+2026-11-30T08:17:49.416Z file screenshots/design/1285-13513-sheet.png
+2026-11-30T08:17:49.489Z file screenshots/design/1789-3720-sheet.png
+2026-11-30T08:17:49.563Z file screenshots/design/1789-3717-sheet.png
+2026-11-30T08:17:49.637Z file screenshots/design/1285-13531-sheet.png
+2026-11-30T08:17:49.712Z file screenshots/design/1285-13549-sheet.png
+2026-11-30T08:17:49.807Z file screenshots/design/1285-13567-sheet.png
+2026-11-30T08:17:49.937Z file screenshots/design/1285-13586-sheet.png

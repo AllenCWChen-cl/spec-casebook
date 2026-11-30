@@ -1,0 +1,176 @@
+2026-11-30T08:52:48.987Z start R5CTB22S05Y
+2026-11-30T08:52:53.435Z restart 
+2026-11-30T08:53:00.326Z build 
+2026-11-30T08:53:00.582Z texts 
+2026-11-30T08:53:06.140Z case TC-085
+2026-11-30T08:53:06.357Z design 229:16457 empty task list (No videos yet), account had no Cinematic Reel tasks l
+2026-11-30T08:53:15.183Z case TC-081
+2026-11-30T08:53:15.315Z tap 984 196
+2026-11-30T08:53:18.726Z texts 
+2026-11-30T08:53:23.009Z design 361:16292 Launcher Home tab, where Cinematic Reel Creator is entered
+2026-11-30T08:53:56.738Z lbl Cinematic Reel Creator
+2026-11-30T08:54:02.389Z els 
+2026-11-30T08:54:09.765Z els tv_title
+2026-11-30T08:54:10.062Z fingerdrag 900 1300 200 1300
+2026-11-30T08:54:13.351Z els tv_title
+2026-11-30T08:54:18.801Z design 107:2500 template page on the Micro Cinema card, as the frame draws
+2026-11-30T08:54:30.324Z id iv_tutorial
+2026-11-30T08:54:34.774Z texts 
+2026-11-30T08:54:42.924Z els 
+2026-11-30T08:54:45.966Z shot tut1
+2026-11-30T08:54:54.005Z design 185:13809 tutorial What is Cinematic Reel Creator? opened from the ? button
+2026-11-30T08:55:04.639Z tap 78 750
+2026-11-30T08:55:08.063Z els tv_title
+2026-11-30T08:55:12.080Z id btn_photo_tips
+2026-11-30T08:55:18.594Z texts 
+2026-11-30T08:55:29.988Z lbl Got it
+2026-11-30T08:55:32.447Z case TC-086
+2026-11-30T08:55:32.579Z lbl Import a photo
+2026-11-30T08:55:38.047Z texts 
+2026-11-30T08:55:46.653Z design 107:2556 Add Media opened from Micro Cinema Import a photo, Recents grid
+2026-11-30T08:55:51.312Z texts 
+2026-11-30T08:55:51.523Z restart (auto, after: HTTP 500: unknown error 'GET /session/aede002d-f062-44a4-863)
+2026-11-30T08:55:59.604Z design 107:2556 Add Media opened from Micro Cinema Import a photo, Recents grid
+2026-11-30T08:56:20.053Z design 107:2556 Add Media opened from Micro Cinema Import a photo, All grid (app shows 
+2026-11-30T08:56:32.184Z case TC-010
+2026-11-30T08:56:32.318Z tap 200 760
+2026-11-30T08:56:38.962Z els 
+2026-11-30T08:56:42.498Z design 107:2615 preview with Generate on Micro Cinema (frame draws Soulful Indie Cinema
+2026-11-30T08:56:48.328Z shot prev1
+2026-11-30T08:56:58.807Z design 107:2615 --anyway app is in dark mode (black top bar and bottom panel); the brig
+2026-11-30T08:57:14.123Z id btn_generate
+2026-11-30T08:57:16.463Z design 107:2821 Analyzing & Generating, step 1 Analyzing your photo in progress
+2026-11-30T08:57:21.769Z els 
+2026-11-30T08:57:33.621Z els pb_step|indicator
+2026-11-30T08:57:33.844Z design 107:2804 Analyzing & Generating, step 1 done (tick), Planning video idea in prog
+2026-11-30T08:57:36.569Z els pb_step|indicator
+2026-11-30T08:57:49.642Z design 110:15624 task list with the new Micro Cinema task Processing (14 minutes left)
+2026-11-30T08:58:03.833Z back 
+2026-11-30T08:58:07.609Z els tv_title
+2026-11-30T08:58:07.983Z texts 
+2026-11-30T08:58:13.119Z lbl Import a photo
+2026-11-30T08:58:18.642Z tap 200 760
+2026-11-30T08:58:24.254Z els tv_title|btn_generate|tv_credit_cost
+2026-11-30T08:58:30.576Z texts 
+2026-11-30T08:58:30.815Z els generate
+2026-11-30T08:58:37.017Z id btn_generate
+2026-11-30T08:58:38.367Z els pb_step|tv_generating_title
+2026-11-30T08:58:38.802Z els pb_step|tv_generating_title
+2026-11-30T08:58:39.022Z els pb_step|tv_generating_title
+2026-11-30T08:58:39.232Z els pb_step|tv_generating_title
+2026-11-30T08:58:39.438Z els pb_step|tv_generating_title
+2026-11-30T08:58:39.663Z els pb_step|tv_generating_title
+2026-11-30T08:58:39.878Z els pb_step|tv_generating_title
+2026-11-30T08:58:40.451Z els pb_step|tv_generating_title
+2026-11-30T08:58:40.782Z els pb_step|tv_generating_title
+2026-11-30T08:58:41.102Z els pb_step|tv_generating_title
+2026-11-30T08:58:41.365Z els pb_step|tv_generating_title
+2026-11-30T08:58:41.633Z els pb_step|tv_generating_title
+2026-11-30T08:58:41.910Z els pb_step|tv_generating_title
+2026-11-30T08:58:42.174Z els pb_step|tv_generating_title
+2026-11-30T08:58:42.457Z els pb_step|tv_generating_title
+2026-11-30T08:58:42.755Z els pb_step|tv_generating_title
+2026-11-30T08:58:43.017Z els pb_step|tv_generating_title
+2026-11-30T08:58:43.905Z els pb_step|tv_generating_title
+2026-11-30T08:58:44.197Z els pb_step|tv_generating_title
+2026-11-30T08:58:44.467Z els pb_step|tv_generating_title
+2026-11-30T08:58:44.734Z els pb_step|tv_generating_title
+2026-11-30T08:58:45.007Z els pb_step|tv_generating_title
+2026-11-30T08:58:45.279Z els pb_step|tv_generating_title
+2026-11-30T08:58:45.537Z els pb_step|tv_generating_title
+2026-11-30T08:58:45.831Z els pb_step|tv_generating_title
+2026-11-30T08:58:46.121Z els pb_step|tv_generating_title
+2026-11-30T08:58:46.871Z els pb_step|tv_generating_title
+2026-11-30T08:58:47.137Z els pb_step|tv_generating_title
+2026-11-30T08:58:47.402Z els pb_step|tv_generating_title
+2026-11-30T08:58:47.704Z els pb_step|tv_generating_title
+2026-11-30T08:58:51.835Z texts 
+2026-11-30T08:58:52.454Z els 
+2026-11-30T08:58:59.133Z back 
+2026-11-30T08:59:02.903Z els tv_title
+2026-11-30T08:59:03.214Z lbl Import a photo
+2026-11-30T08:59:08.717Z tap 200 760
+2026-11-30T08:59:15.331Z els btn_generate
+2026-11-30T08:59:15.575Z els tv_title
+2026-11-30T08:59:20.223Z id btn_generate
+2026-11-30T08:59:20.575Z els pb_step_planning
+2026-11-30T08:59:21.558Z els pb_step_planning
+2026-11-30T08:59:21.757Z els pb_step_planning
+2026-11-30T08:59:21.957Z els pb_step_planning
+2026-11-30T08:59:22.156Z els pb_step_planning
+2026-11-30T08:59:22.353Z els pb_step_planning
+2026-11-30T08:59:22.557Z els pb_step_planning
+2026-11-30T08:59:22.773Z els pb_step_planning
+2026-11-30T08:59:22.978Z els pb_step_planning
+2026-11-30T08:59:23.182Z els pb_step_planning
+2026-11-30T08:59:23.375Z els pb_step_planning
+2026-11-30T08:59:23.579Z els pb_step_planning
+2026-11-30T08:59:23.788Z els pb_step_planning
+2026-11-30T08:59:23.991Z els pb_step_planning
+2026-11-30T08:59:24.189Z els pb_step_planning
+2026-11-30T08:59:24.390Z els pb_step_planning
+2026-11-30T08:59:24.593Z els pb_step_planning
+2026-11-30T08:59:24.790Z els pb_step_planning
+2026-11-30T08:59:24.985Z els pb_step_planning
+2026-11-30T08:59:25.187Z els pb_step_planning
+2026-11-30T08:59:26.009Z els pb_step_planning
+2026-11-30T08:59:26.276Z els pb_step_planning
+2026-11-30T08:59:26.521Z els pb_step_planning
+2026-11-30T08:59:26.775Z els pb_step_planning
+2026-11-30T08:59:27.022Z els pb_step_planning
+2026-11-30T08:59:27.298Z els pb_step_planning
+2026-11-30T08:59:27.543Z els pb_step_planning
+2026-11-30T08:59:27.787Z els pb_step_planning
+2026-11-30T08:59:28.078Z els pb_step_planning
+2026-11-30T08:59:28.355Z els pb_step_planning
+2026-11-30T08:59:29.070Z design 107:2804 Analyzing & Generating, step 1 done, Planning video idea in progress (b
+2026-11-30T08:59:49.391Z texts 
+2026-11-30T08:59:49.673Z lbl Select
+2026-11-30T08:59:53.081Z els 
+2026-11-30T08:59:58.967Z tap 540 600
+2026-11-30T09:00:00.393Z tap 540 970
+2026-11-30T09:00:01.811Z els delete
+2026-11-30T09:00:02.097Z shot sel1
+2026-11-30T09:00:08.377Z lbl Cancel
+2026-11-30T09:00:09.702Z waitfor Processing --gone --timeout 1200 --every 30
+2026-11-30T09:00:32.878Z waitfor Processing --gone --timeout 570 --every 30
+2026-11-30T09:05:34.262Z texts 
+2026-11-30T09:05:43.105Z lbl Select
+2026-11-30T09:05:46.424Z els 
+2026-11-30T09:05:50.380Z tap 967 533
+2026-11-30T09:05:51.768Z tap 967 905
+2026-11-30T09:05:53.142Z els check_box
+2026-11-30T09:05:53.380Z id btn_delete
+2026-11-30T09:05:55.891Z texts 
+2026-11-30T09:05:59.300Z els Delete
+2026-11-30T09:06:02.919Z id delete_button
+2026-11-30T09:06:06.302Z texts 
+2026-11-30T09:06:10.076Z design 107:2653 task list after generation, one Micro Cinema task completed with View
+2026-11-30T09:06:19.203Z case -
+2026-11-30T09:06:19.333Z lbl View
+2026-11-30T09:06:24.742Z texts 
+2026-11-30T09:06:28.880Z design 107:2675 result viewer with Share to and Quick actions (Micro Cinema 02)
+2026-11-30T09:06:39.574Z lbl Add Text
+2026-11-30T09:06:45.997Z texts 
+2026-11-30T09:06:54.009Z shot title1
+2026-11-30T09:07:01.678Z lbl Trending
+2026-11-30T09:07:08.275Z shot title2
+2026-11-30T09:07:16.304Z design 111:24942 Add Text title room from the viewer, Template tab, Trending chip, thum
+2026-11-30T09:07:27.878Z back 
+2026-11-30T09:07:31.241Z texts 
+2026-11-30T09:07:31.846Z back 
+2026-11-30T09:07:35.158Z texts 
+2026-11-30T09:07:35.657Z back 
+2026-11-30T09:07:38.991Z texts 
+2026-11-30T09:07:39.218Z back 
+2026-11-30T09:07:43.001Z texts 
+2026-11-30T09:07:47.768Z id iv_history
+2026-11-30T09:07:52.183Z texts 
+2026-11-30T09:07:52.398Z design 240:6516 history page opened from the template page's history icon, one finished
+2026-11-30T09:08:04.727Z lbl View
+2026-11-30T09:08:10.126Z lbl Edit Music
+2026-11-30T09:08:18.535Z texts 
+2026-11-30T09:08:27.559Z texts 
+2026-11-30T09:08:34.629Z design 111:24460 Music library from the viewer's Edit Music, By Theme and By Mood loade
+2026-11-30T09:08:49.297Z back 
+2026-11-30T09:08:51.581Z case -

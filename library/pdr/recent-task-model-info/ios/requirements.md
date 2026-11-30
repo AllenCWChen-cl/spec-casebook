@@ -45,6 +45,7 @@ Open questions: the editor entries (Q-8) and Text to Image from the Photo / PIP 
 
 ## Appearance
 - R-050 [DS:d-model-info Dark / Light] The tag is drawn in both the dark and the light appearance, as on the Dark and Light boards.
+- R-051 [DS:d-model-info Dark / Light 「無 model」 cards (Design 1786:18208, 1789:3720); Req: REQ-009] A card without a model (a template task, R-020) is drawn in both appearances with no model line and the same 120 pt height, as on the Dark and Light boards (TC-042, TC-043).
 
 ## Entry points [Req: REQ-004]
 - R-090 [Rule 12: entry Mine › My Artwork; KB: KP-032; Req: REQ-004] Through Mine › 「My Artwork」 the Recent pages open with the same cards, tasks and model tags as through AI Magic › My Artwork, every control on them responds as there with no error, and ‹ on a Recent page returns to My Artwork (as the primary entry).
@@ -232,3 +233,4 @@ Checklist for the control rows: the primary rows' controls (TC-005, TC-018, TC-0
 | REQ-001 | R-001 – R-050 (the analysis itself) |
 | REQ-002 (table: MUI test in the 26 languages of the product list, no translation sheet) | R-080, R-081 (TC-044 – TC-069) |
 | REQ-004 (table: every entry point; the primary keeps the full table, each other entry a UI pass, pass 12) | R-090 – R-099 (TC-070 – TC-151) |
+| REQ-009 (table: route the design check's Card/RecentTask close-ups to rows) | R-050, R-051 (TC-042, TC-043 modified) |

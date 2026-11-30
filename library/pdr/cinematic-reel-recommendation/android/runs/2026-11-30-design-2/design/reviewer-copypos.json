@@ -1,0 +1,71 @@
+{
+  "screens": {
+    "1106:5162": {
+      "copy:I1106:5166;48:7582": {
+        "verdict": "n/a",
+        "note": "This text is on the template card under the photo tips sheet, which covers it on both sides. Its words and place are judged on the template page screen (107:2500), where it is visible.",
+        "note_zh": "這段文字在照片建議面板下方的範本卡片上，兩邊都被面板蓋住。文字與位置在看得到它的範本頁畫面（107:2500）上判定。"
+      },
+      "copy:I1106:5166;52:7643;11115:4628": {
+        "verdict": "n/a",
+        "note": "This text is on the template card under the photo tips sheet, which covers it on both sides. Its words and place are judged on the template page screen (107:2500), where it is visible.",
+        "note_zh": "這段文字在照片建議面板下方的範本卡片上，兩邊都被面板蓋住。文字與位置在看得到它的範本頁畫面（107:2500）上判定。"
+      },
+      "position:I1106:5166;1106:4762;1106:4755": {
+        "verdict": "ok",
+        "note": "The chip follows the template card behind the dimmed backdrop: the app draws the card narrower and about 15 pt higher than Figma (also on the template page), and the chip sits in the card's top-left corner as drawn. No own offset; the card's size is a template page matter.",
+        "note_zh": "這個標籤跟著暗化背景後方的範本卡片：App 畫的卡片比 Figma 窄、約高 15 pt（範本頁也一樣），標籤位在卡片左上角，和 Design 相同。本身沒有偏移；卡片尺寸屬範本頁的問題。"
+      },
+      "position:I1106:5166;48:7581": {
+        "verdict": "n/a",
+        "note": "This text is on the template card under the photo tips sheet, which covers it on both sides. Its words and place are judged on the template page screen (107:2500), where it is visible.",
+        "note_zh": "這段文字在照片建議面板下方的範本卡片上，兩邊都被面板蓋住。文字與位置在看得到它的範本頁畫面（107:2500）上判定。"
+      },
+      "position:I1106:5166;52:7643;11115:4628": {
+        "verdict": "n/a",
+        "note": "This text is on the template card under the photo tips sheet, which covers it on both sides. Its words and place are judged on the template page screen (107:2500), where it is visible.",
+        "note_zh": "這段文字在照片建議面板下方的範本卡片上，兩邊都被面板蓋住。文字與位置在看得到它的範本頁畫面（107:2500）上判定。"
+      },
+      "position:I1106:5373;13177:18049": {
+        "verdict": "ok",
+        "note": "The caption is centred under its photo as in Figma. It is 6 pt further left only because the app's photo tiles are about 3 pt narrower (135 pt against 138 pt), so the second and third columns start a little further left; the caption follows its tile. Down, the difference is the measured box height, not the place.",
+        "note_zh": "圖說和 Figma 一樣置中在照片下方。偏左 6 pt 只是因為 App 的照片圖塊窄了約 3 pt（135 pt 對 138 pt），第二、三欄因此稍微往左；圖說跟著圖塊走。上下的差異來自量測框高度，不是位置。"
+      },
+      "position:I1106:5373;13177:18052": {
+        "verdict": "ok",
+        "note": "The 「Avoid」 heading starts where the Design puts it (about 1 pt right of Figma, after the same red bar). The measured box also took in the red bar, which made it look 11 pt left. Down it is within 4 pt.",
+        "note_zh": "「Avoid」標題的起點和 Design 相同（在同樣的紅色線條後，比 Figma 偏右約 1 pt）。量測框把紅色線條也算進去，才像偏左 11 pt。上下差在 4 pt 內。"
+      },
+      "position:I1106:5373;13177:18059": {
+        "verdict": "ok",
+        "note": "The caption is centred under its photo as in Figma. It is 6 pt further left only because the app's photo tiles are about 3 pt narrower (135 pt against 138 pt), so the second and third columns start a little further left; the caption follows its tile. Down, the difference is the measured box height, not the place.",
+        "note_zh": "圖說和 Figma 一樣置中在照片下方。偏左 6 pt 只是因為 App 的照片圖塊窄了約 3 pt（135 pt 對 138 pt），第二、三欄因此稍微往左；圖說跟著圖塊走。上下的差異來自量測框高度，不是位置。"
+      }
+    },
+    "185:13809": {
+      "copy:I185:13813;48:7581": {
+        "verdict": "n/a",
+        "note": "Template card text behind the 「What is Cinematic Reel Creator?」 tutorial, which covers it. The frame draws the 「Soulful Indie Cinema」 sample template, which is not in the app (the app shows Micro Cinema). The card's words are judged on the template page screen (107:2500).",
+        "note_zh": "範本卡片文字位於「What is Cinematic Reel Creator?」教學畫面後方，被它蓋住。frame 畫的是範例範本「Soulful Indie Cinema」，App 中沒有這個範本（App 顯示 Micro Cinema）。卡片文字在範本頁畫面（107:2500）上判定。"
+      },
+      "copy:I185:13813;52:7643;11115:4628": {
+        "verdict": "n/a",
+        "note": "Template card text behind the 「What is Cinematic Reel Creator?」 tutorial, which covers it. The frame draws the 「Soulful Indie Cinema」 sample template, which is not in the app (the app shows Micro Cinema). The card's words are judged on the template page screen (107:2500).",
+        "note_zh": "範本卡片文字位於「What is Cinematic Reel Creator?」教學畫面後方，被它蓋住。frame 畫的是範例範本「Soulful Indie Cinema」，App 中沒有這個範本（App 顯示 Micro Cinema）。卡片文字在範本頁畫面（107:2500）上判定。"
+      }
+    },
+    "107:2500": {
+      "copy:I107:2504;48:7582": {
+        "verdict": "ok",
+        "note": "Template description, CMS content: the app ends it with a full stop, as the newer CMS template description sheet (2026-11-25) writes it; the Figma frame drew it without one. Same words otherwise.",
+        "note_zh": "範本描述屬 CMS 內容：App 句尾有句號，和較新的 CMS 範本描述表（2026-11-25）一致；Figma frame 畫的沒有句號。其餘文字相同。"
+      },
+      "copy:I107:2504;52:7643;11115:4628": {
+        "verdict": "bug",
+        "severity": "minor",
+        "note": "The template card's button reads 「Import a photo」 in sentence case; the Design (and the iOS app) write it in title case, 「Import a Photo」. Same on every template card in the carousel.",
+        "note_zh": "範本卡片的按鈕顯示「Import a photo」（句首大寫）；Design（以及 iOS App）寫的是每字首大寫的「Import a Photo」。輪播中每張範本卡片都一樣。"
+      }
+    }
+  }
+}
