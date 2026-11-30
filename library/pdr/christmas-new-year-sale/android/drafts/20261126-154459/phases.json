@@ -476,7 +476,7 @@
     {
      "id": "R2-d",
      "name": "Pro rows in the New Year window",
-     "note": "Needs acda.test9 Pro. Buying Pro needs a Play-installed build (KP-138); if the account is Free and only the adb build is on the phone, record the rows Blocked test-data and do not reinstall.",
+     "note": "Needs acda.test9 Pro. Buying Pro needs a Play-installed build (KP-155); if the account is Free and only the adb build is on the phone, record the rows Blocked test-data and do not reinstall.",
      "cases": [
       "TC-151",
       "TC-116",
@@ -596,7 +596,7 @@
     {
      "id": "R4-a",
      "name": "Free dialog in 26 languages (Christmas 12/24)",
-     "note": "Free tier, balance below 70. KP-144 workaround per language: load Image to Video on the real date, set the app language, set the phone date to 2026-12-24, return with activate, Generate. Never generate.",
+     "note": "Free tier, balance below 70. KP-161 workaround per language: load Image to Video on the real date, set the app language, set the phone date to 2026-12-24, return with activate, Generate. Never generate.",
      "cases": [
       "TC-153",
       "TC-154",

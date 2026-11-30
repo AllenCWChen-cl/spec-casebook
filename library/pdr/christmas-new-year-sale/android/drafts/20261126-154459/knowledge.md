@@ -156,18 +156,18 @@ Text to Image 3, AI Art 6, Text to Speech 2, Talking Avatar 10, AI Music Generat
 Wan 2.2 Animate 39, Kling Motion Control 60; Cinematic Reel 70. AI Cartoon and AI Sketch charged nothing although the
 feature list prices them at 1. Prices are server-set: recheck on each build.
 
-### KP-140 Intro pages before the Launcher after a reset (android)
+### KP-157 Intro pages before the Launcher after a reset (android)
 On the second launch after `pm clear` (en-US) the app shows 「Welcome to PowerDirector」 「Get Started」 (Open intro),
 then an AI Mini Drama intro (「Turn your ideas and characters into captivating mini dramas.」 「Continue」, then 「Try It
 Now」 with 「Don't show again」); its back arrow goes on to the next launch page (a campaign interstitial, else the
 Launcher). Rows that start from a launch walk past these pages first.
 
-### KP-143 No VIP Benefits page on Android Mine (android)
+### KP-160 No VIP Benefits page on Android Mine (android)
 On a Pro account the VIP banner is the card at the top of Mine and tapping it opens nothing: there is no separate
 「VIP Benefits」 page. Pro also has no upgrade (IAP page) entry, so the IAP page and its banner can only be reached on
 Free.
 
-### KP-145 Stage ran a Black Friday Not Enough Credit dialog on 2026-11-26 (android, authority observed)
+### KP-162 Stage ran a Black Friday Not Enough Credit dialog on 2026-11-26 (android, authority observed)
 On the real date 2026-11-26 Stage showed no Christmas or New Year theme, and Generate with too few credits opened a
 Black Friday dialog (purple card, 「Black Friday」 「SALE」, 「More Credits Needed!」, 「Grab Discount Now!」, ⓧ closes it
 with no charge). So a real-date run on Stage is not a "regular" baseline while another campaign is live. The dialog is

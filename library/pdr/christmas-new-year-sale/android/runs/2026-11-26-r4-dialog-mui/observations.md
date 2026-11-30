@@ -1,13 +1,13 @@
 # Observations — R4 (2026-11-26)
 
 - O-1 (R4-a, TC-153 – TC-165; screenshots/r4a-zhTW-ready.png, TC-154-CHS.png, r4a-zhCN-after-locale.png). Cheaper route
-  than KP-144's per-dialog setup: the Image to Video page needs the real date only once. Load I2V › Custom on the real
+  than KP-161's per-dialog setup: the Image to Video page needs the real date only once. Load I2V › Custom on the real
   date (photo + inspiration prompt, Generate 70), move the phone to 2026-12-24, `activate`, then for each language run
   `device-android.ts locale <tag>` (per-app locale, `cmd locale set-app-locales`) with the page still open: the activity
   is recreated in the new language and keeps Kling 4.0, the photo, the prompt and the price 70, and Generate opens the
   Christmas dialog in that language. 13 languages took 15:52–15:54 host (~12 s each) after one ~3 min setup. The prompt
   filled from the inspiration chip stays in the first language (Traditional Chinese) on later languages; the dialog
-  texts are not affected. Extends KP-144: the expired-certificate failure is per page load, and a locale recreation is
+  texts are not affected. Extends KP-161: the expired-certificate failure is per page load, and a locale recreation is
   not a page load.
 - O-2 (R4-a, TC-161 / TC-160 / TC-162). Wording choices recorded per Q-19, rows passed: Korean body has no 「free」
   (보너스 크레딧, no 무료), the title writes 프로 while the body writes Pro, and the body breaks 받으세요 with 「요.」 alone

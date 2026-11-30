@@ -96,7 +96,7 @@ in, the button goes straight to 「You Are All Set!」 with no sheet.
 Artwork」 opens a separate page whose titles and tiles start at x = 0 with no side margin and its ‹ / title row at
 y = 0. Not in a spec; compare with the Design's My Artwork board before filing.
 
-## KP-143 No VIP Benefits page on Android Mine
+## KP-160 No VIP Benefits page on Android Mine
 - kind: fact · platform: android · use: analysis, run · tags: mine, tier, vip, iap
 - source: Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-10 · verified: 16.9.0 build 2611201 (2026-11-23)
 

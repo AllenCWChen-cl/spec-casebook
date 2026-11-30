@@ -1,7 +1,7 @@
 # R2 report: Christmas & New Year Sales Android, the New Year rows
 
 Round R2 of draft 20261120-165128 (table v2, 151 rows), REQ-006: the 57 New Year rows plus TC-129 and TC-151.
-- Build 16.9.0 (2611231), installed by the user with adb (installer null). Purchases still worked: no 「Unofficial Version」 dialog on this build (O-11, KP-138 updated).
+- Build 16.9.0 (2611231), installed by the user with adb (installer null). Purchases still worked: no 「Unofficial Version」 dialog on this build (O-11, KP-155 updated).
 - Phone: SM-A516B / Android 13 (R5CN8194YSN).
 - Stage server. The campaign followed the phone's system date (user, REQ-006). The base date was 2026-12-29; rows moved it when they needed another day.
 - acda.test9 was signed in throughout. It was Free for R2-a to R2-c. In R2-d it became Pro: the New Year annual test subscription was bought on the Play test sheet (「Test card, always approves」).
@@ -106,8 +106,8 @@ coverage.html, built from r1-christmas, r1r-recheck and r2-newyear:
 Done in the wrap-up, under the domain-knowledge rules:
 - KF-003 is new: the phone date drives the campaign window. It covers the Settings steps, the Samsung update screen and the empty log-slice windows. Inbox item I-035 is closed into it.
 - KF-004 is new: the New Year countdowns, their target and when each starts.
-- KP-138 is updated: the 2611231 adb install was not blocked.
-- KP-092, KP-141 and KP-142 are stamped verified on 2611231.
+- KP-155 is updated: the 2611231 adb install was not blocked.
+- KP-092, KP-158 and KP-159 are stamped verified on 2611231.
 - `--check`: 104 entries OK.
 
 ## Follow-ups

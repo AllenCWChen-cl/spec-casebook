@@ -100,7 +100,7 @@ Image to Video 5 s: Kling 4.0 70, Kling O3 25, Pixverse V6 20, Wan 3.0 50, Gemin
 1080p: Kling 4.0 70, Wan 3.0 50, Seedance 2.5 150, Seedance 2.0 40, Gemini Omni Flash 25, Happy Horse 1.1 40, Wan 2.7
 40, Veo 3.1 28, Kling O3 30. Video Edit by Chat Seedance 2.5 14 a second, Kling O3 5. Others as KP-091.
 
-## KP-145 Stage ran a Black Friday Not Enough Credit dialog on 2026-11-26
+## KP-162 Stage ran a Black Friday Not Enough Credit dialog on 2026-11-26
 - kind: fact · platform: android · use: run, analysis · tags: credits, campaign, server, date · authority: observed
 - source: Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-3 (inbox I-031; scope: seen from Image to Video, the dialog is the app's credit gate) · verified: 16.9.0 build 2611251 (2026-11-26)
 

@@ -1,6 +1,6 @@
 # R4 report: Not Enough Credit dialog in 26 languages (REQ-009)
 
-Draft 20261126-154459 (in review): R-070, Q-19, TC-153 – TC-204. Build 16.9.0 (2611251), SM-A516B Android 13, Stage, phone date 2026-12-24 (Christmas window; Image to Video loaded on the real date first, KP-144; languages switched in place, O-1).
+Draft 20261126-154459 (in review): R-070, Q-19, TC-153 – TC-204. Build 16.9.0 (2611251), SM-A516B Android 13, Stage, phone date 2026-12-24 (Christmas window; Image to Video loaded on the real date first, KP-161; languages switched in place, O-1).
 
 ## Tally
 24 Pass, 2 Fail (defect), 26 Blocked (test-data), 52 total.

@@ -285,18 +285,18 @@ Image to Video 5 s: Kling 4.0 70, Kling O3 25, Pixverse V6 20, Wan 3.0 50, Gemin
 1080p: Kling 4.0 70, Wan 3.0 50, Seedance 2.5 150, Seedance 2.0 40, Gemini Omni Flash 25, Happy Horse 1.1 40, Wan 2.7
 40, Veo 3.1 28, Kling O3 30. Video Edit by Chat Seedance 2.5 14 a second, Kling O3 5. Others as KP-091.
 
-### KP-140 Intro pages before the Launcher after a reset (android)
+### KP-157 Intro pages before the Launcher after a reset (android)
 On the second launch after `pm clear` (en-US) the app shows 「Welcome to PowerDirector」 「Get Started」 (Open intro),
 then an AI Mini Drama intro (「Turn your ideas and characters into captivating mini dramas.」 「Continue」, then 「Try It
 Now」 with 「Don't show again」); its back arrow goes on to the next launch page (a campaign interstitial, else the
 Launcher). Rows that start from a launch walk past these pages first.
 
-### KP-143 No VIP Benefits page on Android Mine (android)
+### KP-160 No VIP Benefits page on Android Mine (android)
 On a Pro account the VIP banner is the card at the top of Mine and tapping it opens nothing: there is no separate
 「VIP Benefits」 page. Pro also has no upgrade (IAP page) entry, so the IAP page and its banner can only be reached on
 Free.
 
-### KP-145 Stage ran a Black Friday Not Enough Credit dialog on 2026-11-26 (android, authority observed)
+### KP-162 Stage ran a Black Friday Not Enough Credit dialog on 2026-11-26 (android, authority observed)
 On the real date 2026-11-26 Stage showed no Christmas or New Year theme, and Generate with too few credits opened a
 Black Friday dialog (purple card, 「Black Friday」 「SALE」, 「More Credits Needed!」, 「Grab Discount Now!」, ⓧ closes it
 with no charge). So a real-date run on Stage is not a "regular" baseline while another campaign is live. The dialog is

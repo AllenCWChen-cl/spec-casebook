@@ -68,7 +68,7 @@ After `pm clear` (testserver.config kept) the app shows 「Welcome to PowerDirec
 AI features」 dialog when Play holds Pro, KP-072); sign-in adds 「Account Sign In」 (「Got it」, KP-093). A tool entry then
 asks 「File access permission is required」 (Next, music and photos/videos). No AI or cloud consent is asked.
 
-## KP-141 Changing the Play store country with Play Billing Lab
+## KP-158 Changing the Play store country with Play Billing Lab
 - kind: howto · platform: android · use: run · tags: billing, country, pricing, play-billing-lab
 - source: Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-4 (scope: seen on this feature; the tool is product-wide) · verified: 16.9.0 build 2611231 (2026-11-25)
 
@@ -78,7 +78,7 @@ each relaunch, and a configuration lasts 2 hours (「Active until …」). The c
 accessibility tree: tap the suggestion by position (first ≈ y 662, second ≈ y 788 on the SM-A516B).
 Restore the run's usual country (Taiwan) when done.
 
-## KP-142 Reading the Play sheet's SKU
+## KP-159 Reading the Play sheet's SKU
 - kind: howto · platform: android · use: run, ebug · tags: billing, sku, logs
 - source: Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-5 (scope: seen on this feature; product-wide billing) · verified: 16.9.0 build 2611231 (2026-11-25)
 
@@ -86,7 +86,7 @@ The app's logcat does not name the SKU it bills (only `launchBillingFlow: Billin
 sheet is open, `adb shell dumpsys activity activities | grep -o "iabData:[^ ]*"` prints `iabData:subs:<package>:<sku>`;
 use it for every SKU check.
 
-## KP-144 Stage AI tools fail with the phone date after 2026-12-04
+## KP-161 Stage AI tools fail with the phone date after 2026-12-04
 - kind: quirk · platform: android · use: run, ebug · tags: server, date, certificate, credits, i2v · authority: observed
 - source: Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-1, O-4 (inbox I-036; scope: seen in Image to Video, product-wide because the server certificate is) · verified: 16.9.0 build 2611251 (2026-11-26)
 

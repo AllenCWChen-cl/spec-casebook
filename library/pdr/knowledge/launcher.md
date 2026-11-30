@@ -141,7 +141,7 @@ Home › shortcut 「Text To Video」 › 「Try It Now」 twice left the Text t
 `progress_hud_spinnerImageView`). From AI Magic › 「Text To Video」 the page loaded in about 15 s. Seen on one day only;
 reach Text to Video from AI Magic when the Home entry is not the row's subject.
 
-## KP-140 Intro pages before the Launcher after a reset
+## KP-157 Intro pages before the Launcher after a reset
 - kind: fact · platform: android · use: analysis, run · tags: launch, intro, reset
 - source: Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-8 · verified: 16.9.0 build 2611201 (2026-11-23)
 
