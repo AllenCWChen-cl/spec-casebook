@@ -1,0 +1,132 @@
+
+12 of 18 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Recent-Task-Model-Info-MUI-Translations-01] PDR-A 16.9.0 - [AIAgent][JPN] Recent task: My Artwork tab 「マイ 作品集」 has a stray space
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-MUI-Translations-02] PDR-A 16.9.0 - [AIAgent][ESP] Recent task: 「Mi dibujo artístico」 and 「video」 in tool names need Spain Spanish wording
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-MUI-Translations-03] PDR-A 16.9.0 - [AIAgent][KOR] Recent task: Text to Video name 「텍스트-영상 변환」 differs from its sibling tools
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-MUI-Translations-04] PDR-A 16.9.0 - [AIAgent][DEU] Recent task: Cloud notices read 「für die Dauer 1 Jahres」 and View reads 「Ansicht」
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 11%  closed    DRA241225-0088  PDR-A 13.1.0 - Shortcut(AI Anime Video) : APP crash when user create an AI Anime video a
+              shares label "view"
+              why Close: old ASP ticket, no comment API — `bug DRA241225-0088 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-05] PDR-A 16.9.0 - [AIAgent][ITA] Recent task: My Artwork 「Grafiche」 and tool names need better Italian wording
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-MUI-Translations-06] PDR-A 16.9.0 - [AIAgent][RUS] Recent task: Text to Image reads 「Текст для изображения」, not 「Текст в изображение」
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+      67%  OPEN      DRA262611P0353  PDR-A 16.9.0 - [AIAgent] Recent task (Text to Image): Closing a Text to Image item from 
+      67%  OPEN      DRA252508-0242  PDR-A 15.7.0 - Text to Image (Recent Task): "Template" and "Credit" missing after reente
+      67%  closed    DRA252507-0263  PDR-A 15.7.0 - [Side Effect] Text to Image (Recent Task): App crashes when tapping Recen
+              why Close: old ASP ticket, no comment API — `bug DRA252507-0263 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-07] PDR-A 16.9.0 - [AIAgent][NLD] Recent task: My Artwork and result page labels use English title case
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 25%  OPEN      DRA262611P0356  PDR-A 16.9.0 - [AIAgent][UX] Recent task: Tapping the model tag opens the result page — 
+              shares phrase "result page"
+
+[Recent-Task-Model-Info-MUI-Translations-08] PDR-A 16.9.0 - [AIAgent][THA] Recent task: Pixverse V6 description is misspelt and Image to Video name differs
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 29%  closed    DRA252508-0185  PDR-A 15.7.0 - [UX] Image to Video: Video titles in Recent Task page show repeated "Imag
+              shares label "image to video"
+              why Close: old ASP ticket, no comment API — `bug DRA252508-0185 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-09] PDR-A 16.9.0 - [AIAgent][HIN] Recent task: Cloud notice reads 「चाहता हैं」, not 「चाहते हैं」
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 67%  OPEN      DRA262611P0082  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task notice reads 「1 year」 and 「Se
+              shares phrase "notice reads"
+
+[Recent-Task-Model-Info-MUI-Translations-10] PDR-A 16.9.0 - [AIAgent][ESM] Image to Video: Result page button reads 「Regenera」, not 「Regenerar」
+      feature='Image to Video'  terms=['Image to Video']  searched 494 candidate(s)
+    ! 50%  OPEN      DRA262611P0379  PDR-A 16.9.0 - [AIAgent][UKR] Image to Video: 「Перегенерувати」 button label breaks mid-w
+              shares phrase "result page"
+    ! 50%  OPEN      DRA262611P0378  PDR-A 16.9.0 - [AIAgent][PLK] Image to Video: 「Wygeneruj ponownie」 button label is trunc
+              shares phrase "result page"
+    ! 33%  closed    DRA262611P0228  PDR-A 16.9.0 - [AIFound][UI] Image to Video: Result page video preview is left-aligned w
+              shares phrase "result page"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-24 ANGOL_HUANG: The verification is OK on v16.9.0.2611231
+    ! 33%  closed    DRA262607-0262  PDR-A 16.6.0 - [UX] Image to Video (Result): Result page shows "Add to Timeline" instead
+              shares phrase "result page"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0262 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-11] PDR-A 16.9.0 - [AIAgent][ARA] Recent task: Image to Video name 「صورة إلى فيديو」 differs from its sibling tools
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 33%  closed    DRA252508-0185  PDR-A 15.7.0 - [UX] Image to Video: Video titles in Recent Task page show repeated "Imag
+              shares label "image to video"
+              why Close: old ASP ticket, no comment API — `bug DRA252508-0185 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-12] PDR-A 16.9.0 - [AIAgent][VIT] Recent task: My Artwork, tool names, Home and Full Editor need better Vietnamese wording
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-MUI-Translations-13] PDR-A 16.9.0 - [AIAgent][PLK] Recent task: Labels use English title case and View reads 「Widok」
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 12%  closed    DRA241225-0088  PDR-A 13.1.0 - Shortcut(AI Anime Video) : APP crash when user create an AI Anime video a
+              shares label "view"
+              why Close: old ASP ticket, no comment API — `bug DRA241225-0088 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-14] PDR-A 16.9.0 - [AIAgent][TRK] Recent task: Text to Video has two names and View reads 「Görünüm」
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 33%  closed    DRA241225-0088  PDR-A 13.1.0 - Shortcut(AI Anime Video) : APP crash when user create an AI Anime video a
+              shares label "view"
+              why Close: old ASP ticket, no comment API — `bug DRA241225-0088 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-15] PDR-A 16.9.0 - [AIAgent][HEB] Recent task: Image to Video name 「מתמונה לסרטון」 differs from its sibling tools
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 33%  closed    DRA252508-0185  PDR-A 15.7.0 - [UX] Image to Video: Video titles in Recent Task page show repeated "Imag
+              shares label "image to video"
+              why Close: old ASP ticket, no comment API — `bug DRA252508-0185 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-16] PDR-A 16.9.0 - [AIAgent][SVE] Recent task: Cinematic Reel Creator has two names and a model description is lower case
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-MUI-Translations-17] PDR-A 16.9.0 - [AIAgent][DAN] Recent task: 「Billede til Video」 is capitalised and Regenerate reads 「Gendan」
+      feature='Recent task'  terms=['Recent task']  searched 165 candidate(s)
+    ! 29%  closed    DRA252503-0185  PDR-A 15.0.0 - [UX] Image to video : After pressing "Regenerate" to return to the Image 
+              shares label "regenerate"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0185 --log`
+
+[Recent-Task-Model-Info-MUI-Translations-18] PDR-A 16.9.0 - [AIAgent][UKR] Image to Video: Result page share row reads 「Фейсбук」, not 「Facebook」
+      feature='Image to Video'  terms=['Image to Video']  searched 494 candidate(s)
+    ! 33%  OPEN      DRA262611P0379  PDR-A 16.9.0 - [AIAgent][UKR] Image to Video: 「Перегенерувати」 button label breaks mid-w
+              shares phrase "result page"
+    ! 33%  OPEN      DRA262611P0378  PDR-A 16.9.0 - [AIAgent][PLK] Image to Video: 「Wygeneruj ponownie」 button label is trunc
+              shares phrase "result page"
+    ! 33%  closed    DRA262611P0228  PDR-A 16.9.0 - [AIFound][UI] Image to Video: Result page video preview is left-aligned w
+              shares phrase "result page"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-24 ANGOL_HUANG: The verification is OK on v16.9.0.2611231
+    ! 33%  closed    DRA262607-0262  PDR-A 16.6.0 - [UX] Image to Video (Result): Result page shows "Add to Timeline" instead
+              shares phrase "result page"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0262 --log`
+
+== Open in the pool on 16.9.0: 15 ticket(s) of 631 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262611P0081  TRCreated    RD   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task has no ‹ and system Back exits to the Launcher, not the panel
+      DRA262611P0082  TRCreated    RD   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task notice reads 「1 year」 and 「Select」, not 「1 Year」 and 「Manage」
+      DRA262611P0235  NewCreated   PM   2611181  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Empty Recent task reads 「No Generated Videos」, not 「No results found」
+      DRA262611P0327  TRCreated    RD   2611251  PDR-A 16.9.0 - [AIAgent] Christmas & New Year Sale (Not Enough Credit): Free dialog: one Back also closes Image to Video
+      DRA262611P0334  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent] Image to Video: Mini World quote drops from 40 to 15 after confirming Settings
+      DRA262611P0352  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent][UI] Recent task: Image to Video Recent page and model tag stay dark in light mode
+      DRA262611P0353  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent] Recent task (Text to Image): Closing a Text to Image item from My Artwork skips the Text to Image list
+      DRA262611P0354  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent] Text to Video: ‹ on Recent tasks after Generate skips the Text to Video page
+      DRA262611P0355  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not just edit mode
+      DRA262611P0356  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: Tapping the model tag opens the result page — PM to decide
+      DRA262611P0358  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: From a completion banner it has no ‹ and leaves to the Launcher — PM to decide
+      DRA262611P0364  Assigned     RD   2611251  PDR-A 16.9.0 - [AIFound] Text to Image: Download and Image to Video stay enabled on a failed (Error) item
+      DRA262611P0377  BugNeedRevie PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: Layout is not mirrored in Arabic, Persian and Hebrew — PM to decide
+      DRA262611P0378  BugNeedRevie RD   2611251  PDR-A 16.9.0 - [AIAgent][PLK] Image to Video: 「Wygeneruj ponownie」 button label is truncated on the result page
+      DRA262611P0379  BugNeedRevie RD   2611251  PDR-A 16.9.0 - [AIAgent][UKR] Image to Video: 「Перегенерувати」 button label breaks mid-word on the result page

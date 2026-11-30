@@ -22,3 +22,5 @@ AGENTS.md team preferences.
 
 ## Log
 - 2026-11-30 MUI-apk (TC-076, APK 2611251, no phone): Fail — chip and sentence still English in all 26 languages (DRA262611P0290, RDResolved, cited); TRK 「öneri」 still there (DRA262611P0320, cited); 6 translation doubts (mui-doubts.md). Phase wrap-up: report.md, Q-2 note updated, eBug batch ebugs/2026-11-30-mui (0 entries, review page built). Nothing filed.
+- 2026-11-30 Translation doubts captured on the SM-A5360 (2611251, cltqauiap2; language per capture by `launch --lang`, put back to English): TD-1 – TD-5 shown (`runs/2026-11-30-mui/screenshots/TD-*`, English base `ENU-base-*`); PLK 「Kreator filmowych rolek」 is the tutorial sheet's title, 「Filmowe rolki」 the Launcher, AI Magic card and Recent title. eBug drafts `ebugs/2026-11-30-mui-translations/` (ISS-CRA-08 – 12, one PC-Doc entry per language: KOR, ITA, JPN, MAY, PLK), frames red-boxed, format check 0 errors, no same-OS duplicate, review page built. TD-6 DEU left for the user. Nothing filed.
+- 2026-11-30 eBugs (translations, REQ-018): DRA262611P0398 – P0402 filed on TR261125-0064 (ebugs/2026-11-30-mui-translations/).

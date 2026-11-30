@@ -1,0 +1,14 @@
+{
+ "run": false,
+ "tr": "TR261125-0064",
+ "build": "2611251",
+ "trNote": "TR261125-0064 — 16.9.0.2611251, the build the strings were captured on (the Recent Task MUI translations went on it as ETHAN_HSU over the API, eBug template Generic v16.9). Creator ETHAN_HSU, method API, template Generic v16.9: confirm before filing.",
+ "lede": "5 PC-Doc translation entries, one per language, from the MUI doubts TD-1 – TD-5 confirmed on the phone: KOR 「알았음」 and ITA 「Fatto」 (Got it button, shared with AIGC Watermark), JPN 「NG」 and MAY 「Syor」 (photo tips headings), PLK 「Filmowe rolki」 vs 「Kreator filmowych rolek」. TD-6 DEU 「Reel Creator」 stays for your call. No same-OS duplicate.",
+ "why": {
+  "ISS-CRA-08": "Doubt TD-1, shown on the sheet; same string as AIGC Watermark's TD-5 (2026-11-25).",
+  "ISS-CRA-09": "Doubt TD-2, shown on the sheet; same string as AIGC Watermark's TD-8 (2026-11-25).",
+  "ISS-CRA-10": "Doubt TD-3, shown on the sheet: 「推奨」 / 「NG」 pair.",
+  "ISS-CRA-11": "Doubt TD-4, shown on the sheet.",
+  "ISS-CRA-12": "Doubt TD-5: Launcher, AI Magic card and Recent title 「Filmowe rolki」, tutorial title 「Kreator filmowych rolek」. Swedish counterpart: DRA262611P0395."
+ }
+}

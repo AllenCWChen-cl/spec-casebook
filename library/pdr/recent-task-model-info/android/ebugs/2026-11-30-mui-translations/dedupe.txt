@@ -1,0 +1,15 @@
+Dedupe — Recent Task Model Info Android MUI translations batch (2026-11-30), PowerDirector Mobile for Android only (overlay rule 7, per OS and per language)
+ecl_query.py dedupe upload/bodies.json (dedupe-query.txt): Recent task entries searched 165, Image to Video entries (ISS-RTM-22 ESM, ISS-RTM-30 UKR) 494; 15 open tickets in the pool on 16.9.0 read against every entry. Pool also read by string (bugs --text): 「作品集」, 「Mi dibujo」, 「텍스트」, 「Ansicht」, 「Jahres」, 「Grafiche」, 「Текст для」, 「Ontwerp」, 「Weergeven」, 「चाहता」, 「تحويل」, 「Văn Bản」, 「Widok」, 「Görünüm」, 「Metinden」, 「מתמונה」, 「Reel-skapare」, 「filmiska」, 「Gendan」, 「Billede」, 「Фейсбук」 (0 each); 「Pixverse」 (2), 「Regenera」 (44), 「translation」 (58), 「[MUI]」 read for 16.8 / 16.9.
+
+Same-OS duplicates: none. No string dropped.
+
+Candidates judged not duplicates:
+- DRA262611P0378 / P0379 (BugNeedReview, [PLK] / [UKR] Regenerate on the result page): truncation and mid-word break of 「Wygeneruj ponownie」 / 「Перегенерувати」 (RD), not the ESM 「Regenera」 wording, the UKR 「Фейсбук」 brand or the DAN 「Gendan」 wording.
+- DRA262611P0082 (TRCreated, AI Video Enhance Recent task notice 「1 year」 / 「Select」): English string of another feature, not the DEU / HIN translations of the notice.
+- DRA262611P0353 / DRA252508-0242 / DRA252507-0263 (Text to Image Recent task behaviour): not the RUS name.
+- DRA262611P0356 (model tag opens the result page, PM): behaviour, not the NLD labels.
+- DRA252508-0185 (Close, 15.7.0 repeated "Image to Video" titles), DRA241225-0088 (Close, 13.1.0 crash), DRA252503-0185 (Close, 15.0.0 Regenerate flow), DRA262611P0228 / DRA262607-0262 (Close, result page): other defects.
+- DRA262609-0036 (Wont Fix, Pixverse V6 generation) and DRA262611P0220 (NAB, C2PA): not the THA Pixverse V6 description.
+- DRA242405-0162 (Close, 14.1.0 "Regenerate needed" not localized): another string.
+- DRA262611P0333 (RDResolved, PC-Doc, Video Enhance intro translations) and DRA262611P0374 / P0375 (AI Mini Drama): other features' strings.
+- DRA262611P0320 (TRK lowercase 「öneri」, Cinematic Reel photo tips): another string than TRK 「Metinden Video Oluştur」 / 「Görünüm」.

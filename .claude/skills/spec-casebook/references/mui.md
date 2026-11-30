@@ -123,7 +123,8 @@ Expected Result. Each row's Spec Ref is its requirement (and the sheet tab when 
   language) is a Translation fail. A translation that only seems wrong (an odd meaning, a literal word-for-word
   rendering, an unnatural or inconsistent term) is not a fail on its own: list it as a **translation doubt** in the
   run's `mui-doubts.md` (language, screen, English, what the app shows, why it seems off, a better wording), and the
-  row records Pass with the doubt IDs in its Notes. Doubts go to the user at the eBug review (§4).
+  row records Pass with the doubt IDs in its Notes. Doubts with a better wording are filed, the rest go to the user
+  at the eBug review (§4).
 - A string the app shows in English while the sheet has a translation is a Translation fail; a string the sheet has
   no translation for (`null`) is a Fail (question) for the owner rule below, never a pass.
 
@@ -160,6 +161,15 @@ MUI findings follow the eBug rules of `ebugs.md` and the casebook overlay (rule 
   Fine as is for each, and Copy decisions carries the choices. Filed doubts become translation entries grouped as
   above (the same languages in one bug, `[MUI]` when every language has it); Fine as is goes in the feature's
   knowledge as a `decision` entry so the next run does not raise it again.
+- **Better translations are filed (user, 2026-11-30).** When the run is confident a doubt has a better wording, it is
+  filed to PC-Doc without the File / Fine as is step: the walk showed the string on a screen (a screenshot exists to
+  box), and the better wording is plainly better (grammar, spelling, meaning, a term or name that differs between
+  screens, capitalisation or punctuation against the language's rules, a string left half English). **One bug per
+  language**, listing every filed string of that language with its better wording (a doubt naming several languages
+  is split by language), tag `[AIAgent][<LANG>]`, `MUI: translation — <LANG>`, one boxed frame per string or
+  screen. Only these stay on the review page for the user: a form that may be an intended brand or short name
+  (「Reel Creator」, 「Magique IA」), and a pre-read no walk showed (the Note says which screen would show it).
+  Applied first to the 2026-11-30 Recent Task and Cinematic Reel MUI doubts.
 - **Checks.** `check_ebug_format.py --mui library/<product>/<feature>/mui.json` (`ebug-review.ts` passes it when the
   file exists) holds every MUI entry to these rules: tags from `mui.json` only, `[MUI]` only when the `MUI:` line
   says `all`, a list that covers every language written as `[MUI]` instead, one language per truncation bug, and

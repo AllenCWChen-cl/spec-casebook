@@ -1,2 +1,247 @@
 2026-11-30T01:40:20.755Z run-log set TC-076 Fail
 2026-11-30T01:41:08.775Z run-log set TC-076 Fail
+2026-11-30T06:42:20.901Z status 
+2026-11-30T06:42:25.964Z restart R5CTB22S05Y
+2026-11-30T06:42:33.998Z build 
+2026-11-30T06:42:34.369Z locale status
+2026-11-30T06:42:34.573Z launch --lang en-US
+2026-11-30T06:42:35.786Z wait 4
+2026-11-30T06:42:40.017Z texts 
+2026-11-30T06:42:46.038Z shot TD-5-ENU-launcher
+2026-11-30T06:42:47.262Z source 
+2026-11-30T06:42:48.692Z els Cinematic
+2026-11-30T06:42:54.987Z lbl Cinematic Reel Creator
+2026-11-30T06:42:56.086Z wait 4
+2026-11-30T06:43:00.318Z els 
+2026-11-30T06:43:05.144Z shot ENU-base-template-page
+2026-11-30T06:43:06.680Z source 
+2026-11-30T06:43:07.032Z id btn_photo_tips
+2026-11-30T06:43:08.460Z wait 2
+2026-11-30T06:43:10.669Z els 
+2026-11-30T06:43:10.985Z shot ENU-base-tips-sheet
+2026-11-30T06:43:12.514Z source 
+2026-11-30T06:43:16.151Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:43:16.578Z wait 1
+2026-11-30T06:43:17.815Z id iv_history
+2026-11-30T06:43:18.175Z wait 3
+2026-11-30T06:43:21.394Z texts 
+2026-11-30T06:43:21.612Z back 
+2026-11-30T06:43:22.337Z wait 1
+2026-11-30T06:43:23.559Z id iv_tutorial
+2026-11-30T06:43:24.928Z wait 2
+2026-11-30T06:43:27.172Z texts 
+2026-11-30T06:43:29.799Z texts 
+2026-11-30T06:43:37.373Z launch --lang pl-PL
+2026-11-30T06:43:39.019Z wait 5
+2026-11-30T06:43:44.239Z els tv_name
+2026-11-30T06:43:45.936Z texts 
+2026-11-30T06:43:49.979Z shot TD-5-PLK-launcher
+2026-11-30T06:43:51.744Z source 
+2026-11-30T06:43:52.804Z lbl Magia AI
+2026-11-30T06:43:54.007Z wait 3
+2026-11-30T06:43:57.245Z els Film\|Kreator
+2026-11-30T06:43:57.681Z texts 
+2026-11-30T06:44:01.374Z shot TD-5-PLK-aimagic
+2026-11-30T06:44:03.046Z source 
+2026-11-30T06:44:03.601Z lbl Filmowe rolki
+2026-11-30T06:44:04.251Z wait 4
+2026-11-30T06:44:08.493Z texts 
+2026-11-30T06:44:08.820Z id iv_history
+2026-11-30T06:44:09.168Z wait 3
+2026-11-30T06:44:12.368Z texts 
+2026-11-30T06:44:48.175Z back 
+2026-11-30T06:44:48.452Z wait 1
+2026-11-30T06:44:49.640Z back 
+2026-11-30T06:44:50.457Z wait 1
+2026-11-30T06:44:51.659Z lbl Strona główna
+2026-11-30T06:44:52.142Z wait 2
+2026-11-30T06:44:54.354Z els Pro\|2D
+2026-11-30T06:44:57.967Z els 
+2026-11-30T06:45:01.407Z id iv_black_friday_gift
+2026-11-30T06:45:02.390Z wait 4
+2026-11-30T06:45:06.606Z texts 
+2026-11-30T06:45:21.970Z lbl IAP_Back
+2026-11-30T06:46:24.619Z wait 2
+2026-11-30T06:46:26.857Z lbl Filmowe rolki
+2026-11-30T06:46:29.545Z wait 4
+2026-11-30T06:46:33.789Z id iv_tutorial
+2026-11-30T06:46:34.160Z wait 3
+2026-11-30T06:46:37.386Z els 
+2026-11-30T06:46:37.616Z texts 
+2026-11-30T06:46:39.867Z shot _probe-tutorial
+2026-11-30T06:46:41.980Z els 
+2026-11-30T06:46:50.404Z source 
+2026-11-30T06:46:50.649Z back 
+2026-11-30T06:46:50.919Z wait 2
+2026-11-30T06:46:53.145Z texts 
+2026-11-30T06:46:58.973Z lbl Filmowe rolki
+2026-11-30T06:47:02.166Z wait 4
+2026-11-30T06:47:06.412Z id iv_history
+2026-11-30T06:47:07.999Z wait 3
+2026-11-30T06:47:11.218Z shot TD-5-PLK-recent
+2026-11-30T06:47:11.995Z source 
+2026-11-30T06:47:12.213Z els tv_title
+2026-11-30T06:47:12.437Z back 
+2026-11-30T06:47:13.184Z wait 2
+2026-11-30T06:47:15.404Z id iv_tutorial
+2026-11-30T06:47:15.734Z wait 3
+2026-11-30T06:47:18.972Z source 
+2026-11-30T06:47:19.183Z source 
+2026-11-30T06:47:26.272Z tap 78 750
+2026-11-30T06:47:26.531Z wait 1
+2026-11-30T06:47:27.745Z launch --lang ko-KR
+2026-11-30T06:47:29.239Z wait 5
+2026-11-30T06:47:34.466Z id iv_name
+2026-11-30T06:47:35.410Z lbl 시네마틱 릴 크리에이터
+2026-11-30T06:47:36.435Z wait 4
+2026-11-30T06:47:40.671Z id btn_photo_tips
+2026-11-30T06:47:40.885Z wait 2
+2026-11-30T06:47:43.105Z shot TD-1-KOR-tips-sheet
+2026-11-30T06:47:43.819Z source 
+2026-11-30T06:47:44.039Z els photo_tips_recommendation |photo_tips_avoid |got_it\|tips_description
+2026-11-30T06:47:44.232Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:47:44.433Z wait 1
+2026-11-30T06:47:45.640Z back 
+2026-11-30T06:47:45.893Z wait 2
+2026-11-30T06:47:48.120Z launch --lang it-IT
+2026-11-30T06:47:49.452Z wait 5
+2026-11-30T06:47:54.677Z id iv_name
+2026-11-30T06:48:02.899Z lbl Creatore di Reel Cinematografiche
+2026-11-30T06:48:03.907Z wait 4
+2026-11-30T06:48:08.131Z id btn_photo_tips
+2026-11-30T06:48:08.336Z wait 2
+2026-11-30T06:48:10.562Z shot TD-2-ITA-tips-sheet
+2026-11-30T06:48:11.282Z source 
+2026-11-30T06:48:11.498Z els photo_tips_recommendation |photo_tips_avoid |got_it\|tips_description
+2026-11-30T06:48:11.715Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:48:11.917Z wait 1
+2026-11-30T06:48:13.125Z back 
+2026-11-30T06:48:13.396Z wait 2
+2026-11-30T06:48:15.620Z launch --lang ja-JP
+2026-11-30T06:48:17.047Z wait 5
+2026-11-30T06:48:22.280Z id iv_name
+2026-11-30T06:48:30.463Z lbl AI シネマ動画
+2026-11-30T06:48:31.520Z wait 4
+2026-11-30T06:48:35.761Z id btn_photo_tips
+2026-11-30T06:48:35.981Z wait 2
+2026-11-30T06:48:38.218Z shot TD-3-JPN-tips-sheet
+2026-11-30T06:48:38.956Z source 
+2026-11-30T06:48:39.179Z els photo_tips_recommendation |photo_tips_avoid |got_it\|tips_description
+2026-11-30T06:48:39.395Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:48:39.605Z wait 1
+2026-11-30T06:48:40.816Z back 
+2026-11-30T06:48:41.081Z wait 2
+2026-11-30T06:48:43.300Z launch --lang ms-MY
+2026-11-30T06:48:44.971Z wait 5
+2026-11-30T06:48:50.241Z id iv_name
+2026-11-30T06:48:58.389Z lbl Pencipta Reel Sinematik
+2026-11-30T06:48:59.439Z wait 4
+2026-11-30T06:49:03.675Z id btn_photo_tips
+2026-11-30T06:49:03.890Z wait 2
+2026-11-30T06:49:06.115Z shot TD-4-MAY-tips-sheet
+2026-11-30T06:49:06.833Z source 
+2026-11-30T06:49:07.060Z els photo_tips_recommendation |photo_tips_avoid |got_it\|tips_description
+2026-11-30T06:49:07.256Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:49:07.456Z wait 1
+2026-11-30T06:49:08.664Z back 
+2026-11-30T06:49:08.939Z wait 2
+2026-11-30T06:49:18.385Z launch --lang ko-KR
+2026-11-30T06:49:20.003Z waitfor 시네마틱 릴 크리에이터 --timeout 30
+2026-11-30T06:49:33.511Z lbl 시네마틱 릴 크리에이터
+2026-11-30T06:49:34.442Z waitfor btn_photo_tips --timeout 60
+2026-11-30T06:50:27.289Z id btn_photo_tips
+2026-11-30T06:50:30.026Z waitfor btn_cine_story_photo_tips_got_it --timeout 20
+2026-11-30T06:50:31.262Z wait 1
+2026-11-30T06:50:32.489Z shot TD-1-KOR-tips-sheet
+2026-11-30T06:50:33.920Z source 
+2026-11-30T06:50:34.198Z els photo_tips_recommendation |photo_tips_avoid |got_it
+2026-11-30T06:50:34.465Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:50:34.849Z wait 1
+2026-11-30T06:50:36.079Z back 
+2026-11-30T06:50:37.052Z wait 2
+2026-11-30T06:50:39.282Z launch --lang it-IT
+2026-11-30T06:50:40.756Z waitfor Creatore di Reel Cinematografiche --timeout 30
+2026-11-30T06:50:54.369Z lbl Creatore di Reel Cinematografiche
+2026-11-30T06:50:55.283Z waitfor btn_photo_tips --timeout 60
+2026-11-30T06:51:34.186Z id btn_photo_tips
+2026-11-30T06:51:34.543Z waitfor btn_cine_story_photo_tips_got_it --timeout 20
+2026-11-30T06:51:35.561Z wait 1
+2026-11-30T06:51:36.801Z shot TD-2-ITA-tips-sheet
+2026-11-30T06:51:38.258Z source 
+2026-11-30T06:51:38.563Z els photo_tips_recommendation |photo_tips_avoid |got_it
+2026-11-30T06:51:38.812Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:51:39.184Z wait 1
+2026-11-30T06:51:40.390Z back 
+2026-11-30T06:51:41.380Z wait 2
+2026-11-30T06:51:43.560Z launch --lang ja-JP
+2026-11-30T06:51:44.972Z waitfor AI シネマ動画 --timeout 30
+2026-11-30T06:51:52.232Z lbl AI シネマ動画
+2026-11-30T06:51:56.142Z waitfor btn_photo_tips --timeout 60
+2026-11-30T06:52:09.899Z id btn_photo_tips
+2026-11-30T06:52:12.115Z waitfor btn_cine_story_photo_tips_got_it --timeout 20
+2026-11-30T06:52:12.403Z wait 1
+2026-11-30T06:52:13.619Z shot TD-3-JPN-tips-sheet
+2026-11-30T06:52:14.598Z source 
+2026-11-30T06:52:15.229Z els photo_tips_recommendation |photo_tips_avoid |got_it
+2026-11-30T06:52:15.495Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:52:16.461Z wait 1
+2026-11-30T06:52:17.680Z back 
+2026-11-30T06:52:18.559Z wait 2
+2026-11-30T06:52:20.794Z launch --lang ms-MY
+2026-11-30T06:52:22.269Z waitfor Pencipta Reel Sinematik --timeout 30
+2026-11-30T06:52:28.748Z lbl Pencipta Reel Sinematik
+2026-11-30T06:52:29.701Z waitfor btn_photo_tips --timeout 60
+2026-11-30T06:52:35.101Z id btn_photo_tips
+2026-11-30T06:52:36.485Z waitfor btn_cine_story_photo_tips_got_it --timeout 20
+2026-11-30T06:52:36.799Z wait 1
+2026-11-30T06:52:38.022Z shot TD-4-MAY-tips-sheet
+2026-11-30T06:52:39.470Z source 
+2026-11-30T06:52:39.730Z els photo_tips_recommendation |photo_tips_avoid |got_it
+2026-11-30T06:52:39.992Z id btn_cine_story_photo_tips_got_it
+2026-11-30T06:52:40.384Z wait 1
+2026-11-30T06:52:41.595Z back 
+2026-11-30T06:52:43.004Z wait 2
+2026-11-30T06:52:51.041Z launch --lang en-US
+2026-11-30T06:52:52.518Z waitfor Cinematic Reel Creator --timeout 30
+2026-11-30T06:53:06.062Z lbl AI Magic
+2026-11-30T06:53:07.031Z wait 3
+2026-11-30T06:53:10.259Z shot ENU-base-aimagic
+2026-11-30T06:53:10.988Z source 
+2026-11-30T06:53:11.260Z lbl Cinematic Reel Creator
+2026-11-30T06:53:11.633Z waitfor btn_photo_tips --timeout 90
+2026-11-30T06:54:44.011Z id iv_history
+2026-11-30T06:54:44.453Z wait 3
+2026-11-30T06:54:47.680Z shot ENU-base-recent
+2026-11-30T06:54:49.196Z source 
+2026-11-30T06:54:49.894Z back 
+2026-11-30T06:54:50.133Z wait 2
+2026-11-30T06:54:52.350Z id iv_tutorial
+2026-11-30T06:54:53.329Z wait 4
+2026-11-30T06:54:57.552Z shot ENU-base-tutorial
+2026-11-30T06:54:59.132Z tap 78 750
+2026-11-30T06:54:59.380Z wait 1
+2026-11-30T06:55:00.596Z back 
+2026-11-30T06:55:01.358Z wait 1
+2026-11-30T06:55:02.573Z locale status
+2026-11-30T06:55:04.889Z texts 
+2026-11-30T06:55:09.242Z lbl AI Magic
+2026-11-30T06:55:10.317Z wait 3
+2026-11-30T06:55:13.655Z texts 
+2026-11-30T06:55:17.369Z shot ENU-base-aimagic
+2026-11-30T06:55:18.988Z source 
+2026-11-30T06:55:19.730Z lbl Cinematic Reel Creator
+2026-11-30T06:55:20.255Z waitfor btn_photo_tips --timeout 100
+2026-11-30T06:55:23.688Z id iv_history
+2026-11-30T06:55:24.109Z wait 3
+2026-11-30T06:55:27.391Z shot ENU-base-recent
+2026-11-30T06:55:28.249Z source 
+2026-11-30T06:55:28.570Z back 
+2026-11-30T06:55:29.427Z wait 2
+2026-11-30T06:55:31.762Z id iv_tutorial
+2026-11-30T06:55:32.771Z wait 4
+2026-11-30T06:55:37.268Z shot ENU-base-tutorial
+2026-11-30T06:55:39.220Z tap 78 750
+2026-11-30T06:55:39.502Z wait 1
+2026-11-30T06:55:40.712Z back 
+2026-11-30T06:55:41.511Z wait 1
+2026-11-30T06:59:17.928Z locale status

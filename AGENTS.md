@@ -69,6 +69,10 @@ lines; put the full rule in the skill or reference file that applies it and poin
   (wrong, missing, left in English, half-translated screen, capitalisation or punctuation of a translation, a filed
   translation doubt) is BugBelong PC-Doc, never PM; RD keeps truncation, mid-word breaks and layout. The English
   source text keeps the rule above (`ebug-draft-generator` › Owner, overlay rules 5 and 8, `mui.md` §4).
+- **Better translations are filed (user, 2026-11-30).** A translation doubt the run is confident has a better wording
+  (shown on a screen the walk reached, the better wording stated) is filed to PC-Doc without waiting for File / Fine
+  as is, one bug per language listing all its strings; a doubt that may be an intended brand or short form, or that no
+  walk showed, stays on the review page for the user (`mui.md` §4).
 - **Visible defects and open questions are filed (user, 2026-11-11).** A plainly wrong screen is filed even when its
   exact expected wording is only a PM proposal or open question; a question the run cannot settle (an undecided
   string, a proposal the app differs from) is filed to PM (BugBelong PM) for a decision, not held; one already
@@ -223,7 +227,8 @@ lines; put the full rule in the skill or reference file that applies it and poin
   the translation, else `[AIAgent][JPN][DEU]…`, one bug for missing translations, one per language for truncation
   (`spec-casebook/references/mui.md`, overlay rule 8). **PowerDirector** (user, 2026-11-24): every feature is tested
   in the 26 languages of `library/pdr/product.json` › `mui` (tags ENU…UKR); there is no translation sheet, so the run
-  judges each translation and lists doubtful ones on the eBug review page for the user to file or accept. **MUI is its
+  judges each translation, files the doubts it has a better wording for (2026-11-30, above) and lists the rest on
+  the eBug review page for the user to file or accept. **MUI is its
   own phase (user, 2026-11-24)**, run on request and never in a full run; Android translations are read from the
   build's APK (`scripts/mui-strings.ts`, no phone), the phone walks each language for truncation (iOS: translation
   too) and starts no new task.

@@ -1,0 +1,53 @@
+
+4 of 5 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+3 candidate(s) were declined (NAB / Won't Fix / Not Reproducible). Resolve each before filing.
+
+[Cinematic-Reel-Recommendation-MUI-Translations-01] PDR-A 16.9.0 - [AIAgent][KOR] Cinematic Reel Creator: Photo tips sheet button 「알았음」 should read 「확인」
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 88 candidate(s)
+    ! 80%  REJECTED  DRA262611P0319  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Filipino photo tips sheet mixes Fil
+              shares phrase "tips sheet"
+              ⚠ QA Propose Wont Fix — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA262611P0319.
+      60%  OPEN      DRA262611P0290  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips chip and sheet sentence 
+      40%  OPEN      DRA262611P0321  PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Offline, photo tips sheets show emp
+      40%  OPEN      DRA262611P0320  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Turkish photo tips heading reads 「ö
+      40%  OPEN      DRA262611P0318  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Danish photo tips caption 「Bevægels
+
+[Cinematic-Reel-Recommendation-MUI-Translations-02] PDR-A 16.9.0 - [AIAgent][ITA] Cinematic Reel Creator: Photo tips sheet button 「Fatto」 should read 「Ho capito」
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 88 candidate(s)
+    ! 57%  REJECTED  DRA262611P0319  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Filipino photo tips sheet mixes Fil
+              shares phrase "tips sheet"
+              ⚠ QA Propose Wont Fix — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA262611P0319.
+      43%  OPEN      DRA262611P0290  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips chip and sheet sentence 
+
+[Cinematic-Reel-Recommendation-MUI-Translations-03] PDR-A 16.9.0 - [AIAgent][JPN] Cinematic Reel Creator: Photo tips heading 「NG」 should read 「非推奨」
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 88 candidate(s)
+    ! 75%  OPEN      DRA262611P0320  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Turkish photo tips heading reads 「ö
+              shares phrase "tips heading"
+      50%  OPEN      DRA262611P0321  PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Offline, photo tips sheets show emp
+      50%  REJECTED  DRA262611P0319  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Filipino photo tips sheet mixes Fil
+              ⚠ QA Propose Wont Fix — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA262611P0319.
+      50%  OPEN      DRA262611P0318  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Danish photo tips caption 「Bevægels
+      50%  OPEN      DRA262611P0317  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips headings are split from 
+
+[Cinematic-Reel-Recommendation-MUI-Translations-04] PDR-A 16.9.0 - [AIAgent][MAY] Cinematic Reel Creator: Photo tips heading 「Syor」 should read 「Cadangan」
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 88 candidate(s)
+    ! 50%  OPEN      DRA262611P0320  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Turkish photo tips heading reads 「ö
+              shares phrase "tips heading"
+
+[Cinematic-Reel-Recommendation-MUI-Translations-05] PDR-A 16.9.0 - [AIAgent][PLK] Cinematic Reel Creator: Name 「Filmowe rolki」 differs from 「Kreator filmowych rolek」
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 88 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 16.9.0: 12 ticket(s) of 88 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262611P0289  TRCreated    RD   2611201  PDR-A 16.9.0 - [AIAgent] Cinematic Reel Creator: Add Media opened from a template has no 「?」 for the photo tips
+      DRA262611P0290  RDResolved   PC-Doc 2611201  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips chip and sheet sentence stay English in 繁中 and 日本語
+      DRA262611P0317  TRCreated    RD   2611201  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips headings are split from their bars in Arabic, Persian and Hebrew
+      DRA262611P0318  TRCreated    RD   2611201  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Danish photo tips caption 「Bevægelsesfornemmelse」 breaks mid-word
+      DRA262611P0319  QA Propose W RD   2611201  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Filipino photo tips sheet mixes Filipino captions with English headings and button
+      DRA262611P0320  RDResolved   PC-Doc 2611201  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Turkish photo tips heading reads 「öneri」 with a small first letter
+      DRA262611P0321  NewCreated   PM   2611231  PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Offline, photo tips sheets show empty picture boxes with no message
+      DRA262611P0359  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Back while generating returns to the preview; the task keeps running
+      DRA262611P0369  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Cinematic Reel Creator: Save writes the video to the Video Enhance folder as "ImageToVideo"
+      DRA262611P0370  RDResolved   PC-Doc 2611251  PDR-A 16.9.0 - [AIFound][UI] Cinematic Reel Creator: Photo requirement dialog reads "as outline below"
+      DRA262611P0371  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Cinematic Reel Creator: Delete dialog says "retrieve the Cinematic Reel Creator"
+      DRA262611P0395  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][SVE] Recent task: Cinematic Reel Creator has two names and a model description is lower case

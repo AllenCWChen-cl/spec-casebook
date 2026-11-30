@@ -1,0 +1,71 @@
+Filing as Creator: ETHAN_HSU
+  Creator verified — last filed DRA262611P0379 on 2026-11-30
+  Template 「Generic v16.9」 (23176) = the TR's template
+Format check: PDR-A 16.9.0
+
+18 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+[Recent-Task-Model-Info-MUI-Translations-01] created DRA262611P0380
+  DRA262611P0380  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+[Recent-Task-Model-Info-MUI-Translations-02] created DRA262611P0381
+[Recent-Task-Model-Info-MUI-Translations-03] created DRA262611P0382
+[Recent-Task-Model-Info-MUI-Translations-04] created DRA262611P0383
+[Recent-Task-Model-Info-MUI-Translations-05] created DRA262611P0384
+[Recent-Task-Model-Info-MUI-Translations-06] created DRA262611P0385
+[Recent-Task-Model-Info-MUI-Translations-07] created DRA262611P0386
+[Recent-Task-Model-Info-MUI-Translations-08] created DRA262611P0387
+[Recent-Task-Model-Info-MUI-Translations-09] created DRA262611P0388
+[Recent-Task-Model-Info-MUI-Translations-10] created DRA262611P0389
+[Recent-Task-Model-Info-MUI-Translations-11] created DRA262611P0390
+[Recent-Task-Model-Info-MUI-Translations-12] created DRA262611P0391
+[Recent-Task-Model-Info-MUI-Translations-13] created DRA262611P0392
+[Recent-Task-Model-Info-MUI-Translations-14] created DRA262611P0393
+[Recent-Task-Model-Info-MUI-Translations-15] created DRA262611P0394
+[Recent-Task-Model-Info-MUI-Translations-16] created DRA262611P0395
+[Recent-Task-Model-Info-MUI-Translations-17] created DRA262611P0396
+[Recent-Task-Model-Info-MUI-Translations-18] created DRA262611P0397
+
+created 18 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262611P0380  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0381  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0382  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0383  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0384  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0385  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0386  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0387  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0388  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0389  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0390  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0391  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0392  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0393  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0394  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0395  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0396  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0397  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+
+Required fields the API cannot set — fill them on each ticket's web edit form:
+  DRA262611P0380  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0381  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0382  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0383  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0384  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0385  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0386  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0387  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0388  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0389  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0390  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0391  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0392  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0393  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0394  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0395  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0396  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0397  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).

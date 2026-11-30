@@ -1,0 +1,27 @@
+{
+ "run": true,
+ "tr": "TR261125-0064",
+ "build": "2611251",
+ "trNote": "TR261125-0064 — 16.9.0.2611251, the build the MUI walks ran on (the MUI layout batch 2026-11-30-mui was filed there: DRA262611P0377 – P0379). Template Generic v16.9, Creator ETHAN_HSU, API. Confirm before filing.",
+ "lede": "18 translation entries, one per language, all PC-Doc, Class UI, S3, from the run's doubts that a walk screenshot shows (mui.md §4, Better translations are filed). 16 doubts stay for your call: possible brand forms (TD-6, TD-20, TD-22), the Cinematic Reel batch's TD-3, pre-reads no walk showed (TD-9 – TD-15, TD-18), and forms not captured (TD-1, TD-19, TD-34 DAN / NOR / UKR).",
+ "why": {
+  "ISS-RTM-13": "TD-17: stray space in the tab title.",
+  "ISS-RTM-14": "TD-17 and TD-21: 'my artistic drawing'; Spain Spanish writes vídeo, as the result page does.",
+  "ISS-RTM-15": "TD-4: 영상 vs 비디오 and two patterns on sibling tools.",
+  "ISS-RTM-16": "TD-7 (both notices) and TD-16: ungrammatical notice, noun on an action button.",
+  "ISS-RTM-17": "TD-17, TD-23, TD-24: 'graphics' for My Artwork; tool names inconsistent; gender agreement.",
+  "ISS-RTM-18": "TD-5: 'text for an image'.",
+  "ISS-RTM-19": "TD-17 (as shown: 「Mijn Ontwerp」) and TD-25: English title case.",
+  "ISS-RTM-20": "TD-26 (other feature's model picker) and TD-27.",
+  "ISS-RTM-21": "TD-8: verb agreement with आप.",
+  "ISS-RTM-22": "TD-28: other feature's result page button.",
+  "ISS-RTM-23": "TD-29: sibling tools in two patterns.",
+  "ISS-RTM-24": "TD-17, TD-30, TD-31 (Home and Full Editor are other features' strings).",
+  "ISS-RTM-25": "TD-16 and TD-32: noun on View; English title case.",
+  "ISS-RTM-26": "TD-2 and TD-16: two names one tap apart; noun on View.",
+  "ISS-RTM-27": "TD-33: sibling tools in two patterns.",
+  "ISS-RTM-28": "TD-34 (AI Magic card captured in SVE only) and TD-35 (other feature's model picker).",
+  "ISS-RTM-29": "TD-36 and TD-37 (other feature's result page).",
+  "ISS-RTM-30": "TD-38: other feature's result page; brand transliterated."
+ }
+}

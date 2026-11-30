@@ -1,0 +1,32 @@
+Filing as Creator: ETHAN_HSU
+  Creator verified — last filed DRA262611P0397 on 2026-11-30
+  Template 「Generic v16.9」 (23176) = the TR's template
+Format check: PDR-A 16.9.0
+
+5 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+[Cinematic-Reel-Recommendation-MUI-Translations-01] created DRA262611P0398
+  DRA262611P0398  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+[Cinematic-Reel-Recommendation-MUI-Translations-02] created DRA262611P0399
+[Cinematic-Reel-Recommendation-MUI-Translations-03] created DRA262611P0400
+[Cinematic-Reel-Recommendation-MUI-Translations-04] created DRA262611P0401
+[Cinematic-Reel-Recommendation-MUI-Translations-05] created DRA262611P0402
+
+created 5 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262611P0398  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0399  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0400  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0401  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0402  sev 3  PC-Doc  BugNeedReview  build 2611251  by ETHAN_HSU
+
+Required fields the API cannot set — fill them on each ticket's web edit form:
+  DRA262611P0398  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0399  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0400  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0401  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0402  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).

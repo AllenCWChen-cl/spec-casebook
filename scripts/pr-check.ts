@@ -42,7 +42,7 @@ for (const f of changed) {
 }
 
 // 3. Likely secrets in added lines
-const SECRET = /(gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|figd_[A-Za-z0-9_-]{20,}|(?:password|passwd|api[_-]?key|access[_-]?token|secret)["']?\s*[:=]\s*["'][^"'\s]{8,})/i;
+const SECRET = /(gh[pousr]_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|figd_[A-Za-z0-9_-]{20,}|(?:password|passwd|api[_-]?key|access[_-]?token|secret)["']?\s*[:=]\s*["'][^"'\s]{8,})/i;
 let file = '';
 for (const l of lines(git('diff', '-U0', mergeBase, 'HEAD'))) {
   if (l.startsWith('+++ ')) file = l.slice(6);
