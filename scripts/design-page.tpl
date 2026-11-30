@@ -257,7 +257,7 @@ const T = {
   en: { eyebrow: 'Casebook design check', title: f => `${f} · Design`, all: 'All', captured: 'Captured',
     rsorts: { status: 'Order: by state', board: 'Order: by board', flow: 'Order: app flow', look: 'Order: most to look at', recent: 'Order: latest capture', figma: 'Order: as in Figma' },allBoards: 'All boards', sorts: { flow: 'Order: app flow', count: 'Order: most screens', look: 'Order: most to look at', figma: 'Order: as in Figma' }, search: 'Search screen, board or case',
     shown: (n, m) => `${n} of ${m}`, none: 'No screen matches these filters.', noPlan: 'No design plan yet: run node scripts/design.ts <feature> <platform> plan (figma skill, references/conformance.md).',
-    meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, figma: 'Figma', app: 'App', noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
+    meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, figma: 'Figma', app: 'App', appSame: 'App · same area', noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
     reached: 'Reached by', fit: { high: 'direct', mid: 'likely', low: 'approximate' }, also: 'also', pre: 'Precondition', action: 'Action', via: 'via',
     run: 'Run', open: 'Open in Figma', cases: 'Cases', cov: 'Coverage', res: 'Results', info: n => `${n} info items (sample text, app text not in Figma)`,
     showInfo: 'Show', hideInfo: 'Hide', nothing: 'No differences measured.', notCaptured: 'Not captured yet: reach it as shown and capture it (device.ts … design <id>).', close: 'Close',
@@ -304,7 +304,7 @@ const T = {
   zh: { eyebrow: '測試表設計比對', title: f => `${f} · 設計比對`, all: '全部', captured: '已擷取',
     rsorts: { status: '排序：依狀態', board: '排序：依畫板', flow: '排序：App 流程', look: '排序：待確認最多', recent: '排序：最新擷取', figma: '排序：依 Figma' },allBoards: '全部畫板', sorts: { flow: '排序：App 流程', count: '排序：畫面最多', look: '排序：待確認最多', figma: '排序：依 Figma' }, search: '搜尋畫面、畫板或案例',
     shown: (n, m) => `${n} / ${m}`, none: '沒有符合篩選條件的畫面。', noPlan: '還沒有設計比對計畫：執行 node scripts/design.ts <feature> <platform> plan（figma 技能，references/conformance.md）。',
-    meta: (n, c, s) => `${n} 個 Design 畫面 · 已擷取 ${c} · 規格 ${s}`, figma: 'Figma', app: 'App', noApp: '這台電腦沒有擷取圖', noFig: '這台電腦沒有 Figma 圖',
+    meta: (n, c, s) => `${n} 個 Design 畫面 · 已擷取 ${c} · 規格 ${s}`, figma: 'Figma', app: 'App', appSame: 'App · 同一區域', noApp: '這台電腦沒有擷取圖', noFig: '這台電腦沒有 Figma 圖',
     reached: '到達方式', fit: { high: '直接', mid: '可能', low: '不精確' }, also: '另有', pre: '前置條件', action: '操作', via: '經由',
     run: '執行', open: '在 Figma 開啟', cases: '案例', cov: '覆蓋率', res: '結果', info: n => `${n} 個資訊項目（範例文字、Figma 沒有的 App 文字）`,
     showInfo: '顯示', hideInfo: '隱藏', nothing: '沒有量到差異。', notCaptured: '尚未擷取：依右側方式到達後擷取（device.ts … design <id>）。', close: '關閉',
@@ -770,7 +770,8 @@ function plain(it, H) {
       if (d.x) p.push(zh ? `偏${d.x > 0 ? '右' : '左'} ${pt(Math.abs(d.x))}` : `${pt(Math.abs(d.x))} further ${d.x > 0 ? 'right' : 'left'}`);
       if (y) p.push(zh ? `偏${y > 0 ? '下' : '上'} ${pt(Math.abs(y))}` : `${pt(Math.abs(y))} ${y > 0 ? 'lower' : 'higher'}`);
       return zh ? `${what} 在 App 上比 Design ${p.join('、')}。` : `${what} sits ${p.join(' and ')} in the app than in the Design.`; }
-    default: return lang(it, 'note') || '';
+    // a pass that never saw the item (one the other pass raised itself) left no note: show the other's
+    default: return lang(it, 'note') || lang(it, 'reviewer') || '';
   }
 }
 // one difference: number, kind, verdict, Figma vs app
@@ -806,10 +807,20 @@ function detail(id) {
   const crop = (box, W, H, w, h, img, label, colour) => { if (!box) return '';
     const fit = (p, s, n, m) => Math.max(0, Math.min(p + s / 2 - n / 2, m - n)), x = fit(box[0], box[2], w, W), y = fit(box[1], box[3], h, H);
     return `<figure class="cr"><figcaption>${esc(label)}</figcaption><div class="cw" style="aspect-ratio:${w}/${h}"><div class="cz" style="width:${W / w * 100}%;aspect-ratio:${W}/${H};left:${-x / w * 100}%;top:${-y / h * 100}%">${img}</div><i style="left:${(box[0] - x) / w * 100}%;top:${(box[1] - y) / h * 100}%;width:${box[2] / w * 100}%;height:${box[3] / h * 100}%;border-color:${colour}"></i></div></figure>`; };
-  const cropPair = it => { const c = VC(it.verdict), fb = s.figma ? it.figma?.box : null, ab = s.app ? it.app?.box : null, pad = 14;
+  // an item with a Figma box only (a visual item): the same area on the app, placed like the check places an area, by
+  // the offset of the nearest text found on both sides (a close-up's own coordinates are not the phone's), else by the
+  // screen's fit when that half has anchors; labelled as approximate (user, 2026-11-30)
+  const sameArea = b => { if (!b) return null; const mid = o => [o[0] + o[2] / 2, o[1] + o[3] / 2], [cx, cy] = mid(b);
+    const pair = s.items.filter(i => i.figma?.box && i.app?.box && i.kind !== 'visual').sort((p, q) => { const d = o => { const [x, y] = mid(o.figma.box); return Math.hypot(x - cx, (y - cy) * 2); }; return d(p) - d(q); })[0];
+    let x, y;
+    if (pair) { x = b[0] + pair.app.box[0] - pair.figma.box[0]; y = b[1] + pair.app.box[1] - pair.figma.box[1]; }
+    else { const top = cy < s.h / 2, half = top ? s.fit?.top : s.fit?.bottom; if (!half?.anchors) return null;
+      x = b[0] + (s.fit.x?.dx ?? 0); y = top ? b[1] + half.dy : ah - (s.h - b[1] - b[3]) - half.dy - b[3]; }
+    return [Math.max(0, Math.min(x, aw - b[2])), Math.max(0, Math.min(y, ah - b[3])), Math.min(b[2], aw), Math.min(b[3], ah)]; };
+  const cropPair = it => { const c = VC(it.verdict), fb = s.figma ? it.figma?.box : null, ab = s.app ? it.app?.box ?? sameArea(fb) : null, pad = 14, est = !!ab && !it.app?.box;
     const w = Math.min(Math.max(fb?.[2] ?? 0, ab?.[2] ?? 0) + 2 * pad, s.w, aw), h = Math.min(Math.max(fb?.[3] ?? 0, ab?.[3] ?? 0) + 2 * pad, s.h, ah);
     if ((!fb && !ab) || w * h > s.w * s.h * 0.4) return '';
-    return `<div class="crs${fb && ab ? '' : ' one'}" role="button" tabindex="0" title="${esc(t('zoom'))}" style="--r:${w / h}">${crop(fb, s.w, s.h, w, h, fig(s.figma, false), t('figma'), c)}${crop(ab, aw, ah, w, h, `<img src="${esc(s.app)}" alt="" decoding="async">`, t('app'), c)}</div>`; };
+    return `<div class="crs${fb && ab ? '' : ' one'}" role="button" tabindex="0" title="${esc(t('zoom'))}" style="--r:${w / h}">${crop(fb, s.w, s.h, w, h, fig(s.figma, false), t('figma'), c)}${crop(ab, aw, ah, w, h, `<img src="${esc(s.app)}" alt="" decoding="async">`, est ? t('appSame') : t('app'), c)}</div>`; };
   const measured = `    ${s.out.length ? `<p class="more">${esc(t('outNote')(s.out.length))}</p>` : ''}
     ${s.hidden.length ? `<p class="more" title="${esc(s.hidden.map(h => h.text.replace(/\s+/g, ' ').slice(0, 60)).join('\n'))}">${esc(t('hiddenNote')(s.hidden.length))}</p>` : ''}
     ${s.run && s.ocr && !s.ocr.app ? `<p class="more">${esc(t('noOcr'))}</p>` : ''}

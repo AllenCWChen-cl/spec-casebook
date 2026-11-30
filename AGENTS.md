@@ -359,6 +359,8 @@ lines; put the full rule in the skill or reference file that applies it and poin
   `feat/figma-android-ui-conformance`, copied by hand: Figma replies cut by the host are refused on save; Android
   design captures clear FLAG_SECURE for the screenshot and refuse a blank one; `unspecced` lists tappable app controls
   where Figma draws nothing; icon buttons are measured by the icon they paint (`figma/references/conformance.md`).
+- **Design questions are problems to decide (user, 2026-11-30).** A Design-tab question says what is wrong and shows
+  Figma and the app side by side; OK against N/A is no question (settles N/A). `figma/references/conformance.md` §4.
 - **Design tab items for Design and RD (user, 2026-11-06).** Each item opens with a plain sentence (what differs,
   Design's value, the app's); raw values sit under 「How it was measured」; review notes avoid ΔE and tool terms
   (`figma/references/conformance.md` §4).

@@ -325,7 +325,10 @@ the Design tab's token use).
 - **Reviewer.** The same inputs plus only the ids, kinds and boxes of the builder's `visual` items: judges every
   candidate and visual item afresh. Writes `design/reviewer.json`.
 - `design.ts … settle <run dir>` → `findings.json`: the same verdict on both stands; a split, or a candidate either
-  pass skipped, is a `question`. Settling again keeps every user decision.
+  pass skipped, is a `question`, except OK against N/A: neither pass found a bug, so it settles as `n/a` with the split
+  kept (user, 2026-11-30: a question must be a problem to decide). Settling again keeps every user decision. On the
+  Design tab every question shows what is wrong (the first pass's note, else the second's) and both crops; an item with a
+  Figma box only gets the same area on the app, placed by the screen's fit and labelled 「App · same area」.
 
 ```json
 { "screens": { "3946:72100": {

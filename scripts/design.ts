@@ -1065,13 +1065,17 @@ function settle() {
     for (const id of ids) {
       const x = bs[id], y = rs[id], prev = before[s.id]?.[id];
       if (prev?.decided) { (screens[s.id] ??= {})[id] = prev; kept++; continue; }
+      // OK against N/A is no question (user, 2026-11-30: questions must be problems to decide): neither pass found a
+      // bug, so it settles as N/A with the split kept
+      const fine = (v?: string) => v === 'ok' || v === 'n/a', neither = !!x && !!y && fine(x.verdict) && fine(y.verdict) && x.verdict !== y.verdict;
       const same = x && y && x.verdict === y.verdict;
       const where = { kind: x?.kind ?? y?.kind, figma: x?.figma ?? y?.figma, app: x?.app ?? y?.app };
       // each pass's note in English (`note`) and Traditional Chinese (`note_zh`): the Design tab shows the page's language
       const notes = { note: x?.note ?? '', note_zh: x?.note_zh, reviewer: y?.note ?? '', reviewer_zh: y?.note_zh };
       (screens[s.id] ??= {})[id] = same ? { ...where, verdict: x.verdict, severity: x.severity ?? y.severity, ...notes }
+        : neither ? { ...where, verdict: 'n/a', ...notes, split: `builder ${x.verdict} · reviewer ${y.verdict}` }
         : { ...where, verdict: 'question', severity: x?.severity ?? y?.severity, ...notes, split: `builder ${x?.verdict ?? 'skipped'} · reviewer ${y?.verdict ?? 'skipped'}` };
-      same ? agree++ : ask++;
+      same || neither ? agree++ : ask++;
     }
   }
   writeJsonRows(join(designDir, 'findings.json'), { settled_at: new Date().toISOString(), builder: hash(b), reviewer: hash(r), screens });
