@@ -40,7 +40,8 @@ skill's body. Rule numbers are cited elsewhere (AGENTS.md: "rule 5 of the eBug o
    cannot settle (an undecided string, a proposal the app differs from) is filed to PM (BugBelong PM) for a
    decision rather than held (user, 2026-11-11, spec-casebook `ebugs.md` step 1). **A problem filed only to PM for a
    decision that is a user-experience problem (how a flow feels or behaves, not wrong text or a broken function) is
-   `[AIAgent][UX]`, BugBelong PM (user, 2026-11-11)**: the drafts propose Type UX for it, and the reviewer's Type UX on
+   `[AIAgent][UX]`, BugBelong PM (user, 2026-11-11)**; its Expect Result proposes a solution (`Proposal: … (PM to
+   confirm).`, user 2026-11-27), never only 「PM to decide whether …」: the drafts propose Type UX for it, and the reviewer's Type UX on
    the review page adds the tag. `check_ebug_format.py` fails `[AIAgent][UX]` owned by anyone but PM. This supersedes
    the 2026-10-20 rule "a UX problem goes to PM (BugBelong PM)" for RD-owned findings.
    **To revert** (back to `[AIAgent][UX]` with BugBelong PM): delete this rule 5 from this file (`.claude` and

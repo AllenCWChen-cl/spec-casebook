@@ -1,0 +1,1054 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-047,MUI,MUI-apk,,MUI,"1. Run `node scripts/mui-strings.ts pdr/recent-task-model-info --apk <build dir> --out <run dir>/mui`
+2. Read every string of `mui-strings.json` in each language against its English","1. Each of the 26 languages (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR) has its own text for every string read (「Image to Video」, 「Text to Video」, 「Text to Image」, 「Cinematic Reel Creator」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」): none shows the English default or another locale's text
+2. No string is left identical to English
+3. Placeholders and line breaks match the English in every language
+4. Each translation says what the English says, in that language's script and regional wording (CHT traditional and Taiwan, CHS simplified, PTB Brazilian, ESM Mexican)
+5. A feature name that several resources hold (card row, page title, shortcut) has one translation in each language
+6. The model tag adds no string of its own: a model name is data, shown as the picker names it, and is not part of this read
+7. The short labels of the Recent page (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) are shared resources this read cannot attribute to the feature: their translation is judged on the phone rows (TC-048 – TC-073) until `android_prefixes` names them
+8. 「An Error Has Occurred」 (the Image to Video page's own error title, KP-081, quoted by TC-038) is read too and held to the same lines
+9. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail",Pass,,"APK read of 16.9.0.2611251 (aapt2, no phone): 14 feature strings x 26 languages (Image to Video, Text to Video, Text to Image, Cinematic Reel Creator, both cloud notices, An Error Has Occurred) - 0 missing, 0 from a parent locale, 0 identical to English, 0 placeholder or line-break differences (mui/mui-strings.md). Every language in its own script and regional form (CHT traditional, CHS simplified, PTB Brazilian, ESM its own es-rMX strings). Line 5 not met as worded but filed as doubts (no sheet, mui.md 3): one feature name with two translations in CHT/CHS/JPN/KOR (Image to Video, menu vs launcher shortcut), TRK (Text to Video page title), PLK (Cinematic Reel Creator card vs title) - TD-1..TD-3; further wording doubts TD-4..TD-10 (RUS Text to Image means 'text for image', DEU and HIN notice grammar, THA/ESM error title, ESM usted/tu). Short Recent labels (Manage, Select All, Deselect All, Cancel, Delete, View, Retry, View Details, Processing, Recent Task, My Artwork, empty states) read too from 20 resources (mui-short/): none missing or English; pre-read doubts TD-11..TD-18 for the phone walks, notably HIN Deselect All resource cut off mid-word (TD-11). Model tag adds no string (line 6).",library/pdr/recent-task-model-info/android/runs/2026-11-30-mui/mui/mui-strings.json library/pdr/recent-task-model-info/android/runs/2026-11-30-mui/mui/mui-strings.md library/pdr/recent-task-model-info/android/runs/2026-11-30-mui/mui-short/mui-strings.json library/pdr/recent-task-model-info/android/runs/2026-11-30-mui/mui-doubts.md,2026-11-30T01:40:25.672Z
+TC-048,MUI,MUI-CHT-KOR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Traditional Chinese (traditional characters, Taiwan wording), none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"CHT (zh-Hant-TW). My Artwork: 「AI 魔法」「我的作品」「最近使用」「查看更多」, rows 文字生成影片 / 文字轉圖片 / 圖片生成影片 / AI 電影感運鏡. I2V Recent: 「圖片生成影片」, notice 「任務將在雲端儲存 1 年。請下載您想保留在本機儲存裝置的任務。」 on two lines, 「選取」, 「檢視」; edit mode 「取消」, 「刪除」 bar, Custom 1 ticked. Result page 「分享影片」「完整編輯器」「儲存」. T2V 「文字生成影片」, CRC 「AI 電影感運鏡」, TTI 「圖片已建立」 + notice. Short labels all Traditional Chinese, Taiwan wording. TD-1 seen (intro page 圖片轉影片 vs 圖片生成影片); new doubt TD-19 (AI Magic card AI電影感運鏡 without the space). Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Nothing truncated, clipped or overlapping on any screen; every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button; title, notice and Select/Cancel stay inside the top bar. Steps 5–6 not walkable: edit mode has 「Select」/「Cancel」, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-048-myartwork.png screenshots/TC-048-myartwork-2.png screenshots/TC-048-i2v-recent.png screenshots/TC-048-i2v-edit.png screenshots/TC-048-i2v-result.png screenshots/TC-048-t2v-recent.png screenshots/TC-048-t2v-result.png screenshots/TC-048-crc-recent.png screenshots/TC-048-tti.png screenshots/TC-048-models.png screenshots/TC-048-models-2.png,2026-11-30T02:14:08.342Z
+TC-049,MUI,MUI-CHT-KOR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Simplified Chinese (simplified characters), none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"CHS (zh-Hans-CN). My Artwork: 「AI 魔法」「我的作品」「最近使用」「查看更多」, rows 图像生成视频 / 文字生成视频 / 文字转图像 / AI 电影感运镜. I2V Recent: 「图像生成视频」, notice 「任务将在云端保存 1 年。请下载任何您想要保留在本地存储的任务。」 on two lines, 「选择」, 「查看」; edit mode 「取消」, 「删除」. Result 「分享视频」「完整编辑器」「保存」. T2V 「文字生成视频」, CRC 「AI 电影感运镜」, TTI 「图片已创建」. Short labels Simplified Chinese. No new doubt. Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Nothing truncated, clipped or overlapping on any screen; every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button; title, notice and Select/Cancel stay inside the top bar. Steps 5–6 not walkable: edit mode has 「Select」/「Cancel」, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-049-myartwork.png screenshots/TC-049-myartwork-2.png screenshots/TC-049-i2v-recent.png screenshots/TC-049-i2v-edit.png screenshots/TC-049-i2v-result.png screenshots/TC-049-t2v-recent.png screenshots/TC-049-t2v-result.png screenshots/TC-049-crc-recent.png screenshots/TC-049-tti.png screenshots/TC-049-models.png screenshots/TC-049-models-2.png,2026-11-30T02:14:08.462Z
+TC-050,MUI,MUI-CHT-KOR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Japanese, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"JPN (ja-JP). My Artwork: 「AI マジック」「マイ 作品集」 (TD-17 seen), rows 画像から動画生成 / 文字から動画生成 / AI シネマ動画 / AI 画像生成. I2V Recent: 「画像から動画生成」, notice 「タスクはクラウド上に 1 年間保存されます。保存しておきたいものは、ローカル ストレージにダウンロードしてください。」 on three lines (inside its box, 「選択」 clear of it), 「表示」; edit mode 「キャンセル」 (whole, inside the bar), 「削除」. Result 「動画を共有」「フル エディター」「保存」. T2V 「文字から動画生成」, CRC 「AI シネマ動画」, TTI 「画像が作成されました」. No new doubt. Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Nothing truncated, clipped or overlapping on any screen; every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button; title, notice and Select/Cancel stay inside the top bar. Steps 5–6 not walkable: edit mode has 「Select」/「Cancel」, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-050-myartwork.png screenshots/TC-050-myartwork-2.png screenshots/TC-050-i2v-recent.png screenshots/TC-050-i2v-edit.png screenshots/TC-050-i2v-result.png screenshots/TC-050-t2v-recent.png screenshots/TC-050-t2v-result.png screenshots/TC-050-crc-recent.png screenshots/TC-050-tti.png screenshots/TC-050-models.png screenshots/TC-050-models-2.png,2026-11-30T02:14:08.590Z
+TC-051,MUI,MUI-CHT-KOR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Spanish (Spanish of Spain), none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"ESP (es-ES). My Artwork: 「Magia con IA」「Mi dibujo artístico」 (TD-17 seen), rows Creador de Reels / Imagen a video / Texto a imagen / Texto a video. I2V Recent: 「Imagen a video」, notice 「Las tareas se almacenan en la nube durante un año. Descargue aquellas que desee guardar en el almacenamiento local.」 on three lines, 「Seleccionar」 (the widest top-bar label, whole), 「Ver」; edit mode 「Cancelar」, 「Eliminar」. Result 「Compartir vídeo」「Editor completo」「Guardar」. T2V 「Texto a video」, CRC 「Creador de Reels」, TTI 「Imágenes creadas」. New doubts TD-20 (Creador de Reels drops Cinematic), TD-21 (video vs vídeo). Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Nothing truncated, clipped or overlapping on any screen; every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button; title, notice and Select/Cancel stay inside the top bar. Steps 5–6 not walkable: edit mode has 「Select」/「Cancel」, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-051-myartwork.png screenshots/TC-051-myartwork-2.png screenshots/TC-051-i2v-recent.png screenshots/TC-051-i2v-edit.png screenshots/TC-051-i2v-result.png screenshots/TC-051-t2v-recent.png screenshots/TC-051-t2v-result.png screenshots/TC-051-crc-recent.png screenshots/TC-051-tti.png screenshots/TC-051-models.png screenshots/TC-051-models-2.png,2026-11-30T02:14:08.710Z
+TC-052,MUI,MUI-CHT-KOR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Korean, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"KOR (ko-KR). My Artwork: 「AI 매직」「내 아트워크」, rows 시네마틱 릴 크리에이터 / 이미지를 비디오로 / 텍스트-영상 변환 / 텍스트를 이미지로 (TD-4 seen). I2V Recent: 「이미지를 비디오로」, notice 「작업은 클라우드에 1년 동안 저장됩니다. 로컬 저장소에 보관하고 싶은 항목을 다운로드하십시오.」 on two lines, 「선택」, 「보기」; edit mode 「취소」, 「삭제」. Result 「비디오 공유」「전체 편집기」「저장」. T2V 「텍스트-영상 변환」, CRC 「시네마틱 릴 크리에이터」 (longest title, one line), TTI 「이미지가 생성되었습니다」. No new doubt. Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Nothing truncated, clipped or overlapping on any screen; every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button; title, notice and Select/Cancel stay inside the top bar. Steps 5–6 not walkable: edit mode has 「Select」/「Cancel」, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-052-myartwork.png screenshots/TC-052-myartwork-2.png screenshots/TC-052-i2v-recent.png screenshots/TC-052-i2v-edit.png screenshots/TC-052-i2v-result.png screenshots/TC-052-t2v-recent.png screenshots/TC-052-t2v-result.png screenshots/TC-052-crc-recent.png screenshots/TC-052-tti.png screenshots/TC-052-models.png screenshots/TC-052-models-2.png,2026-11-30T02:14:08.830Z
+TC-053,MUI,MUI-DEU-PTB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in German, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"DEU (de-DE). My Artwork: 「KI-Magic」「Mein Artwork」, 「Kürzlich」「Mehr zeigen」, rows Bild zu Video / Reel Creator / Text zu Bild / Text zu Video (TD-6 DEU seen: Reel Creator). I2V Recent: 「Bild zu Video」, notice 「Aufgaben werden für die Dauer 1 Jahres in der Cloud gespeichert. Laden Sie die herunter, die im lokalen Speicher gespeichert werden sollen.」 on three lines (four in edit mode beside the wider 「Abbrechen」), inside its box, clear of 「Auswählen」 (TD-7 seen), 「Ansicht」 (TD-16 DEU seen: the Recent page uses ai_video_anime_view_button). Edit mode 「Abbrechen」 whole inside the bar, 「Löschen」 bar inside the screen. Result 「Video teilen」「Voller Editor」「Speichern」「Erneut generieren」. T2V 「Text zu Video」, CRC 「Reel Creator」, TTI 「Bilder wurden erstellt」 with its own notice 「Ihre Kreationen bleiben für die Dauer 1 Jahres in der Cloud…」 (same grammar as TD-7, added there). Nothing truncated, clipped or overlapping on any screen. Credit pill read 「--」 after the language launch (KP-067), not this row's subject. Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button. Steps 5–6 not walkable: edit mode has Select/Cancel, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-053-myartwork.png screenshots/TC-053-myartwork-2.png screenshots/TC-053-i2v-recent.png screenshots/TC-053-i2v-edit.png screenshots/TC-053-i2v-result.png screenshots/TC-053-t2v-recent.png screenshots/TC-053-t2v-result.png screenshots/TC-053-crc-recent.png screenshots/TC-053-tti.png screenshots/TC-053-models.png screenshots/TC-053-models-2.png,2026-11-30T02:18:07.875Z
+TC-054,MUI,MUI-DEU-PTB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in French, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"FRA (fr-FR). My Artwork: 「Magique IA」「Mon œuvre d’art」, 「Récent」「En voir davantage」, rows Créateur de Reels / Image en vidéo / Texte en image / Texte en vidéo; bottom tabs Accueil / Magique IA / Modèle / Projet / Moi. I2V Recent: 「Image en vidéo」, notice 「Les tâches sont stockées sur le cloud pendant 1 an. Veuillez télécharger celles que vous voulez conserver dans votre stockage local.」 on three lines inside its box, clear of 「Sélectionner」, 「Afficher」. Edit mode 「Annuler」 whole inside the bar, 「Supprimer」 bar inside the screen. Result 「Partager la vidéo」「Éditeur complet」「Enregistrer」「Régénérer」. T2V 「Texte en vidéo」, CRC 「Créateur de Reels」, TTI 「Les images ont été créées」 + 「Vos créations sont conservées dans le cloud pendant 1 an. Téléchargez ce que vous aimez à temps.」. TD-1 FRA: the walk shows only 「Image en vidéo」 (lower case). New doubt TD-22 (Magique IA); TD-20 extended to FRA (Créateur de Reels drops Cinematic). Nothing truncated, clipped or overlapping on any screen. Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button. Steps 5–6 not walkable: edit mode has Select/Cancel, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-054-myartwork.png screenshots/TC-054-myartwork-2.png screenshots/TC-054-i2v-recent.png screenshots/TC-054-i2v-edit.png screenshots/TC-054-i2v-result.png screenshots/TC-054-t2v-recent.png screenshots/TC-054-t2v-result.png screenshots/TC-054-crc-recent.png screenshots/TC-054-tti.png screenshots/TC-054-models.png screenshots/TC-054-models-2.png,2026-11-30T02:20:29.761Z
+TC-055,MUI,MUI-DEU-PTB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Italian, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"ITA (it-IT). My Artwork: 「Magic AI」「Grafiche」 (TD-17 ITA seen), 「Recenti」「Visualizza altro」, rows Creatore di Reel Cinematografiche / Immagine in Video / Testo a immagine / Testo in Video; tabs Home / Magic AI / Modello / Progetto / Mio. Longest string of the run, 「Creatore di Reel Cinematografiche」, on one line both as the My Artwork row and as the Cinematic Reel Creator Recent page title (ends about 120 px before the right edge). I2V Recent: 「Immagine in Video」, notice 「Le attività sono archiviate sul cloud per 1 anno. Scaricare quelle da conservare nella memoria locale.」 on three lines inside its box, clear of 「Seleziona」, 「Visualizza」 (widest View of the run, whole inside its button). Edit mode 「Annulla」, 「Elimina」 bar inside the screen. Result 「Condividi video」「Editor completo」「Salva」「Rigenera」. T2V 「Testo in Video」, TTI 「Sono state create immagini」 + 「Le creazioni saranno conservate nel cloud per 1 anno. Scarica ciò che ami in tempo.」. New doubts TD-23 (Testo a immagine vs … in Video), TD-24 (Reel Cinematografiche, gender); TD-22 extended to ITA (Magic AI). Nothing truncated, clipped or overlapping on any screen. Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button. Steps 5–6 not walkable: edit mode has Select/Cancel, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-055-myartwork.png screenshots/TC-055-myartwork-2.png screenshots/TC-055-i2v-recent.png screenshots/TC-055-i2v-edit.png screenshots/TC-055-i2v-result.png screenshots/TC-055-t2v-recent.png screenshots/TC-055-t2v-result.png screenshots/TC-055-crc-recent.png screenshots/TC-055-tti.png screenshots/TC-055-models.png screenshots/TC-055-models-2.png,2026-11-30T02:23:03.761Z
+TC-056,MUI,MUI-DEU-PTB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Russian, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"RUS (ru-RU). My Artwork: 「Волшебный ИИ」「Мое творчество」, 「Последние」「Просмотреть другие」, rows Изображение в видео / Создатель рилсов / Текст в видео / Текст для изображения (TD-5 seen); tabs Главная / Волшебный ИИ / Шаблон / Проект / Мое. I2V Recent: 「Изображение в видео」, notice 「Задачи хранятся в облаке в течение 1 года. Загрузите в локальное хранилище все, которые хотите сохранить.」 on three lines inside its box, clear of 「Выберите」, View 「Просмотреть」 (widest button of the walk, 313 px). The model tag on the Image to Video card is cut with an ellipsis, 「Gemini Omni Flas…」 (tv_model 372–665 px, button from 688 px: 23 px apart, never touching), as R-014 allows; the Wan 2.7 tag is whole (O-6). Edit mode 「Отмена」, 「Удалить」 bar inside the screen. Result 「Поделиться видео」「Полный редактор」「Сохранить」「Заново сгенерировать」. T2V 「Текст в видео」, CRC 「Создатель рилсов」, TTI 「Изображения созданы」 + 「Ваши произведения хранятся в облаке в течение 1 года. Загрузите нужные своевременно.」. TD-20 extended to RUS (Создатель рилсов drops Cinematic). Model picker: the recipe's first open found the model row still empty (sheet blank, O-7); reopened 1 min later it read Kling 4.0 and the full list, names as on the tags. Nothing truncated, clipped or overlapping on any screen apart from the allowed tag ellipsis. Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, clear of the button. Steps 5–6 not walkable: edit mode has Select/Cancel, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-056-myartwork.png screenshots/TC-056-myartwork-2.png screenshots/TC-056-i2v-recent.png screenshots/TC-056-i2v-edit.png screenshots/TC-056-i2v-result.png screenshots/TC-056-t2v-recent.png screenshots/TC-056-t2v-result.png screenshots/TC-056-crc-recent.png screenshots/TC-056-tti.png screenshots/TC-056-models.png screenshots/TC-056-models-2.png,2026-11-30T02:26:45.951Z
+TC-057,MUI,MUI-DEU-PTB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Portuguese (Brazil) (Brazilian Portuguese), none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"PTB (pt-BR). My Artwork: 「Magia IA」「Minha arte」, 「Recente」「Veja mais」, rows Criador de Reels / Imagem para vídeo / Texto para imagem / Texto para vídeo; tabs Início / Magia IA / Modelo / Projeto / Meu. I2V Recent: 「Imagem para vídeo」, notice 「As tarefas são armazenadas na nuvem por 1 ano. Faça download para manter as que quiser no armazenamento local.」 on three lines inside its box, clear of 「Selecionar」, 「Ver」. Edit mode 「Cancelar」, 「Excluir」 bar inside the screen. Result 「Compartilhar vídeo」「Editor completo」「Salvar」「Gerar de novo」. T2V 「Texto para vídeo」, CRC 「Criador de Reels」, TTI 「Imagens foram criadas」 + 「Suas criações são mantidas na nuvem por 1 ano. Baixe o que você ama a tempo.」. TD-20 extended to PTB (Criador de Reels drops Cinematic); TD-15 (Repetir) not shown (no failed card). Model picker: the recipe's open found the row still empty again (O-7, screenshots/do-fail-20261130-102834.png); reopened, the row showed Kling 4.0 after about 30 s and the list read Gemini Omni Flash 1.1 and Wan 2.7 as on the tags. Nothing truncated, clipped or overlapping on any screen. Free cltqauiap2 (Google, signed in), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Tasks: I2V Breakthrough 1 (template, no tag) + Custom 1 (Gemini Omni Flash 1.1), T2V Custom 1 (Wan 2.7), CRC Micro Cinema 01, TTI lantern. Every Recent card as tall as in English (card pitch 372 px, tag or not); the model tag one line under the name, whole, clear of the button. Steps 5–6 not walkable: edit mode has Select/Cancel, no Select All / Deselect All (KF-004, R1 TC-035/TC-037, DRA262609-0033). Step 17: My Artwork lists only these four features on this account. Item 22 not reached (no processing, failed or flagged card during the walk). Model picker names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-057-myartwork.png screenshots/TC-057-myartwork-2.png screenshots/TC-057-i2v-recent.png screenshots/TC-057-i2v-edit.png screenshots/TC-057-i2v-result.png screenshots/TC-057-t2v-recent.png screenshots/TC-057-t2v-result.png screenshots/TC-057-crc-recent.png screenshots/TC-057-tti.png screenshots/TC-057-models.png screenshots/TC-057-models-2.png screenshots/do-fail-20261130-102834.png,2026-11-30T02:29:43.534Z
+TC-058,MUI,MUI-NLD-ESM,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Dutch, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"NLD (nl-NL). My Artwork: 「AI Magie」「Mijn Ontwerp」, 「Recent」「Meer Weergeven」, rows Afbeelding naar video / Cinematische reelmaker / Tekst naar Afbeelding / Tekst naar video (order I2V, CRC, TTI, T2V); tabs Startpagina / AI Magie / Sjabloon / Project / Mijn. I2V Recent: 「Afbeelding naar video」, notice 「Taken worden 1 jaar in de cloud opgeslagen. Download de taken die je wilt bewaren naar je lokale opslag.」 on three lines inside its box, clear of 「Selecteren」; 「Weergeven」 on each card. Edit mode 「Annuleren」 one line in the top bar, 「Verwijderen」 bar inside the screen, checkbox on every card. Result 「Video delen」「Volledige Bewerker」「Opslaan」「Opnieuw genereren」. T2V 「Tekst naar video」 (tag Wan 2.7), CRC 「Cinematische reelmaker」 (no tag), TTI 「Afbeeldingen zijn gemaakt」 + 「Je creaties worden 1 jaar in de cloud bewaard. Download op tijd wat je leuk vindt.」. Nothing truncated, clipped or overlapping on any screen; the I2V tag 「Gemini Omni Flash 1.1」 whole on one line, clear of 「Weergeven」; every card as tall as in English. TD-17 NLD: the My Artwork tab reads 「Mijn Ontwerp」 (capitalised), not the resource's lower-case 「mijn ontwerp」 (that resource not seen on the walk); new TD-25 (NLD capitalisation). Model picker loaded at once (Kling 4.0 found after 0 s); names match the tags (Gemini Omni Flash 1.1, Wan 2.7). Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (no Select All / Deselect All, KF-004); step 17: only these four features listed; item 22 not reached (no processing, failed or flagged card). Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-058-myartwork.png screenshots/TC-058-myartwork-2.png screenshots/TC-058-i2v-recent.png screenshots/TC-058-i2v-edit.png screenshots/TC-058-i2v-result.png screenshots/TC-058-t2v-recent.png screenshots/TC-058-t2v-result.png screenshots/TC-058-crc-recent.png screenshots/TC-058-tti.png screenshots/TC-058-models.png screenshots/TC-058-models-2.png,2026-11-30T02:34:02.409Z
+TC-059,MUI,MUI-NLD-ESM,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Indonesian, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"IND (id-ID). My Artwork: 「AI Ajaib」「Karya Seni Saya」, 「Terbaru」「Tampilkan Lebih Banyak」, rows Gambar ke Video / Pembuat Reel Sinematik / Teks ke Gambar / Teks ke Video (order I2V, CRC, TTI, T2V); tabs Beranda / AI Ajaib / Templat / Proyek / Saya. I2V Recent: 「Gambar ke Video」, notice 「Tugas disimpan di cloud selama 1 tahun. Silakan unduh yang ingin Anda simpan di penyimpanan lokal.」 on three lines inside its box, clear of 「Pilih」; 「Lihat」 on each card. Edit mode 「Batal」, 「Hapus」 bar inside the screen. Result 「Bagikan Video」「Editor Lengkap」「Simpan」「Buat ulang」. T2V 「Teks ke Video」 (tag Wan 2.7), CRC 「Pembuat Reel Sinematik」 (no tag), TTI 「Gambar telah dibuat」 + 「Kreasi Anda disimpan di cloud selama 1 tahun. Unduh yang Anda sukai sebelum waktu habis.」. Nothing truncated, clipped or overlapping on any screen; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Lihat」; every card as tall as in English. No doubt seen for IND. Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-059-myartwork.png screenshots/TC-059-myartwork-2.png screenshots/TC-059-i2v-recent.png screenshots/TC-059-i2v-edit.png screenshots/TC-059-i2v-result.png screenshots/TC-059-t2v-recent.png screenshots/TC-059-t2v-result.png screenshots/TC-059-crc-recent.png screenshots/TC-059-tti.png screenshots/TC-059-models.png screenshots/TC-059-models-2.png,2026-11-30T02:36:14.823Z
+TC-060,MUI,MUI-NLD-ESM,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Thai, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"THA (th-TH). My Artwork: 「เมจิก AI」「งานศิลปะของฉัน」, 「ล่าสุด」「ดูเพิ่มเติม」, rows เครื่องสร้างรีลสไตล์ภาพยนตร์ / รูปภาพเป็นวิดีโอ / สร้างภาพจากข้อความ / สร้างวิดีโอจากข้อความ (order CRC, I2V, TTI, T2V; labels at y 370/815/1260/1705, tiles 595/1040/1485/1900); tabs หน้าหลัก / เมจิก AI / แม่แบบ / โครงการ / ของฉัน. I2V Recent: 「รูปภาพเป็นวิดีโอ」, notice 「งานถูกเก็บบนคลาวด์เป็นเวลา 1 ปี โปรดดาวน์โหลดงานใดๆ ที่คุณต้องการเก็บในพื้นที่เก็บข้อมูลในเครื่อง」 on two lines inside its box, clear of 「เลือก」; 「ดู」 on each card. Edit mode 「ยกเลิก」, 「ลบ」 bar inside the screen. Result 「แชร์วิดีโอ」「โปรแกรมตัดต่อเต็มรูปแบบ」「บันทึก」「สร้างใหม่」. T2V 「สร้างวิดีโอจากข้อความ」 (tag Wan 2.7), CRC 「เครื่องสร้างรีลสไตล์ภาพยนตร์」 (longest, one line in the title bar and the row), TTI 「ภาพถูกสร้างแล้ว」 + notice on two lines. Glyphs checked on the screenshots: upper and lower vowels and tone marks (เครื่อง, ดู, ที่, ใดๆ) whole, nothing clipped at the top or bottom of any line, button or title. Nothing truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「ดู」; every card as tall as in English (the whole list sits ~26 px higher because the notice takes two lines). The Text to Image notice breaks 「ผล|งาน」 across its two lines (O-8, a word-boundary break, not a cut). TD-9 THA not shown (no error). New TD-26 (THA Pixverse picker description typos) and TD-27 (THA tool-name family). Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-060-myartwork.png screenshots/TC-060-myartwork-2.png screenshots/TC-060-i2v-recent.png screenshots/TC-060-i2v-edit.png screenshots/TC-060-i2v-result.png screenshots/TC-060-t2v-recent.png screenshots/TC-060-t2v-result.png screenshots/TC-060-crc-recent.png screenshots/TC-060-tti.png screenshots/TC-060-models.png screenshots/TC-060-models-2.png,2026-11-30T02:38:37.233Z
+TC-061,MUI,MUI-NLD-ESM,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Malay, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"MAY (ms-MY). My Artwork: 「Ajaib AI」「Karya Seni Saya」, 「Terbaru」「Lihat Lagi」, rows Imej kepada Video / Pencipta Reel Sinematik / Teks kepada Imej / Teks kepada Video (order I2V, CRC, TTI, T2V); tabs Utama / Ajaib AI / Templat / Projek / Saya. I2V Recent: 「Imej kepada Video」, notice 「Tugasan disimpan dalam awan selama 1 tahun. Sila muat turun mana-mana tugasan yang ingin anda simpan dalam storan setempat.」 (one of the longest) on three lines inside its box, clear of 「Pilih」; 「Lihat」 on each card. Edit mode 「Batal」, 「Padam」 bar inside the screen. Result 「Kongsi Video」「Editor Penuh」「Simpan」「Hasilkan Semula」. T2V 「Teks kepada Video」 (tag Wan 2.7), CRC 「Pencipta Reel Sinematik」 (no tag), TTI 「Imej telah dicipta」 + 「Ciptaan anda disimpan dalam awan selama 1 tahun. Muat turun bahan yang disukai bila-bila perlu.」. Nothing truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Lihat」; every card as tall as in English. No doubt seen for MAY. Model picker: the recipe's tap on the AI Magic Image to Video card (167, 980, its label) left AI Magic open, so the wait for Kling 4.0 timed out (screenshots/waitfor-timeout-20261130-104117.png); tapped on the card image (290, 700) the page opened and the row showed Kling 4.0 at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-061-myartwork.png screenshots/TC-061-myartwork-2.png screenshots/TC-061-i2v-recent.png screenshots/TC-061-i2v-edit.png screenshots/TC-061-i2v-result.png screenshots/TC-061-t2v-recent.png screenshots/TC-061-t2v-result.png screenshots/TC-061-crc-recent.png screenshots/TC-061-tti.png screenshots/TC-061-models.png screenshots/TC-061-models-2.png screenshots/TC-061-picker-wait.png screenshots/waitfor-timeout-20261130-104117.png,2026-11-30T02:42:51.291Z
+TC-062,MUI,MUI-NLD-ESM,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Hindi, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"HIN (hi-IN). My Artwork: 「AI मैजिक」「मेरा आर्टवर्क」, 「हाल का」「और देखें」, rows इमेज टू वीडियो / टेक्स्ट टू इमेज / टेक्स्ट टू वीडियो / सिनेमैटिक रील क्रिएटर (order I2V, TTI, T2V, CRC; labels y 352/801/1250/1699); tabs होम / AI मैजिक / टेम्पलेट / प्रॉजेक्ट / मेरा. I2V Recent: 「इमेज टू वीडियो」, notice 「कार्य 1 वर्ष के लिए क्लाउड पर संग्रहीत किए जाते हैं। जो भी आप स्थानीय स्टोरेज में रखना चाहता हैं, उन्हें डाउनलोड करें।」 on two lines inside its box, clear of 「चुनें」; 「देखें」 on each card. Edit mode 「रद्द करें」 one line in the top bar, 「हटाएँ」 bar inside the screen. Result 「वीडियो साझा करें」「संपूर्ण एडिटर」「सहेजें」「पुनः जनरेट करें」. T2V 「टेक्स्ट टू वीडियो」 (tag Wan 2.7), CRC 「सिनेमैटिक रील क्रिएटर」 (no tag), TTI 「छवियाँ तैयार की गई हैं」 + notice on two lines. Glyphs checked on the screenshots: matras, the headline (shirorekha) and conjuncts (क्लाउड, स्थानीय, क्रिएटर, रद्द, हटाएँ with its chandrabindu) whole, nothing clipped at the top or bottom. Nothing truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「देखें」; every card as tall as in English. TD-8 confirmed on the three video Recent pages (「रखना चाहता हैं」). TD-11 (Deselect All resource cut 「सभी का चयन रद्द क」) not shown: the video Recent pages have no Select All / Deselect All (KF-004), and the Text to Image page's own selection mode (tapped 「चुनें」, ticked the image: 「1 छवि चयनित」, then 「रद्द करें」) has none either, so the string is not reachable on this walk; it stays a doubt (screenshots/TC-062-tti-select.png, TC-062-tti-ticked.png). Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-062-myartwork.png screenshots/TC-062-myartwork-2.png screenshots/TC-062-i2v-recent.png screenshots/TC-062-i2v-edit.png screenshots/TC-062-i2v-result.png screenshots/TC-062-t2v-recent.png screenshots/TC-062-t2v-result.png screenshots/TC-062-crc-recent.png screenshots/TC-062-tti.png screenshots/TC-062-models.png screenshots/TC-062-models-2.png screenshots/TC-062-tti-pre.png screenshots/TC-062-tti-select.png screenshots/TC-062-tti-ticked.png,2026-11-30T02:45:51.571Z
+TC-063,MUI,MUI-NLD-ESM,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Spanish (Mexico) (Mexican Spanish), none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"ESM (es-MX). My Artwork: 「Magia con IA」「Mis obras」, 「Reciente」「Ver más」, rows Creador de reels / Imagen a video / Texto a imagen / Texto a video (order CRC, I2V, TTI, T2V); tabs Inicio / Magia con IA / Plantilla / Proyecto / Mi. I2V Recent: 「Imagen a video」, notice 「Las tareas se almacenan en la nube durante 1 año. Descarga las que quieras conservar en el almacenamiento local.」 inside its box, clear of 「Elegir」; 「Ver」 on each card. Edit mode 「Cancelar」, 「Eliminar」 bar inside the screen. Result 「Compartir video」「Editor completo」「Guardar」「Regenera」. T2V 「Texto a video」 (tag Wan 2.7), CRC 「Creador de reels」 (no tag), TTI 「Imágenes creadas」 + 「Tus creaciones se guardan en la nube por 1 año. Descarga a tiempo lo que más te guste.」. Nothing truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Ver」; every card as tall as in English. TD-10: the Recent pages show the tú notice (「Descarga las que quieras…」), so the usted copy is not on these screens; TD-20 also applies to ESM 「Creador de reels」; TD-9 not shown (no error). New TD-28 (ESM 「Regenera」). Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-063-myartwork.png screenshots/TC-063-myartwork-2.png screenshots/TC-063-i2v-recent.png screenshots/TC-063-i2v-edit.png screenshots/TC-063-i2v-result.png screenshots/TC-063-t2v-recent.png screenshots/TC-063-t2v-result.png screenshots/TC-063-crc-recent.png screenshots/TC-063-tti.png screenshots/TC-063-models.png screenshots/TC-063-models-2.png,2026-11-30T02:48:00.843Z
+TC-064,MUI,MUI-ARA-HEB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. Arabic is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+9. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Arabic, none left in English or as a key (TC-047 line 7)
+10. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+11. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+12. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+13. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+14. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+15. Edit mode with every card ticked: 「Deselect All」
+16. Image to Video result page: its title (the other controls there belong to other features)
+17. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+18. Text to Video result page: its title
+19. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+20. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+21. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+22. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Fail,question,"The layout keeps the English order in Arabic: the thumbnail stays at the left and the model tag and 「View」 button at the right on every Recent card, the tab bars, close X and picker are not mirrored (O-10), so Expected 8 (thumbnail, tag and button mirror) fails; text itself runs right to left and every other expected line passed. Re-recorded from Pass by the orchestrator's verdict correction (a result follows its row); filed for a PM decision (question). Details: ARA (ar-SA). My Artwork: 「سحر AI」「أعمالي الفنية」, 「الأحدث」「عرض المزيد」, rows تحويل النص إلى صورة / تحويل النص إلى فيديو / صورة إلى فيديو / منشئ الريلز (order TTI, T2V, I2V, CRC); tabs الرئيسية / سحر AI / قالب / مشروع / حسابي. I2V Recent: 「صورة إلى فيديو」, notice 「يتم تخزين المهام على السحابة لمدة سنة واحدة. يرجى تنزيل أيٍّ منها تريد الاحتفاظ به في التخزين المحلي.」 on two lines inside its box, clear of 「حدد」; 「عرض」 on each card. Edit mode 「إلغاء」, 「حذف」 bar inside the screen. Result 「شارك الفيديو」「افتح المحرر الكامل」「حفظ」「أعد التوليد」. T2V 「تحويل النص إلى فيديو」 (tag Wan 2.7), CRC 「منشئ الريلز」 (no tag), TTI 「تم إنشاء الصور」 + its own notice. Arabic glyphs whole on every screenshot (hamza, shadda, tanwin in أيٍّ), nothing truncated, clipped at either edge or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole and left to right, clear of 「عرض」; cards as tall as in English. RTL: text runs right to left inside each label, but the layout is not mirrored (thumbnail left, tag and button in English places, tab bar Home at the left, See More chevron points right, Custom / Template order kept): O-10, as AIGC Watermark's O-8 / TD-14 and Video Enhance TD-W9. Picker descriptions are RTL text aligned to the left edge (O-10). TD-20 also applies to ARA 「منشئ الريلز」; new TD-29 (ARA tool-name family). Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 23 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-064-myartwork.png screenshots/TC-064-myartwork-2.png screenshots/TC-064-i2v-recent.png screenshots/TC-064-i2v-edit.png screenshots/TC-064-i2v-result.png screenshots/TC-064-t2v-recent.png screenshots/TC-064-t2v-result.png screenshots/TC-064-crc-recent.png screenshots/TC-064-tti.png screenshots/TC-064-models.png screenshots/TC-064-models-2.png,2026-11-30T03:17:35.702Z
+TC-065,MUI,MUI-ARA-HEB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Vietnamese, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"VIT (vi-VN). My Artwork: 「AI Kỳ Diệu」「Tác Phẩm Tôi」, 「Gần đây」「Xem Thêm」, rows Ảnh Thành Video / Trình tạo reel điện ảnh / Văn Bản → Ảnh / Văn Bản → Video (order I2V, CRC, TTI, T2V); tabs Nhà / AI Kỳ Diệu / Mẫu / Dự Án / Của tôi. I2V Recent: 「Ảnh Thành Video」, notice 「Tác vụ được lưu trên đám mây trong 1 năm. Vui lòng tải xuống các tác vụ bạn muốn giữ vào bộ nhớ cục bộ.」 on three lines inside its box, clear of 「Chọn」; 「Xem」 on each card. Edit mode 「Hủy」, 「Xóa」 bar inside the screen. Result 「Chia Sẻ Video」「Chế Độ Đầy Đủ」「Lưu」「Tạo lại」. T2V 「Văn Bản → Video」 (tag Wan 2.7), CRC 「Trình tạo reel điện ảnh」 one line (no tag), TTI 「Đã tạo hình ảnh」 + its own notice. Vietnamese diacritics (stacked marks on ỹ, ộ, ữ, ọ) whole on the screenshots; nothing truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Xem」; cards as tall as in English. TD-17 VIT confirmed (tab 「Tác Phẩm Tôi」). TD-12 (Retry 「Thử」) not shown: no failed card. New TD-30 (VIT tool-name family, arrow) and TD-31 (VIT Home 「Nhà」, Full Editor 「Chế Độ Đầy Đủ」). Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 23 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-065-myartwork.png screenshots/TC-065-myartwork-2.png screenshots/TC-065-i2v-recent.png screenshots/TC-065-i2v-edit.png screenshots/TC-065-i2v-result.png screenshots/TC-065-t2v-recent.png screenshots/TC-065-t2v-result.png screenshots/TC-065-crc-recent.png screenshots/TC-065-tti.png screenshots/TC-065-models.png screenshots/TC-065-models-2.png,2026-11-30T02:54:38.315Z
+TC-066,MUI,MUI-ARA-HEB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Polish, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"PLK (pl-PL). My Artwork: 「Magia AI」「Moje Prace」, 「Ostatnie」「Pokaż więcej」, rows Filmowe rolki / Obraz na Wideo / Tekst Na Obraz / Tekst na Wideo (order CRC, I2V, TTI, T2V); tabs Strona główna / Magia AI / Szablon / Projekt / Moje. I2V Recent: 「Obraz na Wideo」, notice 「Zadania są przechowywane w chmurze przez 1 rok. Pobierz te, które chcesz zachować, do pamięci lokalnej.」 on three lines inside its box, clear of 「Wybierz」; 「Widok」 on each card. Edit mode 「Anuluj」, 「Usuń」 bar inside the screen. T2V 「Tekst na Wideo」 (tag Wan 2.7), CRC 「Filmowe rolki」 (no tag), TTI 「Obrazy zostały utworzone」 + its own notice. Polish diacritics whole; nothing of this feature truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Widok」; cards as tall as in English. Result page (other feature's controls, item 16): 「Udostępnij Wideo」「Pełny Edytor」「Zapisz」; its Description button 「Wygeneruj ponownie」 wraps to two lines in a one-line button and the second line's descender is cut at the button's bottom edge (O-11, other feature, for the user). TD-3 PLK: the card, My Artwork row and Recent title read 「Filmowe rolki」 (the tool's own page title 「Kreator filmowych rolek」 is not on this walk). TD-16 PLK confirmed (「Widok」). New TD-32 (PLK capitalisation). Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 23 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-066-myartwork.png screenshots/TC-066-myartwork-2.png screenshots/TC-066-i2v-recent.png screenshots/TC-066-i2v-edit.png screenshots/TC-066-i2v-result.png screenshots/TC-066-t2v-recent.png screenshots/TC-066-t2v-result.png screenshots/TC-066-crc-recent.png screenshots/TC-066-tti.png screenshots/TC-066-models.png screenshots/TC-066-models-2.png,2026-11-30T02:56:54.372Z
+TC-067,MUI,MUI-ARA-HEB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Turkish, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"TRK (tr-TR). My Artwork: 「AI Büyüsü」「Sanat eserlerim」, 「Son kullanılanlar」「Daha fazlasını gör」, rows Metinden Resme / Metinden Video Oluştur / Resimden Videoya / Sinematik Reel Oluşturucu (order TTI, T2V, I2V, CRC; the CRC row, 614 px, one line); tabs Ana / AI Büyüsü / Şablon / Proje / Benim. I2V Recent: 「Resimden Videoya」, notice 「Görevler bulutta 1 yıl süreyle saklanır. Saklamak istediğiniz görevleri lütfen yerel depolamaya indirin.」 inside its box, clear of 「Seç」; 「Görünüm」 on each card. Edit mode 「İptal」, 「Sil」 bar inside the screen. Result 「Videoyu paylaş」「Tam düzenleyiciyi aç」 (one line, inside its button)「Kaydet」「Yeniden oluştur」. T2V 「Metinden Videoya」 (tag Wan 2.7), CRC 「Sinematik Reel Oluşturucu」 one line (no tag), TTI 「Resimler oluşturuldu」 + its own notice. Turkish letters (İ, ş, ğ, ü) whole; nothing truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Görünüm」; cards as tall as in English. TD-2 TRK confirmed: the My Artwork row reads 「Metinden Video Oluştur」 while the Recent page title one tap later reads 「Metinden Videoya」. TD-16 TRK confirmed (「Görünüm」). Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 23 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-067-myartwork.png screenshots/TC-067-myartwork-2.png screenshots/TC-067-i2v-recent.png screenshots/TC-067-i2v-edit.png screenshots/TC-067-i2v-result.png screenshots/TC-067-t2v-recent.png screenshots/TC-067-t2v-result.png screenshots/TC-067-crc-recent.png screenshots/TC-067-tti.png screenshots/TC-067-models.png screenshots/TC-067-models-2.png,2026-11-30T02:59:04.720Z
+TC-068,MUI,MUI-ARA-HEB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. Persian is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+9. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Persian, none left in English or as a key (TC-047 line 7)
+10. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+11. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+12. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+13. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+14. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+15. Edit mode with every card ticked: 「Deselect All」
+16. Image to Video result page: its title (the other controls there belong to other features)
+17. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+18. Text to Video result page: its title
+19. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+20. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+21. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+22. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Fail,question,"The layout keeps the English order in Persian: the thumbnail stays at the left and the model tag and 「View」 button at the right on every Recent card, the tab bars, close X and picker are not mirrored (O-10), so Expected 8 (thumbnail, tag and button mirror) fails; text itself runs right to left and every other expected line passed. Re-recorded from Pass by the orchestrator's verdict correction (a result follows its row); filed for a PM decision (question). Details: FAR (fa-IR). My Artwork: 「جادوی AI」「آثار من」, 「آخرین」「نمایش بیشتر」, rows تصویر به ویدیو / کلیپ‌ساز سینمایی / متن به تصویر / متن به ویدیو (order I2V, CRC, TTI, T2V); tabs خانه / جادوی AI / قالب / پروژه / موارد من. I2V Recent: 「تصویر به ویدیو」, notice 「وظایف به مدت یک سال در فضای ابری ذخیره می‌شوند. لطفاً هر موردی را که می‌خواهید نگه دارید، دانلود کرده و در حافظهٔ محلی ذخیره کنید.」 (one of the longest) on three lines inside its box, clear of 「انتخاب」; 「مشاهده」 on each card. Edit mode 「لغو」, 「حذف」 bar inside the screen. Result 「اشتراک‌گذاری ویدیو」「ویرایشگر کامل」「ذخیره」「تولید مجدد」. T2V 「متن به ویدیو」 (tag Wan 2.7), CRC 「کلیپ‌ساز سینمایی」 (no tag), TTI 「تصاویر ایجاد شدند」 + its own notice. Persian glyphs (ZWNJ joins in می‌شوند, کلیپ‌ساز; hamza in حافظهٔ) whole on the screenshots; nothing truncated, clipped at either edge or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole and left to right, clear of 「مشاهده」; cards as tall as in English. RTL: text runs right to left and titles / notice align right, but the layout is not mirrored, as in ARA (O-10). Model picker loaded at once; names match the tags. No doubt for FAR. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 23 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-068-myartwork.png screenshots/TC-068-myartwork-2.png screenshots/TC-068-i2v-recent.png screenshots/TC-068-i2v-edit.png screenshots/TC-068-i2v-result.png screenshots/TC-068-t2v-recent.png screenshots/TC-068-t2v-result.png screenshots/TC-068-crc-recent.png screenshots/TC-068-tti.png screenshots/TC-068-models.png screenshots/TC-068-models-2.png,2026-11-30T03:17:35.828Z
+TC-069,MUI,MUI-ARA-HEB,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. Hebrew is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+9. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Hebrew, none left in English or as a key (TC-047 line 7)
+10. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+11. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+12. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+13. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+14. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+15. Edit mode with every card ticked: 「Deselect All」
+16. Image to Video result page: its title (the other controls there belong to other features)
+17. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+18. Text to Video result page: its title
+19. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+20. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+21. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+22. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Fail,question,"The layout keeps the English order in Hebrew: the thumbnail stays at the left and the model tag and 「View」 button at the right on every Recent card, the tab bars, close X and picker are not mirrored (O-10), so Expected 8 (thumbnail, tag and button mirror) fails; text itself runs right to left and every other expected line passed. Re-recorded from Pass by the orchestrator's verdict correction (a result follows its row); filed for a PM decision (question). Details: HEB (he-IL, Android iw). My Artwork: 「קסם AI」「היצירות שלי」, 「אחרונים」「הצג עוד」, rows טקסט לסרטון / טקסט לתמונה / יוצר רילסים קולנועיים / מתמונה לסרטון (order T2V, TTI, CRC, I2V); tabs בית / קסם AI / תבנית / פרויקט / שלי. I2V Recent: 「מתמונה לסרטון」, notice 「המשימות נשמרות בענן למשך שנה. אנא הורד כל משימה שברצונך לשמור באחסון מקומי.」 on two lines inside its box, clear of 「בחר」; 「הצג」 on each card. Edit mode 「בטל」, 「מחק」 bar inside the screen. Result 「שתף סרטון」「עורך מלא」「שמור」「צור מחדש」. T2V 「טקסט לסרטון」 (tag Wan 2.7), CRC 「יוצר רילסים קולנועיים」 (no tag), TTI 「התמונות נוצרו」 + its own notice. Hebrew letters (final forms ן ך) whole on the screenshots; nothing truncated, clipped at either edge or overlapping (the right-aligned page titles end about 18 px from the right edge, whole); I2V tag 「Gemini Omni Flash 1.1」 whole and left to right, clear of 「הצג」; cards as tall as in English. RTL: text runs right to left and titles / notice align right, but the layout is not mirrored, as in ARA and FAR (O-10). New TD-33 (HEB tool-name family). Model picker loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 23 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-069-myartwork.png screenshots/TC-069-myartwork-2.png screenshots/TC-069-i2v-recent.png screenshots/TC-069-i2v-edit.png screenshots/TC-069-i2v-result.png screenshots/TC-069-t2v-recent.png screenshots/TC-069-t2v-result.png screenshots/TC-069-crc-recent.png screenshots/TC-069-tti.png screenshots/TC-069-models.png screenshots/TC-069-models-2.png,2026-11-30T03:17:35.951Z
+TC-070,MUI,MUI-SVE-UKR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Swedish, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"SVE (sv-SE). My Artwork: 「Ai-magi」「Min konst」, 「Senaste」「Visa mer」, rows Bild till video / Filmiska reels / Text till bild / Text till video (order I2V, CRC, TTI, T2V); tabs Hem / Ai-magi / Mall / Projekt / Mina. I2V Recent: 「Bild till video」, notice 「Uppgifter lagras i molnet i 1 år. Ladda ner de uppgifter du vill behålla till lokal lagring.」 on two lines inside its box, clear of 「Välj」; 「Visa」 on each card. Edit mode 「Avbryt」, 「Ta bort」 bar inside the screen. Result 「Dela video」「Fullständig redigerare」「Spara」「Beskrivning」「Generera igen」. T2V 「Text till video」 (tag Wan 2.7), CRC 「Filmiska reels」 (no tag), TTI 「Bilder skapades」 + its own notice (last word 「tid.」 wraps alone, whole). Nothing of this feature truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Visa」; cards as tall as in English. Result page (other feature): 「Fullständig redigerare」 fills its button edge to edge with almost no side padding, whole (O-12). Doubts: TD-6 SVE confirmed (Filmiska reels); TD-18 not shown (no empty state); new TD-34 (AI Magic card 「Cinematic Reel-skapare」 vs row and title 「Filmiska reels」), TD-35 (Wan 3.0 picker description starts lower case). Model picker: the AI Magic I2V card tap landed before the page had loaded, reopened by hand; the Model row loaded after 44 s (O-7 again); names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-070-myartwork.png screenshots/TC-070-myartwork-2.png screenshots/TC-070-i2v-recent.png screenshots/TC-070-i2v-edit.png screenshots/TC-070-i2v-result.png screenshots/TC-070-t2v-recent.png screenshots/TC-070-t2v-result.png screenshots/TC-070-crc-recent.png screenshots/TC-070-tti.png screenshots/TC-070-i2v-intro.png screenshots/TC-070-models.png screenshots/TC-070-models-2.png,2026-11-30T03:09:43.138Z
+TC-071,MUI,MUI-SVE-UKR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Danish, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"DAN (da-DK). My Artwork: 「AI Magi」「Mit kunstværk」, 「Seneste」「Vis mere」, rows Billede til Video / Filmiske reels / Tekst til billede / Tekst til video (order I2V, CRC, TTI, T2V); tabs Hjem / AI Magi / Skabelon / Projekt / Mine. I2V Recent: 「Billede til Video」, notice 「Opgaver gemmes i skyen i 1 år. Hent venligst de opgaver, du vil beholde i lokal lagring.」 on two lines inside its box, clear of 「Vælg」; 「Vis」 on each card. Edit mode 「Annuller」, 「Slet」 bar inside the screen. Result 「Del video」「Fuld editor」「Gem」「Beskrivelse」「Gendan」. T2V 「Tekst til video」 (tag Wan 2.7), CRC 「Filmiske reels」 (no tag), TTI 「Billeder blev oprettet」 + its own notice. Nothing truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Vis」; cards as tall as in English. AI Magic cards read 「Billede til video」 and 「Cinematic Reel-skaber」. Doubts: TD-6 DAN confirmed (Filmiske reels); TD-34 extended to DAN (card 「Cinematic Reel-skaber」 vs 「Filmiske reels」); new TD-36 (Billede til Video / video capitalisation), TD-37 (Regenerate 「Gendan」 = restore, result page). Model row loaded after 17 s; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-071-myartwork.png screenshots/TC-071-myartwork-2.png screenshots/TC-071-i2v-recent.png screenshots/TC-071-i2v-edit.png screenshots/TC-071-i2v-result.png screenshots/TC-071-t2v-recent.png screenshots/TC-071-t2v-result.png screenshots/TC-071-crc-recent.png screenshots/TC-071-tti.png screenshots/TC-071-models.png screenshots/TC-071-models-2.png,2026-11-30T03:12:17.332Z
+TC-072,MUI,MUI-SVE-UKR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Norwegian Bokmål (Norwegian Bokmål), none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"NOR (nb-NO). My Artwork: 「AI Magi」「Mitt kunstverk」, 「Nylig」「Vis mer」, rows Bilde til video / Filmatiske reels / Tekst til bilde / Tekst til video (order I2V, CRC, TTI, T2V); tabs Hjem / AI Magi / Mal / Prosjekt / Mine. I2V Recent: 「Bilde til video」, notice 「Oppgaver lagres i skyen i 1 år. Last ned de du vil beholde til lokal lagring.」 on two lines inside its box, clear of 「Velg」; 「Vis」 on each card. Edit mode 「Avbryt」, 「Slett」 bar inside the screen. Result 「Del video」「Avansert redigerer」「Lagre」「Beskrivelse」「Generer på nytt」. T2V 「Tekst til video」 (tag Wan 2.7), CRC 「Filmatiske reels」 (no tag), TTI 「Bildene ble opprettet」 + its own notice. Nothing of this feature truncated, clipped or overlapping; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Vis」; cards as tall as in English. Result page (other feature): 「Generer på nytt」 whole but fills its button with almost no side padding (O-12). AI Magic cards read 「Bilde til video」 and 「Cinematic Reel-skaper」. Doubts: TD-6 NOR confirmed (Filmatiske reels); TD-34 extended to NOR. Model row loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251, 28942 credits; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-072-myartwork.png screenshots/TC-072-myartwork-2.png screenshots/TC-072-i2v-recent.png screenshots/TC-072-i2v-edit.png screenshots/TC-072-i2v-result.png screenshots/TC-072-t2v-recent.png screenshots/TC-072-t2v-result.png screenshots/TC-072-crc-recent.png screenshots/TC-072-tti.png screenshots/TC-072-models.png screenshots/TC-072-models-2.png,2026-11-30T03:14:30.002Z
+TC-073,MUI,MUI-SVE-UKR,,MUI,"1. Open AI Magic › 「My Artwork」 and read the page (TC-001)
+2. Tap the 「Image to Video」 card row and read the Recent page (TC-001, TC-004)
+3. Tap 「Manage」 and read edit mode (TC-035)
+4. Tap the checkbox of a card with a model tag (TC-036)
+5. Tap 「Select All」 and read the button that replaces it (TC-037)
+6. Tap 「Deselect All」 (TC-037)
+7. Tap 「Cancel」 (TC-037: 「Delete」 is never tapped)
+8. Tap 「View」 on a card with a model tag and read the result page (TC-005)
+9. Go back to the Recent page and on to My Artwork (TC-005, TC-040)
+10. Tap the 「Text to Video」 card row and read the Recent page (TC-002, TC-017)
+11. Tap 「View」 on a card with a model tag and read the result page (TC-018)
+12. Go back to My Artwork
+13. Tap the 「Cinematic Reel Creator」 card row and read the Recent page (TC-031)
+14. Go back to My Artwork
+15. Tap the 「Text to Image」 card row and read the Recent page (TC-033)
+16. Go back to My Artwork
+17. Open the Recent page of every other feature My Artwork lists and read each (TC-032)
+18. Open AI Magic › 「Image to Video」 (not a template) and read the model picker without generating (TC-015)
+19. Go back without generating","1. Every string on every screen of the walk but the model tag shows in full: none ends in 「…」, is cut at an edge or loses a line
+2. The model tag stays on one line under the task name, whole or cut with 「…」 as R-014 allows, and never touches the translated 「View」, 「Retry」 or 「View Details」 button
+3. No string overlaps another element or runs out of its card, button, title bar, tab or notice
+4. Every Recent task card is as tall as in English (120 pt), with and without a model tag
+5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
+6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
+7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
+8. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Ukrainian, none left in English or as a key (TC-047 line 7)
+9. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
+10. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
+11. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+12. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
+13. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
+14. Edit mode with every card ticked: 「Deselect All」
+15. Image to Video result page: its title (the other controls there belong to other features)
+16. Text to Video Recent page: the title 「Text to Video」, the same notice, 「Manage」, the model tag and 「View」 on each card
+17. Text to Video result page: its title
+18. Cinematic Reel Creator Recent page: the title 「Cinematic Reel Creator」, the same notice, 「Manage」 and 「View」, no model tag on any card
+19. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
+20. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
+21. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
+22. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",Pass,,"UKR (uk-UA). My Artwork: 「AI Магія」「Моя робота」, rows Зображення у відео / Кінематографічні рилси / Текст у відео / Текст у зображення (order I2V, CRC, T2V, TTI); tabs Головна / AI Магія / Шаблон / Проєкт / Мої. I2V Recent: 「Зображення у відео」, notice 「Завдання зберігаються в хмарі протягом 1 року. Будь ласка, завантажте ті, які хочете зберегти в локальне сховище.」 on three lines inside its box, clear of 「Виберіть」; 「Перегляд」 on each card. Edit mode 「Скасувати」, 「Видалити」 bar inside the screen. Result 「Поділитися відео」「Фейсбук」「Повний редактор」「Зберегти」「Опис」「Перегенерувати」. T2V 「Текст у відео」 (tag Wan 2.7), CRC 「Кінематографічні рилси」 (no tag), TTI 「Зображення створено」 + its own notice. Nothing of this feature truncated, clipped or overlapping; Cyrillic glyphs whole; I2V tag 「Gemini Omni Flash 1.1」 whole, clear of 「Перегляд」; cards as tall as in English (the three-line notice only pushes the cards down). Result page (other feature, shared with Image / Text to Video): 「Перегенерувати」 breaks mid-word in its button, 「Перегенеруват / и」, on both result pages (O-13, as PLK's O-11). AI Magic cards read 「Зображення у відео」 and 「Творець кінематографічних роликів」 (three lines). Doubts: TD-6 UKR confirmed (Кінематографічні рилси); TD-34 extended to UKR; new TD-38 (Facebook transliterated 「Фейсбук」 on the result page). Model row loaded at once; names match the tags. Free cltqauiap2 (Google), Stage, SM-A5360, 16.9.0 2611251, 28942 credits; per-app language, system en-US kept. Steps 5–6 not walkable (KF-004); step 17: only these four features; item 22 not reached. Delete never tapped, Don't show again unticked. Locale reset after.",screenshots/TC-073-myartwork.png screenshots/TC-073-myartwork-2.png screenshots/TC-073-i2v-recent.png screenshots/TC-073-i2v-edit.png screenshots/TC-073-i2v-result.png screenshots/TC-073-t2v-recent.png screenshots/TC-073-t2v-result.png screenshots/TC-073-crc-recent.png screenshots/TC-073-tti.png screenshots/TC-073-models.png screenshots/TC-073-models-2.png,2026-11-30T03:16:47.681Z

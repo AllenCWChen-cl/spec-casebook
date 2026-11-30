@@ -26,9 +26,17 @@ for the no-model rows. Image to Video template tasks (Ghost Step, Breakthrough) 
 
 ## KF-004 Edit mode on the video Recent pages
 - kind: fact · platform: android · use: analysis, run, ebug · tags: recent, edit-mode, navigation
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-7, O-22, TC-035, TC-045 (inbox I-026; Q-5) · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-7, O-22, TC-035, TC-045 (inbox I-026; Q-5); Recent Task Model Info Android run 2026-11-30-mui (steps 5–6 not walkable) · verified: 16.9.0 build 2611251 (2026-11-30)
 
 The Image / Text to Video Recent pages enter edit mode with 「Select」 (not 「Manage」) and offer no 「Select All」 /
 「Deselect All」: same-OS ticket DRA262609-0033 (16.6.1, QA Propose Won't Fix) covers it, so it is not drafted again.
 System Back in edit mode leaves the whole page instead of closing edit mode (Q-5, drafted to PM as ISS-RTM-04). Text
 to Image's own history page does have Select All (KP-124).
+
+## KF-005 A long 「View」 cuts the model tag (Russian, SM-A5360)
+- kind: fact · platform: android · use: run, ebug · tags: recent, card, model-tag, mui, layout
+- source: Recent Task Model Info Android run 2026-11-30-mui O-6 (TC-056) · verified: 16.9.0 build 2611251 (2026-11-30)
+
+In Russian 「Просмотреть」 makes 「View」 313 px wide on the SM-A5360, so the Image to Video Recent card's tag ends
+「Gemini Omni Flas…」, 23 px clear of the button, as R-014 allows; the first language where a tag is cut (on the Sony it
+cannot be reached, KF-001). The page source keeps the full text, so judge a tag's cut from the screenshot, not `texts`.

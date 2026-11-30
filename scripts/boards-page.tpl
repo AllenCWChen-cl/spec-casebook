@@ -292,7 +292,9 @@ function tableLine(f, p, s) {
   const qTip = tx(`${w.questions ?? 0} open questions (not answered, not filed, not determined by a run; ${w.filed ?? 0} more are filed as an eBug), ${w.answers ?? 0} answers to apply, ${w.notes ?? 0} new-case notes`, `${w.questions ?? 0} 個無人回答也未開單的問題、${w.filed ?? 0} 個已開單、${w.answers ?? 0} 個待套用答案、${w.notes ?? 0} 則新案例備註`);
   const qs = wait || w.asked ? `<a href="${root}/cases/#questions" title="${cbEsc(qTip)}">${wait ? `<b>${wait}</b>` : '0'}</a>` : dash;
   // MUI and Design (user, 2026-11-26): the eBugs of that kind, open of filed, like the eBugs column; nothing else
-  const mui = bugPair(B.mui, `${root}/results/?bugs=1${m?.run ? `&run=${encodeURIComponent(m.run)}` : ''}`, tx('MUI eBugs', 'MUI eBug')) || dash;
+  // an MUI run that filed nothing is 0 (it had a value and found none), never 「–」 (user, 2026-11-27)
+  const muiNone = m?.run ? `<a href="${root}/results/?run=${encodeURIComponent(m.run)}" title="${cbEsc(tx(`MUI run ${m.run}: no MUI eBug filed`, `MUI 執行 ${m.run}：未開任何 MUI eBug`))}">0<span class="dim"> / 0</span></a>` : '';
+  const mui = bugPair(B.mui, `${root}/results/?bugs=1${m?.run ? `&run=${encodeURIComponent(m.run)}` : ''}`, tx('MUI eBugs', 'MUI eBug')) || muiNone || dash;
   const design = bugPair(B.ui, `${root}/results/?bugs=1`, tx('Design ([UI]) eBugs', '設計（[UI]）eBug')) || dash;
   // Cases: the approved table's rows (its MUI section is counted under MUI, not here)
   const cases = p.version ? `<a href="${root}/cases/" title="${cbEsc(tx(`${num(p.cases)} test cases in the approved table (v${p.version})${p.mui_cases ? `, plus ${p.mui_cases} MUI rows counted under MUI` : ''}`, `已核准表格（v${p.version}）有 ${num(p.cases)} 個測試案例${p.mui_cases ? `，另有 ${p.mui_cases} 列 MUI 計入 MUI 欄` : ''}`))}">${num(p.cases)}</a>` : dash;
@@ -308,7 +310,7 @@ function totalLine(list) {
   const ranAny = t.some(p => p.latest), asked = t.some(p => p.waiting?.asked);
   const cases = t.reduce((n, p) => n + (p.version ? p.cases ?? 0 : 0), 0);
   return line([cases ? num(cases) : dash, ranAny ? num(pass) : dash, ranAny ? `<span${fail ? ' class="x"' : ''}>${num(fail)}</span>` : dash, ranAny ? num(blocked) : dash,
-    pair(p => p.bugs?.fn) || dash, pair(p => p.bugs?.mui) || dash, pair(p => p.bugs?.ui) || dash, qs || asked ? num(qs) : dash, '']);
+    pair(p => p.bugs?.fn) || dash, pair(p => p.bugs?.mui) || (t.some(p => p.mui?.run) ? `0<span class="dim"> / 0</span>` : dash), pair(p => p.bugs?.ui) || dash, qs || asked ? num(qs) : dash, '']);
 }
 // when the group's eBug statuses were last read from eCL, and the button that reads them again
 function refreshHtml(list) {

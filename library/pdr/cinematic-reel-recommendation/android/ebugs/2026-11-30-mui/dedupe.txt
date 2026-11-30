@@ -1,0 +1,8 @@
+Dedupe — Cinematic Reel Creator (Recommendation page) Android MUI batch (2026-11-30), PowerDirector Mobile for Android only (overlay rule 7)
+No draft entries, so no bodies.json dedupe run; the pool was read by hand: ecl_query.py bugs --text "Cinematic Reel" (41), "photo tips" (7), "Got it" (4), "MUI" (100), Android product; P0290 read with `bug` and `resolve`.
+
+Same-OS duplicates (findings left off the drafts):
+Q-2 DRA262611P0290 (RDResolved, PC-Doc, 2611201): photo tips chip and sheet sentence stay English. Covers TC-076's missing translations of cine_story_view_photo_tips and cine_story_photo_tips_description in all 26 languages of 2611251 (RD's resolve note lists the translations; not yet in this build).
+- DRA262611P0320 (RDResolved, PC-Doc, 2611201): Turkish photo tips heading 「öneri」 with a small first letter. Still so in 2611251 (ai_scene_recommendation).
+
+No Android ticket covers translation doubts TD-1 – TD-6 (KOR 「알았음」, ITA 「Fatto」, JPN 「NG」, MAY 「Syor」, PLK two feature names, DEU 「Reel Creator」).

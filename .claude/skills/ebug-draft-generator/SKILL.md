@@ -325,6 +325,13 @@ exactly one 摘要 with Chinese in it, Note lines restricted). Run it through
 - **Expect Result** — one English sentence of correct behaviour (≤120 chars), then its `摘要：` line.
   Quote a spec string on its own `Spec string: 「…」` line when a sheet defines it. The argument for
   *why* this is correct belongs in the QA note and the `Spec Link:` line, not here.
+  - **A decision asked of PM proposes a solution (user, 2026-11-27).** When the entry asks PM (or Design) to
+    decide — an open question, a `[AIAgent][UX]` flow problem, a behaviour no sheet states — the Expect Result is
+    the behaviour QA proposes, written `Proposal: <behaviour> (PM to confirm).` with `摘要：建議：…（請 PM 確認）。`,
+    never only 「PM to decide whether …」. Pick what the rest of the app or the platform convention does (Back
+    returns to the screen it came from), quote PM's own proposal when one exists, and put the reasoning in the QA
+    note. Example: `Proposal: Back from My Artwork returns to the Menu it was opened from (PM to confirm).`
+    `check_ebug_format.py` fails a decision-only Expect Result and an `[AIAgent][UX]` entry without `Proposal:`.
   - **For any finding about on-screen text** give a concrete suggested string in an
     `[AI Recommendation]` block below Expect Result — strings only, no prose (Title / Body / Buttons
     for dialogs; one line per state for toasts/labels).

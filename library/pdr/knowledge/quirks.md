@@ -74,3 +74,11 @@ selected plays only to that clip's end.
 A sort set in Add Media (Duration) also showed in the New Project picker, so one change moves the first tile in both;
 a recent synthetic file (TC-VE2-153-local-04-3_2s-720p30.mp4) can sit first under Date / Descending. Pick fixtures by
 name, not by tile position, and set the sort back to Date / Descending (KP-073).
+
+## KP-150 Tap an AI Magic card on its image
+- kind: howto · platform: android · use: run · tags: ai-magic, mui, automation, tap-target
+- source: Recent Task Model Info Android run 2026-11-30-mui O-9 (TC-061 MAY), O-12 (TC-070) · verified: 16.9.0 build 2611251 (2026-11-30)
+
+The card's label under the image is not always part of its tap target: in Malay a tap on 「Imej kepada Video」
+(167, 980) opened nothing, while a tap on the card image (290, 700 on the SM-A5360) opened Image to Video at once. Tap
+the image, and only after AI Magic has loaded (credit pill no longer 「--」, KP-067).

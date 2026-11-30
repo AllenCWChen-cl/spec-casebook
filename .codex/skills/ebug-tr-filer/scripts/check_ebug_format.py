@@ -262,6 +262,28 @@ def check_mui(key, tags, note, rep):
         rep.warn(key, f"language tags not in mui.json order {MUI_LANGS}")
 
 
+ASK_ONLY_RE = re.compile(r"\b(PM|Design|RD)\s+(to|should|must|needs? to)\s+(decide|choose|rule|confirm)\b"
+                         r"|\bdecide\s+whether\b", re.I)
+PROPOSAL_RE = re.compile(r"^\s*Proposal\s*:", re.I)
+
+
+def check_proposal(key, expect, tags, belong, rep):
+    """PM decisions propose a solution (user, 2026-11-27): the Expect Result of an entry that asks for a decision
+    states the behaviour QA proposes ('Proposal: …'), never only 'PM to decide whether …'."""
+    body = expect.split("[AI Recommendation]", 1)[0]
+    prose = [l.strip() for l in body.split("\n")
+             if l.strip() and not SUMMARY_RE.match(l.strip()) and not re.fullmatch(r"(\{[^}]+\}\s*)+", l.strip())
+             and not l.strip().startswith("Spec string")]
+    has_proposal = any(PROPOSAL_RE.match(l) for l in prose)
+    asks = [l for l in prose if ASK_ONLY_RE.search(l) and not PROPOSAL_RE.match(l)]
+    fix = ("state the solution QA proposes as the expected behaviour, e.g. 'Proposal: Back from My Artwork returns "
+           "to the Menu it was opened from (PM to confirm).' / 摘要：建議：…（請 PM 確認）; reasoning in the QA note")
+    if asks and not has_proposal:
+        rep.err(key, "Expect Result only asks for a decision — propose a solution (user, 2026-11-27)", fix)
+    elif (tags or [])[:1] == ["AIAgent"] and "UX" in (tags or [])[1:] and belong == "PM" and not has_proposal:
+        rep.err(key, "[AIAgent][UX] PM decision has no 'Proposal:' Expect Result (user, 2026-11-27)", fix)
+
+
 def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=None,
                allow_agent_ux=False, videos_requested=False, no_link_ok=False):
     if not desc or not desc.strip():
@@ -349,6 +371,8 @@ def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=Non
                 rep.err(key, f"{label}'s 摘要 is {len(zh)} chars (cap {MAX_SUMMARY})")
             elif not re.search(r"[\u4e00-\u9fff]", zh):
                 rep.err(key, f"{label}'s 摘要 contains no Chinese; it must be 正體中文（台灣用語）")
+
+    check_proposal(key, expect, tags, belong, rep)
 
     note_lines = [l for l in note.split("\n") if l.strip()]
     # a Spec Link's URL sits on its own line (user, 2026-11-11); it does not count against the cap

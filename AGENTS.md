@@ -73,6 +73,9 @@ lines; put the full rule in the skill or reference file that applies it and poin
   exact expected wording is only a PM proposal or open question; a question the run cannot settle (an undecided
   string, a proposal the app differs from) is filed to PM (BugBelong PM) for a decision, not held; one already
   answered by a ruling or ticket is cited instead (`ebugs.md` step 1, overlay rule 5).
+- **PM decisions propose a solution (user, 2026-11-27).** An eBug asking PM to decide has an Expect Result that
+  proposes the behaviour (`Proposal: Back from My Artwork returns to the Menu it was opened from (PM to confirm).`),
+  never only 「PM to decide whether …」; `check_ebug_format.py` fails it (`ebug-draft-generator` › Expect Result).
 - **PM decisions on user experience are `[UX]` (user, 2026-11-11).** A problem filed only to PM for a decision that is
   a user-experience problem is `[AIAgent][UX]`, BugBelong PM; text stays `[UI]`, broken behaviour Functional (overlay
   rule 5; `check_ebug_format.py` allows `[AIAgent][UX]` only with BugBelong PM).

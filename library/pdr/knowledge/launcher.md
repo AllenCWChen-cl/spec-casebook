@@ -131,3 +131,12 @@ to Video templates (Ghost Step 15, Breakthrough / Tiny Darling 25 credits). No T
 A drag on the AI-Powered Creation row can land as a tap on a Recent Projects card when the page sits lower: find
 `tv_smart_tools` first and drag about 330 px below it. Switching the phone's dark / light mode recreates the Launcher:
 Back from an open Recent page then lands on Home, not where it came from.
+
+## KP-149 The Home 「Text To Video」 shortcut can hang on a spinner
+- kind: quirk · platform: android · use: run · tags: launcher, shortcut, text-to-video, loading
+- source: Recent Task Model Info Android run 2026-11-30-mui O-1 (setup, English, twice) · verified: 16.9.0 build 2611251 (2026-11-30)
+
+Home › shortcut 「Text To Video」 › 「Try It Now」 twice left the Text to Video page under a spinner that never cleared
+(about 1 min each, also after a relaunch; system Back did nothing, the page source held only
+`progress_hud_spinnerImageView`). From AI Magic › 「Text To Video」 the page loaded in about 15 s. Seen on one day only;
+reach Text to Video from AI Magic when the Home entry is not the row's subject.

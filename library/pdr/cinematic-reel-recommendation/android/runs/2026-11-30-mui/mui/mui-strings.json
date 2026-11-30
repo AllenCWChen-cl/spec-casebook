@@ -1,0 +1,816 @@
+{
+ "feature": "pdr/cinematic-reel-recommendation",
+ "apk": "/Users/ethanhsu/.casebook/android/apks/2611251/x/PowerDirector Mobile for Android-DRA261109-01-16.9.0.2611251.apk",
+ "build": "16.9.0.2611251",
+ "read_at": "2026-11-30T01:38:05.523Z",
+ "prefixes": [
+  "cine_story_view_photo_tips",
+  "cine_story_photo_tips_description"
+ ],
+ "languages": [
+  {
+   "tag": "CHT",
+   "name": "Traditional Chinese",
+   "code": "zh-Hant-TW",
+   "android": "zh-rTW"
+  },
+  {
+   "tag": "CHS",
+   "name": "Simplified Chinese",
+   "code": "zh-Hans-CN",
+   "android": "zh-rCN"
+  },
+  {
+   "tag": "JPN",
+   "name": "Japanese",
+   "code": "ja-JP",
+   "android": "ja"
+  },
+  {
+   "tag": "ESP",
+   "name": "Spanish",
+   "code": "es-ES",
+   "android": "es"
+  },
+  {
+   "tag": "KOR",
+   "name": "Korean",
+   "code": "ko-KR",
+   "android": "ko"
+  },
+  {
+   "tag": "DEU",
+   "name": "German",
+   "code": "de-DE",
+   "android": "de"
+  },
+  {
+   "tag": "FRA",
+   "name": "French",
+   "code": "fr-FR",
+   "android": "fr"
+  },
+  {
+   "tag": "ITA",
+   "name": "Italian",
+   "code": "it-IT",
+   "android": "it"
+  },
+  {
+   "tag": "RUS",
+   "name": "Russian",
+   "code": "ru-RU",
+   "android": "ru"
+  },
+  {
+   "tag": "PTB",
+   "name": "Portuguese (Brazil)",
+   "code": "pt-BR",
+   "android": "pt-rBR"
+  },
+  {
+   "tag": "NLD",
+   "name": "Dutch",
+   "code": "nl-NL",
+   "android": "nl"
+  },
+  {
+   "tag": "IND",
+   "name": "Indonesian",
+   "code": "id-ID",
+   "android": "in"
+  },
+  {
+   "tag": "THA",
+   "name": "Thai",
+   "code": "th-TH",
+   "android": "th"
+  },
+  {
+   "tag": "MAY",
+   "name": "Malay",
+   "code": "ms-MY",
+   "android": "ms"
+  },
+  {
+   "tag": "HIN",
+   "name": "Hindi",
+   "code": "hi-IN",
+   "android": "hi"
+  },
+  {
+   "tag": "ESM",
+   "name": "Spanish (Mexico)",
+   "code": "es-MX",
+   "android": "es-rMX"
+  },
+  {
+   "tag": "ARA",
+   "name": "Arabic",
+   "code": "ar-SA",
+   "android": "ar"
+  },
+  {
+   "tag": "VIT",
+   "name": "Vietnamese",
+   "code": "vi-VN",
+   "android": "vi"
+  },
+  {
+   "tag": "PLK",
+   "name": "Polish",
+   "code": "pl-PL",
+   "android": "pl"
+  },
+  {
+   "tag": "TRK",
+   "name": "Turkish",
+   "code": "tr-TR",
+   "android": "tr"
+  },
+  {
+   "tag": "FAR",
+   "name": "Persian",
+   "code": "fa-IR",
+   "android": "fa"
+  },
+  {
+   "tag": "HEB",
+   "name": "Hebrew",
+   "code": "he-IL",
+   "android": "iw"
+  },
+  {
+   "tag": "SVE",
+   "name": "Swedish",
+   "code": "sv-SE",
+   "android": "sv"
+  },
+  {
+   "tag": "DAN",
+   "name": "Danish",
+   "code": "da-DK",
+   "android": "da"
+  },
+  {
+   "tag": "NOR",
+   "name": "Norwegian Bokmål",
+   "code": "nb-NO",
+   "android": "nb"
+  },
+  {
+   "tag": "UKR",
+   "name": "Ukrainian",
+   "code": "uk-UA",
+   "android": "uk"
+  }
+ ],
+ "strings": [
+  {
+   "key": "cine_story_photo_tips_description",
+   "en": "For best results with the %1$s template, follow this advice:",
+   "text": {
+    "CHT": "For best results with the %1$s template, follow this advice:",
+    "CHS": "For best results with the %1$s template, follow this advice:",
+    "JPN": "For best results with the %1$s template, follow this advice:",
+    "ESP": "For best results with the %1$s template, follow this advice:",
+    "KOR": "For best results with the %1$s template, follow this advice:",
+    "DEU": "For best results with the %1$s template, follow this advice:",
+    "FRA": "For best results with the %1$s template, follow this advice:",
+    "ITA": "For best results with the %1$s template, follow this advice:",
+    "RUS": "For best results with the %1$s template, follow this advice:",
+    "PTB": "For best results with the %1$s template, follow this advice:",
+    "NLD": "For best results with the %1$s template, follow this advice:",
+    "IND": "For best results with the %1$s template, follow this advice:",
+    "THA": "For best results with the %1$s template, follow this advice:",
+    "MAY": "For best results with the %1$s template, follow this advice:",
+    "HIN": "For best results with the %1$s template, follow this advice:",
+    "ESM": "For best results with the %1$s template, follow this advice:",
+    "ARA": "For best results with the %1$s template, follow this advice:",
+    "VIT": "For best results with the %1$s template, follow this advice:",
+    "PLK": "For best results with the %1$s template, follow this advice:",
+    "TRK": "For best results with the %1$s template, follow this advice:",
+    "FAR": "For best results with the %1$s template, follow this advice:",
+    "HEB": "For best results with the %1$s template, follow this advice:",
+    "SVE": "For best results with the %1$s template, follow this advice:",
+    "DAN": "For best results with the %1$s template, follow this advice:",
+    "NOR": "For best results with the %1$s template, follow this advice:",
+    "UKR": "For best results with the %1$s template, follow this advice:"
+   },
+   "from": {
+    "CHT": "en",
+    "CHS": "en",
+    "JPN": "en",
+    "ESP": "en",
+    "KOR": "en",
+    "DEU": "en",
+    "FRA": "en",
+    "ITA": "en",
+    "RUS": "en",
+    "PTB": "en",
+    "NLD": "en",
+    "IND": "en",
+    "THA": "en",
+    "MAY": "en",
+    "HIN": "en",
+    "ESM": "en",
+    "ARA": "en",
+    "VIT": "en",
+    "PLK": "en",
+    "TRK": "en",
+    "FAR": "en",
+    "HEB": "en",
+    "SVE": "en",
+    "DAN": "en",
+    "NOR": "en",
+    "UKR": "en"
+   },
+   "flags": {
+    "CHT": [
+     "missing (English shown)"
+    ],
+    "CHS": [
+     "missing (English shown)"
+    ],
+    "JPN": [
+     "missing (English shown)"
+    ],
+    "ESP": [
+     "missing (English shown)"
+    ],
+    "KOR": [
+     "missing (English shown)"
+    ],
+    "DEU": [
+     "missing (English shown)"
+    ],
+    "FRA": [
+     "missing (English shown)"
+    ],
+    "ITA": [
+     "missing (English shown)"
+    ],
+    "RUS": [
+     "missing (English shown)"
+    ],
+    "PTB": [
+     "missing (English shown)"
+    ],
+    "NLD": [
+     "missing (English shown)"
+    ],
+    "IND": [
+     "missing (English shown)"
+    ],
+    "THA": [
+     "missing (English shown)"
+    ],
+    "MAY": [
+     "missing (English shown)"
+    ],
+    "HIN": [
+     "missing (English shown)"
+    ],
+    "ESM": [
+     "missing (English shown)"
+    ],
+    "ARA": [
+     "missing (English shown)"
+    ],
+    "VIT": [
+     "missing (English shown)"
+    ],
+    "PLK": [
+     "missing (English shown)"
+    ],
+    "TRK": [
+     "missing (English shown)"
+    ],
+    "FAR": [
+     "missing (English shown)"
+    ],
+    "HEB": [
+     "missing (English shown)"
+    ],
+    "SVE": [
+     "missing (English shown)"
+    ],
+    "DAN": [
+     "missing (English shown)"
+    ],
+    "NOR": [
+     "missing (English shown)"
+    ],
+    "UKR": [
+     "missing (English shown)"
+    ]
+   }
+  },
+  {
+   "key": "cine_story_view_photo_tips",
+   "en": "View photo tips",
+   "text": {
+    "CHT": "View photo tips",
+    "CHS": "View photo tips",
+    "JPN": "View photo tips",
+    "ESP": "View photo tips",
+    "KOR": "View photo tips",
+    "DEU": "View photo tips",
+    "FRA": "View photo tips",
+    "ITA": "View photo tips",
+    "RUS": "View photo tips",
+    "PTB": "View photo tips",
+    "NLD": "View photo tips",
+    "IND": "View photo tips",
+    "THA": "View photo tips",
+    "MAY": "View photo tips",
+    "HIN": "View photo tips",
+    "ESM": "View photo tips",
+    "ARA": "View photo tips",
+    "VIT": "View photo tips",
+    "PLK": "View photo tips",
+    "TRK": "View photo tips",
+    "FAR": "View photo tips",
+    "HEB": "View photo tips",
+    "SVE": "View photo tips",
+    "DAN": "View photo tips",
+    "NOR": "View photo tips",
+    "UKR": "View photo tips"
+   },
+   "from": {
+    "CHT": "en",
+    "CHS": "en",
+    "JPN": "en",
+    "ESP": "en",
+    "KOR": "en",
+    "DEU": "en",
+    "FRA": "en",
+    "ITA": "en",
+    "RUS": "en",
+    "PTB": "en",
+    "NLD": "en",
+    "IND": "en",
+    "THA": "en",
+    "MAY": "en",
+    "HIN": "en",
+    "ESM": "en",
+    "ARA": "en",
+    "VIT": "en",
+    "PLK": "en",
+    "TRK": "en",
+    "FAR": "en",
+    "HEB": "en",
+    "SVE": "en",
+    "DAN": "en",
+    "NOR": "en",
+    "UKR": "en"
+   },
+   "flags": {
+    "CHT": [
+     "missing (English shown)"
+    ],
+    "CHS": [
+     "missing (English shown)"
+    ],
+    "JPN": [
+     "missing (English shown)"
+    ],
+    "ESP": [
+     "missing (English shown)"
+    ],
+    "KOR": [
+     "missing (English shown)"
+    ],
+    "DEU": [
+     "missing (English shown)"
+    ],
+    "FRA": [
+     "missing (English shown)"
+    ],
+    "ITA": [
+     "missing (English shown)"
+    ],
+    "RUS": [
+     "missing (English shown)"
+    ],
+    "PTB": [
+     "missing (English shown)"
+    ],
+    "NLD": [
+     "missing (English shown)"
+    ],
+    "IND": [
+     "missing (English shown)"
+    ],
+    "THA": [
+     "missing (English shown)"
+    ],
+    "MAY": [
+     "missing (English shown)"
+    ],
+    "HIN": [
+     "missing (English shown)"
+    ],
+    "ESM": [
+     "missing (English shown)"
+    ],
+    "ARA": [
+     "missing (English shown)"
+    ],
+    "VIT": [
+     "missing (English shown)"
+    ],
+    "PLK": [
+     "missing (English shown)"
+    ],
+    "TRK": [
+     "missing (English shown)"
+    ],
+    "FAR": [
+     "missing (English shown)"
+    ],
+    "HEB": [
+     "missing (English shown)"
+    ],
+    "SVE": [
+     "missing (English shown)"
+    ],
+    "DAN": [
+     "missing (English shown)"
+    ],
+    "NOR": [
+     "missing (English shown)"
+    ],
+    "UKR": [
+     "missing (English shown)"
+    ]
+   }
+  },
+  {
+   "key": "image_to_video_create_another_one",
+   "en": "Create another one",
+   "text": {
+    "CHT": "創作另一個作品",
+    "CHS": "创建另一个作品",
+    "JPN": "新しく作成",
+    "ESP": "Crear otro",
+    "KOR": "다른 항목 생성",
+    "DEU": "Weitere erstellen",
+    "FRA": "Créer un autre",
+    "ITA": "Crea un'altra",
+    "RUS": "Создать ещё один",
+    "PTB": "Crie outro",
+    "NLD": "Maak nog een",
+    "IND": "Buat lagi",
+    "THA": "สร้างอีก",
+    "MAY": "Cipta satu lagi",
+    "HIN": "एक और बनाएँ",
+    "ESM": "Crea otro",
+    "ARA": "إنشاء آخر",
+    "VIT": "Tạo thêm",
+    "PLK": "Utwórz kolejny",
+    "TRK": "Tekrar oluştur",
+    "FAR": "یکی دیگر بسازید",
+    "HEB": "צור עוד אחד",
+    "SVE": "Skapa en till",
+    "DAN": "Opret en til",
+    "NOR": "Opprett en til",
+    "UKR": "Створити ще одну"
+   },
+   "from": {
+    "CHT": "zh-rTW",
+    "CHS": "zh-rCN",
+    "JPN": "ja",
+    "ESP": "es",
+    "KOR": "ko",
+    "DEU": "de",
+    "FRA": "fr",
+    "ITA": "it",
+    "RUS": "ru",
+    "PTB": "pt-rBR",
+    "NLD": "nl",
+    "IND": "in",
+    "THA": "th",
+    "MAY": "ms",
+    "HIN": "hi",
+    "ESM": "es-rMX",
+    "ARA": "ar",
+    "VIT": "vi",
+    "PLK": "pl",
+    "TRK": "tr",
+    "FAR": "fa",
+    "HEB": "iw",
+    "SVE": "sv",
+    "DAN": "da",
+    "NOR": "nb",
+    "UKR": "uk"
+   },
+   "flags": {}
+  },
+  {
+   "key": "image_to_video_recent_empty_desc",
+   "en": "No videos yet. Choose a template to create!",
+   "text": {
+    "CHT": "還沒有影片。選擇範本開始創作！",
+    "CHS": "暂无视频，选择模板开始创作吧！",
+    "JPN": "まだ動画がありません。テンプレートを選んで作成しましょう!",
+    "ESP": "Aún no hay videos. ¡Elige una plantilla para crear uno!",
+    "KOR": "아직 동영상이 없습니다. 템플릿을 선택해 첫 영상을 만들어 보세요.",
+    "DEU": "Noch keine Videos. Wählen Sie eine Vorlage, um Ihr erstes Video zu erstellen!",
+    "FRA": "Pas encore de vidéos. Choisissez un modèle pour en créer une !",
+    "ITA": "Ancora nessun video. Scegli un modello per creare!",
+    "RUS": "Пока нет ни одного видео. Выберите шаблон, чтобы создать видео!",
+    "PTB": "Nenhum vídeo ainda. Escolha um modelo para criar!",
+    "NLD": "Nog geen video's. Kies een sjabloon om er één te maken!",
+    "IND": "Belum ada video. Pilih templat untuk mulai membuatnya!",
+    "THA": "ยังไม่มีวิดีโอ เลือกเทมเพลตเพื่อสร้างเลย!",
+    "MAY": "Belum ada video. Pilih templat untuk mula mencipta!",
+    "HIN": "अभी तक कोई वीडियो नहीं। बनाने के लिए एक टेम्प्लेट चुनें!",
+    "ESM": "Aún no tienes videos. Selecciona una plantilla para crear uno.",
+    "ARA": "لا توجد مقاطع فيديو بعد. اختر قالبًا للبدء!",
+    "VIT": "Chưa có video nào. Chọn một mẫu để tạo!",
+    "PLK": "Brak filmów. Wybierz szablon, aby utworzyć!",
+    "TRK": "Henüz video yok. Oluşturmak için bir şablon seçin!",
+    "FAR": "هنوز ویدیویی وجود ندارد. برای ایجاد ویدیو، یک قالب انتخاب کنید!",
+    "HEB": "עדיין אין סרטונים. בחר תבנית ליצירה!",
+    "SVE": "Inga videor ännu. välj en mall för att skapa en!",
+    "DAN": "Ingen videoer endnu. Vælg en skabelon for at oprette!",
+    "NOR": "Ingen videoer ennå. Velg en mal for å opprette en!",
+    "UKR": "Поки що відео немає. Виберіть шаблон, щоб створити відео!"
+   },
+   "from": {
+    "CHT": "zh-rTW",
+    "CHS": "zh-rCN",
+    "JPN": "ja",
+    "ESP": "es",
+    "KOR": "ko",
+    "DEU": "de",
+    "FRA": "fr",
+    "ITA": "it",
+    "RUS": "ru",
+    "PTB": "pt-rBR",
+    "NLD": "nl",
+    "IND": "in",
+    "THA": "th",
+    "MAY": "ms",
+    "HIN": "hi",
+    "ESM": "es-rMX",
+    "ARA": "ar",
+    "VIT": "vi",
+    "PLK": "pl",
+    "TRK": "tr",
+    "FAR": "fa",
+    "HEB": "iw",
+    "SVE": "sv",
+    "DAN": "da",
+    "NOR": "nb",
+    "UKR": "uk"
+   },
+   "flags": {}
+  },
+  {
+   "key": "main_title_page_4",
+   "en": "Cinematic Reel Creator",
+   "text": {
+    "CHT": "AI 電影感運鏡",
+    "CHS": "AI 电影感运镜",
+    "JPN": "AI シネマ動画",
+    "ESP": "Creador de Reels",
+    "KOR": "시네마틱 릴 크리에이터",
+    "DEU": "Reel Creator",
+    "FRA": "Créateur de Reels",
+    "ITA": "Creatore di Reel Cinematografiche",
+    "RUS": "Создатель рилсов",
+    "PTB": "Criador de Reels",
+    "NLD": "Cinematische reelmaker",
+    "IND": "Pembuat Reel Sinematik",
+    "THA": "เครื่องสร้างรีลสไตล์ภาพยนตร์",
+    "MAY": "Pencipta Reel Sinematik",
+    "HIN": "सिनेमैटिक रील क्रिएटर",
+    "ESM": "Creador de reels",
+    "ARA": "منشئ الريلز",
+    "VIT": "Trình tạo reel điện ảnh",
+    "PLK": "Kreator filmowych rolek",
+    "TRK": "Sinematik Reel Oluşturucu",
+    "FAR": "کلیپ‌ساز سینمایی",
+    "HEB": "יוצר רילסים קולנועיים",
+    "SVE": "Filmiska reels",
+    "DAN": "Filmiske reels",
+    "NOR": "Filmatiske reels",
+    "UKR": "Кінематографічні рилси"
+   },
+   "from": {
+    "CHT": "zh-rTW",
+    "CHS": "zh-rCN",
+    "JPN": "ja",
+    "ESP": "es",
+    "KOR": "ko",
+    "DEU": "de",
+    "FRA": "fr",
+    "ITA": "it",
+    "RUS": "ru",
+    "PTB": "pt-rBR",
+    "NLD": "nl",
+    "IND": "in",
+    "THA": "th",
+    "MAY": "ms",
+    "HIN": "hi",
+    "ESM": "es-rMX",
+    "ARA": "ar",
+    "VIT": "vi",
+    "PLK": "pl",
+    "TRK": "tr",
+    "FAR": "fa",
+    "HEB": "iw",
+    "SVE": "sv",
+    "DAN": "da",
+    "NOR": "nb",
+    "UKR": "uk"
+   },
+   "flags": {}
+  },
+  {
+   "key": "menu_cine_story",
+   "en": "Cinematic Reel Creator",
+   "text": {
+    "CHT": "AI 電影感運鏡",
+    "CHS": "AI 电影感运镜",
+    "JPN": "AI シネマ動画",
+    "ESP": "Creador de Reels",
+    "KOR": "시네마틱 릴 크리에이터",
+    "DEU": "Reel Creator",
+    "FRA": "Créateur de Reels",
+    "ITA": "Creatore di Reel Cinematografiche",
+    "RUS": "Создатель рилсов",
+    "PTB": "Criador de Reels",
+    "NLD": "Cinematische reelmaker",
+    "IND": "Pembuat Reel Sinematik",
+    "THA": "เครื่องสร้างรีลสไตล์ภาพยนตร์",
+    "MAY": "Pencipta Reel Sinematik",
+    "HIN": "सिनेमैटिक रील क्रिएटर",
+    "ESM": "Creador de reels",
+    "ARA": "منشئ الريلز",
+    "VIT": "Trình tạo reel điện ảnh",
+    "PLK": "Filmowe rolki",
+    "TRK": "Sinematik Reel Oluşturucu",
+    "FAR": "کلیپ‌ساز سینمایی",
+    "HEB": "יוצר רילסים קולנועיים",
+    "SVE": "Filmiska reels",
+    "DAN": "Filmiske reels",
+    "NOR": "Filmatiske reels",
+    "UKR": "Кінематографічні рилси"
+   },
+   "from": {
+    "CHT": "zh-rTW",
+    "CHS": "zh-rCN",
+    "JPN": "ja",
+    "ESP": "es",
+    "KOR": "ko",
+    "DEU": "de",
+    "FRA": "fr",
+    "ITA": "it",
+    "RUS": "ru",
+    "PTB": "pt-rBR",
+    "NLD": "nl",
+    "IND": "in",
+    "THA": "th",
+    "MAY": "ms",
+    "HIN": "hi",
+    "ESM": "es-rMX",
+    "ARA": "ar",
+    "VIT": "vi",
+    "PLK": "pl",
+    "TRK": "tr",
+    "FAR": "fa",
+    "HEB": "iw",
+    "SVE": "sv",
+    "DAN": "da",
+    "NOR": "nb",
+    "UKR": "uk"
+   },
+   "flags": {}
+  },
+  {
+   "key": "recent_task_edit_another_one",
+   "en": "Create another one",
+   "text": {
+    "CHT": "創作另一個作品",
+    "CHS": "创建另一个作品",
+    "JPN": "新しく作成",
+    "ESP": "Crear otro",
+    "KOR": "다른 항목 생성",
+    "DEU": "Weitere erstellen",
+    "FRA": "Créer un autre",
+    "ITA": "Crea un'altra",
+    "RUS": "Создать ещё один",
+    "PTB": "Crie outro",
+    "NLD": "Maak nog een",
+    "IND": "Buat lagi",
+    "THA": "สร้างอีก",
+    "MAY": "Cipta satu lagi",
+    "HIN": "एक और बनाएँ",
+    "ESM": "Crear otro",
+    "ARA": "إنشاء آخر",
+    "VIT": "Tạo thêm",
+    "PLK": "Utwórz kolejny",
+    "TRK": "Tekrar oluştur",
+    "FAR": "ایجاد مورد دیگر",
+    "HEB": "צור עוד אחד",
+    "SVE": "Skapa en till",
+    "DAN": "Opret en til",
+    "NOR": "Opprett en til",
+    "UKR": "Створіть ще один"
+   },
+   "from": {
+    "CHT": "zh-rTW",
+    "CHS": "zh-rCN",
+    "JPN": "ja",
+    "ESP": "es",
+    "KOR": "ko",
+    "DEU": "de",
+    "FRA": "fr",
+    "ITA": "it",
+    "RUS": "ru",
+    "PTB": "pt-rBR",
+    "NLD": "nl",
+    "IND": "in",
+    "THA": "th",
+    "MAY": "ms",
+    "HIN": "hi",
+    "ESM": "es-rMX",
+    "ARA": "ar",
+    "VIT": "vi",
+    "PLK": "pl",
+    "TRK": "tr",
+    "FAR": "fa",
+    "HEB": "iw",
+    "SVE": "sv",
+    "DAN": "da",
+    "NOR": "nb",
+    "UKR": "uk"
+   },
+   "flags": {}
+  },
+  {
+   "key": "storytelling_no_video",
+   "en": "No videos yet. Choose a template to create!",
+   "text": {
+    "CHT": "還沒有影片。選擇範本開始創作！",
+    "CHS": "暂无视频，选择模板开始创作吧！",
+    "JPN": "まだ動画がありません。テンプレートを選んで作成しましょう!",
+    "ESP": "Aún no hay videos. ¡Elige una plantilla para crear uno!",
+    "KOR": "아직 동영상이 없습니다. 템플릿을 선택해 첫 영상을 만들어 보세요.",
+    "DEU": "Noch keine Videos. Wählen Sie eine Vorlage, um Ihr erstes Video zu erstellen!",
+    "FRA": "Pas encore de vidéos. Choisissez un modèle pour en créer une !",
+    "ITA": "Ancora nessun video. Scegli un modello per creare!",
+    "RUS": "Пока нет ни одного видео. Выберите шаблон, чтобы создать видео!",
+    "PTB": "Nenhum vídeo ainda. Escolha um modelo para criar!",
+    "NLD": "Nog geen video's. Kies een sjabloon om er één te maken!",
+    "IND": "Belum ada video. Pilih templat untuk mulai membuatnya!",
+    "THA": "ยังไม่มีวิดีโอ เลือกเทมเพลตเพื่อสร้างเลย!",
+    "MAY": "Belum ada video. Pilih templat untuk mula mencipta!",
+    "HIN": "अभी तक कोई वीडियो नहीं। बनाने के लिए एक टेम्प्लेट चुनें!",
+    "ESM": "Aún no tienes videos. Selecciona una plantilla para crear uno.",
+    "ARA": "لا توجد مقاطع فيديو بعد. اختر قالبًا للبدء!",
+    "VIT": "Chưa có video nào. Chọn một mẫu để tạo!",
+    "PLK": "Brak filmów. Wybierz szablon, aby utworzyć!",
+    "TRK": "Henüz video yok. Oluşturmak için bir şablon seçin!",
+    "FAR": "هنوز ویدیویی وجود ندارد. برای ایجاد ویدیو، یک قالب انتخاب کنید!",
+    "HEB": "עדיין אין סרטונים. בחר תבנית ליצירה!",
+    "SVE": "Inga videor ännu. välj en mall för att skapa en!",
+    "DAN": "Ingen videoer endnu. Vælg en skabelon for at oprette!",
+    "NOR": "Ingen videoer ennå. Velg en mal for å opprette en!",
+    "UKR": "Поки що відео немає. Виберіть шаблон, щоб створити відео!"
+   },
+   "from": {
+    "CHT": "zh-rTW",
+    "CHS": "zh-rCN",
+    "JPN": "ja",
+    "ESP": "es",
+    "KOR": "ko",
+    "DEU": "de",
+    "FRA": "fr",
+    "ITA": "it",
+    "RUS": "ru",
+    "PTB": "pt-rBR",
+    "NLD": "nl",
+    "IND": "in",
+    "THA": "th",
+    "MAY": "ms",
+    "HIN": "hi",
+    "ESM": "es-rMX",
+    "ARA": "ar",
+    "VIT": "vi",
+    "PLK": "pl",
+    "TRK": "tr",
+    "FAR": "fa",
+    "HEB": "iw",
+    "SVE": "sv",
+    "DAN": "da",
+    "NOR": "nb",
+    "UKR": "uk"
+   },
+   "flags": {}
+  }
+ ]
+}

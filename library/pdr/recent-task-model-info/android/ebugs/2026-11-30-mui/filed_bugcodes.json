@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "creator": "ETHAN_HSU",
+    "creators_read_back": [
+      "ETHAN_HSU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261125-0064",
+    "server": "Stage",
+    "version": "16.9.0",
+    "build": "2611251",
+    "filed_on": "2026-11-30"
+  },
+  "bugs": [
+    {
+      "bugcode": "DRA262611P0377",
+      "short": "PDR-A 16.9.0 - [AIAgent][UX] Recent task: Layout is not mirrored in Arabic, Persian and Hebrew — PM to decide",
+      "status": "BugNeedReview",
+      "severity": 3,
+      "priority": 5,
+      "belong": "PM",
+      "creator": "ETHAN_HSU",
+      "created": "2026-11-30T11:53:04",
+      "build": "2611251",
+      "tr": "TR261125-0064",
+      "product": "PowerDirector Mobile for Android",
+      "template": "Generic v16.9",
+      "assignee": null,
+      "handler": "ALBERT_CHANG, BALLY_HSU, MIKE_LU, NICKLOUS_CHEN, SAM_CHANG, WILLY_WU",
+      "version": "16.9.0",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Set PowerDirector's app language to Arabic (ar-SA) in Android's per-app language settings\n3. Tap 「سحر AI」 on the bottom bar\n4. Tap 「أعمالي الفنية」\n5. Tap 「صورة إلى فيديو」\n6. Check the layout of the page and its task cards\n\nResult:\nThe layout is not mirrored: thumbnail left, 「عرض」 (View) right, close X left. Same in Persian and Hebrew.\n摘要：阿拉伯文、波斯文、希伯來文介面中，文字由右至左，但最近任務頁版面未左右鏡像（縮圖在左、按鈕在右）。\n{16.9.0_rtm10_ara_recent_not_mirrored.jpg} {16.9.0_rtm10_far_recent_not_mirrored.jpg} {16.9.0_rtm10_heb_recent_not_mirrored.jpg}\n\nExpect Result:\nProposal: Keep the left-to-right layout in RTL languages, as the rest of the app does (PM to confirm).\n摘要：建議：右至左語言下維持與 App 其他頁面一致的左至右版面，僅文字由右至左；請 PM 確認。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Recent Task Model Info Design Figma, 1006 · Add model information (I2V/T2V) frame (Recent task card: thumbnail, task name, model tag, View); no board draws a right-to-left layout -\nhttps://www.figma.com/design/1LZzcJyrhE2DjB8a8b92rt/AI-Magic?node-id=1794-3210\nRelated: DRA262607-0113, DRA262607-0121, DRA262610P0316\n<Claude Reviewed>",
+      "attachments": [
+        "16.9.0_rtm10_ara_recent_not_mirrored.jpg",
+        "16.9.0_rtm10_far_recent_not_mirrored.jpg",
+        "16.9.0_rtm10_heb_recent_not_mirrored.jpg"
+      ],
+      "key": "Recent-Task-Model-Info-MUI-01",
+      "iss": "ISS-RTM-10",
+      "feature": "Recent-Task-Model-Info-MUI",
+      "problem_type": "UX"
+    },
+    {
+      "bugcode": "DRA262611P0378",
+      "short": "PDR-A 16.9.0 - [AIAgent][PLK] Image to Video: 「Wygeneruj ponownie」 button label is truncated on the result page",
+      "status": "BugNeedReview",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "ETHAN_HSU",
+      "created": "2026-11-30T11:53:08",
+      "build": "2611251",
+      "tr": "TR261125-0064",
+      "product": "PowerDirector Mobile for Android",
+      "template": "Generic v16.9",
+      "assignee": null,
+      "handler": "ALBERT_CHANG, BALLY_HSU, MIKE_LU, NICKLOUS_CHEN, SAM_CHANG, WILLY_WU",
+      "version": "16.9.0",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Set PowerDirector's app language to Polish (pl-PL) in Android's per-app language settings\n3. Tap 「Magia AI」 on the bottom bar\n4. Tap 「Moje Prace」\n5. Tap 「Obraz na Wideo」\n6. Tap 「Widok」 on a finished task\n7. Check the button in the 「Opis」 box\n\nResult:\n「Wygeneruj ponownie」 wraps to two lines and 「ponownie」 is cut off at the button's bottom edge.\n摘要：波蘭文介面中，結果頁「Wygeneruj ponownie」按鈕文字換成兩行，第二行底部被截斷。\n{16.9.0_rtm11_plk_regenerate_cut.jpg} {16.9.0_rtm11_plk_t2v_regenerate_cut.jpg}\n\nExpect Result:\nThe whole label 「Wygeneruj ponownie」 shows inside its button, as the English 「Regenerate」 does.\n摘要：按鈕文字應完整顯示於按鈕內，不被截斷。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nMUI: truncation — PLK\nSpec Link: Recent Task Model Info Design Figma, 1006 · Add model information (I2V/T2V) frame (the Recent task card's View, which opens the result page; no board of this spec draws the result page) -\nhttps://www.figma.com/design/1LZzcJyrhE2DjB8a8b92rt/AI-Magic?node-id=1794-3210\n<Claude Reviewed>",
+      "attachments": [
+        "16.9.0_rtm11_plk_regenerate_cut.jpg",
+        "16.9.0_rtm11_plk_t2v_regenerate_cut.jpg"
+      ],
+      "key": "Recent-Task-Model-Info-MUI-02",
+      "iss": "ISS-RTM-11",
+      "feature": "Recent-Task-Model-Info-MUI",
+      "problem_type": "UI"
+    },
+    {
+      "bugcode": "DRA262611P0379",
+      "short": "PDR-A 16.9.0 - [AIAgent][UKR] Image to Video: 「Перегенерувати」 button label breaks mid-word on the result page",
+      "status": "BugNeedReview",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "ETHAN_HSU",
+      "created": "2026-11-30T11:53:12",
+      "build": "2611251",
+      "tr": "TR261125-0064",
+      "product": "PowerDirector Mobile for Android",
+      "template": "Generic v16.9",
+      "assignee": null,
+      "handler": "ALBERT_CHANG, BALLY_HSU, MIKE_LU, NICKLOUS_CHEN, SAM_CHANG, WILLY_WU",
+      "version": "16.9.0",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Set PowerDirector's app language to Ukrainian (uk-UA) in Android's per-app language settings\n3. Tap 「AI Магія」 on the bottom bar\n4. Tap 「Моя робота」\n5. Tap 「Зображення у відео」\n6. Tap 「Перегляд」 on a finished task\n7. Check the button in the 「Опис」 box\n\nResult:\nThe label breaks mid-word: 「Перегенеруват」 on one line, 「и」 on the next.\n摘要：烏克蘭文介面中，結果頁「Перегенерувати」按鈕文字在單字中間斷行。\n{16.9.0_rtm12_ukr_regenerate_midword.jpg} {16.9.0_rtm12_ukr_t2v_regenerate_midword.jpg}\n\nExpect Result:\nThe whole word 「Перегенерувати」 shows unbroken inside its button, as the English 「Regenerate」 does.\n摘要：按鈕文字應完整顯示、不在單字中間斷行。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nMUI: truncation — UKR\nSpec Link: Recent Task Model Info Design Figma, 1006 · Add model information (I2V/T2V) frame (the Recent task card's View, which opens the result page; no board of this spec draws the result page) -\nhttps://www.figma.com/design/1LZzcJyrhE2DjB8a8b92rt/AI-Magic?node-id=1794-3210\n<Claude Reviewed>",
+      "attachments": [
+        "16.9.0_rtm12_ukr_regenerate_midword.jpg",
+        "16.9.0_rtm12_ukr_t2v_regenerate_midword.jpg"
+      ],
+      "key": "Recent-Task-Model-Info-MUI-03",
+      "iss": "ISS-RTM-12",
+      "feature": "Recent-Task-Model-Info-MUI",
+      "problem_type": "UI"
+    }
+  ],
+  "dispositions": {}
+}

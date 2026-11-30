@@ -1,0 +1,43 @@
+
+2 of 3 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Recent-Task-Model-Info-MUI-01] PDR-A 16.9.0 - [AIAgent][UX] Recent task: Layout is not mirrored in Arabic, Persian and Hebrew — PM to decide
+      feature='Recent task'  terms=['Recent task']  searched 164 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-MUI-02] PDR-A 16.9.0 - [AIAgent][PLK] Image to Video: 「Wygeneruj ponownie」 button label is truncated on the result page
+      feature='Image to Video'  terms=['Image to Video']  searched 492 candidate(s)
+    ! 29%  closed    DRA262611P0228  PDR-A 16.9.0 - [AIFound][UI] Image to Video: Result page video preview is left-aligned w
+              shares phrase "result page"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-24 ANGOL_HUANG: The verification is OK on v16.9.0.2611231
+    ! 29%  closed    DRA262607-0262  PDR-A 16.6.0 - [UX] Image to Video (Result): Result page shows "Add to Timeline" instead
+              shares phrase "result page"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0262 --log`
+
+[Recent-Task-Model-Info-MUI-03] PDR-A 16.9.0 - [AIAgent][UKR] Image to Video: 「Перегенерувати」 button label breaks mid-word on the result page
+      feature='Image to Video'  terms=['Image to Video']  searched 492 candidate(s)
+    ! 29%  closed    DRA262611P0228  PDR-A 16.9.0 - [AIFound][UI] Image to Video: Result page video preview is left-aligned w
+              shares phrase "result page"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-24 ANGOL_HUANG: The verification is OK on v16.9.0.2611231
+    ! 29%  closed    DRA262607-0262  PDR-A 16.6.0 - [UX] Image to Video (Result): Result page shows "Add to Timeline" instead
+              shares phrase "result page"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0262 --log`
+
+== Open in the pool on 16.9.0: 13 ticket(s) of 628 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262611P0081  TRCreated    RD   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task has no ‹ and system Back exits to the Launcher, not the panel
+      DRA262611P0082  TRCreated    RD   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task notice reads 「1 year」 and 「Select」, not 「1 Year」 and 「Manage」
+      DRA262611P0235  NewCreated   PM   2611181  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Empty Recent task reads 「No Generated Videos」, not 「No results found」
+      DRA262611P0245  TRCreated    RD   2611171  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: 「View」 on a completed Recent task card is Regular, not Medium
+      DRA262611P0327  TRCreated    RD   2611251  PDR-A 16.9.0 - [AIAgent] Christmas & New Year Sale (Not Enough Credit): Free dialog: one Back also closes Image to Video
+      DRA262611P0334  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent] Image to Video: Mini World quote drops from 40 to 15 after confirming Settings
+      DRA262611P0352  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent][UI] Recent task: Image to Video Recent page and model tag stay dark in light mode
+      DRA262611P0353  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent] Recent task (Text to Image): Closing a Text to Image item from My Artwork skips the Text to Image list
+      DRA262611P0354  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent] Text to Video: ‹ on Recent tasks after Generate skips the Text to Video page
+      DRA262611P0355  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not just edit mode
+      DRA262611P0356  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: Tapping the model tag opens the result page — PM to decide
+      DRA262611P0358  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: From a completion banner it has no ‹ and leaves to the Launcher — PM to decide
+      DRA262611P0364  Assigned     RD   2611251  PDR-A 16.9.0 - [AIFound] Text to Image: Download and Image to Video stay enabled on a failed (Error) item

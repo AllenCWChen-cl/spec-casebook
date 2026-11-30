@@ -28,13 +28,14 @@ offer (16.9.0 build 2611091); its amount there is unchecked.
 
 ## KP-067 Credits can read 「--」 or 0 right after a launch
 - kind: quirk · platform: android · use: run · tags: credits, billing, logs, launch
-- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7 · verified: 16.9.0 build 2611251 (2026-11-30)
 
 At some launches (right after a Google Play purchase, but also after a plain relaunch or a `locale reset`),
 CreditSystemManager logs `getCreditRemain error, creditSystemUUID is null`, `refreshMemberToken error` and
 `checkFeatureCredit … JsonSyntaxException` right after the Play Integrity (StandardIntegrity) call: the pill shows
 「--」, AI Magic may say 「No Internet Connection」 and tool pages 0 credits while online, or a wrong price (2611251: Text to
-Video Kling 4.0 「Generate ◆ 25」 instead of ◆70 once). A plain relaunch fixes it;
+Video Kling 4.0 「Generate ◆ 25」 instead of ◆70 once; My Artwork's pill 「--」 after each MUI language launch, and the
+Image to Video Model row late, KP-146). A plain relaunch fixes it;
 relaunch before reading prices or the pill.
 
 ## KP-070 Credit Details drops the current month after local midnight

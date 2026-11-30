@@ -45,3 +45,12 @@ KF-001) is the exception to flag. Supersedes the reading in KF-001 that the shee
 Songs written by AI Music Generator (switch Off and On, app and Music-folder copies alike) give c2patool 「No claim
 found」, and libclc2pa is not loaded when they are written. A photo + song project exported with the switch Off writes
 no claim either, although libclc2pa loads at that export. Spec R-050 / PDRA-649 expect a CyberLink manifest (a defect).
+
+## KF-009 Editor exports with AI content carry one CyberLink manifest
+- kind: fact · platform: android · use: analysis, run, ebug · tags: c2pa, editor, export, switch
+- source: AIGC Watermark Android run 2026-11-26-q1-questions TC-157 / TC-158 (inbox I-003) · verified: 16.9.0 build 2611231 (2026-11-26)
+
+An editor export holding AI content (AI Text to Speech, AI Anime, an Image to Video result in Full Editor) carries one
+CyberLink-signed manifest: one `c2pa.created`, `compositeWithTrainedAlgorithmicMedia`, no ingredient, with 「Remove
+AIGC Watermark」 Off and On alike; the switch only removes the visible label (KF-007). Whether that is wanted is Q-13,
+awaiting PM (ISS-AWA-19 draft): not an expectation yet.

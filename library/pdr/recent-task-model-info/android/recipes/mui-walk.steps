@@ -1,0 +1,74 @@
+# MUI walk part 2 of 2 (Recent Task Model Info TC-048 … TC-073, steps 2–19 of the row): the four Recent pages, edit
+# mode, the result pages and Image to Video's model picker. Run mui-myartwork.steps first (it leaves My Artwork scrolled
+# to the bottom and prints the category order). Ends on AI Magic, app still in the language: then `locale reset`.
+# Needs on the account (cltqauiap2, made 2026-11-30, run 2026-11-30-mui): Image to Video 「Breakthrough 1」 (template,
+# no tag) above 「Custom 1」 (Gemini Omni Flash 1.1), Text to Video 「Custom 1」 (Wan 2.7), Cinematic Reel Creator
+# 「Micro Cinema 01」, Text to Image 「A red lantern hanging in a snowy garden」. New tasks move the cards: re-measure.
+# The video Recent pages enter edit mode with 「Select」 and have no Select All / Deselect All (KF-004): steps 5–6 of
+# the row are not walkable. Never taps Delete (only reads its bar); never ticks 「Don't show again」 on the intro.
+# Args: $1 = case ID, $2 = I2V tile y, $3 = T2V tile y, $4 = CRC tile y, $5 = TTI tile y (580 / 1029 / 1478 / 1900 by
+# the row's place in that language's order, mui-myartwork.steps). Coordinates: Samsung SM-A5360 1080 × 2400, 2611251.
+# Reads: $1-i2v-recent, $1-i2v-edit (Custom 1 ticked), $1-i2v-result, $1-t2v-recent, $1-t2v-result, $1-crc-recent,
+# $1-tti, $1-models, $1-models-2.
+# Image to Video Recent page, edit mode (tick the tagged card, Cancel), View on the tagged card
+tap 290 $2
+wait 4
+texts $1-i2v-recent
+id btnMultiselect
+wait 2
+# checkbox of the 2nd card (Custom 1, Gemini Omni Flash 1.1)
+tap 967 918
+wait 1
+texts $1-i2v-edit
+id btnCancelMultiselect
+wait 2
+# View of the 2nd card
+tap 916 1114
+wait 5
+texts $1-i2v-result
+id back_button
+wait 2
+id btnBack
+wait 2
+# Text to Video Recent page and View
+tap 290 $3
+wait 4
+texts $1-t2v-recent
+tap 916 742
+wait 5
+texts $1-t2v-result
+id back_button
+wait 2
+id btnBack
+wait 2
+# Cinematic Reel Creator Recent page
+tap 290 $4
+wait 4
+texts $1-crc-recent
+id btnBack
+wait 2
+# Text to Image page (no title; closes with X)
+tap 290 $5
+wait 4
+texts $1-tti
+id iv_close
+wait 2
+# AI Magic › Image to Video (first card), intro Try It Now (Don't show again left unticked), model picker
+id tv_ai_magic_title
+wait 2
+tap 290 700
+wait 4
+?id btn_try_it_now
+wait 4
+# the Model row loads late after a language launch (O-7, up to ~30 s): wait for the default model first
+waitfor "Kling 4.0" --timeout 60
+id modelRow
+wait 2
+texts $1-models
+fingerdrag 540 1900 540 900 10
+wait 1
+texts $1-models-2
+back
+wait 2
+id ivBack
+wait 2

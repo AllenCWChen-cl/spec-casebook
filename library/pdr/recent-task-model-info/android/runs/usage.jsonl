@@ -4,3 +4,6 @@
 {"at":"2026-11-26T16:43:43.766Z","fiveHourPct":3,"fiveHourResetsAt":"2026-11-26T21:10:00.000Z","weeklyPct":81,"weeklyResetsAt":"2026-11-28T15:00:00.000Z","proMultiplier":6.25,"note":"R1-b end / R1-c start"}
 {"at":"2026-11-26T17:45:14.308Z","fiveHourPct":8,"fiveHourResetsAt":"2026-11-26T21:10:00.000Z","weeklyPct":82,"weeklyResetsAt":"2026-11-28T15:00:00.000Z","proMultiplier":6.25,"note":"R1-c end / R1-d start"}
 {"at":"2026-11-26T18:24:53.633Z","fiveHourPct":16,"fiveHourResetsAt":"2026-11-26T21:10:00.000Z","weeklyPct":83,"weeklyResetsAt":"2026-11-28T15:00:00.000Z","proMultiplier":6.25,"note":"R1-d end"}
+{"at":"2026-11-30T01:37:42.347Z","fiveHourPct":4,"fiveHourResetsAt":"2026-11-30T05:40:00.000Z","weeklyPct":1,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"MUI phase start"}
+{"at":"2026-11-30T03:21:51.808Z","fiveHourPct":45,"fiveHourResetsAt":"2026-11-30T05:40:00.346Z","weeklyPct":8,"weeklyResetsAt":"2026-12-05T15:00:00.346Z","proMultiplier":6.25,"note":"MUI phase end (MUI-SVE-UKR + wrap-up; shared account, also Cinematic Reel MUI)"}
+{"at":"2026-11-30T03:24:24.436Z","fiveHourPct":45,"fiveHourResetsAt":"2026-11-30T05:40:00.000Z","weeklyPct":8,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"MUI phase end"}

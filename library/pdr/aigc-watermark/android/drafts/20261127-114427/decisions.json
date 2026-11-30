@@ -1,0 +1,68 @@
+{
+  "saved_at": "2026-11-27T09:59:01.158Z",
+  "version": 7,
+  "decisions": [
+    {
+      "type": "delete",
+      "id": "TC-214",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-215",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-216",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-217",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-218",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-219",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-220",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-221",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-222",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-223",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-224",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-225",
+      "was_change": "removed"
+    }
+  ],
+  "summary": "Review: pdr/aigc-watermark / android · draft 20261127-114427\nFinal table: 360 cases · kept 360 · edited 0 · added 0 · deleted 12\n\nDELETE TC-214\nDELETE TC-215\nDELETE TC-216\nDELETE TC-217\nDELETE TC-218\nDELETE TC-219\nDELETE TC-220\nDELETE TC-221\nDELETE TC-222\nDELETE TC-223\nDELETE TC-224\nDELETE TC-225",
+  "notes": []
+}

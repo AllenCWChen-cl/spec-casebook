@@ -250,7 +250,7 @@ Artwork (editor) it adds 「Add to Timeline」. 2611193 showed 「Full Editor」
 
 ## KP-123 Image and Text to Video tool pages on Android
 - kind: fact · platform: android · use: analysis, run · tags: image-to-video, text-to-video, navigation, intro, templates
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-16 (inbox I-024, I-025, I-026, I-027); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011) · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-16 (inbox I-024, I-025, I-026, I-027); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); Recent Task Model Info Android run 2026-11-30-mui · verified: 16.9.0 build 2611251 (2026-11-30)
 
 Both show a 「Try It Now」 intro at every open until 「Don't show again」 is ticked (Text to Video from Editor › AI Magic
 skips it). Generate goes straight to Recent tasks with a processing card already tagged with the model. Text to Video
@@ -283,3 +283,76 @@ From an audio clip's toolbar it takes that clip as the voice (Step 2 「Edit the
 Voice switch). A near-silent voice is refused at Generate with 「Please use speech or spoken audio, not music or singing
 files.」, no charge; /sdcard/Music/Recorded_Voices/VoiceOver_20220214_180613.wav (8 s) passes. No Launcher › AI Magic
 tile: the other entry is Editor › AI Magic. Its task list once read 「No Generated Videos」 though older tasks existed.
+
+## KP-139 GAI performance: upload time limit
+- kind: rule · platform: both · use: analysis, run, ebug · tags: ai-task, performance, upload, gai · authority: team
+- source: user 2026-11-30 (chat; the team's current GAI performance rule, may change later)
+
+For a generative AI (GAI) task, uploading the source video takes less than 2.5× the video's length (a 20 s clip
+uploads in under 50 s). Time it on a stable network; a slower upload is a performance failure. Measured as in KP-141.
+
+## KP-140 GAI performance: processing time limit
+- kind: rule · platform: both · use: analysis, run, ebug · tags: ai-task, performance, processing, gai · authority: team
+- source: user 2026-11-30 (chat; the team's current GAI performance rule, may change later)
+
+For a GAI task, processing (after the upload, until the result is ready) takes less than 5 minutes on average; longer is a
+performance failure. Measured as in KP-141.
+
+## KP-141 AI performance: how to test
+- kind: howto · platform: both · use: analysis, run · tags: ai-task, performance, gai · authority: team
+- source: user 2026-11-30 (chat; the team's current GAI performance rule, may change later; average and non-GAI scope added the same day)
+
+Every AI feature's table (GAI or not, KP-142) has a performance row: choose the middle option of the tool's quality /
+level setting (when it offers only High and Low, choose Low) and run the task five times on a stable network,
+recording the upload and processing time of each run. The **average of the five** is held to the limits (KP-139 and
+KP-140 for GAI, KP-143 and KP-144 otherwise); a single slow run alone is not a failure, but its times stay recorded.
+
+## KP-142 GAI and non-generative AI tasks
+- kind: term · platform: both · use: analysis, run, ebug · tags: ai-task, performance, gai
+- source: user 2026-11-30 (chat); split defined by the agent at the user's request
+
+A **GAI** task makes new content (text or image to video, AI Mini Drama, generated images, voices or music). A
+**non-generative AI** task processes the user's own media (enhance, upscale, denoise, background or object removal,
+slow motion, captions, stabilisation). A tool that does both is held to the GAI limits.
+
+## KP-143 Non-generative AI performance: upload time limit
+- kind: rule · platform: both · use: analysis, run, ebug · tags: ai-task, performance, upload · authority: team
+- source: user 2026-11-30 (chat: the user asked the agent to set the non-GAI limits; provisional until the team states its own)
+
+A cloud non-generative AI task uploads the source in less than 2.5× the video's length, the same as GAI (KP-139): the
+upload does not depend on what the server does with it. A photo or audio-only source uploads in under 30 s.
+On-device tasks have no upload. Averaged over five runs (KP-141).
+
+## KP-144 Non-generative AI performance: processing time limit
+- kind: rule · platform: both · use: analysis, run, ebug · tags: ai-task, performance, processing · authority: team
+- source: user 2026-11-30 (chat: the user asked the agent to set the non-GAI limits; provisional until the team states its own)
+
+A non-generative AI task processes faster than a GAI one, so it is held tighter: a cloud task finishes processing in
+less than 2× the video's length and never over 3 minutes (a photo: under 30 s); an on-device task finishes in less
+than the video's length (real time) and never over 2 minutes. Over the limit is a performance failure. Averaged over
+five runs (KP-141).
+
+## KP-146 The Image to Video Model row can stay empty after a launch
+- kind: quirk · platform: android · use: run · tags: image-to-video, model, launch, mui
+- source: Recent Task Model Info Android run 2026-11-30-mui O-7, O-12 (RUS, PTB, SVE) · verified: 16.9.0 build 2611251 (2026-11-30)
+
+Right after a launch (here each MUI language launch) the Image to Video page's Model row can show no logo and no name
+for 17–44 s, alongside the KP-067 log errors; tapping it then opens a blank sheet or nothing. Reopened, the row reads
+Kling 4.0 and the picker lists every model. Wait for `tvModelName` (「Kling 4.0」) before tapping the row.
+
+## KP-147 Custom task names are fixed when the task is made
+- kind: fact · platform: android · use: run, ebug · tags: ai-task, task-name, mui, recent, my-artwork
+- source: Recent Task Model Info Android run 2026-11-30-mui O-4 (TC-048 – TC-052) · verified: 16.9.0 build 2611251 (2026-11-30)
+
+A Custom task keeps the name it got when made: tasks made in English stay 「Custom 1」 in every language although the tab
+reads 自訂 / 自定义 / …; template task names (「Breakthrough 1」, 「Micro Cinema 01」) come from the CMS. Not a translation
+finding; one only if a task made in another language is also named in English (not checked yet).
+
+## KP-148 Result page buttons have no room for longer languages
+- kind: risk · platform: android · use: analysis, ebug · tags: result, mui, truncation, image-to-video, text-to-video
+- source: Recent Task Model Info Android run 2026-11-30-mui O-11 – O-13 (TC-066, TC-070, TC-072, TC-073) · verified: 16.9.0 build 2611251 (2026-11-30)
+
+On the Image / Text to Video result page the Description box's Regenerate button and 「Full Editor」 are drawn for one
+short English line: PLK 「Wygeneruj ponownie」 wraps and its second line is cut at the bottom, UKR 「Перегенерувати」
+breaks mid-word (「Перегенеруват」 / 「и」), SVE 「Fullständig redigerare」 and NOR 「Generer på nytt」 fill their buttons
+edge to edge. Walk these buttons in every language of an MUI run that reaches the result page.

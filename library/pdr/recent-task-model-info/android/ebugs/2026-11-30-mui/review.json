@@ -1,0 +1,12 @@
+{
+ "run": true,
+ "tr": "TR261125-0064",
+ "build": "2611251",
+ "trNote": "TR261125-0064 — 16.9.0.2611251, the build the MUI walks ran on (the R1 batch was filed there). Confirm before filing.",
+ "lede": "3 entries: the right-to-left layout as a PM decision (TC-064, TC-068, TC-069 Fail question), and the result page's Regenerate button cut in Polish and broken mid-word in Ukrainian (RD). Your other call is the 38 translation doubts.",
+ "why": {
+  "ISS-RTM-10": "Rows expect RTL mirroring; the app never mirrors (earlier Android fixes kept it so). PM confirms the rule; citing those tickets instead is an option.",
+  "ISS-RTM-11": "Other feature's button (Image / Text to Video result page), reached from this feature's View.",
+  "ISS-RTM-12": "Same button as ISS-RTM-11; one truncation bug per language."
+ }
+}

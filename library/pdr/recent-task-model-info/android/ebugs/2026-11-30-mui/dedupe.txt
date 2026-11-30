@@ -1,0 +1,12 @@
+Dedupe — Recent Task Model Info Android MUI batch (2026-11-30), PowerDirector Mobile for Android only (overlay rule 7)
+ecl_query.py dedupe upload/bodies.json (dedupe-query.txt): entry 1 searched 164, entries 2–3 searched 492; 13 open tickets in the pool on 16.9.0 read against every entry. Pool also read by hand: bugs --text "right-to-left" (0), "RTL" (2), "mirror" (14), "Arabic" (5), "Hebrew" (2), "Wygeneruj" (0), "Regenerate" (15), "PLK" (15), "UKR" (15), "Перегенерувати" (0).
+
+Same-OS duplicates: none.
+
+Candidates judged not duplicates:
+- DRA262611P0228 (Close, verified OK 2611231): Image to Video result page preview left-aligned — another defect of the same page; not the Regenerate label (entries 2, 3).
+- DRA262607-0262 (Close): Image to Video result page shows Add to Timeline — unrelated (entries 2, 3).
+- DRA262610P0316 (BuildResolved 2611271, AI Mini Drama ARA): RD's note "full RTL mirroring is not changed", header label left-aligned "following the same pattern as earlier Arabic layout fixes". Another screen; cited as Related on entry 1 (the app's practice), not a ruling on these pages.
+- DRA262607-0113 / -0121 / -0120 / -0124 / -0125 / -0128 / -0134 / -0136 (Close, 16.5.5 HEB/ARA/FAR "… is mirrored", RD "New request", gravity LEFT): the earlier fixes that keep the app unmirrored; other screens; cited on entry 1.
+- DRA262611P0317 (TRCreated, Cinematic Reel Creator photo tips headings in ARA/FAR/HEB): another screen and defect.
+- DRA262609P0061 (Close, App Rating button text too long in PLK/UKR…): another string.

@@ -15,7 +15,7 @@
     "codes": [
       "DRA262611P0290"
     ],
-    "note": "Filed as ISS-CRA-02 (chip and sentence stay English in 繁中 and 日本語)."
+    "note": "Filed as ISS-CRA-02 (chip and sentence stay English in 繁中 and 日本語). MUI (2026-11-30-mui, 16.9.0.2611251, TC-076): the APK still has no translation of cine_story_view_photo_tips or cine_story_photo_tips_description in any of the 26 languages (English shown); P0290 is RDResolved with the translations listed in RD's resolve note, so the fix is in a later build: verify on the next build. Still filed, not refiled."
   },
   "Q-3": {
     "state": "determined",

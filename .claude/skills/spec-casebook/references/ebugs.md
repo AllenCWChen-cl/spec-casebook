@@ -24,7 +24,9 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
      review page as a PM question: it becomes an eBug, BugBelong PM, Class UI for text, UX for a user-experience problem (`[AIAgent][UX]`, user
      2026-11-11) and Functional for broken behaviour,
      asking PM to decide. One eBug per question (its Fail (question) rows on the `Report step:` line); the Result says
-     what the app does, the Expect states the decision needed with the sources and the proposal quoted, and the Note
+     what the app does, the Expect proposes a solution (`Proposal: <behaviour> (PM to confirm).`, PM's own proposal
+     quoted when there is one, else what the rest of the app or the platform does; user, 2026-11-27,
+     `ebug-draft-generator` › Expect Result), never only 「PM to decide whether …」, and the Note
      names the Q-id. A question another PM ruling or ticket already answers (on either OS) is not filed: cite it.
    - **No question is left open by a completed run (user, 2026-11-25).** At the phase wrap-up, go through every Open
      question of the table's `requirements.md` and settle each one of three ways, listing all of them with their
@@ -69,6 +71,15 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    check fails a `>` / `›` inside a Repro step, a missing or empty `Spec Link:`, an entry with no image, a video
    attachment without `--videos-requested`, and `[AIAgent][UX]`; with `--mui <feature>/mui.json` (passed by
    `ebug-review.ts` when the file exists) it holds MUI entries to `references/mui.md` §4.
+   **Red box on every frame (user, 2026-11-30; overlay rule 3, `ebug-tr-filer/references/web-form.md` › *Marking
+   the problem area*).** Read each staged frame, write the batch's `boxes.json` (fractions of the frame, tight around
+   the wrong element; `[]` only for a frame that shows nothing wrong), run
+   `make_filing_sheets.py upload/ --boxes boxes.json --no-sheet --out upload_filing/`, read one boxed frame back,
+   then copy the boxed frames over the draft's `_images/` copies so the review page and every later staging carry
+   the box. Keep `boxes.json` in the batch folder, not in `upload/`, so a frame is never boxed twice. The PDR
+   Android batches of 2026-11-17 – 11-27 (AIGC Watermark, Video Enhance, Cinematic Reel, Recent Task) were filed
+   over the API with unboxed frames because this step was only in the web-form route; the 2026-11-30 Recent Task MUI
+   batch was the first boxed on this route.
 3. Dedupe with `ecl_query.py dedupe upload/bodies.json --product "<ecl_product>"` (the tested platform's `ecl_product` in
    `library/<product>/product.json`, e.g. "PowerDirector Mobile for iOS") (the
    tested OS only) and read each candidate with `ecl_query.py bug <code>`. **Per OS (user, 2026-10-28):** a match on

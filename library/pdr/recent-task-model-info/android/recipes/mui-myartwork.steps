@@ -1,0 +1,26 @@
+# MUI walk part 1 of 2 (Recent Task Model Info TC-048 … TC-073): relaunch in the language and read My Artwork.
+# Starts: anywhere in PowerDirector. Ends: AI Magic › My Artwork scrolled to the bottom, app in the language.
+# Then read the `els tv_category` lines it prints: the four category rows are listed in a per-language order (EN:
+# Cinematic Reel Creator, Image to Video, Text to Image, Text to Video; CHT: Text to Video, Text to Image, Image to Video,
+# Cinematic Reel Creator). Scrolled to the bottom the labels sit at y 353 / 802 / 1251 / 1700 on the SM-A5360
+# (1080 × 2400), so the row's tiles are tapped at y 580 / 1029 / 1478 / 1900 (label + ~225; the 4th stays above the tab
+# bar at 2079). Pass those to mui-walk.steps as I2V / T2V / CRC / TTI.
+# Args: $1 = case ID, $2 = launch code (zh-Hant-TW, ja-JP …). Reads: $1-myartwork (top, Recent strip) and
+# $1-myartwork-2 (bottom, all four category rows).
+case $1
+launch --lang $2
+wait 8
+locale status
+?tapif [AID]IAP_Back
+?id btn_close
+?id tv_close
+id layout_ai_magic
+wait 2
+id tv_my_artwork_title
+wait 4
+texts $1-myartwork
+fingerdrag 540 1800 540 600 10
+fingerdrag 540 1800 540 600 10
+wait 1
+texts $1-myartwork-2
+els tv_category

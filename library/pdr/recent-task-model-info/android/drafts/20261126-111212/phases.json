@@ -292,9 +292,79 @@
      ]
     }
    ]
+  },
+  {
+   "id": "MUI",
+   "name": "MUI: translations from the APK, then a truncation walk per language",
+   "note": "REQ-007 (user, 2026-11-30: \"run the mui cases on the cinematic reel and recent task\"). Its own phase, never in a full run (references/mui.md). The walks generate nothing: they reuse the R1 tasks. Doubtful translations go to mui-doubts.md.",
+   "segments": [
+    {
+     "id": "MUI-apk",
+     "name": "Translations from the APK (no phone)",
+     "cases": [
+      "TC-047"
+     ]
+    },
+    {
+     "id": "MUI-CHT-KOR",
+     "name": "Truncation walks CHT, CHS, JPN, ESP, KOR",
+     "cases": [
+      "TC-048",
+      "TC-049",
+      "TC-050",
+      "TC-051",
+      "TC-052"
+     ]
+    },
+    {
+     "id": "MUI-DEU-PTB",
+     "name": "Truncation walks DEU, FRA, ITA, RUS, PTB",
+     "cases": [
+      "TC-053",
+      "TC-054",
+      "TC-055",
+      "TC-056",
+      "TC-057"
+     ]
+    },
+    {
+     "id": "MUI-NLD-ESM",
+     "name": "Truncation walks NLD, IND, THA, MAY, HIN, ESM",
+     "cases": [
+      "TC-058",
+      "TC-059",
+      "TC-060",
+      "TC-061",
+      "TC-062",
+      "TC-063"
+     ]
+    },
+    {
+     "id": "MUI-ARA-HEB",
+     "name": "Truncation walks ARA, VIT, PLK, TRK, FAR, HEB",
+     "cases": [
+      "TC-064",
+      "TC-065",
+      "TC-066",
+      "TC-067",
+      "TC-068",
+      "TC-069"
+     ]
+    },
+    {
+     "id": "MUI-SVE-UKR",
+     "name": "Truncation walks SVE, DAN, NOR, UKR",
+     "cases": [
+      "TC-070",
+      "TC-071",
+      "TC-072",
+      "TC-073"
+     ]
+    }
+   ]
   }
  ],
  "current": [
-  "R1"
+  "MUI"
  ]
 }
