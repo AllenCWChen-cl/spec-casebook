@@ -246,10 +246,14 @@ const barCss = `<style>
 const shareNote = () => lan ? tx('Shared on the network', '已在區域網路分享') : tx('This computer only', '僅限本機');
 // 「All features」 opens the Dashboard on this table's product and platform (user, 2026-12-01: from PDR iOS it went back
 // to the default PDR Android).
+// A converted table's agentic pages link to its AT pages (user, 2026-12-01: 「Agentic results」 on the AT pages led here with
+// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/conversion.json).
+const atLink = (r: Ref) => existsSync(join(tableDir(r.feature, r.platform), 'at', 'conversion.json'))
+  ? `<span class="cb-sep"></span><a href="/${r.feature}/${r.platform}/at/" title="${esc('The AT pages of this table: checklist, coverage, AT results')}">${tx('AT checklist ↗', 'AT 清單 ↗')}</a>` : '';
 const tabBar = (r: Ref, current: string, version = '', gone = false) => {
   const links = Object.fromEntries(defs.filter(d => !problem(d, r)).map(d => [d.id, `${base(r)}/${d.path}/`]));
   const path = defs.find(d => d.id === current)!.path;
-  return `${barCss}<nav class="cb-tabs" aria-label="Casebook pages"><a class="cb-home" href="/?prod=${encodeURIComponent(r.feature.split('/')[0])}&amp;plat=${encodeURIComponent(r.platform)}">${tx('All features', '全部功能')}</a><b>${esc(r.feature)}</b><span class="cb-sep"></span>${defs.map(d => tabHtml(d, r, current)).join('')}<button type="button" class="cb-upd" hidden>${current === 'review' ? tx('Files changed · Reload (unsaved edits are lost)', '檔案已更新 · 重新載入（未儲存的修改會遺失）') : tx('Updated · Reload', '已更新 · 重新載入')}</button><span class="cb-note">${shareNote()}</span>${platformSwitch(r, path)}<span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+  return `${barCss}<nav class="cb-tabs" aria-label="Casebook pages"><a class="cb-home" href="/?prod=${encodeURIComponent(r.feature.split('/')[0])}&amp;plat=${encodeURIComponent(r.platform)}">${tx('All features', '全部功能')}</a><b>${esc(r.feature)}</b><span class="cb-sep"></span>${defs.map(d => tabHtml(d, r, current)).join('')}${atLink(r)}<button type="button" class="cb-upd" hidden>${current === 'review' ? tx('Files changed · Reload (unsaved edits are lost)', '檔案已更新 · 重新載入（未儲存的修改會遺失）') : tx('Updated · Reload', '已更新 · 重新載入')}</button><span class="cb-note">${shareNote()}</span>${platformSwitch(r, path)}<span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <script>(()=>{let l='en';try{if(localStorage.getItem('casebook-lang')==='zh')l='zh'}catch(e){}
 window.CASEBOOK=Object.assign(${JSON.stringify({ pages: links, current })},{lang:l});
 const n=document.currentScript.previousElementSibling,b=getComputedStyle(document.body),t=parseFloat(b.paddingTop)||0;

@@ -257,7 +257,8 @@ lines; put the full rule in the skill or reference file that applies it and poin
   accepted, and the whole table leaves Agentic runs. On the Regression (AT) tab a converted feature opens its AT
   pages, a page set of its own apart from the five agentic tabs: Checklist, Coverage (each chosen case: in the
   checklist, partly, left out, not ready) and AT results, with a link to the agentic Results
-  (`scripts/at-page.tpl`, `/<feature>/<platform>/at/`). Tables converted outside the skill keep the AT menu.
+  (`scripts/at-page.tpl`, `/<feature>/<platform>/at/`); a converted table's agentic pages link back with
+  「AT checklist ↗」 in their tab bar. Tables converted outside the skill keep the AT menu.
 - **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: two tabs, Agentic runs (tables
   waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
   PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
