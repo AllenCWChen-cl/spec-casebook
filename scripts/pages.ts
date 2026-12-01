@@ -37,8 +37,9 @@ import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
 import { LIBRARY, PLATFORMS, arg, assertIds, readManifest, tableDir } from './lib/library.ts';
 import { isLocal } from './lib/local.ts';
-import { setRegression } from './lib/regression.ts';
-import { refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
+import { readRegression, setRegression } from './lib/regression.ts';
+import { readRecords } from './lib/csv.ts';
+import { atReading, readAtSources, refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -401,6 +402,21 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
 
 // The Settings page (user, 2026-11-17): this computer's settings (lib/settings.ts), linked only from the navigation
 // page's top bar so the table pages stay uncrowded. Other computers see it read-only; saving is local, like Save.
+// The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
+// automated results (scripts/at-page.tpl). A page set of its own at /<feature>/<platform>/at/, apart from the agentic
+// Cases / Progress / Results / Coverage / Design; read from the table's at/ folder on every view, no process of its own.
+function atData(ref: Ref, local: boolean) {
+  const dir = join(tableDir(ref.feature, ref.platform), 'at'), j = (f: string) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return null; } };
+  const m = readManifest(ref.feature, ref.platform), reading = atReading(ref.feature, ref.platform);
+  const cases: Record<string, { section: string; priority: string; action: string }> = {};
+  try { for (const r of readRecords(readFileSync(join(tableDir(ref.feature, ref.platform), 'cases.csv'), 'utf8'))) if (r.ID) cases[r.ID] = { section: r.Section, priority: r.Priority, action: r.Action.split('\n')[0].slice(0, 160) }; } catch {}
+  return { feature: ref.feature, platform: ref.platform, title: m?.title ?? ref.feature.split('/')[1], table_version: m?.version ?? null, dir: `library/${ref.feature}/${ref.platform}/at`,
+    flow: j('flow.json'), selection: j('selection.json'), conversion: j('conversion.json'), cases, at: readRegression(ref.feature)[ref.platform] ?? null,
+    job: readAtSources(ref.feature)[ref.platform] ?? null, result: reading?.result ?? null, result_error: reading?.error ?? null, local };
+}
+const atPage = (ref: Ref, local: boolean) => withShared(readFileSync(script('at-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
+  .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(atData(ref, local)).replace(/</g, '\\u003c'));
+
 const settingsData = (local: boolean) => ({ ...readSettings(), now: seatAt() ?? null, presets: SEAT_PRESETS, local, file: settingsFile() });
 const settingsPage = (local: boolean) => withShared(readFileSync(script('settings-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(settingsData(local)).replace(/</g, '\\u003c'));
@@ -493,6 +509,10 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   }
   const path = names[m[4]] ?? m[4];
   if (m[4] !== path) { res.writeHead(301, { location: `${base(ref)}/${path}${m[5] ?? '/'}` }); res.end(); return; }
+  if (m[4] === 'at' && !ref.draft) {
+    if (!/^\/(|coverage\/|results\/)$/.test(m[5] ?? '')) { res.writeHead(302, { location: `${base(ref)}/at/` }); res.end(); return; }
+    sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, atPage(ref, isLocal(req.socket.remoteAddress))); return;
+  }
   if (!m[4]) { res.writeHead(302, { location: `${base(ref)}/cases/` }); res.end(); return; }
   const def = defs.find(d => d.path === path);
   if (!def) { notFound(req, res, `No page ${path}.`); return; }

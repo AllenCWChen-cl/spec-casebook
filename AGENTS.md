@@ -3,7 +3,8 @@
 This repo turns CyberLink product feature specs (PowerDirector first, any product with specs) into reviewed test-case tables, one per feature and platform.
 Follow the skill in `.claude/skills/spec-casebook/SKILL.md` and the `references/` file it names for the task. The
 repo also carries its own `ebug-draft-generator` and `ebug-tr-filer` skills for filing failures found while running a
-table; their casebook overlay (`ebug-tr-filer/references/casebook-overlay.md`) comes first. Edit skills only under
+table; their casebook overlay (`ebug-tr-filer/references/casebook-overlay.md`) comes first. A finished table is turned
+into an AT checklist and AT code with the `at-conversion` skill. Edit skills only under
 `.claude/skills/`, then run `node scripts/sync-skills.ts` to copy them to `.codex/skills/` (`check.ts` warns when the
 two differ).
 
@@ -238,6 +239,25 @@ lines; put the full rule in the skill or reference file that applies it and poin
 - **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: two tabs, Agentic runs (tables
   waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
   PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
+- **Tables to AT (user, 2026-12-01).** A finished Android table is converted with the `at-conversion` skill
+  (`scripts/at.ts`): the user picks P1, P2, P3 or a combination (ask when not said, and whether failed cases are
+  included); the cases become a checklist in the team's sheet format (their 「PDR-A SFT.xlsx」: one sheet per feature,
+  Step / Expected Result / Note, UI names in double quotes, each step and each check its own row, no image link;
+  user, 2026-12-01). The cases are wired together along the last completed run's segments, never a section per case;
+  repeated checks are merged into one row naming their cases; a generation is tapped once and every other generating
+  case stops at the row before the tap (user, 2026-12-01). MUI rows and Figma (design) checks are never converted
+  (user, 2026-12-01). Ask the user for a sample when the format reference is missing. Then pytest code in the AT
+  repo's shape. Locators come only from what
+  runs recorded: `device-android.ts` writes every press with its element to `<run dir>/actions.jsonl`, so runs call
+  `case <ID>` at every row and prefer `id` / `lbl` over `tap X Y`. Files in `library/<product>/<feature>/android/at/`;
+  nothing is copied into the AT checkout or marked as AT until the user says so.
+- **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `library/<product>/<feature>/<platform>/at/`.
+  Once `at/conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
+  while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
+  accepted, and the whole table leaves Agentic runs. On the Regression (AT) tab a converted feature opens its AT
+  pages, a page set of its own apart from the five agentic tabs: Checklist, Coverage (each chosen case: in the
+  checklist, partly, left out, not ready) and AT results, with a link to the agentic Results
+  (`scripts/at-page.tpl`, `/<feature>/<platform>/at/`). Tables converted outside the skill keep the AT menu.
   never listed together), one toolbar (Version, Sort, Search), then per product and app version
   (16.9.0, never the build or the TR, and no build number anywhere on the page) one aligned line per feature: Cases,
   Last run, Pass, Fail, Blocked (a column each), eBugs open / filed, Questions, MUI, Design, AT, and a total line.

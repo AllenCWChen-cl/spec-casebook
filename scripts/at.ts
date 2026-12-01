@@ -1,0 +1,243 @@
+// Convert a finished casebook table into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm):
+// the cases of the chosen priorities → a checklist in the AT outline format, ordered as one continuous flow → pytest
+// code whose locators come from what the agentic run recorded (at-conversion skill; user, 2026-12-01).
+// Everything is kept in library/<product>/<feature>/android/at/:
+//   selection.json   the priorities chosen, the cases they give with their newest result, and the ones no run walked
+//   material.md      per case: the row, what the run saw, and every action the run recorded with its locator (not committed)
+//   flow.json        written by the agent: classes → steps (action, expected result, the cases each step checks), left_out
+//   checklist.xlsx   rendered from flow.json in the team's sheet format (PDR-A SFT workbook): one sheet for the feature
+//   checklist.txt    the same steps as the AT repo's outline: class title, then tab-indented 「action → expected result」
+//   conversion.json  the conversion in figures, written by `checklist` and `check`: the pages read it (the Dashboard lists
+//                    the table under Regression (AT), waiting to be confirmed, from the moment it exists)
+//   steps.md         per checklist step: its cases' recorded actions, the brief for writing the code (not committed)
+//   code/            tests/<feature>/test_<feature>.py and src/pages/<feature>_page.py, laid out as in the AT repo
+// Usage: node scripts/at.ts <product>/<feature> status
+//        node scripts/at.ts <product>/<feature> material --priority P1[,P2,P3] [--failed include|leave-out] [--anyway]
+//            --failed: what to do with cases that failed in the run (the user's choice; default include, as the spec expects)
+//        node scripts/at.ts <product>/<feature> checklist          check flow.json, write checklist.txt
+//        node scripts/at.ts <product>/<feature> code [--force]     write the skeleton, the page object's start and steps.md
+//        node scripts/at.ts <product>/<feature> check [--at-repo <AT checkout>]
+//        node scripts/at.ts <product>/<feature> export <AT checkout> [--overwrite]
+// Android only: the AT structure given is the Android one, and only device-android.ts records actions.jsonl.
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { readRecords } from './lib/csv.ts';
+import { ROOT, arg, readManifest, tableDir, writeJson } from './lib/library.ts';
+import { PYTHON } from './lib/python.ts';
+import ExcelJS from 'exceljs';
+import { actionLine, checkCode, checkFlow, checkTests, checklistSheet, className, conversionOf, featurePage, knownIds, locatorOf, renderChecklist, renderSkeleton, runActions, stepLine,
+  type Action, type Flow, type Picked, type Selection } from './lib/at-convert.ts';
+
+const [feature, cmd, target] = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !['--priority', '--at-repo', '--failed'].includes(all[i - 1]));
+const has = (f: string) => process.argv.includes(f);
+const fail = (m: string): never => { console.error(m); process.exit(1); };
+if (!feature || !cmd) fail('Usage: node scripts/at.ts <product>/<feature> status | material --priority P1[,P2,P3] | checklist | code | check | export <AT checkout>');
+const TABLE = tableDir(feature, 'android'), AT = join(TABLE, 'at'), CODE = join(AT, 'code');
+if (!existsSync(join(TABLE, 'cases.csv'))) fail(`${feature} has no approved Android table (${relative(ROOT, TABLE)}/cases.csv). The conversion is Android only.`);
+const rel = (p: string) => relative(ROOT, p);
+const readJson = <T,>(p: string): T | null => existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
+
+// ---- the table and its runs ----
+const rows = readRecords(readFileSync(join(TABLE, 'cases.csv'), 'utf8')).filter(r => r.ID && r.Section !== 'MUI');
+const runsDir = join(TABLE, 'runs');
+// MUI and design (Figma) checks are never converted (user, 2026-12-01): the table's MUI rows are left out above, and the
+// MUI and design-check runs are not a source of results or recorded actions
+const allRuns = existsSync(runsDir) ? readdirSync(runsDir).filter(n => !n.startsWith('_') && statSync(join(runsDir, n)).isDirectory()).sort() : [];
+const runs = allRuns.filter(n => !/(^|-)(mui|design)(-|$)/i.test(n));   // every run folder's saved page sources still count as seen locators (check)
+const results = (run: string) => { const f = join(runsDir, run, 'results.csv'); return existsSync(f) ? readRecords(readFileSync(f, 'utf8')).filter(r => r.ID && r.Section !== 'MUI') : []; };
+const ran = (r: Record<string, string>) => !!r.Result && !/^not run/i.test(r.Result);
+// the newest result of each case from any run (as the Dashboard counts them)
+const latest = new Map<string, { run: string; at: number; rec: Record<string, string> }>();
+for (const run of runs) for (const r of results(run)) if (ran(r)) { const at = Date.parse(r['Recorded At']) || 0; if ((latest.get(r.ID)?.at ?? -1) <= at) latest.set(r.ID, { run, at, rec: r }); }
+// the walk order: the newest full run's order (its plan's segments), else the run with the most rows
+const fullRuns = runs.filter(n => /full/i.test(n) && results(n).length);
+const orderRun = fullRuns.at(-1) ?? [...runs].sort((a, b) => results(a).length - results(b).length).at(-1) ?? '';
+const order = new Map(results(orderRun).map((r, i) => [r.ID, i]));
+const bugsIn = (t: string) => [...new Set(t.match(/\b[A-Z]{3}\d{6}P\d{4}\b/g) ?? [])];
+const planOf = (run: string) => { const f = existsSync(runsDir) ? readdirSync(runsDir).filter(n => /^RUN-PLAN.*\.md$/.test(n)).map(n => join(runsDir, n)).find(p => readFileSync(p, 'utf8').includes(run)) : undefined;
+  const t = f ? readFileSync(f, 'utf8') : ''; return { phone: /^- Phone: ([^\n.(,]+)/m.exec(t)?.[1]?.trim() ?? '', build: /^- Build: ([\d.]+ \([^)]*\))/m.exec(t)?.[1] ?? '' }; };
+const byPriority = (p: string) => rows.filter(r => r.Priority === p);
+const state = (id: string) => latest.get(id)?.rec.Result.split(/[\s:(]/)[0] ?? 'Not run';
+
+function selection(): Selection { return readJson<Selection>(join(AT, 'selection.json')) ?? fail(`No selection yet: node scripts/at.ts ${feature} material --priority P1[,P2,P3]`); }
+function flow(): Flow { return readJson<Flow>(join(AT, 'flow.json')) ?? fail(`No ${rel(join(AT, 'flow.json'))} yet: write it from material.md (at-conversion skill, references/checklist.md)`); }
+const report = (r: { errors: string[]; warnings: string[] }) => { for (const w of r.warnings) console.log(`  warning: ${w}`); for (const e of r.errors) console.log(`  ERROR: ${e}`); };
+const actionsCache = new Map<string, ReturnType<typeof runActions>>();
+const actionsOf = (run: string) => actionsCache.get(run) ?? actionsCache.set(run, runActions(join(runsDir, run))).get(run)!;
+/** A case's recorded actions: from the run its newest result came from, else the newest run that recorded any for it. */
+function recorded(id: string): { run: string; source: string; list: Action[] } {
+  for (const run of [latest.get(id)?.run, ...[...runs].reverse()].filter(Boolean) as string[]) {
+    const a = actionsOf(run), list = a.byCase.get(id); if (list?.length) return { run, source: list.some(x => x.el) ? 'actions.jsonl' : 'activity.log', list };
+  }
+  return { run: '', source: 'none', list: [] };
+}
+
+switch (cmd) {
+  case 'status': {
+    const m = readManifest(feature, 'android');
+    console.log(`${feature} android: table v${m?.version ?? '?'}, ${rows.length} cases (MUI rows left out), ${runs.length} run folders, flow order from ${orderRun || '(no run)'}`);
+    if (!runs.length || !latest.size) { console.log('No run has results: the table is not ready for the conversion (run it first).'); break; }
+    const notRun = results(orderRun).filter(r => !ran(r)).length;
+    console.log(notRun ? `  ${orderRun} still has ${notRun} rows 「Not run」: the run is not finished.` : `  ${orderRun}: every row has a result.`);
+    for (const p of ['P1', 'P2', 'P3']) { const c = byPriority(p), n = (re: RegExp) => c.filter(r => re.test(state(r.ID))).length;
+      console.log(`  ${p}: ${c.length} cases · Pass ${n(/^pass/i)} · Fail ${n(/^fail/i)} · Blocked ${n(/^block/i)} · no result ${n(/^not/i)}`); }
+    const other = rows.filter(r => !['P1', 'P2', 'P3'].includes(r.Priority)).length; if (other) console.log(`  other priorities: ${other} cases`);
+    const withEls = runs.filter(r => existsSync(join(runsDir, r, 'actions.jsonl')));
+    console.log(withEls.length ? `  Elements recorded (actions.jsonl) in: ${withEls.join(', ')}` : '  No run has actions.jsonl (recorded since 2026-12-01): only the commands in activity.log are known, so `id` presses give locators, `lbl` gives a text and `tap X Y` gives nothing; those steps need the element looked up on a phone.');
+    const sel = readJson<Selection>(join(AT, 'selection.json'));
+    console.log(sel ? `  Selection: ${sel.priorities.join(', ')} → ${sel.cases.length} cases (${sel.not_ready.length} not walked), made ${sel.made}` : '  No selection yet (material --priority …).');
+    for (const f of ['flow.json', 'checklist.txt']) console.log(`  ${f}: ${existsSync(join(AT, f)) ? 'present' : 'not yet'}`);
+    console.log(`  code/: ${existsSync(CODE) ? pyFiles().map(f => relative(CODE, f)).join(', ') || 'empty' : 'not yet'}`);
+    break;
+  }
+  case 'material': {
+    const want = (arg('priority') ?? '').toUpperCase().split(/[,+\s]+/).filter(Boolean);
+    if (!want.length || want.some(p => !['P1', 'P2', 'P3'].includes(p))) fail('--priority P1, P2, P3 or a combination (P1,P2): ask the user which when they did not say.');
+    if (!latest.size) fail('No run has results for this table: nothing to convert yet.');
+    const notRun = results(orderRun).filter(r => !ran(r)).length;
+    if (notRun && !has('--anyway')) fail(`${orderRun} still has ${notRun} rows 「Not run」: the agentic run is not finished. Finish it, or pass --anyway to convert what has a result.`);
+    const failed = arg('failed') ?? 'include'; if (!['include', 'leave-out'].includes(failed)) fail('--failed include | leave-out');
+    const chosen = rows.filter(r => want.includes(r.Priority)).sort((a, b) => (order.get(a.ID) ?? 1e6) - (order.get(b.ID) ?? 1e6));
+    const cases: Picked[] = [], not_ready: Selection['not_ready'] = [];
+    for (const r of chosen) {
+      const l = latest.get(r.ID), res = l?.rec.Result ?? '';
+      if (!l) { not_ready.push({ case: r.ID, why: 'no run has a result for it' }); continue; }
+      if (/^fail/i.test(res) && failed === 'leave-out') { const b = bugsIn(`${l.rec.Actual} ${l.rec.Disposition} ${l.rec.Evidence}`); not_ready.push({ case: r.ID, why: `failed in ${l.run}${b.length ? ` (${b.join(', ')})` : ''}: left out until it is fixed (user's choice)` }); continue; }
+      if (!/^(pass|fail)/i.test(res)) { not_ready.push({ case: r.ID, why: `${res.split(/[:(]/)[0].trim()} in ${l.run}: the run did not walk it, so nothing is recorded` }); continue; }
+      cases.push({ id: r.ID, priority: r.Priority, section: r.Section, result: res.split(/[\s:(]/)[0], run: l.run, segment: results(orderRun).find(x => x.ID === r.ID)?.Segment || undefined, ebugs: bugsIn(`${l.rec.Actual} ${l.rec.Disposition} ${l.rec.Evidence}`) });
+    }
+    const sel: Selection = { feature, platform: 'android', priorities: want, table_version: readManifest(feature, 'android')?.version ?? null, order_from: orderRun, failed, made: new Date().toISOString().slice(0, 10), cases, not_ready };
+    mkdirSync(AT, { recursive: true }); writeJson(join(AT, 'selection.json'), sel);
+    const byId = new Map(rows.map(r => [r.ID, r])); let elems = 0, coords = 0;
+    const out = [`# AT material: ${feature} android, ${want.join(' + ')} (table v${sel.table_version}, order of ${orderRun})`, '',
+      'Generated by `scripts/at.ts material`; do not edit. Cases are in the order the run walked them, under the segment that',
+      'walked them: a segment is one continuous flow and becomes one section of the checklist. Each case lists what the run',
+      'recorded on the phone: `⇒` is the locator the press gives (resource-ids as the page source had them).', ''];
+    // grouped by the run's segments: each segment was one continuous walk, and becomes one section of the checklist
+    let segment: string | undefined = '';
+    for (const c of cases) {
+      const r = byId.get(c.id)!, l = latest.get(c.id)!, rec = recorded(c.id), plan = planOf(c.run);
+      if (c.segment !== segment) { segment = c.segment; const n = cases.filter(x => x.segment === segment).length;
+        out.push(`## Segment ${segment ?? '(none)'} of ${orderRun}: ${n} chosen case${n === 1 ? '' : 's'}, walked in this order as one flow`, ''); }
+      out.push(`### ${c.id} · ${r.Section} · ${c.priority} · ${c.result} (${c.run}${l.rec.Segment ? `, ${l.rec.Segment}` : ''}${plan.build ? `, ${plan.build}` : ''})`);
+      if (c.ebugs.length) out.push(`eBugs named in the result: ${c.ebugs.join(', ')}`);
+      for (const k of ['Precondition', 'Action', 'Expected Result']) if (r[k]) out.push(`**${k}**`, r[k]);
+      if (l.rec.Actual) out.push('**Seen in the run**', l.rec.Actual.length > 900 ? `${l.rec.Actual.slice(0, 900)}…` : l.rec.Actual);
+      out.push(`**Recorded actions** (${rec.source === 'none' ? 'none recorded for this case' : `${rec.source}, ${rec.run}`})`);
+      for (const a of rec.list) { out.push(`- ${actionLine(a)}`); if (locatorOf(a.el) || a.cmd === 'id') elems++; else if (['tap', 'hold', 'burst', 'lbl', 'tapif'].includes(a.cmd)) coords++; }
+      out.push('');
+    }
+    if (not_ready.length) out.push('## Not in the checklist (not walked by a run, or failed and left out)', '', ...not_ready.map(n => `- ${n.case}: ${n.why}`), '');
+    writeFileSync(join(AT, 'material.md'), out.join('\n'));
+    console.log(`${want.join(' + ')}: ${cases.length} cases to convert (${cases.filter(c => c.result === 'Fail').length} failed in the run), ${not_ready.length} not ready → ${rel(join(AT, 'selection.json'))}`);
+    console.log(`Material → ${rel(join(AT, 'material.md'))} · presses with a locator ${elems}, without ${coords}`);
+    if (coords) console.log('Presses without a locator came from `tap X Y` / `lbl` in a run made before actions.jsonl: their steps get a TODO in the code until the element is read on a phone.');
+    break;
+  }
+  case 'checklist': {
+    const f = flow(), sel = selection(), r = checkFlow(f, sel); report(r);
+    if (r.errors.length) fail(`${r.errors.length} error(s) in flow.json: fix them, then run checklist again.`);
+    writeFileSync(join(AT, 'checklist.txt'), renderChecklist(f));
+    await writeSheet(f);
+    writeJson(join(AT, 'conversion.json'), conversionOf(f, sel, readJson<{ code?: any }>(join(AT, 'conversion.json'))?.code));
+    const steps = f.classes.reduce((n, c) => n + c.steps.length, 0), covered = new Set(f.classes.flatMap(c => c.steps.flatMap(s => s.cases ?? []))).size;
+    console.log(`Checklist → ${rel(join(AT, 'checklist.xlsx'))} (sheet) and checklist.txt (outline): ${f.classes.length} classes, ${steps} steps, ${covered} of ${sel.cases.length} chosen cases in steps, ${f.partial?.length ?? 0} of them partly (reasons in flow.json), ${f.left_out?.length ?? 0} left out with a reason, ${sel.not_ready.length} not ready (no walk recorded, or failed and left out).`);
+    break;
+  }
+  case 'code': {
+    const f = flow(), sel = selection(), r = checkFlow(f, sel); report(r);
+    if (r.errors.length) fail('flow.json has errors: run checklist first.');
+    const test = join(CODE, 'tests', f.feature, `test_${f.feature}.py`), fp = featurePage(f), page = join(CODE, 'src', 'pages', `${fp.module}.py`);
+    mkdirSync(dirname(test), { recursive: true }); mkdirSync(dirname(page), { recursive: true });
+    if (existsSync(test) && !has('--force')) console.log(`Kept ${rel(test)} (it exists; --force rewrites it as an empty skeleton). \`check\` says where it no longer matches the checklist.`);
+    else { writeFileSync(test, renderSkeleton(f)); console.log(`Skeleton → ${rel(test)}`); }
+    // steps.md: each step with its cases' recorded actions; the page object's first locators come from the same record
+    const out = [`# AT steps: ${feature} android`, '', 'Generated by `scripts/at.ts code`; do not edit. One block per checklist step: the cases it checks and what the run', 'recorded for them. Write each test body and the page object from this (at-conversion skill, references/code.md).', ''];
+    const locs = new Map<string, { loc: string; note: string }>(); const byId = new Map(rows.map(x => [x.ID, x]));
+    for (const c of f.classes) {
+      out.push(`## ${className(c.title)}`, '');
+      c.steps.forEach((s, i) => {
+        out.push(`### test_${String(i + 1).padStart(3, '0')} — ${stepLine(s)}`);
+        if (!s.cases?.length) out.push('(a linking step: no case of its own)');
+        for (const id of s.cases ?? []) {
+          const rec = recorded(id), l = latest.get(id);
+          out.push(`${id} · ${state(id)}${l ? ` in ${l.run}` : ''} · recorded: ${rec.source}${rec.run ? ` (${rec.run})` : ''}`);
+          const named = [...new Set([...(l?.rec.Actual ?? '').matchAll(/\(([a-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*)\)/g)].map(m => m[1]).filter(n => /[_A-Z]/.test(n)))];
+          if (named.length) out.push(`  ids the run's result names: ${named.join(', ')}`);
+          if (byId.get(id)?.['Expected Result']) out.push(`  expected (table): ${byId.get(id)!['Expected Result'].replace(/\n/g, ' / ')}`);
+          for (const a of rec.list) { out.push(`  - ${actionLine(a)}`);
+            const el = a.el?.id ? a.el : a.el?.click?.id ? a.el.click : a.cmd === 'id' ? { id: a.args.join(' ').split(' ')[0] } : null;
+            if (el?.id && !locs.has(el.id)) locs.set(el.id, { loc: `id_('${el.id}')`, note: [el.cls, el.text ? `'${el.text}'` : el.label ? `'${el.label}'` : '', id].filter(Boolean).join(', ') }); }
+        }
+        out.push('');
+      });
+    }
+    writeFileSync(join(AT, 'steps.md'), out.join('\n')); console.log(`Step brief → ${rel(join(AT, 'steps.md'))}`);
+    if (!existsSync(page) && !(f.pages && !f.pages.some(p => p.module === fp.module))) {
+      const plan = planOf(sel.order_from), used = new Set<string>();
+      const constName = (id: string) => { let n = id.replace(/[^A-Za-z0-9]+/g, '_').replace(/([a-z0-9])([A-Z])/g, '$1_$2').toUpperCase(); while (used.has(n)) n += '_'; used.add(n); return n; };
+      writeFileSync(page, ['from src.pages.base_page import BasePage', 'from src.core.locator_type import *', '', '', `class ${fp.class}(BasePage):`, '    """',
+        `    Page object for ${feature.split('/')[1]} (casebook table v${sel.table_version}).`, '', '    Note:',
+        `        Locators are the resource-ids recorded in the casebook run ${sel.order_from}`, `        (${[plan.build && `PowerDirector ${plan.build}`, plan.phone].filter(Boolean).join(', ') || 'build and phone: see the run plan'}).`,
+        '        Remove the ones no method uses; add none that a run or a phone did not show.', '    """', '',
+        ...(locs.size ? [...locs].map(([id, v]) => `    ${constName(id)} = ${v.loc}  # ${v.note}`) : ['    # No resource-id was recorded for the chosen cases: read them on a phone before adding locators.']), ''].join('\n'));
+      console.log(`Page object start → ${rel(page)} (${locs.size} recorded locators)`);
+    }
+    break;
+  }
+  case 'check': {
+    const f = flow(), sel = selection(); let errors = 0;
+    const a = checkFlow(f, sel); console.log('flow.json'); report(a); errors += a.errors.length;
+    const cl = join(AT, 'checklist.txt');
+    if (!existsSync(cl) || readFileSync(cl, 'utf8') !== renderChecklist(f)) { console.log('  ERROR: checklist.txt is not what flow.json gives: change flow.json and run `checklist` again (never edit checklist.txt by hand)'); errors++; }
+    const xl = join(AT, 'checklist.xlsx');
+    if (!existsSync(xl) || statSync(xl).mtimeMs < statSync(join(AT, 'flow.json')).mtimeMs) { console.log('  ERROR: checklist.xlsx is missing or older than flow.json: run `checklist` again'); errors++; }
+    const test = join(CODE, 'tests', f.feature, `test_${f.feature}.py`);
+    if (!existsSync(test)) { console.log(`No code yet (${rel(test)}): run \`code\`.`); process.exit(errors ? 1 : 0); }
+    const t = checkTests(readFileSync(test, 'utf8'), f); console.log(rel(test)); report(t); errors += t.errors.length;
+    console.log(`  ${t.steps - t.empty} of ${t.steps} steps have a body${t.empty ? ` (${t.empty} still empty)` : ''}`);
+    const files = pyFiles().map(p => ({ path: rel(p), text: readFileSync(p, 'utf8') }));
+    const c = checkCode(files, knownIds(allRuns.map(r => join(runsDir, r)))); console.log('code/'); report(c); errors += c.errors.length;
+    const todo = files.reduce((n, x) => n + (x.text.match(/# TODO/g)?.length ?? 0), 0); if (todo) console.log(`  ${todo} TODO line(s) in the code: list them in the hand-over`);
+    for (const p of pyFiles()) { try { execFileSync(PYTHON, ['-I', '-c', 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1])', p], { stdio: ['ignore', 'pipe', 'pipe'] }); }
+      catch (e: any) { console.log(`  ERROR: ${rel(p)} is not valid Python: ${String(e?.stderr ?? e).trim().split('\n').slice(-3).join(' ')}`); errors++; } }
+    const repo = arg('at-repo');
+    if (repo) for (const x of files) for (const m of x.text.matchAll(/^from src\.(pages|flows|core)\.(\w+) import/gm)) {
+      const p = join('src', m[1], `${m[2]}.py`); if (!existsSync(join(repo, p)) && !existsSync(join(CODE, p))) { console.log(`  ERROR: ${x.path} imports ${p}, which is neither in ${repo} nor in code/`); errors++; } }
+    writeJson(join(AT, 'conversion.json'), conversionOf(f, sel, { steps: t.steps, with_body: t.steps - t.empty, todo, checked: new Date().toISOString(), ok: !errors }));
+    console.log(errors ? `${errors} error(s).` : 'No errors.'); process.exit(errors ? 1 : 0);
+  }
+  case 'export': {
+    if (!target || !existsSync(join(target, 'src', 'pages', 'base_page.py'))) fail('export <AT checkout>: the folder of the AT repo (it holds src/pages/base_page.py and tests/).');
+    const clash = pyFiles().filter(p => { const to = join(target, relative(CODE, p)); return existsSync(to) && readFileSync(to, 'utf8') !== readFileSync(p, 'utf8'); });
+    if (clash.length && !has('--overwrite')) fail(`Already in the AT checkout with other content (nothing copied):\n${clash.map(p => `  ${relative(CODE, p)}`).join('\n')}\nMerge by hand, or pass --overwrite when the user said to replace them.`);
+    for (const p of pyFiles()) { const to = join(target, relative(CODE, p)); mkdirSync(dirname(to), { recursive: true }); copyFileSync(p, to); console.log(`copied ${relative(CODE, p)}`); }
+    console.log('Nothing is committed or pushed in the AT checkout: that is its owner\'s step.');
+    break;
+  }
+  default: fail(`Unknown command ${cmd}`);
+}
+// The team's sheet (PDR-A SFT workbook): a black bar down column A, the title in white on black, a grey header, a pink
+// bold row per section with its steps grouped under it.
+async function writeSheet(f: Flow) {
+  const sheet = checklistSheet(f), wb = new ExcelJS.Workbook(), ws = wb.addWorksheet(sheet.name, { properties: { outlineProperties: { summaryBelow: false, summaryRight: false } } });
+  ws.columns = [{ width: 1.5 }, { width: 4.5 }, { width: 46 }, { width: 62 }, { width: 14 }];
+  const fill = (argb: string) => ({ type: 'pattern' as const, pattern: 'solid' as const, fgColor: { argb } });
+  const line = { style: 'thin' as const, color: { argb: 'FF000000' } }, box = { top: line, bottom: line, left: line, right: line };
+  sheet.rows.forEach((r, i) => {
+    const row = ws.getRow(i + 1); row.getCell(1).fill = fill('FF000000');
+    r.cells.forEach((v, k) => { if (v !== '') row.getCell(k + 2).value = v; });
+    const cells = [2, 3, 4, 5].map(k => row.getCell(k));
+    if (r.kind === 'title') cells.forEach(c => { c.fill = fill('FF000000'); c.font = { color: { argb: 'FFFFFFFF' } }; });
+    if (r.kind === 'header') cells.forEach(c => { c.fill = fill('FFD9D9D9'); c.border = box; });
+    if (r.kind === 'section') cells.forEach(c => { c.fill = fill('FFF2CEEF'); c.font = { bold: true }; });
+    if (r.kind === 'step') { row.outlineLevel = 1; row.getCell(3).alignment = row.getCell(4).alignment = { wrapText: true, vertical: 'top' }; row.getCell(2).alignment = row.getCell(5).alignment = { vertical: 'top' }; }
+    else ws.mergeCells(i + 1, 2, i + 1, r.kind === 'header' ? 3 : 4);   // title and section span the step columns, 「Step」 its two
+  });
+  await wb.xlsx.writeFile(join(AT, 'checklist.xlsx'));
+}
+function pyFiles(): string[] {
+  const walk = (d: string): string[] => existsSync(d) ? readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? (n === '__pycache__' ? [] : walk(p)) : p.endsWith('.py') ? [p] : []; }) : [];
+  return walk(CODE);
+}

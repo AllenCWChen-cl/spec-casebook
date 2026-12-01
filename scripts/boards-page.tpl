@@ -217,7 +217,15 @@ function subLine(f, p) {
 // (it stays under Agentic runs). This computer changes it with a menu; other computers read it.
 const atState = p => !p.at ? '' : p.at.state === 'na' ? 'na' : 'at';
 const AT_NAMES = () => ({ '': tx('Waiting', '待轉'), at: tx('In AT', '已轉 AT'), na: tx('Not AT-capable', '無法轉 AT') });
+// A table the at-conversion skill converted and nobody confirmed yet (user, 2026-12-01): it shows under Regression (AT)
+// already, and its AT cell under Agentic runs is the button that confirms it (the checklist is accepted), which takes the
+// whole table off Agentic runs.
+const converted = p => !!(p.conversion && p.version), awaiting = p => converted(p) && !p.at;
+const atHref = (f, p) => `/${f.id}/${p.platform}/at/`;
 function atMenu(f, p) {
+  if (awaiting(p)) { const c = p.conversion, tip = tx(`Converted ${c.made} (${c.priorities.join(' + ')}): ${c.steps} steps, ${c.cases.in_steps} cases. Confirm once the checklist is accepted: the table moves to Regression (AT).`, `${c.made} 已轉換（${c.priorities.join(' + ')}）：${c.steps} 個步驟、${c.cases.in_steps} 個案例。清單確認後按下：表格會移到「回歸測試（AT）」。`);
+    return D.local ? `<button type="button" class="atb atconfirm" data-f="${cbEsc(f.id)}" data-p="${p.platform}" data-t="${cbEsc(`${f.title} · ${platName(p.platform)}`)}" title="${cbEsc(tip)}">${tx('Confirm AT', '確認 AT')}</button>`
+      : `<a href="${atHref(f, p)}" title="${cbEsc(tip)}">${tx('To confirm', '待確認')}</a>`; }
   const st = atState(p), tip = p.at ? [st === 'na' ? tx(`Marked not AT-capable on ${p.at.since}`, `${p.at.since} 標為無法轉 AT`) : tx(`In regression (AT) since ${p.at.since}`, `${p.at.since} 起納入回歸（AT）`), p.at.note].filter(Boolean).join('\n') : tx('Waiting for its conversion to AT', '待轉成 AT');
   if (!D.local) return `<span class="${st === 'na' ? '' : 'no'}" title="${cbEsc(tip)}">${AT_NAMES()[st]}</span>`;
   const opts = [['', tx('Waiting', '待轉')], ['at', tx('Mark as AT', '標為已轉 AT')], ['na', tx('Not AT-capable', '無法轉 AT')]];
@@ -254,7 +262,10 @@ function atSubLine(f, p) {
   const folder = p.at_job?.folder ? `<span title="${cbEsc(tx(`Its tests are the folder tests/${p.at_job.folder} of ${suiteName ?? 'the suite'}`, `其測試為 ${suiteName ?? '套件'} 的 tests/${p.at_job.folder} 資料夾`))}">${cbEsc(suiteName ?? '')} › ${cbEsc(p.at_job.folder)}</span>` : '';
   const ran = when ? `<span>${tx('ran', '執行於')} ${cbEsc(when)}</span>` : '';
   const since = p.at ? `<span title="${cbEsc(p.at.note ?? '')}">${tx('AT since', 'AT 起始')} ${md(p.at.since)}</span>` : '';
-  const items = [folder, build, ran, since, D.local ? atMenu(f, p) : ''].filter(Boolean);
+  // the converted checklist (opens the table's AT pages), and whether it still waits for its confirmation
+  const c = p.conversion, list = c ? `<a href="${atHref(f, p)}" title="${cbEsc(tx(`The AT checklist converted ${c.made} from table v${c.table_version} (${c.priorities.join(' + ')}): ${c.cases.in_steps} of ${c.cases.chosen} chosen cases`, `${c.made} 由表格 v${c.table_version} 轉換的 AT 清單（${c.priorities.join(' + ')}）：選取 ${c.cases.chosen} 個案例中的 ${c.cases.in_steps} 個`))}">${tx(`Checklist · ${num(c.steps)} steps`, `清單 · ${num(c.steps)} 個步驟`)}</a>` : '';
+  const wait = awaiting(p) ? `<span class="badge amber" title="${cbEsc(tx('Converted, not confirmed yet: it is still under Agentic runs too', '已轉換、尚未確認：仍列在「Agent 執行」'))}">${tx('Waiting to be confirmed', '待確認')}</span>` : '';
+  const items = [wait, list, folder, build, ran, since, D.local ? atMenu(f, p) : ''].filter(Boolean);
   return `<small>${items.map((x, i) => i ? `<span class="sep"><span aria-hidden="true">·</span>${x}</span>` : x).join('')}</small>`;
 }
 function atLine(f, p) {
@@ -332,7 +343,7 @@ const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, items,
   const AT = VIEW.tab === 'at';
   const total = (name) => `<div class="feat tot"><div class="name"><b>${name}</b></div>${AT ? atTotalLine(list) : totalLine(list)}</div>`;
   if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${suites.length ? suites.map(suiteRow).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name"><small>${meta || tx('Nothing listed', '沒有項目')}</small></div></div>`}</div></section>`;
-  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${root}/${lastTab(root, s)}/" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
+  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : `${root}/${lastTab(root, s)}/`}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
   const none = !list.length && !items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
   return `<section>${head}<div class="card" id="v-${cbEsc(key)}"><div class="feat hd"><div class="name">${tx('Feature', '功能')}</div>${line(COLS().map(c => c[1]))}</div>
   ${suites.map(suiteRow).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(AT && suites.length ? tx('Features total', '功能合計') : tx('Total', '合計')) : ''}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
@@ -370,7 +381,8 @@ function render() {
   const features = D.products.flatMap(p => p.features.map(f => Object.assign(f, { product: p.id })));
   // one entry per table; a table not approved yet (a draft only) is an agentic run too
   const tables = features.flatMap(f => f.platforms.map(p => ({ f, p }))), isAt = x => !!(x.p.version && atState(x.p) === 'at');
-  const inTab = x => isAt(x) === (VIEW.tab === 'at');
+  // a converted table waiting for its confirmation is on both tabs; confirmed, it is under Regression (AT) only
+  const inTab = x => VIEW.tab === 'at' ? isAt(x) || awaiting(x.p) : !isAt(x);
   $('t').textContent = tx('Dashboard', '總覽');
   // the product first, then the platform (user, 2026-11-26): the catalog's products in its order, whether or not they
   // have a table yet; a product the library holds beyond the catalog follows them
@@ -482,6 +494,13 @@ function toast(html, undo) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 8000);
   if (undo) t.querySelector('button').onclick = async () => { t.hidden = true; try { await undo(); } catch (err) { alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); } };
 }
+// 「Confirm AT」 on a converted table (this computer only): the checklist is accepted, the table leaves Agentic runs
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('.atconfirm'); if (!b) return;
+  const { f, p, t } = b.dataset; b.disabled = true;
+  try { await setAt(f, p, 'at'); toast(cbEsc(tx(`${t} confirmed: now under Regression (AT) only.`, `${t} 已確認：現在只列在「回歸測試（AT）」。`)), () => setAt(f, p, '')); }
+  catch (err) { b.disabled = false; alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); }
+});
 $('list').addEventListener('change', async e => {
   const sel = e.target.closest('.atsel'); if (!sel) return;
   const was = [...sel.options].find(o => o.defaultSelected)?.value ?? '', now = sel.value, { f, p, t } = sel.dataset;

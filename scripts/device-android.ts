@@ -96,7 +96,10 @@
 //   stop                      delete this run's session (the Appium server keeps running)
 // Defaults (override with env): ANDROID_HOME ~/Library/Android/sdk, JAVA_HOME Homebrew openjdk@17,
 // CASEBOOK_ANDROID_PACKAGE (else android.package in library/<product>/product.json), CASEBOOK_SERIAL (else the only adb device).
-// Every command stamps <run dir>/activity.log (run-log.ts `time` reads it). The script never changes a system setting
+// Every command stamps <run dir>/activity.log (run-log.ts `time` reads it). Every press, gesture, text entry, wait and
+// check is also written to <run dir>/actions.jsonl with the case running and the element it hit (lib/device-common.ts
+// logAction): the record the at-conversion skill turns into automated tests. A `tap X Y` reads the page source first
+// to name the element under the spot, so prefer `id` / `lbl` where the element has one. The script never changes a system setting
 // except `wifi` (other settings a row needs: scripts/phone-settings.ts); UiAutomator2 itself relaxes the hidden-API
 // policy while a session is open and restores it on `stop`.
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
@@ -104,7 +107,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { homedir } from 'node:os';
 import { basename, join } from 'node:path';
 import { productValue } from './lib/feature-config.ts';
-import { BLOCKER, env, logActivity, runRecipe, sleep, stamp, webdriver } from './lib/device-common.ts';
+import { BLOCKER, env, logAction, logActivity, runRecipe, sleep, stamp, webdriver, type ActionEl } from './lib/device-common.ts';
 import { armWatch, blankShot, saveCapture, settledCapture, stateMismatch, watchSource } from './lib/design-watch.ts';
 import { keyboardInSource } from './lib/design-match.ts';
 import { compactViews, dumpViews, secureShot, viewdumpProblem } from './lib/android-views.ts';
@@ -277,6 +280,32 @@ const source = async (): Promise<string> => {
 const glance = async () => { if (watching()) await source().catch(() => ''); };
 const center = (e: El) => ({ x: Math.round(e.x + e.w / 2), y: Math.round(e.y + e.h / 2) });
 const tapAt = (x: number, y: number) => mobile('clickGesture', { x, y });
+// ---- actions.jsonl: what each action hit (lib/device-common.ts logAction) ----
+const RECORDED = new Set(['tap', 'hold', 'burst', 'id', 'lbl', 'tapif', 'drag', 'fingerdrag', 'twotap', 'pinch', 'scrollto', 'type', 'clear', 'setval',
+  'hidekb', 'back', 'home', 'launch', 'terminate', 'waitfor', 'expect', 'expect-not', 'wifi', 'locale']);
+let hitEl: ActionEl | undefined, hitNote: string | undefined;
+const firstLabel = (e: El): string => e.text || e.desc || e.kids.map(firstLabel).find(Boolean) || '';
+function describeEl(e: El, els: El[]): ActionEl {
+  const same = e.id ? els.filter(o => shown(o) && o.id === e.id) : [];
+  return { id: e.id, text: e.text, desc: e.desc, cls: e.cls, box: [e.x, e.y, e.w, e.h], flags: flags(e),
+    ...(same.length > 1 ? { of: same.length, index: same.indexOf(e) } : {}), ...(!e.text && !e.desc ? { label: firstLabel(e) } : {}) };
+}
+// The element under a tapped spot: the smallest shown one with an id, text or content-desc, and the clickable one around it.
+function elAt(els: El[], x: number, y: number): ActionEl | undefined {
+  const under = els.filter(e => shown(e) && x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h).sort((a, b) => a.w * a.h - b.w * b.h);
+  const named = under.find(e => e.id || e.text || e.desc), click = under.find(e => e.a.clickable === 'true');
+  if (!named && !click) return undefined;
+  const d = describeEl(named ?? click!, els);
+  return click && click !== named && named ? { ...d, click: describeEl(click, els) } : d;
+}
+const hitAt = async (x: number, y: number) => { try { hitEl = elAt(parse(await source()), x, y); if (!hitEl) hitNote = 'no element under the spot in the page source'; } catch { hitNote = 'page source not read'; } };
+// The element an Appium lookup returned (`id`, `lbl`): a few attribute reads, no page source.
+async function hitHandle(handle: string) {
+  const attr = async (n: string) => { try { return String((await s('GET', `/element/${handle}/attribute/${n}`)).value ?? ''); } catch { return ''; } };
+  const b = /\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/.exec(await attr('bounds'))?.slice(1).map(Number);
+  hitEl = { id: shortId(await attr('resource-id')), text: await attr('text'), desc: await attr('content-desc'), cls: (await attr('class')).split('.').pop(),
+    ...(b ? { box: [b[0], b[1], b[2] - b[0], b[3] - b[1]] } : {}) };
+}
 // The first visible element whose text, content-desc or resource-id contains T (exact matches win).
 function findText(els: El[], t: string, exactOnly = false) {
   const vis = els.filter(shown);
@@ -319,15 +348,17 @@ function startLogcat() {
 
 // One automatic UiAutomator2 restart per command when it has gone away; start / restart / stop / status never retry.
 async function runRecovering(c: string, a: string[]) {
-  try { return await run(c, a); }
+  const record = <T,>(r: T) => { if (RECORDED.has(c)) logAction(runDir, c, a, hitEl, hitNote); hitEl = hitNote = undefined; return r; };
+  try { return record(await run(c, a)); }
   catch (e: any) {
+    hitEl = hitNote = undefined;
     const msg = String(e?.message ?? e);
     if (['start', 'restart', 'stop', 'status', 'wifi', 'build', 'logcat'].includes(c) || !UIA_GONE.test(msg) || !existsSync(SERIAL_FILE)) throw e;
     ensurePhone();
     console.error(`UiAutomator2 gone (${msg.slice(0, 120)}); restarting it once and retrying "${c}"`);
     logActivity(runDir, 'restart', [`(auto, after: ${msg.slice(0, 60)})`]);
     await run('restart', []);
-    return await run(c, a);
+    return record(await run(c, a));
   }
 }
 async function run(cmd: string, rest: string[]): Promise<string | void> {
@@ -443,8 +474,8 @@ switch (cmd) {
       console.log(`→ screenshots/${rest[0]}.png/.txt`); }
     break;
   }
-  case 'tap': await glance(); await tapAt(+rest[0], +rest[1]); console.log('tapped', rest[0], rest[1]); break;
-  case 'hold': await mobile('longClickGesture', { x: +rest[0], y: +rest[1], duration: Math.round(+(rest[2] ?? 1.5) * 1000) }); console.log('held'); break;
+  case 'tap': await hitAt(+rest[0], +rest[1]); await tapAt(+rest[0], +rest[1]); console.log('tapped', rest[0], rest[1]); break;
+  case 'hold': await hitAt(+rest[0], +rest[1]); await mobile('longClickGesture', { x: +rest[0], y: +rest[1], duration: Math.round(+(rest[2] ?? 1.5) * 1000) }); console.log('held'); break;
   case 'burst': {
     const [x, y] = rest.map(Number); const n = +(rest[2] ?? 10); const acts: unknown[] = [{ type: 'pointerMove', duration: 0, x, y }];
     for (let i = 0; i < n; i++) acts.push({ type: 'pointerDown', button: 0 }, { type: 'pause', duration: 40 }, { type: 'pointerUp', button: 0 }, { type: 'pause', duration: 90 });
@@ -550,6 +581,7 @@ switch (cmd) {
       if (ok) {
         // A settings-style row: the checkable element (Switch / CheckBox) whose vertical span covers the text's centre.
         const sw = els.find(e => shown(e) && e.a.checkable === 'true' && e.y <= ok.cy && e.y + e.h >= ok.cy && e !== ok.e);
+        hitEl = describeEl(ok.e, els);
         const l = `${line(ok.e)}${sw ? ` | row ${sw.cls} ${sw.a.checked === 'true' ? 'on' : 'off'} at ${center(sw).x},${center(sw).y}` : ''}`;
         console.log(l); return l;
       }
@@ -565,6 +597,7 @@ switch (cmd) {
   case 'id': {
     const n = rest.join(' '); await glance();
     const e = await s('POST', '/element', { using: 'id', value: resIdSel(n) });
+    await hitHandle(Object.values(e.value)[0] as string);
     await s('POST', `/element/${Object.values(e.value)[0]}/click`, {}); console.log('clicked id', n); break;
   }
   case 'lbl': {
@@ -574,10 +607,12 @@ switch (cmd) {
       try { id = Object.values((await s('POST', '/element', { using: '-android uiautomator', value: sel })).value)[0] as string; break; } catch {}
     }
     if (!id) throw new Error(`no element whose text or content-desc contains "${t}"`);
+    await hitHandle(id);
     await s('POST', `/element/${id}/click`, {}); console.log('clicked', t); break;
   }
   case 'clear': case 'setval': {
     const id = await elementByIdOrText(rest[0]);
+    await hitHandle(id);
     await s('POST', `/element/${id}/clear`, {});
     if (cmd === 'setval') { const t = rest.slice(1).join(' '); await s('POST', `/element/${id}/value`, { text: t, value: [...t] }); }
     console.log(cmd, rest[0]); break;
@@ -686,7 +721,7 @@ switch (cmd) {
         const p = await quiet('shot', [`waitfor-fail-${stamp()}`]);
         throw new Error(`waitfor: dead end "${dead}" visible after ${secs()} s (screenshot ${p})`);
       }
-      for (const t of alts) { const e = findText(els, t); if (e) { hit = `${t} | ${e.text || e.desc || e.id} | ${e.x},${e.y},${e.w},${e.h}`; break; } }
+      for (const t of alts) { const e = findText(els, t); if (e) { if (!gone) hitEl = describeEl(e, els); hit = `${t} | ${e.text || e.desc || e.id} | ${e.x},${e.y},${e.w},${e.h}`; break; } }
       if (!gone && hit) { const l = `found after ${secs()} s: ${hit}`; console.log(l); return l; }
       if (gone && !hit) { const l = `gone after ${secs()} s: ${alts.join(' | ')}`; console.log(l); return l; }
       if (Date.now() - t0 > timeout * 1000) {
@@ -703,13 +738,15 @@ switch (cmd) {
     const a = [...rest]; const bi = a.indexOf('--bottom'); if (bi >= 0) { a.splice(bi, 1); await jumpToBottom(); }
     const alts = a.join(' ').split('|').map(t => t.trim()).filter(Boolean); const els = parse(await source());
     const hit = alts.find(t => findText(els, t)) ?? '';
+    if (hit && cmd === 'expect') hitEl = describeEl(findText(els, hit)!, els);
     if (cmd === 'expect' && !hit) throw new Error(`expect: none of "${alts.join('|')}" is visible`);
     if (cmd === 'expect-not' && hit) throw new Error(`expect-not: "${hit}" is visible`);
     console.log(`${cmd} ok${hit ? `: ${hit}` : ''}`); return;
   }
   case 'tapif': {
-    const t = rest.join(' '); const e = findText(parse(await source()), t);
-    if (!e) { console.log(`not present: ${t}`); return; }
+    const t = rest.join(' '); const all = parse(await source()), e = findText(all, t);
+    if (!e) { hitNote = 'not present, nothing tapped'; console.log(`not present: ${t}`); return; }
+    hitEl = describeEl(e, all);
     const c = center(e); await tapAt(c.x, c.y); console.log(`tapped ${t} at ${c.x},${c.y}`); return;
   }
   default: throw new Error(`Unknown command ${cmd}`);

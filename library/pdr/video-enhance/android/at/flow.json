@@ -1,0 +1,3999 @@
+{
+ "feature": "video_enhance",
+ "classes": [
+  {
+   "title": "AI Video Enhance from shortcut",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap shortcut \"Video Enhance\"",
+     "expect": "Enter Demo page",
+     "cases": [
+      "TC-001"
+     ]
+    },
+    {
+     "action": "Check the title",
+     "expect": "Show \"AI Video Enhance\"",
+     "cases": [
+      "TC-001"
+     ]
+    },
+    {
+     "action": "Check back button",
+     "expect": "Back button is shown",
+     "cases": [
+      "TC-010"
+     ]
+    },
+    {
+     "action": "Check the sample video",
+     "expect": "Sample video is shown",
+     "cases": [
+      "TC-010"
+     ]
+    },
+    {
+     "action": "Check the \"Don't show again\" box",
+     "expect": "Check box is not selected",
+     "cases": [
+      "TC-010"
+     ]
+    },
+    {
+     "action": "Tap \"Try It Now\"",
+     "expect": "Enter \"Add Media\" room",
+     "cases": [
+      "TC-010"
+     ]
+    },
+    {
+     "action": "Check the tabs",
+     "expect": "Only \"Video\" tab is shown",
+     "cases": [
+      "TC-010",
+      "TC-020"
+     ]
+    },
+    {
+     "action": "Tap the 12:30 1080p 60fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-020"
+     ]
+    },
+    {
+     "action": "Check \"Next\" button",
+     "expect": "No \"Next\" button",
+     "cases": [
+      "TC-020"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/12:30\"",
+     "cases": [
+      "TC-020",
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check the title",
+     "expect": "Title is \"AI Video Enhance\"",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check back button",
+     "expect": "Back button is shown",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check credit button",
+     "expect": "Show the balance",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check recent task button",
+     "expect": "Recent task button is shown",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"60fps · 1080p\"",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check play button",
+     "expect": "Play button is shown",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check full screen button",
+     "expect": "Full screen button is shown",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"08:00\"",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check the trim bar",
+     "expect": "Trim bar is shown",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "Show \"Standard\" and \"Professional\"",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check \"Enhancement style\"",
+     "expect": "Show \"Natural\" and \"Sharp\"",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "Show \"30fps\", \"60fps\" and \"120fps\"",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "Show \"720p\", \"1080p\" and \"4K\"",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check \"2K\"",
+     "expect": "No \"2K\" option",
+     "cases": [
+      "TC-033"
+     ]
+    },
+    {
+     "action": "Check the CTA",
+     "expect": "\"Enhance\" button is enabled",
+     "cases": [
+      "TC-033",
+      "TC-091"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"960\"",
+     "cases": [
+      "TC-033",
+      "TC-091"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-033",
+      "TC-091"
+     ]
+    },
+    {
+     "action": "Check unlock button",
+     "expect": "No \"Unlock Pro to Enhance\"",
+     "cases": [
+      "TC-091"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 12:30 1080p 30fps video",
+     "expect": "Enter AI Video Enhance room"
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/12:30\"",
+     "cases": [
+      "TC-040"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"08:00\"",
+     "cases": [
+      "TC-040"
+     ]
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "\"Standard\" is selected",
+     "cases": [
+      "TC-040"
+     ]
+    },
+    {
+     "action": "Trim the selection to 00:30-05:30",
+     "expect": "\"Selected Length\" shows \"05:00\""
+    },
+    {
+     "action": "Check \"Professional\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-071"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "Pop up toast shows \"Professional supports clips up to 2:30. Shorten your selection to switch.\"",
+     "cases": [
+      "TC-071"
+     ]
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "\"Standard\" is selected",
+     "cases": [
+      "TC-071"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"05:00\"",
+     "cases": [
+      "TC-071"
+     ]
+    },
+    {
+     "action": "Drag right trim handle to \"02:20\"",
+     "expect": "\"Selected Length\" shows \"02:20\""
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"1080p\"",
+     "expect": "\"1080p\" is not selected",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 1 credits per second\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"140\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "No toast",
+     "cases": [
+      "TC-073",
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "\"Professional\" is selected",
+     "cases": [
+      "TC-070",
+      "TC-073",
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"02:20\"",
+     "cases": [
+      "TC-070",
+      "TC-073",
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"280\"",
+     "cases": [
+      "TC-070",
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Tap \"Standard\"",
+     "expect": "\"Standard\" is selected",
+     "cases": [
+      "TC-070",
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"02:20\"",
+     "cases": [
+      "TC-070",
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"140\"",
+     "cases": [
+      "TC-070",
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Drag right trim handle to \"02:29\"",
+     "expect": "\"Selected Length\" shows \"02:29\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"149\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "No toast",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "\"Professional\" is selected",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"02:29\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"298\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Tap \"Standard\"",
+     "expect": "\"Standard\" is selected",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"02:29\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"149\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Drag right trim handle to \"02:30\"",
+     "expect": "\"Selected Length\" shows \"02:30\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"150\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "No toast",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "\"Professional\" is selected",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"02:30\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"300\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Tap \"Standard\"",
+     "expect": "\"Standard\" is selected",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"02:30\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"150\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Drag right trim handle to \"02:31\"",
+     "expect": "\"Selected Length\" shows \"02:31\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"151\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "Pop up toast shows \"Professional supports clips up to 2:30. Shorten your selection to switch.\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "\"Standard\" is selected",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"02:31\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"151\"",
+     "cases": [
+      "TC-274"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 01:30 1080p 60fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-050"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"60fps · 1080p\"",
+     "cases": [
+      "TC-050"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-050"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-050"
+     ]
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "\"Standard\" is selected",
+     "cases": [
+      "TC-050"
+     ]
+    },
+    {
+     "action": "Check \"Enhancement style\"",
+     "expect": "\"Natural\" is selected",
+     "cases": [
+      "TC-050"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 50 fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"50fps · 1080p\"",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 59 fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"59fps · 1080p\"",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 60 fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"60fps · 1080p\"",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-053"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 360p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 360p\"",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 480p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 480p\"",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 718p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 718p\"",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 720p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 720p\"",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-056"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 722p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 722p\"",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 900p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 900p\"",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 30 fps 1080p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 1080p\"",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 24 fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"24fps · 1080p\"",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 29 fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"29fps · 1080p\"",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 00:03.96 1080p 30fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-080"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 1080p\"",
+     "cases": [
+      "TC-080"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-080"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-080"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-080"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-080"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 1 fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"1fps · 1080p\"",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-052"
+     ]
+    },
+    {
+     "action": "Check the fps buttons",
+     "expect": "Buttons are enabled",
+     "cases": [
+      "TC-052"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AI Video Enhance generate and result from shortcut",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap shortcut \"Video Enhance\"",
+     "expect": "Enter Demo page"
+    },
+    {
+     "action": "Tap \"Try It Now\"",
+     "expect": "Enter \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 3.2 s 720p 30fps video",
+     "expect": "Enter AI Video Enhance room"
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"Video uploading...\"",
+     "cases": [
+      "TC-110",
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the hint",
+     "expect": "Show \"Please keep the app open\"",
+     "cases": [
+      "TC-110"
+     ]
+    },
+    {
+     "action": "Check the progress",
+     "expect": "Show the percentage",
+     "cases": [
+      "TC-110"
+     ]
+    },
+    {
+     "action": "Check \"Cancel\"",
+     "expect": "Button is shown",
+     "cases": [
+      "TC-110"
+     ]
+    },
+    {
+     "action": "Tap \"Cancel\"",
+     "expect": "Pop up \"Sure You Want to Leave?\" dialog",
+     "cases": [
+      "TC-111"
+     ]
+    },
+    {
+     "action": "Check the message",
+     "expect": "Show \"Your video is still uploading. Leaving this page will cancel the process, and the credits will not be restored.\"",
+     "cases": [
+      "TC-111"
+     ]
+    },
+    {
+     "action": "Check the buttons",
+     "expect": "Show \"Leave\" and \"Keep Uploading\"",
+     "cases": [
+      "TC-111"
+     ]
+    },
+    {
+     "action": "Tap \"Keep Uploading\"",
+     "expect": "Close the dialog"
+    },
+    {
+     "action": "Watch the progress until the upload finishes",
+     "expect": "Enter recent task room",
+     "cases": [
+      "TC-114"
+     ]
+    },
+    {
+     "action": "Check the first task",
+     "expect": "Show \"Processing…\"",
+     "cases": [
+      "TC-114"
+     ]
+    },
+    {
+     "action": "Check the time left",
+     "expect": "Show the minutes left",
+     "cases": [
+      "TC-114"
+     ]
+    },
+    {
+     "action": "Check the task date",
+     "expect": "Task date is shown",
+     "cases": [
+      "TC-114"
+     ]
+    },
+    {
+     "action": "Check the task name",
+     "expect": "Task name is shown",
+     "cases": [
+      "TC-114"
+     ]
+    },
+    {
+     "action": "Check the task progress bar",
+     "expect": "Task progress bar is shown",
+     "cases": [
+      "TC-114"
+     ]
+    },
+    {
+     "action": "Check cancel button",
+     "expect": "No cancel button on the task",
+     "cases": [
+      "TC-114"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Wait for the task to complete",
+     "expect": "Pop up notification \"Good news! Your AI Video Enhance task has been completed. Tap here to view your results.\"",
+     "cases": [
+      "TC-130"
+     ]
+    },
+    {
+     "action": "Check the notification buttons",
+     "expect": "Show \"Close\" and \"View\"",
+     "cases": [
+      "TC-130"
+     ]
+    },
+    {
+     "action": "Tap \"View\" on the notification",
+     "expect": "Enter result page",
+     "cases": [
+      "TC-131"
+     ]
+    },
+    {
+     "action": "Check the video",
+     "expect": "Video is playing",
+     "cases": [
+      "TC-131",
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check back button",
+     "expect": "Back button is shown",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Check \"Result\"",
+     "expect": "\"Result\" is selected",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Check \"Original\"",
+     "expect": "Button is shown",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Check \"Save Result\"",
+     "expect": "Button is shown",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Check \"Add to Timeline\"",
+     "expect": "Button is shown",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Check \"Enhance More\"",
+     "expect": "Button is shown",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview the video",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Tap pause button",
+     "expect": "Video is paused",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Drag the slider later",
+     "expect": "Time moves later",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Drag the slider earlier",
+     "expect": "Time moves earlier",
+     "cases": [
+      "TC-150"
+     ]
+    },
+    {
+     "action": "Tap \"Original\"",
+     "expect": "\"Original\" is selected",
+     "cases": [
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Tap \"Result\"",
+     "expect": "\"Result\" is selected",
+     "cases": [
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Tap \"Save Result\"",
+     "expect": "Save a new video to the gallery",
+     "cases": [
+      "TC-152",
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the saved video size",
+     "expect": "Size is 1920 x 1080",
+     "cases": [
+      "TC-152",
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the saved video length",
+     "expect": "Length is 3.2 s",
+     "cases": [
+      "TC-152",
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the saved video frame rate",
+     "expect": "Frame rate is 30 fps",
+     "cases": [
+      "TC-152",
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Tap \"Enhance More\"",
+     "expect": "Enter \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 3.2 s 720p 30fps video",
+     "expect": "Enter AI Video Enhance room"
+    },
+    {
+     "action": "Check credit button",
+     "expect": "Balance is 8 less",
+     "cases": [
+      "TC-114",
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Tap recent task button",
+     "expect": "Enter recent task room"
+    },
+    {
+     "action": "Check the first task",
+     "expect": "Show \"View\" button on the task",
+     "cases": [
+      "TC-143"
+     ]
+    },
+    {
+     "action": "Check the task thumbnail",
+     "expect": "Task thumbnail is shown",
+     "cases": [
+      "TC-143"
+     ]
+    },
+    {
+     "action": "Check the task date",
+     "expect": "Task date is shown",
+     "cases": [
+      "TC-143"
+     ]
+    },
+    {
+     "action": "Check the task name",
+     "expect": "Task name is shown",
+     "cases": [
+      "TC-143"
+     ]
+    },
+    {
+     "action": "Tap \"View\"",
+     "expect": "Enter result page",
+     "cases": [
+      "TC-143"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to recent task room",
+     "cases": [
+      "TC-143"
+     ]
+    },
+    {
+     "action": "Tap the task thumbnail",
+     "expect": "Enter the same result page",
+     "cases": [
+      "TC-143"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to recent task room"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to AI Video Enhance room"
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\""
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"Video uploading...\""
+    },
+    {
+     "action": "Tap \"Cancel\"",
+     "expect": "Pop up \"Sure You Want to Leave?\" dialog"
+    },
+    {
+     "action": "Tap \"Leave\"",
+     "expect": "Back to AI Video Enhance room",
+     "cases": [
+      "TC-113"
+     ]
+    },
+    {
+     "action": "Check the CTA",
+     "expect": "\"Enhance\" button is enabled",
+     "cases": [
+      "TC-113"
+     ]
+    },
+    {
+     "action": "Check credit button",
+     "expect": "Balance is 4 less",
+     "cases": [
+      "TC-113"
+     ]
+    },
+    {
+     "action": "Tap recent task button",
+     "expect": "Enter recent task room"
+    },
+    {
+     "action": "Check the first task",
+     "expect": "No \"Processing…\" task",
+     "cases": [
+      "TC-113"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to AI Video Enhance room"
+    },
+    {
+     "action": "Tap credit button",
+     "expect": "Enter credit info room"
+    },
+    {
+     "action": "Tap \"Details\"",
+     "expect": "Show a debit of 4",
+     "cases": [
+      "TC-113"
+     ]
+    },
+    {
+     "action": "Check the debit of the completed task",
+     "expect": "Show a debit of 8",
+     "cases": [
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the refund",
+     "expect": "No refund entry",
+     "cases": [
+      "TC-113"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to credit info room"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to AI Video Enhance room"
+    },
+    {
+     "action": "Tap recent task button",
+     "expect": "Enter recent task room"
+    },
+    {
+     "action": "Tap \"View\"",
+     "expect": "Enter result page"
+    },
+    {
+     "action": "Tap \"Add to Timeline\"",
+     "expect": "Enter timeline",
+     "cases": [
+      "TC-153"
+     ]
+    },
+    {
+     "action": "Check the main track",
+     "expect": "Only the enhanced video is on the timeline",
+     "cases": [
+      "TC-153"
+     ]
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"New Project\"",
+     "expect": "Enter timeline Add Media page"
+    },
+    {
+     "action": "Switch to album \"All\"",
+     "expect": "Show the saved video",
+     "cases": [
+      "TC-152"
+     ]
+    },
+    {
+     "action": "Select the saved video",
+     "expect": "Video is selected"
+    },
+    {
+     "action": "Tap \"Next\"",
+     "expect": "Import the video into timeline",
+     "cases": [
+      "TC-152"
+     ]
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview the video",
+     "cases": [
+      "TC-152"
+     ]
+    },
+    {
+     "action": "Check the upload progress",
+     "expect": "Percentage changed within 10 s",
+     "cases": [
+      "TC-110"
+     ]
+    },
+    {
+     "action": "Check the save toast",
+     "expect": "Toast showed \"Saved to your device\"",
+     "cases": [
+      "TC-152",
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the entry name",
+     "expect": "Showed \"AI Video Enhance\"",
+     "cases": [
+      "TC-225"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AI Video Enhance setting combinations from shortcut",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap shortcut \"Video Enhance\"",
+     "expect": "Enter Demo page"
+    },
+    {
+     "action": "Tap \"Try It Now\"",
+     "expect": "Enter \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 3.2 s 720p 30fps video",
+     "expect": "Enter AI Video Enhance room"
+    },
+    {
+     "action": "Check \"Mode\"",
+     "expect": "\"Standard\" is selected",
+     "cases": [
+      "TC-223"
+     ]
+    },
+    {
+     "action": "Check \"Enhancement style\"",
+     "expect": "\"Natural\" is selected",
+     "cases": [
+      "TC-223"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-223"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-223"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 1 credits per second\"",
+     "cases": [
+      "TC-223"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-223"
+     ]
+    },
+    {
+     "action": "Drag right trim handle to the left end",
+     "expect": "Price shows \"1\"",
+     "cases": [
+      "TC-223"
+     ]
+    },
+    {
+     "action": "Drag right trim handle to the right end",
+     "expect": "Price shows \"4\"",
+     "cases": [
+      "TC-223"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-225"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-224"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 3 credits per second\"",
+     "cases": [
+      "TC-224"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"12\"",
+     "cases": [
+      "TC-224"
+     ]
+    },
+    {
+     "action": "Tap \"60fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-226"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-226"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 1 credits per second\"",
+     "cases": [
+      "TC-226"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-226"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-221"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-221"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-221"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-227"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 6 credits per second\"",
+     "cases": [
+      "TC-227"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"24\"",
+     "cases": [
+      "TC-227"
+     ]
+    },
+    {
+     "action": "Tap \"120fps\"",
+     "expect": "\"120fps\" is selected",
+     "cases": [
+      "TC-228"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-228"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 1 credits per second\"",
+     "cases": [
+      "TC-228"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-228"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-222"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-222"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-222"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-229"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 8 credits per second\"",
+     "cases": [
+      "TC-229"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"32\"",
+     "cases": [
+      "TC-229"
+     ]
+    },
+    {
+     "action": "Tap \"Sharp\"",
+     "expect": "\"Sharp\" is selected",
+     "cases": [
+      "TC-230"
+     ]
+    },
+    {
+     "action": "Tap \"30fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-230"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-230"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 1 credits per second\"",
+     "cases": [
+      "TC-230"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-230"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-220"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-220"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-220"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-231"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 3 credits per second\"",
+     "cases": [
+      "TC-231"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"12\"",
+     "cases": [
+      "TC-231"
+     ]
+    },
+    {
+     "action": "Tap \"60fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-232"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-232"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 1 credits per second\"",
+     "cases": [
+      "TC-232"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-232"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-233"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-233"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-233"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-234"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 6 credits per second\"",
+     "cases": [
+      "TC-234"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"24\"",
+     "cases": [
+      "TC-234"
+     ]
+    },
+    {
+     "action": "Tap \"120fps\"",
+     "expect": "\"120fps\" is selected",
+     "cases": [
+      "TC-235"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-235"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 1 credits per second\"",
+     "cases": [
+      "TC-235"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-235"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-236"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-236"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-236"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-237"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 8 credits per second\"",
+     "cases": [
+      "TC-237"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"32\"",
+     "cases": [
+      "TC-237"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "\"Professional\" is selected",
+     "cases": [
+      "TC-238"
+     ]
+    },
+    {
+     "action": "Tap \"Natural\"",
+     "expect": "\"Natural\" is selected",
+     "cases": [
+      "TC-238"
+     ]
+    },
+    {
+     "action": "Tap \"30fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-238"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-238"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-238"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-238"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-219"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 4 credits per second\"",
+     "cases": [
+      "TC-219"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"16\"",
+     "cases": [
+      "TC-219"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-239"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 12 credits per second\"",
+     "cases": [
+      "TC-239"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"48\"",
+     "cases": [
+      "TC-239"
+     ]
+    },
+    {
+     "action": "Tap \"60fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-240"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-240"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 4 credits per second\"",
+     "cases": [
+      "TC-240"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"16\"",
+     "cases": [
+      "TC-240"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-241"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 8 credits per second\"",
+     "cases": [
+      "TC-241"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"32\"",
+     "cases": [
+      "TC-241"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-242"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 24 credits per second\"",
+     "cases": [
+      "TC-242"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"96\"",
+     "cases": [
+      "TC-242"
+     ]
+    },
+    {
+     "action": "Tap \"120fps\"",
+     "expect": "\"120fps\" is selected",
+     "cases": [
+      "TC-243"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-243"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 8 credits per second\"",
+     "cases": [
+      "TC-243"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"32\"",
+     "cases": [
+      "TC-243"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-244"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 16 credits per second\"",
+     "cases": [
+      "TC-244"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"64\"",
+     "cases": [
+      "TC-244"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-245"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 48 credits per second\"",
+     "cases": [
+      "TC-245"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"192\"",
+     "cases": [
+      "TC-245"
+     ]
+    },
+    {
+     "action": "Tap \"Sharp\"",
+     "expect": "\"Sharp\" is selected",
+     "cases": [
+      "TC-246"
+     ]
+    },
+    {
+     "action": "Tap \"30fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-246"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-246"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-246"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"8\"",
+     "cases": [
+      "TC-246"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-247"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 4 credits per second\"",
+     "cases": [
+      "TC-247"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"16\"",
+     "cases": [
+      "TC-247"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-248"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 12 credits per second\"",
+     "cases": [
+      "TC-248"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"48\"",
+     "cases": [
+      "TC-248"
+     ]
+    },
+    {
+     "action": "Tap \"60fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-249"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-249"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 4 credits per second\"",
+     "cases": [
+      "TC-249"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"16\"",
+     "cases": [
+      "TC-249"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-250"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 8 credits per second\"",
+     "cases": [
+      "TC-250"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"32\"",
+     "cases": [
+      "TC-250"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-251"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 24 credits per second\"",
+     "cases": [
+      "TC-251"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"96\"",
+     "cases": [
+      "TC-251"
+     ]
+    },
+    {
+     "action": "Tap \"120fps\"",
+     "expect": "\"120fps\" is selected",
+     "cases": [
+      "TC-252"
+     ]
+    },
+    {
+     "action": "Tap \"720p\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-252"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 8 credits per second\"",
+     "cases": [
+      "TC-252"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"32\"",
+     "cases": [
+      "TC-252"
+     ]
+    },
+    {
+     "action": "Tap \"1080p\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-253"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 16 credits per second\"",
+     "cases": [
+      "TC-253"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"64\"",
+     "cases": [
+      "TC-253"
+     ]
+    },
+    {
+     "action": "Tap \"4K\"",
+     "expect": "\"4K\" is selected",
+     "cases": [
+      "TC-254"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 48 credits per second\"",
+     "cases": [
+      "TC-254"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"192\"",
+     "cases": [
+      "TC-254"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AI Video Enhance as a Free user from shortcut",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap shortcut \"Video Enhance\"",
+     "expect": "Enter Demo page"
+    },
+    {
+     "action": "Tap \"Try It Now\"",
+     "expect": "Enter \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 06:00 1080p 30fps video",
+     "expect": "Enter AI Video Enhance room"
+    },
+    {
+     "action": "Check the CTA",
+     "expect": "Show \"Unlock Pro to Enhance\"",
+     "cases": [
+      "TC-090"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "No price",
+     "cases": [
+      "TC-090"
+     ]
+    },
+    {
+     "action": "Check the charge line",
+     "expect": "Show \"Charge 2 credits per second\"",
+     "cases": [
+      "TC-090"
+     ]
+    },
+    {
+     "action": "Tap \"Unlock Pro to Enhance\"",
+     "expect": "Enter \"PowerDirector Pro\" page",
+     "cases": [
+      "TC-090"
+     ]
+    },
+    {
+     "action": "Check the tabs",
+     "expect": "No \"Pro+\" tab",
+     "cases": [
+      "TC-090"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AI Video Enhance from launcher AI Magic",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Switch to AI Magic",
+     "expect": "There is an entry for AI Video Enhance"
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter Demo page"
+    },
+    {
+     "action": "Tap \"Try It Now\"",
+     "expect": "Enter \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 24 fps 1080p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"24fps · 1080p\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:10\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:10\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"20\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 00:30 1080p 30fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 1080p\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:30\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:30\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"60\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 01:30 1080p 60fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"60fps · 1080p\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/01:30\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"01:30\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"180\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 120 fps 1080p video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"120fps · 1080p\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"120fps\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:10\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:10\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"20\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 00:30 720p 30fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 720p\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:30\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to \"Add Media\" room"
+    },
+    {
+     "action": "Tap the 3.2 s 720p 30fps video",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-356"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-356"
+     ]
+    },
+    {
+     "action": "Check the CTA",
+     "expect": "\"Enhance\" button is enabled",
+     "cases": [
+      "TC-356"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\" of the 00:30 720p video",
+     "expect": "Showed \"00:30\"",
+     "cases": [
+      "TC-353"
+     ]
+    },
+    {
+     "action": "Check the price of the 00:30 720p video",
+     "expect": "Showed \"30\"",
+     "cases": [
+      "TC-353"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AI Video Enhance from timeline",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap \"New Project\"",
+     "expect": "Enter timeline Add Media page"
+    },
+    {
+     "action": "Select the five test videos",
+     "expect": "Videos are selected"
+    },
+    {
+     "action": "Select the 3.2 s 720p 30fps video",
+     "expect": "Video is selected"
+    },
+    {
+     "action": "Tap \"Next\"",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap the 24 fps 1080p clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-358",
+      "TC-003"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-358",
+      "TC-003"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"24fps · 1080p\"",
+     "cases": [
+      "TC-358",
+      "TC-003"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-358",
+      "TC-003"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-358",
+      "TC-003"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:10\"",
+     "cases": [
+      "TC-358",
+      "TC-003"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:10\"",
+     "cases": [
+      "TC-358",
+      "TC-003"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"20\"",
+     "cases": [
+      "TC-358",
+      "TC-003"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 00:30 1080p 30fps clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 1080p\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:30\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:30\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"60\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 01:30 1080p 60fps clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"60fps · 1080p\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/01:30\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"01:30\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"180\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 120 fps 1080p clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"120fps · 1080p\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"120fps\" is selected",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:10\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:10\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"20\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 00:30 720p 30fps clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 720p\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:30\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 3.2 s clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-362"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-362"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-362"
+     ]
+    },
+    {
+     "action": "Check the CTA",
+     "expect": "\"Enhance\" button is enabled",
+     "cases": [
+      "TC-362"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\" of the 00:30 720p video",
+     "expect": "Showed \"00:30\"",
+     "cases": [
+      "TC-358"
+     ]
+    },
+    {
+     "action": "Check the price of the 00:30 720p video",
+     "expect": "Showed \"30\"",
+     "cases": [
+      "TC-358"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AI Video Enhance from timeline PIP video",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap \"New Project\"",
+     "expect": "Enter timeline Add Media page"
+    },
+    {
+     "action": "Select the 00:30 1080p 30fps video",
+     "expect": "Video is selected"
+    },
+    {
+     "action": "Tap \"Next\"",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show overlay tools"
+    },
+    {
+     "action": "Tap \"Video\"",
+     "expect": "Enter Add Media page"
+    },
+    {
+     "action": "Select the 01:30 1080p 30fps video",
+     "expect": "Import the video as an overlay"
+    },
+    {
+     "action": "Tap the 01:30 1080p 30fps overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-364"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-364"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 1080p\"",
+     "cases": [
+      "TC-364"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-364"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-364"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/01:30\"",
+     "cases": [
+      "TC-364"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"01:30\"",
+     "cases": [
+      "TC-364"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"180\"",
+     "cases": [
+      "TC-364"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 01:30 1080p 30fps overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap delete button",
+     "expect": "Overlay clip is removed"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show overlay tools"
+    },
+    {
+     "action": "Tap \"Video\"",
+     "expect": "Enter Add Media page"
+    },
+    {
+     "action": "Select the 24 fps 1080p video",
+     "expect": "Import the video as an overlay"
+    },
+    {
+     "action": "Tap the 24 fps 1080p overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"24fps · 1080p\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:10\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:10\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"20\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 24 fps 1080p overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap delete button",
+     "expect": "Overlay clip is removed"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show overlay tools"
+    },
+    {
+     "action": "Tap \"Video\"",
+     "expect": "Enter Add Media page"
+    },
+    {
+     "action": "Select the 00:30 1080p 30fps video",
+     "expect": "Import the video as an overlay"
+    },
+    {
+     "action": "Tap the 00:30 1080p 30fps overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 1080p\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:30\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:30\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"60\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 00:30 1080p 30fps overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap delete button",
+     "expect": "Overlay clip is removed"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show overlay tools"
+    },
+    {
+     "action": "Tap \"Video\"",
+     "expect": "Enter Add Media page"
+    },
+    {
+     "action": "Select the 01:30 1080p 60fps video",
+     "expect": "Import the video as an overlay"
+    },
+    {
+     "action": "Tap the 01:30 1080p 60fps overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"60fps · 1080p\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"60fps\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/01:30\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"01:30\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"180\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 01:30 1080p 60fps overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap delete button",
+     "expect": "Overlay clip is removed"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show overlay tools"
+    },
+    {
+     "action": "Tap \"Video\"",
+     "expect": "Enter Add Media page"
+    },
+    {
+     "action": "Select the 120 fps 1080p video",
+     "expect": "Import the video as an overlay"
+    },
+    {
+     "action": "Tap the 120 fps 1080p overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"120fps · 1080p\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"120fps\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"1080p\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:10\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\"",
+     "expect": "Show \"00:10\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"20\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 120 fps 1080p overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap delete button",
+     "expect": "Overlay clip is removed"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show overlay tools"
+    },
+    {
+     "action": "Tap \"Video\"",
+     "expect": "Enter Add Media page"
+    },
+    {
+     "action": "Select the 00:30 720p 30fps video",
+     "expect": "Import the video as an overlay"
+    },
+    {
+     "action": "Tap the 00:30 720p 30fps overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the source label",
+     "expect": "Show \"30fps · 720p\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"fps\"",
+     "expect": "\"30fps\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check \"Resolution\"",
+     "expect": "\"720p\" is selected",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the preview time",
+     "expect": "Show \"00:00/00:30\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the 00:30 720p 30fps overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap delete button",
+     "expect": "Overlay clip is removed"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show overlay tools"
+    },
+    {
+     "action": "Tap \"Video\"",
+     "expect": "Enter Add Media page"
+    },
+    {
+     "action": "Select the 3.2 s 720p 30fps video",
+     "expect": "Import the video as an overlay"
+    },
+    {
+     "action": "Tap the 3.2 s overlay clip",
+     "expect": "Clip is selected"
+    },
+    {
+     "action": "Tap \"Enhance\"",
+     "expect": "Show \"AI Video Enhance\" tool",
+     "cases": [
+      "TC-369"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter AI Video Enhance room",
+     "cases": [
+      "TC-369"
+     ]
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"4\"",
+     "cases": [
+      "TC-369"
+     ]
+    },
+    {
+     "action": "Check the CTA",
+     "expect": "\"Enhance\" button is enabled",
+     "cases": [
+      "TC-369"
+     ]
+    },
+    {
+     "action": "Check \"Selected Length\" of the 00:30 720p video",
+     "expect": "Showed \"00:30\"",
+     "cases": [
+      "TC-365"
+     ]
+    },
+    {
+     "action": "Check the price of the 00:30 720p video",
+     "expect": "Showed \"30\"",
+     "cases": [
+      "TC-365"
+     ]
+    }
+   ]
+  }
+ ],
+ "partial": [
+  {
+   "case": "TC-223",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p)"
+  },
+  {
+   "case": "TC-224",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-226",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-221",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-227",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-228",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-222",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-229",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-230",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-220",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-231",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-232",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-233",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-234",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-235",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-236",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-237",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-238",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-219",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-239",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-240",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-241",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-242",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-243",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-244",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-245",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-246",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-247",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-248",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-249",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-250",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-251",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-252",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-253",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-254",
+   "why": "Walked to the row before 「Enhance」 (chips, charge line, price); what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p); the 1 s price after the trim is checked once, on TC-223"
+  },
+  {
+   "case": "TC-356",
+   "why": "From the AI Magic entry the walk stops before 「Enhance」 (price 4, CTA enabled); cancel, leave, keep uploading and what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p)"
+  },
+  {
+   "case": "TC-362",
+   "why": "From the clip toolbar the walk stops before 「Enhance」; not checked: the clip replaced by the result, 「Applied Video Enhance」, and 「Add to Timeline」 opening the original project (open question Q-11 on 2611251)"
+  },
+  {
+   "case": "TC-369",
+   "why": "From the PIP Video toolbar the walk stops before 「Enhance」; not checked: the overlay clip replaced by the result, 「Applied Video Enhance」, and 「Add to Timeline」 opening the original project (open question Q-11 on 2611251)"
+  },
+  {
+   "case": "TC-143",
+   "why": "The card turning completed in place is not watched: the one task completes while the walk waits on the launcher for TC-130; its completed card, 「View」, back and thumbnail are checked"
+  },
+  {
+   "case": "TC-113",
+   "why": "Needs a tap of 「Enhance」 of its own, cancelled with 「Leave」 during the upload (4 credits, no task): the only tap besides the one generation"
+  },
+  {
+   "case": "TC-152",
+   "why": "Judged on the 3.2 s clip enhanced at 1080p instead of a 01:30 1080p source, so the saved length checked is 3.2 s"
+  }
+ ],
+ "left_out": [
+  {
+   "case": "TC-042",
+   "why": "The check is whether the Preview frame follows the right handle while the finger is still dragging (read from a screen recording, frame by frame); an Appium drag is one blocking gesture, so a script cannot sample the frame during it"
+  },
+  {
+   "case": "TC-214",
+   "why": "Same as TC-042 for the left handle: the lag during the drag is judged from recorded frames, which a script step cannot read mid-gesture"
+  },
+  {
+   "case": "TC-095",
+   "why": "Buys the Pro subscription on the Google Play payment sheet; automated tests do not make purchases, and the account would stay Pro for every later Free case"
+  }
+ ]
+}

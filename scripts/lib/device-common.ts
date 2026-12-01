@@ -18,6 +18,22 @@ export function logActivity(runDir: string, cmd: string, args: string[]) {
   try { appendFileSync(join(runDir, 'activity.log'), `${new Date().toISOString()} ${cmd} ${args.join(' ').slice(0, 80)}\n`); } catch {}
 }
 
+// What a run did on the phone, one JSON line per action in <run dir>/actions.jsonl, for the conversion to automated tests
+// (at-conversion skill, scripts/at.ts): the case running (`case ID`), the command with its whole arguments, and the
+// element it pressed or found as the page source had it (resource-id, text, content-desc, class, frame; `of` / `index`
+// when several elements share the id; `label` = the first text inside an element that has none; `click` = the clickable
+// element around a tapped spot). activity.log keeps only the first 80 characters and no element. Recording never fails
+// a command; CASEBOOK_NO_ACTION_LOG=1 turns it off.
+export type ActionEl = { id?: string; text?: string; desc?: string; cls?: string; box?: number[]; of?: number; index?: number; label?: string; flags?: string; click?: ActionEl };
+export function logAction(runDir: string, cmd: string, args: string[], el?: ActionEl, note?: string) {
+  if (process.env.CASEBOOK_NO_ACTION_LOG) return;
+  try {
+    let kase = ''; try { kase = readFileSync(join(runDir, '.case'), 'utf8').trim(); } catch {}
+    const trim = (e?: ActionEl): ActionEl | undefined => e && Object.fromEntries(Object.entries(e).filter(([, v]) => v !== '' && v !== undefined).map(([k, v]) => [k, k === 'click' ? trim(v as ActionEl) : v]));
+    appendFileSync(join(runDir, 'actions.jsonl'), JSON.stringify({ at: new Date().toISOString(), ...(kase ? { case: kase } : {}), cmd, args, ...(el ? { el: trim(el) } : {}), ...(note ? { note } : {}) }) + '\n');
+  } catch {}
+}
+
 // W3C WebDriver calls against the Appium server at `base`, for the session id stored in `sidFile`.
 export function webdriver(base: string, sidFile: string) {
   async function call(method: string, path: string, body?: unknown, timeout = 300_000) {

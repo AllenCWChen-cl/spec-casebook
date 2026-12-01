@@ -1,0 +1,719 @@
+{
+  "feature": "pdr/video-enhance",
+  "platform": "android",
+  "priorities": [
+    "P1"
+  ],
+  "table_version": 16,
+  "order_from": "2026-11-26-r4-full",
+  "failed": "include",
+  "made": "2026-12-01",
+  "cases": [
+    {
+      "id": "TC-001",
+      "priority": "P1",
+      "section": "Entry points",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-010",
+      "priority": "P1",
+      "section": "Demo page",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-020",
+      "priority": "P1",
+      "section": "Add Media",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-003",
+      "priority": "P1",
+      "section": "Entry points",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-090",
+      "priority": "P1",
+      "section": "Eligibility and purchase",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-i",
+      "ebugs": []
+    },
+    {
+      "id": "TC-095",
+      "priority": "P1",
+      "section": "Eligibility and purchase",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-i",
+      "ebugs": []
+    },
+    {
+      "id": "TC-033",
+      "priority": "P1",
+      "section": "Panel layout and first-run bubble",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-b",
+      "ebugs": [
+        "DRA262611P0074"
+      ]
+    },
+    {
+      "id": "TC-040",
+      "priority": "P1",
+      "section": "Trim and selected length",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-042",
+      "priority": "P1",
+      "section": "Trim and selected length",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-214",
+      "priority": "P1",
+      "section": "Trim and selected length",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-050",
+      "priority": "P1",
+      "section": "Default settings",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-052",
+      "priority": "P1",
+      "section": "Default settings",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": [
+        "DRA262611P0115"
+      ]
+    },
+    {
+      "id": "TC-053",
+      "priority": "P1",
+      "section": "Default settings",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-056",
+      "priority": "P1",
+      "section": "Default settings",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-057",
+      "priority": "P1",
+      "section": "Default settings",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-070",
+      "priority": "P1",
+      "section": "Mode length limit",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-071",
+      "priority": "P1",
+      "section": "Mode length limit",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-073",
+      "priority": "P1",
+      "section": "Mode length limit",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-274",
+      "priority": "P1",
+      "section": "Mode length limit",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-c",
+      "ebugs": [
+        "DRA262611P0075"
+      ]
+    },
+    {
+      "id": "TC-080",
+      "priority": "P1",
+      "section": "Credit price",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-091",
+      "priority": "P1",
+      "section": "Eligibility and purchase",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-110",
+      "priority": "P1",
+      "section": "Generating and cancel",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-e",
+      "ebugs": [
+        "DRA262611P0078"
+      ]
+    },
+    {
+      "id": "TC-111",
+      "priority": "P1",
+      "section": "Generating and cancel",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-113",
+      "priority": "P1",
+      "section": "Generating and cancel",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-114",
+      "priority": "P1",
+      "section": "Generating and cancel",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-130",
+      "priority": "P1",
+      "section": "Background task and notifications",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-131",
+      "priority": "P1",
+      "section": "Background task and notifications",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-143",
+      "priority": "P1",
+      "section": "Recent task",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-150",
+      "priority": "P1",
+      "section": "Result",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-152",
+      "priority": "P1",
+      "section": "Result",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-f",
+      "ebugs": [
+        "DRA262611P0096"
+      ]
+    },
+    {
+      "id": "TC-153",
+      "priority": "P1",
+      "section": "Result",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-223",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-225",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-224",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-226",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-221",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-227",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-228",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-222",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-229",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-230",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-220",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-231",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-232",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-233",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-234",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-235",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-236",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-237",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g1",
+      "ebugs": []
+    },
+    {
+      "id": "TC-238",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-219",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-239",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-240",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-241",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-242",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-243",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-244",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-245",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-246",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-247",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-248",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-249",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-250",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-251",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-252",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-253",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-254",
+      "priority": "P1",
+      "section": "Setting combinations",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-g2",
+      "ebugs": []
+    },
+    {
+      "id": "TC-353",
+      "priority": "P1",
+      "section": "Entry › AI Magic tab › AI Enhance › AI Video Enhance",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-j",
+      "ebugs": [
+        "DRA262611P0076"
+      ]
+    },
+    {
+      "id": "TC-356",
+      "priority": "P1",
+      "section": "Entry › AI Magic tab › AI Enhance › AI Video Enhance",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-j",
+      "ebugs": [
+        "DRA262611P0096"
+      ]
+    },
+    {
+      "id": "TC-358",
+      "priority": "P1",
+      "section": "Entry › Editor › main-track video › Enhance › Video Enhance",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-j",
+      "ebugs": [
+        "DRA262611P0076"
+      ]
+    },
+    {
+      "id": "TC-362",
+      "priority": "P1",
+      "section": "Entry › Editor › main-track video › Enhance › Video Enhance",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-j",
+      "ebugs": []
+    },
+    {
+      "id": "TC-364",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP video › Enhance › Video Enhance",
+      "result": "Pass",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-j",
+      "ebugs": []
+    },
+    {
+      "id": "TC-365",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP video › Enhance › Video Enhance",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-j",
+      "ebugs": [
+        "DRA262611P0076"
+      ]
+    },
+    {
+      "id": "TC-369",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP video › Enhance › Video Enhance",
+      "result": "Fail",
+      "run": "2026-11-26-r4-full",
+      "segment": "R4-j",
+      "ebugs": []
+    }
+  ],
+  "not_ready": [
+    {
+      "case": "TC-096",
+      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-170",
+      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-171",
+      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-173",
+      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-352",
+      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
+    }
+  ]
+}

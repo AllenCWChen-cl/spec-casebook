@@ -12,6 +12,12 @@ adb serial HQ61563393, Android 12, 1080 × 2520; setup in README › Android pho
   flags`; `id` takes a resource-id (short or `<pkg>:id/…`), `lbl` / `tapif` / `waitfor` match text or content-desc.
   PowerDirector's accessibility ids are content-descs starting `[AID]` (e.g. `[AID]IAP_Back`). Recipes go in
   `library/<product>/<feature>/android/recipes/`.
+- **Every action is recorded for the AT conversion (user, 2026-12-01).** Each press, gesture, text entry, wait and
+  check is appended to `<run dir>/actions.jsonl` with the case running and the element it hit (resource-id, text,
+  content-desc, class, frame); the `at-conversion` skill writes the automated tests' locators from it. So name every
+  row with `case <ID>` before its first step, and press by `id` or `lbl` where the element has one: `tap X Y` still
+  works (it reads the page source first to name the element under the spot) but costs that read and records nothing
+  when the spot has no named element.
 - **Drags taken as taps (2026-10-30, REQ-066).** `drag` (one Appium action) and `adb input swipe` reach some views as a
   tap: the AI Mini Drama description box opened its editor instead of scrolling. Use `fingerdrag X1 Y1 X2 Y2 [steps]`
   (adb `input motionevent` DOWN, moves ~100 ms apart, UP) for text that scrolls inside its own box, and before

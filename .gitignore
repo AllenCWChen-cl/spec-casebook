@@ -141,3 +141,8 @@ zh-work/
 # (config/at-credentials.json, lib/at-results.ts). Only the *.example.json templates are shared.
 config/*
 !config/*.example.json
+
+# at-conversion (scripts/at.ts): the per-case and per-step briefs are generated from the runs each time; the selection,
+# flow, checklist and code are kept
+library/*/*/*/at/material.md
+library/*/*/*/at/steps.md
