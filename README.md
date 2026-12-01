@@ -841,6 +841,12 @@ one from a fresh branch.
 - **An approved table edited by hand**: `cases.csv` changes only together with its `manifest.json`, through the review
   page's Save.
 
+**Leave nothing undecided (user, 2026-12-01).** Before a commit and push, go through everything `git status` lists,
+not only your task's files. Each change or untracked file is either committed, or moved to the Trash when it is
+throwaway (helper scripts, raw dumps you can regenerate), or kept local by a `.gitignore` rule when the rules above
+keep it on this computer. Only the files of a task that is still running (a run on a phone, a segment still
+writing) stay as they are. After the push, `git status` should be empty apart from those.
+
 **Before you push, bring your branch up to date with main**, because two people often touch the same feature:
 
 - **Rebase on `origin/main`** (`git fetch origin && git rebase origin/main`) and resolve every conflict. For generated

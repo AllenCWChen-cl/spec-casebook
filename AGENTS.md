@@ -379,6 +379,12 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   renumbered (README › *Before you push or open a PR*).
 - **Commit and push (user, 2026-10-27).** "Commit and push" (or "push") means push to `origin` right after the
   commit, with no second confirmation; a plain "commit" stays local.
+  **Nothing left over (user, 2026-12-01):** every change and untracked file in the working tree is decided, not
+  just the task's own: committed, or discarded (moved to the Trash, never `rm`), or made local by a `.gitignore`
+  rule when the repo's rules keep it on this computer (logs, screenshots, the newest run's media). Only files of a
+  task still running (a device run, a segment being written) are left alone and named. Large or generated files are
+  summarised or kept local, never committed to bloat the repo; the push ends with `git status` empty except for those
+  (README › *Before you push or open a PR*).
 - **Stall watchdog, no polling (user, 2026-11-23).** Every segment runs beside a background
   `scripts/run-watchdog.ts <run dir>` that exits on a new checkpoint (DONE) or 20 min without run-folder activity
   (STALL); the orchestrator never polls a segment, and a stall is checked against usage before the segment is stopped
