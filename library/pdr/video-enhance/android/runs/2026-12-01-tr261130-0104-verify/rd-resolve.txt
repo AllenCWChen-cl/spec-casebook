@@ -1,0 +1,408 @@
+==============================================================================
+DRA262610P0329  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The generated character looks were written into the character slots and the cast reply was posted to the chat before Confirm, and closing the "Your characters are ready" sheet only hid it, so nothing was undone.
+  Solution / Workaround:
+    Closing the ready sheet without Confirm (X, back, outside tap or swipe) now discards the generated looks and restores the cast, and the cast reply is held until Confirm; Confirm works as before.
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama Choose Character: the "Your characters are ready" sheet, Leave from the character room, and the chat reply after Generate.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3373
+==============================================================================
+DRA262610P0331  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The chat collapsed any question with more answers than recommended ones behind "More ideas", so a change-character question with three candidates showed only one chip.
+  Solution / Workaround:
+    Questions with two to four answers now show all answers with no "More ideas"; longer lists still collapse as before. The question wording comes from the AI engine and is not changed.
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama chat answer chips for every clarifying question (story, character, style, video settings) with two to four answers.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3412
+==============================================================================
+DRA262610P0339  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The delete-character dialog body used developer-written text with an extra sentence instead of the spec text.
+  Solution / Workaround:
+    The dialog body now reads "This character will be permanently deleted and can't be recovered.", as in the spec; the title and buttons are unchanged.
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama delete-character confirmation dialog.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3416
+==============================================================================
+DRA262610P0340  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    Storyboard and video generation showed a generic thinking message and a fixed scene title instead of the stage messages in the spec, and the video card had no label.
+  Solution / Workaround:
+    Storyboard and video generation now show the spec stage messages ("Preparing your scenes…", "Creating your storyboard…", "Making your video…"); credit charge timing is server billing and is not changed.
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama storyboard and video generation progress messages.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3301
+==============================================================================
+DRA262610P0346  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    Opening a drama from History could restore the chat at the outline instead of the latest stage; the scroll-restore logic was changed by the DRA262610P0350 and DRA262610P0296 fixes.
+  Solution / Workaround:
+    Fixed by #3142 and #3162; not reproducible on develop (6 of 6 opens landed on the latest stage). QA to re-verify on a build that contains both.
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama: open a drama from History (chat scroll position, down-arrow button).
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3142 https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3162
+==============================================================================
+DRA262610P0351  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    Returning to the chat from History, Choose Character or Full Edit could leave the chat scrolled away from the newest message; the same scroll-restore path was fixed by DRA262610P0350.
+  Solution / Workaround:
+    Fixed by #3142; not reproducible on develop (UI test passes). QA to re-verify with a real drama on a build that contains #3142.
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama: back from History, Choose Character and Full Edit to the chat (scroll position, down-arrow button).
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3142
+==============================================================================
+DRA262610P0417  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    When the user left a scene regenerate, the cancelled turn was treated as a failure, so the app showed a debug failure toast and a generic server-error toast.
+  Solution / Workaround:
+    A regenerate the user stops is no longer treated as a failure and shows no error toast; a real failure, such as being offline, still shows the error as before.
+  Function / Behavior / OS / HW might impact:
+    AI Mini Drama scene image regenerate and video room refilm when the user taps X and then Leave anyway.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3544
+==============================================================================
+DRA262611P0077  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    Enhance did not check the network, and a failed credit or price query ended without any message.
+  Solution / Workaround:
+    Check the network when Enhance is tapped and show the no-network toast; show the server-error toast when the credit or price query fails, without charging.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects Video Enhance only: tapping Enhance with no network or a failed credit query, the upload dialog timing, Leave during upload, and failed cards in its Recent page; other features' Recent cards are unchanged.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3653
+==============================================================================
+DRA262611P0079  —  1 resolve note(s)   resolved in 2611301
+  newest:
+  Root cause:
+    AI Video Enhance created its charged session before transcoding and uploading the video, so leaving with Home during "Video uploading" and then losing the network charged 30 credits for a task that never reached the server.
+  Solution / Workaround:
+    The video is now transcoded first and the charged session is created only right before upload, so a task that never uploads is not charged; a failure after the session is created is still refunded by the server.
+  Function / Behavior / OS / HW might impact:
+    AI Video Enhance Setup Generate flow: transcode, credit charge and upload, including Home, Cancel and network loss during upload.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3568
+==============================================================================
+DRA262611P0083  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    Leaving during upload left the task in the upload-failed state with no source video, so the card showed a blank thumbnail and Retry.
+  Solution / Workaround:
+    Mark a task left during upload as failed after its upload stops, keep the source video path on the task, and show Video Enhance failed cards per Figma: source frame with the Error mask, date only and View Details; add unit tests.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects Video Enhance only: tapping Enhance with no network or a failed credit query, the upload dialog timing, Leave during upload, and failed cards in its Recent page; other features' Recent cards are unchanged.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3653
+==============================================================================
+DRA262611P0086  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The Demo page description string was changed to AI Reframe's text in the Video Enhance redesign.
+  Solution / Workaround:
+    Add a new Video Enhance description string and use it on the Demo page; the old string is kept for the old flow.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects Video Enhance only: the Demo page text, opening it from the Timeline with a clip over 8:00, and picking videos over 4K in Add Media; other shortcuts keep the convert-to-Full-HD dialog.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3655
+==============================================================================
+DRA262611P0093  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The length limit bubble was anchored above the Selected Length info icon, so it was drawn over the Preview bar and hid the preview time and play button; it also could not point at the trim handle that was stopped.
+  Solution / Workaround:
+    The limit bubble now drops down below the thumbnail strip with its arrow on the stopped trim handle, as the PM asked, and still closes after 3 seconds; the other bubbles are unchanged.
+  Function / Behavior / OS / HW might impact:
+    AI Video Enhance setup trim track: Standard "Up to 8 minutes" and Professional "Up to 2m 30s" limit bubbles.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3641
+==============================================================================
+DRA262611P0099  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    Opening Video Enhance from the Timeline did not check the clip length.
+  Solution / Workaround:
+    From the Timeline, a clip over 8:00 shows "Split clips longer than 8 minutes first" and does not open the panel.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects Video Enhance only: the Demo page text, opening it from the Timeline with a clip over 8:00, and picking videos over 4K in Add Media; other shortcuts keep the convert-to-Full-HD dialog.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3655
+==============================================================================
+DRA262611P0101  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    Add Media offered every shortcut, Video Enhance included, the convert-to-Full-HD dialog for videos over 4K.
+  Solution / Workaround:
+    In Add Media for Video Enhance, videos over 4K are greyed out and tapping one shows "This video isn't supported. Try one up to 4K."; add unit tests.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects Video Enhance only: the Demo page text, opening it from the Timeline with a clip over 8:00, and picking videos over 4K in Add Media; other shortcuts keep the convert-to-Full-HD dialog.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3655
+==============================================================================
+DRA262611P0117  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The full-screen player rounds the total length down to whole seconds, while AI Video Enhance rounds lengths up, so a 150.033 s source showed 02:30.
+  Solution / Workaround:
+    The full-screen player opened from the AI Video Enhance setup page now rounds the total length up, so it shows 02:31; the Editor and other previewers are unchanged.
+  Function / Behavior / OS / HW might impact:
+    AI Video Enhance setup page expanded source player total time label.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3575
+==============================================================================
+DRA262611P0225  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The AIGC Watermark dialog appeared after the Produce sheet instead of before it when exporting a project with AI-generated clips.
+  Solution / Workaround:
+    Fixed by #3267 (the dialog now appears over the editor before the Produce sheet); not reproducible on develop. QA to re-verify.
+  Function / Behavior / OS / HW might impact:
+    Editor Export with AI-generated clips and Remove AIGC Watermark off.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3267
+==============================================================================
+DRA262611P0277  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The rate line under the CTA used a single string with "credits", so a rate of 1 also read in the plural.
+  Solution / Workaround:
+    Use a new plural string, so a rate of 1 reads "Charge 1 credit per second" and higher rates keep "credits".
+  Function / Behavior / OS / HW might impact:
+    Only the rate line under the Video Enhance panel's Enhance button.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3658
+==============================================================================
+DRA262611P0280  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The panel title was limited to 189 dp on one line, so a longer translation was cut off with "…".
+  Solution / Workaround:
+    The title fills the space from ‹ to the credit pill and wraps to a second line when needed, like the other AI features' titles; the top bar grows to fit two lines.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects only the Video Enhance panel's title bar: long translated titles now wrap to two lines and push the Preview down slightly.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660
+==============================================================================
+DRA262611P0281  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The fps chips used the translated "fps" string, which is long in Russian and wraps to two lines.
+  Solution / Workaround:
+    The fps chips show "30fps / 60fps / 120fps" untranslated in every language, as PM decided.
+  Function / Behavior / OS / HW might impact:
+    Video Enhance panel fps chips (all languages).
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660
+==============================================================================
+DRA262611P0282  —  1 resolve note(s)   resolved in 16.9.0.2611271
+  newest:
+  Root cause:
+    The panel title was limited to 189 dp on one line, so a longer translation was cut off with "…".
+  Solution / Workaround:
+    The title fills the space from ‹ to the credit pill and wraps to a second line when needed, like the other AI features' titles; the top bar grows to fit two lines.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects only the Video Enhance panel's title bar: long translated titles now wrap to two lines and push the Preview down slightly.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660
+==============================================================================
+DRA262611P0283  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    The panel title was limited to 189 dp on one line, so a longer translation was cut off with "…".
+  Solution / Workaround:
+    The title fills the space from ‹ to the credit pill and wraps to a second line when needed, like the other AI features' titles; the top bar grows to fit two lines.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects only the Video Enhance panel's title bar: long translated titles now wrap to two lines and push the Preview down slightly.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660
+==============================================================================
+DRA262611P0284  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    The panel title was limited to 189 dp on one line; the fps chip string is long in Thai; the clip toolbar label was not reduced for Thai.
+  Solution / Workaround:
+    The title wraps to two lines; the fps chips are untranslated; Thai uses a slightly smaller clip toolbar label.
+  Function / Behavior / OS / HW might impact:
+    Video Enhance panel title and fps chips; Timeline clip toolbar labels in Thai.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660
+==============================================================================
+DRA262611P0285  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    The panel title was limited to 189 dp on one line, so a longer translation was cut off with "…".
+  Solution / Workaround:
+    The title fills the space from ‹ to the credit pill and wraps to a second line when needed, like the other AI features' titles; the top bar grows to fit two lines.
+  Function / Behavior / OS / HW might impact:
+    Low. Affects only the Video Enhance panel's title bar: long translated titles now wrap to two lines and push the Preview down slightly.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660
+==============================================================================
+DRA262611P0286  —  1 resolve note(s)   resolved in 2611301
+  newest:
+  Root cause:
+    [Why ]extra apostrophe
+  Solution / Workaround:
+    [How ]Remove them
+  Function / Behavior / OS / HW might impact:
+    Please help check if the fixing matches the expectation. Thanks a lot!
+    Affected language(s): nld, ara, trk
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/doc-powerdirector-android/commit/d3fdb6f837d47c058330723970cfa23b19fbdbe0
+==============================================================================
+DRA262611P0287  —  1 resolve note(s)   resolved in 2611301
+  newest:
+  Root cause:
+    String updates and translation maintenance.
+  Solution / Workaround:
+    [How ]Updated to:
+    Weet je zeker dat je deze pagina wilt verlaten?
+  Function / Behavior / OS / HW might impact:
+    Please help check if the fixing matches the expectation. Thanks a lot!
+    Affected language(s): nld
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/doc-powerdirector-android/commit/0f9349c1b7d8f21b9324c340bdc11d205f4ed3ff
+==============================================================================
+DRA262611P0290  —  1 resolve note(s)   resolved in 2611301
+  newest:
+  Root cause:
+    New strings added and they need translation.
+  Solution / Workaround:
+    Translated to all languages requested.
+    
+    \values\strings.xml(4569):     <string name="cine_story_view_photo_tips">View photo tips</string>
+    \values-ar\strings.xml(4580):     <string name="cine_story_view_photo_tips">عرض نصائح الصور</string>
+    \values-da\strings.xml(4568):     <string name="cine_story_view_photo_tips">Vis fototips</string>
+    \values-de\strings.xml(4593):     <string name="cine_story_view_photo_tips">Foto-Tipps anzeigen</string>
+    \values-es\strings.xml(4592):     <string name="cine_story_view_photo_tips">Ver consejos para fotos</string>
+    \values-es-rMX\strings.xml(4567):     <string name="cine_story_view_photo_tips">Ver consejos de foto</string>
+    \values-fa\strings.xml(4569):     <string name="cine_story_view_photo_tips">مشاهده نکات عکس</string>
+    \values-fr\strings.xml(4596):     <string name="cine_story_view_photo_tips">Voir les conseils photo</string>
+    \values-he\strings.xml(4568):     <string name="cine_story_view_photo_tips">הצגת טיפים לתמונות</string>
+    \values-hi\strings.xml(4566):     <string name="cine_story_view_photo_tips">फ़ोटो टिप्स देखें</string>
+    \values-in\strings.xml(4570):     <string name="cine_story_view_photo_tips">Lihat tips foto</string>
+    \values-it\strings.xml(4591):     <string name="cine_story_view_photo_tips">Suggerimenti per foto</string>
+    \values-ja\strings.xml(4595):     <string name="cine_story_view_photo_tips">画像のヒントを見る</string>
+    \values-ko\strings.xml(4591):     <string name="cine_story_view_photo_tips">사진 팁을 보세요</string>
+    \values-ms\strings.xml(4566):     <string name="cine_story_view_photo_tips">Lihat petua foto</string>
+    \values-nb\strings.xml(4568):     <string name="cine_story_view_photo_tips">Se tips for bilder</string>
+    \values-nl\strings.xml(4572):     <string name="cine_story_view_photo_tips">Bekijk fototips</string>
+    \values-pl\strings.xml(4568):     <string name="cine_story_view_photo_tips">Zobacz wskazówki dotyczące zdjęć</string>
+    \values-pt-rBR\strings.xml(4570):     <string name="cine_story_view_photo_tips">Ver dicas de foto</string>
+    \values-ru\strings.xml(4571):     <string name="cine_story_view_photo_tips">Просмотреть советы по фото</string>
+    \values-sv\strings.xml(4568):     <string name="cine_story_view_photo_tips">Visa fototips</string>
+    \values-th\strings.xml(4568):     <string name="cine_story_view_photo_tips">ดูเคล็ดลับภาพถ่าย</string>
+    \values-tr\strings.xml(4572):     <string name="cine_story_view_photo_tips">Fotoğraf ipuçlarını görüntüle</string>
+    \values-uk\strings.xml(4568):     <string name="cine_story_view_photo_tips">Переглянути поради щодо фото</string>
+    \values-vi\strings.xml(4578):     <string name="cine_story_view_photo_tips">Xem mẹo ảnh</string>
+    \values-zh-rCN\strings.xml(4591):     <string name="cine_story_view_photo_tips">查看照片提示</string>
+    \values-zh-rHK\strings.xml(4591):     <string name="cine_story_view_photo_tips">查看相片提示</string>
+    \values-zh-rTW\strings.xml(4591):     <string name="cine_story_view_photo_tips">查看相片提示</string>
+    
+    \values\strings.xml(4570):     <string name="cine_story_photo_tips_description">For best results with the %1$s template, follow this advice:</string>
+    \values-ar\strings.xml(4581):     <string name="cine_story_photo_tips_description">للحصول على أفضل النتائج عند استخدام قالب %1$s، يرجى اتباع هذه النصائح:</string>
+    \values-da\strings.xml(4569):     <string name="cine_story_photo_tips_description">For de bedste resultater med %1$s-skabelonen, følg dette råd:</string>
+    \values-de\strings.xml(4594):     <string name="cine_story_photo_tips_description">Um bestmögliche Ergebnisse mit der %1$s-Vorlage zu erzielen, beachten Sie Folgendes:</string>
+    \values-es\strings.xml(4593):     <string name="cine_story_photo_tips_description">Para optimizar los resultados con la plantilla %1$s, sigue estas recomendaciones:</string>
+    \values-es-rMX\strings.xml(4568):     <string name="cine_story_photo_tips_description">Para obtener mejores resultados con la plantilla %1$s, sigue estos consejos:</string>
+    \values-fa\strings.xml(4570):     <string name="cine_story_photo_tips_description">برای بهترین نتیجه با قالب %1$s، این توصیه‌ها را دنبال کنید:</string>
+    \values-fr\strings.xml(4597):     <string name="cine_story_photo_tips_description">Pour un résultat optimal avec le modèle %1$s, suivez ces conseils :</string>
+    \values-he\strings.xml(4569):     <string name="cine_story_photo_tips_description">לקבלת התוצאות הטובות ביותר עם תבנית %1$s, כדאי לפעול לפי ההמלצות הבאות:</string>
+    \values-hi\strings.xml(4567):     <string name="cine_story_photo_tips_description">बेहतरीन परिणामों के लिए, %1$s टेम्पलेट के साथ इस सलाह का पालन करें:</string>
+    \values-in\strings.xml(4571):     <string name="cine_story_photo_tips_description">Untuk memperoleh hasil terbaik dengan templat %1$s, ikuti saran ini:</string>
+    \values-it\strings.xml(4592):     <string name="cine_story_photo_tips_description">Per ottenere i migliori risultati con il modello %1$s, segui questo consiglio:</string>
+    \values-ja\strings.xml(4596):     <string name="cine_story_photo_tips_description">%1$s テンプレートでより良い結果を得るためのヒント:</string>
+    \values-ko\strings.xml(4592):     <string name="cine_story_photo_tips_description">최상의 결과를 얻으려면 %1$s 템플릿을 사용할 때 이 조언을 따르십시오:</string>
+    \values-ms\strings.xml(4567):     <string name="cine_story_photo_tips_description">Untuk memperoleh hasil terbaik dengan templat %1$s, ikut nasihat ini:</string>
+    \values-nb\strings.xml(4569):     <string name="cine_story_photo_tips_description">For best mulig resultat med %1$s-malen, følg dette rådet:</string>
+    \values-nl\strings.xml(4573):     <string name="cine_story_photo_tips_description">Volg dit advies voor het beste resultaat met het %1$s-sjabloon:</string>
+    \values-pl\strings.xml(4569):     <string name="cine_story_photo_tips_description">Aby uzyskać najlepsze wyniki przy użyciu szablonu %1$s, postępuj zgodnie z tą radą:</string>
+    \values-pt-rBR\strings.xml(4571):     <string name="cine_story_photo_tips_description">Para melhores resultados com o modelo %1$s, siga essas dicas:</string>
+    \values-ru\strings.xml(4572):     <string name="cine_story_photo_tips_description">Для достижения наилучших результатов при использовании шаблона %1$s следуйте этим рекомендациям:</string>
+    \values-sv\strings.xml(4569):     <string name="cine_story_photo_tips_description">För bästa resultat med mallen %1$s, följ detta råd:</string>
+    \values-th\strings.xml(4569):     <string name="cine_story_photo_tips_description">เพื่อผลลัพธ์ที่ดีที่สุดในการใช้แม่แบบ %1$s โปรดปฏิบัติตามคำแนะนำนี้:</string>
+    \values-tr\strings.xml(4573):     <string name="cine_story_photo_tips_description">En iyi sonuçlar için %1$s şablonu ile şu önerileri izleyin:</string>
+    \values-uk\strings.xml(4569):     <string name="cine_story_photo_tips_description">Для найкращих результатів під час використання шаблону %1$s дотримуйтеся цих порад:</string>
+    \values-vi\strings.xml(4579):     <string name="cine_story_photo_tips_description">Để có kết quả tốt nhất với mẫu %1$s, hãy làm theo lời khuyên sau:</string>
+    \values-zh-rCN\strings.xml(4592):     <string name="cine_story_photo_tips_description">要使用 %1$s 模板取得最佳效果，请参考以下建议：</string>
+    \values-zh-rHK\strings.xml(4592):     <string name="cine_story_photo_tips_description">為求在 %1$s 範本中達到最佳效果，請參考以下建議：</string>
+    \values-zh-rTW\strings.xml(4592):     <string name="cine_story_photo_tips_description">為求在 %1$s 範本中達到最佳效果，請參考以下建議：</string>
+  Function / Behavior / OS / HW might impact:
+    Please help check if the fixing matches the expectation. Thanks a lot!
+    Affected language(s): all
+  Changeset (SVN number or Trac / Git URL):
+    —
+==============================================================================
+DRA262611P0292  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    A failed task's card in Recent only changed its button (View Details); its thumbnail stayed the grey placeholder, and the source video path was not kept on the task, so there was no frame to show.
+  Solution / Workaround:
+    Keep the source video path on the task and, for every failed status, show Video Enhance's failed card per Figma: the source frame with the "Error" mask, the date only (no duration), and View Details. Fixed in the same change as DRA262611P0083.
+  Function / Behavior / OS / HW might impact:
+    Video Enhance's Recent page: failed task cards (thumbnail, date line, View Details button). Other features' Recent cards are unchanged.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3653
+==============================================================================
+DRA262611P0293  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    View Details on a failed card (ApplyFail) went to the shared support dialog "Need Help?", and on a ClientError card it opened nothing, so neither said the credits were refunded.
+  Solution / Workaround:
+    Open the refund dialog "An Error Has Occurred / Credits have been refunded…" for ApplyFail and ClientError cards, as the other failed Video Enhance cards do; add unit tests.
+  Function / Behavior / OS / HW might impact:
+    View Details on failed Video Enhance task cards in Recent only.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3757
+==============================================================================
+DRA262611P0320  —  1 resolve note(s)   resolved in 2611301
+  newest:
+  Root cause:
+    [What] DRA262611P0320
+    [Why ] String updates and translation maintenance.
+  Solution / Workaround:
+    [How ] Updated TRK
+    
+        <string name="ai_scene_recommendation">Öneri</string>
+        <string name="ai_video_anime_recommendation">Öneri</string>
+  Function / Behavior / OS / HW might impact:
+    Please help check if the fixing matches the expectation. Thanks a lot!
+    Affected language(s): trk
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/doc-powerdirector-android/commit/3734be47558810ebdd2fbbadc6c5b7c6ad7bfb38
+==============================================================================
+DRA262611P0338  —  1 resolve note(s)   resolved in 2611271
+  newest:
+  Root cause:
+    The Mode bubble copy still used the earlier wording; Design changed it to "up to 08:00" / "up to 02:30" on 2026-11-26
+  Solution / Workaround:
+    Please verify all languages when the doc team updates the strings.
+  Function / Behavior / OS / HW might impact:
+    Only the English text of the Video Enhance Mod
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3764
+==============================================================================
+DRA262611P0355  —  1 resolve note(s)   resolved in 2611301
+  newest:
+  Root cause:
+    The shared Recent Tasks Back handler navigated away even when multiselect was active.
+  Solution / Workaround:
+    Make Back cancel multiselect before navigating; add a unit test.
+  Function / Behavior / OS / HW might impact:
+    Low. This changes Back behavior in multiselect across screens using the shared Recent Tasks activity.
+  Changeset (SVN number or Trac / Git URL):
+    https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3806

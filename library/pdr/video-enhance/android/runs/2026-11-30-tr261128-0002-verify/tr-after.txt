@@ -1,0 +1,98 @@
+TR261128-0002  —  16.9.0.2611271 (Deluxe) for CyberLink 9L+RUS+IDN+PTB+THA+HIN+MAY+VIE+NLD+ARA+TUR (R9)
+  Status   Assigned / None
+  Product  PowerDirector Mobile for Android  ·  Generic v16.9
+  Build    PowerDirector Mobile for Android: 16.9.0.2611271
+  Owner    SR_AUTO   Tester ALLENCW_CHEN,ANGOL_HUANG,SAM_CHANG,ETHAN_HSU
+  Due      2026-12-02
+
+  0 eBug(s) found on this TR:
+
+  88 eBug(s) attached for verify:
+    DRA261007-0001   TRCreated        PDR-A 16.7.3 - [AIFound][UX] Text to Video: Generate shows Upgrade to   NOT verified
+    DRA262608-0106   TRCreated        PDR-A 16.6.0 - [AIFound][UX] Credit Details: future expiry date is lab  NOT verified
+    DRA262608-0172   TRCreated        PDR-A 16.6.0 - [AIFound][UI] AI Video Upscaler: length displays as 02:  NOT verified
+    DRA262608-0175   TRCreated        PDR-A 16.6.0 - [AIFound][UX]Template: Re-tapping the already-selected   NOT verified
+    DRA262608-0203   TRCreated        PDR-A 16.6.0 - Talking Avatar: Does not display a toast asking the use  NOT verified
+    DRA262609-0074   TRCreated        PDR-A 16.7.1 - [AIFound][UX] Launcher Project: bulk delete asks to del  NOT verified
+    DRA262609P0064   TRCreated        PDR-A 16.7.0: [FAR] Launcher (Top Banner): "Cinestory" text is display  NOT verified
+    DRA262610P0099   TRCreated        PDR-A 16.8.0 - [AIFound][UI] Bilingual Subtitles: A two-line caption i  NOT verified
+    DRA262610P0123   TRCreated        PDR-A 16.8.0 - [AIAgent][UX] AI Mini Drama: Offline Regenerate Image r  NOT verified
+    DRA262610P0219   TRCreated        PDR-A 16.8.0 - [AIFound] AI Mini Drama: Export Full Video shows the pr  NOT verified
+    DRA262610P0238   TRCreated        PDR-A 16.8.0 - [AIFound] AI Mini Drama: Failed scene image keeps sayin  NOT verified
+    DRA262610P0316   TRCreated        PDR-A 16.8.0 - [AIFound][UI][ARA] AI Mini Drama: Layout is not mirrore  NOT verified
+    DRA262610P0322   TRCreated        PDR-A 16.8.0 - [AIFound][UI] AI Storytelling: Template card tags clipp  NOT verified
+    DRA262610P0325   Close            PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: First outline card is titl  verified
+    DRA262610P0329   TRCreated        PDR-A 16.8.0 - [AIAgent] AI Mini Drama: X on 「Your characters are read  NOT verified
+    DRA262610P0331   TRCreated        PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Asking to change a charact  NOT verified
+    DRA262610P0339   TRCreated        PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Delete character dialog bo  NOT verified
+    DRA262610P0340   TRCreated        PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Storyboard and video generatio  NOT verified
+    DRA262610P0341   Close            PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Stop button stays in the input  verified
+    DRA262610P0346   TRCreated        PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Storyboard and video dramas re  NOT verified
+    DRA262610P0351   TRCreated        PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Returning from History, Choose  NOT verified
+    DRA262610P0356   Fail             PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Download during a scene video   verified
+    DRA262610P0379   TRCreated        PDR-A 16.8.0 - [AIFound] AI Mini Drama: "is ready" banner appears whil  NOT verified
+    DRA262610P0405   TRCreated        PDR-A 16.8.0 - [AIFound][UI] AI Mini Drama: Video settings card credit  NOT verified
+    DRA262610P0411   TRCreated        PDR-A 16.8.0 - [AIFound][UI] AI Mini Drama: Export Full Video adds 18   NOT verified
+    DRA262610P0417   TRCreated        PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Leaving a scene regenerate  NOT verified
+    DRA262611P0026   TRCreated        PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Create my character Age in  NOT verified
+    DRA262611P0027   TRCreated        PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Create my character 「Gener  NOT verified
+    DRA262611P0028   TRCreated        PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Recent Task Manage 「Delete  NOT verified
+    DRA262611P0029   TRCreated        PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Full-screen description ed  NOT verified
+    DRA262611P0033   TRCreated        PDR-A 16.8.0 - [AIAgent][UI][Light] Launcher: Tool tile labels are dar  NOT verified
+    DRA262611P0037   TRCreated        PDR-A 16.8.0 - [AIFound][UI] AI Mini Drama: Japanese video caption lea  NOT verified
+    DRA262611P0044   TRCreated        PDR-A 16.8.0 - [AIFound][MUI] AI Mini Drama: Storyboard status 「正在生成故事  NOT verified
+    DRA262611P0073   Close            PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Badge reads 「0fps」 and fps   verified
+    DRA262611P0074   Close            PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Panel Preview shows no   verified
+    DRA262611P0075   Close            PDR-A 16.9.0 - [AIAgent] AI Video Enhance: A selection shown as 「02:30  verified
+    DRA262611P0077   TRCreated        PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Tapping Enhance with no net  NOT verified
+    DRA262611P0081   Close            PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task has no ‹ an  verified
+    DRA262611P0082   Close            PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task notice read  verified
+    DRA262611P0083   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Cancelled task leaves a  NOT verified
+    DRA262611P0086   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Demo page description i  NOT verified
+    DRA262611P0087   Close            PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Trim handles can meet, leav  verified
+    DRA262611P0093   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: 「Up to 8 minutes in Sta  NOT verified
+    DRA262611P0098   Close            PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Each finished task is a  verified
+    DRA262611P0099   TRCreated        PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Timeline clip over 8:00  NOT verified
+    DRA262611P0101   TRCreated        PDR-A 16.9.0 - [AIAgent] AI Video Enhance: 8K video is converted to Fu  NOT verified
+    DRA262611P0117   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Fractional source total  NOT verified
+    DRA262611P0182   TRCreated        PDR-A 16.8.1 - [AIFound][Pixel 10/16] Add Media: Recorded1030[Sub](Hig  NOT verified
+    DRA262611P0189   TRCreated        PDR-A 16.8.1 - [AIFound][Pixel 10/16] Add Media/Timeline: AVCHD 1920x1  NOT verified
+    DRA262611P0214   Close            PDR-A 16.9.0 - [AIAgent][UI] Settings (AIGC Watermark): Info sheet sho  verified
+    DRA262611P0215   Close            PDR-A 16.9.0 - [AIAgent] Text to Image: 「Add to Timeline」 puts the lab  verified
+    DRA262611P0216   Close            PDR-A 16.9.0 - [AIAgent] Text to Image: A second save of a result writ  verified
+    DRA262611P0217   Close            PDR-A 16.9.0 - [AIAgent] Text to Image: Image shared with the switch O  verified
+    DRA262611P0218   Close            PDR-A 16.9.0 - [AIAgent] Text to Image: Image saved with the switch On  verified
+    DRA262611P0219   Close            PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Full-screen player of a video  verified
+    DRA262611P0223   Close            PDR-A 16.9.0 - [AIAgent] Export: Project with an AI Music Generator so  verified
+    DRA262611P0225   TRCreated        PDR-A 16.9.0 - [AIAgent]Export: AIGC dialog opens after 「Produce」, not  NOT verified
+    DRA262611P0226   Close            PDR-A 16.9.0 - [AIAgent] Editor (AI Style Transfer): AI Cartoon and AI  verified
+    DRA262611P0230   Close            PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Play does nothing when the   verified
+    DRA262611P0231   Close            PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Empty gallery: Add Media sh  verified
+    DRA262611P0232   Close            PDR-A 16.9.0 - [AIAgent] AI Video Enhance: With notifications off, no   verified
+    DRA262611P0242   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: uploading dialog's two   NOT verified
+    DRA262611P0243   Close            PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: uploading dialog's prog  verified
+    DRA262611P0245   Close            PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: 「View」 on a completed R  verified
+    DRA262611P0251   TRCreated        PDR-A 16.9.0 - UMA(Share): Missing log "Timeline_Share_Tap"  NOT verified
+    DRA262611P0252   Close            PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: panel sections are pitc  verified
+    DRA262611P0254   TRCreated        PDR-A 16.9.0 - [AIAgent] Christmas Sale (Interstitial): US store: SAVE  NOT verified
+    DRA262611P0256   TRCreated        PDR-A 16.9.0 - [AIAgent] Christmas Sale (IAP): India: IAP opens on the  NOT verified
+    DRA262611P0271   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] Christmas Sale (Launcher): Top pill reads  NOT verified
+    DRA262611P0277   TRCreated        PDR-A 16.9.0 - [AIFound][UI] AI Video Enhance: Rate line reads 「Charge  NOT verified
+    DRA262611P0279   Close            PDR-A 16.9.0 - [UX] AI Video Enhance: "i" button is hard to trigger  verified
+    DRA262611P0280   TRCreated        PDR-A 16.9.0 - [AIAgent][DEU] AI Video Enhance: Panel title 「Video opt  NOT verified
+    DRA262611P0281   TRCreated        PDR-A 16.9.0 - [AIAgent][RUS] AI Video Enhance: fps chips 「30 кадров/с  NOT verified
+    DRA262611P0282   TRCreated        PDR-A 16.9.0 - [AIAgent][PTB] AI Video Enhance: Panel title 「Otimizado  NOT verified
+    DRA262611P0283   TRCreated        PDR-A 16.9.0 - [AIAgent][NLD] AI Video Enhance: Panel title 「Video ver  NOT verified
+    DRA262611P0284   TRCreated        PDR-A 16.9.0 - [AIAgent][THA] AI Video Enhance: Panel title, fps chips  NOT verified
+    DRA262611P0285   TRCreated        PDR-A 16.9.0 - [AIAgent][ARA] AI Video Enhance: Panel title 「تحسين الف  NOT verified
+    DRA262611P0289   Close            PDR-A 16.9.0 - [AIAgent] Cinematic Reel Creator: Add Media opened from  verified
+    DRA262611P0291   Close            PDR-A 16.9.0 - [AIAgent][Performance] AI Video Enhance: Nothing is sho  verified
+    DRA262611P0292   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task card shows   NOT verified
+    DRA262611P0293   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task's 「View Det  NOT verified
+    DRA262611P0296   Close            PDR-A 16.9.0 - [AIFound][UI] AI Video Enhance: Header credit balance i  verified
+    DRA262611P0297   TRCreated        PDR-A 16.9.0 - [AIAgent] New Year Sale (Interstitial): US store: SAVE   NOT verified
+    DRA262611P0303   TRCreated        PDR-A 16.9.0 - [AIAgent][UI][FRA/ITA/UKR/ESP] New Year Sale (Interstit  NOT verified
+    DRA262611P0317   Close            PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips headin  verified
+    DRA262611P0318   Close            PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Danish photo tips  verified
+    DRA262611P0327   TRCreated        PDR-A 16.9.0 - [AIAgent] Christmas & New Year Sale (Not Enough Credit)  NOT verified
+    DRA262611P0338   TRCreated        PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Mode bubble reads 「up t  NOT verified

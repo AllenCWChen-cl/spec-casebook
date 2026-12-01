@@ -60,9 +60,10 @@ skill (other products and platforms) keeps its own format below.
   Short Description, Test Result prefix, lettered Details and Account line do not apply to PHD-A.
 - **RD's resolve note drives the check** (*RD's resolve note*, below).
 
-## RD's resolve note (user, 2026-11-25; PHD-A bugs)
+## RD's resolve note (user, 2026-11-25 for PHD-A; every TR from 2026-12-01)
 
-When RD resolves a PHD-A bug they write four fields: **RootCause**, **Solution / Workaround**, **Function / Behavior /
+Every verify, on every product and platform, starts from RD's newest resolve note: keep its root cause in mind and
+test whether that cause is gone, not only the filed repro. When RD resolves a bug they write four fields: **RootCause**, **Solution / Workaround**, **Function / Behavior /
 OS / HW might impact**, and the **Changeset** (SVN number, Trac or Git URL). Read the **newest** note on every bug
 before planning the verify; earlier notes are superseded by it.
 
@@ -100,7 +101,8 @@ before planning the verify; earlier notes are superseded by it.
 first (run folder `runs/<date>-<tr>-verify/`, `bugs.md` with each bug's filed description), then report.
 
 **One journey, fewest steps.** Never start fresh for each bug. Before touching the phone, write `verify-plan.md`:
-1. List what each bug needs (on PHD-A, from RD's newest resolve note too: *RD's resolve note*): the stage it starts from (new chat, a stage of an existing drama, a setting, a language)
+1. List what each bug needs (from RD's newest resolve note too: *RD's resolve note*; write each bug's root cause and
+   Solution into `verify-plan.md`): the stage it starts from (new chat, a stage of an existing drama, a setting, a language)
    and what it costs (chat turns, credits, Wi-Fi off, waits).
 2. Order the checks along the feature's own flow so one drama (or one session) carries as many bugs as it passes
    through: e.g. a new chat checks the empty-chat and outline bugs, then the character stage, then storyboard, then

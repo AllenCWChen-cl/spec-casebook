@@ -1,0 +1,6 @@
+# DRA262610P0417 — real (offline) failure during a chat-driven scene regenerate, 16.9.0.2611301, Sony HQ61563393, 2026-12-01
+2026-12-01 12:22:48.058 10642 22605 E MiniDramaFail: [engine] target=beat_53a25661 | tool=prompt | HTTP request to cc team gateway failed: Failed to read connection
+2026-12-01 12:22:48.059 10642 22605 D MiniDrama Log: [TURN] failure: HTTP request to cc team gateway failed: Failed to read connection
+2026-12-01 12:22:48.110 10642 22605 E MiniDramaFail: [turn] {"error_message":"","status_code":0} | HTTP request to cc team gateway failed: Failed to read connection
+17822:2026-12-01 12:22:48.043 10642 22608 D MiniDramaPerf: t27 +7.43s                        iris   event         turn_complete
+17823:2026-12-01 12:22:48.044 10642 22605 D MiniDrama Log: [TURN] turn_complete: final_state=complete

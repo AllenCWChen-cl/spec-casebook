@@ -211,7 +211,7 @@ lines; put the full rule in the skill or reference file that applies it and poin
   Test Result line, `Verified OK with <build> build.` + one sentence + `Risk test: n/a`, text only); `qa-report/SKILL.md` ›
   *PHD-A QR*, draft `"style": "phd-a"`. Every other TR keeps *Evidence on each eBug* (REQ-099): the 2026-11-13
   text-only QR rule was not adopted outside PHD-A (user, 2026-11-26).
-- **RD's resolve note on PHD-A bugs (user, 2026-11-25).** Before verifying a PhotoDirector Android bug, read RD's
+- **RD's resolve note on every bug (user, 2026-11-25 for PHD-A; all TRs 2026-12-01).** Before verifying any bug, read RD's
   newest resolve note (RootCause, Solution / Workaround, might-impact area, Changeset; `ecl_query.py resolve`), test
   what its Solution says and check its impact area for side effects; a Solution that changes the expectation is what
   the build is held to (P0074) (`qa-report/SKILL.md` › *RD's resolve note*).

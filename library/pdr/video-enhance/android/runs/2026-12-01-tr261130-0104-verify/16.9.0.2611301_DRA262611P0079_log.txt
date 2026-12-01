@@ -1,0 +1,28 @@
+# 16.9.0.2611301 DRA262611P0079 / P0083 — logcat excerpt, SM-A5560 R5CXA1FBTFJ (A1, 2026-12-01)
+## Home + Wi-Fi off branch (Enhance 11:27:04, Home 11:27:06, Wi-Fi off 11:27:06; app frozen in background until reopened 11:31:55)
+2026-12-01 11:27:06.514 29186 29346 E Transcode: start
+2026-12-01 11:28:06.936 29186 31672 E ExoPlayerImplInternal:   UnknownHostException (no network)
+2026-12-01 11:31:55.836 29186 29346 D CreditSystemManager: getCreditRemain, Exception: java.net.UnknownHostException: Unable to resolve host "credit-stage.cyberlink.com": No address associated with ho
+2026-12-01 11:32:06.693 29186 29346 E Transcode: finish
+(no 'Create session' line on this branch: no charge)
+## Cancel during transcode (Enhance 11:35:22 and 11:36:28): only 'Transcode: start', no session
+2026-12-01 11:35:23.676 29186 30132 E Transcode: start
+2026-12-01 11:36:30.229 29186 30132 E Transcode: start
+## Cancel after session creation (3 s 720p, Enhance 11:37:52, Cancel + Leave ~11:37:59)
+2026-12-01 11:37:53.902 29186 30131 E Transcode: start
+2026-12-01 11:37:55.350 29186 30131 E Transcode: finish
+2026-12-01 11:37:55.553 29186 30131 E Create session: start
+2026-12-01 11:37:56.423 29186 29329 D AIVideoAnime:  create session response code->200
+2026-12-01 11:37:56.427 29186 30131 E Create session: end
+2026-12-01 11:37:56.664 29186 29344 E Upload to S3: start
+2026-12-01 11:38:41.990 29186 29329 D AIVideoAnime:  upload response code->200
+2026-12-01 11:38:41.992 29186 29344 E Upload to S3: finish
+
+=== A2 (Samsung R5CXA1FBTFJ) 2026-12-01 13:08, 3 s clip 720p, Enhance 4, Annuleren (Leave dialog) > Doorgaan met uploaden ===
+2026-12-01 13:08:32.424 15171 15299 E Create session: start
+2026-12-01 13:08:33.139 15171 15278 D AIVideoAnime:  create session response code->200
+2026-12-01 13:08:33.143 15171 15299 E Create session: end
+2026-12-01 13:08:33.144 15171 15299 D Create session: createNewSession: [B@b862098
+2026-12-01 13:08:34.007 15171 15209 E Upload to S3: start
+2026-12-01 13:11:40.187 15171 15278 E AIVideoAnimeServerAPI:  exception->java.net.SocketException: Connection reset
+2026-12-01 13:11:40.187 15171 15299 E Upload to S3: finish

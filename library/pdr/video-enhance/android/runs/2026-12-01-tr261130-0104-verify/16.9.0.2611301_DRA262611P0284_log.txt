@@ -1,0 +1,10 @@
+DRA262611P0284 — Thai clip toolbar label, view data from inside the app (android-viewdump.ts, TR build re-signed debuggable),
+Editor › Timeline clip › 「ปรับปรุงประสิทธิภาพ」 sub-toolbar, Sony XQ-BT52 / Android 12, th-TH, 2026-12-01.
+
+font scale 1.15 (phone default), B2/viewdump-th-cliptoolbar.json:
+  "เครื่องมือปรับปรุงวิดีโอ AI"  size 29.0px (8.77sp)  maxLines 2  lineCount 3   ← third line 「AI」 not drawn
+  "อัพสเกลเลอร์วิดีโอ AI"        size 29.0px (8.77sp)  maxLines 2  lineCount 2
+font scale 1.0 (set for this check, restored to 1.15), B2/viewdump-th-cliptoolbar-fs1.json:
+  "เครื่องมือปรับปรุงวิดีโอ AI"  size 29.0px (10.09sp) maxLines 2  lineCount 3   ← same
+  "อัพสเกลเลอร์วิดีโอ AI"        size 29.0px (10.09sp) maxLines 2  lineCount 2
+All labels in the row (แก้ไขการสั่น, AI สี) are 29.0 px too: no Thai-specific smaller size seen.

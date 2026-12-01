@@ -1,0 +1,112 @@
+==============================================================================
+DRA262610P0329  —  0 comment(s)
+==============================================================================
+DRA262610P0331  —  0 comment(s)
+==============================================================================
+DRA262610P0339  —  0 comment(s)
+==============================================================================
+DRA262610P0340  —  0 comment(s)
+==============================================================================
+DRA262610P0346  —  1 comment(s)   hints: not reproducible, fixed
+  2026-11-26T15:39  MIKA_WANG
+    Could not reproduce on develop: opening a finished drama from History 6 times always landed on the latest stage, with no down-arrow at the outline. It is most likely fixed by #3142 (DRA262610P0350) and #3162 (DRA262610P0296). QA: please verify on a 16.8.0 build that contains both, ideally on the Sony Xperia 10 III / Android 12. Open History -> a drama with a finished video, 3 times. If it still opens at the outline with the down-arrow, reopen with the drama and build number.
+==============================================================================
+DRA262610P0351  —  1 comment(s)   hints: not reproducible
+  2026-11-26T15:40  MIKA_WANG
+    Could not reproduce on develop: the UI test that returns from History, Choose Character and Full Edit passes, and the chat stays at the newest message. This path is covered by #3142 (DRA262610P0350). QA: please verify with a real drama on a build that contains #3142: scroll up to the outline, open History / Choose Character / Full Edit, then go back. If the down-arrow shows or the chat is not at the newest message, reopen with the build number.
+==============================================================================
+DRA262610P0417  —  1 comment(s)   hints: fixed outside the app
+  2026-11-03T22:43  VINSON_HSIEH
+    [RD 分析] 可確認原因，develop 未修；正式版雖然不會出現除錯訊息，但會跳出錯誤的「伺服器錯誤」提示
+    
+    原因：
+    使用者在重產中按 X → Leave anyway，turn 以 final_state=cancelled 結束（附件 log：cancel_turn -> 0 → turn_complete: final_state=cancelled）。但程式仍把這次判定為失敗：
+    - MiniDramaViewModel.kt:5142-5147 呼叫 finishBeatImageRegeneration(hasFailed = failureReason != null || …)。
+    - failureReason 來自 turnFailureReason()（:6783-6794）。final_state 只要不是 complete，都會回傳 "final_state=…"，cancelled 也包含在內，所以 hasFailed = true。後面雖然有排除 CANCELLED 的條件，但前面的 failureReason 已經成立。
+    - finishBeatImageRegeneration()（:9039-9054）因此：
+      1. 呼叫 reportDiagnosticFailure("scene regenerate", "turn failed")：在 debug 版或 stage server 上跳出「MiniDrama FAIL [scene regenerate]: turn failed」（就是這張單看到的）；
+      2. 呼叫 postToast(R.string.mini_drama_server_error)：所有版本（包含正式版）都會跳出一般的伺服器錯誤提示，但這次其實是使用者自己選擇離開。
+    主流程之前在 DRA262610P0212 已經排除使用者取消（MiniDramaTurnRetryPolicy.shouldReportDiagnosticFailure 加了 isCancelled），重產這條路徑沒有跟著改。
+    
+    修法建議：
+    在 :5142 先判斷是否為取消：
+      val isCancelled = event.finalState == FINAL_STATE_CANCELLED
+      hasFailed = !isCancelled && (failureReason != null || stageFormatErrorThisTurn || event.finalState != FINAL_STATE_COMPLETE)
+    取消時不跳除錯訊息，也不跳伺服器錯誤提示。附件 log 第二段（斷網，final_state=block）是真正的失敗，仍應顯示錯誤提示。
+    
+    驗證：照原步驟按 X → Leave anyway，回到聊天後不應出現任何錯誤提示；斷網重產仍應顯示錯誤提示。
+==============================================================================
+DRA262611P0077  —  0 comment(s)
+==============================================================================
+DRA262611P0079  —  1 comment(s)   hints: by design / spec, fixed outside the app
+  2026-11-17T16:09  GARY_HSIEH
+    Follow spec（Figma AI Video Enhance PM spec「主線 - 選片到拿到成品」board 369-438，§8；Design spec Main Flow arrow 3293-13681）
+    - commit 點＝成功上傳到 server，成功上傳才扣 credit
+    - 上傳尚未送達 server 時不扣款、不建立任務；上傳中按 Home 導致任務沒有建立時，不應扣 30 點
+==============================================================================
+DRA262611P0083  —  1 comment(s)
+  2026-11-11T15:41  SAM_CHANG
+    https://www.figma.com/design/HceGLJVaxnKsv7gXSXzKWh/Video-Enhance?node-id=3293-15910&t=udzzMYmzihsC2Jai-4
+==============================================================================
+DRA262611P0086  —  2 comment(s)   hints: by design / spec
+  2026-11-17T16:08  SAM_CHANG
+    [2026/11/27 Bug review] PM provides a new string
+  2026-11-17T16:12  GARY_HSIEH
+    Please follow below behavior（依 Figma AI Video Enhance PM spec「Logic 補充」board 405-1108 A1）
+    - Demo 頁標題「AI Video Enhance」下方說明改為：Make blurry, noisy or dark videos look sharp and clear.
+==============================================================================
+DRA262611P0093  —  1 comment(s)
+  2026-11-17T16:13  GARY_HSIEH
+    Please follow below behavior
+    - 「Up to 8 minutes in Standard mode」／「Up to 2m 30s in Professional mode」bubble 不可遮住 Preview 的時間與播放鍵
+    - bubble 改從縮圖列下緣往下彈出，箭頭指向被停住的把手；3 秒後自動消失
+==============================================================================
+DRA262611P0099  —  1 comment(s)   hints: by design / spec
+  2026-11-17T16:11  GARY_HSIEH
+    Please follow below behavior（依 Figma AI Video Enhance PM spec「Logic 補充」board 405-1108 B1-1 ⑦／D4）
+    - Timeline 上的 clip 超過 8:00 時，點 AI Video Enhance 不開面板，跳 toast「Split clips longer than 8 minutes first」
+    - clip ≤ 8:00 維持現行流程
+==============================================================================
+DRA262611P0101  —  1 comment(s)   hints: by design / spec
+  2026-11-17T16:11  GARY_HSIEH
+    Please follow below behavior（依 Figma AI Video Enhance PM spec「Logic 補充」board 405-1108 E1／A2）
+    - 來源解析度超過 4K 的影片不支援：在 Add Media 縮圖上反灰，點擊跳 toast「This video isn't supported. Try one up to 4K.」，不進設定面板
+    - 4K 以下的影片維持現行流程
+==============================================================================
+DRA262611P0117  —  0 comment(s)
+==============================================================================
+DRA262611P0225  —  1 comment(s)   hints: not reproducible, fixed
+  2026-11-26T15:41  MIKA_WANG
+    Could not reproduce on develop: with Remove AIGC Watermark Off, tapping Export on a project with an AI Anime clip shows the AIGC Watermark dialog over the editor before the Produce sheet. This was fixed by #3267 (e937117f30). QA: please verify on a build from after 2026-11-19: Cancel stays in the editor, and Export opens the Produce sheet with no second dialog. Reopen with the build number if the Produce sheet still opens first.
+==============================================================================
+DRA262611P0277  —  0 comment(s)
+==============================================================================
+DRA262611P0280  —  0 comment(s)
+==============================================================================
+DRA262611P0281  —  0 comment(s)
+==============================================================================
+DRA262611P0282  —  0 comment(s)
+==============================================================================
+DRA262611P0283  —  0 comment(s)
+==============================================================================
+DRA262611P0284  —  0 comment(s)
+==============================================================================
+DRA262611P0285  —  0 comment(s)
+==============================================================================
+DRA262611P0286  —  0 comment(s)
+==============================================================================
+DRA262611P0287  —  0 comment(s)
+==============================================================================
+DRA262611P0290  —  1 comment(s)   hints: fixed outside the app
+  2026-11-26T18:07  SAM_CHANG
+    Per PMA's comment, these are not CMS strings.
+==============================================================================
+DRA262611P0292  —  0 comment(s)
+==============================================================================
+DRA262611P0293  —  0 comment(s)
+==============================================================================
+DRA262611P0320  —  0 comment(s)
+==============================================================================
+DRA262611P0338  —  0 comment(s)
+==============================================================================
+DRA262611P0355  —  0 comment(s)

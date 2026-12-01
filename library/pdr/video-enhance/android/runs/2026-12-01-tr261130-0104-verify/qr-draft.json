@@ -1,0 +1,499 @@
+{
+  "tr": "TR261130-0104",
+  "product": "PowerDirector Mobile for Android",
+  "tester": "ETHAN_HSU",
+  "template": "Standard Report",
+  "testingDate": "2026/12/01",
+  "version": "16.9.0",
+  "build": "2611301",
+  "buildDay": "1130",
+  "os": "Android 17 / Android 12",
+  "env": {
+    "device": "Samsung Galaxy A55 (SM-A5560) / Android 17 (Video Enhance); Sony Xperia 10 III (XQ-BT52) / Android 12 (AI Mini Drama, Export, languages)",
+    "server": "Stage",
+    "account": "Samsung: qaapp.pdra@gmail.com (Premium); Sony: acda.test7@gmail.com (Free)",
+    "testedBy": "AI agent (Claude Opus 5.5) driving both phones over Appium; verdicts and evidence reviewed by ETHAN_HSU",
+    "install": "APK from the TR's OneDrive folder (MD5 checked): install -r on the Samsung; on the Sony the same APK re-signed debuggable (manifest flag only, code unchanged) after an uninstall",
+    "scope": "the eBugs created by ETHAN_HSU in this TR's verify list; RD's newest resolve note on each bug was tested, root cause and impact area included"
+  },
+  "observations": [
+    "AI Video Enhance: a Cancel after the upload started charged 4 credits (twice); no refund arrived within 89 minutes, though View Details says 「Credits have been refunded.」",
+    "AI Video Enhance: the Leave dialog still says the credits will not be restored, which no longer matches charge-before-upload or the refund.",
+    "AI Video Enhance: the no-network toast is cut after two lines.",
+    "AI Video Enhance: the length limit bubble covers the seek knob for its 3 seconds, and in Professional the top of 「Mode ⓘ」.",
+    "AI Video Enhance: in Arabic the fps chips and source info show Arabic-Indic digits (٣٠fps); in every language the 「00:00」 time bubble sits over the Selected Length label's descenders.",
+    "AI Mini Drama: looks discarded from the ready sheet still appear in 「My characters」 and were charged.",
+    "AI Mini Drama: a project made only of AI Mini Drama clips exported with no AIGC dialog while Remove AIGC Watermark was Off.",
+    "AI Mini Drama: a real network failure mid-turn shows a 「MiniDrama FAIL [engine]」 debug toast."
+  ],
+  "rows": [
+    {
+      "bug": "DRA262610P0329",
+      "result": "OK",
+      "summary": "closing 「Your characters are ready」 with X, Back, a tap outside or a swipe discards the new looks and restores the cast with no cast reply in the chat; Confirm still applies them",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262610P0329_01_ready_sheet.png",
+        "screenshots/16.9.0.2611301_DRA262610P0329_02_after_X_cast_restored.png",
+        "screenshots/16.9.0.2611301_DRA262610P0329_03_after_swipe_cast_restored.png",
+        "screenshots/16.9.0.2611301_DRA262610P0329_04_leave_no_cast_reply.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: X on 「Your characters are ready」 still applies the looks and commits the cast",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262610P0339",
+      "result": "OK",
+      "summary": "the delete-character dialog body reads 「This character will be permanently deleted and can't be recovered.」",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262610P0339_01_delete_dialog.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Delete character dialog body differs from the spec text",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262610P0340",
+      "result": "OK",
+      "summary": "storyboard and video generation show 「Preparing your scenes…」, 「Creating your storyboard…」 and 「Making your video…」, and the video card is labelled",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262610P0340_01_sb_preparing_scenes.png",
+        "screenshots/16.9.0.2611301_DRA262610P0340_02_sb_interim_creating_the_storyboard.png",
+        "screenshots/16.9.0.2611301_DRA262610P0340_03_sb_creating_your_storyboard.png",
+        "screenshots/16.9.0.2611301_DRA262610P0340_04_video_advancing.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Storyboard and video generation skip the 10/22 stage messages and charge per image",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262610P0346",
+      "result": "OK",
+      "summary": "storyboard and video dramas reopened from History (8 times, also after a relaunch) land on their latest stage",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262610P0346_01_video_drama_open1.png",
+        "screenshots/16.9.0.2611301_DRA262610P0346_02_video_drama_open3.png",
+        "screenshots/16.9.0.2611301_DRA262610P0346_03_storyboard_drama_open2.png",
+        "screenshots/16.9.0.2611301_DRA262610P0346_04_video_drama_after_relaunch.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Storyboard and video dramas reopen at the outline, not their latest stage",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262610P0351",
+      "result": "OK",
+      "summary": "back from History, Choose Character and Full Edit the chat is at the newest message with no down arrow",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262610P0351_01_scrolled_up_outline.png",
+        "screenshots/16.9.0.2611301_DRA262610P0351_02_back_from_history_bottom.png",
+        "screenshots/16.9.0.2611301_DRA262610P0351_03_before_full_edit_scrolled.png",
+        "screenshots/16.9.0.2611301_DRA262610P0351_04_back_from_full_edit_bottom.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Returning from History, Choose Character or Full Edit keeps the old scroll position",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0077",
+      "result": "OK",
+      "summary": "tapping Enhance with no network shows the no-network toast; nothing is charged and no task is created",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0077_01_panel_offline.png",
+        "screenshots/16.9.0.2611301_DRA262611P0077_02_toast.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Tapping Enhance with no network shows nothing at all",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0079",
+      "result": "OK",
+      "summary": "leaving with Home during 「Video uploading」 and losing the network no longer charges credits; the charge is now made right before upload",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0079_01_uploading.png",
+        "screenshots/16.9.0.2611301_DRA262611P0079_02_return_offline.png",
+        "screenshots/16.9.0.2611301_DRA262611P0079_03_credit_details_no_ve_row.png",
+        "screenshots/16.9.0.2611301_DRA262611P0079_05_uploading_after_transcode.png"
+      ],
+      "logs": [
+        "16.9.0.2611301_DRA262611P0079_log.txt"
+      ],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Home during upload ends the task but charges 30 credits, refunded 3 h later",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0083",
+      "result": "Fail",
+      "summary": "a task left with Home during upload now shows the source frame and Error mask but still offers 「Retry」; a task cancelled during upload shows the grey placeholder and 「Retry」 for about 40 s",
+      "observed": "A task left with Home during upload keeps 「Retry」, not 「View Details」. A task cancelled during upload shows the grey placeholder, a length and 「Retry」 for about 40 s.",
+      "expected": "A task left or cancelled during upload shows the failed card at once: source frame with 「Error」, date only, 「View Details」.",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0083_01_recent_failed_card.png",
+        "screenshots/16.9.0.2611301_DRA262611P0083_02_cancel_dialog.png",
+        "screenshots/16.9.0.2611301_DRA262611P0083_03_recent_after_cancel.png",
+        "screenshots/16.9.0.2611301_DRA262611P0083_04_recent_after_cancel_upload.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Cancelled task leaves a card of length 「3961:06:40」 with Retry",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0086",
+      "result": "OK",
+      "summary": "the Demo page description reads 「Make blurry, noisy or dark videos look sharp and clear.」",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0086_01_demo_text.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Demo page description is AI Reframe's text, not Video Enhance's",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0093",
+      "result": "OK",
+      "summary": "the length limit bubble drops below the thumbnail strip, points at the stopped trim handle, leaves the Preview time and play button visible and closes after 3 seconds",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0093_01_std_bubble.png",
+        "screenshots/16.9.0.2611301_DRA262611P0093_02_std_after3s.png",
+        "screenshots/16.9.0.2611301_DRA262611P0093_03_pro_bubble.png",
+        "screenshots/16.9.0.2611301_DRA262611P0093_04_pro_after3s.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: 「Up to 8 minutes in Standard mode」 bubble covers Preview time and play",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0099",
+      "result": "OK",
+      "summary": "a Timeline clip over 8:00 shows 「Split clips longer than 8 minutes first」 and the panel does not open; shorter clips still open it",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0099_01_toast_over8min.png",
+        "screenshots/16.9.0.2611301_DRA262611P0099_02_under8min_panel_opens.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Timeline clip over 8:00 opens the panel capped at 08:00, no split toast",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0117",
+      "result": "Fail",
+      "summary": "the full-screen player now shows 02:31, but the panel's own Preview time still shows 02:30",
+      "observed": "For a 150.033 s source the full-screen player now shows 「02:31」, but the Video Enhance panel's Preview time still reads 「00:00/02:30」.",
+      "expected": "Every total shown for the source on the Video Enhance setup page, the panel's Preview time included, rounds up: 「00:00/02:31」.",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0117_01_panel_preview_0230.png",
+        "screenshots/16.9.0.2611301_DRA262611P0117_02_fullscreen_total.png",
+        "screenshots/16.9.0.2611301_DRA262611P0117_03_editor_fullscreen.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Fractional source total displays 02:30 instead of 02:31",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0225",
+      "result": "OK",
+      "summary": "with Remove AIGC Watermark Off, Export shows the AIGC dialog over the editor before the Produce sheet; Cancel stays in the editor",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0225_01_aigc_switch_off.png",
+        "screenshots/16.9.0.2611301_DRA262611P0225_02_dialog_over_editor_on_export.png",
+        "screenshots/16.9.0.2611301_DRA262611P0225_03_cancel_stays_in_editor.png",
+        "screenshots/16.9.0.2611301_DRA262611P0225_04_export_opens_produce_sheet.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UX] Export: AIGC dialog opens after 「Produce」, not on 「Export」; Cancel returns to Produce",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0277",
+      "result": "OK",
+      "summary": "at a rate of 1 the line reads 「Charge 1 credit per second」; higher rates keep 「credits」",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0277_01_rate_1_credit.png",
+        "screenshots/16.9.0.2611301_DRA262611P0277_02_rate_4k_credits.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIFound][UI] AI Video Enhance: Rate line reads 「Charge 1 credits per second」 (plural with 1)",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0280",
+      "result": "OK",
+      "summary": "the German panel title 「Video optimieren mit KI」 shows whole",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0280_01_de_panel_title.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][DEU] AI Video Enhance: Panel title 「Video optimieren mit KI」 is truncated",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0281",
+      "result": "OK",
+      "summary": "in Russian the fps chips read 30 / 60 / 120 fps untranslated on one line, clear of the Enhance button",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0281_01_ru_panel_fps_chips.png",
+        "screenshots/16.9.0.2611301_DRA262611P0281_02_ru_fps_chips_scrolled.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][RUS] AI Video Enhance: fps chips 「30 кадров/сек」 wrap, grow and hide under 「Улучшить」",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0282",
+      "result": "OK",
+      "summary": "the Portuguese panel title wraps to two lines, whole, and the Preview moves down without overlap",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0282_01_pt-BR_demo.png",
+        "screenshots/16.9.0.2611301_DRA262611P0282_02_pt-BR_panel.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][PTB] AI Video Enhance: Panel title 「Otimizador de vídeo por IA」 is truncated",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0283",
+      "result": "OK",
+      "summary": "the Dutch panel title 「Video verbeteren met AI」 wraps to two lines, whole",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0283_01_nl_panel_title.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][NLD] AI Video Enhance: Panel title 「Video verbeteren met AI」 is truncated",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0284",
+      "result": "Fail",
+      "summary": "the Thai panel title and fps chips are fixed, but the Timeline clip toolbar label still hides 「AI」",
+      "observed": "In Thai, the Timeline clip toolbar label 「เครื่องมือปรับปรุงวิดีโอ AI」 shows only 「เครื่องมือ / ปรับปรุงวิดีโอ」 on two lines; 「AI」 is cut off (also at font scale 1.0). The panel title and fps chips are fixed.",
+      "expected": "The Thai Timeline clip toolbar label shows in full, 「AI」 included.",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0284_01_th_panel_title_fps.png",
+        "screenshots/16.9.0.2611301_DRA262611P0284_02_th_fps_chips_scrolled.png",
+        "screenshots/16.9.0.2611301_DRA262611P0284_03_th_clip_toolbar_label.png",
+        "screenshots/16.9.0.2611301_DRA262611P0284_04_th_clip_toolbar_label_fontscale1.0.png"
+      ],
+      "logs": [
+        "16.9.0.2611301_DRA262611P0284_log.txt"
+      ],
+      "title": "PDR-A 16.9.0 - [AIAgent][THA] AI Video Enhance: Panel title, fps chips and clip toolbar label are truncated",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0285",
+      "result": "OK",
+      "summary": "the Arabic panel title wraps to two lines, whole; the top bar grows and pushes the Preview down",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0285_01_ar_panel_title.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][ARA] AI Video Enhance: Panel title 「تحسين الفيديو بالذكاء الاصطناعي」 is truncated",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0286",
+      "result": "OK",
+      "summary": "the Dutch, Arabic and Turkish 「Don't show again」 labels on the Demo page have no stray apostrophe",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0286_01_nl_demo_checkbox.png",
+        "screenshots/16.9.0.2611301_DRA262611P0286_02_ar_demo_checkbox.png",
+        "screenshots/16.9.0.2611301_DRA262611P0286_03_tr_demo_checkbox.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][NLD][ARA][TRK] AI Video Enhance: Demo page 「Don't show again」 checkbox shows a stray apostrophe",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0287",
+      "result": "OK",
+      "summary": "the Dutch Leave dialog title reads 「Weet je zeker dat je deze pagina wilt verlaten?」",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0287_01_nl_back_after_trim_no_dialog.png",
+        "screenshots/16.9.0.2611301_DRA262611P0287_02_nl_leave_dialog.png",
+        "screenshots/16.9.0.2611301_DRA262611P0287_03_nl_recent_after_keep_uploading.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][NLD] AI Video Enhance: Leave dialog title means 「stop editing?」, not 「leave?」",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0290",
+      "result": "OK",
+      "summary": "the photo tips chip and sheet sentence are translated in Traditional Chinese and Japanese",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0290_01_zh-TW_card_chip.png",
+        "screenshots/16.9.0.2611301_DRA262611P0290_02_zh-TW_sheet.png",
+        "screenshots/16.9.0.2611301_DRA262611P0290_03_ja_card_chip.png",
+        "screenshots/16.9.0.2611301_DRA262611P0290_04_ja_sheet.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips chip and sheet sentence stay English in 繁中 and 日本語",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0320",
+      "result": "OK",
+      "summary": "the Turkish photo tips heading reads 「Öneri」",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0320_01_tr_template_card.png",
+        "screenshots/16.9.0.2611301_DRA262611P0320_02_tr_photo_tips_heading.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Turkish photo tips heading reads 「öneri」 with a small first letter",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0338",
+      "result": "OK",
+      "summary": "the Mode bubble reads 「up to 08:00」 (Standard) and 「up to 02:30」 (Professional) in English",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0338_01_mode_bubble.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Mode bubble reads 「up to 8 min」 / 「up to 2:30」, not 「up to 08:00」 / 「up to 02:30」",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262611P0355",
+      "result": "OK",
+      "summary": "system Back in Manage leaves multiselect only and stays on Recent task; a second Back leaves the page (also in Image to Video's Recent page)",
+      "images": [
+        "screenshots/16.9.0.2611301_DRA262611P0355_01_manage_ticked.png",
+        "screenshots/16.9.0.2611301_DRA262611P0355_02_after_first_back.png",
+        "screenshots/16.9.0.2611301_DRA262611P0355_03_second_back_left.png",
+        "screenshots/16.9.0.2611301_DRA262611P0355_04_i2v_select_ticked.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not just edit mode — PM to decide",
+      "creator": "ETHAN_HSU"
+    }
+  ],
+  "uploaded": {
+    "DRA262610P0329": [
+      "16.9.0.2611301_DRA262610P0329_01_ready_sheet.png",
+      "16.9.0.2611301_DRA262610P0329_02_after_X_cast_restored.png",
+      "16.9.0.2611301_DRA262610P0329_03_after_swipe_cast_restored.png",
+      "16.9.0.2611301_DRA262610P0329_04_leave_no_cast_reply.png"
+    ],
+    "DRA262610P0339": [
+      "16.9.0.2611301_DRA262610P0339_01_delete_dialog.png"
+    ],
+    "DRA262610P0340": [
+      "16.9.0.2611301_DRA262610P0340_01_sb_preparing_scenes.png",
+      "16.9.0.2611301_DRA262610P0340_02_sb_interim_creating_the_storyboard.png",
+      "16.9.0.2611301_DRA262610P0340_03_sb_creating_your_storyboard.png",
+      "16.9.0.2611301_DRA262610P0340_04_video_advancing.png"
+    ],
+    "DRA262610P0346": [
+      "16.9.0.2611301_DRA262610P0346_01_video_drama_open1.png",
+      "16.9.0.2611301_DRA262610P0346_02_video_drama_open3.png",
+      "16.9.0.2611301_DRA262610P0346_03_storyboard_drama_open2.png",
+      "16.9.0.2611301_DRA262610P0346_04_video_drama_after_relaunch.png"
+    ],
+    "DRA262610P0351": [
+      "16.9.0.2611301_DRA262610P0351_01_scrolled_up_outline.png",
+      "16.9.0.2611301_DRA262610P0351_02_back_from_history_bottom.png",
+      "16.9.0.2611301_DRA262610P0351_03_before_full_edit_scrolled.png",
+      "16.9.0.2611301_DRA262610P0351_04_back_from_full_edit_bottom.png"
+    ],
+    "DRA262611P0077": [
+      "16.9.0.2611301_DRA262611P0077_01_panel_offline.png",
+      "16.9.0.2611301_DRA262611P0077_02_toast.png"
+    ],
+    "DRA262611P0079": [
+      "16.9.0.2611301_DRA262611P0079_01_uploading.png",
+      "16.9.0.2611301_DRA262611P0079_02_return_offline.png",
+      "16.9.0.2611301_DRA262611P0079_03_credit_details_no_ve_row.png",
+      "16.9.0.2611301_DRA262611P0079_05_uploading_after_transcode.png",
+      "16.9.0.2611301_DRA262611P0079_log.txt"
+    ],
+    "DRA262611P0083": [
+      "16.9.0.2611301_DRA262611P0083_01_recent_failed_card.png",
+      "16.9.0.2611301_DRA262611P0083_02_cancel_dialog.png",
+      "16.9.0.2611301_DRA262611P0083_03_recent_after_cancel.png",
+      "16.9.0.2611301_DRA262611P0083_04_recent_after_cancel_upload.png"
+    ],
+    "DRA262611P0086": [
+      "16.9.0.2611301_DRA262611P0086_01_demo_text.png"
+    ],
+    "DRA262611P0093": [
+      "16.9.0.2611301_DRA262611P0093_01_std_bubble.png",
+      "16.9.0.2611301_DRA262611P0093_02_std_after3s.png",
+      "16.9.0.2611301_DRA262611P0093_03_pro_bubble.png",
+      "16.9.0.2611301_DRA262611P0093_04_pro_after3s.png"
+    ],
+    "DRA262611P0099": [
+      "16.9.0.2611301_DRA262611P0099_01_toast_over8min.png",
+      "16.9.0.2611301_DRA262611P0099_02_under8min_panel_opens.png"
+    ],
+    "DRA262611P0117": [
+      "16.9.0.2611301_DRA262611P0117_01_panel_preview_0230.png",
+      "16.9.0.2611301_DRA262611P0117_02_fullscreen_total.png",
+      "16.9.0.2611301_DRA262611P0117_03_editor_fullscreen.png"
+    ],
+    "DRA262611P0225": [
+      "16.9.0.2611301_DRA262611P0225_01_aigc_switch_off.png",
+      "16.9.0.2611301_DRA262611P0225_02_dialog_over_editor_on_export.png",
+      "16.9.0.2611301_DRA262611P0225_03_cancel_stays_in_editor.png",
+      "16.9.0.2611301_DRA262611P0225_04_export_opens_produce_sheet.png"
+    ],
+    "DRA262611P0277": [
+      "16.9.0.2611301_DRA262611P0277_01_rate_1_credit.png",
+      "16.9.0.2611301_DRA262611P0277_02_rate_4k_credits.png"
+    ],
+    "DRA262611P0280": [
+      "16.9.0.2611301_DRA262611P0280_01_de_panel_title.png"
+    ],
+    "DRA262611P0281": [
+      "16.9.0.2611301_DRA262611P0281_01_ru_panel_fps_chips.png",
+      "16.9.0.2611301_DRA262611P0281_02_ru_fps_chips_scrolled.png"
+    ],
+    "DRA262611P0282": [
+      "16.9.0.2611301_DRA262611P0282_01_pt-BR_demo.png",
+      "16.9.0.2611301_DRA262611P0282_02_pt-BR_panel.png"
+    ],
+    "DRA262611P0283": [
+      "16.9.0.2611301_DRA262611P0283_01_nl_panel_title.png"
+    ],
+    "DRA262611P0284": [
+      "16.9.0.2611301_DRA262611P0284_01_th_panel_title_fps.png",
+      "16.9.0.2611301_DRA262611P0284_02_th_fps_chips_scrolled.png",
+      "16.9.0.2611301_DRA262611P0284_03_th_clip_toolbar_label.png",
+      "16.9.0.2611301_DRA262611P0284_04_th_clip_toolbar_label_fontscale1.0.png",
+      "16.9.0.2611301_DRA262611P0284_log.txt"
+    ],
+    "DRA262611P0285": [
+      "16.9.0.2611301_DRA262611P0285_01_ar_panel_title.png"
+    ],
+    "DRA262611P0286": [
+      "16.9.0.2611301_DRA262611P0286_01_nl_demo_checkbox.png",
+      "16.9.0.2611301_DRA262611P0286_02_ar_demo_checkbox.png",
+      "16.9.0.2611301_DRA262611P0286_03_tr_demo_checkbox.png"
+    ],
+    "DRA262611P0287": [
+      "16.9.0.2611301_DRA262611P0287_01_nl_back_after_trim_no_dialog.png",
+      "16.9.0.2611301_DRA262611P0287_02_nl_leave_dialog.png",
+      "16.9.0.2611301_DRA262611P0287_03_nl_recent_after_keep_uploading.png"
+    ],
+    "DRA262611P0290": [
+      "16.9.0.2611301_DRA262611P0290_01_zh-TW_card_chip.png",
+      "16.9.0.2611301_DRA262611P0290_02_zh-TW_sheet.png",
+      "16.9.0.2611301_DRA262611P0290_03_ja_card_chip.png",
+      "16.9.0.2611301_DRA262611P0290_04_ja_sheet.png"
+    ],
+    "DRA262611P0320": [
+      "16.9.0.2611301_DRA262611P0320_01_tr_template_card.png",
+      "16.9.0.2611301_DRA262611P0320_02_tr_photo_tips_heading.png"
+    ],
+    "DRA262611P0338": [
+      "16.9.0.2611301_DRA262611P0338_01_mode_bubble.png"
+    ],
+    "DRA262611P0355": [
+      "16.9.0.2611301_DRA262611P0355_01_manage_ticked.png",
+      "16.9.0.2611301_DRA262611P0355_02_after_first_back.png",
+      "16.9.0.2611301_DRA262611P0355_03_second_back_left.png",
+      "16.9.0.2611301_DRA262611P0355_04_i2v_select_ticked.png"
+    ]
+  }
+}
