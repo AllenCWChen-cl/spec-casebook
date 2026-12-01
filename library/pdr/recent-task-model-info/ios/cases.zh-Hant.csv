@@ -204,13 +204,13 @@ TC-042,外觀,"1. App 顯示深色外觀（手機設為深色主題）
 3. 已有範本卡片（TC-029）","1. 開啟 AI Magic › 「My Artwork」
 2. 點「Image to Video」","模型標籤為灰底標籤，在深色卡片上文字清楚可讀，與 Dark 板一致
 範本卡片不顯示模型標籤，也不留空行，高度與帶標籤的卡片相同，與 Dark 板一致",P3,"R-050, R-020","手機設定由執行時更改並於結束後還原。
-Design 1786:18192（有模型的卡片，深色）與 Design 1786:18208（無模型的卡片，深色）：設計檢查在這一列擷取這兩張卡片。",修改,REQ-009：設計檢查把 1006 板上的 Card/RecentTask 特寫（有模型與無模型）對應到這一列
+Design 1786:18192（有模型的卡片，深色）與 Design 1786:18208（無模型的卡片，深色）：設計檢查在這一列擷取這兩張卡片。",未變更,REQ-009：設計檢查把 1006 板上的 Card/RecentTask 特寫（有模型與無模型）對應到這一列
 TC-043,外觀,"1. App 顯示淺色外觀（手機設為淺色主題）
 2. 已有帶標籤的卡片（TC-003 …）
 3. 已有範本卡片（TC-029）","1. 開啟 AI Magic › 「My Artwork」
 2. 點「Image to Video」","模型標籤為灰底標籤，在淺色卡片上文字清楚可讀，與 Light 板一致
 範本卡片不顯示模型標籤，也不留空行，高度與帶標籤的卡片相同，與 Light 板一致",P3,"R-050, R-020","手機設定由執行時更改並於結束後還原。
-Design 1789:3717（有模型的卡片，淺色）與 Design 1789:3720（無模型的卡片，淺色）：設計檢查在這一列擷取這兩張卡片。",修改,REQ-009：設計檢查把 1006 板上的 Card/RecentTask 特寫（有模型與無模型）對應到這一列
+Design 1789:3717（有模型的卡片，淺色）與 Design 1789:3720（無模型的卡片，淺色）：設計檢查在這一列擷取這兩張卡片。",未變更,REQ-009：設計檢查把 1006 板上的 Card/RecentTask 特寫（有模型與無模型）對應到這一列
 TC-070,入口 › Mine › My Artwork,以測試帳號登入（fixtures.md）,"1. 點底部的「Mine」（Pro 帳號顯示為「Pro」）
 2. 點「My Artwork」
 3. 點「Image to Video」卡片列
@@ -1835,7 +1835,7 @@ TC-060,MUI 多國語系,"1. App 語言設為阿拉伯文（`launch --lang ar-SA`
 11. 提示文字在自己的區塊內換行，每個字都看得到，「Manage」也還在畫面上
 12. 編輯模式下，「Select All」／「Deselect All」和「Cancel」各自維持單行、留在頂端列裡，「Delete」列也沒有超出畫面
 13. 先看最長的字串：提示文字、「Deselect All」、「View Details」、「Cinematic Reel Creator」的標題和卡片列、剩餘時間那一行
-14. 阿拉伯文是由右到左：文字從右邊開始，縮圖、標籤和按鈕左右對調，沒有字串在左邊緣被切掉，標籤裡的模型名稱（拉丁字母）仍由左到右讀
+14. 阿拉伯文在每個標籤裡由右往左排，但版面維持英文的由左到右（不支援 RTL）：縮圖在左、模型標籤在任務名稱下方、按鈕在右，和英文一樣；沒有字串在任一邊被切掉，標籤裡的模型名稱（拉丁字母）仍由左到右讀
 15. My Artwork：「AI Magic」和「My Artwork」兩個分頁、「Recent」那一排的標題，以及「Cinematic Reel Creator」、「Text to Video」、「Image to Video」、「Text to Image」四個卡片列
 16. Image to Video 的 Recent 頁：標題「Image to Video」、提示文字「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」、「Manage」，以及每張卡片上的日期與長度、任務名稱、模型標籤和「View」
 17. 編輯模式：「Select All」、「Cancel」和「Delete」列，每張卡片都有核取方塊
@@ -1847,7 +1847,7 @@ TC-060,MUI 多國語系,"1. App 語言設為阿拉伯文（`launch --lang ar-SA`
 23. Text to Image 的 Recent 頁：標題「Text to Image」和頁面上的項目，沒有模型標籤
 24. My Artwork 列出的其他功能的 Recent 頁：標題、提示文字、「Manage」和「View」，沒有模型標籤
 25. Image to Video 的模型選單：每個模型名稱都和標籤上引用的一樣（只為了對照名稱而讀）
-26. 帳號裡剛好有其他狀態的卡片時一併讀（沒有就記為沒走到）：處理中的「processing...」和剩餘時間那一行「9 minutes left ...」（TC-003）、失敗的「Error」和「Retry」（TC-038）、被標記的「View Details」（TC-039）",P2,R-080; R-081; REQ-002,MUI ARA（ar-SA）。每個畫面一次 `texts` 讀取加截圖。表中的標籤以英文引用：點同一個位置的控制項。不產生、不刪除任何任務。,未變更,
+26. 帳號裡剛好有其他狀態的卡片時一併讀（沒有就記為沒走到）：處理中的「processing...」和剩餘時間那一行「9 minutes left ...」（TC-003）、失敗的「Error」和「Retry」（TC-038）、被標記的「View Details」（TC-039）",P2,R-080; R-081; REQ-002; REQ-011,MUI ARA（ar-SA）。每個畫面一次 `texts` 讀取加截圖。表中的標籤以英文引用：點同一個位置的控制項。不產生、不刪除任何任務。,修改,REQ-011（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-061,MUI 多國語系,"1. App 語言設為越南文（`launch --lang vi-VN`）
 2. 這列跑完後用一般的 `launch`把語言改回來
 3. 以測試帳號登入（fixtures.md）
@@ -2032,7 +2032,7 @@ TC-064,MUI 多國語系,"1. App 語言設為波斯文（`launch --lang fa-IR`）
 11. 提示文字在自己的區塊內換行，每個字都看得到，「Manage」也還在畫面上
 12. 編輯模式下，「Select All」／「Deselect All」和「Cancel」各自維持單行、留在頂端列裡，「Delete」列也沒有超出畫面
 13. 先看最長的字串：提示文字、「Deselect All」、「View Details」、「Cinematic Reel Creator」的標題和卡片列、剩餘時間那一行
-14. 波斯文是由右到左：文字從右邊開始，縮圖、標籤和按鈕左右對調，沒有字串在左邊緣被切掉，標籤裡的模型名稱（拉丁字母）仍由左到右讀
+14. 波斯文在每個標籤裡由右往左排，但版面維持英文的由左到右（不支援 RTL）：縮圖在左、模型標籤在任務名稱下方、按鈕在右，和英文一樣；沒有字串在任一邊被切掉，標籤裡的模型名稱（拉丁字母）仍由左到右讀
 15. My Artwork：「AI Magic」和「My Artwork」兩個分頁、「Recent」那一排的標題，以及「Cinematic Reel Creator」、「Text to Video」、「Image to Video」、「Text to Image」四個卡片列
 16. Image to Video 的 Recent 頁：標題「Image to Video」、提示文字「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」、「Manage」，以及每張卡片上的日期與長度、任務名稱、模型標籤和「View」
 17. 編輯模式：「Select All」、「Cancel」和「Delete」列，每張卡片都有核取方塊
@@ -2044,7 +2044,7 @@ TC-064,MUI 多國語系,"1. App 語言設為波斯文（`launch --lang fa-IR`）
 23. Text to Image 的 Recent 頁：標題「Text to Image」和頁面上的項目，沒有模型標籤
 24. My Artwork 列出的其他功能的 Recent 頁：標題、提示文字、「Manage」和「View」，沒有模型標籤
 25. Image to Video 的模型選單：每個模型名稱都和標籤上引用的一樣（只為了對照名稱而讀）
-26. 帳號裡剛好有其他狀態的卡片時一併讀（沒有就記為沒走到）：處理中的「processing...」和剩餘時間那一行「9 minutes left ...」（TC-003）、失敗的「Error」和「Retry」（TC-038）、被標記的「View Details」（TC-039）",P2,R-080; R-081; REQ-002,MUI FAR（fa-IR）。每個畫面一次 `texts` 讀取加截圖。表中的標籤以英文引用：點同一個位置的控制項。不產生、不刪除任何任務。,未變更,
+26. 帳號裡剛好有其他狀態的卡片時一併讀（沒有就記為沒走到）：處理中的「processing...」和剩餘時間那一行「9 minutes left ...」（TC-003）、失敗的「Error」和「Retry」（TC-038）、被標記的「View Details」（TC-039）",P2,R-080; R-081; REQ-002; REQ-011,MUI FAR（fa-IR）。每個畫面一次 `texts` 讀取加截圖。表中的標籤以英文引用：點同一個位置的控制項。不產生、不刪除任何任務。,修改,REQ-011（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-065,MUI 多國語系,"1. App 語言設為希伯來文（`launch --lang he-IL`）
 2. 這列跑完後用一般的 `launch`把語言改回來
 3. 以測試帳號登入（fixtures.md）
@@ -2082,7 +2082,7 @@ TC-065,MUI 多國語系,"1. App 語言設為希伯來文（`launch --lang he-IL`
 11. 提示文字在自己的區塊內換行，每個字都看得到，「Manage」也還在畫面上
 12. 編輯模式下，「Select All」／「Deselect All」和「Cancel」各自維持單行、留在頂端列裡，「Delete」列也沒有超出畫面
 13. 先看最長的字串：提示文字、「Deselect All」、「View Details」、「Cinematic Reel Creator」的標題和卡片列、剩餘時間那一行
-14. 希伯來文是由右到左：文字從右邊開始，縮圖、標籤和按鈕左右對調，沒有字串在左邊緣被切掉，標籤裡的模型名稱（拉丁字母）仍由左到右讀
+14. 希伯來文在每個標籤裡由右往左排，但版面維持英文的由左到右（不支援 RTL）：縮圖在左、模型標籤在任務名稱下方、按鈕在右，和英文一樣；沒有字串在任一邊被切掉，標籤裡的模型名稱（拉丁字母）仍由左到右讀
 15. My Artwork：「AI Magic」和「My Artwork」兩個分頁、「Recent」那一排的標題，以及「Cinematic Reel Creator」、「Text to Video」、「Image to Video」、「Text to Image」四個卡片列
 16. Image to Video 的 Recent 頁：標題「Image to Video」、提示文字「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」、「Manage」，以及每張卡片上的日期與長度、任務名稱、模型標籤和「View」
 17. 編輯模式：「Select All」、「Cancel」和「Delete」列，每張卡片都有核取方塊
@@ -2094,7 +2094,7 @@ TC-065,MUI 多國語系,"1. App 語言設為希伯來文（`launch --lang he-IL`
 23. Text to Image 的 Recent 頁：標題「Text to Image」和頁面上的項目，沒有模型標籤
 24. My Artwork 列出的其他功能的 Recent 頁：標題、提示文字、「Manage」和「View」，沒有模型標籤
 25. Image to Video 的模型選單：每個模型名稱都和標籤上引用的一樣（只為了對照名稱而讀）
-26. 帳號裡剛好有其他狀態的卡片時一併讀（沒有就記為沒走到）：處理中的「processing...」和剩餘時間那一行「9 minutes left ...」（TC-003）、失敗的「Error」和「Retry」（TC-038）、被標記的「View Details」（TC-039）",P2,R-080; R-081; REQ-002,MUI HEB（he-IL）。每個畫面一次 `texts` 讀取加截圖。表中的標籤以英文引用：點同一個位置的控制項。不產生、不刪除任何任務。,未變更,
+26. 帳號裡剛好有其他狀態的卡片時一併讀（沒有就記為沒走到）：處理中的「processing...」和剩餘時間那一行「9 minutes left ...」（TC-003）、失敗的「Error」和「Retry」（TC-038）、被標記的「View Details」（TC-039）",P2,R-080; R-081; REQ-002; REQ-011,MUI HEB（he-IL）。每個畫面一次 `texts` 讀取加截圖。表中的標籤以英文引用：點同一個位置的控制項。不產生、不刪除任何任務。,修改,REQ-011（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-066,MUI 多國語系,"1. App 語言設為瑞典文（`launch --lang sv-SE`）
 2. 這列跑完後用一般的 `launch`把語言改回來
 3. 以測試帳號登入（fixtures.md）

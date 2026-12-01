@@ -1835,7 +1835,7 @@ TC-060,MUI,"1. App language set to Arabic (`launch --lang ar-SA`)
 11. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
 12. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
 13. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
-14. Arabic is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+14. Arabic text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the thumbnail stays left, the model tag under the task name and the button right, as in English; no string is clipped at either edge, and the model name (Latin letters) still reads left to right inside its tag
 15. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
 16. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
 17. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
@@ -1847,7 +1847,7 @@ TC-060,MUI,"1. App language set to Arabic (`launch --lang ar-SA`)
 23. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
 24. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
 25. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
-26. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-080; R-081; REQ-002,MUI ARA (ar-SA). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted.
+26. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-080; R-081; REQ-002; REQ-011,MUI ARA (ar-SA). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted.
 TC-061,MUI,"1. App language set to Vietnamese (`launch --lang vi-VN`)
 2. After the row a plain `launch` restores the language
 3. Signed in with the test account (fixtures.md)
@@ -2032,7 +2032,7 @@ TC-064,MUI,"1. App language set to Persian (`launch --lang fa-IR`)
 11. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
 12. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
 13. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
-14. Persian is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+14. Persian text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the thumbnail stays left, the model tag under the task name and the button right, as in English; no string is clipped at either edge, and the model name (Latin letters) still reads left to right inside its tag
 15. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
 16. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
 17. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
@@ -2044,7 +2044,7 @@ TC-064,MUI,"1. App language set to Persian (`launch --lang fa-IR`)
 23. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
 24. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
 25. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
-26. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-080; R-081; REQ-002,MUI FAR (fa-IR). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted.
+26. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-080; R-081; REQ-002; REQ-011,MUI FAR (fa-IR). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted.
 TC-065,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
 2. After the row a plain `launch` restores the language
 3. Signed in with the test account (fixtures.md)
@@ -2082,7 +2082,7 @@ TC-065,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
 11. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
 12. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
 13. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
-14. Hebrew is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+14. Hebrew text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the thumbnail stays left, the model tag under the task name and the button right, as in English; no string is clipped at either edge, and the model name (Latin letters) still reads left to right inside its tag
 15. My Artwork: the tabs 「AI Magic」 and 「My Artwork」, the 「Recent」 strip title, the card rows 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
 16. Image to Video Recent page: the title 「Image to Video」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」, 「Manage」, and on each card the date and length, the task name, the model tag and 「View」
 17. Edit mode: 「Select All」, 「Cancel」 and the 「Delete」 bar, a checkbox on every card
@@ -2094,7 +2094,7 @@ TC-065,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
 23. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
 24. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
 25. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
-26. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-080; R-081; REQ-002,MUI HEB (he-IL). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted.
+26. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-080; R-081; REQ-002; REQ-011,MUI HEB (he-IL). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted.
 TC-066,MUI,"1. App language set to Swedish (`launch --lang sv-SE`)
 2. After the row a plain `launch` restores the language
 3. Signed in with the test account (fixtures.md)

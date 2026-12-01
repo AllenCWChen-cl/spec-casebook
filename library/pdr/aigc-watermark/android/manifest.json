@@ -2,9 +2,9 @@
   "feature": "pdr/aigc-watermark",
   "platform": "android",
   "title": "AIGC Watermark",
-  "version": 7,
-  "approved_at": "2026-11-27T09:59:01.158Z",
-  "draft": "20261127-114427",
+  "version": 9,
+  "approved_at": "2026-12-01T02:30:46.268Z",
+  "draft": "20261201-130000",
   "spec_folder": "specs/2026-11-17",
   "spec_files": [
     {
@@ -90,6 +90,24 @@
       "approved_at": "2026-11-27T09:59:01.158Z",
       "spec_set_sha256": "bd9387c6c31d0a15926029ff2078edca6879602699881f932abd012c38f20baf",
       "draft": "20261127-114427",
+      "cases": 360,
+      "csv": "history/v7.csv",
+      "requirements": "history/v7-requirements.md"
+    },
+    {
+      "version": 8,
+      "approved_at": "2026-12-01T02:28:06.427Z",
+      "spec_set_sha256": "bd9387c6c31d0a15926029ff2078edca6879602699881f932abd012c38f20baf",
+      "draft": "20261201-100000",
+      "cases": 360,
+      "csv": "history/v8.csv",
+      "requirements": "history/v8-requirements.md"
+    },
+    {
+      "version": 9,
+      "approved_at": "2026-12-01T02:30:46.268Z",
+      "spec_set_sha256": "bd9387c6c31d0a15926029ff2078edca6879602699881f932abd012c38f20baf",
+      "draft": "20261201-130000",
       "cases": 360,
       "csv": "cases.csv",
       "requirements": "requirements.md"

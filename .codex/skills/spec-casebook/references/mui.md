@@ -8,7 +8,8 @@ in each language the app implements for it. It tests at least:
 2. **Text truncation**: no string is cut off (`…`, clipped glyphs, a second line hidden), overlaps another element
    or pushes a control out of its box in that language.
 
-More checks may be added per feature (date and number formats, right-to-left layout); each gets its own row.
+More checks may be added per feature (date and number formats); each gets its own row. Right-to-left layout is not
+one of them (§2, *Right-to-left languages*).
 
 ## 1. Setup: languages, sheet and tags (asked, never guessed)
 
@@ -50,7 +51,8 @@ With no product list, ask the user once at step 0, together with the other step 
 `code` is what `device.ts` / `device-android.ts launch --lang <code>` takes (language plus region, `zh-Hant-TW`,
 `pt-BR`, `es-MX`). `base` is the language the rest of the table runs in; it is not an MUI language. `"languages":
 "product"` takes the product list (`check_ebug_format.py` resolves it too). Record the answers, and later changes, in
-`requests.md` with the next REQ ID. `rtl` names the right-to-left languages (ARA, FAR, HEB).
+`requests.md` with the next REQ ID. `rtl` names the right-to-left languages (ARA, FAR, HEB): their text runs right
+to left inside each label, but the app's layout is not mirrored (§2, *Right-to-left languages*).
 
 **`mui-strings.json`** (from a sheet, kept with the spec set): one entry per string the feature uses, the sheet's
 key and its text per language code, with the sheet tab and row so an eBug can cite it:
@@ -91,6 +93,14 @@ includes them, and *complete full run* in the run-media rule means every non-MUI
 is numbered, the Expected Result too (`1. Every string … shows in full` newline `2. No string overlaps …` newline
 `3. Launcher shortcut: 「AI Video Enhance」`), never plain line breaks: a result or an eBug can then name the line it
 failed (`Expected 14`). `check.ts` warns on an MUI row whose Expected Result has unnumbered lines.
+
+**Right-to-left languages (user, 2026-12-01; PowerDirector KP-151).** RTL layout is not supported, so ARA, FAR and
+HEB follow the normal format: every screen keeps the English left-to-right order (tabs, lists, cards, icons,
+switches, chevrons, close X, dialog buttons), and only the text inside a label runs right to left. Their rows expect
+that layout (「the layout keeps the English order; text inside each label runs right to left」), never a mirrored one
+(「the switch and ⓘ mirror」). An unmirrored layout is not a fail, a translation doubt, an Open question or an eBug,
+and is not raised to the user again; translation, truncation (clipped at either edge) and overlap are judged as in
+any other language.
 
 The screens are every one the feature's rows reach, its dialogs, toasts, tooltips, empty and error states included
 (reuse the Design screen list or `inventory.json` when the spec set has one); list them in the Action. Long strings

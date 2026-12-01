@@ -114,7 +114,7 @@ table is limited to iOS (`entry-points.ts pdr "<tool>" --platform android`).
 
 ## MUI
 - R-057 [Req: REQ-011] Every user-facing string of the feature (the Settings row 「Remove AIGC Watermark」, the 「AIGC Watermark」 info sheet, the export dialog and the music dialog) shows in each language of the product list (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR), in that language's own words with the English meaning, with no English (but 「AIGC」), key or placeholder left; 「Menu > Settings」 in the dialogs names the Menu and Settings as those screens do. No translation sheet: the run judges each string; doubtful ones are listed for the eBug review, not failed. Android reads them from the build (`mui-strings.ts`).
-- R-058 [Req: REQ-011] In each of those languages no string of the feature is truncated, clipped or overlapping, and the Settings row's ⓘ and switch and the dialogs' checkbox and buttons keep their size and place; the right-to-left languages (ARA, FAR, HEB) run from the right.
+- R-058 [Req: REQ-011, REQ-021] In each of those languages no string of the feature is truncated, clipped or overlapping, and the Settings row's ⓘ and switch and the dialogs' checkbox and buttons keep their size and place; in the right-to-left languages (ARA, FAR, HEB) the text inside each label runs from the right but the layout is not mirrored (REQ-021, KP-151: RTL is not supported): the Settings row's ⓘ and switch and the dialogs' checkbox and buttons stay where they are in English.
 
 ## Open questions
 - Q-1 What is the switch's value on a fresh install, and is it kept across restarts? Both mockups draw 「Remove AIGC Watermark」 On; the dialogs say results 「will include an AIGC watermark」. Assumption: Off on a fresh install (results carry the watermark), kept after a restart. R-009, R-010. Rows: TC-008 (fresh install), TC-007 (restart).
@@ -376,6 +376,10 @@ the result lands, watermark and Content Credentials on it) and every exit and sy
 |---|---|
 | KP-007 A failed generation refunds its credits | n/a (this feature adds no failure path; generation failures belong to each AI feature's table) |
 | KP-066 Android text against the Android font | n/a (design check only, figma skill) |
+| KP-139 GAI performance: upload time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
+| KP-140 GAI performance: processing time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
+| KP-143 Non-generative AI performance: upload time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
+| KP-144 Non-generative AI performance: processing time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
 
 ### Request ledger coverage
 | Ledger entry | Requirements |

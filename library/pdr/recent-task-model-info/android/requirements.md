@@ -5,7 +5,7 @@ and PDRA Jira - Add model information in recent task.md (Jira text pasted by the
 Figma-only spec set 2026-11-23, no PDF and no PM spec for this ticket. Source order: Design (1006 frame), then its linked Guideline.
 The section's Video and Video · 編輯模式 boards (1794:3214, 1794:3217) are read as context: they draw where the Recent
 task cards live and how edit mode looks, with cards drawn before the model tag existed.
-Model names come from the Android picker as seen on a Free account (KP-082); the rows quote the picker's name.
+Model names come from the Android picker as seen on a Free account (KP-117); the rows quote the picker's name.
 
 Draft 20261126-100000 [Req: REQ-002]: the MUI section (spec-casebook references/mui.md). PowerDirector features are tested in the
 26 languages of `library/pdr/product.json` › `mui` besides English; there is no translation sheet, so the run judges
@@ -64,7 +64,7 @@ Open questions: the editor entries (Q-9) and Text to Image from the Photo / PIP 
 
 ## MUI
 - R-080 [Req: REQ-002] The app's own strings on the screens of this feature (My Artwork's feature rows, the Recent pages of Image to Video, Text to Video, Cinematic Reel Creator and Text to Image with their notice and 「Manage」, the card buttons 「View」, 「Retry」 and 「View Details」, the processing and failed card texts, edit mode's 「Select All」, 「Deselect All」, 「Cancel」 and 「Delete」) show in each language of the product list (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR), in that language's own words with the English meaning, with no English, key or placeholder left; the model name in the tag is a proper name and reads as the model picker shows it, the same as in English. No translation sheet: the run judges the strings; doubtful ones are listed for the eBug review, not failed. Android reads the feature names and the notice from the build (`mui-strings.ts`) and the short shared labels on the phone, until `android_prefixes` in `mui.json` names their resources.
-- R-081 [Req: REQ-002] In each language of that list no string on those screens is truncated, clipped or overlapping; the model tag stays on one line, cut with 「…」 only as R-014 allows, and never touches the translated button beside it; a Recent task card keeps its 120 pt height; the right-to-left languages (ARA, FAR, HEB) run from the right.
+- R-081 [Req: REQ-002, REQ-011] In each language of that list no string on those screens is truncated, clipped or overlapping; the model tag stays on one line, cut with 「…」 only as R-014 allows, and never touches the translated button beside it; a Recent task card keeps its 120 pt height; in the right-to-left languages (ARA, FAR, HEB) the text inside each label runs from the right but the layout is not mirrored (REQ-011, KP-151: RTL is not supported): the thumbnail stays left, the model tag under the task name and the button right, as in English.
 
 ## Open questions
 - Q-1 Text to Image: the Jira title is 「Add model information in recent task (I2V/T2V/TTI)」, but the Design frame 1006, its rules and the Guideline all say only I2V and T2V show the model, and the Text to Image Recent page is drawn as prompt tiles, not Recent task cards. Should Text to Image show its model (e.g. 「GPT-Image-2.6 Sunburst」), and where? Assumption: Design, no tag on Text to Image. R-022, TC-033.
@@ -198,6 +198,10 @@ Open questions: the editor entries (Q-9) and Text to Image from the Photo / PIP 
 |---|---|
 | KP-007 A failed generation refunds its credits | n/a (this ticket only adds the tag; the error card is checked for the tag, TC-038) |
 | KP-066 Android text is held to the Android equivalent of the iOS font | R-015 |
+| KP-139 GAI performance: upload time limit | n/a (this ticket adds no AI task: it only adds a model tag to the Recent task cards; each task's upload and processing time belongs to that AI feature's table) |
+| KP-140 GAI performance: processing time limit | n/a (this ticket adds no AI task: it only adds a model tag to the Recent task cards; each task's upload and processing time belongs to that AI feature's table) |
+| KP-143 Non-generative AI performance: upload time limit | n/a (this ticket adds no AI task: it only adds a model tag to the Recent task cards; each task's upload and processing time belongs to that AI feature's table) |
+| KP-144 Non-generative AI performance: processing time limit | n/a (this ticket adds no AI task: it only adds a model tag to the Recent task cards; each task's upload and processing time belongs to that AI feature's table) |
 
 ### Entry points
 Found with `node scripts/entry-points.ts pdr "<tool>"` (toolbar sheet tab 「2026/11 Auto Reframe」, fetched 2026-11-26), the

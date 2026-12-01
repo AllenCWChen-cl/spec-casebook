@@ -74,6 +74,9 @@ lines; put the full rule in the skill or reference file that applies it and poin
   (shown on a screen the walk reached, the better wording stated) is filed to PC-Doc without waiting for File / Fine
   as is, one bug per language listing all its strings; a doubt that may be an intended brand or short form, or that no
   walk showed, stays on the review page for the user (`mui.md` §4).
+- **No right-to-left layout (user, 2026-12-01).** RTL is not supported: in Arabic, Persian and Hebrew every screen
+  keeps the English left-to-right layout (only the text in a label runs right to left), MUI rows expect that, and an
+  unmirrored layout is never a fail, doubt, question or eBug (`mui.md` §2, KP-151).
 - **Visible defects and open questions are filed (user, 2026-11-11).** A plainly wrong screen is filed even when its
   exact expected wording is only a PM proposal or open question; a question the run cannot settle (an undecided
   string, a proposal the app differs from) is filed to PM (BugBelong PM) for a decision, not held; one already
@@ -236,9 +239,6 @@ lines; put the full rule in the skill or reference file that applies it and poin
   own phase (user, 2026-11-24)**, run on request and never in a full run; Android translations are read from the
   build's APK (`scripts/mui-strings.ts`, no phone), the phone walks each language for truncation (iOS: translation
   too) and starts no new task.
-- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: two tabs, Agentic runs (tables
-  waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
-  PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
 - **Tables to AT (user, 2026-12-01).** A finished Android table is converted with the `at-conversion` skill
   (`scripts/at.ts`): the user picks P1, P2, P3 or a combination (ask when not said, and whether failed cases are
   included); the cases become a checklist in the team's sheet format (their 「PDR-A SFT.xlsx」: one sheet per feature,
@@ -258,6 +258,9 @@ lines; put the full rule in the skill or reference file that applies it and poin
   pages, a page set of its own apart from the five agentic tabs: Checklist, Coverage (each chosen case: in the
   checklist, partly, left out, not ready) and AT results, with a link to the agentic Results
   (`scripts/at-page.tpl`, `/<feature>/<platform>/at/`). Tables converted outside the skill keep the AT menu.
+- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: two tabs, Agentic runs (tables
+  waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
+  PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
   never listed together), one toolbar (Version, Sort, Search), then per product and app version
   (16.9.0, never the build or the TR, and no build number anywhere on the page) one aligned line per feature: Cases,
   Last run, Pass, Fail, Blocked (a column each), eBugs open / filed, Questions, MUI, Design, AT, and a total line.

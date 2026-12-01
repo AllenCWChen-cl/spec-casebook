@@ -2016,7 +2016,7 @@ TC-064,MUI,"1. App language set to Arabic (`launch --lang ar-SA`)
 5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
 6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
 7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
-8. Arabic is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+8. Arabic text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the thumbnail stays left, the model tag under the task name and the button right, as in English; no string is clipped at either edge, and the model name (Latin letters) still reads left to right inside its tag
 9. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Arabic, none left in English or as a key (TC-047 line 7)
 10. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
 11. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
@@ -2031,7 +2031,7 @@ TC-064,MUI,"1. App language set to Arabic (`launch --lang ar-SA`)
 20. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
 21. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
 22. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
-23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-081; R-080; REQ-002,"MUI ARA (ar-SA). Truncation, and the translation of the short labels only (the other translations come from the APK, TC-047). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted."
+23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-081; R-080; REQ-002; REQ-011,"MUI ARA (ar-SA). Truncation, and the translation of the short labels only (the other translations come from the APK, TC-047). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted."
 TC-065,MUI,"1. App language set to Vietnamese (`launch --lang vi-VN`)
 2. After the row a plain `launch` (`locale reset`) restores the language
 3. Signed in with the test account (fixtures.md)
@@ -2201,7 +2201,7 @@ TC-068,MUI,"1. App language set to Persian (`launch --lang fa-IR`)
 5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
 6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
 7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
-8. Persian is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+8. Persian text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the thumbnail stays left, the model tag under the task name and the button right, as in English; no string is clipped at either edge, and the model name (Latin letters) still reads left to right inside its tag
 9. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Persian, none left in English or as a key (TC-047 line 7)
 10. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
 11. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
@@ -2216,7 +2216,7 @@ TC-068,MUI,"1. App language set to Persian (`launch --lang fa-IR`)
 20. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
 21. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
 22. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
-23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-081; R-080; REQ-002,"MUI FAR (fa-IR). Truncation, and the translation of the short labels only (the other translations come from the APK, TC-047). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted."
+23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-081; R-080; REQ-002; REQ-011,"MUI FAR (fa-IR). Truncation, and the translation of the short labels only (the other translations come from the APK, TC-047). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted."
 TC-069,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
 2. After the row a plain `launch` (`locale reset`) restores the language
 3. Signed in with the test account (fixtures.md)
@@ -2248,7 +2248,7 @@ TC-069,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
 5. The notice wraps inside its box with every word showing, and 「Manage」 stays on the screen
 6. In edit mode 「Select All」 / 「Deselect All」 and 「Cancel」 each stay on one line inside the top bar, and the 「Delete」 bar stays inside the screen
 7. Longest strings first: the notice, 「Deselect All」, 「View Details」, the 「Cinematic Reel Creator」 title and card row, the time-left line
-8. Hebrew is right-to-left: text runs from the right, the thumbnail, the tag and the button mirror, no string is clipped at the left edge, and the model name (Latin letters) still reads left to right inside its tag
+8. Hebrew text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the thumbnail stays left, the model tag under the task name and the button right, as in English; no string is clipped at either edge, and the model name (Latin letters) still reads left to right inside its tag
 9. The short labels the APK row leaves to the phone (「View」, 「Manage」, 「Select All」, 「Deselect All」, 「Cancel」, 「Delete」, 「Retry」, 「View Details」, 「processing...」 and the time-left line) show in Hebrew, none left in English or as a key (TC-047 line 7)
 10. The model tag reads the same model name as in English and as the model picker shows it: a model name is a proper name, not translated and never a doubt
 11. No translation sheet (REQ-002): a string that only seems off is a translation doubt in the run's mui-doubts.md, not a fail
@@ -2263,7 +2263,7 @@ TC-069,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
 20. Text to Image Recent page: the title 「Text to Image」 and its items, no model tag
 21. Recent page of any other feature My Artwork lists: its title, the notice, 「Manage」 and 「View」, no model tag
 22. Model picker of Image to Video: each model name as the tags quote it (read for the names only)
-23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-081; R-080; REQ-002,"MUI HEB (he-IL). Truncation, and the translation of the short labels only (the other translations come from the APK, TC-047). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted."
+23. Cards in another state, when the account holds one (else recorded as not reached): processing 「processing...」 with the time-left line 「9 minutes left ...」 (TC-003), failed 「Error」 and 「Retry」 (TC-038), flagged 「View Details」 (TC-039)",P2,R-081; R-080; REQ-002; REQ-011,"MUI HEB (he-IL). Truncation, and the translation of the short labels only (the other translations come from the APK, TC-047). One `texts` read and screenshot per screen. Labels are quoted in English: tap the control in the same place. No task is generated or deleted."
 TC-070,MUI,"1. App language set to Swedish (`launch --lang sv-SE`)
 2. After the row a plain `launch` (`locale reset`) restores the language
 3. Signed in with the test account (fixtures.md)

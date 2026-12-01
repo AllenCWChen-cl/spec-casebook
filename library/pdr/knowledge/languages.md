@@ -1,13 +1,14 @@
 # Languages (MUI)
 
-## KP-151 The app's layout is not mirrored in right-to-left languages
-- kind: fact · authority: observed · platform: android · use: analysis, run, ebug · tags: mui, rtl, layout, ara, far, heb
-- source: AIGC Watermark Android run 2026-11-25-mui O-8 (TC-147, TC-151, TC-152); Recent Task Model Info Android run 2026-11-30-mui O-10 (TC-064, TC-068, TC-069); tickets DRA262607-0113 / -0121 (16.5.5, mirrored labels fixed by aligning them left, 「New request」) and RD's resolve note on DRA262610P0316 (「full RTL mirroring is not changed」) · verified: 16.9.0 build 2611251 (2026-11-30)
+## KP-151 Right-to-left languages are not supported: the layout follows the normal format
+- kind: decision · platform: both · use: analysis, run, ebug · tags: mui, rtl, layout, ara, far, heb
+- source: user 2026-12-01 (chat: 「RTL is not supported so they would follow the normal format」); seen on AIGC Watermark Android run 2026-11-25-mui O-8 (TC-147, TC-151, TC-152) and Recent Task Model Info Android run 2026-11-30-mui O-10 (TC-064, TC-068, TC-069); RD's resolve note on DRA262610P0316 (「full RTL mirroring is not changed」) · verified: 16.9.0 build 2611251 (2026-11-30)
 
-In Arabic, Persian and Hebrew the text inside each label runs right to left, but no screen is mirrored: tabs, lists,
-tiles, cards (thumbnail left, 「View」 right), the bottom tab bar (Home left), close X, chevrons and dialog buttons keep
-the English order; only the system bars mirror. No PM ruling says whether the app should mirror, so a row expecting a
-mirrored layout is a question for the user, not a settled expectation either way.
+PowerDirector does not support right-to-left layout. In Arabic, Persian and Hebrew every screen keeps the English
+(left-to-right) order: tabs, lists, tiles, cards (thumbnail left, 「View」 right), the bottom tab bar, close X,
+chevrons, switches and dialog buttons; only the text inside a label runs right to left and the system bars mirror.
+That is the expected result: an unmirrored layout is never a fail, doubt, question or eBug. Translation, truncation
+and overlap are still checked in these languages as in any other.
 
 ## KP-152 My Artwork dates stay in English
 - kind: fact · platform: android · use: run, ebug · tags: mui, my-artwork, date

@@ -298,7 +298,7 @@ TC-062,Music Generator（純音訊）,"1. Menu › Settings › 「Remove AIGC W
 2. 歌曲完成後，在 My AI Music 從頭播放","步驟 1：不會跳出 AIGC 對話框，立刻開始生成
 步驟 2：歌曲沒有那段語音",P1,"R-031, R-055",REQ-009 已回答 Q-6 中語音的部分：所有歌曲都不加。對話框的部分見 Q-20。,未變更,REQ-009：R-036 移除；Q-6 語音的部分已有答案
 TC-063,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
-2. 新專案，含一段非 AI 影片，並用編輯器 Global 工具列 › 「Audio」 › 「Text to speech」加入 AI Text to Speech 內容（沒有選取片段）",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 AI Text to Speech 的主要入口（### Entry points）；這一組後面的列都用同一個專案。,修改,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
+2. 新專案，含一段非 AI 影片，並用編輯器 Global 工具列 › 「Audio」 › 「Text to speech」加入 AI Text to Speech 內容（沒有選取片段）",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 AI Text to Speech 的主要入口（### Entry points）；這一組後面的列都用同一個專案。,未變更,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
 TC-064,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 同一個專案，含 AI Text to Speech 內容","1. 點「Export」
 2. 在 AIGC 對話框點「Export」
@@ -315,7 +315,7 @@ TC-065,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remo
 步驟 2：不會跳出 AIGC 對話框，直接開啟 Produce 面板
 步驟 4：每個畫面都沒有 AI 標記",P1,"R-037, R-038, R-047",,未變更,新建表格（REQ-001）
 TC-066,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
-2. 新專案，含一段非 AI 影片，並用這段影片的 Video 工具列 › 「Audio Tools」 › 「AI Voice Changer」加入 Voice Changer 內容",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 Voice Changer 的主要入口（### Entry points）；這一組後面的列都用同一個專案。,修改,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
+2. 新專案，含一段非 AI 影片，並用這段影片的 Video 工具列 › 「Audio Tools」 › 「AI Voice Changer」加入 Voice Changer 內容",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 Voice Changer 的主要入口（### Entry points）；這一組後面的列都用同一個專案。,未變更,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
 TC-067,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 同一個專案，含 Voice Changer 內容","1. 點「Export」
 2. 在 AIGC 對話框點「Export」
@@ -332,7 +332,7 @@ TC-068,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remo
 步驟 2：不會跳出 AIGC 對話框，直接開啟 Produce 面板
 步驟 4：每個畫面都沒有 AI 標記",P1,"R-037, R-038, R-047",,未變更,新建表格（REQ-001）
 TC-069,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
-2. 新專案，含一段非 AI 影片，並用這段影片的 Video 工具列 › 「Effects」 › 「AI Anime Video」產生 AI Anime 內容，放上時間軸",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 AI Anime 的主要入口（### Entry points）；這一組後面的列都用同一個專案。Q-11：對照表裡編輯器唯一的動漫工具是 AI Anime Video，也就是 Android R3 在這裡用的；如果這個版本有別的 AI Anime 工具，記下它的位置。,修改,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
+2. 新專案，含一段非 AI 影片，並用這段影片的 Video 工具列 › 「Effects」 › 「AI Anime Video」產生 AI Anime 內容，放上時間軸",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 AI Anime 的主要入口（### Entry points）；這一組後面的列都用同一個專案。Q-11：對照表裡編輯器唯一的動漫工具是 AI Anime Video，也就是 Android R3 在這裡用的；如果這個版本有別的 AI Anime 工具，記下它的位置。,未變更,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
 TC-070,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 同一個專案，含 AI Anime 內容","1. 點「Export」
 2. 在 AIGC 對話框點「Export」
@@ -349,7 +349,7 @@ TC-071,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remo
 步驟 2：不會跳出 AIGC 對話框，直接開啟 Produce 面板
 步驟 4：每個畫面都沒有 AI 標記",P1,"R-037, R-038, R-047",,未變更,新建表格（REQ-001）
 TC-072,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
-2. 新專案，含一段非 AI 影片，後面接一張非 AI 相片，用 Photo 工具列 › 「Portrait」 › 「AI Style Transfer」 › 「AI Cartoon」把相片轉成 AI Cartoon",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 AI Cartoon 的主要入口（### Entry points）；這一組後面的列都用同一個專案。對照表把 AI Style Transfer 放在 Portrait 底下；Android R1（2611161）是在相片的 Effects 裡找到，R3（2611193）則在編輯器裡完全找不到（Q-11、Q-22）。,修改,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
+2. 新專案，含一段非 AI 影片，後面接一張非 AI 相片，用 Photo 工具列 › 「Portrait」 › 「AI Style Transfer」 › 「AI Cartoon」把相片轉成 AI Cartoon",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 AI Cartoon 的主要入口（### Entry points）；這一組後面的列都用同一個專案。對照表把 AI Style Transfer 放在 Portrait 底下；Android R1（2611161）是在相片的 Effects 裡找到，R3（2611193）則在編輯器裡完全找不到（Q-11、Q-22）。,未變更,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
 TC-073,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 同一個專案，含 AI Cartoon 內容","1. 點「Export」
 2. 在 AIGC 對話框點「Export」
@@ -366,7 +366,7 @@ TC-074,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remo
 步驟 2：不會跳出 AIGC 對話框，直接開啟 Produce 面板
 步驟 4：每個畫面都沒有 AI 標記",P1,"R-037, R-038, R-047",,未變更,新建表格（REQ-001）
 TC-075,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
-2. 新專案，含一段非 AI 影片，後面接一張非 AI 相片，用 Photo 工具列 › 「Portrait」 › 「AI Style Transfer」 › 「AI Sketch」把相片轉成 AI Sketch",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 AI Sketch 的主要入口（### Entry points）；這一組後面的列都用同一個專案。對照表把 AI Style Transfer 放在 Portrait 底下；Android R1（2611161）是在相片的 Effects 裡找到，R3（2611193）則在編輯器裡完全找不到（Q-11、Q-22）。,修改,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
+2. 新專案，含一段非 AI 影片，後面接一張非 AI 相片，用 Photo 工具列 › 「Portrait」 › 「AI Style Transfer」 › 「AI Sketch」把相片轉成 AI Sketch",在編輯器預覽從 0:00 播放專案,預覽左上角在前兩秒顯示 AI 標記，之後消失,P2,"R-037, R-059; REQ-015",Q-10：時間軸說法的假設。這是 AI Sketch 的主要入口（### Entry points）；這一組後面的列都用同一個專案。對照表把 AI Style Transfer 放在 Portrait 底下；Android R1（2611161）是在相片的 Effects 裡找到，R3（2611193）則在編輯器裡完全找不到（Q-11、Q-22）。,未變更,REQ-015：前置條件寫明主要入口，才能和其他入口的區塊區分（pass 12）
 TC-076,編輯器 — 時間軸上的 AI 內容,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 同一個專案，含 AI Sketch 內容","1. 點「Export」
 2. 在 AIGC 對話框點「Export」
@@ -691,22 +691,22 @@ TC-156,入口 › Launcher、AI Magic 分頁和其他入口,以測試帳號登�
 3. 開啟 AI Magic 分頁，列出所有工具
 4. 在 Image to Video 和 Text to Image 的結果頁，列出「You might also like」的項目","步驟 1–4：記下每個會開啟本表工具的項目和它的路徑
 步驟 1–4：這些項目都列在 requirements.md › ### Entry points
-步驟 1–4：沒有列在那裡的項目算是缺口：記下它的路徑，下一版草稿會為它加一個區塊",P2,R-063; REQ-015,捷徑和各列內容由 CMS 設定（KP-012），每次 run 都可能不同，所以每一輪都要跑這一列。,新增,REQ-015：Launcher、AI Magic 分頁和「You might also like」的入口由 CMS 設定；用一列盤點（pass 12）
+步驟 1–4：沒有列在那裡的項目算是缺口：記下它的路徑，下一版草稿會為它加一個區塊",P2,R-063; REQ-015,捷徑和各列內容由 CMS 設定（KP-012），每次 run 都可能不同，所以每一輪都要跑這一列。,未變更,REQ-015：Launcher、AI Magic 分頁和「You might also like」的入口由 CMS 設定；用一列盤點（pass 12）
 TC-157,入口 › Launcher › Video Edit by Chat 大捷徑,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 開著 Launcher 的 Home 分頁
 3. 已記下點數餘額",點「Video Edit by Chat」大捷徑,"開啟 Video Edit by Chat 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Video Edit by Chat 進入時一樣
-記下這個入口帶入了什麼：工具頁一開始要求提供什麼",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：KP-010 記錄 iOS 的 Launcher 有這個捷徑。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：工具頁一開始要求提供什麼",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：KP-010 記錄 iOS 的 Launcher 有這個捷徑。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-158,入口 › Launcher › Video Edit by Chat 大捷徑,從這個入口開啟的 Video Edit by Chat 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-159,入口 › Launcher › Video Edit by Chat 大捷徑,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Edit by Chat 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-017 – TC-019, TC-111, TC-112），加上從這個入口開啟的 Video Edit by Chat 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-017 – TC-019, TC-111, TC-112），加上從這個入口開啟的 Video Edit by Chat 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-160,入口 › Launcher › Video Edit by Chat 大捷徑,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Edit by Chat 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -720,27 +720,27 @@ TC-160,入口 › Launcher › Video Edit by Chat 大捷徑,"1. Menu › Setting
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、My Artwork，或只存在相簿）
 步驟 4：My Artwork 的 Video Edit by Chat 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,新增,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,未變更,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-161,入口 › Launcher › Video Edit by Chat 大捷徑,"1. 從這個入口開啟的 Video Edit by Chat 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Video Edit by Chat 頁面的返回按鈕（‹ 或 ✕）,"Video Edit by Chat 關閉
 畫面回到 Launcher 的 Home 分頁
-沒有扣點數",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+沒有扣點數",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 Launcher › Video Edit by Chat 大捷徑 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-162,入口 › 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「Video Edit by Chat」","開啟 Video Edit by Chat 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Video Edit by Chat 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic, note 「8/M」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic, note 「8/M」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-163,入口 › 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat,從這個入口開啟的 Video Edit by Chat 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-164,入口 › 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Edit by Chat 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-017 – TC-019, TC-111, TC-112），加上從這個入口開啟的 Video Edit by Chat 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-017 – TC-019, TC-111, TC-112），加上從這個入口開啟的 Video Edit by Chat 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-165,入口 › 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Edit by Chat 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -754,27 +754,27 @@ TC-165,入口 › 編輯器 › Global 工具列 › AI Magic › Video Edit by 
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Video Edit by Chat 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-166,入口 › 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat,"1. 從這個入口開啟的 Video Edit by Chat 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Video Edit by Chat 頁面的返回按鈕（‹ 或 ✕）,"Video Edit by Chat 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-167,入口 › 編輯器 › Video 工具列 › Effects › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，並選取這段影片
 3. 已記下點數餘額","1. 點片段工具列的「Effects」
 2. 點「Video Edit by Chat」","開啟 Video Edit by Chat 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Video Edit by Chat 進入時一樣
-記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Video toolbar › Effects, note 「8/M」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。KP-050（iOS 16.8）的「Video Edit by Chat」在片段工具列第一層：記下這個版本放在哪裡。",新增,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Video toolbar › Effects, note 「8/M」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。KP-050（iOS 16.8）的「Video Edit by Chat」在片段工具列第一層：記下這個版本放在哪裡。",未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-168,入口 › 編輯器 › Video 工具列 › Effects › Video Edit by Chat,從這個入口開啟的 Video Edit by Chat 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-169,入口 › 編輯器 › Video 工具列 › Effects › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Edit by Chat 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-017 – TC-019, TC-111, TC-112），加上從這個入口開啟的 Video Edit by Chat 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-017 – TC-019, TC-111, TC-112），加上從這個入口開啟的 Video Edit by Chat 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-170,入口 › 編輯器 › Video 工具列 › Effects › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Edit by Chat 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -788,27 +788,27 @@ TC-170,入口 › 編輯器 › Video 工具列 › Effects › Video Edit by Ch
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Video Edit by Chat 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,新增,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-171,入口 › 編輯器 › Video 工具列 › Effects › Video Edit by Chat,"1. 從這個入口開啟的 Video Edit by Chat 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Video Edit by Chat 頁面的返回按鈕（‹ 或 ✕）,"Video Edit by Chat 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-172,入口 › 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，子母畫面（PIP）軌也有一段，並選取子母畫面的影片
 3. 已記下點數餘額","1. 點片段工具列的「Effects」
 2. 點「Video Edit by Chat」","開啟 Video Edit by Chat 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Video Edit by Chat 進入時一樣
-記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Video toolbar › Effects, note 「7/E」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Video toolbar › Effects, note 「7/E」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-173,入口 › 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat,從這個入口開啟的 Video Edit by Chat 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-174,入口 › 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Edit by Chat 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-017 – TC-019, TC-111, TC-112），加上從這個入口開啟的 Video Edit by Chat 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-017 – TC-019, TC-111, TC-112），加上從這個入口開啟的 Video Edit by Chat 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-175,入口 › 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Edit by Chat 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -822,28 +822,28 @@ TC-175,入口 › 編輯器 › PIP Video 工具列 › Effects › Video Edit b
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Video Edit by Chat 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-176,入口 › 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat,"1. 從這個入口開啟的 Video Edit by Chat 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Video Edit by Chat 頁面的返回按鈕（‹ 或 ✕）,"Video Edit by Chat 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › Video Edit by Chat 進入 Video Edit by Chat，這個入口做一次 UI 檢查（pass 12）
 TC-177,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「Image to Video」","開啟 Image to Video 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Image to Video 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-178,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,從這個入口開啟的 Image to Video 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-179,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Image to Video 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-020 – TC-022, TC-044, TC-045, TC-082, TC-155, TC-088 – TC-096），加上從這個入口開啟的 Image to Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-020 – TC-022, TC-044, TC-045, TC-082, TC-155, TC-088 – TC-096），加上從這個入口開啟的 Image to Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-180,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Image to Video 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -857,27 +857,27 @@ TC-180,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Image to Video 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-181,入口 › 編輯器 › Global 工具列 › AI Magic › Image to Video,"1. 從這個入口開啟的 Image to Video 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Image to Video 頁面的返回按鈕（‹ 或 ✕）,"Image to Video 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Image to Video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-182,入口 › AI Art 結果頁 › Turn the image into a video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 開著一個 AI Art 結果頁（在開關 Off 時產生，還沒儲存）
 3. 已記下點數餘額",點「Turn the image into a video」,"開啟 Image to Video 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Image to Video 進入時一樣
-記下這個入口帶入了什麼：AI Art 的圖片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：KP-090 記錄 Android 的 AI Art 結果頁有這個按鈕。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：AI Art 的圖片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：KP-090 記錄 Android 的 AI Art 結果頁有這個按鈕。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-183,入口 › AI Art 結果頁 › Turn the image into a video,從這個入口開啟的 Image to Video 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-184,入口 › AI Art 結果頁 › Turn the image into a video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Image to Video 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-020 – TC-022, TC-044, TC-045, TC-082, TC-155, TC-088 – TC-096），加上從這個入口開啟的 Image to Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-020 – TC-022, TC-044, TC-045, TC-082, TC-155, TC-088 – TC-096），加上從這個入口開啟的 Image to Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-185,入口 › AI Art 結果頁 › Turn the image into a video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Image to Video 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -891,27 +891,27 @@ TC-185,入口 › AI Art 結果頁 › Turn the image into a video,"1. Menu › 
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、My Artwork，或只存在相簿）
 步驟 4：My Artwork 的 Image to Video 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-186,入口 › AI Art 結果頁 › Turn the image into a video,"1. 從這個入口開啟的 Image to Video 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Image to Video 頁面的返回按鈕（‹ 或 ✕）,"Image to Video 關閉
 畫面回到 AI Art 結果頁
-沒有扣點數",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
+沒有扣點數",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 AI Art 結果頁 › Turn the image into a video 進入 Image to Video，這個入口做一次 UI 檢查（pass 12）
 TC-187,入口 › 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「Cinematic Reel Creator」","開啟 Cinematic Reel Creator 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Cinematic Reel Creator 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic, note 「7/E」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic, note 「7/E」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-188,入口 › 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator,從這個入口開啟的 Cinematic Reel Creator 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-189,入口 › 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Cinematic Reel Creator 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-023 – TC-025, TC-109, TC-110），加上從這個入口開啟的 Cinematic Reel Creator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-023 – TC-025, TC-109, TC-110），加上從這個入口開啟的 Cinematic Reel Creator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-190,入口 › 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Cinematic Reel Creator 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -925,27 +925,27 @@ TC-190,入口 › 編輯器 › Global 工具列 › AI Magic › Cinematic Reel
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Cinematic Reel Creator 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-191,入口 › 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator,"1. 從這個入口開啟的 Cinematic Reel Creator 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Cinematic Reel Creator 頁面的返回按鈕（‹ 或 ✕）,"Cinematic Reel Creator 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-192,入口 › 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一張非 AI 相片，並選取這張相片
 3. 已記下點數餘額","1. 點相片工具列的「Effects」
 2. 點「Cinematic Reel Creator」","開啟 Cinematic Reel Creator 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Cinematic Reel Creator 進入時一樣
-記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Photo toolbar › Effects, note 「7/E」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。Android R3（2611193）的「Cinematic Reel Creator」在相片工具列第一層：記下這個版本放在哪裡。",新增,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Photo toolbar › Effects, note 「7/E」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。Android R3（2611193）的「Cinematic Reel Creator」在相片工具列第一層：記下這個版本放在哪裡。",未變更,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-193,入口 › 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator,從這個入口開啟的 Cinematic Reel Creator 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-194,入口 › 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Cinematic Reel Creator 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-023 – TC-025, TC-109, TC-110），加上從這個入口開啟的 Cinematic Reel Creator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-023 – TC-025, TC-109, TC-110），加上從這個入口開啟的 Cinematic Reel Creator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-195,入口 › 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Cinematic Reel Creator 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -959,27 +959,27 @@ TC-195,入口 › 編輯器 › Photo 工具列 › Effects › Cinematic Reel C
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Cinematic Reel Creator 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-196,入口 › 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator,"1. 從這個入口開啟的 Cinematic Reel Creator 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Cinematic Reel Creator 頁面的返回按鈕（‹ 或 ✕）,"Cinematic Reel Creator 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-197,入口 › 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，子母畫面（PIP）軌有一張非 AI 相片，並選取這張相片
 3. 已記下點數餘額","1. 點相片工具列的「Effects」
 2. 點「Cinematic Reel Creator」","開啟 Cinematic Reel Creator 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Cinematic Reel Creator 進入時一樣
-記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Photo toolbar › Effects, note 「7/E」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Photo toolbar › Effects, note 「7/E」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-198,入口 › 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator,從這個入口開啟的 Cinematic Reel Creator 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-199,入口 › 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Cinematic Reel Creator 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-023 – TC-025, TC-109, TC-110），加上從這個入口開啟的 Cinematic Reel Creator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-023 – TC-025, TC-109, TC-110），加上從這個入口開啟的 Cinematic Reel Creator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-200,入口 › 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Cinematic Reel Creator 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -993,26 +993,26 @@ TC-200,入口 › 編輯器 › PIP Photo 工具列 › Effects › Cinematic Re
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Cinematic Reel Creator 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-201,入口 › 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator,"1. 從這個入口開啟的 Cinematic Reel Creator 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Cinematic Reel Creator 頁面的返回按鈕（‹ 或 ✕）,"Cinematic Reel Creator 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Effects › Cinematic Reel Creator 進入 Cinematic Reel Creator，這個入口做一次 UI 檢查（pass 12）
 TC-202,入口 › 編輯器 › Video 工具列 › AI Remove,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，並選取這段影片
 3. 已記下點數餘額",點片段工具列的「AI Remove」,"開啟 Video Object Removal 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Video Object Removal 進入時一樣
-記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Video toolbar first layer 「AI Remove (4/E IOS)」, taken to be Video Object Removal。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",新增,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Video toolbar first layer 「AI Remove (4/E IOS)」, taken to be Video Object Removal。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",未變更,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-203,入口 › 編輯器 › Video 工具列 › AI Remove,從這個入口開啟的 Video Object Removal 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-204,入口 › 編輯器 › Video 工具列 › AI Remove,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Object Removal 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-029 – TC-031, TC-107），加上從這個入口開啟的 Video Object Removal 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-029 – TC-031, TC-107），加上從這個入口開啟的 Video Object Removal 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-205,入口 › 編輯器 › Video 工具列 › AI Remove,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Object Removal 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1026,26 +1026,26 @@ TC-205,入口 › 編輯器 › Video 工具列 › AI Remove,"1. Menu › Setti
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Video Object Removal 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-206,入口 › 編輯器 › Video 工具列 › AI Remove,"1. 從這個入口開啟的 Video Object Removal 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Video Object Removal 頁面的返回按鈕（‹ 或 ✕）,"Video Object Removal 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-207,入口 › 編輯器 › PIP Video 工具列 › AI Remove,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，子母畫面（PIP）軌也有一段，並選取子母畫面的影片
 3. 已記下點數餘額",點片段工具列的「AI Remove」,"開啟 Video Object Removal 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Video Object Removal 進入時一樣
-記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Video toolbar first layer 「AI Remove (4/E IOS)」, taken to be Video Object Removal。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",新增,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Video toolbar first layer 「AI Remove (4/E IOS)」, taken to be Video Object Removal。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",未變更,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-208,入口 › 編輯器 › PIP Video 工具列 › AI Remove,從這個入口開啟的 Video Object Removal 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-209,入口 › 編輯器 › PIP Video 工具列 › AI Remove,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Object Removal 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-029 – TC-031, TC-107），加上從這個入口開啟的 Video Object Removal 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-029 – TC-031, TC-107），加上從這個入口開啟的 Video Object Removal 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-210,入口 › 編輯器 › PIP Video 工具列 › AI Remove,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Video Object Removal 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1059,28 +1059,28 @@ TC-210,入口 › 編輯器 › PIP Video 工具列 › AI Remove,"1. Menu › S
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Video Object Removal 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-211,入口 › 編輯器 › PIP Video 工具列 › AI Remove,"1. 從這個入口開啟的 Video Object Removal 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Video Object Removal 頁面的返回按鈕（‹ 或 ✕）,"Video Object Removal 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › AI Remove 進入 Video Object Removal，這個入口做一次 UI 檢查（pass 12）
 TC-212,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「Text to Video」","開啟 Text to Video 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Text to Video 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
 TC-213,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,從這個入口開啟的 Text to Video 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
 TC-214,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Text to Video 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-012, TC-013, TC-035 – TC-037, TC-097 – TC-104），加上從這個入口開啟的 Text to Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-012, TC-013, TC-035 – TC-037, TC-097 – TC-104），加上從這個入口開啟的 Text to Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
 TC-215,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Text to Video 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1094,27 +1094,27 @@ TC-215,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Text to Video 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
 TC-216,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Video,"1. 從這個入口開啟的 Text to Video 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Text to Video 頁面的返回按鈕（‹ 或 ✕）,"Text to Video 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Video 進入 Text to Video，這個入口做一次 UI 檢查（pass 12）
 TC-217,入口 › 編輯器 › Video 工具列 › Effects › AI Anime Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，並選取這段影片
 3. 已記下點數餘額","1. 點片段工具列的「Effects」
 2. 點「AI Anime Video」","開啟 AI Anime Video 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › AI Anime Video 進入時一樣
-記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Video toolbar › Effects。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。這個入口在時間軸上的部分（編輯器預覽、開關 Off／On 匯出）由 TC-069 – TC-071 負責，它們的前置條件已改成寫明這個入口。,新增,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Video toolbar › Effects。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。這個入口在時間軸上的部分（編輯器預覽、開關 Off／On 匯出）由 TC-069 – TC-071 負責，它們的前置條件已改成寫明這個入口。,未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-218,入口 › 編輯器 › Video 工具列 › Effects › AI Anime Video,從這個入口開啟的 AI Anime Video 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-219,入口 › 編輯器 › Video 工具列 › Effects › AI Anime Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Anime Video 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-038 – TC-040, TC-113），加上從這個入口開啟的 AI Anime Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-038 – TC-040, TC-113），加上從這個入口開啟的 AI Anime Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-220,入口 › 編輯器 › Video 工具列 › Effects › AI Anime Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Anime Video 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1128,27 +1128,27 @@ TC-220,入口 › 編輯器 › Video 工具列 › Effects › AI Anime Video,"
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 AI Anime Video 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。這個入口在時間軸上的部分（編輯器預覽、開關 Off／On 匯出）由 TC-069 – TC-071 負責，它們的前置條件已改成寫明這個入口。,新增,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。這個入口在時間軸上的部分（編輯器預覽、開關 Off／On 匯出）由 TC-069 – TC-071 負責，它們的前置條件已改成寫明這個入口。,未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-221,入口 › 編輯器 › Video 工具列 › Effects › AI Anime Video,"1. 從這個入口開啟的 AI Anime Video 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 AI Anime Video 頁面的返回按鈕（‹ 或 ✕）,"AI Anime Video 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-222,入口 › 編輯器 › PIP Video 工具列 › Effects › AI Anime Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，子母畫面（PIP）軌也有一段，並選取子母畫面的影片
 3. 已記下點數餘額","1. 點片段工具列的「Effects」
 2. 點「AI Anime Video」","開啟 AI Anime Video 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › AI Anime Video 進入時一樣
-記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Video toolbar › Effects。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Video toolbar › Effects。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-223,入口 › 編輯器 › PIP Video 工具列 › Effects › AI Anime Video,從這個入口開啟的 AI Anime Video 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-224,入口 › 編輯器 › PIP Video 工具列 › Effects › AI Anime Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Anime Video 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-038 – TC-040, TC-113），加上從這個入口開啟的 AI Anime Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-038 – TC-040, TC-113），加上從這個入口開啟的 AI Anime Video 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-225,入口 › 編輯器 › PIP Video 工具列 › Effects › AI Anime Video,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Anime Video 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1162,28 +1162,28 @@ TC-225,入口 › 編輯器 › PIP Video 工具列 › Effects › AI Anime Vid
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 AI Anime Video 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-226,入口 › 編輯器 › PIP Video 工具列 › Effects › AI Anime Video,"1. 從這個入口開啟的 AI Anime Video 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 AI Anime Video 頁面的返回按鈕（‹ 或 ✕）,"AI Anime Video 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Effects › AI Anime Video 進入 AI Anime Video，這個入口做一次 UI 檢查（pass 12）
 TC-227,入口 › 編輯器 › Global 工具列 › AI Magic › Talking Avatar,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「Talking Avatar」","開啟 Talking Avatar 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Talking Avatar 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-228,入口 › 編輯器 › Global 工具列 › AI Magic › Talking Avatar,從這個入口開啟的 Talking Avatar 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-229,入口 › 編輯器 › Global 工具列 › AI Magic › Talking Avatar,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Talking Avatar 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-041 – TC-043, TC-114），加上從這個入口開啟的 Talking Avatar 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-041 – TC-043, TC-114），加上從這個入口開啟的 Talking Avatar 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-230,入口 › 編輯器 › Global 工具列 › AI Magic › Talking Avatar,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Talking Avatar 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1197,26 +1197,26 @@ TC-230,入口 › 編輯器 › Global 工具列 › AI Magic › Talking Avatar
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Talking Avatar 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-231,入口 › 編輯器 › Global 工具列 › AI Magic › Talking Avatar,"1. 從這個入口開啟的 Talking Avatar 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Talking Avatar 頁面的返回按鈕（‹ 或 ✕）,"Talking Avatar 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-232,入口 › 編輯器 › Audio 工具列 › Talking Avatar,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，音訊軌有一段非 AI 的人聲錄音，並選取這段音訊
 3. 已記下點數餘額",點音訊片段工具列的「Talking Avatar」,"開啟 Talking Avatar 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Talking Avatar 進入時一樣
-記下這個入口帶入了什麼：選取的音訊是否帶入當作腳本或聲音，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Audio toolbar first layer。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的音訊是否帶入當作腳本或聲音，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Audio toolbar first layer。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-233,入口 › 編輯器 › Audio 工具列 › Talking Avatar,從這個入口開啟的 Talking Avatar 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-234,入口 › 編輯器 › Audio 工具列 › Talking Avatar,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Talking Avatar 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-041 – TC-043, TC-114），加上從這個入口開啟的 Talking Avatar 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-041 – TC-043, TC-114），加上從這個入口開啟的 Talking Avatar 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-235,入口 › 編輯器 › Audio 工具列 › Talking Avatar,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Talking Avatar 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1230,28 +1230,28 @@ TC-235,入口 › 編輯器 › Audio 工具列 › Talking Avatar,"1. Menu › 
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Talking Avatar 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,新增,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-018, R-019, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。這個工具在工作完成時會自己存一份到相簿（KP-079）：這個檔案也要記下來。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-236,入口 › 編輯器 › Audio 工具列 › Talking Avatar,"1. 從這個入口開啟的 Talking Avatar 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Talking Avatar 頁面的返回按鈕（‹ 或 ✕）,"Talking Avatar 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Talking Avatar 進入 Talking Avatar，這個入口做一次 UI 檢查（pass 12）
 TC-237,入口 › 編輯器 › Global 工具列 › AI Magic › AI Art,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「AI Art」","開啟 AI Art 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › AI Art 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
 TC-238,入口 › 編輯器 › Global 工具列 › AI Magic › AI Art,從這個入口開啟的 AI Art 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
 TC-239,入口 › 編輯器 › Global 工具列 › AI Magic › AI Art,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Art 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-046 – TC-048, TC-115），加上從這個入口開啟的 AI Art 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-046 – TC-048, TC-115），加上從這個入口開啟的 AI Art 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
 TC-240,入口 › 編輯器 › Global 工具列 › AI Magic › AI Art,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Art 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1265,28 +1265,28 @@ TC-240,入口 › 編輯器 › Global 工具列 › AI Magic › AI Art,"1. Men
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 AI Art 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角有 AI 標記，大小為短邊的 12%
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
 TC-241,入口 › 編輯器 › Global 工具列 › AI Magic › AI Art,"1. 從這個入口開啟的 AI Art 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 AI Art 頁面的返回按鈕（‹ 或 ✕）,"AI Art 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Art 進入 AI Art，這個入口做一次 UI 檢查（pass 12）
 TC-242,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「Text to Image」","開啟 Text to Image 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Text to Image 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-243,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,從這個入口開啟的 Text to Image 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-244,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Text to Image 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-009 – TC-011, TC-049 – TC-053, TC-116, TC-119），加上從這個入口開啟的 Text to Image 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-009 – TC-011, TC-049 – TC-053, TC-116, TC-119），加上從這個入口開啟的 Text to Image 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-245,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Text to Image 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1300,27 +1300,27 @@ TC-245,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Text to Image 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角有 AI 標記，大小為短邊的 12%
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-246,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Image,"1. 從這個入口開啟的 Text to Image 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Text to Image 頁面的返回按鈕（‹ 或 ✕）,"Text to Image 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-247,入口 › 編輯器 › Photo 工具列 › Tools › Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一張非 AI 相片，並選取這張相片
 3. 已記下點數餘額","1. 點相片工具列的「Tools」
 2. 點「Text to Image」","開啟 Text to Image 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Text to Image 進入時一樣
-記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Photo toolbar › Tools。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Photo toolbar › Tools。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-248,入口 › 編輯器 › Photo 工具列 › Tools › Text to Image,從這個入口開啟的 Text to Image 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-249,入口 › 編輯器 › Photo 工具列 › Tools › Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Text to Image 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-009 – TC-011, TC-049 – TC-053, TC-116, TC-119），加上從這個入口開啟的 Text to Image 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-009 – TC-011, TC-049 – TC-053, TC-116, TC-119），加上從這個入口開啟的 Text to Image 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-250,入口 › 編輯器 › Photo 工具列 › Tools › Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Text to Image 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1334,27 +1334,27 @@ TC-250,入口 › 編輯器 › Photo 工具列 › Tools › Text to Image,"1. 
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Text to Image 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角有 AI 標記，大小為短邊的 12%
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-251,入口 › 編輯器 › Photo 工具列 › Tools › Text to Image,"1. 從這個入口開啟的 Text to Image 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Text to Image 頁面的返回按鈕（‹ 或 ✕）,"Text to Image 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Photo 工具列 › Tools › Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-252,入口 › 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，子母畫面（PIP）軌有一張非 AI 相片，並選取這張相片
 3. 已記下點數餘額","1. 點相片工具列的「Tools」
 2. 點「AI Text to Image」","開啟 Text to Image 頁面，輸入項目、選項和點數價格都跟從 Launcher › AI Magic 分頁 › Text to Image 進入時一樣
-記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Photo toolbar › Tools, labelled 「AI Text to Image」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015","規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Photo toolbar › Tools, labelled 「AI Text to Image」。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。",未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-253,入口 › 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image,從這個入口開啟的 Text to Image 頁面,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-254,入口 › 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Text to Image 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-009 – TC-011, TC-049 – TC-053, TC-116, TC-119），加上從這個入口開啟的 Text to Image 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-009 – TC-011, TC-049 – TC-053, TC-116, TC-119），加上從這個入口開啟的 Text to Image 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-255,入口 › 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 Text to Image 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1368,28 +1368,28 @@ TC-255,入口 › 編輯器 › PIP Photo 工具列 › Tools › AI Text to Ima
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、這個專案的時間軸並取代或接在選取項目後面、子母畫面軌，或只在 My Artwork）
 步驟 4：My Artwork 的 Text to Image 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角有 AI 標記，大小為短邊的 12%
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-256,入口 › 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image,"1. 從這個入口開啟的 Text to Image 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 Text to Image 頁面的返回按鈕（‹ 或 ✕）,"Text to Image 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Tools › AI Text to Image 進入 Text to Image，這個入口做一次 UI 檢查（pass 12）
 TC-257,入口 › Launcher › AI Magic 分頁 › AI Cartoon,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 開著 Launcher 的 Home 分頁
 3. 已記下點數餘額","1. 點底部列的「AI Magic」
 2. 點「AI Cartoon」","開啟 AI Cartoon 頁面，輸入項目、選項和點數價格都跟從 編輯器 › Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入時一樣
-記下這個入口帶入了什麼：工具頁一開始要求提供什麼",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：Android R3 發現 AI Cartoon 只在這裡（Q-11）。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：工具頁一開始要求提供什麼",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：Android R3 發現 AI Cartoon 只在這裡（Q-11）。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-258,入口 › Launcher › AI Magic 分頁 › AI Cartoon,從這個入口開啟的 AI Cartoon 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-259,入口 › Launcher › AI Magic 分頁 › AI Cartoon,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Cartoon 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-072 – TC-074, TC-122），加上從這個入口開啟的 AI Cartoon 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-072 – TC-074, TC-122），加上從這個入口開啟的 AI Cartoon 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-260,入口 › Launcher › AI Magic 分頁 › AI Cartoon,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Cartoon 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1403,27 +1403,27 @@ TC-260,入口 › Launcher › AI Magic 分頁 › AI Cartoon,"1. Menu › Setti
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、My Artwork，或只存在相簿）
 步驟 4：My Artwork 的 AI Cartoon 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角有 AI 標記，大小為短邊的 12%
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-261,入口 › Launcher › AI Magic 分頁 › AI Cartoon,"1. 從這個入口開啟的 AI Cartoon 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 AI Cartoon 頁面的返回按鈕（‹ 或 ✕）,"AI Cartoon 關閉
 畫面回到 AI Magic 分頁
-沒有扣點數",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+沒有扣點數",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-262,入口 › Launcher › AI Magic 分頁 › AI Sketch,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 開著 Launcher 的 Home 分頁
 3. 已記下點數餘額","1. 點底部列的「AI Magic」
 2. 點「AI Sketch」","開啟 AI Sketch 頁面，輸入項目、選項和點數價格都跟從 編輯器 › Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入時一樣
-記下這個入口帶入了什麼：工具頁一開始要求提供什麼",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：Android R3 發現 AI Sketch 只在這裡（Q-11）。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：工具頁一開始要求提供什麼",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：Android R3 發現 AI Sketch 只在這裡（Q-11）。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-263,入口 › Launcher › AI Magic 分頁 › AI Sketch,從這個入口開啟的 AI Sketch 頁面,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-264,入口 › Launcher › AI Magic 分頁 › AI Sketch,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Sketch 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個素材選擇器、每個模型或風格選項、每個長度、解析度和長寬比選項、每個開關、分頁和 ⓘ、提示詞欄
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-075 – TC-077, TC-123），加上從這個入口開啟的 AI Sketch 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-075 – TC-077, TC-123），加上從這個入口開啟的 AI Sketch 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-265,入口 › Launcher › AI Magic 分頁 › AI Sketch,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Sketch 頁面，依 fixtures.md 填好輸入
 3. 已記下點數餘額","1. 點產生按鈕
@@ -1437,27 +1437,27 @@ TC-265,入口 › Launcher › AI Magic 分頁 › AI Sketch,"1. Menu › Settin
 步驟 3：記下從這個入口產生的結果放到哪裡（結果頁、My Artwork，或只存在相簿）
 步驟 4：My Artwork 的 AI Sketch 底下有這個結果，而且那裡沒有 AI 標記
 步驟 7：左上角有 AI 標記，大小為短邊的 12%
-步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+步驟 8：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-024, R-025, R-050, R-056; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-266,入口 › Launcher › AI Magic 分頁 › AI Sketch,"1. 從這個入口開啟的 AI Sketch 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 AI Sketch 頁面的返回按鈕（‹ 或 ✕）,"AI Sketch 關閉
 畫面回到 AI Magic 分頁
-沒有扣點數",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+沒有扣點數",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 Launcher › AI Magic 分頁 › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-267,入口 › 編輯器 › Global 工具列 › Text › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「Text」
 2. 點「Text to Speech」","開啟 AI Text to Speech 面板，選項和點數價格都跟從 編輯器 › Global 工具列 › Audio › Text to speech 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › Text。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › Text。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-268,入口 › 編輯器 › Global 工具列 › Text › Text to Speech,從這個入口開啟的 AI Text to Speech 面板,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-269,入口 › 編輯器 › Global 工具列 › Text › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 3. 已記下點數餘額","1. 面板上每個控制項各按一次：每個聲音或風格、每個分類分頁、每個滑桿和開關、ⓘ 和預覽
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-063 – TC-065, TC-078, TC-079, TC-125, TC-154），加上從這個入口開啟的 AI Text to Speech 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-063 – TC-065, TC-078, TC-079, TC-125, TC-154），加上從這個入口開啟的 AI Text to Speech 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-270,入口 › 編輯器 › Global 工具列 › Text › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Text to Speech 面板，輸入都設定好
 3. 已記下點數餘額","1. 套用（面板要求時先產生）
@@ -1473,28 +1473,28 @@ TC-270,入口 › 編輯器 › Global 工具列 › Text › Text to Speech,"1.
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-271,入口 › 編輯器 › Global 工具列 › Text › Text to Speech,"1. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Text to Speech 面板的返回按鈕（‹ 或 ✕）,"AI Text to Speech 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-272,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「Text to Speech」","開啟 AI Text to Speech 面板，選項和點數價格都跟從 編輯器 › Global 工具列 › Audio › Text to speech 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-273,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Speech,從這個入口開啟的 AI Text to Speech 面板,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-274,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 3. 已記下點數餘額","1. 面板上每個控制項各按一次：每個聲音或風格、每個分類分頁、每個滑桿和開關、ⓘ 和預覽
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-063 – TC-065, TC-078, TC-079, TC-125, TC-154），加上從這個入口開啟的 AI Text to Speech 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-063 – TC-065, TC-078, TC-079, TC-125, TC-154），加上從這個入口開啟的 AI Text to Speech 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-275,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Text to Speech 面板，輸入都設定好
 3. 已記下點數餘額","1. 套用（面板要求時先產生）
@@ -1510,26 +1510,26 @@ TC-275,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Speech
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-276,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Speech,"1. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Text to Speech 面板的返回按鈕（‹ 或 ✕）,"AI Text to Speech 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-277,入口 › 編輯器 › Text 工具列 › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，文字軌有標題「Hello, this is a test of the AI voice.」，並選取這個標題
 3. 已記下點數餘額",點文字工具列的「Text to Speech」,"開啟 AI Text to Speech 面板，選項和點數價格都跟從 編輯器 › Global 工具列 › Audio › Text to speech 進入時一樣
-記下這個入口帶入了什麼：選取標題的文字是否帶入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Text toolbar first layer。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取標題的文字是否帶入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Text toolbar first layer。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-278,入口 › 編輯器 › Text 工具列 › Text to Speech,從這個入口開啟的 AI Text to Speech 面板,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-279,入口 › 編輯器 › Text 工具列 › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 3. 已記下點數餘額","1. 面板上每個控制項各按一次：每個聲音或風格、每個分類分頁、每個滑桿和開關、ⓘ 和預覽
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-063 – TC-065, TC-078, TC-079, TC-125, TC-154），加上從這個入口開啟的 AI Text to Speech 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-063 – TC-065, TC-078, TC-079, TC-125, TC-154），加上從這個入口開啟的 AI Text to Speech 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-280,入口 › 編輯器 › Text 工具列 › Text to Speech,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Text to Speech 面板，輸入都設定好
 3. 已記下點數餘額","1. 套用（面板要求時先產生）
@@ -1545,28 +1545,28 @@ TC-280,入口 › 編輯器 › Text 工具列 › Text to Speech,"1. Menu › S
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-281,入口 › 編輯器 › Text 工具列 › Text to Speech,"1. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Text to Speech 面板的返回按鈕（‹ 或 ✕）,"AI Text to Speech 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
 TC-282,入口 › 編輯器 › Global 工具列 › Audio › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「Audio」
 2. 點「AI Voice Changer」","開啟 AI Voice Changer 面板，選項和點數價格都跟從 編輯器 › Video 工具列 › Audio Tools › AI Voice Changer 進入時一樣
-記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › Audio。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：沒有選取片段，記下它是要求挑選素材，還是直接用播放位置下的片段",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › Audio。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-283,入口 › 編輯器 › Global 工具列 › Audio › AI Voice Changer,從這個入口開啟的 AI Voice Changer 面板,"1. 如果頁面要求挑選素材，依 fixtures.md 挑選
 2. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比）
 3. 逐一和挑選的檔案本身的數值比對","每個數值都和挑選的檔案一致
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-284,入口 › 編輯器 › Global 工具列 › Audio › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 3. 已記下點數餘額","1. 面板上每個控制項各按一次：每個聲音或風格、每個分類分頁、每個滑桿和開關、ⓘ 和預覽
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-066 – TC-068, TC-124），加上從這個入口開啟的 AI Voice Changer 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-066 – TC-068, TC-124），加上從這個入口開啟的 AI Voice Changer 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-285,入口 › 編輯器 › Global 工具列 › Audio › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Voice Changer 面板，輸入都設定好
 3. 已記下點數餘額","1. 套用（面板要求時先產生）
@@ -1582,27 +1582,27 @@ TC-285,入口 › 編輯器 › Global 工具列 › Audio › AI Voice Changer,
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-286,入口 › 編輯器 › Global 工具列 › Audio › AI Voice Changer,"1. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Voice Changer 面板的返回按鈕（‹ 或 ✕）,"AI Voice Changer 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-287,入口 › 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，子母畫面（PIP）軌也有一段，並選取子母畫面的影片
 3. 已記下點數餘額","1. 點片段工具列的「Audio Tools」
 2. 點「AI Voice Changer」","開啟 AI Voice Changer 面板，選項和點數價格都跟從 編輯器 › Video 工具列 › Audio Tools › AI Voice Changer 進入時一樣
-記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Video toolbar › Audio Tools。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的片段是否帶入當作素材，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Video toolbar › Audio Tools。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-288,入口 › 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer,從這個入口開啟的 AI Voice Changer 面板,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-289,入口 › 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 3. 已記下點數餘額","1. 面板上每個控制項各按一次：每個聲音或風格、每個分類分頁、每個滑桿和開關、ⓘ 和預覽
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-066 – TC-068, TC-124），加上從這個入口開啟的 AI Voice Changer 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-066 – TC-068, TC-124），加上從這個入口開啟的 AI Voice Changer 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-290,入口 › 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Voice Changer 面板，輸入都設定好
 3. 已記下點數餘額","1. 套用（面板要求時先產生）
@@ -1618,27 +1618,27 @@ TC-290,入口 › 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-291,入口 › 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer,"1. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Voice Changer 面板的返回按鈕（‹ 或 ✕）,"AI Voice Changer 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-292,入口 › 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，音訊軌有一段非 AI 的人聲錄音，並選取這段音訊
 3. 已記下點數餘額","1. 點音訊片段工具列的「Audio Tools」
 2. 點「AI Voice Changer」","開啟 AI Voice Changer 面板，選項和點數價格都跟從 編輯器 › Video 工具列 › Audio Tools › AI Voice Changer 進入時一樣
-記下這個入口帶入了什麼：選取的音訊是否帶入當作腳本或聲音，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Audio toolbar › Audio Tools。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的音訊是否帶入當作腳本或聲音，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Audio toolbar › Audio Tools。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-293,入口 › 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer,從這個入口開啟的 AI Voice Changer 面板,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-294,入口 › 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 3. 已記下點數餘額","1. 面板上每個控制項各按一次：每個聲音或風格、每個分類分頁、每個滑桿和開關、ⓘ 和預覽
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-066 – TC-068, TC-124），加上從這個入口開啟的 AI Voice Changer 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-066 – TC-068, TC-124），加上從這個入口開啟的 AI Voice Changer 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-295,入口 › 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Voice Changer 面板，輸入都設定好
 3. 已記下點數餘額","1. 套用（面板要求時先產生）
@@ -1654,27 +1654,27 @@ TC-295,入口 › 編輯器 › Audio 工具列 › Audio Tools › AI Voice Cha
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-296,入口 › 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer,"1. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Voice Changer 面板的返回按鈕（‹ 或 ✕）,"AI Voice Changer 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
 TC-297,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，子母畫面（PIP）軌有一張非 AI 相片，並選取這張相片
 3. 已記下點數餘額","1. 點相片工具列的「Portrait」
 2. 點「AI Style Transfer」","開啟 AI Cartoon 面板，選項和點數價格都跟從 編輯器 › Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入時一樣
-記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Photo toolbar › Portrait › 「AI Style Transfer」 (Android R3 found no AI Style Transfer in the editor on 2611193)。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Photo toolbar › Portrait › 「AI Style Transfer」 (Android R3 found no AI Style Transfer in the editor on 2611193)。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-298,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon,從這個入口開啟的 AI Cartoon 面板,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-299,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Cartoon 面板，還沒套用任何東西
 3. 已記下點數餘額","1. 面板上每個控制項各按一次：每個聲音或風格、每個分類分頁、每個滑桿和開關、ⓘ 和預覽
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-072 – TC-074, TC-122），加上從這個入口開啟的 AI Cartoon 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-072 – TC-074, TC-122），加上從這個入口開啟的 AI Cartoon 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-300,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Cartoon 面板，輸入都設定好
 3. 已記下點數餘額","1. 套用（面板要求時先產生）
@@ -1690,27 +1690,27 @@ TC-300,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Tr
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-301,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon,"1. 從這個入口開啟的 AI Cartoon 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Cartoon 面板的返回按鈕（‹ 或 ✕）,"AI Cartoon 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
 TC-302,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，子母畫面（PIP）軌有一張非 AI 相片，並選取這張相片
 3. 已記下點數餘額","1. 點相片工具列的「Portrait」
 2. 點「AI Style Transfer」","開啟 AI Sketch 面板，選項和點數價格都跟從 編輯器 › Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入時一樣
-記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Photo toolbar › Portrait › 「AI Style Transfer」 (Android R3 found no AI Style Transfer in the editor on 2611193)。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+記下這個入口帶入了什麼：選取的相片是否帶入當作輸入，或什麼都沒帶入",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 PIP Photo toolbar › Portrait › 「AI Style Transfer」 (Android R3 found no AI Style Transfer in the editor on 2611193)。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-303,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch,從這個入口開啟的 AI Sketch 面板,"1. 讀取頁面上顯示的來源數值（縮圖、長度、剪輯範圍、fps、解析度、長寬比、文字）
 2. 逐一和選取項目本身的數值比對（編輯器的片段資訊、電腦上的檔案）","每個數值都和選取的項目一致：縮圖就是這個項目，長度、fps、解析度、長寬比和文字都相符
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-304,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Sketch 面板，還沒套用任何東西
 3. 已記下點數餘額","1. 面板上每個控制項各按一次：每個聲音或風格、每個分類分頁、每個滑桿和開關、ⓘ 和預覽
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-075 – TC-077, TC-123），加上從這個入口開啟的 AI Sketch 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-075 – TC-077, TC-123），加上從這個入口開啟的 AI Sketch 面板上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-305,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Sketch 面板，輸入都設定好
 3. 已記下點數餘額","1. 套用（面板要求時先產生）
@@ -1726,28 +1726,28 @@ TC-305,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Tr
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-306,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch,"1. 從這個入口開啟的 AI Sketch 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Sketch 面板的返回按鈕（‹ 或 ✕）,"AI Sketch 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
 TC-307,入口 › 編輯器 › Global 工具列 › Audio › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「Audio」
 2. 點「AI Music Generator」","開啟 AI Music Generator 頁面，表單和點數價格都跟從 AI Magic 分頁進入時一樣
 記下這個入口帶入了什麼：是否帶入專案的任何資訊（例如長度、播放位置下的片段），或什麼都沒帶入
-記下它是開成獨立頁面，還是開在原本畫面裡的一個區塊",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › Audio。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+記下它是開成獨立頁面，還是開在原本畫面裡的一個區塊",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › Audio。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-308,入口 › 編輯器 › Global 工具列 › Audio › AI Music Generator,從這個入口開啟的 AI Music Generator 頁面,"1. 讀取頁面上所有來自目前專案的數值（專案長度、播放位置下的片段）
 2. 逐一和編輯器裡的專案比對","每個來自專案的數值都和專案本身一致（若完全沒有顯示，記下來）
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-309,入口 › 編輯器 › Global 工具列 › Audio › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Music Generator 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個 Genre、Mood、Theme 選項、長度和歌曲數量選項、描述欄、ⓘ 和分頁（My AI Music）
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-014, TC-054 – TC-062, TC-117, TC-118, TC-126），加上從這個入口開啟的 AI Music Generator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-014, TC-054 – TC-062, TC-117, TC-118, TC-126），加上從這個入口開啟的 AI Music Generator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-310,入口 › 編輯器 › Global 工具列 › Audio › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟 AI Music Generator 並輸入描述
 3. 已記下點數餘額","1. 點「Generate for ◆ 6」
@@ -1757,33 +1757,33 @@ TC-310,入口 › 編輯器 › Global 工具列 › Audio › AI Music Generato
 5. 讀取它的 Content Credentials（c2patool <file>）","步驟 1：跳出「AIGC Watermark」對話框，有「Don’t show again」、「Cancel」和「Generate」
 步驟 2：跳出「Generating...」視窗，顯示百分比和「Go to My AI Music」
 步驟 3：這首歌列在 My AI Music，一開始就是音樂，沒有語音提示
-步驟 5：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-027, R-029, R-055, R-050; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+步驟 5：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-027, R-029, R-055, R-050; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-311,入口 › 編輯器 › Global 工具列 › Audio › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的音樂版「AIGC Watermark」對話框
 3. 已記下點數餘額",點「Cancel」,"對話框關閉
 回到從這個入口開啟的 AI Music Generator 頁面，輸入都沒變
-點數餘額不變",P2,R-028; REQ-015,單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+點數餘額不變",P2,R-028; REQ-015,單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-312,入口 › 編輯器 › Global 工具列 › Audio › AI Music Generator,"1. 從這個入口開啟的 AI Music Generator 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 AI Music Generator 頁面的返回按鈕（‹ 或 ✕）,"AI Music Generator 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-313,入口 › 編輯器 › Global 工具列 › AI Magic › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「AI Magic」
 2. 點「AI Music Generator」","開啟 AI Music Generator 頁面，表單和點數價格都跟從 AI Magic 分頁進入時一樣
 記下這個入口帶入了什麼：是否帶入專案的任何資訊（例如長度、播放位置下的片段），或什麼都沒帶入
-記下它是開成獨立頁面，還是開在原本畫面裡的一個區塊",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+記下它是開成獨立頁面，還是開在原本畫面裡的一個區塊",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：工具列對照表把它放在 Global toolbar › AI Magic。如果這個版本這裡沒有，記下選單實際列出的項目，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-314,入口 › 編輯器 › Global 工具列 › AI Magic › AI Music Generator,從這個入口開啟的 AI Music Generator 頁面,"1. 讀取頁面上所有來自目前專案的數值（專案長度、播放位置下的片段）
 2. 逐一和編輯器裡的專案比對","每個來自專案的數值都和專案本身一致（若完全沒有顯示，記下來）
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-315,入口 › 編輯器 › Global 工具列 › AI Magic › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Music Generator 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個 Genre、Mood、Theme 選項、長度和歌曲數量選項、描述欄、ⓘ 和分頁（My AI Music）
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-014, TC-054 – TC-062, TC-117, TC-118, TC-126），加上從這個入口開啟的 AI Music Generator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-014, TC-054 – TC-062, TC-117, TC-118, TC-126），加上從這個入口開啟的 AI Music Generator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-316,入口 › 編輯器 › Global 工具列 › AI Magic › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟 AI Music Generator 並輸入描述
 3. 已記下點數餘額","1. 點「Generate for ◆ 6」
@@ -1793,34 +1793,34 @@ TC-316,入口 › 編輯器 › Global 工具列 › AI Magic › AI Music Gener
 5. 讀取它的 Content Credentials（c2patool <file>）","步驟 1：跳出「AIGC Watermark」對話框，有「Don’t show again」、「Cancel」和「Generate」
 步驟 2：跳出「Generating...」視窗，顯示百分比和「Go to My AI Music」
 步驟 3：這首歌列在 My AI Music，一開始就是音樂，沒有語音提示
-步驟 5：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-027, R-029, R-055, R-050; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+步驟 5：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-027, R-029, R-055, R-050; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-317,入口 › 編輯器 › Global 工具列 › AI Magic › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的音樂版「AIGC Watermark」對話框
 3. 已記下點數餘額",點「Cancel」,"對話框關閉
 回到從這個入口開啟的 AI Music Generator 頁面，輸入都沒變
-點數餘額不變",P2,R-028; REQ-015,單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+點數餘額不變",P2,R-028; REQ-015,單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-318,入口 › 編輯器 › Global 工具列 › AI Magic › AI Music Generator,"1. 從這個入口開啟的 AI Music Generator 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 AI Music Generator 頁面的返回按鈕（‹ 或 ✕）,"AI Music Generator 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-319,入口 › 編輯器 › Global 工具列 › Audio › Music › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 編輯器開著一個專案，主軌有一段非 AI 影片，沒有選取任何片段
 3. 已記下點數餘額","1. 點編輯器工具列的「Audio」
 2. 點「Music」
 3. 點「AI Music Generator」","開啟 AI Music Generator 頁面，表單和點數價格都跟從 AI Magic 分頁進入時一樣
 記下這個入口帶入了什麼：是否帶入專案的任何資訊（例如長度、播放位置下的片段），或什麼都沒帶入
-記下它是開成獨立頁面，還是開在原本畫面裡的一個區塊",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：KP-097 記錄 Android 的 Add Music 裡有 AI Music Generator。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+記下它是開成獨立頁面，還是開在原本畫面裡的一個區塊",P2,"R-059, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：KP-097 記錄 Android 的 Add Music 裡有 AI Music Generator。如果這個版本沒有，記為 Fail（question）交給 PM，這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-320,入口 › 編輯器 › Global 工具列 › Audio › Music › AI Music Generator,從這個入口開啟的 AI Music Generator 頁面,"1. 讀取頁面上所有來自目前專案的數值（專案長度、播放位置下的片段）
 2. 逐一和編輯器裡的專案比對","每個來自專案的數值都和專案本身一致（若完全沒有顯示，記下來）
-沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤",P2,R-064; REQ-015,時間軸匯入的片段最容易讀錯這些數值（Video Enhance 曾從時間軸片段讀到錯的 fps）。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-321,入口 › 編輯器 › Global 工具列 › Audio › Music › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的 AI Music Generator 頁面，還沒產生任何東西
 3. 已記下點數餘額","1. 頁面上每個控制項各按一次：每個 Genre、Mood、Theme 選項、長度和歌曲數量選項、描述欄、ⓘ 和分頁（My AI Music）
 2. 每個打開的面板或選單都用它自己的關閉按鈕關掉","步驟 1：每個控制項的反應都和從主要入口進入時一樣（面板會打開、數值能選且有顯示）
 步驟 1：主按鈕上的價格隨每個選項變化，和從主要入口進入時一樣
 步驟 1–2：沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-014, TC-054 – TC-062, TC-117, TC-118, TC-126），加上從這個入口開啟的 AI Music Generator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",新增,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+步驟 1–2：沒有扣點數",P2,R-065; REQ-015,"檢查清單：主要入口那幾列按到的控制項（TC-014, TC-054 – TC-062, TC-117, TC-118, TC-126），加上從這個入口開啟的 AI Music Generator 頁面上的每個控制項；主要入口有而這個入口沒有的控制項（或反過來）都算 Fail。每個控制項或選項只按一次，不做組合（pass 12）。",未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-322,入口 › 編輯器 › Global 工具列 › Audio › Music › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟 AI Music Generator 並輸入描述
 3. 已記下點數餘額","1. 點「Generate for ◆ 6」
@@ -1830,59 +1830,59 @@ TC-322,入口 › 編輯器 › Global 工具列 › Audio › Music › AI Musi
 5. 讀取它的 Content Credentials（c2patool <file>）","步驟 1：跳出「AIGC Watermark」對話框，有「Don’t show again」、「Cancel」和「Generate」
 步驟 2：跳出「Generating...」視窗，顯示百分比和「Go to My AI Music」
 步驟 3：這首歌列在 My AI Music，一開始就是音樂，沒有語音提示
-步驟 5：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-027, R-029, R-055, R-050; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+步驟 5：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-060, R-027, R-029, R-055, R-050; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-323,入口 › 編輯器 › Global 工具列 › Audio › Music › AI Music Generator,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從這個入口開啟的音樂版「AIGC Watermark」對話框
 3. 已記下點數餘額",點「Cancel」,"對話框關閉
 回到從這個入口開啟的 AI Music Generator 頁面，輸入都沒變
-點數餘額不變",P2,R-028; REQ-015,單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+點數餘額不變",P2,R-028; REQ-015,單向狀態：要在 TC-126（音樂對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-324,入口 › 編輯器 › Global 工具列 › Audio › Music › AI Music Generator,"1. 從這個入口開啟的 AI Music Generator 頁面，還沒產生任何東西
 2. 已記下點數餘額",點 AI Music Generator 頁面的返回按鈕（‹ 或 ✕）,"AI Music Generator 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
 沒有扣點數
-時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
+時間軸上沒有新增或改變任何東西",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › Music › AI Music Generator 進入 AI Music Generator，這個入口做一次 UI 檢查（pass 12）
 TC-325,入口 › ☰ Menu › My Artwork,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. My Artwork 裡有 Image to Video 和 Text to Image 的結果，都還沒儲存","1. 開啟 Home › ☰ Menu
 2. 點「My Artwork」
 3. 查看 Image to Video 和 Text to Image 的縮圖","步驟 2：開啟 My Artwork，項目和 AI Magic › 「My Artwork」一樣（記下它是獨立頁面，還是切到 AI Magic 分頁）
-步驟 3：縮圖都沒有 AI 標記",P2,"R-059, R-018, R-024; REQ-015",規格只畫了從 AI Magic 進入 My Artwork；這一列以同一個頁面為準（pass 12）。,新增,REQ-015：從 ☰ Menu › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
+步驟 3：縮圖都沒有 AI 標記",P2,"R-059, R-018, R-024; REQ-015",規格只畫了從 AI Magic 進入 My Artwork；這一列以同一個頁面為準（pass 12）。,未變更,REQ-015：從 ☰ Menu › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
 TC-326,入口 › ☰ Menu › My Artwork,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從 ☰ Menu › My Artwork 開啟的 My Artwork",每個控制項各按一次：每個項目、任務清單的「View」、每個分享目標（不發佈就離開）、「Full Editor」或「Add to Timeline」，以及每個返回按鈕,"每個控制項的反應都和從 AI Magic › 「My Artwork」進入時一樣
 沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-沒有發佈任何內容",P2,R-065; REQ-015,檢查清單：My Artwork 那幾列按到的控制項（TC-017 – TC-053）。每個只按一次，不做組合。絕對不要發佈。規格只畫了從 AI Magic 進入 My Artwork；這一列以同一個頁面為準（pass 12）。,新增,REQ-015：從 ☰ Menu › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
+沒有發佈任何內容",P2,R-065; REQ-015,檢查清單：My Artwork 那幾列按到的控制項（TC-017 – TC-053）。每個只按一次，不做組合。絕對不要發佈。規格只畫了從 AI Magic 進入 My Artwork；這一列以同一個頁面為準（pass 12）。,未變更,REQ-015：從 ☰ Menu › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
 TC-327,入口 › ☰ Menu › My Artwork,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從 ☰ Menu › My Artwork › Image to Video › 「View」開啟、從未儲存過的 Image to Video 結果","1. 點「Save」
 2. 把儲存的影片複製到電腦
 3. 在電腦上用 ffmpeg 擷取檔案 0.0 s、1.9 s 和 2.1 s 的畫面
 4. 讀取它的 Content Credentials（c2patool <file>）","步驟 3：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 4：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-019, R-050, R-056; REQ-015",,新增,REQ-015：從 ☰ Menu › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
+步驟 4：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-019, R-050, R-056; REQ-015",,未變更,REQ-015：從 ☰ Menu › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
 TC-328,入口 › Mine › My Artwork,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. My Artwork 裡有 Image to Video 和 Text to Image 的結果，都還沒儲存","1. 點底部列最後一個分頁（「Mine」；Android 付費帳號顯示「Pro」）
 2. 點「My Artwork」
 3. 查看 Image to Video 和 Text to Image 的縮圖","步驟 2：開啟 My Artwork，項目和 AI Magic › 「My Artwork」一樣（記下它是獨立頁面，還是切到 AI Magic 分頁）
-步驟 3：縮圖都沒有 AI 標記",P2,"R-059, R-018, R-024; REQ-015",規格只畫了從 AI Magic 進入 My Artwork；這一列以同一個頁面為準（pass 12）。,新增,REQ-015：從 Mine › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
+步驟 3：縮圖都沒有 AI 標記",P2,"R-059, R-018, R-024; REQ-015",規格只畫了從 AI Magic 進入 My Artwork；這一列以同一個頁面為準（pass 12）。,未變更,REQ-015：從 Mine › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
 TC-329,入口 › Mine › My Artwork,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從 Mine › My Artwork 開啟的 My Artwork",每個控制項各按一次：每個項目、任務清單的「View」、每個分享目標（不發佈就離開）、「Full Editor」或「Add to Timeline」，以及每個返回按鈕,"每個控制項的反應都和從 AI Magic › 「My Artwork」進入時一樣
 沒有錯誤訊息、閃退、卡住、空白畫面或數值錯誤
-沒有發佈任何內容",P2,R-065; REQ-015,檢查清單：My Artwork 那幾列按到的控制項（TC-017 – TC-053）。每個只按一次，不做組合。絕對不要發佈。規格只畫了從 AI Magic 進入 My Artwork；這一列以同一個頁面為準（pass 12）。,新增,REQ-015：從 Mine › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
+沒有發佈任何內容",P2,R-065; REQ-015,檢查清單：My Artwork 那幾列按到的控制項（TC-017 – TC-053）。每個只按一次，不做組合。絕對不要發佈。規格只畫了從 AI Magic 進入 My Artwork；這一列以同一個頁面為準（pass 12）。,未變更,REQ-015：從 Mine › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
 TC-330,入口 › Mine › My Artwork,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從 Mine › My Artwork › Image to Video › 「View」開啟、從未儲存過的 Image to Video 結果","1. 點「Save」
 2. 把儲存的影片複製到電腦
 3. 在電腦上用 ffmpeg 擷取檔案 0.0 s、1.9 s 和 2.1 s 的畫面
 4. 讀取它的 Content Credentials（c2patool <file>）","步驟 3：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 4：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-019, R-050, R-056; REQ-015",,新增,REQ-015：從 Mine › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
+步驟 4：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-019, R-050, R-056; REQ-015",,未變更,REQ-015：從 Mine › My Artwork 進入 My Artwork，這個入口做一次 UI 檢查（pass 12）
 TC-331,入口 › 編輯器完成通知 › View,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從編輯器（Global 工具列 › 「AI Magic」）開始一個 Image to Video 工作，編輯器一直開著直到完成","1. 等待通知橫幅「Good news! Your … task has been completed. Tap here to view your results.」
 2. 點「View」","步驟 1：預覽上方出現通知橫幅，有「Close」和「View」
-步驟 2：開啟這個工作的結果頁，和從 My Artwork 點「View」一樣，有「Save」",P2,"R-059, R-023, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：KP-055 記錄 iOS 有這個通知橫幅；如果這個版本沒有，記為 Fail（question），這個區塊其餘的列記為 Blocked。,新增,REQ-015：從編輯器的完成通知開啟結果，這個入口做一次 UI 檢查（pass 12）
+步驟 2：開啟這個工作的結果頁，和從 My Artwork 點「View」一樣，有「Save」",P2,"R-059, R-023, R-062; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。Q-22：KP-055 記錄 iOS 有這個通知橫幅；如果這個版本沒有，記為 Fail（question），這個區塊其餘的列記為 Blocked。,未變更,REQ-015：從編輯器的完成通知開啟結果，這個入口做一次 UI 檢查（pass 12）
 TC-332,入口 › 編輯器完成通知 › View,"1. Menu › Settings › 「Remove AIGC Watermark」開關為 Off
 2. 從通知橫幅「View」開啟的結果頁","1. 點「Save」
 2. 把儲存的影片複製到電腦
 3. 在電腦上用 ffmpeg 擷取檔案 0.0 s、1.9 s 和 2.1 s 的畫面
 4. 讀取它的 Content Credentials（c2patool <file>）","步驟 3：左上角在 0.0 s 和 1.9 s 有 AI 標記，大小為短邊的 12%，2.1 s 消失
-步驟 4：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-019, R-050, R-056; REQ-015",,新增,REQ-015：從編輯器的完成通知開啟結果，這個入口做一次 UI 檢查（pass 12）
+步驟 4：只有一份有效、由 CyberLink 簽署的 C2PA manifest，沒有供應商的 manifest，也沒有 ingredient",P1,"R-019, R-050, R-056; REQ-015",,未變更,REQ-015：從編輯器的完成通知開啟結果，這個入口做一次 UI 檢查（pass 12）
 TC-333,入口 › 編輯器完成通知 › View,編輯器顯示一個工作完成的通知橫幅,點「Close」,"通知橫幅關閉，編輯器維持原狀
-結果仍在 My Artwork",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,新增,REQ-015：從編輯器的完成通知開啟結果，這個入口做一次 UI 檢查（pass 12）
+結果仍在 My Artwork",P3,R-061; REQ-015,規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。,未變更,REQ-015：從編輯器的完成通知開啟結果，這個入口做一次 UI 檢查（pass 12）
 TC-126,Music Generator（純音訊）,"1. Menu › Settings › 「Remove AIGC Watermark」為 Off
 2. 已開啟音樂的 AIGC 提示視窗
 3. 匯出提示視窗從未被關掉提醒（TC-127 還沒跑）
@@ -2392,11 +2392,11 @@ TC-144,MUI 多國語系,"1. App 語言設為阿拉伯文（`launch --lang ar-SA`
 8. Settings 那一列的 ⓘ 仍緊跟在文字後面、開關仍在最右邊；文字可同一行或換行，但不會被擠出畫面
 9. 對話框的按鈕（「Cancel」和「Generate」／「Export」）大小和位置不變，跟英文一樣並排或上下排；勾選框的文字仍在框旁邊
 10. 先看最長的字串：說明面板內文、兩個對話框內文、Settings 那一列的「Remove AIGC Watermark」
-11. 阿拉伯文是由右到左：文字從右邊開始，開關和 ⓘ 左右對調，沒有字串在左邊緣被切掉
+11. 阿拉伯文在每個標籤裡由右往左排，但版面維持英文的由左到右（不支援 RTL）：設定列的 ⓘ 和開關、對話框的勾選框和按鈕都在英文的位置；沒有字串在任一邊被切掉
 12. Settings 列：「Remove AIGC Watermark」，旁邊有 ⓘ 和開關
 13. 說明面板：「AIGC Watermark」、「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」、「Got it」
 14. 音樂對話框：「AIGC Watermark」、「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Generate」
-15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012,MUI ARA（ar-SA）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,未變更,REQ-011：每種語言一趟 MUI 檢查（翻譯和截斷）
+15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI ARA（ar-SA）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,修改,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-145,MUI 多國語系,"1. App 語言設為越南文（`launch --lang vi-VN`）
 2. 這列跑完後用一般的 `launch` 把語言改回來
 3. 任一方案（Launcher › Pink › ☰ › [0] IAP），點數至少 6 點
@@ -2509,11 +2509,11 @@ TC-148,MUI 多國語系,"1. App 語言設為波斯文（`launch --lang fa-IR`）
 8. Settings 那一列的 ⓘ 仍緊跟在文字後面、開關仍在最右邊；文字可同一行或換行，但不會被擠出畫面
 9. 對話框的按鈕（「Cancel」和「Generate」／「Export」）大小和位置不變，跟英文一樣並排或上下排；勾選框的文字仍在框旁邊
 10. 先看最長的字串：說明面板內文、兩個對話框內文、Settings 那一列的「Remove AIGC Watermark」
-11. 波斯文是由右到左：文字從右邊開始，開關和 ⓘ 左右對調，沒有字串在左邊緣被切掉
+11. 波斯文在每個標籤裡由右往左排，但版面維持英文的由左到右（不支援 RTL）：設定列的 ⓘ 和開關、對話框的勾選框和按鈕都在英文的位置；沒有字串在任一邊被切掉
 12. Settings 列：「Remove AIGC Watermark」，旁邊有 ⓘ 和開關
 13. 說明面板：「AIGC Watermark」、「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」、「Got it」
 14. 音樂對話框：「AIGC Watermark」、「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Generate」
-15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012,MUI FAR（fa-IR）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,未變更,REQ-011：每種語言一趟 MUI 檢查（翻譯和截斷）
+15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI FAR（fa-IR）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,修改,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-149,MUI 多國語系,"1. App 語言設為希伯來文（`launch --lang he-IL`）
 2. 這列跑完後用一般的 `launch` 把語言改回來
 3. 任一方案（Launcher › Pink › ☰ › [0] IAP），點數至少 6 點
@@ -2539,11 +2539,11 @@ TC-149,MUI 多國語系,"1. App 語言設為希伯來文（`launch --lang he-IL`
 8. Settings 那一列的 ⓘ 仍緊跟在文字後面、開關仍在最右邊；文字可同一行或換行，但不會被擠出畫面
 9. 對話框的按鈕（「Cancel」和「Generate」／「Export」）大小和位置不變，跟英文一樣並排或上下排；勾選框的文字仍在框旁邊
 10. 先看最長的字串：說明面板內文、兩個對話框內文、Settings 那一列的「Remove AIGC Watermark」
-11. 希伯來文是由右到左：文字從右邊開始，開關和 ⓘ 左右對調，沒有字串在左邊緣被切掉
+11. 希伯來文在每個標籤裡由右往左排，但版面維持英文的由左到右（不支援 RTL）：設定列的 ⓘ 和開關、對話框的勾選框和按鈕都在英文的位置；沒有字串在任一邊被切掉
 12. Settings 列：「Remove AIGC Watermark」，旁邊有 ⓘ 和開關
 13. 說明面板：「AIGC Watermark」、「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」、「Got it」
 14. 音樂對話框：「AIGC Watermark」、「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Generate」
-15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012,MUI HEB（he-IL）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,未變更,REQ-011：每種語言一趟 MUI 檢查（翻譯和截斷）
+15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI HEB（he-IL）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,修改,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-150,MUI 多國語系,"1. App 語言設為瑞典文（`launch --lang sv-SE`）
 2. 這列跑完後用一般的 `launch` 把語言改回來
 3. 任一方案（Launcher › Pink › ☰ › [0] IAP），點數至少 6 點

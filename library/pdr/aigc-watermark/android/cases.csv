@@ -2420,11 +2420,11 @@ TC-147,MUI,"1. App language set to Arabic (`launch --lang ar-SA`)
 3. The Settings row keeps its ⓘ right after the text and its switch at the right edge, on the same line or wrapped, never pushed off the screen
 4. The dialog buttons (「Cancel」 and 「Generate」 / 「Export」) keep their size and place, side by side or stacked as in English, and the checkbox label stays beside its box
 5. Longest strings first: the info sheet body, the two dialog bodies, 「Remove AIGC Watermark」 in the Settings row
-6. Arabic is right-to-left: text runs from the right, the switch and ⓘ mirror, and no string is clipped at the left edge
+6. Arabic text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the Settings row's ⓘ and switch and the dialogs' checkbox and buttons stay where they are in English; no string is clipped at either edge
 7. Settings row: 「Remove AIGC Watermark」 beside its ⓘ and switch
 8. Info sheet: 「AIGC Watermark」, 「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」, 「Got it」
 9. Music dialog: 「AIGC Watermark」, 「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Generate」 (no dialog on Android so far, DRA262611P0229: record it and go on)
-10. Export dialog: 「AIGC Watermark」, 「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Export」",P2,R-058; REQ-011; REQ-012,"MUI ARA (ar-SA). Truncation only (translations come from the APK, TC-130); one `texts` read and screenshot per screen; nothing generated or exported."
+10. Export dialog: 「AIGC Watermark」, 「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Export」",P2,R-058; REQ-011; REQ-012; REQ-021,"MUI ARA (ar-SA). Truncation only (translations come from the APK, TC-130); one `texts` read and screenshot per screen; nothing generated or exported."
 TC-148,MUI,"1. App language set to Vietnamese (`launch --lang vi-VN`)
 2. After the row a plain `launch` (`locale reset`) restores the language
 3. Signed in with the Free or the Pro test account (fixtures.md), with at least 6 credits
@@ -2517,11 +2517,11 @@ TC-151,MUI,"1. App language set to Persian (`launch --lang fa-IR`)
 3. The Settings row keeps its ⓘ right after the text and its switch at the right edge, on the same line or wrapped, never pushed off the screen
 4. The dialog buttons (「Cancel」 and 「Generate」 / 「Export」) keep their size and place, side by side or stacked as in English, and the checkbox label stays beside its box
 5. Longest strings first: the info sheet body, the two dialog bodies, 「Remove AIGC Watermark」 in the Settings row
-6. Persian is right-to-left: text runs from the right, the switch and ⓘ mirror, and no string is clipped at the left edge
+6. Persian text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the Settings row's ⓘ and switch and the dialogs' checkbox and buttons stay where they are in English; no string is clipped at either edge
 7. Settings row: 「Remove AIGC Watermark」 beside its ⓘ and switch
 8. Info sheet: 「AIGC Watermark」, 「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」, 「Got it」
 9. Music dialog: 「AIGC Watermark」, 「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Generate」 (no dialog on Android so far, DRA262611P0229: record it and go on)
-10. Export dialog: 「AIGC Watermark」, 「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Export」",P2,R-058; REQ-011; REQ-012,"MUI FAR (fa-IR). Truncation only (translations come from the APK, TC-130); one `texts` read and screenshot per screen; nothing generated or exported."
+10. Export dialog: 「AIGC Watermark」, 「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Export」",P2,R-058; REQ-011; REQ-012; REQ-021,"MUI FAR (fa-IR). Truncation only (translations come from the APK, TC-130); one `texts` read and screenshot per screen; nothing generated or exported."
 TC-152,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
 2. After the row a plain `launch` (`locale reset`) restores the language
 3. Signed in with the Free or the Pro test account (fixtures.md), with at least 6 credits
@@ -2542,11 +2542,11 @@ TC-152,MUI,"1. App language set to Hebrew (`launch --lang he-IL`)
 3. The Settings row keeps its ⓘ right after the text and its switch at the right edge, on the same line or wrapped, never pushed off the screen
 4. The dialog buttons (「Cancel」 and 「Generate」 / 「Export」) keep their size and place, side by side or stacked as in English, and the checkbox label stays beside its box
 5. Longest strings first: the info sheet body, the two dialog bodies, 「Remove AIGC Watermark」 in the Settings row
-6. Hebrew is right-to-left: text runs from the right, the switch and ⓘ mirror, and no string is clipped at the left edge
+6. Hebrew text runs from the right inside each label, but the layout keeps the English left-to-right order (RTL is not supported): the Settings row's ⓘ and switch and the dialogs' checkbox and buttons stay where they are in English; no string is clipped at either edge
 7. Settings row: 「Remove AIGC Watermark」 beside its ⓘ and switch
 8. Info sheet: 「AIGC Watermark」, 「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」, 「Got it」
 9. Music dialog: 「AIGC Watermark」, 「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Generate」 (no dialog on Android so far, DRA262611P0229: record it and go on)
-10. Export dialog: 「AIGC Watermark」, 「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Export」",P2,R-058; REQ-011; REQ-012,"MUI HEB (he-IL). Truncation only (translations come from the APK, TC-130); one `texts` read and screenshot per screen; nothing generated or exported."
+10. Export dialog: 「AIGC Watermark」, 「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, 「Don’t show again」, 「Cancel」, 「Export」",P2,R-058; REQ-011; REQ-012; REQ-021,"MUI HEB (he-IL). Truncation only (translations come from the APK, TC-130); one `texts` read and screenshot per screen; nothing generated or exported."
 TC-153,MUI,"1. App language set to Swedish (`launch --lang sv-SE`)
 2. After the row a plain `launch` (`locale reset`) restores the language
 3. Signed in with the Free or the Pro test account (fixtures.md), with at least 6 credits

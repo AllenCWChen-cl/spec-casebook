@@ -2,9 +2,9 @@
   "feature": "pdr/aigc-watermark",
   "platform": "ios",
   "title": "AIGC Watermark",
-  "version": 6,
-  "approved_at": "2026-11-26T07:49:20.802Z",
-  "draft": "20261126-111601",
+  "version": 8,
+  "approved_at": "2026-12-01T02:30:28.713Z",
+  "draft": "20261201-130000",
   "spec_folder": "specs/2026-11-17",
   "spec_files": [
     {
@@ -81,6 +81,24 @@
       "approved_at": "2026-11-26T07:49:20.802Z",
       "spec_set_sha256": "bd9387c6c31d0a15926029ff2078edca6879602699881f932abd012c38f20baf",
       "draft": "20261126-111601",
+      "cases": 331,
+      "csv": "history/v6.csv",
+      "requirements": "history/v6-requirements.md"
+    },
+    {
+      "version": 7,
+      "approved_at": "2026-12-01T02:28:18.603Z",
+      "spec_set_sha256": "bd9387c6c31d0a15926029ff2078edca6879602699881f932abd012c38f20baf",
+      "draft": "20261201-100000",
+      "cases": 331,
+      "csv": "history/v7.csv",
+      "requirements": "history/v7-requirements.md"
+    },
+    {
+      "version": 8,
+      "approved_at": "2026-12-01T02:30:28.713Z",
+      "spec_set_sha256": "bd9387c6c31d0a15926029ff2078edca6879602699881f932abd012c38f20baf",
+      "draft": "20261201-130000",
       "cases": 331,
       "csv": "cases.csv",
       "requirements": "requirements.md"

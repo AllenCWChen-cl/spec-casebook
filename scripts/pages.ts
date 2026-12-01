@@ -244,10 +244,12 @@ const barCss = `<style>
 @media print{.cb-tabs{display:none}}
 </style>`;
 const shareNote = () => lan ? tx('Shared on the network', '已在區域網路分享') : tx('This computer only', '僅限本機');
+// 「All features」 opens the Dashboard on this table's product and platform (user, 2026-12-01: from PDR iOS it went back
+// to the default PDR Android).
 const tabBar = (r: Ref, current: string, version = '', gone = false) => {
   const links = Object.fromEntries(defs.filter(d => !problem(d, r)).map(d => [d.id, `${base(r)}/${d.path}/`]));
   const path = defs.find(d => d.id === current)!.path;
-  return `${barCss}<nav class="cb-tabs" aria-label="Casebook pages"><a class="cb-home" href="/">${tx('All features', '全部功能')}</a><b>${esc(r.feature)}</b><span class="cb-sep"></span>${defs.map(d => tabHtml(d, r, current)).join('')}<button type="button" class="cb-upd" hidden>${current === 'review' ? tx('Files changed · Reload (unsaved edits are lost)', '檔案已更新 · 重新載入（未儲存的修改會遺失）') : tx('Updated · Reload', '已更新 · 重新載入')}</button><span class="cb-note">${shareNote()}</span>${platformSwitch(r, path)}<span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+  return `${barCss}<nav class="cb-tabs" aria-label="Casebook pages"><a class="cb-home" href="/?prod=${encodeURIComponent(r.feature.split('/')[0])}&amp;plat=${encodeURIComponent(r.platform)}">${tx('All features', '全部功能')}</a><b>${esc(r.feature)}</b><span class="cb-sep"></span>${defs.map(d => tabHtml(d, r, current)).join('')}<button type="button" class="cb-upd" hidden>${current === 'review' ? tx('Files changed · Reload (unsaved edits are lost)', '檔案已更新 · 重新載入（未儲存的修改會遺失）') : tx('Updated · Reload', '已更新 · 重新載入')}</button><span class="cb-note">${shareNote()}</span>${platformSwitch(r, path)}<span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <script>(()=>{let l='en';try{if(localStorage.getItem('casebook-lang')==='zh')l='zh'}catch(e){}
 window.CASEBOOK=Object.assign(${JSON.stringify({ pages: links, current })},{lang:l});
 const n=document.currentScript.previousElementSibling,b=getComputedStyle(document.body),t=parseFloat(b.paddingTop)||0;
@@ -400,8 +402,6 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
-// The Settings page (user, 2026-11-17): this computer's settings (lib/settings.ts), linked only from the navigation
-// page's top bar so the table pages stay uncrowded. Other computers see it read-only; saving is local, like Save.
 // The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
 // automated results (scripts/at-page.tpl). A page set of its own at /<feature>/<platform>/at/, apart from the agentic
 // Cases / Progress / Results / Coverage / Design; read from the table's at/ folder on every view, no process of its own.
@@ -417,6 +417,8 @@ function atData(ref: Ref, local: boolean) {
 const atPage = (ref: Ref, local: boolean) => withShared(readFileSync(script('at-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(atData(ref, local)).replace(/</g, '\\u003c'));
 
+// The Settings page (user, 2026-11-17): this computer's settings (lib/settings.ts), linked only from the navigation
+// page's top bar so the table pages stay uncrowded. Other computers see it read-only; saving is local, like Save.
 const settingsData = (local: boolean) => ({ ...readSettings(), now: seatAt() ?? null, presets: SEAT_PRESETS, local, file: settingsFile() });
 const settingsPage = (local: boolean) => withShared(readFileSync(script('settings-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(settingsData(local)).replace(/</g, '\\u003c'));
@@ -507,12 +509,12 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
     if (!draft) { notFound(req, res, `No approved table or draft for ${ref.feature} / ${ref.platform}.`); return; }
     res.writeHead(302, { location: `${base({ ...ref, draft })}/${m[4] ?? 'cases'}${m[5] ?? '/'}` }); res.end(); return;
   }
-  const path = names[m[4]] ?? m[4];
-  if (m[4] !== path) { res.writeHead(301, { location: `${base(ref)}/${path}${m[5] ?? '/'}` }); res.end(); return; }
   if (m[4] === 'at' && !ref.draft) {
     if (!/^\/(|coverage\/|results\/)$/.test(m[5] ?? '')) { res.writeHead(302, { location: `${base(ref)}/at/` }); res.end(); return; }
     sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, atPage(ref, isLocal(req.socket.remoteAddress))); return;
   }
+  const path = names[m[4]] ?? m[4];
+  if (m[4] !== path) { res.writeHead(301, { location: `${base(ref)}/${path}${m[5] ?? '/'}` }); res.end(); return; }
   if (!m[4]) { res.writeHead(302, { location: `${base(ref)}/cases/` }); res.end(); return; }
   const def = defs.find(d => d.path === path);
   if (!def) { notFound(req, res, `No page ${path}.`); return; }
