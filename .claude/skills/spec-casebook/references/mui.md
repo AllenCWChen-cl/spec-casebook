@@ -16,8 +16,8 @@ one of them (§2, *Right-to-left languages*).
 The answers live in `library/<product>/<feature>/mui.json`, one file for both platforms.
 
 **Product list first (user, 2026-11-24).** `library/<product>/product.json` › `mui` can hold the languages every
-feature of that product is tested in, with their eBug tags and launch codes (PowerDirector: 27 languages, ENU the
-base, 26 tested). A feature then gets `mui.json` with `"languages": "product"` without asking; ask only whether this
+feature of that product is tested in, with their eBug tags and launch codes (the base language first; the product
+profile says how many are tested). A feature then gets `mui.json` with `"languages": "product"` without asking; ask only whether this
 feature differs (a language not implemented yet) and record that in its own list.
 
 With no product list, ask the user once at step 0, together with the other step 0 questions:
@@ -28,7 +28,8 @@ With no product list, ask the user once at step 0, together with the other step 
 2. **Is there a translation sheet?** Ask for it when a new spec set arrives without one, unless `mui.json` or the
    product list records that there is none. A sheet is a spec file: copy it in with the spec set (`add-spec.ts` /
    `new-draft.ts`, never anywhere else) and extract it to `specs/<date>/extracted/mui-strings.json` (below). A sheet
-   URL (SharePoint, Google Sheets) goes in `sheet_url`. **No sheet** (PowerDirector, user 2026-11-24): the run judges
+   URL (SharePoint, Google Sheets) goes in `sheet_url`. **No sheet** (user, 2026-11-24; the product profile says
+   which products have none): the run judges
    each translation itself (§3, *Judging without a sheet*).
 3. **Language tags for eBugs.** Each language's short tag (e.g. `JPN`, `CHT`, `DEU`) is read from the product list
    or the sheet (its column header or legend). When neither has one, **ask the user before the run** for the tag of
@@ -94,7 +95,7 @@ is numbered, the Expected Result too (`1. Every string … shows in full` newlin
 `3. Launcher shortcut: 「AI Video Enhance」`), never plain line breaks: a result or an eBug can then name the line it
 failed (`Expected 14`). `check.ts` warns on an MUI row whose Expected Result has unnumbered lines.
 
-**Right-to-left languages (user, 2026-12-01; PowerDirector KP-151).** RTL layout is not supported, so ARA, FAR and
+**Right-to-left languages (user, 2026-12-01).** RTL layout is not supported, so ARA, FAR and
 HEB follow the normal format: every screen keeps the English left-to-right order (tabs, lists, cards, icons,
 switches, chevrons, close X, dialog buttons), and only the text inside a label runs right to left. Their rows expect
 that layout (「the layout keeps the English order; text inside each label runs right to left」), never a mirrored one
@@ -145,11 +146,11 @@ MUI findings follow the eBug rules of `ebugs.md` and the casebook overlay (rule 
 - **Short Description tags.** The source tag stays `[AIAgent]`; the type tag is `[MUI]` or the language tags, and
   no `[UI]`:
   - **Translation missing in every implemented language** (every language of `mui.json` but the base):
-    `PDR-A 16.9.0 - [AIAgent][MUI] Video Enhance: Enhance panel strings are not translated`
+    `<prefix> <version> - [AIAgent][MUI] <Feature>: Enhance panel strings are not translated`
   - **Translation missing in some languages only**: one tag per language, in `mui.json` order, **one bug for all of
-    them**: `PDR-A 16.9.0 - [AIAgent][JPN][DEU] Video Enhance: quality tooltip is not translated`
+    them**: `<prefix> <version> - [AIAgent][JPN][DEU] <Feature>: quality tooltip is not translated`
   - **Truncation**: **one bug per language**, even when several languages truncate the same string:
-    `PDR-A 16.9.0 - [AIAgent][DEU] Video Enhance: 「Verbessern」 button label is truncated`
+    `<prefix> <version> - [AIAgent][DEU] <Feature>: 「Verbessern」 button label is truncated`
   - A wrong translation (differs from the sheet) is grouped like a missing one.
 - **Grouping.** Translation strings that miss the same set of languages go in one bug (every screen named, a
   screenshot of each); a different set of languages is a different bug. A truncation bug lists every truncated

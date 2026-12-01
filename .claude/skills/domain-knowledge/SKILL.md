@@ -16,12 +16,16 @@ platform differences, quirks of the app, the phone or the tools. It is **not** t
 the phone holds for a run (`fixtures.md`), what the scripts read (`feature.json`, `product.json`), requests about a
 table (`requests.md`) or the spec itself (`specs/`).
 
+**Product profile.** This skill is product-neutral; a product's own rules for it are in
+`library/<product>/profile/`. Before starting, run `node scripts/profile.ts <product>/<feature> domain-knowledge` and follow
+what it prints; where it differs from this skill, the profile wins.
+
 ## Never during a run segment
 
 Intake reads, splits and rewrites; it costs tokens a run must not spend. While a run is going on (user, 2026-11-03):
 
 - A **segment** never runs this skill. When the phone contradicts an entry it writes an observation naming it
-  (`O-3 contradicts KP-002`) and carries on as the phone shows.
+  (`O-3 contradicts KP-nnn`) and carries on as the phone shows.
 - When someone gives knowledge **mid-run**, the orchestrator parks it word for word and goes on:
   `node scripts/knowledge.ts <product>/<feature> inbox add "<text>" --from "<who, where>"`. When it must apply to the
   next segment (a "don't tap X" kind of fact), add `--now`: open `--now` items head every run brief until processed.
@@ -32,12 +36,13 @@ Intake reads, splits and rewrites; it costs tokens a run must not spend. While a
 
 | Scope | Folder | Ids | Holds what is true of |
 |---|---|---|---|
-| CyberLink | `library/knowledge/` | `KC-001`… | every product (shared accounts, the credits service, ECL terms) |
-| Product | `library/<product>/knowledge/` | `KP-001`… | every feature of one app (PowerDirector's Pink menu, its ⋯ debug page) |
-| Feature | `library/<product>/<feature>/knowledge/` | `KF-001`… | one feature (AI Mini Drama's fault switches and log tags) |
+| CyberLink | `library/knowledge/` | `KC-nnn` | every product (shared accounts, the credits service, ECL terms) |
+| Product | `library/<product>/knowledge/` | `KP-nnn` | every feature of one app (the app's debug menu, its tier and server switches) |
+| Feature | `library/<product>/<feature>/knowledge/` | `KF-nnn` | one feature (its fault switches and log tags) |
 
 Each folder holds one Markdown file per topic (`debug-menus.md`, `credits.md`, `glossary.md`…); `README.md` and
-`inbox.md` there are not entries. A product folder may exist with knowledge only (`library/phd/`, before any table).
+`inbox.md` there are not entries. `nnn` is three digits, counted from 001 in each folder. A product folder may exist
+with knowledge only (`library/<product>/knowledge/`, before any table).
 
 **Where an entry goes:** the broadest scope it is known to be true for, and no broader. Ask "is this also true of
 another feature of this app?" (product) and "of another CyberLink app?" (CyberLink); when the giver did not say, put
@@ -49,9 +54,9 @@ feature.
 ## Entry format
 
 ```markdown
-## KP-004 Credits refund on a failed generation
+## KP-nnn Credits refund on a failed generation
 - kind: rule · platform: both · use: analysis, run · tags: credits, refund · authority: spec
-- source: RD note on DRA261896P0043 (2026-10-21) · verified: 16.8.0 build 2610212 (2026-10-27)
+- source: RD note on <BugCode> (2026-10-21) · verified: 16.8.0 build 2610212 (2026-10-27)
 
 A failed item costs nothing net: the ledger (Mine › Credits › Details) shows the charge row and a refund row
 「Generation failed, credits returned +N」. A partial failure costs only the items that succeeded.
@@ -133,9 +138,8 @@ Reading is one command, run by the skill doing the work; none of it needs this s
 | figma design check | `--for analysis --tags <screen words>` | Terms name the screens; a `decision` that rules a difference acceptable keeps it off the eBug list |
 | eBug drafts | `--for ebug` | The app's names for screens and controls; decisions that make a finding not a bug |
 
-## First entries (2026-11-03)
+## Facts a skill file also states
 
-The first PowerDirector and AI Mini Drama entries were copied from facts `run.md`, `run-android.md`, `analysis.md` and
-AGENTS.md already stated; each names that place in `source`. Until those places point here instead, a change to one of
-these facts is made in both. Then the PowerDirector and PhotoDirector exploration knowledge bases and a colleague's
-PhotoDirector domain folder (K01–K76) were imported (`sources/2026-11-03-*`).
+An entry copied from a fact that `run.md`, `run-android.md`, `analysis.md` or AGENTS.md already states names that
+place in `source`. Until that place points to the entry instead, a change to the fact is made in both. Which entries
+started that way, and which knowledge bases were imported: `HISTORY.md`.

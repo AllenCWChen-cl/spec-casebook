@@ -21,6 +21,10 @@ All commands are `node scripts/at.ts <product>/<feature> <command>`; files live 
 (2026-12-01) is the Android repo, and only the Android device script records elements. For an iOS table, say so and
 ask for the iOS AT structure first.
 
+**Product profile.** This skill is product-neutral; a product's own rules for it are in
+`library/<product>/profile/`. Before starting, run `node scripts/profile.ts <product>/<feature> at-conversion` and follow
+what it prints; where it differs from this skill, the profile wins.
+
 ## What is never converted
 
 **MUI and Figma (design) checks (user, 2026-12-01).** Only the table's functional cases become AT:
@@ -45,8 +49,8 @@ element ids, not converting a design check.
    - **Cases that failed in the run** (only when the chosen priorities have some): *include* them, asserted as the
      spec expects, so AT reports the bug until it is fixed, or *leave them out* until fixed. A failing step skips
      every later step of its class, which is why this is the user's call and not a default to assume silently.
-3. **The checklist format.** `references/checklist.md` holds the team's sheet format (their workbook 「PDR-A
-   SFT.xlsx」, given by the user 2026-12-01) and the AT repo's plain-text outline. If that file or its format section
+3. **The checklist format.** `references/checklist.md` holds the team's sheet format (their workbook, named in
+   the product's profile; given by the user 2026-12-01) and the AT repo's plain-text outline. If that file or its format section
    is missing, or the user says the checklist looks different now, **ask the user for one sample checklist** and write
    the format from it before going on; do not invent one.
 4. Log the request in `library/<product>/<feature>/requests.md` (AGENTS.md, *Request ledger*).
@@ -105,8 +109,8 @@ to the code in the same turn unless they asked for the checklist only.
 **Steps with no recorded element.** A run made before 2026-12-01 has only `activity.log`: `id` presses still give
 their resource-id, `lbl` gives a text, `tap X Y` gives nothing. **Look in the runs' saved page sources first**
 (`runs/*/screenshots/design/*.xml`, `runs/*/design/captures/*.xml`, from the design captures): they hold every
-resource-id, text and content-desc of the screens the run passed, and `check` counts them as seen (Video Enhance P1,
-2026-12-01: all panel, dialog, Recent task and Result locators came from there). For what is still missing either
+resource-id, text and content-desc of the screens the run passed, and `check` counts them as seen (on the first
+conversion, 2026-12-01, all panel, dialog, Recent task and Result locators came from there; `HISTORY.md`). For what is still missing either
 - do a **locator pass** when a phone with the same build is free and the user agrees: a run folder
   `runs/<date>-at-locators/`, `device-android.ts <run dir> case <ID>` then the row's presses again with `id` / `lbl` /
   `tap` (each is now recorded with its element), no results recorded; then `material` and `code` again; or

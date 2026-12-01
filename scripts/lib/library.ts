@@ -14,6 +14,8 @@ export const COLUMNS = ['ID', 'Section', 'Precondition', 'Action', 'Expected Res
 export const DRAFT_COLUMNS = [...COLUMNS, 'Change', 'Change Reason'];
 export const CHANGES = ['new', 'modified', 'removed', 'unchanged'];
 export const PLATFORMS = ['ios', 'android'];
+// Folders under library/ and library/<product>/ that are not a product or a feature: domain knowledge and the product profile.
+export const RESERVED = ['knowledge', 'profile'];
 
 export type SpecFile = { name: string; sha256: string; bytes: number };
 export type HistoryEntry = { version: number; approved_at: string; spec_set_sha256: string; draft: string; cases: number; csv: string; requirements: string };
@@ -30,8 +32,8 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/;
 /** Every feature in the library as <product>/<feature>. */
 export function listFeatures(): string[] {
   if (!existsSync(LIBRARY)) return [];
-  // knowledge/ (CyberLink-wide under library/, per product under library/<product>/) is not a product or feature
-  const dirs = (d: string) => readdirSync(d).filter(f => !f.startsWith('.') && f !== 'knowledge' && statSync(join(d, f)).isDirectory());
+  // knowledge/ (CyberLink-wide under library/, per product under library/<product>/) and profile/ are not a product or feature
+  const dirs = (d: string) => readdirSync(d).filter(f => !f.startsWith('.') && !RESERVED.includes(f) && statSync(join(d, f)).isDirectory());
   return dirs(LIBRARY).flatMap(product => dirs(join(LIBRARY, product)).map(f => `${product}/${f}`)).sort();
 }
 

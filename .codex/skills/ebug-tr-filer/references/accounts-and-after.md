@@ -33,8 +33,8 @@ three places, so the batch can be audited without re-opening ECL:
 - the eBug draft file's header line (`Filed by: <ECL login> on <date>`);
 - the batch's `filed_bugcodes.json` / `.md` (`export-filing`, *After filing* below in this file).
 
-If `Creator` and the token owner differ, print **both**: `Creator: ETHAN_HSU · filed via token of
-QA_CLAUDE1`. A reader who sees one name assumes it is both.
+If `Creator` and the token owner differ, print **both**: `Creator: <ECL login> · filed via token of
+<token owner's login>`. A reader who sees one name assumes it is both.
 
 **Implemented in `ecl_if3.py create` (2026-09-16):** before sending anything it looks the `--creator`
 login up in `TSR.EbugSearch` and refuses if that login has never filed (pass `--new-creator` for a
@@ -63,8 +63,8 @@ python3 scripts/ecl_if3.py export-filing \
     --ledger <batch>/upload/filed_formcodes.json \
     --bodies <batch>/upload/bodies.json \
     --dispositions <batch>/upload/dispositions.json \
-    --creator ETHAN_HSU --method api+browser-upload \
-    --tr TR260915-0007 --version 16.8.0 --build 189063 --server Developer \
+    --creator <ECL_LOGIN> --method api+browser-upload \
+    --tr <TRCode> --version 16.8.0 --build 189063 --server Developer \
     --out <batch>/filed_bugcodes.json
 ```
 
@@ -77,7 +77,7 @@ path. In the final summary give the counts as a markdown table, even for one rep
 
 | Feature | Platform | AI Found # | Created # | Known # |
 |---|---|---|---|---|
-| AI Mini Drama | iOS | 7 | 7 | 0 |
+| <Feature> | iOS | 7 | 7 | 0 |
 
 (AI Found = distinct findings, Created = tickets filed and read back, Known = reproduces but a ticket exists.) Do not
 type into the shared dashboard sheet unless the user asks.

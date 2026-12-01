@@ -50,7 +50,7 @@ sound translated.
   設置, 信息, 加載, 保存 → 儲存).
 - **Keep exactly:** every 「…」 UI string (the app's English UI, as the English shows it), quoted Figma frame names
   ("Exceed word limit"), IDs (TC-, R-, KP-, KF-, Q-, REQ-), eBug codes, file and board names, numbers, units, sizes and
-  prices. Product and feature names stay English (PowerDirector, AI Mini Drama, Launcher, Pro+, Premium, Free).
+  prices. Product and feature names stay English (the product's and the feature's own names, Launcher, Pro+, Premium, Free).
 - **Steps:** a numbered list stays numbered, one step per line, same numbers; a field that is not a list stays prose.
   Precondition and Expected Result keep the English lines one for one (same count, same numbers, the same
   「步驟 3：」 prefix), never joined with ；.

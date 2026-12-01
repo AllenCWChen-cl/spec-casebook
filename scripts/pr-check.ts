@@ -68,15 +68,15 @@ for (const f of touched.filter(f => f.endsWith('/requests.md'))) {
     blockers.push(`${f}: ${id} is already used on ${base} for another request; renumber yours after the last ID there.`);
 }
 
-// 6. Library layout: library/<product>/<feature>/… or a knowledge/ folder
+// 6. Library layout: library/<product>/<feature>/…, a knowledge/ folder or the product's profile/
 const products = new Set(lines(git('ls-tree', '-d', '--name-only', `${base}:library`)));
 for (const f of changed.filter(f => f.startsWith('library/'))) {
   const [, product, second, third] = f.split('/');
   if (!third) continue;                                   // library/<product>/product.json and the like
-  if (second === 'knowledge' || product === 'knowledge') continue;
+  if (second === 'knowledge' || product === 'knowledge' || second === 'profile') continue;
   const featureFiles = lines(tryGit('ls-tree', '--name-only', `HEAD:library/${product}/${second}`));
   if (!featureFiles.some(n => ['ios', 'android', 'specs'].includes(n)))
-    blockers.push(`library/${product}/${second}/ is not a feature (no ios/, android/ or specs/) nor knowledge/; product facts go in library/${product}/knowledge/ (domain-knowledge skill).`);
+    blockers.push(`library/${product}/${second}/ is not a feature (no ios/, android/ or specs/) nor knowledge/ or profile/; product facts go in library/${product}/knowledge/ (domain-knowledge skill), the product's own rules in library/${product}/profile/.`);
   if (!products.has(product)) warnings.push(`New product folder library/${product}/; check it is the product's agreed slug.`);
 }
 

@@ -1,0 +1,13 @@
+# Why the rules exist
+
+Provenance for the rules in this skill: who asked and what showed them. Not needed to convert a table; read it when
+a rule looks arbitrary or someone proposes dropping one. Add a line here, not in the instructions, when a rule
+changes. `scripts/skill-lint.ts` does not check this file, so it may name products, features and tickets.
+
+| Date | Rule | What showed it |
+|---|---|---|
+| 2026-11-27 | A look-alike AT folder is not the same feature (`references/checklist.md`, `feature`) | `ai_video_upscaler` is AI Video Upscaler, not Video Enhance (KP-138, `library/pdr/knowledge/automation.md`) |
+| 2026-12-01 | The checklist follows the team's sheet format | User gave the link to the PDR Android AT team's workbook 「PDR-A SFT.xlsx」 (AllenCW Chen's OneDrive), read in the browser pane; its title row is `PowerDirector Android <Feature> Standard Functional Test` |
+| 2026-12-01 | Android only | The AT structure the team gave is the Android repo `rdqe-android-autotest-pdrm`, and only the Android device script records elements |
+| 2026-12-01 | Saved page sources are read for locators before a locator pass (`SKILL.md`, *Steps with no recorded element*) | Video Enhance P1: the run predated `actions.jsonl`, and all panel, dialog, Recent task and Result locators came from the design captures' page sources |
+| 2026-12-01 | Skill made product-neutral | The workbook, title row, AT repo and look-alike folders moved to `library/pdr/profile/at-conversion.md` |

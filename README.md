@@ -629,7 +629,14 @@ limits the page to one run, to see whether that run pressed everything.
 ### Adding a product
 
 Make `library/<product>/` with a `product.json` (copy `library/pdr/product.json` and change the app ids and ECL
-product names), then start the first feature with `node scripts/new-draft.ts <product>/<feature> <platform> …`.
+product names; per platform also `short_prefix`, the eBug Short Description prefix, and once known `qr_template_id`).
+The skills are product-neutral, so everything your team does differently goes in `library/<product>/profile/`:
+`preferences.md` for its standing rules and `<skill>.md` for its rules on one skill (`ebug-draft-generator.md`,
+`qa-report.md`, …). `node scripts/profile.ts <product> --list` shows what a product has, and every skill reads its
+part with `node scripts/profile.ts <product> <skill>` before it starts; where a profile differs from a skill, the
+profile wins. Never write a product's rule into a skill: `node scripts/skill-lint.ts` fails a skill file that gains
+a product, feature or ticket name (the files written before 2026-12-01 have a baseline in
+`scripts/skill-lint-baseline.json` that may only go down). Then start the first feature with `node scripts/new-draft.ts <product>/<feature> <platform> …`.
 Give the feature its own `feature.json` (log files and tags, Pink menu) before its first on-device run. Scripts read
 the app ids from `product.json` through the run folder, so a run folder must sit under `library/<product>/…/runs/`
 (or set `CASEBOOK_APP_BUNDLE` / `CASEBOOK_ANDROID_PACKAGE`).
@@ -709,13 +716,14 @@ Using `library/pdr/ai-mini-drama/` as the example:
 | Skill | Use |
 | --- | --- |
 | `spec-casebook` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs |
-| `ebug-draft-generator` | eBug drafts from failed cases (casebook overlay first) |
+| `ebug-draft-generator` | eBug drafts from failed cases (shared eBug rules first, then the product's profile) |
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance), beside the casebook or on its own |
 
 `spec-casebook/SKILL.md` holds the workflow; the details sit in `references/` (reading the spec, analysis, file
 formats, runs on iPhone and Android, eBugs) and are read only when a task needs them, so a run segment does not load
-the analysis rules. The eBug skills share their casebook rules in `ebug-tr-filer/references/casebook-overlay.md`.
+the analysis rules. The skills name no product: a product's own rules are in `library/<product>/profile/`
+(*Adding a product*), and each skill's `HISTORY.md`, where it has one, records why its rules exist. The eBug skills share their casebook rules in `ebug-tr-filer/references/casebook-overlay.md`.
 Edit skills under `.claude/skills/` only, then run `node scripts/sync-skills.ts` to copy them to `.codex/skills/`
 (`--check` lists differences; `check.ts` warns about them).
 
@@ -739,6 +747,8 @@ All scripts run from the repository root with `node scripts/<name>.ts`. In the u
 | `android-viewdump.ts build \| prepare [--yes-uninstall] \| dump <out.json> \| restore` | Android design data from inside the app: builds the view dumper, re-signs the installed app debuggable and installs it (uninstall, data cleared, only with the flag), dumps every view's text colour, size, weight, lines and drawables with a screenshot, or puts the original APK back (figma `conformance.md` §3) |
 | `pr-check.ts [--base origin/main] [--no-fetch]` | Checks a branch before a push or PR: conflicts with main, git-ignored or large files, credentials, table versions and request IDs main already used, library layout |
 | `sync-skills.ts [--check]` | Copies `.claude/skills/` to `.codex/skills/` (or only lists differences) |
+| `profile.ts <product>[/<feature>] [<skill>] \| --list` | Prints a product's own rules (`library/<product>/profile/`), all or one skill's part; `--list` shows its files and settings |
+| `skill-lint.ts [--report \| --show <file> \| --update]` | Keeps the skills product-neutral: fails when a skill file gains product, feature or ticket names beyond its baseline |
 | `figma/inventory.js` | Figma plugin script the agent runs through Figma MCP (`use_figma`), one call per board group: screens, dialogs, controls, flow arrows |
 | `inventory.ts <feature> <spec-set> [--sync-arrows]` | Merges the Figma inventory, groups the controls, applies the review overrides; `--sync-arrows` adds missed arrows to `arrows.json` |
 | `inventory-sheets.ts <feature> <spec-set> [--board …]` | Cuts every screen out of the Design PDF (or a saved Figma screenshot) with its control boxes drawn, for review |

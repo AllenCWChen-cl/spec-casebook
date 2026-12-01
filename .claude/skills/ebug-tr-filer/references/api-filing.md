@@ -14,7 +14,7 @@ Full field tables, error shapes and the query DSL live in `references/if3_api.md
 
 | | IF3 (API works) | old ASP (web form only) |
 |---|---|---|
-| TR code | **4-digit** serial — `TR260907-0005` | **3-digit** — `TR260629-007` |
+| TR code | **4-digit** serial — `TR<yymmdd>-0005` | **3-digit** — `TR<yymmdd>-007` |
 | eBug code | separator **`P`** — `PDP260906P0001` | separator **`-`** — `PDP260902-0020` |
 | TR URL | `/IF3/tr/BPM/FormView/<code>` | `/TR/TRHandle/HandleMainTR.asp?TRCode=<code>` |
 
@@ -22,18 +22,20 @@ Confirm the eBug *template* too: `TSR.ProjectTemplate` with `TemplateType:"Ebug"
 `IsIF3Project:true`. If it does not come back, that pool has not migrated and the API cannot open a
 bug on it, whatever the TR code looks like.
 
-**TR260904-103 is a 3-digit old-ASP TR** — the September 2026 EDF batch had to go through the web
-form. But the pool is migrating under you: **as of 2026-09-16 the PowerDirector iOS 16.8 eBug
-template (23156) is on IF3** — `TR260915-0007` is a 4-digit TR and its bugs come back as
-`DRI261890P0001`, with the `P` separator. The **AIFound pool (23323) is still old ASP**. So the two
-paths now run side by side on the same product; check the template, not the product.
+**The pools migrate one template at a time, under you.** A product's version template can be on IF3 (4-digit
+TRs, bugs with the `P` separator) while a shared pool of the same product is still old ASP and takes the web
+form only. So the two paths run side by side on the same product; **check the template, not the product.**
+Which of a product's templates were on which system when last checked is in its profile
+(`library/<product>/profile/ebug-tr-filer.md`); `preflight` gives today's answer.
 
 Never decide this from memory — run `scripts/ecl_if3.py preflight` and read the answer:
 
 ```bash
 export ECL_TOKEN="$(cat ~/.ecl_token)"
-python3 scripts/ecl_if3.py preflight --product "PowerDirector"
+python3 scripts/ecl_if3.py preflight --product "<product name>"
 ```
+
+`<product name>` is the app's name as ECL writes it, a word of `product.json` › `<platform>.ecl_product`.
 
 It lists every IF3 eBug template you can file on, with the `ProductID` / `ProductName` /
 `ProductCode` / `TemplateID` the create payload needs. **A template that does not appear cannot be
@@ -53,8 +55,8 @@ broken ticket.
 | ✅ Attachments after create | `ecl_if3.py upload` → public code endpoint with `formDataPath=$.UploadFiles` |
 
 **The API can push a ticket forward but cannot pull it back.** Anything filed wrong is fixed by hand:
-the user can **cancel** a bug from its ECL page (confirmed 2026-10-08 on the API test ticket
-DRI261894P0033); the API has no cancel or delete call.
+the user can **cancel** a bug from its ECL page (confirmed 2026-10-08 on an API test ticket);
+the API has no cancel or delete call.
 
 ### Auth
 
@@ -79,14 +81,17 @@ Two things to hold onto:
 (queries are `/IF3/tsr/api/public/Query/…`, other actions `/api/TSRPublic/…`).
 
 ```json
-{ "Creator": "ETHAN_HSU", "ProductID": 261, "ProductName": "PowerDirector Mobile for iOS",
-  "ProductCode": "DRI", "TemplateID": 23156, "TemplateName": "PowerDirector iOS 16.8", "Version": "16.8.0",
-  "BuildNo": "188981", "IsOEM": false, "BugSource": "QA", "ParentTRCode": "TR260915-0007",
+{ "Creator": "<ECL_LOGIN>", "ProductID": 123, "ProductName": "<ecl_product>",
+  "ProductCode": "<code>", "TemplateID": 45678, "TemplateName": "<the TR's template>", "Version": "16.8.0",
+  "BuildNo": "188981", "IsOEM": false, "BugSource": "QA", "ParentTRCode": "<TRCode>",
   "BugBelong": "RD", "ReproduceOut": 2, "ReproduceTimes": 2, "IsHappened": "Unknown",
   "DueDate": "2026-09-30", "IssueReproducer": "QA", "Priority": 5, "Severity": 2,
-  "ShortDescription": "PDR-I 16.8.0 - [EDF] Video Enhance: produced video is 100% black …",
+  "ShortDescription": "<PREFIX> 16.8.0 - [EDF] <Feature>: produced video is 100% black …",
   "DescribeIssue": "Repro Steps:\n1. Launch the APP\n…" }
 ```
+
+`ProductID` / `ProductName` / `ProductCode` / `TemplateID` / `TemplateName` are copied from `preflight`'s line for
+the TR's template (the numbers above are made up).
 
 Returns **200** (not 204) with `FormCode` — the new BugCode — and `Href`. Record `FormCode`.
 
@@ -105,12 +110,12 @@ Returns **200** (not 204) with `FormCode` — the new BugCode — and `Href`. Re
    explicitly, every time.
 5. **Send `BugBelong` with the web form's spelling** — `RD` / `Setup Kit` / `PC-Art` / `PC-Doc` / `PM` /
    `Marketing` / `RD-ECL`. The API stores whatever string it gets and validates nothing. The API doc (section 7) lists `RDSK` / `PCArt` / `PCDoc`, but Create stores the
-   string unconverted (only Assign normalizes it), and those values match no dropdown option, and tickets filed with them (DRA262610P0423, DRI261896P0016)
+   string unconverted (only Assign normalizes it), and those values match no dropdown option, and tickets filed with them
    reached the Doc team with BugBelong missing (2026-11-03). Every human-filed ticket stores
    `PC-Doc` / `PC-Art` / `Setup Kit`.
 6. **Create cannot set template fields.** A required one outside its field list stays empty —
-   on PDR Mobile that is **OS Language**. `create` and `readback` list what to fill on each ticket's web
-   edit form (2026-11-03).
+   on the mobile app templates seen so far that is **OS Language** (a product's own: its profile). `create` and
+   `readback` list what to fill on each ticket's web edit form (2026-11-03).
 
 Also: `BugBelong: "RD"` silently sets `NeedCodeReview: true`, and Assign **overwrites** `BugBelong`
 and `Priority` on the ticket — it is not just "add an assignee".
@@ -136,17 +141,17 @@ export ECL_TOKEN="$(cat ~/.ecl_token)"
 
 # 1. always dry-run first: prints the exact payload per finding, sends nothing
 python3 scripts/ecl_if3.py create upload/bodies.json --dry-run \
-    --tr TR260915-0007 --template-id 23156 --creator ETHAN_HSU \
+    --tr <TRCode> --template-id <TemplateID> --creator <ECL_LOGIN> \
     --version 16.8.0 --build 189063 --due-date 2026-10-15
 
 # 2. then for real — same command without --dry-run
 ```
 
 **`--template-id` is the TR's own template (2026-11-27).** Read it from the TR header (`ecl_query.py tr <TR>` prints
-`Product … · <TemplateName>`, e.g. 「Generic v16.9」) and take that name's ID from `preflight --product …`; check it
-against the template of a bug already on the TR (`ecl_query.py bug <code>`). Never pick 「AIFound eBugs pool」 (23321)
-for a casebook batch: Video Enhance R4 went there by mistake (DRA262611P0335 – P0337, cancelled and refiled as
-P0338 – P0340) while Q1 and every other bug on TR261125-0064 used 「Generic v16.9」 (23176). `create` now enforces
+`Product … · <TemplateName>`) and take that name's ID from `preflight --product …`; check it
+against the template of a bug already on the TR (`ecl_query.py bug <code>`). Never pick a shared pool (an
+AI-found or review pool; a product's pool names and IDs are in its profile) for a casebook batch: a batch filed
+into one by mistake is cancelled and refiled, ticket by ticket. `create` enforces
 it: it reads the TR and refuses, sending nothing, when the template's name or product differs from the TR's (printing
 the right ID) or the TR's build is not `--version.--build`. `--other-template "<reason>"` overrides only when the
 user named another pool for that batch. A **cancelled** ticket with the same Short Description is not a duplicate,

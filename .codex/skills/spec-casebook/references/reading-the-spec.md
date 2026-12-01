@@ -1,6 +1,29 @@
 # Reading the spec
 
-Part of the spec-casebook skill (workflow steps 2–3). Run the coverage passes in `analysis.md` afterwards.
+Part of the spec-casebook skill (workflow steps 2–3). Run the coverage passes in `analysis.md` afterwards. Why a
+rule exists (the feature and request that showed it) is in `../HISTORY.md`.
+
+## Contents
+
+Step numbers and the section names are cited across the repo and never change. A step that moved keeps its number
+and a pointer here.
+
+| Where | What | File |
+|---|---|---|
+| Step 1 | Copy the spec set in | here |
+| Step 2 | Overview render, `boards.json` | here |
+| Step 3 | Render + OCR every board, *White annotations* | here |
+| Step 4 | Read board by board; a note's scope is the screen and path its heading names | here |
+| Step 5 | Cross-check PM against Design | here |
+| Step 6 | `board-notes.md` | here |
+| Step 7 | List every flow arrow (`arrows.json`) | here |
+| Step 8 | Figma frames newer than the PDF, *Same page, several copies* | here |
+| Step 9 | Trace every annotation, *Follow every link* | here |
+| Step 10 | Inventory every screen, control and arrow from Figma: accounts, quota, *Plan, call, save*, fingerprints, overlays, merge, review, board screenshots, *Board warnings*, *Everything is marked* | `figma-inventory.md` |
+| *Figma-only spec* | A Figma link and no PDF | here |
+| *No Figma access* | PDF-only, *Another table read Figma*, *Catching up* | here |
+
+## Steps
 
 PM and Design specs usually arrive as Figma exports: one enormous PDF page (20,000+ points on a side) holding every
 board, phone mockup and annotation. Their text layer is unreliable — Chinese annotations often have no usable
@@ -23,7 +46,7 @@ and look at the tile images where layout, arrows or states matter.**
    `specs/<date>/extracted/boards/<id>.md`: the board's text in reading order with canvas coordinates. Tiles stay in
    `boards/<id>/tiles/` (local only). Re-running skips finished steps. Expect about 45–75 min for a 230 MB PM file with `--jobs 3` (10/21: 48 min for 14 boards; the main-flow board alone took 48 min), so run it in the background.
    Do not use macOS Preview/Quick Look/CoreGraphics or pdf.js to render these files: they draw them blank or crash.
-   **White annotations (2026-11-03, phd/ai-background).** A PM page exported from a dark Figma canvas can carry its
+   **White annotations (2026-11-03).** A PM page exported from a dark Figma canvas can carry its
    notes as white text, which renders blank on the white page, so OCR finds nothing. Render one note area first; when
    it is blank and the PDF's text layer reads cleanly (mupdf `toStructuredText`, Chinese included), write
    `boards/<id>.md` from the text layer in the same y / x / text form instead of OCR, and say so in its header.
@@ -34,12 +57,12 @@ and look at the tile images where layout, arrows or states matter.**
    - Dated labels ("10/6 update", "10/13 update") and the dated update boards override older frames; the newest
      wins. Green/yellow callouts are change notes.
    - UI strings: take them from Design frames exactly (quote them in cases); PM frames carry rules and flows. Screen
-     and sheet titles too: a PM mockup's title is sample wording (2026-10-27: 15 Android rows said 「Change Characters」
-     from the PM where the Design and the app say 「Choose Character」 / 「Choose for {name}」).
-   - **A note's scope is the screen and path its heading names (PDRA, 2026-10-29, REQ-055).** 「10/12 update - Scene
-     編輯頁的「地點圖片」」 is a rule for the Scene edit page, not for the chat storyboard; 「Full Edit 重新生成後返回」 is
-     for regenerating from Full Edit, not for a new generation asked in chat. Put that screen and entry path in the
-     requirement and the row's Precondition. Iris's replies in mockups are sample AI text (rules about them — chip
+     and sheet titles too: a PM mockup's title is sample wording (2026-10-27).
+   - **A note's scope is the screen and path its heading names (reviewer, 2026-10-29).** A note headed
+     「10/12 update - <page>的「…」」 is a rule for that page, not for another screen that shows the same thing; a
+     note headed with an entry path (「… 重新生成後返回」) is for that path, not for the same action started elsewhere.
+     Put that screen and entry path in the
+     requirement and the row's Precondition. An AI assistant's replies in mockups are sample AI text (rules about them — chip
      count, order — are spec; their wording is not); notes marked 「待 RD 確認」 are recorded as RD-to-confirm.
 5. **Cross-check PM against Design** and note disagreements as Open questions; the case follows the newer or more
    specific source.
@@ -50,8 +73,8 @@ and look at the tile images where layout, arrows or states matter.**
    (`{ "arrows": [{ "arrow": "<node>", "node": "<node>", "edge": "<from> → <to>", "expected": "<what it leads to>" }] }`,
    the Figma node ID from the arrow's link; a second arrow on the same node gets a suffix, e.g. `2837-147745-PINCH`).
    Coverage pass 1 and `check.ts` use it.
-8. **Check Figma for frames newer than the PDF (user, 2026-10-22, REQ-030).** A PDF export can be days older than the
-   Figma file (the 10/19 Design PDF stopped at the 1014 updates; three 1016 frames were only in Figma). When the spec
+8. **Check Figma for frames newer than the PDF (user, 2026-10-22).** A PDF export can be days older than the
+   Figma file. When the spec
    set has Figma links (`spec-set.json` → `figma`, or the links on the boards), list the file's pages with Figma MCP
    (`figma-design` for the Design file, `figma-pm` for PM and MX) `get_metadata` (no node ID), then `get_metadata` on the design page and collect every frame or text whose name
    starts with a date (`1016_…`, `1005_Update`) or is a dated update note. Compare them with the labels in the PDF OCR
@@ -61,15 +84,14 @@ and look at the tile images where layout, arrows or states matter.**
    `extracted/figma-frames.json` (`label`, `node`, `in_pdf`, `read` = the board or note where it was read);
    `check.ts` fails a label with an empty `read`. A Figma-only frame is part of the spec like any other frame and is
    dated by its label.
-   **Same page, several copies (user, 2026-11-27, christmas-new-year-sale DRA262611P0331).** A page or board often
+   **Same page, several copies (user, 2026-11-27).** A page or board often
    draws one screen several times side by side (dark and light, iOS and Android, landscape, before and after an
    update) under the same or nearly the same name. Read and look at every copy: none is a duplicate or an older
    version unless a date or label says so. Note in board-notes what each copy changes (background, art, colours,
    text), so the analysis can make each one a variant (`analysis.md` pass 10, *Every copy of a screen is read*).
-   v2 of the Christmas table read one of the two 「IAP_year」 frames and missed the light-mode card.
 
-9. **Trace every annotation (user, 2026-10-22, REQ-032).** Reading board by board skips lines: the PM note
-   「只送 crop 後的圖」 was read by OCR (low-confidence) and never became a requirement. After `requirements.md` is
+9. **Trace every annotation (user, 2026-10-22).** Reading board by board skips lines (a short PM note read by
+   OCR at low confidence never becomes a requirement). After `requirements.md` is
    written, run `node scripts/annotations.ts <feature> <platform> --draft <id>` (`--skip <board prefixes>
    --skip-reason "<why>"` for boards that are not part of the current spec, e.g. superseded MX versions; their blocks
    stay in the file, traced `older: <why>`, so they are marked too). It groups the
@@ -82,7 +104,7 @@ and look at the tile images where layout, arrows or states matter.**
    each writing its own part file, merged afterwards. Traces carry over to the next draft for blocks whose text is
    unchanged, so an update only traces new or changed blocks. `check.ts` fails an untraced block or a trace that
    names a missing requirement.
-   **Follow every link (user, 2026-10-29, REQ-058).** A board note that is a link (「Action ID & Charging Table
+   **Follow every link (user, 2026-10-29).** A board note that is a link (「Action ID & Charging Table
    Link」, a Google Sheet, a doc, another Figma file) is not traced as its title: the analysis opens the link (Google
    Sheets / Drive connector, Figma MCP on the right server), saves what it says under `extracted/` (e.g.
    `mx-charging-table.md`) and lists it in `extracted/links.json` (`scripts/lib/links.ts`: board, the link line's
@@ -93,147 +115,24 @@ and look at the tile images where layout, arrows or states matter.**
    trace lacks an item of `links.json`, and the coverage page shows any untraced item as missing. A link that cannot
    be opened (no access) is a `Q-n` asking for access, never skipped. A file the spec only **names** is a link too: a
    title or heading such as 「spec 依帳本 spec-draft/reel-creator.decisions.md」 points at the source the board was
-   written from, so read the board titles as well as the notes (2026-11-03, PHD Creative Reel Q-21: the title was
-   read as a label and the ledger it names never asked for).
-10. **Inventory every screen, control and arrow from Figma (user, 2026-10-28, REQ-038).** The run must press every
-   tappable element the spec draws and walk every arrow, and the coverage page proves it.
-   - **Accounts and servers.** The Design file is read through the `figma-design` server (qa-dm, Dev seat), the PM and
-     MX files through `figma-pm` (qa1; qa-dm only has a View seat on PM). Both are in the repo's `.mcp.json` (Codex:
-     same names under `mcp_servers`). `whoami` on the server before its first read; stop for the user if it names the
-     wrong account. If a server is absent, pending approval, needs auth or names the wrong account, never read through
-     another Figma tool: offer the sign-in or **PDF-only** (*No Figma access* below). For the sign-in, open a Terminal
-     panel tab running the `claude` CLI in the repo, have the user approve and
-     Authenticate each server through `/mcp` (qa-dm for `figma-design`, then qa1 for `figma-pm`), confirm with the
-     headless `claude -p … whoami` check (README Setup 5), and continue in a new session or subagent (one opened
-     before the approval cannot see the servers).
-   - **Quota.** Figma MCP has a small quota (a View seat hit its limit after about 13 calls on 2026-10-28): never read
-     elements one by one, and never re-read an unchanged file.
-   - **Read.** `scripts/figma/inventory.js` (read-only `use_figma`; its header says how): one call with
-     `__BOARDS__ = []` lists the boards, then **one call per board group** (about 4 boards or 40 KB of output) returns
-     every phone frame and panel (a dialog, sheet or tooltip by name or arrow, or a close-up as wide as a phone and
-     300 pt or taller whatever its name: REQ-030), every tappable instance (deduplicated by board + layer + label + position) and every flow
-     arrow with its tail control and head screen from the vector geometry (arrow layer names are stale; the geometry
-     is not). **Plan, call, save (2026-11-05)**: `figma-check.ts <feature> --plan [--add <group>=<id>[@name],…]`
-     packs the groups to read (the compare's re-reads, new boards as new groups; `--group <names>` reads groups again
-     though unchanged, after inventory.js learned to take something it missed) into a few `call-<n>.js` files of
-     several groups each, sized by their last reply (under ~35 KB; the MCP reply limit is ~48 KB). Run each call with
-     the exact `description` it prints, **one call at a time per server** (Design and PM servers may run side by
-     side), never retyping a reply: `figma-check.ts <feature> --save` copies every reply from the session transcripts
-     into `figma-inventory-<group>.json`, and packs what is left (groups a call returned as `pending`, calls whose reply
-     never came) into new calls; repeat call → `--save` until it prints *Nothing left to read*. A read stops itself at
-     its time budget (40 s, `inventory.js`) and returns the groups it finished, so a slow call loses nothing; a group
-     that runs out of time on its own is split into one group per board. Each group read takes 5–12 s; a call that
-     drops anyway is just run again. The extractor also takes **panels** (dialogs,
-     sheets, popups beside the phones; their buttons are often plain frames), frames named `btn` / `back` / `cta`, and
-     long scrolling pages, and skips what Figma does not draw (hidden, opacity 0, layer blur, clipped).
-   - **PM and MX too (REQ-052).** Every Figma file of the spec set is read. Their phones and arrows lie loose on one
-     page, so their boards are **regions** (`__BOARDS__` entry `{ name, parent, box }`, named after the PDF board id:
-     `pm-main-flow`, `mx-a-left`) or dated update frames (`{ id, name }`). Superseded MX versions are read too and
-     every control and arrow on them is traced `n/a: superseded MX version …`. Each file's PDF offset is its page
-     bounds' top-left, negated (OCR lines read about 22 pt low, so check one sheet against the drawing), kept in
-     `figma-frames.json` `files.<role>` (`pdf`, `pdf_offset`). The PM file is heavy: run its calls **one at a time**.
-     Calls that dropped with 「MCP server connection lost」 / "transport dropped mid-call" (13 groups on 2026-11-05) ran
-     past the connection's time limit: the visibility test walked every ancestor of every node again (4 s per 1,100
-     nodes) and each arrow searched its whole board. Both are now computed once per node, so cutting frames into
-     smaller region boxes is only for a group the planner splits; `inventory.ts` joins arrows across cuts. On every analysis list the PM and MX
-     Figma pages too: a dated frame past the PDF is spec content.
-   - **Fingerprints (user, 2026-10-29).** Each group read records one hash per board (`hash`, `hashed_at`, `entries`).
-     `scripts/figma-check.ts` checks a whole file in one call against the committed `extracted/figma-hashes.json` and
-     names the groups to re-read (workflow step 0). Everything a read produces (group files, hashes, `inventory.json`,
-     `figma-frames.json`, board screenshots, `figma-text/`) is committed, so no machine reads an unchanged board again.
-   - **What is drawn over a board (user, 2026-11-04).** A loose arrow, connector or note on the page, a section or the
-     board's parent that reaches into a board is part of it: designers draw flow arrows over boards without putting
-     them inside (PM board 11's X → dialog arrow was missed that way). Reads take those overlays' arrows (connectors
-     too) and texts, and each check returns an overlay fingerprint and the arrows drawn over each board; `--compare`
-     flags a board whose overlays changed or whose read lacks one of those arrows, so reads made before this are
-     found by the next check with no extra call. Each group read also returns every text of its boards (`texts`);
-     `scripts/figma-text.ts` compares a changed board's words with what the notes were read from (its last accepted
-     Figma text, else its PDF OCR) and names the requirements that hold each new or gone line, so a redrawn board
-     never keeps its old rows.
-   - **Merge.** `node scripts/inventory.ts <feature> <set> --sync-arrows` merges the groups into
-     `extracted/inventory.json` (screens by platform; controls as button / input / toggle / tab / item; arrows as flow /
-     auto / pointer) and adds every arrow missing from `arrows.json` (write its `expected` and requirement in pass 1).
-     Totals count **groups**, not copies (REQ-040): a button with the same worded label is one group everywhere; an
-     icon or numbers-only label groups by layer (+ size); a **choice set** (the same layer repeated side by side:
-     chips, options, cards, avatars) is one group any one choice covers, and lists under different headings stay apart
-     (Gender vs Ethnicity). **Platforms (REQ-050):** the Design draws shared screens on iPhone frames only, so those
-     controls count for Android too (Android rows or `n/a: iOS-only <why>`); overrides `ios_only_screens` keep an
-     Apple-only screen to iOS, `android_uses_ios_frames: false` turns this off.
-   - **Check the arrows.** Check every arrow's `edge` against the geometry (the control under its tail, the screen under
-     its head) and correct it, its requirement and its "Walked by" when they disagree: imported labels can be swapped,
-     and a label next to a control may be its own button (the banner's 「>」). Annotation pointers (default
-     「Vector N」 name, tail off-screen) are marked `not_flow`. A PM flow arrow drawn in the gap between two phones
-     (tail on neither screen) is read as a pointer too: when the board shows it joins two steps, set `flow: true` on
-     its `arrows.json` entry and `--sync-arrows` keeps it a flow (2026-11-17, PHD Creative Reel: 7 of 10 PM arrows).
-     PM mockups often draw buttons as plain frames or bare text, which the extractor skips (Creative Reel: 13 controls
-     read of 59): add them in `inventory-overrides.json` with boxes from the read's `texts` before tracing.
-   - **Review before tracing (user, 2026-10-28, REQ-041).** `node scripts/inventory-sheets.ts <feature> <set> --scale
-     1.25 [--board …]` cuts every screen and panel out of the PDF with the boxes drawn, plus OCR texts no box covers and
-     an edge score (near 0 = the PDF draws nothing there); PM / MX sheets come from the OCR tiles (`--tiles --tag
-     <name>`, much faster). A board whose Figma is newer than the PDF (`figma-frames.json`) is cut from its saved Figma
-     screenshot, never from the stale PDF. Review the sheets by board group in parallel subagents (each writes
-     `extracted/inventory-review-<group>.json`): every tappable element without a box (inputs included), every box on
-     something not tappable, every screen the PDF does not draw. Merge into `extracted/inventory-overrides.json` with
-     `node scripts/inventory-overrides.ts <feature> <set>` (`drop_screens`, `drop`, `hide` = covered on one screen
-     only, e.g. behind a dimmed sheet, and `add` with screen-point boxes; `drop` and `hide` take control ids, mapped
-     through `inventory.json` `controls[].group`). Written by hand (REQ-053): `kind` (`{ control | group, kind, why }`,
-     e.g. a slider drawn as an input) and `merge` (`{ groups, into, set?, why }`: one element the grouping split; pick
-     the `into` the control trace already uses). `inventory.ts` re-applies all of them on every rebuild. Curate the
-     adds: `label` is the app's visible text or one short icon name (「Mic」, 「Privacy Policy」) so reviewers' finds
-     merge; an add copying a known icon names its `layer` (`round/ic_vocal`); a clipped card is already in its card set
-     and a selector segment in its selector (drop those); 「behind a sheet」 is a per-screen `hide`, never a `drop`.
-   - **Board screenshots (user, 2026-10-29).** Committed, one file per board, named by the board name's slug. After
-     `get_screenshot` → `extracted/figma/<board>.png`, run `node scripts/figma-check.ts <feature> --shot <png> <board
-     id>` (records it in `extracted/figma/shots.json` with the board's hash and shrinks it to 256 colours; needs Python
-     3 with Pillow). Re-capture only when `--compare` lists the board, overwriting the same file, never a copy beside
-     it. A board with overlays is captured from its holder (the section or frame `--compare` prints; only the page
-     holds it: the board itself) and cut to the printed box with `figma-cut.ts`, so its overlays show; `shots.json`
-     keeps the overlay fingerprint and a change to it re-captures the image. `figma-check.ts --prune` deletes every image `shots.json` does not list and the screenshots of a superseded
-     spec set (`SUPERSEDED.md`); commit the deletion. Never commit other images (renders, tiles, run screenshots).
-     **Every board the coverage page shows has one (user, 2026-10-30)**, so any checkout shows the current Figma
-     boards with no spec PDFs and no `--render` (the PDFs lag Figma and are not in git). Capture right after the
-     board's inventory read (Design with `figma-design`, PM and MX with `figma-pm`), readable: `maxDimension` = the
-     node's longer side (1:1) up to 20000, and never below 0.5 px per point. A board joined from tiles or cut out of a
-     frame (id `<node>/<name>`: PM main flow, error handling, top mockups, the MX sections) is no Figma node: capture
-     `<node>` (a page or section; a section render has a 40-pt margin round it), cut the board's box out with
-     `node scripts/figma-cut.ts <png> --box x,y,w,h --src <shot>@x,y,scale …` (a 1:1 child pasted over a smaller
-     frame shot where one covers the box — check it is not only a background panel), and record it with
-     `--shot <png> <board id> --box x,y,w,h --tiles <tile ids>` so a change to any tile re-captures it. Look at a crop
-     of each image at full size before committing it.
-   - **Board warnings (user, 2026-11-04, REQ-079).** `node scripts/board-lint.ts <feature> <platform>` checks what
-     the coverage page marks on each board against the text of its committed Figma screenshot (macOS Vision OCR,
-     cached in `extracted/figma/ocr/`, committed; no Figma call): review-sheet marks the image no longer shows
-     (`stale-mark`) or that sit on another mark (`overlap`), traced notes drawn away from their words (`note-moved`)
-     or missing from the image (`note-gone`), notes no board holds (`note-off`) and boards whose text describes a step
-     with no arrow read (`no-arrow`). Run it after every Figma re-read and before a review: fix each warning in the
-     overrides, the trace or a re-read, or acknowledge one that is right (`--ack <id> --why "…"`). Boards under 0.9 px
-     per point are only checked for arrows.
-   - **Everything is marked (user, 2026-10-29).** Every board the coverage page shows has all it draws marked: its
-     screens, controls and arrows, and every annotation block as a note (state from the rows of its requirements;
-     label / ui / older / Q-n traces show as Excluded). A bare spec region or a board with nothing marked is a gap of
-     the analysis: inventory it, trace its notes, or give its content a requirement. A linked document on a board is
-     spec content (step 9, *Follow every link*), so a board holding only a link shows every linked item marked. Board
-     images are the committed screenshots (above); `coverage-page.ts --render` (local, from the spec PDFs; pdf point
-     = figma point + `files.<key>.pdf.offset`) only fills a board that has none, e.g. in a PDF-only analysis.
-     **A spec read PDF-only keeps committed region images too (user, 2026-11-03, phd/ai-background: the PM boards
-     showed blank).** Render each `boards.json` region of a PDF no Figma file covers into
-     `extracted/figma/region-<id>.png` (`render-region.ts … --max <≥ 0.5 px per pt>`, `--bg 38` when its notes are
-     white text) and record it with `figma-check.ts --shot region-<id>.png <id> --box <region>`; the coverage page
-     shows it on every checkout. **Board names:** a Design board whose Figma name says nothing (「5」, 「Frame 4922」)
-     is read as `{ id, name }` with a name saying what it draws (「Room dark」), and its screenshot is named after it.
-     Name boards before the first control trace: control ids hash the board name, so a later rename orphans every
-     `control-trace.json` (the coverage page then draws no buttons). After a rename, re-run `controls.ts` on every
-     draft and approved table and carry each entry's press over by layer name + label.
+   written from, so read the board titles as well as the notes (2026-11-03: a title read as a label, so the file
+   it names was never asked for).
+10. **Inventory every screen, control and arrow from Figma (user, 2026-10-28).** The run must press every
+   tappable element the spec draws and walk every arrow, and the coverage page proves it. Every Figma file of the
+   spec set (Design through `figma-design`, PM and MX through `figma-pm`, `whoami` first, never another Figma tool)
+   is read in bulk by board group, never element by element and never again while unchanged. Full text:
+   `figma-inventory.md`, with these named parts: *Accounts and servers* · *Quota* · *Read* and *Plan, call, save* ·
+   *PM and MX too* · *Fingerprints* · *What is drawn over a board* · *Merge* · *Check the arrows* · *Review before
+   tracing* · *Board screenshots* · *Board warnings* · *Everything is marked*.
 
 ## Figma-only spec (user, 2026-11-04)
 
 When the user sends a Figma link and no PDF, the Figma page is the spec: read it directly and never ask for a PDF
-export (first used for `phd/i2v-reuse`, PM page 6336:3478).
+export.
 
 - **Which link is which (user, 2026-11-19).** A Kanban item gives its links as `SPEC:` and `Guideline:`. `SPEC:` is
   the **PM spec** (read on `figma-pm`, `figma-frames.json` `files.pm`); `Guideline:` is the **Design spec** (read on
-  `figma-design`, `files.design`). Never ask which is which and never swap the servers (shown on `phd/i2v-reuse`
-  REQ-009: SPEC = PM page 6336:3478, Guideline = Design page 4701:15518).
+  `figma-design`, `files.design`). Never ask which is which and never swap the servers.
 
 - **Read.** `whoami` on the right server, `get_metadata` on the page (to choose the boards: its sections, or regions
   `{ name, parent, box }` in absolute canvas points), then step 10's inventory read, which also returns every text.
@@ -268,7 +167,7 @@ Figma file by days, and the control list is read by eye instead of from layers),
   `arrows.json` as step 7 says (node = the board id plus a counter, e.g. `pm-main-flow-a3`, when the PDF carries no
   Figma link). Write rows that press them as usual. With no `inventory.json` there is no `control-trace.json` and the
   coverage page shows board images only; that is the owed part.
-- **Another table read Figma (2026-11-11, phd/batch-editing REQ-011).** When the other platform's table of the same
+- **Another table read Figma (2026-11-11).** When the other platform's table of the same
   feature, or another spec set of it, has the Figma text (`extracted/figma-inventory-*.json`, a Figma-only snapshot),
   this analysis is not PDF-only for what that read covers: read those texts beside the PDF (`[PMF:…]` / `[DS:…]` tags,
   naming the set in `requirements.md`), run `figma-check.ts` on that set first, and let the Figma text win where the

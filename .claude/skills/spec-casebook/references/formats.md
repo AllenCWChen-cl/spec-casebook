@@ -28,7 +28,7 @@ Spec: <file names>
 ### Flow arrows walked by existing rows
 - R-150 [DS: flow arrow <node> <Figma URL>] <from → to>: <expected>. Walked by: TC-033.
 ### Build checks
-- R-160 [Build: <TRCode> RD Note (<build>); Req: REQ-021] <statement>
+- R-160 [Build: <TRCode> RD Note (<build>); Req: REQ-<n>] <statement>
 ### Domain rules         | Entry | Requirements |   every applicable spec/team rule of the draft's knowledge.md: R-… or n/a (<why>)
 ### Request ledger coverage
 | Ledger entry | Requirements |      every open table entry of requests.md for this platform
@@ -85,7 +85,7 @@ Writing rules (the table must be usable by a tester who has not read the spec):
   IAP › status`) names one place and stays on one line, in every column. `check.ts` warns on a top-level `;` or two sentences on one line.
 - Section = the spec's own feature area, in user-journey order (entry → main flow → edge cases → errors →
   settings / history). Rows are grouped by Section and follow the user journey inside it, so a later row can sit
-  between earlier ones (REQ-033); IDs keep their numbers and need not be in sequence.
+  between earlier ones (user, 2026-10-22); IDs keep their numbers and need not be in sequence.
 - ID: `TC-001`, `TC-002`, ... unique within the table, never reused.
 - Priority: `P1` main flow and anything that blocks it or costs money/credits; `P2` secondary features and
   error handling; `P3` copy, cosmetic and rare edge cases.

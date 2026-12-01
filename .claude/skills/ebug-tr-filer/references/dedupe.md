@@ -11,7 +11,7 @@ symptom words rather than on the whole string — the same defect is rarely word
 
 ```json
 { "queryModel": "TSR.EbugSearch", "pageIndex": 1, "pageSize": 200, "sortBy": "CreateTime",
-  "conditions": [ { "field": "ProductName", "term": { "query": "PowerDirector" } },
+  "conditions": [ { "field": "ProductName", "term": { "query": "<product name>" } },
                   { "field": "ShortDescription", "match": { "query": "Auto Captions" } } ] }
 ```
 
@@ -45,13 +45,16 @@ search costs one HTTP round trip and nothing else. **Prefer it to the MCP for de
 calibration and batch look-ups**; keep the MCP for one-off questions mid-conversation.
 
 ```bash
-./ecl_query.py bugs --text "AI Music Generator" --product "PowerDirector Mobile for iOS" --open-only
-./ecl_query.py bug  DRI261883-0063 --log      # body, RD root cause, changeset, attachments, comments
-./ecl_query.py comments DRA262611P0337        # why it was cancelled (IF3 bugs only)
-./ecl_query.py tr   TR260915-0007             # the TR, its own bugs, and what is attached for verify
-./ecl_query.py dedupe upload/bodies.json --product "PowerDirector Mobile for iOS"
-./ecl_query.py calibrate --product "PowerDirector Mobile for iOS" --since 2026-08-01
+./ecl_query.py bugs --text "<Feature>" --product "<ecl_product>" --open-only
+./ecl_query.py bug  <BugCode> --log           # body, RD root cause, changeset, attachments, comments
+./ecl_query.py comments <BugCode>             # why it was cancelled (IF3 bugs only)
+./ecl_query.py tr   <TRCode>                  # the TR, its own bugs, and what is attached for verify
+./ecl_query.py dedupe upload/bodies.json --product "<ecl_product>"
+./ecl_query.py calibrate --product "<ecl_product>" --since 2026-08-01
 ```
+
+`<ecl_product>` is the tested OS's product, `library/<product>/product.json` › `<platform>.ecl_product` (overlay
+rule 7: never the other OS's).
 
 `calibrate` **replaces the `EbugDownloadCSV.xls` export** for the Severity distribution —
 it is live, so it cannot go stale. Run it before proposing severities and put the result
@@ -61,22 +64,20 @@ on the review page.
 overlap. It does not decide — the same defect is rarely worded the same way twice — but
 on the September batch it found all 10 already-filed bugs at 100%.
 
-Word overlap alone misses rewordings. On 2026-10-19, DRI261896P0059 ("More ideas + chip is
-missing above the input…") was filed although DRI261893-0057 ("Does not display "More ideas +"
-button…") was in the candidate pool: overlap was 2/9 = 22%, under the 34% cut. So `dedupe`
+Word overlap alone misses rewordings: a duplicate was filed although the existing ticket was in the
+candidate pool, because the two titles shared a quoted button label but only 22% of their words, under
+the 34% cut (2026-10-19, `HISTORY.md`). So `dedupe`
 also **always flags (`!`)** a candidate that shares a quoted UI label with the new entry,
 in either direction (only one writer may have quoted it), and one that shares a rare
 adjacent word pair such as "more ideas" (carried by ≤ 2% of candidates, `--phrase-share`).
 Quoted labels are searched on their own as well, so a label filed under another feature
 name is still found. Read every `!` candidate.
 
-**Whole pool, and every open ticket read (2026-11-19).** The Video Enhance Android R2 batch was deduped
-against 90 candidates while the Android pool held 182: the feature term was the Short Description's
-feature name 「AI Video Enhance」, and `match` is a substring match, so every ticket titled 「Video Enhance: …」
-or 「Video Enhancer: …」 was never fetched. Two open tickets that *were* fetched still ranked under the cut
-(「1 fps video opens with no fps chip selected」 vs DRA262611P0115 「A 1fps source has no selectable output
-frame rate」: 0 %; the trim-lag draft vs DRA262611P0113 「Clarification: allowed Preview delay while
-trimming」), so both were drafted again. `dedupe` now (1) also searches the feature name without a leading
+**Whole pool, and every open ticket read (2026-11-19).** `match` is a substring match, so a feature term
+taken from the Short Description's feature name fetches only part of the pool: a search for 「AI <Feature>」
+never fetches the tickets titled 「<Feature>: …」 or a longer form of the name (one batch saw 90 of 182
+candidates that way). And an open ticket that *is* fetched can still rank under the cut when it words the same
+defect differently (0 % overlap), so it gets drafted again (`HISTORY.md`). `dedupe` therefore (1) also searches the feature name without a leading
 「AI」 (`terms=[…]` on each entry's line), (2) reads up to 2000 candidates per term and warns when a term hits
 `--limit`, and (3) ends with 「Open in the pool on <version>」: every open candidate on the batch's own
 version. Read that list against every entry; the ranking only orders it.
@@ -106,9 +107,9 @@ The hint is a regex on the comments; read the comments and decide:
 | No comment, or a bare 「Cancel」 / 「NAB」 | Read the status log (`bug <code> --log`); still unclear → a card naming the ticket, 「reason not recorded」, for the reviewer to decide |
 
 Put the reason on the card's related line (`review.json` › `related`) or on the finding's `dedupe.txt` line, with
-the comment's author and date, so the reviewer can check it. Example: DRA262611P0337 「wrong pool」 (cancelled, refiled
-as P0340) is a match through P0340, not a ruling; VDE261031P0006 was cancelled because the server refunds the credits
-after 2–3 hours, so the same symptom is a card only if credits stay charged past that.
+the comment's author and date, so the reviewer can check it. Examples: a ticket cancelled as 「wrong pool」 and
+refiled is a match through the refiled ticket, not a ruling; a ticket cancelled because the server refunds the credits
+after 2–3 hours makes the same symptom a card only if credits stay charged past that.
 
 **Two things about the query DSL, both verified live on 2026-09-16:**
 

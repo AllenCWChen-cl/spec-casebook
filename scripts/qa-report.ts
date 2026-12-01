@@ -23,6 +23,7 @@ import { dirname, join, basename, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { PYTHON } from './lib/python.ts';
+import { productByEcl } from './lib/profile.ts';
 
 // Only OK and Fail go on a QR; a bug not fully verified is Hold: left off the report and left alone (user, 2026-11-03).
 type Result = 'OK' | 'Fail' | 'Hold';
@@ -69,7 +70,10 @@ export function testResult(d: Draft): string {
   if (d.testResult) return d.testResult;
   const parts = [`OK=${count(d, 'OK')}`, `Fail=${count(d, 'Fail')}`];
   if (d.style === 'phd-a') return `PHD-A - Bug verification [${parts.join(', ')}]`;
-  return `${d.product.includes('iOS') ? 'PDR-i' : 'PDR-A'} - Bug verification [${parts.join(', ')}]`;
+  // the product's prefix (library/<product>/product.json › <platform>.qr_prefix, else short_prefix)
+  const set = productByEcl(d.product)?.settings;
+  const prefix = set?.qr_prefix ?? set?.short_prefix ?? (d.product.includes('iOS') ? 'PDR-i' : 'PDR-A');
+  return `${prefix} - Bug verification [${parts.join(', ')}]`;
 }
 
 export function shortDescription(d: Draft): string {

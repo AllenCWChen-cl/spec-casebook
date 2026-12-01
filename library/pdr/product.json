@@ -3,11 +3,15 @@
   "ios": {
     "bundle_id": "com.cyberlink.ios.powerdirector",
     "testflight_name": "PowerDirector",
-    "ecl_product": "PowerDirector Mobile for iOS"
+    "ecl_product": "PowerDirector Mobile for iOS",
+    "short_prefix": "PDR-I",
+    "qr_prefix": "PDR-i"
   },
   "android": {
     "package": "com.cyberlink.powerdirector.DRA140225_01",
-    "ecl_product": "PowerDirector Mobile for Android"
+    "ecl_product": "PowerDirector Mobile for Android",
+    "short_prefix": "PDR-A",
+    "qr_template_id": 14564
   },
   "entry_points": {
     "_note": "Toolbar sheet: where each tool sits in the editor's toolbars (user, 2026-11-26). The newest dated tab is the reference; scripts/entry-points.ts fetches it into knowledge/sources/<date>-toolbar-sheet/. Other entries (Launcher, AI Magic tab, Mine, banners, deep links) come from the spec, Figma and knowledge.",

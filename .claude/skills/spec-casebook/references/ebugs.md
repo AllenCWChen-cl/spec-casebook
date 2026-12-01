@@ -1,6 +1,7 @@
 # eBug drafts and review page
 
-Part of the spec-casebook skill. The eBug skills carry the full rules (their casebook overlay comes first); this is the casebook order of work.
+Part of the spec-casebook skill. The eBug skills carry the full rules (the shared rules in `ebug-tr-filer/references/casebook-overlay.md` come first, then the
+product's own: `node scripts/profile.ts <feature> ebug-draft-generator`); this is the casebook order of work.
 Before drafting, read `node scripts/knowledge.ts <feature> <platform> --for ebug` once: the app's names for screens and
 controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a finding not a bug.
 
@@ -9,24 +10,24 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    failed case and observation in the reconciliation. A generator script for the batch can live in
    `ebugs/<date>/generators/`. Follow the reviewer rules of the eBug casebook overlay (one action per Repro step,
    a `Spec Link:` on every entry, image and log attachments, no video unless asked, no `[UX]`).
-   **Spec basis check (PDRA, 2026-10-29, REQ-055; A2 had 4 invalid entries of 40).** Before an entry goes on the
+   **Spec basis check (reviewer, 2026-10-29).** Before an entry goes on the
    review page, open the spec text its Expect Result rests on and confirm each point, else hold it as a PM question
    or drop it:
-   - **A visible defect is filed, not held (user, 2026-11-11; TC-011, TC-201, TC-046, TC-217 were held in R1).**
+   - **A visible defect is filed, not held (user, 2026-11-11).**
      When the app is plainly wrong whatever the open point decides (another feature's text on this screen, system
      Back doing something other than ‹, a selection going under the spec's minimum), it is a bug even when the exact
      expected wording is only a PM proposal or an open question: the Expect says what must be true (「a description
-     of Video Enhance」), quotes the proposal as the proposal and names the Q-id. Owner by the text rule (PM when the
+     of this feature」), quotes the proposal as the proposal and names the Q-id. Owner by the text rule (PM when the
      spec must supply the text, RD when the spec states it) or RD for behaviour. Hold only a finding whose wrongness
-     itself hangs on the open question (the app's behaviour may be the intended one, e.g. TC-013's tick saved on ‹).
+     itself hangs on the open question (the app's behaviour may be the intended one, e.g. a tick saved on ‹).
    - **Open questions are filed to PM (user, 2026-11-11).** A question the run cannot settle (a string the spec has
-     not decided, as Q-1 and Q-2; a behaviour where PM's proposal and the app differ, as TC-013) is not left on the
+     not decided; a behaviour where PM's proposal and the app differ) is not left on the
      review page as a PM question: it becomes an eBug, BugBelong PM, Class UI for text, UX for a user-experience problem (`[AIAgent][UX]`, user
      2026-11-11) and Functional for broken behaviour,
      asking PM to decide. One eBug per question (its Fail (question) rows on the `Report step:` line); the Result says
      what the app does, the Expect proposes a solution (`Proposal: <behaviour> (PM to confirm).`, PM's own proposal
      quoted when there is one, else what the rest of the app or the platform does; user, 2026-11-27,
-     `ebug-draft-generator` › Expect Result), never only 「PM to decide whether …」, and the Note
+     `ebug-draft-generator/references/entry.md` › Expect Result), never only 「PM to decide whether …」, and the Note
      names the Q-id. A question another PM ruling or ticket already answers (on either OS) is not filed: cite it.
    - **No question is left open by a completed run (user, 2026-11-25).** At the phase wrap-up, go through every Open
      question of the table's `requirements.md` and settle each one of three ways, listing all of them with their
@@ -41,7 +42,7 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
         that is how the pages link it (`lib/boards.ts` `filedQuestions`). An older batch that carries the question
         without naming its Q-id is linked in `question-status.json` instead (`"state": "filed", "codes": ["DRA…"]`). A question no row fails on is still filed
         when the run cannot determine it: the filing rule follows the question list, not only the Fail (question)
-        rows (Video Enhance R1–R3 left Q-14 and Q-21 unfiled because nothing failed on them).
+        rows.
      3. **Not reached:** its rows were Blocked or not in this phase (a question with no row at all gets one now,
         in the next draft: `analysis.md`, *Every Open question gets an observing row*): `"state": "not-reached"` with the reason. It
         stays open for the next run and is the only kind that may. One that must be filed but needs a check first is
@@ -51,7 +52,7 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
      be 0 or the not-reached ones.
    - the rule is written for the screen, state and entry path in the Repro steps; when the row's own path could not
      be reached, the row is Blocked (test-data) — never a finding on a nearby screen or a substitute flow;
-   - **only the named Design source (user, 2026-11-11, Video Enhance REQ-010):** when the user names the Design page or
+   - **only the named Design source (user, 2026-11-11):** when the user names the Design page or
      section that is the spec (`figma-frames.json` `design_only`), every Design Spec Link and every Design-based Expect
      is inside it; a frame on any other page of the Design file is not a source, newer or not. Check filed batches too
      when the rule arrives after filing;
@@ -76,12 +77,10 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    the wrong element; `[]` only for a frame that shows nothing wrong), run
    `make_filing_sheets.py upload/ --boxes boxes.json --no-sheet --out upload_filing/`, read one boxed frame back,
    then copy the boxed frames over the draft's `_images/` copies so the review page and every later staging carry
-   the box. Keep `boxes.json` in the batch folder, not in `upload/`, so a frame is never boxed twice. The PDR
-   Android batches of 2026-11-17 – 11-27 (AIGC Watermark, Video Enhance, Cinematic Reel, Recent Task) were filed
-   over the API with unboxed frames because this step was only in the web-form route; the 2026-11-30 Recent Task MUI
-   batch was the first boxed on this route.
+   the box. Keep `boxes.json` in the batch folder, not in `upload/`, so a frame is never boxed twice. The step
+   holds on the API route as on the web-form route.
 3. Dedupe with `ecl_query.py dedupe upload/bodies.json --product "<ecl_product>"` (the tested platform's `ecl_product` in
-   `library/<product>/product.json`, e.g. "PowerDirector Mobile for iOS") (the
+   `library/<product>/product.json`) (the
    tested OS only) and read each candidate with `ecl_query.py bug <code>`. **Per OS (user, 2026-10-28):** a match on
    the other OS is not a duplicate (new entry; its BugCode may go in the Note); a match on the same OS's TRs, open or
    resolved, is left off the drafts and the review page entirely and recorded only in `dedupe.txt`; a **closed**
@@ -90,11 +89,11 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    judge against the refiled ticket; a ruling → dropped unless a newer spec contradicts it; fixed / not reproducible →
    a card only if it reproduces now; no reason → a card naming it for the reviewer (`ebug-tr-filer/references/dedupe.md`
    › *Ended tickets: read why*).
-   **Whole pool (2026-11-19, Video Enhance Android R2).** Check that each entry's `searched N candidate(s)` matches the
+   **Whole pool (2026-11-19).** Check that each entry's `searched N candidate(s)` matches the
    pool (`ecl_query.py bugs --text "<feature core>" --product "<ecl_product>"`), and read every ticket in the
-   closing 「Open in the pool on <version>」 list against every entry, ranked or not. The R2 batch searched 90 of 182
-   tickets (only Short Descriptions containing 「AI Video Enhance」, not 「Video Enhance」) and the word-overlap ranking
-   scored the rewordings at 0–20 %, so DRA262611P0115 and P0113 were drafted again as ISS-VEA-36 / 42; `dedupe` now
+   closing 「Open in the pool on <version>」 list against every entry, ranked or not. A search on one spelling of the
+   feature's name misses tickets filed under another (with or without a leading 「AI」), and the word-overlap ranking
+   scores a reworded duplicate near 0 %; `dedupe`
    also searches the name without 「AI」 and prints that list (`ebug-tr-filer/references/dedupe.md`).
 4. Build the review page with `node scripts/ebug-review.ts library/<product>/<feature>/<platform>/ebugs/<batch>` right
    after the drafts, every time they change (user, 2026-11-19): it runs `drafts_to_bodies.py` and the format check, then

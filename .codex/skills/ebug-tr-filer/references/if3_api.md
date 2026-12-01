@@ -18,8 +18,8 @@ Custom template fields on old ASP tickets live in a different set of tables that
 **They come back missing rather than erroring** — the single easiest way to reach a wrong conclusion
 from this API.
 
-**Old vs new, at a glance:** TR serial 4 digits = IF3 (`TR260907-0005`), 3 digits = old
-(`TR260629-007`). eBug separator `P` = IF3 (`PDP260906P0001`), `-` = old (`PDP260902-0020`).
+**Old vs new, at a glance:** TR serial 4 digits = IF3 (`TR<yymmdd>-0005`), 3 digits = old
+(`TR<yymmdd>-007`). eBug separator `P` = IF3 (`PDP260906P0001`), `-` = old (`PDP260902-0020`).
 
 ---
 
@@ -90,7 +90,7 @@ on `CreateTime`.
 
 ```json
 { "queryModel": "TSR.EbugSearch", "pageIndex": 1, "pageSize": 200, "sortBy": "CreateTime",
-  "conditions": [ {"field":"ProductName","term":{"query":"PowerDirector"}},
+  "conditions": [ {"field":"ProductName","term":{"query":"<product name>"}},
                   {"field":"Build","term":{"query":"3105"}},
                   {"field":"Status","termNot":{"query":"Close"}} ] }
 ```
@@ -194,7 +194,7 @@ System-generated, do not send: `BugCode` (`<ProductCode><yymmdd>P<4-digit>`), `I
 **Failures:** 400 `{"errors":{"Creator":["The Creator field is required."]}}` (missing/mistyped
 required field) · 401 `Request Unauthorized.` · 500 (Creator not found, IF3 flow failed to start).
 
-⚠ **Create cannot set template fields.** It takes only the fields above. A required template field outside them stays empty: on the PDR Mobile templates that is **OS Language** (`OSLanguage`, a required checkbox: Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean). It was missing on 121 of 148 API-filed tickets (2026-11-03). `ecl_if3.py create` and `readback` list each ticket's missing required fields, to be filled on its web edit form. `ProblemType` is left to RD by design (API doc section 7).
+⚠ **Create cannot set template fields.** It takes only the fields above. A required template field outside them stays empty: on the mobile app templates seen so far that is **OS Language** (`OSLanguage`, a required checkbox; a product's own field and its options are in its profile). It was missing on 121 of 148 API-filed tickets (2026-11-03). `ecl_if3.py create` and `readback` list each ticket's missing required fields, to be filled on its web edit form. `ProblemType` is left to RD by design (API doc section 7).
 
 ⚠ **`Version` may silently not persist** — a create with `"Version":"1.0"` read back as `null` while
 `BuildNo` was fine. **Re-query after every create.**
@@ -242,7 +242,7 @@ Upload success = body `status` "success" **and** `data[0].formDataUpdated` true.
 *"File uploaded but form data was not updated"* = stored, not shown. Stored files cannot be deleted over the API.
 
 ⚠ **`POST /IF3/api/Attachment/{JobID}` is wrong for filing.** It stores the file but never adds it to
-`UploadFiles`, so the page shows nothing (DRI261896P0043 and ~40 P-series bugs, found 2026-10-20). Bugs that went
+`UploadFiles`, so the page shows nothing (about 40 bugs filed that way, found 2026-10-20; `HISTORY.md`). Bugs that went
 through it need their files re-uploaded through the code endpoint to show.
 
 ## Comments (public API docs #api-17 / #api-18, read 2026-11-27)

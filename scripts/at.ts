@@ -25,6 +25,7 @@ import { dirname, join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { ROOT, arg, readManifest, tableDir, writeJson } from './lib/library.ts';
 import { PYTHON } from './lib/python.ts';
+import { productJson } from './lib/profile.ts';
 import ExcelJS from 'exceljs';
 import { actionLine, checkCode, checkFlow, checkTests, checklistSheet, className, conversionOf, featurePage, knownIds, locatorOf, renderChecklist, renderSkeleton, runActions, stepLine,
   type Action, type Flow, type Picked, type Selection } from './lib/at-convert.ts';
@@ -221,7 +222,8 @@ switch (cmd) {
 // The team's sheet (PDR-A SFT workbook): a black bar down column A, the title in white on black, a grey header, a pink
 // bold row per section with its steps grouped under it.
 async function writeSheet(f: Flow) {
-  const sheet = checklistSheet(f), wb = new ExcelJS.Workbook(), ws = wb.addWorksheet(sheet.name, { properties: { outlineProperties: { summaryBelow: false, summaryRight: false } } });
+  // the sheet's title names the product as its product.json does (library/<product>/product.json › name)
+  const sheet = checklistSheet(f, `${productJson(feature.split('/')[0])?.name ?? feature.split('/')[0]} Android`), wb = new ExcelJS.Workbook(), ws = wb.addWorksheet(sheet.name, { properties: { outlineProperties: { summaryBelow: false, summaryRight: false } } });
   ws.columns = [{ width: 1.5 }, { width: 4.5 }, { width: 46 }, { width: 62 }, { width: 14 }];
   const fill = (argb: string) => ({ type: 'pattern' as const, pattern: 'solid' as const, fgColor: { argb } });
   const line = { style: 'thin' as const, color: { argb: 'FF000000' } }, box = { top: line, bottom: line, left: line, right: line };

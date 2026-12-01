@@ -37,10 +37,9 @@ feeds back into the same script with `--decisions`, so the approved text is the 
    in a warning colour until the reviewer confirms it. Never inferred.
 2. **Filing method** — a two-way choice, with the consequence written next to each:
    - *Browser form (old way)* — the ECL web form, every field and attachment through the browser pane;
-     the only option on old-ASP templates (e.g. AIFound pool 23323).
+     the only option on old-ASP templates (which of a product's are: its profile).
    - *API (new way)* — `ecl_if3.py create` for the ticket, then `ecl_if3.py upload <BugCode> <files…>` for
-     the attachments, no browser (*IF3 attachments over the API*, `web-form.md`); IF3 templates only (e.g. PowerDirector
-     iOS 16.8, 23156).
+     the attachments, no browser (*IF3 attachments over the API*, `web-form.md`); IF3 templates only.
    Pre-select whichever `ecl_if3.py preflight` says the target template supports, and disable the
    other with the reason when it cannot work.
 
@@ -91,7 +90,7 @@ than filing your original wording.
 Persist the controls in `localStorage` (wrapped in try/catch) and give the page a **Copy decisions**
 button (it copies with `document.execCommand("copy")` on the selected textarea first, then
 `navigator.clipboard.writeText`, and only then asks for Cmd+C, saying why: an app's preview pane refuses the
-Clipboard API, user 2026-11-11; `pdr/video-enhance/android/ebugs/2026-11-10-r1/generators/review.py`) that emits a markdown table of `# / Sev / Belong / Type / UX check / Action / Short Description / Note`, so
+Clipboard API, user 2026-11-11) that emits a markdown table of `# / Sev / Belong / Type / UX check / Action / Short Description / Note`, so
 the reviewer pastes one block back instead of transcribing rows. `UX check` is `confirmed`, `reclassify`
 or `—` (see *UX entries* below); `drafts_to_bodies.py --decisions` refuses to stage a filed `[UX]` entry
 without `confirmed`.

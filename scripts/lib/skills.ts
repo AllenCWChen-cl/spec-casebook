@@ -32,3 +32,43 @@ export function skillDiffs(): string[] {
   for (const f of dst) out.push(`${f} (only in ${CODEX_SKILLS})`);
   return out;
 }
+
+// Product-neutral skills (user, 2026-12-01): a skill file names no product, feature, ticket or request; what one
+// product does differently lives in library/<product>/profile/ (lib/profile.ts). The lint counts the lines that still
+// do, per file, against a committed baseline that may only go down (scripts/skill-lint.ts).
+export const LINT_BASELINE = 'scripts/skill-lint-baseline.json';
+const SPECIFIC = [
+  /\b(PowerDirector|PhotoDirector|Promeo|MyEdit)\b/,          // product names
+  /\b(PDR|PHD)(-[AIi])?\b|\b(pdr|phd)\//,                      // their short names and library ids
+  /\b(DR[AI]|PH[AI])\d{6}(P\d+)?\b|\bP0\d{3}\b/,               // eBug codes
+  /\b(TR|QR)\d{6}-\d{4}\b/,                                    // Testing Requests and QA Reports
+  /\bREQ-\d+\b|\bK[PF]-\d+\b/,                                 // a feature's request ledger, product and feature knowledge
+];
+const isSpecific = (line: string) => SPECIFIC.some(re => re.test(line));
+
+/** The product-specific lines of one skill Markdown text; the frontmatter (name, trigger description) is exempt. */
+export function specificLines(text: string): { line: number; text: string }[] {
+  const lines = text.split('\n');
+  let start = 0;
+  if (lines[0] === '---') { const end = lines.indexOf('---', 1); if (end > 0) start = end + 1; }
+  const out: { line: number; text: string }[] = [];
+  for (let i = start; i < lines.length; i++) if (isSpecific(lines[i])) out.push({ line: i + 1, text: lines[i] });
+  return out;
+}
+
+/** Product-specific line count per skill Markdown file (relative to .claude/skills), files with none left out. */
+export function skillMentions(): Record<string, number> {
+  const out: Record<string, number> = {};
+  // HISTORY.md is a skill's provenance log (who asked, which batch showed it), not instructions: not checked
+  for (const f of listFiles(CLAUDE_SKILLS).filter(f => f.endsWith('.md') && !f.endsWith('HISTORY.md'))) {
+    const n = specificLines(readFileSync(join(CLAUDE_SKILLS, f), 'utf8')).length;
+    if (n) out[f] = n;
+  }
+  return out;
+}
+
+/** Files whose count rose above the baseline (a new file's baseline is 0). */
+export function lintRegressions(): { file: string; now: number; allowed: number }[] {
+  const base: Record<string, number> = existsSync(LINT_BASELINE) ? JSON.parse(readFileSync(LINT_BASELINE, 'utf8')) : {};
+  return Object.entries(skillMentions()).filter(([f, n]) => n > (base[f] ?? 0)).map(([file, now]) => ({ file, now, allowed: base[file] ?? 0 }));
+}

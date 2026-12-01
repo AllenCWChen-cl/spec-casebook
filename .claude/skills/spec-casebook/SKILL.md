@@ -19,6 +19,13 @@ library/<product>/<feature>/
                        runs/<date>/ (evidence from running the table), ebugs/<date>/ (eBug drafts and filing)
 ```
 
+**Product profile.** This skill and its references are product-neutral. What one product's team does differently is
+in `library/<product>/`: `product.json` (app ids, eCL names, ticket prefixes, QR template, MUI languages) and
+`profile/` (`preferences.md`: its standing rules; `<skill>.md`: its rules for one skill). Before any work on a
+feature run `node scripts/profile.ts <product>/<feature> spec-casebook` and follow what it prints; where it differs
+from this skill, the profile wins. A rule that holds for one product only is written there, never here
+(`node scripts/skill-lint.ts` fails a skill file that gains a product, feature or ticket name).
+
 Domain knowledge (facts about the app no spec states) lives in `knowledge/` folders at three scopes, CyberLink
 (`library/knowledge/`), product (`library/<product>/knowledge/`) and feature (`library/<product>/<feature>/knowledge/`),
 read merged by `node scripts/knowledge.ts`. Whenever someone gives some (a note, "remember that…", a colleague's
@@ -43,19 +50,20 @@ there. Domain knowledge from those tools reaches it the same way, as a one-time 
 snapshot of the spec agent's cases committed here (`library/<product>/<feature>/spec-agent/<platform>.json`); a clone of the
 spec agent repo, when one is on the machine, only refreshes that snapshot (git only, never its working tree).
 
-## What this repo is for (user, 2026-10-27, REQ-036)
+## What this repo is for (user, 2026-10-27)
 
 Two things, in this order: a **complete, thorough analysis** of the spec files (`references/reading-the-spec.md`, the coverage passes
 and the standing inputs in `references/analysis.md` find every rule themselves), and an **on-device run that does not drain tokens** (segments,
 recipes, `scrollto` / `waitfor`, parked fixtures, no re-reading in a context that already ran a section).
 
-**Keep refining the analysis itself (user, 2026-10-27, REQ-037).** A better, more complete table comes from improving
+**Keep refining the analysis itself (user, 2026-10-27).** A better, more complete table comes from improving
 how the spec is read and analyzed, never from comparing with another tool's cases and covering what it covers. When
 something shows the analysis missed a rule (a run finding no row caught, a reviewer's edit or added case on the
 review page, an RD rejection, a bug found outside the table, a question that turned out to be stated in the spec),
 find where in the spec it was stated and why the reading or a pass skipped it, then fix that step or pass here so
-every future spec gets it, not only the one table. Record each such fix in the step it changes (dated, with the case
-that showed it). No comparison runs during an analysis or before a proposal.
+every future spec gets it, not only the one table. Record each such fix in the step it changes (dated, the rule
+only) and the case that showed it in `HISTORY.md` (this skill's folder), where product, feature and ticket names
+belong. No comparison runs during an analysis or before a proposal.
 
 ## Workflow
 
@@ -93,30 +101,27 @@ that showed it). No comparison runs during an analysis or before a proposal.
      right: tell the user the Figma reads it owes and, on their yes, do them (*No Figma access* › *Catching up*)
      before the run; they may change the table, so a draft and review follow.
    After the review is saved (or with nothing changed), continue to the **on-device run** of the approved table:
-   the next round in `phases.json` (rows a draft added or changed first, REQ-033), orchestrated segment by segment
+   the next round in `phases.json` (rows a draft added or changed first), orchestrated segment by segment
    (`references/run.md`, "Keep going without asking"). Check the phone and `fixtures.md` first; a missing phone or fixture
    stops for the user.
 
-- Feature ID: `<product>/<feature>`, both kebab-case, e.g. `pdr/ai-mini-drama` (product ids: the folders under
-  `library/`; a new product also needs `library/<product>/product.json`, README › Adding a product). Reuse an existing ID from
+- Feature ID: `<product>/<feature>`, both kebab-case (product ids: the folders under `library/`; a new product also
+  needs `library/<product>/product.json` and usually a `profile/`, README › Adding a product). Reuse an existing ID from
   `node scripts/status.ts` when the feature is already in the library.
 - Platform: `ios` or `android`. Each platform has its own table, reviewed and approved separately. **When the user
   names no platform, do both (user, 2026-11-04)**; do not ask. For both, run the whole workflow once per platform (the second draft may start from the first platform's
   rows, adjusted for platform differences the spec states). Then read every Precondition and Action against the second
   platform's controls (its debug menu, log, tier switch, install path, system settings): a step that names a control the
-  platform lacks is rewritten or parked, never copied (2026-10-27: 13 Android rows named iOS Pink, Developer Server or
-  Log stage timings).
-  **One source for both (2026-11-11, phd/batch-editing REQ-011).** Both platforms read the same, newest spec state.
+  platform lacks is rewritten or parked, never copied (2026-10-27).
+  **One source for both (2026-11-11).** Both platforms read the same, newest spec state.
   When one platform's table was read from Figma (a spec set with `figma` links or `figma_only`) and the other from a
   PDF export, the PDF-only one also reads that Figma set before its next approval (`reading-the-spec.md`, *No Figma
   access* › *Another table read Figma*), and an Open question on one platform that the other's requirements answer is
-  a gap, never an assumption. Shown 2026-11-11: Android, read from 「UI UX flow 2.pdf」, kept Q-16 (「All」 states) and
-  Q-17 (strip in Curve / HSL) open with wrong assumptions while iOS had the PM Figma rules (22 spec agent cases
-  missed or contradicted); `check.ts` warns when the two tables' spec sets differ this way.
+  a gap, never an assumption; `check.ts` warns when the two tables' spec sets differ this way.
 - Spec files: every file the user supplied for this feature (PDF, images, exported Figma pages, text).
   Ask for missing ones only if the user said there are more.
 - **MUI test (user, 2026-11-24).** When the feature has no `library/<product>/<feature>/mui.json`, it takes the
-  product's language list (`product.json` › `mui`; PowerDirector: 26 languages besides ENU, no translation sheet).
+  product's language list (`product.json` › `mui`; the product profile says whether there is a translation sheet).
   With no product list, ask with the questions above which languages are implemented, whether there is a translation
   sheet (ask for it), and take each language's eBug tag from the sheet, else ask before the run. The table then ends with an `MUI` section, its own run phase
   (Android: translations read from the APK, then a truncation walk per language; iOS: one walk per language), and MUI bugs carry `[MUI]` or language
@@ -147,7 +152,7 @@ node scripts/fingerprint.ts <feature> <platform> <spec files...>
 5. Step 4 (review).
 
 When a draft's rows are built by a script (many rule-derived rows), keep the script in the draft folder in
-TypeScript (`build-draft.ts`, as in `pdr/ai-mini-drama/ios/drafts/20261021-150855/`) so the draft can be rebuilt.
+TypeScript (`build-draft.ts`) so the draft can be rebuilt.
 
 ### 3. Changed spec → update plan
 
@@ -163,16 +168,16 @@ TypeScript (`build-draft.ts`, as in `pdr/ai-mini-drama/ios/drafts/20261021-15085
 4. Run the **Value check**, then write `draft.csv`: every approved row, marked `unchanged`, `modified` (row text
    updated to the new spec) or `removed` (kept in the draft so the reviewer can confirm the removal), plus `new` rows. Every non-`unchanged`
    row gets a one-line `Change Reason` naming the requirement change. Keep existing case IDs; new cases continue
-   the numbering; never renumber. **Placement and old rows (user, 2026-10-22, REQ-033):** put a new row right after
+   the numbering; never renumber. **Placement and old rows (user, 2026-10-22):** put a new row right after
    the row it extends, or where its journey step falls in its Section, not at the Section's end (the review page and
    the exports keep file order, so IDs may run out of sequence); move rows an earlier draft appended to where they
    belong. When a new rule is checked on the same screen with the same setup as an old row, modify that row
    (`modified`, reason) instead of adding one. Both are fine between rows that already ran; a changed row is re-run
    in the next round. After every analysis, check whether the order of rows and of the run should change.
-   **Removed or reversed rules (2026-11-23, pdr/aigc-watermark REQ-010).** When a requirement is removed or its
+   **Removed or reversed rules (2026-11-23).** When a requirement is removed or its
    meaning reversed, search every row's Precondition, Action and Expected Result for its wording (the on-screen
-   string, its key phrase), not only the rows whose Spec Ref cites it: v2 removed the spoken clip (R-017, R-032 –
-   R-036) and fixed the rows citing those IDs, but TC-128 (iOS TC-126) cited only R-030 and still expected the clip.
+   string, its key phrase), not only the rows whose Spec Ref cites it: a row that cites another requirement can
+   still expect the removed behaviour.
 5. Show the user the plan summary in chat (counts, the notable changes and open questions) and ask them to
    go ahead with the review. Then `check.ts` and step 4.
 
@@ -205,7 +210,7 @@ and the pass / fail / block reason, and Save works only on this computer:
   (`export` → translate the batches → `merge`) after a draft is built or changed and after a Save changed rows; only
   new and changed rows are translated, and a stale row shows its English. The translation must read as natural
   Chinese, never word by word: `references/zh-copy.md`.
-  The Open questions get one too (user, 2026-11-10, phd/cutout REQ-004): `questions.zh-Hant.json` beside the draft's
+  The Open questions get one too (user, 2026-11-10): `questions.zh-Hant.json` beside the draft's
   `requirements.md` (`{ "Q-1": "<question>。假設：<assumption>" }`, Taiwan wording), shown above each English question
   in 中文 mode and copied to the table on Save. Update it whenever the Open questions change.
 - **Save as approved table** writes `cases.csv`, archives the previous version to `history/v<N>.csv`
@@ -227,7 +232,7 @@ spec and `requirements.md` as an analysis would (which requirement it observes, 
 a note with no spec basis becomes a row only if the reviewer asks for it, with Notes 「Reviewer request」 and a
 `requests.md` entry), and decide its section from what it tests, not from where it was typed. Write the rows in the
 draft format (Precondition, Action, Expected Result, Priority, Spec Ref, Notes, `Change: new`, `Change Reason`
-naming the note ID), placed right after the row they extend (REQ-033); an existing row that already covers a note is
+naming the note ID), placed right after the row they extend; an existing row that already covers a note is
 modified instead, or the note is answered with that row's ID. If the notes came with a Save, start a new draft whose
 `draft.csv`, `requirements.md` and `spec.json` copy the version just saved, add the rows there, run `check.ts`, and open the review again on it; if they
 came as pasted text, add them to the open draft. Then set each note's `status` to `done` with the rows (or the
@@ -258,22 +263,30 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 
 | File | Read it for |
 |---|---|
-| `references/reading-the-spec.md` | Steps 2–3: rendering, OCR, board notes, arrows, Figma frames, annotation trace, the Figma inventory |
-| `references/analysis.md` | Steps 2–3: coverage passes, standing inputs, value check, coverage and verdict rules, spec agent comparison |
+| `references/reading-the-spec.md` | Steps 2–3: rendering, OCR, board notes, arrows, Figma frames, annotation trace (reading steps 1–9), *Figma-only spec*, *No Figma access* |
+| `references/figma-inventory.md` | Reading step 10 (cited as 「`reading-the-spec.md` step 10」): the Figma inventory of screens, controls and arrows, accounts and quota, *Plan, call, save*, board screenshots, *Board warnings* |
+| `references/analysis.md` | Steps 2–3: coverage passes 1–8 (with pointers for 9–12), standing inputs, value check, coverage and verdict rules |
+| `references/analysis-variants.md` | Coverage passes 9, 10 and 10b (cited as 「`analysis.md` pass 9 / 10 / 10b」): hidden clauses, variants, appearances, combinations, control states |
+| `references/analysis-controls.md` | Coverage passes 11 and 12 (cited as 「`analysis.md` pass 11 / 12」): every control traced and pressed, every entry point |
+| `references/spec-agent-comparison.md` | The spec agent comparison, only when the user asks for it |
 | `references/formats.md` | Writing `requirements.md`, `draft.csv` / `cases.csv`, `update-plan.md` |
 | `references/run.md` | Any on-device run segment, phase wrap-up or run plan (iPhone and shared run rules) |
 | `references/run-android.md` | Android runs, together with `run.md` |
 | `references/ebugs.md` | Turning run failures into eBug drafts, the review page and filing |
 | `references/mui.md` | The MUI test: languages, translation sheet and tags, MUI rows, running them, MUI eBug tags |
 | `references/page-checks.md` | The formatting check every HTML page or artifact gets before hand-over |
+| `references/zh-copy.md` | The Traditional Chinese reading copy of a table and its Open questions |
+| `HISTORY.md` | Why a rule exists: the run, ticket or request that showed it. Not needed to do the work |
 
 Paths are relative to this skill's folder (`.claude/skills/spec-casebook/`, Codex: `.codex/skills/spec-casebook/`).
-A segment subagent reads this file and `run.md` (plus `run-android.md` on Android), not the analysis references.
+A segment subagent reads this file and `run.md` (plus `run-android.md` on Android) and the product profile, not
+the analysis references. An analysis reads `reading-the-spec.md`, `figma-inventory.md`, `analysis.md` and its two
+pass files in that order; each opens with a contents list.
 
 ## Running cases and filing eBugs
 
-This repo carries its own copies of `ebug-draft-generator` and `ebug-tr-filer` (each starts with a casebook
-overlay). When the user runs the approved table on a build and reports or asks to file failures, use them with
+This repo carries its own `ebug-draft-generator` and `ebug-tr-filer` skills (shared rules:
+`ebug-tr-filer/references/casebook-overlay.md`). When the user runs the approved table on a build and reports or asks to file failures, use them with
 `references/ebugs.md`. Keep run evidence in `library/<product>/<feature>/<platform>/runs/<date>/` and filing material in
 `library/<product>/<feature>/<platform>/ebugs/<date>/`. A failure that shows the table itself is wrong (spec changed, case
 mis-written) is a table change: open a draft and send it through review instead of filing it.
@@ -287,6 +300,6 @@ mis-written) is a table change: open a draft and send it through review instead 
   job-state grid has no empty cell (all three enforced by `check.ts`).
 - What the value check left out is listed in `update-plan.md` → "Not added".
 - Every annotation block is traced; the Hidden clauses and Variants grids cover every requirement that needs them
-  (`check.ts`, REQ-032).
+  (`check.ts`).
 - When the spec set has `inventory.json`: every control group is pressed by a row or marked n/a, every input has a
-  dismissing row (`control-trace.json`, `check.ts`, REQ-038).
+  dismissing row (`control-trace.json`, `check.ts`).

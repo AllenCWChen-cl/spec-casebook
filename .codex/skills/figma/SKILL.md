@@ -14,6 +14,23 @@ Two branches over one read of the Design file. Read the reference the task needs
 
 Conformance makes **no Figma call of its own**: every Figma value it compares comes from the source read.
 
+`references/conformance.md` is the design check's index: the flow, the files, and each numbered section (§1 – §6)
+in a few lines. Read the stage file for the step at hand, not all of them:
+
+| File | Holds |
+|---|---|
+| `references/conformance-plan.md` | §1 Plan (source read first, routes, *What counts as a screen*), §1b Scope review |
+| `references/conformance-capture.md` | §2 Capture while running (automatic captures, *All or again*, a design pass) |
+| `references/conformance-check.md` | §3 Check (rule set, *Standard check, on request*, the candidates and how each is measured) |
+| `references/conformance-android.md` | Android for §2 and §3: the app's own view data, secure screens, `android-viewdump.ts` |
+| `references/conformance-review.md` | §4 Two review passes and settle, §5 Decisions and eBugs |
+| `references/conformance-design-tab.md` | *The Design tab*: views, cards, time and plan usage |
+| `HISTORY.md` | Why each rule exists (the feature, board or run that showed it); not needed to do the work |
+
+**Product profile.** This skill is product-neutral; a product's own rules for it are in
+`library/<product>/profile/`. Before starting, run `node scripts/profile.ts <product>/<feature> figma` and follow
+what it prints; where it differs from this skill, the profile wins.
+
 ## One feature folder, shared with spec-casebook
 
 Both skills keep a feature's files in the same place, `library/<product>/<feature>/`, so neither reads or captures

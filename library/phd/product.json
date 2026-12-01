@@ -5,6 +5,9 @@
   },
   "android": {
     "package": "com.cyberlink.photodirector",
-    "ecl_product": "PhotoDirector Mobile for Android"
+    "ecl_product": "PhotoDirector Mobile for Android",
+    "short_prefix": "PHD-A",
+    "qr_template_id": 14830,
+    "qr_style": "phd-a"
   }
 }

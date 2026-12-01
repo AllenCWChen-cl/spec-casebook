@@ -12,14 +12,15 @@ browser pane — set `f.target='_self'` and submit, or build the POST yourself:
 // opens a fresh create form in the same tab
 const f=document.createElement('form'); f.method='post'; f.target='_self';
 f.action='https://ecl.cyberlink.com/Ebug/eBugForm/AddEbugFormBasp.asp';
-[['ProductID','261'],['TemplateID','23323'],['ParentTRCode','<TRCODE>'],['BtnCreateEbug','Create']]
+[['ProductID','<ProductID>'],['TemplateID','<TemplateID>'],['ParentTRCode','<TRCODE>'],['BtnCreateEbug','Create']]
   .forEach(([n,v])=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i);});
 document.body.appendChild(f); f.submit();
 ```
 
-`ProductID` 261 = PowerDirector Mobile for iOS. `TemplateID` **23323 = AIFound eBug pool**
-(the default is the version project — change it). `ParentTRCode` is what links the bug to the TR;
-without it the bug is orphaned.
+`ProductID` is the tested OS's ECL product and `TemplateID` the template the batch files on; both numbers are
+read from the TR's form `FA` or the product's profile (`library/<product>/profile/ebug-tr-filer.md`). The form's
+default template is the version project: change it when the batch goes to a pool the user named.
+`ParentTRCode` is what links the bug to the TR; without it the bug is orphaned.
 
 ### Field map (names are non-obvious)
 
@@ -68,14 +69,14 @@ that is wrong**, so dev sees the defect without reading the caption. Build the a
 The box is drawn **after** the frame is scaled to the sheet height and **outside** the given region,
 so it is exactly 5px in the delivered JPEG and never covers the text it points at. Staged frames
 run from ~500px to ~1500px tall and are all rescaled to 1100px, so a box drawn on the source file would
-reach dev at anywhere from ~4 to ~11px. Verified 2026-09-29 on the AI Mini Drama MD-13 sheet: 5 red rows on each edge.
+reach dev at anywhere from ~4 to ~11px. Verified 2026-09-29 on a filed sheet: 5 red rows on each edge.
 
 ## Attaching screenshots — the part that breaks
 
 **What every bug carries:** reviewer rule 3 in `references/casebook-overlay.md` (image always, log on
 failures, no video unless asked).
 
-**What works (27/27 on 2026-09-17, TR260911-068):** one captioned evidence sheet per ticket, staged alone in
+**What works (27/27 on 2026-09-17):** one captioned evidence sheet per ticket, staged alone in
 `~/Desktop/ebug_current/`, picked through the native Open dialog with **cua desktop-scope clicks**.
 
 1. Fill every field by JS, then `flname1.scrollIntoView({block:'center'})` and read its
@@ -122,8 +123,8 @@ from the Description** so no dangling reference ships.
 https://ecl.cyberlink.com/IF3/ebug/BPM/Start/Request/PublicAPIDocumentation) — `ecl_if3.py upload` does it:
 
 ```bash
-./ecl_if3.py upload DRI261896P0043 upload_filing/16.9.0_x.jpg upload_filing/16.9.0_x_log.txt   # --dry-run first
-./ecl_if3.py files  DRI261896P0043            # read back: what the page actually lists
+./ecl_if3.py upload <BugCode> upload_filing/16.9.0_x.jpg upload_filing/16.9.0_x_log.txt   # --dry-run first
+./ecl_if3.py files  <BugCode>                 # read back: what the page actually lists
 ```
 
 Raw call, for reference (multipart fields `formFile` + `formDataPath`):
@@ -142,8 +143,8 @@ curl -s -H "Authorization: Bearer $(cat ~/.ecl_token)" -F "formFile=@16.9.0_x.jp
 - **Download** with the token: `GET /IF3/ebug/Data/DownloadByToken?o={objectKey}`. The entry's `fileURL` needs a
   browser login.
 - **Do not use `POST /IF3/api/Attachment/{JobID}`** (what this skill said from 2026-10-07 to 2026-10-20). It stores
-  the file but never adds it to `UploadFiles`, so RD sees no attachment (DRI261896P0043 and ~40 P-series bugs on
-  DRI261894–DRI261896). **Bugs filed through the old endpoint need their files re-uploaded with `ecl_if3.py upload`
+  the file but never adds it to `UploadFiles`, so RD sees no attachment (about 40 bugs were filed that way,
+  `HISTORY.md`). **Bugs filed through the old endpoint need their files re-uploaded with `ecl_if3.py upload`
   before they show** — a separate decision per batch, since the invisible copies stay stored either way.
 
 `.txt` log excerpts and `.zip` logs attach the same way. First full run (18 tickets, 2026-10-07) found and fixed in
@@ -152,10 +153,10 @@ before re-running a "failed" create**); the create read-back flags `Version=None
 Version column (now skipped — confirm with `ecl_query.py bug`); `export-filing` hit 429s (client now backs off and
 retries); the Activity Log names the API service account 「ECYBERLINK」 as actor while Creator is the filer.
 
-**Correcting a filed IF3 ticket (verified 2026-10-08, DRI261894P0017).** Text: FormView → **Edit** → set
+**Correcting a filed IF3 ticket (verified 2026-10-08).** Text: FormView → **Edit** → set
 `textarea[name=DescribeIssue]` → **Save**, then read the FormView back. Bugs created over the API have no OS Language,
 which the Edit form requires (red 「OS Language field must have at least 1 items」, Save does nothing): ask the user which
-to tick (2026-11-06, DRA262610P0416: 「9 Languages」), and read the form back so only the approved fields differ. New evidence: upload with `ecl_if3.py upload`
+to tick (2026-11-06; an earlier answer for the product may be in its profile, still ask), and read the form back so only the approved fields differ. New evidence: upload with `ecl_if3.py upload`
 and point the Description's `{filename}` refs at it. **Already-saved attachments cannot be removed**: the trash icon on
 the 「Upload Files」 page only drops the file from the page's local list; Save sends no delete and both the FormView and
 `/IF3/ebug/api/Attachments/Code/{BugCode}` still list it. So get the evidence right before the first upload — a wrong frame

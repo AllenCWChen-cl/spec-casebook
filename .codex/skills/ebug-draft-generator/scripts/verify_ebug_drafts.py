@@ -5,6 +5,7 @@ def _find_idx():   # repo-relative (was hard-coded to one machine's home, 2026-1
     while _o.path.dirname(d)!=d and not _o.path.isdir(_o.path.join(d,'Figma','_index')): d=_o.path.dirname(d)   # stops at '/' and 'C:\' (Windows hung, 2026-11-19)
     return _o.path.join(d,'Figma','_index')
 IDX=_find_idx()
+HAS_IDX=os.path.isdir(IDX)   # the exploration suite's sheet transcripts; a casebook checkout has none, so its sheet-name checks are skipped (2026-12-01)
 SPEC={"20260825_eBug_drafts_AI-Anime-Video_16.7.5.md":[2,8,9,10,11,12,21,26,28,29,30,32,34,35,36,37,43,44,48,51,52,53],
       "20260826_eBug_drafts_Character-Motion-Swap_16.7.5.md":[5,7,9,13,14,16,17,24,25,27,28,30,32],
       # mx-scenario-suite batches are keyed by MX-<SCN>-NN and reconcile against 情境步驟 rows, not ▲ rows
@@ -97,6 +98,7 @@ for md,steps in SPEC.items():
             chk(URL.match(l) is not None,f"{md} e{n}: malformed -> {l[:70]}")
             if l.startswith('Spec Link: none'): continue
             name=re.split(r' -(?: |\n)http',l.split('Spec Link: ')[1])[0]; linked.append(name)
+            if not HAS_IDX: continue   # casebook Spec Links name a board from extracted/boards.json, not an indexed sheet
             tag=name.split(' ')[0]
             # an ambiguous milestone (two sheets share it) must be named in full in the prose
             need = name if AMBIG[tag]>1 else tag
@@ -105,7 +107,7 @@ for md,steps in SPEC.items():
         cands=[(nm,SHEETFILE[nm]) for nm in linked if nm in SHEETFILE]
         if not cands:   # no Spec Link by design -> fall back to sheets this entry names in prose
             cands=[(nm,f_) for nm,f_ in NOLINK.get(md,[]) if nm in prose]
-        for q in re.findall(r'Spec string \([^)]*\): "([^"]+)"',prose):
+        for q in (re.findall(r'Spec string \([^)]*\): "([^"]+)"',prose) if HAS_IDX else []):
             hit=[nm for nm,f_ in cands if norm(q) in norm(open(os.path.join(IDX,f_),encoding='utf-8').read())]
             chk(hit,f"{md} e{n} ({iid}): quoted spec string '{q}' not found in any cited sheet")
             if hit: rep.append(f"e{n} {iid}: \"{q}\" verified present in {', '.join(hit)}")
@@ -129,7 +131,9 @@ for md,steps in SPEC.items():
         chk(ipath.startswith(pre) or not mdname[:8].isdigit(),f"{md} e{n}: Images path lacks {pre} prefix")
         folder=ipath.split('/')[-1]
         chk(folder=="%02d_%s"%(n,iid),f"{md} e{n}: folder {folder}")
-        d=os.path.join(imgroot,folder); cited=CITE.findall(body); onhand=set(os.listdir(d)); nimg+=len(onhand)
+        d=os.path.join(imgroot,folder); cited=CITE.findall(body)
+        if not os.path.isdir(d): chk(False,f"{md} e{n}: images folder {folder} is not on this computer"); continue
+        onhand=set(os.listdir(d)); nimg+=len(onhand)
         for c in cited: chk(c in onhand,f"{md} e{n}: cited {c} missing")
         for f in onhand: chk(f in cited,f"{md} e{n}: {f} uncited")
         vpre=[c.split('_')[0] for c in cited if re.match(r'^\d+\.\d+\.\d+_',c)]

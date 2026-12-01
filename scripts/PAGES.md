@@ -1,0 +1,98 @@
+# Pages and Dashboard: standing rules
+
+How the pages server's pages (Dashboard, Cases, Progress, Results, Coverage, Design, AT pages, Settings) must look
+and behave. These are the team's standing preferences for the pages, moved out of `AGENTS.md` on 2026-12-01: read
+this file before changing any `scripts/*.tpl`, `scripts/*-page.ts` or `scripts/pages.ts`. Add new page preferences
+here, dated. Every page is also held to `.claude/skills/spec-casebook/references/page-checks.md` before hand-over.
+
+- **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `library/<product>/<feature>/<platform>/at/`.
+  Once `at/conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
+  while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
+  accepted, and the whole table leaves Agentic runs. On the Regression (AT) tab a converted feature opens its AT
+  pages, a page set of its own apart from the five agentic tabs: Checklist, Coverage (each chosen case: in the
+  checklist, partly, left out, not ready) and AT results, with a link to the agentic Results
+  (`scripts/at-page.tpl`, `/<feature>/<platform>/at/`); a converted table's agentic pages link back with
+  「AT checklist ↗」 in their tab bar. Tables converted outside the skill keep the AT menu.
+- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: two tabs, Agentic runs (tables
+  waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
+  PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
+  never listed together), one toolbar (Version, Sort, Search), then per product and app version
+  (16.9.0, never the build or the TR, and no build number anywhere on the page) one aligned line per feature: Cases,
+  Last run, Pass, Fail, Blocked (a column each), eBugs open / filed, Questions, MUI, Design, AT, and a total line.
+  Keep it a table: no sentences of figures in a cell (the first version was 「way too messy」), every column says what
+  its number is, and every figure opens the exact place behind it (Questions opens the Cases page's question panel,
+  a result count opens Results on that run and result). **MUI stays out of the counts:** cases, run tallies and eBugs
+  leave out MUI rows, runs and eBugs, which show only in the MUI column. **eBugs are open / filed** in three kinds
+  that never overlap: functional and UX (eBugs column), MUI (MUI column), [UI] (Design column); 「Refresh eBugs」 on a
+  version group reads their status from eCL (this computer only, statuses only, `lib/ebug-status.ts`; reading, never
+  commenting). A table is marked converted with 「Mark as AT」 on its line (this computer only) or
+  `node scripts/regression.ts <feature> <ios|android|both>` (`regression.json` in the feature folder, committed), only
+  when the user says it is converted (`scripts/boards-page.tpl`, `lib/boards.ts`, `lib/regression.ts`).
+  **2026-11-26:** no feature/table totals under the title and no counts on the product and platform switches or the two tabs; the
+  columns are eBugs, MUI bugs, Design bugs (each open / filed, nothing else in the cell) and PM questions; 「Refresh
+  eBugs」 works from any computer that reached the page, one read at a time per group (a second click joins the first),
+  read by bug-code prefix so a group takes seconds; every feature is listed under the version the Kanban roadmap
+  puts it in (`release.json` in the feature folder: per platform the version and the roadmap items it covers; written
+  when a feature is added or the roadmap moves it), one the roadmap does not list goes by the version it was tested on,
+  else 「Not tested yet」; a table run on another version than its group says 「on 16.9.0」 under the run date, highlighted
+  when that is the newest version tested; each version's header says how many of its cases have been run on a device, of the
+  cases created, written short (「Cases run 374/997」; a case with a result from any run, MUI left out; cases, never
+  roadmap items), beside the version's GM date from the roadmap (`library/<product>/releases.json`).
+- **Dashboard style: Vercel / Geist (user, 2026-11-27).** The Dashboard follows the Vercel (Geist) layout rules listed
+  at the top of `scripts/boards-page.tpl`: a top bar `Casebook / product / platform` (two menus), underline tabs, one
+  section and card per version with a cases-run gauge, cases and last run on each feature's second line, monospace
+  figures, colour only for failures and open bugs. All of it is the repo's own CSS: nothing (stylesheet, script, font,
+  icon) is loaded from a third party, and the Geist fonts are only named. Other pages keep the shared palette. The list
+  also holds Vercel's interface guidelines (user, 2026-11-27): 4px grid, keyboard tabs, 24px / 44px touch targets,
+  16px fields on a phone, visible labels over hover tips, the view in the address, undo instead of a confirm box.
+- **Dashboard columns, AT states and the AT tab (user, 2026-11-27).** Cases is its own column on Agentic runs (not under
+  the feature's name); a visit without a view in its address lands on PowerDirector · Android. Each table's AT menu is
+  Waiting, Mark as AT or **Not AT-capable** (stays on Agentic runs; `regression.json` `"state": "na"`, `regression.ts
+  … --na`). Regression (AT) lists one line per table with its latest completed Jenkins build: Tests, Pass, Fail,
+  Blocked, Skipped, [AT] eBugs (open / filed, eCL Short Descriptions tagged `[AT]`; no PM column), and the build's own
+  report last (Allure, ReportPortal, else JUnit). The job is `at.json` in the feature folder (「Link Jenkins job」 or
+  `regression.ts … --jenkins <job URL>`); keys stay in `config/at-credentials.json` (git-ignored, user 2026-11-27: copy `config/at-credentials.example.json`; `~/.casebook/` still read) (`lib/at-results.ts`).
+  **Core AT suite (user, 2026-11-27):** the automated cases the casebook did not create are one line above the features,
+  named 「Core AT suite」, from the product's suite job (`product.json` › `at`; PDR Android: `PDR_Android_SFT`, with
+  `PDR_Android_BFT` named on its second line). Its figures and report are the build's ReportPortal launch
+  (`http://192.168.17.37:9090`, project pdra, launch 「SFT」), else the console's pytest summary. A converted feature
+  whose tests sit in the suite is linked to its top-level folder (`regression.ts <feature> android --folder
+  <folder>`, or 「Link AT results」), and its row is that folder of the same launch. **The suite row holds only the
+  cases not created by the casebook (user, 2026-11-27):** a converted table's linked folder leaves its figures. Folders
+  are not casebook features by name: `ai_video_upscaler` is AI Video Upscaler, not Video Enhance (KP-138).
+- **Settings: this computer and this browser (user, 2026-11-27).** The Settings page keeps this computer's settings
+  (seat size, saved outside the repo) apart from this browser's, which apply at once from any computer: Appearance
+  (System / Light / Dark on every page, `lib/page-shared.ts` sets it before the page draws), Language, the name signed
+  under question answers, and 「Forget remembered views」 (never the language, theme, name or unsaved answers).
+  **Rollback** — when the user asks to roll the Dashboard back: the earlier look is `scripts/boards-page.tpl` at commit
+  `07e93e8` (`git show 07e93e8:scripts/boards-page.tpl`); restore that file, carry over any data columns added since,
+  and remove this entry.
+- **Dashboard versions and results (user, 2026-11-27).** Pass, Fail and Blocked count each case at its newest result
+  from any run (R1 pass, pass, fail; R2 re-runs 2 and 3 as fail, blocked → 1 / 1 / 1), opening Results' 「Latest
+  results」 (`boards.ts latestTally`, `results-page.ts`). Versions follow the roadmap's GM dates: the next version before
+  its GM on top, with its roadmap items that no table covers (`releases.json` › `items`, read from the Kanban sheet),
+  then later ones, then versions past GM, folded to one line; every version folds from its heading (per browser).
+  An empty figure is 「–」 when it never had a value and 0 when it had one and is now none (questions all settled: 0).
+- **Results say the problem (user, 2026-11-25).** A failed case opens with a highlighted Problem block across the card
+  (each eBug's title and ticket, else the first sentence recorded), and 「What happened」, the run's own record one line
+  per step, is highlighted too; a Fail's recorded text starts with the problem sentence (`run.md` step 2,
+  `scripts/results-page.ts`).
+- **eBugs on Results (user, 2026-11-04).** A failed case on the Results page links its eBugs (filed from the run,
+  the existing ticket it repeats, or named in the result) to eCL (`scripts/results-page.ts` header).
+- **Live pages (user, 2026-10-28).** `scripts/pages.ts` serves Cases, Progress, Results, Coverage and Design with one
+  shared tab bar holding the only language switch. `+ Add case` takes free text; the agent turns open notes into rows
+  (`SKILL.md` step 4, New-case notes). No new tabs without asking (user, 2026-11-04: keep the pages few and readable);
+  a table's Open questions sit on Cases above the table with answer boxes, applied as rulings (`SKILL.md` step 4,
+  Question answers). Open pages update only when what they show changed (user, 2026-11-05): Progress, Results, Coverage and
+  Design redraw in place, patching only what differs; Cases offers a Reload button (`scripts/pages.ts` header).
+- **One pages server, only what is open (user, 2026-11-06).** `node scripts/pages.ts [--lan]` opens a navigation page
+  for every table; a page's process starts on its first visit and stops when idle, and what the pages leave on disk
+  is cleared (`scripts/pages.ts` header, `lib/housekeeping.ts`). A second start reuses the running server.
+- **`--lan` passcode (user, 2026-11-06).** Other computers enter a passcode, made at each start and printed for copying,
+  or set with `--passcode`; this computer needs none (`lib/passcode.ts`).
+- **Full images where things are compared (user, 2026-11-06).** Coverage boards and Design comparisons stay full quality and
+  load in the background behind a small copy; only Design's screen cards use the small copy itself.
+- **Usage table stays on top (user, 2026-11-06).** Progress and Design open with the time and plan usage, clear and
+  visible on entering the page: make it more compact, never collapse it or move it below the content.
+- **Page layout (user, 2026-11-06).** Every tab has the same page width and side gutter (`--gutter` in
+  `scripts/page-shared.css.tpl`); Results shows each case in full by default, with Compact list as the option.

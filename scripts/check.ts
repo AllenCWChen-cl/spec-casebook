@@ -16,7 +16,7 @@ import { CHANGES, COLUMNS, ROOT, arg, assertIds, draftsDir, featureDir, readMani
 import { parseCsv } from './lib/csv.ts';
 import { parseQuestions, readAnswers, readSettled } from './lib/questions.ts';
 import { linkBlocks } from './lib/links.ts';
-import { skillDiffs } from './lib/skills.ts';
+import { lintRegressions, skillDiffs } from './lib/skills.ts';
 import { KB_ID, applicable, knowledgeHash, loadKnowledge } from './lib/knowledge.ts';
 
 const [feature, platform] = process.argv.slice(2);
@@ -353,6 +353,9 @@ if (draft && reqText) {
 
 const skillDrift = skillDiffs();
 if (skillDrift.length) warnings.push(`.codex/skills differs from .claude/skills (${skillDrift.length} file(s), e.g. ${skillDrift[0]}): run node scripts/sync-skills.ts`);
+// Product-neutral skills (user, 2026-12-01): a skill file gained product, feature or ticket mentions
+const skillSpecific = lintRegressions();
+if (skillSpecific.length) warnings.push(`${skillSpecific.length} skill file(s) name a product, feature or ticket beyond their baseline (e.g. ${skillSpecific[0].file}): move it to library/<product>/profile/ (node scripts/skill-lint.ts)`);
 
 console.log(JSON.stringify({ table: csv, rows: rows.length, errors, warnings }, null, 2));
 process.exit(errors.length ? 1 : 0);

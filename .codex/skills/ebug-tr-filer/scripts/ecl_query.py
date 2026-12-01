@@ -13,6 +13,7 @@ Token: `~/.ecl_token` (chmod 600), or $ECL_TOKEN. Never passed on argv.
     ./ecl_query.py bug DRI261883-0063
     ./ecl_query.py resolve PHA262026P0074 --json   # RD's newest resolve note
     ./ecl_query.py comments DRA262611P0050 VDE261031P0006   # comments on the eBug page
+    ./ecl_query.py rd DRA262611P0079 --json   # resolve note + RD/PM comments, for a verify
     ./ecl_query.py tr TR260915-0007
     ./ecl_query.py dedupe upload/bodies.json
     ./ecl_query.py calibrate --product "PowerDirector Mobile for iOS" --since 2026-06-01
@@ -401,6 +402,62 @@ def cmd_comments(a):
     for c in old:
         print(f"{c}: old ASP ticket — the comment API does not cover it; read its "
               f"status log with `bug {c} --log`.", file=sys.stderr)
+    return 0
+
+
+# ----------------------------------------------------------------------- rd
+
+def rd_notes(codes):
+    """What RD (and PM) said on each bug: newest resolve note + page comments.
+
+    For a verify: the resolve note's RootCause / Solution / impact, and every
+    comment not written by the bug's own creator (RD analyses, PM rulings),
+    oldest first, so the newest one is last. Comments only for IF3 bugs.
+    """
+    got = comments([c.upper() for c in codes])
+    out = []
+    for code in codes:
+        code = code.upper()
+        meta = query("TSR.SP.GetOldEbugData",
+                     [{"field": "BugCode", "term": {"query": code}}])
+        m = meta[0] if meta else {}
+        creator = str(m.get("Creator") or "").upper()
+        rows = [r for r in got.get(code, [])
+                if str(r.get("Creator") or "").upper() != creator]
+        res = resolve_notes(code)
+        out.append({
+            "bug": code, "status": m.get("Status"), "creator": m.get("Creator"),
+            "resolvedIn": res["resolvedIn"], "resolve": res["newest"],
+            "resolveCount": res["count"],
+            "comments": [{"by": r.get("Creator"),
+                          "time": str(r.get("CreateTime"))[:16],
+                          "text": _clean(strip_tags(str(r.get("Comment") or "")))}
+                         for r in rows],
+        })
+    return out
+
+
+def cmd_rd(a):
+    out = rd_notes(a.bugcodes)
+    if a.json:
+        json.dump(out, sys.stdout, indent=2, ensure_ascii=False)
+        print()
+        return 0
+    for r in out:
+        print("=" * 78)
+        print(f"{r['bug']}  {r['status']}  —  {r['resolveCount']} resolve note(s), "
+              f"{len(r['comments'])} comment(s) by others"
+              f"{'   resolved in ' + ', '.join(r['resolvedIn']) if r['resolvedIn'] else ''}")
+        n = r["resolve"]
+        if n:
+            for k, label in RESOLVE_LABELS:
+                print(f"  {label}: {n.get(k) or '—'}")
+        else:
+            print("  (no RD resolve note)")
+        for c in r["comments"]:
+            print(f"  comment {c['time']} {c['by']}:")
+            for line in c["text"].split("\n"):
+                print(f"    {line}")
     return 0
 
 
@@ -797,6 +854,12 @@ def main():
                    help="also list comments deleted on the page (IsValid=false)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_comments)
+
+    s = sub.add_parser("rd", help="for a verify: RD's newest resolve note and "
+                       "every comment by someone other than the bug's creator")
+    s.add_argument("bugcodes", nargs="+")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_rd)
 
     s = sub.add_parser("tr", help="TR detail and its eBugs")
     s.add_argument("trcode")

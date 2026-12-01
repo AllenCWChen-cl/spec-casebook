@@ -2,13 +2,14 @@
 
 ## Format (the team's sheet, from the user 2026-12-01)
 
-The checklist is a sheet in the team's workbook 「PDR-A SFT.xlsx」 (AllenCW Chen's OneDrive; the user gave the link on
-2026-12-01, read in the browser pane): one sheet per feature, named after it (「Image to Video」, 「AI Art」, 「AI Video
+The checklist is a sheet in the AT team's workbook (its name and where it is kept: the product's profile,
+`library/<product>/profile/at-conversion.md`; the user gave the link on 2026-12-01, read in the browser pane): one
+sheet per feature, named after it (「Image to Video」, 「AI Art」, 「AI Video
 Upscaler」…). `at.ts checklist` writes the feature's sheet as `at/checklist.xlsx` in the same layout:
 
 | Row | Column B | Column C | Column D | Column E |
 |---|---|---|---|---|
-| 1, white on black | `PowerDirector Android <Feature> Standard Functional Test` (across B–D) | | | |
+| 1, white on black | `<Product> Android <Feature> Standard Functional Test` (across B–D; the product's name as its workbook writes it: the profile) | | | |
 | 2, grey | `Step` (across B–C) | | `Expected Result` | `Note` |
 | section, pink and bold | `<Feature> from <entry>` (across B–D), e.g. `Image to Video from shortcut` | | | empty (the workbook's 「Image」 link is no longer used: user, 2026-12-01) |
 | step | the step's number, from 1 in every section | the action | the expected result | empty in the team's sheets; ours names the casebook cases (`TC-001`) |
@@ -88,7 +89,8 @@ The checklist is rendered from `at/flow.json`, which also keeps the trace from e
   `feature` (`video_enhance` → `Video Enhance`).
 - `feature`: the snake name of the AT test folder and file (`tests/video_enhance/test_video_enhance.py`). When the
   AT repo already has a folder for the feature, use its name; a look-alike is not the same feature
-  (`ai_video_upscaler` is AI Video Upscaler, not Video Enhance, KP-138).
+  (a folder named after a similar tool is that other tool's; known look-alikes are in the product's profile and
+  knowledge).
 - `cases`: the casebook IDs the step's expected result checks. A step without `cases` is a linking step (launch,
   navigation, setup, cleanup). One step may check several cases; a case may be checked by several steps.
 - `pages` (optional): `[{ "module": "ai_magic_page", "class": "AiMagicPage", "attr": "ai_magic" }]`, the page objects
