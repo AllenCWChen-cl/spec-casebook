@@ -1,0 +1,21 @@
+Dedupe — Cinematic Reel Creator (Photo Tips) Android design check batch (2026-11-30, run 2026-11-30-design-2), PowerDirector Mobile for Android only (overlay rule 7)
+ecl_query.py dedupe upload/bodies.json (dedupe-query.txt): every entry searched 93 Cinematic Reel Creator tickets; the 14 open on 16.9.0 read against every entry (none matches). Pool also read by text: "Import a photo" / "Import a Photo", "Edit another one", "Share to" / "Share To", "Title template", "Add Text", "Music library", "By Theme", "By Mood", "Tutorial", "Generate button", "task card", "Tasks are stored", "photo tips", and every "Cinematic Reel" ticket (16.5.5 – 16.9.0).
+
+Left off the drafts (same OS):
+- Finding 6, 107:2556 visual r3 (Add Media shows a 「?」 the Design does not draw; Q-1) — DRA262611P0289 (Close, fixed in 2611271; RD, ETHAN_HSU 2026-11-24): 「Add Media opened from a template has no 「?」 for the photo tips」. That ticket asked for the 「?」 (R-004, Jira PDRA-661) and RD added it; the Design not drawing it is the same question, already settled.
+
+Closed same-OS tickets whose bug is back (new card naming them):
+- ISS-CRA-21 (Share to, no Shorts with YouTube installed) — DRA262607-0155 (Close, 16.5.5, ALLENCW_CHEN 2026-07-23; fixed in 2607241, RD 「Add more button and revise the order of list」): More, Shorts, IG Reels, FB Reels shown when the apps are installed. The reviewer's question (does the list follow the installed apps?) is answered by it; Shorts is missing again with YouTube installed. DRA262607-0156 (order synced with PDR-I) and DRA262607-0073 (Share to relayout to the guideline) closed, not reopened by this finding.
+
+Rulings used (other features, same OS), not duplicates:
+- ISS-CRA-20 (Edit another one) — DRA262606-0227 (Close, 16.5.0, VIP request, RD 「new spec」): GAI Recent Task 「Edit another one」 renamed 「Create another one」; the proposal uses that name. DRA262602-0172 / -0207 (AI Storytelling Recent Task, button hidden, 「No need to show」): another feature's list, cited in the QA note.
+
+Candidates judged not duplicates:
+- DRA262607-0164 (Mixpanel, ResultPage_Click log) — shares 「Add Text」 / 「result page」 only (ISS-CRA-22, -23).
+- DRA262607-0110 (tutorial video not updated, wrong GUID), DRA262607-0185 (tutorial description strings), DRA262607-0084 / -0052 / -0048 (tutorial behaviour) — not the video's size (ISS-CRA-15).
+- DRA262607-0056 (task notice shown on an empty list), DRA262607-0054, DRA262607-0076 (View / Retry button shape) — not the notice's offset or the card's lines (ISS-CRA-18, -19).
+- DRA262607-0097 (NAB: Quick action buttons too small) — another control; no entry about Quick actions.
+- DRA262608-0061 (sample image cut off on the generate page) — not the 「Generate」 width (ISS-CRA-17).
+- DRA262601-0129 (Character Motion Swap 「Import a Photo of 1 Character」) — another feature (ISS-CRA-13 has no Cinematic Reel match).
+- DRA252512-0019 (Music Meta 「By Genre」 titles), DRA262602-0164 (By Theme Party content) — not the grid margin (ISS-CRA-24).
+- Open on 16.9.0 (P0290, P0319 – P0321, P0359, P0369 – P0371, P0395, P0398 – P0402): photo tips text and translations, offline sheet, Back while generating, Save folder, delete dialog — none is a layout of these screens.

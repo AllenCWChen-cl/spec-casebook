@@ -1,0 +1,25 @@
+{
+ "run": false,
+ "tr": "TR261125-0064",
+ "build": "2611251",
+ "trNote": "TR261125-0064 — PowerDirector Mobile for Android 16.9.0.2611251, eBug template Generic v16.9 (ecl_query.py tr, 2026-11-30); the build captured (re-signed debuggable copy of 2611251 on the SM-A5360). Creator ETHAN_HSU, source [AIAgent], method API (ebug-defaults: 2026-11-30-mui-translations). Confirm before filing.",
+ "lede": "12 entries from the 14 findings you ticked on the Design tab (「file everything」): 9 RD [UI] layout, copy and display entries, 2 PM [UX] questions with a proposal (no 「Create another one」 on the task list, no search in Add Text's title templates), and Share to reworded to RD because the closed DRA262607-0155 answers the reviewer's question. Merged: template card size + its text-area gap. Left off: Add Media 「?」 (DRA262611P0289). Every image is the Figma | app sheet, red-boxed.",
+ "why": {
+  "ISS-CRA-13": "Finding 3: Design and spec 「Import a Photo」; builder and reviewer bug.",
+  "ISS-CRA-14": "Findings 4 + 5 merged: the narrower card shortens the preview and leaves the gap above the button.",
+  "ISS-CRA-15": "Finding 2: reviewer bug (builder skipped).",
+  "ISS-CRA-16": "Finding 1: builder bug, reviewer ok (caption follows its narrower tile); your decision bug.",
+  "ISS-CRA-17": "Finding 9: reviewer bug (builder skipped).",
+  "ISS-CRA-18": "Finding 8: one problem on 110:15624, 107:2653 and 240:6516.",
+  "ISS-CRA-19": "Finding 10: reviewer measured 107:2653, same on 110:15624 and 240:6516.",
+  "ISS-CRA-20": "Finding 7, reviewer question to PM; proposal uses 「Create another one」 (DRA262606-0227).",
+  "ISS-CRA-21": "Finding 11: question answered by DRA262607-0155 (closed); Shorts missing again with YouTube installed.",
+  "ISS-CRA-22": "Finding 12, reviewer question; filed to RD as a visible defect (may be the reel's black first frame).",
+  "ISS-CRA-23": "Finding 13, reviewer question to PM (shared title panel).",
+  "ISS-CRA-24": "Finding 14: reviewer bug (builder skipped)."
+ },
+ "related": {
+  "ISS-CRA-21": "Closed and back: DRA262607-0155 (16.5.5, ALLENCW_CHEN 2026-07-23, fixed 2607241: Shorts, IG Reels, FB Reels, More shown when the apps are installed).",
+  "ISS-CRA-20": "Ruling: DRA262606-0227 (16.5.0, VIP): GAI Recent Task 「Edit another one」 → 「Create another one」."
+ }
+}

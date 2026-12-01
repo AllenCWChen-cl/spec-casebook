@@ -1,0 +1,14 @@
+# Dedupe per OS (user, 2026-10-28): same-OS matches are left off the drafts and the review page.
+# 2026-11-30, product PowerDirector Mobile for Android, whole pool:
+#   ecl_query.py dedupe upload/bodies.json: 181 candidates (「Recent task」), 67 (「My Artwork」); 27 open on 16.9.0, read against all twelve entries (dedupe-query.txt)
+#
+# Same-OS matches, left off:
+#   Edit mode has no 「Select All」 / 「Deselect All」 — design items 6, 24 (1036:3106, 1285:13531, 1036:3124, 1285:13549, 1036:3142, 1285:13567) — DRA262609-0033 (QA Propose Won't Fix, RD, 16.6.1 2609071; Propose Won't Fix REMUS_CHIANG 2026-09-23, QA Propose Won't Fix SAM_CHANG the same day; old ASP ticket, no comment recorded the reason; not closed). Left off as in R1 (orchestrator brief, 2026-11-30); the reviewer may still ask for a card citing it.
+#   Recent page, edit mode and card close-ups stay dark in light theme — design items 14, 31 (1285:13513, 1285:13531, 1285:13549, 1285:13567, 1789:3717, 1789:3720) — DRA262611P0352 (ISS-RTM-01, R1, Assigned, TR261125-0064)
+#
+# New entries, related tickets read:
+#   ISS-RTM-33 「1 year」: DRA262611P0082 (AI Video Enhance Recent task 「1 year」 → 「1 Year」, closed, fixed per tool on 2611251; KF-014) — related, not a duplicate: the Image to Video page still shows 「1 year」 on 2611251. DRA262607-0056 (Cinematic Reel, empty-list notice, closed 16.5.5) and DRA252506-0073 (MUI string, 15.4.0, closed): other problems.
+#   ISS-RTM-36 「Delete」 label: DRA262611P0028 (AI Mini Drama Recent Task 「Delete」 Regular, open, fixed in 2611271): another tool's page — related.
+#   ISS-RTM-35, 37, 38, 39: DRA262611P0355 (System Back in edit mode) shares words only; different problem.
+#   ISS-RTM-42 model tag padding: DRA262611P0356 (tag tap opens result) and P0352 (tag dark in light mode): different problems.
+#   ISS-RTM-31, 32, 34, 40, 41: no candidate.

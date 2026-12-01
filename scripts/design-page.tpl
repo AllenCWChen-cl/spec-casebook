@@ -98,6 +98,8 @@ dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 .grp > summary { font: 600 0.78rem var(--body); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; padding: 2px 0 }
 .it q { quotes: "「" "」"; overflow-wrap: anywhere }
 .it .note { color: var(--muted) }
+.it .same { font-size: 0.85rem; color: var(--muted); margin: 4px 0 }
+.it .same a { color: inherit; text-decoration: underline }
 .card .cnt { font-size: 0.78rem; font-weight: 600 } .card .cnt b { font-weight: 600 }
 .ncb { grid-column: 1 / -1; justify-self: center; margin-top: 6px }
 .df { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 16px; border-top: 1px solid var(--line); background: var(--panel) }
@@ -257,7 +259,7 @@ const T = {
   en: { eyebrow: 'Casebook design check', title: f => `${f} · Design`, all: 'All', captured: 'Captured',
     rsorts: { status: 'Order: by state', board: 'Order: by board', flow: 'Order: app flow', look: 'Order: most to look at', recent: 'Order: latest capture', figma: 'Order: as in Figma' },allBoards: 'All boards', sorts: { flow: 'Order: app flow', count: 'Order: most screens', look: 'Order: most to look at', figma: 'Order: as in Figma' }, search: 'Search screen, board or case',
     shown: (n, m) => `${n} of ${m}`, none: 'No screen matches these filters.', noPlan: 'No design plan yet: run node scripts/design.ts <feature> <platform> plan (figma skill, references/conformance.md).',
-    meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, figma: 'Figma', app: 'App', appSame: 'App · same area', noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
+    meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, figma: 'Figma', app: 'App', appSame: 'App · same area', same: n => `Same problem on ${n} screens: one eBug, and a decision here applies to all. Also on`, noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
     reached: 'Reached by', fit: { high: 'direct', mid: 'likely', low: 'approximate' }, also: 'also', pre: 'Precondition', action: 'Action', via: 'via',
     run: 'Run', open: 'Open in Figma', cases: 'Cases', cov: 'Coverage', res: 'Results', info: n => `${n} info items (sample text, app text not in Figma)`,
     showInfo: 'Show', hideInfo: 'Hide', nothing: 'No differences measured.', notCaptured: 'Not captured yet: reach it as shown and capture it (device.ts … design <id>).', close: 'Close',
@@ -304,7 +306,7 @@ const T = {
   zh: { eyebrow: '測試表設計比對', title: f => `${f} · 設計比對`, all: '全部', captured: '已擷取',
     rsorts: { status: '排序：依狀態', board: '排序：依畫板', flow: '排序：App 流程', look: '排序：待確認最多', recent: '排序：最新擷取', figma: '排序：依 Figma' },allBoards: '全部畫板', sorts: { flow: '排序：App 流程', count: '排序：畫面最多', look: '排序：待確認最多', figma: '排序：依 Figma' }, search: '搜尋畫面、畫板或案例',
     shown: (n, m) => `${n} / ${m}`, none: '沒有符合篩選條件的畫面。', noPlan: '還沒有設計比對計畫：執行 node scripts/design.ts <feature> <platform> plan（figma 技能，references/conformance.md）。',
-    meta: (n, c, s) => `${n} 個 Design 畫面 · 已擷取 ${c} · 規格 ${s}`, figma: 'Figma', app: 'App', appSame: 'App · 同一區域', noApp: '這台電腦沒有擷取圖', noFig: '這台電腦沒有 Figma 圖',
+    meta: (n, c, s) => `${n} 個 Design 畫面 · 已擷取 ${c} · 規格 ${s}`, figma: 'Figma', app: 'App', appSame: 'App · 同一區域', same: n => `同一問題出現在 ${n} 個畫面：只開一張 eBug，這裡的決定會套用到全部。另見`, noApp: '這台電腦沒有擷取圖', noFig: '這台電腦沒有 Figma 圖',
     reached: '到達方式', fit: { high: '直接', mid: '可能', low: '不精確' }, also: '另有', pre: '前置條件', action: '操作', via: '經由',
     run: '執行', open: '在 Figma 開啟', cases: '案例', cov: '覆蓋率', res: '結果', info: n => `${n} 個資訊項目（範例文字、Figma 沒有的 App 文字）`,
     showInfo: '顯示', hideInfo: '隱藏', nothing: '沒有量到差異。', notCaptured: '尚未擷取：依右側方式到達後擷取（device.ts … design <id>）。', close: '關閉',
@@ -678,6 +680,12 @@ function grid() {
 // is OK or N/A (required when it overturns a bug)
 const effV = (s, it) => DEC[dkey(s, it)]?.v ?? it.verdict;
 const effW = (s, it) => DEC[dkey(s, it)]?.why ?? it.why ?? '';
+// the items settle linked to this one (`problem_key`: the same problem on other screens), this one first
+const linked = (s, it) => it.problem_key ? [[s, it], ...D.screens.flatMap(x => x.items.filter(i => i.problem_key === it.problem_key && !(x === s && i === it)).map(i => [x, i]))] : [[s, it]];
+// a line under a linked item: the other screens with the same problem, each a link that opens it
+const sameRow = (s, it) => { const o = linked(s, it).slice(1); if (!o.length) return '';
+  const scr = [...new Map(o.filter(([x]) => x.id !== s.id).map(([x]) => [x.id, x])).values()]; if (!scr.length) return '';
+  return `<div class="same">${esc(t('same')(scr.length + 1))} ${scr.map(x => `<a href="#screen=${encodeURIComponent(x.id)}">${esc(`${x.name} ${x.id}`)}</a>`).join(', ')}</div>`; };
 function decRow(s, it) {
   const k = dkey(s, it), v = effV(s, it), need = it.verdict === 'bug' && (v === 'ok' || v === 'n/a');
   const btns = [['bug', t('bug')], ['ok', t('ok')], ['n/a', t('na')]].map(([x, l]) => `<button type="button" data-v="${x}" aria-pressed="${v === x}">${esc(l)}</button>`).join('');
@@ -846,6 +854,7 @@ function detail(id) {
       ${it.kind === 'colour' && (it.figma?.drawn || it.app?.drawn) ? colourTable(it) : ''}
       ${it.kind === 'visual' || !lang(it, 'note') || lang(it, 'note') === plain(it, s.h) ? '' : `<div class="note"><b>${esc(t('revNote'))}</b> ${esc(noTool(lang(it, 'note')))}</div>`}
       ${it.decided ? `<div class="note">${esc(decidedL(it.decided))}</div>` : ''}
+      ${sameRow(s, it)}
       ${s.run ? decRow(s, it) : ''}
       <details class="how"><summary>${esc(t('howMeasured'))}</summary>
       ${it.src === 'app' ? `<div class="more">${esc(t('srcAppT'))}</div>` : ''}
@@ -875,16 +884,19 @@ function detail(id) {
   // findings.json holds is dropped, and an empty decision with it
   $('dlg').querySelectorAll('.dec').forEach(d => {
     const k = d.dataset.k, it = s.items.find(i => dkey(s, i) === k);
-    const tidy = () => { const x = DEC[k]; for (const f of ['v', 'ebug', 'why']) if (x[f] === undefined) delete x[f];
-      if (x.ebug !== undefined && (x.v ?? it.verdict) !== 'bug') delete x.ebug;
-      if (x.v === undefined && x.ebug === undefined && x.why === undefined) delete DEC[k]; saveDec(); };
-    const base = () => ({ b: it.verdict, ...(it.why ? { w0: it.why } : {}), ...(DEC[k] ?? {}) });
-    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); const x = b.dataset.v, cur = base();
-      DEC[k] = { ...cur, v: cur.v === x || x === it.verdict ? undefined : x }; tidy(); detail(id);
+    // one problem on several screens is one eBug (user, 2026-11-30): a decision on it is made for every item linked to it
+    const all = linked(s, it);
+    const tidy = (kk, i) => { const x = DEC[kk]; for (const f of ['v', 'ebug', 'why']) if (x[f] === undefined) delete x[f];
+      if (x.ebug !== undefined && (x.v ?? i.verdict) !== 'bug') delete x.ebug;
+      if (x.v === undefined && x.ebug === undefined && x.why === undefined) delete DEC[kk]; };
+    const base = (kk, i) => ({ b: i.verdict, ...(i.why ? { w0: i.why } : {}), ...(DEC[kk] ?? {}) });
+    const each = f => { for (const [x, i] of all) { const kk = dkey(x, i); DEC[kk] = f(base(kk, i), i); tidy(kk, i); } saveDec(); };
+    d.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); const x = b.dataset.v, back = base(k, it).v === x || x === it.verdict;
+      each((cur, i) => ({ ...cur, v: back || x === i.verdict ? undefined : x })); detail(id);
       $('dlg').querySelector(`.dec[data-k="${CSS.escape(k)}"] input.why`)?.focus(); });
-    d.querySelector('[data-e]')?.addEventListener('change', e => { DEC[k] = { ...base(), ebug: e.target.checked === !!it.ebug ? undefined : e.target.checked }; tidy(); });
+    d.querySelector('[data-e]')?.addEventListener('change', e => each((cur, i) => ({ ...cur, ebug: e.target.checked === !!i.ebug ? undefined : e.target.checked })));
     // the reason is kept as it is typed, without drawing the panel again
-    d.querySelector('[data-w]')?.addEventListener('input', e => { DEC[k] = { ...base(), why: e.target.value === (it.why ?? '') ? undefined : e.target.value }; tidy();
+    d.querySelector('[data-w]')?.addEventListener('input', e => { each((cur, i) => ({ ...cur, why: e.target.value === (i.why ?? '') ? undefined : e.target.value }));
       e.target.classList.toggle('need', it.verdict === 'bug' && ['ok', 'n/a'].includes(effV(s, it)) && !e.target.value.trim()); });
   });
   // hovering a difference highlights its boxes on both images, and hovering a box its difference; clicking a box scrolls to it

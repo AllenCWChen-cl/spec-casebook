@@ -1,0 +1,14 @@
+{
+ "run": false,
+ "tr": "TR261125-0064",
+ "build": "2611251",
+ "trNote": "TR261125-0064 — 16.9.0.2611251 (Deluxe), template Generic v16.9; the design check ran on the re-signed debuggable copy of 2611251 on the SM-A5360. Confirm before filing.",
+ "lede": "12 design-check entries from 33 items, all [AIAgent][UI], owner RD. Select All (DRA262609-0033) and the light-theme page (DRA262611P0352) are already filed on Android.",
+ "why": {
+  "ISS-RTM-33": "Filed at your request; also on Cinematic Reel Creator's task list. Video Enhance's copy was fixed to 「1 Year」 (DRA262611P0082). Flip to PM if the Design should change.",
+  "ISS-RTM-36": "Size and weight of one label merged; AI Mini Drama's same label is DRA262611P0028 (fixed in 2611271).",
+  "ISS-RTM-37": "Weight and colour of one label; light frames' colour items folded in (theme-free part).",
+  "ISS-RTM-38": "Only the notice that stays; the missing Select All is DRA262609-0033.",
+  "ISS-RTM-41": "Border and dimming items of 6 frames: one selected-card state."
+ }
+}

@@ -353,6 +353,12 @@ a superseded frame is not the spec, and a conflict is a question (AGENTS.md *Des
   it to `design.ts … decide`, stdin or a file: `<run> <screen> <id>: bug|ok|n/a[: <why>]`, `…: eBug`, `…: no eBug`).
   It writes each choice into the run's `findings.json` with `decided: user <date>` and the reason as `why`. A verdict
   on a candidate the check no longer makes (an area left out since) is not shown, settled or drafted.
+- **One problem, one eBug (user, 2026-11-30).** The same problem on several screens is filed once. `settle` gives
+  the bugs and questions that repeat on two or more screens one `problem_key`: a pass may name a repeated problem
+  itself (`"problem": "<short name>"` on each verdict), else the same kind on the same Figma text with the same app
+  value (words, colour, rounded measures), else, for a visual item, the same first sentence of its note. On the
+  Design tab a linked item names the other screens, and a verdict, eBug tick or reason set on one is set on all of
+  them. `ebugs` writes one entry per problem, listing every screen and image; the eBug names them all.
 - `design.ts … ebugs <run dir>` writes `design/ebug-findings.md`: each ticked bug with the screen, its Figma link, the
   row (or Design path) that reaches it, Figma against the app, both review notes, the build and the sheet. Draft from
   it through spec-casebook `references/ebugs.md` and the casebook overlay: `[UI]`, owner RD (PM when the spec's own text must change), never

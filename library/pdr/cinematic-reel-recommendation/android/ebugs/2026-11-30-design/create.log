@@ -1,0 +1,53 @@
+Filing as Creator: ETHAN_HSU
+  Creator verified — last filed DRA262611P0404 on 2026-11-30
+  Template 「Generic v16.9」 (23176) = the TR's template
+Format check: PDR-A 16.9.0
+
+12 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+[Cinematic-Reel-Recommendation-Design-01] created DRA262611P0406
+  DRA262611P0406  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+[Cinematic-Reel-Recommendation-Design-02] created DRA262611P0408
+[Cinematic-Reel-Recommendation-Design-03] created DRA262611P0410
+[Cinematic-Reel-Recommendation-Design-04] created DRA262611P0412
+[Cinematic-Reel-Recommendation-Design-05] created DRA262611P0413
+[Cinematic-Reel-Recommendation-Design-06] created DRA262611P0416
+[Cinematic-Reel-Recommendation-Design-07] created DRA262611P0418
+[Cinematic-Reel-Recommendation-Design-08] created DRA262611P0420
+[Cinematic-Reel-Recommendation-Design-09] created DRA262611P0422
+[Cinematic-Reel-Recommendation-Design-10] created DRA262611P0424
+[Cinematic-Reel-Recommendation-Design-11] created DRA262611P0425
+[Cinematic-Reel-Recommendation-Design-12] created DRA262611P0426
+
+created 12 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262611P0406  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0408  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0410  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0412  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0413  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0416  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0418  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0420  sev 3  PM  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0422  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0424  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0425  sev 3  PM  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0426  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+
+Required fields the API cannot set — fill them on each ticket's web edit form:
+  DRA262611P0406  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0408  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0410  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0412  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0413  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0416  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0418  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0420  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0422  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0424  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0425  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0426  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).

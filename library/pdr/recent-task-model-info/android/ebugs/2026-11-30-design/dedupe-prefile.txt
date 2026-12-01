@@ -1,0 +1,111 @@
+
+9 of 12 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Recent-Task-Model-Info-Design-01] PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Feature row titles are Bold; Design uses Semibold (Medium on Android)
+      feature='My Artwork'  terms=['My Artwork']  searched 67 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-Design-02] PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Selected tab 「My Artwork」 is Bold; Design uses Semibold (Medium on Android)
+      feature='My Artwork'  terms=['My Artwork']  searched 67 candidate(s)
+    ! 11%  OPEN      DRA252508-0189  PDR-A 15.7.0 - [SPEC] Timeline : "AI Creation Task" label should be "My Artwork" (New Re
+              shares label "my artwork"
+    ! 11%  closed    DRA252508-0037  PDR-A 15.6.0 - [SPEC] [UX] Timeline (AI Creation Task): "AI Creation Task" label should 
+              shares label "my artwork"
+              why Close: old ASP ticket, no comment API — `bug DRA252508-0037 --log`
+    ! 11%  closed    DRA252508-0029  PDR-A 15.6.0 - AI Creation (My Artwork): App crashes when entering "My Artwork" under Li
+              shares label "my artwork"
+              why Close: old ASP ticket, no comment API — `bug DRA252508-0029 --log`
+
+[Recent-Task-Model-Info-Design-03] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Cloud-storage notice reads 「1 year」; Design writes 「1 Year」
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+    ! 43%  OPEN      DRA262611P0388  PDR-A 16.9.0 - [AIAgent][HIN] Recent task: Cloud notice reads 「चाहता हैं」, not 「चाहते है
+              shares phrase "notice reads"
+    ! 43%  closed    DRA262611P0082  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task notice reads 「1 year」 and 「Se
+              shares phrase "notice reads"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-30 ETHAN_HSU: Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17 Evidence: {16.9.0.2611271_DRA262611P0082_01_notice_empty_recent.png} {16.9.0.2611271_DRA2626…
+      43%  closed    DRA262607-0056  PDR-A 16.5.5 - Cinematic Reel Creator(Recent Task): Show "Tasks are stored on the cloud 
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0056 --log`
+      43%  closed    DRA252506-0073  PDR-A 15.4.0 -  [MUI] Recent Task: String "Tasks are stored on the cloud for 1 year. Ple
+              why Close: old ASP ticket, no comment API — `bug DRA252506-0073 --log`
+
+[Recent-Task-Model-Info-Design-04] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Top-left button is a close ✕; Design draws a back chevron ‹
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+    ! 12%  closed    DRA252503-0185  PDR-A 15.0.0 - [UX] Image to video : After pressing "Regenerate" to return to the Image 
+              shares label "back"
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0185 --log`
+
+[Recent-Task-Model-Info-Design-05] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode hides 「View」 on every card; Design keeps it
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+    ! 25%  OPEN      DRA262611P0355  PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not 
+              shares phrase "edit mode"
+    ! 12%  closed    DRA241225-0088  PDR-A 13.1.0 - Shortcut(AI Anime Video) : APP crash when user create an AI Anime video a
+              shares label "view"
+              why Close: old ASP ticket, no comment API — `bug DRA241225-0088 --log`
+
+[Recent-Task-Model-Info-Design-06] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode 「Delete」 label is 10 dp Regular; Design uses 11 pt Semibold
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+    ! 38%  OPEN      DRA262611P0028  PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Recent Task Manage 「Delete」 label is regular
+              shares phrase "delete label"
+    ! 25%  OPEN      DRA262611P0355  PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not 
+              shares phrase "edit mode"
+
+[Recent-Task-Model-Info-Design-07] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode 「Cancel」 is blue Regular; Design uses primary text colour, Semibold
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+    ! 18%  OPEN      DRA262611P0355  PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not 
+              shares phrase "edit mode"
+
+[Recent-Task-Model-Info-Design-08] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode keeps the cloud-storage notice; Design replaces it with edit actions
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+    ! 22%  OPEN      DRA262611P0355  PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not 
+              shares phrase "edit mode"
+
+[Recent-Task-Model-Info-Design-09] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode has no bottom bar behind 「Delete」
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+    ! 33%  OPEN      DRA262611P0355  PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not 
+              shares phrase "edit mode"
+
+[Recent-Task-Model-Info-Design-10] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Gap between card thumbnail and text is 8 dp; Design uses 12 pt
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-Design-11] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Selected card is dimmed with a grey outline; Design draws a blue outline
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+      no likely duplicate
+
+[Recent-Task-Model-Info-Design-12] PDR-A 16.9.0 - [AIAgent][UI] Recent task: Model tag text has about 11 dp side padding; Design uses 8 pt
+      feature='Recent task'  terms=['Recent task']  searched 181 candidate(s)
+    ! 25%  OPEN      DRA262611P0356  PDR-A 16.9.0 - [AIAgent][UX] Recent task: Tapping the model tag opens the result page — 
+              shares phrase "model tag"
+    ! 25%  OPEN      DRA262611P0352  PDR-A 16.9.0 - [AIAgent][UI] Recent task: Image to Video Recent page and model tag stay 
+              shares phrase "model tag"
+
+== Open in the pool on 16.9.0: 27 ticket(s) of 242 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262611P0235  NewCreated   PM   2611181  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Empty Recent task reads 「No Generated Videos」, not 「No results found」
+      DRA262611P0346  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent] AI Cartoon / AI Sketch: Results are applied in a new project and never listed in My Artwork
+      DRA262611P0350  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Menu (My Artwork): Back returns to Home with the Menu closed, not to the Menu
+      DRA262611P0351  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UI] My Artwork (Pro tab): Headings and tiles touch the screen edges with no side margin
+      DRA262611P0352  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent][UI] Recent task: Image to Video Recent page and model tag stay dark in light mode
+      DRA262611P0353  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent] Recent task (Text to Image): Closing a Text to Image item from My Artwork skips the Text to Image list
+      DRA262611P0354  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent] Text to Video: ‹ on Recent tasks after Generate skips the Text to Video page
+      DRA262611P0355  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: System Back in edit mode leaves the page, not just edit mode
+      DRA262611P0356  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: Tapping the model tag opens the result page — PM to decide
+      DRA262611P0358  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: From a completion banner it has no ‹ and leaves to the Launcher — PM to decide
+      DRA262611P0377  BugNeedRevie PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Recent task: Layout is not mirrored in Arabic, Persian and Hebrew — PM to decide
+      DRA262611P0380  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][JPN] Recent task: My Artwork tab 「マイ 作品集」 has a stray space
+      DRA262611P0381  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][ESP] Recent task: 「Mi dibujo artístico」 and 「video」 in tool names need Spain Spanish wording
+      DRA262611P0382  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][KOR] Recent task: Text to Video name 「텍스트-영상 변환」 differs from its sibling tools
+      DRA262611P0383  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][DEU] Recent task: Cloud notices read 「für die Dauer 1 Jahres」 and View reads 「Ansicht」
+      DRA262611P0384  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][ITA] Recent task: My Artwork 「Grafiche」 and tool names need better Italian wording
+      DRA262611P0385  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][RUS] Recent task: Text to Image reads 「Текст для изображения」, not 「Текст в изображение」
+      DRA262611P0386  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][NLD] Recent task: My Artwork and result page labels use English title case
+      DRA262611P0387  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][THA] Recent task: Pixverse V6 description is misspelt and Image to Video name differs
+      DRA262611P0388  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][HIN] Recent task: Cloud notice reads 「चाहता हैं」, not 「चाहते हैं」
+      DRA262611P0390  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][ARA] Recent task: Image to Video name 「صورة إلى فيديو」 differs from its sibling tools
+      DRA262611P0391  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][VIT] Recent task: My Artwork, tool names, Home and Full Editor need better Vietnamese wording
+      DRA262611P0392  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][PLK] Recent task: Labels use English title case and View reads 「Widok」
+      DRA262611P0393  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][TRK] Recent task: Text to Video has two names and View reads 「Görünüm」
+      DRA262611P0394  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][HEB] Recent task: Image to Video name 「מתמונה לסרטון」 differs from its sibling tools
+      DRA262611P0395  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][SVE] Recent task: Cinematic Reel Creator has two names and a model description is lower case
+      DRA262611P0396  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][DAN] Recent task: 「Billede til Video」 is capitalised and Regenerate reads 「Gendan」

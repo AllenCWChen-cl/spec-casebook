@@ -1,0 +1,78 @@
+
+4 of 12 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Cinematic-Reel-Recommendation-Design-01] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card button reads 「Import a photo」, not 「Import a Photo」
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      no likely duplicate
+
+[Cinematic-Reel-Recommendation-Design-02] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card is narrower than drawn, with a short preview and a tall gap
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      no likely duplicate
+
+[Cinematic-Reel-Recommendation-Design-03] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Tutorial sheet video has 24 pt side margins, not 32 pt
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      40%  closed    DRA262607-0110  PDR-A 16.5.5 - Cinematic Reel Creator: Tutorial video is not updated
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0110 --log`
+
+[Cinematic-Reel-Recommendation-Design-04] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips tiles are 135 pt wide, not 138 pt, so the second column sits left
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      no likely duplicate
+
+[Cinematic-Reel-Recommendation-Design-05] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Preview 「Generate」 button is 327 pt wide, not 293 pt
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      no likely duplicate
+
+[Cinematic-Reel-Recommendation-Design-06] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows the length on the date line, not on its own line
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      no likely duplicate
+
+[Cinematic-Reel-Recommendation-Design-07] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage note and task card start 16 pt lower than drawn
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      no likely duplicate
+
+[Cinematic-Reel-Recommendation-Design-08] PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Task list from the history button has no 「Edit another one」 button
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      no likely duplicate
+
+[Cinematic-Reel-Recommendation-Design-09] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: 「Share to」 has no Shorts button although YouTube is installed
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+    ! 33%  closed    DRA262607-0155  PDR-A 16.5.5 - Cinematic Reel Creator: The "More", Shorts, IG Reels, and FB Reels button
+              shares label "share to"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0155 --log`
+    ! 17%  closed    DRA262607-0156  PDR-A 16.5.5 - Cinematic Reel Creator: The order of the SNS buttons in the "Share To" li
+              shares label "share to"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0156 --log`
+
+[Cinematic-Reel-Recommendation-Design-10] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Add Text from the result page shows a black preview, not the reel
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+    ! 50%  closed    DRA262607-0164  PDR-A 16.5.5 - Mixpanel(Cinematic Reel Creator): NO log "CinematicReelCreator_ResultPage
+              shares phrase "add text", phrase "result page"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0164 --log`
+      38%  closed    DRA262607-0168  PDR-A 16.5.5 - Mixpanel(Cinematic Reel Creator): from shows "my_credits_page_motion_swap
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0168 --log`
+
+[Cinematic-Reel-Recommendation-Design-11] PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Add Text title template categories have no search button
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+    ! 43%  closed    DRA262607-0164  PDR-A 16.5.5 - Mixpanel(Cinematic Reel Creator): NO log "CinematicReelCreator_ResultPage
+              shares phrase "add text"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0164 --log`
+
+[Cinematic-Reel-Recommendation-Design-12] PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Music library theme and mood grids end 25 pt from the right, not 16 pt
+      feature='Cinematic Reel Creator'  terms=['Cinematic Reel Creator']  searched 93 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 16.9.0: 14 ticket(s) of 93 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262611P0290  RDResolved   PC-Doc 2611201  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips chip and sheet sentence stay English in 繁中 and 日本語
+      DRA262611P0319  QA Propose W RD   2611201  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Filipino photo tips sheet mixes Filipino captions with English headings and button
+      DRA262611P0320  RDResolved   PC-Doc 2611201  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Turkish photo tips heading reads 「öneri」 with a small first letter
+      DRA262611P0321  NewCreated   PM   2611231  PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Offline, photo tips sheets show empty picture boxes with no message
+      DRA262611P0359  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Back while generating returns to the preview; the task keeps running
+      DRA262611P0369  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Cinematic Reel Creator: Save writes the video to the Video Enhance folder as "ImageToVideo"
+      DRA262611P0370  RDResolved   PC-Doc 2611251  PDR-A 16.9.0 - [AIFound][UI] Cinematic Reel Creator: Photo requirement dialog reads "as outline below"
+      DRA262611P0371  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Cinematic Reel Creator: Delete dialog says "retrieve the Cinematic Reel Creator"
+      DRA262611P0395  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][SVE] Recent task: Cinematic Reel Creator has two names and a model description is lower case
+      DRA262611P0398  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][KOR] Cinematic Reel Creator: Photo tips sheet button 「알았음」 should read 「확인」
+      DRA262611P0399  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][ITA] Cinematic Reel Creator: Photo tips sheet button 「Fatto」 should read 「Ho capito」
+      DRA262611P0400  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][JPN] Cinematic Reel Creator: Photo tips heading 「NG」 should read 「非推奨」
+      DRA262611P0401  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][MAY] Cinematic Reel Creator: Photo tips heading 「Syor」 should read 「Cadangan」
+      DRA262611P0402  BugNeedRevie PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][PLK] Cinematic Reel Creator: Name 「Filmowe rolki」 differs from 「Kreator filmowych rolek」

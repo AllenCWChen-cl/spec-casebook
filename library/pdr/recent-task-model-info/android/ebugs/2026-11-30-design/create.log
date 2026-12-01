@@ -1,0 +1,53 @@
+Filing as Creator: ETHAN_HSU
+  Creator verified — last filed DRA262611P0402 on 2026-11-30
+  Template 「Generic v16.9」 (23176) = the TR's template
+Format check: PDR-A 16.9.0
+
+12 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+[Recent-Task-Model-Info-Design-01] created DRA262611P0403
+  DRA262611P0403  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+[Recent-Task-Model-Info-Design-02] created DRA262611P0404
+[Recent-Task-Model-Info-Design-03] created DRA262611P0405
+[Recent-Task-Model-Info-Design-04] created DRA262611P0407
+[Recent-Task-Model-Info-Design-05] created DRA262611P0409
+[Recent-Task-Model-Info-Design-06] created DRA262611P0411
+[Recent-Task-Model-Info-Design-07] created DRA262611P0414
+[Recent-Task-Model-Info-Design-08] created DRA262611P0415
+[Recent-Task-Model-Info-Design-09] created DRA262611P0417
+[Recent-Task-Model-Info-Design-10] created DRA262611P0419
+[Recent-Task-Model-Info-Design-11] created DRA262611P0421
+[Recent-Task-Model-Info-Design-12] created DRA262611P0423
+
+created 12 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262611P0403  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0404  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0405  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0407  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0409  sev 2  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0411  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0414  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0415  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0417  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0419  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0421  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+  DRA262611P0423  sev 3  RD  BugNeedReview  build 2611251  by ETHAN_HSU
+
+Required fields the API cannot set — fill them on each ticket's web edit form:
+  DRA262611P0403  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0404  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0405  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0407  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0409  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0411  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0414  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0415  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0417  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0419  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0421  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0423  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).

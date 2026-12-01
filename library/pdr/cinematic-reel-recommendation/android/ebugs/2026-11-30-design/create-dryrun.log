@@ -1,0 +1,346 @@
+Filing as Creator: ETHAN_HSU
+  Creator verified — last filed DRA262611P0402 on 2026-11-30
+  Template 「Generic v16.9」 (23176) = the TR's template
+Format check: PDR-A 16.9.0
+
+12 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+
+--- [Cinematic-Reel-Recommendation-Design-01] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card button reads 「Import a photo」, not 「Import a Photo」",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Check the button at the bottom of the card\n\nResult:\nThe button on every template card reads 「Import a photo」 with a lower-case 「p」.\n摘要：每張範本卡片上的按鈕顯示「Import a photo」，photo 為小寫。\n{16.9.0_cra13_import_a_photo.jpg}\n\nExpect Result:\nThe button reads 「Import a Photo」 in title case, as the Design writes it.\n摘要：按鈕應如 Design 顯示「Import a Photo」（P 大寫）。\nSpec string: 「Import a Photo」\n\n[AI Recommendation]\nButton: Import a Photo\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (template page) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=107-2500\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-02] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card is narrower than drawn; preview too short",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Check the card's width, its preview and the space above 「Import a photo」\n\nResult:\nCards are about 274 pt wide (Design 298), preview about 371 pt tall (400), gap above the button about 52 pt (29).\n摘要：卡片寬約 274 pt（Design 298），預覽高約 371 pt（400），按鈕上方空白 52 pt（29）。\n{16.9.0_cra14_template_card_size.jpg}\n\nExpect Result:\nEach card is about 298 pt wide with a 400 pt preview and a 29 pt gap above the button, as the Design draws it.\n摘要：每張卡片應如 Design 寬約 298 pt、預覽高 400 pt、按鈕上方間距 29 pt。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (template page) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=107-2500\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-03] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Tutorial sheet video has 24 pt side margins, not 32 pt",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Tap 「?」 at the top right of the template page\n5. Check the video in 「What is Cinematic Reel Creator?」\n\nResult:\nThe tutorial video has about 24 pt side margins and is about 436 pt tall (Design 32 pt and 414 pt).\n摘要：教學面板中的影片左右邊距約 24 pt、高約 436 pt（Design 為 32 pt、414 pt）。\n{16.9.0_cra15_tutorial_video.jpg}\n\nExpect Result:\nThe video has 32 pt margins on each side and is about 414 pt tall, as the Design draws it.\n摘要：影片應如 Design 左右各留 32 pt、高約 414 pt。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (tutorial sheet) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=185-13809\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-04] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips tiles are 135 pt wide, not 138 pt",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「View photo tips」 on the card\n6. Check the second column of photos and its captions\n\nResult:\nThe photo tiles are about 135 pt wide (Design 138 pt), so the second column and its captions sit 4–6 pt left.\n摘要：拍照建議面板的圖片寬約 135 pt（Design 138 pt），第二欄與其說明因此左移 4–6 pt。\n{16.9.0_cra16_tips_tiles.jpg}\n\nExpect Result:\nThe tiles are 138 pt wide with a 12 pt gap, so each column and caption sits where the Design draws it.\n摘要：圖片應寬 138 pt、間距 12 pt，各欄與說明位置與 Design 相同。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (photo tips sheet) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=1106-5162\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-05] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Preview 「Generate」 button is 327 pt wide, not 293 pt",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「Import a photo」\n6. Tap a photo in Add Media\n7. Check the 「Generate」 button on the preview\n\nResult:\nThe 「Generate」 button is about 327 pt wide, 24 pt from each screen edge (Design 293 pt, 43 pt).\n摘要：預覽頁「Generate」按鈕寬約 327 pt、距螢幕邊緣 24 pt（Design 為 293 pt、43 pt）。\n{16.9.0_cra17_generate_button.jpg}\n\nExpect Result:\nThe 「Generate」 button is about 293 pt wide, 43 pt from each screen edge, as the Design draws it.\n摘要：「Generate」按鈕應如 Design 寬約 293 pt、距兩側邊緣 43 pt。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (preview with Generate) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=107-2615\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-06] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows the length on the date line, not on its own line",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「Import a photo」\n6. Tap a photo in Add Media\n7. Tap 「Generate」 on the preview\n8. Tap 「I Agree」 if a notice opens\n9. Wait until the task list opens with the task 「Processing…」\n10. Check the task card\n11. Wait until the task shows 「View」\n12. Check the task card\n13. Tap ‹ at the top left\n14. Tap the history button at the top right of the template page\n15. Check the task card\n\nResult:\nOn all three task list states the card shows 「2026/11/30 · 0:08」 and the name on two lines.\n摘要：三種任務清單狀態下，卡片都把日期與長度合為一行「2026/11/30 · 0:08」，只顯示兩行。\n{16.9.0_cra18_card_lines_processing.jpg}\n{16.9.0_cra18_card_lines_done.jpg}\n{16.9.0_cra18_card_lines_history.jpg}\n\nExpect Result:\nThe card shows the date, the template name and the length (「00:08」) on three lines, as the Design draws it.\n摘要：卡片應如 Design 分三行顯示日期、範本名稱與長度（「00:08」）。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (task list, processing) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=110-15624\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (task list, done) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=107-2653\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (task list from history) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=240-6516\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-07] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage note and task card start 16 pt lower than drawn",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「Import a photo」\n6. Tap a photo in Add Media\n7. Tap 「Generate」 on the preview\n8. Tap 「I Agree」 if a notice opens\n9. Wait until the task list opens with the task 「Processing…」\n10. Check where the storage note starts\n11. Wait until the task shows 「View」\n12. Check where the storage note starts\n13. Tap ‹ at the top left\n14. Tap the history button at the top right of the template page\n15. Check where the storage note starts\n\nResult:\nOn all three states the storage note starts at about 118 pt (Design 102 pt) and the task card follows 16 pt lower.\n摘要：三種狀態下，雲端儲存說明第一行約在 118 pt（Design 102 pt），任務卡片也隨之下移 16 pt。\n{16.9.0_cra19_note_offset_done.jpg}\n{16.9.0_cra19_note_offset_processing.jpg}\n{16.9.0_cra19_note_offset_history.jpg}\n\nExpect Result:\nThe note's first line starts at about 102 pt under the same title bar, with the task card below it as drawn.\n摘要：說明第一行應如 Design 位於約 102 pt，任務卡片位置隨之相同。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (task list, done) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=107-2653\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (task list, processing) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=110-15624\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (task list from history) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=240-6516\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-08] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "PM",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Task list from the history button has no 「Edit another one」 button",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Tap the history button at the top right of the template page\n5. Check the bottom of the task list\n\nResult:\nThe task list opened from the history button has no 「Edit another one」 button at the bottom.\n摘要：從歷史紀錄按鈕開啟的任務清單底部沒有「Edit another one」按鈕。\n{16.9.0_cra20_no_edit_another_one.jpg}\n\nExpect Result:\nProposal: The task list from the history button shows 「Create another one」, back to the template page (PM to confirm).\n摘要：建議：從歷史紀錄開啟的任務清單底部顯示「Create another one」，點擊回到範本頁（請 PM 確認）。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (task list from history, with 「Edit another one」) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=240-6516\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (task list after generation, without it) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=107-2653\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-09] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: 「Share to」 has no Shorts button although YouTube is installed",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「Import a photo」\n6. Tap a photo in Add Media\n7. Tap 「Generate」 on the preview\n8. Tap 「I Agree」 if a notice opens\n9. Wait until the task shows 「View」 in the task list\n10. Tap 「View」\n11. Check 「Share to」 on the result page\n\nResult:\nWith YouTube and Facebook installed, 「Share to」 shows only YouTube, Facebook and More, with no Shorts button.\n摘要：已裝 YouTube 與 Facebook，「Share to」卻沒有 Shorts 按鈕。\n{16.9.0_cra21_share_to.jpg}\n\nExpect Result:\nWith YouTube installed, 「Share to」 shows Shorts before YouTube, as the Design draws it.\n摘要：已安裝 YouTube 時，「Share to」應如 Design 在 YouTube 前顯示 Shorts。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (result page) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=107-2675\nRelated: DRA262607-0155 (closed, 16.5.5): Shorts, IG Reels, FB Reels and More missing when the apps are installed; fixed in 2607241.\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-10] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Add Text from the result page shows a black preview, not the reel",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「Import a photo」\n6. Tap a photo in Add Media\n7. Tap 「Generate」 on the preview\n8. Tap 「I Agree」 if a notice opens\n9. Wait until the task shows 「View」 in the task list\n10. Tap 「View」\n11. Tap 「Add Text」 under Quick actions\n12. Check the preview behind 「Tap to Edit」\n\nResult:\nThe preview behind 「Tap to Edit」 is black, with only the PowerDirector watermark.\n摘要：從結果頁開啟 Add Text 時，「Tap to Edit」後方的預覽全黑，只有 PowerDirector 浮水印。\n{16.9.0_cra22_black_preview.jpg}\n\nExpect Result:\nThe preview shows the generated reel's frame behind 「Tap to Edit」, as the Design draws it.\n摘要：預覽應如 Design 在「Tap to Edit」後方顯示生成影片的畫面。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (Title_template) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=111-24942\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-11] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "PM",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Add Text title template categories have no search button",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「Import a photo」\n6. Tap a photo in Add Media\n7. Tap 「Generate」 on the preview\n8. Tap 「I Agree」 if a notice opens\n9. Wait until the task shows 「View」 in the task list\n10. Tap 「View」\n11. Tap 「Add Text」 under Quick actions\n12. Check the start of the category row under 「Template」\n\nResult:\nThe category row starts at 「Favorites」; there is no search button before it.\n摘要：「Template」分類列直接從「Favorites」開始，前面沒有搜尋按鈕。\n{16.9.0_cra23_no_title_search.jpg}\n\nExpect Result:\nProposal: A search button and a divider come before 「Favorites」, as the Design draws (PM to confirm).\n摘要：建議：如 Design 在「Favorites」前加上搜尋按鈕與分隔線（請 PM 確認）。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (Title_template) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=111-24942\n<Claude Reviewed>"
+}
+
+--- [Cinematic-Reel-Recommendation-Design-12] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "ETHAN_HSU",
+  "ProductID": 213,
+  "ProductName": "PowerDirector Mobile for Android",
+  "ProductCode": "DRA",
+  "TemplateID": 23176,
+  "TemplateName": "Generic v16.9",
+  "Version": "16.9.0",
+  "BuildNo": "2611251",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261125-0064",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 1,
+  "ReproduceTimes": 1,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-02",
+  "ShortDescription": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Music library grids end 25 pt from the right, not 16 pt",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Tap 「Cinematic Reel Creator」 on the Launcher Home tab\n3. Tap ✕ on 「What is Cinematic Reel Creator?」 if it opens\n4. Swipe the template cards to the 「Micro Cinema」 card\n5. Tap 「Import a photo」\n6. Tap a photo in Add Media\n7. Tap 「Generate」 on the preview\n8. Tap 「I Agree」 if a notice opens\n9. Wait until the task shows 「View」 in the task list\n10. Tap 「View」\n11. Tap 「Edit Music」 under Quick actions\n12. Check the right edge of the By Theme and By Mood grids\n\nResult:\nThe By Theme and By Mood grids end about 25 pt from the right edge while starting 16 pt from the left.\n摘要：By Theme 與 By Mood 圖格右側距邊緣約 25 pt，左側為 16 pt。\n{16.9.0_cra24_music_grid_margin.jpg}\n\nExpect Result:\nThe grids keep 16 pt margins on both sides, like the Design and the Personal Library row below.\n摘要：圖格應如 Design 及下方 Personal Library 左右各留 16 pt。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nSpec Link: Cinematic Reel Creator Design spec, CineStory 26.07_v2 board (Music library) -\nhttps://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Cinematic-Reel-Creator--CineStory-?node-id=111-24460\n<Claude Reviewed>"
+}
+
+Dry run — 12 bug(s) would be created. Nothing was sent.

@@ -1069,7 +1069,7 @@ function settle() {
       // bug, so it settles as N/A with the split kept
       const fine = (v?: string) => v === 'ok' || v === 'n/a', neither = !!x && !!y && fine(x.verdict) && fine(y.verdict) && x.verdict !== y.verdict;
       const same = x && y && x.verdict === y.verdict;
-      const where = { kind: x?.kind ?? y?.kind, figma: x?.figma ?? y?.figma, app: x?.app ?? y?.app };
+      const where = { kind: x?.kind ?? y?.kind, figma: x?.figma ?? y?.figma, app: x?.app ?? y?.app, ...(x?.problem ?? y?.problem ? { problem: x?.problem ?? y?.problem } : {}) };
       // each pass's note in English (`note`) and Traditional Chinese (`note_zh`): the Design tab shows the page's language
       const notes = { note: x?.note ?? '', note_zh: x?.note_zh, reviewer: y?.note ?? '', reviewer_zh: y?.note_zh };
       (screens[s.id] ??= {})[id] = same ? { ...where, verdict: x.verdict, severity: x.severity ?? y.severity, ...notes }
@@ -1078,6 +1078,7 @@ function settle() {
       same || neither ? agree++ : ask++;
     }
   }
+  linkProblems(cmp, screens);
   writeJsonRows(join(designDir, 'findings.json'), { settled_at: new Date().toISOString(), builder: hash(b), reviewer: hash(r), screens });
   console.log(`${shown(join(designDir, 'findings.json'))}: ${agree} agreed, ${ask} questions for the user${kept ? `, ${kept} user decisions kept` : ''}`);
 }
@@ -1147,8 +1148,15 @@ function ebugs() {
   const all = process.argv.includes('--all'), key = plan.file?.fileKey ?? plan.file?.key ?? '';
   const out: string[] = [`# Design check bugs — ${basename(runDir)}`, '', `Build ${cmp.build || '(not recorded)'} · ${feature} · ${platform}. Drafted through spec-casebook references/ebugs.md: [UI], owner RD (PM when the spec's own text must change), never [UX].`, ''];
   let n = 0;
+  // one problem on several screens is one entry (user, 2026-11-30): the first screen's, then every other screen with it
+  const done = new Set<string>(), members = (k: string) => cmp.screens.flatMap((x: any) => Object.entries<any>(found[x.id] ?? {})
+    .filter(([i, w]) => w.problem_key === k && w.verdict === 'bug' && live(x, i)).map(([i]) => ({ s: x, id: i })));
   for (const s of cmp.screens) for (const [id, v] of Object.entries<any>(found[s.id] ?? {})) {
-    if (v.verdict !== 'bug' || (!all && !v.ebug) || !live(s, id)) continue;
+    if (v.verdict !== 'bug' || !live(s, id)) continue;
+    const group: { s: any; id: string }[] = v.problem_key ? members(v.problem_key) : [{ s, id }];
+    if (v.problem_key && done.has(v.problem_key)) continue;
+    if (!all && !group.some(g => found[g.s.id][g.id].ebug)) continue;
+    if (v.problem_key) done.add(v.problem_key);
     const c = s.candidates.find((x: Cand) => x.id === id) ?? { kind: v.kind ?? id.split(':')[0], figma: v.figma, app: v.app };
     const route = plan.screens.find((x: any) => x.id === s.id)?.route, row = route?.case && existsSync(join(table, 'cases.csv')) ? readTable(join(table, 'cases.csv')).find(r => r.ID === route.case) : undefined;
     const what = (o: any) => o?.text ? `「${o.text}」` : o?.color ? o.color : o?.name ?? '';
@@ -1158,10 +1166,35 @@ function ebugs() {
       route?.how === 'figma' && !s.case ? `- Reached by the Design's arrows: ${route.action}` : `- Reached by: ${s.case || route?.case || '?'}${row ? ` — Precondition: ${row.Precondition || '–'}; Action: ${row.Action}` : ''}`,
       `- Figma: ${what(c.figma)}`, `- App: ${what(c.app)}${c.delta ? ` (${Object.entries(c.delta).map(([a, b]) => `${a} ${b}`).join(', ')})` : ''}`,
       `- Verdict: ${v.note ?? ''}${v.reviewer && v.reviewer !== v.note ? ` / ${v.reviewer}` : ''}${v.decided ? ` (${v.decided}${v.why ? `: ${v.why}` : ''})` : ''}`,
-      `- Image: ${s.png.replace(/\.png$/, '-sheet.png')} (Figma left, app right)`, `- Finding id: ${s.id} ${id}`, '');
+      `- Image: ${s.png.replace(/\.png$/, '-sheet.png')} (Figma left, app right)`, `- Finding id: ${s.id} ${id}`,
+      ...(group.length > 1 ? [`- Same problem on ${group.length} screens (one eBug; list every screen in the Repro steps or Note): ${group.map(g => `${g.s.name} ${g.s.id} (${g.id}, image ${g.s.png.replace(/\.png$/, '-sheet.png')})`).join('; ')}`] : []), '');
   }
   writeFileSync(join(designDir, 'ebug-findings.md'), out.join('\n'));
   console.log(`${shown(join(designDir, 'ebug-findings.md'))}: ${n} bug(s)${all ? '' : ' ticked for eBugs'}`);
+}
+
+// One problem on several screens is one eBug (user, 2026-11-30): settle gives the bugs and questions that repeat on
+// two or more screens the same `problem` key, and the Design tab applies a decision to every item with that key. Same
+// problem = a pass named it so (`problem` on its verdict), else the same kind on the same Figma text with the same app
+// value (words, colour, rounded measures), else, for a visual item, the same first sentence of its note.
+function linkProblems(cmp: any, screens: Record<string, Record<string, any>>) {
+  const norm = (x: unknown) => String(x ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const round = (d: any) => d ? Object.entries(d).map(([k, v]) => `${k}=${typeof v === 'number' ? Math.round(v) : norm(v)}`).sort().join(',') : '';
+  const first = (s: string) => norm(s.split(/(?<=[.。:：;；])\s/)[0]).replace(/[^\p{L}\p{N} ]/gu, '');
+  const keyOf = (scr: any, id: string, v: any) => {
+    if (v.problem) return `named:${norm(v.problem)}`;
+    const c = scr?.candidates?.find((x: Cand) => x.id === id) ?? v, f = c.figma ?? {}, a = c.app ?? {};
+    if (!id.startsWith('visual:') && f.text) return `${c.kind}|${norm(f.text)}|${norm(a.text ?? a.color ?? '')}|${round(c.delta)}`;
+    const s = first(v.note || v.reviewer || ''); return s.length >= 20 ? `visual|${s}` : null;
+  };
+  const groups = new Map<string, { scr: string; id: string }[]>();
+  for (const [sid, items] of Object.entries(screens)) for (const [id, v] of Object.entries(items)) {
+    delete v.problem_key;
+    if (!['bug', 'question'].includes(v.verdict)) continue;
+    const k = keyOf(cmp.screens.find((x: any) => x.id === sid), id, v); if (k) (groups.get(k) ?? groups.set(k, []).get(k)!).push({ scr: sid, id });
+  }
+  for (const [k, list] of groups) if (new Set(list.map(x => x.scr)).size >= 2)
+    for (const x of list) screens[x.scr][x.id].problem_key = createHash('sha256').update(k).digest('hex').slice(0, 8);
 }
 
 // a verdict still about something the check measures: its candidate, or a reviewer's visual item

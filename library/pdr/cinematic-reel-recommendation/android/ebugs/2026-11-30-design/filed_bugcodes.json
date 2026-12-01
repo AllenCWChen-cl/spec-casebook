@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "creator": "ETHAN_HSU",
+    "creators_read_back": [
+      "ETHAN_HSU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261125-0064",
+    "server": "",
+    "version": "16.9.0",
+    "build": "2611251",
+    "filed_on": "2026-11-30"
+  },
+  "bugs": [
+    {
+      "bugcode": "DRA262611P0406",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card button reads 「Import a photo」, not 「Import a Photo」",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra13_import_a_photo.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-01"
+    },
+    {
+      "bugcode": "DRA262611P0408",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card is narrower than drawn; preview too short",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra14_template_card_size.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-02"
+    },
+    {
+      "bugcode": "DRA262611P0410",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Tutorial sheet video has 24 pt side margins, not 32 pt",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra15_tutorial_video.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-03"
+    },
+    {
+      "bugcode": "DRA262611P0412",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Photo tips tiles are 135 pt wide, not 138 pt",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra16_tips_tiles.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-04"
+    },
+    {
+      "bugcode": "DRA262611P0413",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Preview 「Generate」 button is 327 pt wide, not 293 pt",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra17_generate_button.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-05"
+    },
+    {
+      "bugcode": "DRA262611P0416",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows the length on the date line, not on its own line",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra18_card_lines_processing.jpg",
+        "16.9.0_cra18_card_lines_done.jpg",
+        "16.9.0_cra18_card_lines_history.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-06"
+    },
+    {
+      "bugcode": "DRA262611P0418",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage note and task card start 16 pt lower than drawn",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra19_note_offset_done.jpg",
+        "16.9.0_cra19_note_offset_processing.jpg",
+        "16.9.0_cra19_note_offset_history.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-07"
+    },
+    {
+      "bugcode": "DRA262611P0420",
+      "short": "PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Task list from the history button has no 「Edit another one」 button",
+      "belong": "PM",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra20_no_edit_another_one.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-08"
+    },
+    {
+      "bugcode": "DRA262611P0422",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: 「Share to」 has no Shorts button although YouTube is installed",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra21_share_to.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-09"
+    },
+    {
+      "bugcode": "DRA262611P0424",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Add Text from the result page shows a black preview, not the reel",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra22_black_preview.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-10"
+    },
+    {
+      "bugcode": "DRA262611P0425",
+      "short": "PDR-A 16.9.0 - [AIAgent][UX] Cinematic Reel Creator: Add Text title template categories have no search button",
+      "belong": "PM",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra23_no_title_search.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-11"
+    },
+    {
+      "bugcode": "DRA262611P0426",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Music library grids end 25 pt from the right, not 16 pt",
+      "belong": "RD",
+      "sev": 3,
+      "files": [
+        "16.9.0_cra24_music_grid_margin.jpg"
+      ],
+      "entry": "Cinematic-Reel-Recommendation-Design-12"
+    }
+  ]
+}
