@@ -1,0 +1,21 @@
+
+0 of 1 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Recent-Task-Model-Info-R2-01] PDR-A 16.9.0 - [AIAgent] Text to Image: Recent tasks list Nov 30 above Dec 1, newest images last
+      feature='Text to Image'  terms=['Text to Image']  searched 357 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 16.9.0: 13 ticket(s) of 357 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262611P0345  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] Editor (Text to Image): Leaving it clears the photo selection it was opened from
+      DRA262611P0353  NeedCodeRevi RD   2611251  PDR-A 16.9.0 - [AIAgent] Recent task (Text to Image): Closing a Text to Image item from My Artwork skips the Text to Image list
+      DRA262611P0357  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UI] PIP Photo Tools: Entry reads 「Text to Image」, sheet says 「AI Text to Image」 — PM to decide
+      DRA262611P0360  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Text to Image: Inspirations empty for GPT-Image-2.6/2.5 Sunburst and Flare models
+      DRA262611P0361  NeedCodeRevi RD   2611251  PDR-A 16.9.0 - [AIFound][MUI] Text to Image (History): date group header shows English "Nov 26" in zh-TW UI
+      DRA262611P0362  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Text to Image: switching model silently resets aspect ratio and resolution to 1:1 / 1K
+      DRA262611P0363  NewFeature   RD   2611251  PDR-A 16.9.0 - [AIFound] Text to Image: NSFW check only blocks prompts in the UI language; others generate and charge
+      DRA262611P0364  NeedCodeRevi RD   2611251  PDR-A 16.9.0 - [AIFound] Text to Image: Download and Image to Video stay enabled on a failed (Error) item
+      DRA262611P0365  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Text to Image: leave dialog's 取消 / Cancel button means stay, contradicting its message
+      DRA262611P0366  RDResolved   RD   2611251  PDR-A 16.9.0 - [AIFound] Text to Image: backgrounding the app during generation fails the task with no refund
+      DRA262611P0367  NeedCodeRevi RD   2611251  PDR-A 16.9.0 - [AIFound] Text to Image: tapping 生成圖片 while offline gives no feedback at all
+      DRA262611P0368  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Text to Image: from media picker 「AI 繪圖」, fresh result page has no Add to Timeline / import
+      DRA262611P0385  RDResolved   PC-Doc 2611251  PDR-A 16.9.0 - [AIAgent][RUS] Recent task: Text to Image reads 「Текст для изображения」, not 「Текст в изображение」

@@ -1,0 +1,9 @@
+c2patool 0.29.0 r5f-off-song1.m4a: Error: No claim found
+c2patool 0.29.0 r5f-off-song2.m4a: Error: No claim found
+c2patool 0.29.0 r5f-on-song1.m4a: Error: No claim found
+c2patool 0.29.0 r5f-on-song2.m4a: Error: No claim found
+c2patool 0.29.0 TC-343-song.m4a: Error: No claim found
+c2patool 0.29.0 TC-351-song.m4a: Error: No claim found
+c2patool 0.29.0 TC-359-song.m4a: Error: No claim found
+
+Compare (same session): files/assets/TC-127-tts (AI Text to Speech mp3) and every image / video result: one CyberLink manifest.

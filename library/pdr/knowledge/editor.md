@@ -64,28 +64,52 @@ in the preview and the export; likely EXIF orientation. Use portrait photos with
 
 ## KP-112 AI tools started from the editor leave the timeline alone
 - kind: fact · platform: android · use: analysis, run · tags: editor, entry-point, timeline, ai-task
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-12 (inbox I-007, I-011, I-014); Recent Task Model Info Android run 2026-11-26-r1-full O-13 (inbox I-029) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-12 (inbox I-007, I-011, I-014); Recent Task Model Info Android run 2026-11-26-r1-full O-13 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-047, I-048, I-049, I-050) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 From the editor, Generate in AI Anime Video, Talking Avatar, AI Art, Text to Image, Cinematic Reel Creator or Video
 Edit by Chat goes to the tool's task list or result; results land there and in My Artwork, and Back returns to the
 unchanged editor (only a result's 「Add to Timeline」 adds a clip, KP-076). Cinematic Reel Creator and Video Edit by
-Chat never take the selected clip; AI Anime Video from a clip's Effects goes straight to trimming that clip, Talking
+Chat never take the selected clip (expected, KP-171); AI Anime Video from a clip's Effects goes straight to trimming that clip, Talking
 Avatar from an audio clip takes it as the voice. Leaving Text to Image clears the clip selection (RTMI Q-10).
 Editor ⋯ › My Artwork › a result, then system Back ×3, lands on the Launcher, not the editor.
 
 ## KP-113 AI Style Transfer on 2611251
 - kind: fact · platform: android · use: analysis, run · tags: editor, style-transfer, ai-cartoon, ai-sketch, tier, credits
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-11, O-14 (inbox I-015, I-020) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-11, O-14 (inbox I-015, I-020); AIGC Watermark Android run 2026-12-01-r5-full O-17, O-26 (inbox I-050) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Photo / PIP Photo › Portrait › 「AI Style Transfer」 is back (2611193 had none): tabs Favorites | AI Anime (Custom =
 description box) / AI Cartoon / AI Sketch ⓘ / Tempo Effects, opening on AI Anime. No price, no charge (Pro); a result
 replaces the photo in place and Undo restores it. Launcher › AI Magic › AI Cartoon / AI Sketch: intro › Try It Now ›
 Add Media, then a new project 「AI Cartoon <MM-DD>」 (「…(1)」 next) opens on that panel; results are not in My Artwork.
-On Free one Pro style previewed with 「Pro Only / Upgrade Now」, then even free styles opened 「Upgrade to Pro」.
+On Free one Pro style previewed with 「Pro Only / Upgrade Now」, then even free styles opened 「Upgrade to Pro」. On 2611301 (Photo › Portrait again): 9 cartoon styles (Elf, Police, Princess, Prince, Cowboy, School, Maid, Athlete,
+Warrior), 11 sketch styles, free on Pro; sketch 「Colorful」 once raised 「Regeneration needed」 (terms of service).
 
-## KP-166 The title Template tab can hang on its spinner
-- kind: quirk · platform: android · use: run · tags: title, template, add-text, spinner
+## KP-166 The title room's Template tab can hang on its spinner
+- kind: quirk · platform: android · use: run · tags: editor, title, template, loading
 - source: Cinematic Reel Recommendation Android design pass 2026-11-30, SM-A5360 (inbox I-039) · verified: 16.9.0 build 2611251 (2026-11-30)
 
-The title room's 「Template」 tab opened from a result viewer's 「Add Text」 can stay on its loading spinner; switching
-to 「Style」 and back to 「Template」 loads it.
+The title room opened from a result viewer's 「Add Text」 can sit on its Template tab's spinner; switching to 「Style」
+and back to 「Template」 loads it. Retry that way before recording a hang.
+
+## KP-167 Where editor AI tools keep their assets
+- kind: howto · platform: android · use: run, ebug · tags: editor, assets, files, adb
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-16 (inbox I-046) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+Under /sdcard/Android/data/<pkg>/files/ (adb pull, no root): AI Anime Video `AIVideoAnime/Cache/<style> - <date> - N -
+<ms>.mp4` (the timeline clip's name), AI Cartoon / AI Sketch `AICartoon|AISketch/Cache/<style> - 1 - <ms>.jpg`, AI Text
+to Speech `TextToSpeechCloud/Cache/1_<ms>.mp3`, AI Voice Changer `AIAudioTools/<source>/<source>_voice_changer_preset_
+<lang>_<voice>_VoCh_<ms>.m4a`. Their C2PA: KF-010 (aigc-watermark).
+
+## KP-171 Editor promotion entries do not take the selected clip
+- kind: decision · platform: android · use: analysis, run, ebug · tags: entry-point, editor, video-edit-by-chat, cinematic-reel
+- source: eCL DRA262611P0342 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-047, I-048) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+The clip-toolbar entries of Video Edit by Chat and Cinematic Reel Creator are promotion entry points only: they open the
+tool as from the Launcher and leave the selected clip and timeline alone. Expected, not a bug.
+
+## KP-177 Back in a fresh New Project editor reopens Add Media
+- kind: quirk · platform: android · use: run · tags: launcher, editor, project, navigation
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-19, O-21, O-23 · verified: 16.9.0 build 2611301 (2026-12-02)
+
+In a project made by Launcher › New Project, system Back in the editor opened the Add Media picker and Back there an
+empty untitled editor, so stray empty projects pile up; the real project stays on the Project tab. Leave with ⌂.

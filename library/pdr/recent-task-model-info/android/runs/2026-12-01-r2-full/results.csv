@@ -1,0 +1,1211 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-001,R1,R2-a,,My Artwork entry,"1. Open AI Magic › 「My Artwork」
+2. Tap the 「Image to Video」 card row","Step 1: My Artwork lists a card row per feature, including 「Image to Video」 and 「Text to Video」
+Step 2: the Image to Video Recent page opens, titled 「Image to Video」, with one Recent task card per task (newest first)",Pass,,"Step 1: AI Magic › My Artwork tab lists a category row per feature with tasks on this account: AI Video Enhance, Cinematic Reel Creator, Image to Video, Text to Image, Text to Video (plus the Recent strip); 「Text to Video」 appeared once this segment made the account's first Text to Video task (before it only AI Video Enhance, Cinematic Reel Creator, Image to Video showed). Step 2: the Image to Video row (its first tile; the label is not a tap target) opens the Recent page titled 「Image to Video」 with one card per task, newest first (2026/12/01 tasks above the 2026/11/30 「Custom 1」).",screenshots/TC-001-myartwork.png screenshots/TC-001-categories-bottom.png screenshots/TC-001-i2v-recent2.png screenshots/TC-005-back.png,2026-12-01T12:54:35.808Z
+TC-002,R1,R2-a,,My Artwork entry,"1. Open AI Magic › 「My Artwork」
+2. Tap the 「Text to Video」 card row","The Text to Video Recent page opens, titled 「Text to Video」, with one Recent task card per task",Pass,,"AI Magic › My Artwork › Text to Video row (its first tile; the label itself is not a tap target) opens the Recent page titled 「Text to Video」 (X, Select) with one card per task, newest first: Custom 9 Kling O3, 8 Veo 3.1, 7 Wan 2.7, 6 Happy Horse 1.1, 5 Gemini Omni Flash, 4 Seedance 2.0, 3 Seedance 2.5, 2 Wan 3.0, 1 Kling 4.0 (all made in this segment; the account had no Text to Video task before).",screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:54:00.235Z
+TC-003,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Kling 4.0」 last (KP-083)
+3. Tap Generate
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","Step 5: the new task's card is in the processing state: 「processing...」 over the thumbnail, the time left and a progress bar, no button
+Step 5: under the task name the card shows a grey filled tag reading 「Kling 4.0」",Pass,,"Setup: account qaapp.pdra@gmail.com was Free with 29 credits; bought the Pro annual test subscription (Play sheet 「測試卡片，一律核准」, test order) → 129, then a 2000-credit test pack (1000+1000) → 2129. AI Magic › Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Kling 4.0」 picked last, Generate ◆70 at 20:37 → tool's Recent tasks. Steps 4–5 AI Magic › My Artwork › Image to Video: new card 「Custom 2」 shows 「Processing…」 over the thumbnail, 「9 minutes left…」 and a progress bar, no button; under the name a grey filled tag 「Kling 4.0」 (tv_model 169×55 px). Card task_area 338 px, same as the finished card below.",screenshots/TC-003-myartwork-processing.png screenshots/TC-003-before-generate.png,2026-12-01T12:29:03.788Z
+TC-004,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Image to Video」","The task's card shows, top to bottom beside the thumbnail: the date and length (「YYYY/MM/DD · m:ss」), the task name, then one grey filled tag reading 「Kling 4.0」
+The tag is one line, 20 pt high, and does not touch the 「View」 button at the bottom right
+The card is as tall as a card without a tag (120 pt)",Pass,,"Kling 4.0 task 「Custom 2」 finished. My Artwork › Image to Video: beside the thumbnail, top to bottom 「2026/12/01 · 0:05」, 「Custom 2」, then one grey filled tag 「Kling 4.0」 (tv_model 169×55 px at 450 dpi = 60×19.6 dp, one line). Tag x 372–541 vs 「View」 x 832–1001, y 1700–1784 below the tag (1639–1694): no touch. Card task_area 338 px = 120 dp, the same as every card on the page (tagged, and the untagged 「Breakthrough 1」 template card).",screenshots/TC-004-kling40-card.png,2026-12-01T12:50:47.360Z
+TC-005,R1,R2-a,,Image to Video — model tag,"1. Tap 「View」 on that card
+2. Tap ‹","Step 1: the Image to Video result page of that task opens (its video plays)
+Step 2: back on the Image to Video Recent page, the card still shows 「Kling 4.0」",Pass,,"Step 1: 「View」 on 「Custom 2」 (Kling 4.0) opens the Image to Video result page of that task (bicycle preview, Share Video, Full Editor / Save, Description 「The bicycle rolls slowly along the street」); its play button opens the full-screen player with the bicycle video. Step 2: ‹ (back_button) returns to the Image to Video Recent page; 「Custom 2」 still shows 「Kling 4.0」.",screenshots/TC-005-result.png screenshots/TC-005-play.png screenshots/TC-005-back.png,2026-12-01T12:51:33.679Z
+TC-006,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Veo 3.1」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Veo 3.1」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Veo 3.1」 picked last (picker name 「Veo 3.1」, ◆32), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 3」 shows the tag 「Veo 3.1」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-006-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:47.486Z
+TC-007,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Vidu Q2」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Vidu Q2」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Vidu Q2」 picked last (picker name 「Vidu Q2」, ◆15), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 4」 shows the tag 「Vidu Q2」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-007-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:47.612Z
+TC-008,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Kling O3」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Kling O3」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Kling O3」 picked last (picker name 「Kling O3」, ◆25), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 5」 shows the tag 「Kling O3」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-008-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:47.738Z
+TC-009,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Pixverse V6」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Pixverse V6」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Pixverse V6」 picked last (picker name 「Pixverse V6」, ◆20), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 6」 shows the tag 「Pixverse V6」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-009-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:47.865Z
+TC-010,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Wan 2.7」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Wan 2.7」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Wan 2.7」 picked last (picker name 「Wan 2.7」, ◆40), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 9」 shows the tag 「Wan 2.7」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-010-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:47.991Z
+TC-011,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Gemini Omni Flash 1.1」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Gemini Omni Flash 1.1」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Gemini Omni Flash 1.1」 picked last (picker name 「Gemini Omni Flash 1.1」, ◆25), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 7」 shows the tag 「Gemini Omni Flash 1.1」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-011-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:48.116Z
+TC-012,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Happy Horse 1.1」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Happy Horse 1.1」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Happy Horse 1.1」 picked last (picker name 「Happy Horse 1.1」, ◆40), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 10」 shows the tag 「Happy Horse 1.1」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-012-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:48.240Z
+TC-013,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Seedance 2.0」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Seedance 2.0」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Seedance 2.0」 picked last (picker name 「Seedance 2.0」, ◆40), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 11」 shows the tag 「Seedance 2.0」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-013-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:48.364Z
+TC-014,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 (not a template)
+2. Add the photo and pick the model 「Seedance 2.5」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","The new task's card shows the tag 「Seedance 2.5」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Image to Video (Custom), bicycle photo, prompt 「The bicycle rolls slowly along the street」, model 「Seedance 2.5」 picked last (picker name 「Seedance 2.5」, ◆150), Generate; finished (View). AI Magic › My Artwork › Image to Video: card 「Custom 8」 shows the tag 「Seedance 2.5」 under its name, the whole name on one line, exactly as the picker names it (no 「…」). Account Pro (test subscription bought at the segment start).",screenshots/TC-014-before-generate.png screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png screenshots/TC-004-kling40-card.png,2026-12-01T12:50:48.490Z
+TC-015,R1,R2-a,,Image to Video — model tag,"1. Open AI Magic › 「Image to Video」 and pick a model none of those tasks used, without generating
+2. Go back
+3. Open AI Magic › 「My Artwork」
+4. Tap 「Image to Video」","Each card still shows the model its own task was generated with
+No card shows the model picked in step 1",Pass,,"Step 1: AI Magic › Image to Video opened, model 「Wan 3.0」 (used by no task) picked, nothing generated (balance stayed 1174); Step 2: ‹ (ivBack) left the page. Steps 3–4: My Artwork › Image to Video, whole list scrolled: every card keeps its own model — Custom 11 Seedance 2.0, 10 Happy Horse 1.1, 9 Wan 2.7, 8 Seedance 2.5, 7 Gemini Omni Flash 1.1, 6 Pixverse V6, 5 Kling O3, 4 Vidu Q2, 3 Veo 3.1, 2 Kling 4.0, 1 (11/30) Kling 4.0; Breakthrough 1 none. No card shows 「Wan 3.0」.",screenshots/TC-015-wan30.png screenshots/TC-015-list-1.png screenshots/TC-015-list-end.png,2026-12-01T12:52:54.052Z
+TC-016,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Kling 4.0」 last
+3. Tap Generate
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","Step 5: the new task's card shows 「processing...」, the time left and a progress bar, no button
+Step 5: under the task name the card shows a grey filled tag reading 「Kling 4.0」",Pass,,"AI Magic › 「Text To Video」, prompt 「A red kite flying over a sunny beach」, keyboard closed, model 「Kling 4.0」 picked last (picker, ◆70; settings 9:16 5s 1080p On), Generate → Recent tasks. Step 4–5 AI Magic › My Artwork › Text to Video: card 「Custom 1」 (first Text to Video task on this account) shows 「Processing…」 over the thumbnail, 「7 minutes left…」 and a progress bar, no button; under the name a grey filled tag 「Kling 4.0」 (tv_model 169×55 px).",screenshots/TC-016-processing.png screenshots/TC-016-before-generate.png,2026-12-01T12:41:56.497Z
+TC-017,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Text to Video」","The card shows the date and length, the task name, then one grey filled tag reading 「Kling 4.0」
+The tag is one line and does not touch 「View」
+The card is as tall as a card without a tag (120 pt)",Pass,,"Kling 4.0 Text to Video task 「Custom 1」 finished. My Artwork › Text to Video: 「2026/12/01 · 0:05」, 「Custom 1」, then one grey filled tag 「Kling 4.0」 (169×55 px = 60×19.6 dp at 450 dpi, one line); tag x 372–541 vs 「View」 x 832–1001 (y 2072, below the tag): no touch. Card task_area 338 px = 120 dp, the same as every card on the page.",screenshots/TC-t2v-list-2.png,2026-12-01T12:53:38.828Z
+TC-018,R1,R2-a,,Text to Video — model tag,"1. Tap 「View」 on that card
+2. Tap ‹","Step 1: the Text to Video result page of that task opens
+Step 2: back on the Text to Video Recent page, the card still shows 「Kling 4.0」",Pass,,"Step 1: 「View」 on 「Custom 1」 (Kling 4.0) opens the Text to Video result page of that task (kite preview, Share Video, Full Editor / Save, Description 「A red kite flying over a sunny beach」). Step 2: ‹ (back_button) returns to the Text to Video Recent page; 「Custom 1」 still shows 「Kling 4.0」.",screenshots/TC-018-result.png screenshots/TC-018-back.png,2026-12-01T12:54:00.110Z
+TC-019,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Wan 3.0」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","The new task's card shows the tag 「Wan 3.0」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Text to Video, prompt 「A red kite flying over a sunny beach」, model 「Wan 3.0」 picked last (picker name 「Wan 3.0」, ◆50), Generate; finished (View). My Artwork › Text to Video: card 「Custom 2」 shows the tag 「Wan 3.0」 under its name, the whole name on one line, as the picker names it (no 「…」). Account Pro (test subscription).",screenshots/TC-019-before-generate.png screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:53:38.951Z
+TC-020,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Seedance 2.5」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","The new task's card shows the tag 「Seedance 2.5」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Text to Video, prompt 「A red kite flying over a sunny beach」, model 「Seedance 2.5」 picked last (picker name 「Seedance 2.5」, ◆150), Generate; finished (View). My Artwork › Text to Video: card 「Custom 3」 shows the tag 「Seedance 2.5」 under its name, the whole name on one line, as the picker names it (no 「…」). Account Pro (test subscription).",screenshots/TC-020-before-generate.png screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:53:39.077Z
+TC-021,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Seedance 2.0」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","The new task's card shows the tag 「Seedance 2.0」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Text to Video, prompt 「A red kite flying over a sunny beach」, model 「Seedance 2.0」 picked last (picker name 「Seedance 2.0」, ◆40), Generate; finished (View). My Artwork › Text to Video: card 「Custom 4」 shows the tag 「Seedance 2.0」 under its name, the whole name on one line, as the picker names it (no 「…」). Account Pro (test subscription).",screenshots/TC-021-before-generate.png screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:53:39.201Z
+TC-022,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Gemini Omni Flash」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","The new task's card shows the tag 「Gemini Omni Flash」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Text to Video, prompt 「A red kite flying over a sunny beach」, model 「Gemini Omni Flash」 picked last (picker name 「Gemini Omni Flash」, ◆25), Generate; finished (View). My Artwork › Text to Video: card 「Custom 5」 shows the tag 「Gemini Omni Flash」 under its name, the whole name on one line, as the picker names it (no 「…」). Account Pro (test subscription).",screenshots/TC-022-before-generate.png screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:53:39.327Z
+TC-023,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Happy Horse 1.1」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","The new task's card shows the tag 「Happy Horse 1.1」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Text to Video, prompt 「A red kite flying over a sunny beach」, model 「Happy Horse 1.1」 picked last (picker name 「Happy Horse 1.1」, ◆40), Generate; finished (View). My Artwork › Text to Video: card 「Custom 6」 shows the tag 「Happy Horse 1.1」 under its name, the whole name on one line, as the picker names it (no 「…」). Account Pro (test subscription).",screenshots/TC-023-before-generate.png screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:53:39.453Z
+TC-024,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Wan 2.7」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","The new task's card shows the tag 「Wan 2.7」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Text to Video, prompt 「A red kite flying over a sunny beach」, model 「Wan 2.7」 picked last (picker name 「Wan 2.7」, ◆40), Generate; finished (View). My Artwork › Text to Video: card 「Custom 7」 shows the tag 「Wan 2.7」 under its name, the whole name on one line, as the picker names it (no 「…」). Account Pro (test subscription).",screenshots/TC-024-before-generate.png screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:53:39.577Z
+TC-025,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Veo 3.1」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","The new task's card shows the tag 「Veo 3.1」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Text to Video, prompt 「A red kite flying over a sunny beach」, model 「Veo 3.1」 picked last (picker name 「Veo 3.1」, ◆28), Generate; finished (View). My Artwork › Text to Video: card 「Custom 8」 shows the tag 「Veo 3.1」 under its name, the whole name on one line, as the picker names it (no 「…」). Account Pro (test subscription).",screenshots/TC-025-before-generate.png screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:53:39.702Z
+TC-026,R1,R2-a,,Text to Video — model tag,"1. Open AI Magic › 「Text to Video」 (not a template)
+2. Type a short prompt and pick the model 「Kling O3」 last
+3. Tap Generate and wait until it finishes
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Text to Video」","The new task's card shows the tag 「Kling O3」 under its name, written as the model picker names it (cut with 「…」 only if it does not fit)",Pass,,"Text to Video, prompt 「A red kite flying over a sunny beach」, model 「Kling O3」 picked last (picker name 「Kling O3」, ◆30), Generate; finished (View). My Artwork › Text to Video: card 「Custom 9」 shows the tag 「Kling O3」 under its name, the whole name on one line, as the picker names it (no 「…」). Account Pro (test subscription).",screenshots/TC-026-before-generate.png screenshots/TC-t2v-list-1.png screenshots/TC-t2v-list-2.png,2026-12-01T12:53:39.827Z
+TC-027,R1,R2-a,,Long model names,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Image to Video」
+3. Look at that task's card","The tag shows the whole name on one line, or, when it does not fit, the start of the name ending in 「…」
+The tag never wraps to a second line and does not overlap 「View」",Pass,,"Card 「Custom 7」 (Gemini Omni Flash 1.1): the tag shows the whole name 「Gemini Omni Flash 1.1」 on one line (tv_model 326×55 px, x 372–698), well left of 「View」 (x 832); no wrap, no overlap (screenshot checked). At the phone's default size (450 dpi, font 1.15) the longest name fits, so the 「…」 cut is not reached.",screenshots/TC-i2v-list-2.png screenshots/TC-i2v-list-3.png,2026-12-01T12:50:53.549Z
+TC-028,R1,R2-a,,Long model names,"1. Set the phone's font size (and display size) to the largest
+2. Open AI Magic › 「My Artwork」
+3. Tap 「Image to Video」
+4. Look at the 「Gemini Omni Flash 1.1」 card
+5. Set the font and display size back","Step 4: the tag is cut with 「…」 on one line and does not overlap 「View」 or leave the card
+Step 4: the card keeps the height of the cards around it",Pass,,"Phone set to display size 540 dpi (was 450, no override) with font scale 1.3, then font scale 2.0 (Android 17 maximum; was 1.15), app relaunched in English each time. The app scales only slightly (cards 361 px instead of 338; the header hint wraps to three lines at 2.0): the 「Gemini Omni Flash 1.1」 tag (Custom 7) still fits whole on one line (x 395–742), so no 「…」 cut is needed; it stays inside the card and clear of 「View」 (x 817–996); every card (tagged or not) is 361 px, the same height. Font scale and density restored to 1.15 / 450 (wm density reset) and read back.",screenshots/TC-028-gemini.png screenshots/TC-028-gemini-fs2.png,2026-12-01T13:02:15.416Z
+TC-029,R1,R2-a,,Cards without a model,"1. Start an Image to Video template from the Template tab with the photo
+2. Generate and wait until it finishes
+3. Open AI Magic › 「My Artwork」
+4. Tap 「Image to Video」","The template task's card shows the date and length and the name, and no model tag
+No empty line or gap is left where the tag would be
+The card is as tall as a card with a tag (120 pt)",Pass,,"Image to Video template 「Breakthrough 1」 (Template tab, 「Settings」 tile, bicycle photo, ◆25; the template offers no model choice, Q-3) finished: card shows 「2026/12/01 · 0:05」, 「Breakthrough 1」, 「View」 and no model tag; no empty line where the tag would be (name at y 558, nothing between it and 「View」); card task_area 338 px = 120 dp, the same as the tagged cards (Custom 11 Seedance 2.0 …).",screenshots/TC-029-card.png screenshots/TC-029-photo.png,2026-12-01T12:55:07.048Z
+TC-030,R1,R2-a,,Cards without a model,"1. Start a Text to Video template from the Template tab
+2. Generate and wait until it finishes
+3. Open AI Magic › 「My Artwork」
+4. Tap 「Text to Video」","The template task's card shows no model tag and no empty line
+The card is as tall as a card with a tag (120 pt)",Blocked,test-data,"The build offers no Text to Video template: AI Magic › 「Text To Video」 opens straight on model, prompt and settings (no Custom / Template tabs; page source has no tab), unlike Image to Video. Per the row's note: Blocked as test-data (same as R1).",screenshots/t2v-page.png,2026-12-01T12:59:20.450Z
+TC-031,R1,R2-a,,Cards without a model,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Cinematic Reel Creator」","No card on the Cinematic Reel Creator Recent page shows a model tag
+No card leaves an empty line for one
+Every card is 120 pt tall",Pass,,"My Artwork › Cinematic Reel Creator: Recent page lists Micro Cinema 01–05 (2026/12/01, 0:08; made in Cinematic Reel R4 on this phone); none shows a model tag (no tv_model in the page source at either scroll position) and none leaves an empty line (name, then 「View」); every task_area is 338 px (= 120 dp at 450 dpi).",screenshots/TC-031-crc.png screenshots/TC-031-crc-2.png,2026-12-01T12:56:16.850Z
+TC-032,R1,R2-a,,Cards without a model,"1. Open AI Magic › 「My Artwork」
+2. Open the Recent page of every other feature My Artwork lists (not Image to Video, Text to Video, Text to Image or Cinematic Reel Creator)",No card on those pages shows a model tag or an empty line for one,Pass,,"My Artwork lists 5 features: AI Video Enhance, Cinematic Reel Creator, Image to Video, Text to Image, Text to Video; the only other one is AI Video Enhance. Its Recent page (titled 「AI Video Enhance」, 「Manage」): cards 「AI Video Enhance 1201」 (Retry ×2, View Details) and 「AI Video Enhance 1130」 (View) …; no card shows a model tag (no tv_model in the page source at either scroll position) or an empty line for one; every task_area 338 px. (The account's unfinished Enhance tasks raise an 「Unfinished Task」 dialog on the Enhance intro; 「Later」 tapped, nothing resumed.)",screenshots/TC-032-enhance.png screenshots/TC-032-enhance-2.png,2026-12-01T12:58:37.288Z
+TC-033,R1,R2-a,,Cards without a model,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Text to Image」",The Text to Image Recent page shows no model tag on its items (Design 1006 names only I2V and T2V),Pass,,"My Artwork › Text to Image opens its own page (Select, prompt rows 「A blue sailboat on a calm lake at sunset, photo」, 「A red bicycle leaning on a yellow wall, sunny street, photo」 with image tiles, 「Images were created」 notice; tasks made earlier on this account); no model tag or model text on any item (page source has no tv_model and no 「model」/「GPT」/「Sunburst」 text). Q-1 stays as assumed (Design: no tag on Text to Image).",screenshots/TC-033-tti.png,2026-12-01T12:59:20.321Z
+TC-034,R1,R2-a,,Card states,"1. Start an Image to Video template from the Template tab with the photo and tap Generate
+2. Open AI Magic › 「My Artwork」
+3. Tap 「Image to Video」 while it is processing","The processing card (「processing...」, time left, progress bar) shows no model tag
+It is as tall as the other cards",Pass,,"Image to Video › Template tab, template 「Settings」 (first tile, task named 「Breakthrough 1」), bicycle photo, 「Generate for ◆25」; no model picker on the template. AI Magic › My Artwork › Image to Video while processing: card 「Breakthrough 1」 shows 「Processing…」 over the thumbnail, 「9 minutes left…」, progress bar, no model tag (no tv_model in its card); task_area 338 px, the same as the tagged cards below (Custom 11 Seedance 2.0, Custom 10 Happy Horse 1.1 …).",screenshots/TC-034-processing.png,2026-12-01T12:50:20.763Z
+TC-035,R1,R2-a,,Card states,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Image to Video」
+3. Tap 「Manage」","Step 3: every card shows an empty checkbox at its top right
+Step 3: tagged cards keep their model tag and template cards still show none
+Step 3: the page shows 「Select All」 and 「Cancel」 and a 「Delete」 bar
+Step 3: every card keeps its height",Fail,defect,"Edit mode has no 「Select All」 button: tapping 「Select」 (the row's 「Manage」) shows only 「Cancel」 (btnCancelMultiselect) at the top right and a disabled 「Delete」 bar, while the Design draws 「Select All」 / 「Cancel」 (same as R1 on the Sony; same-OS ticket DRA262609-0033, QA Propose Won't Fix, KF-004). Rest of step 3: pass — every card shows an empty checkbox at its top right (task_check_box 79 px, unchecked); tagged cards keep their tags (Seedance 2.0, Happy Horse 1.1, Wan 2.7 …), the template card 「Breakthrough 1」 shows none; every card keeps 338 px (120 dp).",screenshots/TC-035-edit.png,2026-12-01T12:55:20.967Z
+TC-036,R1,R2-a,,Card states,Tap the checkbox of a card with a model tag,"Its checkbox is ticked
+Its model tag still shows, unchanged
+The other cards stay unticked",Pass,,"In edit mode, tapping the checkbox of 「Custom 11」 (Seedance 2.0) ticks it (checked); its tag 「Seedance 2.0」 still shows unchanged; the other cards (Breakthrough 1, Custom 10, Custom 9 …) stay unticked; 「Delete」 becomes enabled. Unticked again afterwards; nothing deleted.",screenshots/TC-036-ticked.png,2026-12-01T12:55:29.837Z
+TC-037,R1,R2-a,,Card states,"1. Tap 「Select All」
+2. Tap 「Deselect All」
+3. Tap 「Cancel」","Step 1: every checkbox is ticked and the button reads 「Deselect All」
+Steps 1–2: every tagged card keeps its tag and template cards show none
+Step 2: every checkbox is empty
+Step 3: the page leaves edit mode and every card shows 「View」 again with the same tags",Fail,defect,"Steps 1–2 cannot be done: edit mode has no 「Select All」 / 「Deselect All」 button (same missing control as TC-035, DRA262609-0033; only 「Cancel」 and 「Delete」). Step 3 (Cancel): pass — the page leaves edit mode, 「Select」 returns, every card shows 「View」 again with the same tags (Seedance 2.0, Happy Horse 1.1, Wan 2.7 …; Breakthrough 1 none). 「Delete」 never tapped.",screenshots/TC-035-edit.png screenshots/TC-037-cancel.png,2026-12-01T12:55:41.422Z
+TC-038,R1,R2-a,,Card states,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Image to Video」","The failed card shows 「Error」 with the caution icon over the thumbnail and 「Retry」
+It still shows the model tag of the chosen model
+It is 120 pt tall",Blocked,test-data,"Needs an Image to Video task that failed: none of the 11 Image to Video tasks of this segment (10 models + 1 template) failed, the account holds none, and Android has no fault switch (KP-003). Parked per the row's note.",,2026-12-01T12:59:20.575Z
+TC-039,R1,R2-a,,Card states,"1. Open AI Magic › 「My Artwork」
+2. Open that feature's Recent page","The card shows the visibility-off icon over the thumbnail and 「View Details」
+It still shows the model tag
+It is 120 pt tall",Blocked,test-data,"Needs an Image or Text to Video task flagged as inappropriate: none of the 9 Text to Video / 11 Image to Video tasks of this segment was flagged and the account (qaapp.pdra, not R1's acda.test7) holds no flagged task; no NSFW input is generated on purpose. Parked per the row's note.",,2026-12-01T12:59:20.698Z
+TC-040,R1,R2-b,,Persistence,"1. Tap ‹ to go back to My Artwork
+2. Tap 「Image to Video」 again
+3. Close the app completely and open it again
+4. Open AI Magic › 「My Artwork」
+5. Tap 「Image to Video」","Step 1: My Artwork shows again
+Steps 2 and 5: every card shows the same model tag as before",Pass,,"Step 1: X/‹ (btnBack) on the Image to Video Recent page returns to AI Magic › My Artwork (rows AI Video Enhance, Cinematic Reel Creator, Image to Video …). Step 2: the Image to Video row again lists the same 12 cards with the same tags: Breakthrough 1 none; Custom 11 Seedance 2.0, 10 Happy Horse 1.1, 9 Wan 2.7, 8 Seedance 2.5, 7 Gemini Omni Flash 1.1, 6 Pixverse V6, 5 Kling O3, 4 Vidu Q2, 3 Veo 3.1, 2 Kling 4.0, 1 Kling 4.0 (2026/11/30, made on this account before R2). Step 3: app force-stopped and relaunched (launch --lang en), Launcher Home. Steps 4–5: AI Magic › My Artwork › Image to Video lists the same 12 cards with exactly the same tags; cards 338 px (120 dp).",screenshots/TC-040-i2v-1.png screenshots/TC-040-step1.png screenshots/TC-040-step2.png screenshots/TC-040-step3.png screenshots/TC-040-step5.png,2026-12-01T13:07:22.143Z
+TC-041,R1,R2-b,,Persistence,"1. Open AI Magic › 「My Artwork」
+2. Open the Image to Video and Text to Video Recent pages
+3. Look at the older cards","Each older card shows either its model tag or no tag line at all
+No card shows an empty tag
+Every card is 120 pt tall",Pass,,"Q-2 recorded for this account: the only task older than the installed build (16.9.0 2611301, installed 2026-12-01 11:07) is Image to Video 「Custom 1」 of 2026/11/30 (made on 2611251), and it shows its tag 「Kling 4.0」 like the new ones; no card shows an empty tag or a blank line, every full card is 338 px (120 dp). Text to Video has only tasks of 2026/12/01 (Custom 1–9, each with its tag). This account (qaapp.pdra) holds no pre-2026-11-26 task, so the 「no tag line」 case of R1 (KF-003) cannot be seen here.",screenshots/TC-040-step5.png screenshots/TC-040-i2v-bottom.png screenshots/TC-041-t2v.png screenshots/TC-041-t2v-bottom.png,2026-12-01T13:08:04.619Z
+TC-042,R1,R2-b,,Appearance,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Image to Video」","The model tag is a grey filled tag with readable text on the dark card, as on the Dark board
+The template card shows no model tag and no line for one, and is as tall as a tagged card, as on the Dark board",Pass,,"Phone switched to dark (cmd uimode night yes; was no), app relaunched in English: AI Magic › My Artwork turns dark; its Image to Video Recent page shows every model tag (Seedance 2.0, Happy Horse 1.1, Wan 2.7, Seedance 2.5 …) as a dark-grey filled rounded tag with light-grey text, clearly readable on the near-black card, as on the Dark board. The template card Breakthrough 1 shows no tag and no line for one (name, then 「View」) and is 338 px tall like the tagged cards. Phone restored to light (night no) after the row.",screenshots/TC-042-myartwork-dark.png screenshots/TC-042-i2v-dark.png,2026-12-01T13:09:21.423Z
+TC-043,R1,R2-b,,Appearance,"1. Open AI Magic › 「My Artwork」
+2. Tap 「Image to Video」","The model tag is a grey filled tag with readable text on the light card, as on the Light board
+The template card shows no model tag and no line for one, and is as tall as a tagged card, as on the Light board",Fail,defect,"The Image to Video Recent page stays dark in the light appearance (as R1, filed DRA262611P0352, cited not re-drafted): phone in light theme (cmd uimode night: no, as found), AI Magic › My Artwork is light (white page, black titles), but its Image to Video Recent page draws the dark page and dark cards, so the tags are the Dark board's dark-grey tag with light-grey text, not the Light board's light card. The tags themselves are readable (Seedance 2.0, Happy Horse 1.1, Wan 2.7, Seedance 2.5 …); the template card Breakthrough 1 has no tag and no empty line and is as tall as the tagged cards (338 px).",screenshots/TC-043-myartwork-light.png screenshots/TC-043-i2v-light.png,2026-12-01T13:08:34.566Z
+TC-044,R1,R2-b,,System Back,Press system Back,My Artwork shows again,Pass,,"On the Image to Video Recent page (from AI Magic › My Artwork), system Back returns to AI Magic › My Artwork (tab 「My Artwork」 selected, credits 1174, Recent strip).",screenshots/TC-044-back.png,2026-12-01T13:10:05.523Z
+TC-045,R1,R2-b,,System Back,Press system Back,"Edit mode closes as with 「Cancel」
+No task is deleted and every card keeps its tag",Pass,,"System Back in edit mode now closes edit mode like 「Cancel」 (changed since R1 on 2611251, where Back left the whole page; filed DRA262611P0355 — Q-5's assumption now holds on 2611301): with 「Select」 tapped and Custom 11 (Seedance 2.0) ticked, Back left edit mode and stayed on the Image to Video Recent page (「Select」 back, checkboxes gone, every card shows 「View」). Nothing deleted: all 12 cards, same tags (Breakthrough 1 none; Custom 11 Seedance 2.0 … Custom 1 Kling 4.0).",screenshots/TC-045-ticked.png screenshots/TC-045-back.png,2026-12-01T13:10:54.815Z
+TC-046,R1,R2-b,,System Back,Press system Back,The Image to Video Recent page shows again with the card's tag unchanged,Pass,,"「View」 on Custom 11 (Seedance 2.0) opens its Image to Video result page (Share Video, YouTube/TikTok/Facebook/More, Full Editor, Save, Description 「The bicycle rolls slowly along the street」, Regenerate, You might also like); system Back returns to the Image to Video Recent page at the top, Custom 11 still tagged 「Seedance 2.0」.",screenshots/TC-046-result.png screenshots/TC-046-back.png,2026-12-01T13:11:26.766Z
+TC-074,R1,R2-b,,Entry › Mine › My Artwork,"1. Tap 「Mine」 in the bottom bar (「Pro」 on a Pro account)
+2. Tap 「My Artwork」
+3. Tap the 「Image to Video」 card row
+4. Tap ‹
+5. Tap the 「Text to Video」 card row
+6. Tap ‹
+7. Tap the 「Text to Image」 card row
+8. Tap ‹
+9. Tap the 「Cinematic Reel Creator」 card row
+10. Tap ‹","Step 2: My Artwork opens with a card row per feature, including 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+Step 3: the Image to Video Recent page opens, titled 「Image to Video」, its cards newest first
+Step 5: the Text to Video Recent page opens, titled 「Text to Video」, its cards newest first
+Step 7: the Text to Image Recent page opens with no model tag on its items (Q-1)
+Step 9: the Cinematic Reel Creator Recent page opens with no model tag and no empty line on any card (R-021)
+Steps 4, 6, 8, 10: My Artwork shows again",Pass,,"Step 1: the 「Pro」 tab (tv_premium) opens Mine (Pro, 1174 Credits, 「My Artwork」, 「Demo Videos」, qaapp.pdra@gmail.com). Step 2: 「My Artwork」 opens a separate page titled 「My Artwork」 (‹ btn_back) with the Recent strip and a row per feature: AI Video Enhance, Cinematic Reel Creator, Image to Video, Text to Image, Text to Video. Step 3: Image to Video Recent page titled 「Image to Video」, newest first (Breakthrough 1, Custom 11 Seedance 2.0 …). Step 5: Text to Video Recent page titled 「Text to Video」, newest first (Custom 9 Kling O3, 8 …). Step 7: the Text to Image page (Select, prompt rows sailboat / red bicycle with image tiles) shows no model tag or model text (Q-1). Step 9: Cinematic Reel Creator Recent page (Micro Cinema 05–01) with no tag (no tv_model) and no empty line (date, name, then 「View」). Steps 4, 6, 8, 10: ‹ / X (btnBack, Text to Image iv_close) return to the My Artwork page each time.",screenshots/TC-074-mine.png screenshots/TC-074-myartwork.png screenshots/TC-074-i2v.png screenshots/TC-074-t2v.png screenshots/TC-074-tti.png screenshots/TC-074-crc.png screenshots/TC-074-back.png,2026-12-01T13:13:08.550Z
+TC-075,R1,R2-b,,Entry › Mine › My Artwork,"1. Tap 「Mine」 in the bottom bar (「Pro」 on a Pro account)
+2. Tap 「My Artwork」
+3. Tap the 「Image to Video」 card row
+4. Read the tag of every Image to Video card
+5. Tap ‹
+6. Tap the 「Text to Video」 card row
+7. Read the tag of every Text to Video card","Step 4: each card's tag reads the model its own task was generated with (as recorded in TC-003, TC-006 – TC-014), written as the model picker names it
+Step 4: the template card shows no tag and no empty line
+Step 4: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall
+Step 7: each card's tag reads the model its own task was generated with (as recorded in TC-016, TC-019 – TC-026), written as the model picker names it
+Step 7: the template card shows no tag and no empty line
+Step 7: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Step 4 (Pro › My Artwork › Image to Video, 12 cards): each tag is the model its task used in R2-a, named as the picker names it: Custom 11 Seedance 2.0, 10 Happy Horse 1.1, 9 Wan 2.7, 8 Seedance 2.5, 7 Gemini Omni Flash 1.1, 6 Pixverse V6, 5 Kling O3, 4 Vidu Q2, 3 Veo 3.1, 2 Kling 4.0 (and the older Custom 1 Kling 4.0 of 11/30); template card Breakthrough 1 has no tag and no empty line; every tag one line, no 「…」 needed (longest 「Gemini Omni Flash 1.1」 x 372–698, 「View」 starts at x 832), every card 338 px (120 dp at 450 dpi). Step 7 (Text to Video, 9 cards): Custom 1 Kling 4.0, 2 Wan 3.0, 3 Seedance 2.5, 4 Seedance 2.0, 5 Gemini Omni Flash, 6 Happy Horse 1.1, 7 Wan 2.7, 8 Veo 3.1, 9 Kling O3, picker names, one line each clear of 「View」 (longest 「Gemini Omni Flash」 ends x 652), cards 338 px. No Text to Video template task exists (TC-030 Blocked: the build has no T2V template), so that check has nothing to read.",screenshots/TC-075-i2v.png screenshots/TC-075-i2v-bottom.png screenshots/TC-075-t2v.png screenshots/TC-075-t2v-bottom.png,2026-12-01T13:14:14.468Z
+TC-076,R1,R2-b,,Entry › Mine › My Artwork,"1. Tap 「Mine」 in the bottom bar (「Pro」 on a Pro account)
+2. Tap 「My Artwork」
+3. Tap the 「Image to Video」 card row
+4. Tap the model tag of a card
+5. Tap 「View」 on a tagged card
+6. Tap ‹ on the result page
+7. Tap 「Manage」
+8. Tap the checkbox of a tagged card
+9. Tap 「Select All」
+10. Tap 「Deselect All」
+11. Tap 「Cancel」
+12. Tap ‹
+13. Tap the 「Text to Video」 card row
+14. Tap 「View」 on a tagged card
+15. Tap ‹ on the result page
+16. Tap ‹
+17. Tap the 「Text to Image」 card row
+18. Tap a Text to Image item
+19. Tap ‹ on its preview page","Step 4: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Steps 5, 14, 18: the result (preview) page of that task opens with no error
+Steps 6, 15, 19: the Recent page shows again and every card keeps its tag (Text to Image: none)
+Step 7: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 8: that checkbox is ticked and the tag still shows
+Step 9: every checkbox is ticked and the button reads 「Deselect All」
+Step 10: every checkbox is empty
+Step 11: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,defect,"Closing a Text to Image item's preview skips its Recent page (step 19): X (iv_close) on the sailboat preview returns to the My Artwork page, not the Text to Image list (as R1, filed DRA262611P0353, cited). Step 4 also differs: tapping the model tag 「Seedance 2.0」 of Custom 11 opens its result page (whole card is one tap target, KF-002; filed to PM as DRA262611P0356). Steps 9–10 not possible: edit mode has no 「Select All」 / 「Deselect All」 (DRA262609-0033, KF-004). Passing steps: 1–3 Pro › My Artwork › Image to Video; 5 「View」 on Custom 11 opens its result page (Share Video, Full Editor, Save, Regenerate); 6 ‹ (back_button) returns, 「Seedance 2.0」 kept; 7 「Select」: empty checkbox on every card, 「Cancel」, disabled 「Delete」 bar, tags kept; 8 Custom 11 ticked, tag still shown; 11 「Cancel」: edit mode closes, every card 「View」, same tags; 12 ‹ to My Artwork; 13–15 Text to Video › 「View」 on Custom 9 (Kling O3) opens its result (「A red kite flying over a sunny beach」), ‹ returns, 「Kling O3」 kept; 16 ‹ to My Artwork; 17–18 Text to Image page, sailboat item opens its preview (Description, Add to Timeline, Image to Video). No ⋯ / filter / tab / Share on the Recent page; no error, crash or blank screen.",screenshots/TC-076-tagtap.png screenshots/TC-076-view.png screenshots/TC-076-edit.png screenshots/TC-076-ticked.png screenshots/TC-076-t2v-view.png screenshots/TC-076-tti.png screenshots/TC-076-tti-preview.png screenshots/TC-076-tti-close.png,2026-12-01T13:16:14.795Z
+TC-077,R1,R2-b,,Entry › Mine › My Artwork,"1. Tap 「Mine」 in the bottom bar (「Pro」 on a Pro account)
+2. Tap 「My Artwork」
+3. Tap the 「Image to Video」 card row
+4. Tap 「View」 on a tagged card
+5. Press system Back
+6. Tap 「Manage」
+7. Tap the checkbox of a card
+8. Press system Back
+9. Press system Back
+10. Tap 「Mine」 in the bottom bar (「Pro」 on a Pro account)
+11. Tap 「My Artwork」
+12. Tap the 「Image to Video」 card row
+13. Tap ‹ on the Recent tasks","Step 5: the Recent tasks show again with the tags unchanged
+Step 8: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 9: My Artwork shows again
+Step 13: My Artwork shows again",Pass,,"Steps 1–3: Pro › 「My Artwork」 › Image to Video. Step 4: 「View」 on Custom 11 opens its result page. Step 5: system Back returns to the Recent tasks, tags unchanged (Custom 11 Seedance 2.0 …). Steps 6–7: 「Select」, Custom 11 ticked. Step 8: system Back closes edit mode like 「Cancel」 and stays on the Recent page (「Select」 back, no checkboxes; on 2611301 — in R1 on 2611251 it left the page, DRA262611P0355, O-1); nothing deleted, same tags. Step 9: system Back returns to the My Artwork page. Step 10: the My Artwork page has no bottom bar, so its ‹ (btn_back) went to Mine and 「Pro」 (tv_premium) was tapped there. Steps 11–12: 「My Artwork」 › Image to Video lists the same 12 cards with the same tags. Step 13: ‹ (btnBack) returns to My Artwork.",screenshots/TC-077-s5.png screenshots/TC-077-s8.png screenshots/TC-077-s9.png screenshots/TC-077-s13.png,2026-12-01T13:17:54.987Z
+TC-078,R1,R2-b,,Entry › Home › ☰ › My Artwork,"1. Open Home
+2. Tap ☰ at the top left
+3. Tap 「My Artwork」
+4. Tap the 「Image to Video」 card row
+5. Tap ‹
+6. Tap the 「Text to Video」 card row
+7. Tap ‹
+8. Tap the 「Text to Image」 card row
+9. Tap ‹
+10. Tap the 「Cinematic Reel Creator」 card row
+11. Tap ‹","Step 3: My Artwork opens with a card row per feature, including 「Cinematic Reel Creator」, 「Text to Video」, 「Image to Video」 and 「Text to Image」
+Step 4: the Image to Video Recent page opens, titled 「Image to Video」, its cards newest first
+Step 6: the Text to Video Recent page opens, titled 「Text to Video」, its cards newest first
+Step 8: the Text to Image Recent page opens with no model tag on its items (Q-1)
+Step 10: the Cinematic Reel Creator Recent page opens with no model tag and no empty line on any card (R-021)
+Steps 5, 7, 9, 11: My Artwork shows again",Pass,,"Step 2: Home ☰ (iv_menu) opens Menu (Tutorials & Tips, My Artwork, Produced Videos, Demo Videos, Notification, Settings, Remove AIGC Watermark, Preferences …). Step 3: 「My Artwork」 switches to the Launcher's AI Magic › 「My Artwork」 tab (as R1; not the separate page Mine opens) with rows AI Video Enhance, Cinematic Reel Creator, Image to Video, Text to Image, Text to Video. Step 4: Image to Video Recent page titled 「Image to Video」, newest first (Breakthrough 1, Custom 11 Seedance 2.0, 10 Happy Horse 1.1 …). Step 6: Text to Video, newest first (Custom 9 Kling O3, 8 Veo 3.1 …). Step 8: Text to Image page (sailboat, red bicycle prompts) with no model tag. Step 10: Cinematic Reel Creator Recent page (Micro Cinema 05–01) with no tag and no empty line. Steps 5, 7, 9, 11: X / ‹ (btnBack, Text to Image iv_close) return to AI Magic › My Artwork each time.",screenshots/TC-078-menu.png screenshots/TC-078-myartwork.png screenshots/TC-078-ImagetoVideo.png screenshots/TC-078-TexttoVideo.png screenshots/TC-078-TexttoImage.png screenshots/TC-078-CinematicReelCreator.png,2026-12-01T13:19:23.471Z
+TC-079,R1,R2-b,,Entry › Home › ☰ › My Artwork,"1. Open Home
+2. Tap ☰ at the top left
+3. Tap 「My Artwork」
+4. Tap the 「Image to Video」 card row
+5. Read the tag of every Image to Video card
+6. Tap ‹
+7. Tap the 「Text to Video」 card row
+8. Read the tag of every Text to Video card","Step 5: each card's tag reads the model its own task was generated with (as recorded in TC-003, TC-006 – TC-014), written as the model picker names it
+Step 5: the template card shows no tag and no empty line
+Step 5: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall
+Step 8: each card's tag reads the model its own task was generated with (as recorded in TC-016, TC-019 – TC-026), written as the model picker names it
+Step 8: the template card shows no tag and no empty line
+Step 8: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Home ☰ › My Artwork (AI Magic's My Artwork tab). Step 5 Image to Video: Breakthrough 1 (template) no tag and no empty line; Custom 11 Seedance 2.0, 10 Happy Horse 1.1, 9 Wan 2.7, 8 Seedance 2.5, 7 Gemini Omni Flash 1.1, 6 Pixverse V6, 5 Kling O3, 4 Vidu Q2, 3 Veo 3.1, 2 Kling 4.0, 1 Kling 4.0 (11/30) — each the model its task used in R2-a, named as the picker names it; one line each, no 「…」 needed (longest 「Gemini Omni Flash 1.1」 x 372–698, 「View」 from x 832); cards 338 px (120 dp). Step 8 Text to Video: Custom 9 Kling O3, 8 Veo 3.1, 7 Wan 2.7, 6 Happy Horse 1.1, 5 Gemini Omni Flash, 4 Seedance 2.0, 3 Seedance 2.5, 2 Wan 3.0, 1 Kling 4.0 — the models of TC-016, TC-019 – TC-026 with the T2V picker names; one line each clear of 「View」 (longest ends x 652); cards 338 px; no Text to Video template task exists (TC-030 Blocked: no T2V template in the build). Identical to the primary entry.",screenshots/TC-079-i2v.png screenshots/TC-079-i2v-bottom.png screenshots/TC-079-t2v.png screenshots/TC-079-t2v-bottom.png,2026-12-01T13:20:41.826Z
+TC-080,R1,R2-b,,Entry › Home › ☰ › My Artwork,"1. Open Home
+2. Tap ☰ at the top left
+3. Tap 「My Artwork」
+4. Tap the 「Image to Video」 card row
+5. Tap the model tag of a card
+6. Tap 「View」 on a tagged card
+7. Tap ‹ on the result page
+8. Tap 「Manage」
+9. Tap the checkbox of a tagged card
+10. Tap 「Select All」
+11. Tap 「Deselect All」
+12. Tap 「Cancel」
+13. Tap ‹
+14. Tap the 「Text to Video」 card row
+15. Tap 「View」 on a tagged card
+16. Tap ‹ on the result page
+17. Tap ‹
+18. Tap the 「Text to Image」 card row
+19. Tap a Text to Image item
+20. Tap ‹ on its preview page","Step 5: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Steps 6, 15, 19: the result (preview) page of that task opens with no error
+Steps 7, 16, 20: the Recent page shows again and every card keeps its tag (Text to Image: none)
+Step 8: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 9: that checkbox is ticked and the tag still shows
+Step 10: every checkbox is ticked and the button reads 「Deselect All」
+Step 11: every checkbox is empty
+Step 12: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,defect,"Closing a Text to Image item's preview skips its Recent page here too (step 20): X (iv_close) on the sailboat preview returns to AI Magic › My Artwork, not the Text to Image list (DRA262611P0353, cited). Step 5: tapping the tag 「Seedance 2.0」 of Custom 11 opens its result page (whole card one tap target, KF-002, DRA262611P0356). Steps 10–11 not possible: no 「Select All」 / 「Deselect All」 (DRA262609-0033). Passing steps: 1–4 Home ☰ › My Artwork (AI Magic's My Artwork tab) › Image to Video; 6 「View」 on Custom 11 opens its result (Share Video, Full Editor, Save, Regenerate; 「View」 on the template card Breakthrough 1 was also opened once, no error); 7 ‹ (back_button) returns, tag kept; 8 「Select」: empty checkbox on every card, 「Cancel」, disabled 「Delete」, tags kept; 9 Custom 11 ticked, tag shown; 12 「Cancel」 closes edit mode, 「View」 on every card, same tags; 13 ‹ to My Artwork; 14–16 Text to Video: 「View」 on Custom 9 (Kling O3) opens its result, ‹ returns with 「Kling O3」 kept; 17 ‹ to My Artwork; 18–19 Text to Image page, sailboat item opens its preview. No ⋯ / filter / tab / Share; no error, crash or blank screen.",screenshots/TC-080-i2v-tagtap.png screenshots/TC-080-i2v-view2.png screenshots/TC-080-i2v-ticked2.png screenshots/TC-080-t2v-view.png screenshots/TC-080-tti-preview.png screenshots/TC-080-tti-close.png,2026-12-01T13:23:17.748Z
+TC-081,R1,R2-b,,Entry › Home › ☰ › My Artwork,"1. Open Home
+2. Tap ☰ at the top left
+3. Tap 「My Artwork」
+4. Tap the 「Image to Video」 card row
+5. Tap 「View」 on a tagged card
+6. Press system Back
+7. Tap 「Manage」
+8. Tap the checkbox of a card
+9. Press system Back
+10. Press system Back
+11. Press system Back
+12. Open Home
+13. Tap ☰ at the top left
+14. Tap 「My Artwork」
+15. Tap the 「Image to Video」 card row
+16. Tap ‹ on the Recent tasks
+17. Leave My Artwork with its ‹","Step 6: the Recent tasks show again with the tags unchanged
+Step 9: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 10: My Artwork shows again
+Step 11: the ☰ page shows again
+Step 16: My Artwork shows again
+Step 17: the ☰ page shows again",Fail,question,"The ☰ › 「My Artwork」 entry opens the AI Magic › My Artwork tab, which has no ‹ and no way back to the ☰ Menu: system Back from it goes to Home with the Menu closed (step 11) and step 17 has no ‹ to tap (as R1; filed to PM as DRA262611P0350, cited). Steps 1–5: Home ☰ › My Artwork › Image to Video › 「View」 on Custom 11 opens its result. Step 6: Back returns to the Recent tasks, 「Seedance 2.0」 kept. Steps 7–8: 「Select」, Custom 11 ticked. Step 9: system Back now closes edit mode like 「Cancel」 and stays on the Recent page (changed since R1, DRA262611P0355, O-1); nothing deleted, same tags. Step 10: Back returns to My Artwork. Steps 12–16: Home ☰ › My Artwork › Image to Video › ‹ (btnBack) returns to My Artwork.",screenshots/TC-081-s6.png screenshots/TC-081-s9.png screenshots/TC-081-s10.png screenshots/TC-081-s11.png screenshots/TC-081-s16.png,2026-12-01T13:24:46.117Z
+TC-082,R1,R2-b,,Entry › AI Magic › Image to Video › Recent tasks,"1. Open AI Magic › 「Image to Video」
+2. Open the page's Recent tasks (its history or 「Recent」 control)","Step 1: the 「Image to Video」 page opens with no error
+Step 2: the Image to Video Recent tasks open, titled 「Image to Video」, newest first
+Step 2: they list every Image to Video task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Step 1: AI Magic › 「Image to Video」 opens the tool (「Try It Now」 intro closed, 「Don't show again」 unticked; Custom / Template tabs, Model Kling 4.0, prompt, Duration 5s, credits 1174) with no error. Step 2: its history icon (ivHistory, content-desc 「Image to Video」, red dot) opens the Recent tasks titled 「Image to Video」, newest first, listing all 12 Image to Video tasks of the account (the template task Breakthrough 1 made from the Template tab and Custom 1 of 11/30 included), tags identical to the primary entry.",screenshots/TC-082-tool.png screenshots/TC-082-recent.png,2026-12-01T13:25:44.881Z
+TC-083,R1,R2-b,,Entry › AI Magic › Image to Video › Recent tasks,"1. Open AI Magic › 「Image to Video」
+2. Open the page's Recent tasks (its history or 「Recent」 control)
+3. Read the tag of every Image to Video card","Step 3: each card's tag reads the model its own task was generated with (as recorded in TC-003, TC-006 – TC-014), written as the model picker names it
+Step 3: the template card shows no tag and no empty line
+Step 3: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"AI Magic › Image to Video › history icon: Breakthrough 1 (template) no tag and no empty line; Custom 11 Seedance 2.0, 10 Happy Horse 1.1, 9 Wan 2.7, 8 Seedance 2.5, 7 Gemini Omni Flash 1.1, 6 Pixverse V6, 5 Kling O3, 4 Vidu Q2, 3 Veo 3.1, 2 Kling 4.0, 1 Kling 4.0 (11/30) — each the model its task used in R2-a, named as the picker names it; one line each, no 「…」 needed (longest 「Gemini Omni Flash 1.1」 x 372–698, 「View」 from x 832); cards 338 px (120 dp). Identical to AI Magic › My Artwork. (Read in the same visit as TC-082.)",screenshots/TC-082-recent.png screenshots/TC-083-recent-bottom.png,2026-12-01T13:25:45.144Z
+TC-084,R1,R2-b,,Entry › AI Magic › Image to Video › Recent tasks,"1. Open AI Magic › 「Image to Video」
+2. Open the page's Recent tasks (its history or 「Recent」 control)
+3. Tap the model tag of a card
+4. Tap 「View」 on a tagged card
+5. Tap ‹ on the result page
+6. Tap 「Manage」
+7. Tap the checkbox of a tagged card
+8. Tap 「Select All」
+9. Tap 「Deselect All」
+10. Tap 「Cancel」","Step 3: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 4: the result page of that task opens with no error
+Step 5: the Recent tasks show again and the card keeps its tag
+Step 6: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 7: that checkbox is ticked and the tag still shows
+Step 8: every checkbox is ticked and the button reads 「Deselect All」
+Step 9: every checkbox is empty
+Step 10: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 3 expects nothing to open): the tag 「Seedance 2.0」 of Custom 11 opened its result page, the whole card is one tap target (KF-002; filed to PM as DRA262611P0356, cited). Steps 8–9 not possible: no 「Select All」 / 「Deselect All」 in edit mode (DRA262609-0033, cited). Step 4: 「View」 on Custom 11 opens its result page (Share Video, Full Editor, Save, Regenerate, prompt). Step 5: ‹ (back_button) returns, 「Seedance 2.0」 kept. Step 6: 「Select」: 4 visible empty checkboxes, 「Cancel」, disabled 「Delete」 bar, tags kept. Step 7: Custom 11 ticked, tag still shown. Step 10: 「Cancel」 closes edit mode, 「View」 on every card, same tags. No ⋯ / filter / tab / Share; no error or crash.",screenshots/TC-084-tagtap.png screenshots/TC-084-view.png screenshots/TC-084-ticked.png,2026-12-01T13:26:32.548Z
+TC-085,R1,R2-b,,Entry › AI Magic › Image to Video › Recent tasks,"1. Open AI Magic › 「Image to Video」
+2. Open the page's Recent tasks (its history or 「Recent」 control)
+3. Tap 「View」 on a tagged card
+4. Press system Back
+5. Tap 「Manage」
+6. Tap the checkbox of a card
+7. Press system Back
+8. Press system Back
+9. Press system Back
+10. Open AI Magic › 「Image to Video」
+11. Open the page's Recent tasks (its history or 「Recent」 control)
+12. Tap ‹ on the Recent tasks
+13. Tap ‹ on the 「Image to Video」 page","Step 4: the Recent tasks show again with the tags unchanged
+Step 7: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 8: the 「Image to Video」 page shows again
+Step 9: AI Magic shows again
+Step 12: the 「Image to Video」 page shows again
+Step 13: AI Magic shows again",Pass,,"Steps 1–3: AI Magic › Image to Video › history icon › 「View」 on Custom 11 opens its result. Step 4: system Back returns to the Recent tasks, tags unchanged (「Seedance 2.0」 …). Steps 5–6: 「Select」, Custom 11 ticked. Step 7: system Back closes edit mode like 「Cancel」 and stays on the Recent tasks (no checkboxes, 「Select」 back; changed since R1, where it left the page — DRA262611P0355, O-1); nothing deleted, same tags. Step 8: Back returns to the 「Image to Video」 tool page. Step 9: Back returns to AI Magic. Steps 10–11: AI Magic › Image to Video (「Try It Now」 intro again, closed) › history. Step 12: ‹ (btnBack) returns to the tool page. Step 13: ‹ (ivBack) returns to AI Magic.",screenshots/TC-085-b1.png screenshots/TC-085-b2.png screenshots/TC-085-b3.png screenshots/TC-085-b4.png screenshots/TC-085-s12.png screenshots/TC-085-s13.png,2026-12-01T13:27:45.416Z
+TC-086,R1,R2-b,,Entry › AI Magic › Text to Video › Recent tasks,"1. Open AI Magic › 「Text to Video」
+2. Open the page's Recent tasks (its history or 「Recent」 control)","Step 1: the 「Text to Video」 page opens with no error
+Step 2: the Text to Video Recent tasks open, titled 「Text to Video」, newest first
+Step 2: they list every Text to Video task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Step 1: AI Magic › 「Text To Video」 opens the tool (「Try It Now」 intro closed; Model Kling 4.0, prompt box, 9:16 5s 1080p On, Generate ◆70; top bar: home icon, credits 1174, history icon iv_history with red dot) with no error. Step 2: the history icon opens the Recent tasks titled 「Text to Video」, newest first, listing all 9 Text to Video tasks of the account (Custom 9 … Custom 1), tags identical to the primary entry.",screenshots/TC-086-tool.png screenshots/TC-086-recent.png,2026-12-01T13:28:35.618Z
+TC-087,R1,R2-b,,Entry › AI Magic › Text to Video › Recent tasks,"1. Open AI Magic › 「Text to Video」
+2. Open the page's Recent tasks (its history or 「Recent」 control)
+3. Read the tag of every Text to Video card","Step 3: each card's tag reads the model its own task was generated with (as recorded in TC-016, TC-019 – TC-026), written as the model picker names it
+Step 3: the template card shows no tag and no empty line
+Step 3: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"AI Magic › Text To Video › history icon: Custom 9 Kling O3, 8 Veo 3.1, 7 Wan 2.7, 6 Happy Horse 1.1, 5 Gemini Omni Flash, 4 Seedance 2.0, 3 Seedance 2.5, 2 Wan 3.0, 1 Kling 4.0 — the models of TC-016, TC-019 – TC-026 with the T2V picker names; one line each clear of 「View」 (longest ends x 652); cards 338 px; no Text to Video template task exists (TC-030 Blocked: no T2V template in the build). Identical to AI Magic › My Artwork (read in the same visit as TC-086).",screenshots/TC-086-recent.png screenshots/TC-087-recent-bottom.png,2026-12-01T13:28:35.880Z
+TC-088,R1,R2-b,,Entry › AI Magic › Text to Video › Recent tasks,"1. Open AI Magic › 「Text to Video」
+2. Open the page's Recent tasks (its history or 「Recent」 control)
+3. Tap the model tag of a card
+4. Tap 「View」 on a tagged card
+5. Tap ‹ on the result page
+6. Tap 「Manage」
+7. Tap the checkbox of a tagged card
+8. Tap 「Select All」
+9. Tap 「Deselect All」
+10. Tap 「Cancel」","Step 3: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 4: the result page of that task opens with no error
+Step 5: the Recent tasks show again and the card keeps its tag
+Step 6: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 7: that checkbox is ticked and the tag still shows
+Step 8: every checkbox is ticked and the button reads 「Deselect All」
+Step 9: every checkbox is empty
+Step 10: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 3 expects nothing to open): the tag 「Kling O3」 of Custom 9 opened its result page, the whole card is one tap target (KF-002; DRA262611P0356, cited). Steps 8–9 not possible: no 「Select All」 / 「Deselect All」 (DRA262609-0033, cited). Step 4: 「View」 on Custom 9 opens its result page (「A red kite flying over a sunny beach」, Full Editor, Save, Regenerate). Step 5: ‹ returns, 「Kling O3」 kept. Step 6: 「Select」: empty checkboxes, 「Cancel」, disabled 「Delete」, tags kept. Step 7: Custom 9 ticked, tag shown. Step 10: 「Cancel」 back to 「View」 on every card, same tags. No ⋯ / filter / tab / Share; no error or crash.",screenshots/TC-088-tagtap.png screenshots/TC-088-view.png screenshots/TC-088-ticked.png,2026-12-01T13:29:19.577Z
+TC-089,R1,R2-b,,Entry › AI Magic › Text to Video › Recent tasks,"1. Open AI Magic › 「Text to Video」
+2. Open the page's Recent tasks (its history or 「Recent」 control)
+3. Tap 「View」 on a tagged card
+4. Press system Back
+5. Tap 「Manage」
+6. Tap the checkbox of a card
+7. Press system Back
+8. Press system Back
+9. Press system Back
+10. Open AI Magic › 「Text to Video」
+11. Open the page's Recent tasks (its history or 「Recent」 control)
+12. Tap ‹ on the Recent tasks
+13. Tap ‹ on the 「Text to Video」 page","Step 4: the Recent tasks show again with the tags unchanged
+Step 7: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 8: the 「Text to Video」 page shows again
+Step 9: AI Magic shows again
+Step 12: the 「Text to Video」 page shows again
+Step 13: AI Magic shows again",Pass,,"Steps 1–3: AI Magic › Text To Video › history › 「View」 on Custom 8 (Veo 3.1) opens its result. Step 4: system Back returns to the Recent tasks, tags unchanged. Steps 5–6: 「Select」, Custom 8 ticked. Step 7: system Back closes edit mode like 「Cancel」 and stays on the Recent tasks (changed since R1 — DRA262611P0355, O-1); nothing deleted, same tags. Step 8: Back returns to the 「Text To Video」 tool page. Step 9: Back returns to AI Magic. Steps 10–11: Text To Video (「Try It Now」 closed) › history. Step 12: ‹ (btnBack) returns to the tool page. Step 13: the tool page has no ‹, only a home icon (iv_home) at top left, which returns to AI Magic (as R1).",screenshots/TC-089-b1.png screenshots/TC-089-b2.png screenshots/TC-089-b3.png screenshots/TC-089-b4.png screenshots/TC-089-s12.png screenshots/TC-089-s13.png,2026-12-01T13:30:27.443Z
+TC-090,R1,R2-b,,Entry › AI Magic › Text to Image › Recent tasks,"1. Open AI Magic › 「Text to Image」
+2. Open the page's Recent tasks (its history or 「Recent」 control)","Step 1: the 「Text to Image」 page opens with no error
+Step 2: the Text to Image Recent tasks open, titled 「Text to Image」, newest first
+Step 2: they list every Text to Image task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Step 1: AI Magic › 「Text to Image」 opens the tool (no intro; credits 1174, Model 「GPT-Image-2.6 Sunburst」, prompt, reference images, Aspect Ratio, Resolution, 「Generate image ~ 3」, history icon) with no error. Step 2: the history icon opens the Recent tasks titled 「Text to Image」 (cloud notice, 「Manage」, group 「Nov 30」), newest first: sailboat (「A blue sailboat on a calm lake at sunset, photo」), then red bicycle — the account's 2 Text to Image tasks (made before this run, not from here); no model tag or model name in the page source (Q-1).",screenshots/TC-090-tool.png screenshots/TC-090-recent.png,2026-12-01T13:31:02.444Z
+TC-091,R1,R2-b,,Entry › AI Magic › Text to Image › Recent tasks,"1. Open AI Magic › 「Text to Image」
+2. Open the page's Recent tasks (its history or 「Recent」 control)
+3. Tap a Text to Image item
+4. Tap ‹ on its preview page","Step 3: its preview (result) page opens with no error
+Step 4: the Text to Image Recent tasks show again, with no model tag on any item (Q-1)
+Every step: the app responds with no error, crash, freeze or empty screen",Pass,,"Step 3: tapping the sailboat item opens its preview (image, thumbnail strip, Description with the prompt, download / share / report, 「Add to Timeline」, 「Image to Video」) with no error. Step 4: X (iv_close) returns to the Text to Image Recent tasks (from the tool's history the close does go back to the list), no model tag on any item (no model text in the page source, Q-1). Other controls pressed once: the 「Nov 30」 chevron collapses the group (0 items) and expands it (2); 「Manage」 opens edit mode with 「Select All」 / 「Cancel」, 「Select All」 turns into 「Deselect All」, 「Deselect All」 back to 「Select All」, 「Cancel」 leaves edit mode (nothing deleted); the copy icon on the sailboat prompt returns to the Text to Image tool with that prompt filled in (cleared with 「Clear」, nothing generated). No error, crash or blank screen.",screenshots/TC-091-preview.png screenshots/TC-091-close.png screenshots/TC-091-manage.png screenshots/TC-091-copy.png,2026-12-01T13:32:03.547Z
+TC-092,R1,R2-b,,Entry › AI Magic › Text to Image › Recent tasks,"1. Open AI Magic › 「Text to Image」
+2. Open the page's Recent tasks (its history or 「Recent」 control)
+3. Tap a Text to Image item
+4. Press system Back
+5. Press system Back
+6. Press system Back
+7. Open AI Magic › 「Text to Image」
+8. Open the page's Recent tasks (its history or 「Recent」 control)
+9. Tap ‹ on the Recent tasks
+10. Tap ‹ on the 「Text to Image」 page","Step 4: the Recent tasks show again with the tags unchanged
+Step 5: the 「Text to Image」 page shows again
+Step 6: AI Magic shows again
+Step 9: the 「Text to Image」 page shows again
+Step 10: AI Magic shows again",Pass,,"Step 3: the sailboat item's preview opens. Step 4: system Back returns to the Text to Image Recent tasks (no model tag, 「Manage」, 「Nov 30」). Step 5: Back returns to the 「Text to Image」 tool page. Step 6: Back returns to AI Magic. Steps 7–10: AI Magic › Text to Image › history › X (iv_close) returns to the tool page, its X (iv_close) to AI Magic.",screenshots/TC-092-b1.png screenshots/TC-092-b2.png screenshots/TC-092-b3.png screenshots/TC-092-s9.png screenshots/TC-092-s10.png,2026-12-01T13:33:40.708Z
+TC-093,R1,R2-b,,Entry › Editor › Global › AI Magic › Image to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Image to Video」
+4. Open the page's Recent tasks (its history or 「Recent」 control)","Step 3: the 「Image to Video」 page opens with no error
+Step 4: the Image to Video Recent tasks open, titled 「Image to Video」, newest first
+Step 4: they list every Image to Video task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Step 1: 「Project 12-01(2)」 (1:1, 5 s: bicycle photo on the main track, a photo on the overlay track) opened from the Project tab, nothing selected. Step 2: the global toolbar's 「AI Magic」 (after Sticker; toolbar swiped left) opens a sheet: Image to Video, Text to Video, AI Art, Text to Image, Text to Speech, AI Music Generator, Talking Avatar, Cinematic Reel Creator, Video Edit by Chat. Step 3: 「Image to Video」 opens the tool (Custom / Template, Kling 4.0, credits 1174; no intro) with no error. Step 4: its history icon opens the Recent tasks titled 「Image to Video」, newest first, listing all 12 Image to Video tasks of the account (none started from the editor), tags identical to the primary entry.",screenshots/TC-093-editor.png screenshots/TC-093-aimagic.png screenshots/TC-093-tool.png screenshots/TC-093-recent.png,2026-12-01T13:35:07.898Z
+TC-094,R1,R2-b,,Entry › Editor › Global › AI Magic › Image to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Image to Video」
+4. Open the page's Recent tasks (its history or 「Recent」 control)
+5. Read the tag of every Image to Video card","Step 5: each card's tag reads the model its own task was generated with (as recorded in TC-003, TC-006 – TC-014), written as the model picker names it
+Step 5: the template card shows no tag and no empty line
+Step 5: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Editor › AI Magic › Image to Video › history: Breakthrough 1 (template) no tag and no empty line; Custom 11 Seedance 2.0, 10 Happy Horse 1.1, 9 Wan 2.7, 8 Seedance 2.5, 7 Gemini Omni Flash 1.1, 6 Pixverse V6, 5 Kling O3, 4 Vidu Q2, 3 Veo 3.1, 2 Kling 4.0, 1 Kling 4.0 (11/30) — each the model its task used in R2-a, named as the picker names it; one line each, no 「…」 needed (longest 「Gemini Omni Flash 1.1」 x 372–698, 「View」 from x 832); cards 338 px (120 dp). Identical to the primary entry (read in the same visit as TC-093).",screenshots/TC-093-recent.png screenshots/TC-094-bottom.png,2026-12-01T13:35:08.172Z
+TC-095,R1,R2-b,,Entry › Editor › Global › AI Magic › Image to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Image to Video」
+4. Open the page's Recent tasks (its history or 「Recent」 control)
+5. Tap the model tag of a card
+6. Tap 「View」 on a tagged card
+7. Tap ‹ on the result page
+8. Tap 「Manage」
+9. Tap the checkbox of a tagged card
+10. Tap 「Select All」
+11. Tap 「Deselect All」
+12. Tap 「Cancel」","Step 5: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 6: the result page of that task opens with no error
+Step 7: the Recent tasks show again and the card keeps its tag
+Step 8: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 9: that checkbox is ticked and the tag still shows
+Step 10: every checkbox is ticked and the button reads 「Deselect All」
+Step 11: every checkbox is empty
+Step 12: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 5 expects nothing to open): the tag 「Seedance 2.0」 of Custom 11 opened its result page, the whole card is one tap target (KF-002; DRA262611P0356, cited). Steps 10–11 not possible: no 「Select All」 / 「Deselect All」 (DRA262609-0033, cited). Step 6: 「View」 on Custom 11 opens its result page (Share Video, Full Editor, Save, Regenerate; no 「Add to Timeline」 from this editor entry). Step 7: ‹ returns, 「Seedance 2.0」 kept. Step 8: 「Select」: empty checkboxes, 「Cancel」, disabled 「Delete」, tags kept. Step 9: Custom 11 ticked, tag shown. Step 12: 「Cancel」 back to 「View」 on every card, same tags. No ⋯ / filter / tab / Share; no error or crash.",screenshots/TC-095-tagtap.png screenshots/TC-095-view.png screenshots/TC-095-ticked.png,2026-12-01T13:35:51.018Z
+TC-096,R1,R2-b,,Entry › Editor › Global › AI Magic › Image to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Image to Video」
+4. Add the photo
+5. Pick the model 「Vidu Q2」
+6. Tap Generate and wait until it finishes
+7. Back on the 「Image to Video」 page, open its Recent tasks (its history or 「Recent」 control)
+8. Tap 「View」 on the new task (Text to Image: tap the new item)
+9. Tap ‹ on the result page
+10. Tap ‹ on the Recent tasks
+11. Tap ‹ on the 「Image to Video」 page","Step 5: 「Vidu Q2」 is selected
+Step 7: the new task is listed first and its tag reads 「Vidu Q2」
+Step 8: the result page of the new task opens with no error
+Step 9: the Recent tasks show again
+Step 10: the 「Image to Video」 page shows again
+Step 11: the editor shows again with the project as it was (nothing added to or removed from the timeline)",Pass,,"Steps 1–4: editor (Project 12-01(2), nothing selected) › AI Magic › Image to Video, bicycle photo added, prompt 「The bicycle rolls slowly along the street」. Step 5: 「Vidu Q2」 selected (model row reads Vidu Q2, Standard, 「Generate ◆15」). Step 6: Generate at 21:36:36 charged 15 credits (pill 1174 → 1159) and went straight to the Image to Video Recent tasks, where the new 「Custom 12」 card showed 「Processing…」 / 「5 minutes left…」 with its 「Vidu Q2」 tag already; finished by 21:37:57 (about 80 s). Step 7: Custom 12 is listed first with the tag 「Vidu Q2」. Step 8: 「View」 opens its result page with no error (Share Video, Full Editor, Save, Create another one, Regenerate, prompt); no 「Add to Timeline」 is offered from this editor entry. Step 9: ‹ returns to the Recent tasks. Step 10: ‹ (btnBack) returns to the 「Image to Video」 tool page (Vidu Q2 kept). Step 11: ‹ (ivBack) returns to the editor with the project as it was (00:00/00:05, the same main-track photo and overlay; nothing added).",screenshots/TC-096-before-generate.png screenshots/TC-096-generated.png screenshots/TC-096-s7.png screenshots/TC-096-s8.png screenshots/TC-096-s10.png screenshots/TC-096-s11.png,2026-12-01T13:38:36.979Z
+TC-097,R1,R2-b,,Entry › Editor › Global › AI Magic › Image to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Image to Video」
+4. Open the page's Recent tasks (its history or 「Recent」 control)
+5. Tap 「View」 on a tagged card
+6. Press system Back
+7. Tap 「Manage」
+8. Tap the checkbox of a card
+9. Press system Back
+10. Press system Back
+11. Press system Back
+12. Open a project in the editor with nothing selected
+13. Tap 「AI Magic」 on the toolbar
+14. Tap 「Image to Video」
+15. Open the page's Recent tasks (its history or 「Recent」 control)
+16. Tap ‹ on the Recent tasks
+17. Tap ‹ on the 「Image to Video」 page","Step 6: the Recent tasks show again with the tags unchanged
+Step 9: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 10: the 「Image to Video」 page shows again
+Step 11: the editor shows again with the project as it was (nothing added to or removed from the timeline)
+Step 16: the 「Image to Video」 page shows again
+Step 17: the editor shows again with the project as it was (nothing added to or removed from the timeline)",Pass,,"Steps 1–4: editor › AI Magic › Image to Video › history. Steps 5–6: 「View」 on a card opens its result and system Back returns to the Recent tasks with the tags unchanged (done on Breakthrough 1 and again on the tagged Custom 12, 「Vidu Q2」 kept). Steps 7–8: 「Select」, the second card ticked. Step 9: system Back closes edit mode like 「Cancel」 and stays on the Recent tasks (changed since R1 — DRA262611P0355, O-1); nothing deleted, same tags. Step 10: Back returns to the 「Image to Video」 tool page. Step 11: Back returns to the editor, project as it was (00:00/00:05, same photo, overlay). Steps 12–15: AI Magic › Image to Video › history again. Step 16: ‹ (btnBack) returns to the tool page. Step 17: ‹ (ivBack) returns to the editor, project unchanged.",screenshots/TC-097-b1.png screenshots/TC-097-b2.png screenshots/TC-097-b3.png screenshots/TC-097-b4.png screenshots/TC-097-view12-back.png screenshots/TC-097-s16.png screenshots/TC-097-s17.png,2026-12-01T13:40:27.282Z
+TC-098,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Video」
+4. Open the page's Recent tasks (its history or 「Recent」 control)","Step 3: the 「Text to Video」 page opens with no error
+Step 4: the Text to Video Recent tasks open, titled 「Text to Video」, newest first
+Step 4: they list every Text to Video task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Steps 1–2: editor (Project 12-01(2), nothing selected) › toolbar 「AI Magic」 sheet. Step 3: 「Text to Video」 (wrapped label 「Text to / Video」, tapped on its icon) opens the Text to Video tool (home icon, credits 1159, history icon; Model Kling 4.0, prompt box) with no error. Step 4: its history icon opens the Recent tasks titled 「Text to Video」, newest first, listing all 9 Text to Video tasks of the account (none started from the editor), tags identical to the primary entry.",screenshots/TC-093-aimagic.png screenshots/TC-098-tool.png screenshots/TC-098-recent.png,2026-12-01T13:42:27.759Z
+TC-099,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Video」
+4. Open the page's Recent tasks (its history or 「Recent」 control)
+5. Read the tag of every Text to Video card","Step 5: each card's tag reads the model its own task was generated with (as recorded in TC-016, TC-019 – TC-026), written as the model picker names it
+Step 5: the template card shows no tag and no empty line
+Step 5: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Editor › AI Magic › Text to Video › history: Custom 9 Kling O3, 8 Veo 3.1, 7 Wan 2.7, 6 Happy Horse 1.1, 5 Gemini Omni Flash, 4 Seedance 2.0, 3 Seedance 2.5, 2 Wan 3.0, 1 Kling 4.0 — the models of TC-016, TC-019 – TC-026 with the T2V picker names; one line each clear of 「View」 (longest ends x 652); cards 338 px; no Text to Video template task exists (TC-030 Blocked: no T2V template in the build). Identical to the primary entry (read in the same visit as TC-098).",screenshots/TC-098-recent.png screenshots/TC-099-bottom.png,2026-12-01T13:42:28.027Z
+TC-100,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Video」
+4. Open the page's Recent tasks (its history or 「Recent」 control)
+5. Tap the model tag of a card
+6. Tap 「View」 on a tagged card
+7. Tap ‹ on the result page
+8. Tap 「Manage」
+9. Tap the checkbox of a tagged card
+10. Tap 「Select All」
+11. Tap 「Deselect All」
+12. Tap 「Cancel」","Step 5: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 6: the result page of that task opens with no error
+Step 7: the Recent tasks show again and the card keeps its tag
+Step 8: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 9: that checkbox is ticked and the tag still shows
+Step 10: every checkbox is ticked and the button reads 「Deselect All」
+Step 11: every checkbox is empty
+Step 12: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 5 expects nothing to open): the tag 「Kling O3」 of Custom 9 opened its result page, the whole card is one tap target (KF-002; DRA262611P0356, cited). Steps 10–11 not possible: no 「Select All」 / 「Deselect All」 (DRA262609-0033, cited). Step 6: 「View」 on Custom 9 opens its result page (Full Editor, Save, Regenerate, prompt; no 「Add to Timeline」). Step 7: ‹ returns, 「Kling O3」 kept. Step 8: 「Select」: empty checkboxes, 「Cancel」, disabled 「Delete」, tags kept. Step 9: Custom 9 ticked, tag shown. Step 12: 「Cancel」 back to 「View」 on every card, same tags. No ⋯ / filter / tab / Share; no error or crash.",screenshots/TC-100-tagtap.png screenshots/TC-100-view.png screenshots/TC-100-ticked.png,2026-12-01T13:43:08.770Z
+TC-101,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Video」
+4. Type a short prompt
+5. Pick the model 「Wan 2.7」
+6. Tap Generate and wait until it finishes
+7. Back on the 「Text to Video」 page, open its Recent tasks (its history or 「Recent」 control)
+8. Tap 「View」 on the new task (Text to Image: tap the new item)
+9. Tap ‹ on the result page
+10. Tap ‹ on the Recent tasks
+11. Tap ‹ on the 「Text to Video」 page","Step 5: 「Wan 2.7」 is selected
+Step 7: the new task is listed first and its tag reads 「Wan 2.7」
+Step 8: the result page of the new task opens with no error
+Step 9: the Recent tasks show again
+Step 10: the 「Text to Video」 page shows again
+Step 11: the editor shows again with the project as it was (nothing added to or removed from the timeline)",Fail,defect,"‹ on the Text to Video Recent tasks returns straight to the editor, skipping the 「Text to Video」 page (step 10 expects the Text to Video page): after Generate the tool page is replaced by the Recent tasks, so ‹ goes one level too far (as R1; filed DRA262611P0354, cited; Image to Video in TC-096 returns to its tool page). Steps 1–4: editor › AI Magic › Text to Video, prompt 「A red kite flying over a sunny beach」 (9:16, 5s, 1080p, On). Step 5: 「Wan 2.7」 selected (「Generate ◆40」). Step 6: Generate at 21:43:53 opened the Recent tasks with 「Custom 10」 「Processing…」 / 「4 minutes left…」 already tagged 「Wan 2.7」; finished by 21:45:53 (about 2 min). Step 7: Custom 10 listed first, tag 「Wan 2.7」. Step 8: 「View」 opens its result page with no error (Share Video, Full Editor, Save, Create another one, Regenerate); no 「Add to Timeline」 offered. Step 9: ‹ returns to the Recent tasks. Step 11 (reached at step 10): the editor shows the project as it was (00:00/00:05, nothing added).",screenshots/TC-101-before-generate.png screenshots/TC-101-generated.png screenshots/TC-101-s7.png screenshots/TC-101-s8.png screenshots/TC-101-s10.png,2026-12-01T13:46:20.287Z
+TC-102,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Video,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Video」
+4. Open the page's Recent tasks (its history or 「Recent」 control)
+5. Tap 「View」 on a tagged card
+6. Press system Back
+7. Tap 「Manage」
+8. Tap the checkbox of a card
+9. Press system Back
+10. Press system Back
+11. Press system Back
+12. Open a project in the editor with nothing selected
+13. Tap 「AI Magic」 on the toolbar
+14. Tap 「Text to Video」
+15. Open the page's Recent tasks (its history or 「Recent」 control)
+16. Tap ‹ on the Recent tasks
+17. Tap ‹ on the 「Text to Video」 page","Step 6: the Recent tasks show again with the tags unchanged
+Step 9: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 10: the 「Text to Video」 page shows again
+Step 11: the editor shows again with the project as it was (nothing added to or removed from the timeline)
+Step 16: the 「Text to Video」 page shows again
+Step 17: the editor shows again with the project as it was (nothing added to or removed from the timeline)",Pass,,"Steps 1–5: editor › AI Magic › Text to Video › history › 「View」 on Custom 9 (Kling O3) opens its result. Step 6: system Back returns to the Recent tasks with the tags unchanged (Custom 10 Wan 2.7, Custom 9 Kling O3 …). Steps 7–8: 「Select」, Custom 9 ticked. Step 9: system Back closes edit mode like 「Cancel」 and stays on the Recent tasks (changed since R1 — DRA262611P0355, O-1); nothing deleted, same tags. Step 10: Back returns to the 「Text to Video」 tool page (opened from the tool, not after Generate). Step 11: Back returns to the editor, project as it was (00:00/00:05). Steps 12–15: editor › AI Magic › Text to Video › history again. Step 16: ‹ (btnBack) returns to the tool page. Step 17: the tool page has no ‹, only the home icon (iv_home) at top left, which returns to the editor, project unchanged.",screenshots/TC-102-b1.png screenshots/TC-102-b2.png screenshots/TC-102-b3.png screenshots/TC-102-b4.png screenshots/TC-102-s16.png screenshots/TC-102-s17.png,2026-12-01T13:47:51.987Z
+TC-103,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Image,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Image」
+4. Open the page's Recent tasks (its history or 「Recent」 control)","Step 3: the 「Text to Image」 page opens with no error
+Step 4: the Text to Image Recent tasks open, titled 「Text to Image」, newest first
+Step 4: they list every Text to Image task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Steps 1–2: editor (Project 12-01(2), nothing selected) › 「AI Magic」 sheet. Step 3: 「Text to Image」 (wrapped label, tapped on its icon) opens the tool (credits 1119, GPT-Image-2.6 Sunburst) with no error. Step 4: its history icon opens the Recent tasks titled 「Text to Image」 (cloud notice, 「Manage」, group 「Nov 30」), newest first: sailboat, red bicycle — both Text to Image tasks of the account; no model tag or model text in the page source (Q-1).",screenshots/TC-103-tool.png screenshots/TC-103-recent.png,2026-12-01T13:48:24.086Z
+TC-104,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Image,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Image」
+4. Open the page's Recent tasks (its history or 「Recent」 control)
+5. Tap a Text to Image item
+6. Tap ‹ on its preview page","Step 5: its preview (result) page opens with no error
+Step 6: the Text to Image Recent tasks show again, with no model tag on any item (Q-1)
+Every step: the app responds with no error, crash, freeze or empty screen",Pass,,"Step 5: tapping the sailboat item opens its preview with no error; from the editor it is an import preview (image, selected thumbnail with multi-select, 「Import 1 Image」 to add it to the project; not tapped). Step 6: X (iv_close) returns to the Text to Image Recent tasks, no model tag on any item (Q-1). Other controls pressed once: 「Nov 30」 chevron collapses (0 items) and expands (2); 「Manage」 › 「Select All」 (reads 「Deselect All」) › 「Deselect All」 › 「Cancel」 (nothing deleted); copy icon returns to the Text to Image tool with the prompt filled (cleared, nothing generated). No error, crash or blank screen.",screenshots/TC-104-preview.png screenshots/TC-104-close.png,2026-12-01T13:49:13.431Z
+TC-105,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Image,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Image」
+4. Type a short prompt
+5. Tap Generate and wait until it finishes
+6. Back on the 「Text to Image」 page, open its Recent tasks (its history or 「Recent」 control)
+7. Tap 「View」 on the new task (Text to Image: tap the new item)
+8. Tap ‹ on the result page
+9. Tap ‹ on the Recent tasks
+10. Tap ‹ on the 「Text to Image」 page","Step 6: the new task is listed first, with no model tag (Q-1)
+Step 7: the result page of the new task opens with no error
+Step 8: the Recent tasks show again
+Step 9: the 「Text to Image」 page shows again
+Step 10: the editor shows again with the project as it was (nothing added to or removed from the timeline)",Fail,defect,"The new Text to Image task is not listed first (step 6): the Recent tasks show the older group 「Nov 30」 (sailboat, red bicycle) on top and the new item under a group 「Dec 1」 below it, so the newest task sits last. In R1 (Nov 26 → Nov 27) the new group came first; here the dates cross a month boundary, so the groups look sorted by day number (30 before 1) rather than by date (O-2; new finding, not in the filed tickets). The item itself has no model tag (no model text in the page source, Q-1). Steps 1–4: editor › AI Magic › Text to Image (GPT-Image-2.6 Sunburst), prompt 「A yellow umbrella on a rainy street, photoreal」. Step 5: 「Generate image ~ 3」 at 21:49:50 charged 3 credits (1119 → 1116); the result showed in the tool after about 30 s (image, Description, download / share / report, 「Image to Video」, 「Generate ◆3」); ‹ back to the tool page. Step 7: tapping the new item opens its import preview with no error (「Import 1 Image」 offered to add it to this project; not tapped). Step 8: X returns to the Recent tasks. Step 9: X returns to the 「Text to Image」 tool page. Step 10: X returns to the editor with the project as it was (00:00/00:05, nothing added).",screenshots/TC-105-before.png screenshots/TC-105-result2.png screenshots/TC-105-s6.png screenshots/TC-105-s6b.png screenshots/TC-105-s7.png screenshots/TC-105-s8.png screenshots/TC-105-s9.png screenshots/TC-105-s10.png,2026-12-01T13:51:33.462Z
+TC-106,R1,R2-b,,Entry › Editor › Global › AI Magic › Text to Image,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 on the toolbar
+3. Tap 「Text to Image」
+4. Open the page's Recent tasks (its history or 「Recent」 control)
+5. Tap a Text to Image item
+6. Press system Back
+7. Press system Back
+8. Press system Back
+9. Open a project in the editor with nothing selected
+10. Tap 「AI Magic」 on the toolbar
+11. Tap 「Text to Image」
+12. Open the page's Recent tasks (its history or 「Recent」 control)
+13. Tap ‹ on the Recent tasks
+14. Tap ‹ on the 「Text to Image」 page","Step 6: the Recent tasks show again with the tags unchanged
+Step 7: the 「Text to Image」 page shows again
+Step 8: the editor shows again with the project as it was (nothing added to or removed from the timeline)
+Step 13: the 「Text to Image」 page shows again
+Step 14: the editor shows again with the project as it was (nothing added to or removed from the timeline)",Pass,,"Steps 1–5: editor › AI Magic › Text to Image › history › the sailboat item's import preview opens. Step 6: system Back returns to the Text to Image Recent tasks (no model tag, 「Manage」). Step 7: Back returns to the 「Text to Image」 tool page. Step 8: Back returns to the editor with the project as it was (00:00/00:05, same photo and overlay). Steps 9–12: editor › AI Magic › Text to Image › history again. Step 13: X (iv_close) returns to the tool page. Step 14: its X returns to the editor, project unchanged.",screenshots/TC-106-b1.png screenshots/TC-106-b2.png screenshots/TC-106-b3.png screenshots/TC-106-s13.png screenshots/TC-106-s14.png,2026-12-01T13:52:53.877Z
+TC-107,R1,R2-c,,Entry › Editor › Photo › Tools › Text to Image,"1. Open a project in the editor with a photo on the main track
+2. Tap the photo to select it
+3. Tap 「Tools」
+4. Tap 「Text to Image」
+5. Open the page's Recent tasks (its history or 「Recent」 control)","Step 3: 「Tools」 offers 「Text to Image」
+Step 4: the 「Text to Image」 page opens with no error
+Step 5: the Text to Image Recent tasks open, titled 「Text to Image」, newest first
+Step 5: they list every Text to Image task of the account, also those started from AI Magic and the other entries, not only those started here",Fail,defect,"The Text to Image Recent tasks are not newest first (step 5): the older group 「Nov 30」 (sailboat, red bicycle) sits on top and the newest 「Dec 1」 item (yellow umbrella) below it, as in TC-105 (O-2, new finding). Step 1: 「Project 12-01(2)」 opened (photo on main track, overlay photo). Step 2: main-track photo selected. Step 3: toolbar swiped left past Enhance, 「Tools」 offers Replace, Cutout, 「Text to Image」. Step 4: 「Text to Image」 opens the tool (GPT-Image-2.6 Sunburst, credits 1116, 「Generate image ~ 3」) with no error. Step 5: history icon (iv_history) opens the Recent tasks titled 「Text to Image」, listing all three Text to Image tasks of the account (sailboat, red bicycle from AI Magic, yellow umbrella from the editor's AI Magic), none started here; no model tag.",screenshots/TC-107-tools.png screenshots/TC-107-tti.png screenshots/TC-107-recent.png,2026-12-01T13:56:28.135Z
+TC-108,R1,R2-c,,Entry › Editor › Photo › Tools › Text to Image,"1. Open a project in the editor with a photo on the main track
+2. Tap the photo to select it
+3. Tap 「Tools」
+4. Tap 「Text to Image」
+5. Open the page's Recent tasks (its history or 「Recent」 control)
+6. Tap a Text to Image item
+7. Tap ‹ on its preview page","Step 6: its preview (result) page opens with no error
+Step 7: the Text to Image Recent tasks show again, with no model tag on any item (Q-1)
+Every step: the app responds with no error, crash, freeze or empty screen",Pass,,"Step 6: tapping the sailboat item opens its preview with no error (from Photo › Tools it is an import preview: image, selected thumbnail, 「Import 1 Image」; not tapped). Step 7: X (iv_close, the page's ‹) returns to the Text to Image Recent tasks, no model tag on any item (Q-1; no model text in the page source). No error, crash or blank screen.",screenshots/TC-108-preview.png screenshots/TC-108-back.png,2026-12-01T13:56:40.164Z
+TC-109,R1,R2-c,,Entry › Editor › Photo › Tools › Text to Image,"1. Open a project in the editor with a photo on the main track
+2. Tap the photo to select it
+3. Tap 「Tools」
+4. Tap 「Text to Image」
+5. Type a short prompt
+6. Tap Generate and wait until it finishes
+7. Back on the 「Text to Image」 page, open its Recent tasks (its history or 「Recent」 control)
+8. Tap 「View」 on the new task (Text to Image: tap the new item)
+9. Tap ‹ on the result page
+10. Tap ‹ on the Recent tasks
+11. Tap ‹ on the 「Text to Image」 page","Step 7: the new task is listed first, with no model tag (Q-1)
+Step 8: the result page of the new task opens with no error
+Step 9: the Recent tasks show again
+Step 10: the 「Text to Image」 page shows again
+Step 11: the editor shows again with the photo still selected
+Step 11: what happened to the selected photo (unchanged, replaced by the result, or a new clip added) is recorded as a Fail (question) for PM (Q-10), whatever it is",Fail,defect,"The new task is not listed first (step 7): the Recent tasks show the older group 「Nov 30」 on top and the new item under 「Dec 1」 below it (O-2, TC-105, new finding); and back in the editor (step 11) the photo is no longer selected (global toolbar Edit/Audio/Text/Overlay/Effects), left unchanged with no clip added — recorded for PM (Q-10), as R1. Steps 1–4: 「Project 12-01(2)」 › main-track photo › Tools › 「Text to Image」 (GPT-Image-2.6 Sunburst). Step 5: prompt 「A green teapot on a wooden table, photoreal」. Step 6: 「Generate image ~ 3」 at 21:56:49 charged 3 (1116 → 1113); the result showed in the tool within about 30 s (image, Description, download/share/report, 「Image to Video」, 「Generate ~ 3」; no 「Add to Timeline」). ‹ back to the tool page. Step 7: history: 「Dec 1」 group lists the teapot first above the umbrella, no model tag (no model text in the page source, Q-1). Step 8: tapping it opens its import preview (「Import 1 Image」, not tapped) with no error. Step 9: X returns to the Recent tasks. Step 10: X returns to the 「Text to Image」 page. Step 11: X returns to the editor (00:00/00:05, undo disabled, nothing changed).",screenshots/TC-109-done.png screenshots/TC-109-result.png screenshots/TC-109-recent.png screenshots/TC-109-recent-2.png screenshots/TC-109-view.png screenshots/TC-109-editor.png,2026-12-01T13:58:35.387Z
+TC-110,R1,R2-c,,Entry › Editor › Photo › Tools › Text to Image,"1. Open a project in the editor with a photo on the main track
+2. Tap the photo to select it
+3. Tap 「Tools」
+4. Tap 「Text to Image」
+5. Open the page's Recent tasks (its history or 「Recent」 control)
+6. Tap a Text to Image item
+7. Press system Back
+8. Press system Back
+9. Press system Back
+10. Open a project in the editor with a photo on the main track
+11. Tap the photo to select it
+12. Tap 「Tools」
+13. Tap 「Text to Image」
+14. Open the page's Recent tasks (its history or 「Recent」 control)
+15. Tap ‹ on the Recent tasks
+16. Tap ‹ on the 「Text to Image」 page","Step 7: the Recent tasks show again with the tags unchanged
+Step 8: the 「Text to Image」 page shows again
+Step 9: the editor shows again with the photo still selected
+Step 15: the 「Text to Image」 page shows again
+Step 16: the editor shows again with the photo still selected",Fail,question,"Leaving Text to Image back to the editor clears the photo's selection (global toolbar Edit/Audio/Text/Overlay/Effects) at steps 9 and 16, which expect the photo still selected; the photo itself is unchanged (Q-10, as TC-109 and R1). Steps 1–6: 「Project 12-01(2)」 › main-track photo › Tools › 「Text to Image」 › history › the sailboat item opens its import preview. Step 7: system Back returns to the Text to Image Recent tasks (no model tag, 「Manage」). Step 8: Back returns to the 「Text to Image」 page. Step 9: Back returns to the editor, photo not selected. Steps 10–14: photo › Tools › Text to Image › history. Step 15: ‹ (iv_close) returns to the 「Text to Image」 page. Step 16: its X returns to the editor, photo not selected. No error or crash.",screenshots/TC-110-b7.png screenshots/TC-110-b9.png screenshots/TC-110-b16.png,2026-12-01T14:00:06.439Z
+TC-111,R1,R2-c,,Entry › Editor › PIP Photo › Tools › AI Text to Image,"1. Open a project in the editor with a photo on an overlay (PIP) track
+2. Tap the overlay photo to select it
+3. Tap 「Tools」
+4. Tap 「AI Text to Image」
+5. Open the page's Recent tasks (its history or 「Recent」 control)","Step 3: 「Tools」 offers 「AI Text to Image」
+Step 4: the 「AI Text to Image」 page opens with no error
+Step 5: the Text to Image Recent tasks open, titled 「Text to Image」, newest first
+Step 5: they list every Text to Image task of the account, also those started from AI Magic and the other entries, not only those started here",Fail,question,"The PIP Photo 「Tools」 entry reads 「Text to Image」, not 「AI Text to Image」 as the row (toolbar sheet) names it (steps 3–4; as R1, question for PM); and the Recent tasks are not newest first: 「Nov 30」 group on top, the newer 「Dec 1」 items below (O-2, TC-105). Steps 1–2: 「Project 12-01(2)」, overlay photo selected (PIP toolbar … Motion, Adjust, Opacity, Background, Enhance, Tools). Step 3: 「Tools」 offers Replace, Cutout, 「Text to Image」, Motion Tracking. Step 4: 「Text to Image」 opens the tool (GPT-Image-2.6 Sunburst, credits 1113) with no error. Step 5: history icon opens the Recent tasks titled 「Text to Image」 listing all four Text to Image tasks of the account (sailboat, red bicycle from AI Magic; teapot from Photo › Tools; umbrella from the editor's AI Magic); no model tag.",screenshots/TC-111-tools.png screenshots/TC-111-tti.png screenshots/TC-111-recent.png,2026-12-01T14:00:58.140Z
+TC-112,R1,R2-c,,Entry › Editor › PIP Photo › Tools › AI Text to Image,"1. Open a project in the editor with a photo on an overlay (PIP) track
+2. Tap the overlay photo to select it
+3. Tap 「Tools」
+4. Tap 「AI Text to Image」
+5. Open the page's Recent tasks (its history or 「Recent」 control)
+6. Tap a Text to Image item
+7. Tap ‹ on its preview page","Step 6: its preview (result) page opens with no error
+Step 7: the Text to Image Recent tasks show again, with no model tag on any item (Q-1)
+Every step: the app responds with no error, crash, freeze or empty screen",Pass,,"Step 6: tapping the sailboat item opens its import preview (image, selected thumbnail, 「Import 1 Image」; not tapped) with no error. Step 7: X (iv_close) returns to the Text to Image Recent tasks, no model tag on any item (Q-1; no model text in the page source). No error, crash or blank screen.",screenshots/TC-112-preview.png screenshots/TC-112-back.png,2026-12-01T14:01:15.148Z
+TC-113,R1,R2-c,,Entry › Editor › PIP Photo › Tools › AI Text to Image,"1. Open a project in the editor with a photo on an overlay (PIP) track
+2. Tap the overlay photo to select it
+3. Tap 「Tools」
+4. Tap 「AI Text to Image」
+5. Type a short prompt
+6. Tap Generate and wait until it finishes
+7. Back on the 「AI Text to Image」 page, open its Recent tasks (its history or 「Recent」 control)
+8. Tap 「View」 on the new task (Text to Image: tap the new item)
+9. Tap ‹ on the result page
+10. Tap ‹ on the Recent tasks
+11. Tap ‹ on the 「AI Text to Image」 page","Step 7: the new task is listed first, with no model tag (Q-1)
+Step 8: the result page of the new task opens with no error
+Step 9: the Recent tasks show again
+Step 10: the 「AI Text to Image」 page shows again
+Step 11: the editor shows again with the overlay photo still selected
+Step 11: what happened to the selected photo (unchanged, replaced by the result, or a new clip added) is recorded as a Fail (question) for PM (Q-10), whatever it is",Fail,defect,"The new task is not listed first (step 7): the older 「Nov 30」 group stays on top and the new item heads the 「Dec 1」 group below it (O-2, TC-105); and back in the editor (step 11) the overlay photo is no longer selected (global toolbar), left unchanged with no clip added — recorded for PM (Q-10), as R1. Steps 1–4: 「Project 12-01(2)」 › overlay photo › Tools › 「Text to Image」 (named so, not 「AI Text to Image」, TC-111). Step 5: prompt 「A small brown owl on a mossy branch, photoreal」. Step 6: 「Generate image ~ 3」 at 22:01:25 charged 3 (1113 → 1110); the result showed in the tool within 40 s (download/share/report, 「Image to Video」, 「Generate ~ 3」; no 「Add to Timeline」). ‹ back to the tool page. Step 7: 「Dec 1」 lists owl, teapot, umbrella; no model tag (Q-1). Step 8: tapping the owl opens its import preview (「Import 1 Image」, not tapped) with no error. Step 9: X returns to the Recent tasks. Step 10: X returns to the tool page. Step 11: X returns to the editor (undo disabled, nothing changed).",screenshots/TC-113-result.png screenshots/TC-113-recent.png screenshots/TC-113-view.png screenshots/TC-113-editor.png,2026-12-01T14:02:58.548Z
+TC-114,R1,R2-c,,Entry › Editor › PIP Photo › Tools › AI Text to Image,"1. Open a project in the editor with a photo on an overlay (PIP) track
+2. Tap the overlay photo to select it
+3. Tap 「Tools」
+4. Tap 「AI Text to Image」
+5. Open the page's Recent tasks (its history or 「Recent」 control)
+6. Tap a Text to Image item
+7. Press system Back
+8. Press system Back
+9. Press system Back
+10. Open a project in the editor with a photo on an overlay (PIP) track
+11. Tap the overlay photo to select it
+12. Tap 「Tools」
+13. Tap 「AI Text to Image」
+14. Open the page's Recent tasks (its history or 「Recent」 control)
+15. Tap ‹ on the Recent tasks
+16. Tap ‹ on the 「AI Text to Image」 page","Step 7: the Recent tasks show again with the tags unchanged
+Step 8: the 「AI Text to Image」 page shows again
+Step 9: the editor shows again with the overlay photo still selected
+Step 15: the 「AI Text to Image」 page shows again
+Step 16: the editor shows again with the overlay photo still selected",Fail,question,"Leaving Text to Image back to the editor clears the overlay photo's selection (global toolbar) at steps 9 and 16, which expect it still selected; the photo is unchanged (Q-10, as TC-110 and R1). Steps 1–6: 「Project 12-01(2)」 › overlay photo › Tools (Replace, Cutout, Text to Image, Motion Tracking) › 「Text to Image」 › history › the sailboat item opens its import preview. Step 7: system Back returns to the Text to Image Recent tasks (no model tag). Step 8: Back returns to the tool page. Step 9: Back returns to the editor, overlay not selected. Steps 10–14: overlay photo › Tools › Text to Image › history. Step 15: ‹ (iv_close) returns to the tool page. Step 16: X returns to the editor, overlay not selected. No error or crash.",screenshots/TC-114-b7.png screenshots/TC-114-b9.png screenshots/TC-114-b16.png,2026-12-01T14:04:29.129Z
+TC-115,R1,R2-c,,Entry › Home › shortcut › Image to Video,"1. Open Home
+2. Tap the 「Image to Video」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)","Step 2: the 「Image to Video」 page opens with no error
+Step 3: the Image to Video Recent tasks open, titled 「Image to Video」, newest first
+Step 3: they list every Image to Video task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Step 1: Home (Stage, yellow top bar; Pro). Step 2: the first shortcut page's 「Image to Video」 tile (HOT) opens the tool (intro 「Try It Now」 tapped, 「Don't show again」 left unticked; Custom / Template tabs, Model Kling 4.0, credits 1110) with no error. Step 3: the history icon (ivHistory) opens the Recent tasks titled 「Image to Video」 (「Select」, cloud notice), newest first: Custom 12 (Vidu Q2, made from the editor in R2-b), Breakthrough 1 (template), Custom 11 … Custom 1 — all 13 Image to Video tasks of the account, none started here.",screenshots/TC-115-tool2.png screenshots/TC-115-recent.png,2026-12-01T14:05:14.434Z
+TC-116,R1,R2-c,,Entry › Home › shortcut › Image to Video,"1. Open Home
+2. Tap the 「Image to Video」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Read the tag of every Image to Video card","Step 4: each card's tag reads the model its own task was generated with (as recorded in TC-003, TC-006 – TC-014), written as the model picker names it
+Step 4: the template card shows no tag and no empty line
+Step 4: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Home › Image to Video shortcut › history: Custom 12 Vidu Q2; Breakthrough 1 (template) no tag and no empty line; Custom 11 Seedance 2.0, 10 Happy Horse 1.1, 9 Wan 2.7, 8 Seedance 2.5, 7 Gemini Omni Flash 1.1, 6 Pixverse V6, 5 Kling O3, 4 Vidu Q2, 3 Veo 3.1, 2 Kling 4.0, 1 Kling 4.0 — each the model its task used (R2-a, Custom 12 from R2-b), named as the picker names them; one line each, no 「…」 needed (longest 「Gemini Omni Flash 1.1」 x 372–698, 「View」 from x 832); cards on a 372 px pitch, 338 px (120 dp) high, the template card the same. Identical to AI Magic › My Artwork and the other entries.",screenshots/TC-115-recent.png screenshots/TC-116-scroll1.png screenshots/TC-116-scroll2.png screenshots/TC-116-scroll3.png,2026-12-01T14:05:33.500Z
+TC-117,R1,R2-c,,Entry › Home › shortcut › Image to Video,"1. Open Home
+2. Tap the 「Image to Video」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap the model tag of a card
+5. Tap 「View」 on a tagged card
+6. Tap ‹ on the result page
+7. Tap 「Manage」
+8. Tap the checkbox of a tagged card
+9. Tap 「Select All」
+10. Tap 「Deselect All」
+11. Tap 「Cancel」","Step 4: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 5: the result page of that task opens with no error
+Step 6: the Recent tasks show again and the card keeps its tag
+Step 7: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 8: that checkbox is ticked and the tag still shows
+Step 9: every checkbox is ticked and the button reads 「Deselect All」
+Step 10: every checkbox is empty
+Step 11: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 4 expects nothing to open): the 「Vidu Q2」 tag of Custom 12 opened its result page (Share Video, Full Editor, Save) — the whole card is one tap target (KF-002; filed to PM as DRA262611P0356, cited). Steps 9–10 not possible: no 「Select All」 / 「Deselect All」 in edit mode (DRA262609-0033, cited). Step 5: 「View」 on Custom 12 opens its result page with no error. Step 6: ‹ (back_button) returns to the Recent tasks, 「Vidu Q2」 kept. Step 7: 「Select」: an empty checkbox on every card, 「Cancel」, disabled 「Delete」 bar, tags unchanged. Step 8: Custom 12 ticked, tag still shown. Step 11: 「Cancel」 closes edit mode, every card shows 「View」 with the same tags. No error or crash.",screenshots/TC-117-tagtap.png screenshots/TC-117-view.png screenshots/TC-117-edit.png screenshots/TC-117-ticked.png screenshots/TC-117-cancel.png,2026-12-01T14:06:26.238Z
+TC-118,R1,R2-c,,Entry › Home › shortcut › Image to Video,"1. Open Home
+2. Tap the 「Image to Video」 shortcut tile
+3. Add the photo
+4. Pick the model 「Vidu Q2」
+5. Tap Generate and wait until it finishes
+6. Back on the 「Image to Video」 page, open its Recent tasks (its history or 「Recent」 control)
+7. Tap 「View」 on the new task (Text to Image: tap the new item)
+8. Tap ‹ on the result page
+9. Tap ‹ on the Recent tasks
+10. Tap ‹ on the 「Image to Video」 page","Step 4: 「Vidu Q2」 is selected
+Step 6: the new task is listed first and its tag reads 「Vidu Q2」
+Step 7: the result page of the new task opens with no error
+Step 8: the Recent tasks show again
+Step 9: the 「Image to Video」 page shows again
+Step 10: Home shows again",Pass,,"Steps 1–2: Home › 「Image to Video」 shortcut opened the tool (TC-115). Step 3: the first non-AI bicycle photo added from Add Media, prompt 「The bicycle rolls slowly along the street」. Step 4: 「Vidu Q2」 picked; the Model row reads Vidu Q2, 「Generate ◆15」. Step 5: Generate at 22:07:18 charged 15 (1110 → 1095) and went straight to the Image to Video Recent tasks with 「Custom 13」 「Processing…」 「5 minutes left…」 already tagged 「Vidu Q2」; finished by 22:08:38 (about 80 s). Step 6: Custom 13 listed first, tag 「Vidu Q2」. Step 7: 「View」 opens its result page (Share Video …) with no error. Step 8: ‹ returns to the Recent tasks. Step 9: ‹ returns to the 「Image to Video」 page (Vidu Q2 kept, credits 1095). Step 10: ‹ returns to Home (completion banner 「Good news! Your Image to Video task has been completed…」 on top; closed with Close).",screenshots/TC-118-before-generate.png screenshots/TC-118-generated.png screenshots/TC-118-done.png screenshots/TC-118-view.png screenshots/TC-118-tool-back.png screenshots/TC-118-home.png,2026-12-01T14:09:15.644Z
+TC-119,R1,R2-c,,Entry › Home › shortcut › Image to Video,"1. Open Home
+2. Tap the 「Image to Video」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap 「View」 on a tagged card
+5. Press system Back
+6. Tap 「Manage」
+7. Tap the checkbox of a card
+8. Press system Back
+9. Press system Back
+10. Press system Back
+11. Open Home
+12. Tap the 「Image to Video」 shortcut tile
+13. Open the page's Recent tasks (its history or 「Recent」 control)
+14. Tap ‹ on the Recent tasks
+15. Tap ‹ on the 「Image to Video」 page","Step 5: the Recent tasks show again with the tags unchanged
+Step 8: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 9: the 「Image to Video」 page shows again
+Step 10: Home shows again
+Step 14: the 「Image to Video」 page shows again
+Step 15: Home shows again",Pass,,"Steps 1–4: Home › 「Image to Video」 shortcut (intro 「Try It Now」) › history › 「View」 on Custom 13 (Vidu Q2) opens its result. Step 5: system Back returns to the Recent tasks, tags unchanged (Custom 13 / 12 Vidu Q2 …). Steps 6–7: 「Select」, Custom 13 ticked. Step 8: system Back closes edit mode like 「Cancel」 and stays on the Recent tasks (「Select」 back, no checkboxes; changed since R1 — DRA262611P0355, O-1); nothing deleted, same tags. Step 9: Back returns to the 「Image to Video」 page. Step 10: Back returns to Home. Steps 11–13: shortcut › history again: Custom 13, Custom 12 … still listed. Step 14: ‹ (btnBack) returns to the tool page. Step 15: ‹ (ivBack) returns to Home. No error or crash.",screenshots/TC-119-b8.png screenshots/TC-119-b10.png screenshots/TC-119-b15.png,2026-12-01T14:10:41.028Z
+TC-120,R1,R2-c,,Entry › Home › shortcut › Text to Video,"1. Open Home
+2. Tap the 「Text to Video」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)","Step 2: the 「Text to Video」 page opens with no error
+Step 3: the Text to Video Recent tasks open, titled 「Text to Video」, newest first
+Step 3: they list every Text to Video task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Step 1–2: Home's first shortcut page has 「Text To Video」 (capital 「To」, as AI Magic's); it opens the Text to Video tool (intro 「Try It Now」 tapped, 「Don't show again」 unticked; home icon, credits 1095, history icon, Kling 4.0) with no error, no spinner hang (KP-149 not seen). Step 3: the history icon opens the Recent tasks titled 「Text to Video」 (「Select」), newest first: Custom 10 (Wan 2.7, made from the editor in R2-b) … Custom 1 — all 10 Text to Video tasks of the account, none started here.",screenshots/TC-120-tool.png screenshots/TC-120-recent.png,2026-12-01T14:11:21.348Z
+TC-121,R1,R2-c,,Entry › Home › shortcut › Text to Video,"1. Open Home
+2. Tap the 「Text to Video」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Read the tag of every Text to Video card","Step 4: each card's tag reads the model its own task was generated with (as recorded in TC-016, TC-019 – TC-026), written as the model picker names it
+Step 4: the template card shows no tag and no empty line
+Step 4: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Home › Text To Video shortcut › history: Custom 10 Wan 2.7, 9 Kling O3, 8 Veo 3.1, 7 Wan 2.7, 6 Happy Horse 1.1, 5 Gemini Omni Flash, 4 Seedance 2.0, 3 Seedance 2.5, 2 Wan 3.0, 1 Kling 4.0 — the models of TC-016, TC-019 – TC-026 (and R2-b's Custom 10) with the T2V picker names; one line each, clear of 「View」 (longest 「Gemini Omni Flash」 ends x 652, 「View」 from x 832); cards on a 372 px pitch, 338 px (120 dp). No Text to Video template task exists (TC-030 Blocked: no T2V template in the build), so the template clause has nothing to show. Identical to the other entries.",screenshots/TC-120-recent.png screenshots/TC-121-scroll1.png screenshots/TC-121-scroll2.png,2026-12-01T14:11:21.618Z
+TC-122,R1,R2-c,,Entry › Home › shortcut › Text to Video,"1. Open Home
+2. Tap the 「Text to Video」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap the model tag of a card
+5. Tap 「View」 on a tagged card
+6. Tap ‹ on the result page
+7. Tap 「Manage」
+8. Tap the checkbox of a tagged card
+9. Tap 「Select All」
+10. Tap 「Deselect All」
+11. Tap 「Cancel」","Step 4: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 5: the result page of that task opens with no error
+Step 6: the Recent tasks show again and the card keeps its tag
+Step 7: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 8: that checkbox is ticked and the tag still shows
+Step 9: every checkbox is ticked and the button reads 「Deselect All」
+Step 10: every checkbox is empty
+Step 11: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 4 expects nothing to open): Custom 10's 「Wan 2.7」 tag opened its result page — the whole card is one tap target (DRA262611P0356, cited). Steps 9–10 not possible: no 「Select All」 / 「Deselect All」 in edit mode (DRA262609-0033, cited). Step 5: 「View」 on Custom 10 opens its result page (Share Video …) with no error. Step 6: ‹ returns to the Recent tasks, 「Wan 2.7」 kept. Step 7: 「Select」: an empty checkbox on every card, 「Cancel」, disabled 「Delete」, tags unchanged. Step 8: Custom 10 ticked, tag still shown. Step 11: 「Cancel」 closes edit mode, every card shows 「View」, same tags. No error or crash.",screenshots/TC-122-tagtap.png screenshots/TC-122-view.png screenshots/TC-122-edit.png screenshots/TC-122-ticked.png screenshots/TC-122-cancel.png,2026-12-01T14:12:09.769Z
+TC-123,R1,R2-c,,Entry › Home › shortcut › Text to Video,"1. Open Home
+2. Tap the 「Text to Video」 shortcut tile
+3. Type a short prompt
+4. Pick the model 「Wan 2.7」
+5. Tap Generate and wait until it finishes
+6. Back on the 「Text to Video」 page, open its Recent tasks (its history or 「Recent」 control)
+7. Tap 「View」 on the new task (Text to Image: tap the new item)
+8. Tap ‹ on the result page
+9. Tap ‹ on the Recent tasks
+10. Tap ‹ on the 「Text to Video」 page","Step 4: 「Wan 2.7」 is selected
+Step 6: the new task is listed first and its tag reads 「Wan 2.7」
+Step 7: the result page of the new task opens with no error
+Step 8: the Recent tasks show again
+Step 9: the 「Text to Video」 page shows again
+Step 10: Home shows again",Fail,defect,"‹ on the Text to Video Recent tasks returns straight to Home, skipping the 「Text to Video」 page (step 9 expects the Text to Video page): after Generate the tool page is replaced by the Recent tasks, so ‹ goes one level too far (as TC-101 and R1; filed DRA262611P0354, cited). Steps 1–3: Home › 「Text To Video」 shortcut, prompt 「A red kite flying over a sunny beach」. Step 4: 「Wan 2.7」 selected (「Generate ◆40」). Step 5: Generate at 22:12:30 charged 40 (1095 → 1055) and opened the Recent tasks with 「Custom 11」 「Processing…」 「4 minutes left…」 already tagged 「Wan 2.7」; finished by 22:14:49 (about 2.3 min). Step 6: Custom 11 listed first, tag 「Wan 2.7」. Step 7: 「View」 opens its result page with no error. Step 8: ‹ returns to the Recent tasks. Step 10 (reached at step 9): Home shows.",screenshots/TC-123-before-generate.png screenshots/TC-123-generated.png screenshots/TC-123-done.png screenshots/TC-123-view.png screenshots/TC-123-after-back.png,2026-12-01T14:15:19.658Z
+TC-124,R1,R2-c,,Entry › Home › shortcut › Text to Video,"1. Open Home
+2. Tap the 「Text to Video」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap 「View」 on a tagged card
+5. Press system Back
+6. Tap 「Manage」
+7. Tap the checkbox of a card
+8. Press system Back
+9. Press system Back
+10. Press system Back
+11. Open Home
+12. Tap the 「Text to Video」 shortcut tile
+13. Open the page's Recent tasks (its history or 「Recent」 control)
+14. Tap ‹ on the Recent tasks
+15. Tap ‹ on the 「Text to Video」 page","Step 5: the Recent tasks show again with the tags unchanged
+Step 8: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 9: the 「Text to Video」 page shows again
+Step 10: Home shows again
+Step 14: the 「Text to Video」 page shows again
+Step 15: Home shows again",Pass,,"Steps 1–4: Home › 「Text To Video」 shortcut (intro 「Try It Now」) › history › 「View」 on Custom 11 (Wan 2.7) opens its result. Step 5: system Back returns to the Recent tasks, tags unchanged. Steps 6–7: 「Select」, Custom 11 ticked. Step 8: system Back closes edit mode like 「Cancel」 and stays on the Recent tasks (changed since R1 — DRA262611P0355, O-1); nothing deleted, same tags. Step 9: Back returns to the 「Text to Video」 page (opened from the tool, not after Generate). Step 10: Back returns to Home. Steps 11–13: shortcut › history again (Custom 11 first). Step 14: ‹ (btnBack) returns to the tool page. Step 15: the tool page has no ‹, only the home icon (iv_home) at top left, which returns to Home. No error or crash.",screenshots/TC-124-b8.png screenshots/TC-124-b10.png screenshots/TC-124-b15.png,2026-12-01T14:16:45.503Z
+TC-125,R1,R2-c,,Entry › Home › shortcut › Text to Image,"1. Open Home
+2. Tap the 「Text to Image」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)","Step 2: the 「Text to Image」 page opens with no error
+Step 3: the Text to Image Recent tasks open, titled 「Text to Image」, newest first
+Step 3: they list every Text to Image task of the account, also those started from AI Magic and the other entries, not only those started here",Blocked,test-data,"test-data: Home has no 「Text to Image」 shortcut tile on this build (CMS-set, KP-012): page 1 = New Project, Video Edit by Chat, Video Enhance, Image to Video, Character Motion Swap, Cinematic Reel Creator, AI Mini Drama, AI Storytelling, AI Video Upscaler, Text To Video, Auto Captions; page 2 = Photo Enhance, Fix Shake, Auto Edit, Replace BG, Adjust Speed, Voice Changer, AI Anime Video, Facial Mosaic. This Section's entry cannot be reached (as R1).",screenshots/TC-115-launcher.png screenshots/TC-125-shortcuts2.png,2026-12-01T14:16:56.882Z
+TC-126,R1,R2-c,,Entry › Home › shortcut › Text to Image,"1. Open Home
+2. Tap the 「Text to Image」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap a Text to Image item
+5. Tap ‹ on its preview page","Step 4: its preview (result) page opens with no error
+Step 5: the Text to Image Recent tasks show again, with no model tag on any item (Q-1)
+Every step: the app responds with no error, crash, freeze or empty screen",Blocked,test-data,"test-data: Home has no 「Text to Image」 shortcut tile on this build (CMS-set, KP-012): page 1 = New Project, Video Edit by Chat, Video Enhance, Image to Video, Character Motion Swap, Cinematic Reel Creator, AI Mini Drama, AI Storytelling, AI Video Upscaler, Text To Video, Auto Captions; page 2 = Photo Enhance, Fix Shake, Auto Edit, Replace BG, Adjust Speed, Voice Changer, AI Anime Video, Facial Mosaic. This Section's entry cannot be reached (as R1). Same as TC-125.",screenshots/TC-125-shortcuts2.png,2026-12-01T14:16:57.014Z
+TC-127,R1,R2-c,,Entry › Home › shortcut › Text to Image,"1. Open Home
+2. Tap the 「Text to Image」 shortcut tile
+3. Type a short prompt
+4. Tap Generate and wait until it finishes
+5. Back on the 「Text to Image」 page, open its Recent tasks (its history or 「Recent」 control)
+6. Tap 「View」 on the new task (Text to Image: tap the new item)
+7. Tap ‹ on the result page
+8. Tap ‹ on the Recent tasks
+9. Tap ‹ on the 「Text to Image」 page","Step 5: the new task is listed first, with no model tag (Q-1)
+Step 6: the result page of the new task opens with no error
+Step 7: the Recent tasks show again
+Step 8: the 「Text to Image」 page shows again
+Step 9: Home shows again",Blocked,test-data,"test-data: Home has no 「Text to Image」 shortcut tile on this build (CMS-set, KP-012): page 1 = New Project, Video Edit by Chat, Video Enhance, Image to Video, Character Motion Swap, Cinematic Reel Creator, AI Mini Drama, AI Storytelling, AI Video Upscaler, Text To Video, Auto Captions; page 2 = Photo Enhance, Fix Shake, Auto Edit, Replace BG, Adjust Speed, Voice Changer, AI Anime Video, Facial Mosaic. This Section's entry cannot be reached (as R1). Same as TC-125.",screenshots/TC-125-shortcuts2.png,2026-12-01T14:16:57.145Z
+TC-128,R1,R2-c,,Entry › Home › shortcut › Text to Image,"1. Open Home
+2. Tap the 「Text to Image」 shortcut tile
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap a Text to Image item
+5. Press system Back
+6. Press system Back
+7. Press system Back
+8. Open Home
+9. Tap the 「Text to Image」 shortcut tile
+10. Open the page's Recent tasks (its history or 「Recent」 control)
+11. Tap ‹ on the Recent tasks
+12. Tap ‹ on the 「Text to Image」 page","Step 5: the Recent tasks show again with the tags unchanged
+Step 6: the 「Text to Image」 page shows again
+Step 7: Home shows again
+Step 11: the 「Text to Image」 page shows again
+Step 12: Home shows again",Blocked,test-data,"test-data: Home has no 「Text to Image」 shortcut tile on this build (CMS-set, KP-012): page 1 = New Project, Video Edit by Chat, Video Enhance, Image to Video, Character Motion Swap, Cinematic Reel Creator, AI Mini Drama, AI Storytelling, AI Video Upscaler, Text To Video, Auto Captions; page 2 = Photo Enhance, Fix Shake, Auto Edit, Replace BG, Adjust Speed, Voice Changer, AI Anime Video, Facial Mosaic. This Section's entry cannot be reached (as R1). Same as TC-125.",screenshots/TC-125-shortcuts2.png,2026-12-01T14:16:57.274Z
+TC-129,R1,R2-c,,Entry › Home › AI-Powered Creation › Image to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Image to Video」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)","Step 2: the 「Image to Video」 page opens with no error
+Step 3: the Image to Video Recent tasks open, titled 「Image to Video」, newest first
+Step 3: they list every Image to Video task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Step 2: 「AI-Powered Creation」 (Home, below Meme Dance Generator) holds six CMS cards: Movie-Style Reels, Describe & Edit, Create with Veo3.1, Text To Video, 60s Vlog Master, 「Animate your image」 — no card titled 「Image to Video」 (as R1); 「Animate your image」 opens the Image to Video tool (intro 「Try It Now」, Custom tab, Kling 4.0, credits 1055) with no error, so it is this entry. Step 3: the history icon opens the Recent tasks titled 「Image to Video」, newest first: Custom 13 (Vidu Q2, TC-118), Custom 12, Breakthrough 1, Custom 11 … — all 14 Image to Video tasks of the account. (A drag on the row once landed on the section's end and opened the AI Magic tab; not part of the row.)",screenshots/TC-129-row.png screenshots/TC-129-tool.png screenshots/TC-129-recent.png,2026-12-01T14:18:16.648Z
+TC-130,R1,R2-c,,Entry › Home › AI-Powered Creation › Image to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Image to Video」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Read the tag of every Image to Video card","Step 4: each card's tag reads the model its own task was generated with (as recorded in TC-003, TC-006 – TC-014), written as the model picker names it
+Step 4: the template card shows no tag and no empty line
+Step 4: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Home › AI-Powered Creation › 「Animate your image」 › history: Custom 13 Vidu Q2, 12 Vidu Q2; Breakthrough 1 (template) no tag and no empty line; Custom 11 Seedance 2.0, 10 Happy Horse 1.1, 9 Wan 2.7, 8 Seedance 2.5, 7 Gemini Omni Flash 1.1, 6 Pixverse V6, 5 Kling O3, 4 Vidu Q2, 3 Veo 3.1, 2 Kling 4.0, 1 Kling 4.0 — each the model its task used, named as the picker names it; one line each, no 「…」 needed (longest ends x 698, 「View」 from x 832); cards on a 372 px pitch, 338 px (120 dp), the template card the same. Identical to the other entries.",screenshots/TC-129-recent.png screenshots/TC-130-scroll1.png screenshots/TC-130-scroll2.png screenshots/TC-130-scroll3.png,2026-12-01T14:18:37.359Z
+TC-131,R1,R2-c,,Entry › Home › AI-Powered Creation › Image to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Image to Video」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap the model tag of a card
+5. Tap 「View」 on a tagged card
+6. Tap ‹ on the result page
+7. Tap 「Manage」
+8. Tap the checkbox of a tagged card
+9. Tap 「Select All」
+10. Tap 「Deselect All」
+11. Tap 「Cancel」","Step 4: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 5: the result page of that task opens with no error
+Step 6: the Recent tasks show again and the card keeps its tag
+Step 7: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 8: that checkbox is ticked and the tag still shows
+Step 9: every checkbox is ticked and the button reads 「Deselect All」
+Step 10: every checkbox is empty
+Step 11: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 4 expects nothing to open): Custom 13's 「Vidu Q2」 tag opened its result page — the whole card is one tap target (DRA262611P0356, cited). Steps 9–10 not possible: no 「Select All」 / 「Deselect All」 in edit mode (DRA262609-0033, cited). Step 5: 「View」 on Custom 13 opens its result page with no error. Step 6: ‹ returns to the Recent tasks, 「Vidu Q2」 kept. Step 7: 「Select」: an empty checkbox on every card, 「Cancel」, disabled 「Delete」, tags unchanged. Step 8: Custom 13 ticked, tag still shown. Step 11: 「Cancel」 closes edit mode, every card shows 「View」 with the same tags. No error or crash.",screenshots/TC-131-tagtap.png screenshots/TC-131-view.png screenshots/TC-131-edit.png screenshots/TC-131-ticked.png screenshots/TC-131-cancel.png,2026-12-01T14:19:22.579Z
+TC-132,R1,R2-c,,Entry › Home › AI-Powered Creation › Image to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Image to Video」 card
+3. Add the photo
+4. Pick the model 「Vidu Q2」
+5. Tap Generate and wait until it finishes
+6. Back on the 「Image to Video」 page, open its Recent tasks (its history or 「Recent」 control)
+7. Tap 「View」 on the new task (Text to Image: tap the new item)
+8. Tap ‹ on the result page
+9. Tap ‹ on the Recent tasks
+10. Tap ‹ on the 「Image to Video」 page","Step 4: 「Vidu Q2」 is selected
+Step 6: the new task is listed first and its tag reads 「Vidu Q2」
+Step 7: the result page of the new task opens with no error
+Step 8: the Recent tasks show again
+Step 9: the 「Image to Video」 page shows again
+Step 10: Home shows again",Pass,,"Steps 1–2: Home › AI-Powered Creation › 「Animate your image」 (the Image to Video card) opened the tool (TC-129). Step 3: the first non-AI bicycle photo added, prompt 「The bicycle rolls slowly along the street」. Step 4: 「Vidu Q2」 picked; Model row Vidu Q2, 「Generate ◆15」. Step 5: Generate at 22:19:59 charged 15 (1055 → 1040) and went straight to the Recent tasks with 「Custom 14」 「Processing…」 「5 minutes left…」 already tagged 「Vidu Q2」; finished by 22:21:01 (about 1 min). Step 6: Custom 14 listed first, tag 「Vidu Q2」. Step 7: 「View」 opens its result page with no error. Step 8: ‹ returns to the Recent tasks. Step 9: ‹ returns to the 「Image to Video」 page (credits 1040). Step 10: ‹ returns to Home (completion banner on top; closed with Close).",screenshots/TC-132-before-generate.png screenshots/TC-132-generated.png screenshots/TC-132-done.png screenshots/TC-132-view.png screenshots/TC-132-tool-back.png screenshots/TC-132-home.png,2026-12-01T14:21:39.915Z
+TC-133,R1,R2-c,,Entry › Home › AI-Powered Creation › Image to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Image to Video」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap 「View」 on a tagged card
+5. Press system Back
+6. Tap 「Manage」
+7. Tap the checkbox of a card
+8. Press system Back
+9. Press system Back
+10. Press system Back
+11. Open Home
+12. In 「AI-Powered Creation」 tap the 「Image to Video」 card
+13. Open the page's Recent tasks (its history or 「Recent」 control)
+14. Tap ‹ on the Recent tasks
+15. Tap ‹ on the 「Image to Video」 page","Step 5: the Recent tasks show again with the tags unchanged
+Step 8: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 9: the 「Image to Video」 page shows again
+Step 10: Home shows again
+Step 14: the 「Image to Video」 page shows again
+Step 15: Home shows again",Pass,,"Steps 1–4: Home › AI-Powered Creation › 「Animate your image」 (intro 「Try It Now」) › history › 「View」 on Custom 14 (Vidu Q2) opens its result. Step 5: system Back returns to the Recent tasks, tags unchanged. Steps 6–7: 「Select」, Custom 14 ticked. Step 8: system Back closes edit mode like 「Cancel」 and stays on the Recent tasks (changed since R1 — DRA262611P0355, O-1); nothing deleted, same tags. Step 9: Back returns to the 「Image to Video」 page. Step 10: Back returns to Home (Home tab, as scrolled). Steps 11–13: the card › history again (Custom 14 first). Step 14: ‹ (btnBack) returns to the tool page. Step 15: ‹ (ivBack) returns to Home. No error or crash.",screenshots/TC-133-b8.png screenshots/TC-133-b10.png screenshots/TC-133-b15.png,2026-12-01T14:23:34.935Z
+TC-134,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Video」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)","Step 2: the 「Text to Video」 page opens with no error
+Step 3: the Text to Video Recent tasks open, titled 「Text to Video」, newest first
+Step 3: they list every Text to Video task of the account, also those started from AI Magic and the other entries, not only those started here",Pass,,"Step 2: the 「AI-Powered Creation」 card 「Text To Video」 (4th of six) opens the Text to Video tool (intro 「Try It Now」 tapped; home icon, credits 1040, history icon, Kling 4.0) with no error. Step 3: the history icon opens the Recent tasks titled 「Text to Video」, newest first: Custom 11 (Wan 2.7, TC-123), Custom 10 … Custom 1 — all 11 Text to Video tasks of the account.",screenshots/TC-134-tool.png screenshots/TC-134-recent.png,2026-12-01T14:24:07.417Z
+TC-135,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Video」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Read the tag of every Text to Video card","Step 4: each card's tag reads the model its own task was generated with (as recorded in TC-016, TC-019 – TC-026), written as the model picker names it
+Step 4: the template card shows no tag and no empty line
+Step 4: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Home › AI-Powered Creation › 「Text To Video」 › history: Custom 11 Wan 2.7, 10 Wan 2.7, 9 Kling O3, 8 Veo 3.1, 7 Wan 2.7, 6 Happy Horse 1.1, 5 Gemini Omni Flash, 4 Seedance 2.0, 3 Seedance 2.5, 2 Wan 3.0, 1 Kling 4.0 — the models of TC-016, TC-019 – TC-026 (plus the later Wan 2.7 tasks) with the T2V picker names; one line each clear of 「View」; cards 338 px (120 dp) on a 372 px pitch. No Text to Video template task exists (TC-030 Blocked), so the template clause has nothing to show.",screenshots/TC-134-recent.png screenshots/TC-135-scroll1.png screenshots/TC-135-scroll2.png,2026-12-01T14:24:29.376Z
+TC-136,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Video」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap the model tag of a card
+5. Tap 「View」 on a tagged card
+6. Tap ‹ on the result page
+7. Tap 「Manage」
+8. Tap the checkbox of a tagged card
+9. Tap 「Select All」
+10. Tap 「Deselect All」
+11. Tap 「Cancel」","Step 4: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 5: the result page of that task opens with no error
+Step 6: the Recent tasks show again and the card keeps its tag
+Step 7: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 8: that checkbox is ticked and the tag still shows
+Step 9: every checkbox is ticked and the button reads 「Deselect All」
+Step 10: every checkbox is empty
+Step 11: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 4 expects nothing to open): Custom 11's 「Wan 2.7」 tag opened its result page — the whole card is one tap target (DRA262611P0356, cited). Steps 9–10 not possible: no 「Select All」 / 「Deselect All」 in edit mode (DRA262609-0033, cited). Step 5: 「View」 on Custom 11 opens its result page with no error. Step 6: ‹ returns to the Recent tasks, 「Wan 2.7」 kept. Step 7: 「Select」: an empty checkbox on every card, 「Cancel」, disabled 「Delete」, tags unchanged. Step 8: Custom 11 ticked, tag still shown. Step 11: 「Cancel」 closes edit mode, every card shows 「View」 with the same tags. No error or crash.",screenshots/TC-136-tagtap.png screenshots/TC-136-view.png screenshots/TC-136-edit.png screenshots/TC-136-ticked.png screenshots/TC-136-cancel.png,2026-12-01T14:25:10.000Z
+TC-137,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Video」 card
+3. Type a short prompt
+4. Pick the model 「Wan 2.7」
+5. Tap Generate and wait until it finishes
+6. Back on the 「Text to Video」 page, open its Recent tasks (its history or 「Recent」 control)
+7. Tap 「View」 on the new task (Text to Image: tap the new item)
+8. Tap ‹ on the result page
+9. Tap ‹ on the Recent tasks
+10. Tap ‹ on the 「Text to Video」 page","Step 4: 「Wan 2.7」 is selected
+Step 6: the new task is listed first and its tag reads 「Wan 2.7」
+Step 7: the result page of the new task opens with no error
+Step 8: the Recent tasks show again
+Step 9: the 「Text to Video」 page shows again
+Step 10: Home shows again",Fail,defect,"‹ on the Text to Video Recent tasks returns straight to Home, skipping the 「Text to Video」 page (step 9 expects the Text to Video page): after Generate the tool page is replaced by the Recent tasks (as TC-101, TC-123 and R1; filed DRA262611P0354, cited). Steps 1–3: Home › AI-Powered Creation › 「Text To Video」, prompt 「A paper boat drifting down a rainy gutter」. Step 4: 「Wan 2.7」 selected (「Generate ◆40」). Step 5: Generate at 22:25:26 charged 40 (1040 → 1000) and opened the Recent tasks with 「Custom 12」 「Processing…」 「5 minutes left…」 already tagged 「Wan 2.7」; finished by about 22:28:26 (about 3 min). Step 6: Custom 12 listed first, tag 「Wan 2.7」. Step 7: 「View」 opens its result page with no error. Step 8: ‹ returns to the Recent tasks. Step 10 (reached at step 9): Home shows.",screenshots/TC-137-before-generate.png screenshots/TC-137-generated.png screenshots/TC-137-done.png screenshots/TC-137-view.png screenshots/TC-137-after-back.png,2026-12-01T14:29:01.792Z
+TC-138,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Video,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Video」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap 「View」 on a tagged card
+5. Press system Back
+6. Tap 「Manage」
+7. Tap the checkbox of a card
+8. Press system Back
+9. Press system Back
+10. Press system Back
+11. Open Home
+12. In 「AI-Powered Creation」 tap the 「Text to Video」 card
+13. Open the page's Recent tasks (its history or 「Recent」 control)
+14. Tap ‹ on the Recent tasks
+15. Tap ‹ on the 「Text to Video」 page","Step 5: the Recent tasks show again with the tags unchanged
+Step 8: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 9: the 「Text to Video」 page shows again
+Step 10: Home shows again
+Step 14: the 「Text to Video」 page shows again
+Step 15: Home shows again",Pass,,"Steps 1–4: Home › AI-Powered Creation › 「Text To Video」 (intro 「Try It Now」) › history › 「View」 on Custom 12 (Wan 2.7) opens its result. Step 5: system Back returns to the Recent tasks, tags unchanged. Steps 6–7: 「Select」, Custom 12 ticked. Step 8: system Back closes edit mode like 「Cancel」 and stays on the Recent tasks (changed since R1 — DRA262611P0355, O-1); nothing deleted, same tags. Step 9: Back returns to the 「Text to Video」 page. Step 10: Back returns to Home. Steps 11–13: the card › history again (Custom 12 first). Step 14: ‹ (btnBack) returns to the tool page. Step 15: the tool page has no ‹, only the home icon (iv_home), which returns to Home. No error or crash.",screenshots/TC-138-b8.png screenshots/TC-138-b10.png screenshots/TC-138-b15.png,2026-12-01T14:30:46.325Z
+TC-139,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Image,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Image」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)","Step 2: the 「Text to Image」 page opens with no error
+Step 3: the Text to Image Recent tasks open, titled 「Text to Image」, newest first
+Step 3: they list every Text to Image task of the account, also those started from AI Magic and the other entries, not only those started here",Fail,question,"Home's 「AI-Powered Creation」 has no 「Text to Image」 card, so step 2 cannot be done; the entry's absence goes to PM at the wrap-up (as R1). What is there instead (six CMS cards, then an 「All ›」 tile): Movie-Style Reels, Describe & Edit, Create with Veo3.1, Text To Video, 60s Vlog Master, Animate your image (opens Image to Video); 「All ›」 / 「View more」 open the AI Magic tab. Text to Image is reachable from AI Magic and the editor.",screenshots/TC-139-row1.png screenshots/TC-139-row2.png,2026-12-01T14:31:04.610Z
+TC-140,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Image,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Image」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap a Text to Image item
+5. Tap ‹ on its preview page","Step 4: its preview (result) page opens with no error
+Step 5: the Text to Image Recent tasks show again, with no model tag on any item (Q-1)
+Every step: the app responds with no error, crash, freeze or empty screen",Blocked,test-data,"test-data: Home's 「AI-Powered Creation」 has no 「Text to Image」 card on this build (TC-139: six CMS cards, none Text to Image), so this Section's entry cannot be reached (as R1).",screenshots/TC-139-row2.png,2026-12-01T14:31:04.748Z
+TC-141,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Image,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Image」 card
+3. Type a short prompt
+4. Tap Generate and wait until it finishes
+5. Back on the 「Text to Image」 page, open its Recent tasks (its history or 「Recent」 control)
+6. Tap 「View」 on the new task (Text to Image: tap the new item)
+7. Tap ‹ on the result page
+8. Tap ‹ on the Recent tasks
+9. Tap ‹ on the 「Text to Image」 page","Step 5: the new task is listed first, with no model tag (Q-1)
+Step 6: the result page of the new task opens with no error
+Step 7: the Recent tasks show again
+Step 8: the 「Text to Image」 page shows again
+Step 9: Home shows again",Blocked,test-data,"test-data: Home's 「AI-Powered Creation」 has no 「Text to Image」 card on this build (TC-139: six CMS cards, none Text to Image), so this Section's entry cannot be reached (as R1).",screenshots/TC-139-row2.png,2026-12-01T14:31:04.878Z
+TC-142,R1,R2-c,,Entry › Home › AI-Powered Creation › Text to Image,"1. Open Home
+2. In 「AI-Powered Creation」 tap the 「Text to Image」 card
+3. Open the page's Recent tasks (its history or 「Recent」 control)
+4. Tap a Text to Image item
+5. Press system Back
+6. Press system Back
+7. Press system Back
+8. Open Home
+9. In 「AI-Powered Creation」 tap the 「Text to Image」 card
+10. Open the page's Recent tasks (its history or 「Recent」 control)
+11. Tap ‹ on the Recent tasks
+12. Tap ‹ on the 「Text to Image」 page","Step 5: the Recent tasks show again with the tags unchanged
+Step 6: the 「Text to Image」 page shows again
+Step 7: Home shows again
+Step 11: the 「Text to Image」 page shows again
+Step 12: Home shows again",Blocked,test-data,"test-data: Home's 「AI-Powered Creation」 has no 「Text to Image」 card on this build (TC-139: six CMS cards, none Text to Image), so this Section's entry cannot be reached (as R1).",screenshots/TC-139-row2.png,2026-12-01T14:31:05.008Z
+TC-143,R1,R2-c,,Entry › Home › What's Trending › template,"1. Open Home
+2. In 「What's Trending」 tap an Image to Video template
+3. Start it with the photo
+4. Generate and wait until it finishes
+5. Open AI Magic › 「My Artwork」
+6. Tap 「Image to Video」","Step 2: the template page opens with no error
+Step 6: the template task is listed with no model tag and no empty line where the tag would be
+Step 6: its card is 120 pt tall, as the tagged cards",Pass,,"Step 2: Home 「What's Trending」 shows Ghost Step, Breakthrough, Tiny Darling; 「Breakthrough」 opens its template page (Example_356_Breakthrough, add-photo tile, 「Generate for ◆25」) with no error. Step 3: the bicycle photo added. Step 4: 「Generate for 25」 at 22:35:52 opened the Image to Video Recent tasks with 「Breakthrough 2」 「Processing…」 「10 minutes left…」; finished by 22:38:13 (about 2.3 min), charged 25 (logcat totalRemain 1000 → 975). (A first try with 「Ghost Step」 and the same photo failed with a refund, O-3: logcat 'applyEffect status: Error null' at 22:34:06, totalRemain stayed 1000; its card 「Ghost Step 1」 also has no tag.) Steps 5–6: AI Magic › 「My Artwork」 › 「Image to Video」: 「Breakthrough 2」 listed first with no model tag and no empty line (create time, name, 「View」 only; no tv_model in the source); task_area 338 px (120 dp), the same as the tagged 「Custom 14」 (Vidu Q2) below.",screenshots/TC-143-trending.png screenshots/TC-143-bt.png screenshots/TC-143-bt-generated.png screenshots/TC-143-bt-done.png screenshots/TC-143-myartwork.png,2026-12-01T14:39:24.042Z
+TC-144,R1,R2-c,,Entry › Home › What's Trending › template,"1. Open Home
+2. In 「What's Trending」 tap a Text to Video template
+3. Start it
+4. Generate and wait until it finishes
+5. Open AI Magic › 「My Artwork」
+6. Tap 「Text to Video」","Step 2: the template page opens with no error
+Step 6: the template task is listed with no model tag and no empty line where the tag would be
+Step 6: its card is 120 pt tall, as the tagged cards",Blocked,test-data,"test-data: Home 「What's Trending」 has no Text to Video template: its three cards are photo templates — Ghost Step (add-photo tile, ◆15, its task lands in Image to Video), Breakthrough (Image to Video template, ◆25, TC-143) and Tiny Darling (add-photo tile) — as R1 and TC-030 found (no Text to Video template in this build).",screenshots/TC-143-trending.png,2026-12-01T14:38:49.028Z
+TC-145,R1,R2-d,,Entry › Completion banner › Image to Video,"1. Open AI Magic › 「Image to Video」
+2. Add the photo
+3. Pick the model 「Vidu Q2」
+4. Tap Generate and stay until it finishes
+5. Tap 「View」 on the completion banner
+6. Tap ‹ on the result page","Step 4: when the task finishes, a completion banner with 「View」 shows
+Step 5: the result page of that task opens with no error
+Step 6: the Image to Video Recent tasks open, titled 「Image to Video」, newest first
+Step 6: the new task is listed first and its tag reads 「Vidu Q2」
+Step 6: the list also holds the Image to Video tasks started from the other entries",Pass,,"Step 4: Vidu Q2 Custom 15 (bicycle photo, 「The bicycle rolls slowly along the street」, Generate 15) started 22:41:41; the app switched to the Image to Video Recent tasks (Custom 15 Processing…, 「Vidu Q2」); ‹ to the tool page, Back to AI Magic, where the banner 「Good news! Your Image to Video task has been completed. Tap here to view your results.」 with 「Close」 / 「View」 showed 17 s later (22:42:30), pass. Step 5: 「View」 opened the result page (Share Video, Full Editor, Save, the prompt) with no error, pass. Step 6: ‹ (back_button) opened the Recent tasks titled 「Image to Video」, newest first: Custom 15 first with tag 「Vidu Q2」, then Breakthrough 2 (What's Trending), Ghost Step 1, Custom 14 (AI-Powered Creation), Custom 13 (Home shortcut) and the AI Magic / editor tasks below, pass. As in R1 (O-20) the top-left button of this Recent page is a Home icon, not ‹ (TC-148).",screenshots/TC-145-before-generate.png screenshots/TC-145-banner.png screenshots/TC-145-view.png screenshots/TC-145-recent.png,2026-12-01T14:43:05.718Z
+TC-146,R1,R2-d,,Entry › Completion banner › Image to Video,Read the tag of every Image to Video card,"Step 1: each card's tag reads the model its own task was generated with (as recorded in TC-003, TC-006 – TC-014), written as the model picker names it
+Step 1: the template card shows no tag and no empty line
+Step 1: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Read every Image to Video card (scrolled top to bottom, page source): Custom 15, 14, 13, 12 「Vidu Q2」; Breakthrough 2, Breakthrough 1 (templates) and Ghost Step 1 (failed template, O-3) no tag and no empty line; Custom 11 「Seedance 2.0」, 10 「Happy Horse 1.1」, 9 「Wan 2.7」, 8 「Seedance 2.5」, 7 「Gemini Omni Flash 1.1」, 6 「Pixverse V6」, 5 「Kling O3」, 4 「Vidu Q2」, 3 「Veo 3.1」, 2 「Kling 4.0」, 1 「Kling 4.0」, as recorded in TC-003 / TC-006 – TC-014 and written as the picker names them. Every tag one line, no 「…」 needed; the widest (「Gemini Omni Flash 1.1」, x 372–698) is clear of 「View」 (x 832); every card task_area 338 px tall (120 dp at density 450), with or without a tag. Reached through the completion banner › View › ‹.",screenshots/TC-146-top.png,2026-12-01T14:44:05.814Z
+TC-147,R1,R2-d,,Entry › Completion banner › Image to Video,"1. Tap the model tag of a card
+2. Tap 「View」 on a tagged card
+3. Tap ‹ on the result page
+4. Tap 「Manage」
+5. Tap the checkbox of a tagged card
+6. Tap 「Select All」
+7. Tap 「Deselect All」
+8. Tap 「Cancel」","Step 1: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 2: the result page of that task opens with no error
+Step 3: the Recent tasks show again and the card keeps its tag
+Step 4: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 5: that checkbox is ticked and the tag still shows
+Step 6: every checkbox is ticked and the button reads 「Deselect All」
+Step 7: every checkbox is empty
+Step 8: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 1 expects nothing to open): the whole card is one tap target (DRA262611P0356, as TC-084); edit mode has no 「Select All」 / 「Deselect All」 (DRA262609-0033, as TC-035 / TC-037), so steps 6–7 cannot be done. Step 1: Custom 15's 「Vidu Q2」 tag opened its result page (Share Video…). Step 2: 「View」 on Custom 15 opened the result page with no error, pass. Step 3: ‹ returned to the Recent tasks, 「Vidu Q2」 kept, pass. Step 4: 「Select」 (the row's 「Manage」) opened edit mode: an empty checkbox on every card, 「Cancel」 at the top right and a disabled 「Delete」 bar, tags unchanged; no 「Select All」 (known). Step 5: Custom 15 ticked (card dimmed, 「Delete」 enabled), tag still shown, pass. Step 8: 「Cancel」 closed edit mode, every card shows 「View」 with the same tags, pass. No ⋯ menu, filter, tab or Share on the Recent page. No error, crash or freeze. Entry: completion banner › View › ‹.",screenshots/TC-147-tagtap.png screenshots/TC-147-edit.png screenshots/TC-147-ticked.png,2026-12-01T14:45:32.640Z
+TC-148,R1,R2-d,,Entry › Completion banner › Image to Video,"1. Tap 「View」 on a tagged card
+2. Press system Back
+3. Tap 「Manage」
+4. Tap the checkbox of a card
+5. Press system Back
+6. Tap ‹ on the Recent tasks
+7. Press system Back","Step 2: the Recent tasks show again with the tags unchanged
+Step 5: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 6: the 「Image to Video」 page shows again
+Step 7: AI Magic shows again",Fail,question,"The Recent tasks reached from the completion banner still have no ‹: the top-left button (btnBack) is drawn as a Home icon and opens the Launcher Home, not the 「Image to Video」 page (step 6), so system Back cannot return to AI Magic (step 7); as R1, DRA262611P0358 (cited, not re-drafted). Step 1: 「View」 on Custom 15 opened its result page, pass. Step 2: system Back returned to the Recent tasks, 「Vidu Q2」 unchanged, pass. Steps 3–4: 「Select」, Custom 15 ticked. Step 5: system Back closed edit mode like 「Cancel」 and stayed on the page (「Select」 and 「View」 back, Custom 15 still listed with its tag), pass (Q-5, O-1: changed since R1). Step 6: the Home-icon button opened the Launcher Home (yellow Stage bar), defect. Step 7: system Back on the Launcher Home stayed on Home, not AI Magic.",screenshots/TC-148-ticked.png screenshots/TC-148-afterback.png screenshots/TC-148-topleft.png screenshots/TC-148-sysback.png,2026-12-01T14:46:00.692Z
+TC-149,R1,R2-d,,Entry › Completion banner › Text to Video,"1. Open AI Magic › 「Text to Video」
+2. Type a short prompt
+3. Pick the model 「Wan 2.7」
+4. Tap Generate and stay until it finishes
+5. Tap 「View」 on the completion banner
+6. Tap ‹ on the result page","Step 4: when the task finishes, a completion banner with 「View」 shows
+Step 5: the result page of that task opens with no error
+Step 6: the Text to Video Recent tasks open, titled 「Text to Video」, newest first
+Step 6: the new task is listed first and its tag reads 「Wan 2.7」
+Step 6: the list also holds the Text to Video tasks started from the other entries",Pass,,"Steps 1–3: AI Magic › 「Text To Video」, prompt 「A red kite flying over a sunny beach」, 「Wan 2.7」 picked (Generate 40). Step 4: after Generate (22:46:40) the app replaced the tool page with the Text to Video Recent tasks (Custom 13 Processing…, 「Wan 2.7」, 4 minutes left); ‹ there went straight to AI Magic (credit pill 960 → 920; skipping the tool page as DRA262611P0354), system Back to the Launcher Home, where the banner 「Good news! Your Text To Video task has been completed. Tap here to view your results.」 with 「Close」 / 「View」 showed after 157 s (22:49:40), pass. Step 5: 「View」 opened the task's result page (Share Video, Full Editor, Save, the prompt) with no error, pass. Step 6: ‹ opened the Text to Video Recent tasks titled 「Text to Video」, newest first: Custom 13 first with tag 「Wan 2.7」, then Custom 12 (AI-Powered Creation), 11 (Home shortcut), 10 (editor), all 「Wan 2.7」, and the AI Magic tasks below, pass. Top-left button is the Home icon (DRA262611P0358, TC-152).",screenshots/TC-149-before-generate.png screenshots/TC-149-generated.png screenshots/TC-149-banner.png screenshots/TC-149-view.png screenshots/TC-149-recent.png,2026-12-01T14:50:28.284Z
+TC-150,R1,R2-d,,Entry › Completion banner › Text to Video,Read the tag of every Text to Video card,"Step 1: each card's tag reads the model its own task was generated with (as recorded in TC-016, TC-019 – TC-026), written as the model picker names it
+Step 1: the template card shows no tag and no empty line
+Step 1: every tag is one line, cut with 「…」 only when it does not fit, never overlapping 「View」, and every card is 120 pt tall",Pass,,"Read every Text to Video card (scrolled top to bottom, page source): Custom 13, 12, 11, 10 「Wan 2.7」; Custom 9 「Kling O3」, 8 「Veo 3.1」, 7 「Wan 2.7」, 6 「Happy Horse 1.1」, 5 「Gemini Omni Flash」, 4 「Seedance 2.0」, 3 「Seedance 2.5」, 2 「Wan 3.0」, 1 「Kling 4.0」, as recorded in TC-016 / TC-019 – TC-026 and written as the picker names them. No Text to Video template card exists (the build offers no Text to Video template, TC-030), so that line has nothing to check. Every tag one line, no 「…」 needed, the widest (「Happy Horse 1.1」 / 「Gemini Omni Flash」, to x 652) clear of 「View」 (x 832); every card task_area 338 px (120 dp at density 450). Reached through the completion banner › View › ‹.",screenshots/TC-149-recent.png,2026-12-01T14:50:28.415Z
+TC-151,R1,R2-d,,Entry › Completion banner › Text to Video,"1. Tap the model tag of a card
+2. Tap 「View」 on a tagged card
+3. Tap ‹ on the result page
+4. Tap 「Manage」
+5. Tap the checkbox of a tagged card
+6. Tap 「Select All」
+7. Tap 「Deselect All」
+8. Tap 「Cancel」","Step 1: nothing opens and the card stays as it was (the Design draws the tag as a label)
+Step 2: the result page of that task opens with no error
+Step 3: the Recent tasks show again and the card keeps its tag
+Step 4: edit mode opens: an empty checkbox on every card, 「Select All」, 「Cancel」 and the 「Delete」 bar, every tag unchanged
+Step 5: that checkbox is ticked and the tag still shows
+Step 6: every checkbox is ticked and the button reads 「Deselect All」
+Step 7: every checkbox is empty
+Step 8: edit mode closes and every card shows 「View」 with the same tags
+Every step: the app responds with no error, crash, freeze or empty screen",Fail,question,"Tapping the model tag opens the task's result page (step 1 expects nothing to open): the whole card is one tap target (DRA262611P0356, as TC-088); edit mode has no 「Select All」 / 「Deselect All」 (DRA262609-0033, as TC-035 / TC-037), so steps 6–7 cannot be done. Step 1: Custom 13's 「Wan 2.7」 tag opened its result page (Share Video…). Step 2: 「View」 on Custom 13 opened the result page with no error, pass. Step 3: ‹ returned to the Recent tasks, 「Wan 2.7」 kept, pass. Step 4: 「Select」 opened edit mode: an empty checkbox on every card, 「Cancel」, disabled 「Delete」 bar, tags unchanged; no 「Select All」 (known). Step 5: Custom 13 ticked (card dimmed, 「Delete」 enabled), tag still shown, pass. Step 8: 「Cancel」 closed edit mode, 「View」 back on every card with the same tags, pass. No ⋯, filter, tab or Share on the page. No error, crash or freeze. Entry: completion banner › View › ‹.",screenshots/TC-151-tagtap.png screenshots/TC-151-view.png screenshots/TC-151-edit.png screenshots/TC-151-ticked.png,2026-12-01T14:51:13.493Z
+TC-152,R1,R2-d,,Entry › Completion banner › Text to Video,"1. Tap 「View」 on a tagged card
+2. Press system Back
+3. Tap 「Manage」
+4. Tap the checkbox of a card
+5. Press system Back
+6. Tap ‹ on the Recent tasks
+7. Press system Back","Step 2: the Recent tasks show again with the tags unchanged
+Step 5: edit mode closes as with 「Cancel」, no task is deleted and every card keeps its tag (Q-5)
+Step 6: the 「Text to Video」 page shows again
+Step 7: AI Magic shows again",Fail,question,"The Text to Video Recent tasks reached from the completion banner still have no ‹: the top-left button is a Home icon that opens the Launcher Home, not the 「Text to Video」 page (step 6), so system Back cannot return to AI Magic (step 7); as R1 and TC-148, DRA262611P0358 (cited, not re-drafted). Step 1: 「View」 on Custom 13 opened its result page, pass. Step 2: system Back returned to the Recent tasks, 「Wan 2.7」 kept, pass. Steps 3–4: 「Select」, Custom 13 ticked. Step 5: system Back closed edit mode like 「Cancel」 and stayed on the page, Custom 13 still listed with its tag, pass (Q-5, O-1). Step 6: the Home-icon button opened the Launcher Home, defect. Step 7: system Back on the Launcher Home stayed on Home, not AI Magic.",screenshots/TC-152-ticked.png screenshots/TC-152-afterback.png screenshots/TC-152-topleft.png screenshots/TC-152-sysback.png,2026-12-01T14:51:53.905Z
+TC-153,R1,R2-d,,Entry › Completion banner › Text to Image,"1. Open AI Magic › 「Text to Image」
+2. Type a short prompt
+3. Tap Generate and stay until it finishes
+4. Tap 「View」 on the completion banner
+5. Tap ‹ on the result page","Step 3: when the task finishes, a completion banner with 「View」 shows
+Step 4: the result page of that task opens with no error
+Step 5: the Text to Image Recent tasks open, titled 「Text to Image」, newest first
+Step 5: the new task is listed first, with no model tag (Q-1)
+Step 5: the list also holds the Text to Image tasks started from the other entries",Fail,question,"Text to Image still has no completion banner on 2611301 (steps 3–5 cannot be done); as R1, the entry's absence goes to PM at the wrap-up. What is there instead: AI Magic › 「Text to Image」, prompt 「A green hot air balloon over hills」, GPT-Image-2.6 Sunburst, 「Generate image ~ 3」 (920 → 917) at 22:52:19; the image generates in the foreground on its preview page (Description, download / share / report, 「Image to Video」, 「Generate ◆ 3」) and was finished when read at 22:55:33; no banner in 182 s of waiting on that page, and logcat has no 「Good news」 FCM message for Text to Image (the Image to Video and Text To Video tasks of TC-145 / TC-149 each logged one at 22:42:28 and 22:49:38).",screenshots/TC-153-before-generate.png screenshots/TC-153-generating.png screenshots/TC-153-done.png,2026-12-01T14:55:55.067Z
+TC-154,R1,R2-d,,Entry › Completion banner › Text to Image,"1. Tap a Text to Image item
+2. Tap ‹ on its preview page","Step 1: its preview (result) page opens with no error
+Step 2: the Text to Image Recent tasks show again, with no model tag on any item (Q-1)
+Every step: the app responds with no error, crash, freeze or empty screen",Blocked,test-data,"test-data: Text to Image has no completion banner on this build (TC-153: it generates in the foreground on its preview page and no 「Good news」 message is sent), so this Section's entry cannot be reached; per the row's Notes the absence is raised as a PM question and the other rows of the Section are Blocked (as R1).",,2026-12-01T14:55:55.196Z
+TC-155,R1,R2-d,,Entry › Completion banner › Text to Image,"1. Tap a Text to Image item
+2. Press system Back
+3. Tap ‹ on the Recent tasks
+4. Press system Back","Step 2: the Recent tasks show again with the tags unchanged
+Step 3: the 「Text to Image」 page shows again
+Step 4: AI Magic shows again",Blocked,test-data,"test-data: Text to Image has no completion banner on this build (TC-153: it generates in the foreground on its preview page and no 「Good news」 message is sent), so this Section's entry cannot be reached; per the row's Notes the absence is raised as a PM question and the other rows of the Section are Blocked (as R1).",,2026-12-01T14:55:55.324Z

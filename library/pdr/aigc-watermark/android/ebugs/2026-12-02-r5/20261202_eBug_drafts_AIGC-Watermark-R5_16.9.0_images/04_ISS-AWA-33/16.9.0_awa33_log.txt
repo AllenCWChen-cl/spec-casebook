@@ -1,0 +1,27 @@
+# PowerDirector 16.9.0 (2611301), Samsung SM-A5560 / Android 17, logcat (tokens and keys redacted)
+# Story 1 「AI Storytelling 1202」, Generate for 25 at 00:39
+2026-12-02 00:39:03.673 24235 24332 D GenericRemoteSource: applyEffect: complete, result=StoryTellingApplyResponse(taskId=1, polling=PollingInfo(delay=2.0, freq=0.5), consumeTaskId=91754184, uToken=<redacted>)
+2026-12-02 00:39:03.688 24235 31400 E StoryTellingRepository: setNotification: Setting notification for taskId=1 91754184, projectId=storytelling_proj_1796142925362
+2026-12-02 00:39:03.689 24235 31400 D StoryTellingRepository: executeMyCreationWorkflow: start
+2026-12-02 00:39:04.120 24235 31400 D StoryTellingRepository: createMyCreationSession: session created, sId=28503548
+2026-12-02 00:39:04.126 24235 31400 D GenericRemoteSource: pollTaskStatus: start, sessionInfo=MyCreationSessionInfo(sId=28503548, sToken=<redacted>, sKey=<redacted>, showFiles=false, fileNum=0), taskId=91754184, consumeTaskId=91754184
+2026-12-02 00:39:04.126 24235 31400 D GenericRemoteSource: pollTaskStatus: delay=2000, frequency=500
+2026-12-02 00:39:06.358 24235 27554 D GenericRemoteSource: pollTaskStatus: status=Applying, keepPolling=true
+...   (status polled every 0.5 s, status=Applying, ~60 queries)
+2026-12-02 00:39:50.364 24235 24332 D GenericRemoteSource: queryTaskStatus: error, error={"error":{"code":"TooManyRequests","message":"Too many requests"}} 429
+2026-12-02 00:39:50.370 24235 31400 D GenericRemoteSource: pollTaskStatus: query failed
+2026-12-02 00:39:50.370 24235 31400 E StoryTellingRepository: executeMyCreationWorkflow: polling failed
+2026-12-02 00:40:58.371 24235 32515 D FcmInstanceIDService: key = Msg, value = Good news! Your AI Storytelling task is almost ready. Check back soon for the results.
+2026-12-02 00:42:37.068 24235 29545 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=440 (465 at 00:39:02, before Generate)
+
+# Story 2 「AI Storytelling 1202(1)」, Generate for 25 at 01:11
+2026-12-02 01:11:24.752 24235 24332 D GenericRemoteSource: applyEffect: complete, result=StoryTellingApplyResponse(taskId=1, polling=PollingInfo(delay=2.0, freq=0.5), consumeTaskId=91754204, uToken=<redacted>)
+2026-12-02 01:11:24.765 24235  7290 D StoryTellingRepository: executeMyCreationWorkflow: start
+2026-12-02 01:12:12.718 24235 24332 D GenericRemoteSource: queryTaskStatus: error, error={"error":{"code":"TooManyRequests","message":"Too many requests"}} 429
+2026-12-02 01:12:12.719 24235  9510 D GenericRemoteSource: pollTaskStatus: query failed
+2026-12-02 01:12:12.719 24235  9510 E StoryTellingRepository: executeMyCreationWorkflow: polling failed
+
+# Credit history read by the app (getCreditHistory), 01:09:45 and later dumps: the two charges, no 「returned」 row for them
+RecordItem(creditUsage=-25, featureId=Storytelling, unit=25, actionId=genscript_60_sec_cyberlink, category=consume, categoryWording=Consume, createTime=2026-12-01T16:39:03+00:00, product=PowerDirector (Android)
+# Returned rows seen in every later dump up to 2026-12-02 08:08 (UTC+8): +35 (16:25Z), +35 (16:48Z), +20 (18:36Z), +39 (19:00Z, Character Motion Swap), +40 (23:40Z); none of 25.
+# The second charge (-25, 2026-12-01T17:11Z) was listed by the run's later reading (O-9); no returned row for it either.

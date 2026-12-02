@@ -54,25 +54,27 @@ states 「Retry」 and 「View Details」 were never reached.
 
 ## KP-079 Some tools save their result to the gallery by themselves
 - kind: fact · platform: android · use: analysis, run · tags: save, gallery, results
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-13, O-18; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-5; corrected by AIGC Watermark Android run 2026-11-23-r3-full O-1, O-4; AIGC Watermark Android run 2026-11-26-r4-changed O-2, O-5; AIGC Watermark Android run 2026-11-26-e1-entries O-8 (inbox I-014) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-13, O-18; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-5; corrected by AIGC Watermark Android run 2026-11-23-r3-full O-1, O-4; AIGC Watermark Android run 2026-11-26-r4-changed O-2, O-5; AIGC Watermark Android run 2026-11-26-e1-entries O-8 (inbox I-014); AIGC Watermark Android run 2026-12-01-r5-full O-17 (inbox I-046) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Video Edit by Chat, AI Anime Video and Talking Avatar write the result to the gallery when the task finishes, with no
 「Save」 tap and before the result is opened (2611193; R2 read Talking Avatar as writing at first open, R3 O-4 saw it
 write at finish with the result unopened; on 2611251 one AI Anime Video copy from a PIP clip was written
-20 min late, when the app returned to the Launcher). Text to Image's 「Add to Timeline」 also writes a gallery copy, which a later
+20 min late, when the app returned to the Launcher). On 2611301 an editor-started AI Anime Video task wrote its copy only when
+the result was opened from the task list, ~5 min after finish (KF-006). Text to Image's 「Add to Timeline」 also writes a gallery copy, which a later
 「Save」 reuses (KP-080). Character Motion Swap, Cinematic Reel Creator and Text to Video do not, nor does Image to
 Video's 「Full Editor」 from a never-saved result. Whether this is
 intended is not in any spec.
 
 ## KP-080 What a second Save does
 - kind: fact · platform: android · use: analysis, run · tags: save, gallery, files
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-6, O-10, O-18; AIGC Watermark Android run 2026-11-26-e1-entries O-18 (inbox I-023) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-6, O-10, O-18; AIGC Watermark Android run 2026-11-26-e1-entries O-18 (inbox I-023); corrected by AIGC Watermark Android run 2026-12-01-r5-full O-2, O-13, O-31 (inbox I-044, I-052) · verified: 16.9.0 build 2611301 (2026-12-02)
 
-A Text to Image result saved once is never written again: a second 「Save」 says 「Saved to Gallery」 and leaves the
-first file as it was. AI Art, Image to Video and Text to Video write a new file on every Save. In Image to Video file
-names the number after the date counts saves, not tasks. On an Image to Video result every share target (YouTube,
-TikTok, Instagram, Facebook, More) first writes a new file too; YouTube / Facebook then warn 「Before sharing to … music
-copyright」 although no music was chosen.
+On 2611301 every Save writes a new file: Text to Image (`1_<task id>_<save ms>`; up to 2611251 a second Save wrote
+nothing, DRA262611P0216/P0217), AI Art, Image to Video and Text to Video, whose button then reads 「Save Successful!」,
+disabled: reopen the result from the task list to save again. In Image to Video names the number after the date counts
+saves. Share targets on an Image to Video result (YouTube, TikTok, Facebook, More) reuse one new file written at the
+first share, and write none right after a Save (2611251: one file per target); YouTube / Facebook first warn
+「Before sharing to … music copyright」 although no music was chosen.
 
 ## KP-081 Several Image to Video tasks can run at once
 - kind: fact · platform: android · use: run · tags: image-to-video, tasks
@@ -94,7 +96,7 @@ Seedance 2.0, Gemini Omni Flash 1.1, Happy Horse, Kling O3, PixVerse V6. No Flux
 
 ## KP-083 Model pickers reset
 - kind: quirk · platform: android · use: run · tags: models, image-to-video, text-to-video, video-edit-by-chat
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-7, O-17, O-18; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-9; AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011, also from Editor › AI Magic) · verified: 16.9.0 build 2611251 (2026-11-26); Video Edit by Chat part 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-7, O-17, O-18; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-9; AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011, also from Editor › AI Magic); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048: editor Text to Video) · verified: 16.9.0 build 2611301 (2026-12-02); Video Edit by Chat part 2611193 (2026-11-23)
 
 Image to Video and Text to Video open on 「Kling 4.0」 each time (also after 「Create another one」). On 2611161 Video
 Edit by Chat reset to 「Seedance 2.5」 after a source video was picked; on 2611193 a model picked before the source
@@ -180,12 +182,14 @@ at a finish has no visible effect. Android counterpart of KP-055.
 
 ## KP-115 Where Back goes from a banner's result page
 - kind: quirk · platform: android · use: run · tags: ai-task, banner, navigation
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-16 (inbox I-023); Recent Task Model Info Android run 2026-11-26-r1-full O-20 (inbox I-030) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-16 (inbox I-023); Recent Task Model Info Android run 2026-11-26-r1-full O-20 (inbox I-030); contradicted once by AIGC Watermark Android run 2026-12-01-r5-full O-30 (inbox I-052) · verified: 16.9.0 build 2611251 (2026-11-26)
 
 In the editor: banner View › result › Back goes to the tool's task list, the next Back to the editor (where queued
 banners show again), and Back with a banner up leaves for the Launcher. Elsewhere: View › result › ‹ opens the tool's
 Recent tasks with only a Home icon at top left; it and system Back go to Launcher Home. A tap in the top ~500 px while
-a banner shows lands on View: close banners (`tv_close`) before tapping top-bar controls.
+a banner shows lands on View: close banners (`tv_close`) before tapping top-bar controls. On 2611301 View › result › Save › Back › Back once ended on the Launcher with another banner queued, and a task
+generated from the editor and left by task list › Back lands on the Image to Video form first (a banner fired while
+that form was in front never showed).
 
 ## KP-116 Text to Image runs only in the foreground
 - kind: fact · platform: android · use: analysis, run · tags: text-to-image, ai-task, banner, credits
@@ -197,7 +201,7 @@ label tap on 「Cancel」 left the dialog up after the image had finished; tap i
 
 ## KP-117 Models offered on Android (2611251)
 - kind: fact · platform: android · use: analysis, run · tags: models, tier, image-to-video, text-to-video, video-edit-by-chat
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-3 (inbox I-024); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-009, I-011); Video Edit by Chat list from KP-082 · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-3 (inbox I-024); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-009, I-011); Video Edit by Chat list from KP-082; AIGC Watermark Android run 2026-12-01-r5-full O-14 (inbox I-044) · verified: 16.9.0 build 2611251 (2026-11-26); Text to Video list 2611301 (2026-12-02)
 
 Image to Video (11): Kling 4.0 (default), Kling O3, Pixverse V6, Wan 3.0, Gemini Omni Flash 1.1, Happy Horse 1.1,
 Seedance 2.5, Seedance 2.0, Veo 3.1, Vidu Q2, Wan 2.7; Seedance 2.5 / 2.0 read 「Subscribe Pro to Unlock」 on Free.
@@ -206,20 +210,22 @@ Text to Video (9): Kling 4.0 (default), Wan 3.0, Seedance 2.5, Seedance 2.0, Gem
 bottom sheet opened scrolled to the current model; a downward drag closes it. Server-set: reread each build.
 
 ## KP-118 Video Edit by Chat rounds the source length up
-- kind: fact · platform: android · use: analysis, run · tags: video-edit-by-chat, credits, price
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-007); R1 TC-017 · verified: 16.9.0 build 2611251 (2026-11-26)
+- kind: decision · platform: android · use: analysis, run, ebug · tags: video-edit-by-chat, credits, price
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-007); R1 TC-017; eCL DRA262611P0343 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-18 (inbox I-047) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 The page shows the source length rounded up to the second and bills each rounded second: 8.28 s reads 「00:09」 (◆126,
-Seedance 2.5), 5.397 s 「00:06」 (◆30, Kling O3). Leaving the page with inputs filled asks 「Leave this page?」.
+Seedance 2.5), 5.397 s 「00:06」 (◆30, Kling O3). Leaving the page with inputs filled asks 「Leave this page?」. Expected: DRA262611P0343 was Cancelled (2026-12-02). On 2611301 a 3.0 s trim reads 「00:04」 and bills 4 s while the
+result lasts 2.94 s.
 
 ## KP-119 A failed Video Edit by Chat task
 - kind: fact · platform: android · use: run, ebug · tags: video-edit-by-chat, failure, refund, logs, fixtures
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-1 (inbox I-008) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-1 (inbox I-008); AIGC Watermark Android run 2026-12-01-r5-full O-10, O-18 (inbox I-047) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 A failed task stays in the task list with a blank thumbnail and 「Report」 or 「View Details」 (「An Error Has Occurred /
 Credits have been refunded…」); no charge was seen. Logcat `EditByChat run`: status Error, External Error 4000 with 4005
 「bad input」 (Seedance 2.5, 4K MOV_0046, 「remove people」) or 4001 「general error」 (Kling O3, 4K MOV_0051). Kling O3
-with the 00PDRa 1080p60 5.4 s clip and 「Make the background a sunny beach」 worked 4/4: use it when a row needs a result.
+with the 00PDRa 1080p60 5.4 s clip and 「Make the background a sunny beach」 worked 4/4: use it when a row needs a result. On 2611301 Kling O3 failed this way within ~30 s on every 640 × 480 U_VIDEO clip (4 tries), refunded `returned +35`
+within 15 s or never charged; Gemini Omni Flash 1.1 and PixVerse V6 (3 credits a second) took the same clips.
 
 ## KP-120 A generation can fail within seconds with nothing charged
 - kind: quirk · platform: android · use: run, ebug · tags: text-to-video, failure, refund, server
@@ -232,26 +238,25 @@ minutes later: retry once before filing; an unchanged balance is not a missing r
 
 ## KP-121 Generation times on Stage
 - kind: fact · platform: android · use: run · tags: ai-task, timing, image-to-video, text-to-video, cinematic-reel
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-17 (inbox I-024, I-027, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-16; Cinematic Reel Recommendation Android run 2026-11-26-e1-entries (inbox I-006); Cinematic Reel Recommendation Android design pass 2026-11-30 (inbox I-038) · verified: 16.9.0 build 2611251 (2026-11-30)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-17 (inbox I-024, I-027, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-16; Cinematic Reel Recommendation Android run 2026-11-26-e1-entries (inbox I-006); Cinematic Reel Recommendation Android design pass 2026-11-30, SM-A5360 (inbox I-038); AIGC Watermark Android run 2026-12-01-r5-full O-14, O-18, O-21 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Image to Video Vidu Q2 45–75 s, Kling O3 about 1.5 min; Text to Video Wan 2.7 95–105 s (once 5 min); twenty I2V / T2V
-generations all finished within about 10 min. A Cinematic Reel Micro Cinema reel (48 credits) takes 5–7 min, once
-about 12 min (2026-11-30). While a card reads
-「Processing…」 its 「View」 does nothing.
+generations all finished within about 10 min. A Cinematic Reel Micro Cinema reel (48 credits) takes 5–7 min, once about 12 min (2026-11-30). While a card reads
+「Processing…」 its 「View」 does nothing. On 2611301 (17F-QAAPP-2.4G): reels 4–6 min, Text to Video Kling O3 ~1.5 min, Video Edit by Chat PixVerse V6 ~2 min.
 
 ## KP-122 AI Art and Text to Image result pages (2611251)
 - kind: fact · platform: android · use: analysis, run, ebug · tags: ai-art, text-to-image, results, full-editor
-- source: user, 2026-11-18 (eBug review of AIGC Watermark Android R1, F-2, via KP-090); AIGC Watermark Android run 2026-11-26-e1-entries O-7, TC-159 (inbox I-009) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: user, 2026-11-18 (eBug review of AIGC Watermark Android R1, F-2, via KP-090); AIGC Watermark Android run 2026-11-26-e1-entries O-7, TC-159 (inbox I-009); AIGC Watermark Android run 2026-12-01-r5-full O-19 (inbox I-047) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 AI Art results cannot be opened in the editor: no 「Full Editor」 (feedback, share, download, 「Turn the image into a
 video」, which opens Image to Video with the image filled in); a rule naming 「Full Editor」 for every image result
 (AIGC R-024) applies to AI Art without that step. Text to Image right after Generate shows download, share, feedback,
 「Image to Video」 and 「Generate ◆3」, no 「Full Editor」, 「Add to Timeline」 or You might also like; opened from My
-Artwork (editor) it adds 「Add to Timeline」. 2611193 showed 「Full Editor」 for Text to Image: recheck per build.
+Artwork (editor) it adds 「Add to Timeline」. 2611193 showed 「Full Editor」 for Text to Image: recheck per build. On 2611301 AI Art's image-to-video button (toI2v_button) is an icon only, with no text or content-desc.
 
 ## KP-123 Image and Text to Video tool pages on Android
 - kind: fact · platform: android · use: analysis, run · tags: image-to-video, text-to-video, navigation, intro, templates
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-16 (inbox I-024, I-025, I-026, I-027); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); Recent Task Model Info Android run 2026-11-30-mui · verified: 16.9.0 build 2611251 (2026-11-30)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-16 (inbox I-024, I-025, I-026, I-027); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); Recent Task Model Info Android run 2026-11-30-mui; AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Both show a 「Try It Now」 intro at every open until 「Don't show again」 is ticked (Text to Video from Editor › AI Magic
 skips it). Generate goes straight to Recent tasks with a processing card already tagged with the model. Text to Video
@@ -270,20 +275,22 @@ import page (「Import 1 Image」).
 
 ## KP-125 Cinematic Reel Creator tasks
 - kind: fact · platform: android · use: analysis, run · tags: cinematic-reel, task-list, naming, navigation
-- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Tasks are named by template and a counter (「Micro Cinema 01」, 「02」…), not by date. Generate switches to the task
 list; system Back on 「Analyzing & Generating」 returns to the preview while the task runs on. From any editor entry it
-opens the template carousel as from the Launcher and never brings in the selected photo.
+opens the template carousel as from the Launcher and never brings in the selected photo (expected, KP-171).
 
 ## KP-126 Talking Avatar's entries and voice check
 - kind: fact · platform: android · use: analysis, run · tags: talking-avatar, entry-point, audio, fixtures
-- source: AIGC Watermark Android run 2026-11-26-e1-entries TC-250–TC-253, O-9 (inbox I-013) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries TC-250–TC-253, O-9 (inbox I-013); AIGC Watermark Android run 2026-12-01-r5-full O-12, O-23 (inbox I-049) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 From an audio clip's toolbar it takes that clip as the voice (Step 2 「Edit the Voice and Format」, no By Text / By
 Voice switch). A near-silent voice is refused at Generate with 「Please use speech or spoken audio, not music or singing
 files.」, no charge; /sdcard/Music/Recorded_Voices/VoiceOver_20220214_180613.wav (8 s) passes. No Launcher › AI Magic
-tile: the other entry is Editor › AI Magic. Its task list once read 「No Generated Videos」 though older tasks existed.
+tile: the other entry is Editor › AI Magic. Its task list once read 「No Generated Videos」 though older tasks existed. From Global › AI Magic it starts from 4 preset avatars and an empty script (By Text / By Voice); a custom avatar (+)
+first needs an over-18 / photo-rights declaration ticked. 「Generate for ◆ 10」 stayed disabled after typing until the
+keyboard's 「Next」 was tapped (`hidekb` alone did not, SM-A5560).
 
 ## KP-139 GAI performance: upload time limit
 - kind: rule · platform: both · use: analysis, run, ebug · tags: ai-task, performance, upload, gai · authority: team
@@ -357,3 +364,29 @@ On the Image / Text to Video result page the Description box's Regenerate button
 short English line: PLK 「Wygeneruj ponownie」 wraps and its second line is cut at the bottom, UKR 「Перегенерувати」
 breaks mid-word (「Перегенеруват」 / 「и」), SVE 「Fullständig redigerare」 and NOR 「Generer på nytt」 fill their buttons
 edge to edge. Walk these buttons in every language of an MUI run that reaches the result page.
+
+## KP-169 Model options on 2611301
+- kind: fact · platform: android · use: analysis, run · tags: models, image-to-video, text-to-video, text-to-image, prompt, sound
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-047, I-048, I-049) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+Text to Video prompt limit per model: Wan 3.0 / Gemini Omni Flash 20000, Seedance 2.5 5000, Seedance 2.0 / Wan 2.7 4900,
+Veo 3.1 3900, Kling 4.0 3000, Happy Horse 1.1 / Kling O3 2400. Wan 2.7 adds up to 5 reference media and 「Inspirations」
+cards, and its sound Off is disabled. Image to Video Vidu Q2 has sound Off only (On disabled, ⓘ 「AI-generated sound isn’t
+available for this model.」). Text to Image offers 6 models (GPT-Image-2 prompt 8000, Nano Banana 2 2500 and 14 reference images).
+
+## KP-172 AI Anime Video charges at Generate, before the trim page
+- kind: fact · platform: android · use: analysis, run, ebug · tags: ai-anime-video, credits, refund, editor
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-22, logcat getCreditHistory (inbox I-049; ledger read at the wrap-up 2026-12-02) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+「Generate for ~N」 takes the credits (`create session`) before the trim page; its ‹ asks 「Leave This Page? … Credits
+already used won't be refunded if you leave now.」, and Leave leaves a 「<style> · Retry」 task. Yet the abandoned 40 came
+back ~3 h later (KP-174). From a clip's Effects the tool shows its tips page at every open, skips the picker and trims
+the selected clip (max 10 s); results go to the task list, My Artwork and the gallery, not the timeline.
+
+## KP-175 AI Storytelling can fail on its own polling, unrefunded
+- kind: risk · platform: android · use: analysis, run, ebug · tags: ai-storytelling, credits, refund, logs
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-9 (2 of 2 stories); ledger read at the wrap-up 2026-12-02 · verified: 16.9.0 build 2611301 (2026-12-02)
+
+The app polls the story's status every 0.5 s; the server answered HTTP 429 `TooManyRequests` and the app logged
+`StoryTellingRepository: executeMyCreationWorkflow: polling failed`, though FCM said the story was almost ready. The card
+offers only 「View Details」 › 「Need Help?」 and Delete, and the 25 credits were never returned (a candidate eBug).

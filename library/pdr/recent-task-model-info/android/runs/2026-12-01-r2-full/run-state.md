@@ -1,0 +1,29 @@
+# Run state — R2 Round 2: full run of Android v6 on 16.9.0 (2611301), Sony XQ-BT52
+
+Table: library/pdr/recent-task-model-info/android/cases.csv
+Started: 2026-12-01T09:45:32.751Z
+
+## Environment
+(build, server, device, tier, credit balance, Pink toggles, Log stage timings, Write Log)
+
+## Checkpoints
+
+### 2026-12-01T13:02:41.710Z · next TC-040 (R2-b)
+{"Pass":34,"Blocked":3,"Fail":2,"Not run":89}
+
+R2-a done on Samsung SM-A5560 (R5CXA1FBTFJ), build 16.9.0 (2611301, installer null), Stage (testserver.config present, [AID]Stage_Server). Account qaapp.pdra@gmail.com: was Free / 29 credits at start; bought Pro annual test subscription (annualsubscription_bf_2610, Play test card, renews on the 30-min test cycle) → 129, and a 2000-credit test pack (pdrm_2000_credit_paiduser_christmas) → 2129; now Pro (last tab 「Pro」). Spent 955 (I2V 10 models 457, T2V 9 models 473, I2V template 25), balance 1174 (totalRemain 21:01). Tasks made: I2V Custom 2–11 (Kling 4.0, Veo 3.1, Vidu Q2, Kling O3, Pixverse V6, Gemini Omni Flash 1.1, Seedance 2.5, Wan 2.7, Happy Horse 1.1, Seedance 2.0) + Breakthrough 1 (template); T2V Custom 1–9 (Kling 4.0, Wan 3.0, Seedance 2.5, Seedance 2.0, Gemini Omni Flash, Happy Horse 1.1, Wan 2.7, Veo 3.1, Kling O3), all finished, none failed. Account also holds AI Video Enhance tasks in Retry (「Unfinished Task」 dialog on the Enhance intro: tap Later), Cinematic Micro Cinema 01–05, Text to Image sailboat/bicycle. App kept in English: always launch with --lang en (plain launch switches it to the phone's zh-Hant). Font scale 1.15 / density 450 restored. Editor project 「Project 12-01(2)」 untouched. Logs pulled R2-a-20261201-210218 (only DownloadUriTask 「URI is not absolute」, KP-114). New recipes: i2v-generate.steps, t2v-generate.steps, myartwork-row.steps. Nothing half-done.
+
+### 2026-12-01T13:53:43.598Z · next TC-107 (R2-c)
+{"Pass":64,"Blocked":3,"Fail":12,"Not run":49}
+
+R2-b done on Samsung SM-A5560 (R5CXA1FBTFJ), build 16.9.0 (2611301), Stage (yellow bar). Account qaapp.pdra@gmail.com, Pro. Credits 1116 (totalRemain 21:52; spent 58 this segment: I2V Vidu Q2 Custom 12 15 from the editor, T2V Wan 2.7 Custom 10 40 from the editor, Text to Image yellow umbrella 3 from the editor; all finished, none failed). Tasks now: I2V Breakthrough 1 + Custom 1–12 (12 Vidu Q2), T2V Custom 1–10 (10 Wan 2.7), Text to Image sailboat / red bicycle (Nov 30) + yellow umbrella (Dec 1). Phone appearance: dark for TC-042 then restored to light (cmd uimode night no, as found). App in English (launch --lang en). Editor project 「Project 12-01(2)」 opened for TC-093 – TC-106 and left unchanged (06:39 PM, 1:1, 5 s). Logs pulled R2-b-20261201-215318: only KP-067 checkFeatureCredit JsonSyntaxException noise and DownloadUriTask 「URI is not absolute」 (KP-114); no crash. Findings: system Back in edit mode now closes edit mode (O-1, DRA262611P0355 behaviour changed on 2611301: TC-045/077/085/089/097/102 Pass, Q-5 to revisit at wrap-up); Text to Image Recent date groups sorted oldest first across the month boundary (O-2, TC-105, new finding). Cited, not re-drafted: P0352 (TC-043), P0353 (TC-076/080), P0354 (TC-101), P0356 (tag tap TC-084/088/095/100 and 076/080), P0350 (TC-081), DRA262609-0033 (Select All). Ended on the Launcher Project tab, banners closed. Nothing half-done.
+
+### 2026-12-01T14:39:34.197Z · next TC-145 (R2-d)
+{"Pass":81,"Blocked":11,"Fail":25,"Not run":11}
+
+R2-c done on Samsung SM-A5560 (R5CXA1FBTFJ), build 16.9.0 (2611301), Stage (yellow bar). Account qaapp.pdra@gmail.com, Pro. Credits 975 (totalRemain 22:38; spent 141 this segment: Text to Image teapot 3 from Photo › Tools, owl 3 from PIP › Tools; I2V Vidu Q2 Custom 13 15 from the Home shortcut, Custom 14 15 from AI-Powered Creation; T2V Wan 2.7 Custom 11 40 from the Home shortcut, Custom 12 40 from AI-Powered Creation; I2V template Breakthrough 2 25 from What's Trending; Ghost Step 1 failed and refunded, O-3). Tasks now: I2V Custom 1–14, Breakthrough 1–2, Ghost Step 1 (failed, View Details); T2V Custom 1–12; Text to Image sailboat / red bicycle (Nov 30), umbrella / teapot / owl (Dec 1). Editor project 「Project 12-01(2)」 opened for TC-107 – TC-114 and left unchanged (undo disabled, 00:00/00:05). App in English (launch --lang en), light. Logs pulled R2-c-20261201-223859: only KP-067 checkFeatureCredit JsonSyntaxException noise; no crash. Findings: O-2 (Text to Image date groups oldest first) also on Photo/PIP Tools entries (TC-107, 109, 111, 113); O-1 system Back closes edit mode (TC-119/124/133/138 Pass); O-3 Ghost Step fails with a non-person photo (refunded). Cited, not re-drafted: P0354 (TC-123/137), P0356 + DRA262609-0033 (TC-117/122/131/136). Questions: Q-10 (TC-109/110/113/114 photo deselected), PIP entry named 「Text to Image」 (TC-111), no Text to Image card in AI-Powered Creation (TC-139). Blocked test-data: TC-125–128 (no Text to Image shortcut tile), TC-140–142, TC-144 (no T2V template). Recipe added: editor-clip-tool.steps. Ended on Launcher Home, banners closed. Nothing half-done.
+
+### 2026-12-01T14:56:25.362Z · all recorded
+{"Pass":85,"Blocked":13,"Fail":30}
+
+R2-d done on Samsung SM-A5560 (R5CXA1FBTFJ), build 16.9.0 (2611301), Stage (yellow bar). Account qaapp.pdra@gmail.com, Pro. Credits 917 (totalRemain 22:52; spent 58 this segment: I2V Vidu Q2 Custom 15 15, T2V Wan 2.7 Custom 13 40, Text to Image hot air balloon 3; all finished, none failed). Completion banners: I2V on AI Magic 17 s after leaving, T2V on the Launcher Home after 157 s; Text to Image none (TC-153, as R1). Logs pulled R2-d-20261201-225607: only KP-067 checkFeatureCredit noise; no crash. Cited, not re-drafted: P0356 (TC-147/151 tag tap), DRA262609-0033 (Select All), P0358 (TC-148/152 banner Recent page Home icon). O-1 again: system Back closes edit mode (TC-148/152 step 5 pass). Ended on the Text to Image page, app in English, light. Nothing half-done; R2 phase complete (0 Not run).

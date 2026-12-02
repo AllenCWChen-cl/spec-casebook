@@ -1,0 +1,18 @@
+{
+ "tr": "TR261130-0104",
+ "build": "2611301",
+ "trNote": "TR261130-0104 is 「16.9.0.2611301 (Deluxe)」 per the Recent Task R2 / Cinematic Reel R4 review pages of 2026-12-01: confirm before filing.",
+ "lede": "Four cards from the R5 full run on 16.9.0.2611301 (Samsung SM-A5560). ISS-AWA-31 asks Q-22 again for Video Edit by Chat (P0341 was cancelled only for its AI Remove part; Cinematic Reel Creator's half is ISS-CRA-08 in the Cinematic Reel R4 batch). ISS-AWA-32 and ISS-AWA-33 are new; ISS-AWA-17 is the never-reviewed R2 draft, now to PM. Every other failure is cited against the R1 / Q1 / E1 tickets or dropped by PM's rulings on P0229 (no music dialog), P0342 (selected clip not taken) and P0343 (rounding up).",
+ "why": {
+  "ISS-AWA-31": "PM decision, Type UX (Q-22): the toolbar sheet lists Video Edit by Chat under Effects on the Video and PIP Video toolbars; the build has it as a first-layer button.",
+  "ISS-AWA-32": "RD, Functional (TC-126): the C2PA sheet says VoiceChangerV2 is CyberLink-signed; the Professional voice file reads 「No claim found」 while the TTS, anime, cartoon and sketch files are signed.",
+  "ISS-AWA-17": "PM decision, Functional: Jira PDRA-649 / REQ-007 say every result is signed, but the sheet and RD's scope note leave Music Generator out. Drop instead if P0229's Won't Fix is taken to cover it.",
+  "ISS-AWA-33": "RD, Functional (O-9): 2 of 2 stories failed after one HTTP 429 on the 0.5 s status poll; 25 credits each, no refund 7 h later. Blocks TC-032 – TC-034, TC-110."
+ },
+ "related": {
+  "ISS-AWA-31": "TC-172, TC-178. DRA262611P0341 (Cancelled). Same question for Cinematic Reel Creator: ISS-CRA-08 (unfiled) — file both or merge.",
+  "ISS-AWA-32": "TC-126; TC-123 – TC-125, TC-127 Pass. Q-13 / DRA262611P0322 is the export's manifest, a different point.",
+  "ISS-AWA-17": "TC-119, TC-343, TC-351, TC-359. R2 draft ebugs/2026-11-23-r2 (never reviewed). DRA262611P0229 / P0222 Won't Fix; DRA262611P0223 note by RD.",
+  "ISS-AWA-33": "Observation O-9; log excerpt attached (tokens redacted)."
+ }
+}

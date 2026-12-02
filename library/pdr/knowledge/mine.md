@@ -80,7 +80,7 @@ One capability: the Mine Free card calls it 「Advanced Cutout」, the paywall's
 
 ## KP-094 Google sign-in goes through Chrome on Android
 - kind: howto · platform: android · use: run · tags: sign-in, google, chrome
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-27, O-28, O-29 (user approved 「Continue as Acda」, 2026-11-18); Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-9 · verified: 16.9.0 build 2611231 (2026-11-24)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-27, O-28, O-29 (user approved 「Continue as Acda」, 2026-11-18); Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-9; AIGC Watermark Android run 2026-12-01-r5-full O-34 (inbox I-053) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Mine › User Sign in › Google opens Chrome (not the Android account chooser): first Chrome's 「Sign in to Chrome」 sheet
 (「Continue as <name>」 / 「Skip」). 「Continue as …」 signs Chrome into the phone's account and goes on without a
@@ -90,7 +90,7 @@ in, the button goes straight to 「You Are All Set!」 with no sheet.
 
 ## KP-127 Two My Artwork pages on Android
 - kind: fact · platform: android · use: analysis, run, ebug · tags: my-artwork, navigation, layout
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-9 (inbox I-026); AIGC Watermark Android run 2026-11-26-e1-entries O-17 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-9 (inbox I-026); AIGC Watermark Android run 2026-11-26-e1-entries O-17; AIGC Watermark Android run 2026-12-01-r5-full O-32 (inbox I-052) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 ☰ › My Artwork switches to the AI Magic tab's My Artwork (46 px side gutter), like iOS (KP-032). Pro / Mine › 「My
 Artwork」 opens a separate page whose titles and tiles start at x = 0 with no side margin and its ‹ / title row at
@@ -103,3 +103,10 @@ y = 0. Not in a spec; compare with the Design's My Artwork board before filing.
 On a Pro account the VIP banner is the card at the top of Mine and tapping it opens nothing: there is no separate
 「VIP Benefits」 page. Pro also has no upgrade (IAP page) entry, so the IAP page and its banner can only be reached on
 Free.
+
+## KP-176 My Artwork's AI Art group can show the source as its thumbnail
+- kind: quirk · platform: android · use: run, ebug · tags: my-artwork, ai-art, thumbnail
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-1 · verified: 16.9.0 build 2611301 (2026-12-02)
+
+The 「AI Art」 group thumbnail showed the 「Try with example」 source photo, not the result (Baby Face); the group's
+list and result page showed the result. Judge results inside the group, not by its thumbnail.

@@ -1,0 +1,8 @@
+{
+ "tr": "TR261130-0104",
+ "build": "2611301",
+ "trNote": "TR261130-0104 is 「16.9.0.2611301 (Deluxe)」 (due 2026-12-02): confirm before filing.",
+ "lede": "One new card from the R2 full run on 16.9.0.2611301 (Samsung SM-A5560): ISS-RTM-10, the Text to Image Recent tasks order their date groups by day number across a month boundary. Every other failure is cited against the R1 tickets (P0350, P0352 – P0354, P0356 – P0358, P0345, DRA262609-0033); system Back in edit mode now behaves as Q-5 assumed (P0355 answered by the build).",
+ "why": { "ISS-RTM-10": "RD, Functional (O-2): 「Nov 30」 sits above 「Dec 1」 on every Text to Image entry; within November the new day came first (R1)." },
+ "related": { "ISS-RTM-10": "TC-105, TC-107, TC-109, TC-113 and the R2-d recheck. DRA262611P0361 is the same header's English date in zh-TW (MUI), not its order." }
+}

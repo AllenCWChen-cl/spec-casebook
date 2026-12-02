@@ -43,3 +43,10 @@ at a launch on 12/30 00:00 (「6D 23:59:30」), not while the app stays open ove
 12/28. Mine's pill never counts (ISS-XMA-35). The Christmas credit page also counts (to 12/28 00:00), against ruling
 Q-11 (ISS-XMA-40).
 
+
+## KF-005 Italian and Vietnamese Not Enough Credit dialogs name Pro+ (android)
+- kind: fact · platform: android · use: run, ebug · tags: mui, credits, dialog, ita, vit, pro-plus · authority: observed
+- source: Christmas & New Year Sales Android run R4 2026-11-26 O-1, O-4 (inbox I-032) · verified: 16.9.0 build 2611251 (2026-11-26)
+
+The Not Enough Credit dialog for a Free account names 「Pro+」 in its body in Italian and Vietnamese, and the
+Vietnamese body is mostly English. Check whether it was filed before drafting it again.

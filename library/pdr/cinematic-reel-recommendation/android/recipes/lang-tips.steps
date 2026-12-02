@@ -6,6 +6,7 @@
 # Args: $1 = case ID. Per card: `shot …-openN` and `els` (sheet open, row not swiped), `els tip` and `shot …-sheetN`
 # (after the swipe), then `els tv_title` and `shot …-closedN` (closed).
 # Coordinates (Sony XQ-BT52, 1080 × 2520, 16.9.0 2611201): chip at 315,306 on the centred card; Avoid row at y 1870.
+# Samsung SM-A5560 (1080 × 2340): chip at 335,388, Avoid row at y 1700 (lang-check.ts picks the layout by screen height).
 case $1
 drag 250 1000 800 1000
 drag 250 1000 800 1000

@@ -1,0 +1,2593 @@
+{
+  "draft": "20261201-130000",
+  "current": [
+    "R5"
+  ],
+  "needs": {
+    "TC-009": [
+      "credits"
+    ],
+    "TC-010": [
+      "credits"
+    ],
+    "TC-011": [
+      "credits"
+    ],
+    "TC-012": [
+      "credits"
+    ],
+    "TC-013": [
+      "credits"
+    ],
+    "TC-014": [
+      "credits",
+      "app-language"
+    ],
+    "TC-015": [
+      "credits",
+      "app-language"
+    ],
+    "TC-016": [
+      "credits",
+      "app-language"
+    ],
+    "TC-017": [
+      "credits"
+    ],
+    "TC-018": [
+      "credits"
+    ],
+    "TC-019": [
+      "credits"
+    ],
+    "TC-020": [
+      "credits"
+    ],
+    "TC-021": [
+      "credits"
+    ],
+    "TC-022": [
+      "credits"
+    ],
+    "TC-023": [
+      "credits"
+    ],
+    "TC-024": [
+      "credits"
+    ],
+    "TC-025": [
+      "credits"
+    ],
+    "TC-026": [
+      "credits"
+    ],
+    "TC-027": [
+      "credits"
+    ],
+    "TC-028": [
+      "credits"
+    ],
+    "TC-029": [
+      "credits"
+    ],
+    "TC-030": [
+      "credits"
+    ],
+    "TC-031": [
+      "credits"
+    ],
+    "TC-032": [
+      "credits"
+    ],
+    "TC-033": [
+      "credits"
+    ],
+    "TC-034": [
+      "credits"
+    ],
+    "TC-035": [
+      "credits"
+    ],
+    "TC-036": [
+      "credits"
+    ],
+    "TC-037": [
+      "credits"
+    ],
+    "TC-038": [
+      "credits"
+    ],
+    "TC-039": [
+      "credits"
+    ],
+    "TC-040": [
+      "credits"
+    ],
+    "TC-041": [
+      "credits"
+    ],
+    "TC-042": [
+      "credits"
+    ],
+    "TC-043": [
+      "credits"
+    ],
+    "TC-044": [
+      "credits",
+      "share-app"
+    ],
+    "TC-045": [
+      "credits",
+      "share-app"
+    ],
+    "TC-046": [
+      "credits"
+    ],
+    "TC-047": [
+      "credits"
+    ],
+    "TC-048": [
+      "credits"
+    ],
+    "TC-049": [
+      "credits"
+    ],
+    "TC-050": [
+      "credits"
+    ],
+    "TC-051": [
+      "credits"
+    ],
+    "TC-052": [
+      "credits",
+      "share-app"
+    ],
+    "TC-053": [
+      "credits",
+      "share-app"
+    ],
+    "TC-054": [
+      "credits"
+    ],
+    "TC-057": [
+      "credits"
+    ],
+    "TC-058": [
+      "credits"
+    ],
+    "TC-059": [
+      "credits"
+    ],
+    "TC-060": [
+      "credits"
+    ],
+    "TC-061": [
+      "credits"
+    ],
+    "TC-063": [
+      "credits"
+    ],
+    "TC-064": [
+      "credits"
+    ],
+    "TC-065": [
+      "credits"
+    ],
+    "TC-066": [
+      "credits"
+    ],
+    "TC-067": [
+      "credits"
+    ],
+    "TC-068": [
+      "credits"
+    ],
+    "TC-069": [
+      "credits"
+    ],
+    "TC-070": [
+      "credits"
+    ],
+    "TC-071": [
+      "credits"
+    ],
+    "TC-072": [
+      "credits"
+    ],
+    "TC-073": [
+      "credits"
+    ],
+    "TC-074": [
+      "credits"
+    ],
+    "TC-075": [
+      "credits"
+    ],
+    "TC-076": [
+      "credits"
+    ],
+    "TC-077": [
+      "credits"
+    ],
+    "TC-078": [
+      "credits"
+    ],
+    "TC-079": [
+      "credits",
+      "share-app"
+    ],
+    "TC-080": [
+      "share-app"
+    ],
+    "TC-081": [
+      "credits"
+    ],
+    "TC-083": [
+      "credits"
+    ],
+    "TC-084": [
+      "credits"
+    ],
+    "TC-089": [
+      "credits"
+    ],
+    "TC-090": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-091": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-092": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-093": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-094": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-095": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-096": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-097": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-098": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-099": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-100": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-101": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-102": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-103": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-104": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-105": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-106": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-107": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-108": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-109": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-110": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-111": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-112": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-113": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-114": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-115": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-116": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-117": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-118": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-119": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-120": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-121": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-122": [
+      "credits",
+      "c2pa-tool"
+    ],
+    "TC-123": [
+      "credits",
+      "c2pa-tool",
+      "observability-asset"
+    ],
+    "TC-124": [
+      "credits",
+      "c2pa-tool",
+      "observability-asset"
+    ],
+    "TC-125": [
+      "credits",
+      "c2pa-tool",
+      "observability-asset"
+    ],
+    "TC-126": [
+      "credits",
+      "c2pa-tool",
+      "observability-asset"
+    ],
+    "TC-127": [
+      "credits",
+      "c2pa-tool",
+      "observability-asset"
+    ],
+    "TC-128": [
+      "credits"
+    ],
+    "TC-129": [
+      "credits"
+    ],
+    "TC-163": [
+      "credits"
+    ],
+    "TC-169": [
+      "credits"
+    ],
+    "TC-175": [
+      "credits"
+    ],
+    "TC-181": [
+      "credits"
+    ],
+    "TC-187": [
+      "credits"
+    ],
+    "TC-193": [
+      "credits"
+    ],
+    "TC-199": [
+      "credits"
+    ],
+    "TC-205": [
+      "credits"
+    ],
+    "TC-211": [
+      "credits"
+    ],
+    "TC-217": [
+      "credits"
+    ],
+    "TC-223": [
+      "credits"
+    ],
+    "TC-229": [
+      "credits"
+    ],
+    "TC-235": [
+      "credits"
+    ],
+    "TC-241": [
+      "credits"
+    ],
+    "TC-247": [
+      "credits"
+    ],
+    "TC-253": [
+      "credits"
+    ],
+    "TC-259": [
+      "credits"
+    ],
+    "TC-265": [
+      "credits"
+    ],
+    "TC-271": [
+      "credits"
+    ],
+    "TC-277": [
+      "credits"
+    ],
+    "TC-283": [
+      "credits"
+    ],
+    "TC-289": [
+      "credits"
+    ],
+    "TC-295": [
+      "credits"
+    ],
+    "TC-301": [
+      "credits"
+    ],
+    "TC-307": [
+      "credits"
+    ],
+    "TC-313": [
+      "credits"
+    ],
+    "TC-319": [
+      "credits"
+    ],
+    "TC-325": [
+      "credits"
+    ],
+    "TC-331": [
+      "credits"
+    ],
+    "TC-337": [
+      "credits"
+    ],
+    "TC-343": [
+      "credits"
+    ],
+    "TC-351": [
+      "credits"
+    ],
+    "TC-359": [
+      "credits"
+    ],
+    "TC-366": [
+      "credits"
+    ],
+    "TC-370": [
+      "credits"
+    ],
+    "TC-373": [
+      "credits"
+    ]
+  },
+  "unavailable": {
+    "observability-asset": "observability: a timeline tool's generated asset stays inside the project; no file to read its C2PA manifest from (Q-13)"
+  },
+  "phases": [
+    {
+      "id": "R1",
+      "name": "Full run of the draft (android)",
+      "round": true,
+      "note": "Every saved or exported file is copied to the computer and checked there: frames at 0.0 / 1.9 / 2.1 s with ffmpeg, the label size in pixels on the full-resolution file, C2PA with c2patool. Read the switch at every segment start and record it. Never post to Instagram.",
+      "segments": [
+        {
+          "id": "R1-a",
+          "name": "Settings: the switch row, tiers, ⓘ sheet, persistence",
+          "note": "Free tier first, then each paid tier; restore the tier at the end. Leave the switch Off when done.",
+          "cases": [
+            "TC-001",
+            "TC-002",
+            "TC-003",
+            "TC-004",
+            "TC-005",
+            "TC-006",
+            "TC-007"
+          ]
+        },
+        {
+          "id": "R1-b",
+          "name": "Image results: Text to Image (portrait, landscape, square), AI Art, image C2PA, re-save",
+          "note": "One Text to Image generation per aspect ratio; each result is saved Off, then On. Keep the files for c2patool.",
+          "cases": [
+            "TC-009",
+            "TC-010",
+            "TC-011",
+            "TC-046",
+            "TC-047",
+            "TC-048",
+            "TC-049",
+            "TC-050",
+            "TC-051",
+            "TC-052",
+            "TC-053",
+            "TC-089",
+            "TC-117",
+            "TC-118",
+            "TC-121"
+          ]
+        },
+        {
+          "id": "R1-c",
+          "name": "Image to Video: tile → list → View, Save Off / On, Share, already-saved files, C2PA per model",
+          "note": "One generation per model the build offers (n/a for a model it lacks). The Save Off / On files of the first model feed the already-saved rows.",
+          "cases": [
+            "TC-020",
+            "TC-021",
+            "TC-022",
+            "TC-044",
+            "TC-045",
+            "TC-087",
+            "TC-088",
+            "TC-090",
+            "TC-091",
+            "TC-092",
+            "TC-093",
+            "TC-094",
+            "TC-095",
+            "TC-096",
+            "TC-097",
+            "TC-122"
+          ]
+        },
+        {
+          "id": "R1-d",
+          "name": "Other video results: Video Edit by Chat, Cinematic Reel Creator, Character Motion Swap, Video Object Removal, AI Storytelling, AI Anime Video, Talking Avatar",
+          "note": "One generation per feature (per model where a C2PA row names one).",
+          "cases": [
+            "TC-017",
+            "TC-018",
+            "TC-019",
+            "TC-023",
+            "TC-024",
+            "TC-025",
+            "TC-026",
+            "TC-027",
+            "TC-028",
+            "TC-029",
+            "TC-030",
+            "TC-031",
+            "TC-032",
+            "TC-033",
+            "TC-034",
+            "TC-038",
+            "TC-039",
+            "TC-040",
+            "TC-041",
+            "TC-042",
+            "TC-043",
+            "TC-107",
+            "TC-108",
+            "TC-109",
+            "TC-110",
+            "TC-111",
+            "TC-112",
+            "TC-113",
+            "TC-114",
+            "TC-115",
+            "TC-116"
+          ]
+        },
+        {
+          "id": "R1-e",
+          "name": "Text to Video: portrait / landscape label size, Save Off / On, C2PA per model",
+          "cases": [
+            "TC-012",
+            "TC-013",
+            "TC-035",
+            "TC-036",
+            "TC-037",
+            "TC-099",
+            "TC-100",
+            "TC-101",
+            "TC-102",
+            "TC-103",
+            "TC-104",
+            "TC-105",
+            "TC-106"
+          ]
+        },
+        {
+          "id": "R1-f",
+          "name": "Music Generator: dialog, Cancel, Generate, spoken clip (Preview, Download, timeline, export), languages, C2PA",
+          "note": "Language rows switch the app language and restore it after the segment.",
+          "cases": [
+            "TC-014",
+            "TC-015",
+            "TC-016",
+            "TC-054",
+            "TC-055",
+            "TC-056",
+            "TC-057",
+            "TC-058",
+            "TC-059",
+            "TC-060",
+            "TC-061",
+            "TC-062",
+            "TC-063",
+            "TC-098",
+            "TC-119",
+            "TC-120"
+          ]
+        },
+        {
+          "id": "R1-g",
+          "name": "Editor: TTS, Voice Changer, AI Anime, AI Cartoon, AI Sketch on the timeline, export dialog, project export rules",
+          "note": "One project per tool; reuse it for preview, export Off and export On.",
+          "cases": [
+            "TC-064",
+            "TC-065",
+            "TC-066",
+            "TC-067",
+            "TC-068",
+            "TC-069",
+            "TC-070",
+            "TC-071",
+            "TC-072",
+            "TC-073",
+            "TC-074",
+            "TC-075",
+            "TC-076",
+            "TC-077",
+            "TC-078",
+            "TC-079",
+            "TC-080",
+            "TC-081",
+            "TC-082",
+            "TC-083",
+            "TC-084",
+            "TC-085",
+            "TC-086",
+            "TC-123",
+            "TC-124",
+            "TC-125",
+            "TC-126",
+            "TC-127"
+          ]
+        },
+        {
+          "id": "R1-h",
+          "name": "One-way states last: music and export 「Don’t show again」, default on a fresh install",
+          "note": "Each row here leaves a state the UI cannot undo; the default row resets the app (Android pm clear) and runs very last.",
+          "cases": [
+            "TC-008",
+            "TC-128",
+            "TC-129"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Round 2: rows v2 changed (REQ-007 – REQ-009)",
+      "round": true,
+      "origin": {
+        "TC-046": "R1",
+        "TC-117": "R1",
+        "TC-118": "R1",
+        "TC-121": "R1",
+        "TC-090": "R1",
+        "TC-091": "R1",
+        "TC-092": "R1",
+        "TC-093": "R1",
+        "TC-094": "R1",
+        "TC-095": "R1",
+        "TC-096": "R1",
+        "TC-097": "R1",
+        "TC-122": "R1",
+        "TC-099": "R1",
+        "TC-100": "R1",
+        "TC-101": "R1",
+        "TC-102": "R1",
+        "TC-103": "R1",
+        "TC-104": "R1",
+        "TC-105": "R1",
+        "TC-106": "R1",
+        "TC-107": "R1",
+        "TC-108": "R1",
+        "TC-109": "R1",
+        "TC-110": "R1",
+        "TC-111": "R1",
+        "TC-112": "R1",
+        "TC-113": "R1",
+        "TC-114": "R1",
+        "TC-115": "R1",
+        "TC-116": "R1",
+        "TC-014": "R1",
+        "TC-058": "R1",
+        "TC-059": "R1",
+        "TC-060": "R1",
+        "TC-063": "R1",
+        "TC-098": "R1",
+        "TC-119": "R1",
+        "TC-120": "R1"
+      },
+      "note": "Every saved or exported file is copied to the computer and checked there: frames at 0.0 / 1.9 / 2.1 s with ffmpeg, the label size in pixels on the full-resolution file, C2PA with c2patool. Read the switch at every segment start and record it. Never post to Instagram. C2PA rows now expect exactly one valid CyberLink-signed manifest (c2pa.created, no ingredient, no provider manifest), whatever the sheet says (REQ-007/008).",
+      "segments": [
+        {
+          "id": "R2-a",
+          "name": "Image results and Image to Video: one CyberLink manifest, no provider manifest (Text to Image, AI Art, I2V per model)",
+          "note": "One generation per feature and per model the C2PA rows name; save Off and On, pull every file, c2patool each. One Text to Image generation per aspect ratio; each result is saved Off, then On. Keep the files for c2patool. One generation per model the build offers (n/a for a model it lacks). The Save Off / On files of the first model feed the already-saved rows.",
+          "cases": [
+            "TC-046",
+            "TC-117",
+            "TC-118",
+            "TC-121",
+            "TC-090",
+            "TC-091",
+            "TC-092",
+            "TC-093",
+            "TC-094",
+            "TC-095",
+            "TC-096",
+            "TC-097",
+            "TC-122"
+          ]
+        },
+        {
+          "id": "R2-b",
+          "name": "Text to Video and other video results: one CyberLink manifest per model",
+          "note": "One generation per feature and per model the C2PA rows name; c2patool each saved file.  One generation per feature (per model where a C2PA row names one).",
+          "cases": [
+            "TC-099",
+            "TC-100",
+            "TC-101",
+            "TC-102",
+            "TC-103",
+            "TC-104",
+            "TC-105",
+            "TC-106",
+            "TC-107",
+            "TC-108",
+            "TC-109",
+            "TC-110",
+            "TC-111",
+            "TC-112",
+            "TC-113",
+            "TC-114",
+            "TC-115",
+            "TC-116"
+          ]
+        },
+        {
+          "id": "R2-c",
+          "name": "Music Generator: no spoken clip anywhere, C2PA",
+          "note": "No song carries 「This audio was generated by AI.」 in Preview, Download, timeline or export, switch On or Off (REQ-009). Language rows switch the app language and restore it after the segment.",
+          "cases": [
+            "TC-014",
+            "TC-058",
+            "TC-059",
+            "TC-060",
+            "TC-063",
+            "TC-098",
+            "TC-119",
+            "TC-120"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Round 3: full run of approved v3 (android)",
+      "round": true,
+      "origin": {
+        "TC-001": "R1",
+        "TC-002": "R1",
+        "TC-003": "R1",
+        "TC-004": "R1",
+        "TC-005": "R1",
+        "TC-006": "R1",
+        "TC-007": "R1",
+        "TC-009": "R1",
+        "TC-010": "R1",
+        "TC-011": "R1",
+        "TC-046": "R1",
+        "TC-047": "R1",
+        "TC-048": "R1",
+        "TC-049": "R1",
+        "TC-050": "R1",
+        "TC-051": "R1",
+        "TC-052": "R1",
+        "TC-053": "R1",
+        "TC-089": "R1",
+        "TC-117": "R1",
+        "TC-118": "R1",
+        "TC-121": "R1",
+        "TC-020": "R1",
+        "TC-021": "R1",
+        "TC-022": "R1",
+        "TC-044": "R1",
+        "TC-045": "R1",
+        "TC-087": "R1",
+        "TC-088": "R1",
+        "TC-090": "R1",
+        "TC-091": "R1",
+        "TC-092": "R1",
+        "TC-093": "R1",
+        "TC-094": "R1",
+        "TC-095": "R1",
+        "TC-096": "R1",
+        "TC-097": "R1",
+        "TC-122": "R1",
+        "TC-017": "R1",
+        "TC-018": "R1",
+        "TC-019": "R1",
+        "TC-023": "R1",
+        "TC-024": "R1",
+        "TC-025": "R1",
+        "TC-026": "R1",
+        "TC-027": "R1",
+        "TC-028": "R1",
+        "TC-029": "R1",
+        "TC-030": "R1",
+        "TC-031": "R1",
+        "TC-032": "R1",
+        "TC-033": "R1",
+        "TC-034": "R1",
+        "TC-038": "R1",
+        "TC-039": "R1",
+        "TC-040": "R1",
+        "TC-041": "R1",
+        "TC-042": "R1",
+        "TC-043": "R1",
+        "TC-107": "R1",
+        "TC-108": "R1",
+        "TC-109": "R1",
+        "TC-110": "R1",
+        "TC-111": "R1",
+        "TC-112": "R1",
+        "TC-113": "R1",
+        "TC-114": "R1",
+        "TC-115": "R1",
+        "TC-116": "R1",
+        "TC-012": "R1",
+        "TC-013": "R1",
+        "TC-035": "R1",
+        "TC-036": "R1",
+        "TC-037": "R1",
+        "TC-099": "R1",
+        "TC-100": "R1",
+        "TC-101": "R1",
+        "TC-102": "R1",
+        "TC-103": "R1",
+        "TC-104": "R1",
+        "TC-105": "R1",
+        "TC-106": "R1",
+        "TC-014": "R1",
+        "TC-054": "R1",
+        "TC-055": "R1",
+        "TC-056": "R1",
+        "TC-057": "R1",
+        "TC-058": "R1",
+        "TC-059": "R1",
+        "TC-060": "R1",
+        "TC-061": "R1",
+        "TC-062": "R1",
+        "TC-063": "R1",
+        "TC-098": "R1",
+        "TC-119": "R1",
+        "TC-120": "R1",
+        "TC-064": "R1",
+        "TC-065": "R1",
+        "TC-066": "R1",
+        "TC-067": "R1",
+        "TC-068": "R1",
+        "TC-069": "R1",
+        "TC-070": "R1",
+        "TC-071": "R1",
+        "TC-072": "R1",
+        "TC-073": "R1",
+        "TC-074": "R1",
+        "TC-075": "R1",
+        "TC-076": "R1",
+        "TC-077": "R1",
+        "TC-078": "R1",
+        "TC-079": "R1",
+        "TC-080": "R1",
+        "TC-081": "R1",
+        "TC-082": "R1",
+        "TC-083": "R1",
+        "TC-084": "R1",
+        "TC-085": "R1",
+        "TC-086": "R1",
+        "TC-123": "R1",
+        "TC-124": "R1",
+        "TC-125": "R1",
+        "TC-126": "R1",
+        "TC-127": "R1",
+        "TC-008": "R1",
+        "TC-128": "R1",
+        "TC-129": "R1"
+      },
+      "note": "Every saved or exported file is copied to the computer and checked there: frames at 0.0 / 1.9 / 2.1 s with ffmpeg, the label size in pixels on the full-resolution file, C2PA with c2patool. Read the switch at every segment start and record it. Never post to Instagram. C2PA rows now expect exactly one valid CyberLink-signed manifest (c2pa.created, no ingredient, no provider manifest), whatever the sheet says (REQ-007/008). Tier: read Mine at every segment start; Free rows first in R3-a, then buy the Play test subscription (test card only) for the Pro rows if it lapsed.",
+      "segments": [
+        {
+          "id": "R3-a",
+          "name": "Settings: the switch row, tiers, ⓘ sheet, persistence",
+          "note": "Free tier first, then each paid tier; restore the tier at the end. Leave the switch Off when done.",
+          "cases": [
+            "TC-001",
+            "TC-002",
+            "TC-003",
+            "TC-004",
+            "TC-005",
+            "TC-006",
+            "TC-007"
+          ]
+        },
+        {
+          "id": "R3-b",
+          "name": "Image results: Text to Image (portrait, landscape, square), AI Art, image C2PA, re-save",
+          "note": "One Text to Image generation per aspect ratio; each result is saved Off, then On. Keep the files for c2patool.",
+          "cases": [
+            "TC-009",
+            "TC-010",
+            "TC-011",
+            "TC-046",
+            "TC-047",
+            "TC-048",
+            "TC-049",
+            "TC-050",
+            "TC-051",
+            "TC-052",
+            "TC-053",
+            "TC-089",
+            "TC-117",
+            "TC-118",
+            "TC-121"
+          ]
+        },
+        {
+          "id": "R3-c",
+          "name": "Image to Video: tile → list → View, Save Off / On, Share, already-saved files, C2PA per model",
+          "note": "One generation per model the build offers (n/a for a model it lacks). The Save Off / On files of the first model feed the already-saved rows.",
+          "cases": [
+            "TC-020",
+            "TC-021",
+            "TC-022",
+            "TC-044",
+            "TC-045",
+            "TC-087",
+            "TC-088",
+            "TC-090",
+            "TC-091",
+            "TC-092",
+            "TC-093",
+            "TC-094",
+            "TC-095",
+            "TC-096",
+            "TC-097",
+            "TC-122"
+          ]
+        },
+        {
+          "id": "R3-d",
+          "name": "Other video results: Video Edit by Chat, Cinematic Reel Creator, Character Motion Swap, Video Object Removal, AI Storytelling, AI Anime Video, Talking Avatar",
+          "note": "One generation per feature (per model where a C2PA row names one).",
+          "cases": [
+            "TC-017",
+            "TC-018",
+            "TC-019",
+            "TC-023",
+            "TC-024",
+            "TC-025",
+            "TC-026",
+            "TC-027",
+            "TC-028",
+            "TC-029",
+            "TC-030",
+            "TC-031",
+            "TC-032",
+            "TC-033",
+            "TC-034",
+            "TC-038",
+            "TC-039",
+            "TC-040",
+            "TC-041",
+            "TC-042",
+            "TC-043",
+            "TC-107",
+            "TC-108",
+            "TC-109",
+            "TC-110",
+            "TC-111",
+            "TC-112",
+            "TC-113",
+            "TC-114",
+            "TC-115",
+            "TC-116"
+          ]
+        },
+        {
+          "id": "R3-e",
+          "name": "Text to Video: portrait / landscape label size, Save Off / On, C2PA per model",
+          "cases": [
+            "TC-012",
+            "TC-013",
+            "TC-035",
+            "TC-036",
+            "TC-037",
+            "TC-099",
+            "TC-100",
+            "TC-101",
+            "TC-102",
+            "TC-103",
+            "TC-104",
+            "TC-105",
+            "TC-106"
+          ]
+        },
+        {
+          "id": "R3-f",
+          "name": "Music Generator: dialog, Cancel, Generate, no spoken clip anywhere, languages, C2PA",
+          "note": "Language rows switch the app language and restore it after the segment.",
+          "cases": [
+            "TC-014",
+            "TC-054",
+            "TC-055",
+            "TC-056",
+            "TC-057",
+            "TC-058",
+            "TC-059",
+            "TC-060",
+            "TC-061",
+            "TC-062",
+            "TC-063",
+            "TC-098",
+            "TC-119",
+            "TC-120"
+          ]
+        },
+        {
+          "id": "R3-g",
+          "name": "Editor: TTS, Voice Changer, AI Anime, AI Cartoon, AI Sketch on the timeline, export dialog, project export rules",
+          "note": "One project per tool; reuse it for preview, export Off and export On.",
+          "cases": [
+            "TC-064",
+            "TC-065",
+            "TC-066",
+            "TC-067",
+            "TC-068",
+            "TC-069",
+            "TC-070",
+            "TC-071",
+            "TC-072",
+            "TC-073",
+            "TC-074",
+            "TC-075",
+            "TC-076",
+            "TC-077",
+            "TC-078",
+            "TC-079",
+            "TC-080",
+            "TC-081",
+            "TC-082",
+            "TC-083",
+            "TC-084",
+            "TC-085",
+            "TC-086",
+            "TC-123",
+            "TC-124",
+            "TC-125",
+            "TC-126",
+            "TC-127"
+          ]
+        },
+        {
+          "id": "R3-h",
+          "name": "One-way states last: music and export 「Don’t show again」, default on a fresh install",
+          "note": "Each row here leaves a state the UI cannot undo; the default row resets the app (Android pm clear) and runs very last.",
+          "cases": [
+            "TC-008",
+            "TC-128",
+            "TC-129"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MUI",
+      "name": "MUI: 26 languages (translations from the APK, truncation on the phone)",
+      "note": "REQ-011 (user, 2026-11-24). Run on request, never in a full run. One segment per language; every segment ends with a plain launch (locale reset). Needs both 「Don’t show again」 unticked (before TC-128 / TC-129, or after TC-008). Doubtful translations go to mui-doubts.md (references/mui.md §3).",
+      "segments": [
+        {
+          "id": "MUI-apk",
+          "name": "Translations from the APK (no phone)",
+          "cases": [
+            "TC-130"
+          ]
+        },
+        {
+          "id": "MUI-CHT",
+          "name": "Traditional Chinese (zh-Hant-TW)",
+          "cases": [
+            "TC-131"
+          ]
+        },
+        {
+          "id": "MUI-CHS",
+          "name": "Simplified Chinese (zh-Hans-CN)",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "id": "MUI-JPN",
+          "name": "Japanese (ja-JP)",
+          "cases": [
+            "TC-133"
+          ]
+        },
+        {
+          "id": "MUI-ESP",
+          "name": "Spanish (es-ES)",
+          "cases": [
+            "TC-134"
+          ]
+        },
+        {
+          "id": "MUI-KOR",
+          "name": "Korean (ko-KR)",
+          "cases": [
+            "TC-135"
+          ]
+        },
+        {
+          "id": "MUI-DEU",
+          "name": "German (de-DE)",
+          "cases": [
+            "TC-136"
+          ]
+        },
+        {
+          "id": "MUI-FRA",
+          "name": "French (fr-FR)",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "id": "MUI-ITA",
+          "name": "Italian (it-IT)",
+          "cases": [
+            "TC-138"
+          ]
+        },
+        {
+          "id": "MUI-RUS",
+          "name": "Russian (ru-RU)",
+          "cases": [
+            "TC-139"
+          ]
+        },
+        {
+          "id": "MUI-PTB",
+          "name": "Portuguese (Brazil) (pt-BR)",
+          "cases": [
+            "TC-140"
+          ]
+        },
+        {
+          "id": "MUI-NLD",
+          "name": "Dutch (nl-NL)",
+          "cases": [
+            "TC-141"
+          ]
+        },
+        {
+          "id": "MUI-IND",
+          "name": "Indonesian (id-ID)",
+          "cases": [
+            "TC-142"
+          ]
+        },
+        {
+          "id": "MUI-THA",
+          "name": "Thai (th-TH)",
+          "cases": [
+            "TC-143"
+          ]
+        },
+        {
+          "id": "MUI-MAY",
+          "name": "Malay (ms-MY)",
+          "cases": [
+            "TC-144"
+          ]
+        },
+        {
+          "id": "MUI-HIN",
+          "name": "Hindi (hi-IN)",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "id": "MUI-ESM",
+          "name": "Spanish (Mexico) (es-MX)",
+          "cases": [
+            "TC-146"
+          ]
+        },
+        {
+          "id": "MUI-ARA",
+          "name": "Arabic (ar-SA)",
+          "cases": [
+            "TC-147"
+          ]
+        },
+        {
+          "id": "MUI-VIT",
+          "name": "Vietnamese (vi-VN)",
+          "cases": [
+            "TC-148"
+          ]
+        },
+        {
+          "id": "MUI-PLK",
+          "name": "Polish (pl-PL)",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "id": "MUI-TRK",
+          "name": "Turkish (tr-TR)",
+          "cases": [
+            "TC-150"
+          ]
+        },
+        {
+          "id": "MUI-FAR",
+          "name": "Persian (fa-IR)",
+          "cases": [
+            "TC-151"
+          ]
+        },
+        {
+          "id": "MUI-HEB",
+          "name": "Hebrew (he-IL)",
+          "cases": [
+            "TC-152"
+          ]
+        },
+        {
+          "id": "MUI-SVE",
+          "name": "Swedish (sv-SE)",
+          "cases": [
+            "TC-153"
+          ]
+        },
+        {
+          "id": "MUI-DAN",
+          "name": "Danish (da-DK)",
+          "cases": [
+            "TC-154"
+          ]
+        },
+        {
+          "id": "MUI-NOR",
+          "name": "Norwegian Bokmål (nb-NO)",
+          "cases": [
+            "TC-155"
+          ]
+        },
+        {
+          "id": "MUI-UKR",
+          "name": "Ukrainian (uk-UA)",
+          "cases": [
+            "TC-156"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q1",
+      "name": "Question round: rows that observe Open questions (REQ-111 / REQ-045 / REQ-014 / REQ-009)",
+      "round": true,
+      "origin": {
+        "TC-157": "Q1",
+        "TC-158": "Q1"
+      },
+      "note": "Every row here is recorded Fail (question) for PM with what it saw, never Pass, unless its Expected Result passes outright. Credits: use what a row needs (AGENTS.md, 2026-11-26).",
+      "segments": [
+        {
+          "id": "Q1-a",
+          "name": "Content Credentials of editor exports (Q-13) and the 「Full Editor」 export with the switch On (Q-19)",
+          "note": "TC-157 reads the R3 files in runs/2026-11-23-r3-full/files/ with c2patool, no phone. TC-158 makes a new Image to Video result (credits allowed), switch On, Full Editor, export, ffmpeg frames. Restore the switch to its value at the start.",
+          "cases": [
+            "TC-157",
+            "TC-158"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "name": "Entry round: the UI pass of every non-primary entry (REQ-015), build 2611251",
+      "round": true,
+      "origin": {
+        "TC-159": "E1",
+        "TC-160": "E1",
+        "TC-161": "E1",
+        "TC-162": "E1",
+        "TC-163": "E1",
+        "TC-164": "E1",
+        "TC-165": "E1",
+        "TC-166": "E1",
+        "TC-167": "E1",
+        "TC-168": "E1",
+        "TC-169": "E1",
+        "TC-170": "E1",
+        "TC-171": "E1",
+        "TC-172": "E1",
+        "TC-173": "E1",
+        "TC-174": "E1",
+        "TC-175": "E1",
+        "TC-176": "E1",
+        "TC-177": "E1",
+        "TC-178": "E1",
+        "TC-179": "E1",
+        "TC-180": "E1",
+        "TC-181": "E1",
+        "TC-182": "E1",
+        "TC-183": "E1",
+        "TC-184": "E1",
+        "TC-185": "E1",
+        "TC-186": "E1",
+        "TC-187": "E1",
+        "TC-188": "E1",
+        "TC-189": "E1",
+        "TC-190": "E1",
+        "TC-191": "E1",
+        "TC-192": "E1",
+        "TC-193": "E1",
+        "TC-194": "E1",
+        "TC-195": "E1",
+        "TC-196": "E1",
+        "TC-197": "E1",
+        "TC-198": "E1",
+        "TC-199": "E1",
+        "TC-200": "E1",
+        "TC-201": "E1",
+        "TC-202": "E1",
+        "TC-203": "E1",
+        "TC-204": "E1",
+        "TC-205": "E1",
+        "TC-206": "E1",
+        "TC-207": "E1",
+        "TC-208": "E1",
+        "TC-209": "E1",
+        "TC-210": "E1",
+        "TC-211": "E1",
+        "TC-212": "E1",
+        "TC-213": "E1",
+        "TC-214": "E1",
+        "TC-215": "E1",
+        "TC-216": "E1",
+        "TC-217": "E1",
+        "TC-218": "E1",
+        "TC-219": "E1",
+        "TC-220": "E1",
+        "TC-221": "E1",
+        "TC-222": "E1",
+        "TC-223": "E1",
+        "TC-224": "E1",
+        "TC-225": "E1",
+        "TC-226": "E1",
+        "TC-227": "E1",
+        "TC-228": "E1",
+        "TC-229": "E1",
+        "TC-230": "E1",
+        "TC-231": "E1",
+        "TC-232": "E1",
+        "TC-233": "E1",
+        "TC-234": "E1",
+        "TC-235": "E1",
+        "TC-236": "E1",
+        "TC-237": "E1",
+        "TC-238": "E1",
+        "TC-239": "E1",
+        "TC-240": "E1",
+        "TC-241": "E1",
+        "TC-242": "E1",
+        "TC-243": "E1",
+        "TC-244": "E1",
+        "TC-245": "E1",
+        "TC-246": "E1",
+        "TC-247": "E1",
+        "TC-248": "E1",
+        "TC-249": "E1",
+        "TC-250": "E1",
+        "TC-251": "E1",
+        "TC-252": "E1",
+        "TC-253": "E1",
+        "TC-254": "E1",
+        "TC-255": "E1",
+        "TC-256": "E1",
+        "TC-257": "E1",
+        "TC-258": "E1",
+        "TC-259": "E1",
+        "TC-260": "E1",
+        "TC-261": "E1",
+        "TC-262": "E1",
+        "TC-263": "E1",
+        "TC-264": "E1",
+        "TC-265": "E1",
+        "TC-266": "E1",
+        "TC-267": "E1",
+        "TC-268": "E1",
+        "TC-269": "E1",
+        "TC-270": "E1",
+        "TC-271": "E1",
+        "TC-272": "E1",
+        "TC-273": "E1",
+        "TC-274": "E1",
+        "TC-275": "E1",
+        "TC-276": "E1",
+        "TC-277": "E1",
+        "TC-278": "E1",
+        "TC-279": "E1",
+        "TC-280": "E1",
+        "TC-281": "E1",
+        "TC-282": "E1",
+        "TC-283": "E1",
+        "TC-284": "E1",
+        "TC-285": "E1",
+        "TC-286": "E1",
+        "TC-287": "E1",
+        "TC-288": "E1",
+        "TC-289": "E1",
+        "TC-290": "E1",
+        "TC-291": "E1",
+        "TC-292": "E1",
+        "TC-293": "E1",
+        "TC-294": "E1",
+        "TC-295": "E1",
+        "TC-296": "E1",
+        "TC-297": "E1",
+        "TC-298": "E1",
+        "TC-299": "E1",
+        "TC-300": "E1",
+        "TC-301": "E1",
+        "TC-302": "E1",
+        "TC-303": "E1",
+        "TC-304": "E1",
+        "TC-305": "E1",
+        "TC-306": "E1",
+        "TC-307": "E1",
+        "TC-308": "E1",
+        "TC-309": "E1",
+        "TC-310": "E1",
+        "TC-311": "E1",
+        "TC-312": "E1",
+        "TC-313": "E1",
+        "TC-314": "E1",
+        "TC-315": "E1",
+        "TC-316": "E1",
+        "TC-317": "E1",
+        "TC-318": "E1",
+        "TC-319": "E1",
+        "TC-320": "E1",
+        "TC-321": "E1",
+        "TC-322": "E1",
+        "TC-323": "E1",
+        "TC-324": "E1",
+        "TC-325": "E1",
+        "TC-326": "E1",
+        "TC-327": "E1",
+        "TC-328": "E1",
+        "TC-329": "E1",
+        "TC-330": "E1",
+        "TC-331": "E1",
+        "TC-332": "E1",
+        "TC-333": "E1",
+        "TC-334": "E1",
+        "TC-335": "E1",
+        "TC-336": "E1",
+        "TC-337": "E1",
+        "TC-338": "E1",
+        "TC-339": "E1",
+        "TC-340": "E1",
+        "TC-341": "E1",
+        "TC-342": "E1",
+        "TC-343": "E1",
+        "TC-344": "E1",
+        "TC-345": "E1",
+        "TC-346": "E1",
+        "TC-347": "E1",
+        "TC-348": "E1",
+        "TC-349": "E1",
+        "TC-350": "E1",
+        "TC-351": "E1",
+        "TC-352": "E1",
+        "TC-353": "E1",
+        "TC-354": "E1",
+        "TC-355": "E1",
+        "TC-356": "E1",
+        "TC-357": "E1",
+        "TC-358": "E1",
+        "TC-359": "E1",
+        "TC-360": "E1",
+        "TC-361": "E1",
+        "TC-362": "E1",
+        "TC-363": "E1",
+        "TC-364": "E1",
+        "TC-365": "E1",
+        "TC-366": "E1",
+        "TC-367": "E1",
+        "TC-368": "E1",
+        "TC-369": "E1",
+        "TC-370": "E1",
+        "TC-371": "E1",
+        "TC-372": "E1",
+        "TC-373": "E1",
+        "TC-374": "E1"
+      },
+      "note": "Credits: use what a row needs (AGENTS.md, 2026-11-26). Build 16.9.0 (2611251), TR261125-0064, Sony XQ-BT52.",
+      "segments": [
+        {
+          "id": "E1-a",
+          "name": "Launcher, AI Magic tab and other entries · Launcher › Video Edit by Chat big shortcut · Editor › Global toolbar › AI Magic › Video Edit by Chat · Editor › Video toolbar › Effects › Video Edit by Chat · Editor › PIP Video toolbar › Effects › Video Edit by Chat · Editor › Global toolbar › AI Magic › Image to Video · AI Art result › Turn the image into a video",
+          "cases": [
+            "TC-159",
+            "TC-160",
+            "TC-161",
+            "TC-162",
+            "TC-163",
+            "TC-164",
+            "TC-165",
+            "TC-166",
+            "TC-167",
+            "TC-168",
+            "TC-169",
+            "TC-170",
+            "TC-171",
+            "TC-172",
+            "TC-173",
+            "TC-174",
+            "TC-175",
+            "TC-176",
+            "TC-177",
+            "TC-178",
+            "TC-179",
+            "TC-180",
+            "TC-181",
+            "TC-182",
+            "TC-183",
+            "TC-184",
+            "TC-185",
+            "TC-186",
+            "TC-187",
+            "TC-188",
+            "TC-189",
+            "TC-190",
+            "TC-191",
+            "TC-192",
+            "TC-193",
+            "TC-194",
+            "TC-195"
+          ]
+        },
+        {
+          "id": "E1-b",
+          "name": "Editor › Global toolbar › AI Magic › Cinematic Reel Creator · Editor › Photo toolbar › Effects › Cinematic Reel Creator · Editor › PIP Photo toolbar › Effects › Cinematic Reel Creator · Editor › Video toolbar › AI Remove · Editor › PIP Video toolbar › AI Remove · Editor › Global toolbar › AI Magic › Text to Video",
+          "cases": [
+            "TC-196",
+            "TC-197",
+            "TC-198",
+            "TC-199",
+            "TC-200",
+            "TC-201",
+            "TC-202",
+            "TC-203",
+            "TC-204",
+            "TC-205",
+            "TC-206",
+            "TC-207",
+            "TC-208",
+            "TC-209",
+            "TC-210",
+            "TC-211",
+            "TC-212",
+            "TC-213",
+            "TC-214",
+            "TC-215",
+            "TC-216",
+            "TC-217",
+            "TC-218",
+            "TC-219",
+            "TC-220",
+            "TC-221",
+            "TC-222",
+            "TC-223",
+            "TC-224",
+            "TC-225",
+            "TC-226",
+            "TC-227",
+            "TC-228",
+            "TC-229",
+            "TC-230",
+            "TC-231"
+          ]
+        },
+        {
+          "id": "E1-c",
+          "name": "Editor › Video toolbar › Effects › AI Anime Video · Editor › PIP Video toolbar › Effects › AI Anime Video · Editor › Global toolbar › AI Magic › Talking Avatar · Editor › Audio toolbar › Talking Avatar · Editor › Global toolbar › AI Magic › AI Art · Editor › Global toolbar › AI Magic › Text to Image",
+          "cases": [
+            "TC-232",
+            "TC-233",
+            "TC-234",
+            "TC-235",
+            "TC-236",
+            "TC-237",
+            "TC-238",
+            "TC-239",
+            "TC-240",
+            "TC-241",
+            "TC-242",
+            "TC-243",
+            "TC-244",
+            "TC-245",
+            "TC-246",
+            "TC-247",
+            "TC-248",
+            "TC-249",
+            "TC-250",
+            "TC-251",
+            "TC-252",
+            "TC-253",
+            "TC-254",
+            "TC-255",
+            "TC-256",
+            "TC-257",
+            "TC-258",
+            "TC-259",
+            "TC-260",
+            "TC-261",
+            "TC-262",
+            "TC-263",
+            "TC-264",
+            "TC-265",
+            "TC-266",
+            "TC-267"
+          ]
+        },
+        {
+          "id": "E1-d",
+          "name": "Editor › Photo toolbar › Tools › Text to Image · Editor › PIP Photo toolbar › Tools › AI Text to Image · Launcher › AI Magic tab › AI Cartoon · Launcher › AI Magic tab › AI Sketch · Editor › Global toolbar › Text › Text to Speech · Editor › Global toolbar › AI Magic › Text to Speech",
+          "cases": [
+            "TC-268",
+            "TC-269",
+            "TC-270",
+            "TC-271",
+            "TC-272",
+            "TC-273",
+            "TC-274",
+            "TC-275",
+            "TC-276",
+            "TC-277",
+            "TC-278",
+            "TC-279",
+            "TC-280",
+            "TC-281",
+            "TC-282",
+            "TC-283",
+            "TC-284",
+            "TC-285",
+            "TC-286",
+            "TC-287",
+            "TC-288",
+            "TC-289",
+            "TC-290",
+            "TC-291",
+            "TC-292",
+            "TC-293",
+            "TC-294",
+            "TC-295",
+            "TC-296",
+            "TC-297",
+            "TC-298",
+            "TC-299",
+            "TC-300",
+            "TC-301",
+            "TC-302",
+            "TC-303"
+          ]
+        },
+        {
+          "id": "E1-e",
+          "name": "Editor › Text toolbar › Text to Speech · Editor › Global toolbar › Audio › AI Voice Changer · Editor › PIP Video toolbar › Audio Tools › AI Voice Changer · Editor › Audio toolbar › Audio Tools › AI Voice Changer · Editor › PIP Photo toolbar › Portrait › AI Style Transfer › AI Cartoon · Editor › PIP Photo toolbar › Portrait › AI Style Transfer › AI Sketch",
+          "cases": [
+            "TC-304",
+            "TC-305",
+            "TC-306",
+            "TC-307",
+            "TC-308",
+            "TC-309",
+            "TC-310",
+            "TC-311",
+            "TC-312",
+            "TC-313",
+            "TC-314",
+            "TC-315",
+            "TC-316",
+            "TC-317",
+            "TC-318",
+            "TC-319",
+            "TC-320",
+            "TC-321",
+            "TC-322",
+            "TC-323",
+            "TC-324",
+            "TC-325",
+            "TC-326",
+            "TC-327",
+            "TC-328",
+            "TC-329",
+            "TC-330",
+            "TC-331",
+            "TC-332",
+            "TC-333",
+            "TC-334",
+            "TC-335",
+            "TC-336",
+            "TC-337",
+            "TC-338",
+            "TC-339"
+          ]
+        },
+        {
+          "id": "E1-f",
+          "name": "Editor › Global toolbar › Audio › AI Music Generator · Editor › Global toolbar › AI Magic › AI Music Generator · Editor › Global toolbar › Audio › Music › AI Music Generator · ☰ Menu › My Artwork · Mine › My Artwork · Editor completion banner › View",
+          "cases": [
+            "TC-340",
+            "TC-341",
+            "TC-342",
+            "TC-343",
+            "TC-344",
+            "TC-345",
+            "TC-346",
+            "TC-347",
+            "TC-348",
+            "TC-349",
+            "TC-350",
+            "TC-351",
+            "TC-352",
+            "TC-353",
+            "TC-354",
+            "TC-355",
+            "TC-356",
+            "TC-357",
+            "TC-358",
+            "TC-359",
+            "TC-360",
+            "TC-361",
+            "TC-362",
+            "TC-363",
+            "TC-364",
+            "TC-365",
+            "TC-366",
+            "TC-367",
+            "TC-368",
+            "TC-369",
+            "TC-370",
+            "TC-371",
+            "TC-372",
+            "TC-373",
+            "TC-374"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "Round 5: full run of Android v9 on 16.9.0 (2611301), Samsung SM-A5560",
+      "round": true,
+      "origin": {
+        "TC-001": "R3",
+        "TC-002": "R3",
+        "TC-003": "R3",
+        "TC-004": "R3",
+        "TC-005": "R3",
+        "TC-006": "R3",
+        "TC-007": "R3",
+        "TC-009": "R3",
+        "TC-010": "R3",
+        "TC-011": "R3",
+        "TC-046": "R3",
+        "TC-047": "R3",
+        "TC-048": "R3",
+        "TC-049": "R3",
+        "TC-050": "R3",
+        "TC-051": "R3",
+        "TC-052": "R3",
+        "TC-053": "R3",
+        "TC-089": "R3",
+        "TC-117": "R3",
+        "TC-118": "R3",
+        "TC-121": "R3",
+        "TC-020": "R3",
+        "TC-021": "R3",
+        "TC-022": "R3",
+        "TC-044": "R3",
+        "TC-045": "R3",
+        "TC-087": "R3",
+        "TC-088": "R3",
+        "TC-090": "R3",
+        "TC-091": "R3",
+        "TC-092": "R3",
+        "TC-093": "R3",
+        "TC-094": "R3",
+        "TC-095": "R3",
+        "TC-096": "R3",
+        "TC-097": "R3",
+        "TC-122": "R3",
+        "TC-017": "R3",
+        "TC-018": "R3",
+        "TC-019": "R3",
+        "TC-023": "R3",
+        "TC-024": "R3",
+        "TC-025": "R3",
+        "TC-026": "R3",
+        "TC-027": "R3",
+        "TC-028": "R3",
+        "TC-029": "R3",
+        "TC-030": "R3",
+        "TC-031": "R3",
+        "TC-032": "R3",
+        "TC-033": "R3",
+        "TC-034": "R3",
+        "TC-038": "R3",
+        "TC-039": "R3",
+        "TC-040": "R3",
+        "TC-041": "R3",
+        "TC-042": "R3",
+        "TC-043": "R3",
+        "TC-107": "R3",
+        "TC-108": "R3",
+        "TC-109": "R3",
+        "TC-110": "R3",
+        "TC-111": "R3",
+        "TC-112": "R3",
+        "TC-113": "R3",
+        "TC-114": "R3",
+        "TC-115": "R3",
+        "TC-116": "R3",
+        "TC-012": "R3",
+        "TC-013": "R3",
+        "TC-035": "R3",
+        "TC-036": "R3",
+        "TC-037": "R3",
+        "TC-099": "R3",
+        "TC-100": "R3",
+        "TC-101": "R3",
+        "TC-102": "R3",
+        "TC-103": "R3",
+        "TC-104": "R3",
+        "TC-105": "R3",
+        "TC-106": "R3",
+        "TC-014": "R3",
+        "TC-054": "R3",
+        "TC-055": "R3",
+        "TC-056": "R3",
+        "TC-057": "R3",
+        "TC-058": "R3",
+        "TC-059": "R3",
+        "TC-060": "R3",
+        "TC-061": "R3",
+        "TC-062": "R3",
+        "TC-063": "R3",
+        "TC-098": "R3",
+        "TC-119": "R3",
+        "TC-120": "R3",
+        "TC-064": "R3",
+        "TC-065": "R3",
+        "TC-066": "R3",
+        "TC-067": "R3",
+        "TC-068": "R3",
+        "TC-069": "R3",
+        "TC-070": "R3",
+        "TC-071": "R3",
+        "TC-072": "R3",
+        "TC-073": "R3",
+        "TC-074": "R3",
+        "TC-075": "R3",
+        "TC-076": "R3",
+        "TC-077": "R3",
+        "TC-078": "R3",
+        "TC-079": "R3",
+        "TC-080": "R3",
+        "TC-081": "R3",
+        "TC-082": "R3",
+        "TC-083": "R3",
+        "TC-084": "R3",
+        "TC-085": "R3",
+        "TC-086": "R3",
+        "TC-123": "R3",
+        "TC-124": "R3",
+        "TC-125": "R3",
+        "TC-126": "R3",
+        "TC-127": "R3",
+        "TC-008": "R3",
+        "TC-128": "R3",
+        "TC-129": "R3",
+        "TC-159": "E1",
+        "TC-160": "E1",
+        "TC-161": "E1",
+        "TC-162": "E1",
+        "TC-163": "E1",
+        "TC-164": "E1",
+        "TC-165": "E1",
+        "TC-166": "E1",
+        "TC-167": "E1",
+        "TC-168": "E1",
+        "TC-169": "E1",
+        "TC-170": "E1",
+        "TC-171": "E1",
+        "TC-172": "E1",
+        "TC-173": "E1",
+        "TC-174": "E1",
+        "TC-175": "E1",
+        "TC-176": "E1",
+        "TC-177": "E1",
+        "TC-178": "E1",
+        "TC-179": "E1",
+        "TC-180": "E1",
+        "TC-181": "E1",
+        "TC-182": "E1",
+        "TC-183": "E1",
+        "TC-184": "E1",
+        "TC-185": "E1",
+        "TC-186": "E1",
+        "TC-187": "E1",
+        "TC-188": "E1",
+        "TC-189": "E1",
+        "TC-190": "E1",
+        "TC-191": "E1",
+        "TC-192": "E1",
+        "TC-193": "E1",
+        "TC-194": "E1",
+        "TC-195": "E1",
+        "TC-196": "E1",
+        "TC-197": "E1",
+        "TC-198": "E1",
+        "TC-199": "E1",
+        "TC-200": "E1",
+        "TC-201": "E1",
+        "TC-202": "E1",
+        "TC-203": "E1",
+        "TC-204": "E1",
+        "TC-205": "E1",
+        "TC-206": "E1",
+        "TC-207": "E1",
+        "TC-208": "E1",
+        "TC-209": "E1",
+        "TC-210": "E1",
+        "TC-211": "E1",
+        "TC-212": "E1",
+        "TC-213": "E1",
+        "TC-226": "E1",
+        "TC-227": "E1",
+        "TC-228": "E1",
+        "TC-229": "E1",
+        "TC-230": "E1",
+        "TC-231": "E1",
+        "TC-232": "E1",
+        "TC-233": "E1",
+        "TC-234": "E1",
+        "TC-235": "E1",
+        "TC-236": "E1",
+        "TC-237": "E1",
+        "TC-238": "E1",
+        "TC-239": "E1",
+        "TC-240": "E1",
+        "TC-241": "E1",
+        "TC-242": "E1",
+        "TC-243": "E1",
+        "TC-244": "E1",
+        "TC-245": "E1",
+        "TC-246": "E1",
+        "TC-247": "E1",
+        "TC-248": "E1",
+        "TC-249": "E1",
+        "TC-250": "E1",
+        "TC-251": "E1",
+        "TC-252": "E1",
+        "TC-253": "E1",
+        "TC-254": "E1",
+        "TC-255": "E1",
+        "TC-256": "E1",
+        "TC-257": "E1",
+        "TC-258": "E1",
+        "TC-259": "E1",
+        "TC-260": "E1",
+        "TC-261": "E1",
+        "TC-262": "E1",
+        "TC-263": "E1",
+        "TC-264": "E1",
+        "TC-265": "E1",
+        "TC-266": "E1",
+        "TC-267": "E1",
+        "TC-268": "E1",
+        "TC-269": "E1",
+        "TC-270": "E1",
+        "TC-271": "E1",
+        "TC-272": "E1",
+        "TC-273": "E1",
+        "TC-274": "E1",
+        "TC-275": "E1",
+        "TC-276": "E1",
+        "TC-277": "E1",
+        "TC-278": "E1",
+        "TC-279": "E1",
+        "TC-280": "E1",
+        "TC-281": "E1",
+        "TC-282": "E1",
+        "TC-283": "E1",
+        "TC-284": "E1",
+        "TC-285": "E1",
+        "TC-286": "E1",
+        "TC-287": "E1",
+        "TC-288": "E1",
+        "TC-289": "E1",
+        "TC-290": "E1",
+        "TC-291": "E1",
+        "TC-292": "E1",
+        "TC-293": "E1",
+        "TC-294": "E1",
+        "TC-295": "E1",
+        "TC-296": "E1",
+        "TC-297": "E1",
+        "TC-298": "E1",
+        "TC-299": "E1",
+        "TC-300": "E1",
+        "TC-301": "E1",
+        "TC-302": "E1",
+        "TC-303": "E1",
+        "TC-304": "E1",
+        "TC-305": "E1",
+        "TC-306": "E1",
+        "TC-307": "E1",
+        "TC-308": "E1",
+        "TC-309": "E1",
+        "TC-310": "E1",
+        "TC-311": "E1",
+        "TC-312": "E1",
+        "TC-313": "E1",
+        "TC-314": "E1",
+        "TC-315": "E1",
+        "TC-316": "E1",
+        "TC-317": "E1",
+        "TC-318": "E1",
+        "TC-319": "E1",
+        "TC-320": "E1",
+        "TC-321": "E1",
+        "TC-322": "E1",
+        "TC-323": "E1",
+        "TC-324": "E1",
+        "TC-325": "E1",
+        "TC-326": "E1",
+        "TC-327": "E1",
+        "TC-328": "E1",
+        "TC-329": "E1",
+        "TC-330": "E1",
+        "TC-331": "E1",
+        "TC-332": "E1",
+        "TC-333": "E1",
+        "TC-334": "E1",
+        "TC-335": "E1",
+        "TC-336": "E1",
+        "TC-337": "E1",
+        "TC-338": "E1",
+        "TC-339": "E1",
+        "TC-340": "E1",
+        "TC-341": "E1",
+        "TC-342": "E1",
+        "TC-343": "E1",
+        "TC-344": "E1",
+        "TC-345": "E1",
+        "TC-346": "E1",
+        "TC-347": "E1",
+        "TC-348": "E1",
+        "TC-349": "E1",
+        "TC-350": "E1",
+        "TC-351": "E1",
+        "TC-352": "E1",
+        "TC-353": "E1",
+        "TC-354": "E1",
+        "TC-355": "E1",
+        "TC-356": "E1",
+        "TC-357": "E1",
+        "TC-358": "E1",
+        "TC-359": "E1",
+        "TC-360": "E1",
+        "TC-361": "E1",
+        "TC-362": "E1",
+        "TC-363": "E1",
+        "TC-364": "E1",
+        "TC-365": "E1",
+        "TC-366": "E1",
+        "TC-367": "E1",
+        "TC-368": "E1",
+        "TC-369": "E1",
+        "TC-370": "E1",
+        "TC-371": "E1",
+        "TC-372": "E1",
+        "TC-373": "E1",
+        "TC-374": "E1",
+        "TC-158": "Q1",
+        "TC-157": "Q1"
+      },
+      "note": "Full run (user, 2026-12-01): every row but MUI, built from 20261126-111601:R3, 20261126-111601:E1; rows outside that phase placed after their table predecessor: TC-158 (Q1) TC-157 (Q1).",
+      "segments": [
+        {
+          "id": "R5-a",
+          "name": "Settings: the switch row, tiers, ⓘ sheet, persistence",
+          "note": "Free tier first, then each paid tier; restore the tier at the end. Leave the switch Off when done.",
+          "cases": [
+            "TC-001",
+            "TC-002",
+            "TC-003",
+            "TC-004",
+            "TC-005",
+            "TC-006",
+            "TC-007"
+          ]
+        },
+        {
+          "id": "R5-b",
+          "name": "Image results: Text to Image (portrait, landscape, square), AI Art, image C2PA, re-save",
+          "note": "One Text to Image generation per aspect ratio; each result is saved Off, then On. Keep the files for c2patool.",
+          "cases": [
+            "TC-009",
+            "TC-010",
+            "TC-011",
+            "TC-046",
+            "TC-047",
+            "TC-048",
+            "TC-049",
+            "TC-050",
+            "TC-051",
+            "TC-052",
+            "TC-053",
+            "TC-089",
+            "TC-117",
+            "TC-118",
+            "TC-121"
+          ]
+        },
+        {
+          "id": "R5-c",
+          "name": "Image to Video: tile → list → View, Save Off / On, Share, already-saved files, C2PA per model",
+          "note": "One generation per model the build offers (n/a for a model it lacks). The Save Off / On files of the first model feed the already-saved rows.",
+          "cases": [
+            "TC-020",
+            "TC-021",
+            "TC-022",
+            "TC-044",
+            "TC-045",
+            "TC-087",
+            "TC-088",
+            "TC-090",
+            "TC-091",
+            "TC-092",
+            "TC-093",
+            "TC-094",
+            "TC-095",
+            "TC-096",
+            "TC-097",
+            "TC-122"
+          ]
+        },
+        {
+          "id": "R5-d",
+          "name": "Other video results: Video Edit by Chat, Cinematic Reel Creator, Character Motion Swap, Video Object Removal, AI Storytelling, AI Anime Video, Talking Avatar",
+          "note": "One generation per feature (per model where a C2PA row names one).",
+          "cases": [
+            "TC-017",
+            "TC-018",
+            "TC-019",
+            "TC-023",
+            "TC-024",
+            "TC-025",
+            "TC-026",
+            "TC-027",
+            "TC-028",
+            "TC-029",
+            "TC-030",
+            "TC-031",
+            "TC-032",
+            "TC-033",
+            "TC-034",
+            "TC-038",
+            "TC-039",
+            "TC-040",
+            "TC-041",
+            "TC-042",
+            "TC-043",
+            "TC-107",
+            "TC-108",
+            "TC-109",
+            "TC-110",
+            "TC-111",
+            "TC-112",
+            "TC-113",
+            "TC-114",
+            "TC-115",
+            "TC-116"
+          ]
+        },
+        {
+          "id": "R5-e",
+          "name": "Text to Video: portrait / landscape label size, Save Off / On, C2PA per model",
+          "cases": [
+            "TC-012",
+            "TC-013",
+            "TC-035",
+            "TC-036",
+            "TC-037",
+            "TC-099",
+            "TC-100",
+            "TC-101",
+            "TC-102",
+            "TC-103",
+            "TC-104",
+            "TC-105",
+            "TC-106"
+          ]
+        },
+        {
+          "id": "R5-f",
+          "name": "Music Generator: dialog, Cancel, Generate, no spoken clip anywhere, languages, C2PA",
+          "note": "Language rows switch the app language and restore it after the segment.",
+          "cases": [
+            "TC-014",
+            "TC-054",
+            "TC-055",
+            "TC-056",
+            "TC-057",
+            "TC-058",
+            "TC-059",
+            "TC-060",
+            "TC-061",
+            "TC-062",
+            "TC-063",
+            "TC-098",
+            "TC-119",
+            "TC-120"
+          ]
+        },
+        {
+          "id": "R5-g",
+          "name": "Editor: TTS, Voice Changer, AI Anime, AI Cartoon, AI Sketch on the timeline, export dialog, project export rules",
+          "note": "One project per tool; reuse it for preview, export Off and export On.",
+          "cases": [
+            "TC-064",
+            "TC-065",
+            "TC-066",
+            "TC-067",
+            "TC-068",
+            "TC-069",
+            "TC-070",
+            "TC-071",
+            "TC-072",
+            "TC-073",
+            "TC-074",
+            "TC-075",
+            "TC-076",
+            "TC-077",
+            "TC-078",
+            "TC-079",
+            "TC-080",
+            "TC-081",
+            "TC-082",
+            "TC-083",
+            "TC-158",
+            "TC-084",
+            "TC-085",
+            "TC-086",
+            "TC-123",
+            "TC-124",
+            "TC-125",
+            "TC-126",
+            "TC-127",
+            "TC-157"
+          ]
+        },
+        {
+          "id": "R5-h",
+          "name": "One-way states last: music and export 「Don’t show again」, default on a fresh install",
+          "note": "Each row here leaves a state the UI cannot undo; the default row resets the app (Android pm clear) and runs very last.",
+          "cases": [
+            "TC-008",
+            "TC-128",
+            "TC-129"
+          ]
+        },
+        {
+          "id": "R5-i",
+          "name": "Launcher, AI Magic tab and other entries · Launcher › Video Edit by Chat big shortcut · Editor › Global toolbar › AI Magic › Video Edit by Chat · Editor › Video toolbar › Effects › Video Edit by Chat · Editor › PIP Video toolbar › Effects › Video Edit by Chat · Editor › Global toolbar › AI Magic › Image to Video · AI Art result › Turn the image into a video",
+          "cases": [
+            "TC-159",
+            "TC-160",
+            "TC-161",
+            "TC-162",
+            "TC-163",
+            "TC-164",
+            "TC-165",
+            "TC-166",
+            "TC-167",
+            "TC-168",
+            "TC-169",
+            "TC-170",
+            "TC-171",
+            "TC-172",
+            "TC-173",
+            "TC-174",
+            "TC-175",
+            "TC-176",
+            "TC-177",
+            "TC-178",
+            "TC-179",
+            "TC-180",
+            "TC-181",
+            "TC-182",
+            "TC-183",
+            "TC-184",
+            "TC-185",
+            "TC-186",
+            "TC-187",
+            "TC-188",
+            "TC-189",
+            "TC-190",
+            "TC-191",
+            "TC-192",
+            "TC-193",
+            "TC-194",
+            "TC-195"
+          ]
+        },
+        {
+          "id": "R5-j",
+          "name": "Editor › Global toolbar › AI Magic › Cinematic Reel Creator · Editor › Photo toolbar › Effects › Cinematic Reel Creator · Editor › PIP Photo toolbar › Effects › Cinematic Reel Creator · Editor › Video toolbar › AI Remove · Editor › PIP Video toolbar › AI Remove · Editor › Global toolbar › AI Magic › Text to Video",
+          "cases": [
+            "TC-196",
+            "TC-197",
+            "TC-198",
+            "TC-199",
+            "TC-200",
+            "TC-201",
+            "TC-202",
+            "TC-203",
+            "TC-204",
+            "TC-205",
+            "TC-206",
+            "TC-207",
+            "TC-208",
+            "TC-209",
+            "TC-210",
+            "TC-211",
+            "TC-212",
+            "TC-213",
+            "TC-226",
+            "TC-227",
+            "TC-228",
+            "TC-229",
+            "TC-230",
+            "TC-231"
+          ]
+        },
+        {
+          "id": "R5-k",
+          "name": "Editor › Video toolbar › Effects › AI Anime Video · Editor › PIP Video toolbar › Effects › AI Anime Video · Editor › Global toolbar › AI Magic › Talking Avatar · Editor › Audio toolbar › Talking Avatar · Editor › Global toolbar › AI Magic › AI Art · Editor › Global toolbar › AI Magic › Text to Image",
+          "cases": [
+            "TC-232",
+            "TC-233",
+            "TC-234",
+            "TC-235",
+            "TC-236",
+            "TC-237",
+            "TC-238",
+            "TC-239",
+            "TC-240",
+            "TC-241",
+            "TC-242",
+            "TC-243",
+            "TC-244",
+            "TC-245",
+            "TC-246",
+            "TC-247",
+            "TC-248",
+            "TC-249",
+            "TC-250",
+            "TC-251",
+            "TC-252",
+            "TC-253",
+            "TC-254",
+            "TC-255",
+            "TC-256",
+            "TC-257",
+            "TC-258",
+            "TC-259",
+            "TC-260",
+            "TC-261",
+            "TC-262",
+            "TC-263",
+            "TC-264",
+            "TC-265",
+            "TC-266",
+            "TC-267"
+          ]
+        },
+        {
+          "id": "R5-l",
+          "name": "Editor › Photo toolbar › Tools › Text to Image · Editor › PIP Photo toolbar › Tools › AI Text to Image · Launcher › AI Magic tab › AI Cartoon · Launcher › AI Magic tab › AI Sketch · Editor › Global toolbar › Text › Text to Speech · Editor › Global toolbar › AI Magic › Text to Speech",
+          "cases": [
+            "TC-268",
+            "TC-269",
+            "TC-270",
+            "TC-271",
+            "TC-272",
+            "TC-273",
+            "TC-274",
+            "TC-275",
+            "TC-276",
+            "TC-277",
+            "TC-278",
+            "TC-279",
+            "TC-280",
+            "TC-281",
+            "TC-282",
+            "TC-283",
+            "TC-284",
+            "TC-285",
+            "TC-286",
+            "TC-287",
+            "TC-288",
+            "TC-289",
+            "TC-290",
+            "TC-291",
+            "TC-292",
+            "TC-293",
+            "TC-294",
+            "TC-295",
+            "TC-296",
+            "TC-297",
+            "TC-298",
+            "TC-299",
+            "TC-300",
+            "TC-301",
+            "TC-302",
+            "TC-303"
+          ]
+        },
+        {
+          "id": "R5-m",
+          "name": "Editor › Text toolbar › Text to Speech · Editor › Global toolbar › Audio › AI Voice Changer · Editor › PIP Video toolbar › Audio Tools › AI Voice Changer · Editor › Audio toolbar › Audio Tools › AI Voice Changer · Editor › PIP Photo toolbar › Portrait › AI Style Transfer › AI Cartoon · Editor › PIP Photo toolbar › Portrait › AI Style Transfer › AI Sketch",
+          "cases": [
+            "TC-304",
+            "TC-305",
+            "TC-306",
+            "TC-307",
+            "TC-308",
+            "TC-309",
+            "TC-310",
+            "TC-311",
+            "TC-312",
+            "TC-313",
+            "TC-314",
+            "TC-315",
+            "TC-316",
+            "TC-317",
+            "TC-318",
+            "TC-319",
+            "TC-320",
+            "TC-321",
+            "TC-322",
+            "TC-323",
+            "TC-324",
+            "TC-325",
+            "TC-326",
+            "TC-327",
+            "TC-328",
+            "TC-329",
+            "TC-330",
+            "TC-331",
+            "TC-332",
+            "TC-333",
+            "TC-334",
+            "TC-335",
+            "TC-336",
+            "TC-337",
+            "TC-338",
+            "TC-339"
+          ]
+        },
+        {
+          "id": "R5-n",
+          "name": "Editor › Global toolbar › Audio › AI Music Generator · Editor › Global toolbar › AI Magic › AI Music Generator · Editor › Global toolbar › Audio › Music › AI Music Generator · ☰ Menu › My Artwork · Mine › My Artwork · Editor completion banner › View",
+          "cases": [
+            "TC-340",
+            "TC-341",
+            "TC-342",
+            "TC-343",
+            "TC-344",
+            "TC-345",
+            "TC-346",
+            "TC-347",
+            "TC-348",
+            "TC-349",
+            "TC-350",
+            "TC-351",
+            "TC-352",
+            "TC-353",
+            "TC-354",
+            "TC-355",
+            "TC-356",
+            "TC-357",
+            "TC-358",
+            "TC-359",
+            "TC-360",
+            "TC-361",
+            "TC-362",
+            "TC-363",
+            "TC-364",
+            "TC-365",
+            "TC-366",
+            "TC-367",
+            "TC-368",
+            "TC-369",
+            "TC-370",
+            "TC-371",
+            "TC-372",
+            "TC-373",
+            "TC-374"
+          ]
+        }
+      ]
+    }
+  ]
+}

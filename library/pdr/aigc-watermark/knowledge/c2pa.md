@@ -2,14 +2,15 @@
 
 ## KF-001 Providers sign their raw files; every save re-signs as CyberLink
 - kind: fact · platform: android · use: analysis, run, ebug · tags: c2pa, provider, save
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-3, O-14; AIGC Watermark Android run 2026-11-23-r2-changed O-1 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-3, O-14; AIGC Watermark Android run 2026-11-23-r2-changed O-1; corrected by AIGC Watermark Android run 2026-12-01-r5-full O-3 (SM-A5560) · verified: 16.9.0 build 2611301 (2026-12-02); raw files 2611193 (2026-11-23)
 
 The providers' raw files (app cache, /sdcard/Android/data/<pkg>/files/…) carry their own valid C2PA manifests: Google
 (「Google Media Processing Services」, SynthID) for Text to Image, AI Art and Gemini Omni Flash; Kling AI (「Kling AI
 C2PA Claim Signing」) for Kling O3 and Kling Motion Control, although the sheet lists Kling as 無簽章; BytePlus
-(BytePlus_ModelArk) for Cinematic Reel; CyberLink for Wan 2.2 Animate, AI Anime Video and Talking Avatar. Video saves
-(Off and On) replace the provider manifest with a CyberLink one; Text to Image and AI Art saved On keep Google's file
-unchanged, saved Off get a CyberLink manifest with no Google ingredient. Input for Q-12.
+(BytePlus_ModelArk) for Cinematic Reel; CyberLink for Wan 2.2 Animate, AI Anime Video and Talking Avatar. Every save
+replaces the provider manifest with one CyberLink manifest: video saves since 2611193, Text to Image and AI Art since
+2611301 (Off `trainedAlgorithmicMedia`, On `compositeWithTrainedAlgorithmicMedia`, no Google ingredient;
+DRA262611P0218 no longer reproduces). On 2611193 they kept Google's file unchanged when saved On. Input for Q-12.
 
 ## KF-002 Text to Image's model name and its file's signer differ
 - kind: question · platform: android · use: analysis, ebug · tags: c2pa, provider, text-to-image, ai-art
@@ -21,36 +22,46 @@ RD (Q-12); do not assert a vendor from the model name.
 
 ## KF-003 digitalSourceType looks swapped between Off and On saves
 - kind: question · platform: android · use: analysis, ebug · tags: c2pa, digitalsourcetype
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-8; AIGC Watermark Android run 2026-11-23-r2-changed O-13 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-8; AIGC Watermark Android run 2026-11-23-r2-changed O-13; AIGC Watermark Android run 2026-12-01-r5-full O-3, O-16 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 In the CyberLink manifest the Off save (label burned in) says `trainedAlgorithmicMedia` while the On save (no label,
 unedited) says `compositeWithTrainedAlgorithmicMedia` (Image to Video). On 2611193 every Off video save says `trainedAlgorithmicMedia` except the AI Storytelling
 export, which says `compositeWithTrainedAlgorithmicMedia`. No row checks the value; a question for RD
-and a spec-addition candidate.
+and a spec-addition candidate. On 2611301 the same split for Text to Image and AI Art saves; the timeline assets: KF-010.
 
 ## KF-007 CLC2PA signs CyberLink only and replaces the provider's manifest
 - kind: rule · authority: team · platform: both · use: analysis, run, ebug · tags: c2pa, clc2pa, provider, switch
-- source: RD Sean Kao on DRA262611P0220 / P0221 (NAB, 2026-11-19/20); Pike via Remus Chiang on Jira PDRA-649; AIGC Watermark Android run 2026-11-23-r2-changed (every R2 save) · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: RD Sean Kao on DRA262611P0220 / P0221 (NAB, 2026-11-19/20); Pike via Remus Chiang on Jira PDRA-649; AIGC Watermark Android run 2026-11-23-r2-changed (every R2 save); AIGC Watermark Android run 2026-12-01-r5-full O-3, O-15, O-16 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Since CLC2PA 1.0.1012 the app signs every saved AI result with CyberLink's manifest alone: one `c2pa.created` action
 with `digitalSourceType`, no ingredient and no provenance chain; a manifest the provider's file already carries
 (Google, Kling, BytePlus…) is replaced. This holds for effects the sheet marks 無簽章 too, and 「Remove AIGC
-Watermark」 does not change it (the switch is UI only). A save that keeps a provider's manifest (Text to Image On,
-KF-001) is the exception to flag. Supersedes the reading in KF-001 that the sheet decides whether a save is signed.
+Watermark」 does not change it (the switch is UI only). On 2611193 Text to Image and AI Art saved On still kept Google's
+manifest; 2611301 re-signs them too (KF-001). A save that keeps a provider's manifest is a finding. Supersedes the reading in KF-001 that the sheet decides whether a save is signed.
 
 ## KF-008 AI Music Generator songs carry no C2PA manifest
 - kind: fact · platform: android · use: analysis, run, ebug · tags: c2pa, ai-music, audio
-- source: AIGC Watermark Android run 2026-11-23-r2-changed TC-119 (Fail, drafted ISS-AWA-17), TC-063; R1 2026-11-17-r1-full · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-23-r2-changed TC-119 (Fail, drafted ISS-AWA-17), TC-063; R1 2026-11-17-r1-full; corrected by AIGC Watermark Android run 2026-12-01-r5-full O-15, TC-119 (inbox I-045) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Songs written by AI Music Generator (switch Off and On, app and Music-folder copies alike) give c2patool 「No claim
-found」, and libclc2pa is not loaded when they are written. A photo + song project exported with the switch Off writes
-no claim either, although libclc2pa loads at that export. Spec R-050 / PDRA-649 expect a CyberLink manifest (a defect).
+found」 (2611301 too), and libclc2pa is not loaded when they are written. Spec R-050 / PDRA-649 expect a CyberLink
+manifest (a defect). A photo + song project exported Off wrote no claim on 2611193; on 2611301 it carries one CyberLink
+manifest (`compositeWithTrainedAlgorithmicMedia`), Off and On (KF-005).
 
 ## KF-009 Editor exports with AI content carry one CyberLink manifest
 - kind: fact · platform: android · use: analysis, run, ebug · tags: c2pa, editor, export, switch
-- source: AIGC Watermark Android run 2026-11-26-q1-questions TC-157 / TC-158 (inbox I-003) · verified: 16.9.0 build 2611231 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-q1-questions TC-157 / TC-158 (inbox I-003); AIGC Watermark Android run 2026-12-01-r5-full O-15, O-17 · verified: 16.9.0 build 2611301 (2026-12-02)
 
-An editor export holding AI content (AI Text to Speech, AI Anime, an Image to Video result in Full Editor) carries one
+An editor export holding AI content (AI Text to Speech, AI Anime, an Image to Video result in Full Editor; an AI Music song on 2611301) carries one
 CyberLink-signed manifest: one `c2pa.created`, `compositeWithTrainedAlgorithmicMedia`, no ingredient, with 「Remove
 AIGC Watermark」 Off and On alike; the switch only removes the visible label (KF-007). Whether that is wanted is Q-13,
 awaiting PM (ISS-AWA-19 draft): not an expectation yet.
+
+## KF-010 Timeline AI assets carry a CyberLink manifest, except Voice Changer's
+- kind: fact · platform: android · use: analysis, run, ebug · tags: c2pa, editor, assets, voice-changer, text-to-speech
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-16, TC-123 – TC-127 (inbox I-046) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+Each editor timeline AI tool keeps its generated asset as a readable file (paths: KP-167), so Q-13's assumption that
+「the asset stays inside the project」 no longer holds. c2patool on 2611301: AI Anime Video, AI Cartoon and AI Sketch
+assets (`compositeWithTrainedAlgorithmicMedia`) and AI Text to Speech (`trainedAlgorithmicMedia`) carry one CyberLink
+manifest (「CyberLink C2PA」, Valid); the AI Voice Changer m4a has none (「No claim found」, TC-126 Fail, candidate eBug).

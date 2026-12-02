@@ -34,6 +34,12 @@ const montage = (id: string, names: string[], crop: string) => {
   catch (e: any) { console.log(`(no montage: ${String(e.message).slice(0, 120)})`); }
 };
 
+// Phone layout (by screen height): Sony XQ-BT52 1080 × 2520; Samsung SM-A5560 1080 × 2340 (R4-c, 2026-12-01).
+const serial = process.env.CASEBOOK_SERIAL ?? readFileSync(join(runDir, '.serial'), 'utf8').trim();
+const height = Number(/(\d+)x(\d+)/.exec(execFileSync('adb', ['-s', serial, 'shell', 'wm', 'size'], { encoding: 'utf8' }))?.[2] ?? 2520);
+const L = height === 2340
+  ? { chip: '335 388', avoidY: 1700, sheetCrop: '1080:1665:0:540', swipeCrop: '1080:480:0:1480' }
+  : { chip: '315 306', avoidY: 1870, sheetCrop: '1080:1640:0:760', swipeCrop: '1080:560:0:1620' };
 const only = argv.includes('--tips-only');   // template page already open: skip the cards walk
 if (tag) {
   dev('case', cardsId);
@@ -41,9 +47,12 @@ if (tag) {
   dev('do', 'wait 8 ;; ?id btn_close ;; wait 1');
   const l = els(dev('els'));
   if (!l.some(e => e.id === 'rv_instant_edits')) { console.log('NOT ON THE LAUNCHER after the launch; visible:'); for (const e of l.filter(e => e.text).slice(0, 40)) console.log(`  ${e.id} | ${e.text} | ${e.x},${e.y}`); process.exit(3); }
-  const tile = l.filter(e => e.id === 'tv_name').sort((a, b) => Math.hypot(a.x - 549, a.y - 1276) - Math.hypot(b.x - 549, b.y - 1276))[0];
-  console.log(`launcher tile tapped: 「${tile?.text}」 · Home tab 「${l.find(e => e.id === 'tv_home')?.text}」`);
-  dev('do', 'tap 669 1184 ;; wait 4');
+  // third tile of the first row of the Launcher's tool grid (Cinematic Reel Creator), tapped on its icon above the name
+  const grid = l.find(e => e.id === 'rv_instant_edits')!;
+  const tile = l.filter(e => e.id === 'tv_name' && e.y > grid.y && e.y < grid.y + grid.h).sort((a, b) => (Math.abs(a.y - b.y) < 20 ? 0 : a.y - b.y) || a.x - b.x).filter((e, _, a) => Math.abs(e.y - a[0].y) < 20)[2];
+  if (!tile) { console.log('NO THIRD LAUNCHER TILE'); process.exit(3); }
+  console.log(`launcher tile tapped: 「${tile.text}」 · Home tab 「${l.find(e => e.id === 'tv_home')?.text}」`);
+  dev('do', `tap ${tile.x + Math.round(tile.w / 2)} ${tile.y - 100} ;; wait 4`);
 } else dev('case', cardsId);
 
 // ---- cards
@@ -75,11 +84,11 @@ if (tipsId) {
   for (let i = 0; i < 6; i++) { goTo(i); const n = i + 1;
     // A heads-up notification under the chip (the phone's 「Xperia System-Update」, re-posted after each locale change, R2-e)
     // takes the tap and opens its own screen: Back (never its update button), wait for the heads-up to go, tap again.
-    for (let t = 0; ; t++) { dev('do', 'tap 315 306 ;; wait 1'); if (els(dev('els', 'btn_cine_story_photo_tips_got_it')).length) break;
+    for (let t = 0; ; t++) { dev('do', `tap ${L.chip} ;; wait 1`); if (els(dev('els', 'btn_cine_story_photo_tips_got_it')).length) break;
       if (t >= 3) { console.log(`sheet ${n} did not open after ${t + 1} taps; stopped`); process.exit(3); }
       console.log(`NOTE sheet ${n}: the chip tap did not open the sheet (another screen took it); Back and again`);
       if (!els(dev('els', 'tv_title')).length) dev('do', 'back ;; wait 2'); dev('do', 'wait 6'); goTo(i); }
-    out += dev('do', `shot ${tipsId}-open${n} ;; els ;; fingerdrag 900 1870 200 1870 ;; wait 1 ;; els tip ;; shot ${tipsId}-sheet${n} ;; id btn_cine_story_photo_tips_got_it ;; wait 1 ;; els tv_title ;; shot ${tipsId}-closed${n}`) + '\n'; }
+    out += dev('do', `shot ${tipsId}-open${n} ;; els ;; fingerdrag 900 ${L.avoidY} 200 ${L.avoidY} ;; wait 1 ;; els tip ;; shot ${tipsId}-sheet${n} ;; id btn_cine_story_photo_tips_got_it ;; wait 1 ;; els tv_title ;; shot ${tipsId}-closed${n}`) + '\n'; }
   writeFileSync(join(runDir, 'screenshots', `${tipsId}-walk.txt`), out);
   const b = blocks(out);
   const read = [0, 1, 2, 3, 4, 5].map(i => { const [open, swiped] = (b[i * 2] ?? '').replace(/^.*-open\d\.png$/m, '').split(/^finger-dragged.*$/m); const e = els(open ?? ''), sw = els(swiped ?? ''), closed = els(b[i * 2 + 1] ?? '');
@@ -87,7 +96,7 @@ if (tipsId) {
     const third = sw.filter(x => x.id === 'tv_photo_tip_name' && x.y > avoidY).pop();
     return { sentence: t('tv_cine_story_photo_tips_description')?.text ?? '(none)', heading1: t('tv_cine_story_photo_tips_recommendation')?.text ?? '(none)', heading2: t('tv_cine_story_photo_tips_avoid')?.text ?? '(none)',
       rec: tips.filter(x => x.y < avoidY).map(x => x.text), avoid: tips.filter(x => x.y > avoidY).map(x => x.text), button: t('btn_cine_story_photo_tips_got_it')?.text ?? '(none)',
-      thirdInView: !!third && third.w >= 390 && third.x + third.w <= 1080, captionHeights: [...new Set(tips.filter(x => x.w >= 390).map(x => x.h))],
+      thirdInView: !!third && third.w >= 380 && third.x + third.w <= 1080, captionHeights: [...new Set(tips.filter(x => x.w >= 380).map(x => x.h))],
       closed: !closed.some(x => x.id.includes('photo_tips_description')) && closed.some(x => x.id === 'tv_title'), cardAfter: closed.find(x => x.id === 'tv_title' && x.x > 150 && x.x < 260)?.text }; });
   writeFileSync(join(runDir, 'screenshots', `${tipsId}-read.json`), JSON.stringify(read, null, 1));
   console.log(`\n== ${tipsId} sheets`);
@@ -98,7 +107,7 @@ if (tipsId) {
     if (!r.closed) { bad++; console.log(`DIFF ${tipsId} sheet ${i + 1} did not close`); } if (!r.thirdInView) console.log(`NOTE ${tipsId} sheet ${i + 1}: third Avoid item not fully in view after the swipe (check the screenshot)`); });
   // one picture: each sheet as opened, with the Avoid row after the swipe (its third item) under it
   { const ins = [1, 2, 3, 4, 5, 6].flatMap(i => ['-i', join(runDir, 'screenshots', `${tipsId}-open${i}.png`), '-i', join(runDir, 'screenshots', `${tipsId}-sheet${i}.png`)]);
-    const f = [0, 1, 2, 3, 4, 5].map(i => `[${i * 2}]crop=1080:1640:0:760[o${i}];[${i * 2 + 1}]crop=1080:560:0:1620[w${i}];[o${i}][w${i}]vstack,scale=500:-2[s${i}]`).join(';') + ';[s0][s1][s2]hstack=3[a];[s3][s4][s5]hstack=3[b];[a][b]vstack';
+    const f = [0, 1, 2, 3, 4, 5].map(i => `[${i * 2}]crop=${L.sheetCrop}[o${i}];[${i * 2 + 1}]crop=${L.swipeCrop}[w${i}];[o${i}][w${i}]vstack,scale=500:-2[s${i}]`).join(';') + ';[s0][s1][s2]hstack=3[a];[s3][s4][s5]hstack=3[b];[a][b]vstack';
     try { execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...ins, '-filter_complex', f, join(runDir, 'screenshots', `${tipsId}-montage.png`)]); console.log(`montage screenshots/${tipsId}-montage.png`); }
     catch (e: any) { console.log(`(no montage: ${String(e.message).slice(0, 120)})`); } }
 }

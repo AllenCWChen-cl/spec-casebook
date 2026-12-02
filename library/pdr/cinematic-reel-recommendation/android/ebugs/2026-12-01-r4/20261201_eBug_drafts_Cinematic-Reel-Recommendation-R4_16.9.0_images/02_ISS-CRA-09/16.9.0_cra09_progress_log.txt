@@ -1,0 +1,23 @@
+2026-12-01 17:54:51.013 D ImageToVideo:  get s3 link response code->200
+2026-12-01 17:54:51.229 D ImageToVideo:  upload response code->200
+2026-12-01 17:54:51.565 D ImageToVideo:  apply effect response code->200
+2026-12-01 17:54:58.053 D ImageToVideo:  query session response code->200
+2026-12-01 17:54:58.054 D ImageToVideo: run: {"status":"Applying","progress":50}
+2026-12-01 17:54:58.205 D ImageToVideo:  query status response code->200
+2026-12-01 17:54:58.231 D ImageToVideoRepository: applyEffect status: Applying 50
+2026-12-01 17:55:02.304 D ImageToVideo:  query status response code->200
+2026-12-01 17:55:02.325 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-01 17:55:03.433 D ImageToVideo:  query status response code->200
+2026-12-01 17:55:03.446 D ImageToVideoRepository: applyEffect status: Applying 50
+2026-12-01 17:55:07.544 D ImageToVideo:  query status response code->200
+2026-12-01 17:55:07.557 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-01 17:55:08.667 D ImageToVideo:  query status response code->200
+2026-12-01 17:55:08.679 D ImageToVideoRepository: applyEffect status: Applying 50
+2026-12-01 17:55:20.996 D ImageToVideo:  query session response code->200
+2026-12-01 17:55:20.999 D ImageToVideo: run: {"status":"Applying","progress":50}
+2026-12-01 17:55:21.440 D ImageToVideo:  query session response code->200
+2026-12-01 17:55:21.441 D ImageToVideo: run: {"status":"Applying","progress":50}
+2026-12-01 17:55:21.673 D ImageToVideo:  query status response code->200
+2026-12-01 17:55:21.683 D ImageToVideoRepository: applyEffect status: Applying 50
+2026-12-01 17:55:21.789 D ImageToVideo:  query status response code->200
+2026-12-01 17:55:21.799 D ImageToVideoRepository: applyEffect status: Applying 50

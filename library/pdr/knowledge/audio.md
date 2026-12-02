@@ -2,15 +2,17 @@
 
 ## KP-086 AI Music Generator on Android
 - kind: fact · platform: android · use: analysis, run · tags: ai-music, credits, price
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-19; AIGC Watermark Android run 2026-11-23-r2-changed TC-063, TC-014 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-19; AIGC Watermark Android run 2026-11-23-r2-changed TC-063, TC-014; AIGC Watermark Android run 2026-12-01-r5-full (inbox I-045, I-052) · verified: 16.9.0 build 2611301 (2026-12-02)
 
-Android has AIMusicGeneratorV2 (log: Google Lyria 3 Pro): Genre / Mood / Theme chips, song length and number of songs
-(default 2, 「Generate for ◆ 10」, 5 credits a song); no description box and no lyrics path, unlike the PM board
-(「Generate for ◆ 6」). Opening it from AI Magic creates an editor project 「AI Music Generator <MM-DD>」 behind it.
+Android has AIMusicGeneratorV2 (log: Google Lyria 3 Pro): multi-select Genre / Mood / Theme chips with a selected
+strip (✕), song length 00:00:11–00:04:50, 1–6 songs (default 2, 「Generate for ◆ 10」, 5 credits a song); no
+description box and no lyrics path, unlike the PM board (「Generate for ◆ 6」). My AI Music has Favorite / Generated
+tabs and 「Copy & Generate」. The same page opens from Global › Audio, Global › AI Magic and Audio › Music (from there
+‹ / Back first return to the Music library). Opening it from AI Magic creates an editor project 「AI Music Generator <MM-DD>」 behind it.
 
 ## KP-087 Generated songs are written to Music by themselves
 - kind: fact · platform: android · use: run · tags: ai-music, files, save
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-19; AIGC Watermark Android run 2026-11-23-r2-changed TC-059, TC-119 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-19; AIGC Watermark Android run 2026-11-23-r2-changed TC-059, TC-119; AIGC Watermark Android run 2026-12-01-r5-full (inbox I-045) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 My AI Music rows offer play, favourite and + (add to timeline), no Download: every finished song is written to
 /sdcard/Music/cyberlink/PowerDirector/AI Music Generator/ (same bytes as the app's copy). Older songs from other runs
@@ -26,11 +28,11 @@ charges nothing.
 
 ## KP-096 Generated songs are 96 kHz AAC that some players reject
 - kind: quirk · platform: android · use: run, ebug · tags: ai-music, files, player
-- source: AIGC Watermark Android run 2026-11-23-r2-changed O-15, TC-119 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-23-r2-changed O-15, TC-119; AIGC Watermark Android run 2026-12-01-r5-full (inbox I-045, SM-A5560) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 AI Music Generator songs are AAC at 96 kHz (`.m4a`, encoder Lavf). Samsung's sound player plays them; the phone's
 third-party 「File Manager」 (com.alphainventor.filemanager) fails with 「Codec not supported : audio/mp4a-latm」. Play
-them in Samsung's player; whether other common players fail is unchecked.
+them in Samsung's player; whether other common players fail is unchecked. Open one by VIEW on its MediaStore URI: Samsung's player is com.samsung.android.app.soundpicker (SoundPlayerActivity).
 
 ## KP-097 Adding a song from My AI Music opens 「Select Range」
 - kind: fact · platform: android · use: run · tags: ai-music, editor, audio
@@ -59,12 +61,13 @@ upload timing out while the UI said 「Applied」: recheck such a failure on a s
 
 ## KP-130 Text to Speech entries add a title first
 - kind: fact · platform: android · use: analysis, run · tags: text-to-speech, entry-point, editor, credits
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-016, I-019) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-016, I-019); AIGC Watermark Android run 2026-12-01-r5-full O-27 (inbox I-050, I-051) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Global › Audio › Text to Speech, Global › Text › Text to Speech and Editor › AI Magic › Text to Speech first add a
 「Tap to Edit」 title at the playhead and open its text editor; ✓ opens 「Select Voice」 (Preset ◆2 per 1,000
 characters; Casual Voice is Pro, 「Generate Voice」 with no price). Leaving Select Voice keeps the title. With a title
-selected, Text toolbar › Text to Speech opens Select Voice at once with its text. The label reads 「Text to  Speech」.
+selected, Text toolbar › Text to Speech opens Select Voice at once with its text. The label reads 「Text to  Speech」. With a title selected, Text toolbar › Text to Speech adds no title: the title gains a TTS mark and is cut to the
+voice's length, and the voice goes on audio track 1 at the title's start.
 
 ## KP-131 A second voice on the same title
 - kind: fact · platform: android · use: analysis, run · tags: text-to-speech, dialog, audio
@@ -76,7 +79,7 @@ ticked). Replace moved the voice from audio track 1 to track 2.
 
 ## KP-132 AI Voice Changer on a Pro account
 - kind: fact · platform: android · use: analysis, run · tags: voice-changer, tier, credits, entry-point
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-018) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-018); AIGC Watermark Android run 2026-12-01-r5-full O-16, O-27 (inbox I-051) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 One panel from Global › Audio, Video / PIP Video › Audio Tools and Audio clip › Audio Tools: tabs Effect / Professional
 / Mellow / Bright / Deep / Other, a Filter sheet (Type, Gender, Age, Reset, Save filter) and trash. No price shown;

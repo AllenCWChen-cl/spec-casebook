@@ -35,13 +35,14 @@ After any hung command, restart (or use `adb shell input`) before judging the ap
 
 ## KP-105 17F_QA_Wifi_5G drops packets and breaks uploads
 - kind: quirk · platform: android · use: run, ebug · tags: network, wifi, upload
-- source: AIGC Watermark Android run 2026-11-23-r3-full O-10; Video Enhance Android run 2026-11-24-r3-full O-6, O-13 (also the MUI phase, 2026-11-24 15:16–15:36) · verified: 16.9.0 build 2611231 (2026-11-24)
+- source: AIGC Watermark Android run 2026-11-23-r3-full O-10; Video Enhance Android run 2026-11-24-r3-full O-6, O-13 (also the MUI phase, 2026-11-24 15:16–15:36); AIGC Watermark Android run 2026-12-01-r5-full O-7 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 On the SM-A5360, 「17F_QA_Wifi_5G」 at times loses 50–80% of pings and breaks S3 uploads (`unexpected end of stream`,
 `Broken pipe`, `SocketTimeoutException`, CONNECT 502): 4 of 18 Video Enhance uploads in one evening, while later
 segments on it had none. 「17F-QAAPP-2.4G」 was stable (0% loss). Before filing an upload, produce or network failure,
 ping (`adb shell ping -c 10 8.8.8.8`) and recheck on 17F-QAAPP-2.4G (`device-android.ts wifi off` / `on` rejoined it).
-iOS My Cloud on the same network: KP-034.
+iOS My Cloud on the same network: KP-034. On the SM-A5560 (2611301) 「QAU-Hinet」 broke a Character Motion Swap upload the same way (twice); while that failed
+task stayed listed, 「Create another one」 only flashed 「Uploading Unsuccessful」 until a relaunch.
 
 ## KP-109 Launcher CMS texts stay in the last walked language after a locale reset
 - kind: quirk · platform: android · use: run · tags: mui, locale, launcher, cms
@@ -60,13 +61,15 @@ label burned in. When a row needs a non-AI clip, pick a named fixture (`fixtures
 
 ## KP-134 device-android label matches that hit the wrong control
 - kind: quirk · platform: android · use: run · tags: tools, appium, editor, labels
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run R4-b 2026-11-26 O-7 (inbox I-033) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 In the editor `lbl Audio` can hit `[AID]TimeLine_Audio` instead of the Global toolbar's Audio (tap by bounds, ~310,2400
 on the Sony); `lbl Male` matches Female; `lbl Replace` on 「Generate Another Voice?」 hits the tick label (tap
-action1Button); wrapped toolbar labels (「Text to Image」) do not match: tap by position. With Pro the Launcher's last
-tab reads 「Pro」, a label other elements share: tap that tab by position. A preview Play with a clip selected plays only
-to that clip's end.
+action1Button); wrapped toolbar labels (「Text to Image」) do not match: tap by position. A preview Play with a clip
+selected plays only to that clip's end. On a Pro account `lbl Pro` for the bottom tab (Mine's place) matches other
+elements: tap the tab by position. Also: `lbl Pro` / `lbl Project` match 「New Project」 on the Launcher (tap the tabs by position); `clear editText` can
+close the text editor and send the next `type` to the editor (use `setval`); `waitfor "Saved to Gallery"` can answer
+at once on Produce; `id iv_home` on a My Artwork result page reported a click and stayed.
 
 ## KP-136 Add Media and the New Project picker share one sort setting
 - kind: quirk · platform: android · use: run · tags: add-media, sort, fixtures

@@ -1,0 +1,38 @@
+# Image to Video Custom generation with one model (Recent Task Model Info TC-003, TC-006 … TC-014).
+# Starts: anywhere in PowerDirector with the Launcher reachable by btnHome / Home tab. Ends: the tool's Recent tasks
+# right after Generate (shot $1-generated). Photo: the first non-AI bicycle tile of Add Media (Photo › All), tapped at
+# 860,800 on the SM-A5560 (1080 × 2340): check the before-generate shot.
+# Completion banners on the way are closed (tv_close).
+# Args: $1 = case ID, $2 = model name exactly as the picker writes it.
+case $1
+?id tv_close
+?id tv_close
+?id btnHome
+?id btnBack
+wait 2
+id layout_ai_magic
+wait 2
+id tv_ai_magic_title
+wait 2
+lbl Image to Video
+wait 4
+?lbl Try It Now
+wait 5
+tap 202 976
+wait 5
+tap 860 800
+wait 5
+id etPrompt
+type The bicycle rolls slowly along the street
+hidekb
+id tvModelName
+wait 3
+scrollto "$2"
+lbl "$2"
+wait 3
+els tvModelName
+shot $1-before-generate
+id tvGenerateLabel
+wait 6
+els tv_model
+shot $1-generated

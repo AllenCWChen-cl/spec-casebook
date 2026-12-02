@@ -1,0 +1,19 @@
+# Editor clip › Tools › one tool (Recent Task Model Info TC-107 … TC-114). Starts: the editor of 「Project 12-01(2)」
+# with nothing selected (SM-A5560, 1080 × 2340: main-track photo at 640,1590, overlay photo at 640,1714). Ends: the
+# tool page. The clip toolbar is swiped left past Enhance until 「Tools」 shows; its entry is then tapped by label
+# position (wrapped labels such as 「Text to Image」 do not match lbl).
+# Args: $1 = case ID, $2 = clip x, $3 = clip y, $4 = tool entry x, $5 = tool entry y (Text to Image 740,1960).
+case $1
+tap $2 $3
+wait 2
+fingerdrag 950 2230 150 2230 10
+wait 1
+fingerdrag 900 2230 400 2230 10
+wait 1
+lbl Tools
+wait 2
+els label
+shot $1-tools
+tap $4 $5
+wait 6
+els tv_model_name

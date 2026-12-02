@@ -1,0 +1,4121 @@
+2026-12-01T12:20:35.545Z status 
+2026-12-01T12:20:35.965Z start R5CXA1FBTFJ
+2026-12-01T12:20:44.310Z logcat start
+2026-12-01T12:20:44.645Z build 
+2026-12-01T12:20:45.207Z shot r2a-start
+2026-12-01T12:21:00.874Z lbl Mine
+2026-12-01T12:21:05.641Z texts 
+2026-12-01T12:21:06.442Z shot r2a-mine
+2026-12-01T12:21:15.965Z case TC-001
+2026-12-01T12:21:16.109Z lbl AI Magic
+2026-12-01T12:21:21.563Z texts 
+2026-12-01T12:21:24.897Z lbl My Artwork
+2026-12-01T12:21:30.183Z els 
+2026-12-01T12:21:30.819Z shot TC-001-myartwork
+2026-12-01T12:21:34.839Z scrollto Text to Video
+2026-12-01T12:21:42.770Z els 
+2026-12-01T12:21:43.277Z shot TC-001-categories
+2026-12-01T12:21:47.687Z lbl Image to Video
+2026-12-01T12:21:52.004Z els 
+2026-12-01T12:21:52.639Z shot TC-001-i2v-recent
+2026-12-01T12:21:59.323Z tap 290 1900
+2026-12-01T12:22:04.145Z els 
+2026-12-01T12:22:04.501Z shot TC-001-i2v-recent2
+2026-12-01T12:22:09.922Z back 
+2026-12-01T12:22:11.292Z id tv_premium
+2026-12-01T12:22:15.063Z lbl Credits
+2026-12-01T12:22:20.078Z texts 
+2026-12-01T12:22:20.935Z shot credits-page
+2026-12-01T12:22:24.268Z els 
+2026-12-01T12:22:27.384Z id credit_remain_click_area
+2026-12-01T12:22:33.103Z texts 
+2026-12-01T12:22:33.478Z shot credits-page
+2026-12-01T12:22:37.372Z lbl Subscribe Now
+2026-12-01T12:22:44.120Z texts 
+2026-12-01T12:22:54.663Z shot pro-paywall
+2026-12-01T12:22:58.566Z lbl Continue
+2026-12-01T12:25:20.365Z texts 
+2026-12-01T12:25:20.784Z shot play-sheet
+2026-12-01T12:25:45.558Z restart 
+2026-12-01T12:25:53.148Z tapif Later
+2026-12-01T12:25:54.902Z lbl Buy More
+2026-12-01T12:26:01.424Z texts 
+2026-12-01T12:26:05.413Z els 
+2026-12-01T12:26:34.808Z texts 
+2026-12-01T12:26:37.551Z lbl 暫時不要
+2026-12-01T12:26:42.362Z tapif Later
+2026-12-01T12:26:45.262Z texts 
+2026-12-01T12:26:49.538Z back 
+2026-12-01T12:26:52.509Z texts 
+2026-12-01T12:26:53.115Z case TC-003
+2026-12-01T12:26:53.250Z lbl AI Magic
+2026-12-01T12:26:56.094Z id tv_ai_magic_title
+2026-12-01T12:27:00.133Z lbl Image to Video
+2026-12-01T12:27:06.861Z texts 
+2026-12-01T12:27:10.813Z lbl Try It Now
+2026-12-01T12:27:18.915Z els 
+2026-12-01T12:27:19.527Z shot i2v-page
+2026-12-01T12:27:25.967Z tap 202 976
+2026-12-01T12:27:31.893Z tapif Allow
+2026-12-01T12:27:32.825Z els 
+2026-12-01T12:27:33.718Z shot i2v-picker
+2026-12-01T12:27:41.438Z tap 860 800
+2026-12-01T12:27:47.421Z els 
+2026-12-01T12:27:48.005Z shot i2v-afterpick
+2026-12-01T12:27:52.830Z id etPrompt
+2026-12-01T12:27:53.704Z type The bicycle rolls slowly along the street
+2026-12-01T12:27:55.719Z hidekb 
+2026-12-01T12:27:57.255Z id tvModelName
+2026-12-01T12:28:00.867Z els 
+2026-12-01T12:28:01.551Z shot i2v-modelsheet
+2026-12-01T12:28:05.467Z tap 400 600
+2026-12-01T12:28:09.100Z els 
+2026-12-01T12:28:09.663Z shot TC-003-before-generate
+2026-12-01T12:28:16.478Z id tvGenerateLabel
+2026-12-01T12:28:24.288Z els 
+2026-12-01T12:28:24.686Z shot TC-003-after-generate
+2026-12-01T12:28:28.004Z els 
+2026-12-01T12:28:31.536Z id btnHome
+2026-12-01T12:28:35.483Z texts 
+2026-12-01T12:28:35.995Z id tv_ai_magic
+2026-12-01T12:28:39.773Z id tv_my_artwork_title
+2026-12-01T12:28:43.969Z scrollto Image to Video
+2026-12-01T12:28:44.650Z els 
+2026-12-01T12:28:49.005Z tap 290 1900
+2026-12-01T12:28:53.679Z els 
+2026-12-01T12:28:54.130Z shot TC-003-myartwork-processing
+2026-12-01T12:29:03.791Z run-log set TC-003 Pass
+2026-12-01T12:29:20.359Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-006 Veo
+2026-12-01T12:29:20.361Z case TC-006
+2026-12-01T12:29:20.365Z id btnHome
+2026-12-01T12:29:20.562Z wait 2
+2026-12-01T12:29:22.608Z id tv_home
+2026-12-01T12:29:27.667Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-006 Veo
+2026-12-01T12:29:27.668Z case TC-006
+2026-12-01T12:29:27.671Z id btnHome
+2026-12-01T12:29:27.807Z wait 2
+2026-12-01T12:29:29.856Z id tv_home
+2026-12-01T12:29:36.793Z do i2v-generate.steps TC-006 Veo 3.1
+2026-12-01T12:29:36.794Z i2v-generate.steps TC-006 Veo 3.1
+2026-12-01T12:29:41.348Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-006 Veo
+2026-12-01T12:29:41.349Z case TC-006
+2026-12-01T12:29:41.352Z id btnHome
+2026-12-01T12:29:41.581Z id btnBack
+2026-12-01T12:29:41.990Z wait 2
+2026-12-01T12:29:44.044Z id layout_ai_magic
+2026-12-01T12:29:45.082Z wait 2
+2026-12-01T12:29:47.127Z id tv_ai_magic_title
+2026-12-01T12:29:48.176Z wait 2
+2026-12-01T12:29:50.214Z lbl Image to Video
+2026-12-01T12:29:50.637Z wait 4
+2026-12-01T12:29:54.670Z lbl Try It Now
+2026-12-01T12:29:55.123Z wait 5
+2026-12-01T12:30:00.162Z tap 202 976
+2026-12-01T12:30:01.341Z wait 5
+2026-12-01T12:30:06.379Z tap 860 800
+2026-12-01T12:30:07.233Z wait 5
+2026-12-01T12:30:12.260Z id etPrompt
+2026-12-01T12:30:13.804Z type The bicycle rolls slowly along the street
+2026-12-01T12:30:15.639Z hidekb 
+2026-12-01T12:30:15.800Z id tvModelName
+2026-12-01T12:30:16.398Z wait 3
+2026-12-01T12:30:19.435Z scrollto Veo 3.1
+2026-12-01T12:30:40.180Z do scrollto "Veo 3.1" ;; lbl "Veo 3.1" ;; wait 3 ;; els tvModelName ;; shot TC-006-
+2026-12-01T12:30:40.182Z scrollto Veo 3.1
+2026-12-01T12:30:50.922Z do scrollto "Veo 3.1" ;; lbl "Veo 3.1" ;; wait 3 ;; els tvModelName ;; shot TC-006-
+2026-12-01T12:30:50.923Z scrollto Veo 3.1
+2026-12-01T12:31:02.507Z do id tvModelName ;; wait 3 ;; scrollto "Veo 3.1" ;; lbl "Veo 3.1" ;; wait 3 ;; els
+2026-12-01T12:31:02.509Z id tvModelName
+2026-12-01T12:31:03.164Z wait 3
+2026-12-01T12:31:06.205Z scrollto Veo 3.1
+2026-12-01T12:31:08.158Z lbl Veo 3.1
+2026-12-01T12:31:08.516Z wait 3
+2026-12-01T12:31:11.549Z els tvModelName
+2026-12-01T12:31:11.917Z shot TC-006-before-generate
+2026-12-01T12:31:17.191Z do id tvGenerateLabel ;; wait 6 ;; els tv_model ;; shot TC-006-generated
+2026-12-01T12:31:17.193Z id tvGenerateLabel
+2026-12-01T12:31:18.220Z wait 6
+2026-12-01T12:31:24.273Z els tv_model
+2026-12-01T12:31:24.549Z shot TC-006-generated
+2026-12-01T12:31:29.014Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-007 Vid
+2026-12-01T12:31:29.016Z case TC-007
+2026-12-01T12:31:29.019Z id btnHome
+2026-12-01T12:31:29.426Z id btnBack
+2026-12-01T12:31:30.755Z wait 2
+2026-12-01T12:31:32.779Z id layout_ai_magic
+2026-12-01T12:31:33.210Z wait 2
+2026-12-01T12:31:35.242Z id tv_ai_magic_title
+2026-12-01T12:31:36.072Z wait 2
+2026-12-01T12:31:38.108Z lbl Image to Video
+2026-12-01T12:31:39.618Z wait 4
+2026-12-01T12:31:43.670Z lbl Try It Now
+2026-12-01T12:31:45.318Z wait 5
+2026-12-01T12:31:50.360Z tap 202 976
+2026-12-01T12:31:50.897Z wait 5
+2026-12-01T12:31:55.932Z tap 860 800
+2026-12-01T12:31:56.448Z wait 5
+2026-12-01T12:32:01.467Z id etPrompt
+2026-12-01T12:32:03.060Z type The bicycle rolls slowly along the street
+2026-12-01T12:32:04.972Z hidekb 
+2026-12-01T12:32:05.119Z id tvModelName
+2026-12-01T12:32:05.661Z wait 3
+2026-12-01T12:32:08.692Z scrollto Vidu Q2
+2026-12-01T12:32:10.774Z lbl Vidu Q2
+2026-12-01T12:32:12.232Z wait 3
+2026-12-01T12:32:15.269Z els tvModelName
+2026-12-01T12:32:15.584Z shot TC-007-before-generate
+2026-12-01T12:32:16.198Z id tvGenerateLabel
+2026-12-01T12:32:17.600Z wait 6
+2026-12-01T12:32:23.646Z els tv_model
+2026-12-01T12:32:23.999Z shot TC-007-generated
+2026-12-01T12:32:24.775Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-008 Kli
+2026-12-01T12:32:24.777Z case TC-008
+2026-12-01T12:32:24.780Z id btnHome
+2026-12-01T12:32:25.195Z id btnBack
+2026-12-01T12:32:26.318Z wait 2
+2026-12-01T12:32:28.337Z id layout_ai_magic
+2026-12-01T12:32:29.102Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-009 Pix
+2026-12-01T12:32:29.103Z case TC-009
+2026-12-01T12:32:29.106Z id btnHome
+2026-12-01T12:32:29.195Z id btnBack
+2026-12-01T12:32:29.270Z wait 2
+2026-12-01T12:32:31.293Z id layout_ai_magic
+2026-12-01T12:32:34.612Z texts 
+2026-12-01T12:32:34.839Z shot where
+2026-12-01T12:32:41.108Z texts 
+2026-12-01T12:32:42.027Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-008 Kli
+2026-12-01T12:32:42.028Z case TC-008
+2026-12-01T12:32:42.031Z id tv_close
+2026-12-01T12:32:42.363Z id tv_close
+2026-12-01T12:32:43.184Z id btnHome
+2026-12-01T12:32:44.362Z id btnBack
+2026-12-01T12:32:45.094Z wait 2
+2026-12-01T12:32:47.131Z id layout_ai_magic
+2026-12-01T12:32:47.805Z wait 2
+2026-12-01T12:32:49.838Z id tv_ai_magic_title
+2026-12-01T12:32:50.226Z wait 2
+2026-12-01T12:32:52.267Z lbl Image to Video
+2026-12-01T12:32:53.799Z wait 4
+2026-12-01T12:32:57.856Z lbl Try It Now
+2026-12-01T12:32:59.560Z wait 5
+2026-12-01T12:33:04.610Z tap 202 976
+2026-12-01T12:33:05.138Z wait 5
+2026-12-01T12:33:10.166Z tap 860 800
+2026-12-01T12:33:10.762Z wait 5
+2026-12-01T12:33:15.784Z id etPrompt
+2026-12-01T12:33:17.574Z type The bicycle rolls slowly along the street
+2026-12-01T12:33:19.466Z hidekb 
+2026-12-01T12:33:19.632Z id tvModelName
+2026-12-01T12:33:21.051Z wait 3
+2026-12-01T12:33:24.085Z scrollto Kling O3
+2026-12-01T12:33:24.333Z lbl Kling O3
+2026-12-01T12:33:24.724Z wait 3
+2026-12-01T12:33:27.754Z els tvModelName
+2026-12-01T12:33:28.072Z shot TC-008-before-generate
+2026-12-01T12:33:28.691Z id tvGenerateLabel
+2026-12-01T12:33:30.482Z wait 6
+2026-12-01T12:33:36.511Z els tv_model
+2026-12-01T12:33:36.648Z shot TC-008-generated
+2026-12-01T12:33:37.433Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-009 Pix
+2026-12-01T12:33:37.435Z case TC-009
+2026-12-01T12:33:37.439Z id tv_close
+2026-12-01T12:33:37.587Z id tv_close
+2026-12-01T12:33:37.679Z id btnHome
+2026-12-01T12:33:37.857Z id btnBack
+2026-12-01T12:33:39.272Z wait 2
+2026-12-01T12:33:41.290Z id layout_ai_magic
+2026-12-01T12:33:41.641Z wait 2
+2026-12-01T12:33:43.669Z id tv_ai_magic_title
+2026-12-01T12:33:44.482Z wait 2
+2026-12-01T12:33:46.521Z lbl Image to Video
+2026-12-01T12:33:46.944Z wait 4
+2026-12-01T12:33:50.994Z lbl Try It Now
+2026-12-01T12:33:51.446Z wait 5
+2026-12-01T12:33:56.489Z tap 202 976
+2026-12-01T12:33:56.925Z wait 5
+2026-12-01T12:34:01.961Z tap 860 800
+2026-12-01T12:34:02.560Z wait 5
+2026-12-01T12:34:07.585Z id etPrompt
+2026-12-01T12:34:08.199Z type The bicycle rolls slowly along the street
+2026-12-01T12:34:09.999Z hidekb 
+2026-12-01T12:34:10.163Z id tvModelName
+2026-12-01T12:34:10.461Z wait 3
+2026-12-01T12:34:13.492Z scrollto Pixverse V6
+2026-12-01T12:34:13.772Z lbl Pixverse V6
+2026-12-01T12:34:15.023Z wait 3
+2026-12-01T12:34:18.062Z els tvModelName
+2026-12-01T12:34:18.502Z shot TC-009-before-generate
+2026-12-01T12:34:19.090Z id tvGenerateLabel
+2026-12-01T12:34:20.619Z wait 6
+2026-12-01T12:34:26.670Z els tv_model
+2026-12-01T12:34:27.208Z shot TC-009-generated
+2026-12-01T12:34:32.964Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-010 Wan
+2026-12-01T12:34:32.965Z case TC-010
+2026-12-01T12:34:32.968Z id tv_close
+2026-12-01T12:34:33.450Z id tv_close
+2026-12-01T12:34:33.659Z id btnHome
+2026-12-01T12:34:34.966Z id btnBack
+2026-12-01T12:34:36.046Z wait 2
+2026-12-01T12:34:38.070Z id layout_ai_magic
+2026-12-01T12:34:38.995Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-011 Gem
+2026-12-01T12:34:38.997Z case TC-011
+2026-12-01T12:34:38.999Z id tv_close
+2026-12-01T12:34:39.301Z id tv_close
+2026-12-01T12:34:40.204Z id btnHome
+2026-12-01T12:34:40.575Z id btnBack
+2026-12-01T12:34:40.750Z wait 2
+2026-12-01T12:34:42.773Z id layout_ai_magic
+2026-12-01T12:34:43.413Z wait 2
+2026-12-01T12:34:45.448Z id tv_ai_magic_title
+2026-12-01T12:34:45.812Z wait 2
+2026-12-01T12:34:47.845Z lbl Image to Video
+2026-12-01T12:34:48.202Z wait 4
+2026-12-01T12:34:52.232Z lbl Try It Now
+2026-12-01T12:34:52.701Z wait 5
+2026-12-01T12:34:57.734Z tap 202 976
+2026-12-01T12:34:58.301Z wait 5
+2026-12-01T12:35:03.356Z tap 860 800
+2026-12-01T12:35:03.886Z wait 5
+2026-12-01T12:35:08.911Z id etPrompt
+2026-12-01T12:35:10.389Z type The bicycle rolls slowly along the street
+2026-12-01T12:35:12.190Z hidekb 
+2026-12-01T12:35:12.341Z id tvModelName
+2026-12-01T12:35:13.823Z wait 3
+2026-12-01T12:35:16.864Z scrollto Gemini Omni Flash 1.1
+2026-12-01T12:35:17.358Z lbl Gemini Omni Flash 1.1
+2026-12-01T12:35:17.827Z wait 3
+2026-12-01T12:35:20.843Z els tvModelName
+2026-12-01T12:35:21.266Z shot TC-011-before-generate
+2026-12-01T12:35:21.869Z id tvGenerateLabel
+2026-12-01T12:35:22.560Z wait 6
+2026-12-01T12:35:28.584Z els tv_model
+2026-12-01T12:35:29.202Z shot TC-011-generated
+2026-12-01T12:35:29.902Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-012 Hap
+2026-12-01T12:35:29.903Z case TC-012
+2026-12-01T12:35:29.906Z id tv_close
+2026-12-01T12:35:30.025Z id tv_close
+2026-12-01T12:35:30.136Z id btnHome
+2026-12-01T12:35:31.104Z id btnBack
+2026-12-01T12:35:32.334Z wait 2
+2026-12-01T12:35:34.382Z id layout_ai_magic
+2026-12-01T12:35:35.790Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-013 See
+2026-12-01T12:35:35.792Z case TC-013
+2026-12-01T12:35:35.794Z id tv_close
+2026-12-01T12:35:36.166Z id tv_close
+2026-12-01T12:35:36.321Z id btnHome
+2026-12-01T12:35:36.657Z id btnBack
+2026-12-01T12:35:37.941Z wait 2
+2026-12-01T12:35:39.959Z id layout_ai_magic
+2026-12-01T12:35:40.810Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-014 See
+2026-12-01T12:35:40.811Z case TC-014
+2026-12-01T12:35:40.814Z id tv_close
+2026-12-01T12:35:41.076Z id tv_close
+2026-12-01T12:35:41.940Z id btnHome
+2026-12-01T12:35:42.219Z id btnBack
+2026-12-01T12:35:42.581Z wait 2
+2026-12-01T12:35:44.612Z id layout_ai_magic
+2026-12-01T12:35:44.998Z wait 2
+2026-12-01T12:35:47.032Z id tv_ai_magic_title
+2026-12-01T12:35:47.849Z wait 2
+2026-12-01T12:35:49.885Z lbl Image to Video
+2026-12-01T12:35:50.224Z wait 4
+2026-12-01T12:35:54.272Z lbl Try It Now
+2026-12-01T12:35:55.938Z wait 5
+2026-12-01T12:36:00.974Z tap 202 976
+2026-12-01T12:36:01.500Z wait 5
+2026-12-01T12:36:06.533Z tap 860 800
+2026-12-01T12:36:07.397Z wait 5
+2026-12-01T12:36:12.425Z id etPrompt
+2026-12-01T12:36:13.815Z type The bicycle rolls slowly along the street
+2026-12-01T12:36:15.643Z hidekb 
+2026-12-01T12:36:15.835Z id tvModelName
+2026-12-01T12:36:17.827Z wait 3
+2026-12-01T12:36:20.862Z scrollto Seedance 2.5
+2026-12-01T12:36:21.108Z lbl Seedance 2.5
+2026-12-01T12:36:21.749Z wait 3
+2026-12-01T12:36:24.774Z els tvModelName
+2026-12-01T12:36:25.064Z shot TC-014-before-generate
+2026-12-01T12:36:25.679Z id tvGenerateLabel
+2026-12-01T12:36:27.343Z wait 6
+2026-12-01T12:36:33.393Z els tv_model
+2026-12-01T12:36:33.964Z shot TC-014-generated
+2026-12-01T12:36:38.933Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-010 Wan
+2026-12-01T12:36:38.935Z case TC-010
+2026-12-01T12:36:38.938Z id tv_close
+2026-12-01T12:36:39.350Z id tv_close
+2026-12-01T12:36:39.646Z id btnHome
+2026-12-01T12:36:40.992Z id btnBack
+2026-12-01T12:36:42.127Z wait 2
+2026-12-01T12:36:44.147Z id layout_ai_magic
+2026-12-01T12:36:44.905Z texts 
+2026-12-01T12:36:45.104Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-010 Wan
+2026-12-01T12:36:45.105Z case TC-010
+2026-12-01T12:36:45.108Z id tv_close
+2026-12-01T12:36:45.361Z id tv_close
+2026-12-01T12:36:46.423Z id btnHome
+2026-12-01T12:36:46.771Z id btnBack
+2026-12-01T12:36:47.268Z wait 2
+2026-12-01T12:36:49.301Z id layout_ai_magic
+2026-12-01T12:36:49.867Z wait 2
+2026-12-01T12:36:51.899Z id tv_ai_magic_title
+2026-12-01T12:36:52.757Z wait 2
+2026-12-01T12:36:54.796Z lbl Image to Video
+2026-12-01T12:36:56.408Z wait 4
+2026-12-01T12:37:00.454Z lbl Try It Now
+2026-12-01T12:37:00.893Z wait 5
+2026-12-01T12:37:05.926Z tap 202 976
+2026-12-01T12:37:06.385Z wait 5
+2026-12-01T12:37:11.427Z tap 860 800
+2026-12-01T12:37:11.990Z wait 5
+2026-12-01T12:37:17.011Z id etPrompt
+2026-12-01T12:37:18.625Z type The bicycle rolls slowly along the street
+2026-12-01T12:37:20.507Z hidekb 
+2026-12-01T12:37:20.674Z id tvModelName
+2026-12-01T12:37:21.135Z wait 3
+2026-12-01T12:37:24.186Z scrollto Wan 2.7
+2026-12-01T12:37:26.197Z lbl Wan 2.7
+2026-12-01T12:37:26.498Z wait 3
+2026-12-01T12:37:29.537Z els tvModelName
+2026-12-01T12:37:29.984Z shot TC-010-before-generate
+2026-12-01T12:37:30.582Z id tvGenerateLabel
+2026-12-01T12:37:32.330Z wait 6
+2026-12-01T12:37:38.381Z els tv_model
+2026-12-01T12:37:38.888Z shot TC-010-generated
+2026-12-01T12:37:39.685Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-012 Hap
+2026-12-01T12:37:39.687Z case TC-012
+2026-12-01T12:37:39.690Z id tv_close
+2026-12-01T12:37:39.966Z id tv_close
+2026-12-01T12:37:41.713Z id btnHome
+2026-12-01T12:37:42.009Z id btnBack
+2026-12-01T12:37:43.203Z wait 2
+2026-12-01T12:37:45.222Z id layout_ai_magic
+2026-12-01T12:37:45.683Z wait 2
+2026-12-01T12:37:47.723Z id tv_ai_magic_title
+2026-12-01T12:37:48.551Z wait 2
+2026-12-01T12:37:50.584Z lbl Image to Video
+2026-12-01T12:37:52.184Z wait 4
+2026-12-01T12:37:56.226Z lbl Try It Now
+2026-12-01T12:37:57.919Z wait 5
+2026-12-01T12:38:02.954Z tap 202 976
+2026-12-01T12:38:03.437Z wait 5
+2026-12-01T12:38:08.464Z tap 860 800
+2026-12-01T12:38:10.470Z wait 5
+2026-12-01T12:38:15.492Z id etPrompt
+2026-12-01T12:38:16.014Z type The bicycle rolls slowly along the street
+2026-12-01T12:38:17.814Z hidekb 
+2026-12-01T12:38:17.944Z id tvModelName
+2026-12-01T12:38:18.319Z wait 3
+2026-12-01T12:38:21.350Z scrollto Happy Horse 1.1
+2026-12-01T12:38:21.806Z lbl Happy Horse 1.1
+2026-12-01T12:38:22.394Z wait 3
+2026-12-01T12:38:25.421Z els tvModelName
+2026-12-01T12:38:25.726Z shot TC-012-before-generate
+2026-12-01T12:38:26.335Z id tvGenerateLabel
+2026-12-01T12:38:28.101Z wait 6
+2026-12-01T12:38:34.146Z els tv_model
+2026-12-01T12:38:34.694Z shot TC-012-generated
+2026-12-01T12:38:35.479Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-013 See
+2026-12-01T12:38:35.481Z case TC-013
+2026-12-01T12:38:35.484Z id tv_close
+2026-12-01T12:38:36.478Z id tv_close
+2026-12-01T12:38:36.683Z id btnHome
+2026-12-01T12:38:37.057Z id btnBack
+2026-12-01T12:38:38.231Z wait 2
+2026-12-01T12:38:40.249Z id layout_ai_magic
+2026-12-01T12:38:40.997Z texts 
+2026-12-01T12:38:41.211Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-013 See
+2026-12-01T12:38:41.212Z case TC-013
+2026-12-01T12:38:41.215Z id tv_close
+2026-12-01T12:38:41.510Z id tv_close
+2026-12-01T12:38:42.402Z id btnHome
+2026-12-01T12:38:42.827Z id btnBack
+2026-12-01T12:38:43.045Z wait 2
+2026-12-01T12:38:45.084Z id layout_ai_magic
+2026-12-01T12:38:45.734Z wait 2
+2026-12-01T12:38:47.758Z id tv_ai_magic_title
+2026-12-01T12:38:50.523Z texts 
+2026-12-01T12:38:50.747Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-013 See
+2026-12-01T12:38:50.748Z case TC-013
+2026-12-01T12:38:50.751Z id tv_close
+2026-12-01T12:38:52.131Z id tv_close
+2026-12-01T12:38:52.346Z id btnHome
+2026-12-01T12:38:52.505Z id btnBack
+2026-12-01T12:38:52.633Z wait 2
+2026-12-01T12:38:54.668Z id layout_ai_magic
+2026-12-01T12:38:55.673Z wait 2
+2026-12-01T12:38:57.706Z id tv_ai_magic_title
+2026-12-01T12:38:58.014Z wait 2
+2026-12-01T12:39:00.042Z lbl Image to Video
+2026-12-01T12:39:01.569Z wait 4
+2026-12-01T12:39:05.610Z lbl Try It Now
+2026-12-01T12:39:07.308Z wait 5
+2026-12-01T12:39:12.347Z tap 202 976
+2026-12-01T12:39:12.884Z wait 5
+2026-12-01T12:39:17.918Z tap 860 800
+2026-12-01T12:39:18.594Z wait 5
+2026-12-01T12:39:23.615Z id etPrompt
+2026-12-01T12:39:25.135Z type The bicycle rolls slowly along the street
+2026-12-01T12:39:27.021Z hidekb 
+2026-12-01T12:39:27.175Z id tvModelName
+2026-12-01T12:39:28.434Z wait 3
+2026-12-01T12:39:31.475Z scrollto Seedance 2.0
+2026-12-01T12:39:33.582Z lbl Seedance 2.0
+2026-12-01T12:39:33.877Z wait 3
+2026-12-01T12:39:36.899Z els tvModelName
+2026-12-01T12:39:37.211Z shot TC-013-before-generate
+2026-12-01T12:39:37.788Z id tvGenerateLabel
+2026-12-01T12:39:38.639Z wait 6
+2026-12-01T12:39:44.662Z els tv_model
+2026-12-01T12:39:44.904Z shot TC-013-generated
+2026-12-01T12:39:51.525Z case TC-016
+2026-12-01T12:39:51.667Z do ?id tv_close ;; ?id tv_close ;; ?id btnHome ;; ?id btnBack ;; wait 2 ;; id layou
+2026-12-01T12:39:51.668Z id tv_close
+2026-12-01T12:39:53.719Z id tv_close
+2026-12-01T12:39:54.089Z id btnHome
+2026-12-01T12:39:54.420Z id btnBack
+2026-12-01T12:39:55.589Z wait 2
+2026-12-01T12:39:57.607Z id layout_ai_magic
+2026-12-01T12:39:57.998Z wait 2
+2026-12-01T12:40:00.032Z id tv_ai_magic_title
+2026-12-01T12:40:00.835Z wait 2
+2026-12-01T12:40:02.874Z scrollto Text to Video
+2026-12-01T12:40:24.263Z els 
+2026-12-01T12:40:24.664Z shot t2v-page
+2026-12-01T12:40:29.781Z do scrollto "Text To Video" ;; lbl "Text To Video" ;; wait 5 ;; ?lbl "Try It Now" ;
+2026-12-01T12:40:29.782Z scrollto Text To Video
+2026-12-01T12:40:31.731Z lbl Text To Video
+2026-12-01T12:40:32.107Z wait 5
+2026-12-01T12:40:37.133Z lbl Try It Now
+2026-12-01T12:40:38.837Z wait 5
+2026-12-01T12:40:44.039Z els 
+2026-12-01T12:40:44.251Z shot t2v-page
+2026-12-01T12:40:47.587Z els 
+2026-12-01T12:40:54.505Z do id etv_input ;; type A red kite flying over a sunny beach ;; hidekb ;; id tv_mod
+2026-12-01T12:40:54.507Z id etv_input
+2026-12-01T12:40:54.736Z type A red kite flying over a sunny beach
+2026-12-01T12:40:56.358Z hidekb 
+2026-12-01T12:40:56.541Z id tv_model_name
+2026-12-01T12:40:57.819Z wait 3
+2026-12-01T12:41:01.105Z els tvModelName
+2026-12-01T12:41:01.610Z els 
+2026-12-01T12:41:05.997Z do lbl "Kling 4.0" ;; wait 3 ;; els tv_model_name ;; els tv_generate_amount ;; shot
+2026-12-01T12:41:05.998Z lbl Kling 4.0
+2026-12-01T12:41:06.463Z wait 3
+2026-12-01T12:41:09.510Z els tv_model_name
+2026-12-01T12:41:09.670Z els tv_generate_amount
+2026-12-01T12:41:09.908Z shot TC-016-before-generate
+2026-12-01T12:41:10.340Z id tv_generate_label
+2026-12-01T12:41:10.731Z wait 8
+2026-12-01T12:41:18.777Z els tv_model
+2026-12-01T12:41:19.350Z shot TC-016-generated
+2026-12-01T12:41:24.113Z els 
+2026-12-01T12:41:24.692Z do ?id tv_close ;; ?id btnHome ;; ?id iv_home ;; wait 2 ;; ?id tv_close ;; id layou
+2026-12-01T12:41:24.694Z id tv_close
+2026-12-01T12:41:24.840Z id btnHome
+2026-12-01T12:41:25.174Z id iv_home
+2026-12-01T12:41:25.433Z wait 2
+2026-12-01T12:41:27.456Z id tv_close
+2026-12-01T12:41:27.686Z id layout_ai_magic
+2026-12-01T12:41:28.708Z wait 2
+2026-12-01T12:41:30.736Z id tv_my_artwork_title
+2026-12-01T12:41:32.082Z wait 4
+2026-12-01T12:41:36.307Z scrollto Text to Video
+2026-12-01T12:41:38.865Z els tv_category
+2026-12-01T12:41:39.350Z shot TC-016-myartwork
+2026-12-01T12:41:44.235Z tap 290 1880
+2026-12-01T12:41:49.000Z els 
+2026-12-01T12:41:49.285Z shot TC-016-processing
+2026-12-01T12:41:56.500Z run-log set TC-016 Pass
+2026-12-01T12:41:56.643Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-019 Wan
+2026-12-01T12:41:56.644Z case TC-019
+2026-12-01T12:41:56.647Z id tv_close
+2026-12-01T12:41:56.770Z id tv_close
+2026-12-01T12:41:56.882Z id btnHome
+2026-12-01T12:41:57.006Z id iv_home
+2026-12-01T12:41:57.057Z id btnBack
+2026-12-01T12:41:57.375Z wait 2
+2026-12-01T12:41:59.414Z id tv_close
+2026-12-01T12:41:59.760Z id layout_ai_magic
+2026-12-01T12:42:00.726Z wait 2
+2026-12-01T12:42:02.765Z id tv_ai_magic_title
+2026-12-01T12:42:03.780Z wait 2
+2026-12-01T12:42:05.825Z scrollto Text To Video
+2026-12-01T12:42:07.792Z lbl Text To Video
+2026-12-01T12:42:09.335Z wait 5
+2026-12-01T12:42:14.379Z lbl Try It Now
+2026-12-01T12:42:16.152Z wait 5
+2026-12-01T12:42:21.197Z id etv_input
+2026-12-01T12:42:21.659Z type A red kite flying over a sunny beach
+2026-12-01T12:42:23.529Z hidekb 
+2026-12-01T12:42:23.727Z id tv_model_name
+2026-12-01T12:42:24.356Z wait 3
+2026-12-01T12:42:27.395Z scrollto Wan 3.0
+2026-12-01T12:42:27.685Z lbl Wan 3.0
+2026-12-01T12:42:28.096Z wait 3
+2026-12-01T12:42:31.139Z els tv_model_name
+2026-12-01T12:42:31.352Z els tv_generate_amount
+2026-12-01T12:42:31.608Z shot TC-019-before-generate
+2026-12-01T12:42:32.036Z id tv_generate_label
+2026-12-01T12:42:32.411Z wait 8
+2026-12-01T12:42:40.441Z els tv_model
+2026-12-01T12:42:40.667Z shot TC-019-generated
+2026-12-01T12:42:45.793Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-020 See
+2026-12-01T12:42:45.794Z case TC-020
+2026-12-01T12:42:45.798Z id tv_close
+2026-12-01T12:42:45.952Z id tv_close
+2026-12-01T12:42:46.036Z id btnHome
+2026-12-01T12:42:47.362Z id iv_home
+2026-12-01T12:42:48.384Z id btnBack
+2026-12-01T12:42:48.421Z wait 2
+2026-12-01T12:42:50.440Z id tv_close
+2026-12-01T12:42:50.631Z id layout_ai_magic
+2026-12-01T12:42:51.355Z wait 2
+2026-12-01T12:42:53.386Z id tv_ai_magic_title
+2026-12-01T12:42:54.160Z wait 2
+2026-12-01T12:42:56.193Z scrollto Text To Video
+2026-12-01T12:42:58.155Z lbl Text To Video
+2026-12-01T12:42:58.473Z wait 5
+2026-12-01T12:43:03.498Z lbl Try It Now
+2026-12-01T12:43:05.183Z wait 5
+2026-12-01T12:43:10.230Z id etv_input
+2026-12-01T12:43:10.695Z type A red kite flying over a sunny beach
+2026-12-01T12:43:12.547Z hidekb 
+2026-12-01T12:43:12.733Z id tv_model_name
+2026-12-01T12:43:13.356Z wait 3
+2026-12-01T12:43:16.392Z scrollto Seedance 2.5
+2026-12-01T12:43:16.671Z lbl Seedance 2.5
+2026-12-01T12:43:17.121Z wait 3
+2026-12-01T12:43:20.167Z els tv_model_name
+2026-12-01T12:43:20.390Z els tv_generate_amount
+2026-12-01T12:43:20.605Z shot TC-020-before-generate
+2026-12-01T12:43:21.044Z id tv_generate_label
+2026-12-01T12:43:21.415Z wait 8
+2026-12-01T12:43:29.442Z els tv_model
+2026-12-01T12:43:31.299Z shot TC-020-generated
+2026-12-01T12:43:31.917Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-021 See
+2026-12-01T12:43:31.919Z case TC-021
+2026-12-01T12:43:31.922Z id tv_close
+2026-12-01T12:43:32.132Z id tv_close
+2026-12-01T12:43:32.347Z id btnHome
+2026-12-01T12:43:32.650Z id iv_home
+2026-12-01T12:43:32.881Z id btnBack
+2026-12-01T12:43:33.832Z wait 2
+2026-12-01T12:43:35.858Z id tv_close
+2026-12-01T12:43:36.213Z id layout_ai_magic
+2026-12-01T12:43:36.587Z wait 2
+2026-12-01T12:43:38.617Z id tv_ai_magic_title
+2026-12-01T12:43:39.454Z wait 2
+2026-12-01T12:43:41.492Z scrollto Text To Video
+2026-12-01T12:43:43.386Z lbl Text To Video
+2026-12-01T12:43:43.669Z wait 5
+2026-12-01T12:43:48.696Z lbl Try It Now
+2026-12-01T12:43:50.268Z wait 5
+2026-12-01T12:43:55.316Z id etv_input
+2026-12-01T12:43:55.752Z type A red kite flying over a sunny beach
+2026-12-01T12:43:57.597Z hidekb 
+2026-12-01T12:43:57.756Z id tv_model_name
+2026-12-01T12:43:58.545Z wait 3
+2026-12-01T12:44:01.566Z scrollto Seedance 2.0
+2026-12-01T12:44:01.841Z lbl Seedance 2.0
+2026-12-01T12:44:02.278Z wait 3
+2026-12-01T12:44:05.346Z els tv_model_name
+2026-12-01T12:44:05.723Z els tv_generate_amount
+2026-12-01T12:44:05.843Z shot TC-021-before-generate
+2026-12-01T12:44:06.490Z id tv_generate_label
+2026-12-01T12:44:07.088Z wait 8
+2026-12-01T12:44:15.127Z els tv_model
+2026-12-01T12:44:16.955Z shot TC-021-generated
+2026-12-01T12:44:17.622Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-022 Gem
+2026-12-01T12:44:17.623Z case TC-022
+2026-12-01T12:44:17.627Z id tv_close
+2026-12-01T12:44:18.028Z id tv_close
+2026-12-01T12:44:18.183Z id btnHome
+2026-12-01T12:44:18.421Z id iv_home
+2026-12-01T12:44:18.664Z id btnBack
+2026-12-01T12:44:19.807Z wait 2
+2026-12-01T12:44:21.837Z id tv_close
+2026-12-01T12:44:22.056Z id layout_ai_magic
+2026-12-01T12:44:22.589Z wait 2
+2026-12-01T12:44:24.622Z id tv_ai_magic_title
+2026-12-01T12:44:25.424Z wait 2
+2026-12-01T12:44:27.459Z scrollto Text To Video
+2026-12-01T12:44:29.470Z lbl Text To Video
+2026-12-01T12:44:29.858Z wait 5
+2026-12-01T12:44:34.895Z lbl Try It Now
+2026-12-01T12:44:36.573Z wait 5
+2026-12-01T12:44:41.620Z id etv_input
+2026-12-01T12:44:42.127Z type A red kite flying over a sunny beach
+2026-12-01T12:44:44.008Z hidekb 
+2026-12-01T12:44:44.123Z id tv_model_name
+2026-12-01T12:44:44.872Z wait 3
+2026-12-01T12:44:47.913Z scrollto Gemini Omni Flash
+2026-12-01T12:44:48.201Z lbl Gemini Omni Flash
+2026-12-01T12:44:48.714Z wait 3
+2026-12-01T12:44:51.755Z els tv_model_name
+2026-12-01T12:44:51.954Z els tv_generate_amount
+2026-12-01T12:44:52.150Z shot TC-022-before-generate
+2026-12-01T12:44:52.718Z id tv_generate_label
+2026-12-01T12:44:54.078Z wait 8
+2026-12-01T12:45:02.115Z els tv_model
+2026-12-01T12:45:03.912Z shot TC-022-generated
+2026-12-01T12:45:04.523Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-023 Hap
+2026-12-01T12:45:04.524Z case TC-023
+2026-12-01T12:45:04.528Z id tv_close
+2026-12-01T12:45:04.975Z id tv_close
+2026-12-01T12:45:05.381Z id btnHome
+2026-12-01T12:45:05.684Z id iv_home
+2026-12-01T12:45:05.928Z id btnBack
+2026-12-01T12:45:07.071Z wait 2
+2026-12-01T12:45:09.089Z id tv_close
+2026-12-01T12:45:09.375Z id layout_ai_magic
+2026-12-01T12:45:09.765Z wait 2
+2026-12-01T12:45:11.791Z id tv_ai_magic_title
+2026-12-01T12:45:12.607Z wait 2
+2026-12-01T12:45:14.640Z scrollto Text To Video
+2026-12-01T12:45:16.625Z lbl Text To Video
+2026-12-01T12:45:18.214Z wait 5
+2026-12-01T12:45:23.242Z lbl Try It Now
+2026-12-01T12:45:23.620Z wait 5
+2026-12-01T12:45:28.663Z id etv_input
+2026-12-01T12:45:29.105Z type A red kite flying over a sunny beach
+2026-12-01T12:45:30.947Z hidekb 
+2026-12-01T12:45:31.114Z id tv_model_name
+2026-12-01T12:45:31.776Z wait 3
+2026-12-01T12:45:34.822Z scrollto Happy Horse 1.1
+2026-12-01T12:45:35.127Z lbl Happy Horse 1.1
+2026-12-01T12:45:35.623Z wait 3
+2026-12-01T12:45:38.662Z els tv_model_name
+2026-12-01T12:45:38.782Z els tv_generate_amount
+2026-12-01T12:45:39.009Z shot TC-023-before-generate
+2026-12-01T12:45:39.627Z id tv_generate_label
+2026-12-01T12:45:40.982Z wait 8
+2026-12-01T12:45:49.014Z els tv_model
+2026-12-01T12:45:50.450Z shot TC-023-generated
+2026-12-01T12:45:51.129Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-024 Wan
+2026-12-01T12:45:51.130Z case TC-024
+2026-12-01T12:45:51.133Z id tv_close
+2026-12-01T12:45:51.341Z id tv_close
+2026-12-01T12:45:51.811Z id btnHome
+2026-12-01T12:45:52.139Z id iv_home
+2026-12-01T12:45:52.463Z id btnBack
+2026-12-01T12:45:53.216Z wait 2
+2026-12-01T12:45:55.241Z id tv_close
+2026-12-01T12:45:55.468Z id layout_ai_magic
+2026-12-01T12:45:56.478Z wait 2
+2026-12-01T12:45:58.509Z id tv_ai_magic_title
+2026-12-01T12:45:58.846Z wait 2
+2026-12-01T12:46:00.874Z scrollto Text To Video
+2026-12-01T12:46:02.879Z lbl Text To Video
+2026-12-01T12:46:04.418Z wait 5
+2026-12-01T12:46:09.456Z lbl Try It Now
+2026-12-01T12:46:10.948Z wait 5
+2026-12-01T12:46:15.987Z id etv_input
+2026-12-01T12:46:16.377Z type A red kite flying over a sunny beach
+2026-12-01T12:46:18.113Z hidekb 
+2026-12-01T12:46:18.248Z id tv_model_name
+2026-12-01T12:46:18.853Z wait 3
+2026-12-01T12:46:21.888Z scrollto Wan 2.7
+2026-12-01T12:46:22.089Z lbl Wan 2.7
+2026-12-01T12:46:22.619Z wait 3
+2026-12-01T12:46:25.662Z els tv_model_name
+2026-12-01T12:46:26.133Z els tv_generate_amount
+2026-12-01T12:46:26.471Z shot TC-024-before-generate
+2026-12-01T12:46:27.116Z id tv_generate_label
+2026-12-01T12:46:28.741Z wait 8
+2026-12-01T12:46:36.764Z els tv_model
+2026-12-01T12:46:36.963Z shot TC-024-generated
+2026-12-01T12:46:37.732Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-025 Veo
+2026-12-01T12:46:37.733Z case TC-025
+2026-12-01T12:46:37.737Z id tv_close
+2026-12-01T12:46:37.895Z id tv_close
+2026-12-01T12:46:38.012Z id btnHome
+2026-12-01T12:46:38.186Z id iv_home
+2026-12-01T12:46:38.420Z id btnBack
+2026-12-01T12:46:39.211Z wait 2
+2026-12-01T12:46:41.239Z id tv_close
+2026-12-01T12:46:41.456Z id layout_ai_magic
+2026-12-01T12:46:42.427Z wait 2
+2026-12-01T12:46:44.462Z id tv_ai_magic_title
+2026-12-01T12:46:45.275Z wait 2
+2026-12-01T12:46:47.311Z scrollto Text To Video
+2026-12-01T12:46:49.302Z lbl Text To Video
+2026-12-01T12:46:49.635Z wait 5
+2026-12-01T12:46:54.655Z lbl Try It Now
+2026-12-01T12:46:56.327Z wait 5
+2026-12-01T12:47:01.375Z id etv_input
+2026-12-01T12:47:01.853Z type A red kite flying over a sunny beach
+2026-12-01T12:47:03.727Z hidekb 
+2026-12-01T12:47:03.870Z id tv_model_name
+2026-12-01T12:47:04.622Z wait 3
+2026-12-01T12:47:07.661Z scrollto Veo 3.1
+2026-12-01T12:47:09.540Z lbl Veo 3.1
+2026-12-01T12:47:10.035Z wait 3
+2026-12-01T12:47:13.096Z els tv_model_name
+2026-12-01T12:47:13.556Z els tv_generate_amount
+2026-12-01T12:47:13.825Z shot TC-025-before-generate
+2026-12-01T12:47:14.540Z id tv_generate_label
+2026-12-01T12:47:16.094Z wait 8
+2026-12-01T12:47:24.136Z els tv_model
+2026-12-01T12:47:24.560Z shot TC-025-generated
+2026-12-01T12:47:25.222Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-026 Kli
+2026-12-01T12:47:25.224Z case TC-026
+2026-12-01T12:47:25.228Z id tv_close
+2026-12-01T12:47:25.507Z id tv_close
+2026-12-01T12:47:25.845Z id btnHome
+2026-12-01T12:47:26.207Z id iv_home
+2026-12-01T12:47:26.410Z id btnBack
+2026-12-01T12:47:27.695Z wait 2
+2026-12-01T12:47:29.723Z id tv_close
+2026-12-01T12:47:30.049Z id layout_ai_magic
+2026-12-01T12:47:30.499Z wait 2
+2026-12-01T12:47:32.535Z id tv_ai_magic_title
+2026-12-01T12:47:33.362Z wait 2
+2026-12-01T12:47:35.382Z scrollto Text To Video
+2026-12-01T12:47:41.077Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-026 Kli
+2026-12-01T12:47:41.078Z case TC-026
+2026-12-01T12:47:41.081Z id tv_close
+2026-12-01T12:47:41.911Z id tv_close
+2026-12-01T12:47:42.129Z id btnHome
+2026-12-01T12:47:42.302Z id iv_home
+2026-12-01T12:47:42.663Z id btnBack
+2026-12-01T12:47:43.306Z wait 2
+2026-12-01T12:47:45.322Z id tv_close
+2026-12-01T12:47:45.651Z id layout_ai_magic
+2026-12-01T12:47:46.051Z wait 2
+2026-12-01T12:47:48.082Z id tv_ai_magic_title
+2026-12-01T12:47:48.935Z wait 2
+2026-12-01T12:47:50.969Z scrollto Text To Video
+2026-12-01T12:47:52.973Z lbl Text To Video
+2026-12-01T12:47:53.314Z wait 5
+2026-12-01T12:47:58.341Z lbl Try It Now
+2026-12-01T12:47:59.975Z wait 5
+2026-12-01T12:48:05.017Z id etv_input
+2026-12-01T12:48:05.491Z type A red kite flying over a sunny beach
+2026-12-01T12:48:07.360Z hidekb 
+2026-12-01T12:48:07.506Z id tv_model_name
+2026-12-01T12:48:09.656Z wait 3
+2026-12-01T12:48:12.677Z scrollto Kling O3
+2026-12-01T12:48:15.891Z lbl Kling O3
+2026-12-01T12:48:17.292Z wait 3
+2026-12-01T12:48:20.327Z els tv_model_name
+2026-12-01T12:48:20.501Z els tv_generate_amount
+2026-12-01T12:48:20.652Z shot TC-026-before-generate
+2026-12-01T12:48:21.238Z id tv_generate_label
+2026-12-01T12:48:21.714Z wait 8
+2026-12-01T12:48:29.735Z els tv_model
+2026-12-01T12:48:30.599Z shot TC-026-generated
+2026-12-01T12:48:39.375Z case TC-029
+2026-12-01T12:48:39.512Z do ?id tv_close ;; ?id tv_close ;; ?id btnHome ;; ?id iv_home ;; ?id btnBack ;; wai
+2026-12-01T12:48:39.513Z id tv_close
+2026-12-01T12:48:40.558Z id tv_close
+2026-12-01T12:48:40.717Z id btnHome
+2026-12-01T12:48:41.042Z id iv_home
+2026-12-01T12:48:42.238Z id btnBack
+2026-12-01T12:48:42.294Z wait 2
+2026-12-01T12:48:44.315Z id tv_close
+2026-12-01T12:48:44.571Z id layout_ai_magic
+2026-12-01T12:48:45.370Z wait 2
+2026-12-01T12:48:47.404Z id tv_ai_magic_title
+2026-12-01T12:48:48.236Z wait 2
+2026-12-01T12:48:50.275Z lbl Image to Video
+2026-12-01T12:48:50.622Z wait 4
+2026-12-01T12:48:54.666Z lbl Try It Now
+2026-12-01T12:48:55.112Z wait 5
+2026-12-01T12:49:00.129Z id tvTabTemplate
+2026-12-01T12:49:00.605Z wait 4
+2026-12-01T12:49:04.816Z els 
+2026-12-01T12:49:05.256Z shot TC-029-templates
+2026-12-01T12:49:11.375Z do id tv_add ;; wait 5 ;; tap 860 800 ;; wait 6
+2026-12-01T12:49:11.376Z id tv_add
+2026-12-01T12:49:13.027Z wait 5
+2026-12-01T12:49:18.073Z tap 860 800
+2026-12-01T12:49:18.825Z wait 6
+2026-12-01T12:49:25.034Z texts 
+2026-12-01T12:49:25.489Z shot TC-029-photo
+2026-12-01T12:49:32.038Z do id tv_generate ;; wait 8
+2026-12-01T12:49:32.040Z id tv_generate
+2026-12-01T12:49:32.589Z wait 8
+2026-12-01T12:49:40.796Z els 
+2026-12-01T12:49:41.280Z shot TC-029-generated
+2026-12-01T12:49:48.048Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-034 Im
+2026-12-01T12:49:48.049Z case TC-034
+2026-12-01T12:49:48.053Z id tv_close
+2026-12-01T12:49:48.473Z id tv_close
+2026-12-01T12:49:48.796Z id btnHome
+2026-12-01T12:49:49.126Z id iv_home
+2026-12-01T12:49:49.387Z id btnBack
+2026-12-01T12:49:50.636Z wait 2
+2026-12-01T12:49:52.664Z id tv_close
+2026-12-01T12:49:52.919Z id layout_ai_magic
+2026-12-01T12:49:53.273Z wait 2
+2026-12-01T12:49:55.297Z id tv_my_artwork_title
+2026-12-01T12:49:56.699Z wait 4
+2026-12-01T12:50:00.735Z scrollto Image to Video
+2026-12-01T12:50:01.257Z els tv_category
+2026-12-01T12:50:04.743Z tap 290 1924
+2026-12-01T12:50:09.522Z els 
+2026-12-01T12:50:10.272Z shot TC-034-processing
+2026-12-01T12:50:20.765Z run-log set TC-034 Pass
+2026-12-01T12:50:20.900Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:50:23.127Z els 
+2026-12-01T12:50:23.599Z shot TC-i2v-list-2
+2026-12-01T12:50:24.508Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:50:26.675Z els 
+2026-12-01T12:50:27.116Z shot TC-i2v-list-3
+2026-12-01T12:50:30.927Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:50:33.116Z els 
+2026-12-01T12:50:33.768Z shot TC-004-kling40-card
+2026-12-01T12:50:47.363Z run-log set TC-004 Pass
+2026-12-01T12:50:47.489Z run-log set TC-006 Pass
+2026-12-01T12:50:47.615Z run-log set TC-007 Pass
+2026-12-01T12:50:47.741Z run-log set TC-008 Pass
+2026-12-01T12:50:47.867Z run-log set TC-009 Pass
+2026-12-01T12:50:47.994Z run-log set TC-010 Pass
+2026-12-01T12:50:48.118Z run-log set TC-011 Pass
+2026-12-01T12:50:48.242Z run-log set TC-012 Pass
+2026-12-01T12:50:48.367Z run-log set TC-013 Pass
+2026-12-01T12:50:48.491Z run-log set TC-014 Pass
+2026-12-01T12:50:53.552Z run-log set TC-027 Pass
+2026-12-01T12:50:53.695Z case TC-005
+2026-12-01T12:50:53.833Z tap 916 1742
+2026-12-01T12:50:59.445Z els 
+2026-12-01T12:50:59.771Z shot TC-005-result
+2026-12-01T12:51:06.877Z tap 540 727
+2026-12-01T12:51:10.520Z shot TC-005-play
+2026-12-01T12:51:11.967Z els 
+2026-12-01T12:51:12.255Z back 
+2026-12-01T12:51:14.996Z texts 
+2026-12-01T12:51:20.514Z id back_button
+2026-12-01T12:51:24.675Z els 
+2026-12-01T12:51:25.140Z shot TC-005-back
+2026-12-01T12:51:33.681Z run-log set TC-005 Pass
+2026-12-01T12:51:33.817Z case TC-015
+2026-12-01T12:51:33.955Z do ?id tv_close ;; ?id btnBack ;; wait 2 ;; ?id tv_close ;; id layout_ai_magic ;; w
+2026-12-01T12:51:33.956Z id tv_close
+2026-12-01T12:51:34.219Z id btnBack
+2026-12-01T12:51:34.568Z wait 2
+2026-12-01T12:51:36.601Z id tv_close
+2026-12-01T12:51:36.976Z id layout_ai_magic
+2026-12-01T12:51:37.965Z wait 2
+2026-12-01T12:51:40.001Z id tv_ai_magic_title
+2026-12-01T12:51:40.942Z wait 2
+2026-12-01T12:51:42.968Z lbl Image to Video
+2026-12-01T12:51:43.369Z wait 4
+2026-12-01T12:51:47.412Z lbl Try It Now
+2026-12-01T12:51:49.239Z wait 5
+2026-12-01T12:51:54.275Z id tvModelName
+2026-12-01T12:51:54.802Z wait 3
+2026-12-01T12:51:57.829Z scrollto Wan 3.0
+2026-12-01T12:51:58.138Z lbl Wan 3.0
+2026-12-01T12:52:01.269Z wait 3
+2026-12-01T12:52:04.294Z els tvModelName
+2026-12-01T12:52:04.611Z shot TC-015-wan30
+2026-12-01T12:52:05.134Z id btnBack
+2026-12-01T12:52:06.264Z texts 
+2026-12-01T12:52:10.902Z els 
+2026-12-01T12:52:11.509Z tap 85 195
+2026-12-01T12:52:15.325Z texts 
+2026-12-01T12:52:15.589Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-015 Im
+2026-12-01T12:52:15.591Z case TC-015
+2026-12-01T12:52:15.594Z id tv_close
+2026-12-01T12:52:16.567Z id tv_close
+2026-12-01T12:52:16.971Z id btnHome
+2026-12-01T12:52:17.276Z id iv_home
+2026-12-01T12:52:17.798Z id btnBack
+2026-12-01T12:52:18.440Z wait 2
+2026-12-01T12:52:20.465Z id tv_close
+2026-12-01T12:52:20.709Z id layout_ai_magic
+2026-12-01T12:52:21.008Z wait 2
+2026-12-01T12:52:23.033Z id tv_my_artwork_title
+2026-12-01T12:52:24.035Z wait 4
+2026-12-01T12:52:28.075Z scrollto Image to Video
+2026-12-01T12:52:28.480Z els tv_category
+2026-12-01T12:52:29.061Z tap 290 1924
+2026-12-01T12:52:35.507Z els 
+2026-12-01T12:52:39.766Z shot TC-015-list-1
+2026-12-01T12:52:40.656Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:52:42.840Z els 
+2026-12-01T12:52:43.295Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:52:45.499Z els 
+2026-12-01T12:52:45.922Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:52:48.266Z els 
+2026-12-01T12:52:48.714Z shot TC-015-list-end
+2026-12-01T12:52:54.054Z run-log set TC-015 Pass
+2026-12-01T12:52:57.569Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-017 Te
+2026-12-01T12:52:57.570Z case TC-017
+2026-12-01T12:52:57.574Z id tv_close
+2026-12-01T12:52:57.888Z id tv_close
+2026-12-01T12:52:58.056Z id btnHome
+2026-12-01T12:52:58.369Z id iv_home
+2026-12-01T12:52:58.560Z id btnBack
+2026-12-01T12:52:58.962Z wait 2
+2026-12-01T12:53:01.006Z id tv_close
+2026-12-01T12:53:01.413Z id layout_ai_magic
+2026-12-01T12:53:02.517Z wait 2
+2026-12-01T12:53:04.560Z id tv_my_artwork_title
+2026-12-01T12:53:05.455Z wait 4
+2026-12-01T12:53:09.495Z scrollto Text to Video
+2026-12-01T12:53:11.760Z els tv_category
+2026-12-01T12:53:15.477Z shot TC-001-categories-bottom
+2026-12-01T12:53:16.728Z tap 290 1875
+2026-12-01T12:53:21.551Z els 
+2026-12-01T12:53:22.105Z shot TC-t2v-list-1
+2026-12-01T12:53:25.838Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:53:28.137Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:53:30.440Z els 
+2026-12-01T12:53:30.992Z shot TC-t2v-list-2
+2026-12-01T12:53:38.829Z run-log set TC-017 Pass
+2026-12-01T12:53:38.953Z run-log set TC-019 Pass
+2026-12-01T12:53:39.078Z run-log set TC-020 Pass
+2026-12-01T12:53:39.203Z run-log set TC-021 Pass
+2026-12-01T12:53:39.328Z run-log set TC-022 Pass
+2026-12-01T12:53:39.454Z run-log set TC-023 Pass
+2026-12-01T12:53:39.579Z run-log set TC-024 Pass
+2026-12-01T12:53:39.703Z run-log set TC-025 Pass
+2026-12-01T12:53:39.828Z run-log set TC-026 Pass
+2026-12-01T12:53:39.963Z case TC-018
+2026-12-01T12:53:40.098Z tap 916 2114
+2026-12-01T12:53:45.807Z els 
+2026-12-01T12:53:46.243Z shot TC-018-result
+2026-12-01T12:53:50.146Z id back_button
+2026-12-01T12:53:53.702Z els 
+2026-12-01T12:53:54.190Z shot TC-018-back
+2026-12-01T12:54:00.111Z run-log set TC-018 Pass
+2026-12-01T12:54:00.236Z run-log set TC-002 Pass
+2026-12-01T12:54:04.847Z case TC-001
+2026-12-01T12:54:04.984Z do ?id tv_close ;; ?id btnBack ;; wait 2 ;; ?id tv_close ;; id layout_ai_magic ;; w
+2026-12-01T12:54:04.986Z id tv_close
+2026-12-01T12:54:05.345Z id btnBack
+2026-12-01T12:54:05.722Z wait 2
+2026-12-01T12:54:07.762Z id tv_close
+2026-12-01T12:54:08.169Z id layout_ai_magic
+2026-12-01T12:54:09.287Z wait 2
+2026-12-01T12:54:11.325Z id tv_my_artwork_title
+2026-12-01T12:54:12.190Z wait 4
+2026-12-01T12:54:16.413Z els tv_category
+2026-12-01T12:54:17.101Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:54:19.392Z els tv_category
+2026-12-01T12:54:20.076Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:54:22.413Z els tv_category
+2026-12-01T12:54:22.967Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:54:25.335Z els tv_category
+2026-12-01T12:54:25.974Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:54:28.271Z shot TC-001-categories-end
+2026-12-01T12:54:35.810Z run-log set TC-001 Pass
+2026-12-01T12:54:40.227Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-029 Im
+2026-12-01T12:54:40.229Z case TC-029
+2026-12-01T12:54:40.232Z id tv_close
+2026-12-01T12:54:40.625Z id tv_close
+2026-12-01T12:54:40.938Z id btnHome
+2026-12-01T12:54:41.236Z id iv_home
+2026-12-01T12:54:41.833Z id btnBack
+2026-12-01T12:54:42.573Z wait 2
+2026-12-01T12:54:44.594Z id tv_close
+2026-12-01T12:54:44.811Z id layout_ai_magic
+2026-12-01T12:54:45.505Z wait 2
+2026-12-01T12:54:47.542Z id tv_my_artwork_title
+2026-12-01T12:54:48.555Z wait 4
+2026-12-01T12:54:52.600Z scrollto Image to Video
+2026-12-01T12:54:53.096Z els tv_category
+2026-12-01T12:54:53.691Z tap 290 1924
+2026-12-01T12:54:58.472Z els 
+2026-12-01T12:54:58.918Z shot TC-029-card
+2026-12-01T12:55:07.049Z run-log set TC-029 Pass
+2026-12-01T12:55:07.184Z case TC-035
+2026-12-01T12:55:07.327Z id btnMultiselect
+2026-12-01T12:55:10.831Z els 
+2026-12-01T12:55:11.538Z shot TC-035-edit
+2026-12-01T12:55:20.969Z run-log set TC-035 Fail
+2026-12-01T12:55:21.103Z case TC-036
+2026-12-01T12:55:21.241Z tap 967 906
+2026-12-01T12:55:23.941Z els 
+2026-12-01T12:55:24.694Z shot TC-036-ticked
+2026-12-01T12:55:29.840Z run-log set TC-036 Pass
+2026-12-01T12:55:29.974Z tap 967 906
+2026-12-01T12:55:31.884Z case TC-037
+2026-12-01T12:55:32.022Z els 
+2026-12-01T12:55:32.727Z id btnCancelMultiselect
+2026-12-01T12:55:36.194Z els 
+2026-12-01T12:55:36.874Z shot TC-037-cancel
+2026-12-01T12:55:41.423Z run-log set TC-037 Fail
+2026-12-01T12:55:44.823Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-031 Ci
+2026-12-01T12:55:44.825Z case TC-031
+2026-12-01T12:55:44.828Z id tv_close
+2026-12-01T12:55:45.212Z id tv_close
+2026-12-01T12:55:45.457Z id btnHome
+2026-12-01T12:55:45.787Z id iv_home
+2026-12-01T12:55:46.009Z id btnBack
+2026-12-01T12:55:46.371Z wait 2
+2026-12-01T12:55:48.414Z id tv_close
+2026-12-01T12:55:48.807Z id layout_ai_magic
+2026-12-01T12:55:49.861Z wait 2
+2026-12-01T12:55:51.904Z id tv_my_artwork_title
+2026-12-01T12:55:52.785Z wait 4
+2026-12-01T12:55:56.829Z scrollto Cinematic Reel Creator
+2026-12-01T12:55:57.218Z els tv_category
+2026-12-01T12:56:01.530Z tap 160 1480
+2026-12-01T12:56:06.260Z els 
+2026-12-01T12:56:06.575Z shot TC-031-crc
+2026-12-01T12:56:07.398Z source 
+2026-12-01T12:56:07.835Z fingerdrag 540 1800 540 600 10
+2026-12-01T12:56:10.136Z els 
+2026-12-01T12:56:10.630Z shot TC-031-crc-2
+2026-12-01T12:56:16.852Z run-log set TC-031 Pass
+2026-12-01T12:56:16.985Z case TC-032
+2026-12-01T12:56:17.121Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-032 AI
+2026-12-01T12:56:17.123Z case TC-032
+2026-12-01T12:56:17.126Z id tv_close
+2026-12-01T12:56:17.342Z id tv_close
+2026-12-01T12:56:17.677Z id btnHome
+2026-12-01T12:56:18.031Z id iv_home
+2026-12-01T12:56:18.287Z id btnBack
+2026-12-01T12:56:18.677Z wait 2
+2026-12-01T12:56:20.722Z id tv_close
+2026-12-01T12:56:21.029Z id layout_ai_magic
+2026-12-01T12:56:22.009Z wait 2
+2026-12-01T12:56:24.043Z id tv_my_artwork_title
+2026-12-01T12:56:24.405Z wait 4
+2026-12-01T12:56:28.438Z scrollto AI Video Enhance
+2026-12-01T12:56:47.095Z tap 290 1030
+2026-12-01T12:56:52.148Z els 
+2026-12-01T12:56:52.931Z shot TC-032-enhance
+2026-12-01T12:56:57.676Z back 
+2026-12-01T12:56:59.978Z do ?id tv_close ;; id layout_ai_magic ;; wait 2 ;; id tv_my_artwork_title ;; wait 4
+2026-12-01T12:56:59.979Z id tv_close
+2026-12-01T12:57:00.499Z id layout_ai_magic
+2026-12-01T12:57:01.078Z wait 2
+2026-12-01T12:57:03.106Z id tv_my_artwork_title
+2026-12-01T12:57:04.210Z els tv_category
+2026-12-01T12:57:07.097Z texts 
+2026-12-01T12:57:07.375Z shot where2
+2026-12-01T12:57:11.861Z lbl Later
+2026-12-01T12:57:14.453Z do ?id tv_close ;; id layout_ai_magic ;; wait 2 ;; id tv_my_artwork_title ;; wait 4
+2026-12-01T12:57:14.454Z id tv_close
+2026-12-01T12:57:14.549Z id layout_ai_magic
+2026-12-01T12:57:15.537Z els tv_category
+2026-12-01T12:57:17.994Z texts 
+2026-12-01T12:57:18.253Z shot where3
+2026-12-01T12:57:27.959Z back 
+2026-12-01T12:57:31.271Z texts 
+2026-12-01T12:57:31.852Z do ?id tv_close ;; id layout_ai_magic ;; wait 2 ;; id tv_my_artwork_title ;; wait 4
+2026-12-01T12:57:31.853Z id tv_close
+2026-12-01T12:57:32.337Z id layout_ai_magic
+2026-12-01T12:57:33.093Z wait 2
+2026-12-01T12:57:35.128Z id tv_my_artwork_title
+2026-12-01T12:57:36.269Z els tv_category
+2026-12-01T12:57:39.815Z texts 
+2026-12-01T12:57:40.099Z els 
+2026-12-01T12:57:44.730Z lbl [AID]ConfirmDialog_Cancel
+2026-12-01T12:57:47.930Z texts 
+2026-12-01T12:57:48.286Z back 
+2026-12-01T12:57:52.089Z texts 
+2026-12-01T12:57:52.861Z els 
+2026-12-01T12:57:56.193Z els 
+2026-12-01T12:57:59.960Z back 
+2026-12-01T12:58:03.243Z els 
+2026-12-01T12:58:07.403Z do id layout_ai_magic ;; wait 3 ;; id tv_my_artwork_title ;; wait 4
+2026-12-01T12:58:07.404Z id layout_ai_magic
+2026-12-01T12:58:08.054Z wait 3
+2026-12-01T12:58:11.094Z id tv_my_artwork_title
+2026-12-01T12:58:12.086Z wait 4
+2026-12-01T12:58:16.310Z fingerdrag 540 700 540 1800 10
+2026-12-01T12:58:17.555Z els tv_category
+2026-12-01T12:58:21.903Z tap 290 1040
+2026-12-01T12:58:26.726Z els 
+2026-12-01T12:58:27.182Z shot TC-032-enhance
+2026-12-01T12:58:33.874Z fingerdrag 540 1800 540 700 10
+2026-12-01T12:58:36.123Z els 
+2026-12-01T12:58:36.534Z shot TC-032-enhance-2
+2026-12-01T12:58:37.291Z run-log set TC-032 Pass
+2026-12-01T12:58:40.490Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-033 Te
+2026-12-01T12:58:40.492Z case TC-033
+2026-12-01T12:58:40.496Z id tv_close
+2026-12-01T12:58:40.685Z id tv_close
+2026-12-01T12:58:40.827Z id btnHome
+2026-12-01T12:58:41.076Z id iv_home
+2026-12-01T12:58:41.275Z id btnBack
+2026-12-01T12:58:41.684Z wait 2
+2026-12-01T12:58:43.732Z id tv_close
+2026-12-01T12:58:44.145Z id layout_ai_magic
+2026-12-01T12:58:45.141Z wait 2
+2026-12-01T12:58:47.178Z id tv_my_artwork_title
+2026-12-01T12:58:48.093Z wait 4
+2026-12-01T12:58:52.135Z scrollto Text to Image
+2026-12-01T12:58:54.309Z els tv_category
+2026-12-01T12:58:58.236Z tap 160 1433
+2026-12-01T12:59:03.082Z els 
+2026-12-01T12:59:03.396Z shot TC-033-tti
+2026-12-01T12:59:04.336Z source 
+2026-12-01T12:59:20.324Z run-log set TC-033 Pass
+2026-12-01T12:59:20.452Z run-log set TC-030 Blocked
+2026-12-01T12:59:20.576Z run-log set TC-038 Blocked
+2026-12-01T12:59:20.700Z run-log set TC-039 Blocked
+2026-12-01T12:59:20.834Z case TC-028
+2026-12-01T12:59:29.947Z launch 
+2026-12-01T12:59:39.321Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-028 Im
+2026-12-01T12:59:39.323Z case TC-028
+2026-12-01T12:59:39.326Z id tv_close
+2026-12-01T12:59:39.805Z id tv_close
+2026-12-01T12:59:40.046Z id btnHome
+2026-12-01T12:59:40.458Z id iv_home
+2026-12-01T12:59:40.974Z id btnBack
+2026-12-01T12:59:41.828Z wait 2
+2026-12-01T12:59:43.848Z id tv_close
+2026-12-01T12:59:44.163Z id layout_ai_magic
+2026-12-01T12:59:44.679Z wait 2
+2026-12-01T12:59:46.704Z id tv_my_artwork_title
+2026-12-01T12:59:49.475Z wait 4
+2026-12-01T12:59:53.515Z scrollto Image to Video
+2026-12-01T13:00:06.334Z shot TC-028-myartwork
+2026-12-01T13:00:13.610Z locale status
+2026-12-01T13:00:13.860Z launch --lang en
+2026-12-01T13:00:23.373Z texts 
+2026-12-01T13:00:26.974Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-028 Im
+2026-12-01T13:00:26.975Z case TC-028
+2026-12-01T13:00:26.979Z id tv_close
+2026-12-01T13:00:27.440Z id tv_close
+2026-12-01T13:00:28.053Z id btnHome
+2026-12-01T13:00:28.643Z id iv_home
+2026-12-01T13:00:29.438Z id btnBack
+2026-12-01T13:00:30.415Z wait 2
+2026-12-01T13:00:32.451Z id tv_close
+2026-12-01T13:00:33.025Z id layout_ai_magic
+2026-12-01T13:00:33.756Z wait 2
+2026-12-01T13:00:35.786Z id tv_my_artwork_title
+2026-12-01T13:00:36.791Z wait 4
+2026-12-01T13:00:40.830Z scrollto Image to Video
+2026-12-01T13:00:41.312Z els tv_category
+2026-12-01T13:00:41.848Z shot TC-028-myartwork
+2026-12-01T13:00:47.217Z tap 290 2000
+2026-12-01T13:00:52.053Z els 
+2026-12-01T13:00:52.623Z scrollto Custom 7
+2026-12-01T13:01:00.435Z els 
+2026-12-01T13:01:01.157Z shot TC-028-gemini
+2026-12-01T13:01:07.745Z tap 170 1945
+2026-12-01T13:01:12.570Z els recent_task_title
+2026-12-01T13:01:12.997Z scrollto Custom 7
+2026-12-01T13:01:15.154Z els 
+2026-12-01T13:01:15.625Z shot TC-028-gemini
+2026-12-01T13:01:21.091Z launch --lang en
+2026-12-01T13:01:30.391Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-028 Im
+2026-12-01T13:01:30.392Z case TC-028
+2026-12-01T13:01:30.395Z id tv_close
+2026-12-01T13:01:30.805Z id tv_close
+2026-12-01T13:01:31.264Z id btnHome
+2026-12-01T13:01:31.742Z id iv_home
+2026-12-01T13:01:32.351Z id btnBack
+2026-12-01T13:01:33.066Z wait 2
+2026-12-01T13:01:35.100Z id tv_close
+2026-12-01T13:01:35.713Z id layout_ai_magic
+2026-12-01T13:01:36.349Z wait 2
+2026-12-01T13:01:38.380Z id tv_my_artwork_title
+2026-12-01T13:01:39.386Z wait 4
+2026-12-01T13:01:43.431Z scrollto Image to Video
+2026-12-01T13:01:43.899Z els tv_category
+2026-12-01T13:01:44.361Z els tv_category
+2026-12-01T13:01:48.590Z tap 170 1945
+2026-12-01T13:01:53.438Z scrollto Custom 7
+2026-12-01T13:01:55.987Z els 
+2026-12-01T13:01:56.720Z shot TC-028-gemini-fs2
+2026-12-01T13:02:07.303Z launch --lang en
+2026-12-01T13:02:14.780Z texts 
+2026-12-01T13:02:15.417Z run-log set TC-028 Pass
+2026-12-01T13:02:18.736Z pull-logs R2-a
+2026-12-01T13:04:04.912Z restart 
+2026-12-01T13:04:12.467Z logcat start
+2026-12-01T13:04:12.603Z build 
+2026-12-01T13:04:16.148Z launch --lang en
+2026-12-01T13:04:25.395Z texts 
+2026-12-01T13:04:26.089Z shot r2b-start
+2026-12-01T13:04:38.107Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-040 Im
+2026-12-01T13:04:38.109Z case TC-040
+2026-12-01T13:04:38.112Z id tv_close
+2026-12-01T13:04:38.677Z id tv_close
+2026-12-01T13:04:39.122Z id btnHome
+2026-12-01T13:04:39.588Z id iv_home
+2026-12-01T13:04:40.272Z id btnBack
+2026-12-01T13:04:41.338Z wait 2
+2026-12-01T13:04:43.387Z id tv_close
+2026-12-01T13:04:43.949Z id layout_ai_magic
+2026-12-01T13:04:44.516Z wait 2
+2026-12-01T13:04:46.556Z id tv_my_artwork_title
+2026-12-01T13:04:47.600Z wait 4
+2026-12-01T13:04:51.653Z scrollto Image to Video
+2026-12-01T13:04:52.135Z els tv_category
+2026-12-01T13:04:55.603Z tap 290 1924
+2026-12-01T13:05:00.512Z els tv_
+2026-12-01T13:05:01.192Z shot TC-040-i2v-1
+2026-12-01T13:05:05.984Z texts 
+2026-12-01T13:05:06.629Z fingerdrag 540 1900 540 700 10
+2026-12-01T13:05:08.928Z texts 
+2026-12-01T13:05:09.445Z fingerdrag 540 1900 540 700 10
+2026-12-01T13:05:11.723Z texts 
+2026-12-01T13:05:12.466Z fingerdrag 540 1900 540 700 10
+2026-12-01T13:05:14.734Z texts 
+2026-12-01T13:05:18.802Z shot TC-040-i2v-bottom
+2026-12-01T13:05:19.656Z els Custom
+2026-12-01T13:05:20.096Z els task_area
+2026-12-01T13:05:33.011Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:05:34.102Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:05:35.175Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:05:36.215Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:05:37.303Z els 
+2026-12-01T13:05:37.849Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:05:39.088Z els 
+2026-12-01T13:05:39.882Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:05:41.111Z els 
+2026-12-01T13:05:42.116Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:05:43.405Z els 
+2026-12-01T13:05:44.117Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:05:45.354Z els 
+2026-12-01T13:05:45.686Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:05:46.872Z els 
+2026-12-01T13:05:47.487Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:05:52.467Z id btnBack
+2026-12-01T13:05:55.092Z texts 
+2026-12-01T13:05:55.654Z shot TC-040-step1
+2026-12-01T13:05:56.737Z els tv_category
+2026-12-01T13:06:00.889Z tap 290 1924
+2026-12-01T13:06:05.784Z shot TC-040-step2
+2026-12-01T13:06:06.686Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:06:07.799Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:06:08.817Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:06:09.857Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:06:10.900Z els 
+2026-12-01T13:06:11.487Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:06:12.735Z els 
+2026-12-01T13:06:13.757Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:06:14.964Z els 
+2026-12-01T13:06:15.835Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:06:17.104Z els 
+2026-12-01T13:06:17.646Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:06:18.910Z els 
+2026-12-01T13:06:19.525Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:06:20.800Z els 
+2026-12-01T13:06:21.153Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:06:22.421Z terminate 
+2026-12-01T13:06:25.303Z launch --lang en
+2026-12-01T13:06:36.234Z shot TC-040-step3
+2026-12-01T13:06:37.438Z texts 
+2026-12-01T13:06:41.654Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-040 Im
+2026-12-01T13:06:41.656Z case TC-040
+2026-12-01T13:06:41.660Z id tv_close
+2026-12-01T13:06:42.206Z id tv_close
+2026-12-01T13:06:42.696Z id btnHome
+2026-12-01T13:06:43.032Z id iv_home
+2026-12-01T13:06:43.638Z id btnBack
+2026-12-01T13:06:44.647Z wait 2
+2026-12-01T13:06:46.695Z id tv_close
+2026-12-01T13:06:47.191Z id layout_ai_magic
+2026-12-01T13:06:47.910Z wait 2
+2026-12-01T13:06:49.950Z id tv_my_artwork_title
+2026-12-01T13:06:50.969Z wait 4
+2026-12-01T13:06:55.013Z scrollto Image to Video
+2026-12-01T13:06:55.535Z els tv_category
+2026-12-01T13:06:55.905Z tap 290 1924
+2026-12-01T13:07:00.750Z shot TC-040-step5
+2026-12-01T13:07:01.663Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:07:02.747Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:07:03.743Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:07:04.734Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:07:05.649Z els 
+2026-12-01T13:07:06.037Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:07.267Z els 
+2026-12-01T13:07:08.353Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:09.566Z els 
+2026-12-01T13:07:10.455Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:11.696Z els 
+2026-12-01T13:07:12.636Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:13.875Z els 
+2026-12-01T13:07:14.463Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:15.621Z els 
+2026-12-01T13:07:16.203Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:22.145Z run-log set TC-040 Pass
+2026-12-01T13:07:27.354Z case TC-041
+2026-12-01T13:07:27.492Z id btnBack
+2026-12-01T13:07:30.863Z scrollto Text to Video
+2026-12-01T13:07:33.514Z els tv_category
+2026-12-01T13:07:37.734Z tap 290 1875
+2026-12-01T13:07:42.399Z texts 
+2026-12-01T13:07:42.870Z shot TC-041-t2v
+2026-12-01T13:07:43.693Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:07:44.787Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:07:45.901Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:07:47.114Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:07:48.238Z els 
+2026-12-01T13:07:48.622Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:49.867Z els 
+2026-12-01T13:07:50.619Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:51.895Z els 
+2026-12-01T13:07:52.284Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:53.500Z els 
+2026-12-01T13:07:53.859Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:55.166Z els 
+2026-12-01T13:07:55.781Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:57.039Z els 
+2026-12-01T13:07:57.716Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:07:58.968Z texts 
+2026-12-01T13:07:59.585Z shot TC-041-t2v-bottom
+2026-12-01T13:08:04.621Z run-log set TC-041 Pass
+2026-12-01T13:08:11.925Z case TC-043
+2026-12-01T13:08:12.065Z id btnBack
+2026-12-01T13:08:14.687Z scrollto Image to Video
+2026-12-01T13:08:15.380Z els tv_category
+2026-12-01T13:08:19.028Z shot TC-043-myartwork-light
+2026-12-01T13:08:20.201Z tap 290 991
+2026-12-01T13:08:25.064Z shot TC-043-i2v-light
+2026-12-01T13:08:34.568Z run-log set TC-043 Fail
+2026-12-01T13:08:39.170Z case TC-042
+2026-12-01T13:08:39.310Z launch --lang en
+2026-12-01T13:08:50.754Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-042 Im
+2026-12-01T13:08:50.755Z case TC-042
+2026-12-01T13:08:50.759Z id tv_close
+2026-12-01T13:08:51.263Z id tv_close
+2026-12-01T13:08:51.748Z id btnHome
+2026-12-01T13:08:52.097Z id iv_home
+2026-12-01T13:08:52.744Z id btnBack
+2026-12-01T13:08:53.749Z wait 2
+2026-12-01T13:08:55.795Z id tv_close
+2026-12-01T13:08:56.313Z id layout_ai_magic
+2026-12-01T13:08:56.868Z wait 2
+2026-12-01T13:08:58.907Z id tv_my_artwork_title
+2026-12-01T13:08:59.956Z wait 4
+2026-12-01T13:09:04.004Z scrollto Image to Video
+2026-12-01T13:09:04.575Z els tv_category
+2026-12-01T13:09:05.172Z shot TC-042-myartwork-dark
+2026-12-01T13:09:08.945Z tap 290 1924
+2026-12-01T13:09:13.800Z shot TC-042-i2v-dark
+2026-12-01T13:09:14.655Z els task_area
+2026-12-01T13:09:21.425Z run-log set TC-042 Pass
+2026-12-01T13:09:26.460Z launch --lang en
+2026-12-01T13:09:37.946Z do library/pdr/recent-task-model-info/android/recipes/myartwork-row.steps TC-044 Im
+2026-12-01T13:09:37.947Z case TC-044
+2026-12-01T13:09:37.951Z id tv_close
+2026-12-01T13:09:38.431Z id tv_close
+2026-12-01T13:09:38.846Z id btnHome
+2026-12-01T13:09:39.293Z id iv_home
+2026-12-01T13:09:39.886Z id btnBack
+2026-12-01T13:09:40.740Z wait 2
+2026-12-01T13:09:42.795Z id tv_close
+2026-12-01T13:09:43.248Z id layout_ai_magic
+2026-12-01T13:09:43.870Z wait 2
+2026-12-01T13:09:45.900Z id tv_my_artwork_title
+2026-12-01T13:09:46.902Z wait 4
+2026-12-01T13:09:50.950Z scrollto Image to Video
+2026-12-01T13:09:51.328Z els tv_category
+2026-12-01T13:09:51.745Z tap 290 1924
+2026-12-01T13:09:56.498Z texts 
+2026-12-01T13:09:56.962Z back 
+2026-12-01T13:09:59.758Z texts 
+2026-12-01T13:10:00.465Z shot TC-044-back
+2026-12-01T13:10:05.525Z run-log set TC-044 Pass
+2026-12-01T13:10:05.662Z case TC-045
+2026-12-01T13:10:05.800Z scrollto Image to Video
+2026-12-01T13:10:06.464Z els tv_category
+2026-12-01T13:10:10.161Z tap 290 1924
+2026-12-01T13:10:15.027Z id btnMultiselect
+2026-12-01T13:10:18.634Z els check
+2026-12-01T13:10:22.582Z tap 967 906
+2026-12-01T13:10:24.381Z els check
+2026-12-01T13:10:24.912Z shot TC-045-ticked
+2026-12-01T13:10:25.709Z back 
+2026-12-01T13:10:28.062Z texts 
+2026-12-01T13:10:28.585Z shot TC-045-back
+2026-12-01T13:10:32.374Z els check
+2026-12-01T13:10:32.916Z els btn
+2026-12-01T13:10:33.376Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:10:34.430Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:10:35.502Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:10:36.654Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:10:37.690Z els 
+2026-12-01T13:10:38.201Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:10:39.405Z els 
+2026-12-01T13:10:40.111Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:10:41.369Z els 
+2026-12-01T13:10:42.150Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:10:43.431Z els 
+2026-12-01T13:10:44.318Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:10:45.535Z els 
+2026-12-01T13:10:46.087Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:10:47.320Z els 
+2026-12-01T13:10:47.700Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:10:54.817Z run-log set TC-045 Pass
+2026-12-01T13:10:59.125Z case TC-046
+2026-12-01T13:10:59.266Z els btn_action
+2026-12-01T13:11:03.142Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:11:04.278Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:11:05.331Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:11:06.394Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:11:07.463Z els style_name
+2026-12-01T13:11:07.803Z els btn_action_container
+2026-12-01T13:11:11.762Z tap 916 1103
+2026-12-01T13:11:17.457Z texts 
+2026-12-01T13:11:17.941Z shot TC-046-result
+2026-12-01T13:11:19.190Z back 
+2026-12-01T13:11:21.959Z texts 
+2026-12-01T13:11:22.416Z shot TC-046-back
+2026-12-01T13:11:26.768Z run-log set TC-046 Pass
+2026-12-01T13:11:30.921Z case TC-074
+2026-12-01T13:11:31.060Z back 
+2026-12-01T13:11:33.860Z id tv_premium
+2026-12-01T13:11:37.696Z texts 
+2026-12-01T13:11:38.512Z shot TC-074-mine
+2026-12-01T13:11:42.256Z lbl My Artwork
+2026-12-01T13:11:47.548Z texts 
+2026-12-01T13:11:48.598Z shot TC-074-myartwork
+2026-12-01T13:11:49.855Z els tv_category
+2026-12-01T13:11:50.954Z els back
+2026-12-01T13:11:56.195Z tap 245 1778
+2026-12-01T13:12:01.416Z texts 
+2026-12-01T13:12:01.841Z shot TC-074-i2v
+2026-12-01T13:12:02.698Z id btnBack
+2026-12-01T13:12:05.244Z texts 
+2026-12-01T13:12:06.531Z scrollto Text to Video
+2026-12-01T13:12:09.262Z els tv_category
+2026-12-01T13:12:13.531Z tap 245 2058
+2026-12-01T13:12:18.788Z texts 
+2026-12-01T13:12:19.284Z shot TC-074-t2v
+2026-12-01T13:12:20.074Z id btnBack
+2026-12-01T13:12:22.643Z els tv_category
+2026-12-01T13:12:27.190Z tap 245 1616
+2026-12-01T13:12:32.381Z texts 
+2026-12-01T13:12:32.737Z source 
+2026-12-01T13:12:33.129Z shot TC-074-tti
+2026-12-01T13:12:34.035Z els back
+2026-12-01T13:12:34.431Z els close
+2026-12-01T13:12:38.006Z id iv_close
+2026-12-01T13:12:40.600Z texts 
+2026-12-01T13:12:41.947Z scrollto Cinematic Reel Creator
+2026-12-01T13:12:42.928Z els tv_category
+2026-12-01T13:12:47.740Z tap 245 732
+2026-12-01T13:12:53.191Z texts 
+2026-12-01T13:12:53.804Z els tv_model
+2026-12-01T13:12:54.321Z shot TC-074-crc
+2026-12-01T13:12:55.134Z id btnBack
+2026-12-01T13:12:58.483Z texts 
+2026-12-01T13:12:59.368Z shot TC-074-back
+2026-12-01T13:13:08.553Z run-log set TC-074 Pass
+2026-12-01T13:13:11.542Z case TC-075
+2026-12-01T13:13:11.683Z els tv_category
+2026-12-01T13:13:15.885Z tap 245 1174
+2026-12-01T13:13:21.620Z shot TC-075-i2v
+2026-12-01T13:13:22.552Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:13:23.479Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:13:24.373Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:13:25.363Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:13:26.314Z els 
+2026-12-01T13:13:26.653Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:13:27.878Z els 
+2026-12-01T13:13:28.629Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:13:29.935Z els 
+2026-12-01T13:13:30.631Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:13:31.885Z els 
+2026-12-01T13:13:32.459Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:13:33.655Z els 
+2026-12-01T13:13:34.000Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:13:35.229Z els 
+2026-12-01T13:13:35.629Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:13:36.912Z shot TC-075-i2v-bottom
+2026-12-01T13:13:37.765Z id btnBack
+2026-12-01T13:13:40.400Z els tv_category
+2026-12-01T13:13:44.708Z tap 245 2058
+2026-12-01T13:13:49.785Z shot TC-075-t2v
+2026-12-01T13:13:50.643Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:13:51.755Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:13:52.860Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:13:53.920Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:13:55.059Z els 
+2026-12-01T13:13:55.636Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:13:56.913Z els 
+2026-12-01T13:13:57.863Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:13:59.082Z els 
+2026-12-01T13:13:59.816Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:14:01.027Z els 
+2026-12-01T13:14:01.333Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:14:02.623Z els 
+2026-12-01T13:14:02.994Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:14:04.265Z els 
+2026-12-01T13:14:04.860Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:14:06.159Z shot TC-075-t2v-bottom
+2026-12-01T13:14:14.470Z run-log set TC-075 Pass
+2026-12-01T13:14:18.712Z case TC-076
+2026-12-01T13:14:18.852Z id btnBack
+2026-12-01T13:14:22.280Z els tv_category
+2026-12-01T13:14:23.160Z texts 
+2026-12-01T13:14:27.346Z tap 245 1174
+2026-12-01T13:14:32.421Z els tv_model
+2026-12-01T13:14:32.820Z tap 479 1027
+2026-12-01T13:14:37.506Z texts 
+2026-12-01T13:14:37.933Z shot TC-076-tagtap
+2026-12-01T13:14:43.572Z id back_button
+2026-12-01T13:14:46.192Z tap 916 1103
+2026-12-01T13:14:50.836Z texts 
+2026-12-01T13:14:51.316Z shot TC-076-view
+2026-12-01T13:14:52.569Z id back_button
+2026-12-01T13:14:55.181Z texts 
+2026-12-01T13:14:55.664Z id btnMultiselect
+2026-12-01T13:14:59.200Z texts 
+2026-12-01T13:14:59.894Z els check
+2026-12-01T13:15:00.428Z els Delete
+2026-12-01T13:15:00.860Z shot TC-076-edit
+2026-12-01T13:15:05.590Z tap 967 906
+2026-12-01T13:15:07.457Z els check
+2026-12-01T13:15:08.049Z els tv_model
+2026-12-01T13:15:08.474Z shot TC-076-ticked
+2026-12-01T13:15:09.312Z els Select All
+2026-12-01T13:15:10.010Z id btnCancelMultiselect
+2026-12-01T13:15:13.557Z texts 
+2026-12-01T13:15:14.162Z id btnBack
+2026-12-01T13:15:16.768Z texts 
+2026-12-01T13:15:17.974Z els tv_category
+2026-12-01T13:15:23.197Z tap 245 2058
+2026-12-01T13:15:28.226Z els btn_action_container
+2026-12-01T13:15:28.624Z tap 916 731
+2026-12-01T13:15:33.283Z texts 
+2026-12-01T13:15:33.682Z shot TC-076-t2v-view
+2026-12-01T13:15:34.511Z id back_button
+2026-12-01T13:15:37.022Z texts 
+2026-12-01T13:15:37.445Z id btnBack
+2026-12-01T13:15:40.047Z els tv_category
+2026-12-01T13:15:43.958Z tap 245 1616
+2026-12-01T13:15:49.592Z els image
+2026-12-01T13:15:49.952Z shot TC-076-tti
+2026-12-01T13:15:54.324Z tap 289 642
+2026-12-01T13:15:58.792Z texts 
+2026-12-01T13:15:59.250Z els close
+2026-12-01T13:15:59.732Z shot TC-076-tti-preview
+2026-12-01T13:16:00.910Z id iv_close
+2026-12-01T13:16:04.491Z texts 
+2026-12-01T13:16:05.769Z shot TC-076-tti-close
+2026-12-01T13:16:14.797Z run-log set TC-076 Fail
+2026-12-01T13:16:20.981Z case TC-077
+2026-12-01T13:16:21.122Z id btn_back
+2026-12-01T13:16:25.196Z texts 
+2026-12-01T13:16:26.009Z lbl My Artwork
+2026-12-01T13:16:30.661Z els tv_category
+2026-12-01T13:16:36.569Z tap 245 1778
+2026-12-01T13:16:42.074Z tap 916 1103
+2026-12-01T13:16:46.966Z texts 
+2026-12-01T13:16:47.395Z back 
+2026-12-01T13:16:50.156Z texts 
+2026-12-01T13:16:50.651Z shot TC-077-s5
+2026-12-01T13:16:51.498Z id btnMultiselect
+2026-12-01T13:16:55.043Z tap 967 906
+2026-12-01T13:16:56.705Z els check
+2026-12-01T13:16:57.493Z back 
+2026-12-01T13:16:59.819Z texts 
+2026-12-01T13:17:00.414Z els check
+2026-12-01T13:17:00.866Z shot TC-077-s8
+2026-12-01T13:17:04.955Z texts 
+2026-12-01T13:17:05.637Z back 
+2026-12-01T13:17:07.994Z texts 
+2026-12-01T13:17:09.466Z shot TC-077-s9
+2026-12-01T13:17:10.688Z els tv_premium
+2026-12-01T13:17:16.176Z id btn_back
+2026-12-01T13:17:19.653Z id tv_premium
+2026-12-01T13:17:23.650Z lbl My Artwork
+2026-12-01T13:17:29.027Z tap 245 1778
+2026-12-01T13:17:34.715Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:17:35.791Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:17:36.903Z els 
+2026-12-01T13:17:37.408Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:17:38.697Z els 
+2026-12-01T13:17:39.811Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:17:41.074Z els 
+2026-12-01T13:17:41.900Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:17:43.182Z els 
+2026-12-01T13:17:43.722Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:17:44.984Z id btnBack
+2026-12-01T13:17:47.415Z texts 
+2026-12-01T13:17:48.619Z shot TC-077-s13
+2026-12-01T13:17:54.989Z run-log set TC-077 Pass
+2026-12-01T13:17:58.803Z case TC-078
+2026-12-01T13:17:58.943Z id btn_back
+2026-12-01T13:18:02.190Z lbl Home
+2026-12-01T13:18:06.540Z id iv_menu
+2026-12-01T13:18:10.074Z texts 
+2026-12-01T13:18:10.554Z shot TC-078-menu
+2026-12-01T13:18:14.193Z lbl My Artwork
+2026-12-01T13:18:18.993Z texts 
+2026-12-01T13:18:19.584Z shot TC-078-myartwork
+2026-12-01T13:18:20.634Z els tv_category
+2026-12-01T13:18:21.250Z els back
+2026-12-01T13:18:29.056Z scrollto Image to Video
+2026-12-01T13:18:29.676Z els tv_category
+2026-12-01T13:18:30.358Z tap 290 1924
+2026-12-01T13:18:35.162Z texts 
+2026-12-01T13:18:35.667Z els tv_model
+2026-12-01T13:18:36.100Z shot TC-078-ImagetoVideo
+2026-12-01T13:18:36.966Z id btnBack
+2026-12-01T13:18:39.555Z texts 
+2026-12-01T13:18:40.106Z scrollto Text to Video
+2026-12-01T13:18:42.460Z els tv_category
+2026-12-01T13:18:43.051Z tap 290 1875
+2026-12-01T13:18:47.742Z texts 
+2026-12-01T13:18:48.337Z els tv_model
+2026-12-01T13:18:48.806Z shot TC-078-TexttoVideo
+2026-12-01T13:18:49.611Z id btnBack
+2026-12-01T13:18:52.827Z texts 
+2026-12-01T13:18:53.411Z scrollto Text to Image
+2026-12-01T13:18:54.144Z els tv_category
+2026-12-01T13:18:54.793Z tap 290 1433
+2026-12-01T13:18:59.408Z texts 
+2026-12-01T13:18:59.758Z els tv_model
+2026-12-01T13:19:00.127Z shot TC-078-TexttoImage
+2026-12-01T13:19:01.009Z id btnBack
+2026-12-01T13:19:01.333Z id iv_close
+2026-12-01T13:19:03.928Z texts 
+2026-12-01T13:19:04.558Z scrollto Cinematic Reel Creator
+2026-12-01T13:19:05.197Z els tv_category
+2026-12-01T13:19:05.873Z tap 290 549
+2026-12-01T13:19:10.766Z texts 
+2026-12-01T13:19:11.187Z els tv_model
+2026-12-01T13:19:11.616Z shot TC-078-CinematicReelCreator
+2026-12-01T13:19:12.469Z id btnBack
+2026-12-01T13:19:15.037Z texts 
+2026-12-01T13:19:22.830Z els tv_model
+2026-12-01T13:19:23.473Z run-log set TC-078 Pass
+2026-12-01T13:19:27.119Z case TC-079
+2026-12-01T13:19:27.259Z lbl Home
+2026-12-01T13:19:31.115Z id iv_menu
+2026-12-01T13:19:34.596Z lbl My Artwork
+2026-12-01T13:19:39.965Z scrollto Image to Video
+2026-12-01T13:19:40.619Z els tv_category
+2026-12-01T13:19:45.713Z tap 290 1924
+2026-12-01T13:19:50.525Z shot TC-079-i2v
+2026-12-01T13:19:51.427Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:19:52.564Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:19:53.629Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:19:54.765Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:19:55.920Z els 
+2026-12-01T13:19:56.240Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:19:57.425Z els 
+2026-12-01T13:19:58.161Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:19:59.429Z els 
+2026-12-01T13:20:00.254Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:01.503Z els 
+2026-12-01T13:20:02.294Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:03.521Z els 
+2026-12-01T13:20:03.963Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:05.259Z els 
+2026-12-01T13:20:05.606Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:06.864Z shot TC-079-i2v-bottom
+2026-12-01T13:20:07.702Z id btnBack
+2026-12-01T13:20:10.302Z scrollto Text to Video
+2026-12-01T13:20:12.882Z els tv_category
+2026-12-01T13:20:13.478Z tap 290 1875
+2026-12-01T13:20:18.260Z shot TC-079-t2v
+2026-12-01T13:20:19.106Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:20:20.223Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:20:21.262Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:20:22.182Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:20:23.132Z els 
+2026-12-01T13:20:23.528Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:24.817Z els 
+2026-12-01T13:20:25.505Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:26.809Z els 
+2026-12-01T13:20:27.115Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:28.384Z els 
+2026-12-01T13:20:28.939Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:30.110Z els 
+2026-12-01T13:20:30.575Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:31.821Z els 
+2026-12-01T13:20:32.244Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:20:33.379Z shot TC-079-t2v-bottom
+2026-12-01T13:20:41.829Z run-log set TC-079 Pass
+2026-12-01T13:20:54.396Z case TC-080
+2026-12-01T13:20:54.543Z id btnBack
+2026-12-01T13:20:57.120Z lbl Home
+2026-12-01T13:21:00.960Z id iv_menu
+2026-12-01T13:21:04.503Z lbl My Artwork
+2026-12-01T13:21:09.122Z scrollto Image to Video
+2026-12-01T13:21:09.833Z els tv_category
+2026-12-01T13:21:10.366Z tap 290 1924
+2026-12-01T13:21:15.444Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:21:16.518Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:21:17.695Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:21:18.763Z els style_name
+2026-12-01T13:21:19.263Z els tv_model
+2026-12-01T13:21:19.652Z tap 450 1027
+2026-12-01T13:21:24.374Z texts 
+2026-12-01T13:21:24.826Z shot TC-080-i2v-tagtap
+2026-12-01T13:21:26.124Z id back_button
+2026-12-01T13:21:28.685Z texts 
+2026-12-01T13:21:29.133Z els btn_action_container
+2026-12-01T13:21:29.699Z tap 916 731
+2026-12-01T13:21:34.325Z texts 
+2026-12-01T13:21:34.751Z shot TC-080-i2v-view
+2026-12-01T13:21:36.058Z id back_button
+2026-12-01T13:21:38.541Z texts 
+2026-12-01T13:21:39.113Z id btnMultiselect
+2026-12-01T13:21:42.633Z texts 
+2026-12-01T13:21:43.267Z els task_check_box
+2026-12-01T13:21:43.693Z els text_delete
+2026-12-01T13:21:44.215Z els task_check_box
+2026-12-01T13:21:44.592Z tap 967 534
+2026-12-01T13:21:46.271Z els task_check_box
+2026-12-01T13:21:46.909Z els tv_model
+2026-12-01T13:21:47.604Z shot TC-080-i2v-ticked
+2026-12-01T13:21:48.446Z els Select All
+2026-12-01T13:21:48.927Z id btnCancelMultiselect
+2026-12-01T13:21:52.404Z texts 
+2026-12-01T13:21:52.785Z els task_check_box
+2026-12-01T13:21:57.409Z els Select All
+2026-12-01T13:22:06.056Z tap 916 1103
+2026-12-01T13:22:10.995Z texts 
+2026-12-01T13:22:11.384Z shot TC-080-i2v-view2
+2026-12-01T13:22:12.658Z id back_button
+2026-12-01T13:22:15.182Z texts 
+2026-12-01T13:22:15.648Z id btnMultiselect
+2026-12-01T13:22:19.102Z tap 967 906
+2026-12-01T13:22:20.610Z els task_check_box
+2026-12-01T13:22:21.146Z shot TC-080-i2v-ticked2
+2026-12-01T13:22:21.942Z id btnCancelMultiselect
+2026-12-01T13:22:25.389Z els task_check_box
+2026-12-01T13:22:31.921Z id btnBack
+2026-12-01T13:22:34.498Z scrollto Text to Video
+2026-12-01T13:22:36.881Z els tv_category
+2026-12-01T13:22:37.439Z tap 290 1875
+2026-12-01T13:22:42.114Z tap 916 731
+2026-12-01T13:22:46.708Z texts 
+2026-12-01T13:22:47.108Z shot TC-080-t2v-view
+2026-12-01T13:22:47.892Z id back_button
+2026-12-01T13:22:50.465Z texts 
+2026-12-01T13:22:50.921Z id btnBack
+2026-12-01T13:22:53.488Z scrollto Text to Image
+2026-12-01T13:22:54.218Z els tv_category
+2026-12-01T13:22:54.857Z tap 290 1433
+2026-12-01T13:22:59.653Z tap 289 642
+2026-12-01T13:23:04.221Z texts 
+2026-12-01T13:23:04.631Z shot TC-080-tti-preview
+2026-12-01T13:23:05.673Z id iv_close
+2026-12-01T13:23:09.263Z texts 
+2026-12-01T13:23:09.788Z shot TC-080-tti-close
+2026-12-01T13:23:17.750Z run-log set TC-080 Fail
+2026-12-01T13:23:25.826Z case TC-081
+2026-12-01T13:23:25.966Z lbl Home
+2026-12-01T13:23:29.712Z id iv_menu
+2026-12-01T13:23:33.282Z lbl My Artwork
+2026-12-01T13:23:37.846Z scrollto Image to Video
+2026-12-01T13:23:38.513Z els tv_category
+2026-12-01T13:23:39.116Z tap 290 1924
+2026-12-01T13:23:43.950Z tap 916 1103
+2026-12-01T13:23:48.657Z texts 
+2026-12-01T13:23:49.074Z back 
+2026-12-01T13:23:51.433Z texts 
+2026-12-01T13:23:51.889Z shot TC-081-s6
+2026-12-01T13:23:52.733Z id btnMultiselect
+2026-12-01T13:23:56.249Z tap 967 906
+2026-12-01T13:23:58.164Z els task_check_box
+2026-12-01T13:23:58.800Z back 
+2026-12-01T13:24:01.129Z texts 
+2026-12-01T13:24:01.818Z els task_check_box
+2026-12-01T13:24:02.358Z shot TC-081-s9
+2026-12-01T13:24:03.213Z back 
+2026-12-01T13:24:06.004Z texts 
+2026-12-01T13:24:06.637Z shot TC-081-s10
+2026-12-01T13:24:07.706Z back 
+2026-12-01T13:24:10.053Z texts 
+2026-12-01T13:24:10.605Z shot TC-081-s11
+2026-12-01T13:24:16.069Z id iv_menu
+2026-12-01T13:24:19.607Z lbl My Artwork
+2026-12-01T13:24:24.195Z scrollto Image to Video
+2026-12-01T13:24:24.900Z els tv_category
+2026-12-01T13:24:25.569Z tap 290 1924
+2026-12-01T13:24:30.399Z id btnBack
+2026-12-01T13:24:32.914Z texts 
+2026-12-01T13:24:33.505Z els back
+2026-12-01T13:24:34.080Z shot TC-081-s16
+2026-12-01T13:24:46.119Z run-log set TC-081 Fail
+2026-12-01T13:24:50.792Z case TC-082
+2026-12-01T13:24:50.938Z id layout_ai_magic
+2026-12-01T13:24:54.309Z id tv_ai_magic_title
+2026-12-01T13:24:57.582Z lbl Image to Video
+2026-12-01T13:25:04.456Z tapif Try It Now
+2026-12-01T13:25:10.563Z texts 
+2026-12-01T13:25:11.099Z shot TC-082-tool
+2026-12-01T13:25:11.849Z els History
+2026-12-01T13:25:15.670Z id ivHistory
+2026-12-01T13:25:20.377Z texts 
+2026-12-01T13:25:20.941Z shot TC-082-recent
+2026-12-01T13:25:21.865Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:25:22.931Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:25:23.916Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:25:24.874Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:25:25.882Z els 
+2026-12-01T13:25:26.532Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:25:27.863Z els 
+2026-12-01T13:25:28.939Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:25:30.228Z els 
+2026-12-01T13:25:31.011Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:25:32.374Z els 
+2026-12-01T13:25:33.054Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:25:34.308Z els 
+2026-12-01T13:25:34.788Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:25:35.976Z els 
+2026-12-01T13:25:36.306Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:25:44.053Z shot TC-083-recent-bottom
+2026-12-01T13:25:44.883Z run-log set TC-082 Pass
+2026-12-01T13:25:45.019Z case TC-083
+2026-12-01T13:25:45.147Z run-log set TC-083 Pass
+2026-12-01T13:25:48.346Z case TC-084
+2026-12-01T13:25:48.502Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:25:49.578Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:25:50.563Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:25:51.629Z els style_name
+2026-12-01T13:25:52.187Z els tv_model
+2026-12-01T13:25:52.899Z tap 450 1027
+2026-12-01T13:25:57.726Z texts 
+2026-12-01T13:25:58.132Z shot TC-084-tagtap
+2026-12-01T13:25:59.399Z id back_button
+2026-12-01T13:26:02.390Z texts 
+2026-12-01T13:26:03.050Z els btn_action_container
+2026-12-01T13:26:03.440Z tap 916 1103
+2026-12-01T13:26:08.203Z texts 
+2026-12-01T13:26:08.576Z shot TC-084-view
+2026-12-01T13:26:09.856Z id back_button
+2026-12-01T13:26:12.313Z texts 
+2026-12-01T13:26:12.730Z id btnMultiselect
+2026-12-01T13:26:16.204Z texts 
+2026-12-01T13:26:16.829Z els task_check_box
+2026-12-01T13:26:17.379Z els text_delete
+2026-12-01T13:26:17.753Z els task_check_box
+2026-12-01T13:26:18.180Z tap 967 906
+2026-12-01T13:26:19.796Z els task_check_box
+2026-12-01T13:26:20.464Z els tv_model
+2026-12-01T13:26:20.926Z shot TC-084-ticked
+2026-12-01T13:26:21.781Z els Select All
+2026-12-01T13:26:22.282Z id btnCancelMultiselect
+2026-12-01T13:26:25.773Z texts 
+2026-12-01T13:26:26.500Z els task_check_box
+2026-12-01T13:26:32.550Z run-log set TC-084 Fail
+2026-12-01T13:26:40.400Z case TC-085
+2026-12-01T13:26:40.538Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:26:41.607Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:26:43.001Z tap 916 1103
+2026-12-01T13:26:47.590Z texts 
+2026-12-01T13:26:47.986Z back 
+2026-12-01T13:26:50.322Z texts 
+2026-12-01T13:26:50.729Z shot TC-085-b1
+2026-12-01T13:26:51.580Z id btnMultiselect
+2026-12-01T13:26:55.121Z tap 967 906
+2026-12-01T13:26:56.968Z els task_check_box
+2026-12-01T13:26:57.612Z back 
+2026-12-01T13:26:59.958Z texts 
+2026-12-01T13:27:00.481Z els task_check_box
+2026-12-01T13:27:00.947Z shot TC-085-b2
+2026-12-01T13:27:01.778Z back 
+2026-12-01T13:27:05.130Z texts 
+2026-12-01T13:27:05.565Z shot TC-085-b3
+2026-12-01T13:27:06.318Z back 
+2026-12-01T13:27:09.628Z texts 
+2026-12-01T13:27:10.191Z shot TC-085-b4
+2026-12-01T13:27:15.947Z lbl Image to Video
+2026-12-01T13:27:22.731Z tapif Try It Now
+2026-12-01T13:27:26.885Z id ivHistory
+2026-12-01T13:27:31.655Z id btnBack
+2026-12-01T13:27:34.283Z texts 
+2026-12-01T13:27:34.900Z shot TC-085-s12
+2026-12-01T13:27:35.659Z id ivBack
+2026-12-01T13:27:38.323Z texts 
+2026-12-01T13:27:38.914Z shot TC-085-s13
+2026-12-01T13:27:45.418Z run-log set TC-085 Pass
+2026-12-01T13:27:49.327Z case TC-086
+2026-12-01T13:27:49.472Z scrollto Text To Video
+2026-12-01T13:27:51.711Z lbl Text To Video
+2026-12-01T13:27:57.316Z tapif Try It Now
+2026-12-01T13:28:03.412Z texts 
+2026-12-01T13:28:03.775Z els history
+2026-12-01T13:28:04.133Z shot TC-086-tool
+2026-12-01T13:28:07.879Z id iv_history
+2026-12-01T13:28:12.556Z texts 
+2026-12-01T13:28:13.180Z shot TC-086-recent
+2026-12-01T13:28:14.021Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:28:15.121Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:28:16.213Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:28:17.229Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:28:18.197Z els 
+2026-12-01T13:28:18.586Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:28:19.872Z els 
+2026-12-01T13:28:20.864Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:28:22.160Z els 
+2026-12-01T13:28:22.597Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:28:23.913Z els 
+2026-12-01T13:28:24.493Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:28:25.761Z els 
+2026-12-01T13:28:26.330Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:28:27.630Z els 
+2026-12-01T13:28:28.004Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:28:29.184Z shot TC-087-recent-bottom
+2026-12-01T13:28:35.619Z run-log set TC-086 Pass
+2026-12-01T13:28:35.756Z case TC-087
+2026-12-01T13:28:35.882Z run-log set TC-087 Pass
+2026-12-01T13:28:36.020Z case TC-088
+2026-12-01T13:28:36.162Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:28:37.274Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:28:38.319Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:28:39.383Z els style_name
+2026-12-01T13:28:39.843Z els tv_model
+2026-12-01T13:28:40.297Z tap 450 655
+2026-12-01T13:28:44.914Z texts 
+2026-12-01T13:28:45.326Z shot TC-088-tagtap
+2026-12-01T13:28:46.151Z id back_button
+2026-12-01T13:28:48.708Z texts 
+2026-12-01T13:28:49.185Z els btn_action_container
+2026-12-01T13:28:49.616Z tap 916 731
+2026-12-01T13:28:54.214Z texts 
+2026-12-01T13:28:54.660Z shot TC-088-view
+2026-12-01T13:28:55.499Z id back_button
+2026-12-01T13:28:58.656Z texts 
+2026-12-01T13:28:59.128Z id btnMultiselect
+2026-12-01T13:29:02.622Z texts 
+2026-12-01T13:29:03.242Z els task_check_box
+2026-12-01T13:29:03.699Z els text_delete
+2026-12-01T13:29:04.124Z els task_check_box
+2026-12-01T13:29:04.691Z tap 967 534
+2026-12-01T13:29:06.330Z els task_check_box
+2026-12-01T13:29:06.993Z els tv_model
+2026-12-01T13:29:07.714Z shot TC-088-ticked
+2026-12-01T13:29:08.499Z els Select All
+2026-12-01T13:29:09.124Z id btnCancelMultiselect
+2026-12-01T13:29:12.640Z texts 
+2026-12-01T13:29:13.348Z els task_check_box
+2026-12-01T13:29:19.579Z run-log set TC-088 Fail
+2026-12-01T13:29:19.716Z case TC-089
+2026-12-01T13:29:19.860Z tap 916 1103
+2026-12-01T13:29:24.459Z texts 
+2026-12-01T13:29:24.909Z back 
+2026-12-01T13:29:27.647Z texts 
+2026-12-01T13:29:28.033Z shot TC-089-b1
+2026-12-01T13:29:28.834Z id btnMultiselect
+2026-12-01T13:29:32.306Z tap 967 906
+2026-12-01T13:29:34.260Z els task_check_box
+2026-12-01T13:29:34.910Z back 
+2026-12-01T13:29:37.247Z texts 
+2026-12-01T13:29:37.880Z els task_check_box
+2026-12-01T13:29:38.594Z shot TC-089-b2
+2026-12-01T13:29:39.406Z back 
+2026-12-01T13:29:43.181Z texts 
+2026-12-01T13:29:43.463Z shot TC-089-b3
+2026-12-01T13:29:44.112Z back 
+2026-12-01T13:29:47.926Z texts 
+2026-12-01T13:29:48.314Z shot TC-089-b4
+2026-12-01T13:29:53.679Z scrollto Text To Video
+2026-12-01T13:29:55.883Z lbl Text To Video
+2026-12-01T13:30:01.534Z tapif Try It Now
+2026-12-01T13:30:07.050Z id iv_history
+2026-12-01T13:30:11.666Z id btnBack
+2026-12-01T13:30:14.283Z texts 
+2026-12-01T13:30:14.599Z shot TC-089-s12
+2026-12-01T13:30:15.254Z els home
+2026-12-01T13:30:15.626Z els back
+2026-12-01T13:30:22.213Z id iv_home
+2026-12-01T13:30:25.800Z texts 
+2026-12-01T13:30:26.242Z shot TC-089-s13
+2026-12-01T13:30:27.446Z run-log set TC-089 Pass
+2026-12-01T13:30:31.056Z case TC-090
+2026-12-01T13:30:31.198Z scrollto Text to Image
+2026-12-01T13:30:33.472Z lbl Text to Image
+2026-12-01T13:30:39.191Z tapif Try It Now
+2026-12-01T13:30:43.572Z texts 
+2026-12-01T13:30:43.993Z els history
+2026-12-01T13:30:44.252Z shot TC-090-tool
+2026-12-01T13:30:48.685Z id iv_history
+2026-12-01T13:30:53.289Z texts 
+2026-12-01T13:30:53.695Z source 
+2026-12-01T13:30:54.084Z els 
+2026-12-01T13:30:54.348Z shot TC-090-recent
+2026-12-01T13:31:02.446Z run-log set TC-090 Pass
+2026-12-01T13:31:02.583Z case TC-091
+2026-12-01T13:31:02.722Z tap 281 879
+2026-12-01T13:31:07.319Z texts 
+2026-12-01T13:31:07.717Z els 
+2026-12-01T13:31:08.164Z shot TC-091-preview
+2026-12-01T13:31:12.659Z id iv_close
+2026-12-01T13:31:16.735Z texts 
+2026-12-01T13:31:17.103Z shot TC-091-close
+2026-12-01T13:31:18.041Z els 
+2026-12-01T13:31:24.358Z id iv_chevron
+2026-12-01T13:31:26.892Z els iv_sticker
+2026-12-01T13:31:27.177Z id iv_chevron
+2026-12-01T13:31:29.774Z els iv_sticker
+2026-12-01T13:31:30.192Z id tv_manage
+2026-12-01T13:31:33.410Z texts 
+2026-12-01T13:31:33.838Z shot TC-091-manage
+2026-12-01T13:31:34.735Z lbl Select All
+2026-12-01T13:31:38.001Z texts 
+2026-12-01T13:31:38.431Z lbl Deselect All
+2026-12-01T13:31:41.666Z texts 
+2026-12-01T13:31:42.115Z lbl Cancel
+2026-12-01T13:31:45.334Z texts 
+2026-12-01T13:31:48.687Z tap 1004 572
+2026-12-01T13:31:53.218Z texts 
+2026-12-01T13:31:53.570Z shot TC-091-copy
+2026-12-01T13:32:00.856Z lbl Clear
+2026-12-01T13:32:02.645Z hidekb 
+2026-12-01T13:32:03.142Z texts 
+2026-12-01T13:32:03.549Z run-log set TC-091 Pass
+2026-12-01T13:32:08.029Z els iv_close
+2026-12-01T13:32:08.436Z id iv_close
+2026-12-01T13:32:11.976Z texts 
+2026-12-01T13:32:17.613Z case TC-092
+2026-12-01T13:32:17.755Z scrollto Text to Image
+2026-12-01T13:32:19.863Z lbl Text to Image
+2026-12-01T13:32:25.582Z id iv_history
+2026-12-01T13:32:30.239Z tap 281 879
+2026-12-01T13:32:34.736Z texts 
+2026-12-01T13:32:35.232Z back 
+2026-12-01T13:32:37.533Z texts 
+2026-12-01T13:32:37.912Z shot TC-092-b1
+2026-12-01T13:32:38.796Z back 
+2026-12-01T13:32:41.188Z texts 
+2026-12-01T13:32:41.595Z shot TC-092-b2
+2026-12-01T13:32:42.244Z back 
+2026-12-01T13:32:46.046Z texts 
+2026-12-01T13:32:46.564Z shot TC-092-b3
+2026-12-01T13:32:51.537Z lbl Text to Image
+2026-12-01T13:32:57.107Z id iv_history
+2026-12-01T13:33:01.572Z id iv_close
+2026-12-01T13:33:04.040Z texts 
+2026-12-01T13:33:04.546Z shot TC-092-s9
+2026-12-01T13:33:05.771Z id iv_close
+2026-12-01T13:33:09.442Z texts 
+2026-12-01T13:33:09.937Z shot TC-092-s10
+2026-12-01T13:33:15.378Z scrollto Text to Image
+2026-12-01T13:33:17.556Z lbl Text to Image
+2026-12-01T13:33:23.264Z id iv_history
+2026-12-01T13:33:27.882Z id iv_close
+2026-12-01T13:33:30.484Z texts 
+2026-12-01T13:33:30.931Z shot TC-092-s9
+2026-12-01T13:33:31.559Z id iv_close
+2026-12-01T13:33:35.111Z texts 
+2026-12-01T13:33:35.718Z shot TC-092-s10
+2026-12-01T13:33:40.710Z run-log set TC-092 Pass
+2026-12-01T13:33:44.035Z case TC-093
+2026-12-01T13:33:44.174Z tap 757 2118
+2026-12-01T13:33:47.771Z texts 
+2026-12-01T13:33:48.278Z shot TC-093-projects
+2026-12-01T13:33:52.193Z lbl Project 12-01(2)
+2026-12-01T13:34:00.836Z tapif Got it
+2026-12-01T13:34:01.819Z texts 
+2026-12-01T13:34:02.644Z shot TC-093-editor
+2026-12-01T13:34:10.093Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:34:12.184Z els AI Magic
+2026-12-01T13:34:13.071Z texts 
+2026-12-01T13:34:17.228Z tap 619 2200
+2026-12-01T13:34:21.340Z texts 
+2026-12-01T13:34:21.766Z shot TC-093-aimagic
+2026-12-01T13:34:27.272Z els Image to Video
+2026-12-01T13:34:27.708Z lbl Image to Video
+2026-12-01T13:34:33.308Z tapif Try It Now
+2026-12-01T13:34:37.838Z texts 
+2026-12-01T13:34:38.282Z shot TC-093-tool
+2026-12-01T13:34:39.025Z id ivHistory
+2026-12-01T13:34:43.787Z texts 
+2026-12-01T13:34:44.318Z shot TC-093-recent
+2026-12-01T13:34:45.227Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:34:46.289Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:34:47.157Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:34:48.095Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:34:48.979Z els 
+2026-12-01T13:34:49.484Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:34:50.757Z els 
+2026-12-01T13:34:51.573Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:34:52.842Z els 
+2026-12-01T13:34:53.549Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:34:54.842Z els 
+2026-12-01T13:34:55.658Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:34:56.963Z els 
+2026-12-01T13:34:57.371Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:34:58.665Z els 
+2026-12-01T13:34:59.097Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:35:00.283Z shot TC-094-bottom
+2026-12-01T13:35:07.900Z run-log set TC-093 Pass
+2026-12-01T13:35:08.045Z case TC-094
+2026-12-01T13:35:08.173Z run-log set TC-094 Pass
+2026-12-01T13:35:08.311Z case TC-095
+2026-12-01T13:35:08.455Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:35:09.503Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:35:10.644Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:35:11.716Z els style_name
+2026-12-01T13:35:12.079Z els tv_model
+2026-12-01T13:35:12.489Z tap 450 1027
+2026-12-01T13:35:17.029Z texts 
+2026-12-01T13:35:17.479Z shot TC-095-tagtap
+2026-12-01T13:35:18.725Z id back_button
+2026-12-01T13:35:21.274Z texts 
+2026-12-01T13:35:21.718Z els btn_action_container
+2026-12-01T13:35:22.130Z tap 916 1103
+2026-12-01T13:35:26.765Z texts 
+2026-12-01T13:35:27.183Z shot TC-095-view
+2026-12-01T13:35:28.442Z id back_button
+2026-12-01T13:35:31.012Z texts 
+2026-12-01T13:35:31.400Z id btnMultiselect
+2026-12-01T13:35:34.912Z texts 
+2026-12-01T13:35:35.539Z els task_check_box
+2026-12-01T13:35:36.030Z els text_delete
+2026-12-01T13:35:36.503Z els task_check_box
+2026-12-01T13:35:36.919Z tap 967 906
+2026-12-01T13:35:38.714Z els task_check_box
+2026-12-01T13:35:39.292Z els tv_model
+2026-12-01T13:35:39.946Z shot TC-095-ticked
+2026-12-01T13:35:40.793Z els Select All
+2026-12-01T13:35:41.398Z id btnCancelMultiselect
+2026-12-01T13:35:44.913Z texts 
+2026-12-01T13:35:45.630Z els task_check_box
+2026-12-01T13:35:51.020Z run-log set TC-095 Fail
+2026-12-01T13:35:55.160Z case TC-096
+2026-12-01T13:35:55.299Z id btnBack
+2026-12-01T13:35:59.919Z texts 
+2026-12-01T13:36:00.441Z tap 202 976
+2026-12-01T13:36:06.076Z shot TC-096-picker
+2026-12-01T13:36:14.092Z do tap 860 800 ;; wait 5 ;; id etPrompt ;; type The bicycle rolls slowly along the 
+2026-12-01T13:36:14.093Z tap 860 800
+2026-12-01T13:36:14.821Z wait 5
+2026-12-01T13:36:19.845Z id etPrompt
+2026-12-01T13:36:20.474Z type The bicycle rolls slowly along the street
+2026-12-01T13:36:22.313Z hidekb 
+2026-12-01T13:36:22.467Z id tvModelName
+2026-12-01T13:36:22.714Z wait 3
+2026-12-01T13:36:25.743Z scrollto Vidu Q2
+2026-12-01T13:36:27.588Z lbl Vidu Q2
+2026-12-01T13:36:27.835Z wait 3
+2026-12-01T13:36:30.870Z els tvModelName
+2026-12-01T13:36:31.248Z shot TC-096-before-generate
+2026-12-01T13:36:32.034Z texts 
+2026-12-01T13:36:37.121Z id tvGenerateLabel
+2026-12-01T13:36:46.313Z texts 
+2026-12-01T13:36:46.881Z shot TC-096-generated
+2026-12-01T13:36:53.590Z texts 
+2026-12-01T13:37:09.121Z texts 
+2026-12-01T13:37:24.606Z texts 
+2026-12-01T13:37:40.090Z texts 
+2026-12-01T13:37:55.601Z texts 
+2026-12-01T13:38:02.162Z shot TC-096-s7
+2026-12-01T13:38:02.986Z els btn_action_container
+2026-12-01T13:38:03.409Z tap 916 731
+2026-12-01T13:38:08.972Z texts 
+2026-12-01T13:38:09.382Z shot TC-096-s8
+2026-12-01T13:38:10.501Z id back_button
+2026-12-01T13:38:13.666Z texts 
+2026-12-01T13:38:14.221Z id btnBack
+2026-12-01T13:38:17.813Z texts 
+2026-12-01T13:38:18.435Z shot TC-096-s10
+2026-12-01T13:38:22.201Z id ivBack
+2026-12-01T13:38:26.753Z tapif Leave
+2026-12-01T13:38:27.912Z texts 
+2026-12-01T13:38:28.649Z shot TC-096-s11
+2026-12-01T13:38:36.982Z run-log set TC-096 Pass
+2026-12-01T13:38:43.066Z case TC-097
+2026-12-01T13:38:43.577Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:38:45.736Z els AI Magic
+2026-12-01T13:38:46.705Z tap 572 2200
+2026-12-01T13:38:50.573Z lbl Image to Video
+2026-12-01T13:38:56.172Z tapif Try It Now
+2026-12-01T13:38:58.573Z texts 
+2026-12-01T13:38:59.286Z id ivHistory
+2026-12-01T13:39:03.988Z tap 916 1103
+2026-12-01T13:39:08.664Z texts 
+2026-12-01T13:39:09.049Z back 
+2026-12-01T13:39:11.359Z texts 
+2026-12-01T13:39:11.947Z shot TC-097-b1
+2026-12-01T13:39:12.791Z id btnMultiselect
+2026-12-01T13:39:16.313Z tap 967 906
+2026-12-01T13:39:18.070Z els task_check_box
+2026-12-01T13:39:18.468Z back 
+2026-12-01T13:39:20.818Z texts 
+2026-12-01T13:39:21.432Z els task_check_box
+2026-12-01T13:39:22.081Z shot TC-097-b2
+2026-12-01T13:39:22.910Z back 
+2026-12-01T13:39:26.265Z texts 
+2026-12-01T13:39:26.847Z shot TC-097-b3
+2026-12-01T13:39:27.632Z back 
+2026-12-01T13:39:30.988Z texts 
+2026-12-01T13:39:31.936Z shot TC-097-b4
+2026-12-01T13:39:40.087Z texts 
+2026-12-01T13:39:41.036Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:39:43.141Z els AI Magic
+2026-12-01T13:39:44.044Z tap 572 2200
+2026-12-01T13:39:48.008Z lbl Image to Video
+2026-12-01T13:39:53.611Z tapif Try It Now
+2026-12-01T13:39:56.181Z texts 
+2026-12-01T13:39:56.791Z id ivHistory
+2026-12-01T13:40:01.520Z tap 916 731
+2026-12-01T13:40:06.265Z texts 
+2026-12-01T13:40:06.698Z back 
+2026-12-01T13:40:09.460Z texts 
+2026-12-01T13:40:10.001Z shot TC-097-view12-back
+2026-12-01T13:40:10.836Z id btnBack
+2026-12-01T13:40:13.401Z texts 
+2026-12-01T13:40:14.060Z shot TC-097-s16
+2026-12-01T13:40:14.839Z id ivBack
+2026-12-01T13:40:19.395Z texts 
+2026-12-01T13:40:20.359Z shot TC-097-s17
+2026-12-01T13:40:27.284Z run-log set TC-097 Pass
+2026-12-01T13:40:31.794Z case TC-098
+2026-12-01T13:40:31.942Z shot TC-098-sheet
+2026-12-01T13:40:33.345Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:40:35.524Z els AI Magic
+2026-12-01T13:40:36.303Z tap 572 2200
+2026-12-01T13:40:40.257Z lbl Text to Video
+2026-12-01T13:40:45.886Z tapif Try It Now
+2026-12-01T13:40:48.222Z texts 
+2026-12-01T13:40:48.645Z shot TC-098-tool
+2026-12-01T13:40:50.069Z id iv_history
+2026-12-01T13:40:54.456Z texts 
+2026-12-01T13:40:54.772Z shot TC-098-recent
+2026-12-01T13:40:56.244Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:40:57.204Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:40:58.296Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:40:59.394Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:41:00.424Z els 
+2026-12-01T13:41:01.648Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:41:02.932Z els 
+2026-12-01T13:41:03.809Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:41:05.140Z els 
+2026-12-01T13:41:05.647Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:41:07.012Z els 
+2026-12-01T13:41:07.932Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:41:09.268Z els 
+2026-12-01T13:41:10.219Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:41:11.503Z els 
+2026-12-01T13:41:12.415Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:41:13.689Z shot TC-099-bottom
+2026-12-01T13:41:18.344Z els label
+2026-12-01T13:41:21.992Z els Video
+2026-12-01T13:41:23.047Z els Image
+2026-12-01T13:41:27.012Z shot TC-098-state
+2026-12-01T13:41:35.913Z tap 572 2200
+2026-12-01T13:41:40.012Z source 
+2026-12-01T13:41:43.861Z source 
+2026-12-01T13:41:51.114Z tap 345 1730
+2026-12-01T13:41:56.719Z tapif Try It Now
+2026-12-01T13:41:59.105Z texts 
+2026-12-01T13:41:59.506Z shot TC-098-tool
+2026-12-01T13:42:00.134Z id iv_history
+2026-12-01T13:42:04.750Z texts 
+2026-12-01T13:42:05.439Z shot TC-098-recent
+2026-12-01T13:42:06.259Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:42:07.300Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:42:08.350Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:42:09.497Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:42:10.559Z els 
+2026-12-01T13:42:11.012Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:42:12.292Z els 
+2026-12-01T13:42:13.266Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:42:14.477Z els 
+2026-12-01T13:42:15.084Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:42:16.261Z els 
+2026-12-01T13:42:16.648Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:42:18.007Z els 
+2026-12-01T13:42:18.383Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:42:19.734Z els 
+2026-12-01T13:42:20.119Z fingerdrag 540 1900 540 800 10
+2026-12-01T13:42:21.377Z shot TC-099-bottom
+2026-12-01T13:42:27.761Z run-log set TC-098 Pass
+2026-12-01T13:42:27.900Z case TC-099
+2026-12-01T13:42:28.028Z run-log set TC-099 Pass
+2026-12-01T13:42:28.167Z case TC-100
+2026-12-01T13:42:28.308Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:42:29.278Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:42:30.339Z fingerdrag 540 700 540 1900 8
+2026-12-01T13:42:31.432Z els style_name
+2026-12-01T13:42:31.769Z els tv_model
+2026-12-01T13:42:32.190Z tap 450 655
+2026-12-01T13:42:36.806Z texts 
+2026-12-01T13:42:37.238Z shot TC-100-tagtap
+2026-12-01T13:42:38.033Z id back_button
+2026-12-01T13:42:40.611Z texts 
+2026-12-01T13:42:41.081Z els btn_action_container
+2026-12-01T13:42:41.728Z tap 916 731
+2026-12-01T13:42:46.321Z texts 
+2026-12-01T13:42:46.709Z shot TC-100-view
+2026-12-01T13:42:47.503Z id back_button
+2026-12-01T13:42:50.055Z texts 
+2026-12-01T13:42:50.516Z id btnMultiselect
+2026-12-01T13:42:54.004Z texts 
+2026-12-01T13:42:54.632Z els task_check_box
+2026-12-01T13:42:55.035Z els text_delete
+2026-12-01T13:42:55.431Z els task_check_box
+2026-12-01T13:42:55.862Z tap 967 534
+2026-12-01T13:42:57.726Z els task_check_box
+2026-12-01T13:42:58.202Z els tv_model
+2026-12-01T13:42:58.605Z shot TC-100-ticked
+2026-12-01T13:42:59.395Z els Select All
+2026-12-01T13:42:59.828Z id btnCancelMultiselect
+2026-12-01T13:43:03.315Z texts 
+2026-12-01T13:43:04.024Z els task_check_box
+2026-12-01T13:43:08.771Z run-log set TC-100 Fail
+2026-12-01T13:43:14.456Z case TC-101
+2026-12-01T13:43:14.602Z id btnBack
+2026-12-01T13:43:17.173Z id iv_home
+2026-12-01T13:43:20.776Z texts 
+2026-12-01T13:43:21.567Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:43:23.703Z els AI Magic
+2026-12-01T13:43:25.029Z tap 572 2200
+2026-12-01T13:43:29.181Z tap 345 1730
+2026-12-01T13:43:34.649Z tapif Try It Now
+2026-12-01T13:43:37.053Z texts 
+2026-12-01T13:43:37.444Z do id etv_input ;; type A red kite flying over a sunny beach ;; hidekb ;; id tv_mod
+2026-12-01T13:43:37.445Z id etv_input
+2026-12-01T13:43:37.908Z type A red kite flying over a sunny beach
+2026-12-01T13:43:39.695Z hidekb 
+2026-12-01T13:43:39.827Z id tv_model_name
+2026-12-01T13:43:40.601Z wait 3
+2026-12-01T13:43:43.651Z scrollto Wan 2.7
+2026-12-01T13:43:43.939Z lbl Wan 2.7
+2026-12-01T13:43:44.480Z wait 3
+2026-12-01T13:43:47.527Z els tv_model_name
+2026-12-01T13:43:47.791Z els tv_generate_amount
+2026-12-01T13:43:48.059Z shot TC-101-before-generate
+2026-12-01T13:43:52.717Z texts 
+2026-12-01T13:43:53.247Z id tv_generate_label
+2026-12-01T13:44:02.822Z texts 
+2026-12-01T13:44:03.533Z shot TC-101-generated
+2026-12-01T13:44:04.264Z texts 
+2026-12-01T13:44:19.910Z texts 
+2026-12-01T13:44:35.414Z texts 
+2026-12-01T13:44:50.878Z texts 
+2026-12-01T13:45:06.364Z texts 
+2026-12-01T13:45:21.862Z texts 
+2026-12-01T13:45:37.352Z texts 
+2026-12-01T13:45:52.816Z texts 
+2026-12-01T13:45:57.348Z shot TC-101-s7
+2026-12-01T13:45:58.140Z tap 916 731
+2026-12-01T13:46:03.779Z texts 
+2026-12-01T13:46:04.168Z shot TC-101-s8
+2026-12-01T13:46:05.081Z id back_button
+2026-12-01T13:46:07.683Z texts 
+2026-12-01T13:46:08.113Z id btnBack
+2026-12-01T13:46:11.684Z texts 
+2026-12-01T13:46:12.702Z shot TC-101-s10
+2026-12-01T13:46:20.289Z run-log set TC-101 Fail
+2026-12-01T13:46:23.230Z case TC-102
+2026-12-01T13:46:23.372Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:46:25.532Z els AI Magic
+2026-12-01T13:46:26.285Z tap 572 2200
+2026-12-01T13:46:30.273Z tap 345 1730
+2026-12-01T13:46:35.704Z tapif Try It Now
+2026-12-01T13:46:38.098Z texts 
+2026-12-01T13:46:38.530Z id iv_history
+2026-12-01T13:46:43.175Z tap 916 1103
+2026-12-01T13:46:47.992Z texts 
+2026-12-01T13:46:48.404Z back 
+2026-12-01T13:46:50.740Z texts 
+2026-12-01T13:46:51.309Z shot TC-102-b1
+2026-12-01T13:46:52.120Z id btnMultiselect
+2026-12-01T13:46:55.632Z tap 967 906
+2026-12-01T13:46:57.549Z els task_check_box
+2026-12-01T13:46:58.197Z back 
+2026-12-01T13:47:00.533Z texts 
+2026-12-01T13:47:01.065Z els task_check_box
+2026-12-01T13:47:01.519Z shot TC-102-b2
+2026-12-01T13:47:02.300Z back 
+2026-12-01T13:47:06.086Z texts 
+2026-12-01T13:47:06.443Z shot TC-102-b3
+2026-12-01T13:47:07.061Z back 
+2026-12-01T13:47:10.841Z texts 
+2026-12-01T13:47:11.609Z shot TC-102-b4
+2026-12-01T13:47:16.814Z texts 
+2026-12-01T13:47:17.755Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:47:19.820Z els AI Magic
+2026-12-01T13:47:20.641Z tap 572 2200
+2026-12-01T13:47:24.723Z tap 345 1730
+2026-12-01T13:47:30.176Z tapif Try It Now
+2026-12-01T13:47:32.586Z texts 
+2026-12-01T13:47:33.001Z id iv_history
+2026-12-01T13:47:37.559Z id btnBack
+2026-12-01T13:47:40.118Z texts 
+2026-12-01T13:47:40.406Z shot TC-102-s16
+2026-12-01T13:47:41.028Z id iv_home
+2026-12-01T13:47:44.626Z texts 
+2026-12-01T13:47:45.261Z shot TC-102-s17
+2026-12-01T13:47:51.989Z run-log set TC-102 Pass
+2026-12-01T13:47:55.790Z case TC-103
+2026-12-01T13:47:55.935Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:47:58.056Z els AI Magic
+2026-12-01T13:47:58.952Z tap 572 2200
+2026-12-01T13:48:02.835Z tap 740 1730
+2026-12-01T13:48:08.461Z tapif Try It Now
+2026-12-01T13:48:10.872Z texts 
+2026-12-01T13:48:11.250Z shot TC-103-tool
+2026-12-01T13:48:11.901Z id iv_history
+2026-12-01T13:48:16.497Z texts 
+2026-12-01T13:48:16.894Z source 
+2026-12-01T13:48:17.250Z shot TC-103-recent
+2026-12-01T13:48:24.088Z run-log set TC-103 Pass
+2026-12-01T13:48:24.233Z case TC-104
+2026-12-01T13:48:24.370Z tap 281 879
+2026-12-01T13:48:28.923Z texts 
+2026-12-01T13:48:29.329Z els 
+2026-12-01T13:48:29.726Z shot TC-104-preview
+2026-12-01T13:48:36.754Z id iv_close
+2026-12-01T13:48:40.833Z texts 
+2026-12-01T13:48:41.199Z shot TC-104-close
+2026-12-01T13:48:42.099Z id iv_chevron
+2026-12-01T13:48:45.285Z els iv_sticker
+2026-12-01T13:48:45.563Z id iv_chevron
+2026-12-01T13:48:48.746Z els iv_sticker
+2026-12-01T13:48:49.071Z id tv_manage
+2026-12-01T13:48:52.295Z lbl Select All
+2026-12-01T13:48:55.579Z texts 
+2026-12-01T13:48:55.997Z lbl Deselect All
+2026-12-01T13:48:59.199Z texts 
+2026-12-01T13:48:59.508Z lbl Cancel
+2026-12-01T13:49:02.779Z texts 
+2026-12-01T13:49:03.155Z tap 1004 572
+2026-12-01T13:49:07.702Z texts 
+2026-12-01T13:49:08.073Z lbl Clear
+2026-12-01T13:49:08.676Z hidekb 
+2026-12-01T13:49:09.081Z texts 
+2026-12-01T13:49:13.433Z run-log set TC-104 Pass
+2026-12-01T13:49:17.271Z texts 
+2026-12-01T13:49:17.717Z id iv_close
+2026-12-01T13:49:21.190Z texts 
+2026-12-01T13:49:25.240Z texts 
+2026-12-01T13:49:26.143Z case TC-105
+2026-12-01T13:49:26.287Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:49:28.309Z els AI Magic
+2026-12-01T13:49:29.282Z tap 572 2200
+2026-12-01T13:49:33.536Z tap 740 1730
+2026-12-01T13:49:39.024Z tapif Try It Now
+2026-12-01T13:49:41.389Z texts 
+2026-12-01T13:49:41.817Z els EditText
+2026-12-01T13:49:42.233Z els -i generate
+2026-12-01T13:49:42.632Z els Generate
+2026-12-01T13:49:46.860Z id et_prompt
+2026-12-01T13:49:47.487Z type A yellow umbrella on a rainy street, photoreal
+2026-12-01T13:49:49.776Z hidekb 
+2026-12-01T13:49:50.152Z shot TC-105-before
+2026-12-01T13:49:50.835Z id btn_generate
+2026-12-01T13:50:02.031Z texts 
+2026-12-01T13:50:02.683Z shot TC-105-result
+2026-12-01T13:50:19.650Z els Image to Video
+2026-12-01T13:50:20.208Z els Generate
+2026-12-01T13:50:20.728Z shot TC-105-result2
+2026-12-01T13:50:28.136Z tap 78 157
+2026-12-01T13:50:31.781Z texts 
+2026-12-01T13:50:32.209Z id iv_history
+2026-12-01T13:50:36.786Z texts 
+2026-12-01T13:50:37.101Z source 
+2026-12-01T13:50:37.352Z shot TC-105-s6
+2026-12-01T13:50:48.161Z els tv_date
+2026-12-01T13:50:48.519Z fingerdrag 540 1800 540 900 8
+2026-12-01T13:50:50.667Z els iv_sticker
+2026-12-01T13:50:51.065Z els tv_prompt
+2026-12-01T13:50:55.129Z shot TC-105-s6b
+2026-12-01T13:50:56.191Z tap 281 1913
+2026-12-01T13:51:00.743Z texts 
+2026-12-01T13:51:01.076Z shot TC-105-s7
+2026-12-01T13:51:02.337Z id iv_close
+2026-12-01T13:51:06.373Z texts 
+2026-12-01T13:51:06.790Z shot TC-105-s8
+2026-12-01T13:51:11.481Z els iv_close
+2026-12-01T13:51:11.869Z id iv_close
+2026-12-01T13:51:15.459Z texts 
+2026-12-01T13:51:15.875Z shot TC-105-s9
+2026-12-01T13:51:16.542Z id iv_close
+2026-12-01T13:51:21.125Z texts 
+2026-12-01T13:51:21.872Z shot TC-105-s10
+2026-12-01T13:51:33.464Z run-log set TC-105 Fail
+2026-12-01T13:51:37.959Z case TC-106
+2026-12-01T13:51:38.103Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:51:40.197Z els AI Magic
+2026-12-01T13:51:40.977Z tap 572 2200
+2026-12-01T13:51:44.889Z tap 740 1730
+2026-12-01T13:51:50.373Z tapif Try It Now
+2026-12-01T13:51:52.748Z texts 
+2026-12-01T13:51:53.163Z id iv_history
+2026-12-01T13:51:57.797Z tap 281 879
+2026-12-01T13:52:02.511Z texts 
+2026-12-01T13:52:02.952Z back 
+2026-12-01T13:52:05.296Z texts 
+2026-12-01T13:52:05.677Z shot TC-106-b1
+2026-12-01T13:52:06.637Z back 
+2026-12-01T13:52:09.027Z texts 
+2026-12-01T13:52:09.447Z shot TC-106-b2
+2026-12-01T13:52:10.112Z back 
+2026-12-01T13:52:13.956Z texts 
+2026-12-01T13:52:14.754Z shot TC-106-b3
+2026-12-01T13:52:19.544Z fingerdrag 1000 2230 200 2230 8
+2026-12-01T13:52:21.754Z els AI Magic
+2026-12-01T13:52:22.497Z tap 572 2200
+2026-12-01T13:52:26.527Z tap 740 1730
+2026-12-01T13:52:31.990Z tapif Try It Now
+2026-12-01T13:52:34.407Z texts 
+2026-12-01T13:52:34.797Z id iv_history
+2026-12-01T13:52:39.392Z id iv_close
+2026-12-01T13:52:42.908Z texts 
+2026-12-01T13:52:43.371Z shot TC-106-s13
+2026-12-01T13:52:44.024Z id iv_close
+2026-12-01T13:52:47.565Z texts 
+2026-12-01T13:52:48.500Z shot TC-106-s14
+2026-12-01T13:52:53.879Z run-log set TC-106 Pass
+2026-12-01T13:52:59.596Z lbl [AID]TimeLine_Home
+2026-12-01T13:53:04.906Z texts 
+2026-12-01T13:53:05.165Z tap 757 2118
+2026-12-01T13:53:08.552Z texts 
+2026-12-01T13:53:11.695Z id tv_close
+2026-12-01T13:53:13.246Z id tv_close
+2026-12-01T13:53:13.786Z texts 
+2026-12-01T13:53:14.426Z shot r2b-end
+2026-12-01T13:53:18.492Z pull-logs R2-b
+2026-12-01T13:54:44.864Z restart 
+2026-12-01T13:54:52.429Z logcat start
+2026-12-01T13:55:01.836Z build 
+2026-12-01T13:55:02.318Z status 
+2026-12-01T13:55:02.800Z shot R2c-start
+2026-12-01T13:55:03.604Z texts 
+2026-12-01T13:55:09.733Z case TC-107
+2026-12-01T13:55:09.872Z lbl Project 12-01(2)
+2026-12-01T13:55:16.537Z shot TC-107-editor
+2026-12-01T13:55:18.012Z els 
+2026-12-01T13:55:23.412Z tap 640 1590
+2026-12-01T13:55:26.363Z shot TC-107-selected
+2026-12-01T13:55:27.785Z texts 
+2026-12-01T13:55:32.423Z els 
+2026-12-01T13:55:33.393Z fingerdrag 950 2230 150 2230 10
+2026-12-01T13:55:35.697Z els 
+2026-12-01T13:55:39.162Z fingerdrag 900 2230 400 2230 10
+2026-12-01T13:55:41.497Z els tool_entry_label
+2026-12-01T13:55:45.165Z tap 682 2200
+2026-12-01T13:55:48.471Z shot TC-107-tools
+2026-12-01T13:55:49.893Z els 
+2026-12-01T13:55:53.029Z tap 740 1960
+2026-12-01T13:55:59.499Z shot TC-107-tti
+2026-12-01T13:56:00.149Z els 
+2026-12-01T13:56:03.335Z id iv_history
+2026-12-01T13:56:07.837Z shot TC-107-recent
+2026-12-01T13:56:08.809Z els 
+2026-12-01T13:56:16.309Z case TC-108
+2026-12-01T13:56:16.445Z tap 280 880
+2026-12-01T13:56:21.062Z shot TC-108-preview
+2026-12-01T13:56:22.162Z els 
+2026-12-01T13:56:28.137Z run-log set TC-107 Fail
+2026-12-01T13:56:28.271Z id iv_close
+2026-12-01T13:56:32.415Z shot TC-108-back
+2026-12-01T13:56:33.369Z texts 
+2026-12-01T13:56:40.166Z run-log set TC-108 Pass
+2026-12-01T13:56:40.300Z case TC-109
+2026-12-01T13:56:40.438Z id iv_close
+2026-12-01T13:56:44.079Z id et_prompt
+2026-12-01T13:56:44.738Z type A green teapot on a wooden table, photoreal
+2026-12-01T13:56:46.861Z hidekb 
+2026-12-01T13:56:48.286Z els tv_generate
+2026-12-01T13:56:48.747Z els tv_credit
+2026-12-01T13:56:49.166Z id btn_generate
+2026-12-01T13:56:52.770Z shot TC-109-generating
+2026-12-01T13:56:53.538Z waitfor Image to Video|Error|failed --timeout 120
+2026-12-01T13:56:54.063Z shot TC-109-done
+2026-12-01T13:56:54.734Z els 
+2026-12-01T13:57:23.065Z shot TC-109-result
+2026-12-01T13:57:24.266Z els 
+2026-12-01T13:57:30.205Z id iv_close
+2026-12-01T13:57:34.302Z texts 
+2026-12-01T13:57:34.728Z id iv_history
+2026-12-01T13:57:39.353Z shot TC-109-recent
+2026-12-01T13:57:40.279Z texts 
+2026-12-01T13:57:43.777Z scrollto A yellow umbrella on a rainy street, photoreal
+2026-12-01T13:57:45.790Z els 
+2026-12-01T13:57:49.650Z shot TC-109-recent-2
+2026-12-01T13:57:50.646Z tap 280 1300
+2026-12-01T13:57:55.289Z shot TC-109-view
+2026-12-01T13:57:56.432Z els 
+2026-12-01T13:57:56.881Z id iv_close
+2026-12-01T13:58:00.996Z texts 
+2026-12-01T13:58:01.374Z id iv_close
+2026-12-01T13:58:04.955Z texts 
+2026-12-01T13:58:05.342Z id iv_close
+2026-12-01T13:58:09.945Z shot TC-109-editor
+2026-12-01T13:58:11.369Z texts 
+2026-12-01T13:58:35.389Z run-log set TC-109 Fail
+2026-12-01T13:58:35.529Z case TC-110
+2026-12-01T13:58:35.669Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T13:58:35.670Z case TC-110
+2026-12-01T13:58:35.673Z tap 640 1590
+2026-12-01T13:58:36.542Z wait 2
+2026-12-01T13:58:38.580Z fingerdrag 950 2230 150 2230 10
+2026-12-01T13:58:39.685Z wait 1
+2026-12-01T13:58:40.729Z fingerdrag 900 2230 400 2230 10
+2026-12-01T13:58:41.858Z wait 1
+2026-12-01T13:58:42.899Z lbl Tools
+2026-12-01T13:58:44.058Z wait 2
+2026-12-01T13:58:46.102Z els label
+2026-12-01T13:58:46.194Z shot TC-110-tools
+2026-12-01T13:58:47.425Z tap 740 1960
+2026-12-01T13:58:47.613Z wait 6
+2026-12-01T13:58:53.665Z els tv_model_name
+2026-12-01T13:58:57.251Z id iv_history
+2026-12-01T13:59:01.870Z tap 280 880
+2026-12-01T13:59:06.319Z els btn_import_image
+2026-12-01T13:59:06.827Z back 
+2026-12-01T13:59:10.181Z texts 
+2026-12-01T13:59:10.578Z shot TC-110-b7
+2026-12-01T13:59:11.519Z back 
+2026-12-01T13:59:14.910Z texts 
+2026-12-01T13:59:15.249Z back 
+2026-12-01T13:59:20.072Z shot TC-110-b9
+2026-12-01T13:59:21.491Z texts 
+2026-12-01T13:59:26.361Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T13:59:26.363Z case TC-110
+2026-12-01T13:59:26.366Z tap 640 1590
+2026-12-01T13:59:27.185Z wait 2
+2026-12-01T13:59:29.217Z fingerdrag 950 2230 150 2230 10
+2026-12-01T13:59:30.353Z wait 1
+2026-12-01T13:59:31.388Z fingerdrag 900 2230 400 2230 10
+2026-12-01T13:59:32.552Z wait 1
+2026-12-01T13:59:33.587Z lbl Tools
+2026-12-01T13:59:34.816Z wait 2
+2026-12-01T13:59:36.869Z els label
+2026-12-01T13:59:36.946Z shot TC-110-tools
+2026-12-01T13:59:38.139Z tap 740 1960
+2026-12-01T13:59:38.308Z wait 6
+2026-12-01T13:59:44.370Z els tv_model_name
+2026-12-01T13:59:44.716Z id iv_history
+2026-12-01T13:59:49.356Z texts 
+2026-12-01T13:59:49.791Z id iv_close
+2026-12-01T13:59:53.405Z texts 
+2026-12-01T13:59:53.808Z id iv_close
+2026-12-01T13:59:58.413Z shot TC-110-b16
+2026-12-01T13:59:59.871Z texts 
+2026-12-01T14:00:06.442Z run-log set TC-110 Fail
+2026-12-01T14:00:06.585Z case TC-111
+2026-12-01T14:00:06.723Z tap 640 1714
+2026-12-01T14:00:10.100Z els tool_entry_label
+2026-12-01T14:00:11.640Z shot TC-111-pip
+2026-12-01T14:00:15.815Z fingerdrag 950 2230 150 2230 10
+2026-12-01T14:00:18.187Z fingerdrag 900 2230 400 2230 10
+2026-12-01T14:00:20.472Z els tool_entry_label
+2026-12-01T14:00:24.649Z lbl Tools
+2026-12-01T14:00:28.254Z shot TC-111-tools
+2026-12-01T14:00:29.680Z els label
+2026-12-01T14:00:32.854Z tap 641 1960
+2026-12-01T14:00:39.360Z shot TC-111-tti
+2026-12-01T14:00:40.043Z els tv_model_name
+2026-12-01T14:00:40.451Z id iv_history
+2026-12-01T14:00:45.037Z shot TC-111-recent
+2026-12-01T14:00:45.972Z texts 
+2026-12-01T14:00:58.142Z run-log set TC-111 Fail
+2026-12-01T14:00:58.278Z case TC-112
+2026-12-01T14:00:58.416Z tap 280 880
+2026-12-01T14:01:03.053Z shot TC-112-preview
+2026-12-01T14:01:04.167Z els btn_import_image
+2026-12-01T14:01:04.664Z id iv_close
+2026-12-01T14:01:08.713Z shot TC-112-back
+2026-12-01T14:01:09.651Z texts 
+2026-12-01T14:01:15.150Z run-log set TC-112 Pass
+2026-12-01T14:01:15.291Z case TC-113
+2026-12-01T14:01:15.430Z id iv_close
+2026-12-01T14:01:19.050Z id et_prompt
+2026-12-01T14:01:19.645Z clear et_prompt
+2026-12-01T14:01:21.056Z type A small brown owl on a mossy branch, photoreal
+2026-12-01T14:01:23.212Z hidekb 
+2026-12-01T14:01:24.616Z els et_prompt
+2026-12-01T14:01:25.046Z els tv_credit
+2026-12-01T14:01:25.461Z id btn_generate
+2026-12-01T14:02:06.162Z shot TC-113-result
+2026-12-01T14:02:07.522Z els 
+2026-12-01T14:02:11.075Z els iv_download
+2026-12-01T14:02:11.418Z id iv_close
+2026-12-01T14:02:15.354Z id iv_history
+2026-12-01T14:02:19.938Z scrollto A yellow umbrella on a rainy street, photoreal
+2026-12-01T14:02:22.035Z shot TC-113-recent
+2026-12-01T14:02:23.020Z els 
+2026-12-01T14:02:27.147Z tap 280 1100
+2026-12-01T14:02:31.622Z shot TC-113-view
+2026-12-01T14:02:32.870Z els btn_import_image
+2026-12-01T14:02:33.339Z id iv_close
+2026-12-01T14:02:37.441Z texts 
+2026-12-01T14:02:37.900Z id iv_close
+2026-12-01T14:02:41.449Z texts 
+2026-12-01T14:02:41.776Z id iv_close
+2026-12-01T14:02:46.383Z shot TC-113-editor
+2026-12-01T14:02:47.872Z texts 
+2026-12-01T14:02:48.794Z els btn_undo
+2026-12-01T14:02:58.550Z run-log set TC-113 Fail
+2026-12-01T14:02:58.687Z case TC-114
+2026-12-01T14:02:58.825Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T14:02:58.827Z case TC-114
+2026-12-01T14:02:58.829Z tap 640 1714
+2026-12-01T14:02:59.689Z wait 2
+2026-12-01T14:03:01.726Z fingerdrag 950 2230 150 2230 10
+2026-12-01T14:03:02.917Z wait 1
+2026-12-01T14:03:03.949Z fingerdrag 900 2230 400 2230 10
+2026-12-01T14:03:04.983Z wait 1
+2026-12-01T14:03:06.025Z lbl Tools
+2026-12-01T14:03:07.424Z wait 2
+2026-12-01T14:03:09.469Z els label
+2026-12-01T14:03:09.555Z shot TC-114-tools
+2026-12-01T14:03:10.739Z tap 641 1960
+2026-12-01T14:03:10.906Z wait 6
+2026-12-01T14:03:16.957Z els tv_model_name
+2026-12-01T14:03:17.283Z id iv_history
+2026-12-01T14:03:21.890Z tap 280 880
+2026-12-01T14:03:26.507Z els btn_import_image
+2026-12-01T14:03:26.872Z back 
+2026-12-01T14:03:30.210Z texts 
+2026-12-01T14:03:30.606Z shot TC-114-b7
+2026-12-01T14:03:31.574Z back 
+2026-12-01T14:03:34.960Z texts 
+2026-12-01T14:03:35.310Z back 
+2026-12-01T14:03:40.138Z shot TC-114-b9
+2026-12-01T14:03:41.608Z texts 
+2026-12-01T14:03:48.835Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T14:03:48.836Z case TC-114
+2026-12-01T14:03:48.840Z tap 640 1714
+2026-12-01T14:03:49.621Z wait 2
+2026-12-01T14:03:51.659Z fingerdrag 950 2230 150 2230 10
+2026-12-01T14:03:52.873Z wait 1
+2026-12-01T14:03:53.916Z fingerdrag 900 2230 400 2230 10
+2026-12-01T14:03:55.079Z wait 1
+2026-12-01T14:03:56.122Z lbl Tools
+2026-12-01T14:03:57.529Z wait 2
+2026-12-01T14:03:59.579Z els label
+2026-12-01T14:03:59.674Z shot TC-114-tools
+2026-12-01T14:04:00.874Z tap 641 1960
+2026-12-01T14:04:01.082Z wait 6
+2026-12-01T14:04:07.129Z els tv_model_name
+2026-12-01T14:04:07.498Z id iv_history
+2026-12-01T14:04:11.982Z texts 
+2026-12-01T14:04:12.412Z id iv_close
+2026-12-01T14:04:16.004Z texts 
+2026-12-01T14:04:16.453Z id iv_close
+2026-12-01T14:04:21.058Z shot TC-114-b16
+2026-12-01T14:04:22.495Z texts 
+2026-12-01T14:04:29.130Z run-log set TC-114 Fail
+2026-12-01T14:04:29.266Z case TC-115
+2026-12-01T14:04:29.404Z lbl [AID]TimeLine_Home
+2026-12-01T14:04:34.810Z texts 
+2026-12-01T14:04:35.404Z shot TC-115-launcher
+2026-12-01T14:04:41.259Z tap 153 1263
+2026-12-01T14:04:46.915Z texts 
+2026-12-01T14:04:47.216Z shot TC-115-tool
+2026-12-01T14:04:51.929Z lbl Try It Now
+2026-12-01T14:04:59.478Z waitfor Kling 4.0 --timeout 40
+2026-12-01T14:04:59.959Z shot TC-115-tool2
+2026-12-01T14:05:00.728Z els 
+2026-12-01T14:05:01.219Z id ivHistory
+2026-12-01T14:05:05.889Z shot TC-115-recent
+2026-12-01T14:05:06.833Z els 
+2026-12-01T14:05:14.435Z run-log set TC-115 Pass
+2026-12-01T14:05:14.570Z case TC-116
+2026-12-01T14:05:14.707Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:05:16.924Z shot TC-116-scroll1
+2026-12-01T14:05:17.828Z els 
+2026-12-01T14:05:18.254Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:05:20.468Z shot TC-116-scroll2
+2026-12-01T14:05:21.370Z els 
+2026-12-01T14:05:21.998Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:05:24.216Z shot TC-116-scroll3
+2026-12-01T14:05:25.123Z els 
+2026-12-01T14:05:33.503Z run-log set TC-116 Pass
+2026-12-01T14:05:33.638Z case TC-117
+2026-12-01T14:05:33.776Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:05:34.638Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:05:35.457Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:05:36.309Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:05:38.186Z els tv_model
+2026-12-01T14:05:38.593Z tap 440 655
+2026-12-01T14:05:43.227Z shot TC-117-tagtap
+2026-12-01T14:05:44.483Z texts 
+2026-12-01T14:05:48.293Z id back_button
+2026-12-01T14:05:51.857Z tap 916 731
+2026-12-01T14:05:56.620Z shot TC-117-view
+2026-12-01T14:05:57.903Z texts 
+2026-12-01T14:05:58.312Z id back_button
+2026-12-01T14:06:01.852Z els tv_model
+2026-12-01T14:06:02.401Z id btnMultiselect
+2026-12-01T14:06:05.930Z shot TC-117-edit
+2026-12-01T14:06:06.836Z els 
+2026-12-01T14:06:10.544Z tap 967 534
+2026-12-01T14:06:12.336Z els 
+2026-12-01T14:06:12.789Z shot TC-117-ticked
+2026-12-01T14:06:13.649Z id btnCancelMultiselect
+2026-12-01T14:06:17.168Z els 
+2026-12-01T14:06:17.788Z shot TC-117-cancel
+2026-12-01T14:06:26.240Z run-log set TC-117 Fail
+2026-12-01T14:06:26.376Z case TC-118
+2026-12-01T14:06:26.514Z id btnBack
+2026-12-01T14:06:30.889Z texts 
+2026-12-01T14:06:31.429Z shot TC-118-tool
+2026-12-01T14:06:38.351Z tap 202 976
+2026-12-01T14:06:44.093Z shot TC-118-picker
+2026-12-01T14:06:51.213Z tap 860 800
+2026-12-01T14:06:57.213Z id etPrompt
+2026-12-01T14:06:58.912Z type The bicycle rolls slowly along the street
+2026-12-01T14:07:00.964Z hidekb 
+2026-12-01T14:07:01.351Z id tvModelName
+2026-12-01T14:07:05.167Z scrollto Vidu Q2
+2026-12-01T14:07:07.339Z lbl Vidu Q2
+2026-12-01T14:07:10.867Z els tvModelName
+2026-12-01T14:07:11.380Z els tvGenerateLabel
+2026-12-01T14:07:12.046Z shot TC-118-before-generate
+2026-12-01T14:07:18.389Z id tvGenerateLabel
+2026-12-01T14:07:26.417Z shot TC-118-generated
+2026-12-01T14:07:27.340Z els 
+2026-12-01T14:07:27.944Z waitfor View --timeout 300
+2026-12-01T14:07:28.418Z els 
+2026-12-01T14:07:33.192Z els 
+2026-12-01T14:07:43.686Z els 
+2026-12-01T14:07:54.145Z els 
+2026-12-01T14:08:04.628Z els 
+2026-12-01T14:08:15.258Z els 
+2026-12-01T14:08:25.769Z els 
+2026-12-01T14:08:36.291Z els 
+2026-12-01T14:08:38.162Z shot TC-118-done
+2026-12-01T14:08:38.942Z els 
+2026-12-01T14:08:43.535Z tap 916 731
+2026-12-01T14:08:49.652Z shot TC-118-view
+2026-12-01T14:08:50.934Z texts 
+2026-12-01T14:08:51.293Z id back_button
+2026-12-01T14:08:54.865Z texts 
+2026-12-01T14:08:55.299Z id btnBack
+2026-12-01T14:08:58.853Z shot TC-118-tool-back
+2026-12-01T14:08:59.689Z texts 
+2026-12-01T14:09:00.251Z id ivBack
+2026-12-01T14:09:05.917Z shot TC-118-home
+2026-12-01T14:09:06.884Z texts 
+2026-12-01T14:09:12.745Z id tv_close
+2026-12-01T14:09:15.178Z texts 
+2026-12-01T14:09:15.646Z run-log set TC-118 Pass
+2026-12-01T14:09:21.012Z case TC-119
+2026-12-01T14:09:21.150Z tap 153 1263
+2026-12-01T14:09:26.951Z tapif Try It Now
+2026-12-01T14:09:32.047Z id ivHistory
+2026-12-01T14:09:36.703Z tap 916 731
+2026-12-01T14:09:41.434Z texts 
+2026-12-01T14:09:41.820Z back 
+2026-12-01T14:09:45.118Z els tv_model
+2026-12-01T14:09:45.545Z id btnMultiselect
+2026-12-01T14:09:49.076Z tap 967 534
+2026-12-01T14:09:50.862Z els task_check_box
+2026-12-01T14:09:51.294Z back 
+2026-12-01T14:09:53.617Z shot TC-119-b8
+2026-12-01T14:09:54.466Z els 
+2026-12-01T14:09:55.062Z back 
+2026-12-01T14:09:58.832Z texts 
+2026-12-01T14:09:59.353Z back 
+2026-12-01T14:10:02.677Z shot TC-119-b10
+2026-12-01T14:10:03.777Z texts 
+2026-12-01T14:10:07.532Z tap 153 1263
+2026-12-01T14:10:13.297Z tapif Try It Now
+2026-12-01T14:10:18.584Z id ivHistory
+2026-12-01T14:10:23.328Z els style_name
+2026-12-01T14:10:23.898Z id btnBack
+2026-12-01T14:10:27.453Z texts 
+2026-12-01T14:10:27.946Z id ivBack
+2026-12-01T14:10:33.566Z shot TC-119-b15
+2026-12-01T14:10:34.653Z texts 
+2026-12-01T14:10:41.030Z run-log set TC-119 Pass
+2026-12-01T14:10:41.165Z case TC-120
+2026-12-01T14:10:41.304Z tap 668 1562
+2026-12-01T14:10:48.238Z texts 
+2026-12-01T14:10:48.527Z tapif Try It Now
+2026-12-01T14:10:55.082Z shot TC-120-tool
+2026-12-01T14:10:55.770Z els 
+2026-12-01T14:10:59.462Z id iv_history
+2026-12-01T14:11:03.983Z shot TC-120-recent
+2026-12-01T14:11:04.828Z els 
+2026-12-01T14:11:05.441Z run-log set TC-120 Pass
+2026-12-01T14:11:05.577Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:11:07.813Z shot TC-121-scroll1
+2026-12-01T14:11:08.715Z els 
+2026-12-01T14:11:09.189Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:11:11.403Z shot TC-121-scroll2
+2026-12-01T14:11:12.246Z els 
+2026-12-01T14:11:21.349Z run-log set TC-120 Pass
+2026-12-01T14:11:21.487Z case TC-121
+2026-12-01T14:11:21.620Z run-log set TC-121 Pass
+2026-12-01T14:11:21.756Z case TC-122
+2026-12-01T14:11:21.896Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:11:22.826Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:11:23.674Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:11:25.555Z tap 440 655
+2026-12-01T14:11:30.323Z shot TC-122-tagtap
+2026-12-01T14:11:31.333Z texts 
+2026-12-01T14:11:35.731Z id back_button
+2026-12-01T14:11:39.869Z tap 916 731
+2026-12-01T14:11:44.436Z shot TC-122-view
+2026-12-01T14:11:45.469Z texts 
+2026-12-01T14:11:45.919Z id back_button
+2026-12-01T14:11:49.428Z els tv_model
+2026-12-01T14:11:50.032Z id btnMultiselect
+2026-12-01T14:11:53.568Z shot TC-122-edit
+2026-12-01T14:11:54.386Z els 
+2026-12-01T14:11:54.838Z tap 967 534
+2026-12-01T14:11:56.441Z els task_check_box
+2026-12-01T14:11:56.862Z shot TC-122-ticked
+2026-12-01T14:11:57.693Z id btnCancelMultiselect
+2026-12-01T14:12:01.187Z els 
+2026-12-01T14:12:01.784Z shot TC-122-cancel
+2026-12-01T14:12:09.771Z run-log set TC-122 Fail
+2026-12-01T14:12:09.907Z case TC-123
+2026-12-01T14:12:10.045Z id btnBack
+2026-12-01T14:12:13.576Z texts 
+2026-12-01T14:12:13.926Z id etv_input
+2026-12-01T14:12:14.467Z type A red kite flying over a sunny beach
+2026-12-01T14:12:16.534Z hidekb 
+2026-12-01T14:12:16.961Z id tv_model_name
+2026-12-01T14:12:20.479Z scrollto Wan 2.7
+2026-12-01T14:12:21.001Z lbl Wan 2.7
+2026-12-01T14:12:24.669Z els tv_model_name
+2026-12-01T14:12:25.113Z els tv_generate_amount
+2026-12-01T14:12:25.529Z shot TC-123-before-generate
+2026-12-01T14:12:30.303Z els etv_input
+2026-12-01T14:12:30.732Z id tv_generate_label
+2026-12-01T14:12:40.318Z shot TC-123-generated
+2026-12-01T14:12:41.128Z els 
+2026-12-01T14:12:41.732Z els 
+2026-12-01T14:12:52.345Z els 
+2026-12-01T14:13:02.989Z els 
+2026-12-01T14:13:13.544Z els 
+2026-12-01T14:13:24.137Z els 
+2026-12-01T14:13:34.791Z els 
+2026-12-01T14:13:45.457Z els 
+2026-12-01T14:13:56.087Z els 
+2026-12-01T14:14:06.550Z els 
+2026-12-01T14:14:17.017Z els 
+2026-12-01T14:14:27.537Z els 
+2026-12-01T14:14:38.037Z els 
+2026-12-01T14:14:48.513Z els 
+2026-12-01T14:14:49.356Z shot TC-123-done
+2026-12-01T14:14:50.098Z els 
+2026-12-01T14:14:53.256Z tap 916 731
+2026-12-01T14:14:59.003Z shot TC-123-view
+2026-12-01T14:14:59.815Z texts 
+2026-12-01T14:15:00.210Z id back_button
+2026-12-01T14:15:03.726Z texts 
+2026-12-01T14:15:04.283Z id btnBack
+2026-12-01T14:15:08.855Z shot TC-123-after-back
+2026-12-01T14:15:10.003Z texts 
+2026-12-01T14:15:18.826Z tapif Close
+2026-12-01T14:15:19.660Z run-log set TC-123 Fail
+2026-12-01T14:15:19.794Z case TC-124
+2026-12-01T14:15:19.930Z tap 668 1562
+2026-12-01T14:15:26.696Z tapif Try It Now
+2026-12-01T14:15:33.249Z id iv_history
+2026-12-01T14:15:37.892Z tap 916 731
+2026-12-01T14:15:42.689Z texts 
+2026-12-01T14:15:43.109Z back 
+2026-12-01T14:15:46.838Z els tv_model
+2026-12-01T14:15:47.331Z id btnMultiselect
+2026-12-01T14:15:50.836Z tap 967 534
+2026-12-01T14:15:52.711Z els task_check_box
+2026-12-01T14:15:53.118Z back 
+2026-12-01T14:15:55.448Z shot TC-124-b8
+2026-12-01T14:15:56.210Z els 
+2026-12-01T14:15:56.618Z back 
+2026-12-01T14:16:00.358Z texts 
+2026-12-01T14:16:00.637Z back 
+2026-12-01T14:16:04.435Z shot TC-124-b10
+2026-12-01T14:16:05.552Z texts 
+2026-12-01T14:16:09.428Z tap 668 1562
+2026-12-01T14:16:16.062Z tapif Try It Now
+2026-12-01T14:16:23.372Z id iv_history
+2026-12-01T14:16:27.991Z els style_name
+2026-12-01T14:16:28.580Z id btnBack
+2026-12-01T14:16:32.714Z texts 
+2026-12-01T14:16:33.046Z els 
+2026-12-01T14:16:33.463Z id iv_home
+2026-12-01T14:16:37.966Z shot TC-124-b15
+2026-12-01T14:16:39.063Z texts 
+2026-12-01T14:16:45.505Z run-log set TC-124 Pass
+2026-12-01T14:16:45.641Z case TC-125
+2026-12-01T14:16:45.778Z fingerdrag 950 1400 150 1400 10
+2026-12-01T14:16:49.141Z shot TC-125-shortcuts2
+2026-12-01T14:16:50.233Z texts 
+2026-12-01T14:16:56.886Z run-log set TC-125 Blocked
+2026-12-01T14:16:57.017Z run-log set TC-126 Blocked
+2026-12-01T14:16:57.147Z run-log set TC-127 Blocked
+2026-12-01T14:16:57.277Z run-log set TC-128 Blocked
+2026-12-01T14:16:57.413Z case TC-129
+2026-12-01T14:16:57.548Z fingerdrag 150 1400 950 1400 10
+2026-12-01T14:16:58.661Z scrollto AI-Powered Creation
+2026-12-01T14:17:03.816Z shot TC-129-home
+2026-12-01T14:17:05.074Z els 
+2026-12-01T14:17:09.309Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:17:11.508Z els 
+2026-12-01T14:17:12.595Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:17:14.569Z els 
+2026-12-01T14:17:15.092Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:17:17.239Z els 
+2026-12-01T14:17:17.663Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:17:19.870Z els 
+2026-12-01T14:17:23.491Z shot TC-129-row
+2026-12-01T14:17:24.679Z texts 
+2026-12-01T14:17:33.562Z id tv_home
+2026-12-01T14:17:37.290Z scrollto AI-Powered Creation
+2026-12-01T14:17:41.979Z els tv_smart_tools
+2026-12-01T14:17:42.525Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:17:44.704Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:17:46.982Z els 
+2026-12-01T14:17:47.542Z shot TC-129-row
+2026-12-01T14:17:52.306Z tap 689 1400
+2026-12-01T14:17:57.936Z texts 
+2026-12-01T14:17:58.261Z tapif Try It Now
+2026-12-01T14:18:02.795Z waitfor Kling 4.0 --timeout 40
+2026-12-01T14:18:03.267Z shot TC-129-tool
+2026-12-01T14:18:04.086Z id ivHistory
+2026-12-01T14:18:08.716Z shot TC-129-recent
+2026-12-01T14:18:09.658Z els 
+2026-12-01T14:18:16.649Z run-log set TC-129 Pass
+2026-12-01T14:18:16.786Z case TC-130
+2026-12-01T14:18:16.924Z shot TC-130-top
+2026-12-01T14:18:17.858Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:18:20.098Z shot TC-130-scroll1
+2026-12-01T14:18:21.009Z els 
+2026-12-01T14:18:21.627Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:18:23.839Z shot TC-130-scroll2
+2026-12-01T14:18:24.745Z els 
+2026-12-01T14:18:25.385Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:18:27.657Z shot TC-130-scroll3
+2026-12-01T14:18:28.598Z els 
+2026-12-01T14:18:37.361Z run-log set TC-130 Pass
+2026-12-01T14:18:37.495Z case TC-131
+2026-12-01T14:18:37.632Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:18:38.557Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:18:39.365Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:18:40.227Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:18:42.120Z tap 440 655
+2026-12-01T14:18:46.847Z shot TC-131-tagtap
+2026-12-01T14:18:48.095Z texts 
+2026-12-01T14:18:48.452Z id back_button
+2026-12-01T14:18:52.576Z tap 916 731
+2026-12-01T14:18:57.254Z shot TC-131-view
+2026-12-01T14:18:58.504Z texts 
+2026-12-01T14:18:58.952Z id back_button
+2026-12-01T14:19:02.501Z els tv_model
+2026-12-01T14:19:03.055Z id btnMultiselect
+2026-12-01T14:19:06.591Z shot TC-131-edit
+2026-12-01T14:19:07.489Z els 
+2026-12-01T14:19:08.055Z tap 967 534
+2026-12-01T14:19:09.802Z els task_check_box
+2026-12-01T14:19:10.330Z shot TC-131-ticked
+2026-12-01T14:19:11.206Z id btnCancelMultiselect
+2026-12-01T14:19:14.720Z els 
+2026-12-01T14:19:15.328Z shot TC-131-cancel
+2026-12-01T14:19:22.581Z run-log set TC-131 Fail
+2026-12-01T14:19:22.714Z case TC-132
+2026-12-01T14:19:22.851Z id btnBack
+2026-12-01T14:19:26.400Z texts 
+2026-12-01T14:19:26.938Z tap 202 976
+2026-12-01T14:19:32.656Z tap 860 800
+2026-12-01T14:19:38.456Z id etPrompt
+2026-12-01T14:19:40.171Z type The bicycle rolls slowly along the street
+2026-12-01T14:19:42.311Z hidekb 
+2026-12-01T14:19:42.718Z id tvModelName
+2026-12-01T14:19:46.523Z scrollto Vidu Q2
+2026-12-01T14:19:48.712Z lbl Vidu Q2
+2026-12-01T14:19:52.299Z els tvModelName
+2026-12-01T14:19:52.778Z shot TC-132-before-generate
+2026-12-01T14:19:59.843Z id tvGenerateLabel
+2026-12-01T14:20:06.894Z shot TC-132-generated
+2026-12-01T14:20:07.802Z els 
+2026-12-01T14:20:08.348Z els 
+2026-12-01T14:20:18.958Z els 
+2026-12-01T14:20:29.584Z els 
+2026-12-01T14:20:40.234Z els 
+2026-12-01T14:20:50.763Z els 
+2026-12-01T14:21:01.182Z els 
+2026-12-01T14:21:01.712Z shot TC-132-done
+2026-12-01T14:21:02.611Z els 
+2026-12-01T14:21:03.900Z tap 916 731
+2026-12-01T14:21:09.700Z shot TC-132-view
+2026-12-01T14:21:10.940Z texts 
+2026-12-01T14:21:11.288Z id back_button
+2026-12-01T14:21:14.819Z texts 
+2026-12-01T14:21:15.404Z id btnBack
+2026-12-01T14:21:18.934Z shot TC-132-tool-back
+2026-12-01T14:21:19.810Z texts 
+2026-12-01T14:21:20.287Z id ivBack
+2026-12-01T14:21:25.978Z shot TC-132-home
+2026-12-01T14:21:27.186Z texts 
+2026-12-01T14:21:37.450Z id tv_close
+2026-12-01T14:21:39.918Z run-log set TC-132 Pass
+2026-12-01T14:21:40.057Z els tv_home
+2026-12-01T14:21:50.520Z case TC-133
+2026-12-01T14:21:51.029Z tapif Close
+2026-12-01T14:21:51.505Z id tv_home
+2026-12-01T14:21:55.145Z scrollto AI-Powered Creation
+2026-12-01T14:21:56.768Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:21:58.859Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:22:01.171Z els text_style_name
+2026-12-01T14:22:01.650Z tap 689 1400
+2026-12-01T14:22:07.328Z tapif Try It Now
+2026-12-01T14:22:13.497Z id ivHistory
+2026-12-01T14:22:18.220Z tap 916 731
+2026-12-01T14:22:22.883Z texts 
+2026-12-01T14:22:23.319Z back 
+2026-12-01T14:22:27.116Z els tv_model
+2026-12-01T14:22:27.579Z id btnMultiselect
+2026-12-01T14:22:31.076Z tap 967 534
+2026-12-01T14:22:32.741Z els task_check_box
+2026-12-01T14:22:33.153Z back 
+2026-12-01T14:22:35.480Z shot TC-133-b8
+2026-12-01T14:22:36.410Z els 
+2026-12-01T14:22:36.843Z back 
+2026-12-01T14:22:40.194Z texts 
+2026-12-01T14:22:40.524Z back 
+2026-12-01T14:22:44.249Z shot TC-133-b10
+2026-12-01T14:22:45.537Z texts 
+2026-12-01T14:22:49.770Z els tv_home
+2026-12-01T14:22:50.285Z tapif Close
+2026-12-01T14:22:50.869Z id tv_home
+2026-12-01T14:22:54.521Z scrollto AI-Powered Creation
+2026-12-01T14:22:56.145Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:22:58.415Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:23:00.646Z els text_style_name
+2026-12-01T14:23:01.244Z tap 689 1400
+2026-12-01T14:23:06.938Z tapif Try It Now
+2026-12-01T14:23:12.475Z id ivHistory
+2026-12-01T14:23:17.196Z els style_name
+2026-12-01T14:23:17.659Z id btnBack
+2026-12-01T14:23:21.235Z texts 
+2026-12-01T14:23:21.677Z id ivBack
+2026-12-01T14:23:26.213Z shot TC-133-b15
+2026-12-01T14:23:27.477Z texts 
+2026-12-01T14:23:28.079Z els tv_home
+2026-12-01T14:23:34.937Z run-log set TC-133 Pass
+2026-12-01T14:23:35.072Z case TC-134
+2026-12-01T14:23:35.214Z tapif Close
+2026-12-01T14:23:35.789Z id tv_home
+2026-12-01T14:23:39.511Z scrollto AI-Powered Creation
+2026-12-01T14:23:41.141Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:23:43.333Z els text_style_name
+2026-12-01T14:23:43.893Z tap 565 1400
+2026-12-01T14:23:49.574Z tapif Try It Now
+2026-12-01T14:23:55.868Z shot TC-134-tool
+2026-12-01T14:23:56.555Z els 
+2026-12-01T14:23:56.971Z id iv_history
+2026-12-01T14:24:01.558Z shot TC-134-recent
+2026-12-01T14:24:02.409Z els 
+2026-12-01T14:24:07.419Z run-log set TC-134 Pass
+2026-12-01T14:24:07.553Z case TC-135
+2026-12-01T14:24:07.690Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:24:09.900Z shot TC-135-scroll1
+2026-12-01T14:24:10.754Z els 
+2026-12-01T14:24:11.439Z fingerdrag 540 1900 540 700 10
+2026-12-01T14:24:13.688Z shot TC-135-scroll2
+2026-12-01T14:24:14.537Z els 
+2026-12-01T14:24:19.474Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:24:20.378Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:24:21.295Z fingerdrag 540 700 540 1900 6
+2026-12-01T14:24:22.169Z els 
+2026-12-01T14:24:29.379Z run-log set TC-135 Pass
+2026-12-01T14:24:29.515Z case TC-136
+2026-12-01T14:24:29.652Z tap 440 655
+2026-12-01T14:24:34.284Z shot TC-136-tagtap
+2026-12-01T14:24:35.093Z texts 
+2026-12-01T14:24:35.526Z id back_button
+2026-12-01T14:24:39.062Z tap 916 731
+2026-12-01T14:24:43.815Z shot TC-136-view
+2026-12-01T14:24:44.636Z texts 
+2026-12-01T14:24:45.062Z id back_button
+2026-12-01T14:24:48.569Z els tv_model
+2026-12-01T14:24:49.130Z id btnMultiselect
+2026-12-01T14:24:52.614Z shot TC-136-edit
+2026-12-01T14:24:53.453Z els 
+2026-12-01T14:24:53.928Z tap 967 534
+2026-12-01T14:24:55.670Z els task_check_box
+2026-12-01T14:24:56.124Z shot TC-136-ticked
+2026-12-01T14:24:56.934Z id btnCancelMultiselect
+2026-12-01T14:25:00.434Z els 
+2026-12-01T14:25:00.985Z shot TC-136-cancel
+2026-12-01T14:25:10.003Z run-log set TC-136 Fail
+2026-12-01T14:25:10.140Z case TC-137
+2026-12-01T14:25:10.278Z id btnBack
+2026-12-01T14:25:13.794Z id etv_input
+2026-12-01T14:25:14.425Z type A paper boat drifting down a rainy gutter
+2026-12-01T14:25:16.562Z hidekb 
+2026-12-01T14:25:16.936Z id tv_model_name
+2026-12-01T14:25:20.536Z scrollto Wan 2.7
+2026-12-01T14:25:21.055Z lbl Wan 2.7
+2026-12-01T14:25:24.713Z els tv_model_name
+2026-12-01T14:25:25.157Z els tv_generate_amount
+2026-12-01T14:25:25.665Z els etv_input
+2026-12-01T14:25:26.145Z shot TC-137-before-generate
+2026-12-01T14:25:27.000Z id tv_generate_label
+2026-12-01T14:25:35.751Z shot TC-137-generated
+2026-12-01T14:25:36.571Z els 
+2026-12-01T14:25:37.055Z els 
+2026-12-01T14:25:48.129Z els 
+2026-12-01T14:25:58.606Z els 
+2026-12-01T14:26:09.160Z els 
+2026-12-01T14:26:19.663Z els 
+2026-12-01T14:26:30.216Z els 
+2026-12-01T14:26:40.900Z els 
+2026-12-01T14:26:51.505Z els 
+2026-12-01T14:27:01.938Z els 
+2026-12-01T14:27:12.578Z els 
+2026-12-01T14:27:23.211Z els 
+2026-12-01T14:27:33.721Z els 
+2026-12-01T14:27:44.222Z els 
+2026-12-01T14:27:54.854Z els 
+2026-12-01T14:28:05.331Z els 
+2026-12-01T14:28:15.958Z els 
+2026-12-01T14:28:26.521Z els 
+2026-12-01T14:28:27.085Z shot TC-137-done
+2026-12-01T14:28:27.859Z els 
+2026-12-01T14:28:35.943Z tap 916 731
+2026-12-01T14:28:41.546Z shot TC-137-view
+2026-12-01T14:28:42.572Z texts 
+2026-12-01T14:28:42.931Z id back_button
+2026-12-01T14:28:46.478Z texts 
+2026-12-01T14:28:47.061Z id btnBack
+2026-12-01T14:28:51.595Z shot TC-137-after-back
+2026-12-01T14:28:52.874Z texts 
+2026-12-01T14:28:53.375Z els tv_home
+2026-12-01T14:29:01.294Z tapif Close
+2026-12-01T14:29:01.795Z run-log set TC-137 Fail
+2026-12-01T14:29:01.929Z case TC-138
+2026-12-01T14:29:02.074Z tapif Close
+2026-12-01T14:29:02.649Z id tv_home
+2026-12-01T14:29:06.820Z scrollto AI-Powered Creation
+2026-12-01T14:29:08.429Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:29:10.622Z els text_style_name
+2026-12-01T14:29:11.171Z tap 565 1400
+2026-12-01T14:29:16.816Z tapif Try It Now
+2026-12-01T14:29:23.264Z id iv_history
+2026-12-01T14:29:27.907Z tap 916 731
+2026-12-01T14:29:32.702Z texts 
+2026-12-01T14:29:33.138Z back 
+2026-12-01T14:29:36.884Z els tv_model
+2026-12-01T14:29:37.406Z id btnMultiselect
+2026-12-01T14:29:40.889Z tap 967 534
+2026-12-01T14:29:42.706Z els task_check_box
+2026-12-01T14:29:43.230Z back 
+2026-12-01T14:29:45.577Z shot TC-138-b8
+2026-12-01T14:29:46.426Z els 
+2026-12-01T14:29:46.851Z back 
+2026-12-01T14:29:50.617Z texts 
+2026-12-01T14:29:50.880Z back 
+2026-12-01T14:29:54.712Z shot TC-138-b10
+2026-12-01T14:29:55.980Z els tv_home
+2026-12-01T14:29:59.644Z tapif Close
+2026-12-01T14:30:00.161Z id tv_home
+2026-12-01T14:30:03.888Z scrollto AI-Powered Creation
+2026-12-01T14:30:05.576Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:30:07.778Z els text_style_name
+2026-12-01T14:30:08.385Z tap 565 1400
+2026-12-01T14:30:14.122Z tapif Try It Now
+2026-12-01T14:30:20.457Z id iv_history
+2026-12-01T14:30:25.041Z els style_name
+2026-12-01T14:30:25.520Z id btnBack
+2026-12-01T14:30:29.044Z texts 
+2026-12-01T14:30:29.370Z id iv_home
+2026-12-01T14:30:33.858Z shot TC-138-b15
+2026-12-01T14:30:35.148Z els tv_home
+2026-12-01T14:30:46.327Z run-log set TC-138 Pass
+2026-12-01T14:30:46.461Z case TC-139
+2026-12-01T14:30:46.598Z scrollto AI-Powered Creation
+2026-12-01T14:30:48.239Z shot TC-139-row1
+2026-12-01T14:30:49.531Z els text_style_name
+2026-12-01T14:30:50.037Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:30:52.195Z fingerdrag 950 1450 150 1450 10
+2026-12-01T14:30:54.462Z shot TC-139-row2
+2026-12-01T14:30:55.644Z els text_style_name
+2026-12-01T14:31:04.614Z run-log set TC-139 Fail
+2026-12-01T14:31:04.750Z run-log set TC-140 Blocked
+2026-12-01T14:31:04.881Z run-log set TC-141 Blocked
+2026-12-01T14:31:05.011Z run-log set TC-142 Blocked
+2026-12-01T14:31:05.148Z case TC-143
+2026-12-01T14:31:05.287Z els text_style_name
+2026-12-01T14:31:05.746Z lbl Ghost Step
+2026-12-01T14:31:12.275Z shot TC-143-template
+2026-12-01T14:31:13.316Z texts 
+2026-12-01T14:31:19.943Z tap 540 700
+2026-12-01T14:31:22.608Z tap 540 1825
+2026-12-01T14:31:28.265Z shot TC-143-picker
+2026-12-01T14:31:29.556Z texts 
+2026-12-01T14:31:33.015Z tap 860 800
+2026-12-01T14:31:39.972Z shot TC-143-photo
+2026-12-01T14:31:41.220Z texts 
+2026-12-01T14:31:46.235Z tap 540 2042
+2026-12-01T14:31:54.912Z shot TC-143-generated
+2026-12-01T14:31:55.723Z texts 
+2026-12-01T14:32:00.148Z els 
+2026-12-01T14:32:10.645Z els 
+2026-12-01T14:32:21.191Z els 
+2026-12-01T14:32:31.701Z els 
+2026-12-01T14:32:42.268Z els 
+2026-12-01T14:32:52.755Z els 
+2026-12-01T14:33:03.237Z els 
+2026-12-01T14:33:14.002Z els 
+2026-12-01T14:33:24.535Z els 
+2026-12-01T14:33:34.967Z els 
+2026-12-01T14:33:45.590Z els 
+2026-12-01T14:33:57.123Z els 
+2026-12-01T14:34:07.797Z els 
+2026-12-01T14:34:08.205Z shot TC-143-done
+2026-12-01T14:34:09.002Z els 
+2026-12-01T14:34:13.453Z texts 
+2026-12-01T14:34:13.864Z lbl View Details
+2026-12-01T14:34:17.514Z shot TC-143-details
+2026-12-01T14:34:18.275Z texts 
+2026-12-01T14:34:23.895Z lbl OK
+2026-12-01T14:34:33.320Z id btnBack
+2026-12-01T14:34:38.086Z texts 
+2026-12-01T14:34:38.660Z shot TC-143-after
+2026-12-01T14:34:44.355Z back 
+2026-12-01T14:34:47.636Z els tv_home
+2026-12-01T14:34:48.173Z tapif Close
+2026-12-01T14:34:48.597Z scrollto Breakthrough
+2026-12-01T14:34:49.166Z lbl Breakthrough
+2026-12-01T14:34:55.661Z tap 540 700
+2026-12-01T14:34:58.376Z shot TC-143-bt
+2026-12-01T14:34:59.796Z texts 
+2026-12-01T14:35:04.997Z back 
+2026-12-01T14:35:08.276Z els text_style_name
+2026-12-01T14:35:13.143Z fingerdrag 540 900 540 1500 10
+2026-12-01T14:35:15.352Z els text_style_name
+2026-12-01T14:35:15.869Z shot TC-143-trending
+2026-12-01T14:35:19.801Z tap 565 800
+2026-12-01T14:35:26.413Z shot TC-143-bt
+2026-12-01T14:35:27.856Z texts 
+2026-12-01T14:35:37.267Z tap 540 1825
+2026-12-01T14:35:42.984Z texts 
+2026-12-01T14:35:43.850Z tap 860 800
+2026-12-01T14:35:50.901Z shot TC-143-bt-photo
+2026-12-01T14:35:52.426Z texts 
+2026-12-01T14:35:52.954Z tap 540 2042
+2026-12-01T14:36:01.749Z shot TC-143-bt-generated
+2026-12-01T14:36:02.520Z els 
+2026-12-01T14:36:06.017Z els 
+2026-12-01T14:36:16.688Z els 
+2026-12-01T14:36:27.339Z els 
+2026-12-01T14:36:37.908Z els 
+2026-12-01T14:36:48.512Z els 
+2026-12-01T14:36:59.146Z els 
+2026-12-01T14:37:09.734Z els 
+2026-12-01T14:37:20.337Z els 
+2026-12-01T14:37:30.879Z els 
+2026-12-01T14:37:41.348Z els 
+2026-12-01T14:37:51.808Z els 
+2026-12-01T14:38:02.290Z els 
+2026-12-01T14:38:12.757Z els 
+2026-12-01T14:38:13.165Z shot TC-143-bt-done
+2026-12-01T14:38:13.956Z els 
+2026-12-01T14:38:18.177Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T14:38:18.179Z case TC-143
+2026-12-01T14:38:18.183Z id tv_close
+2026-12-01T14:38:18.300Z id tv_close
+2026-12-01T14:38:18.380Z id btnHome
+2026-12-01T14:38:18.665Z id iv_home
+2026-12-01T14:38:19.058Z id btnBack
+2026-12-01T14:38:20.050Z wait 2
+2026-12-01T14:38:22.074Z id tv_close
+2026-12-01T14:38:22.402Z id layout_ai_magic
+2026-12-01T14:38:23.014Z wait 2
+2026-12-01T14:38:25.045Z id tv_my_artwork_title
+2026-12-01T14:38:26.352Z wait 4
+2026-12-01T14:38:30.395Z scrollto Image to Video
+2026-12-01T14:38:30.798Z els tv_category
+2026-12-01T14:38:34.205Z tap 290 1924
+2026-12-01T14:38:39.010Z shot TC-143-myartwork
+2026-12-01T14:38:39.855Z els 
+2026-12-01T14:38:48.764Z run-log set TC-143 Pass
+2026-12-01T14:38:48.898Z case TC-144
+2026-12-01T14:38:49.030Z run-log set TC-144 Blocked
+2026-12-01T14:38:49.165Z id btnBack
+2026-12-01T14:38:51.743Z id tv_home
+2026-12-01T14:38:59.012Z pull-logs R2-c
+2026-12-01T14:39:17.013Z run-log set TC-143 Pass
+2026-12-01T14:39:24.045Z run-log set TC-143 Pass
+2026-12-01T14:39:33.546Z texts 
+2026-12-01T14:40:28.129Z restart 
+2026-12-01T14:40:35.346Z logcat start
+2026-12-01T14:40:35.482Z build 
+2026-12-01T14:40:39.101Z launch --lang en
+2026-12-01T14:40:48.481Z shot r2d-start
+2026-12-01T14:40:55.105Z do library/pdr/recent-task-model-info/android/recipes/i2v-generate.steps TC-145 Vid
+2026-12-01T14:40:55.107Z case TC-145
+2026-12-01T14:40:55.110Z id tv_close
+2026-12-01T14:40:55.631Z id tv_close
+2026-12-01T14:40:55.981Z id btnHome
+2026-12-01T14:40:56.388Z id btnBack
+2026-12-01T14:40:56.889Z wait 2
+2026-12-01T14:40:58.937Z id layout_ai_magic
+2026-12-01T14:40:59.574Z wait 2
+2026-12-01T14:41:01.610Z id tv_ai_magic_title
+2026-12-01T14:41:02.470Z wait 2
+2026-12-01T14:41:04.508Z lbl Image to Video
+2026-12-01T14:41:06.011Z wait 4
+2026-12-01T14:41:10.080Z lbl Try It Now
+2026-12-01T14:41:10.593Z wait 5
+2026-12-01T14:41:15.639Z tap 202 976
+2026-12-01T14:41:16.042Z wait 5
+2026-12-01T14:41:21.077Z tap 860 800
+2026-12-01T14:41:21.962Z wait 5
+2026-12-01T14:41:26.993Z id etPrompt
+2026-12-01T14:41:27.705Z type The bicycle rolls slowly along the street
+2026-12-01T14:41:29.485Z hidekb 
+2026-12-01T14:41:29.645Z id tvModelName
+2026-12-01T14:41:30.090Z wait 3
+2026-12-01T14:41:33.115Z scrollto Vidu Q2
+2026-12-01T14:41:34.986Z lbl Vidu Q2
+2026-12-01T14:41:35.321Z wait 3
+2026-12-01T14:41:38.347Z els tvModelName
+2026-12-01T14:41:38.719Z shot TC-145-before-generate
+2026-12-01T14:41:39.329Z id tvGenerateLabel
+2026-12-01T14:41:40.155Z wait 6
+2026-12-01T14:41:46.201Z els tv_model
+2026-12-01T14:41:46.655Z shot TC-145-generated
+2026-12-01T14:42:01.724Z tap 85 195
+2026-12-01T14:42:05.547Z texts 
+2026-12-01T14:42:09.582Z back 
+2026-12-01T14:42:12.903Z texts 
+2026-12-01T14:42:13.332Z waitfor Good news|Tap here to view --timeout 600
+2026-12-01T14:42:30.469Z shot TC-145-banner
+2026-12-01T14:42:31.738Z els 
+2026-12-01T14:42:36.055Z id tv_view
+2026-12-01T14:42:41.577Z texts 
+2026-12-01T14:42:42.028Z shot TC-145-view
+2026-12-01T14:42:46.786Z els back
+2026-12-01T14:42:47.277Z id back_button
+2026-12-01T14:42:51.894Z shot TC-145-recent
+2026-12-01T14:42:52.754Z texts 
+2026-12-01T14:43:05.721Z run-log set TC-145 Pass
+2026-12-01T14:43:05.865Z case TC-146
+2026-12-01T14:43:06.007Z els tv_title|tv_model|tv_date
+2026-12-01T14:43:06.471Z drag 540 1700 540 700
+2026-12-01T14:43:08.400Z els tv_title|tv_model|tv_date
+2026-12-01T14:43:09.539Z drag 540 1700 540 700
+2026-12-01T14:43:11.457Z els tv_title|tv_model|tv_date
+2026-12-01T14:43:12.644Z drag 540 1700 540 700
+2026-12-01T14:43:14.568Z els tv_title|tv_model|tv_date
+2026-12-01T14:43:15.672Z drag 540 1700 540 700
+2026-12-01T14:43:17.593Z els tv_title|tv_model|tv_date
+2026-12-01T14:43:18.340Z drag 540 1700 540 700
+2026-12-01T14:43:20.264Z els tv_title|tv_model|tv_date
+2026-12-01T14:43:20.987Z drag 540 1700 540 700
+2026-12-01T14:43:22.909Z els tv_title|tv_model|tv_date
+2026-12-01T14:43:23.563Z drag 540 1700 540 700
+2026-12-01T14:43:27.811Z els 
+2026-12-01T14:43:32.400Z els 
+2026-12-01T14:43:32.884Z drag 540 800 540 1800
+2026-12-01T14:43:34.805Z els 
+2026-12-01T14:43:35.744Z drag 540 800 540 1800
+2026-12-01T14:43:37.668Z els 
+2026-12-01T14:43:38.833Z drag 540 800 540 1800
+2026-12-01T14:43:40.755Z els 
+2026-12-01T14:43:41.894Z drag 540 800 540 1800
+2026-12-01T14:43:43.814Z els 
+2026-12-01T14:43:44.557Z drag 540 800 540 1800
+2026-12-01T14:43:46.470Z els 
+2026-12-01T14:43:47.178Z drag 540 800 540 1800
+2026-12-01T14:43:49.213Z els 
+2026-12-01T14:43:49.740Z drag 540 800 540 1800
+2026-12-01T14:43:51.657Z els 
+2026-12-01T14:43:52.327Z drag 540 800 540 1800
+2026-12-01T14:44:04.996Z shot TC-146-top
+2026-12-01T14:44:05.817Z run-log set TC-146 Pass
+2026-12-01T14:44:05.952Z case TC-147
+2026-12-01T14:44:06.089Z tap 456 655
+2026-12-01T14:44:10.745Z texts 
+2026-12-01T14:44:11.199Z shot TC-147-tagtap
+2026-12-01T14:44:16.506Z id back_button
+2026-12-01T14:44:20.724Z lbl View
+2026-12-01T14:44:25.462Z texts 
+2026-12-01T14:44:25.927Z shot TC-147-view
+2026-12-01T14:44:27.063Z id back_button
+2026-12-01T14:44:30.653Z els style_name|tv_model
+2026-12-01T14:44:31.105Z id btnMultiselect
+2026-12-01T14:44:34.654Z texts 
+2026-12-01T14:44:35.234Z els checkbox|check|select|Delete
+2026-12-01T14:44:35.666Z shot TC-147-edit
+2026-12-01T14:44:41.768Z tap 967 535
+2026-12-01T14:44:44.404Z shot TC-147-ticked
+2026-12-01T14:44:45.162Z texts 
+2026-12-01T14:44:45.606Z lbl Cancel
+2026-12-01T14:44:49.215Z texts 
+2026-12-01T14:45:00.882Z case TC-148
+2026-12-01T14:45:01.022Z lbl View
+2026-12-01T14:45:05.789Z texts 
+2026-12-01T14:45:06.241Z back 
+2026-12-01T14:45:09.585Z els style_name|tv_model|recent_task_title
+2026-12-01T14:45:10.127Z id btnMultiselect
+2026-12-01T14:45:13.681Z tap 967 535
+2026-12-01T14:45:15.494Z shot TC-148-ticked
+2026-12-01T14:45:16.239Z back 
+2026-12-01T14:45:19.591Z texts 
+2026-12-01T14:45:20.170Z shot TC-148-afterback
+2026-12-01T14:45:32.643Z run-log set TC-147 Fail
+2026-12-01T14:45:37.049Z id btnBack
+2026-12-01T14:45:41.679Z shot TC-148-topleft
+2026-12-01T14:45:42.907Z texts 
+2026-12-01T14:45:43.475Z back 
+2026-12-01T14:45:46.788Z texts 
+2026-12-01T14:45:47.369Z shot TC-148-sysback
+2026-12-01T14:46:00.694Z run-log set TC-148 Fail
+2026-12-01T14:46:04.277Z do library/pdr/recent-task-model-info/android/recipes/t2v-generate.steps TC-149 Wan
+2026-12-01T14:46:04.279Z case TC-149
+2026-12-01T14:46:04.283Z id tv_close
+2026-12-01T14:46:04.748Z id tv_close
+2026-12-01T14:46:04.940Z id btnHome
+2026-12-01T14:46:05.359Z id iv_home
+2026-12-01T14:46:05.979Z id btnBack
+2026-12-01T14:46:06.695Z wait 2
+2026-12-01T14:46:08.744Z id tv_close
+2026-12-01T14:46:09.243Z id layout_ai_magic
+2026-12-01T14:46:09.860Z wait 2
+2026-12-01T14:46:11.894Z id tv_ai_magic_title
+2026-12-01T14:46:12.281Z wait 2
+2026-12-01T14:46:14.321Z scrollto Text To Video
+2026-12-01T14:46:16.326Z lbl Text To Video
+2026-12-01T14:46:16.720Z wait 5
+2026-12-01T14:46:21.761Z lbl Try It Now
+2026-12-01T14:46:23.461Z wait 5
+2026-12-01T14:46:28.511Z id etv_input
+2026-12-01T14:46:28.937Z type A red kite flying over a sunny beach
+2026-12-01T14:46:30.813Z hidekb 
+2026-12-01T14:46:30.939Z id tv_model_name
+2026-12-01T14:46:31.711Z wait 3
+2026-12-01T14:46:34.759Z scrollto Wan 2.7
+2026-12-01T14:46:35.056Z lbl Wan 2.7
+2026-12-01T14:46:35.554Z wait 3
+2026-12-01T14:46:38.600Z els tv_model_name
+2026-12-01T14:46:38.946Z els tv_generate_amount
+2026-12-01T14:46:39.268Z shot TC-149-before-generate
+2026-12-01T14:46:39.927Z id tv_generate_label
+2026-12-01T14:46:41.422Z wait 8
+2026-12-01T14:46:49.478Z els tv_model
+2026-12-01T14:46:49.817Z shot TC-149-generated
+2026-12-01T14:46:50.525Z els style_name|tv_model
+2026-12-01T14:46:55.331Z texts 
+2026-12-01T14:46:55.742Z tap 85 195
+2026-12-01T14:46:59.401Z texts 
+2026-12-01T14:46:59.829Z back 
+2026-12-01T14:47:03.128Z texts 
+2026-12-01T14:47:03.727Z waitfor Good news --timeout 900
+2026-12-01T14:49:41.132Z shot TC-149-banner
+2026-12-01T14:49:42.212Z els tv_title
+2026-12-01T14:49:47.209Z id tv_view
+2026-12-01T14:49:52.746Z texts 
+2026-12-01T14:49:53.164Z shot TC-149-view
+2026-12-01T14:49:54.000Z id back_button
+2026-12-01T14:49:58.580Z shot TC-149-recent
+2026-12-01T14:49:59.398Z texts 
+2026-12-01T14:49:59.875Z els 
+2026-12-01T14:50:00.292Z drag 540 1800 540 800
+2026-12-01T14:50:02.215Z els 
+2026-12-01T14:50:02.971Z drag 540 1800 540 800
+2026-12-01T14:50:04.890Z els 
+2026-12-01T14:50:05.998Z drag 540 1800 540 800
+2026-12-01T14:50:07.922Z els 
+2026-12-01T14:50:08.596Z drag 540 1800 540 800
+2026-12-01T14:50:10.518Z els 
+2026-12-01T14:50:11.180Z drag 540 1800 540 800
+2026-12-01T14:50:28.286Z run-log set TC-149 Pass
+2026-12-01T14:50:28.417Z run-log set TC-150 Pass
+2026-12-01T14:50:28.554Z case TC-151
+2026-12-01T14:50:28.693Z drag 540 800 540 1800
+2026-12-01T14:50:29.595Z drag 540 800 540 1800
+2026-12-01T14:50:30.490Z drag 540 800 540 1800
+2026-12-01T14:50:31.368Z els tv_model
+2026-12-01T14:50:31.720Z tap 456 655
+2026-12-01T14:50:36.177Z texts 
+2026-12-01T14:50:36.588Z shot TC-151-tagtap
+2026-12-01T14:50:37.404Z id back_button
+2026-12-01T14:50:40.974Z lbl View
+2026-12-01T14:50:45.677Z texts 
+2026-12-01T14:50:46.083Z shot TC-151-view
+2026-12-01T14:50:46.909Z id back_button
+2026-12-01T14:50:51.061Z els tv_model
+2026-12-01T14:50:51.621Z id btnMultiselect
+2026-12-01T14:50:55.120Z shot TC-151-edit
+2026-12-01T14:50:55.944Z tap 967 535
+2026-12-01T14:50:57.524Z shot TC-151-ticked
+2026-12-01T14:50:58.286Z texts 
+2026-12-01T14:50:58.742Z lbl Cancel
+2026-12-01T14:51:02.275Z texts 
+2026-12-01T14:51:13.496Z run-log set TC-151 Fail
+2026-12-01T14:51:13.643Z case TC-152
+2026-12-01T14:51:13.782Z lbl View
+2026-12-01T14:51:18.504Z texts 
+2026-12-01T14:51:18.978Z back 
+2026-12-01T14:51:22.760Z texts 
+2026-12-01T14:51:23.355Z els tv_model
+2026-12-01T14:51:23.869Z id btnMultiselect
+2026-12-01T14:51:27.385Z tap 967 535
+2026-12-01T14:51:29.252Z shot TC-152-ticked
+2026-12-01T14:51:30.038Z back 
+2026-12-01T14:51:33.376Z texts 
+2026-12-01T14:51:33.993Z shot TC-152-afterback
+2026-12-01T14:51:34.798Z id btnBack
+2026-12-01T14:51:39.382Z texts 
+2026-12-01T14:51:40.016Z shot TC-152-topleft
+2026-12-01T14:51:41.247Z back 
+2026-12-01T14:51:44.554Z texts 
+2026-12-01T14:51:45.212Z shot TC-152-sysback
+2026-12-01T14:51:53.907Z run-log set TC-152 Fail
+2026-12-01T14:51:54.045Z case TC-153
+2026-12-01T14:51:54.184Z id layout_ai_magic
+2026-12-01T14:51:56.924Z id tv_ai_magic_title
+2026-12-01T14:51:59.980Z scrollto Text to Image
+2026-12-01T14:52:02.134Z lbl Text to Image
+2026-12-01T14:52:07.766Z texts 
+2026-12-01T14:52:08.120Z shot TC-153-tool
+2026-12-01T14:52:11.011Z els EditText
+2026-12-01T14:52:14.987Z id et_prompt
+2026-12-01T14:52:15.582Z type A green hot air balloon over hills
+2026-12-01T14:52:17.651Z hidekb 
+2026-12-01T14:52:18.025Z shot TC-153-before-generate
+2026-12-01T14:52:18.707Z lbl Generate image
+2026-12-01T14:52:24.937Z texts 
+2026-12-01T14:52:25.476Z shot TC-153-generating
+2026-12-01T14:52:31.705Z waitfor Good news --timeout 180
+2026-12-01T14:55:33.714Z shot TC-153-done
+2026-12-01T14:55:34.940Z texts 
+2026-12-01T14:55:55.070Z run-log set TC-153 Fail
+2026-12-01T14:55:55.198Z run-log set TC-154 Blocked
+2026-12-01T14:55:55.326Z run-log set TC-155 Blocked
+2026-12-01T14:55:55.466Z id back_button
+2026-12-01T14:55:58.922Z texts 
+2026-12-01T14:56:03.083Z tap 78 158
+2026-12-01T14:56:06.632Z texts 
+2026-12-01T14:56:07.150Z pull-logs R2-d
+2026-12-01T14:56:55.893Z id iv_history
+2026-12-01T14:57:00.521Z shot O-2-recheck-tool-history
+2026-12-01T14:57:01.463Z texts 
+2026-12-01T14:57:12.296Z tap 1000 158
+2026-12-01T14:57:15.932Z texts 
+2026-12-01T12:20:46.198Z file screenshots/r2a-start.png
+2026-12-01T12:21:06.983Z file screenshots/r2a-mine.png
+2026-12-01T12:21:31.521Z file screenshots/TC-001-myartwork.png
+2026-12-01T12:21:44.011Z file screenshots/TC-001-categories.png
+2026-12-01T12:21:53.355Z file screenshots/TC-001-i2v-recent.png
+2026-12-01T12:22:04.996Z file screenshots/TC-001-i2v-recent2.png
+2026-12-01T12:22:34.181Z file screenshots/credits-page.png
+2026-12-01T12:22:55.533Z file screenshots/pro-paywall.png
+2026-12-01T12:25:21.377Z file screenshots/play-sheet.png
+2026-12-01T12:27:20.165Z file screenshots/i2v-page.png
+2026-12-01T12:27:34.824Z file screenshots/i2v-picker.png
+2026-12-01T12:27:48.661Z file screenshots/i2v-afterpick.png
+2026-12-01T12:28:02.088Z file screenshots/i2v-modelsheet.png
+2026-12-01T12:28:10.288Z file screenshots/TC-003-before-generate.png
+2026-12-01T12:28:25.232Z file screenshots/TC-003-after-generate.png
+2026-12-01T12:28:54.683Z file screenshots/TC-003-myartwork-processing.png
+2026-12-01T12:29:23.256Z file screenshots/do-fail-20261201-202922.png
+2026-12-01T12:29:30.434Z file screenshots/do-fail-20261201-202929.png
+2026-12-01T12:29:37.427Z file screenshots/do-fail-20261201-202936.png
+2026-12-01T12:30:29.356Z file screenshots/do-fail-20261201-203028.png
+2026-12-01T12:30:47.648Z file screenshots/do-fail-20261201-203047.png
+2026-12-01T12:30:58.352Z file screenshots/do-fail-20261201-203057.png
+2026-12-01T12:31:12.534Z file screenshots/TC-006-before-generate.png
+2026-12-01T12:31:25.084Z file screenshots/TC-006-generated.png
+2026-12-01T12:32:16.196Z file screenshots/TC-007-before-generate.png
+2026-12-01T12:32:24.603Z file screenshots/TC-007-generated.png
+2026-12-01T12:32:28.910Z file screenshots/do-fail-20261201-203228.png
+2026-12-01T12:32:31.998Z file screenshots/do-fail-20261201-203231.png
+2026-12-01T12:32:35.624Z file screenshots/where.png
+2026-12-01T12:33:28.691Z file screenshots/TC-008-before-generate.png
+2026-12-01T12:33:37.254Z file screenshots/TC-008-generated.png
+2026-12-01T12:34:19.090Z file screenshots/TC-009-before-generate.png
+2026-12-01T12:34:27.799Z file screenshots/TC-009-generated.png
+2026-12-01T12:34:38.807Z file screenshots/do-fail-20261201-203438.png
+2026-12-01T12:35:21.867Z file screenshots/TC-011-before-generate.png
+2026-12-01T12:35:29.726Z file screenshots/TC-011-generated.png
+2026-12-01T12:35:35.282Z file screenshots/do-fail-20261201-203534.png
+2026-12-01T12:35:40.584Z file screenshots/do-fail-20261201-203539.png
+2026-12-01T12:36:25.679Z file screenshots/TC-014-before-generate.png
+2026-12-01T12:36:34.591Z file screenshots/TC-014-generated.png
+2026-12-01T12:36:44.705Z file screenshots/do-fail-20261201-203644.png
+2026-12-01T12:37:30.581Z file screenshots/TC-010-before-generate.png
+2026-12-01T12:37:39.489Z file screenshots/TC-010-generated.png
+2026-12-01T12:38:26.333Z file screenshots/TC-012-before-generate.png
+2026-12-01T12:38:35.288Z file screenshots/TC-012-generated.png
+2026-12-01T12:38:40.786Z file screenshots/do-fail-20261201-203840.png
+2026-12-01T12:38:50.302Z file screenshots/do-fail-20261201-203849.png
+2026-12-01T12:39:37.787Z file screenshots/TC-013-before-generate.png
+2026-12-01T12:39:45.584Z file screenshots/TC-013-generated.png
+2026-12-01T12:40:23.896Z file screenshots/do-fail-20261201-204022.png
+2026-12-01T12:40:44.681Z file screenshots/t2v-page.png
+2026-12-01T12:41:10.339Z file screenshots/TC-016-before-generate.png
+2026-12-01T12:41:19.766Z file screenshots/TC-016-generated.png
+2026-12-01T12:41:40.239Z file screenshots/TC-016-myartwork.png
+2026-12-01T12:41:49.751Z file screenshots/TC-016-processing.png
+2026-12-01T12:42:32.035Z file screenshots/TC-019-before-generate.png
+2026-12-01T12:42:41.102Z file screenshots/TC-019-generated.png
+2026-12-01T12:43:21.044Z file screenshots/TC-020-before-generate.png
+2026-12-01T12:43:31.719Z file screenshots/TC-020-generated.png
+2026-12-01T12:44:06.488Z file screenshots/TC-021-before-generate.png
+2026-12-01T12:44:17.426Z file screenshots/TC-021-generated.png
+2026-12-01T12:44:52.718Z file screenshots/TC-022-before-generate.png
+2026-12-01T12:45:04.323Z file screenshots/TC-022-generated.png
+2026-12-01T12:45:39.626Z file screenshots/TC-023-before-generate.png
+2026-12-01T12:45:50.929Z file screenshots/TC-023-generated.png
+2026-12-01T12:46:27.115Z file screenshots/TC-024-before-generate.png
+2026-12-01T12:46:37.534Z file screenshots/TC-024-generated.png
+2026-12-01T12:47:14.539Z file screenshots/TC-025-before-generate.png
+2026-12-01T12:47:25.024Z file screenshots/TC-025-generated.png
+2026-12-01T12:47:40.861Z file screenshots/do-fail-20261201-204739.png
+2026-12-01T12:48:21.237Z file screenshots/TC-026-before-generate.png
+2026-12-01T12:48:31.060Z file screenshots/TC-026-generated.png
+2026-12-01T12:49:06.335Z file screenshots/TC-029-templates.png
+2026-12-01T12:49:26.658Z file screenshots/TC-029-photo.png
+2026-12-01T12:49:41.875Z file screenshots/TC-029-generated.png
+2026-12-01T12:50:10.965Z file screenshots/TC-034-processing.png
+2026-12-01T12:50:24.315Z file screenshots/TC-i2v-list-2.png
+2026-12-01T12:50:27.774Z file screenshots/TC-i2v-list-3.png
+2026-12-01T12:50:34.424Z file screenshots/TC-004-kling40-card.png
+2026-12-01T12:51:00.856Z file screenshots/TC-005-result.png
+2026-12-01T12:51:11.788Z file screenshots/TC-005-play.png
+2026-12-01T12:51:25.815Z file screenshots/TC-005-back.png
+2026-12-01T12:52:05.132Z file screenshots/TC-015-wan30.png
+2026-12-01T12:52:05.904Z file screenshots/do-fail-20261201-205205.png
+2026-12-01T12:52:40.472Z file screenshots/TC-015-list-1.png
+2026-12-01T12:52:49.373Z file screenshots/TC-015-list-end.png
+2026-12-01T12:53:16.549Z file screenshots/TC-001-categories-bottom.png
+2026-12-01T12:53:22.728Z file screenshots/TC-t2v-list-1.png
+2026-12-01T12:53:31.647Z file screenshots/TC-t2v-list-2.png
+2026-12-01T12:53:46.924Z file screenshots/TC-018-result.png
+2026-12-01T12:53:54.788Z file screenshots/TC-018-back.png
+2026-12-01T12:54:29.231Z file screenshots/TC-001-categories-end.png
+2026-12-01T12:54:59.597Z file screenshots/TC-029-card.png
+2026-12-01T12:55:12.176Z file screenshots/TC-035-edit.png
+2026-12-01T12:55:25.318Z file screenshots/TC-036-ticked.png
+2026-12-01T12:55:37.555Z file screenshots/TC-037-cancel.png
+2026-12-01T12:56:07.238Z file screenshots/TC-031-crc.png
+2026-12-01T12:56:11.301Z file screenshots/TC-031-crc-2.png
+2026-12-01T12:56:46.315Z file screenshots/do-fail-20261201-205645.png
+2026-12-01T12:57:03.978Z file screenshots/do-fail-20261201-205703.png
+2026-12-01T12:57:08.157Z file screenshots/where2.png
+2026-12-01T12:57:15.308Z file screenshots/do-fail-20261201-205714.png
+2026-12-01T12:57:18.973Z file screenshots/where3.png
+2026-12-01T12:57:36.028Z file screenshots/do-fail-20261201-205735.png
+2026-12-01T12:58:27.741Z file screenshots/TC-032-enhance.png
+2026-12-01T12:58:37.133Z file screenshots/TC-032-enhance-2.png
+2026-12-01T12:59:04.150Z file screenshots/TC-033-tti.png
+2026-12-01T13:00:05.740Z file screenshots/do-fail-20261201-210004.png
+2026-12-01T13:00:42.692Z file screenshots/TC-028-myartwork.png
+2026-12-01T13:01:16.272Z file screenshots/TC-028-gemini.png
+2026-12-01T13:01:57.365Z file screenshots/TC-028-gemini-fs2.png
+2026-12-01T13:02:26.015Z file logs/R2-a-20261201-210218
+2026-12-01T13:04:26.778Z file screenshots/r2b-start.png
+2026-12-01T13:05:01.880Z file screenshots/TC-040-i2v-1.png
+2026-12-01T13:05:19.463Z file screenshots/TC-040-i2v-bottom.png
+2026-12-01T13:05:56.546Z file screenshots/TC-040-step1.png
+2026-12-01T13:06:06.461Z file screenshots/TC-040-step2.png
+2026-12-01T13:06:37.251Z file screenshots/TC-040-step3.png
+2026-12-01T13:07:01.425Z file screenshots/TC-040-step5.png
+2026-12-01T13:07:43.488Z file screenshots/TC-041-t2v.png
+2026-12-01T13:08:00.248Z file screenshots/TC-041-t2v-bottom.png
+2026-12-01T13:08:20.021Z file screenshots/TC-043-myartwork-light.png
+2026-12-01T13:08:25.731Z file screenshots/TC-043-i2v-light.png
+2026-12-01T13:09:06.034Z file screenshots/TC-042-myartwork-dark.png
+2026-12-01T13:09:14.471Z file screenshots/TC-042-i2v-dark.png
+2026-12-01T13:10:01.342Z file screenshots/TC-044-back.png
+2026-12-01T13:10:25.530Z file screenshots/TC-045-ticked.png
+2026-12-01T13:10:29.250Z file screenshots/TC-045-back.png
+2026-12-01T13:11:19.009Z file screenshots/TC-046-result.png
+2026-12-01T13:11:23.126Z file screenshots/TC-046-back.png
+2026-12-01T13:11:39.184Z file screenshots/TC-074-mine.png
+2026-12-01T13:11:49.667Z file screenshots/TC-074-myartwork.png
+2026-12-01T13:12:02.515Z file screenshots/TC-074-i2v.png
+2026-12-01T13:12:19.914Z file screenshots/TC-074-t2v.png
+2026-12-01T13:12:33.847Z file screenshots/TC-074-tti.png
+2026-12-01T13:12:54.980Z file screenshots/TC-074-crc.png
+2026-12-01T13:13:00.490Z file screenshots/TC-074-back.png
+2026-12-01T13:13:22.313Z file screenshots/TC-075-i2v.png
+2026-12-01T13:13:37.577Z file screenshots/TC-075-i2v-bottom.png
+2026-12-01T13:13:50.434Z file screenshots/TC-075-t2v.png
+2026-12-01T13:14:06.784Z file screenshots/TC-075-t2v-bottom.png
+2026-12-01T13:14:39.034Z file screenshots/TC-076-tagtap.png
+2026-12-01T13:14:52.382Z file screenshots/TC-076-view.png
+2026-12-01T13:15:01.518Z file screenshots/TC-076-edit.png
+2026-12-01T13:15:09.128Z file screenshots/TC-076-ticked.png
+2026-12-01T13:15:34.350Z file screenshots/TC-076-t2v-view.png
+2026-12-01T13:15:50.662Z file screenshots/TC-076-tti.png
+2026-12-01T13:16:00.715Z file screenshots/TC-076-tti-preview.png
+2026-12-01T13:16:06.885Z file screenshots/TC-076-tti-close.png
+2026-12-01T13:16:51.305Z file screenshots/TC-077-s5.png
+2026-12-01T13:17:01.536Z file screenshots/TC-077-s8.png
+2026-12-01T13:17:10.502Z file screenshots/TC-077-s9.png
+2026-12-01T13:17:49.623Z file screenshots/TC-077-s13.png
+2026-12-01T13:18:11.045Z file screenshots/TC-078-menu.png
+2026-12-01T13:18:20.449Z file screenshots/TC-078-myartwork.png
+2026-12-01T13:18:36.785Z file screenshots/TC-078-ImagetoVideo.png
+2026-12-01T13:18:49.453Z file screenshots/TC-078-TexttoVideo.png
+2026-12-01T13:19:00.821Z file screenshots/TC-078-TexttoImage.png
+2026-12-01T13:19:12.305Z file screenshots/TC-078-CinematicReelCreator.png
+2026-12-01T13:19:51.189Z file screenshots/TC-079-i2v.png
+2026-12-01T13:20:07.515Z file screenshots/TC-079-i2v-bottom.png
+2026-12-01T13:20:18.904Z file screenshots/TC-079-t2v.png
+2026-12-01T13:20:34.037Z file screenshots/TC-079-t2v-bottom.png
+2026-12-01T13:21:25.945Z file screenshots/TC-080-i2v-tagtap.png
+2026-12-01T13:21:35.869Z file screenshots/TC-080-i2v-view.png
+2026-12-01T13:21:48.253Z file screenshots/TC-080-i2v-ticked.png
+2026-12-01T13:22:12.475Z file screenshots/TC-080-i2v-view2.png
+2026-12-01T13:22:21.757Z file screenshots/TC-080-i2v-ticked2.png
+2026-12-01T13:22:47.730Z file screenshots/TC-080-t2v-view.png
+2026-12-01T13:23:05.489Z file screenshots/TC-080-tti-preview.png
+2026-12-01T13:23:10.765Z file screenshots/TC-080-tti-close.png
+2026-12-01T13:23:52.551Z file screenshots/TC-081-s6.png
+2026-12-01T13:24:03.027Z file screenshots/TC-081-s9.png
+2026-12-01T13:24:07.535Z file screenshots/TC-081-s10.png
+2026-12-01T13:24:11.423Z file screenshots/TC-081-s11.png
+2026-12-01T13:24:34.929Z file screenshots/TC-081-s16.png
+2026-12-01T13:25:11.690Z file screenshots/TC-082-tool.png
+2026-12-01T13:25:21.621Z file screenshots/TC-082-recent.png
+2026-12-01T13:25:44.706Z file screenshots/TC-083-recent-bottom.png
+2026-12-01T13:25:59.213Z file screenshots/TC-084-tagtap.png
+2026-12-01T13:26:09.666Z file screenshots/TC-084-view.png
+2026-12-01T13:26:21.593Z file screenshots/TC-084-ticked.png
+2026-12-01T13:26:51.393Z file screenshots/TC-085-b1.png
+2026-12-01T13:27:01.593Z file screenshots/TC-085-b2.png
+2026-12-01T13:27:06.157Z file screenshots/TC-085-b3.png
+2026-12-01T13:27:11.167Z file screenshots/TC-085-b4.png
+2026-12-01T13:27:35.500Z file screenshots/TC-085-s12.png
+2026-12-01T13:27:39.869Z file screenshots/TC-085-s13.png
+2026-12-01T13:28:04.608Z file screenshots/TC-086-tool.png
+2026-12-01T13:28:13.813Z file screenshots/TC-086-recent.png
+2026-12-01T13:28:29.821Z file screenshots/TC-087-recent-bottom.png
+2026-12-01T13:28:45.992Z file screenshots/TC-088-tagtap.png
+2026-12-01T13:28:55.341Z file screenshots/TC-088-view.png
+2026-12-01T13:29:08.341Z file screenshots/TC-088-ticked.png
+2026-12-01T13:29:28.677Z file screenshots/TC-089-b1.png
+2026-12-01T13:29:39.246Z file screenshots/TC-089-b2.png
+2026-12-01T13:29:43.949Z file screenshots/TC-089-b3.png
+2026-12-01T13:29:49.235Z file screenshots/TC-089-b4.png
+2026-12-01T13:30:15.090Z file screenshots/TC-089-s12.png
+2026-12-01T13:30:27.266Z file screenshots/TC-089-s13.png
+2026-12-01T13:30:44.755Z file screenshots/TC-090-tool.png
+2026-12-01T13:30:55.071Z file screenshots/TC-090-recent.png
+2026-12-01T13:31:09.066Z file screenshots/TC-091-preview.png
+2026-12-01T13:31:17.855Z file screenshots/TC-091-close.png
+2026-12-01T13:31:34.546Z file screenshots/TC-091-manage.png
+2026-12-01T13:31:54.048Z file screenshots/TC-091-copy.png
+2026-12-01T13:32:38.608Z file screenshots/TC-092-b1.png
+2026-12-01T13:32:42.084Z file screenshots/TC-092-b2.png
+2026-12-01T13:32:47.599Z file screenshots/TC-092-b3.png
+2026-12-01T13:33:31.397Z file screenshots/TC-092-s9.png
+2026-12-01T13:33:36.765Z file screenshots/TC-092-s10.png
+2026-12-01T13:33:48.871Z file screenshots/TC-093-projects.png
+2026-12-01T13:34:03.954Z file screenshots/TC-093-editor.png
+2026-12-01T13:34:23.070Z file screenshots/TC-093-aimagic.png
+2026-12-01T13:34:38.865Z file screenshots/TC-093-tool.png
+2026-12-01T13:34:44.989Z file screenshots/TC-093-recent.png
+2026-12-01T13:35:00.934Z file screenshots/TC-094-bottom.png
+2026-12-01T13:35:18.536Z file screenshots/TC-095-tagtap.png
+2026-12-01T13:35:28.251Z file screenshots/TC-095-view.png
+2026-12-01T13:35:40.603Z file screenshots/TC-095-ticked.png
+2026-12-01T13:36:07.165Z file screenshots/TC-096-picker.png
+2026-12-01T13:36:31.861Z file screenshots/TC-096-before-generate.png
+2026-12-01T13:36:47.513Z file screenshots/TC-096-generated.png
+2026-12-01T13:38:02.793Z file screenshots/TC-096-s7.png
+2026-12-01T13:38:10.320Z file screenshots/TC-096-s8.png
+2026-12-01T13:38:19.060Z file screenshots/TC-096-s10.png
+2026-12-01T13:38:29.911Z file screenshots/TC-096-s11.png
+2026-12-01T13:39:12.606Z file screenshots/TC-097-b1.png
+2026-12-01T13:39:22.724Z file screenshots/TC-097-b2.png
+2026-12-01T13:39:27.471Z file screenshots/TC-097-b3.png
+2026-12-01T13:39:33.154Z file screenshots/TC-097-b4.png
+2026-12-01T13:40:10.647Z file screenshots/TC-097-view12-back.png
+2026-12-01T13:40:14.678Z file screenshots/TC-097-s16.png
+2026-12-01T13:40:21.599Z file screenshots/TC-097-s17.png
+2026-12-01T13:40:33.164Z file screenshots/TC-098-sheet.png
+2026-12-01T13:41:28.249Z file screenshots/TC-098-state.png
+2026-12-01T13:41:59.974Z file screenshots/TC-098-tool.png
+2026-12-01T13:42:06.057Z file screenshots/TC-098-recent.png
+2026-12-01T13:42:22.023Z file screenshots/TC-099-bottom.png
+2026-12-01T13:42:37.871Z file screenshots/TC-100-tagtap.png
+2026-12-01T13:42:47.349Z file screenshots/TC-100-view.png
+2026-12-01T13:42:59.235Z file screenshots/TC-100-ticked.png
+2026-12-01T13:43:48.674Z file screenshots/TC-101-before-generate.png
+2026-12-01T13:44:04.102Z file screenshots/TC-101-generated.png
+2026-12-01T13:45:57.981Z file screenshots/TC-101-s7.png
+2026-12-01T13:46:04.895Z file screenshots/TC-101-s8.png
+2026-12-01T13:46:13.978Z file screenshots/TC-101-s10.png
+2026-12-01T13:46:51.959Z file screenshots/TC-102-b1.png
+2026-12-01T13:47:02.142Z file screenshots/TC-102-b2.png
+2026-12-01T13:47:06.896Z file screenshots/TC-102-b3.png
+2026-12-01T13:47:12.836Z file screenshots/TC-102-b4.png
+2026-12-01T13:47:40.867Z file screenshots/TC-102-s16.png
+2026-12-01T13:47:46.487Z file screenshots/TC-102-s17.png
+2026-12-01T13:48:11.739Z file screenshots/TC-103-tool.png
+2026-12-01T13:48:17.968Z file screenshots/TC-103-recent.png
+2026-12-01T13:48:30.623Z file screenshots/TC-104-preview.png
+2026-12-01T13:48:41.913Z file screenshots/TC-104-close.png
+2026-12-01T13:49:50.669Z file screenshots/TC-105-before.png
+2026-12-01T13:50:03.198Z file screenshots/TC-105-result.png
+2026-12-01T13:50:21.908Z file screenshots/TC-105-result2.png
+2026-12-01T13:50:38.104Z file screenshots/TC-105-s6.png
+2026-12-01T13:50:56.001Z file screenshots/TC-105-s6b.png
+2026-12-01T13:51:02.143Z file screenshots/TC-105-s7.png
+2026-12-01T13:51:07.660Z file screenshots/TC-105-s8.png
+2026-12-01T13:51:16.380Z file screenshots/TC-105-s9.png
+2026-12-01T13:51:23.113Z file screenshots/TC-105-s10.png
+2026-12-01T13:52:06.451Z file screenshots/TC-106-b1.png
+2026-12-01T13:52:09.950Z file screenshots/TC-106-b2.png
+2026-12-01T13:52:16.008Z file screenshots/TC-106-b3.png
+2026-12-01T13:52:43.860Z file screenshots/TC-106-s13.png
+2026-12-01T13:52:49.733Z file screenshots/TC-106-s14.png
+2026-12-01T13:53:14.997Z file screenshots/r2b-end.png
+2026-12-01T13:53:25.927Z file logs/R2-b-20261201-215318
+2026-12-01T13:55:03.448Z file screenshots/R2c-start.png
+2026-12-01T13:55:17.829Z file screenshots/TC-107-editor.png
+2026-12-01T13:55:27.602Z file screenshots/TC-107-selected.png
+2026-12-01T13:55:49.712Z file screenshots/TC-107-tools.png
+2026-12-01T13:55:59.990Z file screenshots/TC-107-tti.png
+2026-12-01T13:56:08.625Z file screenshots/TC-107-recent.png
+2026-12-01T13:56:21.966Z file screenshots/TC-108-preview.png
+2026-12-01T13:56:33.181Z file screenshots/TC-108-back.png
+2026-12-01T13:56:53.375Z file screenshots/TC-109-generating.png
+2026-12-01T13:56:54.574Z file screenshots/TC-109-done.png
+2026-12-01T13:57:24.081Z file screenshots/TC-109-result.png
+2026-12-01T13:57:40.089Z file screenshots/TC-109-recent.png
+2026-12-01T13:57:50.463Z file screenshots/TC-109-recent-2.png
+2026-12-01T13:57:56.238Z file screenshots/TC-109-view.png
+2026-12-01T13:58:11.195Z file screenshots/TC-109-editor.png
+2026-12-01T13:59:11.335Z file screenshots/TC-110-b7.png
+2026-12-01T13:59:21.312Z file screenshots/TC-110-b9.png
+2026-12-01T13:59:38.139Z file screenshots/TC-110-tools.png
+2026-12-01T13:59:59.688Z file screenshots/TC-110-b16.png
+2026-12-01T14:00:12.866Z file screenshots/TC-111-pip.png
+2026-12-01T14:00:29.502Z file screenshots/TC-111-tools.png
+2026-12-01T14:00:39.874Z file screenshots/TC-111-tti.png
+2026-12-01T14:00:45.788Z file screenshots/TC-111-recent.png
+2026-12-01T14:01:03.976Z file screenshots/TC-112-preview.png
+2026-12-01T14:01:09.466Z file screenshots/TC-112-back.png
+2026-12-01T14:02:07.334Z file screenshots/TC-113-result.png
+2026-12-01T14:02:22.835Z file screenshots/TC-113-recent.png
+2026-12-01T14:02:32.689Z file screenshots/TC-113-view.png
+2026-12-01T14:02:47.684Z file screenshots/TC-113-editor.png
+2026-12-01T14:03:31.389Z file screenshots/TC-114-b7.png
+2026-12-01T14:03:41.425Z file screenshots/TC-114-b9.png
+2026-12-01T14:04:00.873Z file screenshots/TC-114-tools.png
+2026-12-01T14:04:22.320Z file screenshots/TC-114-b16.png
+2026-12-01T14:04:36.311Z file screenshots/TC-115-launcher.png
+2026-12-01T14:04:48.355Z file screenshots/TC-115-tool.png
+2026-12-01T14:05:00.572Z file screenshots/TC-115-tool2.png
+2026-12-01T14:05:06.649Z file screenshots/TC-115-recent.png
+2026-12-01T14:05:17.644Z file screenshots/TC-116-scroll1.png
+2026-12-01T14:05:21.186Z file screenshots/TC-116-scroll2.png
+2026-12-01T14:05:24.938Z file screenshots/TC-116-scroll3.png
+2026-12-01T14:05:44.296Z file screenshots/TC-117-tagtap.png
+2026-12-01T14:05:57.717Z file screenshots/TC-117-view.png
+2026-12-01T14:06:06.649Z file screenshots/TC-117-edit.png
+2026-12-01T14:06:13.472Z file screenshots/TC-117-ticked.png
+2026-12-01T14:06:18.547Z file screenshots/TC-117-cancel.png
+2026-12-01T14:06:32.072Z file screenshots/TC-118-tool.png
+2026-12-01T14:06:45.288Z file screenshots/TC-118-picker.png
+2026-12-01T14:07:12.703Z file screenshots/TC-118-before-generate.png
+2026-12-01T14:07:27.154Z file screenshots/TC-118-generated.png
+2026-12-01T14:08:38.756Z file screenshots/TC-118-done.png
+2026-12-01T14:08:50.746Z file screenshots/TC-118-view.png
+2026-12-01T14:08:59.526Z file screenshots/TC-118-tool-back.png
+2026-12-01T14:09:06.725Z file screenshots/TC-118-home.png
+2026-12-01T14:09:54.281Z file screenshots/TC-119-b8.png
+2026-12-01T14:10:03.591Z file screenshots/TC-119-b10.png
+2026-12-01T14:10:34.462Z file screenshots/TC-119-b15.png
+2026-12-01T14:10:55.611Z file screenshots/TC-120-tool.png
+2026-12-01T14:11:04.669Z file screenshots/TC-120-recent.png
+2026-12-01T14:11:08.529Z file screenshots/TC-121-scroll1.png
+2026-12-01T14:11:12.090Z file screenshots/TC-121-scroll2.png
+2026-12-01T14:11:31.147Z file screenshots/TC-122-tagtap.png
+2026-12-01T14:11:45.274Z file screenshots/TC-122-view.png
+2026-12-01T14:11:54.229Z file screenshots/TC-122-edit.png
+2026-12-01T14:11:57.535Z file screenshots/TC-122-ticked.png
+2026-12-01T14:12:02.453Z file screenshots/TC-122-cancel.png
+2026-12-01T14:12:26.221Z file screenshots/TC-123-before-generate.png
+2026-12-01T14:12:40.970Z file screenshots/TC-123-generated.png
+2026-12-01T14:14:49.941Z file screenshots/TC-123-done.png
+2026-12-01T14:14:59.653Z file screenshots/TC-123-view.png
+2026-12-01T14:15:09.817Z file screenshots/TC-123-after-back.png
+2026-12-01T14:15:56.063Z file screenshots/TC-124-b8.png
+2026-12-01T14:16:05.360Z file screenshots/TC-124-b10.png
+2026-12-01T14:16:38.878Z file screenshots/TC-124-b15.png
+2026-12-01T14:16:50.043Z file screenshots/TC-125-shortcuts2.png
+2026-12-01T14:17:04.894Z file screenshots/TC-129-home.png
+2026-12-01T14:17:48.614Z file screenshots/TC-129-row.png
+2026-12-01T14:18:03.921Z file screenshots/TC-129-tool.png
+2026-12-01T14:18:09.474Z file screenshots/TC-129-recent.png
+2026-12-01T14:18:17.673Z file screenshots/TC-130-top.png
+2026-12-01T14:18:20.821Z file screenshots/TC-130-scroll1.png
+2026-12-01T14:18:24.561Z file screenshots/TC-130-scroll2.png
+2026-12-01T14:18:28.413Z file screenshots/TC-130-scroll3.png
+2026-12-01T14:18:47.910Z file screenshots/TC-131-tagtap.png
+2026-12-01T14:18:58.317Z file screenshots/TC-131-view.png
+2026-12-01T14:19:07.307Z file screenshots/TC-131-edit.png
+2026-12-01T14:19:11.022Z file screenshots/TC-131-ticked.png
+2026-12-01T14:19:16.072Z file screenshots/TC-131-cancel.png
+2026-12-01T14:19:53.454Z file screenshots/TC-132-before-generate.png
+2026-12-01T14:20:07.616Z file screenshots/TC-132-generated.png
+2026-12-01T14:21:02.426Z file screenshots/TC-132-done.png
+2026-12-01T14:21:10.754Z file screenshots/TC-132-view.png
+2026-12-01T14:21:19.652Z file screenshots/TC-132-tool-back.png
+2026-12-01T14:21:27.001Z file screenshots/TC-132-home.png
+2026-12-01T14:22:36.227Z file screenshots/TC-133-b8.png
+2026-12-01T14:22:45.355Z file screenshots/TC-133-b10.png
+2026-12-01T14:23:27.296Z file screenshots/TC-133-b15.png
+2026-12-01T14:23:56.395Z file screenshots/TC-134-tool.png
+2026-12-01T14:24:02.249Z file screenshots/TC-134-recent.png
+2026-12-01T14:24:10.599Z file screenshots/TC-135-scroll1.png
+2026-12-01T14:24:14.376Z file screenshots/TC-135-scroll2.png
+2026-12-01T14:24:34.928Z file screenshots/TC-136-tagtap.png
+2026-12-01T14:24:44.478Z file screenshots/TC-136-view.png
+2026-12-01T14:24:53.295Z file screenshots/TC-136-edit.png
+2026-12-01T14:24:56.776Z file screenshots/TC-136-ticked.png
+2026-12-01T14:25:01.690Z file screenshots/TC-136-cancel.png
+2026-12-01T14:25:26.839Z file screenshots/TC-137-before-generate.png
+2026-12-01T14:25:36.418Z file screenshots/TC-137-generated.png
+2026-12-01T14:28:27.701Z file screenshots/TC-137-done.png
+2026-12-01T14:28:42.388Z file screenshots/TC-137-view.png
+2026-12-01T14:28:52.693Z file screenshots/TC-137-after-back.png
+2026-12-01T14:29:46.261Z file screenshots/TC-138-b8.png
+2026-12-01T14:29:55.797Z file screenshots/TC-138-b10.png
+2026-12-01T14:30:34.968Z file screenshots/TC-138-b15.png
+2026-12-01T14:30:49.343Z file screenshots/TC-139-row1.png
+2026-12-01T14:30:55.456Z file screenshots/TC-139-row2.png
+2026-12-01T14:31:13.123Z file screenshots/TC-143-template.png
+2026-12-01T14:31:29.370Z file screenshots/TC-143-picker.png
+2026-12-01T14:31:41.041Z file screenshots/TC-143-photo.png
+2026-12-01T14:31:55.539Z file screenshots/TC-143-generated.png
+2026-12-01T14:34:08.815Z file screenshots/TC-143-done.png
+2026-12-01T14:34:18.112Z file screenshots/TC-143-details.png
+2026-12-01T14:34:39.731Z file screenshots/TC-143-after.png
+2026-12-01T14:35:17.008Z file screenshots/TC-143-trending.png
+2026-12-01T14:35:27.667Z file screenshots/TC-143-bt.png
+2026-12-01T14:35:52.248Z file screenshots/TC-143-bt-photo.png
+2026-12-01T14:36:02.359Z file screenshots/TC-143-bt-generated.png
+2026-12-01T14:38:13.801Z file screenshots/TC-143-bt-done.png
+2026-12-01T14:38:39.663Z file screenshots/TC-143-myartwork.png
+2026-12-01T14:39:05.077Z file logs/R2-c-20261201-223859
+2026-12-01T14:40:49.568Z file screenshots/r2d-start.png
+2026-12-01T14:41:39.327Z file screenshots/TC-145-before-generate.png
+2026-12-01T14:41:47.237Z file screenshots/TC-145-generated.png
+2026-12-01T14:42:31.560Z file screenshots/TC-145-banner.png
+2026-12-01T14:42:42.991Z file screenshots/TC-145-view.png
+2026-12-01T14:42:52.569Z file screenshots/TC-145-recent.png
+2026-12-01T14:44:05.637Z file screenshots/TC-146-top.png
+2026-12-01T14:44:12.171Z file screenshots/TC-147-tagtap.png
+2026-12-01T14:44:26.883Z file screenshots/TC-147-view.png
+2026-12-01T14:44:36.277Z file screenshots/TC-147-edit.png
+2026-12-01T14:44:45.004Z file screenshots/TC-147-ticked.png
+2026-12-01T14:45:16.081Z file screenshots/TC-148-ticked.png
+2026-12-01T14:45:20.819Z file screenshots/TC-148-afterback.png
+2026-12-01T14:45:42.723Z file screenshots/TC-148-topleft.png
+2026-12-01T14:45:48.394Z file screenshots/TC-148-sysback.png
+2026-12-01T14:46:39.925Z file screenshots/TC-149-before-generate.png
+2026-12-01T14:46:50.341Z file screenshots/TC-149-generated.png
+2026-12-01T14:49:42.029Z file screenshots/TC-149-banner.png
+2026-12-01T14:49:53.844Z file screenshots/TC-149-view.png
+2026-12-01T14:49:59.214Z file screenshots/TC-149-recent.png
+2026-12-01T14:50:37.238Z file screenshots/TC-151-tagtap.png
+2026-12-01T14:50:46.754Z file screenshots/TC-151-view.png
+2026-12-01T14:50:55.787Z file screenshots/TC-151-edit.png
+2026-12-01T14:50:58.129Z file screenshots/TC-151-ticked.png
+2026-12-01T14:51:29.881Z file screenshots/TC-152-ticked.png
+2026-12-01T14:51:34.612Z file screenshots/TC-152-afterback.png
+2026-12-01T14:51:41.061Z file screenshots/TC-152-topleft.png
+2026-12-01T14:51:46.203Z file screenshots/TC-152-sysback.png
+2026-12-01T14:52:08.604Z file screenshots/TC-153-tool.png
+2026-12-01T14:52:18.546Z file screenshots/TC-153-before-generate.png
+2026-12-01T14:52:26.003Z file screenshots/TC-153-generating.png
+2026-12-01T14:55:33.539Z file screenshots/waitfor-timeout-20261201-225532.png
+2026-12-01T14:55:34.754Z file screenshots/TC-153-done.png
+2026-12-01T14:56:07.842Z file logs/.live
+2026-12-01T14:56:16.961Z file logs/R2-d-20261201-225607
+2026-12-01T14:57:01.286Z file screenshots/O-2-recheck-tool-history.png
+2026-12-01T15:00:32.955Z logcat stop
+2026-12-01T15:00:33.094Z logcat status

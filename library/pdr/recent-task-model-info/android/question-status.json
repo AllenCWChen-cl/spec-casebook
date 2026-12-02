@@ -24,10 +24,10 @@
     "note": "On the SM-A5360 in Russian (TC-056, O-6) the wide 「Просмотреть」 (313 px) leaves the tag less room: 「Gemini Omni Flash 1.1」 is cut to 「Gemini Omni Flas…」 on one line and held 23 px short of the button. The tag uses the width under the name up to a gap before 「View」, never touching it, as assumed (R-014). TC-027 / TC-028 keep their expectation; in every other language and on the Sony (R1) the name fits whole."
   },
   "Q-5": {
-    "state": "filed",
-    "by": "R1 (2026-11-26-r1-full, 16.9.0.2611251)",
-    "at": "2026-11-27",
-    "note": "System Back in edit mode leaves the whole Recent page (nothing deleted) instead of closing edit mode like 「Cancel」 (TC-045 and 12 entry rows Fail question). Drafted to PM as ISS-RTM-04 (ebugs/2026-11-27-r1), filed DRA262611P0355 on TR261125-0064 (2026-11-27).",
+    "state": "determined",
+    "by": "R2 (2026-12-01-r2-full, 16.9.0.2611301)",
+    "at": "2026-12-01",
+    "note": "On 2611301 system Back in edit mode closes edit mode like 「Cancel」, stays on the Recent page and deletes nothing (TC-045 and the entry rows TC-077, 085, 089, 097, 102, 119, 124, 133, 138, 148, 152 Pass on this point, O-1): the assumption now holds. On 2611251 (R1) Back left the page; that was filed to PM as DRA262611P0355 (2026-11-27), which this build answers (not commented on). No row changes.",
     "codes": [
       "DRA262611P0355"
     ]

@@ -27,7 +27,7 @@ are server-configured: Free 10, Pro 100.
 
 ## KP-068 A Play test subscription ends within hours
 - kind: quirk · platform: android · use: run · tags: tier, billing, subscription
-- source: Video Enhance Android run 2026-11-10-r1-full O-30; Video Enhance Android run 2026-11-18-r2-full O-17, O-23, O-26, O-28; AIGC Watermark Android run 2026-11-23-r2-changed (Pro from 14:22, still Pro at 15:14); AIGC Watermark Android run 2026-11-23-r3-full O-7 (bought 14:22, lapsed 17:58; no bonus clawback in the credits by 18:12); Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-11 (annualsubscription_christmas_2611 renewing every 30 min, 2611201); Video Enhance Android run 2026-11-24-r3-full O-3, O-12, O-17; AIGC Watermark Android run 2026-11-26-e1-entries O-13 (inbox I-010, I-017); Video Enhance Android run 2026-11-26-r4-full O-7, O-17, O-19, O-25; contradicted by Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-2 (inbox I-031); Video Enhance Android run 2026-12-01-r5-full O-4, O-6, O-7, O-15, O-16, O-20, O-22 (inbox I-042) · verified: 16.9.0 build 2611301 (2026-12-02, real date)
+- source: Video Enhance Android run 2026-11-10-r1-full O-30; Video Enhance Android run 2026-11-18-r2-full O-17, O-23, O-26, O-28; AIGC Watermark Android run 2026-11-23-r2-changed (Pro from 14:22, still Pro at 15:14); AIGC Watermark Android run 2026-11-23-r3-full O-7 (bought 14:22, lapsed 17:58; no bonus clawback in the credits by 18:12); Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-11 (annualsubscription_christmas_2611 renewing every 30 min, 2611201); Video Enhance Android run 2026-11-24-r3-full O-3, O-12, O-17; AIGC Watermark Android run 2026-11-26-e1-entries O-13 (inbox I-010, I-017); Video Enhance Android run 2026-11-26-r4-full O-7, O-17, O-19, O-25; contradicted by Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-2 (inbox I-031); AIGC Watermark Android run 2026-12-01-r5-full O-11, O-20, O-23, O-33 (bought 00:38, lapsed by 04:16; 04:19, lapsed by 08:30; FCM 「VIP benefits have ended」 at 04:10 while the Pro tab still read Pro; inbox I-048, I-049) · verified: 16.9.0 build 2611301 (2026-12-02)
 - status: disputed: annualsubscription_newyear_2611 bought 2026-11-25 13:02 (phone time) on acda.test9 was still Pro ~25 h later (Mine 「Pro」 after relaunch, `updateSubscribingStatus: true` every launch, build 2611251); the phone date had been moved forward meanwhile, so either this SKU keeps renewing or the date shift keeps it alive. Until settled, check the tier at each segment start rather than assume a lapse
 
 A Play test subscription renews every 30 minutes (the test sheet reads 「NT$1,190.00/30 min」 and 「This is a test
@@ -64,12 +64,12 @@ out again, this time with no message at all (Mine still 「User Sign in」). Sti
 
 ## KP-137 Screens after `pm clear` on a Play account holding Pro
 - kind: fact · platform: android · use: run · tags: reset, first-launch, sign-in, tier
-- source: inbox I-004 (Video Enhance Android Q1 run 2026-11-26-q1-questions O-1, 2611231); Video Enhance Android run 2026-11-26-r4-full O-5, O-27 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: inbox I-004 (Video Enhance Android Q1 run 2026-11-26-q1-questions O-1, 2611231); Video Enhance Android run 2026-11-26-r4-full O-5, O-27; AIGC Watermark Android run 2026-12-01-r5-full O-34 (inbox I-053) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 After `pm clear` (testserver.config kept) the app shows 「Welcome to PowerDirector」 (Terms / Privacy, box pre-ticked,
 「Get Started」), the notification permission, then the Pro offer (the paywall, 「Close」, or the 「Use credits to enjoy
 AI features」 dialog when Play holds Pro, KP-072); sign-in adds 「Account Sign In」 (「Got it」, KP-093). A tool entry then
-asks 「File access permission is required」 (Next, music and photos/videos). No AI or cloud consent is asked.
+asks 「File access permission is required」 (Next, music and photos/videos). No AI or cloud consent is asked. On 2611301 the first relaunch also showed an 「AI Mini Drama」 promo (Back closes it).
 
 ## KP-158 Changing the Play store country with Play Billing Lab
 - kind: howto · platform: android · use: run · tags: billing, country, pricing, play-billing-lab

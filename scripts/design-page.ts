@@ -122,7 +122,7 @@ function usageData() {
   const cal = readCalibration(runsDir), { snaps, readings, seatAssumed } = readSnaps(runsDir);
   // the calibration's basis phase, counted the way Progress counts it (its run folder's ledger inside its active spans)
   const basisDir = cal && existsSync(runsDir) ? readdirSync(runsDir).find(d => phaseOf(d) === cal.basis && rowsOf(d)) : undefined;
-  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set([...dirs, ...(basisDir ? [basisDir] : [])]));
+  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set([...dirs, ...(basisDir ? [basisDir] : [])]), feature);
   const inSpans = (sp: { a: number; b: number }[]) => { const has = inAny(sp); return (m: Msg & { whole?: boolean }) => !!m.whole || has(m.t); };
   const ledger = (d: string, sp: { a: number; b: number }[]) => syncTokens(join(runsDir, d, 'tokens.jsonl'), (local.get(d) ?? []).filter(inSpans(sp)));
   let basisW = cal?.basisWeightedTokens ?? 0;

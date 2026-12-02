@@ -1,0 +1,36 @@
+# Text to Video generation with one model (Recent Task Model Info TC-016, TC-019 … TC-026).
+# Starts: anywhere in PowerDirector. Ends: the Recent tasks page Generate switches to (shot $1-generated).
+# Completion banners on the way are closed (tv_close). AI Magic's tile reads 「Text To Video」.
+# Args: $1 = case ID, $2 = model name exactly as the picker writes it.
+case $1
+?id tv_close
+?id tv_close
+?id btnHome
+?id iv_home
+?id btnBack
+wait 2
+?id tv_close
+id layout_ai_magic
+wait 2
+id tv_ai_magic_title
+wait 2
+scrollto "Text To Video"
+lbl "Text To Video"
+wait 5
+?lbl "Try It Now"
+wait 5
+id etv_input
+type A red kite flying over a sunny beach
+hidekb
+id tv_model_name
+wait 3
+scrollto "$2"
+lbl "$2"
+wait 3
+els tv_model_name
+els tv_generate_amount
+shot $1-before-generate
+id tv_generate_label
+wait 8
+els tv_model
+shot $1-generated

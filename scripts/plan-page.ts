@@ -124,7 +124,7 @@ function buildData() {
   // Tokens per run folder: its tokens.jsonl (committed, so every computer counts the same messages) plus what this
   // machine's transcripts add to it: messages of sessions that name the run folder, inside its active spans. A message
   // inside two runs' spans counts for the run that started later.
-  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set(Object.values(runOf)));
+  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set(Object.values(runOf)), feature);
   const claim = new Map<string, { m: Msg; ph: string }>();
   for (const [ph, d] of Object.entries(runOf).sort((a, b) => (stat[a[0]]?.first ?? 0) - (stat[b[0]]?.first ?? 0))) {
     const has = inAny(spans.filter(sp => sp.phase === ph));

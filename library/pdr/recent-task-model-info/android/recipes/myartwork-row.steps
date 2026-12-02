@@ -1,0 +1,18 @@
+# Open one My Artwork category's Recent page (Recent Task Model Info). Starts: anywhere in PowerDirector.
+# Ends: the category's Recent page. The row's first tile is tapped 225 px below its label (SM-A5560, 1080 × 2340);
+# scrollto lifts the label clear of the tab bar first. Completion banners are closed on the way.
+# Args: $1 = case ID, $2 = category label (「Image to Video」, 「Text to Video」, 「Cinematic Reel Creator」 …).
+case $1
+?id tv_close
+?id tv_close
+?id btnHome
+?id iv_home
+?id btnBack
+wait 2
+?id tv_close
+id layout_ai_magic
+wait 2
+id tv_my_artwork_title
+wait 4
+scrollto "$2"
+els tv_category

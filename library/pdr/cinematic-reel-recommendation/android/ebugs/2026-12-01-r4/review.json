@@ -1,0 +1,11 @@
+{
+ "lede": "Two new cards from the R4 full run on 16.9.0.2611301 (Samsung SM-A5560). ISS-CRA-08 asks Q-8 / Q-9 again: DRA262611P0341 was cancelled only for its AI Remove part. ISS-CRA-09 is a new finding. Every other failure is cited: the full-stop rows follow PM's ruling on DRA262611P0316 and Filipino is Won't Fix (DRA262611P0319). No TR is named for build 2611301: confirm one before filing.",
+ "why": {
+  "ISS-CRA-08": "PM decision, Type UX (Q-8, Q-9): the toolbar sheet lists Cinematic Reel Creator under Effects; the build has it as a first-layer button on both photo toolbars. The earlier ticket P0341 was cancelled for its AI Remove part only.",
+  "ISS-CRA-09": "RD, Functional (O-1): a task's bar and time left went from half / 7 minutes to empty / 14 minutes while a second reel ran; the log shows the status polls alternating Applying 0 and 50."
+ },
+ "related": {
+  "ISS-CRA-08": "TC-092, TC-096. DRA262611P0341 (Cancelled), DRA262608-0041 (Close) added the entry without a place.",
+  "ISS-CRA-09": "Observation O-1 in TC-082 / TC-083. Seen once; not retried (29 credits, a reel costs 48)."
+ }
+}

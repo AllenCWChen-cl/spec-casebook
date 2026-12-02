@@ -1,0 +1,12 @@
+# Dedupe per OS (user, 2026-10-28): same-OS matches are left off the drafts and the review page.
+# 2026-12-01, product PowerDirector Mobile for Android, whole pool:
+#   ecl_query.py dedupe upload/bodies.json: 357 candidates (「Text to Image」), 13 open on 16.9.0, read against the entry (dedupe-query.txt)
+#   ecl_query.py bugs --text "Text to Image" / "date group" / "Nov 30" / "oldest first" / "sorted" / "history order"
+#
+# New entry, no same-OS match:
+#   ISS-RTM-10 Text to Image Recent date groups oldest first across a month boundary: no candidate (DRA262611P0361 is the same header's English date in zh-TW, MUI, not its order).
+#
+# Cited (same OS, filed in R1 / AIGC Watermark E1; not re-drafted):
+#   DRA262609-0033 Select All · DRA262611P0352 light mode · P0353 Text to Image close skips list · P0354 Text to Video ‹ after Generate
+#   P0356 tag tap · P0345 editor selection (Q-10) · P0357 PIP entry name (Q-10) · P0358 banner Recent page Home icon · P0350 ☰ My Artwork
+#   Q-5 DRA262611P0355: answered by 2611301 (Back closes edit mode), not commented on.

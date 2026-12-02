@@ -2,10 +2,10 @@
 
 ## KP-007 A failed generation refunds its credits
 - kind: rule · platform: both · use: analysis, run, ebug · tags: credits, refund · authority: team
-- source: run.md step 8 (user, 2026-10-19); AIGC Watermark Android run 2026-11-17-r1-full O-7; AIGC Watermark Android run 2026-11-23-r2-changed O-7 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: run.md step 8 (user, 2026-10-19); AIGC Watermark Android run 2026-11-17-r1-full O-7; AIGC Watermark Android run 2026-11-23-r2-changed O-7; AIGC Watermark Android run 2026-12-01-r5-full O-8, O-19, O-22 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 A failed item costs nothing net; a partial failure costs only the items that succeeded. A missing or wrong refund is
-a defect with its own eBug, even when the failure itself is already filed.
+a defect with its own eBug, even when the failure itself is already filed. A refund can arrive hours late (KP-174): read the ledger again before filing a missing one.
 
 ## KP-008 Reading the credits ledger
 - kind: howto · platform: both · use: run · tags: credits, refund, ledger
@@ -19,7 +19,7 @@ screen is reopened, and the Pro tab can trail one charge behind the ledger (Andr
 
 ## KP-041 Daily free credits
 - kind: fact · platform: both · use: analysis, run · tags: credits, claim
-- source: exploration KB mine-page.md (2026-09-07 PDRM TestFlight, and 2026-09-29, 16.9.0 build 189315, Free); Android: Video Enhance run 2026-11-10-r1-full O-27 (offer seen, not claimed); Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-5 (inbox I-031) · verified: android 16.9.0 build 2611251 (2026-11-26)
+- source: exploration KB mine-page.md (2026-09-07 PDRM TestFlight, and 2026-09-29, 16.9.0 build 189315, Free); Android: Video Enhance run 2026-11-10-r1-full O-27 (offer seen, not claimed); Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-5 (inbox I-031); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-052) · verified: android 16.9.0 build 2611301 (2026-12-02)
 
 My Credits carries 「Complimentary daily credits / Claim once every 24 hours / Claim」; a claim gives 5 credits
 (toast 「5 Credits Received · valid for 7 days」). Yet 「Expiring within 7 days」 stays 「0 credit」 after it
@@ -27,7 +27,7 @@ My Credits carries 「Complimentary daily credits / Claim once every 24 hours / 
 offer (16.9.0 build 2611091). On Android (Pro, Stage, Christmas credit page, 16.9.0 build 2611251) merely opening the
 credit page granted 3 credits with no tap: toast 「3 Credits Received」 「Daily free credits are valid for 7 days. Check
 back again tomorrow for more!」, 「Expiring within 7 days: 3 credits」. Each new phone day may add 3 more, so re-read the
-balance before a low-balance row.
+balance before a low-balance row. On a Pro account (2611301) My Credits › 「Claim」 did nothing visible.
 
 ## KP-067 Credits can read 「--」 or 0 right after a launch
 - kind: quirk · platform: android · use: run · tags: credits, billing, logs, launch
@@ -52,7 +52,7 @@ before filing.
 
 ## KP-071 Buying credits is followed by an offer and a backup dialog
 - kind: fact · platform: android · use: analysis, run · tags: credits, buy-more, dialog
-- source: Video Enhance Android run 2026-11-18-r2-full O-12; Video Enhance Android run 2026-11-24-r3-full O-5; Video Enhance Android run 2026-11-26-r4-full O-12 · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Video Enhance Android run 2026-11-18-r2-full O-12; Video Enhance Android run 2026-11-24-r3-full O-5; Video Enhance Android run 2026-11-26-r4-full O-12; AIGC Watermark Android run 2026-12-01-r5-full O-20 (inbox I-048) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 After a 500-credit test purchase the app offers another pack, which varies between purchases (「Want to get 50
 Credits, too?」 「NT$170.00」 on 2611091 and 2611251, 「Want to get 1000 Credits, too?」 「NT$2,010.00」 on 2611231), with
@@ -60,7 +60,7 @@ Credits, too?」 「NT$170.00」 on 2611091 and 2611251, 「Want to get 1000 Cre
 「Not now」 then opens 「Check Backup Protection」 over My Credits (「Back up now」, 「Later」, 「Don't show again」
 unticked). The pack page opens on a pre-selected server-set promotion: 「Annual Auto Pass Discount」 1000 +1000 NT$2490
 (「Continue with the best deal」) on 2611231, a 「BLACK FRIDAY SALE」 header with a countdown and 「Special Offer」 1000 +1000
-NT$2740 (「Get 2000 Credits for NT$2740」) on 2611251: tap the wanted pack tile first. None of this is in a feature spec; close both dialogs before the next step.
+NT$2740 (「Get 2000 Credits for NT$2740」) on 2611251: tap the wanted pack tile first. None of this is in a feature spec; close both dialogs before the next step. On 2611301 a 200 pack was followed by 「想同時取得「500 Credits」嗎？」 (暫時不要), then the same backup dialog.
 
 ## KP-091 Credit prices seen on Android (Free, Stage)
 - kind: fact · platform: android · use: analysis, run · tags: credits, price
@@ -93,7 +93,7 @@ Reel's model shows.
 
 ## KP-135 Video generation prices on 2611251
 - kind: fact · platform: android · use: analysis, run · tags: credits, price, image-to-video, text-to-video, video-edit-by-chat
-- source: Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-024, I-027); AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-009) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-024, I-027); AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-009); AIGC Watermark Android run 2026-12-01-r5-full O-14 (Text to Video, inbox I-044) · verified: 16.9.0 build 2611251 (2026-11-26); Text to Video 2611301 (2026-12-02)
 
 Image to Video 5 s: Kling 4.0 70, Kling O3 25, Pixverse V6 20, Wan 3.0 50, Gemini Omni Flash 1.1 25, Happy Horse 1.1
 40, Seedance 2.5 150, Seedance 2.0 40, Veo 3.1 32, Vidu Q2 15, Wan 2.7 40; templates 15 or 25. Text to Video 9:16 5 s
@@ -108,3 +108,29 @@ On the real date 2026-11-26 Stage showed no Christmas or New Year theme, and Gen
 Black Friday dialog (purple card, 「Black Friday」 「SALE」, 「More Credits Needed!」, 「Grab Discount Now!」, ⓧ closes it
 with no charge). So a real-date run on Stage is not a "regular" baseline while another campaign is live. The dialog is
 not in the accessibility tree: read its texts from the screenshot. Version-bound; check the date's campaign first.
+
+## KP-168 Prices on 2611301 (Pro, Stage)
+- kind: fact · platform: android · use: analysis, run · tags: credits, price
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-14, O-18, O-21, O-22, O-26 (inbox I-044, I-047, I-048, I-049, I-051) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+As KP-091 / KP-135: Text to Video Kling O3 5 s 1080p 30, Veo 3.1 4 s Fast 28, Seedance 2.0 5 s Fast 720p 40, Wan 2.7
+5 s 40 / 10 s 80 / 15 s 120 / 720p 25; Cinematic Reel 70 / 72 / 48; AI Anime Video 40; Text to Image 3; TTS 2. New
+readings: Image to Video Vidu Q2 5 s 15 / 8 s 24 / Pro 25, Seedance 2.5 150; Video Edit by Chat PixVerse V6 3 a second;
+Text to Image 2K 6; AI Art per style (6, Figure 2), as on the Launcher. AI Cartoon, AI Sketch, AI Voice Changer: free.
+
+## KP-173 The balance can change with no action of the run
+- kind: quirk · platform: android · use: run, ebug · tags: credits, giveaway, logs
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-28, O-29, O-33 (inbox I-052) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+A 40-credit `category=give_away, eventId=giveaway_monthly` bucket appeared (07:42) and vanished 11 min later with 35
+unspent; another +30 came with no matching action. The account is shared and Stage sweeps run (KP-174): match charges
+by time and `actionId`, never by balance difference (KP-008).
+
+## KP-174 Refunds can come from a server sweep hours later
+- kind: fact · platform: android · use: run, ebug · tags: credits, refund, ledger, logs
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-8, O-19, O-22 and its logs (ledger read at the wrap-up 2026-12-02) · verified: 16.9.0 build 2611301 (2026-12-02)
+
+A Character Motion Swap upload failure's 39 came back as `returned +39` ~3 h after the charge, and an abandoned AI Anime
+Video task's 40 as `returned +40` ~3 h later, while tool failures are usually returned within 15 s. A refund lands in
+the bonus bucket it came from: 35 of that 40 then expired with the test subscription's bonus (`category=refund,
+categoryWording=Expired`). Wait for the sweep before filing a missing refund (KP-007); AI Storytelling: KP-175.

@@ -1,0 +1,21 @@
+# Start one Image to Video task with a given model (AIGC Watermark C2PA rows), SM-A5560 (1080 x 2340).
+# Starts: the Image to Video Custom page with no photo (after 「Try It Now」 or 「Create another one」).
+# Ends: the task list with the new task 「Processing…」. Charges the model's price.
+# Picks the first tile of Add Media (Photo › All); $1 = model name exactly as listed.
+# The model is picked last (KP-083). Written 2026-12-01 on 16.9.0 (2611301).
+id importTile
+wait 3
+?tapif Continue
+tap 160 820
+wait 3
+expect Replace
+setval etPrompt "The girl smiles and slowly turns her head toward the camera"
+hidekb
+id tvModelName
+wait 2
+scrollto "$1"
+lbl "$1"
+wait 2
+expect "$1"
+id tvGenerateLabel
+wait 5

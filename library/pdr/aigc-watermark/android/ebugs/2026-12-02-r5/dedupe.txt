@@ -1,0 +1,33 @@
+# AIGC Watermark Android, round R5 (16.9.0 2611301): dedupe, Android pool only (per OS, user 2026-10-28), 2026-12-02
+# `ecl_query.py dedupe upload/bodies.json --product "PowerDirector Mobile for Android"` (dedupe-query.txt): 627 candidates
+# (「AI Voice Changer」 161, 「AI Music Generator」 84, 「AI Storytelling」 383; entry 1 searched by text instead), 3 open on 16.9.0
+# (P0222, P0229, P0349) read against every entry; plus `bugs --text` 「Video Edit by Chat」, 「toolbar」, 「Effects」, 「C2PA」,
+# 「manifest」, 「Storytelling」, 「429」, 「TooManyRequests」, 「refund」. Statuses read 2026-12-02 with `ecl_query.py bug`.
+
+Drafted (no same-OS duplicate):
+- ISS-AWA-31 (Q-22, Video Edit by Chat placement): DRA262611P0341 (Cancelled 2026-11-27, SAM_CHANG 「AI Remove is a PDR-iOS-exclusive feature; PDR-A does not support it.」) ended for its AI Remove part only (wrongly filed part), no refiled ticket; the placement is drafted again. DRA262611P0203 (Template V2V task list title) is another point.
+- ISS-AWA-32 (Voice Changer file, no C2PA): no Voice Changer C2PA ticket; P0349 (open) is the selection after closing, another point. DRA262611P0322 (Q-13) is the export's manifest, not the tool's file.
+- ISS-AWA-17 (songs, no C2PA): no ticket on song manifests; P0222 (spoken clip) and P0229 (dialog) are other points, both ended Won't Fix ("不做"), named in the entry as the reason it goes to PM.
+- ISS-AWA-33 (AI Storytelling 429, 25 kept): no Storytelling ticket on polling, 429 or a lost charge (16.8.0 Storytelling tickets are UI, closed); the refund tickets are AI Mini Drama / Video Enhance / Text to Image.
+
+Left off, the same question in another unfiled batch:
+- Q-22 TC-202, TC-208 (Cinematic Reel Creator not under Effects on the photo toolbars) = ISS-CRA-08 (cinematic-reel-recommendation/android/ebugs/2026-12-01-r4), drafted 2026-12-01.
+
+Left off the drafts (same-OS ticket, open):
+Q-10 DRA262611P0224
+- TC-064, TC-067, TC-070, TC-073, TC-076, TC-295, TC-301, TC-307, TC-313, TC-319, TC-325, TC-331, TC-337: no AI label in the editor preview (NewCreated, PM; SAM_CHANG 「Check PDR PC」).
+Q-13 DRA262611P0322
+- TC-157 and the export steps of the rows above: one CyberLink manifest Off and On (NewCreated, PM).
+Q-1 DRA262611P0227
+- TC-008: switch On after pm clear, signed out and signed in (NewCreated, PM).
+- TC-272, TC-273, TC-278, TC-279 = DRA262611P0345 (Text to Image drops the photo selection; NewCreated).
+- TC-283, TC-289 = DRA262611P0346 · TC-284, TC-285, TC-290, TC-291 = DRA262611P0347 · TC-296, TC-297, TC-302, TC-303 = DRA262611P0348
+- TC-314, TC-315 = DRA262611P0349 · TC-367 = DRA262611P0350 · O-32 = DRA262611P0351 (all NewCreated, PM).
+
+Ended with a ruling, dropped (not refiled):
+- TC-054, TC-057, TC-343, TC-351, TC-359 (dialog step) and the upstream Blocked rows = DRA262611P0229, QA Propose Won't Fix (REMUS_CHIANG 「這個的討論結果是不做，需要請PM更新一下spec.」; GARY_HSIEH 「Won't fix.」; SAM_CHANG 「WF」).
+- TC-173, TC-179, TC-203, TC-209 = DRA262611P0342, Cancelled (SAM_CHANG 「Expected behavior; only the entry point is provided for promotion.」).
+- TC-161, TC-167 = DRA262611P0343, Cancelled (SAM_CHANG 「Expected behavior; pricing is calculated by rounding up.」).
+
+No longer reproduce on 2611301 (Close, information only): DRA262611P0216, P0217, P0218 (R5-b), P0219 (R5-c, R5-e), P0223 (R5-f), P0225 (export dialog over the editor).
+Nothing commented on.

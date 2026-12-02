@@ -94,12 +94,12 @@ A sandbox or TestFlight purchase asks for the Apple Account password: the user t
 
 ## KP-072 What a Pro purchase or sign-in changes on Android
 - kind: fact · platform: android · use: analysis, run · tags: subscription, tier, credits, sign-in
-- source: Video Enhance Android run 2026-11-18-r2-full O-3, O-23, O-33; Video Enhance Android run 2026-11-26-r4-full O-9, O-19, O-25, O-27; Christmas & New Year Sales Android run R4-b 2026-11-26 O-6 (inbox I-033) · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Video Enhance Android run 2026-11-18-r2-full O-3, O-23, O-33; Video Enhance Android run 2026-11-26-r4-full O-9, O-19, O-25, O-27; Christmas & New Year Sales Android run 2026-11-26 R4-b O-6 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-34 (inbox I-053) · verified: 16.9.0 build 2611301 (2026-12-02)
 
-A Pro purchase adds 「Monthly Credit Bonus (for Pro Subscribers) +100」 (iOS: +50, KP-043), turns the Launcher's last
-tab into 「Pro」 with a VIP icon instead of 「Mine」, and the next Launcher shows a 「Use credits to enjoy AI features /
-Congrats! 100 monthly credits have been added with your Pro subscription」 dialog (system Back closes it). The +100
-comes at once (7 → 107 on a Christmas SKU, with no +35 trial bonus), so a fresh Pro purchase cannot leave a low balance. The tier
+A Pro purchase adds 「Monthly Credit Bonus (for Pro Subscribers) +100」 at once (iOS: +50, KP-043; a direct purchase
+gets no 35-credit trial bonus, KP-068), so a fresh Pro purchase cannot leave a low balance. It also turns the Launcher's
+last tab into 「Pro」 with a VIP icon instead of 「Mine」, and the next Launcher shows a 「Use credits to enjoy AI features /
+Congrats! 100 monthly credits have been added with your Pro subscription」 dialog (system Back closes it). The tier
 follows the Play account, so after `pm clear` the app reads Pro before sign-in. Google-button sign-in opens
 「Welcome! Enter your email to get started」 with a marketing box ticked by default and adds 「Loyalty Credit Bonus
 (for PowerDirector Subscribers) +30」. Logcat's `acknowledgePurchaseResponse 2 Server error` at purchase has no
@@ -107,12 +107,12 @@ visible effect.
 
 ## KP-074 The Pro paywall opens by itself on a Free account
 - kind: quirk · platform: android · use: run · tags: paywall, tier, export
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-2, O-21, O-23; AIGC Watermark Android run 2026-11-23-r3-full O-7, O-8; corrected by AIGC Watermark Android run 2026-11-26-r4-changed O-4; Video Enhance Android run 2026-11-26-r4-full O-25 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-2, O-21, O-23; AIGC Watermark Android run 2026-11-23-r3-full O-7, O-8; corrected by AIGC Watermark Android run 2026-11-26-r4-changed O-4; Video Enhance Android run 2026-11-26-r4-full O-25; AIGC Watermark Android run 2026-12-01-r5-full O-33 (inbox I-053) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 On a Free account the 「PowerDirector Pro」 paywall can open at a launch, and opens at 「Produce」 (2611201: right away,
 before 「Saved to Gallery」). Some exports show a 「Your video is awesome!」 rating dialog (「Not now」 / 「Rate now」) instead.
 Close the paywall with `[AID]IAP_Back`, the dialog with 「Not now」; the file is saved regardless. On 2611193 an export 「AIGC
-Watermark」 dialog comes before it, at the editor's 「Export」 (KF-005).
+Watermark」 dialog comes before it, at the editor's 「Export」 (KF-005). On 2611301 (AI Sketch project, 1080p) production resumed by itself after Pro was bought from that paywall.
 
 ## KP-155 「Unofficial Version」 blocks purchases on an adb-installed build
 - kind: quirk · platform: android · use: run, ebug · tags: billing, purchase, install, integrity

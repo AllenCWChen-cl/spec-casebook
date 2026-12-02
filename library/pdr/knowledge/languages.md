@@ -31,3 +31,12 @@ label height. Read the order on each language before tapping a row by place.
 
 Thai has no spaces, so a wrapped line can break inside a compound (「…ดาวน์โหลดผล」 / 「งานที่คุณชอบ…」 splits 「ผลงาน」).
 Every glyph shows; this is not a truncation.
+
+## KP-178 Filipino is not a supported PowerDirector language
+- kind: decision · platform: both · use: analysis, run, ebug · tags: mui, fil, filipino, cms, language
+- source: Cinematic Reel Recommendation Android R4 wrap-up 2026-12-01, eBug comments on DRA262611P0319 (QA Propose Won't Fix; RD REMUS_CHIANG 「We don't support Filipino now.」, PM SAM_CHANG 「WF per FPO is not support language」) and run 2026-12-01-r4-full R4-f (inbox I-042) · verified: 16.9.0 build 2611301 (2026-12-01)
+
+PowerDirector does not support Filipino: the APK has no Filipino app strings (only 240 library strings under `tl`)
+and `fil` is not in its localeConfig, and it is not in `product.json` › `mui`. The CMS may still serve Filipino
+template names, descriptions and captions; a half-translated Filipino screen is never a finding or eBug, and Filipino
+rows are dropped at the next draft (Cinematic Reel Recommendation TC-062 / TC-063).

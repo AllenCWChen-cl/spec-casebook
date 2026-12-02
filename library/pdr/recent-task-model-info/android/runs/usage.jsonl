@@ -7,3 +7,6 @@
 {"at":"2026-11-30T01:37:42.347Z","fiveHourPct":4,"fiveHourResetsAt":"2026-11-30T05:40:00.000Z","weeklyPct":1,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"MUI phase start"}
 {"at":"2026-11-30T03:21:51.808Z","fiveHourPct":45,"fiveHourResetsAt":"2026-11-30T05:40:00.346Z","weeklyPct":8,"weeklyResetsAt":"2026-12-05T15:00:00.346Z","proMultiplier":6.25,"note":"MUI phase end (MUI-SVE-UKR + wrap-up; shared account, also Cinematic Reel MUI)"}
 {"at":"2026-11-30T03:24:24.436Z","fiveHourPct":45,"fiveHourResetsAt":"2026-11-30T05:40:00.000Z","weeklyPct":8,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"MUI phase end"}
+{"at":"2026-12-01T09:45:32.860Z","fiveHourPct":48,"fiveHourResetsAt":"2026-12-01T10:50:00.652Z","weeklyPct":40,"weeklyResetsAt":"2026-12-05T15:00:00.652Z","proMultiplier":6.25,"note":"run start 2026-12-01-r2-full"}
+{"at":"2026-12-01T12:19:52.298Z","fiveHourPct":22,"fiveHourResetsAt":"2026-12-01T15:50:00.696Z","weeklyPct":46,"weeklyResetsAt":"2026-12-05T15:00:00.696Z","proMultiplier":6.25,"note":"R4 end / Recent Task R2-a start"}
+{"at":"2026-12-01T15:00:53.879Z","fiveHourPct":45,"fiveHourResetsAt":"2026-12-01T15:50:00.038Z","weeklyPct":50,"weeklyResetsAt":"2026-12-05T15:00:00.038Z","proMultiplier":6.25,"note":"Recent Task R2 end / AIGC R5-a start"}
