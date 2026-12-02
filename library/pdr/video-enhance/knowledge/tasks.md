@@ -13,14 +13,16 @@ full-screen 「AI Mini Drama」 intro page (✕ to close), which hid the Launche
 
 ## KF-005 Task timings
 - kind: fact · platform: android · use: run · tags: timing, upload, wait
-- source: Video Enhance Android run 2026-11-10-r1-full O-14, O-26, O-28; Video Enhance Android run 2026-11-18-r2-full O-15, O-19, O-22, O-29; Video Enhance Android run 2026-11-24-r3-full R3-g1, R3-g2, R3-h; Video Enhance Android run 2026-11-26-r4-full O-8, O-23, O-25 · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Video Enhance Android run 2026-11-10-r1-full O-14, O-26, O-28; Video Enhance Android run 2026-11-18-r2-full O-15, O-19, O-22, O-29; Video Enhance Android run 2026-11-24-r3-full R3-g1, R3-g2, R3-h; Video Enhance Android run 2026-11-26-r4-full O-8, O-23, O-25; Video Enhance Android run 2026-12-01-r5-full O-10, O-18, O-21, O-24 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 The ring sits at 「0%」 through a local transcode (38 s for 01:30 1080p) before the upload; a 01:30 1080p upload took
 9.5 min, a 3 s 720p one 1 s. From the Enhance tap to Done a 3.2 s clip took 66–151 s in Standard (4K the longest) and
 208–544 s in Professional. In R2 (2026-11-18) the upload leg was far slower on both office Wi-Fi networks, not the
 phone's link: 65 s per 1 MB clip, 23–24 min for 7.6 MB, 70 min for 22.8 MB; processing after it took 2–4 min. R3 (2611231)
 matched: tap to Done 62–135 s Standard, 215–553 s Professional, 23.5 min uploads for 7.6 MB. R4 (2611251): Recent task
-opens 62–72 s after the tap, cards Done 62–143 s later in Standard and 201–568 s in Professional. The ring may read
+opens 62–72 s after the tap, cards Done 62–143 s later in Standard and 201–568 s in Professional. R5 (2611301):
+transcode 43 s for 01:30 1080p, Professional Done 228–271 s (720p / 1080p) and 446–568 s (4K), a 4.4 MB 00:30 720p
+Timeline upload 9 min 51–53 s with Done 2–2.5 min after it. The ring may read
 「100%」 while the upload still runs (once 16 s more): time the upload from logcat. Plan waits from these, not from the
 spec's seconds, and allow for slow-upload days.
 
@@ -51,7 +53,7 @@ not listed again. Whether a reinstall should bring them back is a PM question, n
 
 ## KF-010 A very long upload fails the task
 - kind: quirk · platform: android · use: run · tags: upload, failure, retry
-- source: Video Enhance Android run 2026-11-18-r2-full O-15, O-18, O-19; Video Enhance Android run 2026-11-24-r3-full O-6, O-7, O-8, O-13; Video Enhance Android run 2026-11-26-r4-full O-15, O-16, O-29 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Video Enhance Android run 2026-11-18-r2-full O-15, O-18, O-19; Video Enhance Android run 2026-11-24-r3-full O-6, O-7, O-8, O-13; Video Enhance Android run 2026-11-26-r4-full O-15, O-16, O-29; Video Enhance Android run 2026-12-01-r5-full O-12, O-23, O-24 (inbox I-043) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 A 92.5 MB upload that took 26 min ended 「upload response code->400」, and a 22.8 MB one that took 70 min failed at the
 next call 「apply effect response code->401」 (likely an expired token). Such a task's card shows 「Retry」 or 「View
@@ -61,27 +63,30 @@ Details」 with a blank or grey thumbnail and a nonsense length (「25000:00:00�
 charge. Home or 「Leave」 during 「Video uploading...」 does not stop the upload (after Leave it still finished, but no
 task was created). A task started while a left upload still runs in the same process waits at 「0%」 with no create
 session until that upload ends (40–60 s on short ones, so both are charged; 3 min uncharged behind a 92.5 MB one that
-had run 52 min), and the left task keeps a 「Retry」 card with no length; a relaunch ends the old upload. Use small
-sources when the upload is slow.
+had run 52 min), and the left task keeps a 「Retry」 card with no length; a relaunch ends the old upload. On 2611301
+「Leave」 (whose dialog says 「Leaving this page will cancel the process」) still let the upload run to its end, the
+「Keep Uploading」 task's create session (charge) logged 1 s after it, and the left task, charged and never applied,
+turned into an 「Error」 / 「View Details」 card within ~2 min (once 「Retry」 first). Use small sources when the upload is slow.
 
 ## KF-013 An upload over 1 minute is a bug
 - kind: decision · platform: both · use: analysis, run · tags: upload, timing, performance
-- source: user ruling 2026-11-19 (REQ-027); Video Enhance Android run 2026-11-24-r3-full O-6, O-13 (63–70 s for 1–2 MB, 23.5 min for 7.6 MB); Video Enhance Android run 2026-11-26-r4-full O-11, O-15, O-23, O-25, O-26 · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: user ruling 2026-11-19 (REQ-027); Video Enhance Android run 2026-11-24-r3-full O-6, O-13 (63–70 s for 1–2 MB, 23.5 min for 7.6 MB); Video Enhance Android run 2026-11-26-r4-full O-11, O-15, O-23, O-25, O-26; Video Enhance Android run 2026-12-01-r5-full O-14, O-18, O-21, O-24 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 The 「Video uploading...」 leg (logcat 「Upload to S3: start」 → 「upload response code->200」) must finish within 1
 minute; anything longer is unacceptable and filed, whatever the file size or network. R2 measured 65 s for a 1.02 MB
 clip (41 uploads), 23 min for 7.6 MB and 70 min for 22.8 MB; 2611181 repeated 65 s for 1.02 MB twice. 2611251 (R4,
 17F_QA_Wifi_5G, no loss): 64–66 s for 1.0 MB (every upload), 9 min 51 s for 4.4 MB, 12 min 52 s for a 10 s 1080p clip,
-and 92.5 MB still at 82% after 52 min. KF-005's
+and 92.5 MB still at 82% after 52 min. 2611301 (R5, 17F-QAAPP-2.4G): 63–70 s for 0.47–1 MB, 9 min 51 s for 4.4 MB. KF-005's
 timings are what the build does, not what it should do.
 
 ## KF-014 Recent task's layout and ‹ depend on how it was opened
 - kind: fact · platform: android · use: run · tags: recent-task, navigation, back
-- source: Video Enhance Android run 2026-11-24-r3-full O-11 (TC-132, TC-140, TC-141); corrected by Video Enhance Android run 2026-11-26-r4-full O-1, O-9, O-20, O-29 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Video Enhance Android run 2026-11-24-r3-full O-11 (TC-132, TC-140, TC-141); corrected by Video Enhance Android run 2026-11-26-r4-full O-1, O-9, O-20, O-29; Video Enhance Android run 2026-12-01-r5-full O-11, O-13 · verified: 16.9.0 build 2611301 (2026-12-01)
 
 On 2611251: opened from the panel's Recent task icon it has ‹ (btnBack, top left), ⌂ (btnHome, top right), the hint
 「…for 1 Year.」 and 「Manage」 (P0081 / P0082 fixed there), no 「Create another one」, and ‹ or system Back return to the
 panel. Opened by itself after an Enhance it has only ‹ plus 「Create another one」, and ‹ goes to the Launcher when the
 panel came from the Launcher, to the editor when it came from a clip toolbar (never the panel). Through Result ›
 「Enhance More」 › Enhance (2611231, not rechecked) it had ‹ and ⌂ and ‹ went to Add Media. On 2611231 the icon and
-auto-opened pages had only ⌂ and 「Create another one」. A Recent task row records which way it came in.
+auto-opened pages had only ⌂ and 「Create another one」. On 2611301 the auto-opened page also has 「Manage」 and the
+「…for 1 Year.」 hint; R5 saw ‹ (no ⌂) twice and ⌂ at top left once. A Recent task row records which way it came in.

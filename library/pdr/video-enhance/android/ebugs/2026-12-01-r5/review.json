@@ -1,0 +1,16 @@
+{
+ "tr": "TR261130-0104",
+ "build": "2611301",
+ "trNote": "TR261130-0104 (16.9.0.2611301 (Deluxe), R10; PowerDirector Mobile for Android, template Generic v16.9), read 2026-12-02. Nothing filed yet.",
+ "lede": "Three cards for failures new in round R5 on 2611301: the no-network toast cut after two lines (RD), the thumbnail strip staying empty 2–3 s when a long video is opened from Add Media (Q-34, PM decision with a proposal), and the Recent task that opens after Enhance having no ‹ back to the panel (RD; DRA262611P0081 is closed for the panel-icon path only). Every other R5 failure repeats an Android ticket or a ruling (dedupe.txt). The 4K 60 / 120 fps results that open blank on the first View match the open DRA262611P0080 and are not drafted. Deduped against the whole Android pool (225 tickets) on 2026-12-02.",
+ "why": {
+  "ISS-VEA-63": "DRA262611P0077 is fixed: the offline tap now shows a toast, but it ends in 「…」 after two lines, so its end cannot be read.",
+  "ISS-VEA-64": "Q-34 (REQ-047), not reproduced in R4: on 2611301 the strip is empty ~1.3 s and full ~2–3.4 s after the panel from Add Media, ~0.7 s from the editor.",
+  "ISS-VEA-65": "The Design draws Recent · processing with ‹ (→ panel, arrow 3293-13718) and ⌂; the page that opens after Enhance has only ⌂, which goes to the Launcher."
+ },
+ "related": {
+  "ISS-VEA-63": "Wording: PM C3 [建議] 「Upload failed. Check your connection and try again.」 is a proposal only; switch Owner to PM if the wording must be settled first.",
+  "ISS-VEA-64": "DRA262611P0208 / P0113 (Q-27) cover the Preview lag during drags, not the strip fill.",
+  "ISS-VEA-65": "DRA262611P0081 (Close, ETHAN_HSU verify 2026-11-30: 「Recent opened after an upload … is the other entry and is unchanged」); a new card, no comment on it."
+ }
+}

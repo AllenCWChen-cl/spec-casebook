@@ -60,12 +60,13 @@ label burned in. When a row needs a non-AI clip, pick a named fixture (`fixtures
 
 ## KP-134 device-android label matches that hit the wrong control
 - kind: quirk · platform: android · use: run · tags: tools, appium, editor, labels
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run R4-b 2026-11-26 O-7 (inbox I-033) · verified: 16.9.0 build 2611251 (2026-11-26)
 
 In the editor `lbl Audio` can hit `[AID]TimeLine_Audio` instead of the Global toolbar's Audio (tap by bounds, ~310,2400
 on the Sony); `lbl Male` matches Female; `lbl Replace` on 「Generate Another Voice?」 hits the tick label (tap
-action1Button); wrapped toolbar labels (「Text to Image」) do not match: tap by position. A preview Play with a clip
-selected plays only to that clip's end.
+action1Button); wrapped toolbar labels (「Text to Image」) do not match: tap by position. With Pro the Launcher's last
+tab reads 「Pro」, a label other elements share: tap that tab by position. A preview Play with a clip selected plays only
+to that clip's end.
 
 ## KP-136 Add Media and the New Project picker share one sort setting
 - kind: quirk · platform: android · use: run · tags: add-media, sort, fixtures
@@ -82,3 +83,20 @@ name, not by tile position, and set the sort back to Date / Descending (KP-073).
 The card's label under the image is not always part of its tap target: in Malay a tap on 「Imej kepada Video」
 (167, 980) opened nothing, while a tap on the card image (290, 700 on the SM-A5360) opened Image to Video at once. Tap
 the image, and only after AI Magic has loaded (credit pill no longer 「--」, KP-067).
+
+## KP-163 Google Sign-In fails on the re-signed debuggable build
+- kind: quirk · platform: android · use: run · tags: re-signed, debuggable, google-drive, sign-in, viewdump
+- source: Video Enhance Android run 2026-12-01-r5-full O-1, TC-255 (scope: seen in Video Enhance's Add Media; the re-signed build is product-wide) · verified: 16.9.0 build 2611301 (2026-12-01)
+
+On the APK re-signed by `scripts/android-viewdump.ts`, Add Media › Google Drive › 「Choose an account」 returns to the
+previous tab; logcat `ApiException: 10` / `signInResult:failed code=10` (the new signing certificate is not registered
+with Google's OAuth client). A test-build artifact, not an app defect: run rows that need Google Drive or another Google
+Sign-In API on the original-signed APK.
+
+## KP-164 Add Media has a Getty 「Premium」 tab on 2611301
+- kind: fact · platform: android · use: analysis, run · tags: add-media, stock, getty, iap
+- source: Video Enhance Android run 2026-12-01-r5-full O-2, TC-255 (scope: seen in Video Enhance's Add Media, the app's shared picker) · verified: 16.9.0 build 2611301 (2026-12-01)
+
+Add Media's provider tabs gained a separate 「Premium」 tab (`pickerGettyPro`) after gettyimages | iStock; 2611251 had
+none. Its clips open the 「Get Getty Images Premium Stock Media」 offer (Yearly NT$1,350.00, Monthly NT$160.00; store
+prices, never asserted).

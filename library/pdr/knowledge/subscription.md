@@ -94,11 +94,12 @@ A sandbox or TestFlight purchase asks for the Apple Account password: the user t
 
 ## KP-072 What a Pro purchase or sign-in changes on Android
 - kind: fact · platform: android · use: analysis, run · tags: subscription, tier, credits, sign-in
-- source: Video Enhance Android run 2026-11-18-r2-full O-3, O-23, O-33; Video Enhance Android run 2026-11-26-r4-full O-9, O-19, O-25, O-27 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Video Enhance Android run 2026-11-18-r2-full O-3, O-23, O-33; Video Enhance Android run 2026-11-26-r4-full O-9, O-19, O-25, O-27; Christmas & New Year Sales Android run R4-b 2026-11-26 O-6 (inbox I-033) · verified: 16.9.0 build 2611251 (2026-11-27)
 
 A Pro purchase adds 「Monthly Credit Bonus (for Pro Subscribers) +100」 (iOS: +50, KP-043), turns the Launcher's last
 tab into 「Pro」 with a VIP icon instead of 「Mine」, and the next Launcher shows a 「Use credits to enjoy AI features /
-Congrats! 100 monthly credits have been added with your Pro subscription」 dialog (system Back closes it). The tier
+Congrats! 100 monthly credits have been added with your Pro subscription」 dialog (system Back closes it). The +100
+comes at once (7 → 107 on a Christmas SKU, with no +35 trial bonus), so a fresh Pro purchase cannot leave a low balance. The tier
 follows the Play account, so after `pm clear` the app reads Pro before sign-in. Google-button sign-in opens
 「Welcome! Enter your email to get started」 with a marketing box ticked by default and adds 「Loyalty Credit Bonus
 (for PowerDirector Subscribers) +30」. Logcat's `acknowledgePurchaseResponse 2 Server error` at purchase has no

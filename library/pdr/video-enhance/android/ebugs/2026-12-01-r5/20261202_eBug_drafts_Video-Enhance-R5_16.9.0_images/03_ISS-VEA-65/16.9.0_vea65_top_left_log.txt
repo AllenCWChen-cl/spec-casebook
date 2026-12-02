@@ -1,0 +1,5 @@
+# PowerDirector 16.9.0.2611301, SM-A5360 / Android 15. Top-left button of the Recent task page that opened after Enhance, tapped 21:49:51: the page closes and the Launcher (Project2Activity) opens; the panel is gone.
+2026-12-01 21:49:51.813 17761 17761 D Activity: onBackInvoked, activity=com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity@4c1d486, caller=android.app.Activity.onBackPressed:4396 h54.access$001:1 h54$e.run
+2026-12-01 21:49:51.862 17761 17761 D VRI[Project2Activity]@1aa728d: WindowStopped on com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.project2.Project2Activity set to false
+2026-12-01 21:49:52.033 17761 17761 V Project2Activity: GDPRHandler.checkGDPRPrivacyPolicy: None
+2026-12-01 21:49:52.039 17761 17761 D Project2Activity: Account hold enable.

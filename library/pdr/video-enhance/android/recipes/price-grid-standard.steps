@@ -14,6 +14,8 @@
 # 「Selected Length」 now rounds up (P0075 fix), so finger 210 = 「00:30」 (bills 30), 313 = 「01:30」 (bills 90);
 # 212 / 315 now read 「00:31」 / 「01:31」. Never drag from x 980 unless the handle is at the cap: beside a short
 # selection that drag scrolls the strip and moves the whole selection.
+# Recalibrated 2026-12-01 on 2611301 (R5-d2): the over-cap strip is back at y 1158 (R5-c), handles at y 1158; finger
+# 210 = 「00:30」, 313 = 「01:30」 unchanged.
 case $1
 fingerdrag 540 1750 540 1250 10
 id $2
@@ -24,19 +26,19 @@ els tv_charge
 shot $1-chips
 fingerdrag 540 1250 540 1750 10
 wait 1
-fingerdrag 980 1224 210 1224 20
+fingerdrag 980 1158 210 1158 20
 els tv_
 shot $1-30s
-fingerdrag 210 1224 313 1224 20
+fingerdrag 210 1158 313 1158 20
 els tv_
 shot $1-90s
-fingerdrag 313 1224 1060 1224 15
+fingerdrag 313 1158 1060 1158 15
 shot $1-cap
 wait 3
 els tv_
-fingerdrag 980 1224 210 1224 20
+fingerdrag 980 1158 210 1158 20
 els tv_
 els chip_
 shot $1-back30
-fingerdrag 210 1224 1060 1224 15
+fingerdrag 210 1158 1060 1158 15
 wait 3

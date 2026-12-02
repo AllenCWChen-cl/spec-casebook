@@ -1,0 +1,42 @@
+{
+ "16.9.0_vea63_offline_toast_cut.jpg": [
+  [
+   0.08,
+   0.79,
+   0.92,
+   0.87
+  ]
+ ],
+ "16.9.0_vea64_strip_empty_from_ai_magic.jpg": [
+  [
+   0.07,
+   0.455,
+   0.955,
+   0.51
+  ]
+ ],
+ "16.9.0_vea64_strip_full_from_editor.jpg": [
+  [
+   0.06,
+   0.455,
+   0.94,
+   0.51
+  ]
+ ],
+ "16.9.0_vea65_recent_after_enhance.jpg": [
+  [
+   0.03,
+   0.055,
+   0.13,
+   0.1
+  ]
+ ],
+ "16.9.0_vea65_launcher_after_tap.jpg": [
+  [
+   0.03,
+   0.875,
+   0.16,
+   0.94
+  ]
+ ]
+}

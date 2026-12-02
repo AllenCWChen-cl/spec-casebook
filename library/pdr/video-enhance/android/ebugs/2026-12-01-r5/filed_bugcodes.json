@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "creator": "ETHAN_HSU",
+    "creators_read_back": [
+      "ETHAN_HSU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261130-0104",
+    "server": "Stage",
+    "version": "16.9.0",
+    "build": "2611301",
+    "filed_on": "2026-12-02"
+  },
+  "bugs": [
+    {
+      "bugcode": "DRA262611P0433",
+      "short": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: The no-network toast is cut off after two lines",
+      "status": "BugNeedReview",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "ETHAN_HSU",
+      "created": "2026-12-02T08:50:47",
+      "build": "2611301",
+      "tr": "TR261130-0104",
+      "product": "PowerDirector Mobile for Android",
+      "template": "Generic v16.9",
+      "assignee": null,
+      "handler": "ALBERT_CHANG, BALLY_HSU, MIKE_LU, NICKLOUS_CHEN, SAM_CHANG, WILLY_WU",
+      "version": "16.9.0",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「Video Enhance」 on the Launcher\n3. Tap 「Try It Now」 on the Demo page\n4. Tap a 1 s 720p video in Add Media\n5. Turn Wi-Fi off on the phone\n6. Tap 「Enhance」\n7. Check the result\n\nResult:\nThe toast reads 「No connection available. Check your network connection and …」; its end is cut off.\n摘要：離線點「Enhance」的提示被截斷，只顯示兩行並以「…」結尾，無法看到完整訊息。\n{16.9.0_vea63_offline_toast_cut.jpg} {16.9.0_vea63_offline_toast_log.txt}\n\nExpect Result:\nThe whole message is readable, e.g. PM's proposed 「Upload failed. Check your connection and try again.」\n摘要：提示訊息應完整顯示，例如 PM 建議的文字。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nRelated: DRA262611P0077 (no toast at all, fixed in 16.9.0.2611271, Close)\nSpec Link: AI Video Enhance PM spec, Logic 補充 board (C2 ② network check, C3 [建議] 「Upload failed. Check your connection and try again.」) -\nhttps://www.figma.com/design/mppB4GYkuVMVvHrdBeSAAU/AI-Video-Enhance?node-id=405-1108\n<Claude Reviewed>",
+      "attachments": [
+        "16.9.0_vea63_offline_toast_cut.jpg",
+        "16.9.0_vea63_offline_toast_log.txt"
+      ],
+      "key": "Video-Enhance-R5-01",
+      "iss": "ISS-VEA-63",
+      "feature": "Video-Enhance-R5",
+      "problem_type": "UI"
+    },
+    {
+      "bugcode": "DRA262611P0434",
+      "short": "PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Long video's thumbnail strip stays empty 2–3 s from Add Media",
+      "status": "BugNeedReview",
+      "severity": 3,
+      "priority": 5,
+      "belong": "PM",
+      "creator": "ETHAN_HSU",
+      "created": "2026-12-02T08:51:16",
+      "build": "2611301",
+      "tr": "TR261130-0104",
+      "product": "PowerDirector Mobile for Android",
+      "template": "Generic v16.9",
+      "assignee": null,
+      "handler": "ALBERT_CHANG, BALLY_HSU, MIKE_LU, NICKLOUS_CHEN, SAM_CHANG, WILLY_WU",
+      "version": "16.9.0",
+      "bug_source": "QA",
+      "reproduce": "4/4",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap the AI Magic tab\n3. Tap 「Video Enhance」\n4. Tap 「Try It Now」 on the Demo page\n5. Tap an 8:00 1080p video in Add Media\n6. Watch the thumbnail strip under 「Selected Length」\n7. Check the result\n\nResult:\nThe strip is empty, with no loading state, and full only ~3.2 s after the panel opens; from the editor ~0.7 s.\n摘要：從 Add Media 開啟長影片時，縮圖條約 2–3 秒才填滿，期間為空白；從時間軸開啟則立即顯示。\n{16.9.0_vea64_strip_empty_from_ai_magic.jpg} {16.9.0_vea64_strip_full_from_editor.jpg}\n\nExpect Result:\nProposal: the strip fills within ~1 s as from the editor, else shows a loading state (PM to confirm).\n摘要：建議縮圖條約 1 秒內填滿，否則顯示載入中（請 PM 確認）。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nRelated: Open question Q-34 (thumbnail delay on a long video, REQ-047)\nSpec Link: AI Video Enhance Design spec (Video Enhance, section AI Video Enhance_26.09_v2), AI Video Enhance board (Selected Length thumbnail strip; no delay or loading state drawn) -\nhttps://www.figma.com/design/HceGLJVaxnKsv7gXSXzKWh/Video-Enhance?node-id=3300-32003\n<Claude Reviewed>",
+      "attachments": [
+        "16.9.0_vea64_strip_empty_from_ai_magic.jpg",
+        "16.9.0_vea64_strip_full_from_editor.jpg"
+      ],
+      "key": "Video-Enhance-R5-02",
+      "iss": "ISS-VEA-64",
+      "feature": "Video-Enhance-R5",
+      "problem_type": "UX"
+    },
+    {
+      "bugcode": "DRA262611P0435",
+      "short": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Recent task opened after 「Enhance」 has no ‹; its ⌂ goes to the Launcher",
+      "status": "BugNeedReview",
+      "severity": 2,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "ETHAN_HSU",
+      "created": "2026-12-02T08:51:26",
+      "build": "2611301",
+      "tr": "TR261130-0104",
+      "product": "PowerDirector Mobile for Android",
+      "template": "Generic v16.9",
+      "assignee": null,
+      "handler": "ALBERT_CHANG, BALLY_HSU, MIKE_LU, NICKLOUS_CHEN, SAM_CHANG, WILLY_WU",
+      "version": "16.9.0",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap 「Video Enhance」 on the Launcher\n3. Tap 「Try It Now」 on the Demo page\n4. Tap a 30 s 720p video in Add Media\n5. Tap 「Enhance」\n6. Wait until Recent task opens by itself with the 「Processing…」 card\n7. Tap the button at the top left of Recent task\n8. Check the result\n\nResult:\nRecent task has only ⌂ at the top left, no ‹; ⌂ opens the Launcher and the panel is lost.\n摘要：自動開啟的 Recent task 只有 ⌂ 沒有 ‹，點擊回到 Launcher。\n{16.9.0_vea65_recent_after_enhance.jpg} {16.9.0_vea65_launcher_after_tap.jpg} {16.9.0_vea65_top_left_log.txt}\n\nExpect Result:\nRecent task shows ‹ and ⌂ as drawn; ‹ returns to the panel, ⌂ opens the Launcher.\n摘要：自動開啟的 Recent task 應同時有 ‹ 與 ⌂；‹ 回到設定面板，⌂ 回到 Launcher。\n\nNote:\nDevice: Samsung SM-A5360 (Galaxy A53 5G) / Android 15\nRelated: DRA262611P0081 (Close, fixed in 16.9.0.2611251 for Recent task opened from the panel's icon only)\nSpec Link: AI Video Enhance Design spec (Video Enhance, section AI Video Enhance_26.09_v2), Main Flow (Free user → IAP) board (Recent · processing ‹ → VE · 02, arrow 3293-13718) -\nhttps://www.figma.com/design/HceGLJVaxnKsv7gXSXzKWh/Video-Enhance?node-id=3293-13718\n<Claude Reviewed>",
+      "attachments": [
+        "16.9.0_vea65_recent_after_enhance.jpg",
+        "16.9.0_vea65_launcher_after_tap.jpg",
+        "16.9.0_vea65_top_left_log.txt"
+      ],
+      "key": "Video-Enhance-R5-03",
+      "iss": "ISS-VEA-65",
+      "feature": "Video-Enhance-R5",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {}
+}

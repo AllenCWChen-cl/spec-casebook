@@ -27,7 +27,7 @@ are server-configured: Free 10, Pro 100.
 
 ## KP-068 A Play test subscription ends within hours
 - kind: quirk · platform: android · use: run · tags: tier, billing, subscription
-- source: Video Enhance Android run 2026-11-10-r1-full O-30; Video Enhance Android run 2026-11-18-r2-full O-17, O-23, O-26, O-28; AIGC Watermark Android run 2026-11-23-r2-changed (Pro from 14:22, still Pro at 15:14); AIGC Watermark Android run 2026-11-23-r3-full O-7 (bought 14:22, lapsed 17:58; no bonus clawback in the credits by 18:12); Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-11 (annualsubscription_christmas_2611 renewing every 30 min, 2611201); Video Enhance Android run 2026-11-24-r3-full O-3, O-12, O-17; AIGC Watermark Android run 2026-11-26-e1-entries O-13 (inbox I-010, I-017); Video Enhance Android run 2026-11-26-r4-full O-7, O-17, O-19, O-25; contradicted by Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-2 (inbox I-031) · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Video Enhance Android run 2026-11-10-r1-full O-30; Video Enhance Android run 2026-11-18-r2-full O-17, O-23, O-26, O-28; AIGC Watermark Android run 2026-11-23-r2-changed (Pro from 14:22, still Pro at 15:14); AIGC Watermark Android run 2026-11-23-r3-full O-7 (bought 14:22, lapsed 17:58; no bonus clawback in the credits by 18:12); Christmas & New Year Sales Android run 2026-11-23-r1r-recheck O-11 (annualsubscription_christmas_2611 renewing every 30 min, 2611201); Video Enhance Android run 2026-11-24-r3-full O-3, O-12, O-17; AIGC Watermark Android run 2026-11-26-e1-entries O-13 (inbox I-010, I-017); Video Enhance Android run 2026-11-26-r4-full O-7, O-17, O-19, O-25; contradicted by Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-2 (inbox I-031); Video Enhance Android run 2026-12-01-r5-full O-4, O-6, O-7, O-15, O-16, O-20, O-22 (inbox I-042) · verified: 16.9.0 build 2611301 (2026-12-02, real date)
 - status: disputed: annualsubscription_newyear_2611 bought 2026-11-25 13:02 (phone time) on acda.test9 was still Pro ~25 h later (Mine 「Pro」 after relaunch, `updateSubscribingStatus: true` every launch, build 2611251); the phone date had been moved forward meanwhile, so either this SKU keeps renewing or the date shift keeps it alive. Until settled, check the tier at each segment start rather than assume a lapse
 
 A Play test subscription renews every 30 minutes (the test sheet reads 「NT$1,190.00/30 min」 and 「This is a test
@@ -45,6 +45,9 @@ AIGC Watermark's runs saw the same: 17:08 → ended by 22:37 (R1), 14:22 → 17:
 On 2611251 Mine › 「Claim offer」 › 「Get 7-Day Free Trial」 opened a test sheet with 「3-minute free trial」, then
 「NT$1,080.00/30 min」: the first Subscribe tap only expanded the sheet, the second subscribed, adding +35 credits at once
 (`giveaway_free_trial`, the paywall's 「Receive 35 credits during free trial」; compare KP-049).
+On 2611301 (real date) `annualsubscription_bf_2610` purchases lapsed (`updateSubscribingStatus: false`) 3 h 31 min
+(20:07 → 23:38) and 3 h 39 min (23:48 → 03:27) after purchase; at a lapse the 100-credit Pro bucket left the balance with no ledger-visible charge, and
+one re-buy added +150 before the +100 bonus; the app then opened on the BLACK FRIDAY page, Free.
 
 ## KP-093 Sign-in after `pm clear` on Stage
 - kind: quirk · platform: android · use: run, ebug · tags: server, sign-in, credits, reset
@@ -88,11 +91,13 @@ use it for every SKU check.
 
 ## KP-161 Stage AI tools fail with the phone date after 2026-12-04
 - kind: quirk · platform: android · use: run, ebug · tags: server, date, certificate, credits, i2v · authority: observed
-- source: Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-1, O-4 (inbox I-036; scope: seen in Image to Video, product-wide because the server certificate is) · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-1, O-4 (inbox I-036; scope: seen in Image to Video, product-wide because the server certificate is); Christmas & New Year Sales Android run R4 2026-11-26 O-1, O-4 (inbox I-032) · verified: 16.9.0 build 2611251 (2026-11-26)
 
 A server certificate the app uses expires 2026-12-04 07:59:59 +08:00. With the phone date moved past it, Image to
 Video › Custom loads no model (empty Model row, no Quality or Duration options, 「Generate」 disabled with no price) and
 logcat (tag GW) logs `SSLHandshakeException … CertificateExpiredException`: a test-setup limit, not an app defect.
 Workaround for rows that need Generate (Not Enough Credit): load the tool on the real date, change the phone date
 (KF-003 for the sale), return with `activate` without relaunching, then tap Generate; the dialog follows the new date's
-campaign. Any relaunch on a shifted date brings the error back. Lasts until the certificate is renewed.
+campaign. Any relaunch on a shifted date brings the error back. Lasts until the certificate is renewed. Switching the
+per-app language there (`device-android.ts locale <tag>`) redraws the page in place, keeping model, photo, prompt and
+price, so one load serves every language (about 12 s each).

@@ -1,0 +1,44 @@
+Filing as Creator: ETHAN_HSU
+  Creator verified — last filed DRA262611P0426 on 2026-11-30
+  Template 「Generic v16.9」 (23176) = the TR's template
+Format check: PDR-A 16.9.0
+
+1 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+[Video-Enhance-R5-01] created DRA262611P0433
+  DRA262611P0433  sev 2  RD  BugNeedReview  build 2611301  by ETHAN_HSU
+
+created 1 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262611P0433  sev 2  RD  BugNeedReview  build 2611301  by ETHAN_HSU
+
+Required fields the API cannot set — fill them on each ticket's web edit form:
+  DRA262611P0433  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).
+Filing as Creator: ETHAN_HSU
+  Creator verified — last filed DRA262611P0433 on 2026-12-02
+  Template 「Generic v16.9」 (23176) = the TR's template
+Format check: PDR-A 16.9.0
+
+3 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+[Video-Enhance-R5-01] already filed as DRA262611P0433 — skipping
+[Video-Enhance-R5-02] created DRA262611P0434
+  DRA262611P0434  sev 3  PM  BugNeedReview  build 2611301  by ETHAN_HSU
+[Video-Enhance-R5-03] created DRA262611P0435
+
+created 2 · skipped 1 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262611P0434  sev 3  PM  BugNeedReview  build 2611301  by ETHAN_HSU
+  DRA262611P0435  sev 2  RD  BugNeedReview  build 2611301  by ETHAN_HSU
+
+Required fields the API cannot set — fill them on each ticket's web edit form:
+  DRA262611P0434  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0435  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).

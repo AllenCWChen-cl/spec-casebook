@@ -1,0 +1,5 @@
+# PowerDirector 16.9.0.2611301, SM-A5360 / Android 15. Wi-Fi off; 「Enhance」 tapped 20:18:35 and 20:18:42: one toast each, nothing uploaded or charged.
+2026-12-01 20:18:35.744 27464 27464 I Toast   : show: caller = brm.emit:63
+2026-12-01 20:18:35.745 27464 27464 I Toast   : show: contextDispId = 0 mCustomDisplayId = -1 focusedDisplayId = 0 isActivityContext = true
+2026-12-01 20:18:42.904 27464 27464 I Toast   : show: caller = brm.emit:63
+2026-12-01 20:18:42.905 27464 27464 I Toast   : show: contextDispId = 0 mCustomDisplayId = -1 focusedDisplayId = 0 isActivityContext = true

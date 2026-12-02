@@ -1,0 +1,83 @@
+
+4 of 4 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Video-Enhance-R5-01] PDR-A 16.9.0 - [AIAgent] AI Video Enhance: A 4K 60/120 fps result opens blank on the first 「View」
+      feature='AI Video Enhance'  terms=['AI Video Enhance', 'Video Enhance']  searched 225 candidate(s)
+    ! 14%  closed    DRA252510-0092  PDR-A 15.8.0 - [Light Mode] Shortcut (AI Video Enhancer): "Result" icon appears black in
+              shares label "result"
+              why Close: old ASP ticket, no comment API — `bug DRA252510-0092 --log`
+      43%  OPEN      DRA262611P0080  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Completion banner's View opens a black Result
+
+[Video-Enhance-R5-02] PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: The no-network toast is cut off after two lines
+      feature='AI Video Enhance'  terms=['AI Video Enhance', 'Video Enhance']  searched 225 candidate(s)
+    ! 33%  closed    DRA262604-0038  PDR-A 16.4.0 - [Chromebook][Landscape] Video Enhance: Original/Edit Again button is cut 
+              shares phrase "cut off"
+              why Close: old ASP ticket, no comment API — `bug DRA262604-0038 --log`
+
+[Video-Enhance-R5-03] PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Long video's thumbnail strip stays empty 2–3 s from Add Media
+      feature='AI Video Enhance'  terms=['AI Video Enhance', 'Video Enhance']  searched 225 candidate(s)
+    ! 38%  closed    DRA262611P0231  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Empty gallery: Add Media shows the partial-ac
+              shares phrase "add media"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-30 ETHAN_HSU: Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17 Evidence: {16.9.0.2611271_DRA262611P0231_01_no_videos_yet.png}
+    ! 25%  OPEN      DRA262611P0234  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Add Media sort keys differ from iOS (no Defau
+              shares phrase "add media"
+
+[Video-Enhance-R5-04] PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Recent task opened after 「Enhance」 has no ‹; its ⌂ goes to the Launcher
+      feature='AI Video Enhance'  terms=['AI Video Enhance', 'Video Enhance']  searched 225 candidate(s)
+    ! 50%  closed    DRA262603-0102  PDR-A 16.1.5 - [Google Everywhere] Video Enhance：Recent Task button tooltip shows "Histo
+              shares label "recent task"
+              why Close: old ASP ticket, no comment API — `bug DRA262603-0102 --log`
+    ! 33%  closed    DRA242410-0074  PDR-A 14.5.0 - AI Video Enhancer: When the Launcher is returned from "Recent", it someti
+              shares label "recent"
+              why Close: old ASP ticket, no comment API — `bug DRA242410-0074 --log`
+    ! 17%  closed    DRA252512-0268  PDR-A 16.0.0 - [UI] Video Enhance: UI shows "Enhance" instead of "Try & Enhance"
+              shares label "enhance"
+              why Close: old ASP ticket, no comment API — `bug DRA252512-0268 --log`
+      50%  closed    DRA262611P0081  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Recent task has no ‹ and system Back exit
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-30 ETHAN_HSU: Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17 Evidence: {16.9.0.2611271_DRA262611P0081_01_recent_from_panel.png} {16.9.0.2611271_DRA262611…
+      50%  closed    DRA262603-0103  PDR-A 16.1.5 - [Google Everywhere] Video Enhance：Recent Task button tooltip shows "Full 
+              why Close: old ASP ticket, no comment API — `bug DRA262603-0103 --log`
+      50%  closed    DRA242411-0185  PDR-A 14.6.0 - AI Creation : After more than a month, the Recent Task still hasn't delet
+              why Close: old ASP ticket, no comment API — `bug DRA242411-0185 --log`
+
+== Open in the pool on 16.9.0: 36 ticket(s) of 225 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262611P0071  NewCreated   PM   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Launcher and AI Magic name it 「Video Enhance」, not 「AI Video Enhance」
+      DRA262611P0076  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Videos of exactly 1 s, 3 s, 30 s or 3:00 are billed one extra second
+      DRA262611P0078  NeedMoreInfo RD   2611091  PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Processing ring sits at 0% for 48 s, then stalls 30–40 s at a time
+      DRA262611P0080  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Completion banner's View opens a black Result page that never loads or plays
+      DRA262611P0083  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Cancelled task leaves a card of length 「3961:06:40」 with Retry
+      DRA262611P0084  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent][Performance] AI Video Enhance: Tasks take 53–103 s for 1–30 s videos, far over 1.5–2.5× their length
+      DRA262611P0085  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: In Professional, the Sharp result is practically identical to Natural
+      DRA262611P0089  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Videos under 1 s and MKV files are not greyed; they open the panel
+      DRA262611P0090  Fail         PM   2611091  PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Switching to Professional does not re-lay the strip to 2:30 per width
+      DRA262611P0091  NewFeature   RD   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Dragging the selection moves the range the opposite way to the finger
+      DRA262611P0092  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Full-screen preview has no close control and always restarts at 00:00
+      DRA262611P0094  NewCreated   PM   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: 「Leave」 during upload charges 30 credits, then a refund comes 3 h later
+      DRA262611P0095  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Notification copy is the banner's, not 「Your video is ready. Tap to view」
+      DRA262611P0100  NewFeature   RD   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Timeline task result is not pasted back; Add to Timeline makes a new project
+      DRA262611P0113  NeedCodeRevi RD   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Clarification: allowed Preview delay while trimming
+      DRA262611P0114  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Credit-pack purchase returns to My Credits
+      DRA262611P0115  QA Propose W RD   2611091  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: A 1fps source has no selectable output frame rate
+      DRA262611P0116  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Credit Details names the debit Video Enhancer
+      DRA262611P0117  Assigned     RD   2611091  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Fractional source total displays 02:30 instead of 02:31
+      DRA262611P0208  NeedCodeRevi RD   2611161  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Preview lags behind the double-arrow seek handle
+      DRA262611P0233  NewCreated   PM   2611181  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Picking a video opens the panel with no import overlay or 「Cancel」
+      DRA262611P0234  NewCreated   PM   2611181  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Add Media sort keys differ from iOS (no Default or Modified Date)
+      DRA262611P0235  NewCreated   PM   2611181  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Empty Recent task reads 「No Generated Videos」, not 「No results found」
+      DRA262611P0236  NeedMoreInfo RD   2611181  PDR-A 16.9.0 - [AIAgent][Performance] AI Video Enhance: A 1 MB upload takes 65 s; the ring sits at 100% for about a minute
+      DRA262611P0244  QA Propose W RD   2611171  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Result page's three action tiles are 84 x 55 pt, not the Design's 92 x 60
+      DRA262611P0284  NeedCodeRevi RD   2611201  PDR-A 16.9.0 - [AIAgent][THA] AI Video Enhance: Panel title, fps chips and clip toolbar label are truncated
+      DRA262611P0288  Assigned     RD   2611201  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Selected Length time bubble covers the lower part of the label's letters
+      DRA262611P0292  TRCreated    RD   2611231  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task card shows the grey placeholder, not the 「Error」 thumbnail
+      DRA262611P0293  TRCreated    RD   2611231  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task's 「View Details」 opens 「Need Help?」, not the error dialog
+      DRA262611P0294  Assigned     RD   2611231  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Credits of a failed task come back only 2–3.5 hours after the failure
+      DRA262611P0295  NewCreated   PM   2611231  PDR-A 16.9.0 - [AIFound][UX] AI Video Enhance: 120fps is disabled for a 4K source with no explanation
+      DRA262611P0326  NewCreated   PM   2611231  PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: No GenAI consent or disclosure before the first upload after a reset
+      DRA262611P0333  Fail         PC-Doc 2611251  PDR-A 16.9.0 - [AIFound][MUI] Opening Intro( AI Video Enhance): Title and description do not match the expected translations
+      DRA262611P0339  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: System Back does nothing on the 「Turn on notifications」 dialog
+      DRA262611P0340  Assigned     RD   2611251  PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: 「Selected Length」 has no ⓘ on a video within the Mode limit
+      DRA262611P0369  NewCreated   PM   2611251  PDR-A 16.9.0 - [AIFound][UX] Cinematic Reel Creator: Save writes the video to the Video Enhance folder as "ImageToVideo"

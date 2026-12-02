@@ -232,10 +232,11 @@ minutes later: retry once before filing; an unchanged balance is not a missing r
 
 ## KP-121 Generation times on Stage
 - kind: fact · platform: android · use: run · tags: ai-task, timing, image-to-video, text-to-video, cinematic-reel
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-17 (inbox I-024, I-027, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-16; Cinematic Reel Recommendation Android run 2026-11-26-e1-entries (inbox I-006) · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-17 (inbox I-024, I-027, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-16; Cinematic Reel Recommendation Android run 2026-11-26-e1-entries (inbox I-006); Cinematic Reel Recommendation Android design pass 2026-11-30 (inbox I-038) · verified: 16.9.0 build 2611251 (2026-11-30)
 
 Image to Video Vidu Q2 45–75 s, Kling O3 about 1.5 min; Text to Video Wan 2.7 95–105 s (once 5 min); twenty I2V / T2V
-generations all finished within about 10 min. A Cinematic Reel Micro Cinema reel takes 5–7 min. While a card reads
+generations all finished within about 10 min. A Cinematic Reel Micro Cinema reel (48 credits) takes 5–7 min, once
+about 12 min (2026-11-30). While a card reads
 「Processing…」 its 「View」 does nothing.
 
 ## KP-122 AI Art and Text to Image result pages (2611251)

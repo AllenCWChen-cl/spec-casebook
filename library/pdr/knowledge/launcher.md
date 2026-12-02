@@ -149,3 +149,11 @@ On the second launch after `pm clear` (en-US) the app shows 「Welcome to PowerD
 then an AI Mini Drama intro (「Turn your ideas and characters into captivating mini dramas.」 「Continue」, then 「Try It
 Now」 with 「Don't show again」); its back arrow goes on to the next launch page (a campaign interstitial, else the
 Launcher). Rows that start from a launch walk past these pages first.
+
+## KP-165 The sale countdown keeps Launcher captures unsettled
+- kind: quirk · platform: android · use: run · tags: launcher, countdown, design-check, sale
+- source: Cinematic Reel Recommendation Android design pass 2026-11-30, SM-A5360 (inbox I-039) · verified: 16.9.0 build 2611251 (2026-11-30)
+
+During a seasonal sale the Launcher's top bar shows a per-second countdown (「2D 08:04:49」), so the screen never
+settles and every design capture of the Launcher is saved 「unsettled」. Expect it while a sale runs; it is not a
+capture failure.

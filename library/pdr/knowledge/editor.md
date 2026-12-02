@@ -82,3 +82,10 @@ description box) / AI Cartoon / AI Sketch ⓘ / Tempo Effects, opening on AI Ani
 replaces the photo in place and Undo restores it. Launcher › AI Magic › AI Cartoon / AI Sketch: intro › Try It Now ›
 Add Media, then a new project 「AI Cartoon <MM-DD>」 (「…(1)」 next) opens on that panel; results are not in My Artwork.
 On Free one Pro style previewed with 「Pro Only / Upgrade Now」, then even free styles opened 「Upgrade to Pro」.
+
+## KP-166 The title Template tab can hang on its spinner
+- kind: quirk · platform: android · use: run · tags: title, template, add-text, spinner
+- source: Cinematic Reel Recommendation Android design pass 2026-11-30, SM-A5360 (inbox I-039) · verified: 16.9.0 build 2611251 (2026-11-30)
+
+The title room's 「Template」 tab opened from a result viewer's 「Add Text」 can stay on its loading spinner; switching
+to 「Style」 and back to 「Template」 loads it.

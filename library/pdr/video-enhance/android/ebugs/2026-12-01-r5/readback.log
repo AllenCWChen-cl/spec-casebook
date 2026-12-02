@@ -1,0 +1,8 @@
+  DRA262611P0433  sev 2  RD  BugNeedReview  build 2611301  by ETHAN_HSU
+  DRA262611P0434  sev 3  PM  BugNeedReview  build 2611301  by ETHAN_HSU
+  DRA262611P0435  sev 2  RD  BugNeedReview  build 2611301  by ETHAN_HSU
+
+Required fields the API cannot set — fill them on each ticket's web edit form:
+  DRA262611P0433  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0434  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262611P0435  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)

@@ -12,6 +12,8 @@ S=$(dirname $0); D=$S/d
 set -o pipefail; $D case $ID
 $D lbl "Video Enhance" >/dev/null || exit 1; sleep 3
 $D tapif Close >/dev/null 2>&1
+# R5 (2611301): the Demo page is back after the pm clear (O-8, 「Don't show again」 left unticked): Try It Now
+$D texts | grep -q "Try It Now" && { $D lbl "Try It Now" >/dev/null; sleep 3; }
 if ! $D texts | grep -q casebook-ve-real; then $D tap 120 500 >/dev/null; sleep 2; $D lbl casebook-ve-real >/dev/null; sleep 3; fi
 $D shot $ID-album >/dev/null
 $D tap 864 840 >/dev/null; sleep 4

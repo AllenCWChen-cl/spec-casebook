@@ -13,17 +13,19 @@ what the app bills. Since 2611251 (P0075 fix) 「Selected Length」 rounds up li
 「02:31」 vs 「00:00/02:30」); up to 2611231 it truncated. Recent task cards round up the same way. Price rows quote the
 video track length (`mp4box`-style read of mdhd, or a padding-free fixture), never ffprobe's.
 
-## KF-002 A charge is stamped at the Enhance tap
+## KF-002 A charge is stamped at create session
 - kind: fact · platform: android · use: run · tags: credits, ledger, logs
-- source: Video Enhance Android run 2026-11-10-r1-full O-13, O-17; Video Enhance Android run 2026-11-26-r4-full O-22 · verified: 16.9.0 build 2611251 (2026-11-26)
+- source: Video Enhance Android run 2026-11-10-r1-full O-13, O-17; Video Enhance Android run 2026-11-26-r4-full O-22; corrected by Video Enhance Android run 2026-12-01-r5-full O-10, O-24 (inbox I-041) · verified: 16.9.0 build 2611301 (2026-12-01)
 
-The Credit Details row 「Video Enhancer」 −N carries the time of the Enhance tap (logcat 「create session response
-code->200」), before the local transcode and the upload end. Match ledger rows to tap times. (PM says credits are
+The Credit Details row 「Video Enhancer」 −N is the logcat 「create session response code->200」 call. Up to 2611251 it
+came at the Enhance tap; on 2611301 it comes after the local transcode (20:58:52.9 for a 20:58:06 tap, 43 s for 01:30
+1080p; about 3 s for a short clip), and a task waiting behind a left upload is charged only when that upload ends
+(KF-010). The ledger shows minutes only: match rows to the create-session minute, not the tap. (PM says credits are
 taken when the upload reaches the server: that gap is the table's Q-2, not settled here.)
 
 ## KF-003 A task that never uploaded is refunded hours later
 - kind: quirk · platform: android · use: run · tags: credits, refund, failure
-- source: Video Enhance Android run 2026-11-10-r1-full O-11, O-29 and the wrap-up recheck; Video Enhance Android run 2026-11-18-r2-full O-15, O-23; Video Enhance Android run 2026-11-24-r3-full O-8, O-10, O-16; Video Enhance Android run 2026-11-26-r4-full O-15, O-23, O-25 · verified: 16.9.0 build 2611251 (2026-11-27)
+- source: Video Enhance Android run 2026-11-10-r1-full O-11, O-29 and the wrap-up recheck; Video Enhance Android run 2026-11-18-r2-full O-15, O-23; Video Enhance Android run 2026-11-24-r3-full O-8, O-10, O-16; Video Enhance Android run 2026-11-26-r4-full O-15, O-23, O-25; Video Enhance Android run 2026-12-01-r5-full O-12, O-17, O-23 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Two 30-credit tasks left during the upload (「Leave」 18:38, Home 18:44) stayed charged with 「Retry」 cards, then got
 「Generation failed, credits returned +30」 at 21:40 and 22:00 with no app call around them: the server refunds such
@@ -31,7 +33,9 @@ tasks about 3 h later. R2 saw the same for a Leave (3 h 9 min) and for tasks who
 (3 h 19 min, 3 h 36 min); R3 (2611231) for S3 upload errors (「unexpected end of stream」, 「Broken pipe」), a Leave and an
 apply-effect 401: 3 h 7 min – 3 h 39 min after the charge; R4 (2611251) for a Leave during a 52-min upload (−180,
 3 h 2 min) and a task left waiting behind it (−4, 3 h 4 min). Only a task that reached the server and ended `applyEffect
-status: Error` was refunded at once. Read the ledger again at the end of the run before calling a refund missing.
+status: Error` was refunded at once. R5 (2611301): left tasks charged ~21:0x and 21:25 got +180 at 00:00:00 and +4 at
+00:40:00 (about 3 h later, on a whole minute), although their 「Error」 card's 「View Details」 already said 「Credits have been
+refunded.」. Read the ledger again at the end of the run before calling a refund missing.
 
 ## KF-012 The panel's credit pill opens My Credits
 - kind: howto · platform: android · use: run · tags: credits, buy-more, panel

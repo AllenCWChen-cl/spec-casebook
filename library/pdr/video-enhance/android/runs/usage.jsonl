@@ -57,3 +57,17 @@
 {"at":"2026-11-26T17:56:14.247Z","fiveHourPct":10,"fiveHourResetsAt":"2026-11-26T21:10:00.000Z","weeklyPct":82,"weeklyResetsAt":"2026-11-28T15:00:00.000Z","proMultiplier":6.25,"note":"R4-g2 end / R4-h start"}
 {"at":"2026-11-26T19:03:24.670Z","fiveHourPct":20,"fiveHourResetsAt":"2026-11-26T21:10:00.000Z","weeklyPct":84,"weeklyResetsAt":"2026-11-28T15:00:00.000Z","proMultiplier":6.25,"note":"R4-h end / R4-j start"}
 {"at":"2026-11-26T20:18:33.979Z","fiveHourPct":29,"fiveHourResetsAt":"2026-11-26T21:10:00.000Z","weeklyPct":85,"weeklyResetsAt":"2026-11-28T15:00:00.000Z","proMultiplier":6.25,"note":"R4-j end / R4 wrap-up start"}
+{"at":"2026-12-01T09:52:14.442Z","fiveHourPct":52,"fiveHourResetsAt":"2026-12-01T10:50:00.000Z","weeklyPct":40,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5 prepared"}
+{"at":"2026-12-01T09:57:30.925Z","fiveHourPct":54,"fiveHourResetsAt":"2026-12-01T10:50:00.000Z","weeklyPct":41,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-0 end / R5-a start"}
+{"at":"2026-12-01T10:49:35.750Z","fiveHourPct":63,"fiveHourResetsAt":"2026-12-01T10:50:00.000Z","weeklyPct":42,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-a end / R5-b start"}
+{"at":"2026-12-01T11:18:31.678Z","fiveHourPct":8,"fiveHourResetsAt":"2026-12-01T15:50:00.000Z","weeklyPct":43,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-b end / R5-c start"}
+{"at":"2026-12-01T11:44:57.092Z","fiveHourPct":14,"fiveHourResetsAt":"2026-12-01T15:50:00.000Z","weeklyPct":44,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-c end / R5-i start"}
+{"at":"2026-12-01T12:10:52.376Z","fiveHourPct":18,"fiveHourResetsAt":"2026-12-01T15:50:00.000Z","weeklyPct":45,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-i end / R5-d start"}
+{"at":"2026-12-01T12:20:38.671Z","fiveHourPct":22,"fiveHourResetsAt":"2026-12-01T15:50:00.000Z","weeklyPct":46,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-d end / R5-d2 start"}
+{"at":"2026-12-01T12:41:11.981Z","fiveHourPct":25,"fiveHourResetsAt":"2026-12-01T15:50:00.000Z","weeklyPct":46,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-d2 end / R5-e start"}
+{"at":"2026-12-01T13:31:25.859Z","fiveHourPct":33,"fiveHourResetsAt":"2026-12-01T15:50:00.000Z","weeklyPct":48,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-e end / R5-f start"}
+{"at":"2026-12-01T14:11:22.683Z","fiveHourPct":40,"fiveHourResetsAt":"2026-12-01T15:50:00.000Z","weeklyPct":49,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-f end / R5-g1 start"}
+{"at":"2026-12-01T15:41:01.399Z","fiveHourPct":51,"fiveHourResetsAt":"2026-12-01T15:50:00.000Z","weeklyPct":51,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-g1 end / R5-g2 start"}
+{"at":"2026-12-01T18:24:57.952Z","fiveHourPct":22,"fiveHourResetsAt":"2026-12-01T20:50:00.000Z","weeklyPct":54,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-g2 end / R5-h start"}
+{"at":"2026-12-01T19:32:10.329Z","fiveHourPct":33,"fiveHourResetsAt":"2026-12-01T20:50:00.000Z","weeklyPct":56,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-h end / R5-j start"}
+{"at":"2026-12-01T21:01:12.299Z","fiveHourPct":3,"fiveHourResetsAt":"2026-12-02T01:50:00.000Z","weeklyPct":59,"weeklyResetsAt":"2026-12-05T15:00:00.000Z","proMultiplier":6.25,"note":"R5-j end / R5 wrap-up start"}

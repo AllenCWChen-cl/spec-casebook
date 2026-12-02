@@ -1,0 +1,50 @@
+# Dedupe per OS (user, 2026-10-28): same-OS matches are left off the drafts and the review page.
+# Batch 2026-12-01-r5: round R5 on 16.9.0.2611301 (TR261130-0104). Pool: ecl_query.py dedupe, 225 candidates (「AI Video
+# Enhance」 / 「Video Enhance」, PowerDirector Mobile for Android), 36 open on 16.9.0, each read against ISS-VEA-63 / 64 / 65
+# (dedupe-query.txt); ranked hits DRA262604-0038 (Chromebook button cut), DRA262611P0231 (empty gallery, fixed), P0234 (sort
+# keys), DRA262603-0102 / -0103, DRA242410-0074, DRA252512-0268 (old 14.x – 16.1 tickets): other points, no duplicate.
+# DRA262611P0081 (Close, fixed in 2611251 for the panel's icon path; verify 2026-11-30 called the post-Enhance page "the other
+# entry, unchanged"): ISS-VEA-65 is a new card naming it (closed, bug on the path the Design draws). Status read 2026-12-02.
+# No existing ticket was commented on.
+
+DRA262611P0071	Launcher / AI Magic name 「Video Enhance」 (NewCreated, PM)	TC-002
+DRA262611P0233	No import overlay / 「Cancel」 (PM)	TC-315
+DRA262611P0234	Sort keys differ from iOS (PM)	TC-316
+DRA262611P0235	Empty Recent task 「No Generated Videos」 (PM)	TC-317
+DRA262611P0089	Under-1 s and MKV sources not greyed, Q-13	TC-022, TC-269
+Q-13	DRA262611P0089
+DRA262611P0326	No GenAI consent before the first upload, Q-14 (NewCreated, PM): still so on 2611301	TC-351
+Q-14	DRA262611P0326
+DRA262611P0117	Source total 「02:30」 while Selected Length reads 「02:31」 (Assigned)	TC-259
+DRA262611P0092	Full-screen preview: no close, restarts at 00:00	TC-037, TC-355, TC-361, TC-368
+DRA262611P0076	Exact-second files billed one extra second; padded length shown in 「Selected Length」	TC-270, TC-269, TC-260, TC-353, TC-358, TC-365, TC-267
+DRA262611P0113	Preview frame lags a dragged trim handle, Q-27	TC-042, TC-214, TC-044, TC-216, TC-272, TC-355, TC-361, TC-368
+DRA262611P0208	Preview lags the ◀▶ knob, Q-27 (TC-371 now updates once mid-drag, still behind)	TC-215, TC-371, TC-372, TC-373, TC-374
+Q-27	DRA262611P0113
+DRA262611P0091	Dragging the selection moves the range against the finger	TC-043
+DRA262611P0090	Strip not re-laid to 2:30 in Professional, Q-24 (Fail)	TC-045, TC-264
+Q-24	DRA262611P0090
+DRA262611P0115	1 fps source: no fps chip selected (QA Propose Won't Fix)	TC-052
+DRA262611P0078	Ring 0% then stalls	TC-110
+DRA262611P0236	Slow upload; 01:30 1080p upload 23% → 41% in 16 min	TC-112
+DRA262611P0095	Notification copy is the banner's, Q-16	TC-133
+Q-16	DRA262611P0095
+DRA262611P0339	System Back does nothing on 「Turn on notifications」, Q-20 (NewCreated, PM)	TC-211
+Q-20	DRA262611P0339
+DRA262611P0340	No ⓘ by 「Selected Length」 within the Mode limit (Assigned)	TC-354, TC-360, TC-367
+DRA262611P0084	Tasks far over 1.5–2.5× their length (R-204)	TC-265, TC-266, TC-267, TC-219 – TC-238
+DRA262611P0116	Credit Details names the debit 「Video Enhancer」	TC-223 – TC-254
+DRA262611P0080	Result page opens black / blank and does not load (open; RD 2026-11-27 cannot reproduce): R5 saw it on the first 「View」 of 4 of 36 results, all 4K 60 / 120 fps (Back and View again load them)	TC-229, TC-245, TC-251, TC-254, O-14, O-18
+DRA262611P0100	Timeline / clip-toolbar result not pasted back; Add to Timeline makes a new project, Q-11 / Q-30	TC-162, TC-165, TC-362, TC-369
+Q-11	DRA262611P0100
+Q-30	DRA262611P0100
+DRA262611P0094	Leave during upload: charged, refund hours later; the upload goes on after Leave	O-23, O-24
+DRA262611P0294	Credits of a failed task come back only 2–3.5 h later	O-12, O-17, O-23
+
+# Closed / cancelled tickets cited as rulings: DRA262611P0088 (Close) TC-013; DRA262611P0096 (Cancelled) TC-152, TC-223 – TC-254,
+# TC-356, TC-362, TC-369; DRA262611P0097 (Close, Q-8) TC-144, TC-355, TC-361, TC-368; DRA262611P0325 (Cancelled 2026-11-26, Q-28)
+# TC-350; DRA242410-0142 (Close, Q-9) TC-021, TC-201, TC-352, TC-357; DRA262611P0101 (Close: PM GARY_HSIEH 2026-11-17, PM spec
+# 405-1108 E1 / A2: sources over 4K greyed with 「This video isn't supported. Try one up to 4K.」) TC-022 step 3; DRA262611P0079
+# (Close: PM GARY_HSIEH 2026-11-17, charge only once the upload reaches the server; Home keeps the upload going) TC-115, Q-18.
+# Fixed on 2611301 (Close, pass now): DRA262611P0086 TC-011; DRA262611P0338 TC-035 (+ the bubble part of TC-354 / 360 / 367);
+# DRA262611P0099 TC-161 (Q-10); DRA262611P0077 TC-100 (toast shows; its truncation is ISS-VEA-63).

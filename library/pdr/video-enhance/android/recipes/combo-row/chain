@@ -1,7 +1,7 @@
 #!/bin/bash
 # R2-g2: rows file g2-rows.txt (ID style fps res mode); professional mode uses combo-price-pro.steps, and rec adds the R-204 timing (Fail defect only where the row states 4.8 – 8 s) and Sobel detail vs the Standard twin. mk.py/upl are midnight-safe; Credit Details read after local midnight shows no current month (O-25): match charges from logcat getCreditHistory then.
 S=$(dirname $0)
-NAT="window frames, wall and HUD edges crisper, no halos, natural look = lighter, realistic enhancement"; SH="edges and HUD text sharper and clearer than Original, natural colours = moderate, sharp, clear enhancement"; NET=17F_QA_Wifi_5G
+NAT="window frames, wall and HUD edges crisper, no halos, natural look = lighter, realistic enhancement"; SH="edges and HUD text sharper and clearer than Original, natural colours = moderate, sharp, clear enhancement"; NET=${NET:-17F_QA_Wifi_5G}
 PNAT="foliage, ground and wall texture visibly re-detailed beyond the Standard twin, HUD text crisper, colours natural, no halos = more detail with a light, realistic enhancement"; PSH="edges, HUD text and textures sharper and more detailed than both Original and the Standard twin, colours natural = more detail with a moderate, sharp, clear enhancement"
 while read -r id st fp rs md <&3; do
   [ -n "$rs" ] || continue
