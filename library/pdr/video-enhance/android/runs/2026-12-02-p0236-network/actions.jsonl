@@ -1,0 +1,138 @@
+{"at":"2026-12-02T02:59:49.708Z","cmd":"wifi","args":["status"]}
+{"at":"2026-12-02T02:59:58.375Z","case":"base24-TC-223","cmd":"lbl","args":["Video Enhance"],"el":{"id":"tv_title","text":"Video Enhance","cls":"TextView","box":[727,991,308,92]}}
+{"at":"2026-12-02T03:00:01.666Z","case":"base24-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:00:02.231Z","case":"base24-TC-223","cmd":"tap","args":["120","500"],"el":{"id":"tv_sub_title","text":"Make blurry, noisy or dark videos look sharp and clear.","cls":"TextView","box":[68,472,944,111]}}
+{"at":"2026-12-02T03:00:08.059Z","case":"base24-TC-223","cmd":"tap","args":["864","840"],"el":{"id":"vp_preview","cls":"ViewPager","box":[158,745,764,957]}}
+{"at":"2026-12-02T03:00:19.636Z","case":"base24-TC-223","cmd":"lbl","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,2007,764,152]}}
+{"at":"2026-12-02T03:00:37.118Z","case":"base24-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:00:39.970Z","case":"base24-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:00:42.688Z","case":"base24-TC-223","cmd":"lbl","args":["Video Enhance"],"el":{"id":"tv_title","text":"Video Enhance","cls":"TextView","box":[727,991,308,92]}}
+{"at":"2026-12-02T03:00:46.042Z","case":"base24-TC-223","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,2007,764,152]}}
+{"at":"2026-12-02T03:00:49.640Z","case":"base24-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:00:50.731Z","case":"base24-TC-223","cmd":"tap","args":["120","500"],"el":{"id":"album_text","text":"All","cls":"TextView","box":[76,468,51,61],"flags":"selected","click":{"id":"select_album_area","cls":"ViewGroup","box":[65,434,135,135],"flags":"selected","label":"All"}}}
+{"at":"2026-12-02T03:00:53.401Z","case":"base24-TC-223","cmd":"lbl","args":["casebook-ve-real"],"el":{"id":"album_text","text":"casebook-ve-real","cls":"TextView","box":[281,2118,339,61]}}
+{"at":"2026-12-02T03:00:57.285Z","case":"base24-TC-223","cmd":"tap","args":["864","840"],"el":{"id":"source_image_view","cls":"ImageView","box":[722,598,318,318],"of":9,"index":2,"click":{"cls":"ViewGroup","box":[710,586,342,342],"label":"00:03"}}}
+{"at":"2026-12-02T03:01:03.324Z","case":"base24-TC-223","cmd":"fingerdrag","args":["540","1750","540","1250","10"]}
+{"at":"2026-12-02T03:01:05.239Z","case":"base24-TC-223","cmd":"id","args":["chip_style_natural"],"el":{"id":"chip_style_natural","text":"Natural","desc":"null","cls":"TextView","box":[68,1339,460,96]}}
+{"at":"2026-12-02T03:01:06.175Z","case":"base24-TC-223","cmd":"id","args":["chip_fps_30"],"el":{"id":"chip_fps_30","text":"30fps","desc":"null","cls":"TextView","box":[68,1571,299,96]}}
+{"at":"2026-12-02T03:01:07.123Z","case":"base24-TC-223","cmd":"id","args":["chip_resolution_720p"],"el":{"id":"chip_resolution_720p","text":"720p","desc":"null","cls":"TextView","box":[68,1803,299,96]}}
+{"at":"2026-12-02T03:01:10.371Z","case":"base24-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1978,830,124]}}
+{"at":"2026-12-02T03:02:22.833Z","case":"base24-TC-223","cmd":"waitfor","args":["Processing|minutes left|Retry|View Details","--fail","Unlock Pro to Enhance|Upgrade to Pro|Not enough credits","--timeout","1800"],"el":{"id":"mask","text":"Processing…","cls":"TextView","box":[82,503,264,264]}}
+{"at":"2026-12-02T03:03:42.283Z","case":"base24-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:03:44.624Z","case":"base24-TC-223","cmd":"tapif","args":["Close"],"el":{"id":"tv_close","text":"Close","cls":"TextView","box":[79,372,105,73]}}
+{"at":"2026-12-02T03:04:05.816Z","case":"base24-TC-223","cmd":"lbl","args":["CL-WiFi"],"el":{"id":"title","text":"CL-WiFi","cls":"TextView","box":[214,1184,184,70]}}
+{"at":"2026-12-02T03:04:18.212Z","case":"base24-TC-223","cmd":"wifi","args":["status"]}
+{"at":"2026-12-02T03:04:31.776Z","case":"clwifi-TC-223","cmd":"lbl","args":["Video Enhance"],"el":{"id":"tv_title","text":"Video Enhance","cls":"TextView","box":[727,991,308,92]}}
+{"at":"2026-12-02T03:04:35.154Z","case":"clwifi-TC-223","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,2007,764,152]}}
+{"at":"2026-12-02T03:04:38.652Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:04:39.474Z","case":"clwifi-TC-223","cmd":"tap","args":["864","840"],"el":{"id":"source_image_view","cls":"ImageView","box":[722,598,318,318],"of":9,"index":2,"click":{"cls":"ViewGroup","box":[710,586,342,342],"label":"00:03"}}}
+{"at":"2026-12-02T03:04:45.659Z","case":"clwifi-TC-223","cmd":"fingerdrag","args":["540","1750","540","1250","10"]}
+{"at":"2026-12-02T03:04:47.593Z","case":"clwifi-TC-223","cmd":"id","args":["chip_style_natural"],"el":{"id":"chip_style_natural","text":"Natural","desc":"null","cls":"TextView","box":[68,1339,460,96]}}
+{"at":"2026-12-02T03:04:48.556Z","case":"clwifi-TC-223","cmd":"id","args":["chip_fps_30"],"el":{"id":"chip_fps_30","text":"30fps","desc":"null","cls":"TextView","box":[68,1571,299,96]}}
+{"at":"2026-12-02T03:04:49.540Z","case":"clwifi-TC-223","cmd":"id","args":["chip_resolution_720p"],"el":{"id":"chip_resolution_720p","text":"720p","desc":"null","cls":"TextView","box":[68,1803,299,96]}}
+{"at":"2026-12-02T03:05:11.943Z","case":"clwifi-TC-223","cmd":"lbl","args":["Unlock Pro to Enhance"],"el":{"id":"tv_unlock","text":"Unlock Pro to Enhance","cls":"TextView","box":[125,1978,830,124]}}
+{"at":"2026-12-02T03:08:29.066Z","case":"clwifi-TC-223","cmd":"wifi","args":["status"]}
+{"at":"2026-12-02T03:08:30.212Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:08:32.653Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:08:33.985Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:08:36.498Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:08:39.384Z","case":"clwifi-TC-223","cmd":"lbl","args":["Video Enhance"],"el":{"id":"tv_title","text":"Video Enhance","cls":"TextView","box":[727,991,308,92]}}
+{"at":"2026-12-02T03:08:42.754Z","case":"clwifi-TC-223","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,2007,764,152]}}
+{"at":"2026-12-02T03:08:46.231Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:08:47.002Z","case":"clwifi-TC-223","cmd":"tap","args":["864","840"],"el":{"id":"source_image_view","cls":"ImageView","box":[722,598,318,318],"of":9,"index":2,"click":{"cls":"ViewGroup","box":[710,586,342,342],"label":"00:03"}}}
+{"at":"2026-12-02T03:08:52.767Z","case":"clwifi-TC-223","cmd":"fingerdrag","args":["540","1750","540","1250","10"]}
+{"at":"2026-12-02T03:08:54.715Z","case":"clwifi-TC-223","cmd":"id","args":["chip_style_natural"],"el":{"id":"chip_style_natural","text":"Natural","desc":"null","cls":"TextView","box":[68,1339,460,96]}}
+{"at":"2026-12-02T03:08:55.649Z","case":"clwifi-TC-223","cmd":"id","args":["chip_fps_30"],"el":{"id":"chip_fps_30","text":"30fps","desc":"null","cls":"TextView","box":[68,1571,299,96]}}
+{"at":"2026-12-02T03:08:56.602Z","case":"clwifi-TC-223","cmd":"id","args":["chip_resolution_720p"],"el":{"id":"chip_resolution_720p","text":"720p","desc":"null","cls":"TextView","box":[68,1803,299,96]}}
+{"at":"2026-12-02T03:08:59.311Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1978,830,124]}}
+{"at":"2026-12-02T03:10:09.714Z","case":"clwifi-TC-223","cmd":"waitfor","args":["Processing|minutes left|Retry|View Details","--fail","Unlock Pro to Enhance|Upgrade to Pro|Not enough credits","--timeout","1800"],"el":{"id":"mask","text":"Processing…","cls":"TextView","box":[82,503,264,264]}}
+{"at":"2026-12-02T03:11:29.252Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:11:31.564Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"el":{"id":"tv_close","text":"Close","cls":"TextView","box":[79,372,105,73]}}
+{"at":"2026-12-02T03:11:34.337Z","case":"clwifi-TC-223","cmd":"lbl","args":["Video Enhance"],"el":{"id":"tv_title","text":"Video Enhance","cls":"TextView","box":[727,991,308,92]}}
+{"at":"2026-12-02T03:11:37.714Z","case":"clwifi-TC-223","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,2007,764,152]}}
+{"at":"2026-12-02T03:11:41.175Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:11:41.967Z","case":"clwifi-TC-223","cmd":"tap","args":["864","840"],"el":{"id":"source_image_view","cls":"ImageView","box":[722,598,318,318],"of":9,"index":2,"click":{"cls":"ViewGroup","box":[710,586,342,342],"label":"00:03"}}}
+{"at":"2026-12-02T03:11:47.783Z","case":"clwifi-TC-223","cmd":"fingerdrag","args":["540","1750","540","1250","10"]}
+{"at":"2026-12-02T03:11:49.785Z","case":"clwifi-TC-223","cmd":"id","args":["chip_style_natural"],"el":{"id":"chip_style_natural","text":"Natural","desc":"null","cls":"TextView","box":[68,1339,460,96]}}
+{"at":"2026-12-02T03:11:50.722Z","case":"clwifi-TC-223","cmd":"id","args":["chip_fps_30"],"el":{"id":"chip_fps_30","text":"30fps","desc":"null","cls":"TextView","box":[68,1571,299,96]}}
+{"at":"2026-12-02T03:11:51.639Z","case":"clwifi-TC-223","cmd":"id","args":["chip_resolution_720p"],"el":{"id":"chip_resolution_720p","text":"720p","desc":"null","cls":"TextView","box":[68,1803,299,96]}}
+{"at":"2026-12-02T03:11:54.349Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1978,830,124]}}
+{"at":"2026-12-02T03:13:04.692Z","case":"clwifi-TC-223","cmd":"waitfor","args":["Processing|minutes left|Retry|View Details","--fail","Unlock Pro to Enhance|Upgrade to Pro|Not enough credits","--timeout","1800"],"el":{"id":"mask","text":"Processing…","cls":"TextView","box":[82,503,264,264]}}
+{"at":"2026-12-02T03:14:24.464Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:14:26.794Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"el":{"id":"tv_close","text":"Close","cls":"TextView","box":[79,372,105,73]}}
+{"at":"2026-12-02T03:14:29.513Z","case":"clwifi-TC-223","cmd":"lbl","args":["Video Enhance"],"el":{"id":"tv_title","text":"Video Enhance","cls":"TextView","box":[727,991,308,92]}}
+{"at":"2026-12-02T03:14:32.890Z","case":"clwifi-TC-223","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,2007,764,152]}}
+{"at":"2026-12-02T03:14:36.381Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:14:37.144Z","case":"clwifi-TC-223","cmd":"tap","args":["864","840"],"el":{"id":"source_image_view","cls":"ImageView","box":[722,598,318,318],"of":9,"index":2,"click":{"cls":"ViewGroup","box":[710,586,342,342],"label":"00:03"}}}
+{"at":"2026-12-02T03:14:42.983Z","case":"clwifi-TC-223","cmd":"fingerdrag","args":["540","1750","540","1250","10"]}
+{"at":"2026-12-02T03:14:44.931Z","case":"clwifi-TC-223","cmd":"id","args":["chip_style_natural"],"el":{"id":"chip_style_natural","text":"Natural","desc":"null","cls":"TextView","box":[68,1339,460,96]}}
+{"at":"2026-12-02T03:14:45.864Z","case":"clwifi-TC-223","cmd":"id","args":["chip_fps_30"],"el":{"id":"chip_fps_30","text":"30fps","desc":"null","cls":"TextView","box":[68,1571,299,96]}}
+{"at":"2026-12-02T03:14:46.817Z","case":"clwifi-TC-223","cmd":"id","args":["chip_resolution_720p"],"el":{"id":"chip_resolution_720p","text":"720p","desc":"null","cls":"TextView","box":[68,1803,299,96]}}
+{"at":"2026-12-02T03:14:49.558Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1978,830,124]}}
+{"at":"2026-12-02T03:16:00.154Z","case":"clwifi-TC-223","cmd":"waitfor","args":["Processing|minutes left|Retry|View Details","--fail","Unlock Pro to Enhance|Upgrade to Pro|Not enough credits","--timeout","1800"],"el":{"id":"mask","text":"Processing…","cls":"TextView","box":[82,503,264,264]}}
+{"at":"2026-12-02T03:17:20.373Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:17:22.712Z","case":"clwifi-TC-223","cmd":"tapif","args":["Close"],"el":{"id":"tv_close","text":"Close","cls":"TextView","box":[79,372,105,73]}}
+{"at":"2026-12-02T03:17:40.196Z","case":"clwifi-TC-223","cmd":"wifi","args":["off"]}
+{"at":"2026-12-02T03:17:54.289Z","case":"clwifi-TC-223","cmd":"wifi","args":["on"]}
+{"at":"2026-12-02T03:18:04.673Z","case":"clwifi-TC-223","cmd":"wifi","args":["status"]}
+{"at":"2026-12-02T03:18:23.744Z","case":"clwifi-TC-223","cmd":"wifi","args":["status"]}
+{"at":"2026-12-02T03:22:30.142Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:22:32.452Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:22:34.755Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:22:45.019Z","case":"clwifi-TC-223","cmd":"lbl","args":["影片畫質增強"],"el":{"id":"tv_title","text":"影片畫質增強","cls":"TextView","box":[742,1010,278,56]}}
+{"at":"2026-12-02T03:22:49.423Z","case":"clwifi-TC-223","cmd":"tapif","args":["立即試用"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:22:49.764Z","case":"clwifi-TC-223","cmd":"tapif","args":["Try It Now"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:22:57.429Z","case":"clwifi-TC-223","cmd":"lbl","args":["立即試試"],"el":{"id":"tv_try_it_now","text":"立即試試","cls":"TextView","box":[158,1970,764,152]}}
+{"at":"2026-12-02T03:23:05.149Z","case":"clwifi-TC-223","cmd":"id","args":["select_album_area"],"el":{"id":"select_album_area","desc":"null","cls":"ViewGroup","box":[65,435,320,135]}}
+{"at":"2026-12-02T03:23:08.034Z","case":"clwifi-TC-223","cmd":"lbl","args":["casebook-ve-real"],"el":{"id":"album_text","text":"casebook-ve-real","cls":"TextView","box":[281,1697,339,61]}}
+{"at":"2026-12-02T03:23:17.345Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"el":{"id":"source_image_view","cls":"ImageView","box":[40,599,317,317],"click":{"cls":"ViewGroup","box":[28,587,341,341],"label":"00:03"}}}
+{"at":"2026-12-02T03:23:28.701Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1918,830,124]}}
+{"at":"2026-12-02T03:23:36.013Z","case":"clwifi-TC-223","cmd":"waitfor","args":["處理中|分鐘|重試|檢視","--fail","解鎖|升級|點數不足","--timeout","600"],"el":{"id":"remaining_time","text":"剩下 4 分鐘","cls":"TextView","box":[838,693,163,50]}}
+{"at":"2026-12-02T03:23:44.477Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:23:47.771Z","case":"clwifi-TC-223","cmd":"lbl","args":["影片畫質增強"],"el":{"id":"tv_title","text":"影片畫質增強","cls":"TextView","box":[742,1010,278,56]}}
+{"at":"2026-12-02T03:23:52.908Z","case":"clwifi-TC-223","cmd":"tapif","args":["立即試試"],"el":{"id":"tv_try_it_now","text":"立即試試","cls":"TextView","box":[158,1970,764,152]}}
+{"at":"2026-12-02T03:23:57.081Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"el":{"id":"source_image_view","cls":"ImageView","box":[40,599,317,317],"click":{"cls":"ViewGroup","box":[28,587,341,341],"label":"00:03"}}}
+{"at":"2026-12-02T03:24:02.436Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1918,830,124]}}
+{"at":"2026-12-02T03:24:10.693Z","case":"clwifi-TC-223","cmd":"waitfor","args":["處理中|分鐘|重試|檢視","--fail","解鎖|升級|點數不足","--timeout","600"],"el":{"id":"remaining_time","text":"剩下 4 分鐘","cls":"TextView","box":[838,693,163,50],"of":2,"index":0}}
+{"at":"2026-12-02T03:24:14.895Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:24:18.106Z","case":"clwifi-TC-223","cmd":"lbl","args":["影片畫質增強"],"el":{"id":"tv_title","text":"影片畫質增強","cls":"TextView","box":[742,1010,278,56]}}
+{"at":"2026-12-02T03:24:23.237Z","case":"clwifi-TC-223","cmd":"tapif","args":["立即試試"],"el":{"id":"tv_try_it_now","text":"立即試試","cls":"TextView","box":[158,1970,764,152]}}
+{"at":"2026-12-02T03:24:27.146Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"el":{"id":"source_image_view","cls":"ImageView","box":[40,599,317,317],"click":{"cls":"ViewGroup","box":[28,587,341,341],"label":"00:03"}}}
+{"at":"2026-12-02T03:24:32.871Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1918,830,124]}}
+{"at":"2026-12-02T03:24:40.610Z","case":"clwifi-TC-223","cmd":"waitfor","args":["處理中|分鐘|重試|檢視","--fail","解鎖|升級|點數不足","--timeout","600"],"el":{"id":"remaining_time","text":"剩下 4 分鐘","cls":"TextView","box":[838,693,163,50],"of":2,"index":0}}
+{"at":"2026-12-02T03:24:54.510Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:24:57.034Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:25:00.279Z","case":"clwifi-TC-223","cmd":"lbl","args":["Pro"],"el":{"id":"tv_premium","text":"Pro","cls":"TextView","box":[865,2135,215,42]}}
+{"at":"2026-12-02T03:25:11.528Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:42:19.688Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:42:22.824Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:42:25.890Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:42:28.765Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:42:31.822Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:42:35.053Z","case":"clwifi-TC-223","cmd":"lbl","args":["首頁"],"el":{"id":"tv_home","text":"首頁","cls":"TextView","box":[6,2132,203,45]}}
+{"at":"2026-12-02T03:42:37.659Z","case":"clwifi-TC-223","cmd":"lbl","args":["影片畫質增強"],"el":{"id":"tv_title","text":"影片畫質增強","cls":"TextView","box":[742,1010,278,56]}}
+{"at":"2026-12-02T03:42:42.902Z","case":"clwifi-TC-223","cmd":"tapif","args":["立即試試"],"el":{"id":"tv_try_it_now","text":"立即試試","cls":"TextView","box":[158,1970,764,152]}}
+{"at":"2026-12-02T03:42:46.949Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"el":{"id":"source_image_view","cls":"ImageView","box":[40,599,317,317],"click":{"cls":"ViewGroup","box":[28,587,341,341],"label":"00:03"}}}
+{"at":"2026-12-02T03:42:52.207Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1918,830,124]}}
+{"at":"2026-12-02T03:43:12.381Z","case":"clwifi-TC-223","cmd":"waitfor","args":["處理中|分鐘|重試|檢視","--fail","解鎖|升級|點數不足","--timeout","600"],"el":{"id":"btn_action","text":"重試","cls":"TextView","box":[832,701,169,84],"of":4,"index":0}}
+{"at":"2026-12-02T03:43:16.730Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:43:20.606Z","case":"clwifi-TC-223","cmd":"lbl","args":["首頁"],"el":{"id":"tv_home","text":"首頁","cls":"TextView","box":[6,2132,203,45]}}
+{"at":"2026-12-02T03:43:24.397Z","case":"clwifi-TC-223","cmd":"lbl","args":["影片畫質增強"],"el":{"id":"tv_title","text":"影片畫質增強","cls":"TextView","box":[742,1010,278,56]}}
+{"at":"2026-12-02T03:43:29.565Z","case":"clwifi-TC-223","cmd":"tapif","args":["立即試試"],"el":{"id":"tv_try_it_now","text":"立即試試","cls":"TextView","box":[158,1970,764,152]}}
+{"at":"2026-12-02T03:43:33.773Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"el":{"id":"source_image_view","cls":"ImageView","box":[40,599,317,317],"click":{"cls":"ViewGroup","box":[28,587,341,341],"label":"00:03"}}}
+{"at":"2026-12-02T03:43:39.125Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1918,830,124]}}
+{"at":"2026-12-02T03:52:42.721Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1918,830,124]}}
+{"at":"2026-12-02T03:54:44.609Z","case":"clwifi-TC-223","cmd":"waitfor","args":["處理中|分鐘|重試|檢視|錯誤|失敗","--timeout","180"],"el":{"id":"btn_action","text":"重試","cls":"TextView","box":[832,701,169,84],"of":4,"index":0}}
+{"at":"2026-12-02T03:54:48.794Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:54:51.869Z","case":"clwifi-TC-223","cmd":"lbl","args":["影片畫質增強"],"el":{"id":"tv_title","text":"影片畫質增強","cls":"TextView","box":[742,1010,278,56]}}
+{"at":"2026-12-02T03:54:56.210Z","case":"clwifi-TC-223","cmd":"tapif","args":["立即試試"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:55:05.705Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"note":"no element under the spot in the page source"}
+{"at":"2026-12-02T03:58:26.630Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T03:58:29.646Z","case":"clwifi-TC-223","cmd":"lbl","args":["影片畫質增強"],"el":{"id":"tv_title","text":"影片畫質增強","cls":"TextView","box":[742,1010,278,56]}}
+{"at":"2026-12-02T03:58:33.972Z","case":"clwifi-TC-223","cmd":"tapif","args":["立即試試"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T03:58:43.482Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"note":"no element under the spot in the page source"}
+{"at":"2026-12-02T04:02:00.101Z","case":"clwifi-TC-223","cmd":"back","args":[]}
+{"at":"2026-12-02T04:02:04.458Z","case":"clwifi-TC-223","cmd":"lbl","args":["影片畫質增強"],"el":{"id":"tv_title","text":"影片畫質增強","cls":"TextView","box":[742,1010,278,56]}}
+{"at":"2026-12-02T04:02:08.790Z","case":"clwifi-TC-223","cmd":"tapif","args":["立即試試"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T04:02:18.479Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"note":"no element under the spot in the page source"}
+{"at":"2026-12-02T04:02:30.889Z","case":"clwifi-TC-223","cmd":"back","args":[]}
