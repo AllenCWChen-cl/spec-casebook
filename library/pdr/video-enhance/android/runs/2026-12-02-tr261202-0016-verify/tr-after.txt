@@ -1,0 +1,55 @@
+TR261202-0016  —  16.9.0.2612021 (Deluxe) for CyberLink 9L+RUS+IDN+PTB+THA+HIN+MAY+VIE+NLD+ARA+TUR (R11)
+  Status   Assigned / None
+  Product  PowerDirector Mobile for Android  ·  Generic v16.9
+  Build    PowerDirector Mobile for Android: 16.9.0.2612021
+  Owner    SR_AUTO   Tester ALLENCW_CHEN,ANGOL_HUANG,ETHAN_HSU,SAM_CHANG
+  Due      2026-12-03
+
+  0 eBug(s) found on this TR:
+
+  45 eBug(s) attached for verify:
+    DRA262608-0067   Close            PDR-A 16.6.0 - [AIFound][UX] Auto Captions: source language offers onl  verified
+    DRA262608-0101   Close            PDR-A 16.6.0 - [AIFound][UX] Credit: sign-in and post-purchase dialogs  verified
+    DRA262609-0058   Close            PDR-A 16.7.0 - [AIFound] Text to Image: Downloaded images are PNG data  verified
+    DRA262610P0020   Close            PDR-A 16.7.3 - Timeline: Green artifacts appear on the main track when  verified
+    DRA262610P0238   TRCreated        PDR-A 16.8.0 - [AIFound] AI Mini Drama: Failed scene image keeps sayin  NOT verified
+    DRA262610P0333   Close            PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Character update shows oth  verified
+    DRA262610P0356   Fail             PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Download during a scene video   verified
+    DRA262610P0417   Close            PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Leaving a scene regenerate  verified
+    DRA262611P0062   TRCreated        PDR-A 16.8.0 - [AIFound][UX] AI Mini Drama: Retry on the error card as  NOT verified
+    DRA262611P0113   Close            PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Clarification: allowed Prev  verified
+    DRA262611P0208   Close            PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Preview lags behind the dou  verified
+    DRA262611P0251   TRCreated        PDR-A 16.9.0 - UMA(Share): Missing log "Timeline_Share_Tap"  NOT verified
+    DRA262611P0255   Close            PDR-A 16.9.0 - [AIAgent][UI] Christmas Sale (Interstitial): Trial term  verified
+    DRA262611P0262   Close            PDR-A 16.9.0 - [AIAgent] Christmas Sale (IAP): Philippines: Christmas   verified
+    DRA262611P0284   Close            PDR-A 16.9.0 - [AIAgent][THA] AI Video Enhance: Panel title, fps chips  verified
+    DRA262611P0292   Close            PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task card shows   verified
+    DRA262611P0293   Close            PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task's 「View Det  verified
+    DRA262611P0298   Close            PDR-A 16.9.0 - [AIAgent][UI] New Year Sale (Interstitial): Trial terms  verified
+    DRA262611P0305   Close            PDR-A 16.9.0 - [AIAgent][UI][RUS/FRA/UKR/POL] New Year Sale (Interstit  verified
+    DRA262611P0314   Close            PDR-A 16.9.0 - [AIAgent] AI Mini Drama: Credit Details shows fewer cre  verified
+    DRA262611P0334   TRCreated        PDR-A 16.9.0 - [AIAgent] Image to Video: Mini World quote drops from 4  NOT verified
+    DRA262611P0353   Close            PDR-A 16.9.0 - [AIAgent] Recent task (Text to Image): Closing a Text t  verified
+    DRA262611P0361   Close            PDR-A 16.9.0 - [AIFound][MUI] Text to Image (History): date group head  verified
+    DRA262611P0364   Close            PDR-A 16.9.0 - [AIFound] Text to Image: Download and Image to Video st  verified
+    DRA262611P0367   Close            PDR-A 16.9.0 - [AIFound] Text to Image: tapping 生成圖片 while offline giv  verified
+    DRA262611P0377   Close            PDR-A 16.9.0 - [AIAgent][ARA/FAR/HEB] Recent task: Should not apply RT  verified
+    DRA262611P0403   Fail             PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Feature row titles are Bold;   verified
+    DRA262611P0404   Fail             PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Selected tab 「My Artwork」 is   verified
+    DRA262611P0405   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Cloud-storage notice reads 「  verified
+    DRA262611P0406   Fail             PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card but  verified
+    DRA262611P0407   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Top-left button is a close ✕  verified
+    DRA262611P0408   Fail             PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card is   verified
+    DRA262611P0410   Fail             PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Tutorial sheet vi  verified
+    DRA262611P0411   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode 「Delete」 label is   verified
+    DRA262611P0413   Fail             PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Preview 「Generate  verified
+    DRA262611P0414   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode 「Cancel」 is blue R  verified
+    DRA262611P0415   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode keeps the cloud-st  verified
+    DRA262611P0416   Fail             PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows t  verified
+    DRA262611P0417   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode has no bottom bar   verified
+    DRA262611P0418   Fail             PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage  verified
+    DRA262611P0419   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Gap between card thumbnail a  verified
+    DRA262611P0421   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Selected card is dimmed with  verified
+    DRA262611P0423   Close            PDR-A 16.9.0 - [AIAgent][UI] Recent task: Model tag text has about 11   verified
+    DRA262611P0430   Close            PDR-A 16.9.0 - [ATFound] AI Video Upscaler: Button shows 28 credits fo  verified
+    DRA262611P0432   Close            PDR-A 16.9.0 - [AIAgent] IAP (Indonesia/Philippines): Monthly plan sel  verified

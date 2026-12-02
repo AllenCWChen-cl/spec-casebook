@@ -1,0 +1,248 @@
+=== Template
+Standard Report
+
+=== Short Description
+16.9.0.2612021 - Bug verify report (ETHAN_HSU)
+
+=== Test Result
+PDR-A - Bug verification [OK=17, Fail=9]
+
+=== Testing Date
+2026/12/02
+
+=== Product Version
+16.9.0
+
+=== Build Day
+1202
+
+=== Build No.
+2612021
+
+=== Operation System
+Android 17 / Android 12 / Android 15
+
+=== Test Result Details
+a. Device: Samsung Galaxy A55 (SM-A5560) / Android 17 (Cinematic Reel Creator, Recent task layout); Sony Xperia 10 III (XQ-BT52) / Android 12 (AI Mini Drama, My Artwork, Text to Image); Samsung Galaxy A53 (SM-A5360) / Android 15 (AI Video Enhance, Recent task edit mode, languages)
+
+b. Build: 16.9.0.2612021 (TR261202-0016), APK from the TR's OneDrive folder (MD5 checked), installed over the app without uninstall: as is on the SM-A5560; on the Sony and the SM-A5360 the same APK re-signed debuggable (manifest flag only, code unchanged) for exact font data
+
+c. Server: Stage
+
+d. Account: SM-A5560: qaapp.pdra@gmail.com (Free); Sony: acda.test7@gmail.com (Free); SM-A5360: cltqauiap2@gmail.com (Premium)
+
+e. Tested by: AI agent (Claude Opus 5.5) driving the three phones over Appium; verdicts and evidence reviewed by ETHAN_HSU
+
+f. Scope: the eBugs created by ETHAN_HSU in this TR's verify list; RD's newest resolve note on each bug was tested, root cause and impact area included
+
+g. OK (17)
+g1. DRA262610P0333 - the 「Update characters」 turn shows 「Working on it...」, 「Here's your updated cast.」 and 「Your characters' looks are updated! Ready to create the storyboard?」; the first-cast turn keeps its own texts
+g2. DRA262610P0417 - leaving a scene image regenerate with X › Leave anyway shows no 「MiniDrama FAIL」 or server-error toast; a real offline failure still shows 「Couldn't create image」
+g3. DRA262611P0353 - from My Artwork, closing a Text to Image preview returns to the Text to Image list and Back from the list returns to My Artwork; a preview opened from a Recent thumbnail still closes to My Artwork
+g4. DRA262611P0113 - the Setup preview follows the left handle, right handle and playhead while dragging, with no stall at 0; the exact frame shows about 0.3 s after release
+g5. DRA262611P0292 - a task that fails after upload shows the source frame with 「Error」, the date only and 「View Details」; a task left during upload turns into the same card
+g6. DRA262611P0293 - 「View Details」 on failed cards opens 「An Error Has Occurred / Credits have been refunded…」, never 「Need Help?」
+g7. DRA262611P0411 - edit mode 「Delete」 label is 11 sp Medium
+g8. DRA262611P0414 - edit mode 「Cancel」 is 14 dp Medium in white, also in light mode
+g9. DRA262611P0415 - edit mode hides the notice (row height kept) and shows 「Select All｜Cancel」; Select All skips generating tasks, 「Deselect All」 clears, Delete removes only the selected task
+g10. DRA262611P0417 - edit mode shows the bottom bar (#16191D, 1 dp #363B43 top line) behind 「Delete」
+g11. DRA262611P0421 - a selected card has a 2 dp #2589FE outline over a 30 % black mask (Video Enhance and Image to Video)
+g12. DRA262611P0284 - in Thai the clip toolbar label 「เครื่องมือปรับปรุงวิดีโอ AI」 shows whole on two lines with 「AI」; the panel title is whole and the fps chips sit on one line
+g13. DRA262611P0377 - in Arabic, Persian and Hebrew the Recent task title and cloud-storage notice are left-aligned and still read right to left
+g14. DRA262611P0405 - the notice reads 「…for 1 Year.」 on the Recent task pages of Cinematic Reel Creator, Image to Video, Motion Swap and Text to Video
+g15. DRA262611P0407 - Recent task opened from My Artwork, AI Creation, the Timeline toolbar and Timeline More shows the back chevron ‹ and returns where it came from
+g16. DRA262611P0419 - the card text starts 12 dp after the thumbnail, in Recent task and in My Artwork's recent list
+g17. DRA262611P0423 - the model tag text is left-aligned with 8 dp padding and a 60 dp minimum width; long tags are not clipped
+
+h. FAIL (9)
+h1. DRA262610P0356 - while a scene video updates, download on the chat Video Result card still shows 「Saved to Gallery」 and saves the old video; only the video room shows the still-updating message
+h2. DRA262611P0403 - My Artwork feature row titles are still Bold (700), not Medium (500)
+h3. DRA262611P0404 - the AI Magic and My Artwork header tabs are still Bold (700) in both states, not Medium (500)
+h4. DRA262611P0406 - the Cinematic Reel Creator template button still reads 「Import a photo」
+h5. DRA262611P0408 - the template card is still 286 dp wide (74 % of the screen), the preview 381 dp tall and the gap above Import 38 dp
+h6. DRA262611P0410 - the tutorial sheet video card still has 24 dp side margins
+h7. DRA262611P0413 - the preview 「Generate」 button still has 24 dp side margins (336 dp wide)
+h8. DRA262611P0416 - the task card still shows the length on the date line (two lines), while processing, done and from history
+h9. DRA262611P0418 - the task list storage note and first card still start where they did on the filed build
+
+i. Other observations, not filed (7)
+i1. Cinematic Reel Creator: none of the six layout fixes (P0406, P0408, P0410, P0413, P0416, P0418) is in this build; every measurement equals the filed build, and the APK has only the string 「Import a photo」.
+i2. Recent (My Artwork › View More, all features) still reads 「…for 1 year.」; the room pages fixed by P0405 read 「1 Year」.
+i3. Character Motion Swap: Generate with the example photo and video stayed on 「Uploading 100% / Please keep the app open」 for over 8 minutes and could not be left; the task and its charge were there after a relaunch.
+i4. AI Video Enhance: a task whose upload is broken by losing the network keeps its charge and 「Retry」 (DRA262611P0083); two refund dialogs (4 credits each) were not reflected in the balance 3–6 minutes later.
+i5. AI Video Enhance: with the network lost during processing, the card stayed at 「Processing… 4 minutes left」 for about 20 minutes until the app was relaunched.
+i6. AI Mini Drama: a failed scene's button reads 「Regenerate Image ◆7」 while its caption says 「Charge 3 credits per image」; the stopped regenerate charged 3.
+i7. Recent task in Arabic, Persian and Hebrew: task names and the time-left line inside cards are still right-aligned (outside P0377).
+
+j. Evidence: screenshots and logs are attached to each eBug and named in its Reason.
+
+=== DRA262610P0333  [OK]
+Verified OK with build (v16.9.0.2612021) on Sony Xperia 10 III (XQ-BT52) / Android 12
+Note: On a drama that already has a storyboard the question is 「Characters updated! Regenerate the storyboard to match?」, the spec's line for that case.
+Evidence: {16.9.0.2612021_DRA262610P0333_07_working_on_it_new_drama.png} {16.9.0.2612021_DRA262610P0333_08_heres_your_updated_cast_new_drama.png} {16.9.0.2612021_DRA262610P0333_09_looks_updated_ready_storyboard.png} {16.9.0.2612021_DRA262610P0333_05_first_cast_keeps_own_question.png}
+
+=== DRA262610P0417  [OK]
+Verified OK with build (v16.9.0.2612021) on Sony Xperia 10 III (XQ-BT52) / Android 12
+Note: The video room has no refilm control on this build, so only the scene image regenerate can be left.
+Evidence: {16.9.0.2612021_DRA262610P0417_03_regenerating.png} {16.9.0.2612021_DRA262610P0417_05_after_leave_anyway_no_toast.png} {16.9.0.2612021_DRA262610P0417_07_offline_regenerate_error.png} {16.9.0.2612021_DRA262610P0417_08_video_room_no_refilm.png} {16.9.0.2612021_DRA262610P0417_log.txt}
+
+=== DRA262610P0356  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Sony Xperia 10 III (XQ-BT52) / Android 12
+
+Result:
+While a scene video updates, download on the chat Video Result card shows 「Saved to Gallery」 and saves the old video (two taps). The video room's download shows 「Your video is still updating…」.
+
+Expected Result:
+While the update runs, download from the chat Video Result card shows the still-updating toast and saves nothing; it works again once the update ends.
+
+Evidence: {16.9.0.2612021_DRA262610P0356_01_update_running.png} {16.9.0.2612021_DRA262610P0356_02_card_download_spinner_during_update.png} {16.9.0.2612021_DRA262610P0356_03_saved_to_gallery_during_update.png} {16.9.0.2612021_DRA262610P0356_04_video_room_still_updating_toast.png} {16.9.0.2612021_DRA262610P0356_log.txt}
+
+=== DRA262611P0403  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Sony Xperia 10 III (XQ-BT52) / Android 12
+
+Result:
+The My Artwork feature row titles (「Text to Image」, 「Recent」) are still drawn Bold (weight 700); size and colour are unchanged.
+
+Expected Result:
+Feature row titles use Medium (500), the Android equivalent of the Design's Semibold.
+
+Evidence: {16.9.0.2612021_DRA262611P0403_01_my_artwork_row_title.png} {16.9.0.2612021_DRA262611P0403_log.txt}
+
+=== DRA262611P0404  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Sony Xperia 10 III (XQ-BT52) / Android 12
+
+Result:
+Both header tabs, 「AI Magic」 and 「My Artwork」, are still drawn Bold (weight 700), selected and unselected.
+
+Expected Result:
+Both tabs use Medium (500) in every state; colours and the underline unchanged.
+
+Evidence: {16.9.0.2612021_DRA262611P0404_01_ai_magic_selected.png} {16.9.0.2612021_DRA262611P0404_02_my_artwork_selected.png} {16.9.0.2612021_DRA262611P0404_log.txt}
+
+=== DRA262611P0353  [OK]
+Verified OK with build (v16.9.0.2612021) on Sony Xperia 10 III (XQ-BT52) / Android 12
+Evidence: {16.9.0.2612021_DRA262611P0353_01_t2i_list_from_my_artwork.png} {16.9.0.2612021_DRA262611P0353_03_preview_close_returns_to_list.png} {16.9.0.2612021_DRA262611P0353_04_list_back_returns_to_my_artwork.png} {16.9.0.2612021_DRA262611P0353_05_recent_preview_closes_to_my_artwork.png}
+
+=== DRA262611P0113  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0113_01_left_handle_drag_frames_4fps.png} {16.9.0.2612021_DRA262611P0113_02_left_handle_released_exact.png} {16.9.0.2612021_DRA262611P0113_03_playhead_and_right_handle_drag_frames_4fps.png} {16.9.0.2612021_DRA262611P0113_04_right_handle_release_10fps.png}
+
+=== DRA262611P0292  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Note: A task whose upload is broken by losing the network still shows 「Retry」; that card is DRA262611P0083's scenario.
+Evidence: {16.9.0.2612021_DRA262611P0292_02_apply_failed_card_view_details.png} {16.9.0.2612021_DRA262611P0292_03_leave_during_upload_grey_placeholder_retry.png} {16.9.0.2612021_DRA262611P0292_04_leave_card_becomes_error_view_details.png} {16.9.0.2612021_DRA262611P0292_01_upload_failed_card_retry.png} {16.9.0.2612021_DRA262611P0292_log.txt}
+
+=== DRA262611P0293  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0293_02_view_details_refund_dialog.png} {16.9.0.2612021_DRA262611P0293_03_leave_card_view_details_dialog.png} {16.9.0.2612021_DRA262611P0293_01_view_details_offline_toast.png} {16.9.0.2612021_DRA262611P0293_log.txt}
+
+=== DRA262611P0411  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0411_01_delete_label_edit_mode.png}
+
+=== DRA262611P0414  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0414_01_cancel_white_medium.png} {16.9.0.2612021_DRA262611P0414_02_light_mode_cancel_white.png}
+
+=== DRA262611P0415  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0415_02_edit_mode_selectall_cancel.png} {16.9.0.2612021_DRA262611P0415_03_select_all_skips_processing.png} {16.9.0.2612021_DRA262611P0415_04_deselect_all_cleared.png} {16.9.0.2612021_DRA262611P0415_05_after_delete_one.png}
+
+=== DRA262611P0417  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0417_01_bottom_bar.png} {16.9.0.2612021_DRA262611P0417_02_bottom_bar_zoom.png}
+
+=== DRA262611P0421  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0421_01_selected_card_blue_outline.png} {16.9.0.2612021_DRA262611P0421_02_outline_zoom.png} {16.9.0.2612021_DRA262611P0421_04_itv_selected_card.png}
+
+=== DRA262611P0284  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0284_01_th_clip_toolbar_label_two_lines.png} {16.9.0.2612021_DRA262611P0284_02_th_clip_toolbar_label_zoom.png} {16.9.0.2612021_DRA262611P0284_03_th_ve_panel_title_two_lines.png} {16.9.0.2612021_DRA262611P0284_04_th_fps_chips_one_line.png}
+
+=== DRA262611P0377  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A53 (SM-A5360) / Android 15
+Evidence: {16.9.0.2612021_DRA262611P0377_01_ar_recent_title_notice_left.png} {16.9.0.2612021_DRA262611P0377_02_fa_recent_title_notice_left.png} {16.9.0.2612021_DRA262611P0377_03_he_recent_title_notice_left.png} {16.9.0.2612021_DRA262611P0377_04_he_itv_recent_title_left.png}
+
+=== DRA262611P0405  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2612021_DRA262611P0405_01_crc_notice_1_Year.png} {16.9.0.2612021_DRA262611P0405_02_itv_notice_1_Year.png} {16.9.0.2612021_DRA262611P0405_03_motion_swap_notice_1_Year.png} {16.9.0.2612021_DRA262611P0405_04_ttv_notice_1_Year.png}
+
+=== DRA262611P0407  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2612021_DRA262611P0407_01_from_my_artwork_chevron.png} {16.9.0.2612021_DRA262611P0407_03_timeline_toolbar_chevron.png} {16.9.0.2612021_DRA262611P0407_04_timeline_more_chevron.png} {16.9.0.2612021_DRA262611P0407_05_all_entries_chevron.png}
+
+=== DRA262611P0419  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2612021_DRA262611P0419_01_itv_card_text_12dp.png} {16.9.0.2612021_DRA262611P0419_02_my_artwork_recent_12dp.png} {16.9.0.2612021_DRA262611P0419_03_ttv_card_12dp.png}
+
+=== DRA262611P0423  [OK]
+Verified OK with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+Evidence: {16.9.0.2612021_DRA262611P0423_01_long_label_tag.png} {16.9.0.2612021_DRA262611P0423_02_short_label_left_aligned.png} {16.9.0.2612021_DRA262611P0423_03_my_artwork_recent_tags.png}
+
+=== DRA262611P0406  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+
+Result:
+The template card button still reads 「Import a photo」 with a lower-case p on every template.
+
+Expected Result:
+The button reads 「Import a Photo」.
+
+Evidence: {16.9.0.2612021_DRA262611P0406_01_import_a_photo_lowercase.png}
+
+=== DRA262611P0408  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+
+Result:
+The template card is 286 dp wide on a 384 dp screen (74 %), the preview is 381 dp tall and the gap above 「Import a photo」 is 38 dp; the button sits exactly where it did on 2611301.
+
+Expected Result:
+The card takes 80 % of the screen width (about 307 dp here) with the taller preview (400) and the Design's gap (29) above the Import button.
+
+Evidence: {16.9.0.2612021_DRA262611P0408_01_template_card_286dp.png}
+
+=== DRA262611P0410  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+
+Result:
+The 「What is Cinematic Reel Creator?」 sheet shows its video card with 24 dp side margins, whether it opens by itself or from 「?」.
+
+Expected Result:
+The video card has 32 dp side margins.
+
+Evidence: {16.9.0.2612021_DRA262611P0410_01_tutorial_auto_24dp.png} {16.9.0.2612021_DRA262611P0410_02_tutorial_from_help_24dp.png}
+
+=== DRA262611P0413  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+
+Result:
+The preview page 「Generate」 button has 24 dp side margins and is 336 dp wide.
+
+Expected Result:
+The button has 43 dp side margins (about 298 dp wide on this screen).
+
+Evidence: {16.9.0.2612021_DRA262611P0413_01_generate_24dp_margins.png}
+
+=== DRA262611P0416  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+
+Result:
+The Cinematic Reel Creator task card shows 「2026/12/02 · 0:10」 on the date line and the name below it: two lines, while processing, when done and from the history button.
+
+Expected Result:
+The card shows the date, the template name and the length on three lines.
+
+Evidence: {16.9.0.2612021_DRA262611P0416_01_processing_two_lines.png} {16.9.0.2612021_DRA262611P0416_02_done_two_lines.png} {16.9.0.2612021_DRA262611P0416_03_history_two_lines.png}
+
+=== DRA262611P0418  [Fail]
+Verify Fail with build (v16.9.0.2612021) on Samsung Galaxy A55 (SM-A5560) / Android 17
+
+Result:
+On the Cinematic Reel Creator task list the storage note starts at 319 px and the first card at 467 px, the same as the filed build (318 / 466 px), while processing and from history.
+
+Expected Result:
+The storage note and the first card sit 16 pt higher, at the Design's spacing.
+
+Evidence: {16.9.0.2612021_DRA262611P0418_01_processing_note_at_319px.png} {16.9.0.2612021_DRA262611P0418_02_history_note_at_319px.png}
+

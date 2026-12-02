@@ -1,0 +1,12 @@
+Character Motion Swap, example photo + example reference video, Generate at ~15:41:29; screen stayed on 「Uploading 100% / Please keep the app open」 until the app was relaunched at ~15:50.
+2026-12-02 15:41:29.306 16160 16272 D ImageToVideo:  query task response code->200
+2026-12-02 15:41:29.309 16160 16546 E Create session: start
+2026-12-02 15:41:29.816 16160 16272 D ImageToVideo:  create session response code->200
+2026-12-02 15:41:29.822 16160 16546 E Create session: end
+2026-12-02 15:41:30.123 16160 16272 D ImageToVideo:  get s3 link response code->200
+2026-12-02 15:41:30.129 16160 20123 E Get S3 Link: https://cl-aol-media-demo.s3-accelerate.amazonaws.com/Vgen/source/Credit/91755431/input.1.jpg?<signed-query-removed>
+2026-12-02 15:41:30.129 16160 20123 E Upload to S3: start
+2026-12-02 15:41:30.861 16160 16272 D ImageToVideo:  upload response code->200
+2026-12-02 15:41:30.864 16160 20123 E Upload to S3: finish
+2026-12-02 15:41:31.033 16160 16272 D ImageToVideo:  get s3 link response code->200
+(no further Upload to S3 / ImageToVideo lines until the app was relaunched at ~15:50; Wi-Fi TX counter unchanged over 10 s at 15:47)

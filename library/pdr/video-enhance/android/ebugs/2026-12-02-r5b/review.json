@@ -1,0 +1,12 @@
+{
+ "tr": "TR261130-0104",
+ "build": "2611301",
+ "trNote": "TR261130-0104 (16.9.0.2611301 (Deluxe), R10; PowerDirector Mobile for Android, template Generic v16.9), where R5 ran and the R5 batch (P0433 – P0435) was filed — confirm.",
+ "lede": "One card added to round R5 (user, 2026-12-02: 「Closed and failed again → new bug (old feature new update)」): ‹ and system Back on Add Media skip the Demo page, from the Launcher and the AI Magic tab (TC-021, TC-201, TC-352, TC-357). The R5 batch cited the closed DRA242410-0142 (14.5.1, the old AI Video Enhancer) instead; the 2026 update draws ‹ with no arrow (Q-9), so it goes to PM with a proposal.",
+ "why": {
+  "ISS-VEA-66": "PM decision (Q-9): the 2026 Design draws ‹ on Add Media with no arrow. The 2025 rule (DRA242410-0142, Back to the Launcher) belongs to the old feature."
+ },
+ "related": {
+  "ISS-VEA-66": "DRA242410-0142 (Close, HAUSEN_LIN 2024-10-15, fixed in 15.1.0.2503311; RD TACO_CHANG: 「Spec changed」). New card; no comment on it."
+ }
+}

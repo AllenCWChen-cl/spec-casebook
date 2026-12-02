@@ -1,0 +1,160 @@
+===== DRA262610P0333 resolved in 2612011
+RootCause: The app did not recognize the "Update characters" turn, so it showed the engine's own progress and question texts and the fixed first-cast card heading instead of the spec texts.
+Solution: During the "Update characters" turn the chat now shows "Working on it...", heads the new cast card "Here's your updated cast." and asks "Your characters' looks are updated! Ready to create the storyboard?"; other turns keep their current texts.
+Function: AI Mini Drama chat, the "Update characters" turn on a complete cast: progress message, new cast card heading and storyboard question.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3390
+
+===== DRA262610P0356 resolved in 16.9.0.2611161, 2612011
+RootCause: The earlier fix blocked downloads during a scene video update only in the video room; the download on a chat Video Result card had no such check, so it saved the old clips at once.
+Solution: Downloading from a chat Video Result card while a video update is running now shows the "still updating" toast and saves nothing; downloads work as before once the update ends.
+Function: AI Mini Drama: download from chat Video Result cards while a scene video is being updated.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3904
+Comment: {"by": "ECYBERLINK", "time": "2026-12-01T17:38", "text": "Moved from - Generic v16.8"}
+
+===== DRA262610P0417 resolved in 16.9.0.2611271
+RootCause: When the user left a scene regenerate, the cancelled turn was treated as a failure, so the app showed a debug failure toast and a generic server-error toast.
+Solution: A regenerate the user stops is no longer treated as a failure and shows no error toast; a real failure, such as being offline, still shows the error as before.
+Function: AI Mini Drama scene image regenerate and video room refilm when the user taps X and then Leave anyway.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3544
+Comment: {"by": "VINSON_HSIEH", "time": "2026-11-03T22:43", "text": "[RD 分析] 可確認原因，develop 未修；正式版雖然不會出現除錯訊息，但會跳出錯誤的「伺服器錯誤」提示\n\n原因：\n使用者在重產中按 X → Leave anyway，turn 以 final_state=cancelled 結束（附件 log：cancel_turn -> 0 → turn_complete: final_state=cancelled）。但程式仍把這次判定為失敗：\n- MiniDramaViewModel.kt:5142-5147 呼叫 finishBeatImageRegeneration(hasFailed = failureReason != null || …)。\n- failureReason 來自 turnFailureReason()（:6783-6794）。final_state 只要不是 complete，都會回傳 \"final_state=…\"，cancelled 也包含在內，所以 hasFailed = true。後面雖然有排除 CANCELLED 的條件，但前面的 failureReason 已經成立。\n- finishBeatImageRegeneration()（:9039-9054）因此：\n  1. 呼叫 reportDiagnosticFailure(\"scene regenerate\", \"turn failed\")：在 debug 版或 stage server 上跳出「MiniDrama FAIL [scene regenerate]: turn failed」（就是這張單看到的）；\n  2. 呼叫 postToast(R.string.mini_drama_server_error)：所有版本（包含正式版）都會跳出一般的伺服器錯誤提示，但這次其實是使用者自己選擇離開。\n主流程之前在 DRA262610P0212 已經排除使用者取消（MiniDramaTurnRetryPolicy.shouldReportDiagnosticFailure 加了 isCancelled），重產這條路徑沒有跟著改。\n\n修法建議：\n在 :5142 先判斷是否為取消：\n  val isCancelled = event.finalState == FINAL_STATE_CANCELLED\n  hasFailed = !isCancelled && (failureReason != null || stageFormatErrorThisTurn || event.finalState != FINAL_STATE_COMPLETE)\n取消時不跳除錯訊息，也不跳伺服器錯誤提示。附件 log 第二段（斷網，final_state=block）是真正的失敗，仍應顯示錯誤提示。\n\n驗證：照原步驟按 X → Leave anyway，回到聊天後不應出現任何錯誤提示；斷網重產仍應顯示錯誤提示。"}
+
+===== DRA262611P0113 resolved in 2612011
+RootCause: While a trim handle or the playhead was being dragged, every drag step asked the player for an exact frame, and each one was decoded in turn. The preview fell behind the handle and stayed at source 0 while the trim endpoint reached 00:09.
+Solution: Turn on ExoPlayer scrubbing mode while the playhead, a trim handle or the selection is being dragged, until any fling stops. Seeks that a newer one has replaced are skipped, so the preview follows the handle, and the frame shown is still exact. This is the same fix as DRA262611P0208. On a Pixel 9a, during a left-handle drag the preview stayed at 00.000 on develop and followed the handle with the fix. Dragging the left handle backward can still trail by up to about 1 s (the clip has a keyframe every 2 s); PM can decide whether that is acceptable.
+Function: AI Video Enhance Setup preview while dragging the playhead, a trim handle or the selection.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3822
+Comment: {"by": "YUTUNG_LEE", "time": "2026-11-27T15:46", "text": "RD assessment: when a trim handle or the seek handle stops, the preview shows the exact frame within 0.3 s (Pixel 9a, 720p 16:40 source); while dragging, it runs behind the handle because each exact frame takes time to decode (AI Video Upscaler's trim preview takes about 1 s to catch up)."}
+
+===== DRA262611P0284 resolved in 2611271, 2612011
+RootCause: On phones narrower than 400 dp the Thai clip toolbar label needs three lines at t10dp, but the label shows at most two, so 「AI」 was cut off
+Solution: Reduce the Thai clip toolbar label size from t10dp to t9dp so 「เครื่องมือปรับปรุงวิดีโอ AI」 fits in two lines
+Function: Low; Thai clip toolbar labels are 1 dp smaller
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3839
+
+===== DRA262611P0292 resolved in 2611271
+RootCause: A failed task's card in Recent only changed its button (View Details); its thumbnail stayed the grey placeholder, and the source video path was not kept on the task, so there was no frame to show.
+Solution: Keep the source video path on the task and, for every failed status, show Video Enhance's failed card per Figma: the source frame with the "Error" mask, the date only (no duration), and View Details. Fixed in the same change as DRA262611P0083.
+Function: Video Enhance's Recent page: failed task cards (thumbnail, date line, View Details button). Other features' Recent cards are unchanged.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3653
+
+===== DRA262611P0293 resolved in 2611271
+RootCause: View Details on a failed card (ApplyFail) went to the shared support dialog "Need Help?", and on a ClientError card it opened nothing, so neither said the credits were refunded.
+Solution: Open the refund dialog "An Error Has Occurred / Credits have been refunded…" for ApplyFail and ClientError cards, as the other failed Video Enhance cards do; add unit tests.
+Function: View Details on failed Video Enhance task cards in Recent only.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3757
+
+===== DRA262611P0353 resolved in 2612011
+RootCause: When Text to Image was opened from My Artwork, Back or close on the image preview always closed the whole screen, ignoring the Text to Image list underneath, so the user skipped back to My Artwork.
+Solution: Closing the preview now returns to the Text to Image list, and Back from the list returns to My Artwork; a preview opened directly from a Recent thumbnail still closes to My Artwork.
+Function: Text to Image opened from My Artwork: back and close from the image preview and the list.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3830
+
+===== DRA262611P0377 resolved in 2612011
+RootCause: The app is LTR-only (supportsRtl="false"), so the page isn't mirrored. The title and notice kept the default start gravity, which followed the right-to-left Arabic, Persian and Hebrew text and drew it at the right edge.
+Solution: Force left alignment on the title and the cloud-storage notice. The same approach fixed DRA262611P0317. The text still reads right to left.
+Function: Recent task page title and notice in Arabic, Persian and Hebrew, for every room that shares this page. English is unchanged.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3817
+Comment: {"by": "SAM_CHANG", "time": "2026-11-30T18:13", "text": "Update:\nFor RTL-language countries, PDRA does not support RTL; therefore, the task card layout is correct, while applying RTL to the text is incorrect.\nModify description"}
+
+===== DRA262611P0403 resolved in 2612011
+RootCause: The My Artwork feature row title layout was set to bold, while the design uses Semibold (Medium on Android).
+Solution: The feature row titles now use the Medium font weight; size and color are unchanged.
+Function: AI Magic, My Artwork: feature row titles.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3894
+
+===== DRA262611P0404 resolved in 2612011
+RootCause: The AI Magic and My Artwork header tabs were set to bold in every state, while the design uses Semibold (Medium on Android).
+Solution: Both header tabs now use the Medium font weight in selected and unselected states; colors and the underline are unchanged.
+Function: AI Magic page: AI Magic and My Artwork header tabs.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3898
+
+===== DRA262611P0405 resolved in 2612011
+RootCause: Image to Video's Recent task page (and Text to Video, Motion Swap and Cinematic Reel Creator, which reuse it) showed the shared notice string with 「1 year」 instead of its own Image to Video string with 「1 Year」.
+Solution: Image to Video's Recent task page now sets its own notice string, "Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage."
+Function: Notice text on the Recent task page of Image to Video, Text to Video, Motion Swap and Cinematic Reel Creator. Please verify all languages when the doc team updates the strings.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+
+===== DRA262611P0406 resolved in 2612011
+RootCause: The English text of the shared Import button string was "Import a photo" with a lower-case p, while the design uses "Import a Photo".
+Solution: The English button text now reads "Import a Photo"; translations are unchanged.
+Function: Cinematic Reel Creator template card Import button, and the Image to Image and Image to Video template import buttons that share the same text.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3909
+
+===== DRA262611P0407 resolved in 2612011
+RootCause: Entries that return to the previous page (My Artwork, AI Creation, Timeline) used the close ✕ icon.
+Solution: Those entries now show the back chevron ‹, as in the design. Entries that go Home are unchanged.
+Function: Shared impact above. Opening Recent task from My Artwork, AI Creation, the Timeline toolbar and Timeline More.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+
+===== DRA262611P0408 resolved in 2612011
+RootCause: The template pager used a fixed side gutter, so the card was narrower than the design's 80% of screen width, the preview was too short, and the gap above the Import button was too large.
+Solution: The template card now takes 80% of the screen width with a taller preview, and the gap above the Import button matches the design.
+Function: Cinematic Reel Creator: template card size, preview height and Import button position.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3920
+
+===== DRA262611P0410 resolved in 2612011
+RootCause: Cinematic Reel Creator reuses the shared tutorial sheet, whose video card has 24 dp side margins, while its design uses 32 dp.
+Solution: The Cinematic Reel Creator tutorial sheet now shows the video card with 32 dp side margins; other features that use the same sheet keep 24 dp.
+Function: Cinematic Reel Creator: tutorial sheet video card.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3937
+
+===== DRA262611P0411 resolved in 2612011
+RootCause: The Delete label under the trash icon used 9sp Regular from the old layout.
+Solution: The Delete label is now 11sp Medium (Semibold), as in the design.
+Function: Shared impact above, edit mode.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+
+===== DRA262611P0413 resolved in 2612011
+RootCause: The preview Generate button had 24 dp side margins, while the design uses 43, so the button was too wide.
+Solution: The Generate button now has 43 dp side margins, matching the design.
+Function: Cinematic Reel Creator: preview page Generate button width.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3943
+
+===== DRA262611P0414 resolved in 2612011
+RootCause: Cancel in edit mode used 16dp blue (#2589FE) Regular from the old layout.
+Solution: Cancel is now 14dp Medium (Semibold) in the primary text colour (#FFFFFF). The page is dark-only, so the colour stays white in light mode too.
+Function: Shared impact above, edit mode.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+
+===== DRA262611P0415 resolved in 2612011
+RootCause: Edit mode only swapped Select for Cancel, so the cloud-storage notice stayed, and the design's Select All was missing.
+Solution: Edit mode hides the notice (keeping its row height) and shows 「Select All｜Cancel」. Select All selects every task that has a checkbox (tasks still generating are skipped). When everything is selected, it becomes 「Deselect All」 and clears the selection.
+Function: Shared impact above, edit mode: Select All, Deselect All, then Delete.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+
+===== DRA262611P0416 resolved in 2612011
+RootCause: The shared recent-task card puts the video length on the date line, so the Cinematic Reel Creator task card had no length line of its own as the design draws it.
+Solution: The Cinematic Reel Creator task card now shows the date, the template name and the length on three lines; other features' task cards are unchanged.
+Function: Cinematic Reel Creator: task cards in the recent task list (processing, done and opened from history).
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3953
+
+===== DRA262611P0417 resolved in 2612011
+RootCause: The Delete button sat directly on the page background; the layout had no bottom bar.
+Solution: Add the design's bottom bar behind Delete: fill #16191D with a 1dp #363B43 top line. The design values are used instead of the colours in the ticket.
+Function: Shared impact above, edit mode.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+
+===== DRA262611P0418 resolved in 2612011
+RootCause: The shared recent-task page layout places the storage note and the first task card lower than the Cinematic Reel Creator design.
+Solution: On the Cinematic Reel Creator task list the storage note and the first task card now sit at the design's spacing; other features' task lists are unchanged.
+Function: Cinematic Reel Creator: recent task list storage note and task card position.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3964
+
+===== DRA262611P0419 resolved in 2612011
+RootCause: The card's date, name, prompt and model tag used an 8dp start margin from the thumbnail.
+Solution: The text column now starts 12dp after the thumbnail, as in the design.
+Function: Shared impact above, plus My Artwork's recent list.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+
+===== DRA262611P0421 resolved in 2612011
+RootCause: A selected card only drew a 50% black mask and kept its grey outline.
+Solution: A selected card now shows the design's 2dp #2589FE outline over a 30% black mask. The design also dims the selected card, at 30% rather than 50%.
+Function: Shared impact above, edit mode, plus My Artwork's recent list.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+
+===== DRA262611P0423 resolved in 2612011
+RootCause: The tag already had 8dp padding, but its text was centred inside the 60dp minimum width. A short label like 「Kling 4.0」 therefore looked like it had ~11dp on each side.
+Solution: The tag text is now left-aligned (8dp padding, 60dp minimum width), as in the design.
+Function: Model tag on Image to Video and Text to Video task cards, in Recent task and in My Artwork's recent list.
+Changeset: https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3818
+

@@ -1,0 +1,557 @@
+{
+  "tr": "TR261202-0016",
+  "product": "PowerDirector Mobile for Android",
+  "tester": "ETHAN_HSU",
+  "template": "Standard Report",
+  "testingDate": "2026/12/02",
+  "version": "16.9.0",
+  "build": "2612021",
+  "buildDay": "1202",
+  "os": "Android 17 / Android 12 / Android 15",
+  "env": {
+    "device": "Samsung Galaxy A55 (SM-A5560) / Android 17 (Cinematic Reel Creator, Recent task layout); Sony Xperia 10 III (XQ-BT52) / Android 12 (AI Mini Drama, My Artwork, Text to Image); Samsung Galaxy A53 (SM-A5360) / Android 15 (AI Video Enhance, Recent task edit mode, languages)",
+    "server": "Stage",
+    "account": "SM-A5560: qaapp.pdra@gmail.com (Free); Sony: acda.test7@gmail.com (Free); SM-A5360: cltqauiap2@gmail.com (Premium)",
+    "testedBy": "AI agent (Claude Opus 5.5) driving the three phones over Appium; verdicts and evidence reviewed by ETHAN_HSU",
+    "install": "APK from the TR's OneDrive folder (MD5 checked), installed over the app without uninstall: as is on the SM-A5560; on the Sony and the SM-A5360 the same APK re-signed debuggable (manifest flag only, code unchanged) for exact font data",
+    "scope": "the eBugs created by ETHAN_HSU in this TR's verify list; RD's newest resolve note on each bug was tested, root cause and impact area included"
+  },
+  "observations": [
+    "Cinematic Reel Creator: none of the six layout fixes (P0406, P0408, P0410, P0413, P0416, P0418) is in this build; every measurement equals the filed build, and the APK has only the string 「Import a photo」.",
+    "Recent (My Artwork › View More, all features) still reads 「…for 1 year.」; the room pages fixed by P0405 read 「1 Year」.",
+    "Character Motion Swap: Generate with the example photo and video stayed on 「Uploading 100% / Please keep the app open」 for over 8 minutes and could not be left; the task and its charge were there after a relaunch.",
+    "AI Video Enhance: a task whose upload is broken by losing the network keeps its charge and 「Retry」 (DRA262611P0083); two refund dialogs (4 credits each) were not reflected in the balance 3–6 minutes later.",
+    "AI Video Enhance: with the network lost during processing, the card stayed at 「Processing… 4 minutes left」 for about 20 minutes until the app was relaunched.",
+    "AI Mini Drama: a failed scene's button reads 「Regenerate Image ◆7」 while its caption says 「Charge 3 credits per image」; the stopped regenerate charged 3.",
+    "Recent task in Arabic, Persian and Hebrew: task names and the time-left line inside cards are still right-aligned (outside P0377)."
+  ],
+  "rows": [
+    {
+      "bug": "DRA262610P0333",
+      "title": "PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Character update shows other progress and result messages than the spec",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the 「Update characters」 turn shows 「Working on it...」, 「Here's your updated cast.」 and 「Your characters' looks are updated! Ready to create the storyboard?」; the first-cast turn keeps its own texts",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262610P0333_07_working_on_it_new_drama.png",
+        "screenshots/16.9.0.2612021_DRA262610P0333_08_heres_your_updated_cast_new_drama.png",
+        "screenshots/16.9.0.2612021_DRA262610P0333_09_looks_updated_ready_storyboard.png",
+        "screenshots/16.9.0.2612021_DRA262610P0333_05_first_cast_keeps_own_question.png"
+      ],
+      "logs": [],
+      "note": "On a drama that already has a storyboard the question is 「Characters updated! Regenerate the storyboard to match?」, the spec's line for that case.",
+      "device": "Sony Xperia 10 III (XQ-BT52) / Android 12"
+    },
+    {
+      "bug": "DRA262610P0417",
+      "title": "PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Leaving a scene regenerate shows a raw 「MiniDrama FAIL」 debug toast",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "leaving a scene image regenerate with X › Leave anyway shows no 「MiniDrama FAIL」 or server-error toast; a real offline failure still shows 「Couldn't create image」",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262610P0417_03_regenerating.png",
+        "screenshots/16.9.0.2612021_DRA262610P0417_05_after_leave_anyway_no_toast.png",
+        "screenshots/16.9.0.2612021_DRA262610P0417_07_offline_regenerate_error.png",
+        "screenshots/16.9.0.2612021_DRA262610P0417_08_video_room_no_refilm.png"
+      ],
+      "logs": [
+        "16.9.0.2612021_DRA262610P0417_log.txt"
+      ],
+      "note": "The video room has no refilm control on this build, so only the scene image regenerate can be left.",
+      "device": "Sony Xperia 10 III (XQ-BT52) / Android 12"
+    },
+    {
+      "bug": "DRA262610P0356",
+      "title": "PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Download during a scene video update saves the old clips at once",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "while a scene video updates, download on the chat Video Result card still shows 「Saved to Gallery」 and saves the old video; only the video room shows the still-updating message",
+      "observed": "While a scene video updates, download on the chat Video Result card shows 「Saved to Gallery」 and saves the old video (two taps). The video room's download shows 「Your video is still updating…」.",
+      "expected": "While the update runs, download from the chat Video Result card shows the still-updating toast and saves nothing; it works again once the update ends.",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262610P0356_01_update_running.png",
+        "screenshots/16.9.0.2612021_DRA262610P0356_02_card_download_spinner_during_update.png",
+        "screenshots/16.9.0.2612021_DRA262610P0356_03_saved_to_gallery_during_update.png",
+        "screenshots/16.9.0.2612021_DRA262610P0356_04_video_room_still_updating_toast.png"
+      ],
+      "logs": [
+        "16.9.0.2612021_DRA262610P0356_log.txt"
+      ],
+      "device": "Sony Xperia 10 III (XQ-BT52) / Android 12"
+    },
+    {
+      "bug": "DRA262611P0403",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Feature row titles are Bold; Design uses Semibold (Medium on Android)",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "My Artwork feature row titles are still Bold (700), not Medium (500)",
+      "observed": "The My Artwork feature row titles (「Text to Image」, 「Recent」) are still drawn Bold (weight 700); size and colour are unchanged.",
+      "expected": "Feature row titles use Medium (500), the Android equivalent of the Design's Semibold.",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0403_01_my_artwork_row_title.png"
+      ],
+      "logs": [
+        "16.9.0.2612021_DRA262611P0403_log.txt"
+      ],
+      "device": "Sony Xperia 10 III (XQ-BT52) / Android 12"
+    },
+    {
+      "bug": "DRA262611P0404",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Selected tab 「My Artwork」 is Bold; Design uses Semibold (Medium on Android)",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the AI Magic and My Artwork header tabs are still Bold (700) in both states, not Medium (500)",
+      "observed": "Both header tabs, 「AI Magic」 and 「My Artwork」, are still drawn Bold (weight 700), selected and unselected.",
+      "expected": "Both tabs use Medium (500) in every state; colours and the underline unchanged.",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0404_01_ai_magic_selected.png",
+        "screenshots/16.9.0.2612021_DRA262611P0404_02_my_artwork_selected.png"
+      ],
+      "logs": [
+        "16.9.0.2612021_DRA262611P0404_log.txt"
+      ],
+      "device": "Sony Xperia 10 III (XQ-BT52) / Android 12"
+    },
+    {
+      "bug": "DRA262611P0353",
+      "title": "PDR-A 16.9.0 - [AIAgent] Recent task (Text to Image): Closing a Text to Image item from My Artwork skips the Text to Image list",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "from My Artwork, closing a Text to Image preview returns to the Text to Image list and Back from the list returns to My Artwork; a preview opened from a Recent thumbnail still closes to My Artwork",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0353_01_t2i_list_from_my_artwork.png",
+        "screenshots/16.9.0.2612021_DRA262611P0353_03_preview_close_returns_to_list.png",
+        "screenshots/16.9.0.2612021_DRA262611P0353_04_list_back_returns_to_my_artwork.png",
+        "screenshots/16.9.0.2612021_DRA262611P0353_05_recent_preview_closes_to_my_artwork.png"
+      ],
+      "logs": [],
+      "device": "Sony Xperia 10 III (XQ-BT52) / Android 12"
+    },
+    {
+      "bug": "DRA262611P0113",
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Clarification: allowed Preview delay while trimming",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the Setup preview follows the left handle, right handle and playhead while dragging, with no stall at 0; the exact frame shows about 0.3 s after release",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0113_01_left_handle_drag_frames_4fps.png",
+        "screenshots/16.9.0.2612021_DRA262611P0113_02_left_handle_released_exact.png",
+        "screenshots/16.9.0.2612021_DRA262611P0113_03_playhead_and_right_handle_drag_frames_4fps.png",
+        "screenshots/16.9.0.2612021_DRA262611P0113_04_right_handle_release_10fps.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0292",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task card shows the grey placeholder, not the 「Error」 thumbnail",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "a task that fails after upload shows the source frame with 「Error」, the date only and 「View Details」; a task left during upload turns into the same card",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0292_02_apply_failed_card_view_details.png",
+        "screenshots/16.9.0.2612021_DRA262611P0292_03_leave_during_upload_grey_placeholder_retry.png",
+        "screenshots/16.9.0.2612021_DRA262611P0292_04_leave_card_becomes_error_view_details.png",
+        "screenshots/16.9.0.2612021_DRA262611P0292_01_upload_failed_card_retry.png"
+      ],
+      "logs": [
+        "16.9.0.2612021_DRA262611P0292_log.txt"
+      ],
+      "note": "A task whose upload is broken by losing the network still shows 「Retry」; that card is DRA262611P0083's scenario.",
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0293",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task's 「View Details」 opens 「Need Help?」, not the error dialog",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "「View Details」 on failed cards opens 「An Error Has Occurred / Credits have been refunded…」, never 「Need Help?」",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0293_02_view_details_refund_dialog.png",
+        "screenshots/16.9.0.2612021_DRA262611P0293_03_leave_card_view_details_dialog.png",
+        "screenshots/16.9.0.2612021_DRA262611P0293_01_view_details_offline_toast.png"
+      ],
+      "logs": [
+        "16.9.0.2612021_DRA262611P0293_log.txt"
+      ],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0411",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode 「Delete」 label is 10 dp Regular; Design uses 11 pt Semibold",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "edit mode 「Delete」 label is 11 sp Medium",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0411_01_delete_label_edit_mode.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0414",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode 「Cancel」 is blue Regular; Design uses primary text colour, Semibold",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "edit mode 「Cancel」 is 14 dp Medium in white, also in light mode",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0414_01_cancel_white_medium.png",
+        "screenshots/16.9.0.2612021_DRA262611P0414_02_light_mode_cancel_white.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0415",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode keeps the cloud-storage notice; Design replaces it with edit actions",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "edit mode hides the notice (row height kept) and shows 「Select All｜Cancel」; Select All skips generating tasks, 「Deselect All」 clears, Delete removes only the selected task",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0415_02_edit_mode_selectall_cancel.png",
+        "screenshots/16.9.0.2612021_DRA262611P0415_03_select_all_skips_processing.png",
+        "screenshots/16.9.0.2612021_DRA262611P0415_04_deselect_all_cleared.png",
+        "screenshots/16.9.0.2612021_DRA262611P0415_05_after_delete_one.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0417",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode has no bottom bar behind 「Delete」",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "edit mode shows the bottom bar (#16191D, 1 dp #363B43 top line) behind 「Delete」",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0417_01_bottom_bar.png",
+        "screenshots/16.9.0.2612021_DRA262611P0417_02_bottom_bar_zoom.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0421",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Selected card is dimmed with a grey outline; Design draws a blue outline",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "a selected card has a 2 dp #2589FE outline over a 30 % black mask (Video Enhance and Image to Video)",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0421_01_selected_card_blue_outline.png",
+        "screenshots/16.9.0.2612021_DRA262611P0421_02_outline_zoom.png",
+        "screenshots/16.9.0.2612021_DRA262611P0421_04_itv_selected_card.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0284",
+      "title": "PDR-A 16.9.0 - [AIAgent][THA] AI Video Enhance: Panel title, fps chips and clip toolbar label are truncated",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "in Thai the clip toolbar label 「เครื่องมือปรับปรุงวิดีโอ AI」 shows whole on two lines with 「AI」; the panel title is whole and the fps chips sit on one line",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0284_01_th_clip_toolbar_label_two_lines.png",
+        "screenshots/16.9.0.2612021_DRA262611P0284_02_th_clip_toolbar_label_zoom.png",
+        "screenshots/16.9.0.2612021_DRA262611P0284_03_th_ve_panel_title_two_lines.png",
+        "screenshots/16.9.0.2612021_DRA262611P0284_04_th_fps_chips_one_line.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0377",
+      "title": "PDR-A 16.9.0 - [AIAgent][ARA/FAR/HEB] Recent task: Should not apply RTL in the description",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "in Arabic, Persian and Hebrew the Recent task title and cloud-storage notice are left-aligned and still read right to left",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0377_01_ar_recent_title_notice_left.png",
+        "screenshots/16.9.0.2612021_DRA262611P0377_02_fa_recent_title_notice_left.png",
+        "screenshots/16.9.0.2612021_DRA262611P0377_03_he_recent_title_notice_left.png",
+        "screenshots/16.9.0.2612021_DRA262611P0377_04_he_itv_recent_title_left.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A53 (SM-A5360) / Android 15"
+    },
+    {
+      "bug": "DRA262611P0405",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Cloud-storage notice reads 「1 year」; Design writes 「1 Year」",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the notice reads 「…for 1 Year.」 on the Recent task pages of Cinematic Reel Creator, Image to Video, Motion Swap and Text to Video",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0405_01_crc_notice_1_Year.png",
+        "screenshots/16.9.0.2612021_DRA262611P0405_02_itv_notice_1_Year.png",
+        "screenshots/16.9.0.2612021_DRA262611P0405_03_motion_swap_notice_1_Year.png",
+        "screenshots/16.9.0.2612021_DRA262611P0405_04_ttv_notice_1_Year.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0407",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Top-left button is a close ✕; Design draws a back chevron ‹",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "Recent task opened from My Artwork, AI Creation, the Timeline toolbar and Timeline More shows the back chevron ‹ and returns where it came from",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0407_01_from_my_artwork_chevron.png",
+        "screenshots/16.9.0.2612021_DRA262611P0407_03_timeline_toolbar_chevron.png",
+        "screenshots/16.9.0.2612021_DRA262611P0407_04_timeline_more_chevron.png",
+        "screenshots/16.9.0.2612021_DRA262611P0407_05_all_entries_chevron.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0419",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Gap between card thumbnail and text is 8 dp; Design uses 12 pt",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the card text starts 12 dp after the thumbnail, in Recent task and in My Artwork's recent list",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0419_01_itv_card_text_12dp.png",
+        "screenshots/16.9.0.2612021_DRA262611P0419_02_my_artwork_recent_12dp.png",
+        "screenshots/16.9.0.2612021_DRA262611P0419_03_ttv_card_12dp.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0423",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Recent task: Model tag text has about 11 dp side padding; Design uses 8 pt",
+      "creator": "ETHAN_HSU",
+      "result": "OK",
+      "summary": "the model tag text is left-aligned with 8 dp padding and a 60 dp minimum width; long tags are not clipped",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0423_01_long_label_tag.png",
+        "screenshots/16.9.0.2612021_DRA262611P0423_02_short_label_left_aligned.png",
+        "screenshots/16.9.0.2612021_DRA262611P0423_03_my_artwork_recent_tags.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0406",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card button reads 「Import a photo」, not 「Import a Photo」",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the Cinematic Reel Creator template button still reads 「Import a photo」",
+      "observed": "The template card button still reads 「Import a photo」 with a lower-case p on every template.",
+      "expected": "The button reads 「Import a Photo」.",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0406_01_import_a_photo_lowercase.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0408",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card is narrower than drawn; preview too short",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the template card is still 286 dp wide (74 % of the screen), the preview 381 dp tall and the gap above Import 38 dp",
+      "observed": "The template card is 286 dp wide on a 384 dp screen (74 %), the preview is 381 dp tall and the gap above 「Import a photo」 is 38 dp; the button sits exactly where it did on 2611301.",
+      "expected": "The card takes 80 % of the screen width (about 307 dp here) with the taller preview (400) and the Design's gap (29) above the Import button.",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0408_01_template_card_286dp.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0410",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Tutorial sheet video has 24 pt side margins, not 32 pt",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the tutorial sheet video card still has 24 dp side margins",
+      "observed": "The 「What is Cinematic Reel Creator?」 sheet shows its video card with 24 dp side margins, whether it opens by itself or from 「?」.",
+      "expected": "The video card has 32 dp side margins.",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0410_01_tutorial_auto_24dp.png",
+        "screenshots/16.9.0.2612021_DRA262611P0410_02_tutorial_from_help_24dp.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0413",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Preview 「Generate」 button is 327 pt wide, not 293 pt",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the preview 「Generate」 button still has 24 dp side margins (336 dp wide)",
+      "observed": "The preview page 「Generate」 button has 24 dp side margins and is 336 dp wide.",
+      "expected": "The button has 43 dp side margins (about 298 dp wide on this screen).",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0413_01_generate_24dp_margins.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0416",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows the length on the date line, not on its own line",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the task card still shows the length on the date line (two lines), while processing, done and from history",
+      "observed": "The Cinematic Reel Creator task card shows 「2026/12/02 · 0:10」 on the date line and the name below it: two lines, while processing, when done and from the history button.",
+      "expected": "The card shows the date, the template name and the length on three lines.",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0416_01_processing_two_lines.png",
+        "screenshots/16.9.0.2612021_DRA262611P0416_02_done_two_lines.png",
+        "screenshots/16.9.0.2612021_DRA262611P0416_03_history_two_lines.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    },
+    {
+      "bug": "DRA262611P0418",
+      "title": "PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage note and task card start 16 pt lower than drawn",
+      "creator": "ETHAN_HSU",
+      "result": "Fail",
+      "summary": "the task list storage note and first card still start where they did on the filed build",
+      "observed": "On the Cinematic Reel Creator task list the storage note starts at 319 px and the first card at 467 px, the same as the filed build (318 / 466 px), while processing and from history.",
+      "expected": "The storage note and the first card sit 16 pt higher, at the Design's spacing.",
+      "images": [
+        "screenshots/16.9.0.2612021_DRA262611P0418_01_processing_note_at_319px.png",
+        "screenshots/16.9.0.2612021_DRA262611P0418_02_history_note_at_319px.png"
+      ],
+      "logs": [],
+      "device": "Samsung Galaxy A55 (SM-A5560) / Android 17"
+    }
+  ],
+  "uploaded": {
+    "DRA262610P0333": [
+      "16.9.0.2612021_DRA262610P0333_07_working_on_it_new_drama.png",
+      "16.9.0.2612021_DRA262610P0333_08_heres_your_updated_cast_new_drama.png",
+      "16.9.0.2612021_DRA262610P0333_09_looks_updated_ready_storyboard.png",
+      "16.9.0.2612021_DRA262610P0333_05_first_cast_keeps_own_question.png"
+    ],
+    "DRA262610P0417": [
+      "16.9.0.2612021_DRA262610P0417_03_regenerating.png",
+      "16.9.0.2612021_DRA262610P0417_05_after_leave_anyway_no_toast.png",
+      "16.9.0.2612021_DRA262610P0417_07_offline_regenerate_error.png",
+      "16.9.0.2612021_DRA262610P0417_08_video_room_no_refilm.png",
+      "16.9.0.2612021_DRA262610P0417_log.txt"
+    ],
+    "DRA262610P0356": [
+      "16.9.0.2612021_DRA262610P0356_01_update_running.png",
+      "16.9.0.2612021_DRA262610P0356_02_card_download_spinner_during_update.png",
+      "16.9.0.2612021_DRA262610P0356_03_saved_to_gallery_during_update.png",
+      "16.9.0.2612021_DRA262610P0356_04_video_room_still_updating_toast.png",
+      "16.9.0.2612021_DRA262610P0356_log.txt"
+    ],
+    "DRA262611P0403": [
+      "16.9.0.2612021_DRA262611P0403_01_my_artwork_row_title.png",
+      "16.9.0.2612021_DRA262611P0403_log.txt"
+    ],
+    "DRA262611P0404": [
+      "16.9.0.2612021_DRA262611P0404_01_ai_magic_selected.png",
+      "16.9.0.2612021_DRA262611P0404_02_my_artwork_selected.png",
+      "16.9.0.2612021_DRA262611P0404_log.txt"
+    ],
+    "DRA262611P0353": [
+      "16.9.0.2612021_DRA262611P0353_01_t2i_list_from_my_artwork.png",
+      "16.9.0.2612021_DRA262611P0353_03_preview_close_returns_to_list.png",
+      "16.9.0.2612021_DRA262611P0353_04_list_back_returns_to_my_artwork.png",
+      "16.9.0.2612021_DRA262611P0353_05_recent_preview_closes_to_my_artwork.png"
+    ],
+    "DRA262611P0113": [
+      "16.9.0.2612021_DRA262611P0113_01_left_handle_drag_frames_4fps.png",
+      "16.9.0.2612021_DRA262611P0113_02_left_handle_released_exact.png",
+      "16.9.0.2612021_DRA262611P0113_03_playhead_and_right_handle_drag_frames_4fps.png",
+      "16.9.0.2612021_DRA262611P0113_04_right_handle_release_10fps.png"
+    ],
+    "DRA262611P0292": [
+      "16.9.0.2612021_DRA262611P0292_02_apply_failed_card_view_details.png",
+      "16.9.0.2612021_DRA262611P0292_03_leave_during_upload_grey_placeholder_retry.png",
+      "16.9.0.2612021_DRA262611P0292_04_leave_card_becomes_error_view_details.png",
+      "16.9.0.2612021_DRA262611P0292_01_upload_failed_card_retry.png",
+      "16.9.0.2612021_DRA262611P0292_log.txt"
+    ],
+    "DRA262611P0293": [
+      "16.9.0.2612021_DRA262611P0293_02_view_details_refund_dialog.png",
+      "16.9.0.2612021_DRA262611P0293_03_leave_card_view_details_dialog.png",
+      "16.9.0.2612021_DRA262611P0293_01_view_details_offline_toast.png",
+      "16.9.0.2612021_DRA262611P0293_log.txt"
+    ],
+    "DRA262611P0411": [
+      "16.9.0.2612021_DRA262611P0411_01_delete_label_edit_mode.png"
+    ],
+    "DRA262611P0414": [
+      "16.9.0.2612021_DRA262611P0414_01_cancel_white_medium.png",
+      "16.9.0.2612021_DRA262611P0414_02_light_mode_cancel_white.png"
+    ],
+    "DRA262611P0415": [
+      "16.9.0.2612021_DRA262611P0415_02_edit_mode_selectall_cancel.png",
+      "16.9.0.2612021_DRA262611P0415_03_select_all_skips_processing.png",
+      "16.9.0.2612021_DRA262611P0415_04_deselect_all_cleared.png",
+      "16.9.0.2612021_DRA262611P0415_05_after_delete_one.png"
+    ],
+    "DRA262611P0417": [
+      "16.9.0.2612021_DRA262611P0417_01_bottom_bar.png",
+      "16.9.0.2612021_DRA262611P0417_02_bottom_bar_zoom.png"
+    ],
+    "DRA262611P0421": [
+      "16.9.0.2612021_DRA262611P0421_01_selected_card_blue_outline.png",
+      "16.9.0.2612021_DRA262611P0421_02_outline_zoom.png",
+      "16.9.0.2612021_DRA262611P0421_04_itv_selected_card.png"
+    ],
+    "DRA262611P0284": [
+      "16.9.0.2612021_DRA262611P0284_01_th_clip_toolbar_label_two_lines.png",
+      "16.9.0.2612021_DRA262611P0284_02_th_clip_toolbar_label_zoom.png",
+      "16.9.0.2612021_DRA262611P0284_03_th_ve_panel_title_two_lines.png",
+      "16.9.0.2612021_DRA262611P0284_04_th_fps_chips_one_line.png"
+    ],
+    "DRA262611P0377": [
+      "16.9.0.2612021_DRA262611P0377_01_ar_recent_title_notice_left.png",
+      "16.9.0.2612021_DRA262611P0377_02_fa_recent_title_notice_left.png",
+      "16.9.0.2612021_DRA262611P0377_03_he_recent_title_notice_left.png",
+      "16.9.0.2612021_DRA262611P0377_04_he_itv_recent_title_left.png"
+    ],
+    "DRA262611P0405": [
+      "16.9.0.2612021_DRA262611P0405_01_crc_notice_1_Year.png",
+      "16.9.0.2612021_DRA262611P0405_02_itv_notice_1_Year.png",
+      "16.9.0.2612021_DRA262611P0405_03_motion_swap_notice_1_Year.png",
+      "16.9.0.2612021_DRA262611P0405_04_ttv_notice_1_Year.png"
+    ],
+    "DRA262611P0407": [
+      "16.9.0.2612021_DRA262611P0407_01_from_my_artwork_chevron.png",
+      "16.9.0.2612021_DRA262611P0407_03_timeline_toolbar_chevron.png",
+      "16.9.0.2612021_DRA262611P0407_04_timeline_more_chevron.png",
+      "16.9.0.2612021_DRA262611P0407_05_all_entries_chevron.png"
+    ],
+    "DRA262611P0419": [
+      "16.9.0.2612021_DRA262611P0419_01_itv_card_text_12dp.png",
+      "16.9.0.2612021_DRA262611P0419_02_my_artwork_recent_12dp.png",
+      "16.9.0.2612021_DRA262611P0419_03_ttv_card_12dp.png"
+    ],
+    "DRA262611P0423": [
+      "16.9.0.2612021_DRA262611P0423_01_long_label_tag.png",
+      "16.9.0.2612021_DRA262611P0423_02_short_label_left_aligned.png",
+      "16.9.0.2612021_DRA262611P0423_03_my_artwork_recent_tags.png"
+    ],
+    "DRA262611P0406": [
+      "16.9.0.2612021_DRA262611P0406_01_import_a_photo_lowercase.png"
+    ],
+    "DRA262611P0408": [
+      "16.9.0.2612021_DRA262611P0408_01_template_card_286dp.png"
+    ],
+    "DRA262611P0410": [
+      "16.9.0.2612021_DRA262611P0410_01_tutorial_auto_24dp.png",
+      "16.9.0.2612021_DRA262611P0410_02_tutorial_from_help_24dp.png"
+    ],
+    "DRA262611P0413": [
+      "16.9.0.2612021_DRA262611P0413_01_generate_24dp_margins.png"
+    ],
+    "DRA262611P0416": [
+      "16.9.0.2612021_DRA262611P0416_01_processing_two_lines.png",
+      "16.9.0.2612021_DRA262611P0416_02_done_two_lines.png",
+      "16.9.0.2612021_DRA262611P0416_03_history_two_lines.png"
+    ],
+    "DRA262611P0418": [
+      "16.9.0.2612021_DRA262611P0418_01_processing_note_at_319px.png",
+      "16.9.0.2612021_DRA262611P0418_02_history_note_at_319px.png"
+    ]
+  }
+}

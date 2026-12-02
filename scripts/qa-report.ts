@@ -33,6 +33,7 @@ type Row = {
   observed?: string;           // Fail: what the build does (one or two sentences)
   expected?: string;           // Fail: what the eBug expects
   observedZh?: string; expectedZh?: string; // phd-a Fail: the 摘要 line under Result / Expected Result
+  device?: string;             // the phone this bug was verified on, when the QR covers several (else env.device)
   note?: string;               // OK: optional qualifier (e.g. the scenario can no longer be triggered); Hold: why
   reason?: string;             // full override of the generated Reason (avoid; it skips the format)
   images: string[]; logs?: string[];   // phd-a: may be empty (text only)
@@ -59,7 +60,8 @@ const FOLDER: Record<Result, string> = { OK: 'OK', Fail: 'Fail', Hold: '' };
 
 const load = (p: string): Draft => JSON.parse(readFileSync(p, 'utf8'));
 const full = (d: Draft) => `${d.version}.${d.build}`;
-const on = (d: Draft) => `with build (v${full(d)}) on ${d.env.device}`;
+// a row's own device (several phones in one QR, user 2026-12-02) else the report's
+const on = (d: Draft, r?: Row) => `with build (v${full(d)}) on ${r?.device ?? d.env.device}`;
 const filed = (d: Draft) => d.rows.filter(r => r.result !== 'Hold');
 const count = (d: Draft, r: Result) => d.rows.filter(x => x.result === r).length;
 const perBug = (d: Draft) => d.attachToBugs !== false;
@@ -98,14 +100,14 @@ ${r.expected}
 
 Risk test: n/a`;
   // Text only (user, 2026-11-13): the Reason names no files.
-  if (d.textOnly) return r.result === 'OK' ? [`Verified OK ${on(d)}`, ...(r.note ? [`Note: ${r.note}`] : [])].join('\n')
-    : `Verify Fail ${on(d)}\n\nResult:\n${r.observed}\n\nExpected Result:\n${r.expected}`;
+  if (d.textOnly) return r.result === 'OK' ? [`Verified OK ${on(d, r)}`, ...(r.note ? [`Note: ${r.note}`] : [])].join('\n')
+    : `Verify Fail ${on(d, r)}\n\nResult:\n${r.observed}\n\nExpected Result:\n${r.expected}`;
   const named = `Evidence: ${rowFiles(r).map(f => `{${basename(f)}}`).join(' ')}`;
   const ev = perBug(d) ? named
     : `Evidence: ${d.evidence?.url ?? '{{ZIP_URL}}'}\nFolder: ${FOLDER[r.result]}/${r.bug}/ (unzip and open index.html)`;
-  if (r.result === 'OK') return [`Verified OK ${on(d)}`, ...(r.note ? [`Note: ${r.note}`] : []),
+  if (r.result === 'OK') return [`Verified OK ${on(d, r)}`, ...(r.note ? [`Note: ${r.note}`] : []),
     ...(perBug(d) ? [named] : [])].join('\n');
-  return `Verify Fail ${on(d)}\n\nResult:\n${r.observed}\n\nExpected Result:\n${r.expected}\n\n${ev}`;
+  return `Verify Fail ${on(d, r)}\n\nResult:\n${r.observed}\n\nExpected Result:\n${r.expected}\n\n${ev}`;
 }
 
 export function details(d: Draft): string {

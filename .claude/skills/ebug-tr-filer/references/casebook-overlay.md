@@ -58,7 +58,8 @@ Both eBug skills read this file before drafting or filing. Rule numbers are cite
    matches an existing ticket on the same OS's TRs is **not listed** — no card on the review page, no Rechecks
    section, no on-hold entry; it is kept only in the batch's `dedupe.txt` (finding, case IDs, matching BugCode) for
    traceability. Exception: a same-OS ticket that is **closed** while the bug is back does not hide the finding; it
-   stays a new card that names the closed ticket as related. A cancelled, declined or closed match is judged by why
+   stays a new card that names the closed ticket as related; so does any closed ticket from before the feature's newest
+   update whose behaviour fails again, ruling or not (user, 2026-12-02). A cancelled, declined or closed match is judged by why
    it ended, from its comments, which `dedupe` prints (user, 2026-11-27; `references/dedupe.md` › *Ended tickets:
    read why*). The search covers the whole pool and every open
    ticket on the build's version is read against every entry (2026-11-19: a batch missed two open

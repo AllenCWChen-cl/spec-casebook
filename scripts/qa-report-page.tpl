@@ -31,7 +31,7 @@ textarea{width:100%;min-height:90px;font:13px/1.45 ui-monospace,Menlo,monospace;
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:5;cursor:zoom-out}
 #zoom img{max-width:96vw;max-height:96vh}
 label.note{display:block;margin-top:8px}
-@media (max-width:600px){dl{grid-template-columns:1fr}.imgs img{height:200px}}
+@media (max-width:600px){#counts{flex:1 1 100%}dl{grid-template-columns:1fr}.imgs img{height:200px}}
 </style>
 </head>
 <body>

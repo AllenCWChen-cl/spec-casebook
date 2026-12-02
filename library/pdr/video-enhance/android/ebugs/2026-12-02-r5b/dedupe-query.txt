@@ -1,0 +1,18 @@
+
+1 of 1 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Video-Enhance-R5b-01] PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: ‹ and Back on Add Media skip the Demo page
+      feature='AI Video Enhance'  terms=['AI Video Enhance', 'Video Enhance']  searched 230 candidate(s)
+    ! 33%  OPEN      DRA262611P0434  PDR-A 16.9.0 - [AIAgent][Performance] AI Video Enhance: Long video's thumbnail strip sta
+              shares phrase "add media"
+    ! 33%  OPEN      DRA262611P0234  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Add Media sort keys differ from iOS (no Defau
+              shares phrase "add media"
+    ! 33%  closed    DRA262611P0231  PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Empty gallery: Add Media shows the partial-ac
+              shares phrase "add media"
+              why Close: no reason recognised  (1 comment(s))
+                ▸ read the comments below and decide; record the reason on the card
+                2026-11-30 ETHAN_HSU: Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17 Evidence: {16.9.0.2611271_DRA262611P0231_01_no_videos_yet.png}
+      67%  closed    DRA242410-0142  PDR-A 14.5.1 - [AT Found]AI Video Enhancer: Back to the demo page after tapping the back
+              why Close: old ASP ticket, no comment API — `bug DRA242410-0142 --log`
+      50%  closed    DRA252503-0298  PDR-A 15.1.0 - Imgae to Video/Talking Avatar/AI Video Enhancer/AI Video Upscaler/AI Anim
+              why Close: old ASP ticket, no comment API — `bug DRA252503-0298 --log`

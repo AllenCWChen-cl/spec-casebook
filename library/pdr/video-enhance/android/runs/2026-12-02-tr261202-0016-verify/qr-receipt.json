@@ -1,0 +1,149 @@
+{
+ "qr": "QR261202-0035",
+ "url": "https://ecl.cyberlink.com/IF3/qr/BPM/FormView/QR261202-0035",
+ "tr": "TR261202-0016",
+ "saved": "2026-12-02",
+ "testResult": "PDR-A - Bug verification [OK=17, Fail=9]",
+ "counts": {
+  "OK": 17,
+  "Fail": 9,
+  "leftNotYetVerified": "other testers' rows untouched"
+ },
+ "readBack": "every field, Details line, State and Reason matches qr-text.txt; OS ticked Android 15, Android 12, English (Android 17 not offered, named in Details)",
+ "filesOnBugs": {
+  "DRA262610P0333": [
+   "16.9.0.2612021_DRA262610P0333_07_working_on_it_new_drama.png",
+   "16.9.0.2612021_DRA262610P0333_08_heres_your_updated_cast_new_drama.png",
+   "16.9.0.2612021_DRA262610P0333_09_looks_updated_ready_storyboard.png",
+   "16.9.0.2612021_DRA262610P0333_05_first_cast_keeps_own_question.png"
+  ],
+  "DRA262610P0417": [
+   "16.9.0.2612021_DRA262610P0417_03_regenerating.png",
+   "16.9.0.2612021_DRA262610P0417_05_after_leave_anyway_no_toast.png",
+   "16.9.0.2612021_DRA262610P0417_07_offline_regenerate_error.png",
+   "16.9.0.2612021_DRA262610P0417_08_video_room_no_refilm.png",
+   "16.9.0.2612021_DRA262610P0417_log.txt"
+  ],
+  "DRA262610P0356": [
+   "16.9.0.2612021_DRA262610P0356_01_update_running.png",
+   "16.9.0.2612021_DRA262610P0356_02_card_download_spinner_during_update.png",
+   "16.9.0.2612021_DRA262610P0356_03_saved_to_gallery_during_update.png",
+   "16.9.0.2612021_DRA262610P0356_04_video_room_still_updating_toast.png",
+   "16.9.0.2612021_DRA262610P0356_log.txt"
+  ],
+  "DRA262611P0403": [
+   "16.9.0.2612021_DRA262611P0403_01_my_artwork_row_title.png",
+   "16.9.0.2612021_DRA262611P0403_log.txt"
+  ],
+  "DRA262611P0404": [
+   "16.9.0.2612021_DRA262611P0404_01_ai_magic_selected.png",
+   "16.9.0.2612021_DRA262611P0404_02_my_artwork_selected.png",
+   "16.9.0.2612021_DRA262611P0404_log.txt"
+  ],
+  "DRA262611P0353": [
+   "16.9.0.2612021_DRA262611P0353_01_t2i_list_from_my_artwork.png",
+   "16.9.0.2612021_DRA262611P0353_03_preview_close_returns_to_list.png",
+   "16.9.0.2612021_DRA262611P0353_04_list_back_returns_to_my_artwork.png",
+   "16.9.0.2612021_DRA262611P0353_05_recent_preview_closes_to_my_artwork.png"
+  ],
+  "DRA262611P0113": [
+   "16.9.0.2612021_DRA262611P0113_01_left_handle_drag_frames_4fps.png",
+   "16.9.0.2612021_DRA262611P0113_02_left_handle_released_exact.png",
+   "16.9.0.2612021_DRA262611P0113_03_playhead_and_right_handle_drag_frames_4fps.png",
+   "16.9.0.2612021_DRA262611P0113_04_right_handle_release_10fps.png"
+  ],
+  "DRA262611P0292": [
+   "16.9.0.2612021_DRA262611P0292_02_apply_failed_card_view_details.png",
+   "16.9.0.2612021_DRA262611P0292_03_leave_during_upload_grey_placeholder_retry.png",
+   "16.9.0.2612021_DRA262611P0292_04_leave_card_becomes_error_view_details.png",
+   "16.9.0.2612021_DRA262611P0292_01_upload_failed_card_retry.png",
+   "16.9.0.2612021_DRA262611P0292_log.txt"
+  ],
+  "DRA262611P0293": [
+   "16.9.0.2612021_DRA262611P0293_02_view_details_refund_dialog.png",
+   "16.9.0.2612021_DRA262611P0293_03_leave_card_view_details_dialog.png",
+   "16.9.0.2612021_DRA262611P0293_01_view_details_offline_toast.png",
+   "16.9.0.2612021_DRA262611P0293_log.txt"
+  ],
+  "DRA262611P0411": [
+   "16.9.0.2612021_DRA262611P0411_01_delete_label_edit_mode.png"
+  ],
+  "DRA262611P0414": [
+   "16.9.0.2612021_DRA262611P0414_01_cancel_white_medium.png",
+   "16.9.0.2612021_DRA262611P0414_02_light_mode_cancel_white.png"
+  ],
+  "DRA262611P0415": [
+   "16.9.0.2612021_DRA262611P0415_02_edit_mode_selectall_cancel.png",
+   "16.9.0.2612021_DRA262611P0415_03_select_all_skips_processing.png",
+   "16.9.0.2612021_DRA262611P0415_04_deselect_all_cleared.png",
+   "16.9.0.2612021_DRA262611P0415_05_after_delete_one.png"
+  ],
+  "DRA262611P0417": [
+   "16.9.0.2612021_DRA262611P0417_01_bottom_bar.png",
+   "16.9.0.2612021_DRA262611P0417_02_bottom_bar_zoom.png"
+  ],
+  "DRA262611P0421": [
+   "16.9.0.2612021_DRA262611P0421_01_selected_card_blue_outline.png",
+   "16.9.0.2612021_DRA262611P0421_02_outline_zoom.png",
+   "16.9.0.2612021_DRA262611P0421_04_itv_selected_card.png"
+  ],
+  "DRA262611P0284": [
+   "16.9.0.2612021_DRA262611P0284_01_th_clip_toolbar_label_two_lines.png",
+   "16.9.0.2612021_DRA262611P0284_02_th_clip_toolbar_label_zoom.png",
+   "16.9.0.2612021_DRA262611P0284_03_th_ve_panel_title_two_lines.png",
+   "16.9.0.2612021_DRA262611P0284_04_th_fps_chips_one_line.png"
+  ],
+  "DRA262611P0377": [
+   "16.9.0.2612021_DRA262611P0377_01_ar_recent_title_notice_left.png",
+   "16.9.0.2612021_DRA262611P0377_02_fa_recent_title_notice_left.png",
+   "16.9.0.2612021_DRA262611P0377_03_he_recent_title_notice_left.png",
+   "16.9.0.2612021_DRA262611P0377_04_he_itv_recent_title_left.png"
+  ],
+  "DRA262611P0405": [
+   "16.9.0.2612021_DRA262611P0405_01_crc_notice_1_Year.png",
+   "16.9.0.2612021_DRA262611P0405_02_itv_notice_1_Year.png",
+   "16.9.0.2612021_DRA262611P0405_03_motion_swap_notice_1_Year.png",
+   "16.9.0.2612021_DRA262611P0405_04_ttv_notice_1_Year.png"
+  ],
+  "DRA262611P0407": [
+   "16.9.0.2612021_DRA262611P0407_01_from_my_artwork_chevron.png",
+   "16.9.0.2612021_DRA262611P0407_03_timeline_toolbar_chevron.png",
+   "16.9.0.2612021_DRA262611P0407_04_timeline_more_chevron.png",
+   "16.9.0.2612021_DRA262611P0407_05_all_entries_chevron.png"
+  ],
+  "DRA262611P0419": [
+   "16.9.0.2612021_DRA262611P0419_01_itv_card_text_12dp.png",
+   "16.9.0.2612021_DRA262611P0419_02_my_artwork_recent_12dp.png",
+   "16.9.0.2612021_DRA262611P0419_03_ttv_card_12dp.png"
+  ],
+  "DRA262611P0423": [
+   "16.9.0.2612021_DRA262611P0423_01_long_label_tag.png",
+   "16.9.0.2612021_DRA262611P0423_02_short_label_left_aligned.png",
+   "16.9.0.2612021_DRA262611P0423_03_my_artwork_recent_tags.png"
+  ],
+  "DRA262611P0406": [
+   "16.9.0.2612021_DRA262611P0406_01_import_a_photo_lowercase.png"
+  ],
+  "DRA262611P0408": [
+   "16.9.0.2612021_DRA262611P0408_01_template_card_286dp.png"
+  ],
+  "DRA262611P0410": [
+   "16.9.0.2612021_DRA262611P0410_01_tutorial_auto_24dp.png",
+   "16.9.0.2612021_DRA262611P0410_02_tutorial_from_help_24dp.png"
+  ],
+  "DRA262611P0413": [
+   "16.9.0.2612021_DRA262611P0413_01_generate_24dp_margins.png"
+  ],
+  "DRA262611P0416": [
+   "16.9.0.2612021_DRA262611P0416_01_processing_two_lines.png",
+   "16.9.0.2612021_DRA262611P0416_02_done_two_lines.png",
+   "16.9.0.2612021_DRA262611P0416_03_history_two_lines.png"
+  ],
+  "DRA262611P0418": [
+   "16.9.0.2612021_DRA262611P0418_01_processing_note_at_319px.png",
+   "16.9.0.2612021_DRA262611P0418_02_history_note_at_319px.png"
+  ]
+ },
+ "mismatch": [],
+ "trAfter": "all 26 verified on TR261202-0016: 17 OK rows now Close, 9 Fail rows now Fail"
+}

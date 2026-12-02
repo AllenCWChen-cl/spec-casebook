@@ -102,9 +102,16 @@ The hint is a regex on the comments; read the comments and decide:
 |---|---|
 | Filed wrongly (wrong pool / template / TR / OS), refiled | No ruling. Judge against the refiled ticket (→); none → as if no match |
 | Duplicate of another ticket | Judge against that ticket (→) |
-| A ruling: by design, spec, PM decision | Dropped (`dedupe.txt` with the reason), unless today's spec or a newer PM / Design item contradicts it: then a card citing the ticket and the newer source |
+| A ruling: by design, spec, PM decision | Dropped (`dedupe.txt` with the reason), unless today's spec or a newer PM / Design item contradicts it: then a card citing the ticket and the newer source. A **closed** ruling made on an earlier version of the feature (the feature has been updated since: a newer spec set, or the ticket's version is older than the feature's update) is not carried over: a row that fails on it is a new card naming the ticket (next paragraph) |
 | Fixed (app, server, CMS data), or Not reproducible | A card only if it reproduces on this build, naming the ticket as related ("closed and back", overlay rule 7) |
 | No comment, or a bare 「Cancel」 / 「NAB」 | Read the status log (`bug <code> --log`); still unclear → a card naming the ticket, 「reason not recorded」, for the reviewer to decide |
+
+**Closed and failing again on an updated feature (user, 2026-12-02).** When the feature has had a new update since a
+closed ticket (the version in its Short Description is older than the spec set the table was
+written from, or the ticket predates that spec set), a row that fails on the ticket's behaviour today is a **new card**,
+whatever the ticket's reason: the old ruling or fix belongs to the old feature, and the update must decide again. The
+card names the closed ticket as related (「closed in <version>, failing again after the <date> update」); an expectation
+the spec does not state goes to PM with a Proposal (overlay rule 5). Never only 「cited <ticket>」 in the results (`HISTORY.md`, 2026-12-02).
 
 Put the reason on the card's related line (`review.json` › `related`) or on the finding's `dedupe.txt` line, with
 the comment's author and date, so the reviewer can check it. Examples: a ticket cancelled as 「wrong pool」 and

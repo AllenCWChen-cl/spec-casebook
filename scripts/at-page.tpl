@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The AT pages of one table (user, 2026-12-01): what the at-conversion skill made of it (scripts/at.ts, the table's at/
      folder) and its automated results. A page set of its own, apart from the agentic Cases / Progress / Results /
-     Coverage / Design: Checklist (the AT steps as in the team's sheet), Coverage (each chosen casebook case and how far the
-     checklist covers it), AT results (the linked Jenkins job's latest build and the state of the code). The agentic
+     Coverage / Design: Coverage (each chosen casebook case and how far the checklist covers it; first tab, user
+     2026-12-02), Checklist (the AT steps as in the team's sheet), AT results (the linked Jenkins job's latest build and the state of the code). The agentic
      Results page stays one link away. Served by scripts/pages.ts at /<product>/<feature>/<platform>/at/[coverage|results]/. -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f6e73'/><path d='M8 16.5l5 5 11-11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <title>AT checklist</title>
@@ -143,7 +143,7 @@ function render() {
   document.querySelectorAll('.cb-lang button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.l === L)));
   document.title = `${D.title} · ${PLAT} · AT`;
   $('nav-name').textContent = `${D.title} · ${PLAT}`;
-  $('nav-tabs').innerHTML = [['checklist', `${ROOT}/at/`, tx('Checklist', '清單')], ['coverage', `${ROOT}/at/coverage/`, tx('Coverage', '涵蓋範圍')], ['results', `${ROOT}/at/results/`, tx('AT results', 'AT 結果')]]
+  $('nav-tabs').innerHTML = [['coverage', `${ROOT}/at/coverage/`, tx('Coverage', '涵蓋範圍')], ['checklist', `${ROOT}/at/`, tx('Checklist', '清單')], ['results', `${ROOT}/at/results/`, tx('AT results', 'AT 結果')]]
     .map(([id, href, label]) => `<a href="${href}"${TAB === id ? ' aria-current="page"' : ''}>${label}</a>`).join('') + `<span class="cb-sep"></span><a href="${ROOT}/results/" title="${cbEsc(tx('The agentic pages of this table', '這份表格的 Agent 頁面'))}">${tx('Agentic results', 'Agent 結果')} ↗</a>`;
   $('t').textContent = `${D.title} · ${PLAT} · ${tx('AT', 'AT')}`;
   if (!C) {

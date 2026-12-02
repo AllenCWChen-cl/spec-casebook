@@ -1,0 +1,77 @@
+// What this repo can do, and what this computer has ready for each (user, 2026-12-02: the `capabilities` skill).
+// Reading only: it checks tools, tokens and phones are present, never prints a token, signs in or changes anything.
+// Usage:
+//   node scripts/capabilities.ts               every capability: Ready, or what is missing on this computer
+//   node scripts/capabilities.ts <id>          one capability (ids below: table, run-ios, run-android, ebugs, qr, design,
+//                                              figma-data, knowledge, at, dashboard, mui)
+//   node scripts/capabilities.ts --json        the same as JSON (for the skill)
+// What each capability needs from the person (files, decisions, sign-ins) is in .claude/skills/capabilities/SKILL.md;
+// this script only answers "is this computer ready".
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { homedir, platform } from 'node:os';
+import { join } from 'node:path';
+
+const ROOT = join(import.meta.dirname, '..'), HOME = homedir(), mac = platform() === 'darwin';
+const has = (cmd: string, args = ['--version']) => { const r = spawnSync(cmd, args, { encoding: 'utf8', timeout: 15_000, shell: platform() === 'win32' }); return r.status === 0 ? (r.stdout || r.stderr || '').trim() : null; };
+const file = (...p: string[]) => existsSync(join(...p));
+
+type Check = { id: string; label: string; ok: boolean; detail: string; fix: string };
+const checks: Record<string, () => Check> = {
+  node: () => { const [a, b] = process.versions.node.split('.').map(Number); const ok = a > 22 || (a === 22 && b >= 18);
+    return { id: 'node', label: 'Node 22.18 or newer', ok, detail: process.versions.node, fix: 'Install Node LTS 22.18+ (README › Setup 2)' }; },
+  deps: () => ({ id: 'deps', label: 'npm packages installed', ok: file(ROOT, 'node_modules', 'mupdf'), detail: file(ROOT, 'node_modules') ? 'node_modules present' : 'no node_modules', fix: 'npm install' }),
+  python: () => { const py = [join(ROOT, '.venv', 'bin', 'python'), join(ROOT, '.venv', 'Scripts', 'python.exe')].find(p => existsSync(p)) ?? 'python3';
+    const pil = has(py, ['-c', 'import PIL; print(PIL.__version__)']);
+    return { id: 'python', label: 'Python 3 with Pillow', ok: !!pil, detail: pil ? `${py === 'python3' ? 'python3' : '.venv'}, Pillow ${pil}` : `${py}: Pillow not importable`, fix: 'python3 -m venv .venv && .venv/bin/pip install -r requirements.txt' }; },
+  macos: () => ({ id: 'macos', label: 'macOS (spec PDF OCR, iPhone runs)', ok: mac, detail: platform(), fix: 'Run this step on a Mac and pull its committed output' }),
+  swift: () => { const v = mac ? has('swift', ['--version']) : null; return { id: 'swift', label: 'swift (Vision OCR of spec boards)', ok: !!v, detail: v ? v.split('\n')[0].slice(0, 60) : 'not found', fix: 'xcode-select --install' }; },
+  ecl: () => { const ok = !!process.env.ECL_TOKEN || file(HOME, '.ecl_token');
+    return { id: 'ecl', label: 'eCL API token', ok, detail: ok ? (process.env.ECL_TOKEN ? 'ECL_TOKEN set' : '~/.ecl_token present') : 'none', fix: 'Save your token from ecl.cyberlink.com/sso/mgm/tokenPage to ~/.ecl_token (README › Setup 6)' }; },
+  figmaMcp: () => { let ok = false; try { const m = JSON.parse(readFileSync(join(ROOT, '.mcp.json'), 'utf8')).mcpServers ?? {}; ok = !!(m['figma-design'] && m['figma-pm']); } catch {}
+    return { id: 'figmaMcp', label: 'Figma MCP servers configured (figma-design, figma-pm)', ok, detail: ok ? '.mcp.json lists both; sign-in is checked with whoami in the agent' : '.mcp.json missing them', fix: 'README › Setup 5 (the agent walks you through the sign-ins)' }; },
+  figmaToken: () => { let src = process.env.FIGMA_TOKEN ? 'FIGMA_TOKEN' : '';
+    if (!src && mac && spawnSync('security', ['find-generic-password', '-s', 'com.cyberlink.figma-retrieval'], { stdio: 'ignore' }).status === 0) src = 'keychain item';
+    if (!src && file(HOME, '.casebook', 'figma-token')) src = '~/.casebook/figma-token';
+    return { id: 'figmaToken', label: 'Figma REST token (full Design data)', ok: !!src, detail: src || 'none', fix: 'README › Setup 5: the Design account\'s personal access token (File content › Read)' }; },
+  adb: () => { const v = has('adb', ['devices']); const n = v ? v.split('\n').filter(l => /\tdevice$/.test(l)).length : 0;
+    return { id: 'adb', label: 'adb and a connected Android phone', ok: n > 0, detail: v ? `${n} phone(s) connected` : 'adb not found', fix: v ? 'Connect the phone by USB with USB debugging on (README › Setup 4b)' : 'Install Android platform-tools (README › Setup 4b)' }; },
+  appium: () => { const v = has('appium', ['--version']) ?? (file(ROOT, 'node_modules', '.bin', 'appium') ? 'local' : null);
+    return { id: 'appium', label: 'Appium', ok: !!v, detail: v ?? 'not found', fix: 'npm i -g appium, then the driver (README › Setup 4 / 4b)' }; },
+  xcode: () => { const v = mac ? has('xcrun', ['--version']) : null; return { id: 'xcode', label: 'Xcode command line (iPhone runs)', ok: !!v, detail: v ?? 'not found', fix: 'Install Xcode (README › Setup 4)' }; },
+  atCreds: () => { const ok = file(ROOT, 'config', 'at-credentials.json') || file(HOME, '.casebook', 'at-credentials.json') || !!process.env.JENKINS_TOKEN;
+    return { id: 'atCreds', label: 'Jenkins / ReportPortal credentials (AT results)', ok, detail: ok ? 'present' : 'none', fix: 'Copy config/at-credentials.example.json to config/at-credentials.json and fill it' }; },
+  seat: () => { let ok = false; try { ok = (JSON.parse(readFileSync(process.env.CASEBOOK_SETTINGS || join(HOME, '.casebook', 'settings.json'), 'utf8')).seats ?? []).length > 0; } catch {}
+    return { id: 'seat', label: 'Seat size set (usage estimates)', ok, detail: ok ? 'set' : 'not set', fix: 'node scripts/settings.ts seat <N>, or the Settings page (asked once at the first run)' }; },
+};
+
+// capability → the checks it needs (required) and those that only help (optional)
+const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] = [
+  { id: 'table', name: 'Test-case table from a spec (spec-casebook)', need: ['node', 'deps'], optional: ['macos', 'swift', 'figmaMcp'] },
+  { id: 'run-android', name: 'Run a table on an Android phone', need: ['node', 'deps', 'adb', 'appium'], optional: ['seat', 'python'] },
+  { id: 'run-ios', name: 'Run a table on the QA iPhone', need: ['node', 'deps', 'macos', 'xcode', 'appium'], optional: ['seat', 'python'] },
+  { id: 'ebugs', name: 'Draft and file eBugs (ebug-draft-generator, ebug-tr-filer)', need: ['node', 'python', 'ecl'] },
+  { id: 'qr', name: 'Verify a TR\'s bugs and file its QA Report (qa-report)', need: ['node', 'python', 'ecl', 'adb', 'appium'] },
+  { id: 'design', name: 'Design check: app against the Design Figma (figma, conformance)', need: ['node', 'python', 'figmaMcp', 'adb', 'appium'], optional: ['figmaToken'] },
+  { id: 'figma-data', name: 'Full Design Figma data (figma, source)', need: ['node', 'figmaMcp'], optional: ['figmaToken'] },
+  { id: 'mui', name: 'MUI (translation and truncation) phase', need: ['node', 'deps', 'adb', 'appium'], optional: ['ecl'] },
+  { id: 'knowledge', name: 'Domain knowledge intake (domain-knowledge)', need: ['node'] },
+  { id: 'at', name: 'Convert a table to AT checklist and code (at-conversion)', need: ['node', 'python'], optional: ['atCreds'] },
+  { id: 'dashboard', name: 'Dashboard and pages (Cases, Progress, Results, Coverage, Design, AT)', need: ['node', 'deps'], optional: ['ecl', 'atCreds'] },
+];
+
+const args = process.argv.slice(2), json = args.includes('--json'), want = args.find(a => !a.startsWith('--'));
+const caps = want ? CAPS.filter(c => c.id === want) : CAPS;
+if (want && !caps.length) { console.error(`No capability "${want}". Ids: ${CAPS.map(c => c.id).join(', ')}`); process.exit(2); }
+const cache = new Map<string, Check>(), run = (id: string) => { if (!cache.has(id)) cache.set(id, checks[id]()); return cache.get(id)!; };
+const out = caps.map(c => { const need = c.need.map(run), opt = (c.optional ?? []).map(run);
+  return { id: c.id, name: c.name, ready: need.every(x => x.ok), missing: need.filter(x => !x.ok), optional_missing: opt.filter(x => !x.ok) }; });
+const products = (() => { try { return readdirSync(join(ROOT, 'library'), { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(join(ROOT, 'library', d.name, 'product.json'))).map(d => d.name); } catch { return []; } })();
+
+if (json) { console.log(JSON.stringify({ products, capabilities: out }, null, 1)); process.exit(0); }
+console.log(`Products in this checkout: ${products.join(', ') || 'none'}\n`);
+for (const c of out) {
+  console.log(`${c.ready ? '✓ Ready  ' : '✗ Missing'}  ${c.name}  [${c.id}]`);
+  for (const m of c.missing) console.log(`             needs ${m.label} (${m.detail}) → ${m.fix}`);
+  for (const m of c.optional_missing) console.log(`             optional: ${m.label} (${m.detail}) → ${m.fix}`);
+}

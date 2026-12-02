@@ -1,0 +1,151 @@
+{"at":"2026-12-02T07:30:03.776Z","cmd":"locale","args":["status"]}
+{"at":"2026-12-02T07:30:10.486Z","cmd":"launch","args":["--lang","en"]}
+{"at":"2026-12-02T07:30:24.388Z","cmd":"id","args":["iv_menu"],"el":{"id":"iv_menu","desc":"null","cls":"ImageView","box":[22,134,135,135]}}
+{"at":"2026-12-02T07:30:34.726Z","cmd":"back","args":[]}
+{"at":"2026-12-02T07:30:36.391Z","cmd":"lbl","args":["Cinematic Reel Creator"],"el":{"id":"tv_name","text":"Cinematic Reel Creator","cls":"TextView","box":[548,1354,241,102]}}
+{"at":"2026-12-02T07:32:24.300Z","case":"P0410","cmd":"id","args":["iv_tutorial"],"el":{"id":"iv_tutorial","desc":"null","cls":"ImageView","box":[855,112,90,90]}}
+{"at":"2026-12-02T07:32:36.253Z","case":"P0413","cmd":"id","args":["btn_import"],"el":{"id":"btn_import","desc":"null","cls":"LinearLayout","box":[323,1764,434,114]}}
+{"at":"2026-12-02T07:32:43.673Z","case":"P0413","cmd":"tap","args":["520","780"],"el":{"id":"source_image_view","cls":"ImageView","box":[381,600,317,317],"of":15,"index":1,"click":{"cls":"ViewGroup","box":[369,587,341,342]}}}
+{"at":"2026-12-02T07:32:55.802Z","case":"P0416","cmd":"id","args":["btn_generate"],"el":{"id":"btn_generate","desc":"null","cls":"LinearLayout","box":[68,2008,944,141]}}
+{"at":"2026-12-02T07:33:04.160Z","case":"P0416","cmd":"lbl","args":["View later"],"el":{"id":"btn_view_later","text":"View later","cls":"TextView","box":[113,1788,854,135]}}
+{"at":"2026-12-02T07:33:29.482Z","case":"P0416","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:33:32.223Z","case":"P0416","cmd":"id","args":["iv_history"],"el":{"id":"iv_history","desc":"null","cls":"ImageView","box":[956,112,90,90]}}
+{"at":"2026-12-02T07:33:40.884Z","case":"P0416","cmd":"back","args":[]}
+{"at":"2026-12-02T07:33:42.229Z","case":"P0416","cmd":"back","args":[]}
+{"at":"2026-12-02T07:33:45.304Z","case":"P0416","cmd":"lbl","args":["AI Magic"],"el":{"id":"tv_ai_magic","text":"AI Magic","cls":"TextView","box":[221,2135,204,42]}}
+{"at":"2026-12-02T07:33:52.733Z","case":"P0416","cmd":"lbl","args":["My Artwork"],"el":{"id":"tv_my_artwork_title","text":"My Artwork","cls":"TextView","box":[279,145,257,121]}}
+{"at":"2026-12-02T07:34:08.749Z","case":"P0416","cmd":"lbl","args":["View More"],"el":{"id":"null","text":"View More","cls":"TextView","box":[808,382,176,51]}}
+{"at":"2026-12-02T07:34:51.108Z","case":"P0416","cmd":"back","args":[]}
+{"at":"2026-12-02T07:34:54.374Z","case":"P0416","cmd":"lbl","args":["AI Magic"],"el":{"id":"tv_ai_magic_title","text":"AI Magic","cls":"TextView","box":[45,145,200,121]}}
+{"at":"2026-12-02T07:34:58.316Z","case":"P0416","cmd":"lbl","args":["Image to Video"],"el":{"id":"tv_title","text":"Image to Video","cls":"TextView","box":[62,947,249,51]}}
+{"at":"2026-12-02T07:35:06.549Z","case":"P0416","cmd":"id","args":["btn_try_it_now"],"el":{"id":"btn_try_it_now","desc":"null","cls":"LinearLayout","box":[158,1950,764,152]}}
+{"at":"2026-12-02T07:35:15.712Z","case":"P0416","cmd":"id","args":["ivHistory"],"el":{"id":"ivHistory","desc":"Image to Video","cls":"ImageView","box":[967,162,68,68]}}
+{"at":"2026-12-02T07:35:25.472Z","case":"P0416","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:35:28.414Z","case":"P0416","cmd":"id","args":["importTile"],"el":{"id":"importTile","desc":"null","cls":"CardView","box":[79,850,248,248]}}
+{"at":"2026-12-02T07:35:34.716Z","case":"P0416","cmd":"lbl","args":["Continue"],"el":{"id":"tv_continue","text":"Continue","cls":"TextView","box":[56,2000,968,135]}}
+{"at":"2026-12-02T07:35:39.282Z","case":"P0416","cmd":"tap","args":["520","780"],"el":{"id":"source_image_view","cls":"ImageView","box":[381,600,317,317],"of":15,"index":1,"click":{"cls":"ViewGroup","box":[369,587,341,342]}}}
+{"at":"2026-12-02T07:35:47.627Z","case":"P0416","cmd":"id","args":["modelRow"],"el":{"id":"modelRow","desc":"null","cls":"LinearLayout","box":[45,507,990,146]}}
+{"at":"2026-12-02T07:35:55.514Z","case":"P0416","cmd":"lbl","args":["Gemini Omni Flash 1.1"],"el":{"id":"tvModelName","text":"Gemini Omni Flash 1.1","cls":"TextView","box":[226,1511,492,66]}}
+{"at":"2026-12-02T07:36:02.710Z","case":"P0416","cmd":"id","args":["etPrompt"],"el":{"id":"etPrompt","text":"Describe the subject and how they move in the scene, e.g. A dancer spins and jumps under stage lights.","desc":"null","cls":"EditText","box":[79,1132,922,203]}}
+{"at":"2026-12-02T07:36:04.663Z","case":"P0416","cmd":"type","args":["The boat drifts slowly as the sun sets."]}
+{"at":"2026-12-02T07:36:05.125Z","case":"P0416","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:36:08.051Z","case":"P0416","cmd":"id","args":["btnGenerate"],"el":{"id":"btnGenerate","desc":"null","cls":"LinearLayout","box":[125,2003,830,124]}}
+{"at":"2026-12-02T07:36:37.798Z","case":"P0416","cmd":"id","args":["btn_edit_another"],"el":{"id":"btn_edit_another","text":"Create another one","desc":"null","cls":"TextView","box":[45,2036,990,135]}}
+{"at":"2026-12-02T07:36:42.605Z","case":"P0416","cmd":"id","args":["modelRow"],"el":{"id":"modelRow","desc":"null","cls":"LinearLayout","box":[45,507,990,146]}}
+{"at":"2026-12-02T07:36:45.175Z","case":"P0416","cmd":"lbl","args":["Wan 3.0"],"el":{"id":"tvModelName","text":"Wan 3.0","cls":"TextView","box":[226,1274,178,66]}}
+{"at":"2026-12-02T07:36:48.452Z","case":"P0416","cmd":"id","args":["modelRow"],"el":{"id":"modelRow","desc":"null","cls":"LinearLayout","box":[45,507,990,146]}}
+{"at":"2026-12-02T07:36:51.100Z","case":"P0416","cmd":"lbl","args":["Kling O3"],"el":{"id":"tvModelName","text":"Kling O3","cls":"TextView","box":[226,800,184,66]}}
+{"at":"2026-12-02T07:36:54.852Z","case":"P0416","cmd":"id","args":["modelRow"],"el":{"id":"modelRow","desc":"null","cls":"LinearLayout","box":[45,507,990,146]}}
+{"at":"2026-12-02T07:36:57.485Z","case":"P0416","cmd":"lbl","args":["Pixverse V6"],"el":{"id":"tvModelName","text":"Pixverse V6","cls":"TextView","box":[226,1037,256,66]}}
+{"at":"2026-12-02T07:37:00.862Z","case":"P0416","cmd":"id","args":["modelRow"],"el":{"id":"modelRow","desc":"null","cls":"LinearLayout","box":[45,507,990,146]}}
+{"at":"2026-12-02T07:37:03.579Z","case":"P0416","cmd":"lbl","args":["Seedance 2.5"],"el":{"id":"tvModelName","text":"Seedance 2.5","cls":"TextView","box":[226,1985,296,66]}}
+{"at":"2026-12-02T07:37:06.979Z","case":"P0416","cmd":"id","args":["modelRow"],"el":{"id":"modelRow","desc":"null","cls":"LinearLayout","box":[45,507,990,146]}}
+{"at":"2026-12-02T07:37:09.582Z","case":"P0416","cmd":"lbl","args":["Happy Horse 1.1"],"el":{"id":"tvModelName","text":"Happy Horse 1.1","cls":"TextView","box":[226,1057,365,66]}}
+{"at":"2026-12-02T07:37:13.004Z","case":"P0416","cmd":"id","args":["modelRow"],"el":{"id":"modelRow","desc":"null","cls":"LinearLayout","box":[45,507,990,146]}}
+{"at":"2026-12-02T07:37:26.365Z","case":"P0416","cmd":"lbl","args":["Veo 3.1"],"el":{"id":"tvModelName","text":"Veo 3.1","cls":"TextView","box":[226,2026,165,66]}}
+{"at":"2026-12-02T07:37:34.099Z","case":"P0416","cmd":"id","args":["importTile"],"el":{"id":"importTile","desc":"null","cls":"CardView","box":[79,850,248,248]}}
+{"at":"2026-12-02T07:37:38.047Z","case":"P0416","cmd":"tapif","args":["Continue"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T07:37:41.945Z","case":"P0416","cmd":"tap","args":["520","780"],"el":{"id":"source_image_view","cls":"ImageView","box":[381,600,317,317],"of":15,"index":1,"click":{"cls":"ViewGroup","box":[369,587,341,342]}}}
+{"at":"2026-12-02T07:37:47.679Z","case":"P0416","cmd":"id","args":["etPrompt"],"el":{"id":"etPrompt","text":"Describe the subject, action, scene, and sound, e.g. A woman smiles by a café window and speaks softly.","desc":"null","cls":"EditText","box":[79,1132,922,203]}}
+{"at":"2026-12-02T07:37:49.751Z","case":"P0416","cmd":"type","args":["The boat drifts slowly as the sun sets."]}
+{"at":"2026-12-02T07:37:50.101Z","case":"P0416","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:37:53.571Z","case":"P0416","cmd":"id","args":["btnGenerate"],"el":{"id":"btnGenerate","desc":"null","cls":"LinearLayout","box":[125,2003,830,124]}}
+{"at":"2026-12-02T07:38:13.939Z","case":"P0416","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:38:16.867Z","case":"P0416","cmd":"back","args":[]}
+{"at":"2026-12-02T07:38:23.063Z","case":"P0416","cmd":"lbl","args":["Close"],"el":{"id":"tv_close","text":"Close","cls":"TextView","box":[79,411,110,75]}}
+{"at":"2026-12-02T07:38:30.654Z","case":"P0407","cmd":"lbl","args":["My Artwork"],"el":{"id":"tv_my_artwork_title","text":"My Artwork","cls":"TextView","box":[279,145,257,121]}}
+{"at":"2026-12-02T07:38:34.342Z","case":"P0407","cmd":"scrollto","args":["Image to Video"],"el":{"id":"tv_category","text":"Image to Video","cls":"TextView","box":[45,1699,348,68],"of":3,"index":2}}
+{"at":"2026-12-02T07:38:39.098Z","case":"P0407","cmd":"tap","args":["220","1733"],"note":"no element under the spot in the page source"}
+{"at":"2026-12-02T07:38:46.524Z","case":"P0407","cmd":"id","args":["tv_close"],"el":{"id":"tv_close","text":"Close","desc":"null","cls":"TextView","box":[79,411,110,75]}}
+{"at":"2026-12-02T07:38:53.953Z","case":"P0407","cmd":"scrollto","args":["Image to Video"],"el":{"id":"tv_category","text":"Image to Video","cls":"TextView","box":[45,1699,348,68],"of":3,"index":2}}
+{"at":"2026-12-02T07:38:59.616Z","case":"P0407","cmd":"tap","args":["220","1733"],"el":{"id":"tv_category","text":"Image to Video","cls":"TextView","box":[45,1699,348,68],"of":3,"index":2,"click":{"id":"my_artwork_category","cls":"ViewGroup","box":[45,1629,990,155],"of":3,"index":2,"label":"Image to Video"}}}
+{"at":"2026-12-02T07:39:10.861Z","case":"P0407","cmd":"tap","args":["290","1900"],"note":"no element under the spot in the page source"}
+{"at":"2026-12-02T07:39:21.159Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:39:28.855Z","case":"P0407","cmd":"lbl","args":["View More"],"el":{"id":"null","text":"View More","cls":"TextView","box":[808,382,176,51]}}
+{"at":"2026-12-02T07:39:42.998Z","case":"P0407","cmd":"id","args":["btn_back"],"el":{"id":"btn_back","desc":"null","cls":"ImageView","box":[23,100,113,113]}}
+{"at":"2026-12-02T07:39:45.703Z","case":"P0407","cmd":"scrollto","args":["Cinematic Reel Creator"],"el":{"id":"tv_category","text":"Cinematic Reel Creator","cls":"TextView","box":[45,1257,533,68],"of":3,"index":1}}
+{"at":"2026-12-02T07:39:49.512Z","case":"P0407","cmd":"tap","args":["290","1480"],"el":{"id":"card_view","cls":"FrameLayout","box":[48,1359,489,253],"of":5,"index":4,"click":{"cls":"ViewGroup","box":[45,1359,495,253]}}}
+{"at":"2026-12-02T07:39:59.470Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:40:02.323Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:40:05.264Z","case":"P0407","cmd":"lbl","args":["AI Magic"],"el":{"id":"tv_ai_magic","text":"AI Magic","cls":"TextView","box":[221,2135,204,42]}}
+{"at":"2026-12-02T07:40:07.804Z","case":"P0407","cmd":"lbl","args":["Cinematic Reel Creator"],"el":{"id":"tv_title","text":"Cinematic Reel Creator","cls":"TextView","box":[62,1504,378,51]}}
+{"at":"2026-12-02T07:40:12.226Z","case":"P0407","cmd":"id","args":["iv_history"],"el":{"id":"iv_history","desc":"null","cls":"ImageView","box":[956,112,90,90]}}
+{"at":"2026-12-02T07:40:22.547Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:40:25.319Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:40:37.209Z","case":"P0407","cmd":"lbl","args":["Character Motion Swap"],"el":{"id":"tv_title","text":"Character Motion Swap","cls":"TextView","box":[557,947,385,51]}}
+{"at":"2026-12-02T07:40:41.724Z","case":"P0407","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,1964,764,152]}}
+{"at":"2026-12-02T07:40:48.335Z","case":"P0407","cmd":"id","args":["iv_history"],"el":{"id":"iv_history","desc":"null","cls":"ImageView","box":[944,89,113,135]}}
+{"at":"2026-12-02T07:40:55.394Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:41:01.649Z","case":"P0407","cmd":"lbl","args":["Try with example"],"el":{"id":"tv_try_photo","text":"Try with example","cls":"TextView","box":[378,963,325,92]}}
+{"at":"2026-12-02T07:41:11.531Z","case":"P0407","cmd":"tap","args":["540","1676"],"el":{"id":"tv_try_video","text":"Try with example","cls":"TextView","box":[378,1629,325,92]}}
+{"at":"2026-12-02T07:41:21.795Z","case":"P0407","cmd":"id","args":["tv_generate"],"el":{"id":"tv_generate","text":"Generate Video ~ 39","desc":"null","cls":"TextView","box":[113,1956,854,124]}}
+{"at":"2026-12-02T07:49:20.672Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:49:28.771Z","case":"P0407","cmd":"home","args":[]}
+{"at":"2026-12-02T07:49:40.239Z","case":"P0407","cmd":"launch","args":["--lang","en"]}
+{"at":"2026-12-02T07:49:54.755Z","case":"P0407","cmd":"lbl","args":["Character Motion Swap"],"el":{"id":"tv_name","text":"Character Motion Swap","cls":"TextView","box":[290,1353,242,103]}}
+{"at":"2026-12-02T07:49:59.216Z","case":"P0407","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,1964,764,152]}}
+{"at":"2026-12-02T07:50:03.372Z","case":"P0407","cmd":"id","args":["iv_history"],"el":{"id":"iv_history","desc":"null","cls":"ImageView","box":[944,89,113,135]}}
+{"at":"2026-12-02T07:50:15.194Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:50:18.037Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:50:21.935Z","case":"P0407","cmd":"scrollto","args":["Text To Video"],"el":{"id":"tv_name","text":"Text To Video","cls":"TextView","box":[548,1653,241,102],"of":8,"index":6}}
+{"at":"2026-12-02T07:50:23.823Z","case":"P0407","cmd":"lbl","args":["Text To Video"],"el":{"id":"tv_name","text":"Text To Video","cls":"TextView","box":[548,1653,241,102]}}
+{"at":"2026-12-02T07:50:29.002Z","case":"P0407","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,1950,764,152]}}
+{"at":"2026-12-02T07:51:03.840Z","case":"P0407","cmd":"lbl","args":["Kling 4.0"],"el":{"id":"tv_model_name","text":"Kling 4.0","cls":"TextView","box":[215,383,162,57]}}
+{"at":"2026-12-02T07:51:10.121Z","case":"P0407","cmd":"lbl","args":["Gemini Omni Flash"],"el":{"id":"tvModelName","text":"Gemini Omni Flash","cls":"TextView","box":[226,1521,351,57]}}
+{"at":"2026-12-02T07:51:16.981Z","case":"P0407","cmd":"tap","args":["540","1500"],"el":{"id":"rv_style","cls":"GridView","box":[45,1367,990,364],"click":{"cls":"ViewGroup","box":[0,224,1080,1981],"label":"Model"}}}
+{"at":"2026-12-02T07:51:21.330Z","case":"P0407","cmd":"type","args":["A sailboat drifts across a calm lake at sunset, peaceful mood."]}
+{"at":"2026-12-02T07:51:21.681Z","case":"P0407","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:51:39.066Z","case":"P0407","cmd":"lbl","args":["Text To Video"],"el":{"id":"tv_name","text":"Text To Video","cls":"TextView","box":[548,1653,241,102]}}
+{"at":"2026-12-02T07:51:43.311Z","case":"P0407","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,1950,764,152]}}
+{"at":"2026-12-02T07:52:00.077Z","case":"P0407","cmd":"lbl","args":["Kling 4.0"],"el":{"id":"tv_model_name","text":"Kling 4.0","cls":"TextView","box":[215,383,162,57]}}
+{"at":"2026-12-02T07:52:03.834Z","case":"P0407","cmd":"lbl","args":["Gemini Omni Flash"],"el":{"id":"tvModelName","text":"Gemini Omni Flash","cls":"TextView","box":[226,1521,351,57]}}
+{"at":"2026-12-02T07:52:07.303Z","case":"P0407","cmd":"id","args":["etv_input"],"el":{"id":"etv_input","text":"Describe your video story and actions. Add reference images/videos if needed and use @ to refer to them. Example: @image1 walks onto the stage wearing the outfit from @image2.","desc":"null","cls":"EditText","box":[45,631,990,338]}}
+{"at":"2026-12-02T07:52:10.775Z","case":"P0407","cmd":"type","args":["A sailboat drifts across a calm lake at sunset, peaceful mood."]}
+{"at":"2026-12-02T07:52:18.684Z","case":"P0407","cmd":"id","args":["tv_generate"],"el":{"id":"tv_generate","desc":"null","cls":"LinearLayout","box":[45,1968,990,124]}}
+{"at":"2026-12-02T07:52:37.850Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:52:40.170Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:52:44.385Z","case":"P0407","cmd":"lbl","args":["Project"],"el":{"id":"tv_title","text":"New Project","cls":"TextView","box":[64,1015,269,46]}}
+{"at":"2026-12-02T07:52:50.722Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:53:21.440Z","case":"P0407","cmd":"tap","args":["1006","1935"],"note":"no element under the spot in the page source"}
+{"at":"2026-12-02T07:53:27.941Z","case":"P0407","cmd":"lbl","args":["Close"],"el":{"id":"tv_close","text":"Close","cls":"TextView","box":[79,372,110,75]}}
+{"at":"2026-12-02T07:53:34.187Z","case":"P0407","cmd":"lbl","args":["AI Magic"],"el":{"id":"label","text":"AI Magic","cls":"TextView","box":[498,2245,149,37]}}
+{"at":"2026-12-02T07:53:42.166Z","case":"P0407","cmd":"lbl","args":["Image to Video"],"el":{"id":"label","text":"Image to Video","cls":"TextView","box":[46,1779,203,75]}}
+{"at":"2026-12-02T07:53:46.710Z","case":"P0407","cmd":"tapif","args":["Try It Now"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T07:53:50.304Z","case":"P0407","cmd":"id","args":["ivHistory"],"el":{"id":"ivHistory","desc":"Image to Video","cls":"ImageView","box":[967,162,68,68]}}
+{"at":"2026-12-02T07:53:54.956Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:54:02.213Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:54:05.315Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:54:21.568Z","case":"P0407","cmd":"id","args":["layout_project"],"el":{"id":"layout_project","desc":"null","cls":"LinearLayout","box":[649,2022,216,183]}}
+{"at":"2026-12-02T07:54:30.360Z","case":"P0407","cmd":"id","args":["layout_home"],"el":{"id":"layout_home","desc":"null","cls":"LinearLayout","box":[0,2022,215,183]}}
+{"at":"2026-12-02T07:54:34.156Z","case":"P0407","cmd":"lbl","args":["New Project"],"el":{"id":"tv_title","text":"New Project","cls":"TextView","box":[64,1015,269,46]}}
+{"at":"2026-12-02T07:54:37.489Z","case":"P0407","cmd":"back","args":[]}
+{"at":"2026-12-02T07:54:42.064Z","case":"P0407","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T07:54:47.835Z","case":"P0407","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T07:54:48.923Z","case":"P0407","cmd":"fingerdrag","args":["900","2230","200","2230","8"]}
+{"at":"2026-12-02T07:54:51.061Z","case":"P0407","cmd":"fingerdrag","args":["900","2230","200","2230","8"]}
+{"at":"2026-12-02T07:54:53.187Z","case":"P0407","cmd":"fingerdrag","args":["900","2230","200","2230","8"]}
+{"at":"2026-12-02T07:55:01.233Z","case":"P0407","cmd":"id","args":["btn_setting"],"el":{"id":"btn_setting","desc":"[AID]TimeLine_Setting","cls":"ImageView","box":[716,102,135,135]}}
+{"at":"2026-12-02T07:55:08.768Z","case":"P0407","cmd":"lbl","args":["My Artwork"],"el":{"id":"text_setting_recent_task","text":"My Artwork","cls":"TextView","box":[307,252,246,135]}}
+{"at":"2026-12-02T07:55:17.056Z","case":"P0407","cmd":"lbl","args":["Image to Video"],"el":{"id":"text_setting_image_to_video","text":"Image to Video","cls":"TextView","box":[247,660,322,135]}}
+{"at":"2026-12-02T07:55:25.751Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:55:39.460Z","case":"P0407","cmd":"id","args":["btn_setting"],"el":{"id":"btn_setting","desc":"[AID]TimeLine_Setting","cls":"ImageView","box":[716,102,135,135]}}
+{"at":"2026-12-02T07:55:42.010Z","case":"P0407","cmd":"lbl","args":["My Artwork"],"el":{"id":"text_setting_recent_task","text":"My Artwork","cls":"TextView","box":[307,252,246,135]}}
+{"at":"2026-12-02T07:55:45.870Z","case":"P0407","cmd":"lbl","args":["Text to Video"],"el":{"id":"text_setting_text_to_video","text":"Text to Video","cls":"TextView","box":[247,932,281,135]}}
+{"at":"2026-12-02T07:55:51.611Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:55:55.138Z","case":"P0407","cmd":"id","args":["btn_setting"],"el":{"id":"btn_setting","desc":"[AID]TimeLine_Setting","cls":"ImageView","box":[716,102,135,135]}}
+{"at":"2026-12-02T07:55:57.679Z","case":"P0407","cmd":"lbl","args":["My Artwork"],"el":{"id":"text_setting_recent_task","text":"My Artwork","cls":"TextView","box":[307,252,246,135]}}
+{"at":"2026-12-02T07:56:00.204Z","case":"P0407","cmd":"lbl","args":["Cinematic Reel Creator"],"el":{"id":"text_setting_cine_story","text":"Cinematic Reel Creator","cls":"TextView","box":[247,388,489,135]}}
+{"at":"2026-12-02T07:56:05.012Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:56:09.060Z","case":"P0407","cmd":"id","args":["btn_setting"],"el":{"id":"btn_setting","desc":"[AID]TimeLine_Setting","cls":"ImageView","box":[716,102,135,135]}}
+{"at":"2026-12-02T07:56:11.612Z","case":"P0407","cmd":"lbl","args":["My Artwork"],"el":{"id":"text_setting_recent_task","text":"My Artwork","cls":"TextView","box":[307,252,246,135]}}
+{"at":"2026-12-02T07:56:14.189Z","case":"P0407","cmd":"lbl","args":["Character Motion Swap"],"el":{"id":"text_setting_motion_swap","text":"Character Motion Swap","cls":"TextView","box":[247,524,500,135]}}
+{"at":"2026-12-02T07:56:19.043Z","case":"P0407","cmd":"id","args":["btnBack"],"el":{"id":"btnBack","desc":"null","cls":"ImageView","box":[23,128,135,135]}}
+{"at":"2026-12-02T07:56:35.693Z","case":"P0407","cmd":"lbl","args":["AI Magic"],"el":{"id":"label","text":"AI Magic","cls":"TextView","box":[498,2245,149,37]}}
+{"at":"2026-12-02T07:56:39.305Z","case":"P0407","cmd":"lbl","args":["Image to Video"],"el":{"id":"label","text":"Image to Video","cls":"TextView","box":[46,1779,203,75]}}
+{"at":"2026-12-02T07:56:43.953Z","case":"P0407","cmd":"tapif","args":["Try It Now"],"note":"not present, nothing tapped"}
+{"at":"2026-12-02T07:56:46.675Z","case":"P0407","cmd":"id","args":["tvTabTemplate"],"el":{"id":"tvTabTemplate","text":"Template","desc":"null","cls":"TextView","box":[540,297,404,96]}}
+{"at":"2026-12-02T07:57:02.852Z","case":"P0407","cmd":"home","args":[]}
+{"at":"2026-12-02T07:57:04.479Z","case":"P0407","cmd":"locale","args":["reset"]}
+{"at":"2026-12-02T07:57:04.710Z","case":"P0407","cmd":"locale","args":["status"]}
+{"at":"2026-12-02T07:57:15.420Z","case":"P0407","cmd":"locale","args":["status"]}
+{"at":"2026-12-02T07:57:20.409Z","case":"P0407","cmd":"locale","args":["status"]}

@@ -1,0 +1,26 @@
+DRA262610P0333	PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Character update shows other progress and result messages than the spec
+DRA262610P0356	PDR-A 16.8.0 - [AIAgent] AI Mini Drama: Download during a scene video update saves the old clips at once
+DRA262610P0417	PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Leaving a scene regenerate shows a raw 「MiniDrama FAIL」 debug toast
+DRA262611P0113	PDR-A 16.9.0 - [AIAgent] AI Video Enhance: Clarification: allowed Preview delay while trimming
+DRA262611P0284	PDR-A 16.9.0 - [AIAgent][THA] AI Video Enhance: Panel title, fps chips and clip toolbar label are truncated
+DRA262611P0292	PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task card shows the grey placeholder, not the 「Error」 thumbnail
+DRA262611P0293	PDR-A 16.9.0 - [AIAgent][UI] AI Video Enhance: Failed task's 「View Details」 opens 「Need Help?」, not the error dialog
+DRA262611P0353	PDR-A 16.9.0 - [AIAgent] Recent task (Text to Image): Closing a Text to Image item from My Artwork skips the Text to Image list
+DRA262611P0377	PDR-A 16.9.0 - [AIAgent][ARA/FAR/HEB] Recent task: Should not apply RTL in the description
+DRA262611P0403	PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Feature row titles are Bold; Design uses Semibold (Medium on Android)
+DRA262611P0404	PDR-A 16.9.0 - [AIAgent][UI] My Artwork: Selected tab 「My Artwork」 is Bold; Design uses Semibold (Medium on Android)
+DRA262611P0405	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Cloud-storage notice reads 「1 year」; Design writes 「1 Year」
+DRA262611P0406	PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card button reads 「Import a photo」, not 「Import a Photo」
+DRA262611P0407	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Top-left button is a close ✕; Design draws a back chevron ‹
+DRA262611P0408	PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Template card is narrower than drawn; preview too short
+DRA262611P0410	PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Tutorial sheet video has 24 pt side margins, not 32 pt
+DRA262611P0411	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode 「Delete」 label is 10 dp Regular; Design uses 11 pt Semibold
+DRA262611P0413	PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Preview 「Generate」 button is 327 pt wide, not 293 pt
+DRA262611P0414	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode 「Cancel」 is blue Regular; Design uses primary text colour, Semibold
+DRA262611P0415	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode keeps the cloud-storage notice; Design replaces it with edit actions
+DRA262611P0416	PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows the length on the date line, not on its own line
+DRA262611P0417	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Edit mode has no bottom bar behind 「Delete」
+DRA262611P0418	PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage note and task card start 16 pt lower than drawn
+DRA262611P0419	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Gap between card thumbnail and text is 8 dp; Design uses 12 pt
+DRA262611P0421	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Selected card is dimmed with a grey outline; Design draws a blue outline
+DRA262611P0423	PDR-A 16.9.0 - [AIAgent][UI] Recent task: Model tag text has about 11 dp side padding; Design uses 8 pt

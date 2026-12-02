@@ -1,0 +1,193 @@
+{"at":"2026-12-02T07:30:15.492Z","case":"B-setup","cmd":"id","args":["iv_menu"],"el":{"id":"iv_menu","desc":"null","cls":"ImageView","box":[23,46,138,138]}}
+{"at":"2026-12-02T07:30:27.735Z","case":"B-setup","cmd":"back","args":[]}
+{"at":"2026-12-02T07:30:30.113Z","case":"B-setup","cmd":"lbl","args":["AI Mini Drama"],"el":{"id":"tv_name","text":"AI Mini Drama","cls":"TextView","box":[806,1276,239,94]}}
+{"at":"2026-12-02T07:30:37.868Z","case":"B-setup","cmd":"lbl","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[161,2085,758,155]}}
+{"at":"2026-12-02T07:30:53.516Z","case":"B-setup","cmd":"tap","args":["981","68"],"el":{"id":"button_mini_drama_home_history","cls":"ImageView","box":[930,17,104,104]}}
+{"at":"2026-12-02T07:31:08.249Z","case":"B-setup","cmd":"lbl","args":["Family ties"],"el":{"id":"text_mini_drama_recent_task_title","text":"Family ties","cls":"TextView","box":[392,272,486,47]}}
+{"at":"2026-12-02T07:31:21.544Z","case":"DRA262610P0333","cmd":"type","args":["Enter your idea to create drama","Please update the elderly woman's look: give her short silver hair and round glasses."]}
+{"at":"2026-12-02T07:31:30.080Z","case":"DRA262610P0333","cmd":"tap","args":["97","68"],"el":{"id":"action_bar_root","cls":"LinearLayout","box":[0,0,1080,2394],"label":"Scene 6","click":{"cls":"Button","box":[29,0,138,138]}}}
+{"at":"2026-12-02T07:31:33.592Z","case":"DRA262610P0333","cmd":"type","args":["--help"]}
+{"at":"2026-12-02T07:31:41.132Z","case":"DRA262610P0333","cmd":"id","args":["edit_mini_drama_input"],"el":{"id":"edit_mini_drama_input","text":"Enter your idea to create drama","desc":"null","cls":"EditText","box":[104,2221,775,92]}}
+{"at":"2026-12-02T07:31:43.861Z","case":"DRA262610P0333","cmd":"type","args":["Please update Ben's look: give her short silver hair and round glasses."]}
+{"at":"2026-12-02T07:31:48.715Z","case":"DRA262610P0333","cmd":"id","args":["button_mini_drama_send"],"el":{"id":"button_mini_drama_send","desc":"null","cls":"ImageButton","box":[896,1426,92,92]}}
+{"at":"2026-12-02T07:31:52.602Z","case":"DRA262610P0333","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:34:08.313Z","case":"DRA262610P0333","cmd":"lbl","args":["Generate"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T07:39:52.651Z","case":"DRA262610P0333","cmd":"fingerdrag","args":["540","700","540","1900","8"]}
+{"at":"2026-12-02T07:40:07.657Z","case":"DRA262610P0333","cmd":"id","args":["button_mini_drama_add_chat"],"el":{"id":"button_mini_drama_add_chat","desc":"null","cls":"ImageView","box":[780,17,104,104]}}
+{"at":"2026-12-02T07:40:14.650Z","case":"DRA262610P0333","cmd":"id","args":["edit_mini_drama_input"],"el":{"id":"edit_mini_drama_input","text":"Enter your idea to create drama","desc":"null","cls":"EditText","box":[104,2221,775,92]}}
+{"at":"2026-12-02T07:40:16.681Z","case":"DRA262610P0333","cmd":"type","args":["Two rival street food vendors, Mei and Raj, must share one stall for a night market. Two characters only, 6 short scenes."]}
+{"at":"2026-12-02T07:40:17.538Z","case":"DRA262610P0333","cmd":"id","args":["button_mini_drama_send"],"el":{"id":"button_mini_drama_send","desc":"null","cls":"ImageButton","box":[896,1426,92,92]}}
+{"at":"2026-12-02T07:40:23.417Z","case":"DRA262610P0333","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:40:23.779Z","case":"DRA262610P0333","cmd":"waitfor","args":["Generate|Confirm|Continue|Try again|went wrong","--bottom","--timeout","240"],"el":{"id":"button_mini_drama_format_continue","text":"Generate","cls":"TextView","box":[726,1213,273,98]}}
+{"at":"2026-12-02T07:40:27.703Z","case":"DRA262610P0333","cmd":"lbl","args":["English"],"el":{"id":"null","text":"English","cls":"TextView","box":[81,741,189,81]}}
+{"at":"2026-12-02T07:40:28.055Z","case":"DRA262610P0333","cmd":"lbl","args":["No captions"],"el":{"id":"null","text":"No captions","cls":"TextView","box":[518,1048,267,81]}}
+{"at":"2026-12-02T07:40:28.858Z","case":"DRA262610P0333","cmd":"lbl","args":["Generate"],"el":{"id":"button_mini_drama_format_continue","text":"Generate","cls":"TextView","box":[726,1213,273,98]}}
+{"at":"2026-12-02T07:46:01.725Z","case":"DRA262610P0333","cmd":"tap","args":["218","1910"],"el":{"id":"image_mini_drama_choose_character","cls":"ImageView","box":[92,1782,253,253],"of":2,"index":0,"click":{"cls":"LinearLayout","box":[92,1782,253,306],"label":"Mei"}}}
+{"at":"2026-12-02T07:46:13.876Z","case":"DRA262610P0333","cmd":"tap","args":["520","1480"],"el":{"id":"layout_mini_drama_character_library_image","cls":"CardView","box":[386,1304,306,306],"of":17,"index":6,"click":{"id":"layout_mini_drama_character_library_cell","cls":"ViewGroup","box":[386,1304,306,307],"of":17,"index":6}}}
+{"at":"2026-12-02T07:46:16.664Z","case":"DRA262610P0333","cmd":"tap","args":["390","275"],"el":{"id":"image_mini_drama_character_slot_placeholder","cls":"ImageView","box":[351,236,81,81],"click":{"id":"layout_mini_drama_character_slot_image","cls":"CardView","box":[288,173,207,207],"of":2,"index":1}}}
+{"at":"2026-12-02T07:46:19.494Z","case":"DRA262610P0333","cmd":"tap","args":["180","2150"],"el":{"id":"layout_mini_drama_character_library_image","cls":"CardView","box":[46,1988,305,305],"of":17,"index":11,"click":{"id":"layout_mini_drama_character_library_cell","cls":"ViewGroup","box":[46,1988,305,307],"of":17,"index":11}}}
+{"at":"2026-12-02T07:46:31.254Z","case":"DRA262610P0333","cmd":"id","args":["button_mini_drama_character_room_confirm"],"el":{"id":"button_mini_drama_character_room_confirm","desc":"OK","cls":"ImageButton","box":[965,35,69,69]}}
+{"at":"2026-12-02T07:47:25.165Z","case":"DRA262610P0333","cmd":"waitfor","args":["Generate|Create storyboard|storyboard","--bottom","--timeout","150"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T07:47:31.778Z","case":"DRA262610P0333","cmd":"id","args":["edit_mini_drama_input"],"el":{"id":"edit_mini_drama_input","text":"Enter your idea to create drama","desc":"null","cls":"EditText","box":[104,2221,775,92]}}
+{"at":"2026-12-02T07:47:33.988Z","case":"DRA262610P0333","cmd":"type","args":["Please update Raj's look: give him a white chef apron and a red bandana."]}
+{"at":"2026-12-02T07:47:35.091Z","case":"DRA262610P0333","cmd":"id","args":["button_mini_drama_send"],"el":{"id":"button_mini_drama_send","desc":"null","cls":"ImageButton","box":[896,1426,92,92]}}
+{"at":"2026-12-02T07:47:40.176Z","case":"DRA262610P0333","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:48:08.947Z","case":"DRA262610P0333","cmd":"waitfor","args":["Update characters|Try again|went wrong","--bottom","--timeout","150"],"el":{"id":"text_mini_drama_credit_confirm_title","text":"Update characters","cls":"TextView","box":[116,820,848,47]}}
+{"at":"2026-12-02T07:48:13.924Z","case":"DRA262610P0333","cmd":"lbl","args":["Generate"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,949,257,98]}}
+{"at":"2026-12-02T07:48:50.587Z","case":"DRA262610P0333","cmd":"waitfor","args":["Ready to create the storyboard|Regenerate the storyboard|Try again|went wrong","--bottom","--timeout","170"],"el":{"id":"text_mini_drama_item_chips_lead","text":"Your characters' looks are updated! Ready to create the storyboard?","cls":"TextView","box":[81,1679,918,94]}}
+{"at":"2026-12-02T07:48:55.188Z","case":"DRA262610P0333","cmd":"fingerdrag","args":["540","700","540","1500","6"]}
+{"at":"2026-12-02T07:49:00.537Z","case":"DRA262610P0333","cmd":"fingerdrag","args":["540","500","540","1900","6"]}
+{"at":"2026-12-02T07:49:38.060Z","case":"DRA262610P0417","cmd":"lbl","args":["Generate"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T07:51:46.908Z","case":"DRA262610P0417","cmd":"wifi","args":["off"]}
+{"at":"2026-12-02T07:52:13.522Z","case":"DRA262610P0417","cmd":"wifi","args":["on"]}
+{"at":"2026-12-02T07:52:31.238Z","case":"DRA262610P0417","cmd":"fingerdrag","args":["540","600","540","1900","6"]}
+{"at":"2026-12-02T07:52:36.190Z","case":"DRA262610P0417","cmd":"id","args":["edit_mini_drama_input"],"el":{"id":"edit_mini_drama_input","text":"Enter your idea to create drama","desc":"null","cls":"EditText","box":[104,2221,775,92]}}
+{"at":"2026-12-02T07:52:37.987Z","case":"DRA262610P0417","cmd":"type","args":["Please regenerate the image for Scene 3."]}
+{"at":"2026-12-02T07:52:39.395Z","case":"DRA262610P0417","cmd":"id","args":["button_mini_drama_send"],"el":{"id":"button_mini_drama_send","desc":"null","cls":"ImageButton","box":[896,1426,92,92]}}
+{"at":"2026-12-02T07:52:44.247Z","case":"DRA262610P0417","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:52:47.007Z","case":"DRA262610P0417","cmd":"waitfor","args":["Generate|Try again|went wrong","--bottom","--timeout","150"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,755,257,98]}}
+{"at":"2026-12-02T07:52:53.041Z","case":"DRA262610P0417","cmd":"lbl","args":["Generate"],"el":{"id":"text_mini_drama_item_body","text":"Please regenerate the image for Scene 3.","cls":"TextView","box":[229,170,805,205]}}
+{"at":"2026-12-02T07:55:12.298Z","case":"DRA262610P0417","cmd":"wifi","args":["off"]}
+{"at":"2026-12-02T07:55:38.847Z","case":"DRA262610P0417","cmd":"wifi","args":["on"]}
+{"at":"2026-12-02T07:55:58.868Z","case":"DRA262610P0417","cmd":"id","args":["button_mini_drama_credit_confirm"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","desc":"null","cls":"TextView","box":[707,755,257,98]}}
+{"at":"2026-12-02T07:56:13.710Z","case":"DRA262610P0417","cmd":"wifi","args":["off"]}
+{"at":"2026-12-02T07:56:40.294Z","case":"DRA262610P0417","cmd":"wifi","args":["on"]}
+{"at":"2026-12-02T07:56:49.517Z","case":"DRA262610P0417","cmd":"fingerdrag","args":["540","700","540","1600","6"]}
+{"at":"2026-12-02T07:56:57.900Z","case":"DRA262610P0417","cmd":"tap","args":["180","1108"],"el":{"id":"image_mini_drama_storyboard_scene_regenerate","cls":"ImageView","box":[139,1069,81,81],"click":{"id":"layout_mini_drama_storyboard_scene","cls":"ViewGroup","box":[92,971,896,276],"of":6,"index":2,"label":"Scene 3 — The Broken Flame"}}}
+{"at":"2026-12-02T07:57:09.547Z","case":"DRA262610P0417","cmd":"lbl","args":["Edit"],"el":{"id":"null","text":"Edit","cls":"TextView","box":[853,862,77,53]}}
+{"at":"2026-12-02T07:57:18.555Z","case":"DRA262610P0417","cmd":"id","args":["button_mini_drama_prompt_editor_done"],"el":{"id":"button_mini_drama_prompt_editor_done","text":"Done","desc":"null","cls":"TextView","box":[848,1450,151,78]}}
+{"at":"2026-12-02T07:57:21.314Z","case":"DRA262610P0417","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:57:31.434Z","case":"DRA262610P0417","cmd":"lbl","args":["Regenerate Image"],"el":{"id":"null","text":"Regenerate Image","cls":"TextView","box":[273,2198,422,80]}}
+{"at":"2026-12-02T07:57:42.938Z","case":"DRA262610P0417","cmd":"tap","args":["97","68"],"el":{"id":"action_bar_root","cls":"LinearLayout","box":[0,0,1080,2394],"label":"Scene 3","click":{"cls":"Button","box":[29,0,138,138]}}}
+{"at":"2026-12-02T07:57:48.832Z","case":"DRA262610P0417","cmd":"lbl","args":["Leave anyway"],"el":{"id":"action1Button","text":"Leave anyway","cls":"Button","box":[152,1265,776,132]}}
+{"at":"2026-12-02T07:58:32.587Z","case":"DRA262610P0417","cmd":"tap","args":["180","360"],"el":{"id":"image_mini_drama_storyboard_scene_regenerate","cls":"ImageView","box":[139,319,81,81],"click":{"id":"layout_mini_drama_storyboard_scene","cls":"ViewGroup","box":[92,221,896,276],"of":5,"index":1,"label":"Scene 3 — The Broken Flame"}}}
+{"at":"2026-12-02T07:58:37.792Z","case":"DRA262610P0417","cmd":"lbl","args":["Edit"],"el":{"id":"null","text":"Edit","cls":"TextView","box":[853,862,77,53]}}
+{"at":"2026-12-02T07:58:40.337Z","case":"DRA262610P0417","cmd":"id","args":["button_mini_drama_prompt_editor_done"],"el":{"id":"button_mini_drama_prompt_editor_done","text":"Done","desc":"null","cls":"TextView","box":[848,1450,151,78]}}
+{"at":"2026-12-02T07:58:42.197Z","case":"DRA262610P0417","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T07:58:48.932Z","case":"DRA262610P0417","cmd":"lbl","args":["Regenerate Image"],"el":{"id":"null","text":"Regenerate Image","cls":"TextView","box":[273,2198,422,80]}}
+{"at":"2026-12-02T07:58:55.403Z","case":"DRA262610P0417","cmd":"wifi","args":["off"]}
+{"at":"2026-12-02T07:59:31.627Z","case":"DRA262610P0417","cmd":"wifi","args":["on"]}
+{"at":"2026-12-02T07:59:59.517Z","case":"DRA262610P0417","cmd":"tap","args":["97","68"],"el":{"id":"action_bar_root","cls":"LinearLayout","box":[0,0,1080,2394],"label":"Scene 3","click":{"cls":"Button","box":[29,0,138,138]}}}
+{"at":"2026-12-02T08:00:02.153Z","case":"DRA262610P0417","cmd":"id","args":["button_mini_drama_history"],"el":{"id":"button_mini_drama_history","desc":"null","cls":"ImageView","box":[930,17,104,104]}}
+{"at":"2026-12-02T08:00:05.772Z","case":"DRA262610P0417","cmd":"lbl","args":["Lease Line"],"el":{"id":"text_mini_drama_recent_task_title","text":"Lease Line","cls":"TextView","box":[392,1032,486,47]}}
+{"at":"2026-12-02T08:00:20.108Z","case":"DRA262610P0417","cmd":"tap","args":["300","950"],"el":{"id":"card_mini_drama_video_poster","cls":"CardView","box":[46,713,518,920],"label":"Play drama","click":{"id":"image_mini_drama_video_poster","desc":"Play drama","cls":"ImageView","box":[46,713,518,920]}}}
+{"at":"2026-12-02T08:00:30.980Z","case":"DRA262610P0417","cmd":"tap","args":["375","1970"],"el":{"id":"action_bar_root","cls":"LinearLayout","box":[0,0,1080,2394],"label":"Full Edit","click":{"cls":"View","box":[289,1807,173,308]}}}
+{"at":"2026-12-02T08:00:36.099Z","case":"DRA262610P0417","cmd":"hold","args":["375","1970"],"el":{"id":"action_bar_root","cls":"LinearLayout","box":[0,0,1080,2394],"label":"Full Edit","click":{"cls":"View","box":[289,1807,173,308]}}}
+{"at":"2026-12-02T08:00:47.658Z","case":"DRA262610P0417","cmd":"back","args":[]}
+{"at":"2026-12-02T08:00:50.573Z","case":"DRA262610P0417","cmd":"lbl","args":["Buy Credits"],"el":{"id":"button_mini_drama_credit_confirm","text":"Buy Credits","cls":"TextView","box":[662,1966,302,98]}}
+{"at":"2026-12-02T08:00:59.384Z","case":"DRA262610P0417","cmd":"lbl","args":["200"],"el":{"id":"text_mini_drama_credit_plan_amount","text":"200","cls":"TextView","box":[856,1460,90,61]}}
+{"at":"2026-12-02T08:01:00.906Z","case":"DRA262610P0417","cmd":"lbl","args":["Buy Credit"],"el":{"id":"button_mini_drama_credit_purchase_buy","text":"Buy Credit","cls":"TextView","box":[69,2060,942,144]}}
+{"at":"2026-12-02T08:01:11.209Z","case":"DRA262610P0417","cmd":"lbl","args":["1-tap buy"],"el":{"id":"0_resource_name_obfuscated","text":"By tapping \"1-tap buy\", you agree to the 買方服務條款 - 台灣, Privacy Notice.","cls":"TextView","box":[0,1817,1080,147]}}
+{"at":"2026-12-02T08:01:25.852Z","case":"DRA262610P0417","cmd":"tap","args":["540","2302"],"el":{"id":"0_resource_name_obfuscated","text":"1-tap buy","cls":"Button","box":[69,2250,942,104],"of":35,"index":34}}
+{"at":"2026-12-02T08:01:40.011Z","case":"DRA262610P0417","cmd":"lbl","args":["Not now"],"el":{"id":"0_resource_name_obfuscated","text":"Not now","cls":"Button","box":[69,2250,453,104]}}
+{"at":"2026-12-02T08:02:07.809Z","case":"DRA262610P0356","cmd":"id","args":["edit_mini_drama_input"],"el":{"id":"edit_mini_drama_input","text":"Enter your idea to create drama","desc":"null","cls":"EditText","box":[104,2221,775,92]}}
+{"at":"2026-12-02T08:02:09.998Z","case":"DRA262610P0356","cmd":"type","args":["In the video, change scene 2 only: the old man drops his keys on the floor."]}
+{"at":"2026-12-02T08:02:11.117Z","case":"DRA262610P0356","cmd":"id","args":["button_mini_drama_send"],"el":{"id":"button_mini_drama_send","desc":"null","cls":"ImageButton","box":[896,1426,92,92]}}
+{"at":"2026-12-02T08:02:15.942Z","case":"DRA262610P0356","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T08:02:39.539Z","case":"DRA262610P0356","cmd":"waitfor","args":["Generate|Try again|went wrong","--bottom","--timeout","160"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T08:02:43.638Z","case":"DRA262610P0356","cmd":"id","args":["button_mini_drama_credit_confirm"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","desc":"null","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T08:03:37.289Z","case":"DRA262610P0356","cmd":"waitfor","args":["Generate|Try again|went wrong","--bottom","--timeout","170"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T08:03:45.811Z","case":"DRA262610P0356","cmd":"id","args":["button_mini_drama_credit_confirm"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","desc":"null","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T08:04:07.003Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","600","540","1700","6"]}
+{"at":"2026-12-02T08:04:16.552Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","500","540","1900","6"]}
+{"at":"2026-12-02T08:04:18.292Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","500","540","1900","6"]}
+{"at":"2026-12-02T08:04:20.012Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","500","540","1900","6"]}
+{"at":"2026-12-02T08:04:21.734Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","500","540","1900","6"]}
+{"at":"2026-12-02T08:04:23.491Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","500","540","1900","6"]}
+{"at":"2026-12-02T08:04:25.115Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","500","540","1900","6"]}
+{"at":"2026-12-02T08:04:33.207Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:34.795Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:36.470Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:38.155Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:39.838Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:41.539Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:43.318Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:45.103Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:46.856Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:48.616Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:50.291Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:04:51.985Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1700","540","900","6"]}
+{"at":"2026-12-02T08:05:37.271Z","case":"DRA262610P0356","cmd":"waitfor","args":["Here's your drama|Try again|went wrong|Save to gallery","--bottom","--timeout","1700","--every","20"],"el":{"id":"text_mini_drama_card_lead","text":"Here's your drama.","cls":"TextView","box":[46,497,988,47]}}
+{"at":"2026-12-02T08:12:27.224Z","case":"DRA262610P0356","cmd":"waitfor","args":["Making your video","--gone","--bottom","--timeout","1750","--every","20"]}
+{"at":"2026-12-02T08:12:39.982Z","case":"DRA262610P0356","cmd":"id","args":["edit_mini_drama_input"],"el":{"id":"edit_mini_drama_input","text":"Enter your idea to create drama","desc":"null","cls":"EditText","box":[104,2221,775,92]}}
+{"at":"2026-12-02T08:12:42.135Z","case":"DRA262610P0356","cmd":"type","args":["In the video, change scene 2 only: Mia picks up the keys from the floor."]}
+{"at":"2026-12-02T08:12:43.227Z","case":"DRA262610P0356","cmd":"id","args":["button_mini_drama_send"],"el":{"id":"button_mini_drama_send","desc":"null","cls":"ImageButton","box":[896,1426,92,92]}}
+{"at":"2026-12-02T08:12:48.223Z","case":"DRA262610P0356","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T08:13:06.948Z","case":"DRA262610P0356","cmd":"waitfor","args":["Generate|Buy Credits|Try again|went wrong","--bottom","--timeout","160"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,1328,257,98]}}
+{"at":"2026-12-02T08:13:11.770Z","case":"DRA262610P0356","cmd":"id","args":["button_mini_drama_credit_confirm"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","desc":"null","cls":"TextView","box":[707,1328,257,98]}}
+{"at":"2026-12-02T08:14:06.019Z","case":"DRA262610P0356","cmd":"waitfor","args":["Generate|Buy Credits|Try again|went wrong","--bottom","--timeout","170"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T08:14:47.256Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:14:48.783Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:14:50.287Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:14:51.843Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:14:53.384Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:14:54.928Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:14:56.465Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:14:57.996Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:15:02.965Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1600","540","700","5"]}
+{"at":"2026-12-02T08:15:04.034Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1600","540","700","5"]}
+{"at":"2026-12-02T08:15:05.120Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1600","540","700","5"]}
+{"at":"2026-12-02T08:15:06.168Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","1600","540","700","5"]}
+{"at":"2026-12-02T08:15:14.625Z","case":"DRA262610P0356","cmd":"id","args":["button_mini_drama_credit_confirm"],"el":{"id":"button_mini_drama_credit_confirm","text":"Generate","desc":"null","cls":"TextView","box":[707,1966,257,98]}}
+{"at":"2026-12-02T08:15:29.026Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:15:30.463Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:15:31.973Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:15:33.521Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:15:35.049Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1600","5"]}
+{"at":"2026-12-02T08:15:38.840Z","case":"DRA262610P0356","cmd":"id","args":["image_mini_drama_video_download"],"el":{"id":"image_mini_drama_video_download","desc":"Save to gallery","cls":"ImageView","box":[429,209,115,115]}}
+{"at":"2026-12-02T08:19:24.030Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1300","5"]}
+{"at":"2026-12-02T08:19:28.795Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1300","5"]}
+{"at":"2026-12-02T08:19:30.147Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1300","5"]}
+{"at":"2026-12-02T08:19:31.573Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1300","5"]}
+{"at":"2026-12-02T08:19:32.991Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1300","5"]}
+{"at":"2026-12-02T08:19:34.419Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1300","5"]}
+{"at":"2026-12-02T08:19:35.803Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","700","540","1300","5"]}
+{"at":"2026-12-02T08:19:43.483Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","900","540","1500","5"]}
+{"at":"2026-12-02T08:19:48.336Z","case":"DRA262610P0356","cmd":"tap","args":["250","200"],"el":{"id":"card_mini_drama_video_poster","cls":"CardView","box":[46,0,518,462],"label":"Play drama","click":{"id":"image_mini_drama_video_poster","desc":"Play drama","cls":"ImageView","box":[46,0,518,462]}}}
+{"at":"2026-12-02T08:19:58.531Z","case":"DRA262610P0356","cmd":"tap","args":["890","1681"],"el":{"desc":"Save to gallery","cls":"ImageView","box":[821,1612,138,138]}}
+{"at":"2026-12-02T08:20:34.465Z","case":"DRA262610P0356","cmd":"back","args":[]}
+{"at":"2026-12-02T08:20:41.648Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","900","540","1400","5"]}
+{"at":"2026-12-02T08:20:43.038Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","900","540","1400","5"]}
+{"at":"2026-12-02T08:20:44.537Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","900","540","1400","5"]}
+{"at":"2026-12-02T08:20:46.028Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","900","540","1400","5"]}
+{"at":"2026-12-02T08:20:47.558Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","900","540","1400","5"]}
+{"at":"2026-12-02T08:20:49.077Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","900","540","1400","5"]}
+{"at":"2026-12-02T08:20:50.614Z","case":"DRA262610P0356","cmd":"fingerdrag","args":["540","900","540","1400","5"]}
+{"at":"2026-12-02T08:20:53.665Z","case":"DRA262610P0356","cmd":"id","args":["image_mini_drama_video_download"],"el":{"id":"image_mini_drama_video_download","desc":"Save to gallery","cls":"ImageView","box":[429,165,115,115]}}
+{"at":"2026-12-02T08:22:51.455Z","case":"DRA262610P0356","cmd":"id","args":["image_mini_drama_video_download"],"el":{"id":"image_mini_drama_video_download","desc":"Save to gallery","cls":"ImageView","box":[429,1608,115,115]}}
+{"at":"2026-12-02T08:24:38.869Z","case":"DRA262611P0403","cmd":"back","args":[]}
+{"at":"2026-12-02T08:24:42.606Z","case":"DRA262611P0403","cmd":"back","args":[]}
+{"at":"2026-12-02T08:24:53.160Z","case":"DRA262611P0403","cmd":"id","args":["layout_ai_magic"],"el":{"id":"layout_ai_magic","desc":"null","cls":"LinearLayout","box":[215,2208,216,186]}}
+{"at":"2026-12-02T08:25:21.807Z","case":"DRA262611P0404","cmd":"id","args":["my_artwork_title_view"],"el":{"id":"my_artwork_title_view","desc":"null","cls":"ViewGroup","box":[287,58,266,138]}}
+{"at":"2026-12-02T08:25:53.373Z","case":"DRA262611P0404","cmd":"id","args":["ai_magic_title_view"],"el":{"id":"ai_magic_title_view","desc":"null","cls":"ViewGroup","box":[46,58,206,138]}}
+{"at":"2026-12-02T08:25:59.122Z","case":"DRA262611P0404","cmd":"scrollto","args":["Text to Image"],"el":{"id":"tv_title","text":"Text to Image","cls":"TextView","box":[557,1456,224,51],"of":8,"index":5}}
+{"at":"2026-12-02T08:25:59.932Z","case":"DRA262611P0404","cmd":"lbl","args":["Text to Image"],"el":{"id":"tv_title","text":"Text to Image","cls":"TextView","box":[557,1456,224,51]}}
+{"at":"2026-12-02T08:26:08.430Z","case":"DRA262611P0353","cmd":"id","args":["et_prompt"],"el":{"id":"et_prompt","text":"e.g. A photoreal style of a bright and colorful flower","desc":"null","cls":"EditText","box":[87,577,906,288]}}
+{"at":"2026-12-02T08:26:12.052Z","case":"DRA262611P0353","cmd":"type","args":["A bowl of red apples on a wooden table, soft morning light"]}
+{"at":"2026-12-02T08:26:15.084Z","case":"DRA262611P0353","cmd":"hidekb","args":[]}
+{"at":"2026-12-02T08:26:15.600Z","case":"DRA262611P0353","cmd":"lbl","args":["Generate image ~ 3"],"el":{"id":"tv_generate","text":"Generate image ~ 3","cls":"TextView","box":[338,2225,403,62]}}
+{"at":"2026-12-02T08:29:23.936Z","case":"DRA262611P0353","cmd":"tap","args":["843","79"],"el":{"id":"iv_credit","cls":"ImageView","box":[794,53,52,52],"click":{"id":"layout_credit","cls":"ViewGroup","box":[765,32,156,94],"label":"0"}}}
+{"at":"2026-12-02T08:29:31.421Z","case":"DRA262611P0353","cmd":"lbl","args":["Claim daily credits"],"el":{"id":"ok_button","text":"Claim daily credits","cls":"TextView","box":[116,1585,848,138]}}
+{"at":"2026-12-02T08:29:39.662Z","case":"DRA262611P0353","cmd":"back","args":[]}
+{"at":"2026-12-02T08:29:45.095Z","case":"DRA262611P0353","cmd":"id","args":["tv_generate"],"el":{"id":"tv_generate","text":"Generate image ~ 3","desc":"null","cls":"TextView","box":[338,2225,403,62]}}
+{"at":"2026-12-02T08:30:51.420Z","case":"DRA262611P0353","cmd":"tap","args":["999","69"],"el":{"id":"iv_home","cls":"ImageView","box":[965,35,69,69]}}
+{"at":"2026-12-02T08:30:55.652Z","case":"DRA262611P0353","cmd":"id","args":["layout_ai_magic"],"el":{"id":"layout_ai_magic","desc":"null","cls":"LinearLayout","box":[215,2207,216,187]}}
+{"at":"2026-12-02T08:30:58.943Z","case":"DRA262611P0353","cmd":"id","args":["my_artwork_title_view"],"el":{"id":"my_artwork_title_view","desc":"null","cls":"ViewGroup","box":[287,58,266,138]}}
+{"at":"2026-12-02T08:31:24.820Z","case":"DRA262611P0353","cmd":"tap","args":["290","975"],"el":{"id":"card_view","cls":"FrameLayout","box":[49,847,488,259],"of":2,"index":1,"label":"Dec 02","click":{"cls":"ViewGroup","box":[46,847,494,259],"label":"Dec 02"}}}
+{"at":"2026-12-02T08:31:34.399Z","case":"DRA262611P0353","cmd":"tap","args":["290","560"],"el":{"id":"card_view","cls":"FrameLayout","box":[52,325,476,476],"click":{"cls":"ViewGroup","box":[40,313,500,500]}}}
+{"at":"2026-12-02T08:31:39.766Z","case":"DRA262611P0353","cmd":"tap","args":["79","69"],"el":{"id":"iv_close","cls":"ImageView","box":[46,35,69,69]}}
+{"at":"2026-12-02T08:31:47.902Z","case":"DRA262611P0353","cmd":"tap","args":["290","560"],"el":{"id":"card_view","cls":"FrameLayout","box":[52,325,476,476],"click":{"cls":"ViewGroup","box":[40,313,500,500]}}}
+{"at":"2026-12-02T08:31:51.707Z","case":"DRA262611P0353","cmd":"back","args":[]}
+{"at":"2026-12-02T08:31:56.329Z","case":"DRA262611P0353","cmd":"tap","args":["79","69"],"el":{"id":"iv_close","cls":"ImageView","box":[46,35,69,69]}}
+{"at":"2026-12-02T08:32:05.349Z","case":"DRA262611P0353","cmd":"tap","args":["290","975"],"el":{"id":"card_view","cls":"FrameLayout","box":[49,847,488,259],"of":2,"index":1,"label":"Dec 02","click":{"cls":"ViewGroup","box":[46,847,494,259],"label":"Dec 02"}}}
+{"at":"2026-12-02T08:32:09.151Z","case":"DRA262611P0353","cmd":"back","args":[]}
+{"at":"2026-12-02T08:32:13.100Z","case":"DRA262611P0353","cmd":"tap","args":["183","515"],"el":{"id":"card_view","cls":"FrameLayout","box":[46,378,276,276],"of":2,"index":0}}
+{"at":"2026-12-02T08:32:18.436Z","case":"DRA262611P0353","cmd":"tap","args":["79","69"],"el":{"id":"iv_close","cls":"ImageView","box":[46,35,69,69]}}
+{"at":"2026-12-02T08:32:23.304Z","case":"DRA262611P0353","cmd":"tap","args":["183","515"],"el":{"id":"card_view","cls":"FrameLayout","box":[46,378,276,276],"of":2,"index":0}}
+{"at":"2026-12-02T08:32:27.147Z","case":"DRA262611P0353","cmd":"back","args":[]}
+{"at":"2026-12-02T08:32:35.123Z","case":"DRA262611P0353","cmd":"lbl","args":["Home"],"el":{"id":"tv_home","text":"Home","cls":"TextView","box":[6,2322,203,43]}}
+{"at":"2026-12-02T08:32:38.308Z","case":"DRA262611P0353","cmd":"id","args":["iv_menu"],"el":{"id":"iv_menu","desc":"null","cls":"ImageView","box":[23,46,138,138]}}
+{"at":"2026-12-02T08:32:40.895Z","case":"DRA262611P0353","cmd":"lbl","args":["My Artwork"],"el":{"id":"null","text":"My Artwork","cls":"TextView","box":[118,766,847,154]}}
+{"at":"2026-12-02T08:32:53.422Z","case":"DRA262611P0353","cmd":"wifi","args":["status"]}
+{"at":"2026-12-02T08:33:01.245Z","case":"DRA262611P0353","cmd":"back","args":[]}
+{"at":"2026-12-02T08:33:03.560Z","case":"DRA262611P0353","cmd":"lbl","args":["Home"],"el":{"id":"tv_home","text":"Home","cls":"TextView","box":[6,2322,203,43]}}

@@ -53,7 +53,8 @@ through `ebug-tr-filer` only if the user asks).
 ## Steps
 
 1. **Draft.** Write `qr-draft.json` in the run folder (shape: `scripts/qa-report.ts` › `Draft`; the product profile
-   names a filled example). One row per bug in scope, including Hold rows. `summary` is the one-line Details entry;
+   names a filled example). One row per bug in scope, including Hold rows. When the bugs were verified on several
+   phones, each row's `device` names its own phone (its Reason's first line); `env.device` lists all of them. `summary` is the one-line Details entry;
    Fail rows take `observed` and `expected` from the eBug's own Result / Expect Result, rewritten for what this
    build does. Use the decisive screenshots only (2–4 per bug), with the log excerpt for timing or charge claims.
    Never put tokens or local paths in any text, and no e-mail except the tested account on the Account line

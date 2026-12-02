@@ -1,0 +1,99 @@
+# DRA262611P0292 / P0293 — Video Enhance failure attempts on 16.9.0.2612021, SM-A5360 (R5CTB22S05Y), Stage; phone time UTC+8
+# Key lines only (session, transcode, S3 upload, apply effect, status, exceptions, balance). URLs cut at '?'.
+2026-12-02 15:36:24.814 26551 28366 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27942
+2026-12-02 15:36:35.823 26551 28366 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27942
+2026-12-02 15:36:43.298 26551 28365 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27942
+2026-12-02 15:36:43.751 26551 28365 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27942
+2026-12-02 15:36:44.027 26551 28365 E Transcode: start
+2026-12-02 15:36:54.132 26551 28365 E Transcode: finish
+2026-12-02 15:36:54.499 26551 28365 E Create session: start
+2026-12-02 15:36:55.266 26551 27566 E Create session: end
+2026-12-02 15:36:55.585 26551 27566 E Upload to S3: start
+2026-12-02 15:36:55.707 26551 28365 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27912
+2026-12-02 15:37:15.857 26551 28366 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27912
+2026-12-02 15:38:54.191 26551 26688 E AIVideoAnimeServerAPI:  exception->java.net.SocketException: Broken pipe
+2026-12-02 15:38:54.196 26551 28366 E Upload to S3: finish
+2026-12-02 15:40:10.914 26551 28367 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27912
+2026-12-02 15:40:33.749 26551 28365 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27912
+2026-12-02 15:40:42.919 26551 30725 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27912
+2026-12-02 15:40:43.345 26551 30725 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27912
+2026-12-02 15:40:43.574 26551 30725 E Transcode: start
+2026-12-02 15:40:44.485 26551 30725 E Transcode: finish
+2026-12-02 15:40:44.743 26551 28366 E Create session: start
+2026-12-02 15:40:45.352 26551 28366 E Create session: end
+2026-12-02 15:40:45.605 26551 30723 E Upload to S3: start
+2026-12-02 15:40:45.756 26551 28365 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27908
+2026-12-02 15:41:48.708 26551 26688 D AIVideoAnime:  upload response code->200
+2026-12-02 15:41:48.709 26551 28365 E Upload to S3: finish
+2026-12-02 15:41:48.710 26551 28365 E Apply Effect: start
+2026-12-02 15:41:49.099 26551 26688 D AIVideoAnime:  apply effect response code->200
+2026-12-02 15:42:03.204 26551 26688 D AIVideoAnime:  query status response code->200
+2026-12-02 15:42:03.217 26551 26551 D AIFeatureRepository: applyEffect status: Applying 0
+2026-12-02 15:42:13.459 26551 26688 D AIVideoAnime:  query status response code->200
+2026-12-02 15:42:13.464 26551 26551 D AIFeatureRepository: applyEffect status: Applying 0
+2026-12-02 15:42:23.748 26551 26688 D AIVideoAnime:  query status response code->200
+2026-12-02 15:42:23.753 26551 26551 D AIFeatureRepository: applyEffect status: Applying 0
+2026-12-02 15:43:06.492 31299 31429 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27908
+2026-12-02 15:43:07.976 31299 31611 E Apply Effect: finish
+2026-12-02 15:45:40.204 31299 31641 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27908
+2026-12-02 15:45:45.197 31299 31438 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27908
+2026-12-02 15:45:45.819 31299 31438 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27908
+2026-12-02 15:45:46.041 31299 31438 E Transcode: start
+2026-12-02 15:45:47.007 31299 31438 E Transcode: finish
+2026-12-02 15:45:47.319 31299 31641 E Create session: start
+2026-12-02 15:45:47.864 31299 31641 E Create session: end
+2026-12-02 15:45:48.086 31299 31339 E Upload to S3: start
+2026-12-02 15:45:48.462 31299 31429 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 15:46:51.597 31299 31419 D AIVideoAnime:  upload response code->200
+2026-12-02 15:46:51.598 31299 31429 E Upload to S3: finish
+2026-12-02 15:46:51.599 31299 31429 E Apply Effect: start
+2026-12-02 15:46:52.007 31299 31419 D AIVideoAnime:  apply effect response code->200
+2026-12-02 15:46:52.909 31299 31429 E Apply Effect: finish
+2026-12-02 15:47:04.983 31299 31419 E AIVideoAnimeServerAPI:  exception->java.io.IOException: Unexpected response code for CONNECT: 502
+2026-12-02 15:50:20.197 31299 31438 E Upload to S3: start
+2026-12-02 15:51:02.983 31299 31438 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 15:51:17.324 31299 31430 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 15:51:41.100 31299 31438 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 15:52:27.069 31299 31438 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 15:59:33.567 31299 31438 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 15:59:38.523 31299 31641 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:01:58.871 31299 31732 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:02:30.546 31299 31740 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:03:40.532 31299 31611 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:03:56.371 31299  3190 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:04:17.461 31299 31438 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:04:50.462 31299  3190 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:07:09.692 31299  5256 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:08:24.776  5418  5764 E Apply Effect: finish
+2026-12-02 16:08:40.464  5418  5454 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:09:12.690  5418  5454 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:09:27.793  5418  5454 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:09:28.374  5418  5454 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904
+2026-12-02 16:09:28.929  5418  5454 E Create session: start
+2026-12-02 16:09:29.552  5418  5454 E Create session: end
+2026-12-02 16:09:29.983  5418  5454 E Upload to S3: start
+2026-12-02 16:09:39.359  5418  5454 E Upload to S3: finish
+2026-12-02 16:09:39.362  5418  5454 E Apply Effect: start
+2026-12-02 16:10:32.161  5418  5770 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27834
+2026-12-02 16:10:44.864  5418  6704 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27834
+2026-12-02 16:10:45.333  5418  6704 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27834
+2026-12-02 16:10:45.540  5418  6704 E Transcode: start
+2026-12-02 16:10:46.508  5418  6704 E Transcode: finish
+2026-12-02 16:10:46.799  5418  6704 E Create session: start
+2026-12-02 16:10:47.316  5418  6704 E Create session: end
+2026-12-02 16:10:47.569  5418  6705 E Upload to S3: start
+2026-12-02 16:10:47.891  5418  5456 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27830
+2026-12-02 16:11:51.647  5418  5540 D AIVideoAnime:  upload response code->200
+2026-12-02 16:11:51.647  5418  5456 E Upload to S3: finish
+2026-12-02 16:11:51.648  5418  5456 E Apply Effect: start
+2026-12-02 16:11:52.008  5418  5540 E AIVideoAnimeServerAPI:  exception->java.io.IOException: Required SETTINGS preface not received
+2026-12-02 16:13:24.760  5418  7854 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27830
+2026-12-02 16:13:35.346  5418  7854 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27830
+2026-12-02 16:13:44.577  5418  5769 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27830
+2026-12-02 16:13:45.310  5418  5769 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27830
+2026-12-02 16:13:45.503  5418  5769 E Transcode: start
+2026-12-02 16:13:46.554  5418  5769 E Transcode: finish
+2026-12-02 16:13:46.780  5418  6704 E Create session: start
+2026-12-02 16:13:47.254  5418  6704 E Create session: end
+2026-12-02 16:13:47.447  5418  7854 E Upload to S3: start
+2026-12-02 16:13:47.597  5418  5769 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27826

@@ -1,0 +1,8 @@
+# Dedupe per OS (user, 2026-10-28): same-OS matches are left off the drafts and the review page.
+# Batch 2026-12-02-r5b: one card added to round R5 on 16.9.0.2611301 (TR261130-0104). Pool: ecl_query.py dedupe, 230
+# candidates (「AI Video Enhance」 / 「Video Enhance」, PowerDirector Mobile for Android), 2026-12-02 (dedupe-query.txt).
+# DRA242410-0142 (67 %, Close, 14.5.1 「AI Video Enhancer」, fixed in 15.1.0.2503311, RD 「Spec changed」: Back on the media
+# picker to the Launcher): a closed ticket from before the feature's 2026 update, so ISS-VEA-66 is a new card naming it
+# (user, 2026-12-02: 「Closed and failed again → new bug (old feature new update)」; dedupe.md › Closed and failing again).
+# DRA252503-0298 (50 %, Close, 15.1.0: ‹ on Recent task after 「Don't show again」 went back to the Demo page): another
+# page, not this finding. P0434 / P0234 / P0231 share only 「Add Media」: other points. No existing ticket commented on.

@@ -1,0 +1,3 @@
+-rw-rw---- 1 root everybody 36156822 2026-12-02 16:17 /sdcard/Movies/cyberlink/PowerDirector/Mini Drama/Lease_Line - 1796199430367.mp4
+-rw-rw---- 1 root everybody 36156822 2026-12-02 16:22 /sdcard/Movies/cyberlink/PowerDirector/Mini Drama/Lease_Line - 1796199742299.mp4
+-rw-rw---- 1 root everybody 35738150 2026-12-02 16:24 /sdcard/Movies/cyberlink/PowerDirector/Mini Drama/Lease_Line - 1796199858576.mp4

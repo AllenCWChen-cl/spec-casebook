@@ -39,10 +39,10 @@
     "note": "Ruled by DRA262611P0097 (BugBelong PM, Close): 「Manage」 turns Recent task into a select mode with 「Delete」 only, no separate page and no download (TC-144, TC-355, TC-361, TC-368 on 2611251). Rows to change at the next draft: TC-144's Expected Result and the 「Manage」 step of TC-355 / TC-361 / TC-368 (select + Delete). R5 (2611301): same (TC-144, TC-355, TC-361, TC-368)."
   },
   "Q-9": {
-    "state": "determined",
+    "state": "to-file",
     "by": "R5 (2026-12-01-r5-full, 16.9.0.2611301)",
     "at": "2026-12-02",
-    "note": "Existing Android ticket DRA242410-0142 (Close, fixed in 15.1.0) rules that Back on the media picker opened with 「Try It Now」 goes to the Launcher on purpose, which is what the app does (TC-021, TC-201). Back from the Result returns to Recent task (TC-155 Pass). The rows TC-021 and TC-201 still expect the Demo page and change at the next draft. R5 (2611301): also from the AI Magic Demo page: ‹ and system Back on Add Media go to the AI Magic tab (TC-352, TC-357 Fail question); the ruling stands. Rows to change at the next draft: TC-021, TC-201, TC-352, TC-357."
+    "note": "Reopened 2026-12-02 (user: 「Closed and failed again → new bug (old feature new update)」): DRA242410-0142 (Close, 14.5.1, fixed in 15.1.0, Back on the media picker to the Launcher) belongs to the old AI Video Enhancer and does not settle the 2026 update, which draws ‹ on Add Media with no arrow. On 2611301 ‹ and system Back on Add Media skip the Demo page, from the Launcher (TC-021, TC-201) and AI Magic (TC-352, TC-357). Drafted for PM with a proposal as ISS-VEA-66 in `android/ebugs/2026-12-02-r5b/`, waiting for review and filing. Back from the Result returns to Recent task (TC-155 Pass)."
   },
   "Q-10": {
     "state": "determined",

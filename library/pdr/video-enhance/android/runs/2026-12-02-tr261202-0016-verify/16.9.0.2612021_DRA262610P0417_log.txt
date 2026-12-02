@@ -1,0 +1,41 @@
+# DRA262610P0417 — 16.9.0.2612021, Sony Xperia 10 III, Stage (excerpt, MiniDrama lines)
+## Storyboard regenerate with Wi-Fi off at the image step (scene 3 fails for real)
+2026-12-02 15:56:11.028  2476 10321 D MiniDrama Log: [TOOL] tool_dispatch: TextToImage args={"aspect_ratio":"9:16","output_format":"png","prompt":"Image 1 = the current keyframe\nImage 2 = Mei\nImage 3 = Raj\nImage 4 = set: Night Market Stall Seven\n\nPreserve
+2026-12-02 15:56:11.029  2476 10321 D MiniDrama Log: Preserve the camera angle, framing, composition, and emotional beat from Image 1. Raj crouches at the counter turning the lower brass gas valve while gazing up, and Mei stands holding the bamboo steamer over
+2026-12-02 15:56:11.030  2476  2567 D MiniDrama Log: [EVENT] {"call_id":"261202_154007_5635a12f_t7_i1_d1_ai-mini-drama","ok":true,"session_id":"261202_154007_5635a12f","skill":"beat-edit","step":"prompt_1","step_call_id":"261202_154007_5635a12f_t7_i1_d1_ai-min
+2026-12-02 15:56:11.040  2476  2567 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inputs/blueprint.json","failures":[],"module":"prompts_done","pr
+2026-12-02 15:56:11.047  2476  2567 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inputs/blueprint.json","failures":[],"module":"prompts_done","pr
+2026-12-02 15:56:13.721  2476  2957 W System.err: Caused by: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+2026-12-02 15:56:13.736  2476 10317 D MiniDrama Log: [EVENT] {"call_id":"261202_154007_5635a12f_t7_i1_d1_ai-mini-drama","error":"agent_tool_dispatch('TextToImage') failed: generation_failed - Network","ok":false,"session_id":"261202_154007_5635a12f","skill":"t
+2026-12-02 15:56:13.739  2476 10317 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inputs/blueprint.json","failures":[],"media_results":[{"error":"
+2026-12-02 15:56:13.763  2476  4851 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inputs/blueprint.json","failures":[],"media_results":[{"error":"
+2026-12-02 15:56:13.796  2476 10317 D MiniDramaPerf: t46 +15.0s                        iris   event         turn_complete
+2026-12-02 15:56:13.798  2476 10317 D MiniDrama Log: [TURN] turn_complete: final_state=complete
+2026-12-02 15:56:13.828  2476 10317 E MiniDramaFail: [engine] target=beat_f09635b9 | tool=EditImageGPT2 | agent_tool_dispatch('TextToImage') failed: generation_failed - Network
+2026-12-02 15:56:13.923  2476  2476 D MiniDramaPerf: t46 +15.1s                        host   turn          turn_end                       complete stage=beat→beat
+## Regenerate Image on the failed scene, then X > Leave anyway (user stop)
+2026-12-02 15:57:42.580  2476 10317 D MiniDrama Log: [EVENT] {"call_id":"261202_154007_5635a12f_t8_i1_d1_ai-mini-drama","ok":true,"session_id":"261202_154007_5635a12f","skill":"beat-edit","step":"prom
+2026-12-02 15:57:42.580  2476  4851 D MiniDrama Log: [TOOL] tool_dispatch: TextToImage args={"aspect_ratio":"9:16","output_format":"png","prompt":"Image 1 = the current keyframe\nImage 2 = Mei\nImage 
+2026-12-02 15:57:42.580  2476  4851 D MiniDrama Log: Preserve the framing, composition, 9:16 aspect ratio, and moment from Image 1: Raj (Image 3) crouches behind the counter turning the brass gas valv
+2026-12-02 15:57:42.590  2476 10317 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inpu
+2026-12-02 15:57:42.595  2476 10317 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inpu
+2026-12-02 15:57:48.775  2476  2476 D MiniDrama Log: [TOOL] MyCreation receipt cancelled call=261202_154007_5635a12f_t8_i1_d1_ai-mini-drama_s_plan_s_routed_s_asset_routed_s_prompts_done_s_img_1 consum
+2026-12-02 15:57:48.775  2476  2476 D MiniDrama Log: [TOOL] MyCreation cancel session=261202_154007_5635a12f calls=1
+2026-12-02 15:57:48.787  2476  2476 D MiniDrama Log: [TURN] cancel_turn -> 0
+2026-12-02 15:57:48.790  2476  2476 D MiniDrama Log: [TOOL_USE] cancelled by user: 0 running
+2026-12-02 15:57:48.797  2476 10326 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inpu
+2026-12-02 15:57:48.843  2476 10317 D MiniDramaPerf: t47 +17.4s                        iris   event         turn_complete
+2026-12-02 15:57:48.846  2476 10317 D MiniDrama Log: [TURN] turn_complete: final_state=cancelled
+2026-12-02 15:57:48.846  2476 10317 D MiniDrama Log: [TURN] discarded reply after user cancel for 261202_154007_5635a12f
+2026-12-02 15:57:48.879  2476 10317 D MiniDramaPerf: t47 +17.4s–+17.5s           34ms  host   apply         apply_response                 cancelled  key=apply_response
+## (no MiniDramaFail line between 15:57:48 and 15:58:50)
+## Regenerate Image with Wi-Fi off 6 s in (real failure)
+2026-12-02 15:58:52.479  2476 10326 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inputs/blueprint.json","failures":[],"module":"asset_routed","ro
+2026-12-02 15:58:55.324  2476  2567 D MiniDrama Log: [EVENT] {"call_id":"261202_154007_5635a12f_t9_i1_d1_ai-mini-drama","error":"HTTP request to cc team gateway failed: Failed to read connection","ok":false,"session_id":"261202_154007_5635a12f","skill":"beat-e
+2026-12-02 15:58:55.329  2476  2567 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inputs/blueprint.json","failures":[],"module":"prompts_done","pr
+2026-12-02 15:58:55.341  2476  2567 D MiniDrama Log: [EVENT] {"args":{"blueprint_path":"/data/user/0/com.cyberlink.powerdirector.DRA140225_01/files/mini_drama/sessions/261202_154007_5635a12f/host_inputs/blueprint.json","failures":[],"module":"prompts_done","pr
+2026-12-02 15:58:55.370  2476 10326 D MiniDramaPerf: t47 +84.0s                        iris   event         turn_complete
+2026-12-02 15:58:55.374  2476 10326 D MiniDrama Log: [TURN] turn_complete: final_state=complete
+2026-12-02 15:58:55.406  2476 10326 E MiniDramaFail: [engine] target=beat_f09635b9 | tool=prompt | HTTP request to cc team gateway failed: Failed to read connection
+2026-12-02 15:58:55.406  2476 10326 D MiniDrama Log: [TURN] failure: HTTP request to cc team gateway failed: Failed to read connection
+2026-12-02 15:58:55.462  2476 10326 E MiniDramaFail: [scene regenerate] shot=beat_f09635b9 | HTTP request to cc team gateway failed: Failed to read connection

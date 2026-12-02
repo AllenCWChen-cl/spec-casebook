@@ -1,0 +1,40 @@
+2026-12-02 16:09:12.690  5418  5454 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904, data=[BonusItem(re
+2026-12-02 16:09:27.793  5418  5454 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904, data=[BonusItem(re
+2026-12-02 16:09:28.374  5418  5454 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=27904, data=[BonusItem(re
+2026-12-02 16:09:28.929  5418  5454 E Create session: start
+2026-12-02 16:09:29.552  5418  5454 E Create session: end
+2026-12-02 16:09:29.983  5418  5454 E Upload to S3: start
+2026-12-02 16:09:39.357  5418  5540 D ImageToVideo:  upload response code->200
+2026-12-02 16:09:39.359  5418  5454 E Upload to S3: finish
+2026-12-02 16:09:39.362  5418  5454 E Apply Effect: start
+2026-12-02 16:09:39.747  5418  5540 D ImageToVideo:  apply effect response code->200
+2026-12-02 16:09:45.006  5418  5418 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-02 16:09:50.212  5418  5418 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-02 16:09:55.436  5418  5418 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-02 16:10:00.694  5418  5418 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-02 16:10:05.919  5418  5418 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-02 16:10:11.097  5418  5418 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-02 16:10:16.301  5418  5418 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-02 16:10:17.629  5418  5540 V GetLogEventCountTask: recommenderId: InG891Cl3u4crmS3rGO03gRZ0OyPNUk866jhJuEQLOY~
+2026-12-02 16:10:26.641  5418  5540 V GetLogEventCountTask: recommenderId: InG891Cl3u4crmS3rGO03gRZ0OyPNUk866jhJuEQLOY~
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   :       Cause (1 of 1): class jkm$g: MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs 
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   :       Cause (1 of 1): class jkm$g: MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs 
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   :       Cause (1 of 1): class jkm$g: MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs 
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   :       Cause (1 of 1): class jkm$g: MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs 
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   : jkm$g(MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pri
+2026-12-02 16:10:27.850  5418  5418 W Glide   :       Cause (1 of 1): class jkm$g: MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs 
+2026-12-02 16:10:27.850  5418  5418 I Glide   : jkm$g: MediaMetadataRetriever failed to retrieve a frame without throwing, check the adb logs for .*MetadataRetriever.* pr

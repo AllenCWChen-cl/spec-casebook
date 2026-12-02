@@ -33,7 +33,18 @@ export type AtResult = { build: number; build_url: string; when: string; status:
   version?: string; note?: string; warn?: string; report_kind?: 'reportportal';
   // a ReportPortal launch: where it is, and each top-level folder of its tests (tests/<folder>) counted on its own
   launch?: { url: string; project: string; id: number; name: string }; folders?: Record<string, { id: number; total: number; pass: number; fail: number; skip: number }>; folder?: string };
-export type AtBug = { code: string; status: string; short: string };
+export type AtBug = { code: string; status: string; short: string; created?: string; build?: string };
+// The tag the team's AT filings carry is 「[AT Found]」 (eCL, e.g. 「PDR-A 16.3.5 - [AT Found] VIP Benefits: …」); 「[AT]」
+// is kept for older or shorter filings (user, 2026-12-02: the Dashboard read 0 while 70 [AT Found] tickets existed).
+export const AT_TAG = /\[AT(?: Found)?\]/i;
+/** The AT eBugs as the Dashboard counts them (user, 2026-12-02): this run's (filed since the latest build started) of
+ *  every [AT Found] ticket still open, with the totals kept for the tooltip. */
+export function atBugFigures(bugs: AtBug[] | undefined, result: AtResult | null | undefined) {
+  if (!bugs) return null;
+  const since = result?.when ? Date.parse(result.when) : NaN, tw = (t?: string) => t ? Date.parse(/[zZ]|[+-]\d\d:\d\d$/.test(t) ? t : `${t}+08:00`) : NaN;
+  const list = bugs.map(b => ({ ...b, open: isOpenStatus(b.status), run: Number.isFinite(since) && tw(b.created) >= since }));
+  return { filed: list.length, open: list.filter(b => b.open).length, run: Number.isFinite(since) ? list.filter(b => b.run).length : null, since: result?.when ?? null, list };
+}
 type Entry = { at: number; result?: AtResult; error?: string; bugs?: AtBug[]; bugs_at?: number; bugs_error?: string };
 
 const HOME = join(homedir(), '.casebook'), CACHE = join(HOME, 'at-results.json');
@@ -202,18 +213,18 @@ export async function readJenkins(src: AtSource): Promise<AtResult> {
   throw new Error('No report found');
 }
 
-/** The [AT] eBugs of a table: eCL tickets of the product's platform whose Short Description carries [AT] and the
- *  table's words (at.json `ebugs`, else its title). Reading only. */
+/** The [AT Found] eBugs of a table: eCL tickets of the product's platform whose Short Description carries [AT Found]
+ *  (or [AT]) and the table's words (at.json `ebugs`, else its title). Reading only. */
 export async function readAtBugs(feature: string, platform: string, words: string): Promise<AtBug[]> {
   const product = (() => { try { return JSON.parse(readFileSync(join(LIBRARY, feature.split('/')[0], 'product.json'), 'utf8'))?.[platform]?.ecl_product ?? ''; } catch { return ''; } })();
   const want = words.toLowerCase().split(/\s+/).filter(Boolean), out = new Map<string, AtBug>();
   // eCL's match drops the brackets, so the search asks for the words and the tag is checked here
   for (let page = 1; page <= 5; page++) {
-    const rows = await eclSearch([{ field: 'ShortDescription', match: { query: words || 'AT' } }, ...(product ? [{ field: 'ProductName', match: { query: product } }] : [])], page, 200);
+    const rows = await eclSearch([{ field: 'ShortDescription', match: { query: words || 'AT Found' } }, ...(product ? [{ field: 'ProductName', match: { query: product } }] : [])], page, 200);
     for (const r of rows) {
       const short = String(r?.ShortDescription ?? ''), low = short.toLowerCase();
-      if (!short.includes('[AT]') || !want.every(w => low.includes(w)) || (product && r?.ProductName && r.ProductName !== product)) continue;
-      out.set(String(r.BugCode), { code: String(r.BugCode), status: String(r.Status ?? ''), short });
+      if (!AT_TAG.test(short) || !want.every(w => low.includes(w)) || (product && r?.ProductName && r.ProductName !== product)) continue;
+      out.set(String(r.BugCode), { code: String(r.BugCode), status: String(r.Status ?? ''), short, created: r.CreateTime ? String(r.CreateTime) : undefined, build: r.Build ? String(r.Build) : undefined });
     }
     if (rows.length < 200) break;
     await new Promise(r => setTimeout(r, 300));
@@ -271,7 +282,7 @@ const suiteKey = (product: string, platform: string, id: string, label = '') => 
 /** A suite as the Dashboard shows it: its main build and its `also` builds (this computer's last reading). */
 export function suiteOf(product: string, platform: string, s: AtSuite) {
   const r: Entry | undefined = load()[suiteKey(product, platform, s.id)];
-  const bugs = r?.bugs ? { filed: r.bugs.length, open: r.bugs.filter(b => isOpenStatus(b.status)).length, list: r.bugs.map(b => ({ ...b, open: isOpenStatus(b.status) })) } : null;
+  const bugs = atBugFigures(r?.bugs, r?.result);
   return { id: s.id, name: s.name, platform, job: s.jenkins, result: r?.result ?? null, error: r?.error ?? null, read: r?.at ?? 0, bugs,
     also: (s.also ?? []).map(a => { const x = load()[suiteKey(product, platform, s.id, a.label)]; return { label: a.label, job: a.jenkins, result: x?.result ?? null, error: x?.error ?? null }; }) };
 }
