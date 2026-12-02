@@ -31,7 +31,7 @@ import { join } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { zhCaseText } from './lib/zh.ts';
 import { localRunMessages, syncTokens } from './lib/run-ledger.ts';
-import { H5, WEEK, W, activity, estimator, series, upper, wsum, type Series, increments, readCalibration, readSnaps, weeklyRatio, weight, type Span } from './lib/usage-estimate.ts';
+import { H5, WEEK, W, activity, inAny, estimator, series, upper, wsum, type Series, increments, readCalibration, readSnaps, weeklyRatio, weight, type Span } from './lib/usage-estimate.ts';
 import { addMsg, projectTranscripts, zero, type Msg, type U } from './token-usage.ts';
 import { withShared } from './lib/page-shared.ts';
 
@@ -49,6 +49,18 @@ const runsDir = join(base, 'runs');
 // fiveHour / weekly: account increments during the active time (Pro-%); models: message count per model ID.
 type Stat = { first: number; last: number; test: number; idle: number; gaps: number; tokens: U; models: Record<string, number>; fiveHour: number; weekly: number; covered: boolean; approx: boolean };
 const newStat = (): Stat => ({ first: Infinity, last: -Infinity, test: 0, idle: 0, gaps: 0, tokens: zero(), models: {}, fiveHour: 0, weekly: 0, covered: false, approx: false });
+
+// Each build rereads every table and results.csv, and checks thousands of token messages against thousands of
+// activity spans. Both made a warm build take about 1.3 s, so the page was slow to open and each 10 s poll was too
+// (2026-12-02). Two fixes:
+// - Parsed CSVs are kept until the file's size or mtime changes. The rows are only read, never changed.
+const csvMemo = new Map<string, { key: string; rows: Record<string, string>[] }>();
+const records = (file: string) => {
+  const s = statSync(file), key = `${s.size}:${s.mtimeMs}`, c = csvMemo.get(file);
+  if (c?.key === key) return c.rows;
+  const rows = readRecords(readFileSync(file, 'utf8')); csvMemo.set(file, { key, rows }); return rows;
+};
+// - Whether a time falls in any span is a binary search (lib/usage-estimate.ts inAny), not a scan of every span.
 
 
 function buildData() {
@@ -70,9 +82,9 @@ function buildData() {
   // Case text: the approved table, then the plan's draft for rows it does not have yet (a run plan built before
   // approval), then the other drafts (rows an older run tested that the table has since dropped).
   const csvs = [...others.map(d => join(draftsDir, d, 'draft.csv')), join(draftsDir, draft, 'draft.csv'), join(base, 'cases.csv')].filter(f => existsSync(f));
-  const cases = Object.fromEntries(csvs.flatMap(f => readRecords(readFileSync(f, 'utf8')).map(r => [r.ID, r] as const)));
+  const cases = Object.fromEntries(csvs.flatMap(f => records(f).map(r => [r.ID, r] as const)));
   // 中文 mode's case text (lib/zh.ts): the table's Chinese copy, then the drafts' for rows only a draft has
-  const zh = Object.assign({}, ...csvs.map(f => zhCaseText(f, readRecords(readFileSync(f, 'utf8')))));
+  const zh = Object.assign({}, ...csvs.map(f => zhCaseText(f, records(f))));
   const manifest = existsSync(join(base, 'manifest.json')) ? JSON.parse(readFileSync(join(base, 'manifest.json'), 'utf8')) : {};
   
   // Latest result per case across run folders, and which run folder a phase uses.
@@ -95,7 +107,7 @@ function buildData() {
     for (const m of state.matchAll(/^### (\S+)( · next (\S+) \(([^)]*)\)| · all recorded)?\n[^\n]*\n\n([\s\S]*?)(?=\n### |\s*$)/gm))
       checkpoints.push({ time: m[1].replace('T', ' ').slice(0, 16) + ' UTC', next: m[3] ? `${m[3]} (${m[4]})` : 'all recorded', text: m[5].trim().replace(/\s+/g, ' ').slice(0, 420) + (m[5].length > 420 ? '…' : ''), run: d });
     if (!ph) continue;   // older runs (before phases) don't count toward this plan
-    const rows = readRecords(readFileSync(rc, 'utf8'));
+    const rows = records(rc);
     const act = activity(join(runsDir, d), rows, ph);
     spans.push(...act.spans); idles.push(...act.idle.map(g => ({ ...g, phase: ph })));
     if (act.first !== undefined) Object.assign(stat[ph] ??= newStat(), { first: act.first, last: act.last });
@@ -115,8 +127,8 @@ function buildData() {
   const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set(Object.values(runOf)));
   const claim = new Map<string, { m: Msg; ph: string }>();
   for (const [ph, d] of Object.entries(runOf).sort((a, b) => (stat[a[0]]?.first ?? 0) - (stat[b[0]]?.first ?? 0))) {
-    const mine = spans.filter(sp => sp.phase === ph);
-    const inSpan = (m: Msg & { whole?: boolean }) => !!m.whole || mine.some(sp => m.t > sp.a && m.t <= sp.b);
+    const has = inAny(spans.filter(sp => sp.phase === ph));
+    const inSpan = (m: Msg & { whole?: boolean }) => !!m.whole || has(m.t);
     for (const m of syncTokens(join(runsDir, d, 'tokens.jsonl'), (local.get(d) ?? []).filter(inSpan))) claim.set(m.id, { m, ph });
   }
   const byPhase: Record<string, Msg[]> = {};
@@ -135,8 +147,9 @@ function buildData() {
   // the message, else the phase's first span. Their tokens count; the active time does not change (2026-11-11).
   for (const [ph, ser1] of Object.entries(ser)) {
     const mine = spans.filter(sp => sp.phase === ph).sort((a, b) => a.a - b.a); if (!mine.length) continue;
+    const has = inAny(mine);
     for (const m of ser1.msgs) {
-      if (mine.some(sp => m.t > sp.a && m.t <= sp.b)) continue;
+      if (has(m.t)) continue;
       const sp = [...mine].reverse().find(x => x.b < m.t) ?? mine[0];
       for (const s of [st(ph), st(`${ph}/${sp.seg}`)]) { addMsg(s.tokens, m); if (!m.model.startsWith('<')) s.models[m.model] = (s.models[m.model] ?? 0) + 1; }
     }
@@ -150,13 +163,14 @@ function buildData() {
   for (const key of ['fiveHour', 'weekly'] as const) for (const inc of incs[key]) {
     const pro = inc.pct * inc.mult;
     total.approx ||= inc.approx;
-    const ov = spans.map(sp => Math.max(0, Math.min(sp.b, inc.to) - Math.max(sp.a, inc.from)));
-    if (!ov.some(Boolean)) { total[key === 'fiveHour' ? 'outside5' : 'outsideW'] += pro; continue; }
-    const tw = spans.map((sp, i) => ov[i] ? wsum(ser[sp.phase] ?? empty, Math.max(sp.a, inc.from), Math.min(sp.b, inc.to)) : 0);
+    // only the spans this increment overlaps (each increment used to map over every span three times, 2026-12-02)
+    const hit = spans.filter(sp => sp.b > inc.from && sp.a < inc.to);
+    if (!hit.length) { total[key === 'fiveHour' ? 'outside5' : 'outsideW'] += pro; continue; }
+    const ov = hit.map(sp => Math.min(sp.b, inc.to) - Math.max(sp.a, inc.from));
+    const tw = hit.map(sp => wsum(ser[sp.phase] ?? empty, Math.max(sp.a, inc.from), Math.min(sp.b, inc.to)));
     const runW = tw.reduce((x, y) => x + y, 0), by = runW ? tw : ov, sum = by.reduce((x, y) => x + y, 0);
     total[key] += pro;
-    spans.forEach((sp, i) => {
-      if (!ov[i]) return;
+    hit.forEach((sp, i) => {
       for (const s of [st(sp.phase), st(`${sp.phase}/${sp.seg}`)]) { s[key] += pro * by[i] / sum; s.covered = true; s.approx ||= inc.approx; }
     });
   }
@@ -223,7 +237,7 @@ function buildData() {
   };
   const short = (s: string, n = 120) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   const data = {
-    feature: manifest.title ?? feature, version: manifest.version ?? '?', totalCases: readRecords(readFileSync(join(base, 'cases.csv'), 'utf8')).length,
+    feature: manifest.title ?? feature, version: manifest.version ?? '?', totalCases: records(join(base, 'cases.csv')).length,
     build: build || '?', unavailable: phasesFile.unavailable ?? {}, generated: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
     phases: phases.map((p: any) => ({
       id: p.id, name: p.name, current: currentIds.has(p.id), build: phaseBuild[p.id] ?? '', fromDraft: p.fromDraft ?? '',
@@ -259,12 +273,16 @@ const page = (data: unknown, live: boolean) => {
 };
 
 if (serve) {
+  // The page and its data.json are asked for together, and the first visit comes right after the build at start:
+  // a build at most 3 s old is used again rather than rebuilt (2026-12-02).
+  let fresh: { at: number; data: ReturnType<typeof buildData>['data'] } | undefined;
+  const current = () => fresh && Date.now() - fresh.at < 3000 ? fresh.data : (fresh = { at: Date.now(), data: buildData().data }).data;
   const server = createServer((req, res) => {
     try {
       const url = req.url ?? '/';
       // Build the body before writeHead: a throw must still be able to send the 500 below.
-      if (url === '/' || url.startsWith('/?')) { const body = page(buildData().data, true); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
-      if (url.startsWith('/data.json')) { const body = JSON.stringify(buildData().data); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(body); return; }
+      if (url === '/' || url.startsWith('/?')) { const body = page(current(), true); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
+      if (url.startsWith('/data.json')) { const body = JSON.stringify(current()); res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(body); return; }
       res.writeHead(404); res.end('Not found');
     } catch (e: any) { console.error(`${req.url}: ${e?.stack ?? e}`); if (res.headersSent) { res.destroy(); return; } res.writeHead(500, { 'content-type': 'text/plain' }); res.end(String(e?.message ?? e)); }
   });
@@ -273,7 +291,7 @@ if (serve) {
   server.on('listening', () => {
     console.log(`Run plan (live): http://127.0.0.1:${port}/  — Ctrl+C to stop`);
     // build once now, so the transcript scan (seconds when nothing is cached yet) is done before the first visit
-    setTimeout(() => { try { buildData(); } catch {} }, 0);
+    setTimeout(() => { try { current(); } catch {} }, 0);
     if (!lan) return;
     for (const ifs of Object.values(networkInterfaces())) for (const i of ifs ?? []) if (i.family === 'IPv4' && !i.internal) console.log(`  LAN: http://${i.address}:${port}/`);
     console.log('  Warning: --lan has no auth; anyone on this network can read the page.');

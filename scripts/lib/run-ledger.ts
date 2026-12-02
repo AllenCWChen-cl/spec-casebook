@@ -7,7 +7,7 @@
 //   tokens.jsonl: one line per assistant message (id, time, model, token counts; no text) from the sessions that name
 //   the run folder, inside its active spans. Every build adds what this machine sees; the page counts the file.
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { transcriptMessages, transcriptRuns, type Msg } from '../token-usage.ts';
 
@@ -54,7 +54,13 @@ function briefRuns(file: string): Set<string> {
   const size = statSync(file).size, c = briefMemo.get(file);
   if (c && c.size === size) return c.runs;
   const runs = new Set<string>();
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
+  // The brief is the first user line, near the top: read the first 256 KB and the whole file only when it is not
+  // there (reading every subagent transcript whole made a cold Progress build take about 2.5 s, 2026-12-02).
+  const head = (() => { const fd = openSync(file, 'r'); try { const buf = Buffer.alloc(Math.min(size, 256 * 1024)); const n = readSync(fd, buf, 0, buf.length, 0); return buf.toString('utf8', 0, n); } finally { closeSync(fd); } })();
+  const lines = head.split('\n'); if (size > 256 * 1024) lines.pop();   // the last line may be cut off
+  const firstUser = (ls: string[]) => ls.find(l => l.includes('"user"') && (() => { try { return JSON.parse(l).type === 'user'; } catch { return false; } })());
+  const brief = firstUser(lines) ?? (size > 256 * 1024 ? firstUser(readFileSync(file, 'utf8').split('\n')) : undefined);
+  for (const line of brief ? [brief] : []) {
     if (!line.includes('"user"')) continue;
     let o: any; try { o = JSON.parse(line); } catch { continue; }
     if (o.type !== 'user') continue;

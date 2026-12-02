@@ -38,7 +38,7 @@ import { isLocal } from './lib/local.ts';
 import { thumbnail } from './lib/thumbs.ts';
 import { ROOT, arg, assertIds, featureDir, readManifest, readTable, tableDir } from './lib/library.ts';
 import { activityPoints, localRunMessages, syncTokens } from './lib/run-ledger.ts';
-import { IDLE, W, activity, estimator, readCalibration, readSnaps, spanStats, weeklyRatio, weight, type Group } from './lib/usage-estimate.ts';
+import { IDLE, W, activity, inAny, estimator, readCalibration, readSnaps, spanStats, weeklyRatio, weight, type Group } from './lib/usage-estimate.ts';
 import { addMsg, projectTranscripts, zero, type Msg } from './token-usage.ts';
 import { withShared } from './lib/page-shared.ts';
 
@@ -123,10 +123,10 @@ function usageData() {
   // the calibration's basis phase, counted the way Progress counts it (its run folder's ledger inside its active spans)
   const basisDir = cal && existsSync(runsDir) ? readdirSync(runsDir).find(d => phaseOf(d) === cal.basis && rowsOf(d)) : undefined;
   const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set([...dirs, ...(basisDir ? [basisDir] : [])]));
-  const inSpans = (sp: { a: number; b: number }[]) => (m: Msg & { whole?: boolean }) => !!m.whole || sp.some(x => m.t > x.a && m.t <= x.b);
+  const inSpans = (sp: { a: number; b: number }[]) => { const has = inAny(sp); return (m: Msg & { whole?: boolean }) => !!m.whole || has(m.t); };
   const ledger = (d: string, sp: { a: number; b: number }[]) => syncTokens(join(runsDir, d, 'tokens.jsonl'), (local.get(d) ?? []).filter(inSpans(sp)));
   let basisW = cal?.basisWeightedTokens ?? 0;
-  if (cal && basisDir) { const sp = activity(join(runsDir, basisDir), rowsOf(basisDir)!, cal.basis).spans, u = zero(); for (const m of ledger(basisDir, sp)) if (inSpans(sp)(m)) addMsg(u, m); basisW = weight(u) || basisW; }
+  if (cal && basisDir) { const sp = activity(join(runsDir, basisDir), rowsOf(basisDir)!, cal.basis).spans, u = zero(), inSp = inSpans(sp); for (const m of ledger(basisDir, sp)) if (inSp(m)) addMsg(u, m); basisW = weight(u) || basisW; }
   const rate = cal && basisW ? cal.fiveHourPct * (cal.seat ?? 1) / basisW : null, wr = weeklyRatio(cal, readings), est = estimator(rate, wr.weekRatio);
   const design: Group[] = [], rode: Group[] = [], meta: any[] = [];
   for (const d of dirs) {
@@ -157,11 +157,16 @@ const page = (data: unknown) => withShared(readFileSync(join(import.meta.dirname
 
 if (serve) {
   const portArg = /^\d+$/.test(process.argv[si + 1] ?? '') ? Number(process.argv[si + 1]) : 4493;
+  // The page, data.json and usage.json are asked for together, and the first visit comes right after the build at
+  // start: a build at most 3 s old is used again rather than rebuilt (2026-12-02).
+  const files = (abs: string) => `files/${encodeURI(relative(ROOT, abs).split('\\').join('/'))}`;
+  let fresh: { at: number; data: ReturnType<typeof buildData>; usage: ReturnType<typeof usageData> } | undefined;
+  const current = () => fresh && Date.now() - fresh.at < 3000 ? fresh : (fresh = { at: Date.now(), data: buildData(files), usage: usageData() });
   const server = createServer((req, res) => {
     try {
       const url = req.url ?? '/';
       // save: whether this viewer's Save would be accepted; pages.ts turns it off for other computers on the network
-      const liveData = () => ({ ...buildData(abs => `files/${encodeURI(relative(ROOT, abs).split('\\').join('/'))}`), usage: usageData(), live: true, save: isLocal(req.socket.remoteAddress) });
+      const liveData = () => { const c = current(); return { ...c.data, usage: c.usage, live: true, save: isLocal(req.socket.remoteAddress) }; };
       if (url === '/' || url.startsWith('/?')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(page(liveData())); return; }
       // the same data alone, for the in-place update (scripts/pages.ts __check)
       if (url.startsWith('/data.json')) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(liveData())); return; }
@@ -180,7 +185,7 @@ if (serve) {
         });
         return;
       }
-      if (url.startsWith('/usage.json')) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(usageData())); return; }
+      if (url.startsWith('/usage.json')) { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(current().usage)); return; }
       // images under this feature's folder only
       const f = url.match(/^\/files\/([^?#]+)/);
       if (f) {
@@ -199,6 +204,8 @@ if (serve) {
   server.on('error', (e: any) => { if (e.code === 'EADDRINUSE' && port < portArg + 60) { port++; server.listen(port, host); } else throw e; });
   server.on('listening', () => {
     console.log(`Design (live): http://127.0.0.1:${port}/  — Ctrl+C to stop`);
+    // build once now, so the transcript scan is done before the first visit
+    setTimeout(() => { try { current(); } catch {} }, 0);
     if (!lan) return;
     for (const ifs of Object.values(networkInterfaces())) for (const i of ifs ?? []) if (i.family === 'IPv4' && !i.internal) console.log(`  LAN: http://${i.address}:${port}/`);
     console.log('  Warning: --lan has no auth; anyone on this network can read the page.');

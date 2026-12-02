@@ -192,7 +192,7 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
 .usage th { text-align: left; font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--line); white-space: normal; vertical-align: bottom }
 .usage td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap }
 .usage td.n, .usage th.n { text-align: right; font-variant-numeric: tabular-nums }
-.usage td:first-child { white-space: normal; min-width: 190px; max-width: 280px }
+.usage td:first-child { white-space: normal; min-width: 190px; max-width: 330px }
 .usage th.grp { text-align: center }
 .usage td.est { color: var(--accent); font-weight: 600 }
 .usage td.acct, .usage th.acct { color: var(--muted) }
@@ -204,6 +204,8 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
 .usage tr.sub td.est { color: var(--accent); font-weight: 400 }
 .usage .eq { display: block; font: 400 0.7rem var(--mono); color: var(--muted) }
 .usage .none { color: var(--muted); font-style: italic; font-weight: 400 }
+.usage .rode { margin: 0; color: var(--muted); font-size: 0.85rem }
+.usage .rode b { color: var(--ink); font-weight: 600 }
 .usage details.how summary { cursor: pointer; font-size: 0.85rem; color: var(--muted) }
 .usage .notes { color: var(--muted); font-size: 0.85rem; margin: 8px 0 0; display: grid; gap: 4px }
 </style>
@@ -568,9 +570,14 @@ function renderUsage() {
   const row = (label, seat, s, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${esc(seat.split(', ')[0])}${seat.includes(', ') ? `<span class="eq">${esc(seat.split(', ').slice(1).join(', '))}</span>` : ''}</td><td class="n">${hm(s.wall)}</td><td class="n">${hm(s.test)}</td><td class="n">${hm(s.idle)}${s.gaps ? `<span class="eq">${gaps(s.gaps)}</span>` : ''}</td><td class="n" title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))}${s.wt != null ? `<span class="eq">${tx('wtd', '加權')} ${tok(s.wt)}</span>` : ''}</td>`;
   const full = (label, s, cls = '', eq = true) => row(label, cls === 'sub' ? '' : seatLabel(s), s, cls) + estCells(s, eq) + acctCells(s.fiveHour, s.weekly, s.approx) + '</tr>';
   const kind = r => r.kind === 'pass' ? tx('design pass', '設計比對專跑') : tx(`casebook run${r.phase ? ` ${r.phase}` : ''}`, `測試表執行${r.phase ? ` ${r.phase}` : ''}`);
-  const caps = r => r.auto || r.hand ? tx(` · captures: ${r.auto} automatic, ${r.hand} by hand`, ` · 擷取：自動 ${r.auto}、手動 ${r.hand}`) : '';
+  const caps = r => r.auto || r.hand ? tx(` · ${r.auto} auto + ${r.hand} hand captures`, ` · 擷取：自動 ${r.auto}、手動 ${r.hand}`) : '';
   const dot = on => on ? ' <span class="live"><i></i></span>' : '';
-  const body = runs.map(r => (r.design ? full(`<b>${esc(r.id)}</b>${dot(r.live)}<span class="eq">${esc(kind(r) + caps(r))}</span><span class="eq">${esc(cbSpan(r.design.from, r.design.to, L))}</span>`, r.design)
+  // A casebook run with no design work of its own only carried automatic captures: one line under the table names
+  // them and points to Progress for their time and usage. Two rows per such run (「no design work timed yet」 and the
+  // Progress figure, not added) made the box 1.5 screens tall after four rounds (user, 2026-12-02: too big).
+  const rodeOnly = runs.filter(r => !r.design), shown = runs.filter(r => r.design);
+  const rode = rodeOnly.length ? `<p class="rode">${dot(rodeOnly.some(r => r.runLive))}${tx('Captures also rode on', '擷取圖也附帶於')} ${rodeOnly.map(r => `<b>${esc(r.phase || r.id)}</b> (${r.auto + r.hand})`).join(', ')}${tx(': casebook runs, no call of their own. Their time and usage are on ', '：測試表執行，不另外花費呼叫。其時間與用量見')}<a href="../progress/">${tx('Progress', '「進度」頁')}</a>${tx(', not added here.', '，不計入此處。')}</p>` : '';
+  const body = shown.map(r => (r.design ? full(`<b>${esc(r.id)}</b>${dot(r.live)}<span class="eq">${esc(kind(r) + caps(r))}</span><span class="eq">${esc(cbSpan(r.design.from, r.design.to, L))}</span>`, r.design)
       : `<tr><td><b>${esc(r.id)}</b><span class="eq">${esc(kind(r) + caps(r))}</span></td><td colspan="9" class="none">${tx('no design work timed yet', '尚未記錄設計比對的作業時間')}</td></tr>`)
     + (r.run ? full(`${tx('Run the captures rode on (same as Progress, not added)', '擷取圖附帶的這次執行（與「進度」頁相同，不相加）')}${dot(r.runLive)}<span class="eq">${esc(cbSpan(r.run.from, r.run.to, L))} · ${esc(seatLabel(r.run))}</span>`, r.run, 'sub', false) : '')).join('');
   const sum = k => ps.some(p => p.design[k] != null) ? ps.reduce((a, p) => a + (p.design[k] ?? 0), 0) : null;
@@ -595,9 +602,9 @@ function renderUsage() {
   const strip = ps.length ? cbUsageTiles({ ...z, tokens: z.tokens.input + z.tokens.cacheWrite + z.tokens.cacheRead + z.tokens.output, wt: sum('wt'), est5: sum('est5'), estW: sum('estW'), noTokens: ps.every(p => p.design.noTokens),
     seat: seatsOf.length === 1 ? seatsOf[0] : null, acct5: any('fiveHour'), acctW: any('weekly'), approx: ps.some(p => p.design.approx), out5: U.outside5, outW: U.outsideW, outLabel: tx('outside the design check', '設計比對以外') }, L)
     : `<span class="unone">${tx('No design work recorded yet: the figures start with the first capture or design.ts command on a run folder.', '尚未記錄設計比對的工作：數字從執行資料夾的第一張擷取圖或第一個 design.ts 指令開始。')}</span>`;
-  const when = ps.length ? `${ps.map(p => p.id).join(' + ')} · ${cbSpan(ps[0].design.from, ps.at(-1).design.to, L)}${seatsOf.length ? ` · ${seatsOf.map(m => `${m}× Pro`).join(' + ')}` : ''}${ps.some(p => p.auto || p.hand) ? ` · ${ps.map(p => caps(p).replace(/^ · /, '')).join(' · ')}` : ''}` : '';
+  const when = ps.length ? `${ps.map(p => p.id).join(' + ')} · ${cbSpan(ps[0].design.from, ps.at(-1).design.to, L)}${seatsOf.length ? ` · ${seatsOf.map(m => `${m}× Pro`).join(' + ')}` : ''}` : '';   // each run's captures are in its row
   el.innerHTML = `<div class="uh"><h2 id="usage-h">${tx('Time and plan usage · design check', '時間與方案用量 · 設計比對')}</h2>${live ? `<span class="ulive"><i></i>${tx('live', '即時')}</span>` : ''}<span class="uw">${esc(when)}</span></div>${strip}`
-    + (runs.length > 1 || runs.some(r => r.run) ? `<div class="tbl"><table>${head}<tbody>${body + outside + total}</tbody></table></div>` : '')
+    + (shown.length > 1 || shown.some(r => r.run) ? `<div class="tbl"><table>${head}<tbody>${body + outside + total}</tbody></table></div>` : '') + rode
     + `<details class="how"${usageHow ? ' open' : ''}><summary>${tx('How these figures are computed', '這些數字怎麼算')}</summary><div class="notes">${notes.join('')}</div></details>`;
   el.querySelector('details.how').ontoggle = e => { usageHow = e.target.open; };
 }

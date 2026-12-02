@@ -21,6 +21,13 @@ export function series(list: Msg[]): Series {
 }
 export const upper = (s: Series, t: number) => { let lo = 0, hi = s.msgs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (s.msgs[m].t <= t) lo = m + 1; else hi = m; } return lo; };
 export const wsum = (s: Series, a: number, b: number) => b > a ? s.pre[upper(s, b)] - s.pre[upper(s, a)] : 0;   // weight of messages in (a, b]
+/** A test of whether a time falls in any (a, b] span: a binary search over the spans merged. Scanning every span for
+ *  every message made the Progress and Design pages take over a second to build after a long run (2026-12-02). */
+export const inAny = (list: { a: number; b: number }[]) => {
+  const m: [number, number][] = [];
+  for (const sp of [...list].sort((x, y) => x.a - y.a)) { const l = m.at(-1); if (l && sp.a <= l[1]) l[1] = Math.max(l[1], sp.b); else m.push([sp.a, sp.b]); }
+  return (t: number) => { let lo = 0, hi = m.length; while (lo < hi) { const k = (lo + hi) >> 1; if (m[k][0] < t) lo = k + 1; else hi = k; } return lo > 0 && t <= m[lo - 1][1]; };
+};
 // Activity points of a run folder, as `run-log.ts time` collects them; each gap of up to 15 min is an active span,
 // labelled with the segment of the next recorded case (after the last one: "wrap-up").
 export function activity(dir: string, rows: Record<string, string>[], phase: string) {
@@ -125,7 +132,7 @@ export function spanStats(groups: Group[], snaps: Snap[], readings: Snap[], est:
   const ser = new Map(groups.map(g => [g.key, series(g.msgs)]));
   const st = new Map(groups.map(g => {
     const pts = [...g.spans.flatMap(x => [x.a, x.b]), ...g.idle.flatMap(x => [x.a, x.b])];
-    const s = { first: pts.length ? Math.min(...pts) : Infinity, last: pts.length ? Math.max(...pts) : -Infinity, test: 0, idle: 0, gaps: g.idle.length, tokens: zero(),
+    const s = { first: pts.reduce((x, y) => Math.min(x, y), Infinity), last: pts.reduce((x, y) => Math.max(x, y), -Infinity), test: 0, idle: 0, gaps: g.idle.length, tokens: zero(),
       models: {} as Record<string, number>, fiveHour: 0, weekly: 0, covered: false, approx: false };
     const m = ser.get(g.key)!;
     for (const sp of g.spans) { s.test += sp.b - sp.a;
@@ -138,11 +145,13 @@ export function spanStats(groups: Group[], snaps: Snap[], readings: Snap[], est:
   for (const [key, dur] of [['fiveHour', H5], ['weekly', WEEK]] as const) for (const inc of increments(snaps, key, dur)) {
     const pro = inc.pct * inc.mult;
     out.approx ||= inc.approx;
-    const ov = all.map(sp => Math.max(0, Math.min(sp.b, inc.to) - Math.max(sp.a, inc.from)));
-    if (!ov.some(Boolean)) { out[key === 'fiveHour' ? 'outside5' : 'outsideW'] += pro; continue; }
-    const tw = all.map((sp, i) => ov[i] ? wsum(ser.get(sp.key)!, Math.max(sp.a, inc.from), Math.min(sp.b, inc.to)) : 0);
+    // only the spans this increment overlaps (each used to map over every span three times, 2026-12-02)
+    const hit = all.filter(sp => sp.b > inc.from && sp.a < inc.to);
+    if (!hit.length) { out[key === 'fiveHour' ? 'outside5' : 'outsideW'] += pro; continue; }
+    const ov = hit.map(sp => Math.min(sp.b, inc.to) - Math.max(sp.a, inc.from));
+    const tw = hit.map(sp => wsum(ser.get(sp.key)!, Math.max(sp.a, inc.from), Math.min(sp.b, inc.to)));
     const by = tw.some(Boolean) ? tw : ov, sum = by.reduce((x, y) => x + y, 0);
-    all.forEach((sp, i) => { if (!ov[i]) return; const s = st.get(sp.key)!; s[key] += pro * by[i] / sum; s.covered = true; s.approx ||= inc.approx; });
+    hit.forEach((sp, i) => { const s = st.get(sp.key)!; s[key] += pro * by[i] / sum; s.covered = true; s.approx ||= inc.approx; });
   }
   const rows = new Map(groups.map(g => {
     const s = st.get(g.key)!;

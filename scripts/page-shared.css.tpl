@@ -33,7 +33,7 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); mar
 .ubox .ulive i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: cbpulse 1.6s ease-in-out infinite }
 @keyframes cbpulse { 50% { opacity: 0.25 } }
 @media (prefers-reduced-motion: reduce) { .ubox .ulive i { animation: none } }
-.ustrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px }
+.ustrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 10px }   /* five tiles on one row at page width */
 .ut { background: var(--chip-bg); border-radius: 6px; padding: 8px 12px 10px; display: grid; gap: 2px; align-content: start; min-width: 0 }
 .ut .ul { font-size: 0.82rem; color: var(--muted) }
 .ut .uv { font: 700 1.55rem/1.2 var(--display); font-variant-numeric: tabular-nums }

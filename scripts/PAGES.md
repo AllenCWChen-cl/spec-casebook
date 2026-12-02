@@ -94,5 +94,7 @@ here, dated. Every page is also held to `.claude/skills/spec-casebook/references
   load in the background behind a small copy; only Design's screen cards use the small copy itself.
 - **Usage table stays on top (user, 2026-11-06).** Progress and Design open with the time and plan usage, clear and
   visible on entering the page: make it more compact, never collapse it or move it below the content.
+  Design's table lists only runs with design work; casebook runs that only carried captures share one line pointing to
+  Progress, and the five usage tiles sit on one row (user, 2026-12-02: the box had grown to 1.5 screens).
 - **Page layout (user, 2026-11-06).** Every tab has the same page width and side gutter (`--gutter` in
   `scripts/page-shared.css.tpl`); Results shows each case in full by default, with Compact list as the option.
