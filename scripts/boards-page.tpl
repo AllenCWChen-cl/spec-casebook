@@ -69,6 +69,16 @@ a, button, select, input, label { touch-action: manipulation }
 .cb-tabs .sl { color: var(--slash); font-size: 20px; line-height: 1; font-weight: 400 }
 .cb-tabs select { appearance: none; -webkit-appearance: none; field-sizing: content; height: 32px; padding: 0 28px 0 8px; border: 0; border-radius: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10'/%3E%3C/svg%3E") no-repeat right 8px center; font-weight: 500; cursor: pointer; max-width: 100% }
 .cb-tabs select:hover { background-color: var(--hover) }
+/* hover menus on the product and platform switches (user, 2026-12-02): with a mouse, resting on a switch opens its
+   list at once and a click switches; the select underneath stays for keyboard, touch and screen readers */
+.cb-tabs .crumb { position: relative }
+.cb-tabs .hmenu { display: none; position: absolute; top: 100%; left: 16px; z-index: 30; min-width: 160px; margin: 0; padding: 8px 0 0; list-style: none }
+.cb-tabs .hmenu > div { padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel) }
+.cb-tabs .hmenu button { display: block; width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; text-align: left; font-weight: 400; white-space: nowrap; cursor: pointer }
+.cb-tabs .hmenu button:hover { background: var(--hover) }
+.cb-tabs .hmenu button[aria-current="true"] { font-weight: 600; background: var(--sel) }
+.cb-tabs .hmenu button:disabled { color: var(--muted); opacity: .5; cursor: default; background: none }
+@media (hover: hover) and (pointer: fine) { .cb-tabs .crumb:hover .hmenu:not(.shut) { display: block } }
 .cb-tabs .cb-note { color: var(--muted); font-size: 13px; font-weight: 400; opacity: 1 }
 .cb-tabs a.cb-set { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink) }
 .cb-tabs a.cb-set:hover { background: var(--hover); color: var(--ink) }
@@ -163,7 +173,7 @@ footer { color: var(--muted); font-size: 13px; margin-top: 24px }
 </style>
 </head>
 <body>
-<nav class="cb-tabs" aria-label="Casebook"><b>Casebook</b><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="prods"></select></span><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="plats"></select></span><span class="cb-note">__NOTE__</span><a class="cb-set" href="/settings/" data-en="Settings" data-zh="設定">Settings</a><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<nav class="cb-tabs" aria-label="Casebook"><b>Casebook</b><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="prods"></select><div class="hmenu" id="prods-h" aria-hidden="true"></div></span><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="plats"></select><div class="hmenu" id="plats-h" aria-hidden="true"></div></span><span class="cb-note">__NOTE__</span><a class="cb-set" href="/settings/" data-en="Settings" data-zh="設定">Settings</a><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <div class="nav2"><div class="tabs" id="tabs" role="tablist"></div></div>
 <h1 id="t"></h1>
 <div class="bar"><input id="q" type="search" autocomplete="off"><select id="fver"></select><select id="sort"></select></div>
@@ -397,6 +407,7 @@ function render() {
   const nPlat = pl => mine.filter(x => x.p.platform === pl).length;
   if (!nPlat(VIEW.plat)) VIEW.plat = mine.length ? [...PLATS].sort((a, b) => nPlat(b) - nPlat(a))[0] : '';
   $('plats').innerHTML = (VIEW.plat ? '' : `<option value="" selected disabled hidden>${tx('No platform yet', '尚無平台')}</option>`) + PLATS.map(pl => `<option value="${pl}"${VIEW.plat === pl ? ' selected' : ''}${nPlat(pl) ? '' : ' disabled'}>${platName(pl)}</option>`).join('');
+  hoverMenu('prods'); hoverMenu('plats');
   const platted = mine.filter(x => x.p.platform === VIEW.plat), nAt = platted.filter(isAt).length;
   $('tabs').innerHTML = [['runs', tx('Agentic runs', 'Agent 執行'), platted.length - nAt, tx('Tables tested by the agent, waiting for their conversion to AT', '由 Agent 測試、待轉成 AT 的表格')], ['at', tx('Regression (AT)', '回歸測試（AT）'), nAt, tx('Tables converted to automated tests', '已轉成自動化測試的表格')]]
     .map(([id, label, n, tip]) => `<button type="button" role="tab" id="tab-${id}" data-tab="${id}" aria-controls="list" aria-selected="${VIEW.tab === id}" tabindex="${VIEW.tab === id ? 0 : -1}" title="${cbEsc(tip)}">${label}</button>`).join('');
@@ -477,6 +488,17 @@ $('tabs').onkeydown = e => {
   const j = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: all.length - 1 }[e.key]; if (j === undefined) return;
   e.preventDefault(); VIEW.tab = all[(j + all.length) % all.length].dataset.tab; keep(); render(); $(`tab-${VIEW.tab}`).focus();
 };
+// the hover menu mirrors its select's options; a click sets the select and fires its change, then the menu stays shut
+// until the pointer leaves the switch
+function hoverMenu(id) {
+  const sel = $(id), m = $(id + '-h');
+  m.innerHTML = '<div>' + [...sel.options].filter(o => !o.hidden).map(o => `<button type="button" tabindex="-1" data-v="${cbEsc(o.value)}"${o.selected ? ' aria-current="true"' : ''}${o.disabled ? ' disabled' : ''}>${cbEsc(o.textContent)}</button>`).join('') + '</div>';
+}
+for (const id of ['prods', 'plats']) {
+  const m = $(id + '-h');
+  m.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; m.classList.add('shut'); if ($(id).value !== b.dataset.v) { $(id).value = b.dataset.v; $(id).dispatchEvent(new Event('change')); } };
+  m.parentElement.addEventListener('mouseleave', () => m.classList.remove('shut'));
+}
 $('plats').onchange = () => { VIEW.plat = $('plats').value; keep(); render(); };
 $('prods').onchange = () => { VIEW.prod = $('prods').value; VIEW.ver = ''; keep(); render(); };
 $('fver').onchange = () => { VIEW.ver = $('fver').value; keep(); render(); };

@@ -45,6 +45,9 @@ here, dated. Every page is also held to `.claude/skills/spec-casebook/references
   icon) is loaded from a third party, and the Geist fonts are only named. Other pages keep the shared palette. The list
   also holds Vercel's interface guidelines (user, 2026-11-27): 4px grid, keyboard tabs, 24px / 44px touch targets,
   16px fields on a phone, visible labels over hover tips, the view in the address, undo instead of a confirm box.
+- **Switches open on hover (user, 2026-12-02).** With a mouse, resting the pointer on the product or platform switch
+  opens its list at once (a platform with no table dimmed) and one click switches. The select underneath stays for
+  keyboard, touch and screen readers (`hoverMenu` in `scripts/boards-page.tpl`).
 - **Dashboard columns, AT states and the AT tab (user, 2026-11-27).** Cases is its own column on Agentic runs (not under
   the feature's name); a visit without a view in its address lands on PowerDirector · Android. Each table's AT menu is
   Waiting, Mark as AT or **Not AT-capable** (stays on Agentic runs; `regression.json` `"state": "na"`, `regression.ts
