@@ -27,7 +27,7 @@
 // accepted from this computer.
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync, watch } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, watch } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join, relative, sep } from 'node:path';
@@ -41,6 +41,7 @@ import { readRegression, setRegression } from './lib/regression.ts';
 import { readRecords } from './lib/csv.ts';
 import { atReading, readAtSources, refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
+import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
 import { SEAT_PRESETS, readSettings, seatAt, setSeat, settingsFile } from './lib/settings.ts';
@@ -146,6 +147,27 @@ if (arg('passcode') && !lan) console.log('--passcode only applies with --lan: th
 const passcode = lan ? arg('passcode') ?? makePasscode() : null, session = passcode ? sessionOf(passcode) : '', tries = attempts();
 const clean = () => { const { files, bytes } = housekeeping(); if (files) console.log(`Cleared ${files} old page files (${Math.round(bytes / 1e6)} MB).`); };
 clean(); setInterval(clean, 24 * 3_600_000).unref();
+// The Kanban roadmap is read again by itself (user, 2026-12-02): every product with product.json › roadmap, when its
+// last read here is 6 hours old (1 hour after a failed read), checked every 30 minutes; GM dates, items and features'
+// versions then follow the sheet without anyone running scripts/roadmap.ts. A change to the files reaches open pages
+// like any library change.
+let roadmapBusy = false;
+const roadmaps = async () => {
+  if (roadmapBusy) return; roadmapBusy = true;
+  try {
+    const seen = roadmapChecked(), products = (() => { try { return readdirSync(LIBRARY, { withFileTypes: true }).filter(d => d.isDirectory() && roadmapConfig(d.name)).map(d => d.name); } catch { return []; } })();
+    for (const p of products) {
+      const last = seen[p], wait = last?.error ? 3_600_000 : 6 * 3_600_000;
+      if (last && Date.now() - Date.parse(last.at) < wait) continue;
+      try {
+        const r = await updateRoadmap(p); markChecked(p);
+        const moved = r.features.filter(f => f.to).map(f => `${f.feature} ${f.platform} → ${f.to}`);
+        if (r.changed || r.features.length) console.log(`Roadmap ${p}: ${[r.changed ? 'releases updated' : '', ...r.added.map(x => `+ ${x}`), ...r.moved, ...moved].filter(Boolean).join('; ')}`);
+      } catch (e) { markChecked(p, String((e as Error).message)); console.log(`Roadmap ${p}: not read (${(e as Error).message})`); }
+    }
+  } finally { roadmapBusy = false; }
+};
+setTimeout(roadmaps, 5_000).unref(); setInterval(roadmaps, 30 * 60_000).unref();
 
 // Live updates (user, 2026-10-29; in place, 2026-11-05). `stamp` changes whenever what a page shows may have changed
 // (a file under the feature), `codeStamp` when the scripts did (the pages restarted). They are pushed to the tab bar

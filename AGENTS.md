@@ -63,7 +63,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
 - **Ended tickets: read why (user, 2026-11-27).** A cancelled, declined or closed dedupe match is judged by why it
   ended, from its eBug comments (`TSR.EbugComments`, printed by `ecl_query.py dedupe`): wrongly filed → the refiled
   ticket; a ruling → dropped unless a newer spec contradicts it; fixed / not reproducible → a card only if it
-  reproduces now; no reason → a card for the reviewer (`ebug-tr-filer/references/dedupe.md`). The add-comment API
+  reproduces now; no reason → a card for the reviewer (`ebug-tr-filer/references/dedupe.md`).
+  **Closed and failed again (user, 2026-12-02):** a closed ticket from before the feature's newest update (old
+  feature, new update) never stands in for a failure today: the row is a new card naming it, ruling or not
+  (DRA242410-0142 on Video Enhance; `dedupe.md` › *Closed and failing again on an updated feature*). The add-comment API
   stays blocked by the rule below (`ALLOW_ECL_COMMENT=1` only when it is lifted).
 - **Dedupe per OS (user, 2026-10-28).** A ticket on the other OS never makes a finding a duplicate; a same-OS match is
   left off the drafts and review page (kept only in `dedupe.txt`), unless that ticket is **closed** and the bug is
@@ -221,6 +224,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   own phase (user, 2026-11-24)**, run on request and never in a full run; Android translations are read from the
   build's APK (`scripts/mui-strings.ts`, no phone), the phone walks each language for truncation (iOS: translation
   too) and starts no new task.
+- **What the repo can do (user, 2026-12-02).** `/capabilities` lists every capability with what it needs (information,
+  sign-ins and permissions, equipment, what stays the person's) and this computer's readiness
+  (`scripts/capabilities.ts`), then asks what the person wants to do. A new or changed skill updates its card, the
+  script's `CAPS` and README › *Skills* (`capabilities/SKILL.md`).
 - **Tables to AT (user, 2026-12-01).** A finished Android table is converted with the `at-conversion` skill
   (`scripts/at.ts`): the user picks P1, P2, P3 or a combination (ask when not said, and whether failed cases are
   included); the cases become a checklist in the team's sheet format (their 「PDR-A SFT.xlsx」: one sheet per feature,
@@ -310,6 +317,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   without asking; say the file name and size in chat, then check the MD5 (`run-android.md`, `fixtures.md`).
 - **Phone fixtures (2026-10-27).** What a run needs on the phone or account is in
   `library/<product>/<feature>/<platform>/fixtures.md`.
+- **Roadmap from Kanban (user, 2026-12-02).** GM dates, roadmap items and the version a feature belongs to come from the
+  Kanban sheet (`product.json` › `roadmap`), read by the pages server every 6 hours or `node scripts/roadmap.ts all
+  fetch`; never hand-edit `releases.json`, and fix a feature's `release.json` only where the script reports an item it
+  cannot match (`scripts/PAGES.md`).
 - **Pages shown to the user (user, 2026-11-12).** A table or run page the user should see opens from the local pages
   server (`node scripts/pages.ts`) in the browser pane, never as a `file://` copy; the agent's own look at a page uses
   `get_page_text` / `read_page` on that server, or a tab it closes again before the turn ends.
@@ -343,6 +354,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   with nothing stranded, visible hierarchy, filter options scoped to their parent, every number labelled, quiet by
   default. Judge the screenshot as a designer would; fix and look again
   (`spec-casebook/references/page-checks.md`).
+- **Every dropdown opens on hover (user, 2026-12-02).** On every page, resting the mouse on a dropdown opens its list
+  and one click chooses; pages use native `<select>`s and the shared `scripts/hover-menu.js.tpl`, never a list of
+  their own (`scripts/PAGES.md`, `page-checks.md`).
 - **Usability and HTML standards (user, 2026-12-02).** Every page, artifact and template is also held to published
   standards: Nielsen's 10 heuristics (with Shneiderman's golden rules) for the reader's task, the WHATWG HTML standard
   for markup, WCAG 2.2 AA for access (contrast 4.5:1, nothing by colour alone, keyboard-only use, 200 % zoom and

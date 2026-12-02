@@ -39,6 +39,12 @@ made or changed, and judged from the screenshot as a designer would, not only as
 - **One control style per kind of choice.** Choosing one of a few views is tabs; a secondary either/or beside them is
   one small switch; filters and sort are all the same control (menus, or all chips, never a mix) at the same height,
   radius and font. No more than two navigation styles on a page.
+- **Every dropdown opens on hover (user, 2026-12-02).** With a mouse, resting the pointer on any `<select>` (filters,
+  sort, switches, a row's menu) opens its options under it at once, option groups as small headings and the chosen one
+  marked; one click chooses. Use a native `<select>` and nothing else: a page built with `lib/page-shared.ts` gets this
+  from `scripts/hover-menu.js.tpl` by itself, and a page built another way inlines `hoverMenuJs()` (as
+  `ebug-review.ts` does). Never build a page's own hover list, and never replace the select: it stays for keyboard,
+  touch and screen readers. `data-nohover` opts one out, only with a reason.
 - **A toolbar is one line that reads left to right** in the order people decide (what, which, how sorted, search).
   No control is stranded alone on a line or pushed to the far edge away from the ones it belongs with; when the line
   must wrap (a phone), the controls stack at full width with their labels in one column.

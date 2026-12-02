@@ -393,6 +393,11 @@ skill copies are needed.
 
 ## Using the casebook
 
+**Not sure where to start?** Type `/capabilities` (or ask "what can you do?"): the agent lists everything this repo
+does, what each capability needs from you (files, sign-ins, permissions, a phone), whether this computer is ready for
+it, and asks what you want to do. The readiness check alone is `node scripts/capabilities.ts` (`<id>` for one
+capability, `--json`).
+
 Typical requests:
 
 | You want to… | Say something like… |
@@ -542,7 +547,11 @@ questions, the MUI phase, the design check and AT; every figure opens the exact 
 question panel of Cases), and a total line closes each group. MUI rows, MUI runs and MUI eBugs are left out of cases,
 results and eBugs: they show in the MUI column only, and [UI] eBugs under Design. 「Refresh eBugs」 on a version group
 reads the eBugs' current status from eCL (from any computer on the page; a few seconds per group, one read at a time). Every feature
-is listed under the version the Kanban roadmap puts it in (`release.json` in the feature folder); a run on another version says so
+is listed under the version the Kanban roadmap puts it in (`release.json` in the feature folder); the roadmap's GM dates and
+items (`library/<product>/releases.json`) are read from the Kanban sheet by the pages server every few hours, or now with
+`node scripts/roadmap.ts all fetch` (`--dry-run` to see what would change), which also moves a feature's `release.json`
+when the sheet moves or renames its items. Versions run newest first and only the next GM is open; the Version menu's 「Next 2 GMs」… (each only when it adds a version) add
+the next upcoming versions on top, and a version opened or folded stays so in that browser. Every dropdown opens on hover. A run on another version says so
 under its date, and each version's header says how many of its cases have been run, of the cases created. A question a filed eBug already
 carries shows as filed, not open. On this computer 「Mark as AT」 on a line moves the table into Regression (or `node scripts/regression.ts <feature>
 <ios|android|pc|mac|both>`; the mark is `regression.json` in the feature folder). A feature's name opens on the tab you left it on. Design cards use small copies; comparisons, crops and Coverage boards are always the full image,
@@ -719,6 +728,10 @@ Using `library/pdr/ai-mini-drama/` as the example:
 | `ebug-draft-generator` | eBug drafts from failed cases (shared eBug rules first, then the product's profile) |
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance), beside the casebook or on its own |
+| `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
+| `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
+| `at-conversion` | A finished Android table → AT checklist in the team's sheet format and pytest code |
+| `capabilities` | `/capabilities`: what the repo can do, what each capability needs, and whether this computer is ready |
 
 `spec-casebook/SKILL.md` holds the workflow; the details sit in `references/` (reading the spec, analysis, file
 formats, runs on iPhone and Android, eBugs) and are read only when a task needs them, so a run segment does not load
@@ -735,6 +748,7 @@ All scripts run from the repository root with `node scripts/<name>.ts`. In the u
 | Script | What it does |
 | --- | --- |
 | `status.ts` | Lists every approved table and open draft |
+| `capabilities.ts` | What this computer is ready for: each capability Ready, or what is missing and how to fix it (`<id>`, `--json`); reading only |
 | `fingerprint.ts <feature> <platform> <files…>` | Compares spec files with the approved table: NEW, SAME or CHANGED |
 | `add-spec.ts <feature> <files…>` | Copies a spec set into `library/<product>/<feature>/specs/<date>/` |
 | `new-draft.ts <feature> <platform> --title "<Name>" <files…>` | Starts a draft and records its spec set |

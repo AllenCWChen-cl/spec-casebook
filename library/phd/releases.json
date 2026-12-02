@@ -1,9 +1,268 @@
 {
- "_note": "The GM date of each app version, per platform, from the Kanban roadmap (user, 2026-11-26): the date on the release's own row of the sheet. The Dashboard shows it beside the version. A snapshot (the sheet needs a Google sign-in): update it when the roadmap moves a date or adds a version. Each release also lists its roadmap items (priority, category, title as on the sheet; user, 2026-11-27): the Dashboard shows the next version's items that no feature table covers yet.",
+ "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PhDM Roadmap",
- "read": "2026-11-27",
+ "read": "2026-12-02",
  "releases": [
+  {
+   "platform": "android",
+   "version": "20.8.0",
+   "gm": "2025-12-03"
+  },
+  {
+   "platform": "android",
+   "version": "20.8.5",
+   "gm": "2025-12-12"
+  },
+  {
+   "platform": "android",
+   "version": "20.8.7",
+   "gm": "2025-12-19"
+  },
+  {
+   "platform": "android",
+   "version": "20.9.0",
+   "gm": "2026-01-07"
+  },
+  {
+   "platform": "android",
+   "version": "20.10.0",
+   "gm": "2026-02-04"
+  },
+  {
+   "platform": "android",
+   "version": "20.11.0",
+   "gm": "2026-03-10"
+  },
+  {
+   "platform": "android",
+   "version": "20.12.0",
+   "gm": "2026-04-01"
+  },
+  {
+   "platform": "android",
+   "version": "20.12.2",
+   "gm": "2026-04-22"
+  },
+  {
+   "platform": "android",
+   "version": "20.12.4",
+   "gm": "2026-05-06"
+  },
+  {
+   "platform": "android",
+   "version": "20.13.0",
+   "gm": "2026-05-20"
+  },
+  {
+   "platform": "android",
+   "version": "20.13.5",
+   "gm": "2026-06-03"
+  },
+  {
+   "platform": "android",
+   "version": "20.13.7",
+   "gm": "2026-06-22"
+  },
+  {
+   "platform": "android",
+   "version": "20.14.0",
+   "gm": "2026-07-01"
+  },
+  {
+   "platform": "android",
+   "version": "20.15.0",
+   "gm": "2026-08-05"
+  },
+  {
+   "platform": "android",
+   "version": "20.16.0",
+   "gm": "2026-08-26"
+  },
+  {
+   "platform": "android",
+   "version": "20.16.5",
+   "gm": "2026-09-16",
+   "items": [
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Creative Studio: support model list (CMS config) & add GPT Image 2.5"
+    },
+    {
+     "priority": "1",
+     "category": "Google",
+     "title": "Google Review: Remote config premium access for specific account"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Group Shot: add tag check for app review"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Review mode config: remove I2V custom"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Edit Room: Optimize feature order - Cinematic Reel Creator (CineStory)"
+    },
+    {
+     "priority": "2",
+     "category": "RD",
+     "title": "Upgrade Firebase API Key"
+    }
+   ]
+  },
+  {
+   "platform": "android",
+   "version": "20.17.0",
+   "gm": "2026-10-07",
+   "items": [
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Edit Agent (Edit by Chat) Phase 2: Support I2V, Change IRIS to GPT-6 Luna, Xpromo PDRM"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Expand: Upgrade to Qwen & move into Crop Rotate"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Replace: custom prompt upgrade to GPT image 2"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Headshot V3 (GPT Image 2.5 Sunburst)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image to Video: Add inspiration"
+    },
+    {
+     "priority": "1",
+     "category": "Video",
+     "title": "【Release】Support Video Editing (add text/music/stickers) in CineStory, I2V, AI Edit Agent, Motion Swap"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Halloween: Content Collection Page (PM+MX+Content)"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Content Reward: Trick or Treat & Bingo game after Halloween content generation"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Save Page: Xpromo PDR App after video generation"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Content Thumbnails support AI localization (Indonesia)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Refine Prompt input dialog size and behavior"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "App Support New Languages (Swedish, Danish, Norwegian, Ukrainian)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Filter: Apply user's image as thumbnails"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Save Page: Refine social media order & add a \"Photo/ Video Saved\" toast"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Image to Video: Move generate button into model list & add a Quick-return button"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Creative Studio: support model list (CMS config)"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Portrait: Move AI Glow Up into Beautify"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Photopicker optimization: remember user's last opend photo"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Artwork: update timeout messages for video features & optimize thumbnail for processing status"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Cinematic Reel Creator: add photo tips for each template"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Group Shot: add tag check for app review"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Launcher: support customize deeplink of \"view all\""
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Task Center Wording Refinement"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Image to Video: model list handle h265 cases"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "I2V & I2I Model List set up free/paid models"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Optimize Rating Dialog (UX+MX)"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Premium IAP: Increase Price Font Size"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Halloween: Creative Studio content mask"
+    }
+   ]
+  },
   {
    "platform": "android",
    "version": "20.18.0",
@@ -109,7 +368,7 @@
     {
      "priority": "1",
      "category": "MX",
-     "title": "Yearly & Monthly SKU & UI text adjustment  (300 credits -> 100 credits)"
+     "title": "Yearly & Monthly SKU & UI text adjustment (300 credits -> 100 credits)"
     }
    ]
   },
@@ -121,7 +380,7 @@
     {
      "priority": "1",
      "category": "Photo",
-     "title": "Batch editing: AI enhance, crop & rotate, adjustments"
+     "title": "Batch Editing Phase 1: AI enhance, crop & rotate, adjustments"
     },
     {
      "priority": "1",
@@ -210,6 +469,11 @@
     },
     {
      "priority": "2",
+     "category": "UX",
+     "title": "Swipe Collage: support Adjustment & Filter in canvas"
+    },
+    {
+     "priority": "2",
      "category": "RD",
      "title": "Log events: AP send data to Uma for Mixpanel sunset project"
     }
@@ -267,12 +531,12 @@
     {
      "priority": "1",
      "category": "Photo",
-     "title": "Batch editing: add text, filter, backgound, sticker"
+     "title": "Batch Editing Phase 2: support Text, Filter, Backgound, Stickers"
     },
     {
      "priority": "1",
      "category": "Photo",
-     "title": "Swipe Collage: support Custom & Cutout when adding image (TBD)"
+     "title": "Swipe Collage: support Custom & Cutout when adding image"
     },
     {
      "priority": "1",
@@ -292,12 +556,17 @@
     {
      "priority": "2",
      "category": "UX",
+     "title": "Artwork: proccessing tasks should be shown in Recent category"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
      "title": "Batch editing UX Refinement"
     },
     {
      "priority": "2",
      "category": "UX",
-     "title": "Swipe Collage: support Adjustment & Filter in canvas"
+     "title": "Swipe Collage: support animated thumbnails"
     },
     {
      "priority": "2",
@@ -307,12 +576,7 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "VIP UI differ in Launcher"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "AI Replace: text prompt mode quality"
+     "title": "GAI features add alpha detection & reminder dialog"
     },
     {
      "priority": "2",
@@ -322,7 +586,7 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "Filter: add favorite UI UX optimzation"
+     "title": "Filter: UI/UX optimzation"
     }
    ]
   },
@@ -358,6 +622,11 @@
     },
     {
      "priority": "2",
+     "category": "GAI",
+     "title": "LLM Celebrity check for TTI"
+    },
+    {
+     "priority": "2",
      "category": "UX",
      "title": "Sticker: UIUX optimization"
     },
@@ -377,7 +646,720 @@
    "platform": "android",
    "version": "20.22.0",
    "gm": "2027-04-07",
-   "items_note": "The sheet lists the long-range backlog under this version; not copied."
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Adjustment: supports AI Masking (SAM)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Edit Agent (Edit by Chat) Phase 5: support TTV"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image Harmonization for Background replacement"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Credit System: add Lucky Draw for high-value users"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Foldable Phone Support (Google Play Requirement)"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "Auto Straighten"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Hair volume: upgrade to Gemini 3 & feature room UIUX optimization (including Hairstyle, Hair volume)"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Edit room: adjust the animation for entering feature, phase 2"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.8.5",
+   "gm": "2025-12-10"
+  },
+  {
+   "platform": "ios",
+   "version": "20.8.7",
+   "gm": "2025-12-19"
+  },
+  {
+   "platform": "ios",
+   "version": "20.9.0",
+   "gm": "2025-12-29"
+  },
+  {
+   "platform": "ios",
+   "version": "20.10.0",
+   "gm": "2026-01-30"
+  },
+  {
+   "platform": "ios",
+   "version": "20.11.0",
+   "gm": "2026-03-04"
+  },
+  {
+   "platform": "ios",
+   "version": "20.12.0",
+   "gm": "2026-03-25"
+  },
+  {
+   "platform": "ios",
+   "version": "20.12.1",
+   "gm": "2026-04-21"
+  },
+  {
+   "platform": "ios",
+   "version": "20.12.2",
+   "gm": "2026-05-06"
+  },
+  {
+   "platform": "ios",
+   "version": "20.13.0",
+   "gm": "2026-05-13"
+  },
+  {
+   "platform": "ios",
+   "version": "20.13.5",
+   "gm": "2026-06-03"
+  },
+  {
+   "platform": "ios",
+   "version": "20.13.6",
+   "gm": "2026-06-18"
+  },
+  {
+   "platform": "ios",
+   "version": "20.14.0",
+   "gm": "2026-06-24"
+  },
+  {
+   "platform": "ios",
+   "version": "20.14.1",
+   "gm": "2026-07-02"
+  },
+  {
+   "platform": "ios",
+   "version": "20.15.0",
+   "gm": "2026-07-29"
+  },
+  {
+   "platform": "ios",
+   "version": "20.16.0",
+   "gm": "2026-08-26"
+  },
+  {
+   "platform": "ios",
+   "version": "20.16.1",
+   "gm": "2026-09-09",
+   "items": [
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Refine Free Trial Page after Opening Intro"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Save Page: Xpromo PDR App after video generation"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.16.5",
+   "gm": "2026-09-16",
+   "items": [
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Creative Studio: support model list (CMS config) & add GPT Image 2.5"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Group Shot: add tag check for app review"
+    },
+    {
+     "category": "UX",
+     "title": "Edit Room: Optimize feature order - Cinematic Reel Creator (CineStory)"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.17.0",
+   "gm": "2026-09-30",
+   "items": [
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Edit Agent (Edit by Chat) Phase 2: Support I2V, Change IRIS to GPT-6 Luna, Xpromo PDRM"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Expand: Upgrade to Qwen & move into Crop Rotate"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Replace: custom prompt upgrade to GPT image 2"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Headshot V3 (GPT Image 2.5 Sunburst)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image to Video: Add inspiration"
+    },
+    {
+     "priority": "1",
+     "category": "Video",
+     "title": "【Release】Support Video Editing (add text/music/stickers) in CineStory, I2V, AI Edit Agent, Motion Swap"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Refine Prompt input dialog size and behavior"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Content Thumbnails support AI localization (Indonesia)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Filter: Apply user's image as thumbnails"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Save Page: Refine social media order & add a \"Photo/ Video Saved\" toast"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Image to Video: Move generate button into model list & add a Quick-return button"
+    },
+    {
+     "priority": "1",
+     "category": "RD",
+     "title": "Change to support iOS above 17"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Portrait: Move AI Glow Up into Beautify"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Photopicker optimization: remember user's last opend photo"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Artwork: update timeout messages for Cinematic Reel Creator and other video features"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Cinematic Reel Creator: add photo tips for each template"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Launcher: support customize deeplink of \"view all\""
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Task Center Wording Refinement"
+    },
+    {
+     "priority": "2",
+     "category": "RD",
+     "title": "Update Firebase SDK"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "I2V & I2I Model List set up free/paid models"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Optimize Rating Dialog (UX+MX)"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Premium IAP: Increase Price Font Size"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.17.1",
+   "gm": "2026-10-07",
+   "items": [
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Halloween: Content Collection Page (PM+MX+Content)"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Content Reward: Trick or Treat & Bingo game after Halloween content generation"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Halloween: Creative Studio content mask"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.18.0",
+   "gm": "2026-11-04",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Adjustment: supports subject detection"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Adjustment: AI Exposure"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Background: Upgrade model (GPT Image 2.5 Flare)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "GAI Removal: Upgrade to Flux 2 Klein"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Removal: Feature room UI Refinement"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Glow Up: Upgrade to Flux 2 Klein"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image to Video: supports start/end frame in Custom"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Enhance: Support 4 Different Scenarios"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Enhance: Feature room UI Refinement"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Hair Color (GPT Image 2.5 Flare)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Character Motion Swap: supports SCAIL-2 & support model list (CMS config)"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Black Friday Sale"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "New Installer 3 Day Free Premium Access"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AIGC Metadata"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "AI Edit Agent: support image tag"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Creative Studio: support customized age, user name"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Image to Video: add info icon (why BGM setting cannot be changed)"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Camera UI refinement for 1:1, 3:4, 9:16"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "App Verification: Add dialog for users with no UUID detected"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.19.0",
+   "gm": "2026-12-02",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Batch editing: AI enhance, crop & rotate, adjustments"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Year End Recap: Swipe Collage"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Year End Recap: Creative Reel (Opus 5.5)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Transition feature: locate in (Cinematic) Reel Creator room"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Hair Color: support custom (GPT Image 2.5 Flare)"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Xmas & NY Sale"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Launcher Design Refinement"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "Photo Makeup - Eye Colors"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "New mechanism for one-time free trial"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Image to Video: new mechanism 2Server"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Image to video: support to reuse model settings in My artwork"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Add reset / undo / redo buttons for Cutout"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "My Artwork: Artwork category list add filter"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "My Artwork:GenAI dialog adjust (sync with Artwork dialog)"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Replace: Fix the flow of Ref. Image"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "All Feature room：remove top bar feature naming"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.20.0",
+   "gm": "2027-01-20",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Batch editing: add text, filter, backgound, sticker"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Creative Studio: support inpiration"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Edit Agent (Edit by Chat) Phase 4: support TTV"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Match (Content Suggestion) – Sticker"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Search - Sticker"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Credit System: add Lucky Draw for high-value users"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Image to Video: support customize age, user name"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Image to Video: Support start/end frame templates"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "Body Reshape: Supports Background Lock"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "Auto retouch quality & content optimization"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Quick Actions UIUX optimization"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Face Swap UIUX optimization"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Send feedback optimization: auto-save previous used e-mail address"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.21.0",
+   "gm": "2027-03-10",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Collage: layer-based editing"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Collage: support video input"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Collage: AI collage support ref. image"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "【TBD】Collage: combine AI collage & static collage in one feature room"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Match (Content Suggestion) – Background"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Search - Background"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Match (Content Suggestion) - Text"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Search – Text"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image Harmonization for Background replacement"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Photo Reflection Removal"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "AI Facelift"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Abs"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Send feedback optimization"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Sticker: UIUX optimization"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Image to Video: sample photo support AI localization"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Edit room: adjust the animation for entering feature, phase 1"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Refine \"Network error\" dialog popup timing (AI Hair volume, AI glow up)"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Add 4:5 aspect ratio (IG format) for AI face swap, Instafill"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.22.0",
+   "gm": "2027-04-21",
+   "items": [
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Face Swap: model upgrade"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Face Swap: support to swap non-realistic template photo"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "Auto Straighten"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "Hair volume: upgrade to Gemini 3 & feature room UIUX optimization (including Hairstyle, Hair volume)"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "Makeup looks content optimization"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "Beautify - Template*8 styles (Retouch+Reshape+Makeup)"
+    },
+    {
+     "priority": "2",
+     "category": "Camera",
+     "title": "Camera Makeup - Eye Colors"
+    },
+    {
+     "priority": "2",
+     "category": "Camera",
+     "title": "Camera Makeup - Hair Color"
+    },
+    {
+     "priority": "2",
+     "category": "Camera",
+     "title": "Camera - Beautify Template"
+    },
+    {
+     "priority": "2",
+     "category": "Camera",
+     "title": "Camera UIUX Improvement"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Edit room: adjust the animation for entering feature, phase 2"
+    }
+   ]
   }
  ]
 }

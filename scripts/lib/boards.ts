@@ -7,8 +7,9 @@ import { LIBRARY, PLATFORMS, draftsDir, listFeatures, readManifest, tableDir } f
 import { parseQuestions, readAnswers, readSettled } from './questions.ts';
 import { bugStatus, isOpenStatus } from './ebug-status.ts';
 import { readRegression } from './regression.ts';
-import { atReading, readAtSources, readSuites, suiteOf } from './at-results.ts';
+import { atBugFigures, atReading, readAtSources, readSuites, suiteOf } from './at-results.ts';
 import { tableTr, trInfo } from './tr-info.ts';
+import { roadmapChecked, roadmapConfig } from './roadmap.ts';
 
 const NAMES: Record<string, string> = { pdr: 'PowerDirector', phd: 'PhotoDirector' };
 const names = (dir: string) => { try { return readdirSync(dir).sort(); } catch { return []; } };   // a missing folder, or a file where one was expected
@@ -110,6 +111,14 @@ export function planned(feature: string, platform: string): { version: string; i
 }
 /** The GM date of each app version of a product, per platform (`library/<product>/releases.json`, from the Kanban
  *  roadmap; user, 2026-11-26). */
+/** Where the product's releases come from and when they were read (the sheet's tab, the date releases.json last
+ *  changed, this computer's last read and its error), for the Dashboard's roadmap note. */
+export function roadmapInfo(product: string): { tab: string; url: string; read: string; checked: string; error: string } | null {
+  const cfg = roadmapConfig(product); if (!cfg) return null;
+  const file = join(LIBRARY, product, 'releases.json'), rj = byFile(file, () => JSON.parse(readFileSync(file, 'utf8')), 'releases-file:') as any;
+  const c = roadmapChecked()[product];
+  return { tab: cfg.tab, url: `https://docs.google.com/spreadsheets/d/${cfg.sheet_id}/edit?gid=${cfg.gid}#gid=${cfg.gid}`, read: rj?.read ?? '', checked: c?.at ?? '', error: c?.error ?? '' };
+}
 export function releases(product: string): { platform: string; version: string; gm: string }[] {
   const file = join(LIBRARY, product, 'releases.json');
   return (byFile(file, () => JSON.parse(readFileSync(file, 'utf8')).releases, 'releases:') as any[] | undefined) ?? [];
@@ -260,15 +269,15 @@ export function latestTally(feature: string, platform: string): { pass: number; 
  *  (lib/at-results.ts, this computer's last refresh). */
 function atOf(feature: string, platform: string) {
   const src = readAtSources(feature)[platform], r = atReading(feature, platform);
-  const bugs = r?.bugs ? { filed: r.bugs.length, open: r.bugs.filter(b => isOpenStatus(b.status)).length, list: r.bugs.map(b => ({ ...b, open: isOpenStatus(b.status) })) } : null;
+  const bugs = atBugFigures(r?.bugs, src ? r?.result : null);
   return { at_job: src ? { url: src.jenkins ?? '', kind: src.source ?? null, suite: src.folder ? src.suite ?? 'core' : null, folder: src.folder ?? null } : null, at_result: src ? r?.result ?? null : null, at_error: src ? r?.error ?? null : null, at_read: r?.at ?? 0, at_bugs: bugs, at_bugs_error: r?.bugs_error ?? null };
 }
 
 export function listBoards() {
-  const products = new Map<string, { id: string; name: string; releases: unknown[]; at_suites: unknown[]; features: unknown[] }>();
+  const products = new Map<string, { id: string; name: string; releases: unknown[]; roadmap: unknown; at_suites: unknown[]; features: unknown[] }>();
   for (const id of listFeatures()) {
     const product = id.split('/')[0];
-    if (!products.has(product)) products.set(product, { id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] });
+    if (!products.has(product)) products.set(product, { id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), roadmap: roadmapInfo(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] });
     let title = '';
     // a table being saved right now (a half-written file) sits out this view; the rest of the list still shows
     const platforms = PLATFORMS.filter(p => existsSync(tableDir(id, p))).flatMap(platform => { try {

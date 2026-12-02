@@ -11,8 +11,9 @@ rules here decide how a page looks, those standards whether everyone can use it.
   Once `at/conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
   while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
   accepted, and the whole table leaves Agentic runs. On the Regression (AT) tab a converted feature opens its AT
-  pages, a page set of its own apart from the five agentic tabs: Checklist, Coverage (each chosen case: in the
-  checklist, partly, left out, not ready) and AT results, with a link to the agentic Results
+  pages, a page set of its own apart from the five agentic tabs: Coverage (each chosen case: in the
+  checklist, partly, left out, not ready), Checklist and AT results in that order (user, 2026-12-02: Coverage first; the
+  addresses are unchanged, `/at/` is still the Checklist), with a link to the agentic Results
   (`scripts/at-page.tpl`, `/<feature>/<platform>/at/`); a converted table's agentic pages link back with
   「AT checklist ↗」 in their tab bar. Tables converted outside the skill keep the AT menu.
 - **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: two tabs, Agentic runs (tables
@@ -31,7 +32,8 @@ rules here decide how a page looks, those standards whether everyone can use it.
   `node scripts/regression.ts <feature> <ios|android|pc|mac|both>` (`regression.json` in the feature folder, committed), only
   when the user says it is converted (`scripts/boards-page.tpl`, `lib/boards.ts`, `lib/regression.ts`).
   **2026-11-26:** no feature/table totals under the title and no counts on the product and platform switches or the two tabs; the
-  columns are eBugs, MUI bugs, Design bugs (each open / filed, nothing else in the cell) and PM questions; 「Refresh
+  columns are eBugs, MUI bugs, Design bugs (each open / filed, nothing else in the cell; a Design bugs figure opens the
+  table's Design tab once it has a design check, user 2026-12-02) and PM questions; 「Refresh
   eBugs」 works from any computer that reached the page, one read at a time per group (a second click joins the first),
   read by bug-code prefix so a group takes seconds; every feature is listed under the version the Kanban roadmap
   puts it in (`release.json` in the feature folder: per platform the version and the roadmap items it covers; written
@@ -57,21 +59,24 @@ rules here decide how a page looks, those standards whether everyone can use it.
 - **Grouped table (user, 2026-12-02).** The Dashboard's column heads sit under bands with a divider before each later
   band down the card: Agentic runs 「Results」 (Cases, Pass, Fail, Blocked) · 「Bugs · open / filed」 (eBugs, MUI bugs,
   Design bugs, whose own heads then drop 「open / filed」) · 「Follow-up」 (PM questions, AT); Regression (AT) one band
-  over the build's figures, then [AT] eBugs and Report after a divider. Pass, Fail and Blocked figures above 0 sit on a green /
+  over the build's figures, then [AT Found] eBugs and Report after a divider. Pass, Fail and Blocked figures above 0 sit on a green /
   rose / apricot tint (Pass added by the user, 2026-12-02, so the three results read as one set). Below 1060px the bands and dividers go and each figure keeps its label (`BANDS`, `headLine` in
   `scripts/boards-page.tpl`; chosen from a layout study's 「Grouped table」).
 - **Dashboard colours: rose and apricot (user, 2026-12-02).** The Dashboard's alarm colours are a softer pair: rose for
   failures and open bugs, apricot for blocked and drafts, each with its own pale tint behind Fail and Blocked figures (Pass on the accent's green tint),
   in light and dark (the exact values are in the 「Colour」 line at the top of `scripts/boards-page.tpl`). This replaces
   the harsher red and lemon amber; green is the Signal accent (above), blue only the Running badge and focus ring.
-- **Switches open on hover (user, 2026-12-02).** With a mouse, resting the pointer on the product or platform switch
-  opens its list at once (a platform with no table dimmed) and one click switches. The select underneath stays for
-  keyboard, touch and screen readers (`hoverMenu` in `scripts/boards-page.tpl`).
+- **Every dropdown opens on hover (user, 2026-12-02; first the product and platform switches, then every page).**
+  With a mouse, resting the pointer on any dropdown opens its list at once (option groups as headings, the chosen one
+  marked, unavailable ones dimmed, e.g. a platform with no table) and one click chooses. One shared script does it for
+  every native `<select>` on every page, drawn later too: `scripts/hover-menu.js.tpl`, added by `lib/page-shared.ts`
+  and inlined by `ebug-review.ts`; its look uses each page's own tokens. The select stays for keyboard, touch and
+  screen readers. No page builds its own hover list (`page-checks.md`).
 - **Dashboard columns, AT states and the AT tab (user, 2026-11-27).** Cases is its own column on Agentic runs (not under
   the feature's name); a visit without a view in its address lands on PowerDirector · Android. Each table's AT menu is
   Waiting, Mark as AT or **Not AT-capable** (stays on Agentic runs; `regression.json` `"state": "na"`, `regression.ts
   … --na`). Regression (AT) lists one line per table with its latest completed Jenkins build: Tests, Pass, Fail,
-  Blocked, Skipped, [AT] eBugs (open / filed, eCL Short Descriptions tagged `[AT]`; no PM column), and the build's own
+  Blocked, Skipped, [AT Found] eBugs (this run / open: filed since the latest build started, of every one still open; eCL Short Descriptions tagged `[AT Found]`, or `[AT]`; user, 2026-12-02; no PM column), and the build's own
   report last (Allure, ReportPortal, else JUnit). The job is `at.json` in the feature folder (「Link Jenkins job」 or
   `regression.ts … --jenkins <job URL>`); keys stay in `config/at-credentials.json` (git-ignored, user 2026-11-27: copy `config/at-credentials.example.json`; `~/.casebook/` still read) (`lib/at-results.ts`).
   **Core AT suite (user, 2026-11-27):** the automated cases the casebook did not create are one line above the features,
@@ -94,6 +99,20 @@ rules here decide how a page looks, those standards whether everyone can use it.
   results」 (`boards.ts latestTally`, `results-page.ts`). Versions follow the roadmap's GM dates: the next version before
   its GM on top, with its roadmap items that no table covers (`releases.json` › `items`, read from the Kanban sheet),
   then later ones, then versions past GM, folded to one line; every version folds from its heading (per browser).
+  **Next GMs and folding (user, 2026-12-02):** versions run newest first (upcoming ones with the furthest GM on top,
+  then past ones). The Version menu's 「Next GM」, 「Next 2 GMs」… (`ver=next2` in the address) add the roadmap's next
+  versions, with no table yet too and with their roadmap items, on top of what All versions shows: they never hide a
+  version, so they carry no count, and neither does All versions. A choice is offered only when it adds a version the
+  one before it did not (user, 2026-12-02): All versions already holds the next GM, so there is no 「Next GM」, and
+  Regression (AT) offers none.
+  Every version but the next GM starts folded; one opened or folded from its heading stays so in that browser, and a
+  version chosen alone or holding a search's matches opens unless folded by hand. The next GM moves on by itself the
+  day after its GM date, from `releases.json`.
+  **Roadmap read from Kanban (user, 2026-12-02):** `releases.json` (GM dates and items) is no longer a hand-made snapshot:
+  the pages server reads the sheet's CSV export (no sign-in) every 6 hours (`lib/roadmap.ts`, `product.json` › `roadmap`)
+  and moves each feature's `release.json` to where the sheet now lists its items; `node scripts/roadmap.ts all fetch`
+  reads it at once. The note under the toolbar links the sheet and says when this computer read it, in apricot when the
+  read failed or is over a day old.
   An empty figure is 「–」 when it never had a value and 0 when it had one and is now none (questions all settled: 0).
 - **Results say the problem (user, 2026-11-25).** A failed case opens with a highlighted Problem block across the card
   (each eBug's title and ticket, else the first sentence recorded), and 「What happened」, the run's own record one line

@@ -28,9 +28,13 @@ export const THEME_JS = `(function () {
   document.addEventListener('visibilitychange', function () { if (!document.hidden) apply(); });
 })();`;
 
+// Every dropdown opens on hover (user, 2026-12-02): scripts/hover-menu.js.tpl, on every page; pages built outside
+// withShared (the eBug review page) inline it themselves.
+export const hoverMenuJs = () => part('hover-menu.js.tpl');
+
 export function withShared(html: string): string {
   const head = html.includes('</head>');
   return html.replace('/*__SHARED_CSS__*/', () => part('page-shared.css.tpl'))
-    .replace('/*__SHARED_JS__*/', () => (head ? '' : THEME_JS + '\n') + part('page-shared.js.tpl'))
+    .replace('/*__SHARED_JS__*/', () => (head ? '' : THEME_JS + '\n') + part('page-shared.js.tpl') + '\n' + hoverMenuJs())
     .replace('</head>', () => `<script>${THEME_JS}</script>\n</head>`);
 }

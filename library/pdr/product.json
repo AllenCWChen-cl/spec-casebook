@@ -218,5 +218,14 @@
         }
       }
     ]
+  },
+  "roadmap": {
+    "_note": "The Kanban roadmap tab this product's releases and items are read from (user, 2026-12-02): scripts/roadmap.ts and the pages server read its CSV export (no sign-in). stop = labels that end the last release's items.",
+    "sheet_id": "17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q",
+    "tab": "PDRM Roadmap",
+    "gid": "1003065417",
+    "stop": [
+      "Pool"
+    ]
   }
 }
