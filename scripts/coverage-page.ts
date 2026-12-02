@@ -1,7 +1,7 @@
 // Coverage page (REQ-038): the Figma boards with every tappable control and flow arrow marked by whether a run pressed
 // or walked it, with the counts on top and the tap screenshots as proof.
-// Usage: node scripts/coverage-page.ts <product>/<feature> <ios|android> [--draft <id>] [--runs <run dir name,…>] [--render] [--scale 0.45] [--out <file.html>] [--link]
-//        node scripts/coverage-page.ts <product>/<feature> <ios|android> [--draft <id>] [--runs …] --serve [port] [--lan]
+// Usage: node scripts/coverage-page.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--runs <run dir name,…>] [--render] [--scale 0.45] [--out <file.html>] [--link]
+//        node scripts/coverage-page.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--runs …] --serve [port] [--lan]
 // Reads specs/<set>/extracted/inventory.json (scripts/inventory.ts), <table>/control-trace.json (scripts/controls.ts),
 // cases.csv and requirements.md of the approved table, and every run folder under <table>/runs with a results.csv
 // (or only --runs): the latest result per case, and taps.jsonl (device.ts tap log).

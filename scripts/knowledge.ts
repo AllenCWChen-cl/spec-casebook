@@ -2,19 +2,19 @@
 // scope wins, superseded and overridden entries left out), so an analysis or a run segment reads one short file.
 // Format and rules: the domain-knowledge skill (.claude/skills/domain-knowledge/SKILL.md).
 // Usage:
-//   node scripts/knowledge.ts <product>[/<feature>] [ios|android] [--for analysis|run|ebug] [--tags a,b] [--grep text]
+//   node scripts/knowledge.ts <product>[/<feature>] [ios|android|pc|mac] [--for analysis|run|ebug] [--tags a,b] [--grep text]
 //        [--ids] [--out <file>]       print the brief (--ids: one line per entry; --out: also write it, e.g. a draft's knowledge.md)
 //   node scripts/knowledge.ts <product>[/<feature>] --check          validate every entry in the three scopes
 //   node scripts/knowledge.ts <product>[/<feature>] --next company|product|feature   the next free id of that scope
 //   node scripts/knowledge.ts <product>[/<feature>] inbox [add "<text>" --from "<who, where>" [--now] | done <I-nnn> <result>]
 //        park knowledge given mid-run, list the open items, or close one with the entries it became
 import { writeFileSync } from 'node:fs';
-import { arg } from './lib/library.ts';
+import { PLATFORMS, arg } from './lib/library.ts';
 import { USES, addInbox, applicable, closeInbox, inboxPath, loadKnowledge, nextId, nowItems, oversized, readInbox, render, staleness, type Scope } from './lib/knowledge.ts';
 
 const [id, maybePlatform] = process.argv.slice(2);
 if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)?$/.test(id)) {
-  console.error('Usage: node scripts/knowledge.ts <product>[/<feature>] [ios|android] [--for analysis|run|ebug] [--tags a,b] [--grep text] [--ids] [--out file] | --check | --next <scope>');
+  console.error('Usage: node scripts/knowledge.ts <product>[/<feature>] [ios|android|pc|mac] [--for analysis|run|ebug] [--tags a,b] [--grep text] [--ids] [--out file] | --check | --next <scope>');
   process.exit(2);
 }
 if (maybePlatform === 'inbox') {
@@ -35,7 +35,7 @@ if (maybePlatform === 'inbox') {
   }
   process.exit(0);
 }
-const platform = ['ios', 'android'].includes(maybePlatform) ? maybePlatform : undefined;
+const platform = PLATFORMS.includes(maybePlatform) ? maybePlatform : undefined;
 const { entries, problems } = loadKnowledge(id);
 
 if (process.argv.includes('--check')) {

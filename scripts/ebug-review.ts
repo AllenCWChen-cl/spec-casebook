@@ -1,7 +1,7 @@
 // Build an eBug batch's review page from its draft file — the one generator for every batch (user, 2026-11-19).
 // Usage: node scripts/ebug-review.ts <batch dir> [--drafts <file.md>] [--no-check]
 //
-//   <batch dir>  library/<product>/<feature>/<ios|android>/ebugs/<batch>/
+//   <batch dir>  library/<product>/<feature>/<ios|android|pc|mac>/ebugs/<batch>/
 //
 // Steps, all automatic (ebug-tr-filer › references/review-page.md):
 //  1. drafts_to_bodies.py turns the batch's `*_eBug_drafts_*.md` into upload/bodies.json and stages the files (with the

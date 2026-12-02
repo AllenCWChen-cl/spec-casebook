@@ -51,10 +51,87 @@ made or changed, and judged from the screenshot as a designer would, not only as
 - **Quiet by default.** Repeated actions and badges that say the same on every row are shown once (a header, a tab) or
   on hover; an empty value is a dash, not a sentence.
 - **Consistent spacing and alignment.** Controls and blocks sit on one left edge with even gaps (multiples of 4 px),
-  numbers right-aligned or tabular, the same radius and border everywhere.
+  numbers in tabular figures and aligned the same way in every column of a table (right-aligned is the default for
+  figures compared down a column; a page may centre them when its own rules say so, as the Dashboard does), never
+  touching a divider; the same radius and border everywhere.
 - **Clickable looks clickable, and only that.** Links and buttons in the accent colour with a visible focus ring and
   a target at least 32 px high; plain facts never in the accent colour.
 - **States are designed too:** empty (says why and what to do), nothing matches a filter, loading, and the narrow
   layout.
 
-Fix what fails and look again; mention in the hand-over which widths, languages and themes were checked.
+## Usability and HTML standards (user, 2026-12-02)
+
+The rules above are this repo's own. Under them sit the published standards, so a page is judged the same way by
+anyone who reviews it. Each settles a different question; where they disagree with a page's own rules (`scripts/PAGES.md`
+for the pages server), the page's rules decide the look and the standards decide whether people can use it.
+
+| Question | Reference |
+|---|---|
+| Can a person do the task? | Nielsen's 10 usability heuristics (nngroup.com/articles/ten-usability-heuristics), with Shneiderman's Eight Golden Rules (cs.umd.edu/users/ben/goldenrules.html) |
+| Is the markup right? | WHATWG HTML Living Standard (html.spec.whatwg.org/dev) |
+| Can everyone perceive and operate it? | WCAG 2.2 Level AA (w3.org/TR/WCAG22), ARIA Authoring Practices for custom widgets (w3.org/WAI/ARIA/apg) |
+| How does it look and behave in detail? | The page's own rules first, then Vercel's Web Interface Guidelines (vercel.com/design/guidelines) for focus, forms, loading and layout |
+| How is the source formatted? | Google HTML/CSS Style Guide (google.github.io/styleguide/htmlcssguide.html) |
+
+### Task checks (Nielsen and Shneiderman)
+
+Asked of the running page, with the reader's real task in mind:
+
+1. **Status is visible.** An action is acknowledged at once; a long one shows its stage or progress; the end says
+   what is done and where the result is. Accepted and finished are different states (「Reading eCL…」, then the read
+   time), never one.
+2. **The reader's words.** Names people know (the feature, the case ID, 「Fail」), never internal keys or file names
+   unless the page is for diagnosis.
+3. **Control and a way back.** Back, Cancel or Undo where they fit; leaving a detail and returning keeps the filters,
+   tab and scroll place (the view lives in the address).
+4. **Consistent meaning.** One word, icon and colour per meaning on every page; platform conventions for menus, tabs
+   and keys.
+5. **Mistakes prevented.** Before anything that spends, files, sends or cannot be undone, the page shows what it
+   acts on and what follows, while it can still be changed.
+6. **Context in view.** What a decision depends on is on the screen with it; nobody has to remember a figure from
+   another page.
+7. **First-time and frequent readers.** The common action is visible; shortcuts, remembered views and batch actions
+   help the regular reader without hiding the route for a new one.
+8. **The important thing first.** A failure leads with what failed and where, the evidence one click away; summary
+   before detail.
+9. **Errors say what happened, what survived and what to do.** Valid input is kept when one part fails.
+10. **Help where the difficulty is.** An unfamiliar control is explained beside it (a visible line, not only a hover
+    tip); a link to a guide goes to the exact section.
+11. **Relations shown by layout.** A label sits next to its value, figures to compare share a column, spacing
+    separates groups; figures go in columns, not in sentences.
+12. **Fit the input.** Pointer targets at least 24 × 24 px (WCAG 2.2 AA; this repo asks 32 px, 44 px on touch);
+    phone apps under test follow 44 pt (iOS) and 48 dp (Android).
+
+### HTML and accessibility checks (WHATWG HTML, WCAG 2.2 AA)
+
+1. **Identity and structure:** `lang` on `<html>` (updated when the page's language switch changes), a descriptive
+   `<title>`, one `<main>`, `<nav>` for navigation, headings nested in order.
+2. **Links go, buttons do:** a destination is an `<a href>` that can open in a new tab; an action is a `<button>`.
+   Native controls first; a `<div>` with a role needs its keyboard behaviour written and tested.
+3. **Labelled fields:** every input has a persistent label (a placeholder is not one); an error names the field and
+   how to fix it.
+4. **Keyboard from start to end:** the main task works with the keyboard alone; focus order follows the page, the
+   focus ring is visible and never hidden under a sticky bar or toast; a dialog returns focus where it came from.
+5. **Not by colour alone:** text contrast at least 4.5:1 (3:1 for large text and for borders of controls); every
+   colour-coded state also has a word, column name or shape (Fail is readable to someone who cannot tell red from
+   green).
+6. **Zoom and reflow:** text at 200 % loses nothing; at 320 CSS px the page reflows with no sideways scroll except
+   inside a data table's own box.
+7. **Targets:** see task check 12; icon buttons get a hit area larger than the icon.
+8. **Images by purpose:** informative images get alternative text that says what matters; decorative ones `alt=""`;
+   an image-only link is named by where it goes.
+9. **Tables are tables:** compared figures are a `<table>` with `<th>` and scopes (or a grid with `role="table"`,
+   `row`, `columnheader`, `rowheader`, `cell`), so a screen reader reaching 「7」 hears its feature and its column.
+10. **Changes are announced:** a new result count, a save or a finished background read goes to a `role="status"` /
+    `aria-live="polite"` region without moving focus.
+
+### How to check them
+- With the look above: a keyboard-only pass of the page's main task (Tab, Shift-Tab, Enter, Space, the arrow keys
+  on tabs and menus), the page at 320 px, and the browser zoomed to 200 %.
+- By script in the browser pane: `document.documentElement.lang`; that every input has a label; that compared figures
+  sit in a table or table roles; contrast of the page's text tokens on their grounds (4.5:1).
+- **The acceptance test for a results page:** with the keyboard only, find a failed case, tell why it failed without
+  relying on colour, open its evidence, and come back to the same filtered view.
+
+Fix what fails and look again; mention in the hand-over which widths, languages and themes were checked, and which
+standards checks ran (keyboard, 320 px, 200 %, contrast, table semantics).

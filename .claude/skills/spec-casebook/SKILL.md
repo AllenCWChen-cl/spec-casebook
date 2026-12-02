@@ -5,7 +5,7 @@ description: Turn a CyberLink product feature spec (PowerDirector, PhotoDirector
 
 # Spec casebook
 
-Produces one reviewed test-case table per **feature × platform** (`ios`, `android`) from the feature's spec files.
+Produces one reviewed test-case table per **feature × platform** (`ios`, `android`, `pc`, `mac`) from the feature's spec files.
 Everything for a feature lives in `library/<product>/<feature>/`; `library/<product>/product.json` holds the
 product's app ids and eBug product names:
 
@@ -108,8 +108,11 @@ belong. No comparison runs during an analysis or before a proposal.
 - Feature ID: `<product>/<feature>`, both kebab-case (product ids: the folders under `library/`; a new product also
   needs `library/<product>/product.json` and usually a `profile/`, README › Adding a product). Reuse an existing ID from
   `node scripts/status.ts` when the feature is already in the library.
-- Platform: `ios` or `android`. Each platform has its own table, reviewed and approved separately. **When the user
-  names no platform, do both (user, 2026-11-04)**; do not ask. For both, run the whole workflow once per platform (the second draft may start from the first platform's
+- Platform: `ios`, `android` (the mobile apps), `pc` (Windows) or `mac` (macOS) (the desktop apps, 2026-12-02). Each
+  platform has its own table, reviewed and approved separately. The platforms come in two pairs, iOS + Android and
+  PC + Mac; "both" below means the pair the spec is for. **When the user names no platform, do both of the pair
+  (user, 2026-11-04)**; do not ask. A mobile spec is the mobile pair, a desktop spec the desktop pair; ask only when
+  the spec could be either. For both, run the whole workflow once per platform (the second draft may start from the first platform's
   rows, adjusted for platform differences the spec states). Then read every Precondition and Action against the second
   platform's controls (its debug menu, log, tier switch, install path, system settings): a step that names a control the
   platform lacks is rewritten or parked, never copied (2026-10-27).
@@ -272,6 +275,7 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 | `references/formats.md` | Writing `requirements.md`, `draft.csv` / `cases.csv`, `update-plan.md` |
 | `references/run.md` | Any on-device run segment, phase wrap-up or run plan (iPhone and shared run rules) |
 | `references/run-android.md` | Android runs, together with `run.md` |
+| (none yet) | PC and Mac runs: a desktop table is drafted, reviewed and approved like any other, but this repo has no desktop driver or run reference yet; ask the user before running one |
 | `references/ebugs.md` | Turning run failures into eBug drafts, the review page and filing |
 | `references/mui.md` | The MUI test: languages, translation sheet and tags, MUI rows, running them, MUI eBug tags |
 | `references/page-checks.md` | The formatting check every HTML page or artifact gets before hand-over |

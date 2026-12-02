@@ -3,7 +3,9 @@
 How the pages server's pages (Dashboard, Cases, Progress, Results, Coverage, Design, AT pages, Settings) must look
 and behave. These are the team's standing preferences for the pages, moved out of `AGENTS.md` on 2026-12-01: read
 this file before changing any `scripts/*.tpl`, `scripts/*-page.ts` or `scripts/pages.ts`. Add new page preferences
-here, dated. Every page is also held to `.claude/skills/spec-casebook/references/page-checks.md` before hand-over.
+here, dated. Every page is also held to `.claude/skills/spec-casebook/references/page-checks.md` before hand-over,
+including its usability and HTML standards (user, 2026-12-02: Nielsen's heuristics, WHATWG HTML, WCAG 2.2 AA): the
+rules here decide how a page looks, those standards whether everyone can use it.
 
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `library/<product>/<feature>/<platform>/at/`.
   Once `at/conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
@@ -26,7 +28,7 @@ here, dated. Every page is also held to `.claude/skills/spec-casebook/references
   that never overlap: functional and UX (eBugs column), MUI (MUI column), [UI] (Design column); 「Refresh eBugs」 on a
   version group reads their status from eCL (this computer only, statuses only, `lib/ebug-status.ts`; reading, never
   commenting). A table is marked converted with 「Mark as AT」 on its line (this computer only) or
-  `node scripts/regression.ts <feature> <ios|android|both>` (`regression.json` in the feature folder, committed), only
+  `node scripts/regression.ts <feature> <ios|android|pc|mac|both>` (`regression.json` in the feature folder, committed), only
   when the user says it is converted (`scripts/boards-page.tpl`, `lib/boards.ts`, `lib/regression.ts`).
   **2026-11-26:** no feature/table totals under the title and no counts on the product and platform switches or the two tabs; the
   columns are eBugs, MUI bugs, Design bugs (each open / filed, nothing else in the cell) and PM questions; 「Refresh
@@ -38,13 +40,30 @@ here, dated. Every page is also held to `.claude/skills/spec-casebook/references
   when that is the newest version tested; each version's header says how many of its cases have been run on a device, of the
   cases created, written short (「Cases run 374/997」; a case with a result from any run, MUI left out; cases, never
   roadmap items), beside the version's GM date from the roadmap (`library/<product>/releases.json`).
-- **Dashboard style: Vercel / Geist (user, 2026-11-27).** The Dashboard follows the Vercel (Geist) layout rules listed
-  at the top of `scripts/boards-page.tpl`: a top bar `Casebook / product / platform` (two menus), underline tabs, one
-  section and card per version with a cases-run gauge, cases and last run on each feature's second line, monospace
-  figures, colour only for failures and open bugs. All of it is the repo's own CSS: nothing (stylesheet, script, font,
-  icon) is loaded from a third party, and the Geist fonts are only named. Other pages keep the shared palette. The list
-  also holds Vercel's interface guidelines (user, 2026-11-27): 4px grid, keyboard tabs, 24px / 44px touch targets,
-  16px fields on a phone, visible labels over hover tips, the view in the address, undo instead of a confirm box.
+- **Dashboard style: Signal (user, 2026-12-02; replaces the Vercel / Geist style of 2026-11-27).** The Dashboard
+  follows the Signal rules listed at the top of `scripts/boards-page.tpl`, chosen from a comparison of four looks:
+  warm greys, one green accent meaning progress (selected tab, cases-run gauge, the pass share of each bar, Next GM),
+  DM Sans with tabular figures (no monospace face) centred in their columns, as are the column heads and band labels
+  (user, 2026-12-02: right-aligned figures crowded the dividers), 18px card corners and fully round badges, tints and chips. Each
+  feature has a thin result bar under its name (pass · fail · blocked · not run, or skipped on Regression (AT)), with
+  its legend once under the toolbar; PM questions are a chip filled only when something waits. The layout stays: top
+  bar `Casebook / product / platform` (two menus), underline tabs, one section and card per version with its gauge,
+  the grouped table below. All of it is the repo's own CSS: nothing (stylesheet, script, font, icon) is loaded from a
+  third party, and DM Sans is only named (a computer without it shows its system font). Other pages keep the shared
+  palette. The interface rules kept from 2026-11-27: 4px grid, keyboard tabs, 24px / 44px touch targets, 16px fields
+  on a phone, visible labels over hover tips, the view in the address, undo instead of a confirm box.
+  **Rollback** — the Geist look is `scripts/boards-page.tpl` in the commit before this entry (`git log -S "Dashboard
+  style: Signal" -- scripts/PAGES.md`); keep the grouped table and the rose / apricot colours when restoring it.
+- **Grouped table (user, 2026-12-02).** The Dashboard's column heads sit under bands with a divider before each later
+  band down the card: Agentic runs 「Results」 (Cases, Pass, Fail, Blocked) · 「Bugs · open / filed」 (eBugs, MUI bugs,
+  Design bugs, whose own heads then drop 「open / filed」) · 「Follow-up」 (PM questions, AT); Regression (AT) one band
+  over the build's figures, then [AT] eBugs and Report after a divider. Pass, Fail and Blocked figures above 0 sit on a green /
+  rose / apricot tint (Pass added by the user, 2026-12-02, so the three results read as one set). Below 1060px the bands and dividers go and each figure keeps its label (`BANDS`, `headLine` in
+  `scripts/boards-page.tpl`; chosen from a layout study's 「Grouped table」).
+- **Dashboard colours: rose and apricot (user, 2026-12-02).** The Dashboard's alarm colours are a softer pair: rose for
+  failures and open bugs, apricot for blocked and drafts, each with its own pale tint behind Fail and Blocked figures (Pass on the accent's green tint),
+  in light and dark (the exact values are in the 「Colour」 line at the top of `scripts/boards-page.tpl`). This replaces
+  the harsher red and lemon amber; green is the Signal accent (above), blue only the Running badge and focus ring.
 - **Switches open on hover (user, 2026-12-02).** With a mouse, resting the pointer on the product or platform switch
   opens its list at once (a platform with no table dimmed) and one click switches. The select underneath stays for
   keyboard, touch and screen readers (`hoverMenu` in `scripts/boards-page.tpl`).

@@ -67,7 +67,7 @@ function briefRuns(file: string): Map<string, Set<string>> {
     if (!line.includes('"user"')) continue;
     let o: any; try { o = JSON.parse(line); } catch { continue; }
     if (o.type !== 'user') continue;
-    for (const m of JSON.stringify(o.message?.content ?? '').matchAll(/(?:library\/([a-z0-9-]+\/[a-z0-9-]+)\/(?:ios|android)\/runs\/)?\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g))
+    for (const m of JSON.stringify(o.message?.content ?? '').matchAll(/(?:library\/([a-z0-9-]+\/[a-z0-9-]+)\/(?:ios|android|pc|mac)\/runs\/)?\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g))
       (runs.get(m[2]) ?? runs.set(m[2], new Set()).get(m[2])!).add(m[1] ?? '');
     break;
   }

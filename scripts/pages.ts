@@ -5,7 +5,7 @@
 // on Cases opens …/coverage/#case=TC-012; a case on Coverage opens …/cases/#TC-012). A draft's pages are under
 // /<product>/<feature>/<platform>/draft/<id>/<page>/.
 // Usage: node scripts/pages.ts [--lan [--passcode <code>]] [--port 4386] [--idle <minutes, default 10>]
-//        node scripts/pages.ts <product>/<feature> <ios|android> [--draft <id>] [--plan <RUN-PLAN.md>] [--plan-draft <id>] [--lan]
+//        node scripts/pages.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--plan <RUN-PLAN.md>] [--plan-draft <id>] [--lan]
 //   With a feature it prints that table's address (and old /cases/-style links go there); the server is the same one.
 //   --draft       the draft to review (and to show on the coverage page); without it, the approved table
 //   --plan        the run plan; default the newest runs/RUN-PLAN-*.md
@@ -35,7 +35,7 @@ import { createGzip, gzipSync } from 'node:zlib';
 import { filedBugs, hasDraft, listBoards, newestPlan, openDrafts } from './lib/boards.ts';
 import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
-import { LIBRARY, PLATFORMS, arg, assertIds, readManifest, tableDir } from './lib/library.ts';
+import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, readManifest, tableDir } from './lib/library.ts';
 import { isLocal } from './lib/local.ts';
 import { readRegression, setRegression } from './lib/regression.ts';
 import { readRecords } from './lib/csv.ts';
@@ -205,7 +205,6 @@ for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(s, () => 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const tx = (en: string, zh: string) => `<span data-en="${esc(en)}" data-zh="${esc(zh)}">${esc(en)}</span>`;
 const tabName = (d: Def, r: Ref) => d.id === 'review' ? tx(`${d.label}${reviewOf(r)}`, `${d.zh}${reviewOf(r).replace('draft', '草稿')}`) : tx(d.label, d.zh);
-const platformName = (p: string) => p === 'ios' ? 'iOS' : 'Android';
 // a tab is a link unless the page cannot open: no run plan yet, or it failed the last time it was started
 // (a "no run plan" error left from an earlier visit no longer counts once the plan is there)
 const problem = (d: Def, r: Ref) => (d.id === 'plan' && !d.argv(r) ? d.why : undefined) ?? (({ proc, error }) => proc || error === d.why ? undefined : error)(childOf(d, r));
@@ -214,13 +213,16 @@ const problem = (d: Def, r: Ref) => (d.id === 'plan' && !d.argv(r) ? d.why : und
 const tabHtml = (d: Def, r: Ref, current: string) => { const why = problem(d, r); return why
   ? `<span class="off" data-cb-tab="${d.id}" title="${esc(why)}">${tabName(d, r)}</span>`
   : `<a data-cb-tab="${d.id}" href="${base(r)}/${d.path}/"${d.id === current ? ' aria-current="page"' : ''}>${tabName(d, r)}</a>`; };
-// the same page on the table's other platform: its draft of the same id if it has one, else the approved table, else its newest draft
-const otherPlatform = (r: Ref, path: string) => { const p = PLATFORMS.find(x => x !== r.platform)!;
+// the same page on another platform's table: its draft of the same id if it has one, else the approved table, else its newest draft
+const otherPlatform = (r: Ref, path: string, p: string) => {
   const draft = r.draft && hasDraft(r.feature, p, r.draft) ? r.draft : readManifest(r.feature, p) ? undefined : openDrafts(r.feature, p).at(-1);
   return draft || readManifest(r.feature, p) ? `${base({ ...r, platform: p, draft })}/${path}/` : ''; };
-// iOS | Android beside the language switch, the table's platform lit like the language (user, 2026-11-06)
-const platformSwitch = (r: Ref, path: string) => { const other = otherPlatform(r, path);
-  return `<span class="cb-lang cb-pf" role="group" aria-label="Platform">${PLATFORMS.map(p => p === r.platform ? `<span aria-current="true">${platformName(p)}</span>` : other ? `<a href="${other}">${platformName(p)}</a>` : `<span class="no" title="${esc(`No ${platformName(p)} table`)}">${platformName(p)}</span>`).join('')}</span>`; };
+// iOS | Android (or PC | Mac) beside the language switch, the table's platform lit like the language (user, 2026-11-06):
+// the table's own pair always, the other pair only where this feature has a table on it (2026-12-02)
+const platformSwitch = (r: Ref, path: string) => {
+  const shown = PLATFORMS.filter(p => p === r.platform || p === twinPlatform(r.platform) || otherPlatform(r, path, p));
+  return `<span class="cb-lang cb-pf" role="group" aria-label="Platform">${shown.map(p => { const other = p === r.platform ? '' : otherPlatform(r, path, p);
+    return p === r.platform ? `<span aria-current="true">${platformName(p)}</span>` : other ? `<a href="${other}">${platformName(p)}</a>` : `<span class="no" title="${esc(`No ${platformName(p)} table`)}">${platformName(p)}</span>`; }).join('')}</span>`; };
 const barCss = `<style>
 .cb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 12px;background:#1d2733;color:#c9d3dd;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI","PingFang TC",sans-serif;border-bottom:1px solid #2f3b4a;box-sizing:border-box}
 .cb-tabs b{font-weight:650;color:#fff}
@@ -450,7 +452,7 @@ function sendText(req: import('node:http').IncomingMessage, res: import('node:ht
 const html200 = (res: import('node:http').ServerResponse, status: number) => res.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
 const notFound = (req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: string) => sendText(req, res, 404, { 'content-type': 'text/html; charset=utf-8' },
   `<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:15px system-ui;padding:24px"><p>${esc(what)}</p><p><a href="/">All features</a></p></body>`);
-const BOARD = /^\/([a-z0-9-]+\/[a-z0-9-]+)\/(ios|android)(?:\/draft\/([\w.-]+))?(?:\/([a-z]+)(\/.*)?|\/)?$/;
+const BOARD = new RegExp(`^/([a-z0-9-]+/[a-z0-9-]+)/(${PLATFORM_RE})(?:/draft/([\\w.-]+))?(?:/([a-z]+)(/.*)?|/)?$`);
 // Other computers sign in with the passcode; everything but the sign-in itself waits behind it. Local requests skip it.
 async function signIn(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const who = String(req.socket.remoteAddress);

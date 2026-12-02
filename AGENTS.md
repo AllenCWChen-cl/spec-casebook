@@ -15,7 +15,7 @@ eCL names, ticket prefixes, QR template, languages) and `profile/` (`preferences
 `node scripts/profile.ts <product>` (add the skill's name for that skill's part). Where the profile differs from a
 skill or from the preferences below, the profile wins.
 
-- The approved table for a feature is `library/<product>/<feature>/<ios|android>/cases.csv`. Treat it as the correct answer
+- The approved table for a feature is `library/<product>/<feature>/<ios|android|pc|mac>/cases.csv`. Treat it as the correct answer
   for that feature; change it only through the review page's Save or an explicit user request.
 - Keep this repo independent from the exploration-test folder, the spec agent repo and other QA tools. (One user-approved
   exception, 2026-11-03: a one-time copy of the exploration knowledge bases into `knowledge/sources/`, see below.)
@@ -299,7 +299,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   question the other table answers is a gap; `check.ts` warns. Controls with states get every state-changing event
   (`analysis.md` pass 10b); Figma-only board text is compared exactly (`figma-text.ts`) (`SKILL.md` step 0).
 - **Both platforms by default (user, 2026-11-04).** A feature gets an iOS and an Android table unless the user names
-  one platform (`SKILL.md` step 0).
+  one platform (`SKILL.md` step 0). **PC and Mac (user, 2026-12-02):** desktop apps are the platforms `pc` (Windows)
+  and `mac`, a pair like iOS + Android: a desktop spec gets a PC and a Mac table by default, and the two read one spec
+  state (`twinPlatform`). Knowledge entries take `platform: pc | mac | desktop | all` (`both` stays iOS + Android).
 - **A Figma link is the spec (user, 2026-11-04).** When the user sends a Figma link and no PDF, read the spec from
   Figma directly; do not ask for a PDF export (`reading-the-spec.md`, *Figma-only spec*).
 - **Kanban links (user, 2026-11-19).** In a Kanban item, `SPEC:` is the PM spec (`figma-pm`) and `Guideline:` the
@@ -341,6 +343,13 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   with nothing stranded, visible hierarchy, filter options scoped to their parent, every number labelled, quiet by
   default. Judge the screenshot as a designer would; fix and look again
   (`spec-casebook/references/page-checks.md`).
+- **Usability and HTML standards (user, 2026-12-02).** Every page, artifact and template is also held to published
+  standards: Nielsen's 10 heuristics (with Shneiderman's golden rules) for the reader's task, the WHATWG HTML standard
+  for markup, WCAG 2.2 AA for access (contrast 4.5:1, nothing by colour alone, keyboard-only use, 200 % zoom and
+  320 px reflow, 24 px targets, data tables as tables, status messages announced), Vercel's Web Interface Guidelines
+  for interaction detail under the page's own look. A results page passes the acceptance test: by keyboard alone, find
+  a failed case, tell why without colour, open its evidence, return to the same view (`page-checks.md` › *Usability
+  and HTML standards*).
 - **One-off HTML pages (user, 2026-11-05).** A page asked for as HTML is a local file, not an artifact, and never goes
   on the Desktop: it goes in `library/<product>/<feature>/comparisons/` (git-ignored, local only), named
   `<date>_<topic>.html`. The committed spec agent comparisons stay in `<platform>/comparisons/`.

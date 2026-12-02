@@ -13,8 +13,8 @@
 //   note-gone    a spec note traced to a requirement whose text is not in the image (redrawn, or OCR missed it)
 //   note-off     a spec note that no board holds, so the page does not draw it
 //   no-arrow     a board with two or more screens whose text describes a step (→, 跳) but no flow arrow was read
-// Usage: node scripts/board-lint.ts <product>/<feature> <ios|android> [--draft <id>] [--board <name>,…] [--data <json>]
-//        node scripts/board-lint.ts <product>/<feature> <ios|android> --ack <warning id>,… --why "<reason>"
+// Usage: node scripts/board-lint.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--board <name>,…] [--data <json>]
+//        node scripts/board-lint.ts <product>/<feature> <ios|android|pc|mac> --ack <warning id>,… --why "<reason>"
 // Writes specs/<set>/extracted/board-lint-<platform>.json; acknowledged warnings (extracted/board-lint-acks.json,
 // committed: a mark that is right although it looks wrong) are left out. Images under 0.9 px per point (PM main flow,
 // error handling, top mockups) are too small to read reliably: only their arrows are checked. Exit 0 none, 10 warnings.

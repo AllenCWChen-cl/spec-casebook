@@ -1,8 +1,8 @@
 // Design page (figma skill, references/conformance.md): every Design screen with how the app compares to it, so the
 // design check reads like the other casebook pages. One card per screen, filtered by status and board; a card opens
 // the Figma screen and the app screenshot side by side with each difference boxed on both and listed with its verdict.
-// Usage: node scripts/design-page.ts <product>/<feature> <ios|android> [--out <file.html>]
-//        node scripts/design-page.ts <product>/<feature> <ios|android> --serve [port] [--lan]
+// Usage: node scripts/design-page.ts <product>/<feature> <ios|android|pc|mac> [--out <file.html>]
+//        node scripts/design-page.ts <product>/<feature> <ios|android|pc|mac> --serve [port] [--lan]
 // Reads <table>/design/plan.json and, per run folder, design/compare.json and design/findings.json (design.ts plan,
 // check, settle and decide); the newest run that captured a screen is the one shown. A screen is
 //   differs      a settled `bug`                       question     a verdict the two passes split on, or `question`

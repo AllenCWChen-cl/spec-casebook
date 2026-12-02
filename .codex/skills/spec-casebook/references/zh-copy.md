@@ -11,10 +11,10 @@ written, edited, reviewed and saved in English only, and the copy is rebuilt fro
 since it was translated is **stale**: pages show its English until it is translated again, never an old translation.
 
 ```
-node scripts/zh-copy.ts <product>/<feature> <ios|android> [--draft <id>] status
-node scripts/zh-copy.ts <product>/<feature> <ios|android> [--draft <id>] export
+node scripts/zh-copy.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] status
+node scripts/zh-copy.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] export
 # translate each zh-work/batch-NN.json into zh-work/batch-NN.out.json (below)
-node scripts/zh-copy.ts <product>/<feature> <ios|android> [--draft <id>] merge
+node scripts/zh-copy.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] merge
 ```
 
 - Run it after a draft is built or changed (`--draft`) and after a Save changed rows: only new and changed rows are

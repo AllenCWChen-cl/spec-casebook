@@ -545,7 +545,7 @@ reads the eBugs' current status from eCL (from any computer on the page; a few s
 is listed under the version the Kanban roadmap puts it in (`release.json` in the feature folder); a run on another version says so
 under its date, and each version's header says how many of its cases have been run, of the cases created. A question a filed eBug already
 carries shows as filed, not open. On this computer 「Mark as AT」 on a line moves the table into Regression (or `node scripts/regression.ts <feature>
-<ios|android|both>`; the mark is `regression.json` in the feature folder). A feature's name opens on the tab you left it on. Design cards use small copies; comparisons, crops and Coverage boards are always the full image,
+<ios|android|pc|mac|both>`; the mark is `regression.json` in the feature folder). A feature's name opens on the tab you left it on. Design cards use small copies; comparisons, crops and Coverage boards are always the full image,
 loaded in the background behind a small copy, with the neighbours fetched ahead. A pair of crops on the Design tab opens
 large on a click.
 
@@ -629,7 +629,7 @@ limits the page to one run, to see whether that run pressed everything.
 ### Adding a product
 
 Make `library/<product>/` with a `product.json` (copy `library/pdr/product.json` and change the app ids and ECL
-product names; per platform also `short_prefix`, the eBug Short Description prefix, and once known `qr_template_id`).
+product names, one block per platform the product ships on: `ios`, `android`, `pc`, `mac`; per platform also `short_prefix`, the eBug Short Description prefix, and once known `qr_template_id`).
 The skills are product-neutral, so everything your team does differently goes in `library/<product>/profile/`:
 `preferences.md` for its standing rules and `<skill>.md` for its rules on one skill (`ebug-draft-generator.md`,
 `qa-report.md`, …). `node scripts/profile.ts <product> --list` shows what a product has, and every skill reads its

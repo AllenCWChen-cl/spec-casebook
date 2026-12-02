@@ -7,31 +7,41 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23171717'/><rect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/><rect x='17' y='7' width='8' height='8' rx='2' fill='%23fff' fill-opacity='.55'/><rect x='7' y='17' width='8' height='8' rx='2' fill='%23fff' fill-opacity='.55'/><rect x='17' y='17' width='8' height='8' rx='2' fill='%23fff'/></svg>">
 <title>Casebook</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#191918" media="(prefers-color-scheme: dark)">
 <style>
 /*__SHARED_CSS__*/
 /*__BAR_CSS__*/
-/* The Dashboard in the Vercel (Geist) style (user, 2026-11-27). Every rule here is written for this page: no
-   stylesheet, script, font or image is loaded from anywhere (the two chevrons are inline SVG), and the Geist fonts are
-   only named, so a computer without them shows its system font. The rules:
+/* The Dashboard in the Signal style (user, 2026-12-02; replaces the Vercel / Geist style of 2026-11-27). Every rule
+   here is written for this page: no stylesheet, script, font or image is loaded from anywhere (the two chevrons are
+   inline SVG), and DM Sans is only named, so a computer without it shows its system font (SF Pro, Segoe UI). The rules:
    Layout   a top bar with slash-separated switchers (Casebook / product / platform), underline tabs beneath it, then the
             page at the casebook's shared width.
    Grouping each version is a section: a 24px tight-tracked heading, its meta beside it (features, GM date), the
-            cases-run gauge at the far right, then one bordered card with a 12px radius; the card's footer holds the eBug read.
-   Rows     the feature's name with a muted second line (cases, last run, badges), then right-aligned figures in the
-            monospace face with tabular numerals.
+            cases-run gauge (green, 6px) at the far right, then one bordered card with an 18px radius; the card's footer
+            holds the eBug read. Inside the card the column heads sit under bands (Results · Bugs, open / filed ·
+            Follow-up) with a divider before each later band.
+   Rows     the feature's name (600) with a muted second line (last run, badges) and a 5px result bar under it (pass
+            green, fail rose, blocked apricot, the rest not run), then the figures in the body face with tabular
+            numerals (no monospace face), centred in their columns with the heads and band labels (user, 2026-12-02:
+            right-aligned figures ran into the band dividers); below 1060px they go back to left-aligned label-value pairs. The legend for the bar sits once under the toolbar. PM questions are a
+            round chip, filled only when something waits; the total line has a light ground, its filed counts not bold.
    Versions by GM date on the roadmap: the next version still before its GM on top (with its roadmap items that have no
             table yet), later ones, then versions past GM, newest first and folded to one line (their total); every
             version folds and opens from its heading, remembered per browser.
    Results  Pass, Fail and Blocked count each case at its newest result from any run (Results › Latest results).
    Empty    a figure that never had a value is 「–」, one that had a value and is now none is 0 (no run yet –, no failure
             in a run 0; no eBug ever filed –, all closed 0 / N; no question ever asked –, all settled 0).
-   Type     14px sans, headings 600 with -0.03em tracking, column headers 12px in sentence case.
-   Colour   black, white and grey borders; red only for failures and open bugs, blue and amber only inside badges.
+   Type     DM Sans 14px, figures 14px tabular; headings 700 with -0.035em tracking; names 600; column heads 12px
+            and band labels 12px 600, both in sentence case.
+   Colour   warm greys (page #f7f7f5, cards white; dark #111110 / #191918) and one accent, green (#1f9d6c, dark #3ccf91),
+            meaning progress: the selected tab, the gauge, the pass share of a bar, the Next GM badge. Rose (--fail)
+            only for failures and open bugs, apricot (--amber) for blocked and drafts; Pass, Fail and Blocked above 0
+            sit on their soft tint (green #157a53 / #dcf3e8, dark #6ee0ad / #10301f, user 2026-12-02; rose #c2334d / #fdedf0 and apricot #a8500e / #fcefe1 in light, #fb7185 / #3a1520 and
+            #f6b26b / #38250f in dark). Blue only for the Running badge and the focus ring.
    Theme    light and dark, each with its own palette: the system's, unless this browser chose Light or Dark on the
             Settings page (lib/page-shared.ts, set before the page draws); the browser bar (theme-color) matches the top bar.
-   Shape    4px spacing grid (4 / 8 / 12 / 16 / 24 / 32, as Geist); radius 6px on controls, 12px on cards, pill badges
-            20px tall; no shadows.
+   Shape    4px spacing grid (4 / 8 / 12 / 16 / 20 / 24 / 32); radius 8-10px on controls, 18px on cards, fully round
+            badges (22px), tints and chips; a hairline shadow under cards at most.
    Actions  ghost buttons with a border; no filled colour buttons. A reversible action takes an undo, not a confirm box.
    Focus    every control reachable by keyboard with a 2px blue ring (:focus-visible); the tabs move with the arrow
             keys, Home and End, and name the panel they switch.
@@ -40,6 +50,10 @@
             ellipsis (「Search features…」).
    Labels   every figure and mark says what it is on the page, at every width; a hover tip only adds detail, since
             touch screens never show it.
+   Access   (user, 2026-12-02, WCAG 2.2 AA via page-checks.md) each version's lines are a table to screen readers
+            (role table, rows, row and column headers named in full, a hidden header row on a folded version and on a
+            phone), the search box is named and shows a magnifier, and the count of tables shown (「6 tables in 2
+            versions」) sits under the toolbar as a status that is announced when a search or filter changes it.
    State    the view (product, platform, tab, version, sort, search) is in the address, so a link opens the same view;
             the browser also remembers it for the next visit without one.
    Quiet    the AT menu (Waiting · Mark as AT · Not AT-capable) is borderless until the pointer or focus is on its line.
@@ -51,11 +65,11 @@
             converted table linked to one of its folders is its own line and leaves the suite's figures.
    Narrow   below 1060px each table is a card with each figure's column name in front; below 600px the gauge takes its
             own line and the two menus share one under the search. */
-:root { --bg: #fafafa; --panel: #fff; --line: #eaeaea; --slash: #c9c9c9; --ink: #171717; --muted: #666; --hover: #f5f5f5; --sel: #ebebeb; --fail: #d5202c; --amber: #a35200; --amber-bg: #fff4d6; --blue: #0068d6; --blue-bg: #e9f4ff; --accent: #171717;
-  --body: Geist, "Helvetica Neue", system-ui, "PingFang TC", "Noto Sans TC", sans-serif; --display: var(--body);
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #000; --panel: #0a0a0a; --line: #2e2e2e; --slash: #454545; --ink: #ededed; --muted: #a1a1a1; --hover: #1a1a1a; --sel: #1f1f1f; --fail: #ff6166; --amber: #f5a623; --amber-bg: #2e1c00; --blue: #52a8ff; --blue-bg: #06193a; --accent: #ededed; color-scheme: dark } }
-:root[data-theme="dark"] { --bg: #000; --panel: #0a0a0a; --line: #2e2e2e; --slash: #454545; --ink: #ededed; --muted: #a1a1a1; --hover: #1a1a1a; --sel: #1f1f1f; --fail: #ff6166; --amber: #f5a623; --amber-bg: #2e1c00; --blue: #52a8ff; --blue-bg: #06193a; --accent: #ededed; color-scheme: dark }
+:root { --bg: #f7f7f5; --panel: #fff; --line: #e6e5e1; --slash: #cfcdc6; --ink: #1a1a19; --muted: #6b6a65; --hover: #f7f7f4; --sel: #efeeea; --track: #ecebe7; --fail: #c2334d; --fail-bg: #fdedf0; --amber: #a8500e; --amber-bg: #fcefe1; --blue: #0068d6; --blue-bg: #e9f4ff; --accent: #1f9d6c; --accent-bg: #dcf3e8; --accent-ink: #157a53;
+  --body: "DM Sans", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; --display: var(--body);
+  --mono: var(--body) } /* figures: the body face with tabular numerals, not a typewriter face */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; color-scheme: dark }
 body { padding-bottom: 48px; font: 14px/1.5 var(--body); -webkit-font-smoothing: antialiased }
 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0 }
 button, select, input { font: inherit; color: inherit }
@@ -67,20 +81,20 @@ a, button, select, input, label { touch-action: manipulation }
 .cb-tabs b { color: var(--ink); font-weight: 600; letter-spacing: -0.02em }
 .cb-tabs .crumb { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; max-width: 100% } /* a slash stays with the menu after it */
 .cb-tabs .sl { color: var(--slash); font-size: 20px; line-height: 1; font-weight: 400 }
-.cb-tabs select { appearance: none; -webkit-appearance: none; field-sizing: content; height: 32px; padding: 0 28px 0 8px; border: 0; border-radius: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10'/%3E%3C/svg%3E") no-repeat right 8px center; font-weight: 500; cursor: pointer; max-width: 100% }
+.cb-tabs select { appearance: none; -webkit-appearance: none; field-sizing: content; height: 32px; padding: 0 28px 0 8px; border: 0; border-radius: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10'/%3E%3C/svg%3E") no-repeat right 8px center; font-weight: 500; cursor: pointer; max-width: 100% }
 .cb-tabs select:hover { background-color: var(--hover) }
 /* hover menus on the product and platform switches (user, 2026-12-02): with a mouse, resting on a switch opens its
    list at once and a click switches; the select underneath stays for keyboard, touch and screen readers */
 .cb-tabs .crumb { position: relative }
 .cb-tabs .hmenu { display: none; position: absolute; top: 100%; left: 16px; z-index: 30; min-width: 160px; margin: 0; padding: 8px 0 0; list-style: none }
-.cb-tabs .hmenu > div { padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel) }
-.cb-tabs .hmenu button { display: block; width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; text-align: left; font-weight: 400; white-space: nowrap; cursor: pointer }
+.cb-tabs .hmenu > div { padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel) }
+.cb-tabs .hmenu button { display: block; width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; text-align: left; font-weight: 400; white-space: nowrap; cursor: pointer }
 .cb-tabs .hmenu button:hover { background: var(--hover) }
 .cb-tabs .hmenu button[aria-current="true"] { font-weight: 600; background: var(--sel) }
 .cb-tabs .hmenu button:disabled { color: var(--muted); opacity: .5; cursor: default; background: none }
 @media (hover: hover) and (pointer: fine) { .cb-tabs .crumb:hover .hmenu:not(.shut) { display: block } }
 .cb-tabs .cb-note { color: var(--muted); font-size: 13px; font-weight: 400; opacity: 1 }
-.cb-tabs a.cb-set { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink) }
+.cb-tabs a.cb-set { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink) }
 .cb-tabs a.cb-set:hover { background: var(--hover); color: var(--ink) }
 .cb-tabs .cb-lang { height: 32px; border-color: var(--line); margin-left: 0 }
 .cb-tabs .cb-lang button { color: var(--muted); font-size: 13px; font-weight: 500; padding: 0 12px }
@@ -89,64 +103,88 @@ a, button, select, input, label { touch-action: manipulation }
 .tabs { display: flex; gap: 4px; overflow-x: auto }
 .tabs button { flex: none; padding: 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); cursor: pointer; outline-offset: -2px }
 .tabs button:hover { color: var(--ink) }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink) }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent) }
 /* one toolbar: the search, then Version and Sort, the same height */
 .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0 }
-.bar input, .bar select { height: 40px; border: 1px solid var(--line); border-radius: 6px; background-color: var(--panel); min-width: 0 }
-.bar input { flex: 1 1 240px; padding: 0 12px }
+.bar input, .bar select { height: 40px; border: 1px solid var(--line); border-radius: 10px; background-color: var(--panel); min-width: 0 }
+.bar input { flex: 1 1 240px; padding: 0 12px 0 36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E") no-repeat 12px center } /* the magnifier keeps saying 「search」 once the placeholder is gone */
 .bar input::placeholder { color: var(--muted) }
 .bar select { appearance: none; -webkit-appearance: none; flex: 0 1 auto; padding: 0 36px 0 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; cursor: pointer }
 .bar input:hover, .bar select:hover { border-color: var(--muted) }
 /* a version: heading, meta, the cases-run gauge, then its card */
 .sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 32px 0 12px }
-h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; font-variant-numeric: tabular-nums }
+h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.3; font-variant-numeric: tabular-nums }
 .meta { color: var(--muted) } .meta b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums }
 .sec .right { margin-left: auto; display: inline-flex; align-items: center; gap: 8px }
-.gauge { width: 120px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden } .gauge i { display: block; height: 100%; background: var(--ink) }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums } .mono b { font-weight: 500 }
-h2 .fold { display: inline-flex; align-items: center; gap: 4px; margin-left: -4px; padding: 0 4px 0 0; min-height: 32px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; text-align: left }
+.gauge { width: 120px; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden } .gauge i { display: block; height: 100%; border-radius: 3px; background: var(--accent) }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums } .mono b { font-weight: 600 }
+h2 .fold { display: inline-flex; align-items: center; gap: 4px; margin-left: -4px; padding: 0 4px 0 0; min-height: 32px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; text-align: left }
 h2 .fold:hover { background: var(--hover) }
 h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease } h2 .fold[aria-expanded="true"] svg { transform: rotate(90deg) }
 @media (prefers-reduced-motion: reduce) { h2 .fold svg { transition: none } }
 .folded h2 { color: var(--muted) } .folded .sec { margin-bottom: 8px }
 .nw { white-space: nowrap }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.card { position: relative }
 .sec .meta .badge { margin-right: 8px; vertical-align: 1px }
 .feat.road .name > b { font-weight: 500; color: var(--ink) } .feat.road .name small { gap: 4px 8px }
 .feat.empty { color: var(--muted) }
 .feat.suite .name > b { font-weight: 600 } .feat.suite { background: var(--bg) } /* the product's own suite: set apart from the features under it */
-.card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden }
+.card { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 1px 0 rgba(0, 0, 0, .03); overflow: hidden }
 /* a feature: its name over a muted line, then the figures; the columns have fixed widths, so they line up down the page */
-.feat { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 0 16px; padding: 12px 16px; border-top: 1px solid var(--line); align-items: center }
+.feat { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 0 16px; padding: 14px 20px; border-top: 1px solid var(--line); align-items: center }
 .feat:not(.hd):not(.tot):hover { background: var(--hover) }
 .feat.hd { border-top: 0; padding-block: 8px; align-items: end; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.35 }
 .name { min-width: 0; overflow-wrap: anywhere }
-.name > a, .name > b { display: block; font-weight: 500; color: var(--ink); text-decoration: none }
+.name > a, .name > b { display: block; font-weight: 600; color: var(--ink); text-decoration: none }
 .name > a:hover { text-decoration: underline }
 .name small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted) }
 .name small a { color: inherit; text-decoration: none; white-space: nowrap } .name small a:hover { color: var(--ink); text-decoration: underline }
 .name small a.draft { color: var(--amber) } .name small a.x { color: var(--fail) }
 .name small .sep { display: inline-flex; align-items: center; gap: 8px } /* a separator stays with the item after it */
-.feat.hd .name, .feat.tot .name > b { font-weight: inherit } .feat.tot { font-weight: 600 } .feat.tot .name small { font-weight: 400 }
-.line { display: grid; grid-template-columns: 56px 48px 48px 60px 96px 96px 96px 76px 128px; gap: 0 16px; align-items: center; font: 13px/1.5 var(--mono); font-variant-numeric: tabular-nums }
+.feat.hd .name, .feat.tot .name > b { font-weight: inherit } .feat.tot { font-weight: 600; background: var(--hover) } .feat.tot .name small, .feat.tot .dim { font-weight: 400 }
+.line { display: grid; grid-template-columns: 52px 48px 52px 60px 84px 84px 88px 72px 112px; gap: 0 14px; align-items: center; font: 14px/1.5 var(--mono); font-variant-numeric: tabular-nums }
 .line.atl { grid-template-columns: 56px 48px 48px 60px 64px 96px 160px }
 .feat.hd .line { font: inherit; align-items: end }
-.c { min-width: 0; text-align: right; white-space: nowrap }
+/* grouped table (user, 2026-12-02): bands over the column heads, a divider before each later band down the card, and
+   Pass / Fail / Blocked figures above 0 on a green / rose / apricot tint */
+.feat > .line, .feat > .hdl { align-self: stretch }
+.feat > .line { align-items: center }
+.hdl { display: grid; gap: 8px; align-content: end }
+.line.band > div { padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; text-align: center }
+.line.band > div:empty { border-bottom-color: transparent }
+.c.cut, .line.band > .cut { position: relative }
+.c.cut::before, .line.band > .cut::before { content: ""; position: absolute; left: -7px; top: -14px; bottom: -14px; border-left: 1px solid var(--line) }
+.feat.hd .c.cut::before { top: -8px; bottom: -8px }
+.line.band > .cut::before { top: -8px; bottom: -8px }
+.feat.hd .line:not(.band) .c.cut::before { top: -8px; bottom: -8px }
+.c .pp, .c .pf, .c .pb { display: inline-block; padding: 0 8px; border-radius: 999px; font-weight: 600 }
+/* PM questions: a round chip, filled only when something waits; the result bar under a feature's name: pass, fail,
+   blocked and not run (or skipped) as shares of its cases, explained once by the legend under the toolbar */
+.c .qc { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; font-weight: 600 }
+.c .qc.has { background: var(--sel); color: var(--ink) } .c .qc:not(.has) { color: var(--muted); font-weight: 400 }
+.rbar { display: flex; width: 180px; max-width: 100%; height: 5px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: var(--track) }
+.rbar i, .legend i { display: block; height: 100% } .rbar .p, .legend .p { background: var(--accent) } .rbar .f, .legend .f { background: var(--fail) } .rbar .b, .legend .b { background: var(--amber) }
+.legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; margin: 8px 0 0; color: var(--muted); font-size: 12px }
+.legend .cnt { margin-right: auto } .legend .lgk { display: inline-flex; flex-wrap: wrap; gap: 4px 12px } .legend .lgk > span { display: inline-flex; align-items: center; gap: 6px } .legend i { width: 10px; height: 5px; border-radius: 3px } .legend .n { background: var(--track); box-shadow: inset 0 0 0 1px var(--line) }
+.c .pp { background: var(--accent-bg); color: var(--accent-ink) } .c .pf { background: var(--fail-bg) } .c .pb { background: var(--amber-bg); color: var(--amber) }
+.c { min-width: 0; text-align: center; white-space: nowrap } /* centred in its column, clear of the dividers (user, 2026-12-02) */
 .c a { color: inherit; text-decoration: none } .c a:hover { text-decoration: underline }
 .c b { font-weight: 500 }
 .c-at, .c-report { font-family: var(--body); font-size: 13px }
 .c-report a { color: var(--ink) } .c-report .x { color: var(--fail) }
 .dim, .c .no { color: var(--muted) } .x, .c a.x { color: var(--fail) }
 .at-in { color: var(--ink) }
-.badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--sel); color: var(--muted); font: 500 12px/1 var(--body); white-space: nowrap }
-.badge.blue { background: var(--blue-bg); color: var(--blue) } .badge.amber { background: var(--amber-bg); color: var(--amber) }
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: var(--sel); color: var(--muted); font: 500 12px/1 var(--body); white-space: nowrap }
+.badge.blue { background: var(--blue-bg); color: var(--blue) } .badge.go { background: var(--accent-bg); color: var(--accent-ink) } .badge.amber { background: var(--amber-bg); color: var(--amber) }
 /* ghost buttons: Refresh eBugs in a card's footer, 「Mark as AT」 on a line (this computer only) */
-.ghost, .atb { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: 500 13px/1 var(--body); white-space: nowrap; cursor: pointer }
+.ghost, .atb { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: 500 13px/1 var(--body); white-space: nowrap; cursor: pointer }
 .atb { height: 28px; padding: 0 8px }
 .ghost:hover, .atb:hover { background: var(--hover); border-color: var(--muted) } .ghost:disabled { color: var(--muted); cursor: progress }
 .atb.undo { height: 24px; padding: 0 4px; border: 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline }
 .cfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 13px }
 /* the AT menu: a quiet select (its border shows on the line under the pointer or with focus) */
-.atsel { appearance: none; -webkit-appearance: none; field-sizing: content; height: 28px; max-width: 100%; padding: 0 24px 0 8px; border: 1px solid transparent; border-radius: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center; color: var(--muted); font: 500 13px/1 var(--body); cursor: pointer; text-align: right }
+.atsel { appearance: none; -webkit-appearance: none; field-sizing: content; height: 28px; max-width: 100%; padding: 0 24px 0 8px; border: 1px solid transparent; border-radius: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center; color: var(--muted); font: 500 13px/1 var(--body); cursor: pointer; text-align: center }
 .atsel.na { color: var(--ink) }
 .feat:hover .atsel, .atsel:focus-visible { border-color: var(--line); background-color: var(--panel) }
 .name small .atsel { height: 24px; text-align: left }
@@ -156,15 +194,16 @@ h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease 
 /* narrow: a card per table, each figure with its column's name in front */
 @media (max-width: 1060px) {
   .feat { grid-template-columns: minmax(0, 1fr); gap: 8px }
-  .feat.hd { display: none }
+  .feat.hd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0 } /* still read as the column heads */
   .feat:first-child, .feat.hd + .feat { border-top: 0 }
   .line { display: flex; flex-wrap: wrap; gap: 4px 16px }
   .c { text-align: left } .c .atsel { text-align: left }
   .c[data-l]::before { content: attr(data-l) ' '; font: 12px var(--body); color: var(--muted) }
   .c.blank { display: none }
+  .c.cut::before { position: static; border-left: 0 } /* the label, not the divider */
 }
 footer { color: var(--muted); font-size: 13px; margin-top: 24px }
-#none { margin: 32px 0 0; padding: 48px 24px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center }
+#none { margin: 32px 0 0; padding: 48px 24px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); text-align: center }
 /* a phone: the gauge takes its own line, the two menus share one under the search */
 /* a touch screen: every control 44px tall; a phone: 16px text in fields and menus, or iOS zooms in on them */
 @media (pointer: coarse) { .cb-tabs select, .cb-tabs a.cb-set, .cb-tabs .cb-lang, .bar input, .bar select, .ghost, .atb, .atb.undo, .atsel { min-height: 44px } .tabs button { min-height: 44px } }
@@ -177,6 +216,7 @@ footer { color: var(--muted); font-size: 13px; margin-top: 24px }
 <div class="nav2"><div class="tabs" id="tabs" role="tablist"></div></div>
 <h1 id="t"></h1>
 <div class="bar"><input id="q" type="search" autocomplete="off"><select id="fver"></select><select id="sort"></select></div>
+<div class="legend"><span id="cnt" class="cnt" role="status" aria-live="polite"></span><span id="lg" class="lgk"></span></div>
 <main id="list" role="tabpanel"></main>
 <p id="none" hidden></p>
 <footer id="f"></footer>
@@ -207,7 +247,15 @@ const AT_COLS = () => [['tests', tx('Tests', '測試數')], ['pass', tx('Pass', 
   ['bugs', tx('[AT] eBugs<br>open\u00a0/\u00a0filed', '[AT] eBug<br>未結\u00a0/\u00a0已開')], ['report', tx('Report', '報告')]];
 const COLS = () => VIEW.tab === 'at' ? AT_COLS() : [['cases', tx('Cases', '案例')], ['pass', tx('Pass', '通過')], ['fail', tx('Fail', '失敗')], ['blocked', tx('Blocked', '受阻')],
   ['bugs', tx('eBugs<br>open\u00a0/\u00a0filed', 'eBug<br>未結\u00a0/\u00a0已開')], ['mui', tx('MUI bugs<br>open\u00a0/\u00a0filed', 'MUI bug<br>未結\u00a0/\u00a0已開')], ['design', tx('Design bugs<br>open\u00a0/\u00a0filed', '設計 bug<br>未結\u00a0/\u00a0已開')], ['qs', tx('PM<br>questions', 'PM<br>待答問題')], ['at', 'AT']];
-const line = cells => `<div class="line${VIEW.tab === 'at' ? ' atl' : ''}">${COLS().map(([id, label], i) => `<div class="c c-${id}${cells[i] === dash || !cells[i] ? ' blank' : ''}" data-l="${cbEsc(label.replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''))}">${cells[i] ?? ''}</div>`).join('')}</div>`;
+// Grouped table (user, 2026-12-02): the columns sit under bands (results · bugs, open / filed · what waits on a person)
+// with a divider before each later band; the band says 「open / filed」 once, so the bug columns' own heads drop it.
+// On Regression (AT) one band covers the build's figures; its eBugs and Report sit after a divider, heads unchanged.
+const BANDS = () => VIEW.tab === 'at'
+  ? [[5, tx('Latest Jenkins build', '最新 Jenkins 建置')], [2, '']]
+  : [[4, tx('Results', '結果')], [3, tx('Bugs · open / filed', 'Bug · 未結 / 已開')], [2, tx('Follow-up', '待處理')]];
+const CUTS = () => { let n = 0; return new Set(BANDS().slice(0, -1).map(([span]) => (n += span))); };
+const line = cells => { const cuts = CUTS(); return `<div class="line${VIEW.tab === 'at' ? ' atl' : ''}">${COLS().map(([id, label], i) => `<div class="c c-${id}${cuts.has(i) ? ' cut' : ''}${cells[i] === dash || !cells[i] ? ' blank' : ''}" data-l="${cbEsc(label.replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''))}">${cells[i] ?? ''}</div>`).join('')}</div>`; };
+const headLine = () => `<div class="hdl"><div class="line band${VIEW.tab === 'at' ? ' atl' : ''}" aria-hidden="true">${BANDS().map(([span, label], i) => `<div class="${i ? 'cut' : ''}" style="grid-column: span ${span}">${label}</div>`).join('')}</div>${line(COLS().map(c => VIEW.tab === 'at' ? c[1] : c[1].replace(/<br>(open|未結) \/ (filed|已開)$/, '')))}</div>`;
 // eBugs of one kind: those still open (eCL's status at the last Refresh, else the status when filed) of those filed
 const bugPair = (b, href, what) => b?.filed ? `<a href="${href}" title="${cbEsc(tx(`${b.open} still open of ${b.filed} ${what} filed`, `${what}：已開 ${b.filed} 張，${b.open} 張未結`))}"><b${b.open ? ' class="x"' : ''}>${b.open}</b><span class="dim"> / ${b.filed}</span></a>` : '';
 // A table listed under its roadmap version but run on another build says so under the run's date; a run on the newest
@@ -262,7 +310,7 @@ function suiteRow(x) {
   const items = [`<span class="badge">${tx('Not from the casebook', '非 casebook 建立')}</span>`, ex, build, when ? `<span>${tx('ran', '執行於')} ${cbEsc(when)}</span>` : '', ...also].filter(Boolean);
   const sub = `<small>${items.map((v, i) => i > 1 ? `<span class="sep"><span aria-hidden="true">·</span>${v}</span>` : v).join('')}${r?.note ? `<span class="x">${cbEsc(r.note)}</span>` : ''}${r?.warn ? `<span class="badge amber" title="${cbEsc(r.warn)}">${tx('From the console: ReportPortal not read', '取自主控台：未讀取 ReportPortal')}</span>` : ''}</small>`;
   const fig = (v, cls) => r && v != null && !r.note ? `<span${cls && v ? ` class="${cls}"` : ''}>${num(v)}</span>` : dash;
-  return `<div class="feat suite"><div class="name"><b title="${cbEsc(x.job)}">${cbEsc(x.name)}</b>${sub}</div>${line([fig(r?.total), fig(r?.pass), fig(r?.fail, 'x'), fig(r?.blocked), fig(r?.skip), bugsCell(x.bugs), r ? reportLink(r) : `<a href="${cbEsc(x.job)}" target="_blank" rel="noopener">${tx('Jenkins job', 'Jenkins 工作')} ↗</a>`])}</div>`;
+  return `<div class="feat suite"><div class="name"><b title="${cbEsc(x.job)}">${cbEsc(x.name)}</b>${sub}${resultBar(r?.note ? null : r, r?.total, 'skipped', '略過')}</div>${line([fig(r?.total), fig(r?.pass, 'pp'), fig(r?.fail, 'x pf'), fig(r?.blocked, 'pb'), fig(r?.skip), bugsCell(x.bugs), r ? reportLink(r) : `<a href="${cbEsc(x.job)}" target="_blank" rel="noopener">${tx('Jenkins job', 'Jenkins 工作')} ↗</a>`])}</div>`;
 }
 function atSubLine(f, p) {
   const r = p.at_result, when = r ? cbWhen(r.when).slice(0, 5) : '';
@@ -284,13 +332,13 @@ function atLine(f, p) {
   const report = r ? reportLink(r)
     : p.at_job ? `<a class="x" href="${cbEsc(p.at_job.url || '#')}" target="_blank" rel="noopener" title="${cbEsc(p.at_error || tx('Not read yet: Refresh AT', '尚未讀取：請按「更新 AT」'))}">${p.at_error ? tx('Not read', '讀取失敗') : tx('Not read yet', '尚未讀取')} ↗</a>`
     : D.local ? `<button type="button" class="atb" data-link="1" data-f="${cbEsc(f.id)}" data-p="${p.platform}" data-t="${cbEsc(`${f.title} · ${platName(p.platform)}`)}">${tx('Link AT results', '連結 AT 結果')}</button>` : `<span class="no">${tx('No Jenkins job', '未連結 Jenkins')}</span>`;
-  return line([fig(r?.total), fig(r?.pass), fig(r?.fail, 'x'), fig(r?.blocked), fig(r?.skip), bugs, report]);
+  return line([fig(r?.total), fig(r?.pass, 'pp'), fig(r?.fail, 'x pf'), fig(r?.blocked, 'pb'), fig(r?.skip), bugs, report]);
 }
 function atTotalLine(list) {
   const t = list.map(x => x.p).filter(p => p.at_result), sum = k => t.reduce((a, p) => a + (p.at_result[k] ?? 0), 0);
   const B = list.map(x => x.p.at_bugs).filter(Boolean), filed = B.reduce((a, b) => a + b.filed, 0), open = B.reduce((a, b) => a + b.open, 0);
   const fig = k => t.length ? num(sum(k)) : dash;
-  return line([fig('total'), fig('pass'), t.length ? `<span${sum('fail') ? ' class="x"' : ''}>${num(sum('fail'))}</span>` : dash, fig('blocked'), fig('skip'),
+  return line([fig('total'), t.length ? `<span${sum('pass') ? ' class="pp"' : ''}>${num(sum('pass'))}</span>` : dash, t.length ? `<span${sum('fail') ? ' class="x pf"' : ''}>${num(sum('fail'))}</span>` : dash, t.length ? `<span${sum('blocked') ? ' class="pb"' : ''}>${num(sum('blocked'))}</span>` : dash, fig('skip'),
     B.length ? (filed ? `<span${open ? ' class="x"' : ''}>${num(open)}</span><span class="dim"> / ${num(filed)}</span>` : '0') : dash, '']);
 }
 // when the group's AT results were last read from Jenkins, and the button that reads them again
@@ -303,6 +351,14 @@ function atRefreshHtml(list, suites = []) {
 }
 // what one Refresh AT reads: the group's tables and, when the group shows it, the product's own suite
 const atKey = (list, suites = []) => JSON.stringify({ tables: list.map(x => [x.f.id, x.p.platform]).sort(), suites: suites.length ? [[VIEW.prod, VIEW.plat]] : [] });
+// the result bar under a feature's name (user, 2026-12-02, Signal look): its cases as pass · fail · blocked, the rest
+// not run (on Regression (AT): skipped); nothing before a first run. The figures stay in their columns; the bar adds shape.
+function resultBar(r, total, en, zh) {
+  if (!r || !total) return '';
+  const w = n => `${Math.max(0, n) / total * 100}%`, rest = total - (r.pass ?? 0) - (r.fail ?? 0) - (r.blocked ?? 0);
+  const label = tx(`${r.pass ?? 0} pass, ${r.fail ?? 0} fail, ${r.blocked ?? 0} blocked, ${rest} ${en} of ${total}`, `${total} 個中：${r.pass ?? 0} 通過、${r.fail ?? 0} 失敗、${r.blocked ?? 0} 受阻、${rest} ${zh}`);
+  return `<span class="rbar" role="img" aria-label="${cbEsc(label)}" title="${cbEsc(label)}"><i class="p" style="width:${w(r.pass ?? 0)}"></i><i class="f" style="width:${w(r.fail ?? 0)}"></i><i class="b" style="width:${w(r.blocked ?? 0)}"></i></span>`;
+}
 function tableLine(f, p, s) {
   const root = `/${f.id}/${p.platform}`, r = p.latest, w = p.waiting ?? {}, m = p.mui, B = p.bugs ?? {};
   // Pass, Fail, Blocked (user, 2026-11-27): each case at its newest result from any run, not the last run alone; each count
@@ -311,7 +367,7 @@ function tableLine(f, p, s) {
   const bugs = bugPair(B.fn, `${root}/results/?bugs=1`, tx('eBugs (functional and UX)', '功能與 UX eBug')) || dash;
   const wait = (w.questions ?? 0) + (w.answers ?? 0) + (w.notes ?? 0);
   const qTip = tx(`${w.questions ?? 0} open questions (not answered, not filed, not determined by a run; ${w.filed ?? 0} more are filed as an eBug), ${w.answers ?? 0} answers to apply, ${w.notes ?? 0} new-case notes`, `${w.questions ?? 0} 個無人回答也未開單的問題、${w.filed ?? 0} 個已開單、${w.answers ?? 0} 個待套用答案、${w.notes ?? 0} 則新案例備註`);
-  const qs = wait || w.asked ? `<a href="${root}/cases/#questions" title="${cbEsc(qTip)}">${wait ? `<b>${wait}</b>` : '0'}</a>` : dash;
+  const qs = wait || w.asked ? `<a href="${root}/cases/#questions" title="${cbEsc(qTip)}"><span class="qc${wait ? ' has' : ''}">${wait}</span></a>` : dash;
   // MUI and Design (user, 2026-11-26): the eBugs of that kind, open of filed, like the eBugs column; nothing else
   // an MUI run that filed nothing is 0 (it had a value and found none), never 「–」 (user, 2026-11-27)
   const muiNone = m?.run ? `<a href="${root}/results/?run=${encodeURIComponent(m.run)}" title="${cbEsc(tx(`MUI run ${m.run}: no MUI eBug filed`, `MUI 執行 ${m.run}：未開任何 MUI eBug`))}">0<span class="dim"> / 0</span></a>` : '';
@@ -320,7 +376,7 @@ function tableLine(f, p, s) {
   // Cases: the approved table's rows (its MUI section is counted under MUI, not here)
   const cases = p.version ? `<a href="${root}/cases/" title="${cbEsc(tx(`${num(p.cases)} test cases in the approved table (v${p.version})${p.mui_cases ? `, plus ${p.mui_cases} MUI rows counted under MUI` : ''}`, `已核准表格（v${p.version}）有 ${num(p.cases)} 個測試案例${p.mui_cases ? `，另有 ${p.mui_cases} 列 MUI 計入 MUI 欄` : ''}`))}">${num(p.cases)}</a>` : dash;
   const at = !p.version ? dash : atMenu(f, p);
-  return line([cases, res(r?.pass, 'Pass', ''), res(r?.fail, 'Fail', 'x'), res(r?.blocked, 'Blocked', ''), bugs, mui, design, qs, at]);
+  return line([cases, res(r?.pass, 'Pass', 'pp'), res(r?.fail, 'Fail', 'x pf'), res(r?.blocked, 'Blocked', 'pb'), bugs, mui, design, qs, at]);
 }
 // a group's last line: its tables added up, under the same columns
 function totalLine(list) {
@@ -330,8 +386,8 @@ function totalLine(list) {
   const qs = sum(p => (p.waiting?.questions ?? 0) + (p.waiting?.answers ?? 0) + (p.waiting?.notes ?? 0));
   const ranAny = t.some(p => p.latest), asked = t.some(p => p.waiting?.asked);
   const cases = t.reduce((n, p) => n + (p.version ? p.cases ?? 0 : 0), 0);
-  return line([cases ? num(cases) : dash, ranAny ? num(pass) : dash, ranAny ? `<span${fail ? ' class="x"' : ''}>${num(fail)}</span>` : dash, ranAny ? num(blocked) : dash,
-    pair(p => p.bugs?.fn) || dash, pair(p => p.bugs?.mui) || (t.some(p => p.mui?.run) ? `0<span class="dim"> / 0</span>` : dash), pair(p => p.bugs?.ui) || dash, qs || asked ? num(qs) : dash, '']);
+  return line([cases ? num(cases) : dash, ranAny ? `<span${pass ? ' class="pp"' : ''}>${num(pass)}</span>` : dash, ranAny ? `<span${fail ? ' class="x pf"' : ''}>${num(fail)}</span>` : dash, ranAny ? `<span${blocked ? ' class="pb"' : ''}>${num(blocked)}</span>` : dash,
+    pair(p => p.bugs?.fn) || dash, pair(p => p.bugs?.mui) || (t.some(p => p.mui?.run) ? `0<span class="dim"> / 0</span>` : dash), pair(p => p.bugs?.ui) || dash, qs || asked ? `<span class="qc${qs ? ' has' : ''}">${num(qs)}</span>` : dash, '']);
 }
 // when the group's eBug statuses were last read from eCL, and the button that reads them again
 function refreshHtml(list) {
@@ -347,16 +403,25 @@ function refreshHtml(list) {
 const nFeat = n => tx(`${n} feature${n === 1 ? '' : 's'}`, `${n} 個功能`);
 const itemLine = it => `<div class="feat road"><div class="name"><b>${cbEsc(it.title)}</b><small><span class="badge">${tx('No table yet', '尚無表格')}</span>${tx('Roadmap', '路線圖')} · P${cbEsc(it.priority || '–')} · ${cbEsc(it.category)}</small></div>${line(Array(COLS().length).fill(dash))}</div>`;
 const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, items, folded } = g, suites = g.suites ?? [];
-  const stageTag = stage === 'next' ? `<span class="badge blue">${tx('Next GM', '下一個 GM')}</span>` : stage === 'past' ? `<span class="badge">${tx('GM passed', '已過 GM')}</span>` : '';
+  const stageTag = stage === 'next' ? `<span class="badge go">${tx('Next GM', '下一個 GM')}</span>` : stage === 'past' ? `<span class="badge">${tx('GM passed', '已過 GM')}</span>` : '';
   const meta = [suites.length ? suites.map(x => x.name).join(', ') : '', list.length ? nFeat(list.length) : '', items.length ? tx(`${items.length} roadmap item${items.length === 1 ? '' : 's'} without a table`, `${items.length} 個路線圖項目尚無表格`) : ''].filter(Boolean).join(' · ');
   const head = `<div class="sec"><h2><button type="button" class="fold" data-fold="${cbEsc(key)}" aria-expanded="${!folded}" aria-controls="v-${cbEsc(key)}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>${cbEsc(title)}</button></h2><span class="meta">${stageTag}${meta}${meta ? gm : gm.replace('· ', '')}</span>${gauge}</div>`;
   const AT = VIEW.tab === 'at';
   const total = (name) => `<div class="feat tot"><div class="name"><b>${name}</b></div>${AT ? atTotalLine(list) : totalLine(list)}</div>`;
-  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${suites.length ? suites.map(suiteRow).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name"><small>${meta || tx('Nothing listed', '沒有項目')}</small></div></div>`}</div></section>`;
-  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : `${root}/${lastTab(root, s)}/`}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
+  // the figures are a table to assistive technology (user, 2026-12-02, WCAG 2.2: a cell is read with its feature and
+  // column): .tbl takes role table and its lines rows, cells and headers (tableRoles); a folded version keeps a header
+  // row that only screen readers see, so its one line is still read with its column names
+  const tbl = rows => `<div class="tbl" aria-label="${cbEsc(title)}">${rows}</div>`, hdRow = cls => `<div class="feat hd${cls}"><div class="name">${tx('Feature', '功能')}</div>${headLine()}</div>`;
+  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(suiteRow).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name"><small>${meta || tx('Nothing listed', '沒有項目')}</small></div></div>`}`)}</div></section>`;
+  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : `${root}/${lastTab(root, s)}/`}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(p.latest, p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
   const none = !list.length && !items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
-  return `<section>${head}<div class="card" id="v-${cbEsc(key)}"><div class="feat hd"><div class="name">${tx('Feature', '功能')}</div>${line(COLS().map(c => c[1]))}</div>
-  ${suites.map(suiteRow).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(AT && suites.length ? tx('Features total', '功能合計') : tx('Total', '合計')) : ''}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
+  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(suiteRow).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(AT && suites.length ? tx('Features total', '功能合計') : tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
+function tableRoles(root) {
+  for (const t of root.querySelectorAll('.tbl')) { t.setAttribute('role', 'table');
+    for (const r of t.querySelectorAll(':scope > .feat')) { const hd = r.classList.contains('hd'); r.setAttribute('role', 'row');
+      r.querySelector(':scope > .name')?.setAttribute('role', hd ? 'columnheader' : r.classList.contains('empty') ? 'cell' : 'rowheader');
+      for (const w of r.querySelectorAll(':scope > .line, :scope > .hdl, :scope > .hdl > .line')) w.setAttribute('role', 'none');
+      for (const c of r.querySelectorAll('.line:not(.band) > .c')) { c.setAttribute('role', hd ? 'columnheader' : 'cell'); if (hd) c.setAttribute('aria-label', c.dataset.l); } } } }
 // which versions are folded, per browser (product/platform/version → true or false); unset, a past version is folded
 let FOLD = {}; try { FOLD = JSON.parse(localStorage.getItem('casebook-fold') || '{}'); } catch (e) {}
 // The view (user, 2026-11-25/26): the product, its platform (never two listed together), the tab (agentic runs ·
@@ -432,7 +497,9 @@ function render() {
   const opt = (v, label, n) => `<option value="${cbEsc(v)}"${VIEW.ver === v ? ' selected' : ''}>${cbEsc(label)} (${n})</option>`, nVer = v => tabbed.filter(x => vOf(x) === v).length + SUITES.filter(x => sVer(x) === v).length;
   $('fver').setAttribute('aria-label', tx('Version', '版本'));
   $('fver').innerHTML = opt('', tx('All versions', '全部版本'), tabbed.length + SUITES.length) + vers.map(v => opt(v, vName(v), nVer(v))).join('');
-  $('q').placeholder = tx('Search features…', '搜尋功能…');
+  $('q').placeholder = tx('Search features…', '搜尋功能…'); $('q').setAttribute('aria-label', tx('Search features', '搜尋功能'));
+  const lgi = (c, en, zh) => `<span><i class="${c}" aria-hidden="true"></i>${tx(en, zh)}</span>`;
+  $('lg').innerHTML = `<span>${tx('Bar under each feature:', '功能下方長條：')}</span>${lgi('p', 'Pass', '通過')}${lgi('f', 'Fail', '失敗')}${lgi('b', 'Blocked', '受阻')}${lgi('n', VIEW.tab === 'at' ? 'Skipped' : 'Not run', VIEW.tab === 'at' ? '略過' : '尚未執行')}`;
   $('sort').setAttribute('aria-label', tx('Sort features', '功能排序'));
   $('sort').innerHTML = SORTS.map(([id, en, zh]) => `<option value="${id}"${id === SORT ? ' selected' : ''}>${tx(`Sort: ${en}`, `排序：${zh}`)}</option>`).join('');
   document.querySelector('.bar').hidden = !platted.length;
@@ -459,6 +526,10 @@ function render() {
     return { key, title: `${prodName} ${vName(v)}`, list, items, suites, gm: gmHtml(v), gauge: casesHtml(v), stage: stageOf(v), folded: FOLD[key] ?? stageOf(v) === 'past' }; })
     .filter(g => g.list.length || g.items.length || g.suites.length || (g.stage === 'next' && !q));
   $('list').innerHTML = groups.map(g => groupHtml(g, s)).join('');
+  tableRoles($('list'));
+  // what the view now shows, said on the page and to screen readers when a search or filter changes it (role status)
+  const nShown = groups.reduce((n, g) => n + g.list.length + g.suites.length, 0), nGroups = groups.length;
+  $('cnt').textContent = tx(`${nShown} ${nShown === 1 ? 'table' : 'tables'} in ${nGroups} ${nGroups === 1 ? 'version' : 'versions'}`, `${nGroups} 個版本、${nShown} 個表格`);
   $('none').hidden = !!groups.length;
   const where = `${prodName} ${platName(VIEW.plat)}`;
   $('none').textContent = !mine.length ? tx(`No table for ${prodName} yet.`, `${prodName} 還沒有表格。`) : tabbed.length ? tx('No feature matches.', '沒有符合的功能。') : VIEW.tab === 'at'

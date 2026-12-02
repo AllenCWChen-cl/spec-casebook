@@ -1,5 +1,5 @@
 // Design check (figma skill, references/conformance.md): one command for every step after the Figma read.
-// Usage: node scripts/design.ts <product>/<feature> <ios|android> <command> …
+// Usage: node scripts/design.ts <product>/<feature> <ios|android|pc|mac> <command> …
 //   plan [--skip <board or screen ids> --skip-reason "<why>"]
 //                     build design/plan.json (lib/design-plan.ts): each Design screen with the row that reaches it.
 //                     Every other command builds it again first when the table, the traces or the Figma read changed.
@@ -89,7 +89,7 @@ import { appElements, figmaScreen, keyboardInSource, type Box } from './lib/desi
 import type { ViewFill, ViewText, Views } from './lib/android-views.ts';
 import { capturedScreens, darkFill, darkShot } from './lib/design-watch.ts';
 import { planFresh, buildPlan, gapLine, kept, planPath, summary } from './lib/design-plan.ts';
-import { ROOT, arg, assertIds, featureDir, readTable, tableDir, writeJson, writeJsonRows } from './lib/library.ts';
+import { ROOT, arg, assertIds, featureDir, twinPlatform, readTable, tableDir, writeJson, writeJsonRows } from './lib/library.ts';
 
 const [feature, platform, cmd, target] = process.argv.slice(2);
 assertIds(feature, platform);
@@ -99,7 +99,7 @@ const read = (p: string): any => JSON.parse(readFileSync(p, 'utf8'));
 const runOf = (r: string) => existsSync(r) ? r : join(runsDir, r);
 const OTHER = /^n\/a:\s*other feature\b/i;
 const KINDS = ['state', 'appearance', 'copy', 'missing', 'truncated', 'lines', 'size', 'weight', 'radius', 'padding', 'align', 'border', 'spacing', 'colour', 'control', 'unspecced', 'extra', 'sample', 'position'];
-const USAGE = 'Usage: node scripts/design.ts <product>/<feature> <ios|android> plan | screens <TC-…> | check <run dir> | settle <run dir> | decide [file] | scope [file] | ebugs <run dir> | status [run dir]';
+const USAGE = 'Usage: node scripts/design.ts <product>/<feature> <ios|android|pc|mac> plan | screens <TC-…> | check <run dir> | settle <run dir> | decide [file] | scope [file] | ebugs <run dir> | status [run dir]';
 // the newest run folder holding design captures
 const newestRun = () => existsSync(runsDir) ? readdirSync(runsDir).filter(d => existsSync(join(runsDir, d, 'design', 'captures.jsonl'))).sort().at(-1) : undefined;
 const needsRun = ['check', 'settle', 'ebugs'].includes(cmd);
@@ -1083,16 +1083,16 @@ function settle() {
   console.log(`${shown(join(designDir, 'findings.json'))}: ${agree} agreed, ${ask} questions for the user${kept ? `, ${kept} user decisions kept` : ''}`);
 }
 
-// The Plan view's scope block: `DESIGN SCOPE <feature> <ios|android|both>`, then `exclude <screen or board
-// id>: <reason>`, `include <id>` and `reviewed`. The Design screens are the same on both platforms, so `both` applies
-// it to every platform of the feature that has a design plan.
+// The Plan view's scope block: `DESIGN SCOPE <feature> <ios|android|pc|mac|both>`, then `exclude <screen or
+// board id>: <reason>`, `include <id>` and `reviewed`. The Design screens are the same on both platforms of a pair, so
+// `both` applies it to this table's platform and its twin (iOS ↔ Android, PC ↔ Mac) where each has a design plan.
 function scope() {
   const lines = readFileSync(target && existsSync(target) ? target : 0, 'utf8').split('\n').map(l => l.trim()).filter(Boolean);
   const head = lines.findIndex(l => l.startsWith('DESIGN SCOPE'));
   if (head < 0) { console.error('No "DESIGN SCOPE" block in the input.'); process.exit(1); }
   const [, , f, p] = lines[head].split(/\s+/);
   if (f !== feature) { console.error(`The block is for ${f}, not ${feature}.`); process.exit(1); }
-  const plats = p === 'both' ? ['ios', 'android'].filter(x => existsSync(planPath(feature, x))) : [p];
+  const plats = p === 'both' ? [platform, twinPlatform(platform)].filter(x => existsSync(planPath(feature, x))) : [p];
   const day = new Date().toISOString().slice(0, 10);
   for (const pl of plats) {
     const old = planFresh(feature, pl, true), skip = new Set<string>(old.skip ?? []), reasons: Record<string, string> = { ...(old.skip_reasons ?? {}) };

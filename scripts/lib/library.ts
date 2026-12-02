@@ -13,7 +13,18 @@ export const COLUMNS = ['ID', 'Section', 'Precondition', 'Action', 'Expected Res
 /** Extra columns a draft may carry while it is under review. They are never stored in the approved table. */
 export const DRAFT_COLUMNS = [...COLUMNS, 'Change', 'Change Reason'];
 export const CHANGES = ['new', 'modified', 'removed', 'unchanged'];
-export const PLATFORMS = ['ios', 'android'];
+// Platforms a table can be for (user, 2026-12-02): the mobile apps (ios, android) and the desktop apps (pc = Windows,
+// mac = macOS). Mobile and desktop are two pairs: a feature's two mobile tables read one spec state, and so do its two
+// desktop tables (`twinPlatform`).
+export const PLATFORMS = ['ios', 'android', 'pc', 'mac'];
+export const MOBILE = ['ios', 'android'], DESKTOP = ['pc', 'mac'];
+const NAMES: Record<string, string> = { ios: 'iOS', android: 'Android', pc: 'PC', mac: 'Mac' };
+/** The platform as people write it: iOS, Android, PC, Mac. */
+export const platformName = (p: string) => NAMES[p] ?? p;
+/** The other platform of the same pair: ios ↔ android, pc ↔ mac. */
+export const twinPlatform = (p: string) => ({ ios: 'android', android: 'ios', pc: 'mac', mac: 'pc' } as Record<string, string>)[p] ?? p;
+/** Regex alternation of the platform folder names (ios|android|pc|mac), to put in a group. */
+export const PLATFORM_RE = PLATFORMS.join('|');
 // Folders under library/ and library/<product>/ that are not a product or a feature: domain knowledge and the product profile.
 export const RESERVED = ['knowledge', 'profile'];
 

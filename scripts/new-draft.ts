@@ -1,5 +1,5 @@
 // Start a draft for a feature and platform from a set of spec files.
-// Usage: node scripts/new-draft.ts <product>/<feature> <ios|android> --title "AI Mini Drama" <spec file> [...]
+// Usage: node scripts/new-draft.ts <product>/<feature> <ios|android|pc|mac> --title "AI Mini Drama" <spec file> [...]
 // Creates library/<product>/<feature>/<platform>/drafts/<stamp>/ with spec.json, and copies the spec files into the
 // feature's spec library (library/<product>/<feature>/specs/<date>/) so later updates can be compared with the originals.
 import { mkdirSync } from 'node:fs';
@@ -13,7 +13,7 @@ const title = arg('title', process.argv) ?? '';
 const rest = argv.filter((a, i) => a !== '--title' && argv[i - 1] !== '--title');
 const [feature, platform, ...paths] = rest;
 if (!feature || !platform || !paths.length) {
-  console.error('Usage: node scripts/new-draft.ts <product>/<feature> <ios|android> --title "<Feature name>" <spec file> [...]');
+  console.error('Usage: node scripts/new-draft.ts <product>/<feature> <ios|android|pc|mac> --title "<Feature name>" <spec file> [...]');
   process.exit(2);
 }
 assertIds(feature, platform);

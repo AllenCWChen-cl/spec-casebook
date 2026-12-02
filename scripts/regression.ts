@@ -5,15 +5,15 @@
 // itself (this computer only). The mark is library/<product>/<feature>/regression.json (lib/regression.ts), the job
 // at.json beside it (lib/at-results.ts), both committed; credentials and readings stay in ~/.casebook/.
 // Usage: node scripts/regression.ts                                   list every table and its state
-//        node scripts/regression.ts <product>/<feature> <ios|android|both> [--since YYYY-MM-DD] [--note "<where the AT lives>"]
-//        node scripts/regression.ts <product>/<feature> <ios|android|both> --na [--note "<why it cannot be automated>"]
-//        node scripts/regression.ts <product>/<feature> <ios|android|both> --off
-//        node scripts/regression.ts <product>/<feature> <ios|android> --jenkins <job URL> [--source allure|reportportal|junit]
+//        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac|both> [--since YYYY-MM-DD] [--note "<where the AT lives>"]
+//        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac|both> --na [--note "<why it cannot be automated>"]
+//        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac|both> --off
+//        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac> --jenkins <job URL> [--source allure|reportportal|junit]
 //            [--rp-url <origin> --rp-project <project> [--rp-launch <launch name>]] [--ebugs "<words of its [AT] eBugs>"]
-//        node scripts/regression.ts <product>/<feature> <ios|android> --folder <tests folder> [--suite core]
+//        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac> --folder <tests folder> [--suite core]
 //            the table's tests are one top-level folder of the product's suite launch (product.json › at)
-//        node scripts/regression.ts <product>/<feature> <ios|android> --unlink           forget the Jenkins job or folder
-//        node scripts/regression.ts --refresh [<product>/<feature> <ios|android|both>]  read Jenkins (and [AT] eBugs) now;
+//        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac> --unlink           forget the Jenkins job or folder
+//        node scripts/regression.ts --refresh [<product>/<feature> <ios|android|pc|mac|both>]  read Jenkins (and [AT] eBugs) now;
 //            with no table named, also each product's own suite (product.json › at, 「Core AT suite」)
 import { existsSync } from 'node:fs';
 import { PLATFORMS, arg, listFeatures, tableDir } from './lib/library.ts';

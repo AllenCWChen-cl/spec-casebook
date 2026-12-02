@@ -11,7 +11,18 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { LIBRARY, ROOT } from './library.ts';
+import { LIBRARY, PLATFORMS, ROOT } from './library.ts';
+
+// An entry's platform (2026-12-02): one platform (ios, android, pc, mac), a pair (`both` = iOS and Android, as every
+// entry before PC and Mac meant it; `desktop` = PC and Mac), `all`, or a comma list of these.
+const GROUPS: Record<string, string[]> = { both: ['ios', 'android'], mobile: ['ios', 'android'], desktop: ['pc', 'mac'], all: PLATFORMS };
+export const PLATFORM_VALUES = [...PLATFORMS, ...Object.keys(GROUPS)];
+/** The platforms an entry's `platform` value covers; empty when a word in it is unknown. */
+export function entryPlatforms(v: string): string[] {
+  const words = v.split(/\s*,\s*/).filter(Boolean);
+  if (!words.length || words.some(w => !PLATFORM_VALUES.includes(w))) return [];
+  return [...new Set(words.flatMap(w => GROUPS[w] ?? [w]))];
+}
 
 export const KINDS = ['rule', 'decision', 'risk', 'question', 'howto', 'quirk', 'fact', 'term'];
 export const USES = ['analysis', 'run', 'ebug'];
@@ -84,7 +95,7 @@ export function parseFile(path: string, scope: Scope): { entries: Entry[]; probl
   for (const e of entries) {
     const at = `${e.file}:${e.line} ${e.id}`;
     if (!KINDS.includes(e.kind)) problems.push(`${at}: kind must be one of ${KINDS.join(', ')}`);
-    if (!['ios', 'android', 'both'].includes(e.platform)) problems.push(`${at}: platform must be ios, android or both`);
+    if (!entryPlatforms(e.platform).length) problems.push(`${at}: platform must be ${PLATFORMS.join(', ')}, both (iOS and Android), desktop (PC and Mac), all, or a comma list of these`);
     for (const u of e.use) if (!USES.includes(u)) problems.push(`${at}: use "${u}" is not one of ${USES.join(', ')}`);
     if (!e.source) problems.push(`${at}: no source (who said it or where it came from, and when)`);
     if (e.kind === 'rule' && !AUTHORITIES.includes(e.authority ?? '')) problems.push(`${at}: a rule needs authority: ${AUTHORITIES.join(' | ')}`);
@@ -129,7 +140,7 @@ export function applicable(entries: Entry[], f: Filter = {}): { shown: Entry[]; 
   for (const e of entries) {
     if (e.status !== 'current') { hidden.push({ id: e.id, why: e.status }); continue; }
     if (overridden.has(e.id)) { hidden.push({ id: e.id, why: `overridden by ${overridden.get(e.id)}` }); continue; }
-    if (f.platform && e.platform !== 'both' && e.platform !== f.platform) continue;
+    if (f.platform && !entryPlatforms(e.platform).includes(f.platform)) continue;
     if (f.use && !e.use.includes(f.use)) continue;
     if (f.tags?.length && !f.tags.some(t => e.tags.includes(t.toLowerCase()))) continue;
     if (g && !`${e.id} ${e.aka.join(' ')} ${e.title} ${e.tags.join(' ')} ${e.body}`.toLowerCase().includes(g)) continue;

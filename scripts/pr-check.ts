@@ -4,7 +4,7 @@
 // files, likely secrets, an approved table both sides changed, request IDs main already uses, folders outside the
 // library layout, .codex/skills edited without .claude/skills, or cases.csv changed without a review-page Save.
 import { execFileSync } from 'node:child_process';
-import { arg, ROOT } from './lib/library.ts';
+import { PLATFORM_RE, arg, ROOT } from './lib/library.ts';
 
 const base = arg('base', process.argv) ?? 'origin/main';
 const git = (...a: string[]) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 << 20 });
@@ -50,7 +50,7 @@ for (const l of lines(git('diff', '-U0', mergeBase, 'HEAD'))) {
 }
 
 // 4. Approved tables: both sides changed one, or cases.csv changed without a Save
-const tables = new Set(touched.filter(f => /^library\/[^/]+\/[^/]+\/(ios|android)\/(cases\.csv|manifest\.json)$/.test(f)).map(f => f.replace(/\/[^/]+$/, '')));
+const tables = new Set(touched.filter(f => new RegExp(`^library/[^/]+/[^/]+/(${PLATFORM_RE})/(cases\\.csv|manifest\\.json)$`).test(f)).map(f => f.replace(/\/[^/]+$/, '')));
 for (const t of tables) {
   if (mainChanged.has(`${t}/manifest.json`) || mainChanged.has(`${t}/cases.csv`)) {
     const v = (ref: string) => { try { return JSON.parse(git('show', `${ref}:${t}/manifest.json`)).version; } catch { return '?'; } };

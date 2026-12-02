@@ -1,6 +1,6 @@
 // How much disk the run folders use, and the clean-ups that change no evidence (scripts/lib/runs-storage.ts says what
 // each does). Nothing changes without --apply.
-// Usage: node scripts/runs-storage.ts [<product>/<feature> [ios|android]]       measure, the default
+// Usage: node scripts/runs-storage.ts [<product>/<feature> [ios|android|pc|mac]]       measure, the default
 //        node scripts/runs-storage.ts logs [<feature> [<platform>]] [--apply]    drop logs/*/unzipped/ copies the zips can restore
 //        node scripts/runs-storage.ts dedupe [<feature> [<platform>]] [--apply]  byte-identical files → APFS clones
 //        node scripts/runs-storage.ts unpack <run folder>                        bring a run's unzipped/ copies back

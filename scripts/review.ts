@@ -1,5 +1,5 @@
 // Serve the review page for a draft (or for the approved table) and save the reviewed result.
-// Usage: node scripts/review.ts <product>/<feature> <ios|android> [--draft <id>] [--port 4387] [--lan]
+// Usage: node scripts/review.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] [--port 4387] [--lan]
 // Without --draft the approved table itself is opened for editing; saving creates a new version.
 // --lan binds 0.0.0.0 so other computers on the network can open the page (no auth); Save is only accepted from this
 // computer, others can read, edit in their browser and Copy. Served through scripts/pages.ts, each row links to the

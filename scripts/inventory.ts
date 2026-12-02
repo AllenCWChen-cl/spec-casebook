@@ -34,7 +34,8 @@ if (!groups.length) { console.error(`No ${ex}/figma-inventory-<group>.json: extr
 
 const hash = (s: string) => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0)!; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0').slice(0, 6); };
 const ANDROID = /pixel|android|galaxy/i;
-const platformOf = (name: string, w: number) => ANDROID.test(name) || [360, 384, 411, 412].includes(w) ? 'android' : 'ios';
+// a desktop app's frames (PC, Mac) are window-sized: 900 pt or wider is a desktop frame (2026-12-02)
+const platformOf = (name: string, w: number) => w >= 900 ? 'desktop' : ANDROID.test(name) || [360, 384, 411, 412].includes(w) ? 'android' : 'ios';
 const kindOf = (name: string, label: string) =>
   /^imput$|^input|text ?field|search|ai input/i.test(name) ? 'input'
   : /toggle|switch|checkbox|radio/i.test(name) ? 'toggle'
@@ -160,7 +161,10 @@ for (const a of arrows) {
 // single screens to iOS with "ios_only_screens": [{ "screen": "<id>", "why": "…" }] (Apple-only sheets, Face ID …).
 const shareIos = ov.android_uses_ios_frames !== false;
 const iosOnly = new Set((ov.ios_only_screens ?? []).map((d: any) => d.screen));
-const platformsOf = (s: string) => { const p = scrById.get(s)?.platform ?? 'ios'; return p === 'any' || (p === 'ios' && shareIos && !iosOnly.has(s)) ? ['ios', 'android'] : [p]; };
+// a panel ('any') belongs to the pairs the file draws phones or windows for: mobile, desktop or both
+const pairs = (() => { const ps = new Set([...scrById.values()].map((x: any) => x.platform)); const d = ps.has('desktop'), m = ps.has('ios') || ps.has('android');
+  return [...(m || !d ? ['ios', 'android'] : []), ...(d ? ['pc', 'mac'] : [])]; })();
+const platformsOf = (s: string) => { const p = scrById.get(s)?.platform ?? 'ios'; return p === 'desktop' ? ['pc', 'mac'] : p === 'any' ? pairs : p === 'ios' && shareIos && !iosOnly.has(s) ? ['ios', 'android'] : [p]; };
 for (const c of controls) c.platforms = [...new Set(c.screens.flatMap(platformsOf))].sort();
 
 // Groups: what the totals count (user, 2026-10-28). One group per
@@ -302,5 +306,7 @@ console.log(JSON.stringify({
   controls: controls.length, by_kind: count(controls, c => c.kind),
   ios_required: new Set(controls.filter(c => c.platforms.includes('ios')).map(c => c.group)).size,
   android_required: new Set(controls.filter(c => c.platforms.includes('android')).map(c => c.group)).size,
+  pc_required: new Set(controls.filter(c => c.platforms.includes('pc')).map(c => c.group)).size,
+  mac_required: new Set(controls.filter(c => c.platforms.includes('mac')).map(c => c.group)).size,
   arrows: count(arrows, a => a.duplicate_of ? 'duplicate' : a.kind), pdf: Object.fromEntries(Object.entries(files).map(([k, f]) => [k, f.pdf ?? null])),
 }, null, 1));

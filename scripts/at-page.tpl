@@ -79,7 +79,7 @@ tr.link td { color: var(--muted) }
 let D = __DATA__;
 let L = 'en'; try { if (localStorage.getItem('casebook-lang') === 'zh') L = 'zh'; } catch (e) {}
 const $ = id => document.getElementById(id), tx = (en, zh) => L === 'zh' ? zh : en, num = n => Number(n).toLocaleString('en-US');
-const ROOT = `/${D.feature}/${D.platform}`, PLAT = { ios: 'iOS', android: 'Android' }[D.platform] ?? D.platform;
+const ROOT = `/${D.feature}/${D.platform}`, PLAT = { ios: 'iOS', android: 'Android', pc: 'PC', mac: 'Mac' }[D.platform] ?? D.platform;
 const TAB = ({ coverage: 'coverage', results: 'results' })[location.pathname.replace(/\/+$/, '').split('/').pop()] ?? 'checklist';
 let Q = '', ONLY = '';   // the Checklist's search, the Coverage filter
 const flow = D.flow ?? { classes: [] }, sel = D.selection ?? { cases: [], not_ready: [], priorities: [] }, C = D.conversion;

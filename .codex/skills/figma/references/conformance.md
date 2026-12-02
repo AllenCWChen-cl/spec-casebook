@@ -1,7 +1,7 @@
 # Design check (conformance)
 
 Part of the figma skill (`../SKILL.md`): does the app match the Design, screen by screen? One command,
-`node scripts/design.ts <product>/<feature> <ios|android> <command>`, carries every step after the Figma read, and
+`node scripts/design.ts <product>/<feature> <ios|android|pc|mac> <command>`, carries every step after the Figma read, and
 `status` always names the next one. The flow:
 
 ```

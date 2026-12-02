@@ -65,7 +65,7 @@ A failed item costs nothing net: the ledger (Mine › Credits › Details) shows
 | Key | Values |
 |---|---|
 | `kind` | `rule` (behaviour the app must have, beyond one spec), `decision` (a PM ruling, Won't Fix / NAB outcome or version-bound value: what must **not** be asserted), `risk` (what past bugs say to vary: entry, lifecycle, size, locale…), `question` (an unresolved product issue, never an expectation), `howto` (how to reach or set something), `quirk` (a trap: the app, phone or tools behave unexpectedly), `fact` (how it is built or configured), `term` (a word and what it names) |
-| `platform` | `ios`, `android`, `both` (default) |
+| `platform` | `ios`, `android`, `pc`, `mac`, `both` (iOS and Android, the default), `desktop` (PC and Mac), `all`, or a comma list (`ios, pc`) |
 | `use` | any of `analysis`, `run`, `ebug` (default `analysis, run`) |
 | `tags` | short words a segment can filter by (`credits`, `pink`, `logs`, `server`, `tier`) |
 | `authority` | rules only: `spec` (PM, Design, MX or RD stated it, or a discussion, RD fix and QA recheck agreed), `team` (a standing QA rule from the user or the team), `observed` (seen in the app, nobody stated it) |
