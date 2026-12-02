@@ -1,0 +1,14 @@
+{
+ "Template": "Standard Report",
+ "Short Description": "16.9.0.2611301 - Bug verify report (ETHAN_HSU)",
+ "Test Result": "PDR-A - Bug verification [OK=2, Fail=0]",
+ "Testing Date": "2026/12/01",
+ "Product Version": "16.9.0",
+ "Build Day": "1130",
+ "Build No.": "2611301",
+ "Operation System": "Android 15",
+ "OS Language": "English",
+ "Test Result Details": "a. Device: Samsung Galaxy A53 (SM-A5360) / Android 15\n\nb. Build: 16.9.0.2611301 (TR261130-0104), APK from the TR's OneDrive folder (MD5 checked), re-signed debuggable (code unchanged) and installed over the previous build\n\nc. Server: Stage\n\nd. Account: cltqauiap2@gmail.com (Premium)\n\ne. Tested by: AI agent (Claude Opus 5.5) driving the phone over Appium; filed at ETHAN_HSU's request\n\nf. Scope: the eBugs created by ETHAN_HSU in this TR's verify list that are not reported in another QR\n\ng. OK (2)\ng1. DRA262611P0101 - in Video Enhance's Add Media an 8K video is greyed out and a tap shows 「This video isn't supported. Try one up to 4K.」 with no panel; a 4K video still opens the panel, and New Project still offers the convert-to-Full-HD dialog\ng2. DRA262610P0331 - asking to change one of three characters now shows all three character chips with no 「More ideas」\n\nh. FAIL (0)\n\ni. Other observations, not filed (1)\ni1. AI Video Enhance Add Media: the greyed 8K tile is labelled 「Unsupported File Format」, while the file is an MP4 and the toast says the limit is the resolution (「Try one up to 4K.」).\n\nj. Evidence: screenshots and logs are attached to each eBug and named in its Reason.",
+ "DRA262611P0101  [OK]": "Verified OK with build (v16.9.0.2611301) on Samsung Galaxy A53 (SM-A5360) / Android 15\nEvidence: {16.9.0.2611301_DRA262611P0101_02_8k_toast.png} {16.9.0.2611301_DRA262611P0101_03_4k_panel.png} {16.9.0.2611301_DRA262611P0101_04_other_shortcut_dialog.png}",
+ "DRA262610P0331  [OK]": "Verified OK with build (v16.9.0.2611301) on Samsung Galaxy A53 (SM-A5360) / Android 15\nNote: The question's wording comes from the AI and follows the request (「Which character would you like to make look older?」), as RD's resolve note says.\nEvidence: {16.9.0.2611301_DRA262610P0331_01_three_chips.png}"
+}

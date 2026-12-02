@@ -1,0 +1,15 @@
+{
+  "qr": "QR261201-0045",
+  "url": "https://ecl.cyberlink.com/IF3/qr/BPM/FormView/QR261201-0045",
+  "tr": "TR261130-0104",
+  "time": "2026-12-01",
+  "rows": {"DRA262611P0101": "OK", "DRA262610P0331": "OK"},
+  "counts": "OK=2, Fail=0; both bugs now Close and verified; ETHAN_HSU's bugs on the TR: 28 of 31 verified",
+  "filesOnBugs": {
+    "DRA262611P0101": ["16.9.0.2611301_DRA262611P0101_02_8k_toast.png", "16.9.0.2611301_DRA262611P0101_03_4k_panel.png", "16.9.0.2611301_DRA262611P0101_04_other_shortcut_dialog.png"],
+    "DRA262610P0331": ["16.9.0.2611301_DRA262610P0331_01_three_chips.png"]
+  },
+  "leftOff": {"DRA262611P0292": "filed server-failure path not reproducible; the grey upload-left card is P0083's case (Fail on the other QR)", "DRA262611P0293": "no card with View Details on this build", "DRA262610P0417": "no scene regenerate could be started"},
+  "approval": "user, 2026-12-01: file directly; P0331 and P0292 verdicts left to the agent",
+  "mismatch": "none"
+}

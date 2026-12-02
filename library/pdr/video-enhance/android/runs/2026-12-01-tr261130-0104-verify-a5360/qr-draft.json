@@ -1,0 +1,62 @@
+{
+  "tr": "TR261130-0104",
+  "product": "PowerDirector Mobile for Android",
+  "tester": "ETHAN_HSU",
+  "template": "Standard Report",
+  "testingDate": "2026/12/01",
+  "version": "16.9.0",
+  "build": "2611301",
+  "buildDay": "1130",
+  "os": "Android 15",
+  "osLanguage": "English",
+  "env": {
+    "device": "Samsung Galaxy A53 (SM-A5360) / Android 15",
+    "server": "Stage",
+    "account": "cltqauiap2@gmail.com (Premium)",
+    "testedBy": "AI agent (Claude Opus 5.5) driving the phone over Appium; filed at ETHAN_HSU's request",
+    "install": "APK from the TR's OneDrive folder (MD5 checked), re-signed debuggable (code unchanged) and installed over the previous build",
+    "scope": "the eBugs created by ETHAN_HSU in this TR's verify list that are not reported in another QR"
+  },
+  "observations": [
+    "AI Video Enhance Add Media: the greyed 8K tile is labelled 「Unsupported File Format」, while the file is an MP4 and the toast says the limit is the resolution (「Try one up to 4K.」)."
+  ],
+  "rows": [
+    {
+      "bug": "DRA262611P0101",
+      "result": "OK",
+      "summary": "in Video Enhance's Add Media an 8K video is greyed out and a tap shows 「This video isn't supported. Try one up to 4K.」 with no panel; a 4K video still opens the panel, and New Project still offers the convert-to-Full-HD dialog",
+      "images": [
+        "qr/16.9.0.2611301_DRA262611P0101_02_8k_toast.png",
+        "qr/16.9.0.2611301_DRA262611P0101_03_4k_panel.png",
+        "qr/16.9.0.2611301_DRA262611P0101_04_other_shortcut_dialog.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.9.0 - [AIAgent] AI Video Enhance: 8K video is converted to Full HD; panel shows a black Preview, 「0fps · 1080p」",
+      "severity": "2",
+      "creator": "ETHAN_HSU"
+    },
+    {
+      "bug": "DRA262610P0331",
+      "result": "OK",
+      "summary": "asking to change one of three characters now shows all three character chips with no 「More ideas」",
+      "note": "The question's wording comes from the AI and follows the request (「Which character would you like to make look older?」), as RD's resolve note says.",
+      "images": [
+        "qr/16.9.0.2611301_DRA262610P0331_01_three_chips.png"
+      ],
+      "logs": [],
+      "title": "PDR-A 16.8.0 - [AIAgent][UI] AI Mini Drama: Asking to change a character shows a different question and a single chip",
+      "severity": "3",
+      "creator": "ETHAN_HSU"
+    }
+  ],
+  "uploaded": {
+    "DRA262611P0101": [
+      "16.9.0.2611301_DRA262611P0101_02_8k_toast.png",
+      "16.9.0.2611301_DRA262611P0101_03_4k_panel.png",
+      "16.9.0.2611301_DRA262611P0101_04_other_shortcut_dialog.png"
+    ],
+    "DRA262610P0331": [
+      "16.9.0.2611301_DRA262610P0331_01_three_chips.png"
+    ]
+  }
+}

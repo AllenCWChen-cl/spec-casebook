@@ -155,3 +155,6 @@ config/*
 # flow, checklist and code are kept
 library/*/*/*/at/material.md
 library/*/*/*/at/steps.md
+
+# combo-row recipe outputs (one per row, rewritten every run); a run moves the ones it keeps into its run folder (2026-12-02)
+library/**/recipes/**/*.out

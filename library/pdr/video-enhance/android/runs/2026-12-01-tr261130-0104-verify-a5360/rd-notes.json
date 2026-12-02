@@ -1,0 +1,569 @@
+[
+  {
+    "bug": "DRA262610P0329",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The generated character looks were written into the character slots and the cast reply was posted to the chat before Confirm, and closing the \"Your characters are ready\" sheet only hid it, so nothing was undone.",
+      "Solution": "Closing the ready sheet without Confirm (X, back, outside tap or swipe) now discards the generated looks and restores the cast, and the cast reply is held until Confirm; Confirm works as before.",
+      "Function": "AI Mini Drama Choose Character: the \"Your characters are ready\" sheet, Leave from the character room, and the chat reply after Generate.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3373"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262610P0331",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The chat collapsed any question with more answers than recommended ones behind \"More ideas\", so a change-character question with three candidates showed only one chip.",
+      "Solution": "Questions with two to four answers now show all answers with no \"More ideas\"; longer lists still collapse as before. The question wording comes from the AI engine and is not changed.",
+      "Function": "AI Mini Drama chat answer chips for every clarifying question (story, character, style, video settings) with two to four answers.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3412"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262610P0339",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The delete-character dialog body used developer-written text with an extra sentence instead of the spec text.",
+      "Solution": "The dialog body now reads \"This character will be permanently deleted and can't be recovered.\", as in the spec; the title and buttons are unchanged.",
+      "Function": "AI Mini Drama delete-character confirmation dialog.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3416"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262610P0340",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "Storyboard and video generation showed a generic thinking message and a fixed scene title instead of the stage messages in the spec, and the video card had no label.",
+      "Solution": "Storyboard and video generation now show the spec stage messages (\"Preparing your scenes…\", \"Creating your storyboard…\", \"Making your video…\"); credit charge timing is server billing and is not changed.",
+      "Function": "AI Mini Drama storyboard and video generation progress messages.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3301"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262610P0346",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "Opening a drama from History could restore the chat at the outline instead of the latest stage; the scroll-restore logic was changed by the DRA262610P0350 and DRA262610P0296 fixes.",
+      "Solution": "Fixed by #3142 and #3162; not reproducible on develop (6 of 6 opens landed on the latest stage). QA to re-verify on a build that contains both.",
+      "Function": "AI Mini Drama: open a drama from History (chat scroll position, down-arrow button).",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3142 https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3162"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "MIKA_WANG",
+        "time": "2026-11-26T15:39",
+        "text": "Could not reproduce on develop: opening a finished drama from History 6 times always landed on the latest stage, with no down-arrow at the outline. It is most likely fixed by #3142 (DRA262610P0350) and #3162 (DRA262610P0296). QA: please verify on a 16.8.0 build that contains both, ideally on the Sony Xperia 10 III / Android 12. Open History -> a drama with a finished video, 3 times. If it still opens at the outline with the down-arrow, reopen with the drama and build number."
+      }
+    ]
+  },
+  {
+    "bug": "DRA262610P0351",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "Returning to the chat from History, Choose Character or Full Edit could leave the chat scrolled away from the newest message; the same scroll-restore path was fixed by DRA262610P0350.",
+      "Solution": "Fixed by #3142; not reproducible on develop (UI test passes). QA to re-verify with a real drama on a build that contains #3142.",
+      "Function": "AI Mini Drama: back from History, Choose Character and Full Edit to the chat (scroll position, down-arrow button).",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3142"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "MIKA_WANG",
+        "time": "2026-11-26T15:40",
+        "text": "Could not reproduce on develop: the UI test that returns from History, Choose Character and Full Edit passes, and the chat stays at the newest message. This path is covered by #3142 (DRA262610P0350). QA: please verify with a real drama on a build that contains #3142: scroll up to the outline, open History / Choose Character / Full Edit, then go back. If the down-arrow shows or the chat is not at the newest message, reopen with the build number."
+      }
+    ]
+  },
+  {
+    "bug": "DRA262610P0417",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "When the user left a scene regenerate, the cancelled turn was treated as a failure, so the app showed a debug failure toast and a generic server-error toast.",
+      "Solution": "A regenerate the user stops is no longer treated as a failure and shows no error toast; a real failure, such as being offline, still shows the error as before.",
+      "Function": "AI Mini Drama scene image regenerate and video room refilm when the user taps X and then Leave anyway.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3544"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "VINSON_HSIEH",
+        "time": "2026-11-03T22:43",
+        "text": "[RD 分析] 可確認原因，develop 未修；正式版雖然不會出現除錯訊息，但會跳出錯誤的「伺服器錯誤」提示\n\n原因：\n使用者在重產中按 X → Leave anyway，turn 以 final_state=cancelled 結束（附件 log：cancel_turn -> 0 → turn_complete: final_state=cancelled）。但程式仍把這次判定為失敗：\n- MiniDramaViewModel.kt:5142-5147 呼叫 finishBeatImageRegeneration(hasFailed = failureReason != null || …)。\n- failureReason 來自 turnFailureReason()（:6783-6794）。final_state 只要不是 complete，都會回傳 \"final_state=…\"，cancelled 也包含在內，所以 hasFailed = true。後面雖然有排除 CANCELLED 的條件，但前面的 failureReason 已經成立。\n- finishBeatImageRegeneration()（:9039-9054）因此：\n  1. 呼叫 reportDiagnosticFailure(\"scene regenerate\", \"turn failed\")：在 debug 版或 stage server 上跳出「MiniDrama FAIL [scene regenerate]: turn failed」（就是這張單看到的）；\n  2. 呼叫 postToast(R.string.mini_drama_server_error)：所有版本（包含正式版）都會跳出一般的伺服器錯誤提示，但這次其實是使用者自己選擇離開。\n主流程之前在 DRA262610P0212 已經排除使用者取消（MiniDramaTurnRetryPolicy.shouldReportDiagnosticFailure 加了 isCancelled），重產這條路徑沒有跟著改。\n\n修法建議：\n在 :5142 先判斷是否為取消：\n  val isCancelled = event.finalState == FINAL_STATE_CANCELLED\n  hasFailed = !isCancelled && (failureReason != null || stageFormatErrorThisTurn || event.finalState != FINAL_STATE_COMPLETE)\n取消時不跳除錯訊息，也不跳伺服器錯誤提示。附件 log 第二段（斷網，final_state=block）是真正的失敗，仍應顯示錯誤提示。\n\n驗證：照原步驟按 X → Leave anyway，回到聊天後不應出現任何錯誤提示；斷網重產仍應顯示錯誤提示。"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0077",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "Enhance did not check the network, and a failed credit or price query ended without any message.",
+      "Solution": "Check the network when Enhance is tapped and show the no-network toast; show the server-error toast when the credit or price query fails, without charging.",
+      "Function": "Low. Affects Video Enhance only: tapping Enhance with no network or a failed credit query, the upload dialog timing, Leave during upload, and failed cards in its Recent page; other features' Recent cards are unchanged.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3653"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0079",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611301"
+    ],
+    "resolve": {
+      "RootCause": "AI Video Enhance created its charged session before transcoding and uploading the video, so leaving with Home during \"Video uploading\" and then losing the network charged 30 credits for a task that never reached the server.",
+      "Solution": "The video is now transcoded first and the charged session is created only right before upload, so a task that never uploads is not charged; a failure after the session is created is still refunded by the server.",
+      "Function": "AI Video Enhance Setup Generate flow: transcode, credit charge and upload, including Home, Cancel and network loss during upload.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3568"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "GARY_HSIEH",
+        "time": "2026-11-17T16:09",
+        "text": "Follow spec（Figma AI Video Enhance PM spec「主線 - 選片到拿到成品」board 369-438，§8；Design spec Main Flow arrow 3293-13681）\n- commit 點＝成功上傳到 server，成功上傳才扣 credit\n- 上傳尚未送達 server 時不扣款、不建立任務；上傳中按 Home 導致任務沒有建立時，不應扣 30 點"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0083",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "Leaving during upload left the task in the upload-failed state with no source video, so the card showed a blank thumbnail and Retry.",
+      "Solution": "Mark a task left during upload as failed after its upload stops, keep the source video path on the task, and show Video Enhance failed cards per Figma: source frame with the Error mask, date only and View Details; add unit tests.",
+      "Function": "Low. Affects Video Enhance only: tapping Enhance with no network or a failed credit query, the upload dialog timing, Leave during upload, and failed cards in its Recent page; other features' Recent cards are unchanged.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3653"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "SAM_CHANG",
+        "time": "2026-11-11T15:41",
+        "text": "https://www.figma.com/design/HceGLJVaxnKsv7gXSXzKWh/Video-Enhance?node-id=3293-15910&t=udzzMYmzihsC2Jai-4"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0086",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The Demo page description string was changed to AI Reframe's text in the Video Enhance redesign.",
+      "Solution": "Add a new Video Enhance description string and use it on the Demo page; the old string is kept for the old flow.",
+      "Function": "Low. Affects Video Enhance only: the Demo page text, opening it from the Timeline with a clip over 8:00, and picking videos over 4K in Add Media; other shortcuts keep the convert-to-Full-HD dialog.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3655"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "SAM_CHANG",
+        "time": "2026-11-17T16:08",
+        "text": "[2026/11/27 Bug review] PM provides a new string"
+      },
+      {
+        "by": "GARY_HSIEH",
+        "time": "2026-11-17T16:12",
+        "text": "Please follow below behavior（依 Figma AI Video Enhance PM spec「Logic 補充」board 405-1108 A1）\n- Demo 頁標題「AI Video Enhance」下方說明改為：Make blurry, noisy or dark videos look sharp and clear."
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0093",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The length limit bubble was anchored above the Selected Length info icon, so it was drawn over the Preview bar and hid the preview time and play button; it also could not point at the trim handle that was stopped.",
+      "Solution": "The limit bubble now drops down below the thumbnail strip with its arrow on the stopped trim handle, as the PM asked, and still closes after 3 seconds; the other bubbles are unchanged.",
+      "Function": "AI Video Enhance setup trim track: Standard \"Up to 8 minutes\" and Professional \"Up to 2m 30s\" limit bubbles.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3641"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "GARY_HSIEH",
+        "time": "2026-11-17T16:13",
+        "text": "Please follow below behavior\n- 「Up to 8 minutes in Standard mode」／「Up to 2m 30s in Professional mode」bubble 不可遮住 Preview 的時間與播放鍵\n- bubble 改從縮圖列下緣往下彈出，箭頭指向被停住的把手；3 秒後自動消失"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0099",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "Opening Video Enhance from the Timeline did not check the clip length.",
+      "Solution": "From the Timeline, a clip over 8:00 shows \"Split clips longer than 8 minutes first\" and does not open the panel.",
+      "Function": "Low. Affects Video Enhance only: the Demo page text, opening it from the Timeline with a clip over 8:00, and picking videos over 4K in Add Media; other shortcuts keep the convert-to-Full-HD dialog.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3655"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "GARY_HSIEH",
+        "time": "2026-11-17T16:11",
+        "text": "Please follow below behavior（依 Figma AI Video Enhance PM spec「Logic 補充」board 405-1108 B1-1 ⑦／D4）\n- Timeline 上的 clip 超過 8:00 時，點 AI Video Enhance 不開面板，跳 toast「Split clips longer than 8 minutes first」\n- clip ≤ 8:00 維持現行流程"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0101",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "Add Media offered every shortcut, Video Enhance included, the convert-to-Full-HD dialog for videos over 4K.",
+      "Solution": "In Add Media for Video Enhance, videos over 4K are greyed out and tapping one shows \"This video isn't supported. Try one up to 4K.\"; add unit tests.",
+      "Function": "Low. Affects Video Enhance only: the Demo page text, opening it from the Timeline with a clip over 8:00, and picking videos over 4K in Add Media; other shortcuts keep the convert-to-Full-HD dialog.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3655"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "GARY_HSIEH",
+        "time": "2026-11-17T16:11",
+        "text": "Please follow below behavior（依 Figma AI Video Enhance PM spec「Logic 補充」board 405-1108 E1／A2）\n- 來源解析度超過 4K 的影片不支援：在 Add Media 縮圖上反灰，點擊跳 toast「This video isn't supported. Try one up to 4K.」，不進設定面板\n- 4K 以下的影片維持現行流程"
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0117",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The full-screen player rounds the total length down to whole seconds, while AI Video Enhance rounds lengths up, so a 150.033 s source showed 02:30.",
+      "Solution": "The full-screen player opened from the AI Video Enhance setup page now rounds the total length up, so it shows 02:31; the Editor and other previewers are unchanged.",
+      "Function": "AI Video Enhance setup page expanded source player total time label.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3575"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0225",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The AIGC Watermark dialog appeared after the Produce sheet instead of before it when exporting a project with AI-generated clips.",
+      "Solution": "Fixed by #3267 (the dialog now appears over the editor before the Produce sheet); not reproducible on develop. QA to re-verify.",
+      "Function": "Editor Export with AI-generated clips and Remove AIGC Watermark off.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3267"
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "MIKA_WANG",
+        "time": "2026-11-26T15:41",
+        "text": "Could not reproduce on develop: with Remove AIGC Watermark Off, tapping Export on a project with an AI Anime clip shows the AIGC Watermark dialog over the editor before the Produce sheet. This was fixed by #3267 (e937117f30). QA: please verify on a build from after 2026-11-19: Cancel stays in the editor, and Export opens the Produce sheet with no second dialog. Reopen with the build number if the Produce sheet still opens first."
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0277",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The rate line under the CTA used a single string with \"credits\", so a rate of 1 also read in the plural.",
+      "Solution": "Use a new plural string, so a rate of 1 reads \"Charge 1 credit per second\" and higher rates keep \"credits\".",
+      "Function": "Only the rate line under the Video Enhance panel's Enhance button.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3658"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0280",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The panel title was limited to 189 dp on one line, so a longer translation was cut off with \"…\".",
+      "Solution": "The title fills the space from ‹ to the credit pill and wraps to a second line when needed, like the other AI features' titles; the top bar grows to fit two lines.",
+      "Function": "Low. Affects only the Video Enhance panel's title bar: long translated titles now wrap to two lines and push the Preview down slightly.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0281",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The fps chips used the translated \"fps\" string, which is long in Russian and wraps to two lines.",
+      "Solution": "The fps chips show \"30fps / 60fps / 120fps\" untranslated in every language, as PM decided.",
+      "Function": "Video Enhance panel fps chips (all languages).",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0282",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "16.9.0.2611271"
+    ],
+    "resolve": {
+      "RootCause": "The panel title was limited to 189 dp on one line, so a longer translation was cut off with \"…\".",
+      "Solution": "The title fills the space from ‹ to the credit pill and wraps to a second line when needed, like the other AI features' titles; the top bar grows to fit two lines.",
+      "Function": "Low. Affects only the Video Enhance panel's title bar: long translated titles now wrap to two lines and push the Preview down slightly.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0283",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611271"
+    ],
+    "resolve": {
+      "RootCause": "The panel title was limited to 189 dp on one line, so a longer translation was cut off with \"…\".",
+      "Solution": "The title fills the space from ‹ to the credit pill and wraps to a second line when needed, like the other AI features' titles; the top bar grows to fit two lines.",
+      "Function": "Low. Affects only the Video Enhance panel's title bar: long translated titles now wrap to two lines and push the Preview down slightly.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0284",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611271"
+    ],
+    "resolve": {
+      "RootCause": "The panel title was limited to 189 dp on one line; the fps chip string is long in Thai; the clip toolbar label was not reduced for Thai.",
+      "Solution": "The title wraps to two lines; the fps chips are untranslated; Thai uses a slightly smaller clip toolbar label.",
+      "Function": "Video Enhance panel title and fps chips; Timeline clip toolbar labels in Thai.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0285",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611271"
+    ],
+    "resolve": {
+      "RootCause": "The panel title was limited to 189 dp on one line, so a longer translation was cut off with \"…\".",
+      "Solution": "The title fills the space from ‹ to the credit pill and wraps to a second line when needed, like the other AI features' titles; the top bar grows to fit two lines.",
+      "Function": "Low. Affects only the Video Enhance panel's title bar: long translated titles now wrap to two lines and push the Preview down slightly.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3660"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0286",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611301"
+    ],
+    "resolve": {
+      "RootCause": "[Why ]extra apostrophe",
+      "Solution": "[How ]Remove them",
+      "Function": "Please help check if the fixing matches the expectation. Thanks a lot!\nAffected language(s): nld, ara, trk",
+      "Changeset": "https://github.com/CyberLink-Team/doc-powerdirector-android/commit/d3fdb6f837d47c058330723970cfa23b19fbdbe0"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0287",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611301"
+    ],
+    "resolve": {
+      "RootCause": "String updates and translation maintenance.",
+      "Solution": "[How ]Updated to:\nWeet je zeker dat je deze pagina wilt verlaten?",
+      "Function": "Please help check if the fixing matches the expectation. Thanks a lot!\nAffected language(s): nld",
+      "Changeset": "https://github.com/CyberLink-Team/doc-powerdirector-android/commit/0f9349c1b7d8f21b9324c340bdc11d205f4ed3ff"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0290",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611301"
+    ],
+    "resolve": {
+      "RootCause": "New strings added and they need translation.",
+      "Solution": "Translated to all languages requested.\n\n\\values\\strings.xml(4569):     <string name=\"cine_story_view_photo_tips\">View photo tips</string>\n\\values-ar\\strings.xml(4580):     <string name=\"cine_story_view_photo_tips\">عرض نصائح الصور</string>\n\\values-da\\strings.xml(4568):     <string name=\"cine_story_view_photo_tips\">Vis fototips</string>\n\\values-de\\strings.xml(4593):     <string name=\"cine_story_view_photo_tips\">Foto-Tipps anzeigen</string>\n\\values-es\\strings.xml(4592):     <string name=\"cine_story_view_photo_tips\">Ver consejos para fotos</string>\n\\values-es-rMX\\strings.xml(4567):     <string name=\"cine_story_view_photo_tips\">Ver consejos de foto</string>\n\\values-fa\\strings.xml(4569):     <string name=\"cine_story_view_photo_tips\">مشاهده نکات عکس</string>\n\\values-fr\\strings.xml(4596):     <string name=\"cine_story_view_photo_tips\">Voir les conseils photo</string>\n\\values-he\\strings.xml(4568):     <string name=\"cine_story_view_photo_tips\">הצגת טיפים לתמונות</string>\n\\values-hi\\strings.xml(4566):     <string name=\"cine_story_view_photo_tips\">फ़ोटो टिप्स देखें</string>\n\\values-in\\strings.xml(4570):     <string name=\"cine_story_view_photo_tips\">Lihat tips foto</string>\n\\values-it\\strings.xml(4591):     <string name=\"cine_story_view_photo_tips\">Suggerimenti per foto</string>\n\\values-ja\\strings.xml(4595):     <string name=\"cine_story_view_photo_tips\">画像のヒントを見る</string>\n\\values-ko\\strings.xml(4591):     <string name=\"cine_story_view_photo_tips\">사진 팁을 보세요</string>\n\\values-ms\\strings.xml(4566):     <string name=\"cine_story_view_photo_tips\">Lihat petua foto</string>\n\\values-nb\\strings.xml(4568):     <string name=\"cine_story_view_photo_tips\">Se tips for bilder</string>\n\\values-nl\\strings.xml(4572):     <string name=\"cine_story_view_photo_tips\">Bekijk fototips</string>\n\\values-pl\\strings.xml(4568):     <string name=\"cine_story_view_photo_tips\">Zobacz wskazówki dotyczące zdjęć</string>\n\\values-pt-rBR\\strings.xml(4570):     <string name=\"cine_story_view_photo_tips\">Ver dicas de foto</string>\n\\values-ru\\strings.xml(4571):     <string name=\"cine_story_view_photo_tips\">Просмотреть советы по фото</string>\n\\values-sv\\strings.xml(4568):     <string name=\"cine_story_view_photo_tips\">Visa fototips</string>\n\\values-th\\strings.xml(4568):     <string name=\"cine_story_view_photo_tips\">ดูเคล็ดลับภาพถ่าย</string>\n\\values-tr\\strings.xml(4572):     <string name=\"cine_story_view_photo_tips\">Fotoğraf ipuçlarını görüntüle</string>\n\\values-uk\\strings.xml(4568):     <string name=\"cine_story_view_photo_tips\">Переглянути поради щодо фото</string>\n\\values-vi\\strings.xml(4578):     <string name=\"cine_story_view_photo_tips\">Xem mẹo ảnh</string>\n\\values-zh-rCN\\strings.xml(4591):     <string name=\"cine_story_view_photo_tips\">查看照片提示</string>\n\\values-zh-rHK\\strings.xml(4591):     <string name=\"cine_story_view_photo_tips\">查看相片提示</string>\n\\values-zh-rTW\\strings.xml(4591):     <string name=\"cine_story_view_photo_tips\">查看相片提示</string>\n\n\\values\\strings.xml(4570):     <string name=\"cine_story_photo_tips_description\">For best results with the %1$s template, follow this advice:</string>\n\\values-ar\\strings.xml(4581):     <string name=\"cine_story_photo_tips_description\">للحصول على أفضل النتائج عند استخدام قالب %1$s، يرجى اتباع هذه النصائح:</string>\n\\values-da\\strings.xml(4569):     <string name=\"cine_story_photo_tips_description\">For de bedste resultater med %1$s-skabelonen, følg dette råd:</string>\n\\values-de\\strings.xml(4594):     <string name=\"cine_story_photo_tips_description\">Um bestmögliche Ergebnisse mit der %1$s-Vorlage zu erzielen, beachten Sie Folgendes:</string>\n\\values-es\\strings.xml(4593):     <string name=\"cine_story_photo_tips_description\">Para optimizar los resultados con la plantilla %1$s, sigue estas recomendaciones:</string>\n\\values-es-rMX\\strings.xml(4568):     <string name=\"cine_story_photo_tips_description\">Para obtener mejores resultados con la plantilla %1$s, sigue estos consejos:</string>\n\\values-fa\\strings.xml(4570):     <string name=\"cine_story_photo_tips_description\">برای بهترین نتیجه با قالب %1$s، این توصیه‌ها را دنبال کنید:</string>\n\\values-fr\\strings.xml(4597):     <string name=\"cine_story_photo_tips_description\">Pour un résultat optimal avec le modèle %1$s, suivez ces conseils :</string>\n\\values-he\\strings.xml(4569):     <string name=\"cine_story_photo_tips_description\">לקבלת התוצאות הטובות ביותר עם תבנית %1$s, כדאי לפעול לפי ההמלצות הבאות:</string>\n\\values-hi\\strings.xml(4567):     <string name=\"cine_story_photo_tips_description\">बेहतरीन परिणामों के लिए, %1$s टेम्पलेट के साथ इस सलाह का पालन करें:</string>\n\\values-in\\strings.xml(4571):     <string name=\"cine_story_photo_tips_description\">Untuk memperoleh hasil terbaik dengan templat %1$s, ikuti saran ini:</string>\n\\values-it\\strings.xml(4592):     <string name=\"cine_story_photo_tips_description\">Per ottenere i migliori risultati con il modello %1$s, segui questo consiglio:</string>\n\\values-ja\\strings.xml(4596):     <string name=\"cine_story_photo_tips_description\">%1$s テンプレートでより良い結果を得るためのヒント:</string>\n\\values-ko\\strings.xml(4592):     <string name=\"cine_story_photo_tips_description\">최상의 결과를 얻으려면 %1$s 템플릿을 사용할 때 이 조언을 따르십시오:</string>\n\\values-ms\\strings.xml(4567):     <string name=\"cine_story_photo_tips_description\">Untuk memperoleh hasil terbaik dengan templat %1$s, ikut nasihat ini:</string>\n\\values-nb\\strings.xml(4569):     <string name=\"cine_story_photo_tips_description\">For best mulig resultat med %1$s-malen, følg dette rådet:</string>\n\\values-nl\\strings.xml(4573):     <string name=\"cine_story_photo_tips_description\">Volg dit advies voor het beste resultaat met het %1$s-sjabloon:</string>\n\\values-pl\\strings.xml(4569):     <string name=\"cine_story_photo_tips_description\">Aby uzyskać najlepsze wyniki przy użyciu szablonu %1$s, postępuj zgodnie z tą radą:</string>\n\\values-pt-rBR\\strings.xml(4571):     <string name=\"cine_story_photo_tips_description\">Para melhores resultados com o modelo %1$s, siga essas dicas:</string>\n\\values-ru\\strings.xml(4572):     <string name=\"cine_story_photo_tips_description\">Для достижения наилучших результатов при использовании шаблона %1$s следуйте этим рекомендациям:</string>\n\\values-sv\\strings.xml(4569):     <string name=\"cine_story_photo_tips_description\">För bästa resultat med mallen %1$s, följ detta råd:</string>\n\\values-th\\strings.xml(4569):     <string name=\"cine_story_photo_tips_description\">เพื่อผลลัพธ์ที่ดีที่สุดในการใช้แม่แบบ %1$s โปรดปฏิบัติตามคำแนะนำนี้:</string>\n\\values-tr\\strings.xml(4573):     <string name=\"cine_story_photo_tips_description\">En iyi sonuçlar için %1$s şablonu ile şu önerileri izleyin:</string>\n\\values-uk\\strings.xml(4569):     <string name=\"cine_story_photo_tips_description\">Для найкращих результатів під час використання шаблону %1$s дотримуйтеся цих порад:</string>\n\\values-vi\\strings.xml(4579):     <string name=\"cine_story_photo_tips_description\">Để có kết quả tốt nhất với mẫu %1$s, hãy làm theo lời khuyên sau:</string>\n\\values-zh-rCN\\strings.xml(4592):     <string name=\"cine_story_photo_tips_description\">要使用 %1$s 模板取得最佳效果，请参考以下建议：</string>\n\\values-zh-rHK\\strings.xml(4592):     <string name=\"cine_story_photo_tips_description\">為求在 %1$s 範本中達到最佳效果，請參考以下建議：</string>\n\\values-zh-rTW\\strings.xml(4592):     <string name=\"cine_story_photo_tips_description\">為求在 %1$s 範本中達到最佳效果，請參考以下建議：</string>",
+      "Function": "Please help check if the fixing matches the expectation. Thanks a lot!\nAffected language(s): all",
+      "Changeset": ""
+    },
+    "resolveCount": 1,
+    "comments": [
+      {
+        "by": "SAM_CHANG",
+        "time": "2026-11-26T18:07",
+        "text": "Per PMA's comment, these are not CMS strings."
+      }
+    ]
+  },
+  {
+    "bug": "DRA262611P0292",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611271"
+    ],
+    "resolve": {
+      "RootCause": "A failed task's card in Recent only changed its button (View Details); its thumbnail stayed the grey placeholder, and the source video path was not kept on the task, so there was no frame to show.",
+      "Solution": "Keep the source video path on the task and, for every failed status, show Video Enhance's failed card per Figma: the source frame with the \"Error\" mask, the date only (no duration), and View Details. Fixed in the same change as DRA262611P0083.",
+      "Function": "Video Enhance's Recent page: failed task cards (thumbnail, date line, View Details button). Other features' Recent cards are unchanged.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3653"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0293",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611271"
+    ],
+    "resolve": {
+      "RootCause": "View Details on a failed card (ApplyFail) went to the shared support dialog \"Need Help?\", and on a ClientError card it opened nothing, so neither said the credits were refunded.",
+      "Solution": "Open the refund dialog \"An Error Has Occurred / Credits have been refunded…\" for ApplyFail and ClientError cards, as the other failed Video Enhance cards do; add unit tests.",
+      "Function": "View Details on failed Video Enhance task cards in Recent only.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3757"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0320",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611301"
+    ],
+    "resolve": {
+      "RootCause": "[What] DRA262611P0320\n[Why ] String updates and translation maintenance.",
+      "Solution": "[How ] Updated TRK\n\n    <string name=\"ai_scene_recommendation\">Öneri</string>\n    <string name=\"ai_video_anime_recommendation\">Öneri</string>",
+      "Function": "Please help check if the fixing matches the expectation. Thanks a lot!\nAffected language(s): trk",
+      "Changeset": "https://github.com/CyberLink-Team/doc-powerdirector-android/commit/3734be47558810ebdd2fbbadc6c5b7c6ad7bfb38"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0338",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611271"
+    ],
+    "resolve": {
+      "RootCause": "The Mode bubble copy still used the earlier wording; Design changed it to \"up to 08:00\" / \"up to 02:30\" on 2026-11-26",
+      "Solution": "Please verify all languages when the doc team updates the strings.",
+      "Function": "Only the English text of the Video Enhance Mod",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3764"
+    },
+    "resolveCount": 1,
+    "comments": []
+  },
+  {
+    "bug": "DRA262611P0355",
+    "status": "TRCreated",
+    "creator": "ETHAN_HSU",
+    "resolvedIn": [
+      "2611301"
+    ],
+    "resolve": {
+      "RootCause": "The shared Recent Tasks Back handler navigated away even when multiselect was active.",
+      "Solution": "Make Back cancel multiselect before navigating; add a unit test.",
+      "Function": "Low. This changes Back behavior in multiselect across screens using the shared Recent Tasks activity.",
+      "Changeset": "https://github.com/CyberLink-Team/df-android-product-powerdirectorandroid/pull/3806"
+    },
+    "resolveCount": 1,
+    "comments": []
+  }
+]

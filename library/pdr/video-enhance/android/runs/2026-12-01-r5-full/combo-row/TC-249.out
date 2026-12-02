@@ -1,0 +1,43 @@
+case TC-249
+panel:  tv_credit | 28368   tv_source_info | 30fps · 720p   tv_selected_length | 00:04  
+clicked id chip_mode_professional
+clicked id chip_style_sharp
+clicked id chip_fps_60
+clicked id chip_resolution_720p
+TextView | chip_mode_standard | Standard |  | 68,1107,460,96
+TextView | chip_mode_professional | Professional |  | 551,1107,461,96 | selected
+TextView | chip_style_natural | Natural |  | 68,1339,460,96
+TextView | chip_style_sharp | Sharp |  | 551,1339,461,96 | selected
+TextView | chip_fps_30 | 30fps |  | 68,1571,299,96
+TextView | chip_fps_60 | 60fps |  | 390,1571,299,96 | selected
+TextView | chip_fps_120 | 120fps |  | 712,1571,300,96
+TextView | chip_resolution_720p | 720p |  | 68,1803,299,96 | selected
+TextView | chip_resolution_1080p | 1080p |  | 390,1803,299,96
+TextView | chip_resolution_4k | 4K |  | 712,1803,300,96
+TextView | tv_charge_per_second | Charge 4 credits per second |  | 125,2125,830,46
+TextView | tv_selected_length | 00:01 |  | 915,979,97,53
+TextView | tv_enhance_cost | 4 |  | 658,2007,27,65
+TextView | tv_charge_per_second | Charge 4 credits per second |  | 125,2125,830,46
+TextView | tv_selected_length | 00:04 |  | 915,979,97,53
+TextView | tv_enhance_cost | 16 |  | 644,2007,54,65
+TextView | tv_charge_per_second | Charge 4 credits per second |  | 125,2125,830,46
+✓ 21 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/recipes/combo-price-pro.steps)
+enhance tap 01:30:25
+0.0 0% Video uploading... 
+found after 72 s: Processing | Processing… | 82,503,264,264
+recent task 01:31:41
+done after 232 s at 01:35:33
+ btn_action_container |    btn_action | View  
+play:  00:03/00:03 
+save 01:35:53
+-rwxrwx--- 1 u0_a273 media_rw 3826245 2026-12-02 01:35 /sdcard/Movies/cyberlink/PowerDirector/Video Enhance/VideoEnhance - Dec 02 - 31 - 1796146554105.mp4
+/sdcard/Movies/cyberlink/PowerDirector/Video Enhance/VideoEnhance - Dec 02 - 31 - 1796146554105.mp4: 1 file pulled, 0 skipped. 34.7 MB/s (3826245 bytes in 0.105s)
+file: VideoEnhance - Dec 02 - 31 - 1796146554105.mp4 -> exports/TC-249.mp4
+stream|codec_name=h264|width=1280|height=720|r_frame_rate=60/1|avg_frame_rate=60/1|duration=3.200000|nb_frames=192
+format|duration=3.285011
+PSNR y:26.230356 u:37.654292 v:42.194450 average:27.886813
+screenshots/TC-249-compare.png
+tab: 0D 22:23:48
+ledger: 2026-11 Monthly Credit Bonus (for Pro Subscribers) -68 PowerDirector (Android) 2026/11/30 20:59 Video Enhancer -16 2026/11/30 17:37 
+pro tab: 0D 22:23:33 Pro You're on the highest plan. 1000+ templates, 600+ Transitions, and 100 monthly credits. 
+end 01:36:30

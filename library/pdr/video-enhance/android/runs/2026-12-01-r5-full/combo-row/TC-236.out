@@ -1,0 +1,42 @@
+case TC-236
+panel:  tv_credit | 28700   tv_source_info | 30fps · 720p   tv_selected_length | 00:04  
+clicked id chip_style_sharp
+clicked id chip_fps_120
+clicked id chip_resolution_1080p
+TextView | chip_mode_standard | Standard |  | 68,1107,460,96 | selected
+TextView | chip_mode_professional | Professional |  | 551,1107,461,96
+TextView | chip_style_natural | Natural |  | 68,1339,460,96
+TextView | chip_style_sharp | Sharp |  | 551,1339,461,96 | selected
+TextView | chip_fps_30 | 30fps |  | 68,1571,299,96
+TextView | chip_fps_60 | 60fps |  | 390,1571,299,96
+TextView | chip_fps_120 | 120fps |  | 712,1571,300,96 | selected
+TextView | chip_resolution_720p | 720p |  | 68,1803,299,96
+TextView | chip_resolution_1080p | 1080p |  | 390,1803,299,96 | selected
+TextView | chip_resolution_4k | 4K |  | 712,1803,300,96
+TextView | tv_charge_per_second | Charge 2 credits per second |  | 125,2125,830,46
+TextView | tv_selected_length | 00:01 |  | 915,979,97,53
+TextView | tv_enhance_cost | 2 |  | 658,2007,27,65
+TextView | tv_charge_per_second | Charge 2 credits per second |  | 125,2125,830,46
+TextView | tv_selected_length | 00:04 |  | 915,979,97,53
+TextView | tv_enhance_cost | 8 |  | 658,2007,27,65
+TextView | tv_charge_per_second | Charge 2 credits per second |  | 125,2125,830,46
+✓ 19 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/recipes/combo-price.steps)
+enhance tap 23:29:22
+0.0 0% Video uploading... 
+found after 69 s: Processing | Processing… | 82,503,264,264
+recent task 23:30:33
+done after 123 s at 23:32:37
+ btn_action_container |    btn_action | View  
+play:  00:03/00:03 
+save 23:32:58
+-rwxrwx--- 1 u0_a273 media_rw 10591449 2026-12-01 23:32 /sdcard/Movies/cyberlink/PowerDirector/Video Enhance/VideoEnhance - Dec 01 - 17 - 1796139178492.mp4
+/sdcard/Movies/cyberlink/PowerDirector/Video Enhance/VideoEnhance - Dec 01 - 17 - 1796139178492.mp4: 1 file pulled, 0 skipped. 35.9 MB/s (10591449 bytes in 0.281s)
+file: VideoEnhance - Dec 01 - 17 - 1796139178492.mp4 -> exports/TC-236.mp4
+stream|codec_name=h264|width=1920|height=1080|r_frame_rate=120/1|avg_frame_rate=120/1|duration=3.166667|nb_frames=380
+format|duration=3.285011
+PSNR y:29.626274 u:41.060082 v:44.869337 average:31.278059
+screenshots/TC-236-compare.png
+tab: 1D 00:26:43
+ledger: 2026-12 Video Enhancer -8 PowerDirector (Android) 2026/12/01 23:29 -4 2026/12/01 23:25 -24 
+pro tab: 1D 00:26:27 Pro You're on the highest plan. 1000+ templates, 600+ Transitions, and 100 monthly credits. 
+end 23:33:36

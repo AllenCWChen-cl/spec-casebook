@@ -1,0 +1,136 @@
+# Video Enhance logcat excerpts (P0292 / P0293 failed cards; charge timing), build 16.9.0.2611301 re-signed debuggable, SM-A5360, 2026-12-01
+# server keys trimmed
+2026-12-01 16:02:51.062 21704 22506 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28655, …)
+2026-12-01 16:02:53.466 21704 23103 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:03:03.538 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:03:04.078 21704 22506 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:03:04.728 21704 22506 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:03:04.961 21704 22506 E Transcode: start
+2026-12-01 16:03:05.090 21704 24281 D VQApply : minquality: codec claims to implement minquality=1
+2026-12-01 16:03:09.625 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:03:11.816 21704 24068 I FA      : Application backgrounded at: timestamp_millis: 1796112189811
+2026-12-01 16:03:16.532 21704 22506 E Transcode: finish
+2026-12-01 16:03:25.143 21704 21704 I Toast   : show: caller = pol.a:27 
+2026-12-01 16:03:25.144 21704 21704 I Toast   : show: contextDispId = 0 mCustomDisplayId = -1 focusedDisplayId = 0 isActivityContext = false
+2026-12-01 16:03:25.180 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:03:25.854 21704 22506 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:03:33.070 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:03:33.135 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:03:33.142 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity, fr
+2026-12-01 16:04:10.783 21704 21704 D Activity: onKeyDown(KEYCODE_BACK), activity=com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity@d4ad76f
+2026-12-01 16:04:10.793 21704 21704 D Activity: onBackInvoked, activity=com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity@d4ad76f, caller=android.app.Activity.onBackPressed:4396 h54.access$001:1 h54$e.run:3 
+2026-12-01 16:04:10.811 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:04:10.829 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:04:11.410 21704 22506 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:04:13.082 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:04:13.106 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:04:18.748 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:04:18.856 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:04:18.862 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:04:19.548 21704 22506 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:05:59.622 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:06:00.861 21704 23096 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:06:01.252 21704 23096 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:06:01.506 21704 23100 E Transcode: start
+2026-12-01 16:06:01.623 21704 25046 D VQApply : minquality: codec claims to implement minquality=1
+2026-12-01 16:06:40.384 21704 23100 E Transcode: finish
+2026-12-01 16:06:40.435 21704 21704 I Toast   : show: caller = brm.emit:75 
+2026-12-01 16:06:40.437 21704 21704 I Toast   : show: contextDispId = 0 mCustomDisplayId = -1 focusedDisplayId = 0 isActivityContext = true
+2026-12-01 16:06:40.470 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:06:40.538 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:06:40.544 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity, fr
+2026-12-01 16:07:58.241 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:07:58.446 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:07:58.470 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.project2.Project2Activity, from=android.view.InsetsController
+2026-12-01 16:07:58.611 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:07:58.713 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:07:58.720 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.shortcut.ui.DemoShortcutActivity, from=android.view.InsetsCon
+2026-12-01 16:07:59.745 21704 25851 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:08:11.888 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:08:12.118 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:08:12.293 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:08:12.537 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:08:12.542 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.MediaPickerActivity, from=android.view.InsetsController.contr
+2026-12-01 16:08:16.081 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:08:16.180 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:08:16.186 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:08:16.727 21704 25851 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:08:27.398 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:08:28.231 21704 25851 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:08:28.624 21704 25851 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28755, …)
+2026-12-01 16:08:28.863 21704 25851 E Transcode: start
+2026-12-01 16:08:29.001 21704 26160 D VQApply : minquality: codec claims to implement minquality=1
+2026-12-01 16:09:07.807 21704 25851 E Transcode: finish
+2026-12-01 16:09:08.342 21704 23101 E Create session: start
+2026-12-01 16:09:12.778 21704 21840 D AIVideoAnime:  create session response code->200
+2026-12-01 16:09:12.792 21704 23101 E Create session: end
+2026-12-01 16:09:12.792 21704 23101 D Create session: createNewSession: [B@4e66b24
+2026-12-01 16:09:13.059 21704 25851 E Get S3 Link: https://cl-aol-media-demo.s3-accelerate.amazonaws.com/Venh/source/Credit/91753092/1.mp4?X-Amz-Algorithm=…(trimmed)
+2026-12-01 16:09:13.059 21704 25851 E Upload to S3: start
+2026-12-01 16:09:13.170 21704 23103 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28575, …)
+2026-12-01 16:09:15.253 21704 21840 E AIVideoAnimeServerAPI:  exception->java.net.SocketException: Broken pipe
+2026-12-01 16:09:15.253 21704 23103 E Upload to S3: finish
+2026-12-01 16:09:15.287 21704 21704 I Toast   : show: caller = brm.emit:99 
+2026-12-01 16:09:15.291 21704 21704 I Toast   : show: contextDispId = 0 mCustomDisplayId = -1 focusedDisplayId = 0 isActivityContext = true
+2026-12-01 16:09:15.327 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:09:15.398 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:09:15.405 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceRecentTasksActivity, fr
+2026-12-01 16:11:12.760 21704 25851 E Get S3 Link: https://cl-aol-media-demo.s3-accelerate.amazonaws.com/Venh/source/Credit/91753092/1.mp4?X-Amz-Algorithm=…(trimmed)
+2026-12-01 16:11:12.760 21704 25851 E Upload to S3: start
+2026-12-01 16:15:57.860 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:15:58.071 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:15:58.092 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.project2.Project2Activity, from=android.view.InsetsController
+2026-12-01 16:15:58.234 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:15:58.332 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:15:58.341 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.shortcut.ui.DemoShortcutActivity, from=android.view.InsetsCon
+2026-12-01 16:16:02.643 21704 27271 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28575, …)
+2026-12-01 16:16:18.614 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:16:18.662 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:16:18.724 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:16:18.964 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:16:18.971 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.MediaPickerActivity, from=android.view.InsetsController.contr
+2026-12-01 16:16:23.232 21704 21704 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:16:23.341 21704 21704 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:16:23.347 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:16:24.557 21704 25851 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28575, …)
+2026-12-01 16:16:35.939 21704 21704 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:16:36.788 21704 22252 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28575, …)
+2026-12-01 16:16:37.911 21704 22252 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28575, …)
+2026-12-01 16:16:38.595 21704 22252 E Transcode: start
+2026-12-01 16:16:38.705 21704 27498 D VQApply : minquality: codec claims to implement minquality=1
+2026-12-01 16:16:48.900 21704 22252 E Transcode: finish
+2026-12-01 16:18:33.883 27912 27912 I vp5     : detectTranscodeCapabilityIfNeeded -->
+2026-12-01 16:18:33.974 27912 27912 I vp5     : detectTranscodeCapabilityIfNeeded <--, cost: 91 ms.
+2026-12-01 16:18:34.364 27912 27912 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:18:34.419 27912 27912 I Toast   : show: caller = pol.a:27 
+2026-12-01 16:18:34.420 27912 27912 I Toast   : show: contextDispId = 0 mCustomDisplayId = -1 focusedDisplayId = 0 isActivityContext = false
+2026-12-01 16:18:35.751 27912 27912 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:18:36.430 27912 27912 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:18:36.562 27912 27912 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.project2.Project2Activity, from=android.view.InsetsController
+2026-12-01 16:18:37.147 27912 27912 I InsetsController: controlAnimationUncheckedInner: Added types=statusBars, animType=1, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.project2.Project2Activity, from=android.view.InsetsController.
+2026-12-01 16:18:41.724 27912 27912 D CreditSystemManager: getMemberAuthServerKey, gGetMemberAuthServerKeyResponse: GGetMemberAuthServerKeyResponse(keyInfo=MemberAuthServerKeyResult(id=4, public_key=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt5YWwoy/Db9iXkqye
+2026-12-01 16:18:45.977 27912 27912 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:18:46.142 27912 27912 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:18:46.153 27912 27912 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.shortcut.ui.DemoShortcutActivity, from=android.view.InsetsCon
+2026-12-01 16:19:08.459 27912 27912 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:19:08.663 27912 27912 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:19:08.841 27912 27912 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:19:09.211 27912 27912 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:19:09.219 27912 27912 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.MediaPickerActivity, from=android.view.InsetsController.contr
+2026-12-01 16:19:13.208 27912 27912 D FirebaseSessions: App backgrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:19:13.334 27912 27912 D FirebaseSessions: App foregrounded on com.cyberlink.powerdirector.DRA140225_01
+2026-12-01 16:19:13.340 27912 27912 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:19:14.348 27912 28040 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28575, …)
+2026-12-01 16:19:22.115 27912 27912 I InsetsController: setRequestedVisibleTypes: visible=false, mask=statusBars captionBar, host=com.cyberlink.powerdirector.DRA140225_01/com.cyberlink.powerdirector.feature.aivideoenhance.ui.VideoEnhanceSetupActivity, from=and
+2026-12-01 16:19:22.648 27912 28040 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28575, …)
+2026-12-01 16:19:23.062 27912 28040 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28575, …)
+2026-12-01 16:19:23.303 27912 28040 E Transcode: start
+2026-12-01 16:19:23.432 27912 28542 D VQApply : minquality: codec claims to implement minquality=1
+2026-12-01 16:19:33.926 27912 28040 E Transcode: finish
+2026-12-01 16:19:34.431 27912 28040 E Create session: start
+2026-12-01 16:19:34.905 27912 28029 D AIVideoAnime:  create session response code->200
+2026-12-01 16:19:34.916 27912 28040 E Create session: end
+2026-12-01 16:19:34.917 27912 28040 D Create session: createNewSession: [B@131abf2
+2026-12-01 16:19:35.591 27912 27950 E Get S3 Link: https://cl-aol-media-demo.s3-accelerate.amazonaws.com/Venh/source/Credit/91753146/1.mp4?X-Amz-Algorithm=…(trimmed)
+2026-12-01 16:19:35.591 27912 27950 E Upload to S3: start
+2026-12-01 16:19:35.763 27912 28191 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=28545, …)
