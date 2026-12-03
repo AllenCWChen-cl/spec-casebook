@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261202-0071",
+    "server": "",
+    "version": "20.19.5",
+    "build": "v202612022136",
+    "filed_on": "2026-12-03"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA26V202P0007",
+      "short": "PHD-A 20.19.5 - [AIAgent][UX] GenAI_AutoSave_Dialog: AI Headshot and AI Try-On never show the dialog, no Home on result",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "PM",
+      "creator": "WILLY_WU",
+      "created": "2026-12-03T16:14:09",
+      "build": "v202612022136",
+      "tr": "TR261202-0071",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "MEG_CHEN",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP (data cleared, so the dialog has not shown yet)\n2. Tap AI Photos\n3. Tap AI Try-On\n4. Import a full-body photo\n5. Tap Generate (8 credits)\n6. Wait until the Processing card in My AI Artwork finishes\n7. Tap the finished card\n8. Tap Back in the viewer\n9. Tap Back in My AI Artwork\n10. Tap Back on the AI Try-On page\n11. Check the result\n\nResult:\nNo auto-save dialog shows: there is no result page with Home. AI Headshot is the same.\n摘要：AI Try-On、AI Headshot 沒有含「回首頁」的結果頁，一路返回都不會出現提示。\n{20.19.5_gad01_tryon_artwork_no_home.png}\n{20.19.5_gad01_tryon_viewer_no_home.png}\n{20.19.5_gad01_headshot_no_home.png}\n{20.19.5_gad01_log.txt}\n\nExpect Result:\nProposal: The dialog shows once on the first exit from the feature after a finished generation (PM to confirm).\n摘要：建議 AI Headshot、AI Try-On 在生成完成後第一次離開功能時顯示一次提示（請 PM 確認）。\n\nNote:\nDevice: Samsung Galaxy S23 / Android 16, Test Server, Premium\nSpec Link: GenAI auto-save dialog PM Figma, 26 11E UIUX Revamp board (GenAI dialog adjust, RD trigger table; Q-3) -\nhttps://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14451-2196\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.5_gad01_tryon_artwork_no_home.png",
+        "20.19.5_gad01_tryon_viewer_no_home.png",
+        "20.19.5_gad01_headshot_no_home.png",
+        "20.19.5_gad01_log.txt"
+      ],
+      "key": "GenAI-AutoSave-Dialog-R1-01",
+      "iss": "ISS-GAD-01",
+      "feature": "GenAI-AutoSave-Dialog-R1",
+      "problem_type": "UX"
+    }
+  ],
+  "dispositions": {}
+}

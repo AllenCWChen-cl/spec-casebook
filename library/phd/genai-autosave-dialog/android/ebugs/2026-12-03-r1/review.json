@@ -1,0 +1,4 @@
+{
+ "trNote": "No TR was named for 20.19.5 (90201950); confirm a TR for this build before filing.",
+ "lede": "Run R1 on the S23: 8 Pass, 2 Fail (question), 3 Blocked (question). Two cards: ISS-GAD-01 asks PM (Q-3) because AI Headshot and AI Try-On have no result page with Home, so they never show the dialog; ISS-GAD-02 is the button reading 「OK」 against the spec's 「Ok」 (case only; drop it if the mockup only drew the old dialog). Image Fusion is not in 20.19.5 (Q-4, TC-005/006 n/a)."
+}

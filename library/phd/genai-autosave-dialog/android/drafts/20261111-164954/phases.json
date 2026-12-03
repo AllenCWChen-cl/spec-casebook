@@ -1,0 +1,26 @@
+{
+  "draft": "20261111-164954",
+  "current": ["R1"],
+  "needs": {},
+  "unavailable": {},
+  "phases": [
+    {
+      "id": "R1",
+      "name": "Full run of v1 on the S23 (20.19.5)",
+      "round": true,
+      "note": "Each segment block starts from pm clear (logs pulled first). The auto-save dialog shows once per install, so order matters.",
+      "segments": [
+        {
+          "id": "R1-a",
+          "name": "Reset 1: while generating, Headshot dialog, Ok, shown once, separate prompts",
+          "cases": ["TC-003", "TC-001", "TC-002", "TC-009", "TC-012", "TC-013", "TC-011"]
+        },
+        {
+          "id": "R1-b",
+          "name": "Resets 2-5: Try On, Image Fusion, Glow Up, killed while open",
+          "cases": ["TC-004", "TC-005", "TC-006", "TC-007", "TC-008", "TC-010"]
+        }
+      ]
+    }
+  ]
+}

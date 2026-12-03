@@ -1,0 +1,12 @@
+
+0 of 2 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[GenAI-AutoSave-Dialog-01] PHD-A 20.19.5 - [AIAgent][UX] GenAI_AutoSave_Dialog: AI Headshot and AI Try-On never show the dialog, no Home on result
+      feature='GenAI_AutoSave_Dialog'  terms=['GenAI_AutoSave_Dialog']  searched 0 candidate(s)
+      no likely duplicate
+
+[GenAI-AutoSave-Dialog-02] PHD-A 20.19.5 - [AIAgent][UI] GenAI_AutoSave_Dialog: Auto-save dialog button reads OK instead of Ok
+      feature='GenAI_AutoSave_Dialog'  terms=['GenAI_AutoSave_Dialog']  searched 0 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.19.5: 0 ticket(s) of 0 searched. Judge every entry against each one; the ranking above misses rewordings.

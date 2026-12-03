@@ -1,0 +1,6 @@
+Gen AI auto-save dialog Android R1 (20.19.5 / 90201950, S23) — dedupe per OS, 2026-12-03
+Pool: PhotoDirector Mobile for Android. ecl_query dedupe on feature 'GenAI_AutoSave_Dialog' found 0 candidates (dedupe-raw.txt), so the whole pool was searched by text (pool.txt): "Saved Automatically", "auto-save", "autosave", "My AI Artwork for 1 year" (0 each), "Headshot" (25), "Try-On" (3), "Try On" (2). 0 tickets open on 20.19.5.
+
+No duplicates:
+ISS-GAD-01  No Android ticket about the auto-save dialog's triggers. PHA252025-0251 (Close, 20.1.0: Edit Room save dialog shows the AI Headshot image) and PHA262026-0390 (Close, 20.17.0: Try-On 'Create More' resets the session) are other defects.
+ISS-GAD-02  No Android ticket about the dialog's button label.
