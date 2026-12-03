@@ -117,6 +117,14 @@ walk. So:
    grid) are one walk on the same screen that changes one setting at a time and checks what that setting changes;
    settings already in place are not tapped again, and steps the grid's rows all repeat (opening the panel, the
    trim) are done once.
+   **The grid walk (user, 2026-12-03).** Start at the closest point to the screen the grid lives on (the screen's
+   default values count as the first combination) and order the combinations so that each next one is **one tap**
+   away (a snake: the last setting runs up, then back down after the next setting changes), so every option is
+   pressed and N combinations take N − 1 taps. At each combination check, each its own row: the tapped option
+   selected, the full set of selected options, that no option is disabled, and what proves the combination is
+   applied (the price and the rate line, a value the app derives from all the settings). A grid case walked this
+   way is **covered** even when its row goes on to generate: the generation is the one generation's, and what the
+   walk checks is enough for the rest (not in `partial`).
 1c. **Generate once (user, 2026-12-01).** Anything that starts a generation (an upload, an AI task: time and
    credits) is tapped **once** in the whole checklist, for one task that completes; everything a row expects after the
    tap (processing, notification, Recent task, Result, saved file, debit) is checked on that one task, its rows naming

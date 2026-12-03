@@ -7,19 +7,19 @@
   "failed": "include",
   "order_from": "2026-12-01-r5-full",
   "sections": 7,
-  "steps": 604,
+  "steps": 657,
   "cases": {
     "chosen": 79,
     "in_steps": 72,
-    "partial": 39,
+    "partial": 5,
     "left_out": 6,
     "not_ready": 1
   },
   "code": {
-    "steps": 604,
-    "with_body": 604,
+    "steps": 657,
+    "with_body": 657,
     "todo": 1,
-    "checked": "2026-12-03T06:52:15.396Z",
+    "checked": "2026-12-03T07:09:18.009Z",
     "ok": true
   }
 }

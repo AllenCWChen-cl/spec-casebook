@@ -1601,29 +1601,15 @@
           "expect": "Enter AI Video Enhance room"
         },
         {
-          "action": "Check \"Mode\"",
-          "expect": "\"Standard\" is selected",
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 30fps / 720p\"",
           "cases": [
             "TC-223"
           ]
         },
         {
-          "action": "Check \"Enhancement style\"",
-          "expect": "\"Natural\" is selected",
-          "cases": [
-            "TC-223"
-          ]
-        },
-        {
-          "action": "Check \"fps\"",
-          "expect": "\"30fps\" is selected",
-          "cases": [
-            "TC-223"
-          ]
-        },
-        {
-          "action": "Check \"Resolution\"",
-          "expect": "\"720p\" is selected",
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
             "TC-223"
           ]
@@ -1664,6 +1650,20 @@
           ]
         },
         {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 30fps / 1080p\"",
+          "cases": [
+            "TC-225"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-225"
+          ]
+        },
+        {
           "action": "Check the charge line",
           "expect": "Show \"Charge 2 credits per second\"",
           "cases": [
@@ -1680,6 +1680,20 @@
         {
           "action": "Tap \"4K\"",
           "expect": "\"4K\" is selected",
+          "cases": [
+            "TC-224"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 30fps / 4K\"",
+          "cases": [
+            "TC-224"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
             "TC-224"
           ]
@@ -1702,54 +1716,19 @@
           "action": "Tap \"60fps\"",
           "expect": "\"60fps\" is selected",
           "cases": [
-            "TC-226"
+            "TC-227"
           ]
         },
         {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 60fps / 4K\"",
           "cases": [
-            "TC-226"
+            "TC-227"
           ]
         },
         {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 1 credit per second\"",
-          "cases": [
-            "TC-226"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"4\"",
-          "cases": [
-            "TC-226"
-          ]
-        },
-        {
-          "action": "Tap \"1080p\"",
-          "expect": "\"1080p\" is selected",
-          "cases": [
-            "TC-221"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 2 credits per second\"",
-          "cases": [
-            "TC-221"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"8\"",
-          "cases": [
-            "TC-221"
-          ]
-        },
-        {
-          "action": "Tap \"4K\"",
-          "expect": "\"4K\" is selected",
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
             "TC-227"
           ]
@@ -1769,6 +1748,76 @@
           ]
         },
         {
+          "action": "Tap \"1080p\"",
+          "expect": "\"1080p\" is selected",
+          "cases": [
+            "TC-221"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 60fps / 1080p\"",
+          "cases": [
+            "TC-221"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-221"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 2 credits per second\"",
+          "cases": [
+            "TC-221"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"8\"",
+          "cases": [
+            "TC-221"
+          ]
+        },
+        {
+          "action": "Tap \"720p\"",
+          "expect": "\"720p\" is selected",
+          "cases": [
+            "TC-226"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 60fps / 720p\"",
+          "cases": [
+            "TC-226"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-226"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 1 credit per second\"",
+          "cases": [
+            "TC-226"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"4\"",
+          "cases": [
+            "TC-226"
+          ]
+        },
+        {
           "action": "Tap \"120fps\"",
           "expect": "\"120fps\" is selected",
           "cases": [
@@ -1776,8 +1825,15 @@
           ]
         },
         {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 120fps / 720p\"",
+          "cases": [
+            "TC-228"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
             "TC-228"
           ]
@@ -1804,6 +1860,20 @@
           ]
         },
         {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 120fps / 1080p\"",
+          "cases": [
+            "TC-222"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-222"
+          ]
+        },
+        {
           "action": "Check the charge line",
           "expect": "Show \"Charge 2 credits per second\"",
           "cases": [
@@ -1820,6 +1890,20 @@
         {
           "action": "Tap \"4K\"",
           "expect": "\"4K\" is selected",
+          "cases": [
+            "TC-229"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Natural / 120fps / 4K\"",
+          "cases": [
+            "TC-229"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
             "TC-229"
           ]
@@ -1842,77 +1926,105 @@
           "action": "Tap \"Sharp\"",
           "expect": "\"Sharp\" is selected",
           "cases": [
-            "TC-230"
+            "TC-237"
           ]
         },
         {
-          "action": "Tap \"30fps\"",
-          "expect": "\"30fps\" is selected",
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 120fps / 4K\"",
           "cases": [
-            "TC-230"
+            "TC-237"
           ]
         },
         {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
-            "TC-230"
+            "TC-237"
           ]
         },
         {
           "action": "Check the charge line",
-          "expect": "Show \"Charge 1 credit per second\"",
+          "expect": "Show \"Charge 8 credits per second\"",
           "cases": [
-            "TC-230"
+            "TC-237"
           ]
         },
         {
           "action": "Check the price",
-          "expect": "Show \"4\"",
+          "expect": "Show \"32\"",
           "cases": [
-            "TC-230"
+            "TC-237"
           ]
         },
         {
           "action": "Tap \"1080p\"",
           "expect": "\"1080p\" is selected",
           "cases": [
-            "TC-220"
+            "TC-236"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 120fps / 1080p\"",
+          "cases": [
+            "TC-236"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-236"
           ]
         },
         {
           "action": "Check the charge line",
           "expect": "Show \"Charge 2 credits per second\"",
           "cases": [
-            "TC-220"
+            "TC-236"
           ]
         },
         {
           "action": "Check the price",
           "expect": "Show \"8\"",
           "cases": [
-            "TC-220"
+            "TC-236"
           ]
         },
         {
-          "action": "Tap \"4K\"",
-          "expect": "\"4K\" is selected",
+          "action": "Tap \"720p\"",
+          "expect": "\"720p\" is selected",
           "cases": [
-            "TC-231"
+            "TC-235"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 120fps / 720p\"",
+          "cases": [
+            "TC-235"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-235"
           ]
         },
         {
           "action": "Check the charge line",
-          "expect": "Show \"Charge 3 credits per second\"",
+          "expect": "Show \"Charge 1 credit per second\"",
           "cases": [
-            "TC-231"
+            "TC-235"
           ]
         },
         {
           "action": "Check the price",
-          "expect": "Show \"12\"",
+          "expect": "Show \"4\"",
           "cases": [
-            "TC-231"
+            "TC-235"
           ]
         },
         {
@@ -1923,8 +2035,15 @@
           ]
         },
         {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 60fps / 720p\"",
+          "cases": [
+            "TC-232"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
             "TC-232"
           ]
@@ -1951,6 +2070,20 @@
           ]
         },
         {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 60fps / 1080p\"",
+          "cases": [
+            "TC-233"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-233"
+          ]
+        },
+        {
           "action": "Check the charge line",
           "expect": "Show \"Charge 2 credits per second\"",
           "cases": [
@@ -1967,6 +2100,20 @@
         {
           "action": "Tap \"4K\"",
           "expect": "\"4K\" is selected",
+          "cases": [
+            "TC-234"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 60fps / 4K\"",
+          "cases": [
+            "TC-234"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
             "TC-234"
           ]
@@ -1986,281 +2133,442 @@
           ]
         },
         {
-          "action": "Tap \"120fps\"",
-          "expect": "\"120fps\" is selected",
+          "action": "Tap \"30fps\"",
+          "expect": "\"30fps\" is selected",
           "cases": [
-            "TC-235"
+            "TC-231"
           ]
         },
         {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 30fps / 4K\"",
           "cases": [
-            "TC-235"
+            "TC-231"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-231"
           ]
         },
         {
           "action": "Check the charge line",
-          "expect": "Show \"Charge 1 credit per second\"",
+          "expect": "Show \"Charge 3 credits per second\"",
           "cases": [
-            "TC-235"
+            "TC-231"
           ]
         },
         {
           "action": "Check the price",
-          "expect": "Show \"4\"",
+          "expect": "Show \"12\"",
           "cases": [
-            "TC-235"
+            "TC-231"
           ]
         },
         {
           "action": "Tap \"1080p\"",
           "expect": "\"1080p\" is selected",
           "cases": [
-            "TC-236"
+            "TC-220"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 30fps / 1080p\"",
+          "cases": [
+            "TC-220"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-220"
           ]
         },
         {
           "action": "Check the charge line",
           "expect": "Show \"Charge 2 credits per second\"",
           "cases": [
-            "TC-236"
+            "TC-220"
           ]
         },
         {
           "action": "Check the price",
           "expect": "Show \"8\"",
           "cases": [
-            "TC-236"
+            "TC-220"
           ]
         },
         {
-          "action": "Tap \"4K\"",
-          "expect": "\"4K\" is selected",
+          "action": "Tap \"720p\"",
+          "expect": "\"720p\" is selected",
           "cases": [
-            "TC-237"
+            "TC-230"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Standard / Sharp / 30fps / 720p\"",
+          "cases": [
+            "TC-230"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-230"
           ]
         },
         {
           "action": "Check the charge line",
-          "expect": "Show \"Charge 8 credits per second\"",
+          "expect": "Show \"Charge 1 credit per second\"",
           "cases": [
-            "TC-237"
+            "TC-230"
           ]
         },
         {
           "action": "Check the price",
-          "expect": "Show \"32\"",
+          "expect": "Show \"4\"",
           "cases": [
-            "TC-237"
+            "TC-230"
           ]
         },
         {
           "action": "Tap \"Professional\"",
           "expect": "\"Professional\" is selected",
           "cases": [
-            "TC-238"
+            "TC-246"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 30fps / 720p\"",
+          "cases": [
+            "TC-246"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-246"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 2 credits per second\"",
+          "cases": [
+            "TC-246"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"8\"",
+          "cases": [
+            "TC-246"
+          ]
+        },
+        {
+          "action": "Tap \"1080p\"",
+          "expect": "\"1080p\" is selected",
+          "cases": [
+            "TC-247"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 30fps / 1080p\"",
+          "cases": [
+            "TC-247"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-247"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 4 credits per second\"",
+          "cases": [
+            "TC-247"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"16\"",
+          "cases": [
+            "TC-247"
+          ]
+        },
+        {
+          "action": "Tap \"4K\"",
+          "expect": "\"4K\" is selected",
+          "cases": [
+            "TC-248"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 30fps / 4K\"",
+          "cases": [
+            "TC-248"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-248"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 12 credits per second\"",
+          "cases": [
+            "TC-248"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"48\"",
+          "cases": [
+            "TC-248"
+          ]
+        },
+        {
+          "action": "Tap \"60fps\"",
+          "expect": "\"60fps\" is selected",
+          "cases": [
+            "TC-251"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 60fps / 4K\"",
+          "cases": [
+            "TC-251"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-251"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 24 credits per second\"",
+          "cases": [
+            "TC-251"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"96\"",
+          "cases": [
+            "TC-251"
+          ]
+        },
+        {
+          "action": "Tap \"1080p\"",
+          "expect": "\"1080p\" is selected",
+          "cases": [
+            "TC-250"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 60fps / 1080p\"",
+          "cases": [
+            "TC-250"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-250"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 8 credits per second\"",
+          "cases": [
+            "TC-250"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"32\"",
+          "cases": [
+            "TC-250"
+          ]
+        },
+        {
+          "action": "Tap \"720p\"",
+          "expect": "\"720p\" is selected",
+          "cases": [
+            "TC-249"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 60fps / 720p\"",
+          "cases": [
+            "TC-249"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-249"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 4 credits per second\"",
+          "cases": [
+            "TC-249"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"16\"",
+          "cases": [
+            "TC-249"
+          ]
+        },
+        {
+          "action": "Tap \"120fps\"",
+          "expect": "\"120fps\" is selected",
+          "cases": [
+            "TC-252"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 120fps / 720p\"",
+          "cases": [
+            "TC-252"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-252"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 8 credits per second\"",
+          "cases": [
+            "TC-252"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"32\"",
+          "cases": [
+            "TC-252"
+          ]
+        },
+        {
+          "action": "Tap \"1080p\"",
+          "expect": "\"1080p\" is selected",
+          "cases": [
+            "TC-253"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 120fps / 1080p\"",
+          "cases": [
+            "TC-253"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-253"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 16 credits per second\"",
+          "cases": [
+            "TC-253"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"64\"",
+          "cases": [
+            "TC-253"
+          ]
+        },
+        {
+          "action": "Tap \"4K\"",
+          "expect": "\"4K\" is selected",
+          "cases": [
+            "TC-254"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Sharp / 120fps / 4K\"",
+          "cases": [
+            "TC-254"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-254"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 48 credits per second\"",
+          "cases": [
+            "TC-254"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"192\"",
+          "cases": [
+            "TC-254"
           ]
         },
         {
           "action": "Tap \"Natural\"",
           "expect": "\"Natural\" is selected",
           "cases": [
-            "TC-238"
+            "TC-245"
           ]
         },
         {
-          "action": "Tap \"30fps\"",
-          "expect": "\"30fps\" is selected",
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 120fps / 4K\"",
           "cases": [
-            "TC-238"
+            "TC-245"
           ]
         },
         {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
-          "cases": [
-            "TC-238"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 2 credits per second\"",
-          "cases": [
-            "TC-238"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"8\"",
-          "cases": [
-            "TC-238"
-          ]
-        },
-        {
-          "action": "Tap \"1080p\"",
-          "expect": "\"1080p\" is selected",
-          "cases": [
-            "TC-219"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 4 credits per second\"",
-          "cases": [
-            "TC-219"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"16\"",
-          "cases": [
-            "TC-219"
-          ]
-        },
-        {
-          "action": "Tap \"4K\"",
-          "expect": "\"4K\" is selected",
-          "cases": [
-            "TC-239"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 12 credits per second\"",
-          "cases": [
-            "TC-239"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"48\"",
-          "cases": [
-            "TC-239"
-          ]
-        },
-        {
-          "action": "Tap \"60fps\"",
-          "expect": "\"60fps\" is selected",
-          "cases": [
-            "TC-240"
-          ]
-        },
-        {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
-          "cases": [
-            "TC-240"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 4 credits per second\"",
-          "cases": [
-            "TC-240"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"16\"",
-          "cases": [
-            "TC-240"
-          ]
-        },
-        {
-          "action": "Tap \"1080p\"",
-          "expect": "\"1080p\" is selected",
-          "cases": [
-            "TC-241"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 8 credits per second\"",
-          "cases": [
-            "TC-241"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"32\"",
-          "cases": [
-            "TC-241"
-          ]
-        },
-        {
-          "action": "Tap \"4K\"",
-          "expect": "\"4K\" is selected",
-          "cases": [
-            "TC-242"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 24 credits per second\"",
-          "cases": [
-            "TC-242"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"96\"",
-          "cases": [
-            "TC-242"
-          ]
-        },
-        {
-          "action": "Tap \"120fps\"",
-          "expect": "\"120fps\" is selected",
-          "cases": [
-            "TC-243"
-          ]
-        },
-        {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
-          "cases": [
-            "TC-243"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 8 credits per second\"",
-          "cases": [
-            "TC-243"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"32\"",
-          "cases": [
-            "TC-243"
-          ]
-        },
-        {
-          "action": "Tap \"1080p\"",
-          "expect": "\"1080p\" is selected",
-          "cases": [
-            "TC-244"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 16 credits per second\"",
-          "cases": [
-            "TC-244"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"64\"",
-          "cases": [
-            "TC-244"
-          ]
-        },
-        {
-          "action": "Tap \"4K\"",
-          "expect": "\"4K\" is selected",
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
             "TC-245"
           ]
@@ -2280,220 +2588,283 @@
           ]
         },
         {
-          "action": "Tap \"Sharp\"",
-          "expect": "\"Sharp\" is selected",
-          "cases": [
-            "TC-246"
-          ]
-        },
-        {
-          "action": "Tap \"30fps\"",
-          "expect": "\"30fps\" is selected",
-          "cases": [
-            "TC-246"
-          ]
-        },
-        {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
-          "cases": [
-            "TC-246"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 2 credits per second\"",
-          "cases": [
-            "TC-246"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"8\"",
-          "cases": [
-            "TC-246"
-          ]
-        },
-        {
           "action": "Tap \"1080p\"",
           "expect": "\"1080p\" is selected",
           "cases": [
-            "TC-247"
+            "TC-244"
           ]
         },
         {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 4 credits per second\"",
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 120fps / 1080p\"",
           "cases": [
-            "TC-247"
+            "TC-244"
           ]
         },
         {
-          "action": "Check the price",
-          "expect": "Show \"16\"",
+          "action": "Check every chip",
+          "expect": "None is disabled",
           "cases": [
-            "TC-247"
-          ]
-        },
-        {
-          "action": "Tap \"4K\"",
-          "expect": "\"4K\" is selected",
-          "cases": [
-            "TC-248"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 12 credits per second\"",
-          "cases": [
-            "TC-248"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"48\"",
-          "cases": [
-            "TC-248"
-          ]
-        },
-        {
-          "action": "Tap \"60fps\"",
-          "expect": "\"60fps\" is selected",
-          "cases": [
-            "TC-249"
-          ]
-        },
-        {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
-          "cases": [
-            "TC-249"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 4 credits per second\"",
-          "cases": [
-            "TC-249"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"16\"",
-          "cases": [
-            "TC-249"
-          ]
-        },
-        {
-          "action": "Tap \"1080p\"",
-          "expect": "\"1080p\" is selected",
-          "cases": [
-            "TC-250"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 8 credits per second\"",
-          "cases": [
-            "TC-250"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"32\"",
-          "cases": [
-            "TC-250"
-          ]
-        },
-        {
-          "action": "Tap \"4K\"",
-          "expect": "\"4K\" is selected",
-          "cases": [
-            "TC-251"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 24 credits per second\"",
-          "cases": [
-            "TC-251"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"96\"",
-          "cases": [
-            "TC-251"
-          ]
-        },
-        {
-          "action": "Tap \"120fps\"",
-          "expect": "\"120fps\" is selected",
-          "cases": [
-            "TC-252"
-          ]
-        },
-        {
-          "action": "Tap \"720p\"",
-          "expect": "\"720p\" is selected",
-          "cases": [
-            "TC-252"
-          ]
-        },
-        {
-          "action": "Check the charge line",
-          "expect": "Show \"Charge 8 credits per second\"",
-          "cases": [
-            "TC-252"
-          ]
-        },
-        {
-          "action": "Check the price",
-          "expect": "Show \"32\"",
-          "cases": [
-            "TC-252"
-          ]
-        },
-        {
-          "action": "Tap \"1080p\"",
-          "expect": "\"1080p\" is selected",
-          "cases": [
-            "TC-253"
+            "TC-244"
           ]
         },
         {
           "action": "Check the charge line",
           "expect": "Show \"Charge 16 credits per second\"",
           "cases": [
-            "TC-253"
+            "TC-244"
           ]
         },
         {
           "action": "Check the price",
           "expect": "Show \"64\"",
           "cases": [
-            "TC-253"
+            "TC-244"
+          ]
+        },
+        {
+          "action": "Tap \"720p\"",
+          "expect": "\"720p\" is selected",
+          "cases": [
+            "TC-243"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 120fps / 720p\"",
+          "cases": [
+            "TC-243"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-243"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 8 credits per second\"",
+          "cases": [
+            "TC-243"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"32\"",
+          "cases": [
+            "TC-243"
+          ]
+        },
+        {
+          "action": "Tap \"60fps\"",
+          "expect": "\"60fps\" is selected",
+          "cases": [
+            "TC-240"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 60fps / 720p\"",
+          "cases": [
+            "TC-240"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-240"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 4 credits per second\"",
+          "cases": [
+            "TC-240"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"16\"",
+          "cases": [
+            "TC-240"
+          ]
+        },
+        {
+          "action": "Tap \"1080p\"",
+          "expect": "\"1080p\" is selected",
+          "cases": [
+            "TC-241"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 60fps / 1080p\"",
+          "cases": [
+            "TC-241"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-241"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 8 credits per second\"",
+          "cases": [
+            "TC-241"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"32\"",
+          "cases": [
+            "TC-241"
           ]
         },
         {
           "action": "Tap \"4K\"",
           "expect": "\"4K\" is selected",
           "cases": [
-            "TC-254"
+            "TC-242"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 60fps / 4K\"",
+          "cases": [
+            "TC-242"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-242"
           ]
         },
         {
           "action": "Check the charge line",
-          "expect": "Show \"Charge 48 credits per second\"",
+          "expect": "Show \"Charge 24 credits per second\"",
           "cases": [
-            "TC-254"
+            "TC-242"
           ]
         },
         {
           "action": "Check the price",
-          "expect": "Show \"192\"",
+          "expect": "Show \"96\"",
           "cases": [
-            "TC-254"
+            "TC-242"
+          ]
+        },
+        {
+          "action": "Tap \"30fps\"",
+          "expect": "\"30fps\" is selected",
+          "cases": [
+            "TC-239"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 30fps / 4K\"",
+          "cases": [
+            "TC-239"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-239"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 12 credits per second\"",
+          "cases": [
+            "TC-239"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"48\"",
+          "cases": [
+            "TC-239"
+          ]
+        },
+        {
+          "action": "Tap \"1080p\"",
+          "expect": "\"1080p\" is selected",
+          "cases": [
+            "TC-219"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 30fps / 1080p\"",
+          "cases": [
+            "TC-219"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-219"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 4 credits per second\"",
+          "cases": [
+            "TC-219"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"16\"",
+          "cases": [
+            "TC-219"
+          ]
+        },
+        {
+          "action": "Tap \"720p\"",
+          "expect": "\"720p\" is selected",
+          "cases": [
+            "TC-238"
+          ]
+        },
+        {
+          "action": "Check the selected chips",
+          "expect": "Selected: \"Professional / Natural / 30fps / 720p\"",
+          "cases": [
+            "TC-238"
+          ]
+        },
+        {
+          "action": "Check every chip",
+          "expect": "None is disabled",
+          "cases": [
+            "TC-238"
+          ]
+        },
+        {
+          "action": "Check the charge line",
+          "expect": "Show \"Charge 2 credits per second\"",
+          "cases": [
+            "TC-238"
+          ]
+        },
+        {
+          "action": "Check the price",
+          "expect": "Show \"8\"",
+          "cases": [
+            "TC-238"
           ]
         }
       ]
@@ -3922,142 +4293,6 @@
     }
   ],
   "partial": [
-    {
-      "case": "TC-223",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), debit of 4 credits (not 8)"
-    },
-    {
-      "case": "TC-224",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), debit of 12 credits (not 8)"
-    },
-    {
-      "case": "TC-226",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), saved frame rate 60 fps (not 30), debit of 4 credits (not 8)"
-    },
-    {
-      "case": "TC-221",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved frame rate 60 fps (not 30)"
-    },
-    {
-      "case": "TC-227",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), saved frame rate 60 fps (not 30), debit of 24 credits (not 8)"
-    },
-    {
-      "case": "TC-228",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), saved frame rate 120 fps (not 30), debit of 4 credits (not 8)"
-    },
-    {
-      "case": "TC-222",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved frame rate 120 fps (not 30)"
-    },
-    {
-      "case": "TC-229",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), saved frame rate 120 fps (not 30), debit of 32 credits (not 8)"
-    },
-    {
-      "case": "TC-230",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), debit of 4 credits (not 8)"
-    },
-    {
-      "case": "TC-231",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), debit of 12 credits (not 8)"
-    },
-    {
-      "case": "TC-232",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), saved frame rate 60 fps (not 30), debit of 4 credits (not 8)"
-    },
-    {
-      "case": "TC-233",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved frame rate 60 fps (not 30)"
-    },
-    {
-      "case": "TC-234",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), saved frame rate 60 fps (not 30), debit of 24 credits (not 8)"
-    },
-    {
-      "case": "TC-235",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), saved frame rate 120 fps (not 30), debit of 4 credits (not 8)"
-    },
-    {
-      "case": "TC-236",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved frame rate 120 fps (not 30)"
-    },
-    {
-      "case": "TC-237",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), saved frame rate 120 fps (not 30), debit of 32 credits (not 8)"
-    },
-    {
-      "case": "TC-238",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080)"
-    },
-    {
-      "case": "TC-219",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: debit of 16 credits (not 8)"
-    },
-    {
-      "case": "TC-239",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), debit of 48 credits (not 8)"
-    },
-    {
-      "case": "TC-240",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), saved frame rate 60 fps (not 30), debit of 16 credits (not 8)"
-    },
-    {
-      "case": "TC-241",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved frame rate 60 fps (not 30), debit of 32 credits (not 8)"
-    },
-    {
-      "case": "TC-242",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), saved frame rate 60 fps (not 30), debit of 96 credits (not 8)"
-    },
-    {
-      "case": "TC-243",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), saved frame rate 120 fps (not 30), debit of 32 credits (not 8)"
-    },
-    {
-      "case": "TC-244",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved frame rate 120 fps (not 30), debit of 64 credits (not 8)"
-    },
-    {
-      "case": "TC-245",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), saved frame rate 120 fps (not 30), debit of 192 credits (not 8)"
-    },
-    {
-      "case": "TC-246",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080)"
-    },
-    {
-      "case": "TC-247",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: debit of 16 credits (not 8)"
-    },
-    {
-      "case": "TC-248",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), debit of 48 credits (not 8)"
-    },
-    {
-      "case": "TC-249",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), saved frame rate 60 fps (not 30), debit of 16 credits (not 8)"
-    },
-    {
-      "case": "TC-250",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved frame rate 60 fps (not 30), debit of 32 credits (not 8)"
-    },
-    {
-      "case": "TC-251",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), saved frame rate 60 fps (not 30), debit of 96 credits (not 8)"
-    },
-    {
-      "case": "TC-252",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 1280 × 720 (the one generation saves 1920 × 1080), saved frame rate 120 fps (not 30), debit of 32 credits (not 8)"
-    },
-    {
-      "case": "TC-253",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved frame rate 120 fps (not 30), debit of 64 credits (not 8)"
-    },
-    {
-      "case": "TC-254",
-      "why": "Walked to the row before 「Enhance」; after the tap it expects what the one generation (TC-225: Standard, Natural, 30fps, 1080p) does not check: saved resolution 3840 × 2160 (the one generation saves 1920 × 1080), saved frame rate 120 fps (not 30), debit of 192 credits (not 8)"
-    },
     {
       "case": "TC-356",
       "why": "From the AI Magic entry the walk stops before 「Enhance」 (price 4, CTA enabled); cancel, leave, keep uploading and what follows the tap (upload, task, Result, saved file, debit) is checked once, on the one generation of the checklist (TC-225: Standard, Natural, 30fps, 1080p)"

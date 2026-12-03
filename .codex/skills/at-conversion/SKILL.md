@@ -75,7 +75,8 @@ decide its size and shape, all from the user (2026-12-01):
 1. **Wire the cases along the last completed run**: one section per run segment or per run of segments that
    continue on the same screens, never a section per case.
 2. **Merge what repeats**: a check several cases share is one row naming them all; a grid of combinations is one
-   walk that changes one setting at a time.
+   walk that changes one setting at a time, one tap per combination from the screen's defaults, each checked by its
+   selected options and the value they set (the price); such a case is covered (user, 2026-12-03).
 3. **Generate once**: one tap that starts a generation for the whole checklist; every other generating case stops
    at the row before the tap. Such a case is **covered**, not partial, when what its row expects after the tap is the
    same check as on the one generation (same values; a picture-quality judgement no script makes is no difference);

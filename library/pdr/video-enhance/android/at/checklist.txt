@@ -245,134 +245,187 @@ AI Video Enhance setting combinations from shortcut
 	Tap shortcut 'Video Enhance' → Enter Demo page
 	Tap 'Try It Now' → Enter 'Add Media' room
 	Tap the 3.2 s 720p 30fps video → Enter AI Video Enhance room
-	Check 'Mode' → 'Standard' is selected
-	Check 'Enhancement style' → 'Natural' is selected
-	Check 'fps' → '30fps' is selected
-	Check 'Resolution' → '720p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 30fps / 720p'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '4'
 	Drag right trim handle to the left end → Price shows '1'
 	Drag right trim handle to the right end → Price shows '4'
 	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 30fps / 1080p'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 2 credits per second'
 	Check the price → Show '8'
 	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 30fps / 4K'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 3 credits per second'
 	Check the price → Show '12'
 	Tap '60fps' → '60fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credit per second'
-	Check the price → Show '4'
-	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 2 credits per second'
-	Check the price → Show '8'
-	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 60fps / 4K'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 6 credits per second'
 	Check the price → Show '24'
-	Tap '120fps' → '120fps' is selected
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 60fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
 	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 60fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Tap '120fps' → '120fps' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 120fps / 720p'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '4'
 	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 120fps / 1080p'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 2 credits per second'
 	Check the price → Show '8'
 	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 120fps / 4K'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 8 credits per second'
 	Check the price → Show '32'
 	Tap 'Sharp' → 'Sharp' is selected
-	Tap '30fps' → '30fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credit per second'
-	Check the price → Show '4'
-	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 2 credits per second'
-	Check the price → Show '8'
-	Tap '4K' → '4K' is selected
-	Check the charge line → Show 'Charge 3 credits per second'
-	Check the price → Show '12'
-	Tap '60fps' → '60fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credit per second'
-	Check the price → Show '4'
-	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 2 credits per second'
-	Check the price → Show '8'
-	Tap '4K' → '4K' is selected
-	Check the charge line → Show 'Charge 6 credits per second'
-	Check the price → Show '24'
-	Tap '120fps' → '120fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credit per second'
-	Check the price → Show '4'
-	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 2 credits per second'
-	Check the price → Show '8'
-	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 120fps / 4K'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 8 credits per second'
 	Check the price → Show '32'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 120fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 120fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Tap '60fps' → '60fps' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 60fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 60fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 60fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 6 credits per second'
+	Check the price → Show '24'
+	Tap '30fps' → '30fps' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 30fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 3 credits per second'
+	Check the price → Show '12'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 30fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 30fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
 	Tap 'Professional' → 'Professional' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 30fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 30fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 4 credits per second'
+	Check the price → Show '16'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 30fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 12 credits per second'
+	Check the price → Show '48'
+	Tap '60fps' → '60fps' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 60fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 24 credits per second'
+	Check the price → Show '96'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 60fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 60fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 4 credits per second'
+	Check the price → Show '16'
+	Tap '120fps' → '120fps' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 120fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 120fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 16 credits per second'
+	Check the price → Show '64'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 120fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 48 credits per second'
+	Check the price → Show '192'
 	Tap 'Natural' → 'Natural' is selected
-	Tap '30fps' → '30fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 2 credits per second'
-	Check the price → Show '8'
-	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 4 credits per second'
-	Check the price → Show '16'
-	Tap '4K' → '4K' is selected
-	Check the charge line → Show 'Charge 12 credits per second'
-	Check the price → Show '48'
-	Tap '60fps' → '60fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 4 credits per second'
-	Check the price → Show '16'
-	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 8 credits per second'
-	Check the price → Show '32'
-	Tap '4K' → '4K' is selected
-	Check the charge line → Show 'Charge 24 credits per second'
-	Check the price → Show '96'
-	Tap '120fps' → '120fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 8 credits per second'
-	Check the price → Show '32'
-	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 16 credits per second'
-	Check the price → Show '64'
-	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 120fps / 4K'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 48 credits per second'
 	Check the price → Show '192'
-	Tap 'Sharp' → 'Sharp' is selected
-	Tap '30fps' → '30fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 2 credits per second'
-	Check the price → Show '8'
 	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 4 credits per second'
-	Check the price → Show '16'
-	Tap '4K' → '4K' is selected
-	Check the charge line → Show 'Charge 12 credits per second'
-	Check the price → Show '48'
-	Tap '60fps' → '60fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 4 credits per second'
-	Check the price → Show '16'
-	Tap '1080p' → '1080p' is selected
-	Check the charge line → Show 'Charge 8 credits per second'
-	Check the price → Show '32'
-	Tap '4K' → '4K' is selected
-	Check the charge line → Show 'Charge 24 credits per second'
-	Check the price → Show '96'
-	Tap '120fps' → '120fps' is selected
-	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 8 credits per second'
-	Check the price → Show '32'
-	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 120fps / 1080p'
+	Check every chip → None is disabled
 	Check the charge line → Show 'Charge 16 credits per second'
 	Check the price → Show '64'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 120fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap '60fps' → '60fps' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 60fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 4 credits per second'
+	Check the price → Show '16'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 60fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
 	Tap '4K' → '4K' is selected
-	Check the charge line → Show 'Charge 48 credits per second'
-	Check the price → Show '192'
+	Check the selected chips → Selected: 'Professional / Natural / 60fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 24 credits per second'
+	Check the price → Show '96'
+	Tap '30fps' → '30fps' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 30fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 12 credits per second'
+	Check the price → Show '48'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 30fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 4 credits per second'
+	Check the price → Show '16'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 30fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
 AI Video Enhance as a Free user from shortcut
 	Launch AP → Enter launcher
 	Tap shortcut 'Video Enhance' → Enter Demo page

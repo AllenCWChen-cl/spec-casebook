@@ -24,8 +24,11 @@ Known failures on 16.9.0 (2611251, still in 2611301), asserted as the spec expec
     AI Magic, back on 'Add Media' skipping the Demo page (Q-9, eBug draft ISS-VEA-66).
 
 One generation only (user, 2026-12-01): 'Enhance' is tapped once for a task that completes (Standard, Natural,
-30fps, 1080p on the 3.2 s clip) and everything after the tap is judged on it; the other setting combinations and
-the other entries are walked to the row before the tap. flow.json > partial says per case what that leaves out.
+30fps, 1080p on the 3.2 s clip) and everything after the tap is judged on it; the other entries are walked to the
+row before the tap (flow.json > partial says per case what that leaves out). The setting combinations are one walk
+that taps one chip per combination (36 combinations, 35 taps) and checks the selected chips, that no chip is
+disabled, the charge line and the price: the price proves the server rate of each combination is applied (user,
+2026-12-03).
 
 Not checked by this script: whether 'Result' looks enhanced over 'Original', a judgement of the picture; TC-042 / TC-214 (frame follows the handle during the drag), TC-095 (purchase) and TC-170 / TC-171 / TC-173
 (a task that fails on the server, and its refund about 3 h later) are left out.
@@ -1571,56 +1574,62 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_004'])
     def test_005(self):
-        """Check 'Mode' → 'Standard' is selected"""
-        assert self.video_enhance.is_chip_selected('Standard'), f"'Standard' is not selected (selected: {self.video_enhance.selected_chips()})"
+        """Check the selected chips → Selected: 'Standard / Natural / 30fps / 720p'"""
+        expected = {'Standard', 'Natural', '30fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_005'])
     def test_006(self):
-        """Check 'Enhancement style' → 'Natural' is selected"""
-        assert self.video_enhance.is_chip_selected('Natural'), f"'Natural' is not selected (selected: {self.video_enhance.selected_chips()})"
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_006'])
     def test_007(self):
-        """Check 'fps' → '30fps' is selected"""
-        assert self.video_enhance.is_chip_selected('30fps'), f"'30fps' is not selected (selected: {self.video_enhance.selected_chips()})"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_007'])
-    def test_008(self):
-        """Check 'Resolution' → '720p' is selected"""
-        assert self.video_enhance.is_chip_selected('720p'), f"'720p' is not selected (selected: {self.video_enhance.selected_chips()})"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_008'])
-    def test_009(self):
         """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_009'])
-    def test_010(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_007'])
+    def test_008(self):
         """Check the price → Show '4'"""
         value = self.video_enhance.cta_price()
         assert value == 4, f'CTA price is {value}, expected 4'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_010'])
-    def test_011(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_008'])
+    def test_009(self):
         """Drag right trim handle to the left end → Price shows '1'"""
         self.video_enhance.trim_right_to_minimum()
         value = self.video_enhance.cta_price()
         assert value == 1, f'CTA price is {value}, expected 1 (1 s x 1)'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_011'])
-    def test_012(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_009'])
+    def test_010(self):
         """Drag right trim handle to the right end → Price shows '4'"""
         self.video_enhance.trim_right_to_end()
         value = self.video_enhance.cta_price()
         assert value == 4, f'CTA price is {value}, expected 4'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_012'])
-    def test_013(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_010'])
+    def test_011(self):
         """Tap '1080p' → '1080p' is selected"""
         assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
         assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
         assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_011'])
+    def test_012(self):
+        """Check the selected chips → Selected: 'Standard / Natural / 30fps / 1080p'"""
+        expected = {'Standard', 'Natural', '30fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_012'])
+    def test_013(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_013'])
     def test_014(self):
@@ -1643,285 +1652,284 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_016'])
     def test_017(self):
+        """Check the selected chips → Selected: 'Standard / Natural / 30fps / 4K'"""
+        expected = {'Standard', 'Natural', '30fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_017'])
+    def test_018(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_018'])
+    def test_019(self):
         """Check the charge line → Show 'Charge 3 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 3 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_017'])
-    def test_018(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_019'])
+    def test_020(self):
         """Check the price → Show '12'"""
         value = self.video_enhance.cta_price()
         assert value == 12, f'CTA price is {value}, expected 12'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_018'])
-    def test_019(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_020'])
+    def test_021(self):
         """Tap '60fps' → '60fps' is selected"""
         assert self.video_enhance.is_chip_enabled('60fps'), "'60fps' is disabled"
         assert self.video_enhance.select_chip('60fps'), "'60fps' not found"
         assert self.video_enhance.is_chip_selected('60fps'), "'60fps' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_019'])
-    def test_020(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_020'])
-    def test_021(self):
-        """Check the charge line → Show 'Charge 1 credit per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
-
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_021'])
     def test_022(self):
-        """Check the price → Show '4'"""
-        value = self.video_enhance.cta_price()
-        assert value == 4, f'CTA price is {value}, expected 4'
+        """Check the selected chips → Selected: 'Standard / Natural / 60fps / 4K'"""
+        expected = {'Standard', 'Natural', '60fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_022'])
     def test_023(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_023'])
+    def test_024(self):
+        """Check the charge line → Show 'Charge 6 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 6 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_024'])
+    def test_025(self):
+        """Check the price → Show '24'"""
+        value = self.video_enhance.cta_price()
+        assert value == 24, f'CTA price is {value}, expected 24'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_025'])
+    def test_026(self):
         """Tap '1080p' → '1080p' is selected"""
         assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
         assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
         assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_023'])
-    def test_024(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_026'])
+    def test_027(self):
+        """Check the selected chips → Selected: 'Standard / Natural / 60fps / 1080p'"""
+        expected = {'Standard', 'Natural', '60fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_027'])
+    def test_028(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_028'])
+    def test_029(self):
         """Check the charge line → Show 'Charge 2 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 2 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_024'])
-    def test_025(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_029'])
+    def test_030(self):
         """Check the price → Show '8'"""
         value = self.video_enhance.cta_price()
         assert value == 8, f'CTA price is {value}, expected 8'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_025'])
-    def test_026(self):
-        """Tap '4K' → '4K' is selected"""
-        assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
-        assert self.video_enhance.select_chip('4K'), "'4K' not found"
-        assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_030'])
+    def test_031(self):
+        """Tap '720p' → '720p' is selected"""
+        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
+        assert self.video_enhance.select_chip('720p'), "'720p' not found"
+        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_026'])
-    def test_027(self):
-        """Check the charge line → Show 'Charge 6 credits per second'"""
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_031'])
+    def test_032(self):
+        """Check the selected chips → Selected: 'Standard / Natural / 60fps / 720p'"""
+        expected = {'Standard', 'Natural', '60fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_032'])
+    def test_033(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_033'])
+    def test_034(self):
+        """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 6 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_027'])
-    def test_028(self):
-        """Check the price → Show '24'"""
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_034'])
+    def test_035(self):
+        """Check the price → Show '4'"""
         value = self.video_enhance.cta_price()
-        assert value == 24, f'CTA price is {value}, expected 24'
+        assert value == 4, f'CTA price is {value}, expected 4'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_028'])
-    def test_029(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_035'])
+    def test_036(self):
         """Tap '120fps' → '120fps' is selected"""
         assert self.video_enhance.is_chip_enabled('120fps'), "'120fps' is disabled"
         assert self.video_enhance.select_chip('120fps'), "'120fps' not found"
         assert self.video_enhance.is_chip_selected('120fps'), "'120fps' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_029'])
-    def test_030(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_036'])
+    def test_037(self):
+        """Check the selected chips → Selected: 'Standard / Natural / 120fps / 720p'"""
+        expected = {'Standard', 'Natural', '120fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_030'])
-    def test_031(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_037'])
+    def test_038(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_038'])
+    def test_039(self):
         """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_031'])
-    def test_032(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_039'])
+    def test_040(self):
         """Check the price → Show '4'"""
         value = self.video_enhance.cta_price()
         assert value == 4, f'CTA price is {value}, expected 4'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_032'])
-    def test_033(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_040'])
+    def test_041(self):
         """Tap '1080p' → '1080p' is selected"""
         assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
         assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
         assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_033'])
-    def test_034(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_041'])
+    def test_042(self):
+        """Check the selected chips → Selected: 'Standard / Natural / 120fps / 1080p'"""
+        expected = {'Standard', 'Natural', '120fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_042'])
+    def test_043(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_043'])
+    def test_044(self):
         """Check the charge line → Show 'Charge 2 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 2 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_034'])
-    def test_035(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_044'])
+    def test_045(self):
         """Check the price → Show '8'"""
         value = self.video_enhance.cta_price()
         assert value == 8, f'CTA price is {value}, expected 8'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_035'])
-    def test_036(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_045'])
+    def test_046(self):
         """Tap '4K' → '4K' is selected"""
         assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
         assert self.video_enhance.select_chip('4K'), "'4K' not found"
         assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_036'])
-    def test_037(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_046'])
+    def test_047(self):
+        """Check the selected chips → Selected: 'Standard / Natural / 120fps / 4K'"""
+        expected = {'Standard', 'Natural', '120fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_047'])
+    def test_048(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_048'])
+    def test_049(self):
         """Check the charge line → Show 'Charge 8 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_037'])
-    def test_038(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_049'])
+    def test_050(self):
         """Check the price → Show '32'"""
         value = self.video_enhance.cta_price()
         assert value == 32, f'CTA price is {value}, expected 32'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_038'])
-    def test_039(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_050'])
+    def test_051(self):
         """Tap 'Sharp' → 'Sharp' is selected"""
         assert self.video_enhance.is_chip_enabled('Sharp'), "'Sharp' is disabled"
         assert self.video_enhance.select_chip('Sharp'), "'Sharp' not found"
         assert self.video_enhance.is_chip_selected('Sharp'), "'Sharp' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_039'])
-    def test_040(self):
-        """Tap '30fps' → '30fps' is selected"""
-        assert self.video_enhance.is_chip_enabled('30fps'), "'30fps' is disabled"
-        assert self.video_enhance.select_chip('30fps'), "'30fps' not found"
-        assert self.video_enhance.is_chip_selected('30fps'), "'30fps' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_040'])
-    def test_041(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_041'])
-    def test_042(self):
-        """Check the charge line → Show 'Charge 1 credit per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_042'])
-    def test_043(self):
-        """Check the price → Show '4'"""
-        value = self.video_enhance.cta_price()
-        assert value == 4, f'CTA price is {value}, expected 4'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_043'])
-    def test_044(self):
-        """Tap '1080p' → '1080p' is selected"""
-        assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
-        assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
-        assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_044'])
-    def test_045(self):
-        """Check the charge line → Show 'Charge 2 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 2 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_045'])
-    def test_046(self):
-        """Check the price → Show '8'"""
-        value = self.video_enhance.cta_price()
-        assert value == 8, f'CTA price is {value}, expected 8'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_046'])
-    def test_047(self):
-        """Tap '4K' → '4K' is selected"""
-        assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
-        assert self.video_enhance.select_chip('4K'), "'4K' not found"
-        assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_047'])
-    def test_048(self):
-        """Check the charge line → Show 'Charge 3 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 3 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_048'])
-    def test_049(self):
-        """Check the price → Show '12'"""
-        value = self.video_enhance.cta_price()
-        assert value == 12, f'CTA price is {value}, expected 12'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_049'])
-    def test_050(self):
-        """Tap '60fps' → '60fps' is selected"""
-        assert self.video_enhance.is_chip_enabled('60fps'), "'60fps' is disabled"
-        assert self.video_enhance.select_chip('60fps'), "'60fps' not found"
-        assert self.video_enhance.is_chip_selected('60fps'), "'60fps' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_050'])
-    def test_051(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
-
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_051'])
     def test_052(self):
-        """Check the charge line → Show 'Charge 1 credit per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
+        """Check the selected chips → Selected: 'Standard / Sharp / 120fps / 4K'"""
+        expected = {'Standard', 'Sharp', '120fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_052'])
     def test_053(self):
-        """Check the price → Show '4'"""
-        value = self.video_enhance.cta_price()
-        assert value == 4, f'CTA price is {value}, expected 4'
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_053'])
     def test_054(self):
+        """Check the charge line → Show 'Charge 8 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_054'])
+    def test_055(self):
+        """Check the price → Show '32'"""
+        value = self.video_enhance.cta_price()
+        assert value == 32, f'CTA price is {value}, expected 32'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_055'])
+    def test_056(self):
         """Tap '1080p' → '1080p' is selected"""
         assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
         assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
         assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_054'])
-    def test_055(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_056'])
+    def test_057(self):
+        """Check the selected chips → Selected: 'Standard / Sharp / 120fps / 1080p'"""
+        expected = {'Standard', 'Sharp', '120fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_057'])
+    def test_058(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_058'])
+    def test_059(self):
         """Check the charge line → Show 'Charge 2 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 2 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_055'])
-    def test_056(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_059'])
+    def test_060(self):
         """Check the price → Show '8'"""
         value = self.video_enhance.cta_price()
         assert value == 8, f'CTA price is {value}, expected 8'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_056'])
-    def test_057(self):
-        """Tap '4K' → '4K' is selected"""
-        assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
-        assert self.video_enhance.select_chip('4K'), "'4K' not found"
-        assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_057'])
-    def test_058(self):
-        """Check the charge line → Show 'Charge 6 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 6 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_058'])
-    def test_059(self):
-        """Check the price → Show '24'"""
-        value = self.video_enhance.cta_price()
-        assert value == 24, f'CTA price is {value}, expected 24'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_059'])
-    def test_060(self):
-        """Tap '120fps' → '120fps' is selected"""
-        assert self.video_enhance.is_chip_enabled('120fps'), "'120fps' is disabled"
-        assert self.video_enhance.select_chip('120fps'), "'120fps' not found"
-        assert self.video_enhance.is_chip_selected('120fps'), "'120fps' is not selected"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_060'])
     def test_061(self):
@@ -1932,81 +1940,80 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_061'])
     def test_062(self):
+        """Check the selected chips → Selected: 'Standard / Sharp / 120fps / 720p'"""
+        expected = {'Standard', 'Sharp', '120fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_062'])
+    def test_063(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_063'])
+    def test_064(self):
         """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_062'])
-    def test_063(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_064'])
+    def test_065(self):
         """Check the price → Show '4'"""
         value = self.video_enhance.cta_price()
         assert value == 4, f'CTA price is {value}, expected 4'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_063'])
-    def test_064(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_065'])
+    def test_066(self):
+        """Tap '60fps' → '60fps' is selected"""
+        assert self.video_enhance.is_chip_enabled('60fps'), "'60fps' is disabled"
+        assert self.video_enhance.select_chip('60fps'), "'60fps' not found"
+        assert self.video_enhance.is_chip_selected('60fps'), "'60fps' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_066'])
+    def test_067(self):
+        """Check the selected chips → Selected: 'Standard / Sharp / 60fps / 720p'"""
+        expected = {'Standard', 'Sharp', '60fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_067'])
+    def test_068(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_068'])
+    def test_069(self):
+        """Check the charge line → Show 'Charge 1 credit per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_069'])
+    def test_070(self):
+        """Check the price → Show '4'"""
+        value = self.video_enhance.cta_price()
+        assert value == 4, f'CTA price is {value}, expected 4'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_070'])
+    def test_071(self):
         """Tap '1080p' → '1080p' is selected"""
         assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
         assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
         assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_064'])
-    def test_065(self):
-        """Check the charge line → Show 'Charge 2 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 2 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_065'])
-    def test_066(self):
-        """Check the price → Show '8'"""
-        value = self.video_enhance.cta_price()
-        assert value == 8, f'CTA price is {value}, expected 8'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_066'])
-    def test_067(self):
-        """Tap '4K' → '4K' is selected"""
-        assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
-        assert self.video_enhance.select_chip('4K'), "'4K' not found"
-        assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_067'])
-    def test_068(self):
-        """Check the charge line → Show 'Charge 8 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_068'])
-    def test_069(self):
-        """Check the price → Show '32'"""
-        value = self.video_enhance.cta_price()
-        assert value == 32, f'CTA price is {value}, expected 32'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_069'])
-    def test_070(self):
-        """Tap 'Professional' → 'Professional' is selected"""
-        assert self.video_enhance.is_chip_enabled('Professional'), "'Professional' is disabled"
-        assert self.video_enhance.select_chip('Professional'), "'Professional' not found"
-        assert self.video_enhance.is_chip_selected('Professional'), "'Professional' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_070'])
-    def test_071(self):
-        """Tap 'Natural' → 'Natural' is selected"""
-        assert self.video_enhance.is_chip_enabled('Natural'), "'Natural' is disabled"
-        assert self.video_enhance.select_chip('Natural'), "'Natural' not found"
-        assert self.video_enhance.is_chip_selected('Natural'), "'Natural' is not selected"
-
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_071'])
     def test_072(self):
-        """Tap '30fps' → '30fps' is selected"""
-        assert self.video_enhance.is_chip_enabled('30fps'), "'30fps' is disabled"
-        assert self.video_enhance.select_chip('30fps'), "'30fps' not found"
-        assert self.video_enhance.is_chip_selected('30fps'), "'30fps' is not selected"
+        """Check the selected chips → Selected: 'Standard / Sharp / 60fps / 1080p'"""
+        expected = {'Standard', 'Sharp', '60fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_072'])
     def test_073(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_073'])
     def test_074(self):
@@ -2022,67 +2029,67 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_075'])
     def test_076(self):
-        """Tap '1080p' → '1080p' is selected"""
-        assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
-        assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
-        assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_076'])
-    def test_077(self):
-        """Check the charge line → Show 'Charge 4 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 4 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_077'])
-    def test_078(self):
-        """Check the price → Show '16'"""
-        value = self.video_enhance.cta_price()
-        assert value == 16, f'CTA price is {value}, expected 16'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_078'])
-    def test_079(self):
         """Tap '4K' → '4K' is selected"""
         assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
         assert self.video_enhance.select_chip('4K'), "'4K' not found"
         assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
 
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_076'])
+    def test_077(self):
+        """Check the selected chips → Selected: 'Standard / Sharp / 60fps / 4K'"""
+        expected = {'Standard', 'Sharp', '60fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_077'])
+    def test_078(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_078'])
+    def test_079(self):
+        """Check the charge line → Show 'Charge 6 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 6 credits per second', f"the charge line reads '{value}'"
+
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_079'])
     def test_080(self):
-        """Check the charge line → Show 'Charge 12 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 12 credits per second', f"the charge line reads '{value}'"
+        """Check the price → Show '24'"""
+        value = self.video_enhance.cta_price()
+        assert value == 24, f'CTA price is {value}, expected 24'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_080'])
     def test_081(self):
-        """Check the price → Show '48'"""
-        value = self.video_enhance.cta_price()
-        assert value == 48, f'CTA price is {value}, expected 48'
+        """Tap '30fps' → '30fps' is selected"""
+        assert self.video_enhance.is_chip_enabled('30fps'), "'30fps' is disabled"
+        assert self.video_enhance.select_chip('30fps'), "'30fps' not found"
+        assert self.video_enhance.is_chip_selected('30fps'), "'30fps' is not selected"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_081'])
     def test_082(self):
-        """Tap '60fps' → '60fps' is selected"""
-        assert self.video_enhance.is_chip_enabled('60fps'), "'60fps' is disabled"
-        assert self.video_enhance.select_chip('60fps'), "'60fps' not found"
-        assert self.video_enhance.is_chip_selected('60fps'), "'60fps' is not selected"
+        """Check the selected chips → Selected: 'Standard / Sharp / 30fps / 4K'"""
+        expected = {'Standard', 'Sharp', '30fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_082'])
     def test_083(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_083'])
     def test_084(self):
-        """Check the charge line → Show 'Charge 4 credits per second'"""
+        """Check the charge line → Show 'Charge 3 credits per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 4 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 3 credits per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_084'])
     def test_085(self):
-        """Check the price → Show '16'"""
+        """Check the price → Show '12'"""
         value = self.video_enhance.cta_price()
-        assert value == 16, f'CTA price is {value}, expected 16'
+        assert value == 12, f'CTA price is {value}, expected 12'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_085'])
     def test_086(self):
@@ -2093,297 +2100,636 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_086'])
     def test_087(self):
-        """Check the charge line → Show 'Charge 8 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
+        """Check the selected chips → Selected: 'Standard / Sharp / 30fps / 1080p'"""
+        expected = {'Standard', 'Sharp', '30fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_087'])
     def test_088(self):
-        """Check the price → Show '32'"""
-        value = self.video_enhance.cta_price()
-        assert value == 32, f'CTA price is {value}, expected 32'
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_088'])
     def test_089(self):
-        """Tap '4K' → '4K' is selected"""
-        assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
-        assert self.video_enhance.select_chip('4K'), "'4K' not found"
-        assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_089'])
-    def test_090(self):
-        """Check the charge line → Show 'Charge 24 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 24 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_090'])
-    def test_091(self):
-        """Check the price → Show '96'"""
-        value = self.video_enhance.cta_price()
-        assert value == 96, f'CTA price is {value}, expected 96'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_091'])
-    def test_092(self):
-        """Tap '120fps' → '120fps' is selected"""
-        assert self.video_enhance.is_chip_enabled('120fps'), "'120fps' is disabled"
-        assert self.video_enhance.select_chip('120fps'), "'120fps' not found"
-        assert self.video_enhance.is_chip_selected('120fps'), "'120fps' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_092'])
-    def test_093(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_093'])
-    def test_094(self):
-        """Check the charge line → Show 'Charge 8 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_094'])
-    def test_095(self):
-        """Check the price → Show '32'"""
-        value = self.video_enhance.cta_price()
-        assert value == 32, f'CTA price is {value}, expected 32'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_095'])
-    def test_096(self):
-        """Tap '1080p' → '1080p' is selected"""
-        assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
-        assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
-        assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_096'])
-    def test_097(self):
-        """Check the charge line → Show 'Charge 16 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 16 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_097'])
-    def test_098(self):
-        """Check the price → Show '64'"""
-        value = self.video_enhance.cta_price()
-        assert value == 64, f'CTA price is {value}, expected 64'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_098'])
-    def test_099(self):
-        """Tap '4K' → '4K' is selected"""
-        assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
-        assert self.video_enhance.select_chip('4K'), "'4K' not found"
-        assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_099'])
-    def test_100(self):
-        """Check the charge line → Show 'Charge 48 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 48 credits per second', f"the charge line reads '{value}'"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_100'])
-    def test_101(self):
-        """Check the price → Show '192'"""
-        value = self.video_enhance.cta_price()
-        assert value == 192, f'CTA price is {value}, expected 192'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_101'])
-    def test_102(self):
-        """Tap 'Sharp' → 'Sharp' is selected"""
-        assert self.video_enhance.is_chip_enabled('Sharp'), "'Sharp' is disabled"
-        assert self.video_enhance.select_chip('Sharp'), "'Sharp' not found"
-        assert self.video_enhance.is_chip_selected('Sharp'), "'Sharp' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_102'])
-    def test_103(self):
-        """Tap '30fps' → '30fps' is selected"""
-        assert self.video_enhance.is_chip_enabled('30fps'), "'30fps' is disabled"
-        assert self.video_enhance.select_chip('30fps'), "'30fps' not found"
-        assert self.video_enhance.is_chip_selected('30fps'), "'30fps' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_103'])
-    def test_104(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_104'])
-    def test_105(self):
         """Check the charge line → Show 'Charge 2 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 2 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_105'])
-    def test_106(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_089'])
+    def test_090(self):
         """Check the price → Show '8'"""
         value = self.video_enhance.cta_price()
         assert value == 8, f'CTA price is {value}, expected 8'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_106'])
-    def test_107(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_090'])
+    def test_091(self):
+        """Tap '720p' → '720p' is selected"""
+        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
+        assert self.video_enhance.select_chip('720p'), "'720p' not found"
+        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_091'])
+    def test_092(self):
+        """Check the selected chips → Selected: 'Standard / Sharp / 30fps / 720p'"""
+        expected = {'Standard', 'Sharp', '30fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_092'])
+    def test_093(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_093'])
+    def test_094(self):
+        """Check the charge line → Show 'Charge 1 credit per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_094'])
+    def test_095(self):
+        """Check the price → Show '4'"""
+        value = self.video_enhance.cta_price()
+        assert value == 4, f'CTA price is {value}, expected 4'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_095'])
+    def test_096(self):
+        """Tap 'Professional' → 'Professional' is selected"""
+        assert self.video_enhance.is_chip_enabled('Professional'), "'Professional' is disabled"
+        assert self.video_enhance.select_chip('Professional'), "'Professional' not found"
+        assert self.video_enhance.is_chip_selected('Professional'), "'Professional' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_096'])
+    def test_097(self):
+        """Check the selected chips → Selected: 'Professional / Sharp / 30fps / 720p'"""
+        expected = {'Professional', 'Sharp', '30fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_097'])
+    def test_098(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_098'])
+    def test_099(self):
+        """Check the charge line → Show 'Charge 2 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 2 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_099'])
+    def test_100(self):
+        """Check the price → Show '8'"""
+        value = self.video_enhance.cta_price()
+        assert value == 8, f'CTA price is {value}, expected 8'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_100'])
+    def test_101(self):
         """Tap '1080p' → '1080p' is selected"""
         assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
         assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
         assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_107'])
-    def test_108(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_101'])
+    def test_102(self):
+        """Check the selected chips → Selected: 'Professional / Sharp / 30fps / 1080p'"""
+        expected = {'Professional', 'Sharp', '30fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_102'])
+    def test_103(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_103'])
+    def test_104(self):
         """Check the charge line → Show 'Charge 4 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 4 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_108'])
-    def test_109(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_104'])
+    def test_105(self):
         """Check the price → Show '16'"""
         value = self.video_enhance.cta_price()
         assert value == 16, f'CTA price is {value}, expected 16'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_109'])
-    def test_110(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_105'])
+    def test_106(self):
         """Tap '4K' → '4K' is selected"""
         assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
         assert self.video_enhance.select_chip('4K'), "'4K' not found"
         assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_110'])
-    def test_111(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_106'])
+    def test_107(self):
+        """Check the selected chips → Selected: 'Professional / Sharp / 30fps / 4K'"""
+        expected = {'Professional', 'Sharp', '30fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_107'])
+    def test_108(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_108'])
+    def test_109(self):
         """Check the charge line → Show 'Charge 12 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 12 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_111'])
-    def test_112(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_109'])
+    def test_110(self):
         """Check the price → Show '48'"""
         value = self.video_enhance.cta_price()
         assert value == 48, f'CTA price is {value}, expected 48'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_112'])
-    def test_113(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_110'])
+    def test_111(self):
         """Tap '60fps' → '60fps' is selected"""
         assert self.video_enhance.is_chip_enabled('60fps'), "'60fps' is disabled"
         assert self.video_enhance.select_chip('60fps'), "'60fps' not found"
         assert self.video_enhance.is_chip_selected('60fps'), "'60fps' is not selected"
 
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_111'])
+    def test_112(self):
+        """Check the selected chips → Selected: 'Professional / Sharp / 60fps / 4K'"""
+        expected = {'Professional', 'Sharp', '60fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_112'])
+    def test_113(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_113'])
     def test_114(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
+        """Check the charge line → Show 'Charge 24 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 24 credits per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_114'])
     def test_115(self):
-        """Check the charge line → Show 'Charge 4 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 4 credits per second', f"the charge line reads '{value}'"
+        """Check the price → Show '96'"""
+        value = self.video_enhance.cta_price()
+        assert value == 96, f'CTA price is {value}, expected 96'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_115'])
     def test_116(self):
-        """Check the price → Show '16'"""
-        value = self.video_enhance.cta_price()
-        assert value == 16, f'CTA price is {value}, expected 16'
-
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_116'])
-    def test_117(self):
         """Tap '1080p' → '1080p' is selected"""
         assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
         assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
         assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
 
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_116'])
+    def test_117(self):
+        """Check the selected chips → Selected: 'Professional / Sharp / 60fps / 1080p'"""
+        expected = {'Professional', 'Sharp', '60fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_117'])
     def test_118(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_118'])
+    def test_119(self):
         """Check the charge line → Show 'Charge 8 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_118'])
-    def test_119(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_119'])
+    def test_120(self):
         """Check the price → Show '32'"""
         value = self.video_enhance.cta_price()
         assert value == 32, f'CTA price is {value}, expected 32'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_119'])
-    def test_120(self):
-        """Tap '4K' → '4K' is selected"""
-        assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
-        assert self.video_enhance.select_chip('4K'), "'4K' not found"
-        assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
-
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_120'])
     def test_121(self):
-        """Check the charge line → Show 'Charge 24 credits per second'"""
-        value = self.video_enhance.charge_line()
-        assert value == 'Charge 24 credits per second', f"the charge line reads '{value}'"
+        """Tap '720p' → '720p' is selected"""
+        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
+        assert self.video_enhance.select_chip('720p'), "'720p' not found"
+        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_121'])
     def test_122(self):
-        """Check the price → Show '96'"""
-        value = self.video_enhance.cta_price()
-        assert value == 96, f'CTA price is {value}, expected 96'
+        """Check the selected chips → Selected: 'Professional / Sharp / 60fps / 720p'"""
+        expected = {'Professional', 'Sharp', '60fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_122'])
     def test_123(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_123'])
+    def test_124(self):
+        """Check the charge line → Show 'Charge 4 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 4 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_124'])
+    def test_125(self):
+        """Check the price → Show '16'"""
+        value = self.video_enhance.cta_price()
+        assert value == 16, f'CTA price is {value}, expected 16'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_125'])
+    def test_126(self):
         """Tap '120fps' → '120fps' is selected"""
         assert self.video_enhance.is_chip_enabled('120fps'), "'120fps' is disabled"
         assert self.video_enhance.select_chip('120fps'), "'120fps' not found"
         assert self.video_enhance.is_chip_selected('120fps'), "'120fps' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_123'])
-    def test_124(self):
-        """Tap '720p' → '720p' is selected"""
-        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
-        assert self.video_enhance.select_chip('720p'), "'720p' not found"
-        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_126'])
+    def test_127(self):
+        """Check the selected chips → Selected: 'Professional / Sharp / 120fps / 720p'"""
+        expected = {'Professional', 'Sharp', '120fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_124'])
-    def test_125(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_127'])
+    def test_128(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_128'])
+    def test_129(self):
         """Check the charge line → Show 'Charge 8 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_125'])
-    def test_126(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_129'])
+    def test_130(self):
         """Check the price → Show '32'"""
         value = self.video_enhance.cta_price()
         assert value == 32, f'CTA price is {value}, expected 32'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_126'])
-    def test_127(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_130'])
+    def test_131(self):
         """Tap '1080p' → '1080p' is selected"""
         assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
         assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
         assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_127'])
-    def test_128(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_131'])
+    def test_132(self):
+        """Check the selected chips → Selected: 'Professional / Sharp / 120fps / 1080p'"""
+        expected = {'Professional', 'Sharp', '120fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_132'])
+    def test_133(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_133'])
+    def test_134(self):
         """Check the charge line → Show 'Charge 16 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 16 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_128'])
-    def test_129(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_134'])
+    def test_135(self):
         """Check the price → Show '64'"""
         value = self.video_enhance.cta_price()
         assert value == 64, f'CTA price is {value}, expected 64'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_129'])
-    def test_130(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_135'])
+    def test_136(self):
         """Tap '4K' → '4K' is selected"""
         assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
         assert self.video_enhance.select_chip('4K'), "'4K' not found"
         assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_130'])
-    def test_131(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_136'])
+    def test_137(self):
+        """Check the selected chips → Selected: 'Professional / Sharp / 120fps / 4K'"""
+        expected = {'Professional', 'Sharp', '120fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_137'])
+    def test_138(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_138'])
+    def test_139(self):
         """Check the charge line → Show 'Charge 48 credits per second'"""
         value = self.video_enhance.charge_line()
         assert value == 'Charge 48 credits per second', f"the charge line reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_131'])
-    def test_132(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_139'])
+    def test_140(self):
         """Check the price → Show '192'"""
         value = self.video_enhance.cta_price()
         assert value == 192, f'CTA price is {value}, expected 192'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_140'])
+    def test_141(self):
+        """Tap 'Natural' → 'Natural' is selected"""
+        assert self.video_enhance.is_chip_enabled('Natural'), "'Natural' is disabled"
+        assert self.video_enhance.select_chip('Natural'), "'Natural' not found"
+        assert self.video_enhance.is_chip_selected('Natural'), "'Natural' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_141'])
+    def test_142(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 120fps / 4K'"""
+        expected = {'Professional', 'Natural', '120fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_142'])
+    def test_143(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_143'])
+    def test_144(self):
+        """Check the charge line → Show 'Charge 48 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 48 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_144'])
+    def test_145(self):
+        """Check the price → Show '192'"""
+        value = self.video_enhance.cta_price()
+        assert value == 192, f'CTA price is {value}, expected 192'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_145'])
+    def test_146(self):
+        """Tap '1080p' → '1080p' is selected"""
+        assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
+        assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
+        assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_146'])
+    def test_147(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 120fps / 1080p'"""
+        expected = {'Professional', 'Natural', '120fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_147'])
+    def test_148(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_148'])
+    def test_149(self):
+        """Check the charge line → Show 'Charge 16 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 16 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_149'])
+    def test_150(self):
+        """Check the price → Show '64'"""
+        value = self.video_enhance.cta_price()
+        assert value == 64, f'CTA price is {value}, expected 64'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_150'])
+    def test_151(self):
+        """Tap '720p' → '720p' is selected"""
+        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
+        assert self.video_enhance.select_chip('720p'), "'720p' not found"
+        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_151'])
+    def test_152(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 120fps / 720p'"""
+        expected = {'Professional', 'Natural', '120fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_152'])
+    def test_153(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_153'])
+    def test_154(self):
+        """Check the charge line → Show 'Charge 8 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_154'])
+    def test_155(self):
+        """Check the price → Show '32'"""
+        value = self.video_enhance.cta_price()
+        assert value == 32, f'CTA price is {value}, expected 32'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_155'])
+    def test_156(self):
+        """Tap '60fps' → '60fps' is selected"""
+        assert self.video_enhance.is_chip_enabled('60fps'), "'60fps' is disabled"
+        assert self.video_enhance.select_chip('60fps'), "'60fps' not found"
+        assert self.video_enhance.is_chip_selected('60fps'), "'60fps' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_156'])
+    def test_157(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 60fps / 720p'"""
+        expected = {'Professional', 'Natural', '60fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_157'])
+    def test_158(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_158'])
+    def test_159(self):
+        """Check the charge line → Show 'Charge 4 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 4 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_159'])
+    def test_160(self):
+        """Check the price → Show '16'"""
+        value = self.video_enhance.cta_price()
+        assert value == 16, f'CTA price is {value}, expected 16'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_160'])
+    def test_161(self):
+        """Tap '1080p' → '1080p' is selected"""
+        assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
+        assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
+        assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_161'])
+    def test_162(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 60fps / 1080p'"""
+        expected = {'Professional', 'Natural', '60fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_162'])
+    def test_163(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_163'])
+    def test_164(self):
+        """Check the charge line → Show 'Charge 8 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 8 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_164'])
+    def test_165(self):
+        """Check the price → Show '32'"""
+        value = self.video_enhance.cta_price()
+        assert value == 32, f'CTA price is {value}, expected 32'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_165'])
+    def test_166(self):
+        """Tap '4K' → '4K' is selected"""
+        assert self.video_enhance.is_chip_enabled('4K'), "'4K' is disabled"
+        assert self.video_enhance.select_chip('4K'), "'4K' not found"
+        assert self.video_enhance.is_chip_selected('4K'), "'4K' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_166'])
+    def test_167(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 60fps / 4K'"""
+        expected = {'Professional', 'Natural', '60fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_167'])
+    def test_168(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_168'])
+    def test_169(self):
+        """Check the charge line → Show 'Charge 24 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 24 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_169'])
+    def test_170(self):
+        """Check the price → Show '96'"""
+        value = self.video_enhance.cta_price()
+        assert value == 96, f'CTA price is {value}, expected 96'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_170'])
+    def test_171(self):
+        """Tap '30fps' → '30fps' is selected"""
+        assert self.video_enhance.is_chip_enabled('30fps'), "'30fps' is disabled"
+        assert self.video_enhance.select_chip('30fps'), "'30fps' not found"
+        assert self.video_enhance.is_chip_selected('30fps'), "'30fps' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_171'])
+    def test_172(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 30fps / 4K'"""
+        expected = {'Professional', 'Natural', '30fps', '4K'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_172'])
+    def test_173(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_173'])
+    def test_174(self):
+        """Check the charge line → Show 'Charge 12 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 12 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_174'])
+    def test_175(self):
+        """Check the price → Show '48'"""
+        value = self.video_enhance.cta_price()
+        assert value == 48, f'CTA price is {value}, expected 48'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_175'])
+    def test_176(self):
+        """Tap '1080p' → '1080p' is selected"""
+        assert self.video_enhance.is_chip_enabled('1080p'), "'1080p' is disabled"
+        assert self.video_enhance.select_chip('1080p'), "'1080p' not found"
+        assert self.video_enhance.is_chip_selected('1080p'), "'1080p' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_176'])
+    def test_177(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 30fps / 1080p'"""
+        expected = {'Professional', 'Natural', '30fps', '1080p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_177'])
+    def test_178(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_178'])
+    def test_179(self):
+        """Check the charge line → Show 'Charge 4 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 4 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_179'])
+    def test_180(self):
+        """Check the price → Show '16'"""
+        value = self.video_enhance.cta_price()
+        assert value == 16, f'CTA price is {value}, expected 16'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_180'])
+    def test_181(self):
+        """Tap '720p' → '720p' is selected"""
+        assert self.video_enhance.is_chip_enabled('720p'), "'720p' is disabled"
+        assert self.video_enhance.select_chip('720p'), "'720p' not found"
+        assert self.video_enhance.is_chip_selected('720p'), "'720p' is not selected"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_181'])
+    def test_182(self):
+        """Check the selected chips → Selected: 'Professional / Natural / 30fps / 720p'"""
+        expected = {'Professional', 'Natural', '30fps', '720p'}
+        value = self.video_enhance.selected_chips()
+        assert value == expected, f'selected chips are {sorted(value)}, expected {sorted(expected)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_182'])
+    def test_183(self):
+        """Check every chip → None is disabled"""
+        value = self.video_enhance.disabled_chips()
+        assert not value, f'disabled chips: {sorted(value)}'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_183'])
+    def test_184(self):
+        """Check the charge line → Show 'Charge 2 credits per second'"""
+        value = self.video_enhance.charge_line()
+        assert value == 'Charge 2 credits per second', f"the charge line reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_184'])
+    def test_185(self):
+        """Check the price → Show '8'"""
+        value = self.video_enhance.cta_price()
+        assert value == 8, f'CTA price is {value}, expected 8'
 
 
 class Test_ai_video_enhance_as_a_free_user_from_shortcut:

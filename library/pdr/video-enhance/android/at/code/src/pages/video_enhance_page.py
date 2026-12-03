@@ -207,6 +207,9 @@ class VideoEnhancePage(BasePage):
     def selected_chips(self) -> set:
         return {name for name in self.CHIPS if self.is_chip_selected(name)}
 
+    def disabled_chips(self) -> set:
+        return {name for name in self.CHIPS if self.show_chip(name) and not self.is_enable(self.CHIPS[name])}
+
     def is_cta_enhance(self) -> bool:
         return self.is_exist(self.CTA_ENHANCE, timeout=3)
 
