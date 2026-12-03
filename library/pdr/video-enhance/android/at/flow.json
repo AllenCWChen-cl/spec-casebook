@@ -290,7 +290,7 @@
     },
     {
      "action": "Check the charge line",
-     "expect": "Show \"Charge 1 credits per second\"",
+     "expect": "Show \"Charge 1 credit per second\"",
      "cases": [
       "TC-274"
      ]
@@ -1630,7 +1630,7 @@
     },
     {
      "action": "Check the charge line",
-     "expect": "Show \"Charge 1 credits per second\"",
+     "expect": "Show \"Charge 1 credit per second\"",
      "cases": [
       "TC-223"
      ]
@@ -1714,7 +1714,7 @@
     },
     {
      "action": "Check the charge line",
-     "expect": "Show \"Charge 1 credits per second\"",
+     "expect": "Show \"Charge 1 credit per second\"",
      "cases": [
       "TC-226"
      ]
@@ -1784,7 +1784,7 @@
     },
     {
      "action": "Check the charge line",
-     "expect": "Show \"Charge 1 credits per second\"",
+     "expect": "Show \"Charge 1 credit per second\"",
      "cases": [
       "TC-228"
      ]
@@ -1861,7 +1861,7 @@
     },
     {
      "action": "Check the charge line",
-     "expect": "Show \"Charge 1 credits per second\"",
+     "expect": "Show \"Charge 1 credit per second\"",
      "cases": [
       "TC-230"
      ]
@@ -1931,7 +1931,7 @@
     },
     {
      "action": "Check the charge line",
-     "expect": "Show \"Charge 1 credits per second\"",
+     "expect": "Show \"Charge 1 credit per second\"",
      "cases": [
       "TC-232"
      ]
@@ -2001,7 +2001,7 @@
     },
     {
      "action": "Check the charge line",
-     "expect": "Show \"Charge 1 credits per second\"",
+     "expect": "Show \"Charge 1 credit per second\"",
      "cases": [
       "TC-235"
      ]
@@ -2567,11 +2567,101 @@
     },
     {
      "action": "Tap \"AI Video Enhance\"",
-     "expect": "Enter Demo page"
+     "expect": "Enter Demo page",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Check back button",
+     "expect": "Back button is shown",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Check the title",
+     "expect": "Show \"AI Video Enhance\"",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Check the sample video",
+     "expect": "Sample video is playing",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Check the description",
+     "expect": "Description is shown",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Check the \"Don't show again\" box",
+     "expect": "Check box is not selected",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Check \"Try It Now\"",
+     "expect": "Button is shown",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to AI Magic, not the launcher",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Tap \"AI Video Enhance\"",
+     "expect": "Enter Demo page",
+     "cases": [
+      "TC-352"
+     ]
     },
     {
      "action": "Tap \"Try It Now\"",
-     "expect": "Enter \"Add Media\" room"
+     "expect": "Enter \"Add Media\" room",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Check the tabs",
+     "expect": "Only \"Video\" tab is shown",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Leave \"Add Media\" room",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Go back to Demo page",
+     "expect": "Demo page is shown (tap \"AI Video Enhance\" if AI Magic is shown)",
+     "cases": [
+      "TC-352"
+     ]
+    },
+    {
+     "action": "Tap \"Try It Now\"",
+     "expect": "Enter \"Add Media\" room",
+     "cases": [
+      "TC-352"
+     ]
     },
     {
      "action": "Tap the 24 fps 1080p video",
@@ -2630,7 +2720,15 @@
      "action": "Tap the 00:30 1080p 30fps video",
      "expect": "Enter AI Video Enhance room",
      "cases": [
+      "TC-352",
       "TC-353"
+     ]
+    },
+    {
+     "action": "Check \"Next\" button",
+     "expect": "No \"Next\" button",
+     "cases": [
+      "TC-352"
      ]
     },
     {
@@ -2857,6 +2955,13 @@
      "expect": "Showed \"30\"",
      "cases": [
       "TC-353"
+     ]
+    },
+    {
+     "action": "Check where back button on \"Add Media\" went",
+     "expect": "Went back to Demo page",
+     "cases": [
+      "TC-352"
      ]
     }
    ]
@@ -3994,6 +4099,18 @@
   {
    "case": "TC-095",
    "why": "Buys the Pro subscription on the Google Play payment sheet; automated tests do not make purchases, and the account would stay Pro for every later Free case"
+  },
+  {
+   "case": "TC-170",
+   "why": "Needs a Video Enhance task that failed on the server; a script cannot make one. In R5 the task left during its upload (TC-113) happened to end as an Error card about 7 min later, in R4 it did not (TC-170 Blocked), so a step here would pass or fail on the server, not the app"
+  },
+  {
+   "case": "TC-171",
+   "why": "Opens 「View Details」 on the failed card of TC-170, which a script cannot produce (see TC-170)"
+  },
+  {
+   "case": "TC-173",
+   "why": "The refund of a failed task reached the credit history about 3 h 15 min after the charge in R5 (KF-003), far beyond a test run, and it needs the failed task of TC-170"
   }
  ]
 }

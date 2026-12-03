@@ -5,17 +5,17 @@
     "P1"
   ],
   "table_version": 16,
-  "order_from": "2026-11-26-r4-full",
+  "order_from": "2026-12-01-r5-full",
   "failed": "include",
-  "made": "2026-12-01",
+  "made": "2026-12-03",
   "cases": [
     {
       "id": "TC-001",
       "priority": "P1",
       "section": "Entry points",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-a",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-a",
       "ebugs": []
     },
     {
@@ -23,8 +23,8 @@
       "priority": "P1",
       "section": "Demo page",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-a",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-a",
       "ebugs": []
     },
     {
@@ -32,8 +32,8 @@
       "priority": "P1",
       "section": "Add Media",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-a",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-a",
       "ebugs": []
     },
     {
@@ -41,8 +41,8 @@
       "priority": "P1",
       "section": "Entry points",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-a",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-a",
       "ebugs": []
     },
     {
@@ -50,8 +50,8 @@
       "priority": "P1",
       "section": "Eligibility and purchase",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-i",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-i",
       "ebugs": []
     },
     {
@@ -59,8 +59,8 @@
       "priority": "P1",
       "section": "Eligibility and purchase",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-i",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-i",
       "ebugs": []
     },
     {
@@ -68,19 +68,17 @@
       "priority": "P1",
       "section": "Panel layout and first-run bubble",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-b",
-      "ebugs": [
-        "DRA262611P0074"
-      ]
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
+      "ebugs": []
     },
     {
       "id": "TC-040",
       "priority": "P1",
       "section": "Trim and selected length",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-b",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
       "ebugs": []
     },
     {
@@ -88,8 +86,8 @@
       "priority": "P1",
       "section": "Trim and selected length",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-b",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
       "ebugs": []
     },
     {
@@ -97,8 +95,8 @@
       "priority": "P1",
       "section": "Trim and selected length",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-b",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
       "ebugs": []
     },
     {
@@ -106,8 +104,8 @@
       "priority": "P1",
       "section": "Default settings",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
       "ebugs": []
     },
     {
@@ -115,8 +113,8 @@
       "priority": "P1",
       "section": "Default settings",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
       "ebugs": [
         "DRA262611P0115"
       ]
@@ -126,8 +124,8 @@
       "priority": "P1",
       "section": "Default settings",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
       "ebugs": []
     },
     {
@@ -135,8 +133,8 @@
       "priority": "P1",
       "section": "Default settings",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
       "ebugs": []
     },
     {
@@ -144,8 +142,8 @@
       "priority": "P1",
       "section": "Default settings",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
       "ebugs": []
     },
     {
@@ -153,8 +151,8 @@
       "priority": "P1",
       "section": "Mode length limit",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
       "ebugs": []
     },
     {
@@ -162,8 +160,8 @@
       "priority": "P1",
       "section": "Mode length limit",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
       "ebugs": []
     },
     {
@@ -171,8 +169,8 @@
       "priority": "P1",
       "section": "Mode length limit",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
       "ebugs": []
     },
     {
@@ -180,19 +178,17 @@
       "priority": "P1",
       "section": "Mode length limit",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-c",
-      "ebugs": [
-        "DRA262611P0075"
-      ]
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
+      "ebugs": []
     },
     {
       "id": "TC-080",
       "priority": "P1",
       "section": "Credit price",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-d",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
       "ebugs": []
     },
     {
@@ -200,8 +196,8 @@
       "priority": "P1",
       "section": "Eligibility and purchase",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-d",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
       "ebugs": []
     },
     {
@@ -209,8 +205,8 @@
       "priority": "P1",
       "section": "Generating and cancel",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-e",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
       "ebugs": [
         "DRA262611P0078"
       ]
@@ -220,8 +216,8 @@
       "priority": "P1",
       "section": "Generating and cancel",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-e",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
       "ebugs": []
     },
     {
@@ -229,8 +225,8 @@
       "priority": "P1",
       "section": "Generating and cancel",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-e",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
       "ebugs": []
     },
     {
@@ -238,8 +234,8 @@
       "priority": "P1",
       "section": "Generating and cancel",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-e",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
       "ebugs": []
     },
     {
@@ -247,8 +243,8 @@
       "priority": "P1",
       "section": "Background task and notifications",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-e",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
       "ebugs": []
     },
     {
@@ -256,8 +252,8 @@
       "priority": "P1",
       "section": "Background task and notifications",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-e",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
       "ebugs": []
     },
     {
@@ -265,8 +261,8 @@
       "priority": "P1",
       "section": "Recent task",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-f",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
       "ebugs": []
     },
     {
@@ -274,8 +270,8 @@
       "priority": "P1",
       "section": "Result",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-f",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
       "ebugs": []
     },
     {
@@ -283,8 +279,8 @@
       "priority": "P1",
       "section": "Result",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-f",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
       "ebugs": [
         "DRA262611P0096"
       ]
@@ -294,8 +290,35 @@
       "priority": "P1",
       "section": "Result",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-f",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-170",
+      "priority": "P1",
+      "section": "Failure and refund",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-171",
+      "priority": "P1",
+      "section": "Failure and refund",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-173",
+      "priority": "P1",
+      "section": "Failure and refund",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
       "ebugs": []
     },
     {
@@ -303,8 +326,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -312,8 +335,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -321,8 +344,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -330,8 +353,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -339,8 +362,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -348,8 +371,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -357,8 +380,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -366,8 +389,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -375,17 +398,19 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
-      "ebugs": []
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
+      "ebugs": [
+        "DRA262611P0080"
+      ]
     },
     {
       "id": "TC-230",
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -393,8 +418,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -402,8 +427,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -411,8 +436,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -420,8 +445,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -429,8 +454,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -438,8 +463,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -447,8 +472,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -456,8 +481,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g1",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g1",
       "ebugs": []
     },
     {
@@ -465,8 +490,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -474,8 +499,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -483,8 +508,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -492,8 +517,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -501,8 +526,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -510,8 +535,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -519,8 +544,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -528,8 +553,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -537,17 +562,19 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
-      "ebugs": []
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
+      "ebugs": [
+        "DRA262611P0080"
+      ]
     },
     {
       "id": "TC-246",
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -555,8 +582,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -564,8 +591,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -573,8 +600,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -582,8 +609,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -591,17 +618,19 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
-      "ebugs": []
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
+      "ebugs": [
+        "DRA262611P0080"
+      ]
     },
     {
       "id": "TC-252",
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -609,8 +638,8 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
       "ebugs": []
     },
     {
@@ -618,8 +647,19 @@
       "priority": "P1",
       "section": "Setting combinations",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-g2",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g2",
+      "ebugs": [
+        "DRA262611P0080"
+      ]
+    },
+    {
+      "id": "TC-352",
+      "priority": "P1",
+      "section": "Entry › AI Magic tab › AI Enhance › AI Video Enhance",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
       "ebugs": []
     },
     {
@@ -627,8 +667,8 @@
       "priority": "P1",
       "section": "Entry › AI Magic tab › AI Enhance › AI Video Enhance",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-j",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
       "ebugs": [
         "DRA262611P0076"
       ]
@@ -638,8 +678,8 @@
       "priority": "P1",
       "section": "Entry › AI Magic tab › AI Enhance › AI Video Enhance",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-j",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
       "ebugs": [
         "DRA262611P0096"
       ]
@@ -649,8 +689,8 @@
       "priority": "P1",
       "section": "Entry › Editor › main-track video › Enhance › Video Enhance",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-j",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
       "ebugs": [
         "DRA262611P0076"
       ]
@@ -660,8 +700,8 @@
       "priority": "P1",
       "section": "Entry › Editor › main-track video › Enhance › Video Enhance",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-j",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
       "ebugs": []
     },
     {
@@ -669,8 +709,8 @@
       "priority": "P1",
       "section": "Entry › Editor › PIP video › Enhance › Video Enhance",
       "result": "Pass",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-j",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
       "ebugs": []
     },
     {
@@ -678,8 +718,8 @@
       "priority": "P1",
       "section": "Entry › Editor › PIP video › Enhance › Video Enhance",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-j",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
       "ebugs": [
         "DRA262611P0076"
       ]
@@ -689,31 +729,15 @@
       "priority": "P1",
       "section": "Entry › Editor › PIP video › Enhance › Video Enhance",
       "result": "Fail",
-      "run": "2026-11-26-r4-full",
-      "segment": "R4-j",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
       "ebugs": []
     }
   ],
   "not_ready": [
     {
       "case": "TC-096",
-      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
-    },
-    {
-      "case": "TC-170",
-      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
-    },
-    {
-      "case": "TC-171",
-      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
-    },
-    {
-      "case": "TC-173",
-      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
-    },
-    {
-      "case": "TC-352",
-      "why": "Blocked in 2026-11-26-r4-full: the run did not walk it, so nothing is recorded"
+      "why": "Blocked in 2026-12-01-r5-full: the run did not walk it, so nothing is recorded"
     }
   ]
 }

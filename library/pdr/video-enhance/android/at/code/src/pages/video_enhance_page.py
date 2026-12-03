@@ -15,7 +15,7 @@ class VideoEnhancePage(BasePage):
 
     Note:
         Every resource-id below was read from the page sources the casebook runs saved
-        (2026-11-18-r2-full to 2026-11-26-r4-full, PowerDirector 16.9.0 (2611251), Samsung SM-A5360).
+        (2026-11-18-r2-full to 2026-12-01-r5-full, PowerDirector 16.9.0 (2611251, 2611301), Samsung SM-A5360).
         Not recorded, and marked TODO where used: the rows of Credit Details, and where the trim
         handles sit inside trim_track (one custom view; the run dragged them by coordinates).
         This file has not been run on a phone yet.
@@ -25,9 +25,11 @@ class VideoEnhancePage(BasePage):
     DEMO_PREVIEW = id_('vp_preview')
     DONT_SHOW_AGAIN = id_('dont_show_again_checkbox')
     TRY_IT_NOW = id_('tv_try_it_now')
+    DEMO_DESCRIPTION = id_('tv_sub_title')     # 'Make blurry, noisy or dark videos look sharp and clear.'
 
     # ---- Add Media opened by the feature ----
     PICKER_VIDEO_TAB = id_('video_switch')
+    PICKER_BACK = id_('top_toolbar_back')      # '‹' on Add Media
 
     # ---- AI Magic tab ----
     AI_MAGIC_LIST = id_('ai_magic_recycler_view')
@@ -123,6 +125,18 @@ class VideoEnhancePage(BasePage):
 
     def tap_try_it_now(self) -> bool:
         return self.click(self.TRY_IT_NOW, timeout=5)
+
+    def is_demo_video_playing(self, gap: float = 1.0) -> bool:
+        """Two pictures of the Demo page's sample video, gap seconds apart, differ (run R5: 1 s, the whole box)."""
+        el = self.find(self.DEMO_PREVIEW, timeout=5)
+        if el is None:
+            return False
+        before = el.screenshot_as_png
+        time.sleep(gap)
+        return el.screenshot_as_png != before
+
+    def is_on_ai_magic(self, timeout: float = 5.0) -> bool:
+        return self.is_exist(self.AI_MAGIC_LIST, timeout=timeout)
 
     def find_in_ai_magic(self, max_swipes: int = 6) -> bool:
         """On the AI Magic tab: scroll until the 'AI Video Enhance' card (section 'AI Enhance') is on screen."""

@@ -41,7 +41,7 @@ AI Video Enhance from shortcut
 	Drag right trim handle to '02:20' → 'Selected Length' shows '02:20'
 	Tap '720p' → '720p' is selected
 	Check '1080p' → '1080p' is not selected
-	Check the charge line → Show 'Charge 1 credits per second'
+	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '140'
 	Tap 'Professional' → No toast
 	Check 'Mode' → 'Professional' is selected
@@ -249,7 +249,7 @@ AI Video Enhance setting combinations from shortcut
 	Check 'Enhancement style' → 'Natural' is selected
 	Check 'fps' → '30fps' is selected
 	Check 'Resolution' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credits per second'
+	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '4'
 	Drag right trim handle to the left end → Price shows '1'
 	Drag right trim handle to the right end → Price shows '4'
@@ -261,7 +261,7 @@ AI Video Enhance setting combinations from shortcut
 	Check the price → Show '12'
 	Tap '60fps' → '60fps' is selected
 	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credits per second'
+	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '4'
 	Tap '1080p' → '1080p' is selected
 	Check the charge line → Show 'Charge 2 credits per second'
@@ -271,7 +271,7 @@ AI Video Enhance setting combinations from shortcut
 	Check the price → Show '24'
 	Tap '120fps' → '120fps' is selected
 	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credits per second'
+	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '4'
 	Tap '1080p' → '1080p' is selected
 	Check the charge line → Show 'Charge 2 credits per second'
@@ -282,7 +282,7 @@ AI Video Enhance setting combinations from shortcut
 	Tap 'Sharp' → 'Sharp' is selected
 	Tap '30fps' → '30fps' is selected
 	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credits per second'
+	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '4'
 	Tap '1080p' → '1080p' is selected
 	Check the charge line → Show 'Charge 2 credits per second'
@@ -292,7 +292,7 @@ AI Video Enhance setting combinations from shortcut
 	Check the price → Show '12'
 	Tap '60fps' → '60fps' is selected
 	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credits per second'
+	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '4'
 	Tap '1080p' → '1080p' is selected
 	Check the charge line → Show 'Charge 2 credits per second'
@@ -302,7 +302,7 @@ AI Video Enhance setting combinations from shortcut
 	Check the price → Show '24'
 	Tap '120fps' → '120fps' is selected
 	Tap '720p' → '720p' is selected
-	Check the charge line → Show 'Charge 1 credits per second'
+	Check the charge line → Show 'Charge 1 credit per second'
 	Check the price → Show '4'
 	Tap '1080p' → '1080p' is selected
 	Check the charge line → Show 'Charge 2 credits per second'
@@ -387,6 +387,18 @@ AI Video Enhance from launcher AI Magic
 	Launch AP → Enter launcher
 	Switch to AI Magic → There is an entry for AI Video Enhance
 	Tap 'AI Video Enhance' → Enter Demo page
+	Check back button → Back button is shown
+	Check the title → Show 'AI Video Enhance'
+	Check the sample video → Sample video is playing
+	Check the description → Description is shown
+	Check the 'Don't show again' box → Check box is not selected
+	Check 'Try It Now' → Button is shown
+	Tap back button → Back to AI Magic, not the launcher
+	Tap 'AI Video Enhance' → Enter Demo page
+	Tap 'Try It Now' → Enter 'Add Media' room
+	Check the tabs → Only 'Video' tab is shown
+	Tap back button → Leave 'Add Media' room
+	Go back to Demo page → Demo page is shown (tap 'AI Video Enhance' if AI Magic is shown)
 	Tap 'Try It Now' → Enter 'Add Media' room
 	Tap the 24 fps 1080p video → Enter AI Video Enhance room
 	Check the source label → Show '24fps · 1080p'
@@ -397,6 +409,7 @@ AI Video Enhance from launcher AI Magic
 	Check the price → Show '20'
 	Tap back button → Back to 'Add Media' room
 	Tap the 00:30 1080p 30fps video → Enter AI Video Enhance room
+	Check 'Next' button → No 'Next' button
 	Check the source label → Show '30fps · 1080p'
 	Check 'fps' → '30fps' is selected
 	Check 'Resolution' → '1080p' is selected
@@ -431,6 +444,7 @@ AI Video Enhance from launcher AI Magic
 	Check the CTA → 'Enhance' button is enabled
 	Check 'Selected Length' of the 00:30 720p video → Showed '00:30'
 	Check the price of the 00:30 720p video → Showed '30'
+	Check where back button on 'Add Media' went → Went back to Demo page
 AI Video Enhance from timeline
 	Launch AP → Enter launcher
 	Tap 'New Project' → Enter timeline Add Media page

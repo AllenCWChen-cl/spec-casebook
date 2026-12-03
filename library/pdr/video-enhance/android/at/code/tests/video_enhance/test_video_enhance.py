@@ -1,8 +1,9 @@
-"""AI Video Enhance, casebook table pdr/video-enhance android v16, priority P1 (converted 2026-12-01).
+"""AI Video Enhance, casebook table pdr/video-enhance android v16, priority P1 (converted 2026-12-01, refreshed from run R5 2026-12-03).
 
 Checklist: library/pdr/video-enhance/android/at/checklist.txt in the spec-casebook repo; flow.json there names the
 casebook case (TC-...) behind every step. Each class is one continuous walk that follows the segments of run
-2026-11-26-r4-full (16.9.0, 2611251, Samsung SM-A5360), whose records it was written from. Not run yet.
+2026-12-01-r5-full (16.9.0, 2611301, Samsung SM-A5360), whose records it was written from (R4 for the
+steps written before the refresh). Not run yet.
 
 A check known to fail on that build is recorded where it happens and asserted in the last steps of its class, so
 the steps after it still run.
@@ -17,15 +18,17 @@ Needs on the phone and account:
       TODO: add these files to the AT material (00PDRa_Testing_Material) or keep the two albums on the AT phones.
     - ffprobe on the test computer, for the frame rate of saved videos.
 
-Known failures on 16.9.0 (2611251), asserted as the spec expects (marked '# Fails on' at the assertion):
+Known failures on 16.9.0 (2611251, still in 2611301), asserted as the spec expects (marked '# Fails on' at the assertion):
     DRA262611P0115 (1 fps source), DRA262611P0078 (progress ring freezes), DRA262611P0096 (save toast wording),
-    DRA262611P0076 (00:30 720p clip reads 00:31) and the Credit Details entry name (open question R-203).
+    DRA262611P0076 (00:30 720p clip reads 00:31), the Credit Details entry name (open question R-203) and, from
+    AI Magic, back on 'Add Media' skipping the Demo page (Q-9, eBug draft ISS-VEA-66).
 
 One generation only (user, 2026-12-01): 'Enhance' is tapped once for a task that completes (Standard, Natural,
 30fps, 1080p on the 3.2 s clip) and everything after the tap is judged on it; the other setting combinations and
 the other entries are walked to the row before the tap. flow.json > partial says per case what that leaves out.
 
-Not checked by this script: whether 'Result' looks enhanced over 'Original', a judgement of the picture; TC-042 / TC-214 (frame follows the handle during the drag) and TC-095 (purchase) are left out.
+Not checked by this script: whether 'Result' looks enhanced over 'Original', a judgement of the picture; TC-042 / TC-214 (frame follows the handle during the drag), TC-095 (purchase) and TC-170 / TC-171 / TC-173
+(a task that fails on the server, and its refund about 3 h later) are left out.
 """
 import pytest
 
@@ -317,9 +320,9 @@ class Test_ai_video_enhance_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_shortcut::test_042'])
     def test_043(self):
-        """Check the charge line → Show 'Charge 1 credits per second'"""
+        """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_shortcut::test_043'])
     def test_044(self):
@@ -981,13 +984,13 @@ class Test_ai_video_enhance_from_shortcut:
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_shortcut::test_155'])
     def test_156(self):
         """Check 'fps' → '30fps' is selected"""
-        # Fails on 16.9.0 (2611251): DRA262611P0115, no fps chip is selected for a 1 fps source
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0115, no fps chip is selected for a 1 fps source
         assert self.video_enhance.is_chip_selected('30fps'), f"'30fps' is not selected (selected: {self.video_enhance.selected_chips()})"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_shortcut::test_156'])
     def test_157(self):
         """Check the fps buttons → Buttons are enabled"""
-        # Fails on 16.9.0 (2611251): DRA262611P0115, all three fps chips are disabled
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0115, all three fps chips are disabled
         for name in ('30fps', '60fps', '120fps'):
             assert self.video_enhance.is_chip_enabled(name), f"'{name}' is disabled for a 1 fps source"
 
@@ -1514,20 +1517,20 @@ class Test_ai_video_enhance_generate_and_result_from_shortcut:
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_generate_and_result_from_shortcut::test_080'])
     def test_081(self):
         """Check the upload progress → Percentage changed within 10 s"""
-        # Fails on 16.9.0 (2611251): DRA262611P0078, the ring stays at one value for 20 s and more
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0078, the ring stays at one value for 20 s and more
         longest, value = type(self).freeze
         assert longest <= 10, f"Progress ring stayed at '{value}' for {longest:.0f} s"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_generate_and_result_from_shortcut::test_081'])
     def test_082(self):
         """Check the save toast → Toast showed 'Saved to your device'"""
-        # Fails on 16.9.0 (2611251): DRA262611P0096, the toast reads 'Saved to Gallery'
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0096, the toast reads 'Saved to Gallery'
         assert type(self).save_toast == 'Saved to your device', f"Save toast read '{type(self).save_toast}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_generate_and_result_from_shortcut::test_082'])
     def test_083(self):
         """Check the entry name → Showed 'AI Video Enhance'"""
-        # Fails on 16.9.0 (2611251): the entry is named 'Video Enhancer' (open question R-203)
+        # Fails on 16.9.0 (2611251, 2611301): the entry is named 'Video Enhancer' (open question R-203)
         assert 'AI Video Enhance' in type(self).history, f"Newest entries are not named 'AI Video Enhance': {type(self).history}"
 
 
@@ -1588,9 +1591,9 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_008'])
     def test_009(self):
-        """Check the charge line → Show 'Charge 1 credits per second'"""
+        """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_009'])
     def test_010(self):
@@ -1666,9 +1669,9 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_020'])
     def test_021(self):
-        """Check the charge line → Show 'Charge 1 credits per second'"""
+        """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_021'])
     def test_022(self):
@@ -1730,9 +1733,9 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_030'])
     def test_031(self):
-        """Check the charge line → Show 'Charge 1 credits per second'"""
+        """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_031'])
     def test_032(self):
@@ -1801,9 +1804,9 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_041'])
     def test_042(self):
-        """Check the charge line → Show 'Charge 1 credits per second'"""
+        """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_042'])
     def test_043(self):
@@ -1865,9 +1868,9 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_051'])
     def test_052(self):
-        """Check the charge line → Show 'Charge 1 credits per second'"""
+        """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_052'])
     def test_053(self):
@@ -1929,9 +1932,9 @@ class Test_ai_video_enhance_setting_combinations_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_061'])
     def test_062(self):
-        """Check the charge line → Show 'Charge 1 credits per second'"""
+        """Check the charge line → Show 'Charge 1 credit per second'"""
         value = self.video_enhance.charge_line()
-        assert value == 'Charge 1 credits per second', f"the charge line reads '{value}'"
+        assert value == 'Charge 1 credit per second', f"the charge line reads '{value}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_setting_combinations_from_shortcut::test_062'])
     def test_063(self):
@@ -2480,265 +2483,359 @@ class Test_ai_video_enhance_from_launcher_ai_magic:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_003'])
     def test_004(self):
+        """Check back button → Back button is shown"""
+        assert self.base.is_exist(self.video_enhance.BTN_BACK), 'back button not shown'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_004'])
+    def test_005(self):
+        """Check the title → Show 'AI Video Enhance'"""
+        value = self.video_enhance.demo_title()
+        assert value == 'AI Video Enhance', f"the title reads '{value}'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_005'])
+    def test_006(self):
+        """Check the sample video → Sample video is playing"""
+        assert self.video_enhance.is_demo_video_playing(), 'the sample video is not playing (two pictures 1 s apart are the same)'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_006'])
+    def test_007(self):
+        """Check the description → Description is shown"""
+        value = self.video_enhance.text_of(self.video_enhance.DEMO_DESCRIPTION)
+        assert value, 'the description is not shown'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_007'])
+    def test_008(self):
+        """Check the 'Don't show again' box → Check box is not selected"""
+        box = self.base.find(self.video_enhance.DONT_SHOW_AGAIN)
+        assert box is not None, "'Don't show again' not shown"
+        assert box.get_attribute('checked') == 'false', "'Don't show again' is already ticked"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_008'])
+    def test_009(self):
+        """Check 'Try It Now' → Button is shown"""
+        assert self.base.is_exist(self.video_enhance.TRY_IT_NOW), "'Try It Now' not shown"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_009'])
+    def test_010(self):
+        """Tap back button → Back to AI Magic, not the launcher"""
+        assert self.video_enhance.tap_back(), 'Back button not found on the Demo page'
+        assert self.video_enhance.is_on_ai_magic(), 'Not back on the AI Magic tab'
+        assert not self.home.is_on_home_page(), 'Back went to the launcher'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_010'])
+    def test_011(self):
+        """Tap 'AI Video Enhance' → Enter Demo page"""
+        assert self.video_enhance.find_in_ai_magic(), "'AI Video Enhance' card not found under 'AI Enhance'"
+        assert self.base.click(self.video_enhance.AI_MAGIC_CARD), "'AI Video Enhance' card not found"
+        assert self.video_enhance.is_on_demo_page(), 'Demo page not opened'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_011'])
+    def test_012(self):
         """Tap 'Try It Now' → Enter 'Add Media' room"""
         assert self.video_enhance.tap_try_it_now(), "'Try It Now' not found"
         assert self.media.is_on_media_picker(), "'Add Media' not opened"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_004'])
-    def test_005(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_012'])
+    def test_013(self):
+        """Check the tabs → Only 'Video' tab is shown"""
+        assert self.base.is_exist(self.video_enhance.PICKER_VIDEO_TAB), "'Video' tab not shown"
+        assert not self.base.is_exist(id_('photo_switch'), timeout=1), "'Photo' tab is offered"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_013'])
+    def test_014(self):
+        """Tap back button → Leave 'Add Media' room"""
+        assert self.base.click(self.video_enhance.PICKER_BACK, timeout=5), "Back button not found on 'Add Media'"
+        # Where it went is asserted in the last step of this class (fails on 16.9.0 (2611301), see there).
+        if self.video_enhance.is_on_demo_page(timeout=5):
+            type(self).back_from_picker = 'Demo page'
+        elif self.video_enhance.is_on_ai_magic(timeout=2):
+            type(self).back_from_picker = 'AI Magic tab'
+        else:
+            type(self).back_from_picker = 'another screen'
+        assert not self.media.is_on_media_picker(), "Still on 'Add Media'"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_014'])
+    def test_015(self):
+        """Go back to Demo page → Demo page is shown (tap 'AI Video Enhance' if AI Magic is shown)"""
+        if not self.video_enhance.is_on_demo_page(timeout=2):
+            assert self.video_enhance.is_on_ai_magic(), f'On {type(self).back_from_picker}, neither the Demo page nor AI Magic'
+            assert self.video_enhance.find_in_ai_magic(), "'AI Video Enhance' card not found under 'AI Enhance'"
+            assert self.base.click(self.video_enhance.AI_MAGIC_CARD), "'AI Video Enhance' card not found"
+        assert self.video_enhance.is_on_demo_page(), 'Demo page not opened'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_015'])
+    def test_016(self):
+        """Tap 'Try It Now' → Enter 'Add Media' room"""
+        assert self.video_enhance.tap_try_it_now(), "'Try It Now' not found"
+        assert self.media.is_on_media_picker(), "'Add Media' not opened"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_016'])
+    def test_017(self):
         """Tap the 24 fps 1080p video → Enter AI Video Enhance room"""
         self.media.select_album(ALBUM)
         assert self.media.select_file_name(VIDEO_FPS24), f'{VIDEO_FPS24} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_005'])
-    def test_006(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_017'])
+    def test_018(self):
         """Check the source label → Show '24fps · 1080p'"""
         value = self.video_enhance.source_info()
         assert value == '24fps · 1080p', f"the source label reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_006'])
-    def test_007(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_018'])
+    def test_019(self):
         """Check 'fps' → '30fps' is selected"""
         assert self.video_enhance.is_chip_selected('30fps'), f"'30fps' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_007'])
-    def test_008(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_019'])
+    def test_020(self):
         """Check 'Resolution' → '1080p' is selected"""
         assert self.video_enhance.is_chip_selected('1080p'), f"'1080p' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_008'])
-    def test_009(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_020'])
+    def test_021(self):
         """Check the preview time → Show '00:00/00:10'"""
         value = self.video_enhance.preview_time()
         assert value == '00:00/00:10', f"the preview time reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_009'])
-    def test_010(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_021'])
+    def test_022(self):
         """Check 'Selected Length' → Show '00:10'"""
         value = self.video_enhance.selected_length()
         assert value == '00:10', f"Selected Length reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_010'])
-    def test_011(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_022'])
+    def test_023(self):
         """Check the price → Show '20'"""
         value = self.video_enhance.cta_price()
         assert value == 20, f'CTA price is {value}, expected 20'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_011'])
-    def test_012(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_023'])
+    def test_024(self):
         """Tap back button → Back to 'Add Media' room"""
         assert self.video_enhance.tap_back(), 'Back button not found on the panel'
         assert self.media.is_on_media_picker(), "Not back on 'Add Media'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_012'])
-    def test_013(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_024'])
+    def test_025(self):
         """Tap the 00:30 1080p 30fps video → Enter AI Video Enhance room"""
         self.media.select_album(ALBUM)
         assert self.media.select_file_name(VIDEO_0030_1080), f'{VIDEO_0030_1080} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_013'])
-    def test_014(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_025'])
+    def test_026(self):
+        """Check 'Next' button → No 'Next' button"""
+        assert not self.base.is_exist(id_('mediaPickerStoryboardOK'), timeout=1), "A 'Next' button is shown"
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_026'])
+    def test_027(self):
         """Check the source label → Show '30fps · 1080p'"""
         value = self.video_enhance.source_info()
         assert value == '30fps · 1080p', f"the source label reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_014'])
-    def test_015(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_027'])
+    def test_028(self):
         """Check 'fps' → '30fps' is selected"""
         assert self.video_enhance.is_chip_selected('30fps'), f"'30fps' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_015'])
-    def test_016(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_028'])
+    def test_029(self):
         """Check 'Resolution' → '1080p' is selected"""
         assert self.video_enhance.is_chip_selected('1080p'), f"'1080p' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_016'])
-    def test_017(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_029'])
+    def test_030(self):
         """Check the preview time → Show '00:00/00:30'"""
         value = self.video_enhance.preview_time()
         assert value == '00:00/00:30', f"the preview time reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_017'])
-    def test_018(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_030'])
+    def test_031(self):
         """Check 'Selected Length' → Show '00:30'"""
         value = self.video_enhance.selected_length()
         assert value == '00:30', f"Selected Length reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_018'])
-    def test_019(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_031'])
+    def test_032(self):
         """Check the price → Show '60'"""
         value = self.video_enhance.cta_price()
         assert value == 60, f'CTA price is {value}, expected 60'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_019'])
-    def test_020(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_032'])
+    def test_033(self):
         """Tap back button → Back to 'Add Media' room"""
         assert self.video_enhance.tap_back(), 'Back button not found on the panel'
         assert self.media.is_on_media_picker(), "Not back on 'Add Media'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_020'])
-    def test_021(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_033'])
+    def test_034(self):
         """Tap the 01:30 1080p 60fps video → Enter AI Video Enhance room"""
         self.media.select_album(ALBUM)
         assert self.media.select_file_name(VIDEO_0130_60), f'{VIDEO_0130_60} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_021'])
-    def test_022(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_034'])
+    def test_035(self):
         """Check the source label → Show '60fps · 1080p'"""
         value = self.video_enhance.source_info()
         assert value == '60fps · 1080p', f"the source label reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_022'])
-    def test_023(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_035'])
+    def test_036(self):
         """Check 'fps' → '60fps' is selected"""
         assert self.video_enhance.is_chip_selected('60fps'), f"'60fps' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_023'])
-    def test_024(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_036'])
+    def test_037(self):
         """Check 'Resolution' → '1080p' is selected"""
         assert self.video_enhance.is_chip_selected('1080p'), f"'1080p' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_024'])
-    def test_025(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_037'])
+    def test_038(self):
         """Check the preview time → Show '00:00/01:30'"""
         value = self.video_enhance.preview_time()
         assert value == '00:00/01:30', f"the preview time reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_025'])
-    def test_026(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_038'])
+    def test_039(self):
         """Check 'Selected Length' → Show '01:30'"""
         value = self.video_enhance.selected_length()
         assert value == '01:30', f"Selected Length reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_026'])
-    def test_027(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_039'])
+    def test_040(self):
         """Check the price → Show '180'"""
         value = self.video_enhance.cta_price()
         assert value == 180, f'CTA price is {value}, expected 180'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_027'])
-    def test_028(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_040'])
+    def test_041(self):
         """Tap back button → Back to 'Add Media' room"""
         assert self.video_enhance.tap_back(), 'Back button not found on the panel'
         assert self.media.is_on_media_picker(), "Not back on 'Add Media'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_028'])
-    def test_029(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_041'])
+    def test_042(self):
         """Tap the 120 fps 1080p video → Enter AI Video Enhance room"""
         self.media.select_album(ALBUM)
         assert self.media.select_file_name(VIDEO_FPS120), f'{VIDEO_FPS120} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_029'])
-    def test_030(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_042'])
+    def test_043(self):
         """Check the source label → Show '120fps · 1080p'"""
         value = self.video_enhance.source_info()
         assert value == '120fps · 1080p', f"the source label reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_030'])
-    def test_031(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_043'])
+    def test_044(self):
         """Check 'fps' → '120fps' is selected"""
         assert self.video_enhance.is_chip_selected('120fps'), f"'120fps' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_031'])
-    def test_032(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_044'])
+    def test_045(self):
         """Check 'Resolution' → '1080p' is selected"""
         assert self.video_enhance.is_chip_selected('1080p'), f"'1080p' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_032'])
-    def test_033(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_045'])
+    def test_046(self):
         """Check the preview time → Show '00:00/00:10'"""
         value = self.video_enhance.preview_time()
         assert value == '00:00/00:10', f"the preview time reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_033'])
-    def test_034(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_046'])
+    def test_047(self):
         """Check 'Selected Length' → Show '00:10'"""
         value = self.video_enhance.selected_length()
         assert value == '00:10', f"Selected Length reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_034'])
-    def test_035(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_047'])
+    def test_048(self):
         """Check the price → Show '20'"""
         value = self.video_enhance.cta_price()
         assert value == 20, f'CTA price is {value}, expected 20'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_035'])
-    def test_036(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_048'])
+    def test_049(self):
         """Tap back button → Back to 'Add Media' room"""
         assert self.video_enhance.tap_back(), 'Back button not found on the panel'
         assert self.media.is_on_media_picker(), "Not back on 'Add Media'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_036'])
-    def test_037(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_049'])
+    def test_050(self):
         """Tap the 00:30 720p 30fps video → Enter AI Video Enhance room"""
         self.media.select_album(ALBUM)
         assert self.media.select_file_name(VIDEO_0030_720), f'{VIDEO_0030_720} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_037'])
-    def test_038(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_050'])
+    def test_051(self):
         """Check the source label → Show '30fps · 720p'"""
         value = self.video_enhance.source_info()
         assert value == '30fps · 720p', f"the source label reads '{value}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_038'])
-    def test_039(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_051'])
+    def test_052(self):
         """Check 'fps' → '30fps' is selected"""
         assert self.video_enhance.is_chip_selected('30fps'), f"'30fps' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_039'])
-    def test_040(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_052'])
+    def test_053(self):
         """Check 'Resolution' → '720p' is selected"""
         assert self.video_enhance.is_chip_selected('720p'), f"'720p' is not selected (selected: {self.video_enhance.selected_chips()})"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_040'])
-    def test_041(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_053'])
+    def test_054(self):
         """Check the preview time → Show '00:00/00:30'"""
         value = self.video_enhance.preview_time()
         assert value == '00:00/00:30', f"the preview time reads '{value}'"
         type(self).late_length = self.video_enhance.selected_length()
         type(self).late_price = self.video_enhance.cta_price()
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_041'])
-    def test_042(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_054'])
+    def test_055(self):
         """Tap back button → Back to 'Add Media' room"""
         assert self.video_enhance.tap_back(), 'Back button not found on the panel'
         assert self.media.is_on_media_picker(), "Not back on 'Add Media'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_042'])
-    def test_043(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_055'])
+    def test_056(self):
         """Tap the 3.2 s 720p 30fps video → Enter AI Video Enhance room"""
         self.media.select_album(ALBUM_REAL)
         assert self.media.select_file_name(VIDEO_000320), f'{VIDEO_000320} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_043'])
-    def test_044(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_056'])
+    def test_057(self):
         """Check the price → Show '4'"""
         value = self.video_enhance.cta_price()
         assert value == 4, f'CTA price is {value}, expected 4'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_044'])
-    def test_045(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_057'])
+    def test_058(self):
         """Check the CTA → 'Enhance' button is enabled"""
         assert self.video_enhance.is_cta_enhance(), "CTA is not 'Enhance' with a price"
         assert self.video_enhance.is_cta_enabled(), 'CTA is disabled'
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_045'])
-    def test_046(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_058'])
+    def test_059(self):
         """Check 'Selected Length' of the 00:30 720p video → Showed '00:30'"""
-        # Fails on 16.9.0 (2611251): DRA262611P0076, reads '00:31' and 'Enhance 31'
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0076, reads '00:31' and 'Enhance 31'
         assert type(self).late_length == '00:30', f"Selected Length read '{type(self).late_length}'"
 
-    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_046'])
-    def test_047(self):
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_059'])
+    def test_060(self):
         """Check the price of the 00:30 720p video → Showed '30'"""
-        # Fails on 16.9.0 (2611251): DRA262611P0076, reads '00:31' and 'Enhance 31'
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0076, reads '00:31' and 'Enhance 31'
         assert type(self).late_price == 30, f'CTA price was {type(self).late_price}, expected 30'
+
+    @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_launcher_ai_magic::test_060'])
+    def test_061(self):
+        """Check where back button on 'Add Media' went → Went back to Demo page"""
+        # Fails on 16.9.0 (2611301): back on 'Add Media' goes to the AI Magic tab, skipping the Demo page
+        # (Q-9; eBug draft ISS-VEA-66, DRA242410-0142 closed earlier)
+        assert type(self).back_from_picker == 'Demo page', f"Back on 'Add Media' went to the {type(self).back_from_picker}"
 
 
 class Test_ai_video_enhance_from_timeline:
@@ -3117,13 +3214,13 @@ class Test_ai_video_enhance_from_timeline:
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_timeline::test_058'])
     def test_059(self):
         """Check 'Selected Length' of the 00:30 720p video → Showed '00:30'"""
-        # Fails on 16.9.0 (2611251): DRA262611P0076, reads '00:31' and 'Enhance 31'
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0076, reads '00:31' and 'Enhance 31'
         assert type(self).late_length == '00:30', f"Selected Length read '{type(self).late_length}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_timeline::test_059'])
     def test_060(self):
         """Check the price of the 00:30 720p video → Showed '30'"""
-        # Fails on 16.9.0 (2611251): DRA262611P0076, reads '00:31' and 'Enhance 31'
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0076, reads '00:31' and 'Enhance 31'
         assert type(self).late_price == 30, f'CTA price was {type(self).late_price}, expected 30'
 
 
@@ -3784,11 +3881,11 @@ class Test_ai_video_enhance_from_timeline_pip_video:
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_timeline_pip_video::test_100'])
     def test_101(self):
         """Check 'Selected Length' of the 00:30 720p video → Showed '00:30'"""
-        # Fails on 16.9.0 (2611251): DRA262611P0076, reads '00:31' and 'Enhance 31'
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0076, reads '00:31' and 'Enhance 31'
         assert type(self).late_length == '00:30', f"Selected Length read '{type(self).late_length}'"
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_timeline_pip_video::test_101'])
     def test_102(self):
         """Check the price of the 00:30 720p video → Showed '30'"""
-        # Fails on 16.9.0 (2611251): DRA262611P0076, reads '00:31' and 'Enhance 31'
+        # Fails on 16.9.0 (2611251, 2611301): DRA262611P0076, reads '00:31' and 'Enhance 31'
         assert type(self).late_price == 30, f'CTA price was {type(self).late_price}, expected 30'
