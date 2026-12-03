@@ -1,0 +1,163 @@
+{
+  "feature": "pdr/cinematic-reel-recommendation",
+  "platform": "android",
+  "priorities": [
+    "P1"
+  ],
+  "table_version": 5,
+  "order_from": "2026-12-01-r4-full",
+  "failed": "include",
+  "made": "2026-12-03",
+  "cases": [
+    {
+      "id": "TC-081",
+      "priority": "P1",
+      "section": "View photo tips chip",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-083",
+      "priority": "P1",
+      "section": "View photo tips chip",
+      "result": "Fail",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-002",
+      "priority": "P1",
+      "section": "View photo tips chip",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-007",
+      "priority": "P1",
+      "section": "Photo tips sheet",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-084",
+      "priority": "P1",
+      "section": "Entry › AI Magic tab › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-086",
+      "priority": "P1",
+      "section": "Entry › AI Magic tab › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-087",
+      "priority": "P1",
+      "section": "Entry › AI Magic tab › Cinematic Reel Creator",
+      "result": "Fail",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-088",
+      "priority": "P1",
+      "section": "Entry › Editor › Global Toolbar › AI Magic › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-090",
+      "priority": "P1",
+      "section": "Entry › Editor › Global Toolbar › AI Magic › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-091",
+      "priority": "P1",
+      "section": "Entry › Editor › Global Toolbar › AI Magic › Cinematic Reel Creator",
+      "result": "Fail",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-092",
+      "priority": "P1",
+      "section": "Entry › Editor › Photo Toolbar › Effects › Cinematic Reel Creator",
+      "result": "Fail",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-094",
+      "priority": "P1",
+      "section": "Entry › Editor › Photo Toolbar › Effects › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-095",
+      "priority": "P1",
+      "section": "Entry › Editor › Photo Toolbar › Effects › Cinematic Reel Creator",
+      "result": "Fail",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-096",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Photo Toolbar › Effects › Cinematic Reel Creator",
+      "result": "Fail",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-098",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Photo Toolbar › Effects › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-011",
+      "priority": "P1",
+      "section": "Media room ?",
+      "result": "Pass",
+      "run": "2026-12-01-r4-full",
+      "segment": "R4-b",
+      "ebugs": []
+    }
+  ],
+  "not_ready": [
+    {
+      "case": "TC-099",
+      "why": "Blocked in 2026-12-01-r4-full: the run did not walk it, so nothing is recorded"
+    }
+  ]
+}

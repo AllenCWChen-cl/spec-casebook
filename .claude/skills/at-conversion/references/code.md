@@ -86,7 +86,7 @@ One step, one body: do the action, then assert the expected result, with a messa
   phone」 with a `# TODO: add <file> to the AT material`; do not push files from the test.
 - **Account and tier**: say in the module docstring what the class needs (signed in, Free or Pro, credits). Use what
   `LaunchFlow` offers in the checkout (`login`, `handle_subscribe`); do not type credentials in a test.
-- **A case that failed in the run** (when the user chose to include them): assert what the spec expects, and put
+- **A case that failed in the run** (always included, user 2026-12-03): assert what the spec expects, and put
   the reason above the assertion: `# Fails on 16.9.0 (2611251): <eBug code>, title reads 'Video Enhance'`.
   Do not weaken the assertion to what the app does today.
 - **A known-failing check in the middle of a walk** (the save toast's wording, read at the moment of the tap): do the

@@ -1,0 +1,346 @@
+Recent Task Model Info from AI Magic
+	Launch AP → Enter launcher
+	Tap 'AI Magic' → Enter AI Magic tab
+	Tap 'Image to Video' → Enter 'Image to Video' page
+	Tap 'Template' tab → 'Template' tab is selected
+	Tap 'Import a Photo of 1 Character' → Enter photo picker
+	Select a photo → Show 'Generate for ~ 25'
+	Tap 'Generate for ~ 25' → The template task starts
+	Tap home button → Back to launcher
+	Tap 'AI Magic' → Enter AI Magic tab
+	Tap 'My Artwork' → Enter 'My Artwork' tab
+	Check the 'Image to Video' row → Show 'Image to Video'
+	Tap the 'Image to Video' row → Enter 'Image to Video' Recent tasks
+	Check the title → Show 'Image to Video'
+	Wait for the template task to finish → First card shows 'View'
+	Check the order of the cards → Cards are newest first
+	Check the template card → No model tag
+	Check the card heights → Every card is equally tall
+	Tap back button → Back to 'My Artwork'
+	Tap the 'Cinematic Reel Creator' row → Enter 'Cinematic Reel Creator' Recent tasks
+	Check the tags → No card shows a model tag
+	Check the card heights → Every card is equally tall
+	Tap back button → Back to 'My Artwork'
+	Tap 'AI Magic' → Enter AI Magic tab
+	Tap 'Image to Video' → Enter 'Image to Video' page
+	Tap the photo box → Enter photo picker
+	Select a photo → Photo is added
+	Input prompt 'The bicycle rolls slowly along the street' → Prompt is shown
+	Tap the model row → Model list opens
+	Select 'Vidu Q2' → Model row shows 'Vidu Q2'
+	Tap 'Generate' → Enter 'Image to Video' Recent tasks
+	Check the first card → Show 'Processing...'
+	Check the tag of the first card → Show 'Vidu Q2'
+	Check the button of the first card → No 'View' button
+	Tap back button → Back to 'Image to Video' page
+	Tap back button → Back to AI Magic tab
+	Wait for the completion banner → Show 'Good news! Your Image to Video task has been completed.'
+	Tap 'View' on the banner → Enter result page
+	Check the description → Show 'The bicycle rolls slowly along the street'
+	Tap back button → Enter 'Image to Video' Recent tasks
+	Check the title → Show 'Image to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Vidu Q2'
+	Check the template card → No model tag
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap 'View' on the first card → Enter result page
+	Tap back button → Back to 'Image to Video' Recent tasks
+	Check the tag of the first card → Show 'Vidu Q2'
+	Tap home button → Back to launcher
+	Tap 'AI Magic' → Enter AI Magic tab
+	Tap 'Text To Video' → Enter 'Text to Video' page
+	Input prompt 'A red kite flying over a sunny beach' → Prompt is shown
+	Tap the model row → Model list opens
+	Select 'Wan 2.7' → Model row shows 'Wan 2.7'
+	Tap 'Generate' → Enter 'Text to Video' Recent tasks
+	Check the first card → Show 'Processing...'
+	Check the tag of the first card → Show 'Wan 2.7'
+	Check the button of the first card → No 'View' button
+	Tap back button → Leave the Recent tasks
+	Go back to the launcher → Enter launcher
+	Wait for the completion banner → Show 'Good news! Your Text To Video task has been completed.'
+	Tap 'View' on the banner → Enter result page
+	Check the description → Show 'A red kite flying over a sunny beach'
+	Tap back button → Enter 'Text to Video' Recent tasks
+	Check the title → Show 'Text to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Wan 2.7'
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap 'View' on the first card → Enter result page
+	Tap back button → Back to 'Text to Video' Recent tasks
+	Check the tag of the first card → Show 'Wan 2.7'
+	Tap home button → Back to launcher
+	Tap 'AI Magic' → Enter AI Magic tab
+	Tap 'My Artwork' → Enter 'My Artwork' tab
+	Check the 'Text to Video' row → Show 'Text to Video'
+	Tap the 'Text to Video' row → Enter 'Text to Video' Recent tasks
+	Check the title → Show 'Text to Video'
+	Check the order of the cards → Cards are newest first
+	Tap back button → Back to 'My Artwork'
+	Tap 'AI Magic' → Enter AI Magic tab
+	Tap 'Text to Image' → Enter 'Text to Image' page
+	Input prompt 'A green hot air balloon over hills' → Prompt is shown
+	Tap 'Generate image' → The image is generated
+	Wait 3 minutes for the completion banner → Whether a banner shows is kept for the last step
+	Tap close button → Back to 'Text to Image' page
+	Tap recent task button → Enter 'Text to Image' Recent tasks
+	Check the title → Show 'Text to Image'
+	Read the first item → The first prompt is kept for the last step
+	Check the items → No model tag
+	Tap close button → Back to 'Text to Image' page
+	Tap close button → Back to AI Magic tab
+	Tap 'Image to Video' → Enter 'Image to Video' page
+	Tap recent task button → Enter 'Image to Video' Recent tasks
+	Check the title → Show 'Image to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Vidu Q2'
+	Check the template card → No model tag
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap back button → Back to 'Image to Video' page
+	Tap back button → Back to AI Magic tab
+	Tap 'Text To Video' → Enter 'Text to Video' page
+	Tap recent task button → Enter 'Text to Video' Recent tasks
+	Check the title → Show 'Text to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Wan 2.7'
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap back button → Back to 'Text to Video' page
+	Check where back from the new Text to Video task led → Showed 'Text to Video' page
+	Check the completion banner of Text to Image → A banner with 'View' showed
+	Check the first Text to Image item → It was 'A green hot air balloon over hills'
+Recent Task Model Info from Mine
+	Launch AP → Enter launcher
+	Tap 'Pro' tab → Enter 'Pro' page
+	Tap 'My Artwork' → Enter 'My Artwork' page
+	Check the 'Image to Video' row → Show 'Image to Video'
+	Check the 'Text to Video' row → Show 'Text to Video'
+	Check the 'Text to Image' row → Show 'Text to Image'
+	Check the 'Cinematic Reel Creator' row → Show 'Cinematic Reel Creator'
+	Tap the 'Image to Video' row → Enter 'Image to Video' Recent tasks
+	Check the title → Show 'Image to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Vidu Q2'
+	Check the template card → No model tag
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap back button → Back to 'My Artwork'
+	Tap the 'Text to Video' row → Enter 'Text to Video' Recent tasks
+	Check the title → Show 'Text to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Wan 2.7'
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap back button → Back to 'My Artwork'
+	Tap the 'Text to Image' row → Enter 'Text to Image' Recent tasks
+	Check the items → No model tag
+	Tap close button → Back to 'My Artwork'
+	Tap the 'Cinematic Reel Creator' row → Enter 'Cinematic Reel Creator' Recent tasks
+	Check the tags → No card shows a model tag
+	Tap back button → Back to 'My Artwork'
+Recent Task Model Info from Home menu
+	Launch AP → Enter launcher
+	Tap 'Home' → Enter 'Home' tab
+	Tap menu button → Show 'My Artwork' in the menu
+	Tap 'My Artwork' → Enter 'My Artwork' tab
+	Check the 'Image to Video' row → Show 'Image to Video'
+	Check the 'Text to Video' row → Show 'Text to Video'
+	Check the 'Text to Image' row → Show 'Text to Image'
+	Check the 'Cinematic Reel Creator' row → Show 'Cinematic Reel Creator'
+	Tap the 'Image to Video' row → Enter 'Image to Video' Recent tasks
+	Check the title → Show 'Image to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Vidu Q2'
+	Check the template card → No model tag
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap back button → Back to 'My Artwork'
+	Tap the 'Text to Video' row → Enter 'Text to Video' Recent tasks
+	Check the title → Show 'Text to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Wan 2.7'
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap back button → Back to 'My Artwork'
+	Tap the 'Text to Image' row → Enter 'Text to Image' Recent tasks
+	Check the items → No model tag
+	Tap close button → Back to 'My Artwork'
+	Tap the 'Cinematic Reel Creator' row → Enter 'Cinematic Reel Creator' Recent tasks
+	Check the tags → No card shows a model tag
+	Tap back button → Back to 'My Artwork'
+Recent Task Model Info from editor
+	Launch AP → Enter launcher
+	Tap 'New Project' button → Enter media picker
+	Select a photo → Photo selected
+	Tap 'Next' button → Enter timeline
+	Tap 'AI Magic' on the toolbar → Show the AI Magic tools
+	Tap 'Image to Video' → Enter 'Image to Video' page
+	Tap the photo box → Enter photo picker
+	Select a photo → Photo is added
+	Tap the model row → Model list opens
+	Select 'Vidu Q2' → Model row shows 'Vidu Q2'
+	Check 'Generate' → 'Generate' is enabled
+	Tap recent task button → Enter 'Image to Video' Recent tasks
+	Check the title → Show 'Image to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Vidu Q2'
+	Check the template card → No model tag
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap 'View' on the first card → Enter result page
+	Tap back button → Back to 'Image to Video' Recent tasks
+	Tap back button → Back to 'Image to Video' page
+	Tap back button → Back to timeline
+	Check the timeline → The photo clip is still there
+	Tap 'AI Magic' on the toolbar → Show the AI Magic tools
+	Tap 'Text to Video' → Enter 'Text to Video' page
+	Input prompt 'A red kite flying over a sunny beach' → Prompt is shown
+	Tap the model row → Model list opens
+	Select 'Wan 2.7' → Model row shows 'Wan 2.7'
+	Check 'Generate' → 'Generate' is enabled
+	Tap recent task button → Enter 'Text to Video' Recent tasks
+	Check the title → Show 'Text to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Wan 2.7'
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap 'View' on the first card → Enter result page
+	Tap back button → Back to 'Text to Video' Recent tasks
+	Tap back button → Back to 'Text to Video' page
+	Tap home button → Back to timeline
+	Check the timeline → The photo clip is still there
+	Tap 'AI Magic' on the toolbar → Show the AI Magic tools
+	Tap 'Text to Image' → Enter 'Text to Image' page
+	Input prompt 'A yellow umbrella on a rainy street, photoreal' → Prompt is shown
+	Check 'Generate image' → 'Generate image' is enabled
+	Tap recent task button → Enter 'Text to Image' Recent tasks
+	Check the title → Show 'Text to Image'
+	Read the first item → The first prompt is kept for the last step
+	Check the items → No model tag
+	Tap the first item → Enter the item's preview
+	Tap close button → Back to 'Text to Image' Recent tasks
+	Tap close button → Back to 'Text to Image' page
+	Tap close button → Back to timeline
+	Check the timeline → The photo clip is still there
+	Tap the photo clip → Clip is selected
+	Tap 'Tools' → Show 'Text to Image'
+	Tap 'Text to Image' → Enter 'Text to Image' page
+	Input prompt 'A yellow umbrella on a rainy street, photoreal' → Prompt is shown
+	Check 'Generate image' → 'Generate image' is enabled
+	Tap recent task button → Enter 'Text to Image' Recent tasks
+	Check the title → Show 'Text to Image'
+	Read the first item → The first prompt is kept for the last step
+	Check the items → No model tag
+	Tap the first item → Enter the item's preview
+	Tap close button → Back to 'Text to Image' Recent tasks
+	Tap close button → Back to 'Text to Image' page
+	Tap close button → Back to timeline
+	Tap 'Overlay' → Show 'Photo'
+	Tap 'Photo' → Enter media picker
+	Select a photo → Import the photo as an overlay
+	Tap the overlay photo → Clip is selected
+	Tap 'Tools' → Show the Text to Image tool
+	Tap the Text to Image tool → Enter 'Text to Image' page
+	Input prompt 'A yellow umbrella on a rainy street, photoreal' → Prompt is shown
+	Check 'Generate image' → 'Generate image' is enabled
+	Tap recent task button → Enter 'Text to Image' Recent tasks
+	Check the title → Show 'Text to Image'
+	Read the first item → The first prompt is kept for the last step
+	Check the items → No model tag
+	Tap the first item → Enter the item's preview
+	Tap close button → Back to 'Text to Image' Recent tasks
+	Tap close button → Back to 'Text to Image' page
+	Tap close button → Back to timeline
+	Check the first Text to Image item of every visit → It was 'A green hot air balloon over hills'
+	Check the overlay photo's Tools entry → It was named 'AI Text to Image'
+	Check the photo after Text to Image closed → The photo was still selected
+	Check the overlay photo after Text to Image closed → The overlay photo was still selected
+Recent Task Model Info from Home shortcut
+	Launch AP → Enter launcher
+	Tap shortcut 'Image to Video' → Enter 'Image to Video' page
+	Tap the photo box → Enter photo picker
+	Select a photo → Photo is added
+	Tap the model row → Model list opens
+	Select 'Vidu Q2' → Model row shows 'Vidu Q2'
+	Check 'Generate' → 'Generate' is enabled
+	Tap recent task button → Enter 'Image to Video' Recent tasks
+	Check the title → Show 'Image to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Vidu Q2'
+	Check the template card → No model tag
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap 'View' on the first card → Enter result page
+	Tap back button → Back to 'Image to Video' Recent tasks
+	Tap back button → Back to 'Image to Video' page
+	Tap back button → Back to 'Home' tab
+	Tap shortcut 'Text To Video' → Enter 'Text to Video' page
+	Input prompt 'A red kite flying over a sunny beach' → Prompt is shown
+	Tap the model row → Model list opens
+	Select 'Wan 2.7' → Model row shows 'Wan 2.7'
+	Check 'Generate' → 'Generate' is enabled
+	Tap recent task button → Enter 'Text to Video' Recent tasks
+	Check the title → Show 'Text to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Wan 2.7'
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap 'View' on the first card → Enter result page
+	Tap back button → Back to 'Text to Video' Recent tasks
+	Tap back button → Back to 'Text to Video' page
+	Tap home button → Back to 'Home' tab
+Recent Task Model Info from AI-Powered Creation
+	Launch AP → Enter launcher
+	Scroll to 'AI-Powered Creation' → Show 'AI-Powered Creation'
+	Tap 'Animate your image' → Enter 'Image to Video' page
+	Tap the photo box → Enter photo picker
+	Select a photo → Photo is added
+	Tap the model row → Model list opens
+	Select 'Vidu Q2' → Model row shows 'Vidu Q2'
+	Check 'Generate' → 'Generate' is enabled
+	Tap recent task button → Enter 'Image to Video' Recent tasks
+	Check the title → Show 'Image to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Vidu Q2'
+	Check the template card → No model tag
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap 'View' on the first card → Enter result page
+	Tap back button → Back to 'Image to Video' Recent tasks
+	Tap back button → Back to 'Image to Video' page
+	Tap back button → Back to 'Home' tab
+	Scroll to 'AI-Powered Creation' → Show 'AI-Powered Creation'
+	Tap 'Text To Video' → Enter 'Text to Video' page
+	Input prompt 'A red kite flying over a sunny beach' → Prompt is shown
+	Tap the model row → Model list opens
+	Select 'Wan 2.7' → Model row shows 'Wan 2.7'
+	Check 'Generate' → 'Generate' is enabled
+	Tap recent task button → Enter 'Text to Video' Recent tasks
+	Check the title → Show 'Text to Video'
+	Check the order of the cards → Cards are newest first
+	Check the tag of the first card → Show 'Wan 2.7'
+	Check the other tags → Each tag is a model of the model list
+	Check the tags and 'View' → No tag overlaps 'View'
+	Check the card heights → Every card is equally tall
+	Tap 'View' on the first card → Enter result page
+	Tap back button → Back to 'Text to Video' Recent tasks
+	Tap back button → Back to 'Text to Video' page
+	Tap home button → Back to 'Home' tab
+	Scroll to 'AI-Powered Creation' → Show 'AI-Powered Creation'
+	Check the cards of 'AI-Powered Creation' → Show a 'Text to Image' card

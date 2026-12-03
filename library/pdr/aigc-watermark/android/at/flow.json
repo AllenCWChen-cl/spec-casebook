@@ -1,0 +1,3740 @@
+{
+ "feature": "aigc_watermark",
+ "title": "AIGC Watermark",
+ "classes": [
+  {
+   "title": "AIGC Watermark switch as a Free user from launcher",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap \"Remove AIGC Watermark\" switch",
+     "expect": "Switch turns On",
+     "cases": [
+      "TC-006"
+     ]
+    },
+    {
+     "action": "Check for a paywall",
+     "expect": "No paywall, upgrade or sign-in page",
+     "cases": [
+      "TC-006"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Check \"Remove AIGC Watermark\"",
+     "expect": "Switch is On",
+     "cases": [
+      "TC-006"
+     ]
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    }
+   ]
+  },
+  {
+   "title": "AIGC Watermark on My Artwork results from launcher AI Magic",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"Text to Image\"",
+     "expect": "Enter \"Text to Image\""
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Tap the settings row",
+     "expect": "Show the settings panel"
+    },
+    {
+     "action": "Select \"9:16\"",
+     "expect": "\"9:16\" is selected"
+    },
+    {
+     "action": "Tap \"Apply\"",
+     "expect": "Settings panel closes"
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"Generate image ~ 3\""
+    },
+    {
+     "action": "Tap \"Generate image\"",
+     "expect": "Generation starts"
+    },
+    {
+     "action": "Wait for the image",
+     "expect": "Show the result with download button"
+    },
+    {
+     "action": "Tap download button",
+     "expect": "A new image is saved"
+    },
+    {
+     "action": "Check the saved image",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-009",
+      "TC-050"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-009",
+      "TC-050"
+     ]
+    },
+    {
+     "action": "Check the label artwork",
+     "expect": "Dark rounded square with white \"AI\"",
+     "cases": [
+      "TC-009"
+     ]
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"My Artwork\"",
+     "expect": "Enter My Artwork"
+    },
+    {
+     "action": "Scroll to \"AI Art\"",
+     "expect": "Show the \"AI Art\" row"
+    },
+    {
+     "action": "Tap the first \"AI Art\" tile",
+     "expect": "Show its images"
+    },
+    {
+     "action": "Tap the newest image",
+     "expect": "Enter the image viewer"
+    },
+    {
+     "action": "Tap download button",
+     "expect": "A new image is saved"
+    },
+    {
+     "action": "Check the saved image",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-047"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-047"
+     ]
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"My Artwork\"",
+     "expect": "Enter My Artwork"
+    },
+    {
+     "action": "Scroll to \"Image to Video\"",
+     "expect": "Show the \"Image to Video\" row"
+    },
+    {
+     "action": "Tap the first \"Image to Video\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-021"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-021"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-021"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Video Edit by Chat\"",
+     "expect": "Show the \"Video Edit by Chat\" row"
+    },
+    {
+     "action": "Tap the first \"Video Edit by Chat\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-018"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-018"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-018"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Cinematic Reel Creator\"",
+     "expect": "Show the \"Cinematic Reel Creator\" row"
+    },
+    {
+     "action": "Tap the first \"Cinematic Reel Creator\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\" in Quick actions",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-024"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-024"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-024"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Character Motion Swap\"",
+     "expect": "Show the \"Character Motion Swap\" row"
+    },
+    {
+     "action": "Tap the first \"Character Motion Swap\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-027"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-027"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-027"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"AI Anime Video\"",
+     "expect": "Show the \"AI Anime Video\" row"
+    },
+    {
+     "action": "Tap the first \"AI Anime Video\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-039"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-039"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-039"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Talking Avatar\"",
+     "expect": "Show the \"Talking Avatar\" row"
+    },
+    {
+     "action": "Tap the first \"Talking Avatar\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-042"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-042"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-042"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Text to Video\"",
+     "expect": "Show the \"Text to Video\" row"
+    },
+    {
+     "action": "Tap the first \"Text to Video\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the second newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video's shape",
+     "expect": "Portrait 9:16"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-012"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-012"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-012"
+     ]
+    },
+    {
+     "action": "Check the middle and last frames",
+     "expect": "No AI label",
+     "cases": [
+      "TC-012"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video's shape",
+     "expect": "Landscape 16:9"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-013",
+      "TC-036"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-013",
+      "TC-036"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-013",
+      "TC-036"
+     ]
+    },
+    {
+     "action": "Check the middle and last frames",
+     "expect": "No AI label",
+     "cases": [
+      "TC-013"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Tap \"Home\" tab",
+     "expect": "Show the Home tab"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as On",
+     "expect": "Switch is On"
+    },
+    {
+     "action": "Tap \"My Artwork\" in Menu",
+     "expect": "Enter My Artwork"
+    },
+    {
+     "action": "Scroll to \"Text to Image\"",
+     "expect": "Show the \"Text to Image\" row"
+    },
+    {
+     "action": "Tap the first \"Text to Image\" tile",
+     "expect": "Show its images"
+    },
+    {
+     "action": "Tap the newest image",
+     "expect": "Enter the image viewer"
+    },
+    {
+     "action": "Tap download button",
+     "expect": "A new image is saved"
+    },
+    {
+     "action": "Check the saved image",
+     "expect": "No AI label",
+     "cases": [
+      "TC-051",
+      "TC-121"
+     ]
+    },
+    {
+     "action": "Read its Content Credentials",
+     "expect": "One valid C2PA manifest",
+     "cases": [
+      "TC-121"
+     ]
+    },
+    {
+     "action": "Check the signer",
+     "expect": "Signer is \"CyberLink\"",
+     "cases": [
+      "TC-121"
+     ]
+    },
+    {
+     "action": "Check the ingredients",
+     "expect": "No provider manifest and no ingredient",
+     "cases": [
+      "TC-121"
+     ]
+    },
+    {
+     "action": "Check the source type",
+     "expect": "Marked as AI-generated",
+     "cases": [
+      "TC-121"
+     ]
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"My Artwork\"",
+     "expect": "Enter My Artwork"
+    },
+    {
+     "action": "Scroll to \"AI Art\"",
+     "expect": "Show the \"AI Art\" row"
+    },
+    {
+     "action": "Tap the first \"AI Art\" tile",
+     "expect": "Show its images"
+    },
+    {
+     "action": "Tap the newest image",
+     "expect": "Enter the image viewer"
+    },
+    {
+     "action": "Tap download button",
+     "expect": "A new image is saved"
+    },
+    {
+     "action": "Check the saved image",
+     "expect": "No AI label",
+     "cases": [
+      "TC-048"
+     ]
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"My Artwork\"",
+     "expect": "Enter My Artwork"
+    },
+    {
+     "action": "Scroll to \"Image to Video\"",
+     "expect": "Show the \"Image to Video\" row"
+    },
+    {
+     "action": "Tap the first \"Image to Video\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-022",
+      "TC-122"
+     ]
+    },
+    {
+     "action": "Read its Content Credentials",
+     "expect": "One valid C2PA manifest",
+     "cases": [
+      "TC-122"
+     ]
+    },
+    {
+     "action": "Check the signer",
+     "expect": "Signer is \"CyberLink\"",
+     "cases": [
+      "TC-122"
+     ]
+    },
+    {
+     "action": "Check the ingredients",
+     "expect": "No provider manifest and no ingredient",
+     "cases": [
+      "TC-122"
+     ]
+    },
+    {
+     "action": "Check the source type",
+     "expect": "Marked as AI-generated",
+     "cases": [
+      "TC-122"
+     ]
+    },
+    {
+     "action": "Compare it with the switch-Off save",
+     "expect": "Same picture outside the label",
+     "cases": [
+      "TC-021"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Video Edit by Chat\"",
+     "expect": "Show the \"Video Edit by Chat\" row"
+    },
+    {
+     "action": "Tap the first \"Video Edit by Chat\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-019"
+     ]
+    },
+    {
+     "action": "Compare it with the switch-Off save",
+     "expect": "Same picture outside the label",
+     "cases": [
+      "TC-018"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Cinematic Reel Creator\"",
+     "expect": "Show the \"Cinematic Reel Creator\" row"
+    },
+    {
+     "action": "Tap the first \"Cinematic Reel Creator\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\" in Quick actions",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-025"
+     ]
+    },
+    {
+     "action": "Compare it with the switch-Off save",
+     "expect": "Same picture outside the label",
+     "cases": [
+      "TC-024"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Character Motion Swap\"",
+     "expect": "Show the \"Character Motion Swap\" row"
+    },
+    {
+     "action": "Tap the first \"Character Motion Swap\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-028"
+     ]
+    },
+    {
+     "action": "Compare it with the switch-Off save",
+     "expect": "Same picture outside the label",
+     "cases": [
+      "TC-027"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"AI Anime Video\"",
+     "expect": "Show the \"AI Anime Video\" row"
+    },
+    {
+     "action": "Tap the first \"AI Anime Video\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-040"
+     ]
+    },
+    {
+     "action": "Compare it with the switch-Off save",
+     "expect": "Same picture outside the label",
+     "cases": [
+      "TC-039"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Talking Avatar\"",
+     "expect": "Show the \"Talking Avatar\" row"
+    },
+    {
+     "action": "Tap the first \"Talking Avatar\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-043"
+     ]
+    },
+    {
+     "action": "Compare it with the switch-Off save",
+     "expect": "Same picture outside the label",
+     "cases": [
+      "TC-042"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Scroll to \"Text to Video\"",
+     "expect": "Show the \"Text to Video\" row"
+    },
+    {
+     "action": "Tap the first \"Text to Video\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-037"
+     ]
+    },
+    {
+     "action": "Compare it with the switch-Off save",
+     "expect": "Same picture outside the label",
+     "cases": [
+      "TC-036"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to My Artwork"
+    },
+    {
+     "action": "Tap \"Home\" tab",
+     "expect": "Show the Home tab"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    }
+   ]
+  },
+  {
+   "title": "AIGC Watermark on AI music from launcher",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"New Project\" button",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a video",
+     "expect": "Video selected"
+    },
+    {
+     "action": "Tap \"Next\" button",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap \"Add Music\" button",
+     "expect": "Enter the music library"
+    },
+    {
+     "action": "Tap \"AI Music Generator\" tab",
+     "expect": "Show \"AI Music Generator\""
+    },
+    {
+     "action": "Tap recent task button",
+     "expect": "Enter \"My AI Music\""
+    },
+    {
+     "action": "Tap \"+\" on the newest song",
+     "expect": "Enter \"Select Range\""
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Song is on the timeline"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-061"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-061"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-061"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-061"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as On",
+     "expect": "Switch is On"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"AI Music Generator\"",
+     "expect": "Enter \"AI Music Generator\""
+    },
+    {
+     "action": "Select \"Christmas\"",
+     "expect": "\"Christmas\" is selected"
+    },
+    {
+     "action": "Select \"Euphoric\"",
+     "expect": "\"Euphoric\" is selected"
+    },
+    {
+     "action": "Select \"Comedy\"",
+     "expect": "\"Comedy\" is selected"
+    },
+    {
+     "action": "Check \"Generate for\" button",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-063"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to AI Magic"
+    },
+    {
+     "action": "Tap \"Home\" tab",
+     "expect": "Show the Home tab"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"AI Music Generator\"",
+     "expect": "Enter \"AI Music Generator\""
+    },
+    {
+     "action": "Select \"Christmas\"",
+     "expect": "\"Christmas\" is selected"
+    },
+    {
+     "action": "Select \"Euphoric\"",
+     "expect": "\"Euphoric\" is selected"
+    },
+    {
+     "action": "Select \"Comedy\"",
+     "expect": "\"Comedy\" is selected"
+    },
+    {
+     "action": "Check \"Generate for\" button",
+     "expect": "Button is enabled"
+    },
+    {
+     "action": "Tap \"Generate for\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Check \"Don’t show again\"",
+     "expect": "Check box is not ticked",
+     "cases": [
+      "TC-057"
+     ]
+    },
+    {
+     "action": "Tap \"Cancel\" in the dialog",
+     "expect": "Dialog closes, nothing is generated"
+    }
+   ]
+  },
+  {
+   "title": "AIGC Watermark on export of saved AI projects from launcher",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Text to Speech project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-065"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-065"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-065"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-065"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Voice Changer project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-068"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-068"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-068"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-068"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Anime project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-071"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-071"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-071"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-071"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Cartoon project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-074"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-074"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-074"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-074"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Sketch project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-077"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-077"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-077"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-077"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Home\" tab",
+     "expect": "Show the Home tab"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as On",
+     "expect": "Switch is On"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Text to Speech project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-066"
+     ]
+    },
+    {
+     "action": "Check the AIGC dialog",
+     "expect": "No \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-066"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-066"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Voice Changer project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-069"
+     ]
+    },
+    {
+     "action": "Check the AIGC dialog",
+     "expect": "No \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-069"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-069"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Anime project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-072"
+     ]
+    },
+    {
+     "action": "Check the AIGC dialog",
+     "expect": "No \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-072"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-072"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Cartoon project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-075"
+     ]
+    },
+    {
+     "action": "Check the AIGC dialog",
+     "expect": "No \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-075"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-075"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Project\" tab",
+     "expect": "Show the projects"
+    },
+    {
+     "action": "Tap the AI Sketch project",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-078"
+     ]
+    },
+    {
+     "action": "Check the AIGC dialog",
+     "expect": "No \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-078"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0, 1.9 and 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-078"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Home\" tab",
+     "expect": "Show the Home tab"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Check the preview with the switch On",
+     "expect": "No AI label in the preview",
+     "cases": [
+      "TC-066",
+      "TC-069",
+      "TC-072",
+      "TC-075",
+      "TC-078"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AIGC Watermark entries from launcher",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap shortcut \"Video Edit by Chat\"",
+     "expect": "Enter \"Video Edit by Chat\"",
+     "cases": [
+      "TC-163"
+     ]
+    },
+    {
+     "action": "Tap the model picker",
+     "expect": "Show the models"
+    },
+    {
+     "action": "Select \"PixVerse V6\"",
+     "expect": "\"PixVerse V6\" is selected"
+    },
+    {
+     "action": "Tap \"Import a Video\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a video",
+     "expect": "Enter the trim page"
+    },
+    {
+     "action": "Tap \"Next\"",
+     "expect": "Back to \"Video Edit by Chat\""
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check \"Generate Video\"",
+     "expect": "Button is enabled with a price",
+     "cases": [
+      "TC-163"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"My Artwork\"",
+     "expect": "Enter My Artwork"
+    },
+    {
+     "action": "Scroll to \"AI Art\"",
+     "expect": "Show the \"AI Art\" row"
+    },
+    {
+     "action": "Tap the first \"AI Art\" tile",
+     "expect": "Show its images"
+    },
+    {
+     "action": "Tap the newest image",
+     "expect": "Enter the image viewer"
+    },
+    {
+     "action": "Tap image to video button",
+     "expect": "Enter \"Image to Video\" with the image",
+     "cases": [
+      "TC-193"
+     ]
+    },
+    {
+     "action": "Select \"Vidu Q2\"",
+     "expect": "\"Vidu Q2\" is selected"
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check \"Generate\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-193"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to the image viewer"
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Tap \"My Artwork\" in Menu",
+     "expect": "Enter My Artwork",
+     "cases": [
+      "TC-366"
+     ]
+    },
+    {
+     "action": "Scroll to \"Image to Video\"",
+     "expect": "Show the \"Image to Video\" row"
+    },
+    {
+     "action": "Tap the first \"Image to Video\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-366"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-366"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-366"
+     ]
+    },
+    {
+     "action": "Read its Content Credentials",
+     "expect": "One valid C2PA manifest",
+     "cases": [
+      "TC-366"
+     ]
+    },
+    {
+     "action": "Check the signer",
+     "expect": "Signer is \"CyberLink\"",
+     "cases": [
+      "TC-366"
+     ]
+    },
+    {
+     "action": "Check the ingredients",
+     "expect": "No provider manifest and no ingredient",
+     "cases": [
+      "TC-366"
+     ]
+    },
+    {
+     "action": "Check the source type",
+     "expect": "Marked as AI-generated",
+     "cases": [
+      "TC-366"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"Mine\" tab",
+     "expect": "Show the Mine tab"
+    },
+    {
+     "action": "Tap \"My Artwork\"",
+     "expect": "Enter My Artwork",
+     "cases": [
+      "TC-370"
+     ]
+    },
+    {
+     "action": "Scroll to \"Image to Video\"",
+     "expect": "Show the \"Image to Video\" row"
+    },
+    {
+     "action": "Tap the first \"Image to Video\" tile",
+     "expect": "Enter its task list"
+    },
+    {
+     "action": "Tap \"View\" on the newest task",
+     "expect": "Enter the result page"
+    },
+    {
+     "action": "Tap \"Save\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the saved video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-370"
+     ]
+    },
+    {
+     "action": "Check the label size",
+     "expect": "Outer box is 12% of the short side",
+     "cases": [
+      "TC-370"
+     ]
+    },
+    {
+     "action": "Check the saved video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-370"
+     ]
+    },
+    {
+     "action": "Read its Content Credentials",
+     "expect": "One valid C2PA manifest",
+     "cases": [
+      "TC-370"
+     ]
+    },
+    {
+     "action": "Check the signer",
+     "expect": "Signer is \"CyberLink\"",
+     "cases": [
+      "TC-370"
+     ]
+    },
+    {
+     "action": "Check the ingredients",
+     "expect": "No provider manifest and no ingredient",
+     "cases": [
+      "TC-370"
+     ]
+    },
+    {
+     "action": "Check the source type",
+     "expect": "Marked as AI-generated",
+     "cases": [
+      "TC-370"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to the task list"
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"AI Cartoon\"",
+     "expect": "Enter \"AI Cartoon\"",
+     "cases": [
+      "TC-283"
+     ]
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Enter the style panel"
+    },
+    {
+     "action": "Select \"Police\"",
+     "expect": "Style is applied to the photo",
+     "cases": [
+      "TC-283"
+     ]
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Enter timeline with the styled photo",
+     "cases": [
+      "TC-283"
+     ]
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"My Artwork\"",
+     "expect": "Enter My Artwork"
+    },
+    {
+     "action": "Read the categories",
+     "expect": "Show the My Artwork rows"
+    },
+    {
+     "action": "Tap \"Home\" tab",
+     "expect": "Show the Home tab"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"AI Sketch\"",
+     "expect": "Enter \"AI Sketch\"",
+     "cases": [
+      "TC-289"
+     ]
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Enter the style panel"
+    },
+    {
+     "action": "Select \"Oil Painting\"",
+     "expect": "Style is applied to the photo",
+     "cases": [
+      "TC-289"
+     ]
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Enter timeline with the styled photo",
+     "cases": [
+      "TC-289"
+     ]
+    },
+    {
+     "action": "Tap home button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"AI Magic\" tab",
+     "expect": "Enter AI Magic"
+    },
+    {
+     "action": "Tap \"My Artwork\"",
+     "expect": "Enter My Artwork"
+    },
+    {
+     "action": "Read the categories",
+     "expect": "Show the My Artwork rows"
+    },
+    {
+     "action": "Tap \"Home\" tab",
+     "expect": "Show the Home tab"
+    },
+    {
+     "action": "Check My Artwork for AI Cartoon",
+     "expect": "Show the \"AI Cartoon\" row",
+     "cases": [
+      "TC-283"
+     ]
+    },
+    {
+     "action": "Check My Artwork for AI Sketch",
+     "expect": "Show the \"AI Sketch\" row",
+     "cases": [
+      "TC-289"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AIGC Watermark entries from timeline",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"New Project\" button",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a video",
+     "expect": "Video selected"
+    },
+    {
+     "action": "Tap \"Next\" button",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap import button",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Switch to \"Photo\" tab",
+     "expect": "Show photos"
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Photo selected"
+    },
+    {
+     "action": "Tap \"Next\" button",
+     "expect": "Photo added to the main track"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show the overlay menu"
+    },
+    {
+     "action": "Tap \"Photo\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Overlay photo added"
+    },
+    {
+     "action": "Tap \"Overlay\"",
+     "expect": "Show the overlay menu"
+    },
+    {
+     "action": "Tap \"Video\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a video",
+     "expect": "Overlay video added"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"Video Edit by Chat\"",
+     "expect": "Enter \"Video Edit by Chat\"",
+     "cases": [
+      "TC-169"
+     ]
+    },
+    {
+     "action": "Tap the model picker",
+     "expect": "Show the models"
+    },
+    {
+     "action": "Select \"PixVerse V6\"",
+     "expect": "\"PixVerse V6\" is selected"
+    },
+    {
+     "action": "Tap \"Import a Video\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a video",
+     "expect": "Enter the trim page"
+    },
+    {
+     "action": "Tap \"Next\"",
+     "expect": "Back to \"Video Edit by Chat\""
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check \"Generate Video\"",
+     "expect": "Button is enabled with a price",
+     "cases": [
+      "TC-169"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the main video",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Video Edit by Chat\"",
+     "expect": "Enter \"Video Edit by Chat\"",
+     "cases": [
+      "TC-175"
+     ]
+    },
+    {
+     "action": "Tap the model picker",
+     "expect": "Show the models"
+    },
+    {
+     "action": "Select \"PixVerse V6\"",
+     "expect": "\"PixVerse V6\" is selected"
+    },
+    {
+     "action": "Tap \"Import a Video\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a video",
+     "expect": "Enter the trim page"
+    },
+    {
+     "action": "Tap \"Next\"",
+     "expect": "Back to \"Video Edit by Chat\""
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check \"Generate Video\"",
+     "expect": "Button is enabled with a price",
+     "cases": [
+      "TC-175"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the overlay video",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Video Edit by Chat\"",
+     "expect": "Enter \"Video Edit by Chat\"",
+     "cases": [
+      "TC-181"
+     ]
+    },
+    {
+     "action": "Tap the model picker",
+     "expect": "Show the models"
+    },
+    {
+     "action": "Select \"PixVerse V6\"",
+     "expect": "\"PixVerse V6\" is selected"
+    },
+    {
+     "action": "Tap \"Import a Video\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a video",
+     "expect": "Enter the trim page"
+    },
+    {
+     "action": "Tap \"Next\"",
+     "expect": "Back to \"Video Edit by Chat\""
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check \"Generate Video\"",
+     "expect": "Button is enabled with a price",
+     "cases": [
+      "TC-181"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"Image to Video\"",
+     "expect": "Enter \"Image to Video\"",
+     "cases": [
+      "TC-187"
+     ]
+    },
+    {
+     "action": "Tap the image box",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Photo is in the image box"
+    },
+    {
+     "action": "Select \"Vidu Q2\"",
+     "expect": "\"Vidu Q2\" is selected"
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check \"Generate\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-187"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"Cinematic Reel Creator\"",
+     "expect": "Enter \"Cinematic Reel Creator\"",
+     "cases": [
+      "TC-199"
+     ]
+    },
+    {
+     "action": "Tap \"Import a photo\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Photo is imported"
+    },
+    {
+     "action": "Check \"Generate\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-199"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the main photo",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Cinematic Reel Creator\"",
+     "expect": "Enter \"Cinematic Reel Creator\"",
+     "cases": [
+      "TC-205"
+     ]
+    },
+    {
+     "action": "Tap \"Import a photo\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Photo is imported"
+    },
+    {
+     "action": "Check \"Generate\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-205"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the overlay photo",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Cinematic Reel Creator\"",
+     "expect": "Enter \"Cinematic Reel Creator\"",
+     "cases": [
+      "TC-211"
+     ]
+    },
+    {
+     "action": "Tap \"Import a photo\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Photo is imported"
+    },
+    {
+     "action": "Check \"Generate\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-211"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"Text to Video\"",
+     "expect": "Enter \"Text to Video\"",
+     "cases": [
+      "TC-229"
+     ]
+    },
+    {
+     "action": "Tap the model picker",
+     "expect": "Show the models"
+    },
+    {
+     "action": "Select \"Veo 3.1\"",
+     "expect": "\"Veo 3.1\" is selected"
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check \"Generate\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-229"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the main video",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Effects\"",
+     "expect": "Show the effects"
+    },
+    {
+     "action": "Tap \"AI Anime Video\"",
+     "expect": "Enter \"AI Anime Video\"",
+     "cases": [
+      "TC-235"
+     ]
+    },
+    {
+     "action": "Select \"Vivid\"",
+     "expect": "\"Vivid\" is selected"
+    },
+    {
+     "action": "Tap \"Try It Now\"",
+     "expect": "Show the length options"
+    },
+    {
+     "action": "Check \"Generate for\"",
+     "expect": "Button shows a price",
+     "cases": [
+      "TC-235"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the overlay video",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Effects\"",
+     "expect": "Show the effects"
+    },
+    {
+     "action": "Tap \"AI Anime Video\"",
+     "expect": "Enter \"AI Anime Video\"",
+     "cases": [
+      "TC-241"
+     ]
+    },
+    {
+     "action": "Select \"Vivid\"",
+     "expect": "\"Vivid\" is selected"
+    },
+    {
+     "action": "Tap \"Try It Now\"",
+     "expect": "Show the length options"
+    },
+    {
+     "action": "Check \"Generate for\"",
+     "expect": "Button shows a price",
+     "cases": [
+      "TC-241"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"Talking Avatar\"",
+     "expect": "Enter \"Talking Avatar\"",
+     "cases": [
+      "TC-247"
+     ]
+    },
+    {
+     "action": "Tap \"Continue\"",
+     "expect": "Show the script box"
+    },
+    {
+     "action": "Input the script",
+     "expect": "Script is shown"
+    },
+    {
+     "action": "Tap \"Next\" on the keyboard bar",
+     "expect": "Script is kept"
+    },
+    {
+     "action": "Check \"Generate for\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-247"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"AI Art\"",
+     "expect": "Enter \"AI Art\"",
+     "cases": [
+      "TC-259"
+     ]
+    },
+    {
+     "action": "Select \"Baby Face\"",
+     "expect": "\"Baby Face\" is selected"
+    },
+    {
+     "action": "Tap \"Import a photo\"",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a photo",
+     "expect": "Photo is imported"
+    },
+    {
+     "action": "Check \"Generate for\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-259"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"Text to Image\"",
+     "expect": "Enter \"Text to Image\"",
+     "cases": [
+      "TC-265"
+     ]
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"Generate image ~ 3\"",
+     "cases": [
+      "TC-265"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the main photo",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Tools\"",
+     "expect": "Show the \"Tools\" tools"
+    },
+    {
+     "action": "Tap \"Text to Image\"",
+     "expect": "Enter \"Text to Image\"",
+     "cases": [
+      "TC-271"
+     ]
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"Generate image ~ 3\"",
+     "cases": [
+      "TC-271"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the overlay photo",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Tools\"",
+     "expect": "Show the \"Tools\" tools"
+    },
+    {
+     "action": "Tap \"Text to Image\"",
+     "expect": "Enter \"Text to Image\"",
+     "cases": [
+      "TC-277"
+     ]
+    },
+    {
+     "action": "Input the prompt",
+     "expect": "Prompt is shown"
+    },
+    {
+     "action": "Check the price",
+     "expect": "Show \"Generate image ~ 3\"",
+     "cases": [
+      "TC-277"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"Text\"",
+     "expect": "Show the text tools"
+    },
+    {
+     "action": "Tap \"Text to Speech\"",
+     "expect": "Enter \"Text to Speech\"",
+     "cases": [
+      "TC-295"
+     ]
+    },
+    {
+     "action": "Input the text",
+     "expect": "Text is shown"
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Enter \"Select Voice\""
+    },
+    {
+     "action": "Select \"Sophie\"",
+     "expect": "\"Sophie\" is selected"
+    },
+    {
+     "action": "Check \"Generate voice\"",
+     "expect": "Show \"Generate voice for ~ 2\"",
+     "cases": [
+      "TC-295"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"Text to Speech\"",
+     "expect": "Enter \"Text to Speech\"",
+     "cases": [
+      "TC-301"
+     ]
+    },
+    {
+     "action": "Input the text",
+     "expect": "Text is shown"
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Enter \"Select Voice\""
+    },
+    {
+     "action": "Select \"Sophie\"",
+     "expect": "\"Sophie\" is selected"
+    },
+    {
+     "action": "Check \"Generate voice\"",
+     "expect": "Show \"Generate voice for ~ 2\"",
+     "cases": [
+      "TC-301"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"Text\"",
+     "expect": "Show the text tools"
+    },
+    {
+     "action": "Tap \"Add Text\"",
+     "expect": "Show the title editor"
+    },
+    {
+     "action": "Input the title",
+     "expect": "Title is on the timeline"
+    },
+    {
+     "action": "Tap \"Text to Speech\" in the text toolbar",
+     "expect": "Enter \"Select Voice\"",
+     "cases": [
+      "TC-307"
+     ]
+    },
+    {
+     "action": "Check \"Generate voice\"",
+     "expect": "Show \"Generate voice for ~ 2\"",
+     "cases": [
+      "TC-307"
+     ]
+    },
+    {
+     "action": "Press back",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap undo button",
+     "expect": "The title is removed"
+    },
+    {
+     "action": "Tap \"Audio\"",
+     "expect": "Show the audio tools"
+    },
+    {
+     "action": "Tap \"AI Voice Changer\"",
+     "expect": "Enter \"AI Voice Changer\"",
+     "cases": [
+      "TC-313"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "Show the professional voices"
+    },
+    {
+     "action": "Select \"Jill\"",
+     "expect": "\"Jill\" is selected"
+    },
+    {
+     "action": "Tap \"Apply\"",
+     "expect": "Show \"Applied\"",
+     "cases": [
+      "TC-313"
+     ]
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-313"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-313"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-313"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-313"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap undo button",
+     "expect": "The AI effect is removed"
+    },
+    {
+     "action": "Tap the overlay video",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Audio Tools\"",
+     "expect": "Show the audio tools"
+    },
+    {
+     "action": "Tap \"AI Voice Changer\"",
+     "expect": "Enter \"AI Voice Changer\"",
+     "cases": [
+      "TC-319"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "Show the professional voices"
+    },
+    {
+     "action": "Select \"Kathleen\"",
+     "expect": "\"Kathleen\" is selected"
+    },
+    {
+     "action": "Tap \"Apply\"",
+     "expect": "Show \"Applied\"",
+     "cases": [
+      "TC-319"
+     ]
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-319"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-319"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-319"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-319"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap undo button",
+     "expect": "The AI effect is removed"
+    },
+    {
+     "action": "Tap the overlay photo",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Portrait\"",
+     "expect": "Show the portrait tools"
+    },
+    {
+     "action": "Tap \"AI Style Transfer\"",
+     "expect": "Enter \"AI Style Transfer\"",
+     "cases": [
+      "TC-331"
+     ]
+    },
+    {
+     "action": "Tap \"AI Cartoon\" tab",
+     "expect": "Show the AI Cartoon styles"
+    },
+    {
+     "action": "Select \"Elf\"",
+     "expect": "Style is applied to the photo",
+     "cases": [
+      "TC-331"
+     ]
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-331"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-331"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-331"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-331"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap undo button",
+     "expect": "The AI effect is removed"
+    },
+    {
+     "action": "Tap the overlay photo",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Portrait\"",
+     "expect": "Show the portrait tools"
+    },
+    {
+     "action": "Tap \"AI Style Transfer\"",
+     "expect": "Enter \"AI Style Transfer\"",
+     "cases": [
+      "TC-337"
+     ]
+    },
+    {
+     "action": "Tap \"AI Sketch\" tab",
+     "expect": "Show the AI Sketch styles"
+    },
+    {
+     "action": "Select \"Oil Painting\"",
+     "expect": "Style is applied to the photo",
+     "cases": [
+      "TC-337"
+     ]
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-337"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-337"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-337"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-337"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap undo button",
+     "expect": "The AI effect is removed"
+    },
+    {
+     "action": "Tap \"Audio\"",
+     "expect": "Show the audio menu"
+    },
+    {
+     "action": "Tap \"Music\"",
+     "expect": "Enter the music library"
+    },
+    {
+     "action": "Tap \"My Audio Sources\"",
+     "expect": "Show the audio folders"
+    },
+    {
+     "action": "Tap \"Voice Recorder\"",
+     "expect": "Show the recordings"
+    },
+    {
+     "action": "Tap \"+\" on the first recording",
+     "expect": "Recording added to the audio track"
+    },
+    {
+     "action": "Tap the recording",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Talking Avatar\"",
+     "expect": "Enter \"Talking Avatar\"",
+     "cases": [
+      "TC-253"
+     ]
+    },
+    {
+     "action": "Tap \"Continue\"",
+     "expect": "Show the voice step"
+    },
+    {
+     "action": "Check \"Generate for\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-253"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap the recording",
+     "expect": "Show its toolbar"
+    },
+    {
+     "action": "Tap \"Audio Tools\"",
+     "expect": "Show the audio tools"
+    },
+    {
+     "action": "Tap \"AI Voice Changer\"",
+     "expect": "Enter \"AI Voice Changer\"",
+     "cases": [
+      "TC-325"
+     ]
+    },
+    {
+     "action": "Tap \"Professional\"",
+     "expect": "Show the professional voices"
+    },
+    {
+     "action": "Select \"Margaret\"",
+     "expect": "\"Margaret\" is selected"
+    },
+    {
+     "action": "Tap \"Apply\"",
+     "expect": "Show \"Applied\"",
+     "cases": [
+      "TC-325"
+     ]
+    },
+    {
+     "action": "Tap confirm button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap play button",
+     "expect": "Preview plays from 0:00"
+    },
+    {
+     "action": "Tap \"Export\"",
+     "expect": "Pop up \"AIGC Watermark\" dialog",
+     "cases": [
+      "TC-325"
+     ]
+    },
+    {
+     "action": "Tap \"Export\" in the dialog",
+     "expect": "Enter the Produce sheet",
+     "cases": [
+      "TC-325"
+     ]
+    },
+    {
+     "action": "Tap \"Produce\"",
+     "expect": "Show \"Saved to Gallery\""
+    },
+    {
+     "action": "Check the gallery",
+     "expect": "A new video is saved"
+    },
+    {
+     "action": "Check the exported video at 0.0 s and 1.9 s",
+     "expect": "AI label at the top-left",
+     "cases": [
+      "TC-325"
+     ]
+    },
+    {
+     "action": "Check the exported video at 2.1 s",
+     "expect": "No AI label",
+     "cases": [
+      "TC-325"
+     ]
+    },
+    {
+     "action": "Tap \"Done\"",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap undo button",
+     "expect": "The AI effect is removed"
+    },
+    {
+     "action": "Check the preview with the switch Off",
+     "expect": "AI label at the top-left for 2 s",
+     "cases": [
+      "TC-313",
+      "TC-319",
+      "TC-325",
+      "TC-331",
+      "TC-337"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "AIGC Watermark music entries from timeline",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Set \"Remove AIGC Watermark\" as Off",
+     "expect": "Switch is Off"
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to launcher"
+    },
+    {
+     "action": "Tap \"New Project\" button",
+     "expect": "Enter media picker"
+    },
+    {
+     "action": "Select a video",
+     "expect": "Video selected"
+    },
+    {
+     "action": "Tap \"Next\" button",
+     "expect": "Enter timeline"
+    },
+    {
+     "action": "Tap \"Audio\"",
+     "expect": "Show the Audio tools"
+    },
+    {
+     "action": "Tap \"AI Music Generator\"",
+     "expect": "Enter \"AI Music Generator\"",
+     "cases": [
+      "TC-343"
+     ]
+    },
+    {
+     "action": "Select \"Ambient\"",
+     "expect": "\"Ambient\" is selected"
+    },
+    {
+     "action": "Check \"Generate for\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-343"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"AI Magic\"",
+     "expect": "Show the AI Magic tools"
+    },
+    {
+     "action": "Tap \"AI Music Generator\"",
+     "expect": "Enter \"AI Music Generator\"",
+     "cases": [
+      "TC-351"
+     ]
+    },
+    {
+     "action": "Select \"Ambient\"",
+     "expect": "\"Ambient\" is selected"
+    },
+    {
+     "action": "Check \"Generate for\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-351"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    },
+    {
+     "action": "Tap \"Audio\"",
+     "expect": "Show the Audio tools"
+    },
+    {
+     "action": "Tap \"Music\"",
+     "expect": "Enter the music library"
+    },
+    {
+     "action": "Tap \"AI Music Generator\" tab",
+     "expect": "Enter \"AI Music Generator\"",
+     "cases": [
+      "TC-359"
+     ]
+    },
+    {
+     "action": "Select \"Ambient\"",
+     "expect": "\"Ambient\" is selected"
+    },
+    {
+     "action": "Check \"Generate for\"",
+     "expect": "Button is enabled",
+     "cases": [
+      "TC-359"
+     ]
+    },
+    {
+     "action": "Tap back button",
+     "expect": "Back to timeline"
+    }
+   ]
+  },
+  {
+   "title": "AIGC Watermark default after clearing app data",
+   "steps": [
+    {
+     "action": "Launch AP",
+     "expect": "Enter launcher"
+    },
+    {
+     "action": "Tap menu button",
+     "expect": "Enter Menu"
+    },
+    {
+     "action": "Tap \"Sign in to CyberLink\"",
+     "expect": "Show the sign-in choices"
+    },
+    {
+     "action": "Sign in with the phone's Google account",
+     "expect": "Show \"Continue\""
+    },
+    {
+     "action": "Tap \"Continue\"",
+     "expect": "Back to Menu signed in"
+    },
+    {
+     "action": "Scroll to \"Remove AIGC Watermark\"",
+     "expect": "Show \"Remove AIGC Watermark\" switch"
+    },
+    {
+     "action": "Check \"Remove AIGC Watermark\"",
+     "expect": "Switch is Off",
+     "cases": [
+      "TC-008"
+     ]
+    }
+   ]
+  }
+ ],
+ "partial": [
+  {
+   "case": "TC-009",
+   "why": "The label’s artwork is checked as a dark square with white glyphs in the corner; its details (the bracket frame, the sparkle at the top right) are not compared with the design"
+  },
+  {
+   "case": "TC-057",
+   "why": "The walk opens the dialog with 「Generate for ◆」 and cancels it; what follows 「Generate」 in the dialog (the dialog closing, the 「Generating...」 popup with a percentage and 「Go to My AI Music」) is not checked, since the checklist’s one generation is Text to Image from AI Magic (TC-009). On 16.9.0 the first tap already generates (DRA262611P0229), so the run spends 5 credits there until it is fixed"
+  },
+  {
+   "case": "TC-061",
+   "why": "No spoken clip at the start is a judgement by ear, not checked; the project holds the AT material’s non-AI video instead of a non-AI photo (the AT repo’s fixed editor steps)"
+  },
+  {
+   "case": "TC-063",
+   "why": "With the switch On the walk stops before 「Generate for ◆」 (button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: no AIGC dialog and the generation starting at once after the tap; the song’s lack of a spoken clip is a judgement by ear"
+  },
+  {
+   "case": "TC-163",
+   "why": "From the Launcher 「Video Edit by Chat」 big shortcut the walk stops before 「Generate Video」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit equal to the price on the button, where the result lands from this entry (task list only, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-169",
+   "why": "From Editor › Global › AI Magic the walk stops before 「Generate Video」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit equal to the price on the button, where the result lands from this entry (task list only, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-175",
+   "why": "From the Video toolbar the walk stops before 「Generate Video」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit equal to the price on the button, where the result lands from this entry (task list only, timeline unchanged, the selected clip not replaced) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-181",
+   "why": "From the PIP Video toolbar the walk stops before 「Generate Video」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit equal to the price on the button, where the result lands from this entry (task list only, timeline unchanged, the overlay clip not replaced) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-187",
+   "why": "From Editor › Global › AI Magic the walk stops before 「Generate」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 15 credits, where the result lands from this entry (Image to Video’s task list, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-193",
+   "why": "From the AI Art image’s image-to-video button (reached from My Artwork › AI Art, not from a fresh AI Art result: no AI Art generation in this checklist) the walk stops before 「Generate」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 15 credits, where the result lands from this entry (Image to Video’s task list) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-199",
+   "why": "From Editor › Global › AI Magic the walk stops before 「Generate」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 48 credits, where the result lands from this entry (task list only, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-205",
+   "why": "From the Photo toolbar the walk stops before 「Generate」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 48 credits, where the result lands from this entry (task list only, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-211",
+   "why": "From the PIP Photo toolbar the walk stops before 「Generate」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 48 credits, where the result lands from this entry (task list only, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-229",
+   "why": "From Editor › Global › AI Magic the walk stops before 「Generate」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 28 credits, where the result lands from this entry (Text to Video’s task list, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-235",
+   "why": "From the Video toolbar › Effects the walk stops before 「Generate for ~40」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 40 credits, where the result lands from this entry (task list, completion banner, timeline unchanged) and its My Artwork tile without a label; the trim page and the unused-seconds dialog after the tap are not walked. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-241",
+   "why": "From the PIP Video toolbar › Effects the walk stops before 「Generate for ~40」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 40 credits, where the result lands from this entry (task list, timeline unchanged) and its My Artwork tile without a label; the trim page after the tap is not walked. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-247",
+   "why": "From Editor › Global › AI Magic the walk stops before 「Generate for」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 10 credits, where the result lands from this entry (task list, completion banner, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-253",
+   "why": "From the Audio toolbar the walk stops before 「Generate for」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 10 credits, where the result lands from this entry (task list, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-259",
+   "why": "From Editor › Global › AI Magic the walk stops before 「Generate for」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 6 credits, where the result lands from this entry (AI Art’s own result list, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-265",
+   "why": "From Editor › Global › AI Magic the walk stops before 「Generate image」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 3 credits, where the result lands from this entry (Text to Image’s own result page, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-271",
+   "why": "From the Photo toolbar › Tools the walk stops before 「Generate image」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 3 credits, where the result lands from this entry (Text to Image’s own result page, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-277",
+   "why": "From the PIP Photo toolbar › Tools the walk stops before 「Generate image」 (inputs filled, button enabled), since the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit of 3 credits, where the result lands from this entry (Text to Image’s own result page, timeline unchanged) and its My Artwork tile without a label. The saved file’s label and manifest are the same checks as on My Artwork’s results in the first section"
+  },
+  {
+   "case": "TC-283",
+   "why": "Step 1 is not checked (the panel shows no price and charges nothing); steps 5–8 (Save on its result page, the saved image’s label and manifest) have no step: on 16.9.0 My Artwork has no AI Cartoon row and so no result page (the failing check is the class’s last steps)"
+  },
+  {
+   "case": "TC-289",
+   "why": "Step 1 is not checked (no price, nothing charged); steps 5–8 have no step: on 16.9.0 My Artwork has no AI Sketch row and so no result page (the failing check is the class’s last steps)"
+  },
+  {
+   "case": "TC-295",
+   "why": "The walk stops before 「Generate voice for ◆ 2」, since a voice costs credits and the checklist’s one generation is Text to Image from AI Magic (TC-009); not checked: the debit, where the voice lands (audio track and title), the preview label (Q-10, DRA262611P0322; asserted on the Voice Changer and Style entries), the export dialog and exported label (checked on the saved Text to Speech project, TC-065) and the manifest, which the row only records (Q-13, no expected value)"
+  },
+  {
+   "case": "TC-301",
+   "why": "As TC-295, from Editor › Global › AI Magic › Text to Speech: the walk stops before 「Generate voice for ◆ 2」; the debit, where the voice lands, the preview label, the export and the manifest (Q-13, no expected value) are not checked here"
+  },
+  {
+   "case": "TC-307",
+   "why": "As TC-295, from the Text toolbar on a new title: the walk stops before 「Generate voice for ◆ 2」; the debit, the title shortened to the voice, the preview label, the export and the manifest (Q-13, no expected value) are not checked here"
+  },
+  {
+   "case": "TC-313",
+   "why": "Step 1 (credits taken equal the price) is not asserted: the panel shows no price and charges nothing; step 2 is checked as 「Applied」, not which track holds the voice; step 9 has no expected value (Q-13: the row records the manifest for PM), so the manifest is not asserted"
+  },
+  {
+   "case": "TC-319",
+   "why": "As TC-313 (overlay clip): no price to compare in step 1, the track in step 2 is not asserted, and step 9 has no expected value (Q-13)"
+  },
+  {
+   "case": "TC-325",
+   "why": "As TC-313 (the recording on the audio track): no price to compare in step 1, the track in step 2 is not asserted, and step 9 has no expected value (Q-13)"
+  },
+  {
+   "case": "TC-331",
+   "why": "Step 1 is not asserted (no price, nothing charged); step 2 (the style replaces the overlay photo in place) is checked as the style applied, not the track; step 9 has no expected value (Q-13)"
+  },
+  {
+   "case": "TC-337",
+   "why": "As TC-331 with AI Sketch 「Oil Painting」: no price in step 1, the track in step 2 is not asserted, step 9 has no expected value (Q-13)"
+  },
+  {
+   "case": "TC-343",
+   "why": "From Global › Audio the walk stops before 「Generate for ◆」 (button enabled); the AIGC dialog (DRA262611P0229) is checked once, from AI Magic › AI Music Generator (TC-057), and what follows (popup, the song in My AI Music, its manifest) is not checked, since the checklist’s one generation is Text to Image from AI Magic (TC-009); the spoken clip is a judgement by ear"
+  },
+  {
+   "case": "TC-351",
+   "why": "As TC-343, from Global › AI Magic › AI Music Generator: the walk stops before 「Generate for ◆」; the dialog from this entry and what follows are not checked"
+  },
+  {
+   "case": "TC-359",
+   "why": "As TC-343, from Global › Audio › Music › AI Music Generator: the walk stops before 「Generate for ◆」; the dialog from this entry and what follows are not checked"
+  }
+ ],
+ "left_out": [
+  {
+   "case": "TC-014",
+   "why": "Its whole expected result is by ear (the song starts with the music, no spoken clip in any language), and it needs a song generated; no element or value shows it"
+  },
+  {
+   "case": "TC-058",
+   "why": "Its only check is by ear (no spoken clip at the start of the song); no element or value shows it"
+  },
+  {
+   "case": "TC-059",
+   "why": "My AI Music has no Download button on 16.9.0 (KP-087) and the check (no spoken clip in the file) is by ear"
+  },
+  {
+   "case": "TC-060",
+   "why": "Its only check is by ear (the song plays on the timeline without the spoken clip); adding the song to a project is done as the linking steps of TC-061"
+  },
+  {
+   "case": "TC-373",
+   "why": "Needs the editor’s completion banner, which shows only when a long task (Image to Video) finishes while the editor is open; the checklist’s one generation is Text to Image, which opens its own result page"
+  }
+ ]
+}

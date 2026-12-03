@@ -13,7 +13,7 @@
 //   code/            tests/<feature>/test_<feature>.py and src/pages/<feature>_page.py, laid out as in the AT repo
 // Usage: node scripts/at.ts <product>/<feature> status
 //        node scripts/at.ts <product>/<feature> material --priority P1[,P2,P3] [--failed include|leave-out] [--anyway]
-//            --failed: what to do with cases that failed in the run (the user's choice; default include, as the spec expects)
+//            --failed: cases that failed in the run are always included (user, 2026-12-03); leave-out only when the user asks
 //        node scripts/at.ts <product>/<feature> checklist          check flow.json, write checklist.txt
 //        node scripts/at.ts <product>/<feature> code [--force]     write the skeleton, the page object's start and steps.md
 //        node scripts/at.ts <product>/<feature> check [--at-repo <AT checkout>]
@@ -169,7 +169,8 @@ switch (cmd) {
           if (byId.get(id)?.['Expected Result']) out.push(`  expected (table): ${byId.get(id)!['Expected Result'].replace(/\n/g, ' / ')}`);
           for (const a of rec.list) { out.push(`  - ${actionLine(a)}`);
             const el = a.el?.id ? a.el : a.el?.click?.id ? a.el.click : a.cmd === 'id' ? { id: a.args.join(' ').split(' ')[0] } : null;
-            if (el?.id && !locs.has(el.id)) locs.set(el.id, { loc: `id_('${el.id}')`, note: [el.cls, el.text ? `'${el.text}'` : el.label ? `'${el.label}'` : '', id].filter(Boolean).join(', ') }); }
+            // ids no locator can use: obfuscated resource names (0_resource_name_obfuscated) and 'null'
+            if (el?.id && /^[A-Za-z_][\w.:/]*$/.test(el.id) && el.id !== 'null' && !/obfuscated/i.test(el.id) && !locs.has(el.id)) locs.set(el.id, { loc: `id_('${el.id}')`, note: [el.cls, el.text ? `'${el.text}'` : el.label ? `'${el.label}'` : '', id].filter(Boolean).join(', ') }); }
         }
         out.push('');
       });

@@ -1,0 +1,749 @@
+{
+  "feature": "pdr/aigc-watermark",
+  "platform": "android",
+  "priorities": [
+    "P1"
+  ],
+  "table_version": 9,
+  "order_from": "2026-12-01-r5-full",
+  "failed": "include",
+  "made": "2026-12-03",
+  "cases": [
+    {
+      "id": "TC-006",
+      "priority": "P1",
+      "section": "Settings entry",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-009",
+      "priority": "P1",
+      "section": "Watermark artwork and placement",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-047",
+      "priority": "P1",
+      "section": "My Artwork — image results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-048",
+      "priority": "P1",
+      "section": "My Artwork — image results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-050",
+      "priority": "P1",
+      "section": "My Artwork — image results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-051",
+      "priority": "P1",
+      "section": "My Artwork — image results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
+      "ebugs": [
+        "DRA262611P0216"
+      ]
+    },
+    {
+      "id": "TC-121",
+      "priority": "P1",
+      "section": "C2PA metadata",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-b",
+      "ebugs": [
+        "DRA262611P0218"
+      ]
+    },
+    {
+      "id": "TC-021",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-022",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-122",
+      "priority": "P1",
+      "section": "C2PA metadata",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-018",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-019",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-024",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-025",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-027",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-028",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-039",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-040",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-042",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-043",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-012",
+      "priority": "P1",
+      "section": "Watermark artwork and placement",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-013",
+      "priority": "P1",
+      "section": "Watermark artwork and placement",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-036",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-037",
+      "priority": "P1",
+      "section": "My Artwork — video results",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-e",
+      "ebugs": []
+    },
+    {
+      "id": "TC-014",
+      "priority": "P1",
+      "section": "Watermark artwork and placement",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-057",
+      "priority": "P1",
+      "section": "Music Generator (pure audio)",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": [
+        "DRA262611P0229"
+      ]
+    },
+    {
+      "id": "TC-058",
+      "priority": "P1",
+      "section": "Music Generator (pure audio)",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-059",
+      "priority": "P1",
+      "section": "Music Generator (pure audio)",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-060",
+      "priority": "P1",
+      "section": "Music Generator (pure audio)",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-061",
+      "priority": "P1",
+      "section": "Music Generator (pure audio)",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": [
+        "DRA262611P0223"
+      ]
+    },
+    {
+      "id": "TC-063",
+      "priority": "P1",
+      "section": "Music Generator (pure audio)",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-f",
+      "ebugs": []
+    },
+    {
+      "id": "TC-065",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-066",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-068",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-069",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-071",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-072",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-074",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-075",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-077",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-078",
+      "priority": "P1",
+      "section": "Editor — AI content on the timeline",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-g",
+      "ebugs": []
+    },
+    {
+      "id": "TC-008",
+      "priority": "P1",
+      "section": "Settings entry",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-h",
+      "ebugs": [
+        "DRA262611P0227"
+      ]
+    },
+    {
+      "id": "TC-163",
+      "priority": "P1",
+      "section": "Entry › Launcher › Video Edit by Chat big shortcut",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-i",
+      "ebugs": [
+        "DRA262611P0343"
+      ]
+    },
+    {
+      "id": "TC-169",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › Video Edit by Chat",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-i",
+      "ebugs": []
+    },
+    {
+      "id": "TC-175",
+      "priority": "P1",
+      "section": "Entry › Editor › Video toolbar › Effects › Video Edit by Chat",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-i",
+      "ebugs": []
+    },
+    {
+      "id": "TC-181",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Video toolbar › Effects › Video Edit by Chat",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-i",
+      "ebugs": []
+    },
+    {
+      "id": "TC-187",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-i",
+      "ebugs": []
+    },
+    {
+      "id": "TC-193",
+      "priority": "P1",
+      "section": "Entry › AI Art result › Turn the image into a video",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-i",
+      "ebugs": []
+    },
+    {
+      "id": "TC-199",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
+      "ebugs": []
+    },
+    {
+      "id": "TC-205",
+      "priority": "P1",
+      "section": "Entry › Editor › Photo toolbar › Effects › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
+      "ebugs": []
+    },
+    {
+      "id": "TC-211",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Photo toolbar › Effects › Cinematic Reel Creator",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
+      "ebugs": []
+    },
+    {
+      "id": "TC-229",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-j",
+      "ebugs": []
+    },
+    {
+      "id": "TC-235",
+      "priority": "P1",
+      "section": "Entry › Editor › Video toolbar › Effects › AI Anime Video",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-k",
+      "ebugs": []
+    },
+    {
+      "id": "TC-241",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Video toolbar › Effects › AI Anime Video",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-k",
+      "ebugs": []
+    },
+    {
+      "id": "TC-247",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › Talking Avatar",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-k",
+      "ebugs": []
+    },
+    {
+      "id": "TC-253",
+      "priority": "P1",
+      "section": "Entry › Editor › Audio toolbar › Talking Avatar",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-k",
+      "ebugs": []
+    },
+    {
+      "id": "TC-259",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › AI Art",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-k",
+      "ebugs": []
+    },
+    {
+      "id": "TC-265",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › Text to Image",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-k",
+      "ebugs": []
+    },
+    {
+      "id": "TC-271",
+      "priority": "P1",
+      "section": "Entry › Editor › Photo toolbar › Tools › Text to Image",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-l",
+      "ebugs": []
+    },
+    {
+      "id": "TC-277",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Photo toolbar › Tools › AI Text to Image",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-l",
+      "ebugs": []
+    },
+    {
+      "id": "TC-283",
+      "priority": "P1",
+      "section": "Entry › Launcher › AI Magic tab › AI Cartoon",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-l",
+      "ebugs": []
+    },
+    {
+      "id": "TC-289",
+      "priority": "P1",
+      "section": "Entry › Launcher › AI Magic tab › AI Sketch",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-l",
+      "ebugs": []
+    },
+    {
+      "id": "TC-295",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › Text › Text to Speech",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-l",
+      "ebugs": [
+        "DRA262611P0322"
+      ]
+    },
+    {
+      "id": "TC-301",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › Text to Speech",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-l",
+      "ebugs": [
+        "DRA262611P0322"
+      ]
+    },
+    {
+      "id": "TC-307",
+      "priority": "P1",
+      "section": "Entry › Editor › Text toolbar › Text to Speech",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-m",
+      "ebugs": [
+        "DRA262611P0322"
+      ]
+    },
+    {
+      "id": "TC-313",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › Audio › AI Voice Changer",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-m",
+      "ebugs": [
+        "DRA262611P0322"
+      ]
+    },
+    {
+      "id": "TC-319",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Video toolbar › Audio Tools › AI Voice Changer",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-m",
+      "ebugs": [
+        "DRA262611P0322"
+      ]
+    },
+    {
+      "id": "TC-325",
+      "priority": "P1",
+      "section": "Entry › Editor › Audio toolbar › Audio Tools › AI Voice Changer",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-m",
+      "ebugs": [
+        "DRA262611P0322"
+      ]
+    },
+    {
+      "id": "TC-331",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Photo toolbar › Portrait › AI Style Transfer › AI Cartoon",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-m",
+      "ebugs": [
+        "DRA262611P0322"
+      ]
+    },
+    {
+      "id": "TC-337",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Photo toolbar › Portrait › AI Style Transfer › AI Sketch",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-m",
+      "ebugs": [
+        "DRA262611P0322"
+      ]
+    },
+    {
+      "id": "TC-343",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › Audio › AI Music Generator",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-n",
+      "ebugs": [
+        "DRA262611P0229"
+      ]
+    },
+    {
+      "id": "TC-351",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › AI Magic › AI Music Generator",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-n",
+      "ebugs": [
+        "DRA262611P0229"
+      ]
+    },
+    {
+      "id": "TC-359",
+      "priority": "P1",
+      "section": "Entry › Editor › Global toolbar › Audio › Music › AI Music Generator",
+      "result": "Fail",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-n",
+      "ebugs": [
+        "DRA262611P0229"
+      ]
+    },
+    {
+      "id": "TC-366",
+      "priority": "P1",
+      "section": "Entry › ☰ Menu › My Artwork",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-n",
+      "ebugs": []
+    },
+    {
+      "id": "TC-370",
+      "priority": "P1",
+      "section": "Entry › Mine › My Artwork",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-n",
+      "ebugs": []
+    },
+    {
+      "id": "TC-373",
+      "priority": "P1",
+      "section": "Entry › Editor completion banner › View",
+      "result": "Pass",
+      "run": "2026-12-01-r5-full",
+      "segment": "R5-n",
+      "ebugs": []
+    }
+  ],
+  "not_ready": [
+    {
+      "case": "TC-030",
+      "why": "Blocked in 2026-12-01-r5-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-031",
+      "why": "Blocked in 2026-12-01-r5-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-033",
+      "why": "Blocked in 2026-12-01-r5-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-034",
+      "why": "Blocked in 2026-12-01-r5-full: the run did not walk it, so nothing is recorded"
+    }
+  ]
+}

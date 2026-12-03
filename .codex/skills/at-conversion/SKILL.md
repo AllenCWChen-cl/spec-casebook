@@ -44,11 +44,12 @@ element ids, not converting a design check.
 1. `at.ts <feature> status`: the table version, whether the newest full run is finished, Pass / Fail / Blocked per
    priority, whether any run has `actions.jsonl`, and what the `at/` folder already holds. A table with no finished
    run is not converted (`material` refuses; `--anyway` only when the user says to convert what has a result).
-2. **Ask the user, in one round** (question card where there is one, else in chat), showing the counts from `status`:
-   - **Priorities**: P1, P2, P3, several allowed. Skip when their request already named them.
-   - **Cases that failed in the run** (only when the chosen priorities have some): *include* them, asserted as the
-     spec expects, so AT reports the bug until it is fixed, or *leave them out* until fixed. A failing step skips
-     every later step of its class, which is why this is the user's call and not a default to assume silently.
+2. **Ask the user for the priorities** (question card where there is one, else in chat), showing the counts from
+   `status`: P1, P2, P3, several allowed. Skip when their request already named them.
+   **Cases that failed in the run are always included (user, 2026-12-03)**, asserted as the spec expects, so AT
+   reports the bug until it is fixed; do not ask. A failing step skips every later step of its class, so each
+   failing check is asserted at its section's end (`references/checklist.md` rule 7). `--failed leave-out` only when
+   the user asks for it for one conversion.
 3. **The checklist format.** `references/checklist.md` holds the team's sheet format (their workbook, named in
    the product's profile; given by the user 2026-12-01) and the AT repo's plain-text outline. If that file or its format section
    is missing, or the user says the checklist looks different now, **ask the user for one sample checklist** and write
@@ -57,7 +58,7 @@ element ids, not converting a design check.
 
 ## 1. Material
 
-`at.ts <feature> material --priority P1,P2 [--failed leave-out]` writes:
+`at.ts <feature> material --priority P1,P2` writes:
 
 - `selection.json`: the chosen cases in the order the newest full run walked them, each with its run segment, its
   newest result from any run and the eBugs that result names; `not_ready` lists cases no run walked (Blocked, never run) and, with

@@ -1,0 +1,733 @@
+AIGC Watermark switch as a Free user from launcher
+	Launch AP → Enter launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap 'Remove AIGC Watermark' switch → Switch turns On
+	Check for a paywall → No paywall, upgrade or sign-in page
+	Tap back button → Back to launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Check 'Remove AIGC Watermark' → Switch is On
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+AIGC Watermark on My Artwork results from launcher AI Magic
+	Launch AP → Enter launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'Text to Image' → Enter 'Text to Image'
+	Input the prompt → Prompt is shown
+	Tap the settings row → Show the settings panel
+	Select '9:16' → '9:16' is selected
+	Tap 'Apply' → Settings panel closes
+	Check the price → Show 'Generate image ~ 3'
+	Tap 'Generate image' → Generation starts
+	Wait for the image → Show the result with download button
+	Tap download button → A new image is saved
+	Check the saved image → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the label artwork → Dark rounded square with white 'AI'
+	Tap home button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'My Artwork' → Enter My Artwork
+	Scroll to 'AI Art' → Show the 'AI Art' row
+	Tap the first 'AI Art' tile → Show its images
+	Tap the newest image → Enter the image viewer
+	Tap download button → A new image is saved
+	Check the saved image → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Tap home button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'My Artwork' → Enter My Artwork
+	Scroll to 'Image to Video' → Show the 'Image to Video' row
+	Tap the first 'Image to Video' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Video Edit by Chat' → Show the 'Video Edit by Chat' row
+	Tap the first 'Video Edit by Chat' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Cinematic Reel Creator' → Show the 'Cinematic Reel Creator' row
+	Tap the first 'Cinematic Reel Creator' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' in Quick actions → A new video is saved
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Character Motion Swap' → Show the 'Character Motion Swap' row
+	Tap the first 'Character Motion Swap' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'AI Anime Video' → Show the 'AI Anime Video' row
+	Tap the first 'AI Anime Video' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Talking Avatar' → Show the 'Talking Avatar' row
+	Tap the first 'Talking Avatar' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Text to Video' → Show the 'Text to Video' row
+	Tap the first 'Text to Video' tile → Enter its task list
+	Tap 'View' on the second newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video's shape → Portrait 9:16
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Check the middle and last frames → No AI label
+	Press back → Back to the task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video's shape → Landscape 16:9
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Check the middle and last frames → No AI label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Tap 'Home' tab → Show the Home tab
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as On → Switch is On
+	Tap 'My Artwork' in Menu → Enter My Artwork
+	Scroll to 'Text to Image' → Show the 'Text to Image' row
+	Tap the first 'Text to Image' tile → Show its images
+	Tap the newest image → Enter the image viewer
+	Tap download button → A new image is saved
+	Check the saved image → No AI label
+	Read its Content Credentials → One valid C2PA manifest
+	Check the signer → Signer is 'CyberLink'
+	Check the ingredients → No provider manifest and no ingredient
+	Check the source type → Marked as AI-generated
+	Tap home button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'My Artwork' → Enter My Artwork
+	Scroll to 'AI Art' → Show the 'AI Art' row
+	Tap the first 'AI Art' tile → Show its images
+	Tap the newest image → Enter the image viewer
+	Tap download button → A new image is saved
+	Check the saved image → No AI label
+	Tap home button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'My Artwork' → Enter My Artwork
+	Scroll to 'Image to Video' → Show the 'Image to Video' row
+	Tap the first 'Image to Video' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0, 1.9 and 2.1 s → No AI label
+	Read its Content Credentials → One valid C2PA manifest
+	Check the signer → Signer is 'CyberLink'
+	Check the ingredients → No provider manifest and no ingredient
+	Check the source type → Marked as AI-generated
+	Compare it with the switch-Off save → Same picture outside the label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Video Edit by Chat' → Show the 'Video Edit by Chat' row
+	Tap the first 'Video Edit by Chat' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0, 1.9 and 2.1 s → No AI label
+	Compare it with the switch-Off save → Same picture outside the label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Cinematic Reel Creator' → Show the 'Cinematic Reel Creator' row
+	Tap the first 'Cinematic Reel Creator' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' in Quick actions → A new video is saved
+	Check the saved video at 0.0, 1.9 and 2.1 s → No AI label
+	Compare it with the switch-Off save → Same picture outside the label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Character Motion Swap' → Show the 'Character Motion Swap' row
+	Tap the first 'Character Motion Swap' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0, 1.9 and 2.1 s → No AI label
+	Compare it with the switch-Off save → Same picture outside the label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'AI Anime Video' → Show the 'AI Anime Video' row
+	Tap the first 'AI Anime Video' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0, 1.9 and 2.1 s → No AI label
+	Compare it with the switch-Off save → Same picture outside the label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Talking Avatar' → Show the 'Talking Avatar' row
+	Tap the first 'Talking Avatar' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0, 1.9 and 2.1 s → No AI label
+	Compare it with the switch-Off save → Same picture outside the label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Scroll to 'Text to Video' → Show the 'Text to Video' row
+	Tap the first 'Text to Video' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0, 1.9 and 2.1 s → No AI label
+	Compare it with the switch-Off save → Same picture outside the label
+	Press back → Back to the task list
+	Press back → Back to My Artwork
+	Tap 'Home' tab → Show the Home tab
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+AIGC Watermark on AI music from launcher
+	Launch AP → Enter launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+	Tap 'New Project' button → Enter media picker
+	Select a video → Video selected
+	Tap 'Next' button → Enter timeline
+	Tap 'Add Music' button → Enter the music library
+	Tap 'AI Music Generator' tab → Show 'AI Music Generator'
+	Tap recent task button → Enter 'My AI Music'
+	Tap '+' on the newest song → Enter 'Select Range'
+	Tap confirm button → Song is on the timeline
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as On → Switch is On
+	Tap back button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'AI Music Generator' → Enter 'AI Music Generator'
+	Select 'Christmas' → 'Christmas' is selected
+	Select 'Euphoric' → 'Euphoric' is selected
+	Select 'Comedy' → 'Comedy' is selected
+	Check 'Generate for' button → Button is enabled
+	Press back → Back to AI Magic
+	Tap 'Home' tab → Show the Home tab
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'AI Music Generator' → Enter 'AI Music Generator'
+	Select 'Christmas' → 'Christmas' is selected
+	Select 'Euphoric' → 'Euphoric' is selected
+	Select 'Comedy' → 'Comedy' is selected
+	Check 'Generate for' button → Button is enabled
+	Tap 'Generate for' → Pop up 'AIGC Watermark' dialog
+	Check 'Don’t show again' → Check box is not ticked
+	Tap 'Cancel' in the dialog → Dialog closes, nothing is generated
+AIGC Watermark on export of saved AI projects from launcher
+	Launch AP → Enter launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Text to Speech project → Enter timeline
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Voice Changer project → Enter timeline
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Anime project → Enter timeline
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Cartoon project → Enter timeline
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Sketch project → Enter timeline
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Home' tab → Show the Home tab
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as On → Switch is On
+	Tap back button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Text to Speech project → Enter timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Enter the Produce sheet
+	Check the AIGC dialog → No 'AIGC Watermark' dialog
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0, 1.9 and 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Voice Changer project → Enter timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Enter the Produce sheet
+	Check the AIGC dialog → No 'AIGC Watermark' dialog
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0, 1.9 and 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Anime project → Enter timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Enter the Produce sheet
+	Check the AIGC dialog → No 'AIGC Watermark' dialog
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0, 1.9 and 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Cartoon project → Enter timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Enter the Produce sheet
+	Check the AIGC dialog → No 'AIGC Watermark' dialog
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0, 1.9 and 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Project' tab → Show the projects
+	Tap the AI Sketch project → Enter timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Enter the Produce sheet
+	Check the AIGC dialog → No 'AIGC Watermark' dialog
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0, 1.9 and 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap home button → Back to launcher
+	Tap 'Home' tab → Show the Home tab
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+	Check the preview with the switch On → No AI label in the preview
+AIGC Watermark entries from launcher
+	Launch AP → Enter launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+	Tap shortcut 'Video Edit by Chat' → Enter 'Video Edit by Chat'
+	Tap the model picker → Show the models
+	Select 'PixVerse V6' → 'PixVerse V6' is selected
+	Tap 'Import a Video' → Enter media picker
+	Select a video → Enter the trim page
+	Tap 'Next' → Back to 'Video Edit by Chat'
+	Input the prompt → Prompt is shown
+	Check 'Generate Video' → Button is enabled with a price
+	Press back → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'My Artwork' → Enter My Artwork
+	Scroll to 'AI Art' → Show the 'AI Art' row
+	Tap the first 'AI Art' tile → Show its images
+	Tap the newest image → Enter the image viewer
+	Tap image to video button → Enter 'Image to Video' with the image
+	Select 'Vidu Q2' → 'Vidu Q2' is selected
+	Input the prompt → Prompt is shown
+	Check 'Generate' → Button is enabled
+	Tap back button → Back to the image viewer
+	Tap home button → Back to launcher
+	Tap menu button → Enter Menu
+	Tap 'My Artwork' in Menu → Enter My Artwork
+	Scroll to 'Image to Video' → Show the 'Image to Video' row
+	Tap the first 'Image to Video' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Read its Content Credentials → One valid C2PA manifest
+	Check the signer → Signer is 'CyberLink'
+	Check the ingredients → No provider manifest and no ingredient
+	Check the source type → Marked as AI-generated
+	Press back → Back to the task list
+	Press back → Back to launcher
+	Tap 'Mine' tab → Show the Mine tab
+	Tap 'My Artwork' → Enter My Artwork
+	Scroll to 'Image to Video' → Show the 'Image to Video' row
+	Tap the first 'Image to Video' tile → Enter its task list
+	Tap 'View' on the newest task → Enter the result page
+	Tap 'Save' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the saved video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the label size → Outer box is 12% of the short side
+	Check the saved video at 2.1 s → No AI label
+	Read its Content Credentials → One valid C2PA manifest
+	Check the signer → Signer is 'CyberLink'
+	Check the ingredients → No provider manifest and no ingredient
+	Check the source type → Marked as AI-generated
+	Press back → Back to the task list
+	Press back → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'AI Cartoon' → Enter 'AI Cartoon'
+	Select a photo → Enter the style panel
+	Select 'Police' → Style is applied to the photo
+	Tap confirm button → Enter timeline with the styled photo
+	Tap home button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'My Artwork' → Enter My Artwork
+	Read the categories → Show the My Artwork rows
+	Tap 'Home' tab → Show the Home tab
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'AI Sketch' → Enter 'AI Sketch'
+	Select a photo → Enter the style panel
+	Select 'Oil Painting' → Style is applied to the photo
+	Tap confirm button → Enter timeline with the styled photo
+	Tap home button → Back to launcher
+	Tap 'AI Magic' tab → Enter AI Magic
+	Tap 'My Artwork' → Enter My Artwork
+	Read the categories → Show the My Artwork rows
+	Tap 'Home' tab → Show the Home tab
+	Check My Artwork for AI Cartoon → Show the 'AI Cartoon' row
+	Check My Artwork for AI Sketch → Show the 'AI Sketch' row
+AIGC Watermark entries from timeline
+	Launch AP → Enter launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+	Tap 'New Project' button → Enter media picker
+	Select a video → Video selected
+	Tap 'Next' button → Enter timeline
+	Tap import button → Enter media picker
+	Switch to 'Photo' tab → Show photos
+	Select a photo → Photo selected
+	Tap 'Next' button → Photo added to the main track
+	Tap 'Overlay' → Show the overlay menu
+	Tap 'Photo' → Enter media picker
+	Select a photo → Overlay photo added
+	Tap 'Overlay' → Show the overlay menu
+	Tap 'Video' → Enter media picker
+	Select a video → Overlay video added
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'Video Edit by Chat' → Enter 'Video Edit by Chat'
+	Tap the model picker → Show the models
+	Select 'PixVerse V6' → 'PixVerse V6' is selected
+	Tap 'Import a Video' → Enter media picker
+	Select a video → Enter the trim page
+	Tap 'Next' → Back to 'Video Edit by Chat'
+	Input the prompt → Prompt is shown
+	Check 'Generate Video' → Button is enabled with a price
+	Tap back button → Back to timeline
+	Tap the main video → Show its toolbar
+	Tap 'Video Edit by Chat' → Enter 'Video Edit by Chat'
+	Tap the model picker → Show the models
+	Select 'PixVerse V6' → 'PixVerse V6' is selected
+	Tap 'Import a Video' → Enter media picker
+	Select a video → Enter the trim page
+	Tap 'Next' → Back to 'Video Edit by Chat'
+	Input the prompt → Prompt is shown
+	Check 'Generate Video' → Button is enabled with a price
+	Tap back button → Back to timeline
+	Tap the overlay video → Show its toolbar
+	Tap 'Video Edit by Chat' → Enter 'Video Edit by Chat'
+	Tap the model picker → Show the models
+	Select 'PixVerse V6' → 'PixVerse V6' is selected
+	Tap 'Import a Video' → Enter media picker
+	Select a video → Enter the trim page
+	Tap 'Next' → Back to 'Video Edit by Chat'
+	Input the prompt → Prompt is shown
+	Check 'Generate Video' → Button is enabled with a price
+	Tap back button → Back to timeline
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'Image to Video' → Enter 'Image to Video'
+	Tap the image box → Enter media picker
+	Select a photo → Photo is in the image box
+	Select 'Vidu Q2' → 'Vidu Q2' is selected
+	Input the prompt → Prompt is shown
+	Check 'Generate' → Button is enabled
+	Tap back button → Back to timeline
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'Cinematic Reel Creator' → Enter 'Cinematic Reel Creator'
+	Tap 'Import a photo' → Enter media picker
+	Select a photo → Photo is imported
+	Check 'Generate' → Button is enabled
+	Tap back button → Back to timeline
+	Tap the main photo → Show its toolbar
+	Tap 'Cinematic Reel Creator' → Enter 'Cinematic Reel Creator'
+	Tap 'Import a photo' → Enter media picker
+	Select a photo → Photo is imported
+	Check 'Generate' → Button is enabled
+	Tap back button → Back to timeline
+	Tap the overlay photo → Show its toolbar
+	Tap 'Cinematic Reel Creator' → Enter 'Cinematic Reel Creator'
+	Tap 'Import a photo' → Enter media picker
+	Select a photo → Photo is imported
+	Check 'Generate' → Button is enabled
+	Tap back button → Back to timeline
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'Text to Video' → Enter 'Text to Video'
+	Tap the model picker → Show the models
+	Select 'Veo 3.1' → 'Veo 3.1' is selected
+	Input the prompt → Prompt is shown
+	Check 'Generate' → Button is enabled
+	Tap back button → Back to timeline
+	Tap the main video → Show its toolbar
+	Tap 'Effects' → Show the effects
+	Tap 'AI Anime Video' → Enter 'AI Anime Video'
+	Select 'Vivid' → 'Vivid' is selected
+	Tap 'Try It Now' → Show the length options
+	Check 'Generate for' → Button shows a price
+	Tap back button → Back to timeline
+	Tap the overlay video → Show its toolbar
+	Tap 'Effects' → Show the effects
+	Tap 'AI Anime Video' → Enter 'AI Anime Video'
+	Select 'Vivid' → 'Vivid' is selected
+	Tap 'Try It Now' → Show the length options
+	Check 'Generate for' → Button shows a price
+	Tap back button → Back to timeline
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'Talking Avatar' → Enter 'Talking Avatar'
+	Tap 'Continue' → Show the script box
+	Input the script → Script is shown
+	Tap 'Next' on the keyboard bar → Script is kept
+	Check 'Generate for' → Button is enabled
+	Tap back button → Back to timeline
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'AI Art' → Enter 'AI Art'
+	Select 'Baby Face' → 'Baby Face' is selected
+	Tap 'Import a photo' → Enter media picker
+	Select a photo → Photo is imported
+	Check 'Generate for' → Button is enabled
+	Tap back button → Back to timeline
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'Text to Image' → Enter 'Text to Image'
+	Input the prompt → Prompt is shown
+	Check the price → Show 'Generate image ~ 3'
+	Tap back button → Back to timeline
+	Tap the main photo → Show its toolbar
+	Tap 'Tools' → Show the 'Tools' tools
+	Tap 'Text to Image' → Enter 'Text to Image'
+	Input the prompt → Prompt is shown
+	Check the price → Show 'Generate image ~ 3'
+	Tap back button → Back to timeline
+	Tap the overlay photo → Show its toolbar
+	Tap 'Tools' → Show the 'Tools' tools
+	Tap 'Text to Image' → Enter 'Text to Image'
+	Input the prompt → Prompt is shown
+	Check the price → Show 'Generate image ~ 3'
+	Tap back button → Back to timeline
+	Tap 'Text' → Show the text tools
+	Tap 'Text to Speech' → Enter 'Text to Speech'
+	Input the text → Text is shown
+	Tap confirm button → Enter 'Select Voice'
+	Select 'Sophie' → 'Sophie' is selected
+	Check 'Generate voice' → Show 'Generate voice for ~ 2'
+	Press back → Back to timeline
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'Text to Speech' → Enter 'Text to Speech'
+	Input the text → Text is shown
+	Tap confirm button → Enter 'Select Voice'
+	Select 'Sophie' → 'Sophie' is selected
+	Check 'Generate voice' → Show 'Generate voice for ~ 2'
+	Press back → Back to timeline
+	Tap 'Text' → Show the text tools
+	Tap 'Add Text' → Show the title editor
+	Input the title → Title is on the timeline
+	Tap 'Text to Speech' in the text toolbar → Enter 'Select Voice'
+	Check 'Generate voice' → Show 'Generate voice for ~ 2'
+	Press back → Back to timeline
+	Tap undo button → The title is removed
+	Tap 'Audio' → Show the audio tools
+	Tap 'AI Voice Changer' → Enter 'AI Voice Changer'
+	Tap 'Professional' → Show the professional voices
+	Select 'Jill' → 'Jill' is selected
+	Tap 'Apply' → Show 'Applied'
+	Tap confirm button → Back to timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap undo button → The AI effect is removed
+	Tap the overlay video → Show its toolbar
+	Tap 'Audio Tools' → Show the audio tools
+	Tap 'AI Voice Changer' → Enter 'AI Voice Changer'
+	Tap 'Professional' → Show the professional voices
+	Select 'Kathleen' → 'Kathleen' is selected
+	Tap 'Apply' → Show 'Applied'
+	Tap confirm button → Back to timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap undo button → The AI effect is removed
+	Tap the overlay photo → Show its toolbar
+	Tap 'Portrait' → Show the portrait tools
+	Tap 'AI Style Transfer' → Enter 'AI Style Transfer'
+	Tap 'AI Cartoon' tab → Show the AI Cartoon styles
+	Select 'Elf' → Style is applied to the photo
+	Tap confirm button → Back to timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap undo button → The AI effect is removed
+	Tap the overlay photo → Show its toolbar
+	Tap 'Portrait' → Show the portrait tools
+	Tap 'AI Style Transfer' → Enter 'AI Style Transfer'
+	Tap 'AI Sketch' tab → Show the AI Sketch styles
+	Select 'Oil Painting' → Style is applied to the photo
+	Tap confirm button → Back to timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap undo button → The AI effect is removed
+	Tap 'Audio' → Show the audio menu
+	Tap 'Music' → Enter the music library
+	Tap 'My Audio Sources' → Show the audio folders
+	Tap 'Voice Recorder' → Show the recordings
+	Tap '+' on the first recording → Recording added to the audio track
+	Tap the recording → Show its toolbar
+	Tap 'Talking Avatar' → Enter 'Talking Avatar'
+	Tap 'Continue' → Show the voice step
+	Check 'Generate for' → Button is enabled
+	Tap back button → Back to timeline
+	Tap the recording → Show its toolbar
+	Tap 'Audio Tools' → Show the audio tools
+	Tap 'AI Voice Changer' → Enter 'AI Voice Changer'
+	Tap 'Professional' → Show the professional voices
+	Select 'Margaret' → 'Margaret' is selected
+	Tap 'Apply' → Show 'Applied'
+	Tap confirm button → Back to timeline
+	Tap play button → Preview plays from 0:00
+	Tap 'Export' → Pop up 'AIGC Watermark' dialog
+	Tap 'Export' in the dialog → Enter the Produce sheet
+	Tap 'Produce' → Show 'Saved to Gallery'
+	Check the gallery → A new video is saved
+	Check the exported video at 0.0 s and 1.9 s → AI label at the top-left
+	Check the exported video at 2.1 s → No AI label
+	Tap 'Done' → Back to timeline
+	Tap undo button → The AI effect is removed
+	Check the preview with the switch Off → AI label at the top-left for 2 s
+AIGC Watermark music entries from timeline
+	Launch AP → Enter launcher
+	Tap menu button → Enter Menu
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Set 'Remove AIGC Watermark' as Off → Switch is Off
+	Tap back button → Back to launcher
+	Tap 'New Project' button → Enter media picker
+	Select a video → Video selected
+	Tap 'Next' button → Enter timeline
+	Tap 'Audio' → Show the Audio tools
+	Tap 'AI Music Generator' → Enter 'AI Music Generator'
+	Select 'Ambient' → 'Ambient' is selected
+	Check 'Generate for' → Button is enabled
+	Tap back button → Back to timeline
+	Tap 'AI Magic' → Show the AI Magic tools
+	Tap 'AI Music Generator' → Enter 'AI Music Generator'
+	Select 'Ambient' → 'Ambient' is selected
+	Check 'Generate for' → Button is enabled
+	Tap back button → Back to timeline
+	Tap 'Audio' → Show the Audio tools
+	Tap 'Music' → Enter the music library
+	Tap 'AI Music Generator' tab → Enter 'AI Music Generator'
+	Select 'Ambient' → 'Ambient' is selected
+	Check 'Generate for' → Button is enabled
+	Tap back button → Back to timeline
+AIGC Watermark default after clearing app data
+	Launch AP → Enter launcher
+	Tap menu button → Enter Menu
+	Tap 'Sign in to CyberLink' → Show the sign-in choices
+	Sign in with the phone's Google account → Show 'Continue'
+	Tap 'Continue' → Back to Menu signed in
+	Scroll to 'Remove AIGC Watermark' → Show 'Remove AIGC Watermark' switch
+	Check 'Remove AIGC Watermark' → Switch is Off

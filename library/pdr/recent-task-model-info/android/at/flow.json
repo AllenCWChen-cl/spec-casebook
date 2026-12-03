@@ -1,0 +1,2517 @@
+{
+  "feature": "recent_task_model_info",
+  "title": "Recent Task Model Info",
+  "pages": [
+    {
+      "module": "recent_task_model_info_page",
+      "class": "RecentTaskModelInfoPage",
+      "attr": "rt"
+    }
+  ],
+  "classes": [
+    {
+      "title": "Recent Task Model Info from AI Magic",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Tap \"AI Magic\"",
+          "expect": "Enter AI Magic tab"
+        },
+        {
+          "action": "Tap \"Image to Video\"",
+          "expect": "Enter \"Image to Video\" page",
+          "cases": [
+            "TC-082",
+            "TC-029"
+          ]
+        },
+        {
+          "action": "Tap \"Template\" tab",
+          "expect": "\"Template\" tab is selected",
+          "cases": [
+            "TC-029"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo of 1 Character\"",
+          "expect": "Enter photo picker",
+          "cases": [
+            "TC-029"
+          ]
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Show \"Generate for ~ 25\"",
+          "cases": [
+            "TC-029"
+          ]
+        },
+        {
+          "action": "Tap \"Generate for ~ 25\"",
+          "expect": "The template task starts",
+          "cases": [
+            "TC-029"
+          ]
+        },
+        {
+          "action": "Tap home button",
+          "expect": "Back to launcher"
+        },
+        {
+          "action": "Tap \"AI Magic\"",
+          "expect": "Enter AI Magic tab"
+        },
+        {
+          "action": "Tap \"My Artwork\"",
+          "expect": "Enter \"My Artwork\" tab",
+          "cases": [
+            "TC-001"
+          ]
+        },
+        {
+          "action": "Check the \"Image to Video\" row",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-001"
+          ]
+        },
+        {
+          "action": "Tap the \"Image to Video\" row",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-001"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-001"
+          ]
+        },
+        {
+          "action": "Wait for the template task to finish",
+          "expect": "First card shows \"View\"",
+          "cases": [
+            "TC-029"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-001"
+          ]
+        },
+        {
+          "action": "Check the template card",
+          "expect": "No model tag",
+          "cases": [
+            "TC-029"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-029"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\""
+        },
+        {
+          "action": "Tap the \"Cinematic Reel Creator\" row",
+          "expect": "Enter \"Cinematic Reel Creator\" Recent tasks",
+          "cases": [
+            "TC-031"
+          ]
+        },
+        {
+          "action": "Check the tags",
+          "expect": "No card shows a model tag",
+          "cases": [
+            "TC-031"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-031"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\""
+        },
+        {
+          "action": "Tap \"AI Magic\"",
+          "expect": "Enter AI Magic tab"
+        },
+        {
+          "action": "Tap \"Image to Video\"",
+          "expect": "Enter \"Image to Video\" page",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Tap the photo box",
+          "expect": "Enter photo picker",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Photo is added",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Input prompt \"The bicycle rolls slowly along the street\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Tap the model row",
+          "expect": "Model list opens",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Select \"Vidu Q2\"",
+          "expect": "Model row shows \"Vidu Q2\"",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Tap \"Generate\"",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-145",
+            "TC-003"
+          ]
+        },
+        {
+          "action": "Check the first card",
+          "expect": "Show \"Processing...\"",
+          "cases": [
+            "TC-003"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-003"
+          ]
+        },
+        {
+          "action": "Check the button of the first card",
+          "expect": "No \"View\" button",
+          "cases": [
+            "TC-003"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" page",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to AI Magic tab",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Wait for the completion banner",
+          "expect": "Show \"Good news! Your Image to Video task has been completed.\"",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the banner",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Check the description",
+          "expect": "Show \"The bicycle rolls slowly along the street\"",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-145"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-145",
+            "TC-146",
+            "TC-004"
+          ]
+        },
+        {
+          "action": "Check the template card",
+          "expect": "No model tag",
+          "cases": [
+            "TC-145",
+            "TC-146",
+            "TC-004"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-145",
+            "TC-146",
+            "TC-004"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-145",
+            "TC-146",
+            "TC-004"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-145",
+            "TC-146",
+            "TC-004"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the first card",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-005"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-005"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-005"
+          ]
+        },
+        {
+          "action": "Tap home button",
+          "expect": "Back to launcher"
+        },
+        {
+          "action": "Tap \"AI Magic\"",
+          "expect": "Enter AI Magic tab"
+        },
+        {
+          "action": "Tap \"Text To Video\"",
+          "expect": "Enter \"Text to Video\" page",
+          "cases": [
+            "TC-086",
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Input prompt \"A red kite flying over a sunny beach\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Tap the model row",
+          "expect": "Model list opens",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Select \"Wan 2.7\"",
+          "expect": "Model row shows \"Wan 2.7\"",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Tap \"Generate\"",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-149",
+            "TC-016"
+          ]
+        },
+        {
+          "action": "Check the first card",
+          "expect": "Show \"Processing...\"",
+          "cases": [
+            "TC-016"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-016"
+          ]
+        },
+        {
+          "action": "Check the button of the first card",
+          "expect": "No \"View\" button",
+          "cases": [
+            "TC-016"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Leave the Recent tasks",
+          "cases": [
+            "TC-101",
+            "TC-123",
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Go back to the launcher",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Wait for the completion banner",
+          "expect": "Show \"Good news! Your Text To Video task has been completed.\"",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the banner",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Check the description",
+          "expect": "Show \"A red kite flying over a sunny beach\"",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-149"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-149",
+            "TC-150",
+            "TC-017"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-149",
+            "TC-150",
+            "TC-017"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-149",
+            "TC-150",
+            "TC-017"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-149",
+            "TC-150",
+            "TC-017"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the first card",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-018"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-018"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-018"
+          ]
+        },
+        {
+          "action": "Tap home button",
+          "expect": "Back to launcher"
+        },
+        {
+          "action": "Tap \"AI Magic\"",
+          "expect": "Enter AI Magic tab"
+        },
+        {
+          "action": "Tap \"My Artwork\"",
+          "expect": "Enter \"My Artwork\" tab",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check the \"Text to Video\" row",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-001"
+          ]
+        },
+        {
+          "action": "Tap the \"Text to Video\" row",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\""
+        },
+        {
+          "action": "Tap \"AI Magic\"",
+          "expect": "Enter AI Magic tab"
+        },
+        {
+          "action": "Tap \"Text to Image\"",
+          "expect": "Enter \"Text to Image\" page",
+          "cases": [
+            "TC-090",
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Input prompt \"A green hot air balloon over hills\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Tap \"Generate image\"",
+          "expect": "The image is generated",
+          "cases": [
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Wait 3 minutes for the completion banner",
+          "expect": "Whether a banner shows is kept for the last step",
+          "cases": [
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"Text to Image\" page",
+          "cases": [
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-090",
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Image\"",
+          "cases": [
+            "TC-090",
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Read the first item",
+          "expect": "The first prompt is kept for the last step"
+        },
+        {
+          "action": "Check the items",
+          "expect": "No model tag",
+          "cases": [
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"Text to Image\" page"
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to AI Magic tab"
+        },
+        {
+          "action": "Tap \"Image to Video\"",
+          "expect": "Enter \"Image to Video\" page",
+          "cases": [
+            "TC-082"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-082"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-082"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-082"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Check the template card",
+          "expect": "No model tag",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" page"
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to AI Magic tab"
+        },
+        {
+          "action": "Tap \"Text To Video\"",
+          "expect": "Enter \"Text to Video\" page",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Text to Video\" page"
+        },
+        {
+          "action": "Check where back from the new Text to Video task led",
+          "expect": "Showed \"Text to Video\" page",
+          "cases": [
+            "TC-101",
+            "TC-123",
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Check the completion banner of Text to Image",
+          "expect": "A banner with \"View\" showed",
+          "cases": [
+            "TC-153"
+          ]
+        },
+        {
+          "action": "Check the first Text to Image item",
+          "expect": "It was \"A green hot air balloon over hills\"",
+          "cases": [
+            "TC-153"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recent Task Model Info from Mine",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Tap \"Pro\" tab",
+          "expect": "Enter \"Pro\" page",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Tap \"My Artwork\"",
+          "expect": "Enter \"My Artwork\" page",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the \"Image to Video\" row",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the \"Text to Video\" row",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the \"Text to Image\" row",
+          "expect": "Show \"Text to Image\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the \"Cinematic Reel Creator\" row",
+          "expect": "Show \"Cinematic Reel Creator\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Tap the \"Image to Video\" row",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Check the template card",
+          "expect": "No model tag",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Tap the \"Text to Video\" row",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-075"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Tap the \"Text to Image\" row",
+          "expect": "Enter \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the items",
+          "expect": "No model tag",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"My Artwork\"",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Tap the \"Cinematic Reel Creator\" row",
+          "expect": "Enter \"Cinematic Reel Creator\" Recent tasks",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Check the tags",
+          "expect": "No card shows a model tag",
+          "cases": [
+            "TC-074"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\"",
+          "cases": [
+            "TC-074"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recent Task Model Info from Home menu",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Tap \"Home\"",
+          "expect": "Enter \"Home\" tab"
+        },
+        {
+          "action": "Tap menu button",
+          "expect": "Show \"My Artwork\" in the menu",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Tap \"My Artwork\"",
+          "expect": "Enter \"My Artwork\" tab",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the \"Image to Video\" row",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the \"Text to Video\" row",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the \"Text to Image\" row",
+          "expect": "Show \"Text to Image\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the \"Cinematic Reel Creator\" row",
+          "expect": "Show \"Cinematic Reel Creator\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Tap the \"Image to Video\" row",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Check the template card",
+          "expect": "No model tag",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Tap the \"Text to Video\" row",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-079"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Tap the \"Text to Image\" row",
+          "expect": "Enter \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the items",
+          "expect": "No model tag",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"My Artwork\"",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Tap the \"Cinematic Reel Creator\" row",
+          "expect": "Enter \"Cinematic Reel Creator\" Recent tasks",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Check the tags",
+          "expect": "No card shows a model tag",
+          "cases": [
+            "TC-078"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"My Artwork\"",
+          "cases": [
+            "TC-078"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recent Task Model Info from editor",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Tap \"New Project\" button",
+          "expect": "Enter media picker"
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Photo selected"
+        },
+        {
+          "action": "Tap \"Next\" button",
+          "expect": "Enter timeline"
+        },
+        {
+          "action": "Tap \"AI Magic\" on the toolbar",
+          "expect": "Show the AI Magic tools",
+          "cases": [
+            "TC-093"
+          ]
+        },
+        {
+          "action": "Tap \"Image to Video\"",
+          "expect": "Enter \"Image to Video\" page",
+          "cases": [
+            "TC-093"
+          ]
+        },
+        {
+          "action": "Tap the photo box",
+          "expect": "Enter photo picker",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Photo is added",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Tap the model row",
+          "expect": "Model list opens",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Select \"Vidu Q2\"",
+          "expect": "Model row shows \"Vidu Q2\"",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check \"Generate\"",
+          "expect": "\"Generate\" is enabled",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-093"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-093"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-093"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-094",
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check the template card",
+          "expect": "No model tag",
+          "cases": [
+            "TC-094",
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-094",
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-094",
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-094",
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the first card",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" page",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check the timeline",
+          "expect": "The photo clip is still there",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Tap \"AI Magic\" on the toolbar",
+          "expect": "Show the AI Magic tools",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"Text to Video\"",
+          "expect": "Enter \"Text to Video\" page",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Input prompt \"A red kite flying over a sunny beach\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Tap the model row",
+          "expect": "Model list opens",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Select \"Wan 2.7\"",
+          "expect": "Model row shows \"Wan 2.7\"",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Check \"Generate\"",
+          "expect": "\"Generate\" is enabled",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-099",
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-099",
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-099",
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-099",
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the first card",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Text to Video\" page",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Tap home button",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Check the timeline",
+          "expect": "The photo clip is still there",
+          "cases": [
+            "TC-101"
+          ]
+        },
+        {
+          "action": "Tap \"AI Magic\" on the toolbar",
+          "expect": "Show the AI Magic tools",
+          "cases": [
+            "TC-103"
+          ]
+        },
+        {
+          "action": "Tap \"Text to Image\"",
+          "expect": "Enter \"Text to Image\" page",
+          "cases": [
+            "TC-103"
+          ]
+        },
+        {
+          "action": "Input prompt \"A yellow umbrella on a rainy street, photoreal\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-105"
+          ]
+        },
+        {
+          "action": "Check \"Generate image\"",
+          "expect": "\"Generate image\" is enabled",
+          "cases": [
+            "TC-105"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-103"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Image\"",
+          "cases": [
+            "TC-103"
+          ]
+        },
+        {
+          "action": "Read the first item",
+          "expect": "The first prompt is kept for the last step"
+        },
+        {
+          "action": "Check the items",
+          "expect": "No model tag",
+          "cases": [
+            "TC-105"
+          ]
+        },
+        {
+          "action": "Tap the first item",
+          "expect": "Enter the item's preview",
+          "cases": [
+            "TC-105"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-105"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"Text to Image\" page",
+          "cases": [
+            "TC-105"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-105"
+          ]
+        },
+        {
+          "action": "Check the timeline",
+          "expect": "The photo clip is still there",
+          "cases": [
+            "TC-105"
+          ]
+        },
+        {
+          "action": "Tap the photo clip",
+          "expect": "Clip is selected",
+          "cases": [
+            "TC-107"
+          ]
+        },
+        {
+          "action": "Tap \"Tools\"",
+          "expect": "Show \"Text to Image\"",
+          "cases": [
+            "TC-107"
+          ]
+        },
+        {
+          "action": "Tap \"Text to Image\"",
+          "expect": "Enter \"Text to Image\" page",
+          "cases": [
+            "TC-107"
+          ]
+        },
+        {
+          "action": "Input prompt \"A yellow umbrella on a rainy street, photoreal\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-109"
+          ]
+        },
+        {
+          "action": "Check \"Generate image\"",
+          "expect": "\"Generate image\" is enabled",
+          "cases": [
+            "TC-109"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-107"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Image\"",
+          "cases": [
+            "TC-107"
+          ]
+        },
+        {
+          "action": "Read the first item",
+          "expect": "The first prompt is kept for the last step"
+        },
+        {
+          "action": "Check the items",
+          "expect": "No model tag",
+          "cases": [
+            "TC-109"
+          ]
+        },
+        {
+          "action": "Tap the first item",
+          "expect": "Enter the item's preview",
+          "cases": [
+            "TC-109"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-109"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"Text to Image\" page",
+          "cases": [
+            "TC-109"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-109"
+          ]
+        },
+        {
+          "action": "Tap \"Overlay\"",
+          "expect": "Show \"Photo\""
+        },
+        {
+          "action": "Tap \"Photo\"",
+          "expect": "Enter media picker"
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Import the photo as an overlay"
+        },
+        {
+          "action": "Tap the overlay photo",
+          "expect": "Clip is selected",
+          "cases": [
+            "TC-111"
+          ]
+        },
+        {
+          "action": "Tap \"Tools\"",
+          "expect": "Show the Text to Image tool",
+          "cases": [
+            "TC-111"
+          ]
+        },
+        {
+          "action": "Tap the Text to Image tool",
+          "expect": "Enter \"Text to Image\" page",
+          "cases": [
+            "TC-111"
+          ]
+        },
+        {
+          "action": "Input prompt \"A yellow umbrella on a rainy street, photoreal\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-113"
+          ]
+        },
+        {
+          "action": "Check \"Generate image\"",
+          "expect": "\"Generate image\" is enabled",
+          "cases": [
+            "TC-113"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-111"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Image\"",
+          "cases": [
+            "TC-111"
+          ]
+        },
+        {
+          "action": "Read the first item",
+          "expect": "The first prompt is kept for the last step"
+        },
+        {
+          "action": "Check the items",
+          "expect": "No model tag",
+          "cases": [
+            "TC-113"
+          ]
+        },
+        {
+          "action": "Tap the first item",
+          "expect": "Enter the item's preview",
+          "cases": [
+            "TC-113"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"Text to Image\" Recent tasks",
+          "cases": [
+            "TC-113"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to \"Text to Image\" page",
+          "cases": [
+            "TC-113"
+          ]
+        },
+        {
+          "action": "Tap close button",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-113"
+          ]
+        },
+        {
+          "action": "Check the first Text to Image item of every visit",
+          "expect": "It was \"A green hot air balloon over hills\"",
+          "cases": [
+            "TC-105",
+            "TC-107",
+            "TC-109",
+            "TC-111",
+            "TC-113"
+          ]
+        },
+        {
+          "action": "Check the overlay photo's Tools entry",
+          "expect": "It was named \"AI Text to Image\"",
+          "cases": [
+            "TC-111"
+          ]
+        },
+        {
+          "action": "Check the photo after Text to Image closed",
+          "expect": "The photo was still selected",
+          "cases": [
+            "TC-109"
+          ]
+        },
+        {
+          "action": "Check the overlay photo after Text to Image closed",
+          "expect": "The overlay photo was still selected",
+          "cases": [
+            "TC-113"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recent Task Model Info from Home shortcut",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Tap shortcut \"Image to Video\"",
+          "expect": "Enter \"Image to Video\" page",
+          "cases": [
+            "TC-115"
+          ]
+        },
+        {
+          "action": "Tap the photo box",
+          "expect": "Enter photo picker",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Photo is added",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Tap the model row",
+          "expect": "Model list opens",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Select \"Vidu Q2\"",
+          "expect": "Model row shows \"Vidu Q2\"",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Check \"Generate\"",
+          "expect": "\"Generate\" is enabled",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-115"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-115"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-115"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-116",
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Check the template card",
+          "expect": "No model tag",
+          "cases": [
+            "TC-116",
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-116",
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-116",
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-116",
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the first card",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" page",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Home\" tab",
+          "cases": [
+            "TC-118"
+          ]
+        },
+        {
+          "action": "Tap shortcut \"Text To Video\"",
+          "expect": "Enter \"Text to Video\" page",
+          "cases": [
+            "TC-120"
+          ]
+        },
+        {
+          "action": "Input prompt \"A red kite flying over a sunny beach\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Tap the model row",
+          "expect": "Model list opens",
+          "cases": [
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Select \"Wan 2.7\"",
+          "expect": "Model row shows \"Wan 2.7\"",
+          "cases": [
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Check \"Generate\"",
+          "expect": "\"Generate\" is enabled",
+          "cases": [
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-120"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-120"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-120"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-121",
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-121",
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-121",
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-121",
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the first card",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Text to Video\" page",
+          "cases": [
+            "TC-123"
+          ]
+        },
+        {
+          "action": "Tap home button",
+          "expect": "Back to \"Home\" tab",
+          "cases": [
+            "TC-123"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Recent Task Model Info from AI-Powered Creation",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Scroll to \"AI-Powered Creation\"",
+          "expect": "Show \"AI-Powered Creation\"",
+          "cases": [
+            "TC-129"
+          ]
+        },
+        {
+          "action": "Tap \"Animate your image\"",
+          "expect": "Enter \"Image to Video\" page",
+          "cases": [
+            "TC-129"
+          ]
+        },
+        {
+          "action": "Tap the photo box",
+          "expect": "Enter photo picker",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Photo is added",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Tap the model row",
+          "expect": "Model list opens",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Select \"Vidu Q2\"",
+          "expect": "Model row shows \"Vidu Q2\"",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Check \"Generate\"",
+          "expect": "\"Generate\" is enabled",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-129"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Image to Video\"",
+          "cases": [
+            "TC-129"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-129"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Vidu Q2\"",
+          "cases": [
+            "TC-130",
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Check the template card",
+          "expect": "No model tag",
+          "cases": [
+            "TC-130",
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-130",
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-130",
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-130",
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the first card",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" Recent tasks",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Image to Video\" page",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Home\" tab",
+          "cases": [
+            "TC-132"
+          ]
+        },
+        {
+          "action": "Scroll to \"AI-Powered Creation\"",
+          "expect": "Show \"AI-Powered Creation\"",
+          "cases": [
+            "TC-134"
+          ]
+        },
+        {
+          "action": "Tap \"Text To Video\"",
+          "expect": "Enter \"Text to Video\" page",
+          "cases": [
+            "TC-134"
+          ]
+        },
+        {
+          "action": "Input prompt \"A red kite flying over a sunny beach\"",
+          "expect": "Prompt is shown",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Tap the model row",
+          "expect": "Model list opens",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Select \"Wan 2.7\"",
+          "expect": "Model row shows \"Wan 2.7\"",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Check \"Generate\"",
+          "expect": "\"Generate\" is enabled",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-134"
+          ]
+        },
+        {
+          "action": "Check the title",
+          "expect": "Show \"Text to Video\"",
+          "cases": [
+            "TC-134"
+          ]
+        },
+        {
+          "action": "Check the order of the cards",
+          "expect": "Cards are newest first",
+          "cases": [
+            "TC-134"
+          ]
+        },
+        {
+          "action": "Check the tag of the first card",
+          "expect": "Show \"Wan 2.7\"",
+          "cases": [
+            "TC-135",
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Check the other tags",
+          "expect": "Each tag is a model of the model list",
+          "cases": [
+            "TC-135",
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Check the tags and \"View\"",
+          "expect": "No tag overlaps \"View\"",
+          "cases": [
+            "TC-135",
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Check the card heights",
+          "expect": "Every card is equally tall",
+          "cases": [
+            "TC-135",
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Tap \"View\" on the first card",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Text to Video\" Recent tasks",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"Text to Video\" page",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Tap home button",
+          "expect": "Back to \"Home\" tab",
+          "cases": [
+            "TC-137"
+          ]
+        },
+        {
+          "action": "Scroll to \"AI-Powered Creation\"",
+          "expect": "Show \"AI-Powered Creation\"",
+          "cases": [
+            "TC-139"
+          ]
+        },
+        {
+          "action": "Check the cards of \"AI-Powered Creation\"",
+          "expect": "Show a \"Text to Image\" card",
+          "cases": [
+            "TC-139"
+          ]
+        }
+      ]
+    }
+  ],
+  "partial": [
+    {
+      "case": "TC-003",
+      "why": "the tag value 'Kling 4.0': the one Image to Video generation uses Vidu Q2 (about 80 s against 9 min for Kling 4.0), so the processing card is checked with 'Vidu Q2'; it is read on the Recent tasks the app opens after Generate, not reached again through My Artwork"
+    },
+    {
+      "case": "TC-004",
+      "why": "the tag value 'Kling 4.0' (the finished card is checked with 'Vidu Q2', the one generation); that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-005",
+      "why": "the tag value 'Kling 4.0' after back (checked with 'Vidu Q2', the one generation)"
+    },
+    {
+      "case": "TC-016",
+      "why": "the tag value 'Kling 4.0': the one Text to Video generation uses Wan 2.7 (2 - 3 min against 7 min for Kling 4.0), so the processing card is checked with 'Wan 2.7'; it is read on the Recent tasks the app opens after Generate, not reached again through My Artwork"
+    },
+    {
+      "case": "TC-017",
+      "why": "the tag value 'Kling 4.0' (checked with 'Wan 2.7', the one generation); that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-018",
+      "why": "the tag value 'Kling 4.0' after back (checked with 'Wan 2.7', the one generation)"
+    },
+    {
+      "case": "TC-029",
+      "why": "that no empty line is left where the tag would be is not measured (only that the card has no tag and keeps the same height); the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-031",
+      "why": "that no empty line is left where the tag would be is not measured (only that the card has no tag and keeps the same height); the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-074",
+      "why": "Text to Image and Cinematic Reel Creator: that no empty line is left where the tag would be is not measured (only that the card has no tag and keeps the same height)"
+    },
+    {
+      "case": "TC-078",
+      "why": "Text to Image and Cinematic Reel Creator: that no empty line is left where the tag would be is not measured (only that the card has no tag and keeps the same height)"
+    },
+    {
+      "case": "TC-075",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall); Text to Video: the template-card line has nothing to check: the build offers no Text to Video template (TC-030 Blocked)"
+    },
+    {
+      "case": "TC-079",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall); Text to Video: the template-card line has nothing to check: the build offers no Text to Video template (TC-030 Blocked)"
+    },
+    {
+      "case": "TC-083",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-087",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall); the template-card line has nothing to check: the build offers no Text to Video template (TC-030 Blocked)"
+    },
+    {
+      "case": "TC-094",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-099",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall); the template-card line has nothing to check: the build offers no Text to Video template (TC-030 Blocked)"
+    },
+    {
+      "case": "TC-116",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-121",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall); the template-card line has nothing to check: the build offers no Text to Video template (TC-030 Blocked)"
+    },
+    {
+      "case": "TC-130",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-135",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall); the template-card line has nothing to check: the build offers no Text to Video template (TC-030 Blocked)"
+    },
+    {
+      "case": "TC-146",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall)"
+    },
+    {
+      "case": "TC-150",
+      "why": "only the newest card's tag is matched to the model its task used (the checklist's own generation); older cards are checked to carry a model name of the picker, since an AT account's older tasks are unknown; that a tag stays on one line and is cut with '…' only when it does not fit is not checked; the 120 pt card and 20 pt tag sizes against the Design are not measured (cards are checked to be equally tall); the template-card line has nothing to check: the build offers no Text to Video template (TC-030 Blocked)"
+    },
+    {
+      "case": "TC-082",
+      "why": "that the list also holds tasks started from other entries: the checklist starts every task from AI Magic, so there is none to find here (the other entries' sections find the AI Magic tasks)"
+    },
+    {
+      "case": "TC-086",
+      "why": "that the list also holds tasks started from other entries: the checklist starts every task from AI Magic, so there is none to find here (the other entries' sections find the AI Magic tasks)"
+    },
+    {
+      "case": "TC-090",
+      "why": "that the list also holds tasks started from other entries: the checklist starts every task from AI Magic, so there is none to find here (the other entries' sections find the AI Magic tasks)"
+    },
+    {
+      "case": "TC-145",
+      "why": "that the list also holds tasks started from other entries: the checklist starts every task from AI Magic"
+    },
+    {
+      "case": "TC-149",
+      "why": "that the list also holds tasks started from other entries: the checklist starts every task from AI Magic"
+    },
+    {
+      "case": "TC-153",
+      "why": "'View' on the completion banner and back from its result page are not walked (16.9.0 shows no banner for Text to Image); the Recent tasks are opened by the history icon instead"
+    },
+    {
+      "case": "TC-096",
+      "why": "that generating from the editor leaves the project as it was (nothing added to the timeline): the one Image to Video generation is started from AI Magic; the editor walk stops before 'Generate' and checks the photo clip is still there after the round trip"
+    },
+    {
+      "case": "TC-101",
+      "why": "that generating from the editor leaves the project as it was: the one Text to Video generation is started from AI Magic (its back-after-Generate check, DRA262611P0354, is asserted there); the editor walk stops before 'Generate'"
+    },
+    {
+      "case": "TC-105",
+      "why": "that generating from the editor leaves the project as it was: the one Text to Image generation is started from AI Magic; the editor walk stops before 'Generate image'"
+    },
+    {
+      "case": "TC-109",
+      "why": "what generating from Photo › Tools does to the selected photo (Q-10: unchanged, replaced or a clip added): the one Text to Image generation is started from AI Magic; only the selection after opening and closing the tool is judged"
+    },
+    {
+      "case": "TC-113",
+      "why": "what generating from PIP Photo › Tools does to the selected overlay photo (Q-10): the one Text to Image generation is started from AI Magic; only the selection after opening and closing the tool is judged"
+    },
+    {
+      "case": "TC-139",
+      "why": "the Recent tasks from the card are not walked: 16.9.0 has no Text to Image card in 'AI-Powered Creation'"
+    }
+  ],
+  "left_out": []
+}

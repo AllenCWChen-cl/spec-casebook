@@ -1,0 +1,477 @@
+{
+  "feature": "pdr/recent-task-model-info",
+  "platform": "android",
+  "priorities": [
+    "P1"
+  ],
+  "table_version": 6,
+  "order_from": "2026-12-01-r2-full",
+  "failed": "include",
+  "made": "2026-12-03",
+  "cases": [
+    {
+      "id": "TC-001",
+      "priority": "P1",
+      "section": "My Artwork entry",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-002",
+      "priority": "P1",
+      "section": "My Artwork entry",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-003",
+      "priority": "P1",
+      "section": "Image to Video — model tag",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-004",
+      "priority": "P1",
+      "section": "Image to Video — model tag",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-005",
+      "priority": "P1",
+      "section": "Image to Video — model tag",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-016",
+      "priority": "P1",
+      "section": "Text to Video — model tag",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-017",
+      "priority": "P1",
+      "section": "Text to Video — model tag",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-018",
+      "priority": "P1",
+      "section": "Text to Video — model tag",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-029",
+      "priority": "P1",
+      "section": "Cards without a model",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-031",
+      "priority": "P1",
+      "section": "Cards without a model",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-a",
+      "ebugs": []
+    },
+    {
+      "id": "TC-074",
+      "priority": "P1",
+      "section": "Entry › Mine › My Artwork",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-075",
+      "priority": "P1",
+      "section": "Entry › Mine › My Artwork",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-078",
+      "priority": "P1",
+      "section": "Entry › Home › ☰ › My Artwork",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-079",
+      "priority": "P1",
+      "section": "Entry › Home › ☰ › My Artwork",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-082",
+      "priority": "P1",
+      "section": "Entry › AI Magic › Image to Video › Recent tasks",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-083",
+      "priority": "P1",
+      "section": "Entry › AI Magic › Image to Video › Recent tasks",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-086",
+      "priority": "P1",
+      "section": "Entry › AI Magic › Text to Video › Recent tasks",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-087",
+      "priority": "P1",
+      "section": "Entry › AI Magic › Text to Video › Recent tasks",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-090",
+      "priority": "P1",
+      "section": "Entry › AI Magic › Text to Image › Recent tasks",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-093",
+      "priority": "P1",
+      "section": "Entry › Editor › Global › AI Magic › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-094",
+      "priority": "P1",
+      "section": "Entry › Editor › Global › AI Magic › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-096",
+      "priority": "P1",
+      "section": "Entry › Editor › Global › AI Magic › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-098",
+      "priority": "P1",
+      "section": "Entry › Editor › Global › AI Magic › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-099",
+      "priority": "P1",
+      "section": "Entry › Editor › Global › AI Magic › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-101",
+      "priority": "P1",
+      "section": "Entry › Editor › Global › AI Magic › Text to Video",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": [
+        "DRA262611P0354"
+      ]
+    },
+    {
+      "id": "TC-103",
+      "priority": "P1",
+      "section": "Entry › Editor › Global › AI Magic › Text to Image",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-105",
+      "priority": "P1",
+      "section": "Entry › Editor › Global › AI Magic › Text to Image",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-b",
+      "ebugs": []
+    },
+    {
+      "id": "TC-107",
+      "priority": "P1",
+      "section": "Entry › Editor › Photo › Tools › Text to Image",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-109",
+      "priority": "P1",
+      "section": "Entry › Editor › Photo › Tools › Text to Image",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-111",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Photo › Tools › AI Text to Image",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-113",
+      "priority": "P1",
+      "section": "Entry › Editor › PIP Photo › Tools › AI Text to Image",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-115",
+      "priority": "P1",
+      "section": "Entry › Home › shortcut › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-116",
+      "priority": "P1",
+      "section": "Entry › Home › shortcut › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-118",
+      "priority": "P1",
+      "section": "Entry › Home › shortcut › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-120",
+      "priority": "P1",
+      "section": "Entry › Home › shortcut › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-121",
+      "priority": "P1",
+      "section": "Entry › Home › shortcut › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-123",
+      "priority": "P1",
+      "section": "Entry › Home › shortcut › Text to Video",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": [
+        "DRA262611P0354"
+      ]
+    },
+    {
+      "id": "TC-129",
+      "priority": "P1",
+      "section": "Entry › Home › AI-Powered Creation › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-130",
+      "priority": "P1",
+      "section": "Entry › Home › AI-Powered Creation › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-132",
+      "priority": "P1",
+      "section": "Entry › Home › AI-Powered Creation › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-134",
+      "priority": "P1",
+      "section": "Entry › Home › AI-Powered Creation › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-135",
+      "priority": "P1",
+      "section": "Entry › Home › AI-Powered Creation › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-137",
+      "priority": "P1",
+      "section": "Entry › Home › AI-Powered Creation › Text to Video",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": [
+        "DRA262611P0354"
+      ]
+    },
+    {
+      "id": "TC-139",
+      "priority": "P1",
+      "section": "Entry › Home › AI-Powered Creation › Text to Image",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-c",
+      "ebugs": []
+    },
+    {
+      "id": "TC-145",
+      "priority": "P1",
+      "section": "Entry › Completion banner › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-146",
+      "priority": "P1",
+      "section": "Entry › Completion banner › Image to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-149",
+      "priority": "P1",
+      "section": "Entry › Completion banner › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-d",
+      "ebugs": [
+        "DRA262611P0354",
+        "DRA262611P0358"
+      ]
+    },
+    {
+      "id": "TC-150",
+      "priority": "P1",
+      "section": "Entry › Completion banner › Text to Video",
+      "result": "Pass",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-d",
+      "ebugs": []
+    },
+    {
+      "id": "TC-153",
+      "priority": "P1",
+      "section": "Entry › Completion banner › Text to Image",
+      "result": "Fail",
+      "run": "2026-12-01-r2-full",
+      "segment": "R2-d",
+      "ebugs": []
+    }
+  ],
+  "not_ready": [
+    {
+      "case": "TC-125",
+      "why": "Blocked in 2026-12-01-r2-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-127",
+      "why": "Blocked in 2026-12-01-r2-full: the run did not walk it, so nothing is recorded"
+    },
+    {
+      "case": "TC-141",
+      "why": "Blocked in 2026-12-01-r2-full: the run did not walk it, so nothing is recorded"
+    }
+  ]
+}

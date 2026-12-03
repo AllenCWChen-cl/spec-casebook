@@ -1,0 +1,225 @@
+Cinematic Reel Creator from launcher
+	Launch AP → Enter launcher
+	Tap 'Project' tab → Show the project list
+	Tap 'Home' tab → Back to launcher
+	Tap 'Cinematic Reel Creator' → Enter template page
+	Check credit button → Show the balance
+	Swipe the template cards to 'Micro Cinema' → Show the 'Micro Cinema' card
+	Check 'View photo tips' → Chip with its lightbulb is shown on the card
+	Tap 'View photo tips' → Photo tips sheet opens over the dimmed page
+	Check back button → Back button is shown behind the sheet
+	Check credit button → Credit button is shown behind the sheet
+	Check help button → '?' is shown behind the sheet
+	Check recent task button → Recent task button is shown behind the sheet
+	Check the sheet's first line → Show 'For best results with the Micro Cinema template, follow this advice:'
+	Check 'Recommendation' → Show 'Mid-Distance Framing' and 'Rich Visual Details'
+	Check 'Avoid' → Show 'Flat Composition' and 'Visible Text or Logos'
+	Swipe the 'Avoid' row left → Show 'Extreme Close-up'
+	Check 'Got it' button → Full-width 'Got it' is shown
+	Tap 'Got it' → Sheet closes and the dim is gone
+	Check the card → Show the 'Micro Cinema' card
+	Tap 'View photo tips' → Show 'For best results with the Micro Cinema template, follow this advice:'
+	Tap 'Got it' → Sheet closes
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Check help button → '?' is shown in the header
+	Tap '?' in the header → Show 'For best results with the Micro Cinema template, follow this advice:'
+	Check 'Recommendation' → Show 'Mid-Distance Framing' and 'Rich Visual Details'
+	Check 'Avoid' → Show 'Flat Composition', 'Visible Text or Logos' and 'Extreme Close-up'
+	Tap 'Got it' → Back to 'Add Media'
+	Select the generation photo → Enter preview
+	Check the selected photo → Photo is shown
+	Check 'Generate' → Show the price
+	Tap 'Generate' → Show 'Analyzing & Generating…'
+	Wait for the task list → Show a 'Micro Cinema' task in progress
+	Tap back button → Back to template page
+	Tap back button → Back to launcher
+	Tap 'Cinematic Reel Creator' → Enter template page
+	Check credit button → Balance is lower by the price
+	Tap recent task button → Enter task list
+	Wait for the task to finish → Task shows 'View'
+	Tap 'View' → Enter result page
+	Check the reel's cover → Cover is shown
+	Check 'Add Text' → Show 'Add Text'
+	Check 'Edit Music' → Show 'Edit Music'
+	Press system Back → Leave the result page
+	Tap back button → Back to template page
+	Tap back button → Back to launcher
+	Tap 'Project' tab → Show the project list
+	Check the project list → No new project
+	Tap 'AI Magic' tab → Enter 'AI Magic' tab
+	Tap 'My Artwork' → Enter 'My Artwork'
+	Check the 'Cinematic Reel Creator' block → Show the reel
+	Check where system Back on the result page led → The screen PM rules on DRA262611P0359
+Cinematic Reel Creator from launcher AI Magic
+	Launch AP → Enter launcher
+	Tap 'AI Magic' tab → Enter 'AI Magic' tab
+	Check 'Cinematic Reel Creator' → Show 'Cinematic Reel Creator' in the list
+	Tap 'Cinematic Reel Creator' → Enter template page with no tutorial
+	Check 'View photo tips' → Chip is shown on the card
+	Check 'Import a Photo' → Button is shown on the card
+	Check back button → Back button is shown
+	Check credit button → Show the balance
+	Check help button → '?' is shown
+	Check recent task button → Recent task button is shown
+	Check the first three cards → Show 'Horror Movie', 'Micro Cinema' and 'Fast Cut'
+	Swipe the template cards to 'Micro Cinema' → Show the 'Micro Cinema' card
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Tap '?' in the header → Photo tips sheet opens over 'Add Media'
+	Check the sheet's first line → Show 'For best results with the Micro Cinema template, follow this advice:'
+	Tap 'Got it' → Back to 'Add Media' with no photo picked
+	Tap '?' in the header → Photo tips sheet opens
+	Press system Back → Back to 'Add Media'
+	Tap 'gettyimages | iStock' tab → Stay on 'Add Media' with no error
+	Tap 'Pexels' tab → Stay on 'Add Media' with no error
+	Tap the album button → Show the album list
+	Select 'All' → Album 'All' is shown
+	Tap sort button → Show the sort options
+	Press system Back → Sort options close
+	Tap back button → Back to template page on 'Micro Cinema'
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Press system Back → Back to template page
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Select the generation photo → Enter preview
+	Check the template → Show 'Micro Cinema'
+	Check the selected photo → Photo is shown
+	Check the price on 'Generate' → Same price as from the launcher
+	Check 'Generate' button → Button is enabled
+	Tap back button → Leave the preview with no photo kept
+	Tap recent task button → Enter task list
+	Tap back button → Back to template page
+	Tap back button → Back to 'AI Magic' tab
+	Tap 'Cinematic Reel Creator' → Enter template page
+	Press system Back → Back to 'AI Magic' tab
+Cinematic Reel Creator from editor
+	Launch AP → Enter launcher
+	Tap 'New Project' button → Enter media picker
+	Switch to 'Photo' tab → 'Photo' tab is selected
+	Select a photo → Photo selected
+	Tap 'Next' button → Enter timeline
+	Tap 'Overlay' → Show 'Photo'
+	Tap 'Photo' → Enter media picker
+	Select a photo → Overlay photo is added
+	Press system Back → Nothing is selected on the timeline
+	Tap 'AI Magic' on the toolbar → Show 'Cinematic Reel Creator' in the menu
+	Tap 'Cinematic Reel Creator' → Enter template page with no tutorial
+	Check 'View photo tips' → Chip is shown on the card
+	Check 'Import a Photo' → Button is shown on the card
+	Check back button → Back button is shown
+	Check credit button → Show the balance
+	Check help button → '?' is shown
+	Check recent task button → Recent task button is shown
+	Check the first three cards → Show 'Horror Movie', 'Micro Cinema' and 'Fast Cut'
+	Check 'Import a Photo' on the first card → No photo is brought in from the project
+	Swipe the template cards to 'Micro Cinema' → Show the 'Micro Cinema' card
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Tap '?' in the header → Photo tips sheet opens over 'Add Media'
+	Check the sheet's first line → Show 'For best results with the Micro Cinema template, follow this advice:'
+	Tap 'Got it' → Back to 'Add Media' with no photo picked
+	Tap '?' in the header → Photo tips sheet opens
+	Press system Back → Back to 'Add Media'
+	Tap 'gettyimages | iStock' tab → Stay on 'Add Media' with no error
+	Tap 'Pexels' tab → Stay on 'Add Media' with no error
+	Tap the album button → Show the album list
+	Select 'All' → Album 'All' is shown
+	Tap sort button → Show the sort options
+	Press system Back → Sort options close
+	Tap back button → Back to template page on 'Micro Cinema'
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Press system Back → Back to template page
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Select the generation photo → Enter preview
+	Check the template → Show 'Micro Cinema'
+	Check the selected photo → Photo is shown
+	Check the price on 'Generate' → Same price as from the launcher
+	Check 'Generate' button → Button is enabled
+	Tap back button → Leave the preview with no photo kept
+	Tap recent task button → Enter task list
+	Tap back button → Back to template page
+	Tap back button → Back to timeline
+	Check the timeline → Same two photos
+	Check the toolbar → Nothing is selected
+	Tap 'AI Magic' on the toolbar → Show 'Cinematic Reel Creator' in the menu
+	Tap 'Cinematic Reel Creator' → Enter template page
+	Press system Back → Back to timeline
+	Check the toolbar → Nothing is selected
+	Check the timeline → Same two photos
+	Tap the photo on the main track → Photo Toolbar is shown
+	Tap 'Effects' → Show the 'Effects' menu
+	Press system Back → Back to Photo Toolbar
+	Tap 'Cinematic Reel Creator' on the Photo Toolbar → Enter template page with no tutorial
+	Check 'View photo tips' → Chip is shown on the card
+	Check 'Import a Photo' → Button is shown on the card
+	Check back button → Back button is shown
+	Check credit button → Show the balance
+	Check help button → '?' is shown
+	Check recent task button → Recent task button is shown
+	Check the first three cards → Show 'Horror Movie', 'Micro Cinema' and 'Fast Cut'
+	Check 'Import a Photo' on the first card → No photo is brought in from the project
+	Swipe the template cards to 'Micro Cinema' → Show the 'Micro Cinema' card
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Tap '?' in the header → Photo tips sheet opens over 'Add Media'
+	Check the sheet's first line → Show 'For best results with the Micro Cinema template, follow this advice:'
+	Tap 'Got it' → Back to 'Add Media' with no photo picked
+	Tap '?' in the header → Photo tips sheet opens
+	Press system Back → Back to 'Add Media'
+	Tap 'gettyimages | iStock' tab → Stay on 'Add Media' with no error
+	Tap 'Pexels' tab → Stay on 'Add Media' with no error
+	Tap the album button → Show the album list
+	Select 'All' → Album 'All' is shown
+	Tap sort button → Show the sort options
+	Press system Back → Sort options close
+	Tap back button → Back to template page on 'Micro Cinema'
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Press system Back → Back to template page
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Select the generation photo → Enter preview
+	Check the template → Show 'Micro Cinema'
+	Check the selected photo → Photo is shown
+	Check the price on 'Generate' → Same price as from the launcher
+	Check 'Generate' button → Button is enabled
+	Tap back button → Leave the preview with no photo kept
+	Tap recent task button → Enter task list
+	Tap back button → Back to template page
+	Tap back button → Back to timeline
+	Check the timeline → Same two photos
+	Check the main-track photo → Still selected
+	Tap 'Cinematic Reel Creator' on the Photo Toolbar → Enter template page
+	Press system Back → Back to timeline
+	Check the main-track photo → Still selected
+	Check the timeline → Same two photos
+	Tap the photo on the overlay track → PIP Photo Toolbar is shown
+	Tap 'Effects' → Show the 'Effects' menu
+	Press system Back → Back to PIP Photo Toolbar
+	Tap 'Cinematic Reel Creator' on the PIP Photo Toolbar → Enter template page with no tutorial
+	Check 'View photo tips' → Chip is shown on the card
+	Check 'Import a Photo' → Button is shown on the card
+	Check back button → Back button is shown
+	Check credit button → Show the balance
+	Check help button → '?' is shown
+	Check recent task button → Recent task button is shown
+	Check the first three cards → Show 'Horror Movie', 'Micro Cinema' and 'Fast Cut'
+	Check 'Import a Photo' on the first card → No photo is brought in from the project
+	Swipe the template cards to 'Micro Cinema' → Show the 'Micro Cinema' card
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Tap '?' in the header → Photo tips sheet opens over 'Add Media'
+	Check the sheet's first line → Show 'For best results with the Micro Cinema template, follow this advice:'
+	Tap 'Got it' → Back to 'Add Media' with no photo picked
+	Tap '?' in the header → Photo tips sheet opens
+	Press system Back → Back to 'Add Media'
+	Tap 'gettyimages | iStock' tab → Stay on 'Add Media' with no error
+	Tap 'Pexels' tab → Stay on 'Add Media' with no error
+	Tap the album button → Show the album list
+	Select 'All' → Album 'All' is shown
+	Tap sort button → Show the sort options
+	Press system Back → Sort options close
+	Tap back button → Back to template page on 'Micro Cinema'
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Press system Back → Back to template page
+	Tap 'Import a Photo' → Enter 'Add Media'
+	Select the generation photo → Enter preview
+	Check the template → Show 'Micro Cinema'
+	Check the selected photo → Photo is shown
+	Check the price on 'Generate' → Same price as from the launcher
+	Tap back button → Leave the preview with no photo kept
+	Tap back button → Back to timeline
+	Check the 'Effects' menus of the Photo and PIP Photo Toolbars → Both list 'Cinematic Reel Creator'

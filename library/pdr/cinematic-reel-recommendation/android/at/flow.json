@@ -1,0 +1,1539 @@
+{
+  "feature": "cinematic_reel_creator",
+  "title": "Cinematic Reel Creator",
+  "classes": [
+    {
+      "title": "Cinematic Reel Creator from launcher",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Tap \"Project\" tab",
+          "expect": "Show the project list"
+        },
+        {
+          "action": "Tap \"Home\" tab",
+          "expect": "Back to launcher"
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\"",
+          "expect": "Enter template page"
+        },
+        {
+          "action": "Check credit button",
+          "expect": "Show the balance",
+          "cases": [
+            "TC-081"
+          ]
+        },
+        {
+          "action": "Swipe the template cards to \"Micro Cinema\"",
+          "expect": "Show the \"Micro Cinema\" card",
+          "cases": [
+            "TC-002",
+            "TC-081"
+          ]
+        },
+        {
+          "action": "Check \"View photo tips\"",
+          "expect": "Chip with its lightbulb is shown on the card",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Tap \"View photo tips\"",
+          "expect": "Photo tips sheet opens over the dimmed page",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check back button",
+          "expect": "Back button is shown behind the sheet",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check credit button",
+          "expect": "Credit button is shown behind the sheet",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check help button",
+          "expect": "\"?\" is shown behind the sheet",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check recent task button",
+          "expect": "Recent task button is shown behind the sheet",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check the sheet's first line",
+          "expect": "Show \"For best results with the Micro Cinema template, follow this advice:\"",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check \"Recommendation\"",
+          "expect": "Show \"Mid-Distance Framing\" and \"Rich Visual Details\"",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check \"Avoid\"",
+          "expect": "Show \"Flat Composition\" and \"Visible Text or Logos\"",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Swipe the \"Avoid\" row left",
+          "expect": "Show \"Extreme Close-up\"",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Check \"Got it\" button",
+          "expect": "Full-width \"Got it\" is shown",
+          "cases": [
+            "TC-002"
+          ]
+        },
+        {
+          "action": "Tap \"Got it\"",
+          "expect": "Sheet closes and the dim is gone",
+          "cases": [
+            "TC-007"
+          ]
+        },
+        {
+          "action": "Check the card",
+          "expect": "Show the \"Micro Cinema\" card",
+          "cases": [
+            "TC-007"
+          ]
+        },
+        {
+          "action": "Tap \"View photo tips\"",
+          "expect": "Show \"For best results with the Micro Cinema template, follow this advice:\"",
+          "cases": [
+            "TC-007"
+          ]
+        },
+        {
+          "action": "Tap \"Got it\"",
+          "expect": "Sheet closes"
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\"",
+          "cases": [
+            "TC-011",
+            "TC-081"
+          ]
+        },
+        {
+          "action": "Check help button",
+          "expect": "\"?\" is shown in the header",
+          "cases": [
+            "TC-011"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Show \"For best results with the Micro Cinema template, follow this advice:\"",
+          "cases": [
+            "TC-011"
+          ]
+        },
+        {
+          "action": "Check \"Recommendation\"",
+          "expect": "Show \"Mid-Distance Framing\" and \"Rich Visual Details\"",
+          "cases": [
+            "TC-011"
+          ]
+        },
+        {
+          "action": "Check \"Avoid\"",
+          "expect": "Show \"Flat Composition\", \"Visible Text or Logos\" and \"Extreme Close-up\"",
+          "cases": [
+            "TC-011"
+          ]
+        },
+        {
+          "action": "Tap \"Got it\"",
+          "expect": "Back to \"Add Media\""
+        },
+        {
+          "action": "Select the generation photo",
+          "expect": "Enter preview",
+          "cases": [
+            "TC-081"
+          ]
+        },
+        {
+          "action": "Check the selected photo",
+          "expect": "Photo is shown",
+          "cases": [
+            "TC-081"
+          ]
+        },
+        {
+          "action": "Check \"Generate\"",
+          "expect": "Show the price",
+          "cases": [
+            "TC-081"
+          ]
+        },
+        {
+          "action": "Tap \"Generate\"",
+          "expect": "Show \"Analyzing & Generating…\"",
+          "cases": [
+            "TC-081"
+          ]
+        },
+        {
+          "action": "Wait for the task list",
+          "expect": "Show a \"Micro Cinema\" task in progress",
+          "cases": [
+            "TC-081"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page"
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to launcher"
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\"",
+          "expect": "Enter template page"
+        },
+        {
+          "action": "Check credit button",
+          "expect": "Balance is lower by the price",
+          "cases": [
+            "TC-081",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter task list",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Wait for the task to finish",
+          "expect": "Task shows \"View\"",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Tap \"View\"",
+          "expect": "Enter result page",
+          "cases": [
+            "TC-083",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Check the reel's cover",
+          "expect": "Cover is shown",
+          "cases": [
+            "TC-083",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Check \"Add Text\"",
+          "expect": "Show \"Add Text\"",
+          "cases": [
+            "TC-083",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Check \"Edit Music\"",
+          "expect": "Show \"Edit Music\"",
+          "cases": [
+            "TC-083",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Leave the result page",
+          "cases": [
+            "TC-083",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to launcher",
+          "cases": [
+            "TC-083"
+          ]
+        },
+        {
+          "action": "Tap \"Project\" tab",
+          "expect": "Show the project list"
+        },
+        {
+          "action": "Check the project list",
+          "expect": "No new project",
+          "cases": [
+            "TC-083",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Tap \"AI Magic\" tab",
+          "expect": "Enter \"AI Magic\" tab"
+        },
+        {
+          "action": "Tap \"My Artwork\"",
+          "expect": "Enter \"My Artwork\""
+        },
+        {
+          "action": "Check the \"Cinematic Reel Creator\" block",
+          "expect": "Show the reel",
+          "cases": [
+            "TC-083",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Check where system Back on the result page led",
+          "expect": "The screen PM rules on DRA262611P0359",
+          "cases": [
+            "TC-083",
+            "TC-087",
+            "TC-091",
+            "TC-095"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cinematic Reel Creator from launcher AI Magic",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Tap \"AI Magic\" tab",
+          "expect": "Enter \"AI Magic\" tab",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Check \"Cinematic Reel Creator\"",
+          "expect": "Show \"Cinematic Reel Creator\" in the list",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\"",
+          "expect": "Enter template page with no tutorial",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Check \"View photo tips\"",
+          "expect": "Chip is shown on the card",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Check \"Import a Photo\"",
+          "expect": "Button is shown on the card",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Check back button",
+          "expect": "Back button is shown",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Check credit button",
+          "expect": "Show the balance",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Check help button",
+          "expect": "\"?\" is shown",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Check recent task button",
+          "expect": "Recent task button is shown",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Check the first three cards",
+          "expect": "Show \"Horror Movie\", \"Micro Cinema\" and \"Fast Cut\"",
+          "cases": [
+            "TC-084"
+          ]
+        },
+        {
+          "action": "Swipe the template cards to \"Micro Cinema\"",
+          "expect": "Show the \"Micro Cinema\" card",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\"",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Photo tips sheet opens over \"Add Media\"",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Check the sheet's first line",
+          "expect": "Show \"For best results with the Micro Cinema template, follow this advice:\"",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap \"Got it\"",
+          "expect": "Back to \"Add Media\" with no photo picked",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Photo tips sheet opens",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to \"Add Media\"",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap \"gettyimages | iStock\" tab",
+          "expect": "Stay on \"Add Media\" with no error",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap \"Pexels\" tab",
+          "expect": "Stay on \"Add Media\" with no error",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap the album button",
+          "expect": "Show the album list",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Select \"All\"",
+          "expect": "Album \"All\" is shown",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap sort button",
+          "expect": "Show the sort options",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Sort options close",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page on \"Micro Cinema\"",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\""
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to template page",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\""
+        },
+        {
+          "action": "Select the generation photo",
+          "expect": "Enter preview",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Check the template",
+          "expect": "Show \"Micro Cinema\"",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Check the selected photo",
+          "expect": "Photo is shown",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Check the price on \"Generate\"",
+          "expect": "Same price as from the launcher",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Check \"Generate\" button",
+          "expect": "Button is enabled",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Leave the preview with no photo kept",
+          "cases": [
+            "TC-086"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter task list",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to \"AI Magic\" tab",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\"",
+          "expect": "Enter template page",
+          "cases": [
+            "TC-087"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to \"AI Magic\" tab",
+          "cases": [
+            "TC-087"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cinematic Reel Creator from editor",
+      "steps": [
+        {
+          "action": "Launch AP",
+          "expect": "Enter launcher"
+        },
+        {
+          "action": "Tap \"New Project\" button",
+          "expect": "Enter media picker"
+        },
+        {
+          "action": "Switch to \"Photo\" tab",
+          "expect": "\"Photo\" tab is selected"
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Photo selected"
+        },
+        {
+          "action": "Tap \"Next\" button",
+          "expect": "Enter timeline"
+        },
+        {
+          "action": "Tap \"Overlay\"",
+          "expect": "Show \"Photo\""
+        },
+        {
+          "action": "Tap \"Photo\"",
+          "expect": "Enter media picker"
+        },
+        {
+          "action": "Select a photo",
+          "expect": "Overlay photo is added"
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Nothing is selected on the timeline"
+        },
+        {
+          "action": "Tap \"AI Magic\" on the toolbar",
+          "expect": "Show \"Cinematic Reel Creator\" in the menu",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\"",
+          "expect": "Enter template page with no tutorial",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Check \"View photo tips\"",
+          "expect": "Chip is shown on the card",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Check \"Import a Photo\"",
+          "expect": "Button is shown on the card",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Check back button",
+          "expect": "Back button is shown",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Check credit button",
+          "expect": "Show the balance",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Check help button",
+          "expect": "\"?\" is shown",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Check recent task button",
+          "expect": "Recent task button is shown",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Check the first three cards",
+          "expect": "Show \"Horror Movie\", \"Micro Cinema\" and \"Fast Cut\"",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Check \"Import a Photo\" on the first card",
+          "expect": "No photo is brought in from the project",
+          "cases": [
+            "TC-088"
+          ]
+        },
+        {
+          "action": "Swipe the template cards to \"Micro Cinema\"",
+          "expect": "Show the \"Micro Cinema\" card",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\"",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Photo tips sheet opens over \"Add Media\"",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Check the sheet's first line",
+          "expect": "Show \"For best results with the Micro Cinema template, follow this advice:\"",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap \"Got it\"",
+          "expect": "Back to \"Add Media\" with no photo picked",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Photo tips sheet opens",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to \"Add Media\"",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap \"gettyimages | iStock\" tab",
+          "expect": "Stay on \"Add Media\" with no error",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap \"Pexels\" tab",
+          "expect": "Stay on \"Add Media\" with no error",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap the album button",
+          "expect": "Show the album list",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Select \"All\"",
+          "expect": "Album \"All\" is shown",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap sort button",
+          "expect": "Show the sort options",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Sort options close",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page on \"Micro Cinema\"",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\""
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to template page",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\""
+        },
+        {
+          "action": "Select the generation photo",
+          "expect": "Enter preview",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Check the template",
+          "expect": "Show \"Micro Cinema\"",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Check the selected photo",
+          "expect": "Photo is shown",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Check the price on \"Generate\"",
+          "expect": "Same price as from the launcher",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Check \"Generate\" button",
+          "expect": "Button is enabled",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Leave the preview with no photo kept",
+          "cases": [
+            "TC-090"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter task list",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Check the timeline",
+          "expect": "Same two photos",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Check the toolbar",
+          "expect": "Nothing is selected",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Tap \"AI Magic\" on the toolbar",
+          "expect": "Show \"Cinematic Reel Creator\" in the menu",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\"",
+          "expect": "Enter template page",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Check the toolbar",
+          "expect": "Nothing is selected",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Check the timeline",
+          "expect": "Same two photos",
+          "cases": [
+            "TC-091"
+          ]
+        },
+        {
+          "action": "Tap the photo on the main track",
+          "expect": "Photo Toolbar is shown"
+        },
+        {
+          "action": "Tap \"Effects\"",
+          "expect": "Show the \"Effects\" menu",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to Photo Toolbar"
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\" on the Photo Toolbar",
+          "expect": "Enter template page with no tutorial",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Check \"View photo tips\"",
+          "expect": "Chip is shown on the card",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Check \"Import a Photo\"",
+          "expect": "Button is shown on the card",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Check back button",
+          "expect": "Back button is shown",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Check credit button",
+          "expect": "Show the balance",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Check help button",
+          "expect": "\"?\" is shown",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Check recent task button",
+          "expect": "Recent task button is shown",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Check the first three cards",
+          "expect": "Show \"Horror Movie\", \"Micro Cinema\" and \"Fast Cut\"",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Check \"Import a Photo\" on the first card",
+          "expect": "No photo is brought in from the project",
+          "cases": [
+            "TC-092"
+          ]
+        },
+        {
+          "action": "Swipe the template cards to \"Micro Cinema\"",
+          "expect": "Show the \"Micro Cinema\" card",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\"",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Photo tips sheet opens over \"Add Media\"",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Check the sheet's first line",
+          "expect": "Show \"For best results with the Micro Cinema template, follow this advice:\"",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap \"Got it\"",
+          "expect": "Back to \"Add Media\" with no photo picked",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Photo tips sheet opens",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to \"Add Media\"",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap \"gettyimages | iStock\" tab",
+          "expect": "Stay on \"Add Media\" with no error",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap \"Pexels\" tab",
+          "expect": "Stay on \"Add Media\" with no error",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap the album button",
+          "expect": "Show the album list",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Select \"All\"",
+          "expect": "Album \"All\" is shown",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap sort button",
+          "expect": "Show the sort options",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Sort options close",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page on \"Micro Cinema\"",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\""
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to template page",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\""
+        },
+        {
+          "action": "Select the generation photo",
+          "expect": "Enter preview",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Check the template",
+          "expect": "Show \"Micro Cinema\"",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Check the selected photo",
+          "expect": "Photo is shown",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Check the price on \"Generate\"",
+          "expect": "Same price as from the launcher",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Check \"Generate\" button",
+          "expect": "Button is enabled",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Leave the preview with no photo kept",
+          "cases": [
+            "TC-094"
+          ]
+        },
+        {
+          "action": "Tap recent task button",
+          "expect": "Enter task list",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Check the timeline",
+          "expect": "Same two photos",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Check the main-track photo",
+          "expect": "Still selected",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\" on the Photo Toolbar",
+          "expect": "Enter template page",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to timeline",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Check the main-track photo",
+          "expect": "Still selected",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Check the timeline",
+          "expect": "Same two photos",
+          "cases": [
+            "TC-095"
+          ]
+        },
+        {
+          "action": "Tap the photo on the overlay track",
+          "expect": "PIP Photo Toolbar is shown"
+        },
+        {
+          "action": "Tap \"Effects\"",
+          "expect": "Show the \"Effects\" menu",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to PIP Photo Toolbar"
+        },
+        {
+          "action": "Tap \"Cinematic Reel Creator\" on the PIP Photo Toolbar",
+          "expect": "Enter template page with no tutorial",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check \"View photo tips\"",
+          "expect": "Chip is shown on the card",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check \"Import a Photo\"",
+          "expect": "Button is shown on the card",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check back button",
+          "expect": "Back button is shown",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check credit button",
+          "expect": "Show the balance",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check help button",
+          "expect": "\"?\" is shown",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check recent task button",
+          "expect": "Recent task button is shown",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check the first three cards",
+          "expect": "Show \"Horror Movie\", \"Micro Cinema\" and \"Fast Cut\"",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Check \"Import a Photo\" on the first card",
+          "expect": "No photo is brought in from the project",
+          "cases": [
+            "TC-096"
+          ]
+        },
+        {
+          "action": "Swipe the template cards to \"Micro Cinema\"",
+          "expect": "Show the \"Micro Cinema\" card",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\"",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Photo tips sheet opens over \"Add Media\"",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Check the sheet's first line",
+          "expect": "Show \"For best results with the Micro Cinema template, follow this advice:\"",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"Got it\"",
+          "expect": "Back to \"Add Media\" with no photo picked",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"?\" in the header",
+          "expect": "Photo tips sheet opens",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to \"Add Media\"",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"gettyimages | iStock\" tab",
+          "expect": "Stay on \"Add Media\" with no error",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"Pexels\" tab",
+          "expect": "Stay on \"Add Media\" with no error",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap the album button",
+          "expect": "Show the album list",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Select \"All\"",
+          "expect": "Album \"All\" is shown",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap sort button",
+          "expect": "Show the sort options",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Sort options close",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to template page on \"Micro Cinema\"",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\""
+        },
+        {
+          "action": "Press system Back",
+          "expect": "Back to template page",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap \"Import a Photo\"",
+          "expect": "Enter \"Add Media\""
+        },
+        {
+          "action": "Select the generation photo",
+          "expect": "Enter preview",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Check the template",
+          "expect": "Show \"Micro Cinema\"",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Check the selected photo",
+          "expect": "Photo is shown",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Check the price on \"Generate\"",
+          "expect": "Same price as from the launcher",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Leave the preview with no photo kept",
+          "cases": [
+            "TC-098"
+          ]
+        },
+        {
+          "action": "Tap back button",
+          "expect": "Back to timeline"
+        },
+        {
+          "action": "Check the \"Effects\" menus of the Photo and PIP Photo Toolbars",
+          "expect": "Both list \"Cinematic Reel Creator\"",
+          "cases": [
+            "TC-092",
+            "TC-096"
+          ]
+        }
+      ]
+    }
+  ],
+  "partial": [
+    {
+      "case": "TC-002",
+      "why": "How the sheet looks is not checked: the chip at the card's top-left corner, 「Micro Cinema」 in bold, the blue and pink bars, and the ✓ / ⊗ badges at each picture's bottom-right (design, not converted)"
+    },
+    {
+      "case": "TC-081",
+      "why": "That the preview shows the very photo picked (the generation photo) is a look at the picture: the step checks a photo is shown on the preview"
+    },
+    {
+      "case": "TC-086",
+      "why": "Each source tab is checked to stay on 「Add Media」 with no error, not that its photos, sign-in or empty state load; that the preview photo is the one picked, whole and unrotated, is a look at the picture (a photo shown is checked)"
+    },
+    {
+      "case": "TC-090",
+      "why": "Each source tab is checked to stay on 「Add Media」 with no error, not that its photos, sign-in or empty state load; that the preview photo is the one picked, whole and unrotated, is a look at the picture (a photo shown is checked)"
+    },
+    {
+      "case": "TC-094",
+      "why": "Each source tab is checked to stay on 「Add Media」 with no error, not that its photos, sign-in or empty state load; that the preview photo is the one picked, whole and unrotated, is a look at the picture (a photo shown is checked)"
+    },
+    {
+      "case": "TC-098",
+      "why": "Each source tab is checked to stay on 「Add Media」 with no error, not that its photos, sign-in or empty state load; that the preview photo is the one picked, whole and unrotated, is a look at the picture (a photo shown is checked)"
+    },
+    {
+      "case": "TC-087",
+      "why": "Generate is tapped once, from the launcher, so system Back while 「Uploading」 / Analyzing & Generating shows from this entry (Q-10, recorded for PM) is not pressed; everything after the tap is the one generation's (charge, result page, system Back there, no project, My Artwork) and the way back to the AI Magic tab is walked through the task list"
+    },
+    {
+      "case": "TC-091",
+      "why": "Generate is tapped once, from the launcher: not checked from this entry are system Back while the reel is generated (Q-10) and that a reel generated from the editor is not added to the project (the timeline is checked unchanged after the visit, with no reel generated from here); the rest after the tap is the one generation's"
+    },
+    {
+      "case": "TC-095",
+      "why": "Generate is tapped once, from the launcher: not checked from this entry are system Back while the reel is generated (Q-10) and that a reel generated with the main-track photo selected neither replaces it nor joins the project (Q-8; the timeline and the selection are checked after the visit, with no reel generated from here); the rest after the tap is the one generation's"
+    }
+  ],
+  "left_out": []
+}

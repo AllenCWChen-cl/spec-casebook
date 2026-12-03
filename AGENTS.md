@@ -229,8 +229,8 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   (`scripts/capabilities.ts`), then asks what the person wants to do. A new or changed skill updates its card, the
   script's `CAPS` and README › *Skills* (`capabilities/SKILL.md`).
 - **Tables to AT (user, 2026-12-01).** A finished Android table is converted with the `at-conversion` skill
-  (`scripts/at.ts`): the user picks P1, P2, P3 or a combination (ask when not said, and whether failed cases are
-  included); the cases become a checklist in the team's sheet format (their 「PDR-A SFT.xlsx」: one sheet per feature,
+  (`scripts/at.ts`): the user picks P1, P2, P3 or a combination (ask when not said); cases that failed in the run
+  are always included, asserted as the spec expects (user, 2026-12-03); the cases become a checklist in the team's sheet format (their 「PDR-A SFT.xlsx」: one sheet per feature,
   Step / Expected Result / Note, UI names in double quotes, each step and each check its own row, no image link;
   user, 2026-12-01). The cases are wired together along the last completed run's segments, never a section per case;
   repeated checks are merged into one row naming their cases; a generation is tapped once and every other generating
