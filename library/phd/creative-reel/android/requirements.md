@@ -20,7 +20,7 @@ follow the Design, with the PM version in the requirement or the row's Notes. Wh
 page, Edit Room jump, deeplink, photo tips sheet, the red tray line, the toast, Cinematic and AI Transition specifics)
 stays PM-only. Product: PhotoDirector (the language note says 「PhD 支援的所有語言」; credit pill, AI Creative Studio).
 "Creative" = the Opus 5.5 reel templates (Year-End Recap, Christmas Time …); "AI Transition" = Cool Transitions;
-"CineStory" = Cinematic Styles. Request ledger: REQ-001 (this table), REQ-003 (K75 / K76), REQ-009 (PM Figma catch-up), REQ-010 (Android only; Design after access), REQ-011 (Design Figma analysed). PHD domain knowledge (`library/phd/knowledge/`, standing input 6; imported K ids kept as `aka`) is applied (REQ-003 K75 / K76, REQ-004 K01–K74): rules that fit the feature are R-101 – R-113 citing `[KB: KP-…]`; the rest are listed in update-plan.md › Not added.
+"CineStory" = Cinematic Styles. Request ledger: REQ-001 (this table), REQ-003 (K75 / K76), REQ-009 (PM Figma catch-up), REQ-010 (Android only; Design after access), REQ-011 (Design Figma analysed), REQ-014 (eBug review rulings of 2026-11-19, recorded under Request ledger coverage; rows not changed yet). PHD domain knowledge (`library/phd/knowledge/`, standing input 6; imported K ids kept as `aka`) is applied (REQ-003 K75 / K76, REQ-004 K01–K74): rules that fit the feature are R-101 – R-113 citing `[KB: KP-…]`; the rest are listed in update-plan.md › Not added.
 
 ## Room
 - R-001 [PM:room] The room formerly called 「Cinematic Reel Creator」 is titled 「Reel Creator」.
@@ -380,3 +380,4 @@ Room: ‹ TC-009 · credit button TC-008 · History button TC-112 · template ca
 | REQ-009 | R-051, R-114 – R-122 (Q-23 – Q-26) |
 | REQ-010 | Android table only (no iOS table); Design analysed after access (REQ-011) |
 | REQ-011 | R-006 – R-008, R-029 – R-037, R-041 – R-044, R-049, R-052, R-060 – R-068, R-073, R-074, R-078, R-080, R-082, R-085, R-086, R-123 – R-133 (Q-23 answered; Q-27 – Q-36) |
+| REQ-014 | Rulings of 2026-11-19 (batch `ebugs/2026-11-18-r1`, `decisions.md`), **not applied to rows yet; apply in the next draft**: R-001 the room needs no title (TC-005 still expects 「Reel Creator」); R-004 / R-108 the Launcher Template row comes in a later build (TC-003, TC-113); Year-End Recap content (「Top 5 of My Year」, names, descriptions, demos) is not updated yet and comes later (R-026 – R-035, R-068: TC-023 – TC-026); R-102 / Q-2 Credit Detail names every Reel Creator use 「Reel Creator」 (TC-118 – TC-120) |
