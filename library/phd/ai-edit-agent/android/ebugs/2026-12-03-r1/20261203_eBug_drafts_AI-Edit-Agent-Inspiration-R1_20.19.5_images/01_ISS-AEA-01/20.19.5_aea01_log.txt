@@ -1,0 +1,17 @@
+PhotoDirector 20.19.5 (90201950), Samsung Galaxy S23 / Android 16 — logcat excerpt, Launcher › AI Edit Agent › Import a photo chip › pick photo › Next
+12-03 17:06:40.374 D/[PHD-A][Analytics](12002): [setCurFrom] from = Launcher_Shortcut
+12-03 17:06:40.376 I/[PHD-A][Analytics](12002): Launcher_Shortcut_Tap:{"shortcut":"ai_edit_agent"}
+12-03 17:06:40.428 I/[PHD-A][Analytics](12002): AIEditAgent_Entry_Appear:{"from":"Launcher_Shortcut"}
+12-03 17:06:40.429 D/AIEditChatNativeBridge(12002): [initAgent] configJson: {"agent_dir":"\/data\/user\/0\/com.cyberlink.photodirector\/iris\/agent","harness_dir":"\/data\/user\/0\/com.cyberlink.photo
+12-03 17:06:40.486 D/AIEditChatNativeBridge(12002): [initAgent] initSuccess: -5476376666410078720
+12-03 17:06:40.737 D/AIEditChatNativeBridge(12002): [onEvent] eventJson: {"sessions":[{"chat_title":"","first_user_message":"Suggest me what to edit","in_flight_user_message":"","last_modified_us":179
+12-03 17:06:40.756 D/AIEditChatNativeBridge(12002): [onEvent] eventJson: {"sessions":[{"chat_title":"","first_user_message":"Suggest me what to edit","in_flight_user_message":"","last_modified_us":179
+12-03 17:06:40.770 D/AIEditChatNativeBridge(12002): [onEvent] eventJson: {"error":{"error_message":"","status_code":0},"mcp_servers":[],"session_id":"261203_170640_baa0e6c9","type":"session_created"}
+12-03 17:06:51.388 I/LibraryPickerActivity(12002): onCreate
+12-03 17:06:51.502 I/LibraryPickerActivity(12002): onResume
+12-03 17:06:57.275 D/[PHD-A][Analytics](12002): resetTrackingEvent, count = 0
+12-03 17:07:01.147 I/LibraryPickerActivity(12002): onPause
+12-03 17:07:01.163 D/AIEditChatNativeBridge(12002): [initAgent] configJson: {"agent_dir":"\/data\/user\/0\/com.cyberlink.photodirector\/iris\/agent","harness_dir":"\/data\/user\/0\/com.cyberlink.photo
+12-03 17:07:01.244 D/AIEditChatNativeBridge(12002): [initAgent] initSuccess: -5476376661030850560
+12-03 17:07:01.644 I/LibraryPickerActivity(12002): onDestroy
+(after LibraryPickerActivity onPause/onDestroy only initAgent runs: no prompt is set or sent)

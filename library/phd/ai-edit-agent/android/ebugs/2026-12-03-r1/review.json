@@ -1,0 +1,4 @@
+{
+ "trNote": "Filing defaults from the last PhotoDirector Android batch: TR261202-0071 (20.19.5 v202612022136), Creator WILLY_WU, API. The Figma link of the [Inspiration] board is still needed for the Spec Link.",
+ "lede": "Spot check on the S23 of the AI Edit Agent [Inspiration] board: Launcher chip text, picker and the Edit room chip all match. ISS-AEA-01: after 「Import a photo」 and picking a photo, the prompt is not prefilled with 「Suggest me what to edit」 (3/3). ISS-AEA-02: with a photo imported from the Launcher, the chip does not switch to 「Need inspiration?」 (drop it if 2-2 means only the Edit room entry)."
+}

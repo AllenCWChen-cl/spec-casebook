@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261202-0071",
+    "server": "",
+    "version": "20.19.5",
+    "build": "v202612022136",
+    "filed_on": "2026-12-03"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA26V202P0008",
+      "short": "PHD-A 20.19.5 - [AIAgent] AI_Edit_Agent: Prompt is not prefilled with Suggest me what to edit after Import a photo chip",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-03T17:16:39",
+      "build": "v202612022136",
+      "tr": "TR261202-0071",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap AI Edit Agent on the Launcher\n3. Tap \"Import a photo. I'll suggest edits!\"\n4. Select a photo in the photo picker\n5. Tap Next\n6. Check the input field\n\nResult:\nThe photo is added, but the input field is empty and shows \"Tell AI Edit Agent your requirements\".\n摘要：照片已帶入，但輸入框是空的，沒有預填提示詞。\n{20.19.5_aea01_import_chip.png}\n{20.19.5_aea01_prompt_empty.png}\n{20.19.5_aea01_log.txt}\n\nExpect Result:\nThe input field is prefilled with \"Suggest me what to edit\" for the user to send.\n摘要：輸入框應預填「Suggest me what to edit」，由使用者自行送出。\n\nNote:\nDevice: Samsung Galaxy S23 / Android 16, Test Server, Premium\nSpec Link: none (no Figma link; AI Edit Agent [Inspiration] board, no image imported state: spec screenshot {20.19.5_aea01_spec_inspiration.png} attached)\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.5_aea01_import_chip.png",
+        "20.19.5_aea01_prompt_empty.png",
+        "20.19.5_aea01_log.txt",
+        "20.19.5_aea01_spec_inspiration.png"
+      ],
+      "key": "AI-Edit-Agent-Inspiration-R1-01",
+      "iss": "ISS-AEA-01",
+      "feature": "AI-Edit-Agent-Inspiration-R1",
+      "problem_type": "Functional"
+    },
+    {
+      "bugcode": "PHA26V202P0009",
+      "short": "PHD-A 20.19.5 - [AIAgent] AI_Edit_Agent: Chip stays Import a photo after a photo is imported from the Launcher entry",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-03T17:16:42",
+      "build": "v202612022136",
+      "tr": "TR261202-0071",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "3/3",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap AI Edit Agent on the Launcher\n3. Tap \"Import a photo. I'll suggest edits!\"\n4. Select a photo in the photo picker\n5. Tap Next\n6. Check the first suggestion chip\n\nResult:\nThe first chip still reads \"Import a photo. I'll suggest edits!\" with a photo imported.\n摘要：已帶入照片，第一個建議仍顯示「Import a photo. I'll suggest edits!」。\n{20.19.5_aea02_chip_not_switched.png}\n{20.19.5_aea02_edit_room_chip.png}\n\nExpect Result:\nWith a photo imported, the first chip reads \"Need inspiration? I've got you!\".\n摘要：帶入照片後，第一個建議應改為「Need inspiration? I've got you!」。\n\nNote:\nDevice: Samsung Galaxy S23 / Android 16, Test Server, Premium\nSpec Link: none (no Figma link; AI Edit Agent [Inspiration] board, frame 2-2, w/ image imported: spec screenshot {20.19.5_aea02_spec_inspiration.png} attached)\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.5_aea02_chip_not_switched.png",
+        "20.19.5_aea02_edit_room_chip.png",
+        "20.19.5_aea02_spec_inspiration.png"
+      ],
+      "key": "AI-Edit-Agent-Inspiration-R1-02",
+      "iss": "ISS-AEA-02",
+      "feature": "AI-Edit-Agent-Inspiration-R1",
+      "problem_type": "Functional"
+    }
+  ],
+  "dispositions": {}
+}

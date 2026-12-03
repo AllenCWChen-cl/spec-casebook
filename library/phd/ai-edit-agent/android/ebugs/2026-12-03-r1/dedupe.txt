@@ -1,0 +1,8 @@
+
+0 of 1 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself ¡X wording varies, so this ranks candidates, it does not decide.
+
+[1] PHD-A 20.19.5 - [AIAgent] AI Edit Agent: Import a photo suggestion does not prefill Suggest me what to edit after picking a photo
+      feature='AI Edit Agent'  terms=['AI Edit Agent', 'Edit Agent']  searched 3 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.19.5: 0 ticket(s) of 3 searched. Judge every entry against each one; the ranking above misses rewordings.
