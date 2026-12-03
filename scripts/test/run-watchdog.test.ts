@@ -25,17 +25,17 @@ test('exits 0 on a new checkpoint', async () => {
 
 test('activity keeps it waiting; live logcat does not', async () => {
   const d = runDir(); mkdirSync(join(d, 'logs', '.live'), { recursive: true });
-  const t0 = Date.now(), p = run(d, ['--stall-min', '0.03']);   // 1.8 s
-  const iv = setInterval(() => appendFileSync(join(d, 'activity.log'), `${new Date().toISOString()} tap x\n`), 300);
-  setTimeout(() => clearInterval(iv), 2500);
-  const live = setInterval(() => appendFileSync(join(d, 'logs', '.live', 'logcat.txt'), 'line\n'), 200);
+  const t0 = Date.now(), p = run(d, ['--stall-min', '0.01']);   // 0.6 s
+  const iv = setInterval(() => appendFileSync(join(d, 'activity.log'), `${new Date().toISOString()} tap x\n`), 150);
+  setTimeout(() => clearInterval(iv), 1200);
+  const live = setInterval(() => appendFileSync(join(d, 'logs', '.live', 'logcat.txt'), 'line\n'), 100);
   const r = await p; clearInterval(live);
-  assert.equal(r.code, 3); assert.ok(Date.now() - t0 > 3500, 'stalled only after activity stopped');
+  assert.equal(r.code, 3); assert.ok(Date.now() - t0 > 1500, 'stalled only after activity stopped');
 });
 
 test('a long waitfor extends the allowance', async () => {
   const d = runDir(); writeFileSync(join(d, 'activity.log'), `${new Date().toISOString()} waitfor Done|Failed --timeout 1\n`);
-  const t0 = Date.now(), r = await run(d, ['--stall-min', '0.01', '--max-hours', '0.0015']);   // 0.6 s stall, 5.4 s cap
+  const t0 = Date.now(), r = await run(d, ['--stall-min', '0.005', '--max-hours', '0.0005']);   // 0.3 s stall, 1.8 s cap
   // allowance = (1 + 300) s, so the cap ends it, not a stall
-  assert.equal(r.code, 4); assert.ok(Date.now() - t0 > 5000);
+  assert.equal(r.code, 4); assert.ok(Date.now() - t0 > 1700);
 });

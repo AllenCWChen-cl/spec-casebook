@@ -583,6 +583,7 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 ```text
 .
 ├── AGENTS.md                 # Rules for agents, incl. the team preferences (read first)
+├── AGENTS-HISTORY.md         # Full wording and history of the team preferences (read on need)
 ├── CLAUDE.md                 # Points Claude Code at AGENTS.md
 ├── INVESTIGATE.md            # Ideas to investigate, not implemented
 ├── .mcp.json                 # Figma MCP servers: figma-design (qa-dm), figma-pm (qa1)
