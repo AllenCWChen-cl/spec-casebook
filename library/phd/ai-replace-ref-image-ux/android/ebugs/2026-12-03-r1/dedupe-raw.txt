@@ -1,0 +1,18 @@
+
+2 of 2 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself ¡X wording varies, so this ranks candidates, it does not decide.
+
+[AI-Replace-Ref-Image-01] PHD-A 20.19.5 - [AIAgent] AI_Replace: Back on the reference image page returns to the mask step, not the reference image photo picker
+      feature='AI_Replace'  terms=['AI_Replace']  searched 17 candidate(s)
+    ! 22%  closed    PHA262026-0260  PHD-A 20.13.0 - AI_Replace: The [Replace] button remains disabled after a reference imag
+              shares phrase "reference image"
+              why Close: old ASP ticket, no comment API ¡X `bug PHA262026-0260 --log`
+
+[AI-Replace-Ref-Image-02] PHD-A 20.19.5 - [AIAgent][UI] AI_Replace: Reference image page button reads ¡uReplace¡v, not ¡uGenerate¡v
+      feature='AI_Replace'  terms=['AI_Replace']  searched 17 candidate(s)
+    ! 43%  closed    PHA262026-0260  PHD-A 20.13.0 - AI_Replace: The [Replace] button remains disabled after a reference imag
+              shares phrase "reference image"
+              why Close: old ASP ticket, no comment API ¡X `bug PHA262026-0260 --log`
+      43%  closed    PHA262026-0283  PHD-A 20.13.0 - [ATFound]AI_Replace: The top bar does not show after entering AI Replace
+              why Close: old ASP ticket, no comment API ¡X `bug PHA262026-0283 --log`
+
+== Open in the pool on 20.19.5: 0 ticket(s) of 17 searched. Judge every entry against each one; the ranking above misses rewordings.

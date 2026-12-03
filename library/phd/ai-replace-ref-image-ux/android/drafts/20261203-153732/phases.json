@@ -1,0 +1,21 @@
+{
+  "draft": "20261203-153732",
+  "current": ["R2"],
+  "needs": {},
+  "unavailable": {},
+  "phases": [
+    {
+      "id": "R2",
+      "name": "Full run of table v2 on the Pixel 8a (after REQ-003 – REQ-005)",
+      "round": true,
+      "note": "Navigation and back rows first, the two generating rows last (each generation leaves the reference image page).",
+      "segments": [
+        {
+          "id": "R2-a",
+          "name": "Choosing how to replace, reference image page, back to the picker, Generate",
+          "cases": ["TC-001", "TC-002", "TC-003", "TC-006", "TC-007", "TC-008", "TC-009", "TC-010", "TC-004", "TC-005"]
+        }
+      ]
+    }
+  ]
+}

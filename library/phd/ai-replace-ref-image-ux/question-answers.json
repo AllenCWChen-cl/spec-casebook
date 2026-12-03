@@ -5,6 +5,7 @@
     "by": "",
     "at": "2026-11-11T09:23:02.220Z",
     "platform": "android",
-    "status": "open"
+    "status": "done",
+    "resolution": "REQ-003: R-001 narrowed to the NEW tag; TC-001 modified in draft 20261203-153732 (Q-1 moved to Answered questions)."
   }
 }

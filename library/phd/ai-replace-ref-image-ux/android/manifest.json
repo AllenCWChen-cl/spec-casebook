@@ -2,9 +2,9 @@
   "feature": "phd/ai-replace-ref-image-ux",
   "platform": "android",
   "title": "AI Replace: Reference image UX",
-  "version": 1,
-  "approved_at": "2026-11-11T09:32:11.867Z",
-  "draft": "20261111-164954",
+  "version": 2,
+  "approved_at": "2026-12-03T07:42:46.958Z",
+  "draft": "20261203-153732",
   "spec_folder": "specs/2026-11-11",
   "spec_files": [
     {
@@ -21,6 +21,15 @@
       "approved_at": "2026-11-11T09:32:11.867Z",
       "spec_set_sha256": "5e1260a7d7da18cdcb63f0da52a3f6947ec1c180164ee6648a39f4bbfa84f4a7",
       "draft": "20261111-164954",
+      "cases": 10,
+      "csv": "history/v1.csv",
+      "requirements": "history/v1-requirements.md"
+    },
+    {
+      "version": 2,
+      "approved_at": "2026-12-03T07:42:46.958Z",
+      "spec_set_sha256": "5e1260a7d7da18cdcb63f0da52a3f6947ec1c180164ee6648a39f4bbfa84f4a7",
+      "draft": "20261203-153732",
       "cases": 10,
       "csv": "cases.csv",
       "requirements": "requirements.md"

@@ -1,0 +1,6 @@
+# PhotoDirector 20.19.5 (90201950), Pixel 8a, 2026-12-03 (phone local time). Back (top left) tapped on the reference image page at 15:06:3x: no Activity change is logged (AIReplaceActivity stays in front); the replace button at 15:06:47 starts LibraryPickerActivity.
+2026-12-03 15:06:47.723 11425 11425 I LibraryPickerActivity: onCreate
+2026-12-03 15:06:47.851 11425 11425 I LibraryPickerActivity: onResume
+2026-12-03 15:06:47.874 11425 11425 D VRI[LibraryPickerActivity]: WindowInsets changed: 1080x2400 navigationBars:[0,0,0,126] mandatorySystemGestures:[0,153,0,126] 
+2026-12-03 15:06:48.364 11425 11425 D VRI[AIReplaceActivity]: visibilityChanged oldVisibility=true newVisibility=false
+2026-12-03 15:06:48.395 11425 11425 D AIReplaceActivity: onSaveInstanceState
