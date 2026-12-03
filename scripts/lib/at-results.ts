@@ -169,12 +169,23 @@ const versionOf = (build: any) => {
   return undefined;
 };
 
-/** The latest completed build of the table's Jenkins job, counted from its report. */
+/** The build a reading counts: the newest that ran to its end (user, 2026-12-03). Jenkins' lastCompletedBuild also
+ *  counts an aborted build, so the job's recent builds are read and building, ABORTED and NOT_BUILT ones skipped; a
+ *  FAILURE stays (failed tests, or an install that failed, with its reason). */
+export function pickFinishedBuild(builds: { number?: number; result?: string | null; building?: boolean }[]): number | null {
+  const b = builds.find(x => !x.building && x.result && !['ABORTED', 'NOT_BUILT'].includes(String(x.result)));
+  return b?.number ?? null;
+}
+
+/** The latest finished build of the table's Jenkins job, counted from its report. */
 export async function readJenkins(src: AtSource): Promise<AtResult> {
   if (!src.jenkins) throw new Error('No Jenkins job');
-  const build = await get(`${src.jenkins}/lastCompletedBuild/api/json?tree=number,url,result,timestamp,duration,description,actions[_class,urlName,parameters[name,value]]`, 'jenkins').catch((e: any) => {
-    throw e.status === 404 ? new Error('The Jenkins job has no completed build yet (or the URL is not a job)') : e;
+  const job = await get(`${src.jenkins}/api/json?tree=builds[number,result,building]{0,50}`, 'jenkins').catch((e: any) => {
+    throw e.status === 404 ? new Error('The URL is not a Jenkins job') : e;
   });
+  const number = pickFinishedBuild(job?.builds ?? []);
+  if (number == null) throw new Error((job?.builds ?? []).length ? 'No finished build among the job\'s last 50 (all aborted or still running)' : 'The Jenkins job has no build yet');
+  const build = await get(`${src.jenkins.replace(/\/$/, '')}/${number}/api/json?tree=number,url,result,timestamp,duration,description,actions[_class,urlName,parameters[name,value]]`, 'jenkins');
   const url = String(build.url ?? `${src.jenkins}/${build.number}/`).replace(/\/?$/, '/');
   const version = versionOf(build), base = { build: n(build.number), build_url: url, when: new Date(n(build.timestamp)).toISOString(), status: String(build.result ?? ''), ...(version ? { version } : {}) };
   let text: Promise<string> | null = null, rpWarn = '';
@@ -202,7 +213,7 @@ export async function readJenkins(src: AtSource): Promise<AtResult> {
       if (t) return viaRp({ ...base, kind, ...t, report: `${url}console` });
       // a build that stopped before its tests (an install failure): no tests, and the reason it gave
       const why = (await consoleText()).match(/^(?:ERROR: .+|.*Failed to install APK.+|.*Installation failed.+)$/m)?.[0].replace(/^ERROR:\s*/, '').slice(0, 160);
-      if (why || base.status === 'FAILURE' || base.status === 'ABORTED') return { ...base, kind, total: 0, pass: 0, fail: 0, blocked: 0, skip: 0, report: `${url}console`, note: why || `Build ${base.status.toLowerCase()} before any test ran` };
+      if (why || base.status === 'FAILURE') return { ...base, kind, total: 0, pass: 0, fail: 0, blocked: 0, skip: 0, report: `${url}console`, note: why || `Build ${base.status.toLowerCase()} before any test ran` };
       throw new Error('The build has no Allure report, ReportPortal launch, JUnit report or pytest summary');
     }
     const t = await get(`${url}testReport/api/json?tree=totalCount,passCount,failCount,skipCount`, 'jenkins').catch((e: any) => e.status === 404 ? null : Promise.reject(e));
