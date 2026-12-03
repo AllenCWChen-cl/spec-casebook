@@ -95,8 +95,9 @@ The checklist is rendered from `at/flow.json`, which also keeps the trace from e
   navigation, setup, cleanup). One step may check several cases; a case may be checked by several steps.
 - `pages` (optional): `[{ "module": "ai_magic_page", "class": "AiMagicPage", "attr": "ai_magic" }]`, the page objects
   beside the four default ones. Left out, the feature's own `<feature>_page.py` is assumed.
-- `partial`: cases that have steps but not for everything their row expects (walked only to the row before
-  generation, a check made once on another case), each saying what is not checked.
+- `partial`: cases that have steps but not for everything their row expects, each saying what is not checked. A
+  check the case shares with another case and that is made there (a merged row, the one generation's results when
+  they are the same for this case) is checked, not missing; such a case is not partial.
 - `left_out`: chosen cases that get no step, each with the real reason.
 
 ## Turning rows into a flow
@@ -122,8 +123,13 @@ walk. So:
    every case they settle. Every other case that generates is walked **to the row just before the tap** (settings,
    price, the button enabled) and stops there. Pick the one generation so it serves the most cases (the shortest
    input, the settings a result case needs). A case about another outcome of the tap (cancelling the upload) may tap
-   again when that tap generates nothing; say so in `partial`. Each case that loses checks this way is listed in
-   `partial` with what is not checked.
+   again when that tap generates nothing; say so in the step's Note.
+   **Covered or partial (user, 2026-12-03).** A generating case stopped before the tap is **covered** when everything
+   its row expects after the tap is the same check, with the same values, as the one generation makes (the same
+   screens, saved length, resolution, frame rate, debit). A judgement of picture or sound quality is no difference:
+   no script makes it on any case (*What is left out*). Only a case with something different to check after the tap
+   (another saved resolution or frame rate, another debit amount, another screen or outcome) goes in `partial`, its
+   `why` naming exactly what differs from the one generation, not a blanket "what follows the tap".
 2. **Every class starts with `Launch AP → Enter launcher`** (the AT fixture relaunches the app for each class). A
    class that works in the editor uses the AT repo's fixed four steps, word for word:
    `Launch AP → Enter launcher`, `Tap "New Project" button → Enter media picker`, `Select a video → Video selected`,

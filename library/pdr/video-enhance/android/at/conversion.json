@@ -11,7 +11,7 @@
   "cases": {
     "chosen": 79,
     "in_steps": 72,
-    "partial": 41,
+    "partial": 39,
     "left_out": 6,
     "not_ready": 1
   },
@@ -19,7 +19,7 @@
     "steps": 604,
     "with_body": 604,
     "todo": 1,
-    "checked": "2026-12-03T02:05:43.812Z",
+    "checked": "2026-12-03T06:52:15.396Z",
     "ok": true
   }
 }

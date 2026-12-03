@@ -234,7 +234,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   Step / Expected Result / Note, UI names in double quotes, each step and each check its own row, no image link;
   user, 2026-12-01). The cases are wired together along the last completed run's segments, never a section per case;
   repeated checks are merged into one row naming their cases; a generation is tapped once and every other generating
-  case stops at the row before the tap (user, 2026-12-01). MUI rows and Figma (design) checks are never converted
+  case stops at the row before the tap (user, 2026-12-01); such a case counts as covered unless something different must be checked after the tap (user, 2026-12-03). MUI rows and Figma (design) checks are never converted
   (user, 2026-12-01). Ask the user for a sample when the format reference is missing. Then pytest code in the AT
   repo's shape. Locators come only from what
   runs recorded: `device-android.ts` writes every press with its element to `<run dir>/actions.jsonl`, so runs call

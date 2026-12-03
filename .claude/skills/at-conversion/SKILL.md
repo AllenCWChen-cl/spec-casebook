@@ -77,7 +77,10 @@ decide its size and shape, all from the user (2026-12-01):
 2. **Merge what repeats**: a check several cases share is one row naming them all; a grid of combinations is one
    walk that changes one setting at a time.
 3. **Generate once**: one tap that starts a generation for the whole checklist; every other generating case stops
-   at the row before the tap, and is listed in `partial` with what is not checked.
+   at the row before the tap. Such a case is **covered**, not partial, when what its row expects after the tap is the
+   same check as on the one generation (same values; a picture-quality judgement no script makes is no difference);
+   only a case with something different to check after the tap (another saved resolution, frame rate or debit, another
+   screen) is in `partial`, naming exactly what differs (user, 2026-12-03).
 4. **One action and one check per row**, in the sheet's wording; no image link.
 
 Before writing, decide and note which task is the one generation (the one that serves the most cases), and tell the
