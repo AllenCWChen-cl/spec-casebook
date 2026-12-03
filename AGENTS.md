@@ -354,6 +354,12 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; other file
   with nothing stranded, visible hierarchy, filter options scoped to their parent, every number labelled, quiet by
   default. Judge the screenshot as a designer would; fix and look again
   (`spec-casebook/references/page-checks.md`).
+- **Shared page components (user, 2026-12-03).** Links, lines of short facts and icon buttons are one definition in
+  `scripts/page-shared.css.tpl` (`.cb-link`, `.cb-meta` drawing its own `·`, `.cb-iconbtn`), used by every page and
+  never restyled by one; `scripts/page-lint.ts` enforces it in `npm test` and `pr-check.ts` (`page-checks.md` ›
+  *Shared components*). The same file is every page's responsive and general base (breakpoints 600 / 760 / 1060 px,
+  layouts that wrap by themselves, spacing and type tokens, focus, reduced motion, print; `page-checks.md` ›
+  *Foundations*).
 - **Every dropdown opens on hover (user, 2026-12-02).** On every page, resting the mouse on a dropdown opens its list
   and one click chooses; pages use native `<select>`s and the shared `scripts/hover-menu.js.tpl`, never a list of
   their own (`scripts/PAGES.md`, `page-checks.md`).

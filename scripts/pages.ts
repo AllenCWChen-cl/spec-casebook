@@ -168,6 +168,25 @@ const roadmaps = async () => {
   } finally { roadmapBusy = false; }
 };
 setTimeout(roadmaps, 5_000).unref(); setInterval(roadmaps, 30 * 60_000).unref();
+// The Dashboard's reload button beside the Kanban link (user, 2026-12-03): read one product's sheet now, from any
+// computer that reached the page (the sheet is read without a sign-in); a second click joins the read under way.
+const roadmapReading = new Map<string, Promise<unknown>>();
+async function reloadRoadmap(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 1024) break; }
+  try {
+    const product = String(JSON.parse(raw).product ?? '');
+    if (!/^[a-z0-9-]+$/.test(product) || !roadmapConfig(product)) { json(400, { error: `No Kanban roadmap for ${product}` }); return; }
+    let run = roadmapReading.get(product);
+    if (!run) {
+      run = updateRoadmap(product).then(r => { markChecked(product); return r; }, e => { markChecked(product, String((e as Error).message)); throw e; })
+        .finally(() => roadmapReading.delete(product));
+      roadmapReading.set(product, run);
+    }
+    try { await run; } catch (e) { json(502, { ...boardsData(isLocal(req.socket.remoteAddress)), error: (e as Error).message }); return; }
+    json(200, boardsData(isLocal(req.socket.remoteAddress)));
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
 
 // Live updates (user, 2026-10-29; in place, 2026-11-05). `stamp` changes whenever what a page shows may have changed
 // (a file under the feature), `codeStamp` when the scripts did (the pages restarted). They are pushed to the tab bar
@@ -503,6 +522,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (url === '/boards.json') { sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(boardsData(isLocal(req.socket.remoteAddress)))); return; }
   if (url === '/regression' && req.method === 'POST') { await saveRegression(req, res); return; }
   if (url === '/ebugs/refresh' && req.method === 'POST') { await refreshEbugs(req, res); return; }
+  if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }
   if (url === '/at/source' && req.method === 'POST') { await saveAtSource(req, res); return; }
   if (url === '/at/refresh' && req.method === 'POST') { await refreshAtResults(req, res); return; }
   if (url === '/__stamp') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(stamps()); return; }

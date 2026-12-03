@@ -8,6 +8,10 @@
 // Pri./Priority, Category, Description). A release row has a GM date, an OS and a version; the rows under it with a
 // category and a description are its items, until the next release row or a stop label. A row with only a label
 // (「AI mini drama - internal 1」) is skipped. A release without a version yet (a GM date only) is left out.
+// iOS and Android apart (user, 2026-12-03): a row with only an OS (「iOS」, no GM date, no version) starts a block of that
+// OS that is not scheduled yet: its items are left out, never added to the release above it (PDRM put ~30 iOS items
+// under Android 17.2 that way). An item with its own OS (「iOS/Android」, 「Android」) goes only to a release of an OS it
+// names. A version listed again with no items under it (PDRM iOS 「17.1」 placeholders on later dates) keeps its GM date.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -30,6 +34,8 @@ const clean = (s: string) => s.replace(/[​‌‍﻿]/g, '').replace(/\s+/g, ' 
 /** a title compared case-, space- and zero-width-insensitively */
 export const norm = (s: string) => clean(s).toLowerCase();
 const platformOf = (os: string) => /^and/i.test(os.trim()) ? 'android' : /^ios/i.test(os.trim()) ? 'ios' : /^(pc|win)/i.test(os.trim()) ? 'pc' : /^mac/i.test(os.trim()) ? 'mac' : '';
+/** every OS a cell names: 「iOS/Android」 → ios, android */
+const platformsOf = (os: string) => [...new Set(os.split(/[\/,&+]|\band\b(?!roid)/i).map(platformOf).filter(Boolean))];
 const versionOf = (v: string) => { const m = v.trim().match(/^v?(\d+)\.(\d+)(?:\.(\d+))?$/i); return m ? `${m[1]}.${m[2]}.${m[3] ?? '0'}` : ''; };
 const dateOf = (d: string) => { const m = d.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/); if (!m) return ''; const y = m[3].length === 2 ? `20${m[3]}` : m[3]; return `${y}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`; };
 
@@ -42,22 +48,29 @@ export function parseRoadmap(csv: string, stop: string[] = []): Release[] {
   const C = { gm: col('gm date'), os: col('os'), ver: col('version'), pri: col('pri.', 'priority'), cat: col('category'), desc: col('description') };
   if ([C.gm, C.os, C.ver, C.cat, C.desc].some(i => i < 0)) throw new Error(`roadmap header lacks a column: ${JSON.stringify(C)}`);
   const byKey = new Map<string, Release>();
-  let cur: Release | null = null;
+  let cur: Release | null = null, laterGm = '';
   rows.forEach((r, i) => {
     if (i === head) return;
     const at = (k: number) => k >= 0 ? clean(r[k] ?? '') : '';
     const gm = dateOf(at(C.gm)), platform = platformOf(at(C.os));
+    const pri = at(C.pri), cat = at(C.cat), title = at(C.desc);
     if (gm && platform) {   // a release row (the header row sits mid-sheet on PDRM, so rows above it count too)
       const version = versionOf(at(C.ver));
+      laterGm = '';
       if (!version) { cur = null; return; }
       const key = `${platform}|${version}`, was = byKey.get(key);
-      // a version listed twice (PDRM 16.7.5 on 10/07 and 10/29): the later GM date, the items of both
-      cur = was ?? { platform, version, gm, items: [] }; if (gm > cur.gm) cur.gm = gm; byKey.set(key, cur); return;
+      // a version listed twice (PDRM 16.7.5 on 10/07 and 10/29): the later GM date once items sit under it, the items of both
+      if (was) { cur = was; laterGm = gm > was.gm ? gm : ''; return; }
+      cur = { platform, version, gm, items: [] }; byKey.set(key, cur); return;
     }
-    const pri = at(C.pri), cat = at(C.cat), title = at(C.desc);
+    // an OS with no date and no item (「iOS」): a block of that OS not scheduled yet, apart from the release above
+    if (platform && !title) { cur = null; laterGm = ''; return; }
     const shown = [pri, cat, title].filter(Boolean);
     if (shown.length === 1 && stops.has(norm(shown[0]))) { cur = null; return; }
     if (!cur || !cat || !title) return;
+    const own: string[] = platformsOf(at(C.os));
+    if (own.length && !own.includes(cur.platform)) return;   // an item of the other OS
+    if (laterGm) { cur.gm = laterGm; laterGm = ''; }
     if (!cur.items.some(x => norm(x.title) === norm(title))) cur.items.push({ ...(pri ? { priority: pri } : {}), category: cat, title });
   });
   return [...byKey.values()].sort((a, b) => a.platform.localeCompare(b.platform) || a.gm.localeCompare(b.gm) || a.version.localeCompare(b.version, 'en', { numeric: true }));

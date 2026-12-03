@@ -1,0 +1,23 @@
+{
+ "_note": "What existed per page file when each rule began (scripts/page-lint.ts): a file may only lower its counts. separators: typed · between elements (use .cb-meta); breakpoints: off the 600 / 760 / 1060 scale; tinyText: text under 12px.",
+ "separators": {
+  "at-page.tpl": 1,
+  "design-page.tpl": 8,
+  "plan-page.tpl": 4,
+  "settings-page.tpl": 4,
+  "coverage-page.tpl": 3,
+  "ebug-review.ts": 1,
+  "qa-report-page.tpl": 1,
+  "../templates/table.html": 1
+ },
+ "breakpoints": {
+  "coverage-page.tpl": 1,
+  "ebug-review-page.tpl": 2,
+  "plan-page.tpl": 1
+ },
+ "tinyText": {
+  "design-page.tpl": 1,
+  "ebug-review-page.tpl": 4,
+  "../templates/table.html": 3
+ }
+}

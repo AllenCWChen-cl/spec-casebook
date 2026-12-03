@@ -20,16 +20,18 @@ h1 { font: 750 1.9rem var(--display); margin: 0; letter-spacing: -0.01em; text-w
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel) }
 .lang button { font: 600 0.85rem var(--body); border: 0; background: transparent; color: var(--ink); padding: 5px 14px; cursor: pointer }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
-.meta { color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem }
+.meta { color: var(--muted); font-size: 0.92rem }   /* a shared .cb-meta line */
 .meta b { color: var(--ink); font-weight: 600 }
-.runs { display: flex; flex-wrap: wrap; gap: 6px }
-.runs button { font: 600 0.82rem var(--mono); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 6px 10px; cursor: pointer; text-align: left }
-.runs button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent) }
-.runs button.all { border-style: dashed }
-.runs button small { display: block; font: 400 0.72rem var(--mono); color: var(--muted) }
+/* the run: one dropdown however many runs there are (user, 2026-12-03: a card per run had grown to two rows) */
+.runrow { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center }
+.runpick { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; min-width: 0; max-width: 100% }
+#run { font-weight: 600; font-size: 0.95rem; padding: 7px 10px }
 .bar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--chip-bg) }
 .bar span { display: block; height: 100% }
-.tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line) }
+.tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: grid; gap: 8px; border-bottom: 1px solid var(--line) }
+/* two rows: what results to show (chips, then the count and the list's look), then where to look (filters, search) */
+.trow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0 }
+.trow .end { margin-left: auto; display: inline-flex; gap: 14px; align-items: center }
 .chip { font: 600 0.82rem var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
 .chip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink) }
@@ -37,7 +39,7 @@ h1 { font: 750 1.9rem var(--display); margin: 0; letter-spacing: -0.01em; text-w
 select, input[type="search"] { font: 0.88rem var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 0 }
 input[type="search"] { flex: 1 1 200px }
 label.only { font-size: 0.85rem; color: var(--muted); display: inline-flex; gap: 6px; align-items: center }
-.count { font: 0.82rem var(--mono); color: var(--muted); margin-left: auto }
+.count { font: 0.82rem var(--mono); color: var(--muted) }
 .list { display: grid; gap: 10px }
 .seg-h { font: 650 1rem var(--display); margin: 14px 0 0; color: var(--muted) }
 .case { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--notrun); border-radius: 6px; scroll-margin-top: 70px }
@@ -48,6 +50,7 @@ label.only { font-size: 0.85rem; color: var(--muted); display: inline-flex; gap:
 .case .facts { display: none; min-width: 0; gap: 4px 12px; flex-wrap: wrap; align-items: baseline }
 .case[open] .one, .case[open] > summary .bug, .case[open] > summary > .disp { display: none }
 .case[open] .facts { display: flex }
+.case .facts > * { min-width: 0; overflow-wrap: anywhere }   /* a long token (a fixture name in mono) breaks at 320px */
 .case > summary .res { margin-left: 0; justify-self: start }
 .cbody { display: grid; gap: 10px; padding: 0 16px 14px } .cbody:empty { display: none }
 .case.Pass { border-left-color: var(--pass) } .case.Fail { border-left-color: var(--fail) } .case.Blocked { border-left-color: var(--blocked) } .case.Inconclusive { border-left-color: var(--inc) }
@@ -99,21 +102,13 @@ a.bug:hover { border-color: var(--fail); color: var(--fail) }
   <header style="display:grid;gap:12px">
     <div class="top"><div class="eyebrow" id="eyebrow"></div><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></div></div>
     <h1 id="h"></h1>
-    <div class="runs" id="runs" role="group" aria-label="Run"></div>
-    <div class="meta" id="meta"></div>
+    <div class="runrow"><label class="runpick"><span id="runl">Run</span><select id="run"></select></label><div class="meta cb-meta" id="meta"></div></div>
     <p class="small" id="note" style="margin:0" hidden></p>
     <div class="bar" id="bar"></div>
   </header>
   <div class="tools" id="tools">
-    <span id="rchips" style="display:contents"></span>
-    <select id="seg" aria-label="Segment"></select>
-    <select id="disp" aria-label="Disposition"></select>
-    <input type="search" id="q" autocomplete="off">
-    <label class="only"><input type="checkbox" id="only"> <span id="onlyl"></span></label>
-    <label class="only"><input type="checkbox" id="onlybug"> <span id="onlybugl"></span></label>
-    <label class="only"><input type="checkbox" id="nobug"> <span id="nobugl"></span></label>
-    <label class="only"><input type="checkbox" id="compact"> <span id="compactl"></span></label>
-    <span class="count" id="count"></span>
+    <div class="trow"><span id="rchips" class="cb-cluster" role="group" aria-label="Result"></span><span class="end"><span class="count" id="count" role="status" aria-live="polite"></span><label class="only"><input type="checkbox" id="compact"> <span id="compactl"></span></label></span></div>
+    <div class="trow"><select id="seg" aria-label="Segment"></select><select id="disp" aria-label="Disposition"></select><select id="ev" aria-label="Evidence"></select><input type="search" id="q" autocomplete="off"></div>
   </div>
   <div class="list" id="list"></div>
 </div>
@@ -130,7 +125,7 @@ let L = 'en';
 if (window.CASEBOOK) L = window.CASEBOOK.lang; else try { if (localStorage.getItem('casebook-lang') === 'zh') L = 'zh'; } catch (e) {}
 const T = {
   en: { eyebrow: 'Casebook results', title: f => `${f} · Results`, run: 'Run', build: 'Build', cases: 'cases', recorded: 'Recorded', all: 'All',
-    latest: 'Latest results', latestMeta: n => `Each case at its newest result from any of ${n} run${n === 1 ? '' : 's'}`, from: 'from',
+    latest: 'Latest results', latestOpt: 'Latest results (each case at its newest)', runsGroup: n => `Runs, newest first (${n})`, latestMeta: 'Each case at its newest result', fromRuns: 'from', from: 'from', anyEv: 'Any evidence',
     allSeg: 'All segments', allDisp: 'All dispositions', search: 'Search ID, section, action, result or eBug', only: 'With screenshots only',
     compact: 'Compact list', attention: 'Needs attention', noBugF: 'Fail with no eBug', gone: n => `Screenshots for ${n} cases stay on the computer that ran the test, so they are not shown here.`, notHere: 'not on this computer',
     shown: (n, m) => `${n} of ${m}`, pre: 'Precondition', action: 'Action', expected: 'Expected result', actual: 'What happened', why: 'Blocked because',
@@ -140,7 +135,7 @@ const T = {
     kindT: { filed: 'Filed from this run: the eBug draft names this case as a report step.', known: 'An existing ticket this failure repeats (the batch\'s dedupe list), so no new eBug was filed.', mentioned: 'An eBug code named in the recorded result.' },
     noBugT: 'No filed batch names this case and its result names no eBug code.' },
   zh: { eyebrow: '測試表執行結果', title: f => `${f} · 結果`, run: '執行', build: '版本', cases: '個案例', recorded: '記錄時間', all: '全部',
-    latest: '最新結果', latestMeta: n => `每個案例取 ${n} 次執行中最新的結果`, from: '來自',
+    latest: '最新結果', latestOpt: '最新結果（各案例的最新一次）', runsGroup: n => `各次執行，由新到舊（${n}）`, latestMeta: '各案例取最新一次的結果', fromRuns: '來自', from: '來自', anyEv: '全部證據',
     allSeg: '全部段落', allDisp: '全部歸類', search: '搜尋 ID、區段、操作、結果或 eBug', only: '只看有截圖的',
     compact: '精簡清單', attention: '需要處理', noBugF: '失敗但沒有 eBug', gone: n => `${n} 個案例的截圖留在執行測試的電腦上，這裡不會顯示。`, notHere: '不在這台電腦上',
     shown: (n, m) => `${n} / ${m}`, pre: '前置條件', action: '操作', expected: '預期結果', actual: '實際情況', why: '受阻原因',
@@ -187,7 +182,8 @@ function recorded(c) {
   return `<ul class="steps">${parts.map(x => `<li class="${kind(x)}">${bugs(x)}</li>`).join('')}</ul>`;
 }
 
-let run = D.runs[0], res = 'attention', seg = '', disp = '', q = '', only = false, onlyBug = false, noBug = false, focus = '', shots = [], at = 0;
+// ev: the Evidence filter, one of '', 'shots' (with screenshots), 'bug' (with an eBug), 'nobug' (failed with no eBug)
+let run = null, res = 'attention', seg = '', disp = '', q = '', ev = '', focus = '', shots = [], at = 0;
 // every case shows its whole record (user, 2026-11-06); Compact list folds them to one line each. flip: the cases opened
 // or closed by hand against that, kept across redraws
 let compact = false; try { compact = !!localStorage.getItem('results-compact'); } catch (e) {}
@@ -200,16 +196,21 @@ const planOf = r => PAGES.plan && r.phase ? `${PAGES.plan}?run=${encodeURICompon
 const runName = r => r.all ? t('latest') : r.phase || r.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').toUpperCase();
 // the runs and, first, 「Latest results」: each case at its newest result from any run (the Dashboard's Pass, Fail, Blocked)
 const ALL = () => D.latest ? [D.latest, ...D.runs] : D.runs;
+// with no run named the page opens on 「Latest results」 (user, 2026-12-03), as the Dashboard's figures do
+const FIRST = () => ALL()[0];
 
 function header() {
   document.documentElement.lang = L === 'zh' ? 'zh-Hant' : 'en';
   $('eyebrow').textContent = t('eyebrow');
   $('h').textContent = t('title')(D.title);
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
-  $('runs').innerHTML = ALL().map((r, i) => `<button type="button"${r.all ? ' class="all"' : ''} data-i="${i}" aria-pressed="${r === run}" title="${esc(r.all ? t('latestMeta')(r.runs) : r.id)}">${esc(runName(r))}${r.all ? '' : ` · ${esc(cbWhen(r.first).slice(0, 5))}`}<small>${r.n} ${t('cases')} · ${RES.filter(x => r.tally[x]).map(x => `${esc(resName(x))} ${r.tally[x]}`).join(' · ')}</small></button>`).join('');
-  $('runs').querySelectorAll('button').forEach(b => b.onclick = async () => { const r = ALL()[+b.dataset.i]; await ensure(r); run = r; seg = disp = ''; flip.clear(); render(); });
+  // the run: 「Latest results」, then every run newest first, each with its date and size; the chosen run's counts are
+  // on the result chips below, so the list stays one line per run
+  $('runl').textContent = t('run');
+  const opt = (r, i) => `<option value="${i}"${r === run ? ' selected' : ''}>${esc(r.all ? t('latestOpt') : `${runName(r)} · ${cbWhen(r.first).slice(0, 5)} · ${r.n} ${t('cases')}`)}</option>`;
+  $('run').innerHTML = ALL().map((r, i) => r.all ? opt(r, i) : '').join('') + (D.runs.length ? `<optgroup label="${esc(t('runsGroup')(D.runs.length))}">${ALL().map((r, i) => r.all ? '' : opt(r, i)).join('')}</optgroup>` : '');
   if (!run) { $('meta').textContent = ''; $('bar').innerHTML = ''; return; }
-  $('meta').innerHTML = [run.all ? `<span><b>${esc(t('latestMeta')(run.runs))}</b></span>` : `<span>${t('run')} <b>${esc(run.id)}</b></span>`, run.build && `<span>${t('build')} <b>${esc(run.build)}</b></span>`,
+  $('meta').innerHTML = [run.all ? `<span>${esc(t('latestMeta'))}${run.from?.length ? `, ${t('fromRuns')} <b>${esc(run.from.join(', '))}</b>` : ''}</span>` : `<span>${t('run')} <b>${esc(run.id)}</b></span>`, run.build && `<span>${t('build')} <b>${esc(run.build)}</b></span>`,
     `<span>${t('recorded')} <b>${esc(cbSpan(run.first, run.last, L))}</b></span>`, run.report && `<span>${t('report')}</span>`,
     planOf(run) && `<span><a href="${esc(planOf(run))}">${t('runPlan')} →</a></span>`].filter(Boolean).join('');
   const gone = run.cases.filter(c => !c.shots.length && c.files.some(f => IMG.test(f))).length;
@@ -227,12 +228,13 @@ function tools() {
   const segs = [...new Set(cs.map(c => c.seg).filter(Boolean))], disps = [...new Set(cs.map(c => c.disp).filter(Boolean))].sort();
   $('seg').innerHTML = `<option value="">${t('allSeg')}</option>` + segs.map(s => `<option${s === seg ? ' selected' : ''}>${esc(s)}</option>`).join('');
   $('disp').innerHTML = `<option value="">${t('allDisp')}</option>` + disps.map(s => `<option${s === disp ? ' selected' : ''}>${esc(s)}</option>`).join('');
-  $('q').placeholder = t('search'); $('onlyl').textContent = t('only'); $('onlybugl').textContent = t('withBug'); $('nobugl').textContent = t('noBugF'); $('compactl').textContent = t('compact');
-  // nothing to filter on where no screenshot is on this computer
-  $('only').closest('label').hidden = !cs.some(c => c.shots.length);
+  $('q').placeholder = t('search'); $('compactl').textContent = t('compact');
+  // Evidence (user, 2026-12-03: three checkboxes made one choice); screenshots only where some are on this computer
+  const evs = [['', t('anyEv')], ...(cs.some(c => c.shots.length) || ev === 'shots' ? [['shots', t('only')]] : []), ['bug', t('withBug')], ['nobug', t('noBugF')]];
+  $('ev').innerHTML = evs.map(([v, l]) => `<option value="${v}"${v === ev ? ' selected' : ''}>${esc(l)}</option>`).join('');
 }
-const match = c => (res === 'all' || (res === 'attention' ? ATTN.includes(c.result) : c.result === res)) && (!seg || c.seg === seg) && (!disp || c.disp === disp) && (!only || c.shots.length)
-  && (!onlyBug || c.ebugs.length) && (!noBug || (c.result === 'Fail' && !c.ebugs.length))
+const match = c => (res === 'all' || (res === 'attention' ? ATTN.includes(c.result) : c.result === res)) && (!seg || c.seg === seg) && (!disp || c.disp === disp) && (ev !== 'shots' || c.shots.length)
+  && (ev !== 'bug' || c.ebugs.length) && (ev !== 'nobug' || (c.result === 'Fail' && !c.ebugs.length))
   && (!q || [c.id, c.section, c.action, c.expected, ...Object.values(c.zh ?? {}), c.actual, c.why, c.disp, ...c.ebugs.flatMap(b => [b.code, b.title])].join(' ').toLowerCase().includes(q));
 function cardBody(c) {
   const links = [PAGES.review && `<a href="${esc(PAGES.review)}#${encodeURIComponent(c.id)}">${t('review')} →</a>`,
@@ -270,19 +272,19 @@ function list() {
 const VIEW = `results-view:${D.feature}:${D.platform}`;
 function saveView() {
   const u = new URLSearchParams();
-  if (run && run !== D.runs[0]) u.set('run', run.id);
+  if (run && run !== FIRST()) u.set('run', run.id);
   for (const [k, v] of [['res', res === 'attention' ? '' : res], ['seg', seg], ['disp', disp], ['q', $('q').value.trim()]]) if (v) u.set(k, v);
-  if (only) u.set('shots', '1'); if (onlyBug) u.set('bugs', '1'); if (noBug) u.set('nobug', '1');
+  if (ev) u.set({ shots: 'shots', bug: 'bugs', nobug: 'nobug' }[ev], '1');
   const s = u.toString();
   try { history.replaceState(history.state, '', location.pathname + (s ? `?${s}` : '') + location.hash); sessionStorage.setItem(VIEW, s); } catch (e) {}
 }
 async function loadView() {
   let s = location.search.slice(1); if (!s && !location.hash) try { s = sessionStorage.getItem(VIEW) ?? ''; } catch (e) {}
   const u = new URLSearchParams(s);
-  run = ALL().find(r => r.id === u.get('run')) ?? D.runs[0]; await ensure(run);
+  run = ALL().find(r => r.id === u.get('run')) ?? FIRST(); await ensure(run);
   res = u.get('res') || 'attention'; seg = u.get('seg') ?? ''; disp = u.get('disp') ?? '';
   $('q').value = u.get('q') ?? ''; q = $('q').value.trim().toLowerCase();
-  only = $('only').checked = u.has('shots'); onlyBug = $('onlybug').checked = u.has('bugs'); noBug = $('nobug').checked = u.has('nobug');
+  ev = u.has('nobug') ? 'nobug' : u.has('bugs') ? 'bug' : u.has('shots') ? 'shots' : '';
 }
 function render() { header(); tools(); list(); }
 // screenshot viewer: arrows step through the case's screenshots, Esc closes
@@ -297,9 +299,8 @@ addEventListener('keydown', e => { if (!$('lb').classList.contains('on')) return
 $('seg').onchange = e => { seg = e.target.value; list(); };
 $('disp').onchange = e => { disp = e.target.value; list(); };
 $('q').oninput = e => { q = e.target.value.trim().toLowerCase(); list(); };
-$('only').onchange = e => { only = e.target.checked; list(); };
-$('onlybug').onchange = e => { onlyBug = e.target.checked; list(); };
-$('nobug').onchange = e => { noBug = e.target.checked; list(); };
+$('ev').onchange = e => { ev = e.target.value; list(); };
+$('run').onchange = async e => { const r = ALL()[+e.target.value]; await ensure(r); run = r; seg = disp = ''; flip.clear(); render(); };
 $('list').addEventListener('toggle', e => { const d = e.target; if (!d.matches?.('details.case')) return; const id = d.dataset.id;
   if (d.open === compact) flip.add(id); else flip.delete(id);
   if (d.open) { const c = run.cases.find(x => x.id === id), b = d.querySelector('.cbody'); if (c && !b.firstChild) b.innerHTML = cardBody(c); } }, true);
@@ -314,7 +315,7 @@ async function showCase() {
   const want = D.runs.find(r => r.id === new URLSearchParams(location.search).get('run'));
   const r = want?.ids.includes(focus) ? want : D.runs.find(r => r.ids.includes(focus)); if (!r) return;
   await ensure(r); if (compact) flip.add(focus); else flip.delete(focus);
-  run = r; res = 'all'; seg = disp = q = ''; only = onlyBug = noBug = false; $('q').value = ''; $('only').checked = $('onlybug').checked = $('nobug').checked = false;
+  run = r; res = 'all'; seg = disp = q = ev = ''; $('q').value = '';
   render(); document.getElementById(`c-${focus}`)?.scrollIntoView({ block: 'start' });
 }
 const setLang = l => { L = l; try { localStorage.setItem('casebook-lang', l); } catch (e) {} render(); };
@@ -322,7 +323,7 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
 if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { L = e.detail; render(); }); }
 addEventListener('hashchange', showCase);
 // served by scripts/pages.ts: new results are drawn in place, on the same run and filters
-if (window.CASEBOOK) CASEBOOK.onData = d => { if (run?.cases && !run.all) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; delete loaded.latest; run = ALL().find(r => r.id === run?.id) ?? D.runs[0]; if (run.all && !run.cases) { ensure(run).then(render); return; } run.cases ??= []; if (shots.length && $('lb').classList.contains('on')) shots = run?.cases.find(c => c.id === cap)?.shots ?? shots; render(); };
+if (window.CASEBOOK) CASEBOOK.onData = d => { if (run?.cases && !run.all) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; delete loaded.latest; run = ALL().find(r => r.id === run?.id) ?? FIRST(); if (run.all && !run.cases) { ensure(run).then(render); return; } run.cases ??= []; if (shots.length && $('lb').classList.contains('on')) shots = run?.cases.find(c => c.id === cap)?.shots ?? shots; render(); };
 loadView().then(() => { render(); showCase(); });
 </script>
 </body>

@@ -12,7 +12,13 @@ had uneven widths, and the better-side key sat next to one side's name so it rea
 - Both languages when the page has the 中文 / English switch, and both themes (a local file renders light in the
   pane: set `document.documentElement.dataset.theme = "dark"` with `javascript_tool` to see dark).
 - Check by script too: no horizontal page scroll (`document.documentElement.scrollWidth > innerWidth` is false) and
-  no element that scrolls sideways unexpectedly.
+  no element that scrolls sideways unexpectedly. Measure in a fixed-width `<iframe>` rather than the phone preset:
+  an emulated phone zooms out to fit a too-wide page, so `innerWidth` reports the page's width and the overflow
+  hides. From any page of the same server, for each width (320, 375, 760, 1100) load the page in an off-screen
+  iframe of that width and list every element whose right edge passes the width and that no scrolling box
+  (`overflow-x` auto, scroll, hidden or clip) holds, with its ancestors. Run it in the background and read the
+  result afterwards: ten pages at four widths takes about two minutes. (2026-12-03: it found the Cases page's
+  section filter and the Coverage gaps table pushing both pages to about 470 px on a phone.)
 
 ## What must hold
 - **Nothing orphaned:** a mark (✓, ✕, a badge, a unit) never wraps onto its own line apart from its value. Draw
@@ -64,6 +70,83 @@ made or changed, and judged from the screenshot as a designer would, not only as
   a target at least 32 px high; plain facts never in the accent colour.
 - **States are designed too:** empty (says why and what to do), nothing matches a filter, loading, and the narrow
   layout.
+
+## Shared components (user, 2026-12-03)
+
+The rules above were checked by eye, page by page, and still drifted: the Dashboard's note under its toolbar showed a
+browser-purple link, its count sat off the baseline of the line beside it and a lone `·` started the line. The
+cause was each page drawing links, separators and icon buttons its own way. So the pieces every page uses are one
+definition, in `scripts/page-shared.css.tpl` (every page template loads it through `/*__SHARED_CSS__*/`), and pages use
+them instead of drawing their own:
+
+- **Links** are never browser blue or visited purple: the shared base gives every `a` the page's accent. A link
+  inside a line of text or facts is `.cb-link`: the line's colour, a thin underline, ink on hover.
+- **A line of short facts** (a count, a link, a time, a status) is `.cb-meta`, each fact a direct child. It puts them
+  on one baseline in the size and colour of where it sits, and draws the `·` between them itself, so no page types
+  a separator and no wrapped line starts with a lone dot. An empty fact is hidden; `.cb-nodot` drops the dot before
+  something that is not a fact of the line (a badge, a warning); `.cb-warn` marks a fact that needs attention
+  (apricot / amber).
+- **An icon-only button** (reload, close) is `.cb-iconbtn`: 24 px round (44 px on touch), with an `aria-label` and a
+  title; `.cb-busy` spins its icon while it works.
+- **A page places a shared piece but never restyles it.** It may set margin, order, flex and alignment on it; a
+  change to how it looks goes into `page-shared.css.tpl`, for every page at once. A new kind of piece used on more
+  than one page is added there too, with its rule here.
+
+`node scripts/page-lint.ts` enforces it (run by `npm test` and `pr-check.ts`): a page restyling a `.cb-` piece, an
+icon-only button without an `aria-label`, or a typed `·` separator: between elements, opening an element's text
+(`<span>· GM …`) or joining texts (`.join(' · ')`), each of which can start a wrapped line with a lone dot. The typed separators that existed on
+2026-12-03 are counted in `scripts/page-lint-baseline.json`: a file may only lower its count (`--update` records it),
+so an old page is moved onto `.cb-meta` when it is next changed.
+
+## Foundations: responsive design and general practice (user, 2026-12-03)
+
+Every page also gets a base from `scripts/page-shared.css.tpl` (*Foundations*), so these hold without each page
+remembering them. Where a page may reasonably differ the base is written with `:where()` and the page's own rule
+wins; the few that must hold are not.
+
+**Responsive.**
+- **Three breakpoints, no others:** 600 px (phone), 760 px (narrow window, tablet portrait, the app's side pane),
+  1060 px (room for a full table of figures); `max-width: 600px` or `min-width: 601px`, and so on. A new page is
+  written for the phone first and widened at those widths.
+- **Prefer layouts that need no breakpoint:** `.cb-cluster` (a row that wraps), `.cb-grid` (as many equal columns as
+  fit, each at least `--cb-min`), `.cb-stack`, and `@container` inside a `.cb-cq` box for a piece that lives in
+  boxes of different widths. Flex and grid items get `min-width: 0` so long text shrinks instead of overflowing.
+- **Nothing wider than the screen:** the page's main column never grows past it (`main > * { min-width: 0 }`: a
+  grid item otherwise keeps its widest content's width), controls keep to their box (a `<select>` is as wide as its
+  longest option), media keeps to its box (`max-width: 100%`), long words and URLs wrap, a wide
+  table or board scrolls inside a `.cb-scroll` box (with `tabindex="0"`, `role="region"` and an `aria-label` so it
+  scrolls by keyboard) and never the page. Checked at 320 px too (WCAG reflow).
+- **Touch:** targets 24 px with a mouse and 44 px on a coarse pointer (`--tap`), grown around the control rather
+  than moving its line; fields at least 16 px on touch so iOS does not zoom; hover only adds, never hides what
+  touch needs (a hover-only tooltip also goes in a visible label or a tap).
+- **Zoom stays the reader's:** the viewport is `width=device-width, initial-scale=1` and never stops zooming; the
+  page works at 200 % zoom. Phones do not enlarge text on their own (`text-size-adjust`).
+
+**General practice.**
+- **Standards-mode documents:** `<!doctype html>`, `<html lang>` (switched to `zh-Hant` with the 中文 switch),
+  `<meta charset="utf-8">`, a `<title>`.
+- **Native elements first:** a click is a `<button>` or an `<a href>`, never an `onclick` on a `div` or `span`; a
+  choice is a `<select>`, radio or checkbox; data is a `<table>` with headers. Every `<img>` has an `alt` (`alt=""`
+  when it only decorates), every icon-only control an `aria-label`.
+- **Focus is always visible:** the base draws a 2 px `:focus-visible` ring; a page that removes the outline puts
+  another mark in its place.
+- **One spacing grid and type scale:** spacing in 4 px steps (`--sp-1` … `--sp-7`), sizes from `--fs-xs` (12 px,
+  the smallest text) to `--fs-2xl`; figures that line up use tabular numbers (`.cb-num`).
+- **Text breaks well:** headings balance their lines and paragraphs avoid a last word alone (`text-wrap`); short
+  facts use `.cb-meta`; a mark stays with its value.
+- **Colour:** tokens only, defined for light and dark (`color-scheme` follows, so scrollbars and native controls
+  match); meaning never by colour alone; contrast 4.5:1 for text, 3:1 for controls and graphics. Windows high
+  contrast keeps the borders of controls (`forced-colors`).
+- **Motion is optional:** with *reduce motion* set, animations and transitions stop (enforced by the base).
+- **Print:** controls and the tab bar drop out, black on white, external links print their address, cards are not
+  split across pages; add `.cb-noprint` to anything else that has no meaning on paper.
+- **Links that open a new tab** say so (`↗`) and carry `rel="noopener"`.
+- **Performance:** nothing loaded from third parties; images below the first screen `loading="lazy"` and
+  `decoding="async"`, with their width and height set so the page does not jump when they arrive.
+
+`page-lint.ts` checks what can be checked from the source: the document head (doctype, `lang`, title, zoomable
+viewport), `alt`, `rel="noopener"`, clicks on non-controls, hidden focus, breakpoints off the scale and text under
+12 px (the last two counted in the baseline like typed separators). The rest is the rendered check above.
 
 ## Usability and HTML standards (user, 2026-12-02)
 

@@ -27,7 +27,7 @@ import { tmpdir } from 'node:os';
 import { basename, join, relative, resolve } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { ROOT } from './lib/library.ts';
-import { hoverMenuJs } from './lib/page-shared.ts';
+import { hoverMenuJs, sharedCss } from './lib/page-shared.ts';
 
 const args = process.argv.slice(2);
 const opt = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
@@ -178,6 +178,8 @@ const fill: Record<string, string> = {
 let html = readFileSync(join(ROOT, 'scripts/ebug-review-page.tpl'), 'utf8').replace(/^<!--[^\n]*-->\n/, '');
 for (const [k, v] of Object.entries(fill)) html = html.split(`{{${k}}}`).join(v);
 html = html.replace('/*DATA*/', JSON.stringify(data).replace(/</g, '\\u003c'));
+// the shared foundations and components, as on the casebook pages (user, 2026-12-03; page-checks.md › Foundations)
+html = html.replace('/*__SHARED_CSS__*/', () => sharedCss());
 // every dropdown opens on hover, as on the casebook pages (user, 2026-12-02)
 html = html.replace(/<\/script>(?![\s\S]*<\/script>)/, () => `</script>\n<script>${hoverMenuJs()}</script>`);
 const out = join(DIR, basename(DRAFTS).replace('_eBug_drafts_', '_eBug_review_').replace(/\.md$/, '.html'));

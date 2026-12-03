@@ -139,7 +139,8 @@ function latestOf(runs: any[], cases: Record<string, string>[]) {
   const list = [...best.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const times = list.map(c => Date.parse(c.at)).filter(Boolean);
   return { id: LATEST, all: true, phase: '', build: '', report: false, first: times.length ? new Date(Math.min(...times)).toISOString() : '', last: times.length ? new Date(Math.max(...times)).toISOString() : '',
-    n: list.length, runs: new Set(list.map(c => c.from)).size, tally: Object.fromEntries([...new Set(list.map(c => c.result))].map(x => [x, list.filter(c => c.result === x).length])),
+    // the runs the newest results come from, by name and newest first (「from R5」, not 「any of 1 run」; user, 2026-12-03)
+    n: list.length, runs: new Set(list.map(c => c.from)).size, from: runs.filter(r => list.some(c => c.from === r.id)).map(r => r.phase || r.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').toUpperCase()), tally: Object.fromEntries([...new Set(list.map(c => c.result))].map(x => [x, list.filter(c => c.result === x).length])),
     ids: list.map(c => c.id), cases: list };
 }
 

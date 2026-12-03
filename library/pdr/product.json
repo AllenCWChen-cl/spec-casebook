@@ -194,23 +194,12 @@
     ]
   },
   "at": {
-    "_note": "The product's own AT suite (user, 2026-11-27): every case already automated, one line of its own on the Dashboard's Regression (AT) tab (lib/at-results.ts). SFT runs the whole AT-PDRA pytest suite on each TR's build and reports it to ReportPortal (project pdra) launch 「SFT」, read with this computer's token (~/.casebook/at-credentials.json), else the console's pytest summary; a converted feature's tests are one top-level folder of that launch (its at.json: \"folder\"); BFT is the basic-function subset on daily builds.",
+    "_note": "The product's own AT suite (user, 2026-11-27): every case already automated, one section of its own on the Dashboard's Regression (AT) tab (lib/at-results.ts), apart from the versions (user, 2026-12-03). Only SFT is shown (user, 2026-12-03: BFT and other jobs are left out): SFT runs the whole AT-PDRA pytest suite on each TR's build and reports it to ReportPortal (project pdra) launch 「SFT」, read with this computer's token (config/at-credentials.json), else the console's pytest summary; a converted feature's tests are one top-level folder of that launch (its at.json: \"folder\").",
     "android": [
       {
         "id": "core",
         "name": "Core AT suite",
         "jenkins": "http://192.168.17.37:8080/job/PDR_Android_SFT",
-        "also": [
-          {
-            "label": "BFT",
-            "jenkins": "http://192.168.17.37:8080/job/PDR_Android_BFT",
-            "reportportal": {
-              "url": "http://192.168.17.37:9090",
-              "project": "pdra",
-              "launch": "BFT"
-            }
-          }
-        ],
         "reportportal": {
           "url": "http://192.168.17.37:9090",
           "project": "pdra",

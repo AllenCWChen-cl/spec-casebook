@@ -2,8 +2,10 @@
 // Usage: node scripts/pr-check.ts [--base origin/main] [--no-fetch]
 // Compares HEAD with the base branch and exits 1 on a blocker: merge conflicts, files .gitignore keeps local, large
 // files, likely secrets, an approved table both sides changed, request IDs main already uses, folders outside the
-// library layout, .codex/skills edited without .claude/skills, or cases.csv changed without a review-page Save.
+// library layout, .codex/skills edited without .claude/skills, cases.csv changed without a review-page Save, or a page
+// that breaks the shared component rules (scripts/page-lint.ts).
 import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
 import { PLATFORM_RE, arg, ROOT } from './lib/library.ts';
 
 const base = arg('base', process.argv) ?? 'origin/main';
@@ -85,6 +87,9 @@ const codexOnly = touched.filter(f => f.startsWith('.codex/skills/') && !touched
 if (codexOnly.length) blockers.push(`.codex/skills changed without .claude/skills (edit .claude/skills, then node scripts/sync-skills.ts):\n    ${codexOnly.join('\n    ')}`);
 
 const uniq = (a: string[]) => [...new Set(a)];
+// every page held to the shared components (user, 2026-12-03; scripts/page-lint.ts)
+try { execFileSync(process.execPath, [join(ROOT, 'scripts', 'page-lint.ts')], { cwd: ROOT, encoding: 'utf8' }); }
+catch (e: any) { blockers.push(`Pages break the shared component rules (node scripts/page-lint.ts):\n    ${String(e.stderr ?? '').trim().split('\n').join('\n    ')}`); }
 for (const b of uniq(blockers)) console.log(`✗ ${b}`);
 for (const w of uniq(warnings)) console.log(`! ${w}`);
 console.log(blockers.length ? `\n${uniq(blockers).length} blocker(s): fix them before pushing.` : `\nReady to push (${changed.length} file(s) against ${base}).`);

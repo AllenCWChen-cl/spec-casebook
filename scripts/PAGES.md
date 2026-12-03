@@ -6,6 +6,12 @@ this file before changing any `scripts/*.tpl`, `scripts/*-page.ts` or `scripts/p
 here, dated. Every page is also held to `.claude/skills/spec-casebook/references/page-checks.md` before hand-over,
 including its usability and HTML standards (user, 2026-12-02: Nielsen's heuristics, WHATWG HTML, WCAG 2.2 AA): the
 rules here decide how a page looks, those standards whether everyone can use it.
+**Shared components (user, 2026-12-03):** links, lines of facts (`.cb-meta`, which draws its own `·`) and icon
+buttons come from `scripts/page-shared.css.tpl` on every page, the Dashboard's Signal look included; a page places
+them and never restyles them, and `scripts/page-lint.ts` enforces it (`page-checks.md` › *Shared components*). The
+same file gives every page its responsive and general base (user, 2026-12-03): breakpoints 600 / 760 / 1060 px,
+self-responsive layouts (`.cb-cluster`, `.cb-grid`, `.cb-stack`, `.cb-scroll`), spacing and type tokens, focus,
+reduced motion, print (`page-checks.md` › *Foundations*).
 
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `library/<product>/<feature>/<platform>/at/`.
   Once `at/conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
@@ -79,9 +85,11 @@ rules here decide how a page looks, those standards whether everyone can use it.
   Blocked, Skipped, [AT Found] eBugs (this run / open: filed since the latest build started, of every one still open; eCL Short Descriptions tagged `[AT Found]`, or `[AT]`; user, 2026-12-02; no PM column), and the build's own
   report last (Allure, ReportPortal, else JUnit). The job is `at.json` in the feature folder (「Link Jenkins job」 or
   `regression.ts … --jenkins <job URL>`); keys stay in `config/at-credentials.json` (git-ignored, user 2026-11-27: copy `config/at-credentials.example.json`; `~/.casebook/` still read) (`lib/at-results.ts`).
-  **Core AT suite (user, 2026-11-27):** the automated cases the casebook did not create are one line above the features,
-  named 「Core AT suite」, from the product's suite job (`product.json` › `at`; PDR Android: `PDR_Android_SFT`, with
-  `PDR_Android_BFT` named on its second line). Its figures and report are the build's ReportPortal launch
+  **Core AT suite (user, 2026-11-27):** the automated cases the casebook did not create are one line, named after its
+  job, from the product's suite job (`product.json` › `at`; PDR Android: `PDR_Android_SFT`). **SFT only, a section of
+  its own (user, 2026-12-03):** the suite shows SFT results alone (no BFT or other jobs) in a 「Core AT suite」 section
+  above the versions, in no version and shown whatever version is chosen; its line says the version its build tested
+  (「on 16.9.0」). Its figures and report are the build's ReportPortal launch
   (`http://192.168.17.37:9090`, project pdra, launch 「SFT」), else the console's pytest summary. A converted feature
   whose tests sit in the suite is linked to its top-level folder (`regression.ts <feature> android --folder
   <folder>`, or 「Link AT results」), and its row is that folder of the same launch. **The suite row holds only the
@@ -105,14 +113,19 @@ rules here decide how a page looks, those standards whether everyone can use it.
   version, so they carry no count, and neither does All versions. A choice is offered only when it adds a version the
   one before it did not (user, 2026-12-02): All versions already holds the next GM, so there is no 「Next GM」, and
   Regression (AT) offers none.
-  Every version but the next GM starts folded; one opened or folded from its heading stays so in that browser, and a
+  Every version but the next GM starts folded; **on Regression (AT) the version that GM'd last starts open instead
+  (user, 2026-12-03)**, marked 「Latest GM」: the next GM's tables reach AT only once it has GM'd and they are converted; one opened or folded from its heading stays so in that browser, and a
   version chosen alone or holding a search's matches opens unless folded by hand. The next GM moves on by itself the
   day after its GM date, from `releases.json`.
   **Roadmap read from Kanban (user, 2026-12-02):** `releases.json` (GM dates and items) is no longer a hand-made snapshot:
   the pages server reads the sheet's CSV export (no sign-in) every 6 hours (`lib/roadmap.ts`, `product.json` › `roadmap`)
   and moves each feature's `release.json` to where the sheet now lists its items; `node scripts/roadmap.ts all fetch`
   reads it at once. The note under the toolbar links the sheet and says when this computer read it, in apricot when the
-  read failed or is over a day old.
+  read failed or is over a day old. **Reload (user, 2026-12-03):** a small round button beside the link reads the sheet
+  now (`POST /roadmap/refresh`, any computer that reached the page) and redraws. **iOS and Android apart (user,
+  2026-12-03):** a sheet row with only an OS (「iOS」, no GM date, no version) starts a block of that OS not scheduled
+  yet, whose items are left out instead of joining the release above it; an item with its own OS goes only to that OS's
+  release; a version listed again with no items keeps its GM date (`lib/roadmap.ts`, `scripts/test/roadmap.test.ts`).
   An empty figure is 「–」 when it never had a value and 0 when it had one and is now none (questions all settled: 0).
 - **Design tab: filed eBugs where they came from (user, 2026-12-02).** Like Results shows a failed case's eBugs, each
   Design item shows the eBug it became once its batch is filed (「Filed as DRA…」, or 「Already filed as」 the ticket it was
@@ -120,6 +133,14 @@ rules here decide how a page looks, those standards whether everyone can use it.
   `lib/design-ebugs.ts`, nothing recorded by hand. The [UI] eBugs filed from casebook runs instead are one folded list
   below the usage box (status, title, cases opening Results), so the Dashboard's Design bugs figure, which opens the
   Design tab, finds all of them there.
+- **Results: one run menu, two tool rows (user, 2026-12-03).** The run is one dropdown (「Latest results」, then every
+  run newest first with its date and size), not a card per run: with seven runs the cards had grown to two rows. A
+  page opened with no run named shows Latest results, whose line names the runs its results come from (「from R5」).
+  The tools are two rows: the result chips with the count and Compact list, then Segment, Disposition, Evidence (one
+  choice: any, with screenshots, with an eBug, failed with no eBug; the old `shots=1`, `bugs=1`, `nobug=1` links
+  still work) and the search. **A feature's name on the Dashboard** opens the tab it was last seen on, and on
+  Results always Latest results with nothing filtered (`?run=latest&res=all`): it had reopened a filter an eBugs
+  figure left in the browser tab.
 - **Results say the problem (user, 2026-11-25).** A failed case opens with a highlighted Problem block across the card
   (each eBug's title and ticket, else the first sentence recorded), and 「What happened」, the run's own record one line
   per step, is highlighted too; a Fail's recorded text starts with the problem sentence (`run.md` step 2,

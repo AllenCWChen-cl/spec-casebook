@@ -31,6 +31,8 @@ export const THEME_JS = `(function () {
 // Every dropdown opens on hover (user, 2026-12-02): scripts/hover-menu.js.tpl, on every page; pages built outside
 // withShared (the eBug review page) inline it themselves.
 export const hoverMenuJs = () => part('hover-menu.js.tpl');
+/** the shared stylesheet (palette, foundations, components), for pages built outside withShared */
+export const sharedCss = () => part('page-shared.css.tpl');
 
 export function withShared(html: string): string {
   const head = html.includes('</head>');

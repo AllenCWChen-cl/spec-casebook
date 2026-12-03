@@ -122,8 +122,8 @@ h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease 
 .nw { white-space: nowrap }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .card { position: relative }
-.sec .meta .badge { margin-right: 8px; vertical-align: 1px }
-.feat.road .name > b { font-weight: 500; color: var(--ink) } .feat.road .name small { gap: 4px 8px }
+.sec .meta .badge { vertical-align: 1px }
+.feat.road .name > b { font-weight: 500; color: var(--ink) } 
 .feat.empty { color: var(--muted) }
 .feat.suite .name > b { font-weight: 600 } .feat.suite { background: var(--bg) } /* the product's own suite: set apart from the features under it */
 .card { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 1px 0 rgba(0, 0, 0, .03); overflow: hidden }
@@ -134,10 +134,10 @@ h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease 
 .name { min-width: 0; overflow-wrap: anywhere }
 .name > a, .name > b { display: block; font-weight: 600; color: var(--ink); text-decoration: none }
 .name > a:hover { text-decoration: underline }
-.name small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted) }
+.name small { font-size: 13px; color: var(--muted) } .name small:not(.cb-meta) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px }
 .name small a { color: inherit; text-decoration: none; white-space: nowrap } .name small a:hover { color: var(--ink); text-decoration: underline }
 .name small a.draft { color: var(--amber) } .name small a.x { color: var(--fail) }
-.name small .sep { display: inline-flex; align-items: center; gap: 8px } /* a separator stays with the item after it */
+/* a feature's sub-line is a shared .cb-meta line (page-shared.css.tpl): its dots are drawn there */
 .feat.hd .name, .feat.tot .name > b { font-weight: inherit } .feat.tot { font-weight: 600; background: var(--hover) } .feat.tot .name small, .feat.tot .dim { font-weight: 400 }
 .line { display: grid; grid-template-columns: 52px 48px 52px 60px 84px 84px 88px 72px 112px; gap: 0 14px; align-items: center; font: 14px/1.5 var(--mono); font-variant-numeric: tabular-nums }
 .line.atl { grid-template-columns: 56px 48px 48px 60px 64px 96px 160px }
@@ -161,8 +161,11 @@ h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease 
 .c .qc.has { background: var(--sel); color: var(--ink) } .c .qc:not(.has) { color: var(--muted); font-weight: 400 }
 .rbar { display: flex; width: 180px; max-width: 100%; height: 5px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: var(--track) }
 .rbar i, .legend i { display: block; height: 100% } .rbar .p, .legend .p { background: var(--accent) } .rbar .f, .legend .f { background: var(--fail) } .rbar .b, .legend .b { background: var(--amber) }
-.legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; margin: 8px 0 0; color: var(--muted); font-size: 12px }
-.legend .rm { margin-right: auto } .legend .rm a { color: inherit; text-decoration: underline; text-underline-offset: 2px } .legend .rm .stale { color: var(--amber); font-weight: 500 } .legend .lgk { display: inline-flex; flex-wrap: wrap; gap: 4px 12px } .legend .lgk > span { display: inline-flex; align-items: center; gap: 6px } .legend i { width: 10px; height: 5px; border-radius: 3px } .legend .n { background: var(--track); box-shadow: inset 0 0 0 1px var(--line) }
+.legend { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; --warn: var(--amber); margin: 8px 0 0; color: var(--muted); font-size: 12px }
+/* the note under the toolbar is a shared .cb-meta line (count · Kanban roadmap ↗ ↻ · read time); page-shared.css.tpl */
+.legend > .cb-meta { margin-right: auto }
+
+.legend .lgk { display: inline-flex; flex-wrap: wrap; gap: 4px 12px } .legend .lgk > span { display: inline-flex; align-items: center; gap: 6px } .legend i { width: 10px; height: 5px; border-radius: 3px } .legend .n { background: var(--track); box-shadow: inset 0 0 0 1px var(--line) }
 .c .pp { background: var(--accent-bg); color: var(--accent-ink) } .c .pf { background: var(--fail-bg) } .c .pb { background: var(--amber-bg); color: var(--amber) }
 .c { min-width: 0; text-align: center; white-space: nowrap } /* centred in its column, clear of the dividers (user, 2026-12-02) */
 .c a { color: inherit; text-decoration: none } .c a:hover { text-decoration: underline }
@@ -212,7 +215,7 @@ footer { color: var(--muted); font-size: 13px; margin-top: 24px }
 <div class="nav2"><div class="tabs" id="tabs" role="tablist"></div></div>
 <h1 id="t"></h1>
 <div class="bar"><input id="q" type="search" autocomplete="off"><select id="fver"></select><select id="sort"></select></div>
-<div class="legend"><span id="cnt" class="cnt" role="status" aria-live="polite"></span><span id="rm" class="rm"></span><span id="lg" class="lgk"></span></div>
+<div class="legend"><div class="cb-meta"><span id="cnt" class="cnt" role="status" aria-live="polite"></span><span id="rm"></span><span id="rmread"></span></div><span id="lg" class="lgk"></span></div>
 <main id="list" role="tabpanel"></main>
 <p id="none" hidden></p>
 <footer id="f"></footer>
@@ -229,6 +232,9 @@ const platName = p => ({ pc: 'PC', mac: 'Mac', android: 'Android', ios: 'iOS' })
 // what this browser opened last, per table (the tab bar writes it): where a feature's name leads
 const seen = () => { try { return JSON.parse(localStorage.getItem('casebook-seen') || '{}'); } catch (e) { return {}; } };
 const lastTab = (root, s) => s[root]?.path ?? 'cases';
+// the feature's name opens the tab it was last seen on; on Results always its Latest results with nothing filtered
+// (user, 2026-12-03: it reopened a filter left from an eBugs figure, ?bugs=1, kept for the browser tab)
+const featHref = (root, s) => { const tab = lastTab(root, s); return `${root}/${tab}/${tab === 'results' ? '?run=latest&res=all' : ''}`; };
 // ---- The table. One line per table (platform), the same columns in every group; each figure links to the page behind it.
 // A figure that never had a value shows 「–」; one that had a value and is now none shows 0 (user, 2026-11-27): no run yet
 // is –, a run with no failure is 0; no eBug ever filed is –, all filed ones closed is 0 / N; no question ever asked is –,
@@ -267,7 +273,7 @@ function subLine(f, p) {
   const when = p.tested ? md(p.tested.date) : r ? cbWhen(r.at).slice(0, 5) : '';
   const run = when ? `<a href="${root}/${p.plan ? 'progress' : 'results'}/" title="${cbEsc(r ? r.id : '')}">${tx('last run', '最近執行')} ${cbEsc(when)}</a>` : '';
   const badges = (r?.live ? `<span class="badge blue">${tx('Running', '執行中')}</span>` : '') + (!when && p.version ? `<span class="badge">${tx('Not run', '尚未執行')}</span>` : '') + ranOn(p);
-  return `<small>${[draftLink, run].filter(Boolean).map((x, i) => (i ? '<span aria-hidden="true">·</span>' : '') + x).join('')}${badges}</small>`;
+  return `<small class="cb-meta">${[draftLink, run].filter(Boolean).map(x => `<span>${x}</span>`).join('')}<span class="cb-nodot">${badges}</span></small>`;
 }
 // The AT state of a table (user, 2026-11-25/27): waiting for its conversion, in the regression suite, or not AT-capable
 // (it stays under Agentic runs). This computer changes it with a menu; other computers read it.
@@ -298,19 +304,16 @@ const bugsCell = B => { if (!B) return dash; const open = (B.list ?? []).filter(
   return B.filed ? `<a href="${one ? `https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/${encodeURIComponent(one.code)}` : '#'}"${one ? ' target="_blank" rel="noopener"' : ' data-bugs="1"'} title="${cbEsc(tip)}">${runFig}<span class="dim"> / ${B.open}</span></a>` : `<span title="${cbEsc(tx('No [AT Found] eBug found in eCL', 'eCL 中沒有 [AT Found] eBug'))}">0<span class="dim"> / 0</span></span>`; };
 // The product's own suite (user, 2026-11-27): the automated cases the casebook did not create, one line of its own above
 // the features; the folders of converted casebook tables are their own lines and leave its figures (lib/boards.ts)
-// (product.json › at; lib/at-results.ts). Its figures are the main job's latest build; each smaller job of the same
-// suite (BFT) is named on its second line with its own latest build.
+// (product.json › at; lib/at-results.ts). Its figures are the SFT job's latest build, nothing else (user, 2026-12-03:
+// no BFT or other jobs), in a section of its own above the versions: it belongs to no version.
 function suiteRow(x) {
   const r = x.result, when = r ? cbWhen(r.when).slice(0, 5) : '';
   const build = r ? `<a href="${cbEsc(r.build_url)}" target="_blank" rel="noopener">Jenkins #${r.build}${r.status && r.status !== 'SUCCESS' ? ` · ${cbEsc(r.status.toLowerCase())}` : ''}</a>` : x.error ? `<span class="x" title="${cbEsc(x.error)}">${tx('Not read', '讀取失敗')}</span>` : `<span>${tx('Not read yet', '尚未讀取')}</span>`;
-  const also = x.also.map(a => { const b = a.result;
-    return b ? `<a href="${cbEsc(b.build_url)}" target="_blank" rel="noopener" title="${cbEsc(b.note ?? tx(`${a.label} #${b.build}: ${b.pass} pass, ${b.fail} fail, ${b.blocked ?? '–'} blocked, ${b.skip} skipped`, `${a.label} #${b.build}：${b.pass} 通過、${b.fail} 失敗、${b.blocked ?? '–'} 受阻、${b.skip} 略過`))}"${b.note || b.fail ? ' class="x"' : ''}>${cbEsc(a.label)} #${b.build} · ${b.note ? tx('no tests ran', '未執行測試') : `${num(b.pass)}/${num(b.total)} ${tx('passed', '通過')}`}</a>`
-      : `<a href="${cbEsc(a.job)}" target="_blank" rel="noopener" title="${cbEsc(a.error ?? '')}">${cbEsc(a.label)} ${a.error ? tx('not read', '讀取失敗') : tx('not read yet', '尚未讀取')}</a>`; });
   const ex = r?.excluded?.length ? `<span title="${cbEsc(tx(`${num(r.launch_total)} tests in ${r.launch?.name ?? 'the launch'}; these folders are counted on their features' lines:\n`, `${r.launch?.name ?? 'launch'} 共 ${num(r.launch_total)} 個測試；以下資料夾計入各功能列：\n`) + r.excluded.map(e => `tests/${e.folder} → ${e.title} (${e.total})`).join('\n'))}">${tx('without', '不含')} ${r.excluded.map(e => cbEsc(e.title)).join(', ')}</span>` : '';
-  const items = [`<span class="badge">${tx('Not from the casebook', '非 casebook 建立')}</span>`, ex, build, when ? `<span>${tx('ran', '執行於')} ${cbEsc(when)}</span>` : '', ...also].filter(Boolean);
-  const sub = `<small>${items.map((v, i) => i > 1 ? `<span class="sep"><span aria-hidden="true">·</span>${v}</span>` : v).join('')}${r?.note ? `<span class="x">${cbEsc(r.note)}</span>` : ''}${r?.warn ? `<span class="badge amber" title="${cbEsc(r.warn)}">${tx('From the console: ReportPortal not read', '取自主控台：未讀取 ReportPortal')}</span>` : ''}</small>`;
+  const items = [`<span class="badge">${tx('Not from the casebook', '非 casebook 建立')}</span>`, ex, build, r?.version ? `<span>${tx('on', '版本')} ${cbEsc(r.version)}</span>` : '', when ? `<span>${tx('ran', '執行於')} ${cbEsc(when)}</span>` : ''].filter(Boolean);
+  const sub = `<small class="cb-meta">${items.map((v, i) => `<span${i < 2 ? ' class="cb-nodot"' : ''}>${v}</span>`).join('')}${r?.note ? `<span class="cb-nodot x">${cbEsc(r.note)}</span>` : ''}${r?.warn ? `<span class="cb-nodot"><span class="badge amber" title="${cbEsc(r.warn)}">${tx('From the console: ReportPortal not read', '取自主控台：未讀取 ReportPortal')}</span></span>` : ''}</small>`;
   const fig = (v, cls) => r && v != null && !r.note ? `<span${cls && v ? ` class="${cls}"` : ''}>${num(v)}</span>` : dash;
-  return `<div class="feat suite"><div class="name"><b title="${cbEsc(x.job)}">${cbEsc(x.name)}</b>${sub}${resultBar(r?.note ? null : r, r?.total, 'skipped', '略過')}</div>${line([fig(r?.total), fig(r?.pass, 'pp'), fig(r?.fail, 'x pf'), fig(r?.blocked, 'pb'), fig(r?.skip), bugsCell(x.bugs), r ? reportLink(r) : `<a href="${cbEsc(x.job)}" target="_blank" rel="noopener">${tx('Jenkins job', 'Jenkins 工作')} ↗</a>`])}</div>`;
+  return `<div class="feat suite"><div class="name"><b title="${cbEsc(x.job)}">${cbEsc(x.job.split('/').filter(Boolean).at(-1) ?? x.name)}</b>${sub}${resultBar(r?.note ? null : r, r?.total, 'skipped', '略過')}</div>${line([fig(r?.total), fig(r?.pass, 'pp'), fig(r?.fail, 'x pf'), fig(r?.blocked, 'pb'), fig(r?.skip), bugsCell(x.bugs), r ? reportLink(r) : `<a href="${cbEsc(x.job)}" target="_blank" rel="noopener">${tx('Jenkins job', 'Jenkins 工作')} ↗</a>`])}</div>`;
 }
 function atSubLine(f, p) {
   const r = p.at_result, when = r ? cbWhen(r.when).slice(0, 5) : '';
@@ -324,7 +327,7 @@ function atSubLine(f, p) {
   const c = p.conversion, list = c ? `<a href="${atHref(f, p)}" title="${cbEsc(tx(`The AT checklist converted ${c.made} from table v${c.table_version} (${c.priorities.join(' + ')}): ${c.cases.in_steps} of ${c.cases.chosen} chosen cases`, `${c.made} 由表格 v${c.table_version} 轉換的 AT 清單（${c.priorities.join(' + ')}）：選取 ${c.cases.chosen} 個案例中的 ${c.cases.in_steps} 個`))}">${tx(`Checklist · ${num(c.steps)} steps`, `清單 · ${num(c.steps)} 個步驟`)}</a>` : '';
   const wait = awaiting(p) ? `<span class="badge amber" title="${cbEsc(tx('Converted, not confirmed yet: it is still under Agentic runs too', '已轉換、尚未確認：仍列在「Agent 執行」'))}">${tx('Waiting to be confirmed', '待確認')}</span>` : '';
   const items = [wait, list, folder, build, ran, since, D.local ? atMenu(f, p) : ''].filter(Boolean);
-  return `<small>${items.map((x, i) => i ? `<span class="sep"><span aria-hidden="true">·</span>${x}</span>` : x).join('')}</small>`;
+  return `<small class="cb-meta">${items.map(x => `<span>${x}</span>`).join('')}</small>`;
 }
 function atLine(f, p) {
   const r = p.at_result, fig = (v, cls) => r && v != null ? `<span${cls && v ? ` class="${cls}"` : ''}>${num(v)}</span>` : dash;
@@ -402,21 +405,24 @@ function refreshHtml(list) {
 // a group: the tables of one platform under one product and version, one line each, then the roadmap items of the next
 // version that no table covers yet (user, 2026-11-27). Folded (user, 2026-11-27), the version is one line: its total.
 const nFeat = n => tx(`${n} feature${n === 1 ? '' : 's'}`, `${n} 個功能`);
-const itemLine = it => `<div class="feat road"><div class="name"><b>${cbEsc(it.title)}</b><small><span class="badge">${tx('No table yet', '尚無表格')}</span>${[tx('Roadmap', '路線圖'), /^\d+$/.test(it.priority ?? '') ? `P${cbEsc(it.priority)}` : '', cbEsc(it.category)].filter(Boolean).join(' · ')}</small></div>${line(Array(COLS().length).fill(dash))}</div>`;
+// a .cb-meta line led by a badge: no dot after the badge (page-shared.css.tpl)
+const metaLine = (badge, facts, tag = 'small', cls = '') => `<${tag} class="cb-meta${cls ? ` ${cls}` : ''}">${badge ? `<span class="cb-nodot">${badge}</span>` : ''}${facts.filter(Boolean).map((f, i) => `<span${badge && !i ? ' class="cb-nodot"' : ''}>${f}</span>`).join('')}</${tag}>`;
+const itemLine = it => `<div class="feat road"><div class="name"><b>${cbEsc(it.title)}</b>${metaLine(`<span class="badge">${tx('No table yet', '尚無表格')}</span>`, [tx('Roadmap', '路線圖'), /^\d+$/.test(it.priority ?? '') ? `P${cbEsc(it.priority)}` : '', cbEsc(it.category)])}</div>${line(Array(COLS().length).fill(dash))}</div>`;
 const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, items, folded } = g, suites = g.suites ?? [];
-  const stageTag = stage === 'next' ? `<span class="badge go">${tx('Next GM', '下一個 GM')}</span>` : stage === 'past' ? `<span class="badge">${tx('GM passed', '已過 GM')}</span>` : '';
-  const meta = [suites.length ? suites.map(x => x.name).join(', ') : '', list.length ? nFeat(list.length) : '', items.length ? tx(`${items.length} roadmap item${items.length === 1 ? '' : 's'} without a table`, `${items.length} 個路線圖項目尚無表格`) : ''].filter(Boolean).join(' · ');
-  const head = `<div class="sec"><h2><button type="button" class="fold" data-fold="${cbEsc(key)}" aria-expanded="${!folded}" aria-controls="v-${cbEsc(key)}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>${cbEsc(title)}</button></h2><span class="meta">${stageTag}${meta}${meta ? gm : gm.replace('· ', '')}</span>${gauge}</div>`;
+  const stageTag = stage === 'next' ? `<span class="badge go">${tx('Next GM', '下一個 GM')}</span>` : stage === 'just' ? `<span class="badge go">${tx('Latest GM', '最近 GM')}</span>` : stage === 'past' ? `<span class="badge">${tx('GM passed', '已過 GM')}</span>` : '';
+  const held = [g.core ? tx('SFT results', 'SFT 結果') : '', g.core ? tx('in no version', '不屬任何版本') : '', list.length ? nFeat(list.length) : '', items.length ? tx(`${items.length} roadmap item${items.length === 1 ? '' : 's'} without a table`, `${items.length} 個路線圖項目尚無表格`) : ''].filter(Boolean);
+  const facts = [...held, gm];
+  const head = `<div class="sec"><h2><button type="button" class="fold" data-fold="${cbEsc(key)}" aria-expanded="${!folded}" aria-controls="v-${cbEsc(key)}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>${cbEsc(title)}</button></h2>${metaLine(stageTag, facts, 'span', 'meta')}${gauge}</div>`;
   const AT = VIEW.tab === 'at';
   const total = (name) => `<div class="feat tot"><div class="name"><b>${name}</b></div>${AT ? atTotalLine(list) : totalLine(list)}</div>`;
   // the figures are a table to assistive technology (user, 2026-12-02, WCAG 2.2: a cell is read with its feature and
   // column): .tbl takes role table and its lines rows, cells and headers (tableRoles); a folded version keeps a header
   // row that only screen readers see, so its one line is still read with its column names
   const tbl = rows => `<div class="tbl" aria-label="${cbEsc(title)}">${rows}</div>`, hdRow = cls => `<div class="feat hd${cls}"><div class="name">${tx('Feature', '功能')}</div>${headLine()}</div>`;
-  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(suiteRow).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name"><small>${meta || tx('Nothing listed', '沒有項目')}</small></div></div>`}`)}</div></section>`;
-  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : `${root}/${lastTab(root, s)}/`}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(p.latest, p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
+  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(suiteRow).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
+  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : featHref(root, s)}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(p.latest, p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
   const none = !list.length && !items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
-  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(suiteRow).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(AT && suites.length ? tx('Features total', '功能合計') : tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
+  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(suiteRow).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
 function tableRoles(root) {
   for (const t of root.querySelectorAll('.tbl')) { t.setAttribute('role', 'table');
     for (const r of t.querySelectorAll(':scope > .feat')) { const hd = r.classList.contains('hd'); r.setAttribute('role', 'row');
@@ -488,10 +494,9 @@ function render() {
   const stageOf = v => v === 'none' ? 'none' : v === next ? 'next' : relOf(v)?.gm ? (relOf(v).gm < today ? 'past' : 'later') : next && verKey(v) > verKey(next) ? 'later' : 'past';
   // newest first (user, 2026-12-02): upcoming versions, the furthest GM on top, then past ones; 「Not tested yet」 last
   const RANK = { next: 0, later: 0, past: 1, none: 2 }, byVer = (a, b) => RANK[stageOf(a)] - RANK[stageOf(b)] || verKey(b).localeCompare(verKey(a));
-  // the product's own suite on this platform (AT tab only), under the version its latest build tested
+  // the product's own suite on this platform (AT tab only): a section of its own above the versions (user, 2026-12-03)
   const SUITES = VIEW.tab === 'at' ? (D.products.find(p => p.id === VIEW.prod)?.at_suites ?? []).filter(x => x.platform === VIEW.plat) : [];
-  const sVer = x => x.result?.version || next || 'none';
-  const vers = [...new Set([...tabbed.map(vOf), ...SUITES.map(sVer), ...(next && VIEW.tab === 'runs' ? [next] : [])])]
+  const vers = [...new Set([...tabbed.map(vOf), ...(next && VIEW.tab === 'runs' ? [next] : [])])]
     .sort(byVer);
   // the next N GMs (user, 2026-12-02: 1 = only the next GM, 2 = the next two): the roadmap's versions still before their
   // GM, by date, then any later version with a table that the roadmap does not date
@@ -508,7 +513,7 @@ function render() {
   else if (VIEW.ver && !vers.includes(VIEW.ver)) VIEW.ver = '';
   const pick = nextN(VIEW.ver) ? upcoming.slice(0, nextN(VIEW.ver)) : null;
   const vName = v => v === 'none' ? tx('Not tested yet', '尚未測試') : v;
-  const opt = (v, label, n) => `<option value="${cbEsc(v)}"${VIEW.ver === v ? ' selected' : ''}>${cbEsc(label)}${n == null ? '' : ` (${n})`}</option>`, nVer = v => tabbed.filter(x => vOf(x) === v).length + SUITES.filter(x => sVer(x) === v).length;
+  const opt = (v, label, n) => `<option value="${cbEsc(v)}"${VIEW.ver === v ? ' selected' : ''}>${cbEsc(label)}${n == null ? '' : ` (${n})`}</option>`, nVer = v => tabbed.filter(x => vOf(x) === v).length;
   $('fver').setAttribute('aria-label', tx('Versions shown', '顯示的版本'));
   // (the next N add versions to the list rather than filter it, so they carry no count)
   const nextOpts = offered.map(n => opt(`next${n}`, tx(`Next ${n} GMs`, `接下來 ${n} 個 GM`))).join('');
@@ -528,14 +533,14 @@ function render() {
   // tables' rows without MUI, and those of them with a Pass, Fail or Blocked result from any run (lib/boards.ts ranCases). Every table of the version counts, whatever the tab or the search shows.
   NEWEST = platted.map(x => x.p.ran).filter(Boolean).sort((a, b) => verKey(a).localeCompare(verKey(b))).at(-1) ?? '';
   // the suite's line leaves out its converted folders, so the suite and the tables add up to the whole launch
-  const atGauge = v => { const all = [...SUITES.filter(x => sVer(x) === v && x.result).map(x => x.result), ...tabbed.filter(x => vOf(x) === v && x.p.at_result).map(x => x.p.at_result)];
+  const atGauge = (v, suites = []) => { const all = [...suites.filter(x => x.result).map(x => x.result), ...tabbed.filter(x => vOf(x) === v && x.p.at_result).map(x => x.p.at_result)];
     const total = all.reduce((n, r) => n + r.total, 0), pass = all.reduce((n, r) => n + r.pass, 0);
     return total ? `<span class="right" title="${cbEsc(tx(`${num(pass)} of the ${num(total)} automated tests passed in the latest Jenkins builds (${Math.round(pass / total * 100)}%)`, `最近一次 Jenkins 建置共 ${num(total)} 個自動化測試，${num(pass)} 個通過（${Math.round(pass / total * 100)}%）`))}"><span class="gauge"><i style="width:${pass / total * 100}%"></i></span><span class="mono"><b>${num(pass)}</b>/${num(total)}</span><span class="meta">${tx('tests passed', '測試通過')}</span></span>` : ''; };
   const casesHtml = v => { if (VIEW.tab === 'at') return atGauge(v); const all = platted.filter(x => vOf(x) === v && x.p.version), total = all.reduce((n, x) => n + (x.p.cases ?? 0), 0);
     const ran = all.reduce((n, x) => n + (x.p.ran_cases ?? 0), 0);
     return total ? `<span class="right" title="${cbEsc(tx(`${num(ran)} of the ${num(total)} cases created in this version's tables have a result from a run on a device (${Math.round(ran / total * 100)}%)`, `此版本的表格共建立 ${num(total)} 個案例，其中 ${num(ran)} 個已在裝置上執行並有結果（${Math.round(ran / total * 100)}%）`))}"><span class="gauge"><i style="width:${ran / total * 100}%"></i></span><span class="mono"><b>${num(ran)}</b>/${num(total)}</span><span class="meta">${tx('cases run', '案例已執行')}</span></span>` : ''; };
   // the version's GM date, from the Kanban roadmap (releases.json of the product)
-  const gmHtml = v => { const gm = relOf(v)?.gm; return gm ? ` <span class="nw" title="${cbEsc(tx('GM date on the Kanban roadmap', 'Kanban 路線圖上的 GM 日期'))}">· GM <b>${cbEsc(gm)}</b></span>` : ''; };
+  const gmHtml = v => { const gm = relOf(v)?.gm; return gm ? `<span title="${cbEsc(tx('GM date on the Kanban roadmap', 'Kanban 路線圖上的 GM 日期'))}">GM <b>${cbEsc(gm)}</b></span>` : ''; };
   // the next version's roadmap items that no table's release.json covers (a search matches their titles too)
   const covered = new Set(platted.flatMap(x => x.p.items ?? []).map(t => t.trim().toLowerCase()));
   const itemsOf = v => (v === next || pick?.includes(v)) && VIEW.tab === 'runs' ? (relOf(v)?.items ?? []).filter(it => !covered.has(it.title.trim().toLowerCase()) && (!q || it.title.toLowerCase().includes(q))) : [];
@@ -544,25 +549,34 @@ function render() {
   const showVers = pick ? [...new Set([...vers, ...(VIEW.tab === 'runs' ? pick : [])])].sort(byVer) : vers.filter(v => !VIEW.ver || v === VIEW.ver);
   // folded unless it is the next GM (user, 2026-12-02), the one version chosen, or holds a search's matches; a version
   // opened or folded from its heading stays so in this browser; with no dated next GM the first version is open
-  const openByDefault = (v, i) => stageOf(v) === 'next' || (!!VIEW.ver && !pick) || !!q || (!next && i === 0);
+  // On Regression (AT) the version that GM'd last opens instead (user, 2026-12-03): the next GM's tables reach AT only
+  // once it has GM'd and they are converted; with no version past its GM, the first one
+  const gmOf = v => relOf(v)?.gm ?? '', justGm = vers.filter(v => stageOf(v) === 'past').sort((a, b) => gmOf(b).localeCompare(gmOf(a)) || verKey(b).localeCompare(verKey(a)))[0] ?? '';
+  const isOpenStage = v => VIEW.tab === 'at' ? v === justGm : stageOf(v) === 'next';
+  const openByDefault = (v, i) => isOpenStage(v) || (!!VIEW.ver && !pick) || !!q || (VIEW.tab === 'at' ? !justGm && i === 0 : !next && i === 0);
   const groups = showVers.map((v, i) => { const key = `${VIEW.prod}/${VIEW.plat}/${v}`, list = shown.filter(x => vOf(x) === v), items = itemsOf(v);
-    const suites = SUITES.filter(x => sVer(x) === v && (!q || x.name.toLowerCase().includes(q)));
-    return { key, title: `${prodName} ${vName(v)}`, list, items, suites, gm: gmHtml(v), gauge: casesHtml(v), stage: stageOf(v), folded: FOLD[key] ?? !openByDefault(v, i) }; })
-    .filter(g => g.list.length || g.items.length || g.suites.length || ((g.stage === 'next' || pick) && !q));
+    return { key, title: `${prodName} ${vName(v)}`, list, items, gm: gmHtml(v), gauge: casesHtml(v), stage: VIEW.tab === 'at' && v === justGm ? 'just' : stageOf(v), folded: FOLD[key] ?? !openByDefault(v, i) }; })
+    .filter(g => g.list.length || g.items.length || ((g.stage === 'next' || pick) && !q));
+  // the Core AT suite (SFT), above every version and whatever version is chosen; a search hides it unless it matches
+  const coreSuites = SUITES.filter(x => !q || x.name.toLowerCase().includes(q)), coreKey = `${VIEW.prod}/${VIEW.plat}/core`;
+  if (coreSuites.length) groups.unshift({ key: coreKey, core: true, title: coreSuites.map(x => x.name).join(', '), list: [], items: [], suites: coreSuites, gm: '', gauge: atGauge('', coreSuites), stage: 'core', folded: FOLD[coreKey] ?? false });
   $('list').innerHTML = groups.map(g => groupHtml(g, s)).join('');
   tableRoles($('list'));
   // what the view now shows, said on the page and to screen readers when a search or filter changes it (role status)
-  const nShown = groups.reduce((n, g) => n + g.list.length + g.suites.length, 0), nGroups = groups.length;
+  const nShown = groups.reduce((n, g) => n + g.list.length + (g.suites?.length ?? 0), 0), nGroups = groups.filter(g => !g.core).length;
   $('cnt').textContent = tx(`${nShown} ${nShown === 1 ? 'table' : 'tables'} in ${nGroups} ${nGroups === 1 ? 'version' : 'versions'}`, `${nGroups} 個版本、${nShown} 個表格`);
   // where the versions and GM dates come from (user, 2026-12-02): the Kanban roadmap, read again by the pages server
   // every few hours; a read that failed or is over a day old says so in apricot
   const rm = D.products.find(p => p.id === VIEW.prod)?.roadmap;
   const tpe = iso => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso)).replace(',', '');
   const stale = rm && (rm.error || !rm.checked || Date.now() - Date.parse(rm.checked) > 86_400_000);
-  $('rm').innerHTML = !rm ? '' : `· <a href="${cbEsc(rm.url)}" target="_blank" rel="noopener" title="${cbEsc(tx(`GM dates and roadmap items from the Kanban sheet, tab ${rm.tab}; last changed ${rm.read || '–'}`, `GM 日期與路線圖項目取自 Kanban 表單「${rm.tab}」分頁；最近變更 ${rm.read || '–'}`))}">${tx('Kanban roadmap', 'Kanban 路線圖')} ↗</a> `
-    + (rm.error ? `<span class="stale" title="${cbEsc(rm.error)}">${tx(`not read ${tpe(rm.checked)}`, `${tpe(rm.checked)} 讀取失敗`)}</span>`
-      : rm.checked ? `<span class="${stale ? 'stale' : ''}">${tx(`read ${tpe(rm.checked)}`, `${tpe(rm.checked)} 讀取`)}</span>`
-      : `<span class="stale" title="${cbEsc(tx('Not read on this computer yet: node scripts/roadmap.ts all fetch, or start the pages server again', '此電腦尚未讀取：執行 node scripts/roadmap.ts all fetch，或重新啟動頁面伺服器'))}">${tx(`updated ${rm.read || '–'}`, `更新於 ${rm.read || '–'}`)}</span>`);
+  $('rm').innerHTML = !rm ? '' : `<a class="cb-link" href="${cbEsc(rm.url)}" target="_blank" rel="noopener" title="${cbEsc(tx(`GM dates and roadmap items from the Kanban sheet, tab ${rm.tab}; last changed ${rm.read || '–'}`, `GM 日期與路線圖項目取自 Kanban 表單「${rm.tab}」分頁；最近變更 ${rm.read || '–'}`))}">${tx('Kanban roadmap', 'Kanban 路線圖')} ↗</a>`
+    + `<button type="button" class="cb-iconbtn${RM_READING ? ' cb-busy' : ''}" id="rmre" data-prod="${cbEsc(VIEW.prod)}"${RM_READING ? ' disabled' : ''} aria-label="${cbEsc(tx('Read the Kanban roadmap again now', '立即重新讀取 Kanban 路線圖'))}" title="${cbEsc(tx('Read the Kanban roadmap again now (GM dates and items)', '立即重新讀取 Kanban 路線圖（GM 日期與項目）'))}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg></button>`;
+  const rd = $('rmread'); rd.className = stale ? 'cb-warn' : ''; rd.removeAttribute('title');
+  if (!rm) rd.textContent = '';
+  else if (rm.error) { rd.textContent = tx(`not read ${tpe(rm.checked)}`, `${tpe(rm.checked)} 讀取失敗`); rd.title = rm.error; }
+  else if (rm.checked) rd.textContent = tx(`read ${tpe(rm.checked)}`, `${tpe(rm.checked)} 讀取`);
+  else { rd.textContent = tx(`updated ${rm.read || '–'}`, `更新於 ${rm.read || '–'}`); rd.title = tx('Not read on this computer yet: node scripts/roadmap.ts all fetch, or start the pages server again', '此電腦尚未讀取：執行 node scripts/roadmap.ts all fetch，或重新啟動頁面伺服器'); }
   $('none').hidden = !!groups.length;
   const where = `${prodName} ${platName(VIEW.plat)}`;
   $('none').textContent = !mine.length ? tx(`No table for ${prodName} yet.`, `${prodName} 還沒有表格。`) : tabbed.length ? tx('No feature matches.', '沒有符合的功能。') : VIEW.tab === 'at'
@@ -576,9 +590,9 @@ function render() {
 // Opening the AT tab reads Jenkins once an hour at most, per group (any computer; the server uses its own credentials)
 const AUTO_AT = new Set();
 function autoAt(groups) {
-  for (const g of groups) { if (g.folded || !(g.list.some(x => x.p.at_job) || g.suites.length)) continue;
-    const key = atKey(g.list, g.suites); if (AUTO_AT.has(key) || (D.atRefreshing ?? []).includes(key)) continue;
-    if (Math.min(...g.list.map(x => x.p.at_read || 0), ...g.suites.map(x => x.read || 0)) > Date.now() - 3600_000) continue;
+  for (const g of groups) { const suites = g.suites ?? []; if (g.folded || !(g.list.some(x => x.p.at_job) || suites.length)) continue;
+    const key = atKey(g.list, suites); if (AUTO_AT.has(key) || (D.atRefreshing ?? []).includes(key)) continue;
+    if (Math.min(...g.list.map(x => x.p.at_read || 0), ...suites.map(x => x.read || 0)) > Date.now() - 3600_000) continue;
     AUTO_AT.add(key); atRefresh(key, null); }
 }
 // fold or open a version; remembered per browser (Settings › Remembered views forgets it)
@@ -664,6 +678,19 @@ $('list').addEventListener('click', async e => {
     D = j; render();
     if (j.refreshed?.error) alert(tx(`Read ${j.refreshed.read + j.refreshed.fresh} of ${j.refreshed.asked} eBugs; then: ${j.refreshed.error}`, `已讀取 ${j.refreshed.read + j.refreshed.fresh} / ${j.refreshed.asked} 張 eBug；之後：${j.refreshed.error}`));
   } catch (err) { b.disabled = false; b.textContent = tx('Refresh eBugs', '更新 eBug'); alert(tx(`Not refreshed: ${err.message}`, `未更新：${err.message}`)); }
+});
+// Reload the Kanban roadmap (user, 2026-12-03): the server reads the sheet now and answers with the list again; a
+// failed read shows in the note beside the link (apricot, its reason on hover)
+let RM_READING = false;
+$('rm').addEventListener('click', async e => {
+  const b = e.target.closest('#rmre'); if (!b || RM_READING) return;
+  RM_READING = true; b.disabled = true; b.classList.add('cb-busy'); $('cnt').textContent = tx('Reading the Kanban roadmap…', '讀取 Kanban 路線圖中…');
+  try {
+    const r = await fetch('/roadmap/refresh', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product: b.dataset.prod }) }), j = await r.json();
+    if (j.products) D = j;
+    if (!r.ok && !j.products) throw new Error(j.error ?? r.status);
+  } catch (err) { alert(tx(`Not read: ${err.message}`, `未讀取：${err.message}`)); }
+  RM_READING = false; render(); $('rmre')?.focus();
 });
 $('sort').onchange = () => { SORT = $('sort').value; try { localStorage.setItem('casebook-sort', SORT); } catch (e) {} render(); };
 document.querySelectorAll('.cb-lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('casebook-lang', L); } catch (e) {} render(); });

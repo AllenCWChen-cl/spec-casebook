@@ -42,8 +42,8 @@ try {
     if (!feature) for (const pr of new Set(listFeatures().map(f => f.split('/')[0]))) for (const pl of PLATFORMS) {
       if (!readSuites(pr, pl).length) continue;
       const s = await refreshSuites(pr, pl); done.read += s.read; done.errors.push(...s.errors);
-      for (const x of readSuites(pr, pl).map(y => suiteOf(pr, pl, y))) for (const [name, r] of [[x.name, x.result], ...x.also.map(a => [`${x.name} · ${a.label}`, a.result])] as const)
-        console.log(`${pr} ${pl} ${name}: ${r ? `Jenkins #${r.build}${r.version ? ` on ${r.version}` : ''}: ${r.note ?? `${r.pass} pass, ${r.fail} fail, ${r.blocked ?? '–'} blocked, ${r.skip} skipped of ${r.total}`}` : 'not read'}`);
+      for (const x of readSuites(pr, pl).map(y => suiteOf(pr, pl, y))) { const r = x.result;
+        console.log(`${pr} ${pl} ${x.name}: ${r ? `Jenkins #${r.build}${r.version ? ` on ${r.version}` : ''}: ${r.note ?? `${r.pass} pass, ${r.fail} fail, ${r.blocked ?? '–'} blocked, ${r.skip} skipped of ${r.total}`}` : 'not read'}`); }
     }
     for (const e of done.errors) console.error(e);
     process.exit(done.errors.length && !done.read ? 1 : 0);

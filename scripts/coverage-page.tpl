@@ -148,7 +148,7 @@ tbody tr.go { cursor: pointer } tbody tr.go:hover { background: var(--chip-bg) }
   <aside class="panel" id="panel"></aside>
 </div>
 <section class="gaps">
-  <h2 data-t="gapsTitle"></h2>
+  <h2 id="gaps-h" data-t="gapsTitle"></h2>
   <p class="sub intro" data-t="gapsIntro" data-html></p>
   <div class="reasons" id="reasons"></div>
   <div class="filters">
@@ -156,12 +156,12 @@ tbody tr.go { cursor: pointer } tbody tr.go:hover { background: var(--chip-bg) }
     <select id="gboard" aria-label="Board"></select>
     <input id="gq" aria-label="Filter">
   </div>
-  <table><thead><tr><th data-t="thWhat"></th><th data-t="thBoard"></th><th data-t="thName"></th><th data-t="thStatus"></th><th data-t="thWhy"></th><th data-t="thRows"></th></tr></thead><tbody id="gtb"></tbody></table>
+  <div class="cb-scroll" tabindex="0" role="region" aria-labelledby="gaps-h"><table><thead><tr><th data-t="thWhat"></th><th data-t="thBoard"></th><th data-t="thName"></th><th data-t="thStatus"></th><th data-t="thWhy"></th><th data-t="thRows"></th></tr></thead><tbody id="gtb"></tbody></table></div>
 </section>
 <section class="gaps" id="um-sec">
-  <h2 data-t="umTitle"></h2>
+  <h2 id="um-h" data-t="umTitle"></h2>
   <p class="sub intro" data-t="umIntro" data-html></p>
-  <table id="umtable"><thead><tr><th data-t="thRunCase"></th><th data-t="thElement"></th><th data-t="thBest"></th><th data-t="thScreen"></th></tr></thead><tbody id="umtb"></tbody></table>
+  <div class="cb-scroll" tabindex="0" role="region" aria-labelledby="um-h"><table id="umtable"><thead><tr><th data-t="thRunCase"></th><th data-t="thElement"></th><th data-t="thBest"></th><th data-t="thScreen"></th></tr></thead><tbody id="umtb"></tbody></table></div>
 </section>
 <script>
 /*__SHARED_JS__*/
@@ -567,7 +567,7 @@ function renderPanel() {
       ${g.app.length ? `<dt>${t('appIds')}</dt><dd class="mono">${g.app.map(esc).join(', ')}</dd>` : ''}${how ? `<dt>${t('tracedBy')}</dt><dd>${how}</dd>` : ''}
       ${g.kind === 'input' ? `<dt>${t('dismissed')}</dt><dd>${g.dismissed ? t('yes') : t('notYet')}</dd>` : ''}${g.na ? `<dt>${t('exclReason')}</dt><dd>${esc(g.na.replace(/^n\/a:\s*/, ''))}</dd>` : ''}</dl>${link}
       <h2 style="margin-top:14px">${t('tapProof')}</h2>${g.proof.length ? `<div class="proof">${g.proof.map(x => { const [ww, wh] = (x.win || '1x1').split('x').map(Number);
-        return `<figure class="shot" style="margin:0">${x.shot ? `<a href="${esc(x.shot)}" target="_blank"><img src="${esc(x.shot)}" alt="" loading="lazy" decoding="async"></a><i style="left:${x.x / ww * 100}%;top:${x.y / wh * 100}%"></i>` : ''}<figcaption>${esc(x.case)} · ${esc(x.run)}<br>${esc(x.el)}<br><b>${x.score}</b> ${esc((x.why || []).join(' · '))}${x.outside_rows ? `<br>${t('outside')}` : ''}${x.ambiguous ? `<br>⚠ ${t('closeTo')} ${esc(x.ambiguous)}` : ''}</figcaption></figure>`; }).join('')}</div>${g.taps > g.proof.length ? `<p class="empty">${t('allTaps')(g.taps)}</p>` : ''}`
+        return `<figure class="shot" style="margin:0">${x.shot ? `<a href="${esc(x.shot)}" target="_blank" rel="noopener"><img src="${esc(x.shot)}" alt="" loading="lazy" decoding="async"></a><i style="left:${x.x / ww * 100}%;top:${x.y / wh * 100}%"></i>` : ''}<figcaption>${esc(x.case)} · ${esc(x.run)}<br>${esc(x.el)}<br><b>${x.score}</b> ${esc((x.why || []).join(' · '))}${x.outside_rows ? `<br>${t('outside')}` : ''}${x.ambiguous ? `<br>⚠ ${t('closeTo')} ${esc(x.ambiguous)}` : ''}</figcaption></figure>`; }).join('')}</div>${g.taps > g.proof.length ? `<p class="empty">${t('allTaps')(g.taps)}</p>` : ''}`
         : `<p class="empty">${g.status === 'ran' ? t('proofRan') : t('proofNone')}</p>`}
       <h2 style="margin-top:14px">${t('pressingRows')}</h2>${g.press.length ? g.press.map(rowHtml).join('') : `<p class="empty">${t('noRows')}</p>`}
       ${g.kind === 'input' ? `<h2 style="margin-top:14px">${t('dismissingRows')}</h2>${g.dismiss.length ? g.dismiss.map(rowHtml).join('') : `<p class="empty">${t('noneYet')}</p>`}` : ''}
@@ -736,11 +736,11 @@ function gaps() {
 for (const id of ['gstat', 'gboard', 'gq']) $(id).addEventListener('input', gaps);
 function unmatchedList() {
   // nothing to list before a run logs taps: say so once instead of an empty table
-  $('umtable').hidden = !D.taps;
+  $('umtable').hidden = $('umtable').parentElement.hidden = !D.taps;   // its scroll box too, so no empty stop for the keyboard
   if (!D.taps) { $('umtb').innerHTML = ''; $('um-sec').querySelector('.intro').textContent = t('umNoLog'); return; }
   const target = u => D.groups.find(x => x.group === u.best_group);
   $('umtb').innerHTML = D.unmatched.slice(0, 400).map((u, i) => `<tr data-i="${i}"${target(u) ? ' class="go"' : ''}><td class="mono">${esc(u.run)}<br>${esc(u.case || '?')}</td><td>${esc(u.el || `point ${u.x},${u.y}`)}</td>
-    <td>${u.best ? `${esc(u.best)} <span class="mono">(${u.best_score})</span>` : '—'}</td><td>${u.shot ? `<a href="${esc(u.shot)}" target="_blank">${t('screenshot')}</a>` : ''}</td></tr>`).join('')
+    <td>${u.best ? `${esc(u.best)} <span class="mono">(${u.best_score})</span>` : '—'}</td><td>${u.shot ? `<a href="${esc(u.shot)}" target="_blank" rel="noopener">${t('screenshot')}</a>` : ''}</td></tr>`).join('')
     || `<tr><td colspan="4" style="color:var(--muted)">${t('umNone')}</td></tr>`;
   for (const row of document.querySelectorAll('#umtb tr.go')) row.onclick = e => { if (e.target.closest('a')) return; const g = target(D.unmatched[+row.dataset.i]);
     goTo({ t: 'g', id: g.group, board: g.board, r: g.rects[0] }); };

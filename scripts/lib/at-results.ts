@@ -271,20 +271,19 @@ export async function refreshAt(tables: [string, string][]): Promise<{ asked: nu
 
 // ---- The product's own AT suite (user, 2026-11-27): every case already automated, one line of its own on the
 // Regression (AT) tab, named 「Core AT suite」. It lives in library/<product>/product.json:
-//   "at": { "<platform>": [ { "id": "core", "name": "Core AT suite", "jenkins": "<job running the whole suite>",
-//                            "also": [ { "label": "BFT", "jenkins": "<a smaller job of the same suite>" } ] } ] }
-// The main job's latest build gives the figures and the report; each `also` job's latest build is named beside it.
-export type AtSuite = AtSource & { id: string; name: string; jenkins: string; also?: { label: string; jenkins: string; reportportal?: AtSource['reportportal'] }[] };
+//   "at": { "<platform>": [ { "id": "core", "name": "Core AT suite", "jenkins": "<the SFT job running the whole suite>" } ] }
+// The job's latest build gives the figures and the report. Only the SFT results are shown (user, 2026-12-03): BFT and
+// other jobs of the suite are not listed.
+export type AtSuite = AtSource & { id: string; name: string; jenkins: string };
 export function readSuites(product: string, platform: string): AtSuite[] {
   try { const v = JSON.parse(readFileSync(join(LIBRARY, product, 'product.json'), 'utf8'))?.at?.[platform]; return Array.isArray(v) ? v.filter((x: any) => x?.id && x?.jenkins) : []; } catch { return []; }
 }
 const suiteKey = (product: string, platform: string, id: string, label = '') => `suite|${product}|${platform}|${id}${label ? `|${label}` : ''}`;
-/** A suite as the Dashboard shows it: its main build and its `also` builds (this computer's last reading). */
+/** A suite as the Dashboard shows it: its latest build (this computer's last reading). */
 export function suiteOf(product: string, platform: string, s: AtSuite) {
   const r: Entry | undefined = load()[suiteKey(product, platform, s.id)];
   const bugs = atBugFigures(r?.bugs, r?.result);
-  return { id: s.id, name: s.name, platform, job: s.jenkins, result: r?.result ?? null, error: r?.error ?? null, read: r?.at ?? 0, bugs,
-    also: (s.also ?? []).map(a => { const x = load()[suiteKey(product, platform, s.id, a.label)]; return { label: a.label, job: a.jenkins, result: x?.result ?? null, error: x?.error ?? null }; }) };
+  return { id: s.id, name: s.name, platform, job: s.jenkins, result: r?.result ?? null, error: r?.error ?? null, read: r?.at ?? 0, bugs };
 }
 /** Read the product's suites on this platform now (one refresh at a time with the tables'). */
 export async function refreshSuites(product: string, platform: string): Promise<{ asked: number; read: number; errors: string[] }> {
@@ -297,7 +296,7 @@ export async function refreshSuites(product: string, platform: string): Promise<
   try { await run; } finally { busy = null; save(); }
   return { asked, read, errors };
 }
-/** One suite: its main job (with its ReportPortal folders), its [AT] eBugs and its `also` jobs. */
+/** One suite: its job (with its ReportPortal folders) and its [AT] eBugs. */
 async function readSuite(product: string, platform: string, s: AtSuite, errors: string[]): Promise<{ asked: number; read: number }> {
   let read = 0, asked = 0;
   const one = async (k: string, src: AtSource, name: string) => {
@@ -311,7 +310,6 @@ async function readSuite(product: string, platform: string, s: AtSuite, errors: 
     // its [AT] eBugs: every [AT] ticket of the product on this platform (or those holding the suite's `ebugs` words)
     if (eclToken()) { const e = load()[suiteKey(product, platform, s.id)]!;
       try { e.bugs = await readAtBugs(`${product}/_`, platform, s.ebugs ?? ''); e.bugs_at = Date.now(); delete e.bugs_error; } catch (err: any) { e.bugs_error = String(err?.message ?? err).slice(0, 200); } }
-    for (const a of s.also ?? []) await one(suiteKey(product, platform, s.id, a.label), { jenkins: a.jenkins, ...(a.reportportal ? { reportportal: a.reportportal } : {}) }, `${s.name} · ${a.label}`);
   }
   save();
   return { asked, read };
