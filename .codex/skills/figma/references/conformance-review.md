@@ -66,3 +66,9 @@ a superseded frame is not the spec, and a conflict is a question (AGENTS.md *Des
   row (or Design path) that reaches it, Figma against the app, both review notes, the build and the sheet. Draft from
   it through spec-casebook `references/ebugs.md` and the casebook overlay: `[UI]`, owner RD (PM when the spec's own text must change), never
   `[UX]`; Spec Link = the Figma node; image = the sheet; dedupe per OS. Filing waits for the user.
+- **Filed eBugs go back on their items (user, 2026-12-02).** Once the batch is filed, the Design tab shows each item's
+  eBug (or the existing ticket it was left off for) and counts them on the screen cards, with nothing recorded by
+  hand: `lib/design-ebugs.ts` reads the batch. So each draft entry's `**Report step:**` names its items exactly as
+  ebug-findings.md does: `design check <screen> <item id>[, <screen> <item id>…] (TC-…)` (e.g. `design check 107:2500
+  copy:I107:2504;52:7643;11115:4628 (TC-081)`), and the drafts end with the reconciliation table (finding number →
+  entry, or the existing ticket a finding was left off for). The batch's files name the design run folder.

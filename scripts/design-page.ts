@@ -15,6 +15,9 @@
 // eBug tick, and an item moved to OK or N/A a reason (required when it overturns a bug); the choices stay in the
 // browser (localStorage) until Save decisions sends them to design.ts decide (findings.json `decided`, `why`); the
 // agent drafts the ticked eBugs. Opened as a file, the button copies the block for the chat instead.
+// Filed eBugs (user, 2026-12-02): once a batch drafted from a design run is filed, each item shows the eBug it became
+// (or the ticket it was left off for, already filed), linked to eCL, and a screen card counts them, as Results shows a
+// failed case's eBugs; lib/design-ebugs.ts reads it from the batch's files, nothing is recorded by hand.
 // Images (user, 2026-11-04): clicking one opens it full size over the page, with its boxes, not in a new tab; clicking
 // an item selects it and its boxes as clicking a box does. Other features' areas the check left out (the trace's
 // `n/a: other feature: …`, design.ts check) are drawn dashed on the Figma side.
@@ -36,6 +39,7 @@ import { join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { isLocal } from './lib/local.ts';
 import { thumbnail } from './lib/thumbs.ts';
+import { designEbugs, uiFromRuns } from './lib/design-ebugs.ts';
 import { ROOT, arg, assertIds, featureDir, readManifest, readTable, tableDir } from './lib/library.ts';
 import { activityPoints, localRunMessages, syncTokens } from './lib/run-ledger.ts';
 import { IDLE, W, activity, inAny, estimator, readCalibration, readSnaps, spanStats, weeklyRatio, weight, type Group } from './lib/usage-estimate.ts';
@@ -52,7 +56,7 @@ const pngWidth = (p: string) => { const b = Buffer.alloc(24), fd = openSync(p, '
 
 function buildData(link: (abs: string) => string) {
   const planFile = join(table, 'design', 'plan.json');
-  if (!existsSync(planFile)) return { feature, title, platform, missing: true };
+  if (!existsSync(planFile)) return { feature, title, platform, missing: true, run_ui: uiFromRuns(table, new Set()) };
   const plan = read(planFile);
   const out = join(fdir, 'specs', plan.spec_set, 'extracted', 'figma-source', 'design', 'out');
   // the newest measure per screen over every run folder
@@ -66,6 +70,8 @@ function buildData(link: (abs: string) => string) {
   }
   const widths = new Map<string, number>();
   // a screen's place in the app flow: the position in cases.csv of the row that reaches it (the table runs in flow order)
+  // the eBugs filed from the design check, on the items they came from (user, 2026-12-02; lib/design-ebugs.ts)
+  const filedFrom = designEbugs(table);
   const casesFile = join(table, 'cases.csv'), pos = new Map<string, number>(existsSync(casesFile) ? readTable(casesFile).map((r, i) => [r.ID, i]) : []);
   const screens = plan.screens.map((s: any) => {
     const crop = join(out, 'crops', s.board.replace(/[:;]/g, '-'), `${s.id.replace(/[:;]/g, '-')}.png`);
@@ -84,6 +90,7 @@ function buildData(link: (abs: string) => string) {
       items = m.candidates.map((c: any) => ({ ...c, ...(m.verdicts[c.id] ?? {}), verdict: m.verdicts[c.id]?.verdict ?? (c.severity === 'info' ? 'info' : 'unreviewed') }));
       // the reviewers' visual items; a verdict whose candidate the check no longer makes (an area left out since) is not shown
       for (const [id, v] of Object.entries<any>(m.verdicts)) if (id.startsWith('visual:') && !items.some(i => i.id === id)) items.push({ id, kind: id.split(':')[0], ...v });
+      items = items.map(i => ({ ...i, ebugs: filedFrom.get(`${s.id} ${i.id}`) ?? [] }));
       status = items.some(i => i.verdict === 'bug') ? 'differs' : items.some(i => i.verdict === 'question') ? 'question' : items.some(i => i.verdict === 'unreviewed') ? 'unreviewed' : 'matches';
     }
     // the run's own screenshot on the computer that ran it, else the compact copy committed with the run
@@ -100,6 +107,7 @@ function buildData(link: (abs: string) => string) {
   const boards = existsSync(sc) ? (read(sc).read ?? []).map((b: any) => ({ id: b.id, name: b.name, read_at: b.read_at })) : [];
   return { feature, title, platform, built_at: new Date().toISOString(), spec_set: plan.spec_set, file: plan.file?.key ?? plan.file?.fileKey ?? '',
     review: plan.scope_review ? { at: plan.scope_review.at, fresh: screens.filter((x: any) => !plan.scope_review.ids?.includes(x.id)).map((x: any) => x.id) } : null,
+    run_ui: uiFromRuns(table, new Set([...filedFrom.values()].flat().filter(b => b.kind === 'filed').map(b => b.code))),
     skip: plan.skip ?? [], reasons: plan.skip_reasons ?? {}, included: plan.scope_included ?? [], boards, gaps: plan.source_gaps ?? { unread: [], incomplete: [] }, screens };
 }
 

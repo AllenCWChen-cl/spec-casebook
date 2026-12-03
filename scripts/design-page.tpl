@@ -87,6 +87,12 @@ dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 @keyframes pick { from { background: color-mix(in srgb, var(--accent) 30%, transparent) } to { background: transparent } }
 .ring { fill: none; pointer-events: none }
 .it .plain { font-size: 0.95rem; line-height: 1.45 }
+/* [UI] eBugs from casebook runs (user, 2026-12-02) */
+.runui { margin: 8px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 8px 12px; font-size: 0.9rem }
+.runui > summary { cursor: pointer; font-weight: 600 } .runui ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px }
+.runui .code { font-family: var(--mono); font-weight: 600 } .runui .op { color: var(--differs) } .runui .cl { color: var(--muted) }
+/* the eBug an item became (user, 2026-12-02) */
+.it .ebl { display: flex; flex-wrap: wrap; gap: 2px 12px } .it .ebl a { font-family: var(--mono); font-weight: 600 }
 .it .note b { font-weight: 600 }
 .it details.how > summary { cursor: pointer; color: var(--muted); font-size: 0.8rem }
 .it details.how[open] { display: grid; gap: 3px }
@@ -217,6 +223,7 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
   <div class="meta" id="meta"></div>
   <div class="bar" id="bar"></div>
   <section class="ubox usage" id="usage" aria-labelledby="usage-h" hidden></section>
+  <details class="runui" id="runui" hidden></details>
   <div id="planv" hidden>
     <section class="scope" id="scope"></section>
     <div class="tools two">
@@ -266,7 +273,7 @@ const T = {
     run: 'Run', open: 'Open in Figma', cases: 'Cases', cov: 'Coverage', res: 'Results', info: n => `${n} info items (sample text, app text not in Figma)`,
     showInfo: 'Show', hideInfo: 'Hide', nothing: 'No differences measured.', notCaptured: 'Not captured yet: reach it as shown and capture it (device.ts … design <id>).', close: 'Close',
     fitNote: (t, b) => `Fit offset: top ${t} pt, bottom ${b} pt`, allKinds: 'All differences', copy: n => `Copy decisions (${n})`, copied: 'Copied',
-    bug: 'Bug', ok: 'OK', na: 'N/A', ebug: 'eBug', you: 'your call', recheck: r => `Recheck of ${r}`, build: 'Build', fullCheck: 'Full check (words and positions too)', stdCheck: 'Standard check (no words, no positions)', boxes: 'Boxes',
+    bug: 'Bug', ok: 'OK', na: 'N/A', ebug: 'eBug', filedAs: 'Filed as', runUi: (n, o) => `[UI] eBugs filed from casebook runs · ${n} (${o} open)`, runUiT: 'Filed from failed cases, not from this design check; each opens on eCL, its cases on Results.', openW: 'open', knownAs: 'Already filed as', knownT: 'Left off this batch: an existing ticket already covers it', ebugsN: n => `${n} eBug${n > 1 ? 's' : ''}`, you: 'your call', recheck: r => `Recheck of ${r}`, build: 'Build', fullCheck: 'Full check (words and positions too)', stdCheck: 'Standard check (no words, no positions)', boxes: 'Boxes',
     doubt: (m, n) => `Only ${m} of ${n} Figma texts were found: this capture may be another state.`, part: n => `part ${n}`, zoom: 'Click to see it full size', dwhy: 'Why it is not a problem (required)', dwhyOpt: 'Note (optional)',
     needDecWhy: n => `${n} bug(s) moved to OK or N/A need a reason first.`, colSet: 'Set to', colDrawn: 'On screen', colDrawnT: 'The colour as drawn on the image, sampled from the pixels', colDiff: (a, b) => `Difference ΔE ${a} as set${b != null ? `, ${b} on screen` : ''}`, srcApp: 'app data', srcAppT: "Read from the app's own view data (exact), not from the screenshot",
     revNote: 'Review:', howMeasured: 'How it was measured', secondRev: 'Second review:',
@@ -313,7 +320,7 @@ const T = {
     run: '執行', open: '在 Figma 開啟', cases: '案例', cov: '覆蓋率', res: '結果', info: n => `${n} 個資訊項目（範例文字、Figma 沒有的 App 文字）`,
     showInfo: '顯示', hideInfo: '隱藏', nothing: '沒有量到差異。', notCaptured: '尚未擷取：依右側方式到達後擷取（device.ts … design <id>）。', close: '關閉',
     fitNote: (t, b) => `對齊位移：上 ${t} pt，下 ${b} pt`, allKinds: '全部差異', copy: n => `複製決定（${n}）`, copied: '已複製',
-    bug: '問題', ok: '一致', na: '無法判定', ebug: '開 eBug', you: '你的決定', recheck: r => `複驗 ${r}`, build: '版本', fullCheck: '完整檢查（含文案與位置）', stdCheck: '標準檢查（不含文案與位置）', boxes: '框線',
+    bug: '問題', ok: '一致', na: '無法判定', ebug: '開 eBug', filedAs: '已開 eBug', runUi: (n, o) => `由 casebook 執行開立的 [UI] eBug · ${n}（${o} 個未結）`, runUiT: '由失敗案例開立，而非此設計檢查；eBug 連到 eCL，案例連到結果頁。', openW: '未結', knownAs: '已有 eBug', knownT: '此批未再開：既有的 eBug 已涵蓋', ebugsN: n => `${n} 個 eBug`, you: '你的決定', recheck: r => `複驗 ${r}`, build: '版本', fullCheck: '完整檢查（含文案與位置）', stdCheck: '標準檢查（不含文案與位置）', boxes: '框線',
     doubt: (m, n) => `只找到 ${m} / ${n} 個 Figma 文字：這張擷取圖可能是別的狀態。`, part: n => `第 ${n} 段`, zoom: '點一下看原尺寸', dwhy: '為什麼不是問題（必填）', dwhyOpt: '備註（選填）',
     needDecWhy: n => `有 ${n} 個改成「一致」或「無法判定」的問題需要先填原因。`, colSet: '設定值', colDrawn: '畫面上', colDrawnT: '圖上實際畫出的顏色，取自像素', colDiff: (a, b) => `差異 ΔE：設定值 ${a}${b != null ? `，畫面上 ${b}` : ''}`, srcApp: 'App 資料', srcAppT: '數值取自 App 本身的版面資料（精確值），不是從截圖量的',
     revNote: '審查說明：', howMeasured: '量測細節', secondRev: '第二位審查：',
@@ -613,6 +620,7 @@ if (D.live) setInterval(async () => { if (document.hidden) return; try { const r
 function render() {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
   $('eyebrow').textContent = t('eyebrow'); $('h1').textContent = t('title')(D.title); $('q').placeholder = t('search');
+  runUi(D.missing || view === 'results');
   if (D.missing) { $('meta').textContent = t('noPlan'); $('resv').hidden = true; return; }
   renderUsage();
   $('views').innerHTML = ['plan', 'results'].map(v => `<button type="button" data-v="${v}" aria-pressed="${view === v}">${esc(t('views')[v])}</button>`).join('');
@@ -674,10 +682,10 @@ function grid() {
   const head = (s, i) => rsort === 'board' && (i === 0 || list[i - 1].board_id !== s.board_id)
     ? `<h3 class="gh">${esc(s.board)} <span class="more">${list.filter(x => x.board_id === s.board_id).length}</span></h3>` : '';
   $('grid').innerHTML = list.length ? list.map((s, i) => {
-    const bugs = s.items.filter(i => effV(s, i) === 'bug').length, qs = s.items.filter(i => ['question', 'unreviewed'].includes(effV(s, i))).length;
+    const bugs = s.items.filter(i => effV(s, i) === 'bug').length, qs = s.items.filter(i => ['question', 'unreviewed'].includes(effV(s, i))).length, eb = nEbugs(s);
     return `${head(s, i)}<button type="button" class="card" data-id="${esc(s.id)}" style="border-top-color:${COL(s.status)}">
       <div class="thumb">${fig(s.figma)}</div>
-      <span class="st"><i style="background:${COL(s.status)}"></i>${esc(STN[L][s.status])}</span>${bugs || qs ? `<span class="cnt">${[bugs && `<b style="color:var(--differs)">${esc(t('bugsN')(bugs))}</b>`, qs && `<b style="color:var(--question)">${esc(t('qsN')(qs))}</b>`].filter(Boolean).join(' · ')}</span>` : ''}
+      <span class="st"><i style="background:${COL(s.status)}"></i>${esc(STN[L][s.status])}</span>${bugs || qs || eb ? `<span class="cnt">${[bugs && `<b style="color:var(--differs)">${esc(t('bugsN')(bugs))}</b>`, qs && `<b style="color:var(--question)">${esc(t('qsN')(qs))}</b>`, eb && `<span>${esc(t('ebugsN')(eb))}</span>`].filter(Boolean).join(' · ')}</span>` : ''}
       <span class="nm">${esc(labelOf(s))}</span><span class="sub">${labelOf(s) !== s.name ? `${esc(s.name)} · ` : ''}${esc(s.board)}${s.route ? ` · ${esc(s.route.case || t('designPath'))}` : ''}</span></button>`;
   }).join('') + (nc ? `<button type="button" class="chip ncb" id="nc">${esc(showNC ? t('hideNC') : t('showNC')(nc))}</button>` : '') : `<p class="empty">${esc(t('none'))}</p>`;
   $('grid').querySelectorAll('.card').forEach(c => c.onclick = () => { location.hash = `screen=${encodeURIComponent(c.dataset.id)}`; });
@@ -693,6 +701,18 @@ const linked = (s, it) => it.problem_key ? [[s, it], ...D.screens.flatMap(x => x
 const sameRow = (s, it) => { const o = linked(s, it).slice(1); if (!o.length) return '';
   const scr = [...new Map(o.filter(([x]) => x.id !== s.id).map(([x]) => [x.id, x])).values()]; if (!scr.length) return '';
   return `<div class="same">${esc(t('same')(scr.length + 1))} ${scr.map(x => `<a href="#screen=${encodeURIComponent(x.id)}">${esc(`${x.name} ${x.id}`)}</a>`).join(', ')}</div>`; };
+// [UI] eBugs filed from casebook runs, not from the design check (user, 2026-12-02): listed once above the screens,
+// folded, each with its eBug, status and the cases it was filed from (opening Results on that case)
+function runUi(show) {
+  const l = D.run_ui ?? [], el = $('runui'); el.hidden = !show || !l.length; if (el.hidden) return;
+  const open = l.filter(b => b.open).length, keep = el.open;
+  el.innerHTML = `<summary>${esc(t('runUi')(l.length, open))}</summary><p class="more">${esc(t('runUiT'))}</p><ul>${l.map(b => `<li><a class="code" href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a> <span class="${b.open ? 'op' : 'cl'}">${esc(b.status || (b.open ? t('openW') : ''))}</span> ${esc(b.title)}${b.cases.length ? ` <span class="more">${b.cases.map(c => PAGES.results ? `<a href="${PAGES.results}#case=${esc(c)}">${esc(c)}</a>` : esc(c)).join(', ')}</span>` : ''}</li>`).join('')}</ul>`;
+  el.open = keep;
+}
+// the eBug an item became, or the existing ticket that already covers it (user, 2026-12-02), linked to eCL
+const ECL = code => `https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=${encodeURIComponent(code)}`;
+const ebugLine = it => (it.ebugs ?? []).length ? `<div class="ebl">${it.ebugs.map(b => `<span${b.kind === 'known' ? ` title="${esc(t('knownT'))}"` : ''}><b>${esc(t(b.kind === 'known' ? 'knownAs' : 'filedAs'))}</b> <a href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a>${b.title ? ` <span class="more">${esc(b.title)}</span>` : ''}</span>`).join('')}</div>` : '';
+const nEbugs = s => new Set(s.items.flatMap(i => (i.ebugs ?? []).filter(b => b.kind === 'filed').map(b => b.code))).size;
 function decRow(s, it) {
   const k = dkey(s, it), v = effV(s, it), need = it.verdict === 'bug' && (v === 'ok' || v === 'n/a');
   const btns = [['bug', t('bug')], ['ok', t('ok')], ['n/a', t('na')]].map(([x, l]) => `<button type="button" data-v="${x}" aria-pressed="${v === x}">${esc(l)}</button>`).join('');
@@ -857,6 +877,7 @@ function detail(id) {
       <div class="h"><span class="num" style="background:${VC(it.verdict)}">${n + 1}</span><span class="k">${esc(KN[L][it.kind] ?? it.kind)}</span>
       ${it.severity && it.verdict === 'bug' ? `<span class="more">${esc(SEV[L][it.severity] ?? it.severity)}</span>` : ''}<span class="v" style="color:${VC(it.verdict)}">${esc(VN[L][it.verdict] ?? it.verdict)}</span></div>
       ${plain(it, s.h) ? `<div class="plain">${esc(plain(it, s.h))}</div>` : ''}
+      ${ebugLine(it)}
       ${['bug', 'question', 'unreviewed'].includes(effV(s, it)) ? cropPair(it) : ''}
       ${it.kind === 'colour' && (it.figma?.drawn || it.app?.drawn) ? colourTable(it) : ''}
       ${it.kind === 'visual' || !lang(it, 'note') || lang(it, 'note') === plain(it, s.h) ? '' : `<div class="note"><b>${esc(t('revNote'))}</b> ${esc(noTool(lang(it, 'note')))}</div>`}

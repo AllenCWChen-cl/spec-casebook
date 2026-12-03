@@ -372,9 +372,8 @@ function tableLine(f, p, s) {
   // an MUI run that filed nothing is 0 (it had a value and found none), never 「–」 (user, 2026-11-27)
   const muiNone = m?.run ? `<a href="${root}/results/?run=${encodeURIComponent(m.run)}" title="${cbEsc(tx(`MUI run ${m.run}: no MUI eBug filed`, `MUI 執行 ${m.run}：未開任何 MUI eBug`))}">0<span class="dim"> / 0</span></a>` : '';
   const mui = bugPair(B.mui, `${root}/results/?bugs=1${m?.run ? `&run=${encodeURIComponent(m.run)}` : ''}`, tx('MUI eBugs', 'MUI eBug')) || muiNone || dash;
-  // Design bugs open the table's Design tab (user, 2026-12-02), where the design check's items and their eBugs are;
-  // a table with no design check yet keeps the Results page's bug list
-  const design = bugPair(B.ui, p.design ? `${root}/design/` : `${root}/results/?bugs=1`, tx('Design ([UI]) eBugs', '設計（[UI]）eBug')) || dash;
+  // Design bugs always open the table's Design tab (user, 2026-12-02), where each design item shows the eBug it became
+  const design = bugPair(B.ui, `${root}/design/`, tx('Design ([UI]) eBugs', '設計（[UI]）eBug')) || dash;
   // Cases: the approved table's rows (its MUI section is counted under MUI, not here)
   const cases = p.version ? `<a href="${root}/cases/" title="${cbEsc(tx(`${num(p.cases)} test cases in the approved table (v${p.version})${p.mui_cases ? `, plus ${p.mui_cases} MUI rows counted under MUI` : ''}`, `已核准表格（v${p.version}）有 ${num(p.cases)} 個測試案例${p.mui_cases ? `，另有 ${p.mui_cases} 列 MUI 計入 MUI 欄` : ''}`))}">${num(p.cases)}</a>` : dash;
   const at = !p.version ? dash : atMenu(f, p);

@@ -32,8 +32,8 @@ rules here decide how a page looks, those standards whether everyone can use it.
   `node scripts/regression.ts <feature> <ios|android|pc|mac|both>` (`regression.json` in the feature folder, committed), only
   when the user says it is converted (`scripts/boards-page.tpl`, `lib/boards.ts`, `lib/regression.ts`).
   **2026-11-26:** no feature/table totals under the title and no counts on the product and platform switches or the two tabs; the
-  columns are eBugs, MUI bugs, Design bugs (each open / filed, nothing else in the cell; a Design bugs figure opens the
-  table's Design tab once it has a design check, user 2026-12-02) and PM questions; 「Refresh
+  columns are eBugs, MUI bugs, Design bugs (each open / filed, nothing else in the cell; a Design bugs figure always opens the
+  table's Design tab, user 2026-12-02) and PM questions; 「Refresh
   eBugs」 works from any computer that reached the page, one read at a time per group (a second click joins the first),
   read by bug-code prefix so a group takes seconds; every feature is listed under the version the Kanban roadmap
   puts it in (`release.json` in the feature folder: per platform the version and the roadmap items it covers; written
@@ -114,6 +114,12 @@ rules here decide how a page looks, those standards whether everyone can use it.
   reads it at once. The note under the toolbar links the sheet and says when this computer read it, in apricot when the
   read failed or is over a day old.
   An empty figure is 「–」 when it never had a value and 0 when it had one and is now none (questions all settled: 0).
+- **Design tab: filed eBugs where they came from (user, 2026-12-02).** Like Results shows a failed case's eBugs, each
+  Design item shows the eBug it became once its batch is filed (「Filed as DRA…」, or 「Already filed as」 the ticket it was
+  left off for), linked to eCL, and each screen card counts its eBugs; read from the batch's files by
+  `lib/design-ebugs.ts`, nothing recorded by hand. The [UI] eBugs filed from casebook runs instead are one folded list
+  below the usage box (status, title, cases opening Results), so the Dashboard's Design bugs figure, which opens the
+  Design tab, finds all of them there.
 - **Results say the problem (user, 2026-11-25).** A failed case opens with a highlighted Problem block across the card
   (each eBug's title and ticket, else the first sentence recorded), and 「What happened」, the run's own record one line
   per step, is highlighted too; a Fail's recorded text starts with the problem sentence (`run.md` step 2,

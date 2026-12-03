@@ -267,10 +267,6 @@
     {
      "category": "UX",
      "title": "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
-    },
-    {
-     "category": "Feature",
-     "title": "Opus5.5 in Reel Creator as new templates"
     }
    ]
   },
@@ -296,7 +292,7 @@
   {
    "platform": "android",
    "version": "17.1.0",
-   "gm": "2027-01-06",
+   "gm": "2027-01-13",
    "items": [
     {
      "category": "Feature",
@@ -313,6 +309,10 @@
     {
      "category": "Feature",
      "title": "Support new free trial mechanism"
+    },
+    {
+     "category": "Engine",
+     "title": "(Mini Drama) Update agent to GPT6.0 Luna"
     },
     {
      "category": "UX",
@@ -339,7 +339,7 @@
   {
    "platform": "android",
    "version": "17.2.0",
-   "gm": "2027-02-17",
+   "gm": "2027-02-24",
    "items": [
     {
      "category": "Feature",
@@ -521,7 +521,7 @@
   {
    "platform": "android",
    "version": "17.3.0",
-   "gm": "2027-03-31",
+   "gm": "2027-04-07",
    "items": [
     {
      "category": "Feature",
@@ -1199,6 +1199,33 @@
     {
      "category": "UI",
      "title": "Transition settings show floating slider should change to panel"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "17.1.0",
+   "gm": "2027-01-27",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "AI Transition in Reel Creator as new templates"
+    },
+    {
+     "category": "Feature",
+     "title": "Opus5.5 in Reel Creator as new templates"
+    },
+    {
+     "category": "UX",
+     "title": "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
+    },
+    {
+     "category": "MX",
+     "title": "Christmas & New Year Sales"
+    },
+    {
+     "category": "MX",
+     "title": "Switch data integration from Mixpanel to UMA"
     }
    ]
   }

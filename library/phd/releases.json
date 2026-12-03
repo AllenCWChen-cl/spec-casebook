@@ -597,6 +597,16 @@
    "items": [
     {
      "priority": "1",
+     "category": "Photo",
+     "title": "AI Removal: Add Text & Passerby segmentation"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Makeup: Engine upgrade & content refinement"
+    },
+    {
+     "priority": "1",
      "category": "GAI",
      "title": "AI Edit Agent (Edit by Chat) Phase 4: support TTI"
     },
@@ -604,16 +614,6 @@
      "priority": "1",
      "category": "GAI",
      "title": "AI Removal: support text & passerby segmentation"
-    },
-    {
-     "priority": "1",
-     "category": "Photo",
-     "title": "Swipe Collage: support video input (TBD)"
-    },
-    {
-     "priority": "1",
-     "category": "Photo",
-     "title": "Collage: support video input (TBD)"
     },
     {
      "priority": "1",
@@ -651,6 +651,16 @@
      "priority": "1",
      "category": "Photo",
      "title": "Adjustment: supports AI Masking (SAM)"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Swipe Collage: support video input (TBD)"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Collage: support video input (TBD)"
     },
     {
      "priority": "1",
