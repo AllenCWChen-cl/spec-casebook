@@ -4,7 +4,7 @@
 
 **Status:** nothing drafted, filed, uploaded or commented. **This batch is not closed: Q-4 stays `to-file` until the check below is recorded.** Dedupe: Android pool only (per OS, user 2026-10-28), no same-OS ticket covers Q-4 (`dedupe.txt`).
 
-Rules: spec-casebook `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the casebook overlay. Evidence rule for this batch: an entry states only what the run records show (results.csv, screenshots, logs) on the build the run names, with a real image from a run folder.
+Rules: spec-agent-v2 `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the spec agent v2 overlay. Evidence rule for this batch: an entry states only what the run records show (results.csv, screenshots, logs) on the build the run names, with a real image from a run folder.
 
 **What is drafted:** 0 entries. Q-4 is listed under *Not drafted*: the missing-data state was never opened in a run, and R1's screenshots are not on this computer (the run folder holds text only), so no real image exists either. No review page is built for a batch with no entry.
 

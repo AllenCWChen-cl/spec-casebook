@@ -1,6 +1,6 @@
 # AI Video Enhance (Android) — eBug drafts, round R4, PDR-A 16.9.0 build 2611251
 
-**Source:** pdr-spec-casebook run `library/pdr/video-enhance/android/runs/2026-11-26-r4-full/` — round R4 (table Android v16, draft 20261126-170000, 246 rows), 2026-11-26 16:10 → 2026-11-27 04:18 on Samsung SM-A5360 (Galaxy A53 5G) / Android 15, build 16.9.0.2611251 (CL_Deluxe.16.9.0.2611251_DRA261109-01_R8, SR DRA261109-01), Stage server, account cltqauiap2@gmail.com (Pro test subscription on the Play test sheet).
+**Source:** pdr-spec-agent-v2 run `library/pdr/video-enhance/android/runs/2026-11-26-r4-full/` — round R4 (table Android v16, draft 20261126-170000, 246 rows), 2026-11-26 16:10 → 2026-11-27 04:18 on Samsung SM-A5360 (Galaxy A53 5G) / Android 15, build 16.9.0.2611251 (CL_Deluxe.16.9.0.2611251_DRA261109-01_R8, SR DRA261109-01), Stage server, account cltqauiap2@gmail.com (Pro test subscription on the Play test sheet).
 
 **TR:** TR261125-0064 (header 「16.9.0.2611251 (Deluxe)」, re-read before filing).
 
@@ -8,7 +8,7 @@
 
 Filed by: ETHAN_HSU on 2026-11-27
 
-Rules: casebook overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, the log on failure-related entries, no video); Design links only from 「AI Video Enhance_26.09_v2」 (REQ-010).
+Rules: spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, the log on failure-related entries, no video); Design links only from 「AI Video Enhance_26.09_v2」 (REQ-010).
 
 **What is drafted:** 3 entries for failures new in R4 (2 RD, 1 PM). Every other R4 failure sits on an Android ticket (`dedupe.txt`). Deduped against the whole Android pool on 2026-11-27 (218 tickets, `dedupe-query.txt`).
 

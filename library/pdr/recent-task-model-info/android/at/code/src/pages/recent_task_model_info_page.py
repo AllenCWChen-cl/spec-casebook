@@ -9,10 +9,10 @@ class RecentTaskModelInfoPage(BasePage):
     Page object for the model tag on Recent task cards (Image to Video, Text to Video, Text to Image) and the ways
     to their Recent tasks: AI Magic and its My Artwork tab, Pro / Mine › My Artwork, Home menu › My Artwork, the
     editor's AI Magic and Tools, Home shortcuts, Home › AI-Powered Creation and the completion banner
-    (casebook table pdr/recent-task-model-info android v6).
+    (spec agent v2 table pdr/recent-task-model-info android v6).
 
     Note:
-        Every resource-id below was recorded by the casebook run 2026-12-01-r2-full (actions.jsonl; PowerDirector
+        Every resource-id below was recorded by the spec agent v2 run 2026-12-01-r2-full (actions.jsonl; PowerDirector
         16.9.0 (2611301), Stage server, Samsung SM-A5560) or read from the page sources the design run
         2026-11-30-design saved (the Recent task card: recent_task_title, task_area, create_time, style_name,
         tv_model; the result page: description_content; My Artwork: my_artwork_category). Texts used as locators

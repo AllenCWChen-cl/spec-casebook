@@ -1,4 +1,4 @@
-// Draft 20261126-111211 (ios) / 20261126-111212 (android): every entry point [Req: REQ-004; spec-casebook analysis.md
+// Draft 20261126-111211 (ios) / 20261126-111212 (android): every entry point [Req: REQ-004; spec-agent-v2 analysis.md
 // pass 12, rewritten 2026-11-26]. The same file sits in both draft folders.
 // The primary entry (AI Magic › My Artwork, tasks generated from AI Magic › the tool) keeps the full approved table.
 // Every other way to the Recent tasks of Image to Video, Text to Video and Text to Image gets its own Section
@@ -415,7 +415,7 @@ const qIds = (q: string) => uniq(qRows[q] ?? []).join(', ');
 const rowsOf = (k: Kind, X?: Tool) => entryRows[section(k, X).en] ?? [];
 const span = (xs: string[]) => xs.length ? (xs.length === 1 ? xs[0] : `${xs[0]} – ${xs.at(-1)}`) : '';
 const UI = 'a UI pass: the landing and what it lists, the tags against each task\'s own model, every control once, one generation where the entry starts one, every exit' + (ios ? '' : ' and system Back') + ' once';
-const lead = `Draft ${DRAFT} [Req: ${REQ}]: every entry point (spec-casebook analysis.md pass 12, user 2026-11-26). The Design draws one way to
+const lead = `Draft ${DRAFT} [Req: ${REQ}]: every entry point (spec-agent-v2 analysis.md pass 12, user 2026-11-26). The Design draws one way to
 the Recent tasks (AI Magic › My Artwork, the primary entry, R-001), which keeps the full table. Every other way there gets
 its own Section \`Entry › …\` with ${UI}; combinations, model variants, limits, failures and MUI stay with the primary entry.
 Where the spec is silent on an entry the rows assert the primary behaviour with no question; only the real unknowns are
@@ -480,7 +480,7 @@ const perSection = Object.entries(entryRows).map(([s, v]) => `- ${s}: ${span(v)}
 writeFileSync(join(DIR, 'update-plan.md'), `# Update plan — Recent Task Model Info (${PLATFORM}): approved v2 → draft ${DRAFT}
 
 Same spec set (2026-11-23). The change comes from the request ledger: ${REQ} (user, 2026-11-26) and pass 12 in
-spec-casebook \`analysis.md\`, as changed the same day: 「for each entry, it should only check the UI, so click everything
+spec-agent-v2 \`analysis.md\`, as changed the same day: 「for each entry, it should only check the UI, so click everything
 once and make sure there's no errors for each button and options」. The primary entry keeps the full table; every other
 entry gets ${UI}. (The first build of this draft copied the whole flow per entry, 313 / 334 rows; it is replaced.)
 

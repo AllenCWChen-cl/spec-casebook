@@ -11,7 +11,7 @@ Started: 2026-11-11T10:01:52.022Z
 ### 2026-11-11T10:10:51.625Z · next TC-164 (R2-b)
 {"Fail":6,"Pass":1,"Not run":9}
 
-R2-a done on SM-A5360 R5CTB22S05Y. Tier: was Free at segment start (Mine 「Upgrade to Premium!」); set 「Set to subscriber」 on in the debug dialog (nothing else changed), relaunched: Mine 「Hello VIP!」 = Premium. Phone on the Batch picker (Casebook album, 4 stand-ins), Crop room discarded with X, nothing saved this segment. Logs pulled R2-a-20261111-181034 (sliced; no app crash in the segment, logcat noise only). Typing in Custom resolution uses adb input text (no setval). Next: R2-b Adjustment from a fresh 12-photo batch (All album, top 12 tiles).
+R2-a done on SM-A5360 R5CTB22S05Y. Tier: was Free at segment start (Mine 「Upgrade to Premium!」); set 「Set to subscriber」 on in the debug dialog (nothing else changed), relaunched: Mine 「Hello VIP!」 = Premium. Phone on the Batch picker (Spec Agent v2 album, 4 stand-ins), Crop room discarded with X, nothing saved this segment. Logs pulled R2-a-20261111-181034 (sliced; no app crash in the segment, logcat noise only). Typing in Custom resolution uses adb input text (no setval). Next: R2-b Adjustment from a fresh 12-photo batch (All album, top 12 tiles).
 
 ### 2026-11-11T10:19:49.812Z · all recorded
 {"Fail":12,"Pass":4}

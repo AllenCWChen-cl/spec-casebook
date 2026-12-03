@@ -138,7 +138,7 @@ body = f'''</style>
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">pdr-spec-casebook · PowerDirector Mobile for Android · eBug filing review</div>
+    <div class="eyebrow">pdr-spec-agent-v2 · PowerDirector Mobile for Android · eBug filing review</div>
     <h1>AI Mini Drama Android — phase A4 (table v3) on 2610212: {len(entries)} findings from {len(results)} cases</h1>
     <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one, set file or hold, severity, owner and type, and add any context. Then use Copy decisions and paste the result back. {FILED_LINE} A4 ran all {len(results)} cases of table v3 (draft 20261028-164930) on 16.8.0 (2610212), {G.TR}, Stage server, signed in (Free), 2026-10-28 17:38 → 10-29 06:12: {counts.get("Pass", 0)} Pass, {counts.get("Fail", 0)} Fail, {counts.get("Blocked", 0)} Blocked, {counts.get("Not run", 0)} Not run. Segment A4-j (three fresh installs, 2026-10-29) is included: its two Fails, TC-303 / TC-304 (no 「Get notified」 pre-prompt on the first video), repeat DRA262610P0362 (filed for TC-081 in A2) and are in dedupe.txt only. Every Fail is mapped in the drafts file. Dedupe per OS (user, 2026-10-28): {ndup} Fail rows repeat an existing Android ticket ({nandr} tickets, the 40 A2 bugs included) and are not listed here (dedupe.txt only); a closed Android ticket whose bug is back stays a card naming it (F-{FN["ISS-AMDA-50"]}). No card is on hold. Failure-related cards show their logcat excerpt under 「Log」.</p>
     <dl class="facts">
@@ -161,7 +161,7 @@ body = f'''</style>
       </label>
       <label for="tag">Source tag
         <input type="text" id="tag" class="pending" value="AIAgent">
-        <small>[AIAgent], as for every casebook batch.</small>
+        <small>[AIAgent], as for every spec agent v2 batch.</small>
       </label>
       <label for="tr">TRCode
         <input type="text" id="tr" class="pending" value="{DEF['tr']}">

@@ -5,7 +5,7 @@
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 
 const LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789';   // none that read alike (l, 1, o, 0, i)
-export const COOKIE = 'casebook_session';
+export const COOKIE = 'spec_agent_v2_session';
 
 export function makePasscode(): string {
   const part = () => Array.from({ length: 4 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
@@ -14,7 +14,7 @@ export function makePasscode(): string {
 
 const same = (a: string, b: string) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 export const passcodeMatches = (given: string, passcode: string) => same(given.trim().toLowerCase(), passcode.trim().toLowerCase());
-export const sessionOf = (passcode: string) => createHmac('sha256', passcode.trim().toLowerCase()).update('casebook-pages').digest('hex');
+export const sessionOf = (passcode: string) => createHmac('sha256', passcode.trim().toLowerCase()).update('spec-agent-v2-pages').digest('hex');
 
 export function hasSession(cookies: string | undefined, session: string): boolean {
   for (const c of (cookies ?? '').split(';')) { const [k, v] = c.trim().split('='); if (k === COOKIE && v && same(v, session)) return true; }

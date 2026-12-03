@@ -48,13 +48,13 @@ node:internal/errors:983
   const err = new Error(message);
               ^
 
-Error: Command failed: node /Users/ethanhsu/Desktop/pdr-spec-casebook/scripts/device.ts library/pdr/ai-mini-drama/ios/runs/2026-10-22-p9-full do pink open "[z] AI Mini Drama" ;; pink set "Log stage timings" on ;; pink close
+Error: Command failed: node /Users/ethanhsu/Desktop/pdr-spec-agent-v2/scripts/device.ts library/pdr/ai-mini-drama/ios/runs/2026-10-22-p9-full do pink open "[z] AI Mini Drama" ;; pink set "Log stage timings" on ;; pink close
     at genericNodeError (node:internal/errors:983:15)
     at wrappedFn (node:internal/errors:537:14)
     at checkExecSyncError (node:child_process:916:11)
     at execFileSync (node:child_process:952:15)
-    at step (file:///Users/ethanhsu/Desktop/pdr-spec-casebook/scripts/app-setup.ts:347:99)
-    at file:///Users/ethanhsu/Desktop/pdr-spec-casebook/scripts/app-setup.ts:351:5 {
+    at step (file:///Users/ethanhsu/Desktop/pdr-spec-agent-v2/scripts/app-setup.ts:347:99)
+    at file:///Users/ethanhsu/Desktop/pdr-spec-agent-v2/scripts/app-setup.ts:351:5 {
   status: 1,
   signal: null,
   output: [ null, null, null ],

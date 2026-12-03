@@ -13,7 +13,7 @@ is gone (every branch the Solution names), not only the filed repro; then walk t
 
 | Phone | Segment | Bugs |
 | --- | --- | --- |
-| **A** Samsung SM-A5560 `R5CXA1FBTFJ` (Android 17; test videos in `Movies/casebook-ve/`, wider format support) | **A1 Video Enhance, English** | P0077 P0079 P0083 P0086 P0093 P0099 P0101 P0117 P0277 P0292 P0293 P0338 P0355 (13) |
+| **A** Samsung SM-A5560 `R5CXA1FBTFJ` (Android 17; test videos in `Movies/spec-agent-v2-ve/`, wider format support) | **A1 Video Enhance, English** | P0077 P0079 P0083 P0086 P0093 P0099 P0101 P0117 P0277 P0292 P0293 P0338 P0355 (13) |
 | **B** Sony Xperia 10 III `HQ61563393` (Android 12; AI Mini Drama fixture phone) | **B1 AI Mini Drama + Export, English** | P0329 P0331 P0339 P0340 P0346 P0351 P0417 P0225 (8) |
 | B | **B2 Languages (after B1)** | P0280 DEU, P0281 RUS, P0282 PTB, P0283 NLD, P0287 NLD, P0286 NLD/ARA/TRK, P0284 THA, P0285 ARA, P0320 TRK, P0290 繁中/日本語 (10) |
 
@@ -28,9 +28,9 @@ A1 and B1 run at the same time; B2 follows B1 on phone B (system-language change
 | P0277 | panel, a 1-credit/s setting (Standard 30 fps 720p/1080p) | rate line 「Charge 1 credit per second」; a 2+ rate still 「credits」 | 0 |
 | P0338 | panel › Mode bubble | 「up to 08:00」 (Standard) / 「up to 02:30」 (Professional), English only (RD: other languages when Doc updates) | 0 |
 | P0093 | panel, 12:30 file, drag a handle past 8:00 (Standard) and 2:30 (Professional) | limit bubble drops below the thumbnail strip, arrow on the stopped handle, Preview time and ▶ stay visible, closes after 3 s; other bubbles (Mode, Selected Length ⓘ) unchanged | 0 |
-| P0117 | panel with a fractional-length source (150.033 s ≈ 02:30.03; make with `make-videos.ts` or use one in `casebook-ve`) › full-screen player | total reads 02:31 (rounded up); Editor's full-screen preview of the same clip unchanged | 0 |
+| P0117 | panel with a fractional-length source (150.033 s ≈ 02:30.03; make with `make-videos.ts` or use one in `spec-agent-v2-ve`) › full-screen player | total reads 02:31 (rounded up); Editor's full-screen preview of the same clip unchanged | 0 |
 | P0099 | Editor Timeline, clip > 8:00 (ve-1230-*) › AI Video Enhance | toast 「Split clips longer than 8 minutes first」, panel does not open; a clip ≤ 8:00 still opens it | 0 |
-| P0101 | Add Media for Video Enhance, an 8K file (real 8K HEVC from `Movies/casebook-ve-real/` or push one) | 8K greyed out; tap → 「This video isn't supported. Try one up to 4K.」; 4K still selectable; side effect: another shortcut (e.g. AI Reframe / Editor) still offers convert-to-Full-HD for 8K | 0 |
+| P0101 | Add Media for Video Enhance, an 8K file (real 8K HEVC from `Movies/spec-agent-v2-ve-real/` or push one) | 8K greyed out; tap → 「This video isn't supported. Try one up to 4K.」; 4K still selectable; side effect: another shortcut (e.g. AI Reframe / Editor) still offers convert-to-Full-HD for 8K | 0 |
 | P0077 | panel, Wi-Fi off (`device-android.ts wifi off`) › Enhance | no-network toast, nothing charged, no task; Wi-Fi back on | 0 |
 | P0079 | short task, Enhance → Home during 「Video uploading」 → Wi-Fi off → return | no credits taken for a task that never uploaded (balance before/after, Credit Details); a failure after upload starts is refunded; Cancel during upload also not charged | 1 short task |
 | P0083 | same left-during-upload task in Recent | card is failed: source frame + 「Error」 mask, date only (no 「3961:06:40」 length), View Details, no Retry | (same) |

@@ -157,7 +157,7 @@ if (serve) {
   const link = (abs: string) => `files/${encodeURI(relative(ROOT, abs).split('\\').join('/'))}`;
   let built: { stamp: string; data: ReturnType<typeof buildData> } | null = null;
   const dataFor = (req: import('node:http').IncomingMessage) => {
-    const stamp = String(req.headers['x-casebook-stamp'] ?? '');
+    const stamp = String(req.headers['x-spec-agent-v2-stamp'] ?? '');
     if (stamp && built?.stamp === stamp) return built.data;
     const data = buildData(link);
     if (stamp) built = { stamp, data };

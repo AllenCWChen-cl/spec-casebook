@@ -139,7 +139,7 @@ body = f'''</style>
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">pdr-spec-casebook · PowerDirector Mobile for Android · eBug filing review</div>
+    <div class="eyebrow">pdr-spec-agent-v2 · PowerDirector Mobile for Android · eBug filing review</div>
     <h1>AI Mini Drama Android — phase A7 (table v6) on 2610212: {len(entries)} findings from {len(results)} cases (final)</h1>
     <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one, set file or hold, severity, owner and type, and add any context. Then use Copy decisions and paste the result back. {FILED_LINE} <b>Final batch:</b> A7 ran all 17 segments of table v6 (draft 20261029-152721) on 16.8.0 (2610212), {G.TR}, Stage server, 2026-10-29 16:05 → 10-30 11:01, including A7-j (three clean installs) and the 9 cases deferred to the user (REQ-062): {counts.get("Pass", 0)} Pass, {counts.get("Fail", 0)} Fail, {counts.get("Blocked", 0)} Blocked, {counts.get("Not run", 0)} Not run. New since the interim page: F-{FN["ISS-AMDA-67"]} … F-{FN["ISS-AMDA-70"]}. Every Fail and observation is mapped in the drafts file. Dedupe per OS (user, 2026-10-28): {ndup} Fail rows repeat an existing Android ticket only ({nandr} tickets, the A2 and A4 bugs included) and are not listed here (dedupe.txt only); closed Android tickets whose bug is back stay cards naming them (F-{FN["ISS-AMDA-62"]}, F-{FN["ISS-AMDA-65"]}). Prices follow REQ-059 (the MX charging sheet's original prices are expected). No card is on hold. Failure- and charge-related cards show their logcat excerpt under 「Log」.</p>
     <dl class="facts">
@@ -162,7 +162,7 @@ body = f'''</style>
       </label>
       <label for="tag">Source tag
         <input type="text" id="tag" class="pending" value="AIAgent">
-        <small>[AIAgent], as for every casebook batch.</small>
+        <small>[AIAgent], as for every spec agent v2 batch.</small>
       </label>
       <label for="tr">TRCode
         <input type="text" id="tr" class="pending" value="{DEF['tr']}">

@@ -29,6 +29,7 @@
 // A segment (phases.json) is the unit of work between context resets: finish it, `checkpoint`, then continue in a
 // fresh context that starts with `next`. The checkpoint text must hold everything the next context needs that the
 // files don't: Pink toggles currently on, tier, the drama/chat in use and its stage, credit balance, last log pull.
+import './lib/legacy-names.ts';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readRecords, writeRecords } from './lib/csv.ts';
@@ -58,7 +59,7 @@ if (cmd === 'init') {
     const ph = all.phases.find((p: any) => p.id === rest[pi + 2]);
     if (!ph) throw new Error(`No phase ${rest[pi + 2]} in ${rest[pi + 1]}`);
     if (ph.skip) { console.error(`Phase ${ph.id} is marked skip: ${ph.skip}`); process.exit(3); }
-    if (ph.hold && !process.env.CASEBOOK_RELEASE_HOLD) { console.error(`Phase ${ph.id} is on hold: ${ph.hold}`); process.exit(4); }
+    if (ph.hold && !process.env.SPEC_AGENT_V2_RELEASE_HOLD) { console.error(`Phase ${ph.id} is on hold: ${ph.hold}`); process.exit(4); }
     if (ph.merged_into) { console.error(`Phase ${ph.id} runs inside ${ph.merged_into}; init that phase instead.`); process.exit(5); }
     phaseName = `${ph.id} ${ph.name}`; phaseId = ph.id; origin = ph.origin ?? {};
     for (const sg of ph.segments) for (const id of sg.cases) seg[id] = sg.id;

@@ -1,10 +1,10 @@
 # AIGC Watermark (Android) — eBug drafts, MUI run (table v4), PDR-A 16.9.0 build 2611201
 
-**Source:** pdr-spec-casebook run `library/pdr/aigc-watermark/android/runs/2026-11-25-mui/` — MUI phase of draft `drafts/20261125-160000` (table v4, TC-130 – TC-156), 2026-11-25 19:46 → 20:31 on Sony XQ-BT52 (Xperia 10 III) / Android 12, PowerDirector 16.9.0 build 2611201, Stage server, account acda.test7@gmail.com (Free). TC-130 read the 5 AIGC Watermark strings and the dialogs' shared strings × 26 languages from the 2611201 APK; TC-131 – TC-156 walked the Settings row, the ⓘ info sheet and the export dialog (「Project 11-25」, Cancel, nothing exported) in one language each. Tally: 1 Fail (TC-130), 26 Pass.
+**Source:** pdr-spec-agent-v2 run `library/pdr/aigc-watermark/android/runs/2026-11-25-mui/` — MUI phase of draft `drafts/20261125-160000` (table v4, TC-130 – TC-156), 2026-11-25 19:46 → 20:31 on Sony XQ-BT52 (Xperia 10 III) / Android 12, PowerDirector 16.9.0 build 2611201, Stage server, account acda.test7@gmail.com (Free). TC-130 read the 5 AIGC Watermark strings and the dialogs' shared strings × 26 languages from the 2611201 APK; TC-131 – TC-156 walked the Settings row, the ⓘ info sheet and the export dialog (「Project 11-25」, Cancel, nothing exported) in one language each. Tally: 1 Fail (TC-130), 26 Pass.
 
 **Status:** nothing filed, uploaded or commented. No entry is drafted: both findings of TC-130 are already on Android tickets, and every truncation walk passed.
 
-Rules: spec-casebook `ebugs.md` step 1, `references/mui.md` §4 and the casebook overlay. There is no translation sheet (`mui.json` sheet null), so translations were judged by the run; doubtful ones are listed below for your call (File or Fine as is), not drafted.
+Rules: spec-agent-v2 `ebugs.md` step 1, `references/mui.md` §4 and the spec agent v2 overlay. There is no translation sheet (`mui.json` sheet null), so translations were judged by the run; doubtful ones are listed below for your call (File or Fine as is), not drafted.
 
 **What is drafted:** 0 entries. 2 findings cited (dedupe.txt), 14 translation doubts wait for your call.
 

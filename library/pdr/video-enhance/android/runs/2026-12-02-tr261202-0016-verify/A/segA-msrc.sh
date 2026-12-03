@@ -1,6 +1,6 @@
 #!/bin/bash
 # Segment A: page source with every window (enableMultiWindows), phone R5CXA1FBTFJ only. Usage: segA-msrc.sh OUT.xml
-R=/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/runs/2026-12-02-tr261202-0016-verify/A
+R=/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/runs/2026-12-02-tr261202-0016-verify/A
 S=$(cat $R/.session); B=http://127.0.0.1:4724/session/$S
 [ "$(cat $R/.serial)" = "R5CXA1FBTFJ" ] || { echo wrong serial; exit 1; }
 curl -s -X POST -H 'Content-Type: application/json' -d '{"settings":{"enableMultiWindows":true}}' $B/appium/settings >/dev/null

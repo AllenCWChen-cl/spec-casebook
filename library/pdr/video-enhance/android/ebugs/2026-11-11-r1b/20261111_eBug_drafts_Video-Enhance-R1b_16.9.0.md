@@ -1,10 +1,10 @@
 # AI Video Enhance (Android) — eBug drafts, round R1 batch 2 (table v4), PDR-A 16.9.0 build 2611091
 
-**Source:** pdr-spec-casebook run `library/pdr/video-enhance/android/runs/2026-11-10-r1-full/` — round R1 of draft `drafts/20261110-160000` (table v4, 168 cases), 2026-11-10 17:10 → 22:51 plus the paid reruns of 2026-11-11 09:27 → 09:59 (TC-095 purchase, R1-h Timeline rows, TC-014 reset) on Samsung SM-A5360 (Galaxy A53 5G) / Android 15, TR261109-0041 (SR DRA261109-01), Stage server, account cltqauiap2@gmail.com. Tally now: 82 Pass, 70 Fail, 16 Blocked.
+**Source:** pdr-spec-agent-v2 run `library/pdr/video-enhance/android/runs/2026-11-10-r1-full/` — round R1 of draft `drafts/20261110-160000` (table v4, 168 cases), 2026-11-10 17:10 → 22:51 plus the paid reruns of 2026-11-11 09:27 → 09:59 (TC-095 purchase, R1-h Timeline rows, TC-014 reset) on Samsung SM-A5360 (Galaxy A53 5G) / Android 15, TR261109-0041 (SR DRA261109-01), Stage server, account cltqauiap2@gmail.com. Tally now: 82 Pass, 70 Fail, 16 Blocked.
 
 **Status:** nothing filed, uploaded or commented. Batch 1 (`ebugs/2026-11-10-r1`) is filed as DRA262611P0071 – DRA262611P0085 (ISS-VEA-01 … 15); nothing here repeats it. The review page prefills the filing account from it (`ebug-defaults.ts pdr/video-enhance android`). Dedupe was read-only, Android pool only (per OS).
 
-Rules (2026-11-11, spec-casebook `ebugs.md` step 1, `ebug-draft-generator` › Owner, overlay rule 5): a visible defect is filed even when its exact expected wording is a PM proposal or open question (the Expect names the Q-id); an open question the run cannot settle is filed to PM (BugBelong PM, Class UI for text, Functional for behaviour), one eBug per question, with its rows on the `Report step:` line; a question a ruling or ticket already answers (either OS) is cited, not filed. Text: RD when the spec states it, PM when the spec's own text must change. Reviewer rules 2026-10-21 (one action per step, a Spec Link and an image on every entry, the logcat excerpt on every failure- or charge-related one, no video, no `[UX]`). Every severity is proposed as 2, as the user decided for batch 1.
+Rules (2026-11-11, spec-agent-v2 `ebugs.md` step 1, `ebug-draft-generator` › Owner, overlay rule 5): a visible defect is filed even when its exact expected wording is a PM proposal or open question (the Expect names the Q-id); an open question the run cannot settle is filed to PM (BugBelong PM, Class UI for text, Functional for behaviour), one eBug per question, with its rows on the `Report step:` line; a question a ruling or ticket already answers (either OS) is cited, not filed. Text: RD when the spec states it, PM when the spec's own text must change. Reviewer rules 2026-10-21 (one action per step, a Spec Link and an image on every entry, the logcat excerpt on every failure- or charge-related one, no video, no `[UX]`). Every severity is proposed as 2, as the user decided for batch 1.
 
 **What is drafted:** 17 entries to file, numbered 1–17 in this batch (trust the ISS-ID across batches): 3 defects (entries 1–3) and 14 open questions filed to PM for a decision (entries 4–17); then 1 withdrawn by QA (ISS-VEA-17, TC-201: a closed Android ticket already decided the behaviour). 6 questions are cited instead of filed.
 
@@ -243,7 +243,7 @@ https://www.figma.com/design/mppB4GYkuVMVvHrdBeSAAU/AI-Video-Enhance?node-id=405
 
 **Report step:** TC-045, TC-264  ·  **Reproduce:** 2/2  ·  **Verified on:** 16.9.0.2611091
 
-> **QA note — not pasted into eBug.** **Open question filed to PM for a decision.** Report PQ-8; filed to PM under the 2026-11-11 rule. R-034 follows the spec agent's reading of PM 9/29 ⑥ (one strip width = the active Mode's limit, re-laid on a Mode switch, REQ-008); our earlier reading of the same note was that the scale depends only on the video length. Neither is newer (Q-24), so the app may be right. ve-0800 and ve-1230 / ve-0801 trimmed to 02:00, 「Professional」: the strip stays 8:00 per width (the 02:00 frame ≈ 1/4 of the width).
+> **QA note — not pasted into eBug.** **Open question filed to PM for a decision.** Report PQ-8; filed to PM under the 2026-11-11 rule. R-034 follows the spec agent v1's reading of PM 9/29 ⑥ (one strip width = the active Mode's limit, re-laid on a Mode switch, REQ-008); our earlier reading of the same note was that the scale depends only on the video length. Neither is newer (Q-24), so the app may be right. ve-0800 and ve-1230 / ve-0801 trimmed to 02:00, 「Professional」: the strip stays 8:00 per width (the 02:00 frame ≈ 1/4 of the width).
 
 **Short Description:**
 
@@ -571,7 +571,7 @@ https://www.figma.com/design/HceGLJVaxnKsv7gXSXzKWh/Video-Enhance?node-id=3293-1
 
 **Report step:** TC-152, TC-219 – TC-254 (37 rows)  ·  **Reproduce:** 37/37  ·  **Verified on:** 16.9.0.2611091
 
-> **QA note — not pasted into eBug.** **Open question filed to PM for a decision.** Report PQ-1; filed to PM under the 2026-11-11 rule. The copy that fails 37 rows (TC-152 and every combination row TC-219 – TC-254; in those rows everything else passed, apart from the ledger name, cited, and O-28, DRA262611P0085). R-122: the Design (ds-routing) says only 「Save Result → 存到手機」; the toast 「Saved to your device」 is PM pm-draft-logic D3 [建議], adopted by the spec agent (TC-VE2-236, colleague feedback item 14, REQ-008). The file is saved correctly (Movies/cyberlink/PowerDirector/Video Enhance/).
+> **QA note — not pasted into eBug.** **Open question filed to PM for a decision.** Report PQ-1; filed to PM under the 2026-11-11 rule. The copy that fails 37 rows (TC-152 and every combination row TC-219 – TC-254; in those rows everything else passed, apart from the ledger name, cited, and O-28, DRA262611P0085). R-122: the Design (ds-routing) says only 「Save Result → 存到手機」; the toast 「Saved to your device」 is PM pm-draft-logic D3 [建議], adopted by the spec agent v1 (TC-VE2-236, colleague feedback item 14, REQ-008). The file is saved correctly (Movies/cyberlink/PowerDirector/Video Enhance/).
 
 **Short Description:**
 
@@ -598,7 +598,7 @@ The toast reads 「Saved to Gallery」.
 {16.9.0_vea29_saved_to_gallery.jpg}
 
 Expect Result:
-PM to decide the toast copy: 「Saved to your device」 (PM D3 proposal, spec agent TC-VE2-236) or 「Saved to Gallery」.
+PM to decide the toast copy: 「Saved to your device」 (PM D3 proposal, spec agent v1 TC-VE2-236) or 「Saved to Gallery」.
 摘要：請 PM 決定儲存提示文案（PM D3 提案「Saved to your device」）。
 
 Note:

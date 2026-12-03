@@ -12,7 +12,7 @@ const draft = HERE.replace(/[\\/]$/, '').split(/[\\/]/).pop();
 
 const phases = [
   { id: 'R1', name: 'Full run of draft v2 on the S23', round: true,
-    note: 'Premium unless the segment says Free. Section 3 rows use the four stand-in photos in the 「Casebook」 album (fixtures.md). AI Enhance charges no credits (R-004): read the balance before and after anyway.',
+    note: 'Premium unless the segment says Free. Section 3 rows use the four stand-in photos in the 「Spec Agent v2」 album (fixtures.md). AI Enhance charges no credits (R-004): read the balance before and after anyway.',
     segments: [
       { id: 'R1-a', name: 'Photo Picker and entry', note: 'Launcher 「Edit」 and 「AI Enhance」 pickers, Single / Batch, tray, 20-photo cap, entries, deeplink, picker Back.',
         cases: ['TC-001', 'TC-002', 'TC-003', 'TC-004', 'TC-005', 'TC-006', 'TC-007', 'TC-008', 'TC-009', 'TC-150', 'TC-151', 'TC-010', 'TC-011', 'TC-012', 'TC-013', 'TC-014', 'TC-015', 'TC-016', 'TC-017', 'TC-137',

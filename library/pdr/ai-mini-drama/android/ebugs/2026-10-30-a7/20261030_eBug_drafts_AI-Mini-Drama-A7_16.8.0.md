@@ -1,6 +1,6 @@
 # AI Mini Drama (Android) — eBug drafts, phase A7 (table v6), PDR-A 16.8.0 build 2610212
 
-**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/android/runs/2026-10-29-a7-full/` — phase A7 of draft `drafts/20261029-152721` (table v6, 501 cases), 2026-10-29 16:05 → 10-30 11:01 on Sony Xperia 10 III (XQ-BT52) / Android 12 through Appium / UiAutomator2, TR261021-0082, Stage server, account 「ethan.hsu.cl」 (Free). Tally: 222 Pass, 161 Fail, 118 Blocked.
+**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/android/runs/2026-10-29-a7-full/` — phase A7 of draft `drafts/20261029-152721` (table v6, 501 cases), 2026-10-29 16:05 → 10-30 11:01 on Sony Xperia 10 III (XQ-BT52) / Android 12 through Appium / UiAutomator2, TR261021-0082, Stage server, account 「ethan.hsu.cl」 (Free). Tally: 222 Pass, 161 Fail, 118 Blocked.
 
 **Final (2026-10-30):** all 501 cases recorded (0 Not run). Refreshed after the interim wrap-up for A7-j (three clean installs, 09:00–10:08, user signing in) and the 9 cases deferred to the user (first-use hints, system language via `launch --lang`, media-permission reset; 10:14–11:01). New since the interim: ISS-AMDA-67 (no intro page, TC-541 rechecked on clean installs), 68 / 69 / 70 (untranslated category headers and template names, French copy, 12-hour AM times); TC-081 / 303 / 304 repeat DRA262610P0362 and TC-412 repeats DRA262610-0059 (dedupe.txt only).
 

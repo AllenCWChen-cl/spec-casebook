@@ -1,10 +1,10 @@
 # Cinematic Reel Recommendation — photo tips (Android) — eBug drafts, round R4, PDR-A 16.9.0 build 2611301
 
-**Source:** pdr-spec-casebook run `library/pdr/cinematic-reel-recommendation/android/runs/2026-12-01-r4-full/` — round R4 (full run of the approved v5 table, MUI aside: TC-010 – TC-075, TC-077 – TC-099), 2026-12-01 17:51 → 20:20 (UTC+8) on Samsung SM-A5560 / adb R5CXA1FBTFJ, Android 17, build 16.9.0 (2611301, adb install), Stage server, account qaapp.pdra@gmail.com (Free; credits 249 → 29: five Micro Cinema reels × 48). Tally: see `runs/2026-12-01-r4-full/report.md`.
+**Source:** pdr-spec-agent-v2 run `library/pdr/cinematic-reel-recommendation/android/runs/2026-12-01-r4-full/` — round R4 (full run of the approved v5 table, MUI aside: TC-010 – TC-075, TC-077 – TC-099), 2026-12-01 17:51 → 20:20 (UTC+8) on Samsung SM-A5560 / adb R5CXA1FBTFJ, Android 17, build 16.9.0 (2611301, adb install), Stage server, account qaapp.pdra@gmail.com (Free; credits 249 → 29: five Micro Cinema reels × 48). Tally: see `runs/2026-12-01-r4-full/report.md`.
 
 **Status:** drafts only, nothing filed. Filing waits for the reviewer's decisions, the account and the TR (build 2611301).
 
-Rules: spec-casebook `ebugs.md` step 1 and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, the log excerpt on a failure-related entry, no video). Only new findings are drafted: every failure that matches a filed ticket is cited below, and tickets that ended with a ruling are not refiled (AGENTS.md *Ended tickets: read why*).
+Rules: spec-agent-v2 `ebugs.md` step 1 and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, the log excerpt on a failure-related entry, no video). Only new findings are drafted: every failure that matches a filed ticket is cited below, and tickets that ended with a ruling are not refiled (AGENTS.md *Ended tickets: read why*).
 
 **What is drafted:** 2 entries. ISS-CRA-08 refiles open questions Q-8 / Q-9 to PM: their ticket DRA262611P0341 was cancelled on 2026-11-27 only for its wrong 「no AI Remove」 part (AI Remove is iOS only), so the Cinematic Reel Creator place has no live ticket. ISS-CRA-09 is a new finding (observation O-1): a task's progress and time left go backwards in the task list.
 

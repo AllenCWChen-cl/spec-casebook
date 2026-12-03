@@ -1,16 +1,16 @@
 # Update plan — pdr/video-enhance / android: approved v3 → draft 20261110-160000
 
-REQ-008 (user, 2026-11-10): cover all 271 spec agent cases (TC-VE2-*, snapshot `spec-agent/android.json`, YAMLs read
-2026-11-10) on the Android table. The spec agent's rules were checked one by one by a colleague, so they are a source:
+REQ-008 (user, 2026-11-10): cover all 271 spec agent v1 cases (TC-VE2-*, snapshot `spec-agent-v1/android.json`, YAMLs read
+2026-11-10) on the Android table. The spec agent v1's rules were checked one by one by a colleague, so they are a source:
 where our spec set is silent or older they win (ECL rate table, Android tier, 2K+ block, strip scale pending PM); where
 they follow an older spec than our Figma (toast and bubble copy, Professional at entry) the row is written to our newer
 spec. Every Mode × Enhancement style × fps × Resolution combination is a row (analysis.md pass 10, `### Combinations`).
 Rows are built by `build-draft.ts` in this folder from the approved `cases.csv`. Fresh mapping against these rows:
-`comparisons/20261110b_casebook-vs-spec-agent.mapping.json` (271 of 271 `cov`).
+`comparisons/20261110b_spec-agent-v2-vs-spec-agent-v1.mapping.json` (271 of 271 `cov`).
 
 ## Spec files
 - Unchanged: spec set 2026-11-03 (Design HceGLJVaxnKsv7gXSXzKWh, PM mppB4GYkuVMVvHrdBeSAAU; Figma only, no PDF).
-- New source: the spec agent's Video Enhance cases [Req: REQ-008] — ECL rate table form 22061491221 (their fixtures),
+- New source: the spec agent v1's Video Enhance cases [Req: REQ-008] — ECL rate table form 22061491221 (their fixtures),
   colleague feedback 2026-10-07 (Android tier), user requirements 2026-10-16 (2K+ import block) and 2026-10-21
   (total duration rounding), the company performance standard.
 - No longer supplied: none.
@@ -27,7 +27,7 @@ Rows are built by `build-draft.ts` in this folder from the approved `cases.csv`.
 | R-065 | changed | the source fps prices the task (Q-3) | the output fps chip prices it (Standard 720p / 1080p: same rate at every fps) |
 | R-070 | changed | Pro+ only; Free and Pro see 「Unlock Pro+ to Enhance」 | Android: Pro unlocks; Free sees a Pro unlock action; Pro / Pro+ get Enhance (decision 3, Q-25) |
 | R-071 | changed | a Pro user's IAP opens on the Pro+ tab | Android: the unlock action opens the IAP on the Pro tab; the Pro+ tab rule is iOS |
-| R-087 | changed | Keep Uploading continues the upload | + the CTA behind the dialogs stays disabled (spec agent TC-VE2-234) |
+| R-087 | changed | Keep Uploading continues the upload | + the CTA behind the dialogs stays disabled (spec agent v1 TC-VE2-234) |
 | R-088 | changed | Leave returns to the panel | + with 「Enhance」 enabled again (TC-VE2-235) |
 | R-122 | changed | Save Result saves to the phone | + as a new file, listed under 「All」 and usable on a timeline (TC-VE2-236) |
 | R-194 | changed | each value used in a generation | + every combination priced, generated and checked (`### Combinations`) |
@@ -125,7 +125,7 @@ All 36 generations together cost 1 216 credits.
 - Pass 10 variants and combinations: R-034, R-070, R-071, R-197, R-202, R-204 lines; `### Combinations` 36 of 36.
 
 ## Not added (value check)
-- The spec agent's price checks at 30 s, 90 s and the Mode cap (TC-VE2-114 – TC-VE2-149): merged — each combination
+- The spec agent v1's price checks at 30 s, 90 s and the Mode cap (TC-VE2-114 – TC-VE2-149): merged — each combination
   row checks the rate line, the 1 s price (= the rate) and the 3.2 s price (4 × the rate) of its combination; TC-042,
   TC-080 and TC-214 check that the price follows the length.
 - R-005 (the 「Pro+」 badge on the clip toolbar tool): kept as drawn; on Android it may name Pro (Q-25), recorded.
@@ -135,5 +135,5 @@ All 36 generations together cost 1 216 credits.
 
 ## Questions for PM
 - Q-23 2K+ rejection message and the exact threshold.
-- Q-24 strip scale: confirm PM 9/29 ⑥ as the spec agent reads it.
+- Q-24 strip scale: confirm PM 9/29 ⑥ as the spec agent v1 reads it.
 - Q-25 Android unlock wording and the toolbar badge.

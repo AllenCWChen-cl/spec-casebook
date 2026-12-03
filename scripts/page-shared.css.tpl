@@ -1,4 +1,4 @@
-/* Shared by every casebook page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
+/* Shared by every spec agent v2 page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
    one type scale, and the time and usage strip of Progress and Design. A page's own rules come after and may override. */
 :root {
   --bg: #f4f6f6; --panel: #ffffff; --ink: #172426; --muted: #5b6b6e; --line: #d8e0e1; --accent: #0f6e73; --chip-bg: #eef2f2;
@@ -48,7 +48,7 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); mar
 .ubox details.how summary { cursor: pointer; font-size: 0.85rem; color: var(--muted) }
 .ubox .notes { color: var(--muted); font-size: 0.85rem; margin: 8px 0 0; display: grid; gap: 4px }
 /* ---- Shared components (user, 2026-12-03). One definition here for every page, never restyled by a page for itself
-   (scripts/page-lint.ts fails a page that redefines a .cb- class; rules: spec-casebook references/page-checks.md ›
+   (scripts/page-lint.ts fails a page that redefines a .cb- class; rules: spec-agent-v2 references/page-checks.md ›
    Shared components). Colours come from the page's own tokens, so each page keeps its look. */
 /* Links: no browser blue or visited purple anywhere; :where() keeps this weaker than any page rule */
 :where(a) { color: var(--link, var(--accent)) }
@@ -81,7 +81,7 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); mar
 .cb-meta > :empty { display: none }
 
 /* ---- Foundations (user, 2026-12-03): responsive design and the general HTML / CSS practices every page gets for
-   free (rules: spec-casebook references/page-checks.md › Foundations). Written with :where() where a page may
+   free (rules: spec-agent-v2 references/page-checks.md › Foundations). Written with :where() where a page may
    reasonably differ, so any rule of the page wins; the few that must hold (16px fields on touch, reduced motion) are
    not. */
 

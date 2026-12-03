@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The AT pages of one table (user, 2026-12-01): what the at-conversion skill made of it (scripts/at.ts, the table's at/
      folder) and its automated results. A page set of its own, apart from the agentic Cases / Progress / Results /
-     Coverage / Design: Coverage (each chosen casebook case and how far the checklist covers it; first tab, user
+     Coverage / Design: Coverage (each chosen spec agent v2 case and how far the checklist covers it; first tab, user
      2026-12-02), Checklist (the AT steps as in the team's sheet), AT results (the linked Jenkins job's latest build and the state of the code). The agentic
      Results page stays one link away. Served by scripts/pages.ts at /<product>/<feature>/<platform>/at/[coverage|results]/. -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f6e73'/><path d='M8 16.5l5 5 11-11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -69,7 +69,7 @@ tr.link td { color: var(--muted) }
 </style>
 </head>
 <body>
-<nav class="cb-tabs" aria-label="Casebook"><a class="cb-home" href="/?tab=at" data-en="Regression (AT)" data-zh="回歸測試（AT）">Regression (AT)</a><b id="nav-name"></b><span class="cb-sep"></span><span id="nav-tabs"></span><span class="cb-note">__NOTE__</span><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-home" href="/?tab=at" data-en="Regression (AT)" data-zh="回歸測試（AT）">Regression (AT)</a><b id="nav-name"></b><span class="cb-sep"></span><span id="nav-tabs"></span><span class="cb-note">__NOTE__</span><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <div class="head"><h1 id="t"></h1><span id="state"></span><span id="act"></span></div>
 <p class="lead" id="lead"></p>
 <div class="tiles" id="tiles"></div>
@@ -77,7 +77,7 @@ tr.link td { color: var(--muted) }
 <script>
 /*__SHARED_JS__*/
 let D = __DATA__;
-let L = 'en'; try { if (localStorage.getItem('casebook-lang') === 'zh') L = 'zh'; } catch (e) {}
+let L = 'en'; try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const $ = id => document.getElementById(id), tx = (en, zh) => L === 'zh' ? zh : en, num = n => Number(n).toLocaleString('en-US');
 const ROOT = `/${D.feature}/${D.platform}`, PLAT = { ios: 'iOS', android: 'Android', pc: 'PC', mac: 'Mac' }[D.platform] ?? D.platform;
 const TAB = ({ coverage: 'coverage', results: 'results' })[location.pathname.replace(/\/+$/, '').split('/').pop()] ?? 'checklist';
@@ -99,7 +99,7 @@ function checklist() {
     shown += rows.length; if (q && !rows.length) return '';
     const ids = new Set(c.steps.flatMap(s => s.cases ?? []));
     return `<details class="sec"${q || flow.classes.length === 1 || ci === 0 ? ' open' : ''}><summary><span>${cbEsc(c.title)}</span><span class="n">${tx(`${num(c.steps.length)} steps · ${ids.size} cases`, `${num(c.steps.length)} 個步驟 · ${ids.size} 個案例`)}</span></summary>
-      <div class="tw"><table><thead><tr><th>#</th><th>${tx('Step', '步驟')}</th><th>${tx('Expected Result', '預期結果')}</th><th>${tx('Casebook cases', 'Casebook 案例')}</th></tr></thead><tbody>
+      <div class="tw"><table><thead><tr><th>#</th><th>${tx('Step', '步驟')}</th><th>${tx('Expected Result', '預期結果')}</th><th>${tx('Spec Agent v2 cases', 'Spec Agent v2 案例')}</th></tr></thead><tbody>
       ${rows.map(({ s, i }) => `<tr${s.cases?.length ? '' : ' class="link"'}><td class="num">${i + 1}</td><td>${cbEsc(s.action)}</td><td>${cbEsc(s.expect ?? '')}</td><td class="ids">${(s.cases ?? []).map(caseLink).join(', ')}</td></tr>`).join('')}
       </tbody></table></div></details>`;
   }).join('');
@@ -116,7 +116,7 @@ function coverage() {
   const picked = new Map(sel.cases.map(c => [c.id, c]));
   return `<div class="bar"><label for="only">${tx('Show', '顯示')}</label><select id="only">${[['', tx(`All chosen cases (${all.length})`, `全部選取的案例（${all.length}）`)], ...['full', 'part', 'left', 'notready'].map(k => [k, `${NAME[k]} (${count(k)})`])].map(([v, l]) => `<option value="${v}"${ONLY === v ? ' selected' : ''}>${cbEsc(l)}</option>`).join('')}</select>
     <span class="count">${tx(`${rows.length} cases`, `${rows.length} 個案例`)}</span></div>
-    <div class="card" style="max-width:none;padding:0;overflow:hidden"><div class="tw"><table><thead><tr><th>${tx('Case', '案例')}</th><th>${tx('Priority', '優先度')}</th><th>${tx('Casebook section', 'Casebook 區段')}</th><th>${tx('Run result', '執行結果')}</th><th>${tx('In AT', 'AT 狀態')}</th><th>${tx('Where, or why not', '位置，或未納入原因')}</th></tr></thead><tbody>
+    <div class="card" style="max-width:none;padding:0;overflow:hidden"><div class="tw"><table><thead><tr><th>${tx('Case', '案例')}</th><th>${tx('Priority', '優先度')}</th><th>${tx('Spec Agent v2 section', 'Spec Agent v2 區段')}</th><th>${tx('Run result', '執行結果')}</th><th>${tx('In AT', 'AT 狀態')}</th><th>${tx('Where, or why not', '位置，或未納入原因')}</th></tr></thead><tbody>
     ${rows.map(id => { const k = kind(id), c = picked.get(id), info = D.cases[id] ?? {}, w = where.get(id);
       const place = w ? [...w].map(([t, steps]) => `${cbEsc(t)} · ${tx('steps', '步驟')} ${ranges(steps)}`).join('<br>') : '';
       const why = k === 'part' ? partial.get(id) : k === 'left' ? left.get(id) : k === 'notready' ? notReady.get(id) : '';
@@ -174,7 +174,7 @@ function render() {
     catch (err) { b.disabled = false; alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); }
   };
 }
-document.querySelectorAll('.cb-lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('casebook-lang', L); } catch (e) {} render(); });
+document.querySelectorAll('.cb-lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('spec-agent-v2-lang', L); } catch (e) {} render(); });
 render();
 </script>
 </body>

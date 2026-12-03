@@ -214,7 +214,7 @@ E = [
       imgs=[("TC-054-prompt-crop", "prompt_no_plus", None)], log=None, rel=[]),
  dict(iss="ISS-CR-14", title="PM decision: one remembered photo — Design shows a prompt, PM and app show none", cls="UX", sev=3, owner="PM",
       cases=["TC-139"], rep=(1, 1),
-      note="Q-27, filed to PM for a decision. Design 03-4 draws 「Use the photo you picked last time?」 with one thumbnail; the PM says no prompt when 1 photo was picked (R-057). After 3 of 4 remembered photos were deleted from the Gallery the app shows no prompt (it follows the PM). The casebook assumed the Design card shows (Design first).",
+      note="Q-27, filed to PM for a decision. Design 03-4 draws 「Use the photo you picked last time?」 with one thumbnail; the PM says no prompt when 1 photo was picked (R-057). After 3 of 4 remembered photos were deleted from the Gallery the app shows no prompt (it follows the PM). The spec agent v2 assumed the Design card shows (Design first).",
       short="Import prompt for one remembered photo: Design shows it, app does not — PM",
       steps=SS + ["Tap ‹ three times", "Press Home", "Delete 3 of the 4 photos in Gallery", "Open PhotoDirector from Recents", "Tap the single-color-fastcut card in the second section", "Tap Use Template"],
       res="No Import prompt; the picker opens plain.",
@@ -414,7 +414,7 @@ OBS_NOT = [
  ("O-10", "Credit Shop showed 52 after the 1000 top-up until reopened.", "Credit Shop, not this feature; listed in report.md."),
  ("O-11", "R1-f jobs, upload while picking, stale pages, lost refund.", "ISS-CR-23 / -24 / -25."),
  ("O-12", "R1-g jobs, stale cards, re-creation, large photos rejected.", "ISS-CR-24 / -27 / -28 / -29; 6000 px rejection is the spec's 4096 px limit."),
- ("O-13", "Phone used outside the run 16:26–19:11 (subscriber on, AI Background, three crashes 17:28–17:37).", "Not from a casebook row: not drafted (report.md)."),
+ ("O-13", "Phone used outside the run 16:26–19:11 (subscriber on, AI Background, three crashes 17:28–17:37).", "Not from a spec agent v2 row: not drafted (report.md)."),
 ]
 NOT_RAISED_ROWS = {}
 
@@ -462,7 +462,7 @@ def log_lines(t0, t1):
 
 
 def excerpt(n, iss, title, secs):
-    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Samsung SM-S9110 / Android 16, logcat of the app captured by the casebook run",
+    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Samsung SM-S9110 / Android 16, logcat of the app captured by the spec agent v2 run",
          "# Lines about the job, its status, credits (balance shown only when it changes) and notifications; tokens and IDs dropped.", ""]
     for label, t0, t1 in secs:
         got = log_lines(t0, t1)
@@ -523,7 +523,7 @@ def main():
     w = L.append
     w(f"# Reel Creator / Creative Reel (Android) — eBug drafts, round R1 (table v4), PhotoDirector {V} build {B}")
     w("")
-    w(f"**Source:** spec-casebook run `library/phd/creative-reel/android/runs/2026-11-17-r1/` — phase R1 of draft `drafts/20261117-150251` (table v4, {len(rows)} cases), 2026-11-18 08:48 → 15:45, TC-001 – TC-007 on Google Pixel 8a / Android 16, the rest on Samsung Galaxy S23 (SM-S9110) / Android 16, Appium / UiAutomator2, Test Server, Free. Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ". TC-072 / TC-073 (R1-h) are Not run yet.")
+    w(f"**Source:** spec-agent-v2 run `library/phd/creative-reel/android/runs/2026-11-17-r1/` — phase R1 of draft `drafts/20261117-150251` (table v4, {len(rows)} cases), 2026-11-18 08:48 → 15:45, TC-001 – TC-007 on Google Pixel 8a / Android 16, the rest on Samsung Galaxy S23 (SM-S9110) / Android 16, Appium / UiAutomator2, Test Server, Free. Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ". TC-072 / TC-073 (R1-h) are Not run yet.")
     w("")
     w("**Status:** nothing filed, uploaded or commented. TR261113-0038 (build 20.19.0.v202611132003, R4) names the build tested (versionCode 90201901). ECL product 「PhotoDirector Mobile for Android」. Creator WILLY_WU, [AIAgent], API — from the batch-editing batch on the same TR (no filed batch for this feature yet): confirm.")
     w("")

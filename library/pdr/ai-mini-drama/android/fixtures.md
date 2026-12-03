@@ -52,7 +52,7 @@ phone (the QA Sony Xperia 10 III, adb serial HQ61563393, Android 12).
 | A photo with an easily recognized object near one edge | TC-366 | The crop removes it; the result must not show it |
 | An AI-generated character sheet (front/side/back of one made-up character) | TC-332 setup | A generated look, not a real person |
 
-Push them with `adb push <file> /sdcard/Pictures/casebook/` and rescan the media library, or take them on the phone.
+Push them with `adb push <file> /sdcard/Pictures/spec-agent-v2/` and rescan the media library, or take them on the phone.
 
 ## Phone settings (the user sets these; they are system settings)
 

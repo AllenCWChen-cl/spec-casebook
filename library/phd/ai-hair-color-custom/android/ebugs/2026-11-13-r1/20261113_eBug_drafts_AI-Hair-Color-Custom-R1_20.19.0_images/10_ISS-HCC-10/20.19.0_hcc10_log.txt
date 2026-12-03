@@ -1,5 +1,5 @@
 # ISS-HCC-10 Custom generation start and end
-# PhotoDirector Android 20.19.0 (90201900), Samsung SM-S9110 / Android 16, logcat of the app captured by the casebook run
+# PhotoDirector Android 20.19.0 (90201900), Samsung SM-S9110 / Android 16, logcat of the app captured by the spec agent v2 run
 # Lines about generations, failures and the credit balance (shown only when it changes); tokens and IDs dropped.
 
 ## TC-045 / TC-046 (2026-11-13 10:42:20–10:43:14)

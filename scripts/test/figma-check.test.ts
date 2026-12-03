@@ -138,7 +138,7 @@ test('compare flags a board whose read lacks an arrow drawn over it and asks for
   assert.deepEqual(rep.reread.map((r: any) => r.group), ['g1'], 'the group is re-read');
   // --plan packs it into a call with a description --save finds it by (2026-11-05)
   const p = run('figma-check.ts', [F, '--plan']);
-  assert.match(p.out, /call-1: use_figma on figma-pm .*description "casebook figma-check [^"]+ call-1".*groups g1/);
+  assert.match(p.out, /call-1: use_figma on figma-pm .*description "spec agent v2 figma-check [^"]+ call-1".*groups g1/);
   assert.ok(existsSync(join(EX, 'figma-check', 'call-1.js')));
   assert.deepEqual(Object.keys(read(join(EX, 'figma-check', 'todo.json')).calls[0].groups), ['g1']);
   assert.deepEqual(rep.shots, [{ png: 'pm-board.png', board: '1:2', box: [0, 0, 1200, 1000], holder: '5:5' }]);

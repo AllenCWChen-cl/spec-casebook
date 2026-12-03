@@ -127,7 +127,7 @@ th:first-child,td:first-child{{width:90px}} button{{font:inherit;background:var(
 #lb{{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;z-index:9}} #lb.on{{display:flex}} #lb img{{max-width:100%;max-height:78vh}} #lb p{{color:#eee;margin:8px 0;text-align:center}} #lb nav{{display:flex;gap:10px}}
 @media (max-width:600px){{h1{{font-size:21px}} .card{{padding:12px}}}}
 </style></head><body><main>
-<div class="eyebrow">spec-casebook · PhotoDirector Android · TR261118-0070 bug verify · other observations</div>
+<div class="eyebrow">spec-agent-v2 · PhotoDirector Android · TR261118-0070 bug verify · other observations</div>
 <h1>Verify-run observations — {len(items)} eBug drafts for review</h1>
 <p>Swipe Collage (F-1, F-2) and AI Hair Color (F-3, F-4) share one batch at your request. Decide file / hold, severity and owner per card, add context where the draft misses something, then press <b>Copy decisions</b> and paste the block back in chat. Nothing has been filed.</p>
 <dl class="facts"><div><dt>Version</dt><dd>20.19.0</dd></div><div><dt>Build No</dt><dd>202611181947 (versionCode 90201901)</dd></div><div><dt>Server</dt><dd>Test Server</dd></div>
@@ -145,7 +145,7 @@ th:first-child,td:first-child{{width:90px}} button{{font:inherit;background:var(
 <section class="panel"><h2>Seen but deliberately not filed</h2><p>Dedupe per OS (2026-11-19): every Android Swipe_Collage (36) and AI_Hair_Color (14) ticket read, no match. Related, named in the Notes: PHA262026P0106 (F-1), PHA262026P0117 (F-3).</p><table><tr><th>Item</th><th>What was seen</th><th>Why not raised</th></tr>{notr}</table></section>
 <section class="panel"><h2>Gaps you should know about</h2><ul>
 <li>F-1: the kill trigger was seen once (force stop after visiting the Object Removal room from the canvas); the crash then happened 3/3. Whether the Removal visit matters was not isolated, so the steps keep it. The app data was cleared afterwards (your go-ahead) and Swipe Collage opened normally.</li>
-<li>F-1's Spec Link is the PM PDF board (no Figma URL exists for D1-10); verify_ebug_drafts.py flags that line as malformed, which the casebook overlay allows. check_ebug_format.py --allow-agent-ux passed with 0 errors.</li>
+<li>F-1's Spec Link is the PM PDF board (no Figma URL exists for D1-10); verify_ebug_drafts.py flags that line as malformed, which the spec agent v2 overlay allows. check_ebug_format.py --allow-agent-ux passed with 0 errors.</li>
 <li>F-4: the Design frame 894:1474 image is not in the repo, so the expectation rests on R-023 (rows disabled) and the row's own dimmed swatches.</li>
 <li>F-2: only the Text Color picker was checked; the Background picker was not.</li></ul></section>
 <section class="panel"><h2>Copy decisions</h2><button id="copy">Copy decisions</button> <span id="copied" style="color:var(--mut)"></span><pre id="out" style="margin-top:10px"></pre></section>

@@ -27,7 +27,7 @@ const iosById = new Map(ios.map(r => [r.ID, r]));
 const ANDROID_ONLY = (id: string) => /^TC-2(0\d|1[0-3])$/.test(id); // System back (R-190)
 
 // Android v4 changes that are Android only: the tier rule (decision 3). iOS keeps Pro+ (Design 「Unlock Pro+ to
-// Enhance」; spec agent TC-VE2-040 / 041 / 241 say Pro+ on iOS), so these rows stay as approved.
+// Enhance」; spec agent v1 TC-VE2-040 / 041 / 241 say Pro+ on iOS), so these rows stay as approved.
 const SKIP: Record<string, string> = {
   'TC-090': 'Android unlocks with Pro; iOS keeps 「Unlock Pro+ to Enhance」 (TC-VE2-040, TC-VE2-041: Pro+ on iOS)',
   'TC-091': 'Android Pro gets Enhance; on iOS a Pro user still sees 「Unlock Pro+ to Enhance」 and the IAP on the Pro+ tab (TC-VE2-241: iOS Pro eligibility is not inferred from Android Pro)',
@@ -36,7 +36,7 @@ const SKIP: Record<string, string> = {
 };
 
 const IOS_PRO = 'Tier Pro+ (Launcher › Pink › ☰ › [0] IAP › status = Pro+, checked in Mine)';
-const Q26 = 'Credit numbers are binding; they are the spec agent\'s ECL fixture (its Android rate source) and on iOS wait on the iOS ECL rates (Q-26): a different number shown is checked against the iOS ECL table before it is filed.';
+const Q26 = 'Credit numbers are binding; they are the spec agent v1\'s ECL fixture (its Android rate source) and on iOS wait on the iOS ECL rates (Q-26): a different number shown is checked against the iOS ECL table before it is filed.';
 const SWAPS: [string | RegExp, string][] = [
   ['Signed in with a Pro+ account (no tier switch on Android)', IOS_PRO],
   ['Read the saved file\'s resolution and frame rate (the gallery\'s Details, or the file pulled with adb and read with ffprobe on the computer)', 'In Photos, swipe up on the saved video to show its info'],
@@ -51,7 +51,7 @@ const OVERRIDE: Record<string, Record<string, [string, string][]>> = {
     Action: [['its media picker on 「All」', 'its media picker on 「Recents」']],
     'Expected Result': [['is a new file in the phone gallery (Google Photos / Files › Movies or DCIM)', 'is a new item in Photos'],
       ['the media picker lists it under 「All」', 'the media picker lists it under 「Recents」']],
-    Notes: [['via the spec agent\'s TC-VE2-236 [Req: REQ-008].', 'via the spec agent\'s TC-VE2-236 [Req: REQ-008], which names 「Recents」 on iOS (「All」 on Android).']],
+    Notes: [['via the spec agent v1\'s TC-VE2-236 [Req: REQ-008].', 'via the spec agent v1\'s TC-VE2-236 [Req: REQ-008], which names 「Recents」 on iOS (「All」 on Android).']],
   },
   'TC-255': { Precondition: [['videos in All / Recents and', 'videos in Recents and']] },
   'TC-268': {
@@ -59,7 +59,7 @@ const OVERRIDE: Record<string, Record<string, [string, string][]>> = {
       ['Reopen PowerDirector and open Recent task', 'Reopen PowerDirector from the Home screen and open Recent task']],
   },
   'TC-259': {
-    Notes: [['Same fixture as TC-262 and TC-264.', 'Same fixture as TC-262 and TC-264. iOS: the spec agent reviewed this case for PDRi and tracks it as DRI261897P0040 (filed on 16.9.0.189729); a failure here is that ticket on the build, listed for information only.']],
+    Notes: [['Same fixture as TC-262 and TC-264.', 'Same fixture as TC-262 and TC-264. iOS: the spec agent v1 reviewed this case for PDRi and tracks it as DRI261897P0040 (filed on 16.9.0.189729); a failure here is that ticket on the build, listed for information only.']],
   },
 };
 const why: Record<string, string> = {

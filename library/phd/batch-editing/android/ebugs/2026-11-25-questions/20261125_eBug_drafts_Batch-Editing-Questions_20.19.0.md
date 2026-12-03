@@ -1,6 +1,6 @@
 # Batch Editing (Android) — eBug drafts, open questions for PM (Q-6, Q-9), PhotoDirector 20.19.0 build 90201900
 
-**Source:** spec-casebook runs `library/phd/batch-editing/android/runs/2026-11-09-r1/` (R1, 2026-11-09/10, Samsung Galaxy S23 SM-S9110, Android 16) and `library/phd/batch-editing/android/runs/2026-11-11-r2/` (R2, 2026-11-11, Samsung Galaxy A53 5G SM-A5360, Android 15), both on PhotoDirector for Android 20.19.0 (90201900), Test Server, Premium through the debug switch. No device work for this batch. The Open questions flagged `to-file` in `question-status.json` (Q-6, Q-9) are settled here as `ebugs.md` step 1 asks (「No question is left open by a completed run」, user, 2026-11-25).
+**Source:** spec-agent-v2 runs `library/phd/batch-editing/android/runs/2026-11-09-r1/` (R1, 2026-11-09/10, Samsung Galaxy S23 SM-S9110, Android 16) and `library/phd/batch-editing/android/runs/2026-11-11-r2/` (R2, 2026-11-11, Samsung Galaxy A53 5G SM-A5360, Android 15), both on PhotoDirector for Android 20.19.0 (90201900), Test Server, Premium through the debug switch. No device work for this batch. The Open questions flagged `to-file` in `question-status.json` (Q-6, Q-9) are settled here as `ebugs.md` step 1 asks (「No question is left open by a completed run」, user, 2026-11-25).
 
 **Status:** nothing filed, uploaded or commented. Dedupe is read-only, Android pool only (dedupe per OS): see `dedupe.txt`.
 

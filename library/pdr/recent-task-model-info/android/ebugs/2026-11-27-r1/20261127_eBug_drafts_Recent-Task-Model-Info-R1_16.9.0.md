@@ -1,12 +1,12 @@
 # Recent Task Model Info (Android) — eBug drafts, round R1 (table v3), PDR-A 16.9.0 build 2611251
 
-**Source:** pdr-spec-casebook run `library/pdr/recent-task-model-info/android/runs/2026-11-26-r1-full/` — round R1 of the approved v3 table (128 rows, MUI aside), 2026-11-26 23:15 → 2026-11-27 02:18 (UTC+8) on Sony XQ-BT52 (Xperia 10 III) / Android 12, build 16.9.0 (2611251) from the Google Play internal test track, TR261125-0064, Stage server, account acda.test7 (Pro until 00:35, then Free). Tally: 78 Pass, 39 Fail (8 `defect`, 31 `question`), 11 Blocked. Credits 1505 → 218.
+**Source:** pdr-spec-agent-v2 run `library/pdr/recent-task-model-info/android/runs/2026-11-26-r1-full/` — round R1 of the approved v3 table (128 rows, MUI aside), 2026-11-26 23:15 → 2026-11-27 02:18 (UTC+8) on Sony XQ-BT52 (Xperia 10 III) / Android 12, build 16.9.0 (2611251) from the Google Play internal test track, TR261125-0064, Stage server, account acda.test7 (Pro until 00:35, then Free). Tally: 78 Pass, 39 Fail (8 `defect`, 31 `question`), 11 Blocked. Credits 1505 → 218.
 
 **Status:** filed 2026-11-27 on TR261125-0064 over the API: ISS-RTM-01 → DRA262611P0352, ISS-RTM-02 → DRA262611P0353, ISS-RTM-03 → DRA262611P0354, ISS-RTM-04 → DRA262611P0355, ISS-RTM-05 → DRA262611P0356, ISS-RTM-07 → DRA262611P0357, ISS-RTM-08 → DRA262611P0358. Not filed (same-OS duplicates of the AIGC Watermark E1 batch): ISS-RTM-06 = DRA262611P0345, ISS-RTM-09 = DRA262611P0350. See `filed_bugcodes.md`. No existing ticket commented on. OS Language still to set on the web form.
 
 Filed by: ETHAN_HSU on 2026-11-27
 
-Rules: spec-casebook `ebugs.md` step 1 and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line and an image on every entry, no video). None is failure-related (no failed generation, error, charge or refund; the sliced logs hold no failure line), so no log excerpt is attached. Open questions are filed to PM (2026-11-11): `[AIAgent][UX]` for a user-experience decision, `[AIAgent][UI]` for text; defects go to RD.
+Rules: spec-agent-v2 `ebugs.md` step 1 and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line and an image on every entry, no video). None is failure-related (no failed generation, error, charge or refund; the sliced logs hold no failure line), so no log excerpt is attached. Open questions are filed to PM (2026-11-11): `[AIAgent][UX]` for a user-experience decision, `[AIAgent][UI]` for text; defects go to RD.
 
 **What is drafted:** 9 entries — 3 RD (1 UI, 2 Functional), 6 PM (5 UX, 1 UI).
 

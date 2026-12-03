@@ -18,7 +18,7 @@
   {
     "bug": "PHA262026P0060",
     "verdict": "FIXED",
-    "observed": "Batch of the four Casebook stand-ins in order 1-4; on the 4th (casebook_s3_4_seascape_16x9_2730x1535.jpg, labelled 2560 x 1439 in the room) Square showed 1439 x 1439, All gave 1706 x 1706, 1576 x 1576 and 800 x 800 on the others. The four saved files are 1706x1706, 1576x1576, 800x800 and 1439x1439, all square.",
+    "observed": "Batch of the four Spec Agent v2 stand-ins in order 1-4; on the 4th (spec_agent_v2_s3_4_seascape_16x9_2730x1535.jpg, labelled 2560 x 1439 in the room) Square showed 1439 x 1439, All gave 1706 x 1706, 1576 x 1576 and 800 x 800 on the others. The four saved files are 1706x1706, 1576x1576, 800x800 and 1439x1439, all square.",
     "shots": ["b_p0060_picked4.png", "b_p0060_crop_open.png", "b_p0060_square_4th.png", "b_p0060_all.png", "b_p0060_room.png", "b_p0060_save1.png"],
     "sideEffects": "Single-photo Crop (RD said it had the same bug): the same 2730x1535 photo, Crop > Square showed 1439 x 1439 and saved 1439x1439 (DCIM/PhotoDirector/2026-11-19-15-13-20-431.jpg), square. Saved files are in logs/B-files/. Shots b_p0060_single_editor.png, b_p0060_single_square.png, b_p0060_single_applied.png, b_p0060_single_save.png.",
     "other": "The app works on the 2730x1535 photo at 2560 x 1439 (downscaled), so the square is 1439 px, not 1535 px; not part of this bug."

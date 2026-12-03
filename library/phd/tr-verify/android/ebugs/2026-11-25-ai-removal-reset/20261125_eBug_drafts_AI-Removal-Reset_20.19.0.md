@@ -1,6 +1,6 @@
 # AI Removal (Android) — eBug drafts, TR261124-0075, PhotoDirector 20.19.0 build 90201902
 
-**Source:** ad-hoc check `library/phd/tr-verify/android/runs/2026-11-25-ai-removal-reset/` (user request 2026-11-25 with their own screenshot), Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Premium (「Hello VIP!」 on Mine, 「Set to subscriber」 on). Build 20.19.0.v202611241937 (R11, versionCode 90201902; the build string read from the installed APK), the TR's own build. Not a casebook table run: no cases.csv rows.
+**Source:** ad-hoc check `library/phd/tr-verify/android/runs/2026-11-25-ai-removal-reset/` (user request 2026-11-25 with their own screenshot), Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Premium (「Hello VIP!」 on Mine, 「Set to subscriber」 on). Build 20.19.0.v202611241937 (R11, versionCode 90201902; the build string read from the installed APK), the TR's own build. Not a spec agent v2 table run: no cases.csv rows.
 
 **Status:** nothing filed, uploaded or commented. Target TR261124-0075 (named by the user). Creator WILLY_WU, API, as the newest PHD-A batch (2026-11-24 swipe-collage-changelog). **No `[AIAgent]` tag** (user, 2026-11-25: 「請幫我發一支bug但不要掛[AIAgent]」).
 

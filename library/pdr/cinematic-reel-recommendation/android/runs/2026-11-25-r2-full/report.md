@@ -71,5 +71,5 @@ DRA262611P0316 – DRA262611P0320, screenshots uploaded and read back. The three
 - Account usage card (shared Team seat, 6.25× Pro): 5-hour 2 % → 50 %, weekly 30 % → 38 % over the run.
 
 ## Housekeeping
-Older run media moved to the Trash (`~/.Trash/run-media-prune-20261125/pdr-spec-casebook/`): 76 files, 445 MiB, from
+Older run media moved to the Trash (`~/.Trash/run-media-prune-20261125/pdr-spec-agent-v2/`): 76 files, 445 MiB, from
 `runs/2026-11-24-r1-full` (74 screenshots, 2 logcat files over 1 MiB).

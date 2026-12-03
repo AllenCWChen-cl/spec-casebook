@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the AI Mini Drama iOS eBug draft batch from the 2026-10-16 casebook run.
+"""Build the AI Mini Drama iOS eBug draft batch from the 2026-10-16 spec agent v2 run.
 
 Writes library/pdr/ai-mini-drama/ios/ebugs/2026-10-16/20261016_eBug_drafts_AI-Mini-Drama_16.9.0.md
 plus the sibling _images/ folder (one NN_ISS-ID folder per entry, JPEGs named 16.9.0_<slug>.jpg).
 """
 import csv, os, shutil, subprocess, sys
 
-ROOT = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/ios"
+ROOT = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/ios"
 RUN = f"{ROOT}/runs/2026-10-16"
 OUT = f"{ROOT}/ebugs/2026-10-16"
 NAME = "20261016_eBug_drafts_AI-Mini-Drama_16.9.0"
@@ -17,8 +17,8 @@ PM = "AI Mini Drama - PM spec.pdf"
 DS = "AI Mini Drama - Design Spec.pdf"
 
 import json as _json
-_SS = _json.load(open("/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/specs/2026-10-16/spec-set.json"))
-_BOARDS = _json.load(open("/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/specs/2026-10-16/extracted/boards.json"))
+_SS = _json.load(open("/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/specs/2026-10-16/spec-set.json"))
+_BOARDS = _json.load(open("/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/specs/2026-10-16/extracted/boards.json"))
 _TITLE = {b["id"]: b["title"] for v in _BOARDS.values() for b in v}
 
 def link(pdf, board):
@@ -509,7 +509,7 @@ def main():
     w = L.append
     w(f"# AI Mini Drama (iOS) — eBug drafts, PDR-I {V} build 189631")
     w("")
-    w(f"**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-16/` — all 118 cases of the draft table `drafts/20261016-164729/draft.csv` executed on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} (189631), Developer Server. Results after the 2026-10-19 Design-first re-judgement: 65 Pass, 31 Fail, 22 Blocked, 0 Not run. Off-case observations: `runs/2026-10-16/observations.md`.")
+    w(f"**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-16/` — all 118 cases of the draft table `drafts/20261016-164729/draft.csv` executed on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} (189631), Developer Server. Results after the 2026-10-19 Design-first re-judgement: 65 Pass, 31 Fail, 22 Blocked, 0 Not run. Off-case observations: `runs/2026-10-16/observations.md`.")
     w("")
     w(f"**Reviewer decisions (2026-10-19):** Account Ethan_Hsu · Method API · Source tag `[{TAG}]` · TRCode TR261014-0058. Severity and owner on each heading are the reviewer's. **Spec priority:** the Design spec outranks the PM spec; where they differ, Design is the expected result.")
     w("")

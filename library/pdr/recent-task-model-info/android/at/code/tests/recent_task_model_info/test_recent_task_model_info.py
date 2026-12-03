@@ -1,7 +1,7 @@
-"""Recent Task Model Info (model tag on Recent task cards), casebook table pdr/recent-task-model-info android v6, priority P1 (converted 2026-12-03).
+"""Recent Task Model Info (model tag on Recent task cards), spec agent v2 table pdr/recent-task-model-info android v6, priority P1 (converted 2026-12-03).
 
-Checklist: library/pdr/recent-task-model-info/android/at/checklist.txt in the spec-casebook repo; flow.json there names
-the casebook case (TC-...) behind every step. Each class is one continuous walk along the segments of run
+Checklist: library/pdr/recent-task-model-info/android/at/checklist.txt in the spec-agent-v2 repo; flow.json there names
+the spec agent v2 case (TC-...) behind every step. Each class is one continuous walk along the segments of run
 2026-12-01-r2-full (16.9.0, 2611301, Stage server, Samsung SM-A5560), whose records it was written from. Not run yet.
 
 Generations (one per kind of card the feature checks, each tapped once in the whole file, all in

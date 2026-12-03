@@ -79,7 +79,7 @@
   `updateSubscribingStatus: false` 21:12:12; the Launcher's last tab 「Mine」, Mine 「Free」 「Claim offer」 at 21:13):
   3 h 35 min. Google Play's 「Test: Your PowerDirector - Video Editor subscription has been canceled」 mail was from
   15:42 (the earlier sub). Balance 29652 at 21:13. R4-f's charged rows need Pro bought again first.
-- **O-18 (clip name).** Add Media casebook-ve-real (sort Date / Descending) shows
+- **O-18 (clip name).** Add Media spec-agent-v2-ve-real (sort Date / Descending) shows
   TC-VE2-153-local-04-3_2s-720p30.mp4 (synthetic 3.2 s 720p, 2.08 MB, 2026-11-18) as the first tile, before
   ve-0130 and ve-real-000320-720p30; R4-e's 3.2 s tasks used that first tile (results corrected).
 - **O-19 (R4-f start, KP-068).** Pro test subscription bought again at 21:16:12 from Mine 「Claim offer」 › BLACK FRIDAY
@@ -139,7 +139,7 @@
   timeline clip opens with its own in / out points. Opening a long video took the same time from Add Media as from the
   timeline (frame ~0.25–0.5 s, strip ~0.5–1.0 s after the panel), so Q-34 was not reproduced. Overlays added where an
   08:00 overlay already sits go onto a second overlay track. Fixture copies were in a temporary album
-  Movies/casebook-ve-entry (removed and rescanned at the segment end). Evidence: recordings/TC-372.mp4, TC-373.mp4,
+  Movies/spec-agent-v2-ve-entry (removed and rescanned at the segment end). Evidence: recordings/TC-372.mp4, TC-373.mp4,
   TC-374.mp4.
 - **O-29 (TC-356, TC-362, TC-369; O-16, KF-010).** In each Leave-then-Keep-Uploading pair the left upload went on in the
   background and the second task's create session waited until it ended (03:18:26, 03:43:22, 03:54:31; ring at 「0%」 for

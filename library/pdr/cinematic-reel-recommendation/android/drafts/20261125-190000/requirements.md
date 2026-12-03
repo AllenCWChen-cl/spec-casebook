@@ -3,7 +3,7 @@ Spec: PDRA-661 Jira description.md, Cinematic Reel Recommendation - Design Figma
 
 Scope: Jira PDRA-661 (PDRIOS-738), 「(UX) Add recommendation page for Cinemantic Reel Creeator」, the Design's 0820 frames 「add photo tips tag」 and 「add photo tips」, and the CMS tab Recommendation. The rest of the 26.07_v2 board is the existing Cinematic Reel Creator flow and is not this ticket's table.
 
-Draft 20261125-160000 [Req: REQ-002, REQ-007]: the MUI section (spec-casebook references/mui.md) for the 26 languages of
+Draft 20261125-160000 [Req: REQ-002, REQ-007]: the MUI section (spec-agent-v2 references/mui.md) for the 26 languages of
 `library/pdr/product.json` › `mui` besides English. Android: one row reads the app's own strings from the build's APK; the CMS text is already checked per language by the Language rows, which now also check the truncation of the chip and the sheet sentence (no second walk per language).
 The MUI rows are their own phase (phases.json `MUI`), never part of a full run. New: R-035, R-036; 1 rows, TC-076; 52 Language rows modified.
 

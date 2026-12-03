@@ -45,7 +45,7 @@ severity: `major` (missing text, a missing control, truncation), `minor` (paddin
 colour, wrapping), `cosmetic`. In the full check (the default since 2026-11-19) `copy` and `position` items are judged
 like any other, with the severities of the table in §3 (`copy` major, minor when one text holds the other or only a
 number's format differs; `position` minor); only a run checked `--standard` leaves wording and a text's own place out
-(user, 2026-11-06). The frame is the spec under the casebook's rules: a dated frame older than the newest PM file loses to it,
+(user, 2026-11-06). The frame is the spec under the spec agent v2's rules: a dated frame older than the newest PM file loses to it,
 a superseded frame is not the spec, and a conflict is a question (AGENTS.md *Design vs PM*).
 
 ## 5. Decisions and eBugs
@@ -64,7 +64,7 @@ a superseded frame is not the spec, and a conflict is a question (AGENTS.md *Des
   them. `ebugs` writes one entry per problem, listing every screen and image; the eBug names them all.
 - `design.ts … ebugs <run dir>` writes `design/ebug-findings.md`: each ticked bug with the screen, its Figma link, the
   row (or Design path) that reaches it, Figma against the app, both review notes, the build and the sheet. Draft from
-  it through spec-casebook `references/ebugs.md` and the casebook overlay: `[UI]`, owner RD (PM when the spec's own text must change), never
+  it through spec-agent-v2 `references/ebugs.md` and the spec agent v2 overlay: `[UI]`, owner RD (PM when the spec's own text must change), never
   `[UX]`; Spec Link = the Figma node; image = the sheet; dedupe per OS. Filing waits for the user.
 - **Filed eBugs go back on their items (user, 2026-12-02).** Once the batch is filed, the Design tab shows each item's
   eBug (or the existing ticket it was left off for) and counts them on the screen cards, with nothing recorded by

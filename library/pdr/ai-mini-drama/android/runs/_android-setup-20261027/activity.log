@@ -105,7 +105,7 @@
 2026-10-27T06:40:08.379Z els New Project
 2026-10-27T06:40:08.541Z restart (auto, after: HTTP 500: unknown error Could not proxy command to the remot)
 2026-10-27T06:40:24.049Z wifi status
-2026-10-27T06:40:24.253Z do /private/tmp/claude-501/-Users-ethanhsuqa2-Desktop-AI-Agent-pdr-spec-casebook/e1
+2026-10-27T06:40:24.253Z do /private/tmp/claude-501/-Users-ethanhsuqa2-Desktop-AI-Agent-pdr-spec-agent-v2/e1
 2026-10-27T06:40:24.254Z tapif Project
 2026-10-27T06:40:25.118Z wait 2
 2026-10-27T06:40:27.134Z expect-not Nothing here

@@ -1,11 +1,11 @@
 # Update plan — pdr/video-enhance / ios: approved v6 → draft 20261117-105552
 
-REQ-020 (user, 2026-11-17): the spec agent rebuilt its Android set at commit 4f9efe41 (2026-11-13): 373 definitions,
-the 271 TC-VE2 cases plus 61 new ones and 41 source-rule samples. Its `android-casebook-crosswalk.json` maps every
+REQ-020 (user, 2026-11-17): the spec agent v1 rebuilt its Android set at commit 4f9efe41 (2026-11-13): 373 definitions,
+the 271 TC-VE2 cases plus 61 new ones and 41 source-rule samples. Its `android-spec-agent-v2-crosswalk.json` maps every
 Android v9 row to its cases; 47 of its cases had no row (TC-VE2-331 – 336, TC-VE2-400 – 440). Read one by one: 39 are
 covered, 2 cannot be encoded, 6 become rows here. Mapping:
-`android/comparisons/20261117_casebook-vs-spec-agent.mapping.json`. Rows are built by `build-draft.ts` in the
-Android draft folder (the same file for both platforms) from the approved `cases.csv`. The spec agent's set is
+`android/comparisons/20261117_spec-agent-v2-vs-spec-agent-v1.mapping.json`. Rows are built by `build-draft.ts` in the
+Android draft folder (the same file for both platforms) from the approved `cases.csv`. The spec agent v1's set is
 Android-only; the six rules hold on iOS too, so iOS gets the same rows.
 
 ## Spec files
@@ -13,7 +13,7 @@ Android-only; the six rules hold on iOS too, so iOS gets the same rows.
 
 ## Requirement changes
 - New: R-205 (import progress and Cancel), R-206 (Add Media sort options), R-207 (Recent task empty state). Source:
-  the spec agent's user-approved observed UI (2026-10-12, seen on iOS, contracts VE-1012-S001-B001 – B004). The Design
+  the spec agent v1's user-approved observed UI (2026-10-12, seen on iOS, contracts VE-1012-S001-B001 – B004). The Design
   and PM are silent, so REQ-008 makes them rows; a difference is a PM question, not a defect.
 - R-030 and R-046 unchanged; their rows run more scenarios.
 - REQ-021: R-131 also says the paste-back keeps the clip's position, transitions and audio; R-132 also names a
@@ -45,7 +45,7 @@ Android-only; the six rules hold on iOS too, so iOS gets the same rows.
 ## Not added
 - TC-VE2-416 (719p) and TC-VE2-418 (721p): an odd height cannot be encoded as 4:2:0 H.264; 718p and 722p stand in
   (TC-056, TC-057), as in REQ-016.
-- TC-VE2-077, 078, 175 stay as in REQ-016 (the spec agent holds them too).
+- TC-VE2-077, 078, 175 stay as in REQ-016 (the spec agent v1 holds them too).
 
 ## Fixtures
 - `ve-075999-720p100` and `ve-080001-720p100` in `fixtures/make-videos.ts` (TC-270).

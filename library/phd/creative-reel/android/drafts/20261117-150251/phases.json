@@ -115,7 +115,7 @@
     "credits": "Generation rows run; read the balance before and after every generation (pill and Buy Credit › Detail). Rides: TC-085, TC-141, TC-086, TC-142, TC-087, TC-111, TC-118 on TC-074's job; TC-088 on TC-081's; TC-127, TC-119 on TC-096's; TC-120 on TC-101's. Buying credits only after the user's yes in chat, with a test card on Google Play's sheet (fixtures.md)",
     "system-setting": "Ask the user before this row: TC-146 – TC-149 the phone's dark theme (the Pixel is already dark: read it, switch light / dark only on the go-ahead), TC-116 Developer options › Don't keep activities (off again right after)",
     "app-language": "launch --lang zh-Hant|ja|ar|de|pt, then a plain launch (per-app language, Android 16)",
-    "disposable-photos": "Each of TC-137 – TC-139 picks 4 pushed copies in /sdcard/Pictures/Casebook-CR/disposable/ and deletes 1 / 2 / 3 of them in the Gallery (one-way; push fresh copies per row)",
+    "disposable-photos": "Each of TC-137 – TC-139 picks 4 pushed copies in /sdcard/Pictures/Spec-Agent-v2-CR/disposable/ and deletes 1 / 2 / 3 of them in the Gallery (one-way; push fresh copies per row)",
     "deeplink": "Blocked up front (test-data)"
   },
   "phases": [

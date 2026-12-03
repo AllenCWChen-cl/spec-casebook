@@ -14,10 +14,10 @@ class AigcWatermarkPage(BasePage):
     """
     Page object for the AIGC watermark: the Menu switch 'Remove AIGC Watermark', My Artwork and its result pages,
     the AI tools' input pages up to their generate buttons, the editor's AI tools, Export / Produce, and the saved
-    files themselves (casebook table pdr/aigc-watermark android v9).
+    files themselves (spec agent v2 table pdr/aigc-watermark android v9).
 
     Note:
-        Every resource-id below was recorded by the casebook runs (actions.jsonl of 2026-12-01-r5-full,
+        Every resource-id below was recorded by the spec agent v2 runs (actions.jsonl of 2026-12-01-r5-full,
         PowerDirector 16.9.0 (2611301), Samsung SM-A5560). Texts and content-descs used as locators are the ones
         those records show on elements without an id. Where a structure is assumed (the first tile after a
         My Artwork row title, overlay clips inside tracks_of_not_main) a comment says so.

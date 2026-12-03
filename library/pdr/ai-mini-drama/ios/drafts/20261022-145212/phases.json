@@ -1103,7 +1103,7 @@
   {
    "id": "P7",
    "name": "Figma 1016 frames and error classes (2026-10-22)",
-   "note": "Rows from the 2026-10-22 spec agent comparison; TC-114 keeps its phase.",
+   "note": "Rows from the 2026-10-22 spec agent v1 comparison; TC-114 keeps its phase.",
    "segments": [
     {
      "id": "P7-a",
@@ -1130,8 +1130,8 @@
   },
   {
    "id": "P8",
-   "name": "Spec agent cases from the spec (2026-10-22, REQ-031)",
-   "note": "Rows added from the spec agent cross-check; most are parked (chat-count, remote-config, stt-failure).",
+   "name": "Spec agent v1 cases from the spec (2026-10-22, REQ-031)",
+   "note": "Rows added from the spec agent v1 cross-check; most are parked (chat-count, remote-config, stt-failure).",
    "segments": [
     {
      "id": "P8-a",

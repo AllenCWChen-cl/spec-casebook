@@ -4,7 +4,7 @@
 
 **Status:** nothing filed. Dedupe (whole Android pool, 「Video Enhance」 / 「AI Video Enhance」, 2026-11-19): no ticket on the upload leg. Related, not the same: DRA262611P0084 (total task time against 1.5–2.5× the length), DRA262608-0071 / 0072 (processing progress), DRA252508-0102 (closed NAB, 15.6.0: 「Always displays 100% while uploading」): the ring was declined then, so this card asks only for the time and describes the ring as a symptom.
 
-Rules: spec-casebook `ebugs.md` step 1 and the casebook overlay. Severity proposed 2, as for the other Video Enhance batches.
+Rules: spec-agent-v2 `ebugs.md` step 1 and the spec agent v2 overlay. Severity proposed 2, as for the other Video Enhance batches.
 
 Legend — Class: Functional / UI / UX · Severity: S1 critical and blocking only, S2 important, S3 moderate, S4 minor · Owner: RD or PM.
 

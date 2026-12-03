@@ -87,7 +87,7 @@ dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 @keyframes pick { from { background: color-mix(in srgb, var(--accent) 30%, transparent) } to { background: transparent } }
 .ring { fill: none; pointer-events: none }
 .it .plain { font-size: 0.95rem; line-height: 1.45 }
-/* [UI] eBugs from casebook runs (user, 2026-12-02) */
+/* [UI] eBugs from spec agent v2 runs (user, 2026-12-02) */
 .runui { margin: 8px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 8px 12px; font-size: 0.9rem }
 .runui > summary { cursor: pointer; font-weight: 600 } .runui ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px }
 .runui .code { font-family: var(--mono); font-weight: 600 } .runui .op { color: var(--differs) } .runui .cl { color: var(--muted) }
@@ -263,9 +263,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Language: English or 中文 for what the page writes itself; Figma and app text stay as they are.
 let L = 'en';
-if (window.CASEBOOK) L = window.CASEBOOK.lang; else try { if (localStorage.getItem('casebook-lang') === 'zh') L = 'zh'; } catch (e) {}
+if (window.SPEC_AGENT_V2) L = window.SPEC_AGENT_V2.lang; else try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const T = {
-  en: { eyebrow: 'Casebook design check', title: f => `${f} · Design`, all: 'All', captured: 'Captured',
+  en: { eyebrow: 'Spec Agent v2 design check', title: f => `${f} · Design`, all: 'All', captured: 'Captured',
     rsorts: { status: 'Order: by state', board: 'Order: by board', flow: 'Order: app flow', look: 'Order: most to look at', recent: 'Order: latest capture', figma: 'Order: as in Figma' },allBoards: 'All boards', sorts: { flow: 'Order: app flow', count: 'Order: most screens', look: 'Order: most to look at', figma: 'Order: as in Figma' }, search: 'Search screen, board or case',
     shown: (n, m) => `${n} of ${m}`, none: 'No screen matches these filters.', noPlan: 'No design plan yet: run node scripts/design.ts <feature> <platform> plan (figma skill, references/conformance.md).',
     meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, figma: 'Figma', app: 'App', appSame: 'App · same area', same: n => `Same problem on ${n} screens: one eBug, and a decision here applies to all. Also on`, noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
@@ -273,7 +273,7 @@ const T = {
     run: 'Run', open: 'Open in Figma', cases: 'Cases', cov: 'Coverage', res: 'Results', info: n => `${n} info items (sample text, app text not in Figma)`,
     showInfo: 'Show', hideInfo: 'Hide', nothing: 'No differences measured.', notCaptured: 'Not captured yet: reach it as shown and capture it (device.ts … design <id>).', close: 'Close',
     fitNote: (t, b) => `Fit offset: top ${t} pt, bottom ${b} pt`, allKinds: 'All differences', copy: n => `Copy decisions (${n})`, copied: 'Copied',
-    bug: 'Bug', ok: 'OK', na: 'N/A', ebug: 'eBug', filedAs: 'Filed as', runUi: (n, o) => `[UI] eBugs filed from casebook runs · ${n} (${o} open)`, runUiT: 'Filed from failed cases, not from this design check; each opens on eCL, its cases on Results.', openW: 'open', knownAs: 'Already filed as', knownT: 'Left off this batch: an existing ticket already covers it', ebugsN: n => `${n} eBug${n > 1 ? 's' : ''}`, you: 'your call', recheck: r => `Recheck of ${r}`, build: 'Build', fullCheck: 'Full check (words and positions too)', stdCheck: 'Standard check (no words, no positions)', boxes: 'Boxes',
+    bug: 'Bug', ok: 'OK', na: 'N/A', ebug: 'eBug', filedAs: 'Filed as', runUi: (n, o) => `[UI] eBugs filed from spec agent v2 runs · ${n} (${o} open)`, runUiT: 'Filed from failed cases, not from this design check; each opens on eCL, its cases on Results.', openW: 'open', knownAs: 'Already filed as', knownT: 'Left off this batch: an existing ticket already covers it', ebugsN: n => `${n} eBug${n > 1 ? 's' : ''}`, you: 'your call', recheck: r => `Recheck of ${r}`, build: 'Build', fullCheck: 'Full check (words and positions too)', stdCheck: 'Standard check (no words, no positions)', boxes: 'Boxes',
     doubt: (m, n) => `Only ${m} of ${n} Figma texts were found: this capture may be another state.`, part: n => `part ${n}`, zoom: 'Click to see it full size', dwhy: 'Why it is not a problem (required)', dwhyOpt: 'Note (optional)',
     needDecWhy: n => `${n} bug(s) moved to OK or N/A need a reason first.`, colSet: 'Set to', colDrawn: 'On screen', colDrawnT: 'The colour as drawn on the image, sampled from the pixels', colDiff: (a, b) => `Difference ΔE ${a} as set${b != null ? `, ${b} on screen` : ''}`, srcApp: 'app data', srcAppT: "Read from the app's own view data (exact), not from the screenshot",
     revNote: 'Review:', howMeasured: 'How it was measured', secondRev: 'Second review:',
@@ -284,7 +284,7 @@ const T = {
     noOcr: 'The screenshot was not read (OCR runs on macOS): lines, text size and hidden texts come from the view boxes.',
     fontNote: (w, n) => `This platform draws Figma's font ${Math.round(Math.abs(1 - w) * 100)} % ${w < 1 ? 'narrower' : 'wider'} on average (${n} texts read on both sides): text size is judged against that.`, outNote: n => `${n} area(s) of other features left out of the check (dashed on the Figma side).`, outT: 'Another feature: not checked',
     now: { fixed: 'fixed', still: 'still there', check: 'look again' }, designPath: 'Design path', byArrows: 'Reached by the Design arrows',
-    gap: 'No casebook row reaches this screen: a gap for the analysis.', pfit: { path: 'arrow path', variant: 'state beside a reached screen', entry: 'first screen of a flow' },
+    gap: 'No spec agent v2 row reaches this screen: a gap for the analysis.', pfit: { path: 'arrow path', variant: 'state beside a reached screen', entry: 'first screen of a flow' },
     views: { plan: 'Capture plan', results: 'Findings' }, scope: 'Scope', reviewed: (d, n) => `Reviewed ${d}${n ? ` · ${n} new since` : ''}`, notReviewed: 'Not reviewed yet',
     sFigma: 'Figma read', sScreens: 'Screens', sMeasured: 'Measured on every capture', sLooked: 'Looked at by the two review passes', sNot: 'Not covered',
     boardsRead: (n, d) => `${n} boards read${d ? `, ${d}` : ''}`, specSet: s => `spec set ${s}`,
@@ -305,7 +305,7 @@ const T = {
     psave: (n, left, rev) => left ? `Save${n ? ` (${n})` : ''} · ${left} still to decide` : n ? `Save and finish the review (${n})` : rev ? 'Saved' : 'Mark the scope reviewed',
     save: n => `Save decisions (${n})`, saving: 'Saving…', saveFail: 'Could not save:',
     flagT: { area: 'The row only reaches the area (a shared control); the runner brings about the state the frame shows.', variant: 'Drawn beside a reached screen: brought about there.',
-      drawing: 'Narrower than a phone: a card or detail drawn on its own. Its texts are still compared where the card appears.', gap: 'No casebook row reaches it: the analysis adds one.' },
+      drawing: 'Narrower than a phone: a card or detail drawn on its own. Its texts are still compared where the card appears.', gap: 'No spec agent v2 row reaches it: the analysis adds one.' },
     include: 'Include', exclude: 'Exclude', why: 'Reason (required)', byBoard: r => `Excluded with its board: ${r}`, excludeBoard: 'Exclude board', includeBoard: 'Include board',
     boardHidden: n => `${n} screen${n === 1 ? '' : 's'} of this board hidden by the filter`,
     pcopy: n => `Copy for the chat${n ? ` (${n})` : ''}`, needWhy: n => `${n} exclusion(s) need a reason first.`,
@@ -320,7 +320,7 @@ const T = {
     run: '執行', open: '在 Figma 開啟', cases: '案例', cov: '覆蓋率', res: '結果', info: n => `${n} 個資訊項目（範例文字、Figma 沒有的 App 文字）`,
     showInfo: '顯示', hideInfo: '隱藏', nothing: '沒有量到差異。', notCaptured: '尚未擷取：依右側方式到達後擷取（device.ts … design <id>）。', close: '關閉',
     fitNote: (t, b) => `對齊位移：上 ${t} pt，下 ${b} pt`, allKinds: '全部差異', copy: n => `複製決定（${n}）`, copied: '已複製',
-    bug: '問題', ok: '一致', na: '無法判定', ebug: '開 eBug', filedAs: '已開 eBug', runUi: (n, o) => `由 casebook 執行開立的 [UI] eBug · ${n}（${o} 個未結）`, runUiT: '由失敗案例開立，而非此設計檢查；eBug 連到 eCL，案例連到結果頁。', openW: '未結', knownAs: '已有 eBug', knownT: '此批未再開：既有的 eBug 已涵蓋', ebugsN: n => `${n} 個 eBug`, you: '你的決定', recheck: r => `複驗 ${r}`, build: '版本', fullCheck: '完整檢查（含文案與位置）', stdCheck: '標準檢查（不含文案與位置）', boxes: '框線',
+    bug: '問題', ok: '一致', na: '無法判定', ebug: '開 eBug', filedAs: '已開 eBug', runUi: (n, o) => `由 spec agent v2 執行開立的 [UI] eBug · ${n}（${o} 個未結）`, runUiT: '由失敗案例開立，而非此設計檢查；eBug 連到 eCL，案例連到結果頁。', openW: '未結', knownAs: '已有 eBug', knownT: '此批未再開：既有的 eBug 已涵蓋', ebugsN: n => `${n} 個 eBug`, you: '你的決定', recheck: r => `複驗 ${r}`, build: '版本', fullCheck: '完整檢查（含文案與位置）', stdCheck: '標準檢查（不含文案與位置）', boxes: '框線',
     doubt: (m, n) => `只找到 ${m} / ${n} 個 Figma 文字：這張擷取圖可能是別的狀態。`, part: n => `第 ${n} 段`, zoom: '點一下看原尺寸', dwhy: '為什麼不是問題（必填）', dwhyOpt: '備註（選填）',
     needDecWhy: n => `有 ${n} 個改成「一致」或「無法判定」的問題需要先填原因。`, colSet: '設定值', colDrawn: '畫面上', colDrawnT: '圖上實際畫出的顏色，取自像素', colDiff: (a, b) => `差異 ΔE：設定值 ${a}${b != null ? `，畫面上 ${b}` : ''}`, srcApp: 'App 資料', srcAppT: '數值取自 App 本身的版面資料（精確值），不是從截圖量的',
     revNote: '審查說明：', howMeasured: '量測細節', secondRev: '第二位審查：',
@@ -370,7 +370,7 @@ const VN = { en: { bug: 'Bug', question: 'Question', ok: 'OK', 'n/a': 'N/A', unr
 const VC = v => `var(--${({ bug: 'differs', question: 'question', unreviewed: 'unreviewed', ok: 'matches', info: 'info', 'n/a': 'muted' })[v] ?? 'none'})`;
 const KN = { en: { state: 'State', appearance: 'Dark / light', size: 'Text size', weight: 'Font weight', radius: 'Corner radius', padding: 'Padding', align: 'Centring', border: 'Border', spacing: 'Spacing', truncated: 'Truncated', control: 'Control', unspecced: 'Extra control', copy: 'Copy', missing: 'Missing', lines: 'Lines', position: 'Position', colour: 'Colour', extra: 'Extra text', sample: 'Sample text', visual: 'Visual' },
   zh: { state: '狀態', appearance: '深色／淺色', size: '文字大小', weight: '字重', radius: '圓角', padding: '內距', align: '置中', border: '邊框', spacing: '按鍵間距', truncated: '截斷', control: '控制項', unspecced: '多出按鍵', copy: '文案', missing: '缺少', lines: '行數', position: '位置', colour: '顏色', extra: '多出文字', sample: '範例文字', visual: '視覺' } };
-const PAGES = window.CASEBOOK?.pages ?? {};
+const PAGES = window.SPEC_AGENT_V2?.pages ?? {};
 // Save goes to this computer only; a viewer on another computer gets Copy instead (decided once, at load)
 const canSave = D.live && D.save !== false;
 let st = '', board = '', kind = '', q = '', open = null, showInfo = true, noBoxes = false;
@@ -552,7 +552,7 @@ function planList() {
       d.closest('.pr')?.classList.toggle('chg', changedIds().includes(k)); }); });
 }
 // Time and plan usage of the design check (design-page.ts usageData): the Progress page's table, one row per run with
-// design work, and under a casebook run the run its captures rode on (the same figure as Progress). Served live, the
+// design work, and under a spec agent v2 run the run its captures rode on (the same figure as Progress). Served live, the
 // page fetches usage.json every 10 s and redraws only this table, so open comparisons and unsaved decisions stay put.
 const tx = (en, zh) => L === 'zh' ? zh : en;
 const hm = ms => `${Math.floor(ms / 3600000)}h ${String(Math.round(ms / 60000) % 60).padStart(2, '0')}m`;
@@ -576,14 +576,14 @@ function renderUsage() {
   const gaps = n => tx(`${n} gap${n > 1 ? 's' : ''}`, `${n} 段閒置`);
   const row = (label, seat, s, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${esc(seat.split(', ')[0])}${seat.includes(', ') ? `<span class="eq">${esc(seat.split(', ').slice(1).join(', '))}</span>` : ''}</td><td class="n">${hm(s.wall)}</td><td class="n">${hm(s.test)}</td><td class="n">${hm(s.idle)}${s.gaps ? `<span class="eq">${gaps(s.gaps)}</span>` : ''}</td><td class="n" title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))}${s.wt != null ? `<span class="eq">${tx('wtd', '加權')} ${tok(s.wt)}</span>` : ''}</td>`;
   const full = (label, s, cls = '', eq = true) => row(label, cls === 'sub' ? '' : seatLabel(s), s, cls) + estCells(s, eq) + acctCells(s.fiveHour, s.weekly, s.approx) + '</tr>';
-  const kind = r => r.kind === 'pass' ? tx('design pass', '設計比對專跑') : tx(`casebook run${r.phase ? ` ${r.phase}` : ''}`, `測試表執行${r.phase ? ` ${r.phase}` : ''}`);
+  const kind = r => r.kind === 'pass' ? tx('design pass', '設計比對專跑') : tx(`spec agent v2 run${r.phase ? ` ${r.phase}` : ''}`, `測試表執行${r.phase ? ` ${r.phase}` : ''}`);
   const caps = r => r.auto || r.hand ? tx(` · ${r.auto} auto + ${r.hand} hand captures`, ` · 擷取：自動 ${r.auto}、手動 ${r.hand}`) : '';
   const dot = on => on ? ' <span class="live"><i></i></span>' : '';
-  // A casebook run with no design work of its own only carried automatic captures: one line under the table names
+  // A spec agent v2 run with no design work of its own only carried automatic captures: one line under the table names
   // them and points to Progress for their time and usage. Two rows per such run (「no design work timed yet」 and the
   // Progress figure, not added) made the box 1.5 screens tall after four rounds (user, 2026-12-02: too big).
   const rodeOnly = runs.filter(r => !r.design), shown = runs.filter(r => r.design);
-  const rode = rodeOnly.length ? `<p class="rode">${dot(rodeOnly.some(r => r.runLive))}${tx('Captures also rode on', '擷取圖也附帶於')} ${rodeOnly.map(r => `<b>${esc(r.phase || r.id)}</b> (${r.auto + r.hand})`).join(', ')}${tx(': casebook runs, no call of their own. Their time and usage are on ', '：測試表執行，不另外花費呼叫。其時間與用量見')}<a href="../progress/">${tx('Progress', '「進度」頁')}</a>${tx(', not added here.', '，不計入此處。')}</p>` : '';
+  const rode = rodeOnly.length ? `<p class="rode">${dot(rodeOnly.some(r => r.runLive))}${tx('Captures also rode on', '擷取圖也附帶於')} ${rodeOnly.map(r => `<b>${esc(r.phase || r.id)}</b> (${r.auto + r.hand})`).join(', ')}${tx(': spec agent v2 runs, no call of their own. Their time and usage are on ', '：測試表執行，不另外花費呼叫。其時間與用量見')}<a href="../progress/">${tx('Progress', '「進度」頁')}</a>${tx(', not added here.', '，不計入此處。')}</p>` : '';
   const body = shown.map(r => (r.design ? full(`<b>${esc(r.id)}</b>${dot(r.live)}<span class="eq">${esc(kind(r) + caps(r))}</span><span class="eq">${esc(cbSpan(r.design.from, r.design.to, L))}</span>`, r.design)
       : `<tr><td><b>${esc(r.id)}</b><span class="eq">${esc(kind(r) + caps(r))}</span></td><td colspan="9" class="none">${tx('no design work timed yet', '尚未記錄設計比對的作業時間')}</td></tr>`)
     + (r.run ? full(`${tx('Run the captures rode on (same as Progress, not added)', '擷取圖附帶的這次執行（與「進度」頁相同，不相加）')}${dot(r.runLive)}<span class="eq">${esc(cbSpan(r.run.from, r.run.to, L))} · ${esc(seatLabel(r.run))}</span>`, r.run, 'sub', false) : '')).join('');
@@ -596,7 +596,7 @@ function renderUsage() {
   const head = `<thead><tr><th>${tx('Run', '執行')}</th><th>${tx('Seat', '席位')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${tx('Weighted tokens × the calibrated rate, % of 1× Pro', '加權 token × 校準後的比率（1× Pro 的 %）')}">${tx('Est. 5-hour', '估計 5 小時')}</th><th class="n" title="${tx('5-hour estimate × the weekly ÷ 5-hour ratio, % of 1× Pro', '5 小時估計 × 每週 ÷ 5 小時比（1× Pro 的 %）')}">${tx('Est. weekly', '估計每週')}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour', '帳號 5 小時')}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly', '帳號每週')}</th></tr></thead>`;
   const rateStr = C && C.rate != null ? (C.rate * 1e6).toFixed(2) : '?', w = U.weights;
   const notes = [
-    tx(`<span><b>Same figures as Progress.</b> A design row is the Claude messages of the sessions that name the run folder, inside the design check's active time: <code>design/activity.log</code> (every design.ts command on the run) and its result files; a design pass on its own also counts its captures and taps. Tokens come from the run folder's <code>tokens.jsonl</code> like Progress. Automatic captures in a casebook run cost no call of their own; that run's own row under it is the Progress figure and is not added to the total.</span>`,
+    tx(`<span><b>Same figures as Progress.</b> A design row is the Claude messages of the sessions that name the run folder, inside the design check's active time: <code>design/activity.log</code> (every design.ts command on the run) and its result files; a design pass on its own also counts its captures and taps. Tokens come from the run folder's <code>tokens.jsonl</code> like Progress. Automatic captures in a spec agent v2 run cost no call of their own; that run's own row under it is the Progress figure and is not added to the total.</span>`,
       `<span><b>與「進度」頁相同的算法。</b>設計比對列 = 提到該執行資料夾的工作階段中、落在設計比對作業時間內的 Claude 訊息：<code>design/activity.log</code>（每個在該執行上的 design.ts 指令）與結果檔；設計比對專跑另含擷取與點擊。token 與「進度」頁一樣取自該資料夾的 <code>tokens.jsonl</code>。測試表執行中的自動擷取不另外花費呼叫；其下方的執行列即「進度」頁的數字，不計入合計。</span>`),
     C ? tx(`<span><b>Est. from token rate.</b> ${esc(C.source || C.basis)} = ${C.fiveHourPct * (C.seat || 1)}% of a 1× Pro 5-hour window for ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens: ${rateStr}% per million weighted tokens (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}); weekly × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}. "= N% of an N× seat" divides by the seat size the row ran on.</span>`,
       `<span><b>依 token 率估計。</b>${esc(C.source || C.basis)} = ${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token 用掉 1× Pro 5 小時額度的 ${C.fiveHourPct * (C.seat || 1)}%：每百萬加權 token ${rateStr}%（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）；每週 × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}。「= N× 席位的 N%」是再除以該列所用帳號的席位大小。</span>`)
@@ -616,7 +616,7 @@ function renderUsage() {
   el.querySelector('details.how').ontoggle = e => { usageHow = e.target.open; };
 }
 let usageHow = false;
-if (D.live) setInterval(async () => { if (document.hidden) return; try { const r = await fetch('usage.json', { cache: 'no-store' }); if (r.ok) { D.usage = await r.json(); (window.CASEBOOK?.quiet ?? (f => f()))(renderUsage); } } catch (e) {} }, 10000);
+if (D.live) setInterval(async () => { if (document.hidden) return; try { const r = await fetch('usage.json', { cache: 'no-store' }); if (r.ok) { D.usage = await r.json(); (window.SPEC_AGENT_V2?.quiet ?? (f => f()))(renderUsage); } } catch (e) {} }, 10000);
 function render() {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
   $('eyebrow').textContent = t('eyebrow'); $('h1').textContent = t('title')(D.title); $('q').placeholder = t('search');
@@ -701,7 +701,7 @@ const linked = (s, it) => it.problem_key ? [[s, it], ...D.screens.flatMap(x => x
 const sameRow = (s, it) => { const o = linked(s, it).slice(1); if (!o.length) return '';
   const scr = [...new Map(o.filter(([x]) => x.id !== s.id).map(([x]) => [x.id, x])).values()]; if (!scr.length) return '';
   return `<div class="same">${esc(t('same')(scr.length + 1))} ${scr.map(x => `<a href="#screen=${encodeURIComponent(x.id)}">${esc(`${x.name} ${x.id}`)}</a>`).join(', ')}</div>`; };
-// [UI] eBugs filed from casebook runs, not from the design check (user, 2026-12-02): listed once above the screens,
+// [UI] eBugs filed from spec agent v2 runs, not from the design check (user, 2026-12-02): listed once above the screens,
 // folded, each with its eBug, status and the cases it was filed from (opening Results on that case)
 function runUi(show) {
   const l = D.run_ui ?? [], el = $('runui'); el.hidden = !show || !l.length; if (el.hidden) return;
@@ -1001,17 +1001,17 @@ $('dlg').addEventListener('cancel', e => { const lb = $('dlg').querySelector('.l
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('x')?.click(); });
 $('dlg').addEventListener('close', () => { open = null; if (location.hash.startsWith('#screen=')) history.replaceState(null, '', location.pathname + location.search); });
 const fromHash = () => { const m = location.hash.match(/^#screen=(.+)$/); if (m) detail(decodeURIComponent(m[1])); };
-const setLang = l => { L = l; try { localStorage.setItem('casebook-lang', l); } catch (e) {} render(); };
+const setLang = l => { L = l; try { localStorage.setItem('spec-agent-v2-lang', l); } catch (e) {} render(); };
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { L = e.detail; render(); }); }
+if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { L = e.detail; render(); }); }
 addEventListener('hashchange', fromHash);
 // served by scripts/pages.ts: changed data is drawn in place; the open comparison is drawn again only when its screen
 // changed and nothing in it is being typed in (decisions are kept in DEC either way)
-if (window.CASEBOOK) CASEBOOK.onData = d => {
+if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => {
   const was = open && JSON.stringify(D.screens?.find(s => s.id === open));
   D = d; render();
   if (open && $('dlg').open && JSON.stringify(D.screens?.find(s => s.id === open)) !== was && !$('dlg').contains(document.activeElement))
-    setTimeout(() => open && detail(open));   // after CASEBOOK.quiet: detail() adds listeners, so it is drawn whole
+    setTimeout(() => open && detail(open));   // after SPEC_AGENT_V2.quiet: detail() adds listeners, so it is drawn whole
 };
 render(); fromHash();
 </script>

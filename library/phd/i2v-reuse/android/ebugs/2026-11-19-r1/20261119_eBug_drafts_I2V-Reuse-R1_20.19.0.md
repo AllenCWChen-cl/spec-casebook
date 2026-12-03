@@ -1,6 +1,6 @@
 # Image to Video Reuse (Android) — eBug drafts, round R1 (table v3), PhotoDirector 20.19.0 build 90201901
 
-**Source:** spec-casebook run `library/phd/i2v-reuse/android/runs/2026-11-19-r1/` — phase R1 of draft `drafts/20261106-115758` (table v3, 50 cases), 2026-11-19 11:05 → 14:50, Google Pixel 8a / Android 16, Appium / UiAutomator2, Test Server, Free (Premium only for the R1-setup model probes). Tally: 11 Blocked, 10 Fail, 29 Pass.
+**Source:** spec-agent-v2 run `library/phd/i2v-reuse/android/runs/2026-11-19-r1/` — phase R1 of draft `drafts/20261106-115758` (table v3, 50 cases), 2026-11-19 11:05 → 14:50, Google Pixel 8a / Android 16, Appium / UiAutomator2, Test Server, Free (Premium only for the R1-setup model probes). Tally: 11 Blocked, 10 Fail, 29 Pass.
 
 **Status:** nothing filed, uploaded or commented. TR261118-0070 names build 20.19.0.v202611181947 (versionCode 90201901), the build tested. ECL product 「PhotoDirector Mobile for Android」. No filed batch for this feature yet: Creator, source tag and method to confirm on the review page.
 

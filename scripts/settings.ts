@@ -1,4 +1,4 @@
-// This computer's casebook settings from the command line (the same as the pages server's Settings page).
+// This computer's spec agent v2 settings from the command line (the same as the pages server's Settings page).
 // Usage: node scripts/settings.ts                show them
 //        node scripts/settings.ts seat <N> [note]   the Claude account's seat size from now on (Pro 1, Team 1.25 or 6.25)
 import { LIBRARY } from './lib/library.ts';

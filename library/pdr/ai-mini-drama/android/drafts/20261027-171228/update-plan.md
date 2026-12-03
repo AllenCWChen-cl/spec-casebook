@@ -26,7 +26,7 @@
 - Tickets (eCL pull 2026-10-27 17:15): 3 new open, 2 closed: DRA262610P0296 and P0297 new rows; P0299 in TC-103's Notes
   (the spec contradicts it, REQ-043); P0102 dropped from TC-030's Notes; TC-455 (P0191) retired.
 - Run findings of round A1 (standing input 5): 1 new rows (TC-511 (O-4)), 19 modified (TC-002 (O-2), TC-030 (O-4), TC-044 (O-5), TC-036 (O-9), TC-045 (O-11), TC-014 (TC-014 result), TC-033 (TC-033 result), TC-083 (TC-083 result), TC-104 (TC-104 result), TC-105 (TC-105 result), TC-224 (TC-224 result), TC-303 (TC-303 result), TC-304 (TC-304 result), TC-364 (TC-364 result), TC-365 (TC-365 result), TC-499 (TC-499 result), TC-437 (TC-437 result), TC-454 (TC-454 result), TC-446 (TC-446 result)); details in run-findings.json.
-- New rules of fa6cffd (REQ-036 / REQ-037): no spec agent comparison in the analysis; TC-402 – TC-405 now cite the coverage
+- New rules of fa6cffd (REQ-036 / REQ-037): no spec agent v1 comparison in the analysis; TC-402 – TC-405 now cite the coverage
   pass that states their rule. Android ledger entries renumbered REQ-042 – REQ-045 after the merge.
 - Skill fixes for what the run showed the analysis missed (REQ-037): screen titles from the Design (reading step 4);
   retry results and premature "done" messages (pass 2); option lists (pass 3); random picks from a pool (pass 4); a

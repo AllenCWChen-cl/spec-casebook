@@ -198,7 +198,7 @@ if im.mode != 'P': (im.convert('RGBA') if a < 255 else im.convert('RGB')).quanti
 //            figma-inventory-<group>.json. Groups left pending, or calls with no reply (dropped), are packed again
 //            into new calls; a group that ran out of time alone is split into one group per board (<group>-1, -2…,
 //            the old group file is removed once every part is saved). Run it after every batch of calls.
-function desc(name: string) { return `casebook figma-check ${set} ${name}`; }
+function desc(name: string) { return `spec agent v2 figma-check ${set} ${name}`; }
 function TODO() { return join(checkDir, 'todo.json'); }
 type Todo = { set: string; made_at: string; calls: { name: string; key: string; page: string; groups: Record<string, any[]> }[]; split: Record<string, string[]>; next: number };
 // a group's reply size: its last read, or three times that when the read predates the board texts (most of a reply)

@@ -31,7 +31,7 @@ belongs to no skill.
 - **Dedupe per OS (user, 2026-10-28).** A ticket on the other OS never makes a finding a duplicate; a same-OS match is
   left off the drafts and review page (kept only in `dedupe.txt`), unless that ticket is **closed** and the bug is
   back: then it is a new card naming the closed ticket (overlay, *Dedupe per OS*).
-- **eBug owner and type (RD, 2026-10-21 — replaces the 2026-10-20 rule; revertible).** Casebook findings are
+- **eBug owner and type (RD, 2026-10-21 — replaces the 2026-10-20 rule; revertible).** Spec Agent v2 findings are
   `[AIAgent]` Functional or `[UI]`, owner RD, never `[UX]`; RD forwards to PM when it wants a ruling. A
   finding with no spec basis is filed to PM for a decision (2026-11-11, below). Exploration (`[AIFound]`) keeps filing `[UX]`.
   The 2026-11-13 restore of the 2026-10-20 rule (PR 7, PhotoDirector Android) was not adopted (user, 2026-11-26).
@@ -74,7 +74,7 @@ belongs to no skill.
   order, and a Design item is dated by its own board's label (`analysis.md` pass 7).
 - **What the repo is for (user, 2026-10-27, REQ-036 / REQ-037).** A thorough spec analysis, then a run that does not
   drain tokens. Missed rules are fixed in the reading step or pass that skipped them, never by copying another
-  tool's cases; the spec agent comparison is a report on request only (`SKILL.md`, `analysis.md`).
+  tool's cases; the spec agent v1 comparison is a report on request only (`SKILL.md`, `analysis.md`).
 - **Spec Link URL on its own line (user, 2026-11-11).** In an eBug Note, `Spec Link: <source>, <board> board (…) -`
   then the URL alone on the next line; `check_ebug_format.py` fails a URL on the label's line (overlay rule 2).
 - **Every copy on a Figma page, every appearance (user, 2026-11-27, DRA262611P0331).** Every copy of a screen drawn
@@ -121,16 +121,16 @@ belongs to no skill.
   207, with the same fingerprints, screens, arrows and design-check result. **The use_figma-only route stays available
   when the user asks for it** (`figma-source.ts`, one script per output chunk). The REST token is qa-dm's personal
   access token (scope File content › Read): `FIGMA_TOKEN`, else the keychain item `com.cyberlink.figma-retrieval`, else
-  `~/.casebook/figma-token`; never in the repo or a log (README Setup 5; `figma/references/source.md`).
+  `~/.spec-agent-v2/figma-token`; never in the repo or a log (README Setup 5; `figma/references/source.md`).
 - **What is drawn over a board (user, 2026-11-04, REQ-078).** Arrows, connectors and notes drawn over a Figma board
   are part of it: reads, the change check and board images include them, and a changed board's words are compared
   with its spec notes (`figma-text.ts`) so its rows follow the redraw; `board-lint.ts` (REQ-079) checks every mark
   against the board's screenshot text (`reading-the-spec.md` step 10).
-- **Design check on the casebook's flows (user, 2026-11-03).** Whether the app matches the Design is the `figma`
+- **Design check on the spec agent v2's flows (user, 2026-11-03).** Whether the app matches the Design is the `figma`
   skill's conformance branch (`scripts/design.ts`): the rows that already reach each Design screen are its navigation
-  (else the Design's own arrows), captures ride on casebook runs, two independent review passes settle the findings,
+  (else the Design's own arrows), captures ride on spec agent v2 runs, two independent review passes settle the findings,
   and the Design tab shows them; a screen only the Design's arrows reach is a gap for the analysis
-  (`figma/references/conformance.md`). It also works with no casebook table (`figma-source.ts init`).
+  (`figma/references/conformance.md`). It also works with no spec agent v2 table (`figma-source.ts init`).
 - **Figma data shared, one folder per feature (user, 2026-11-03).** Both skills keep a feature's Figma files in
   `library/<product>/<feature>/specs/<set>/extracted/` (board images in `figma/` with `shots.json`, used by both) and
   commit what another computer needs (source responses, board images, design plans, captures as 750 px copies, results
@@ -142,7 +142,7 @@ belongs to no skill.
   (Standing inputs 6) and run segments. Generated or second-hand ones go in as `observed`; originals stay local, only
   entries, `source.json` and extracted text are committed. Intake and upkeep are the `domain-knowledge` skill; during a
   run knowledge is only parked (`knowledge.ts … inbox add`) and processed by a fresh subagent at the phase wrap-up.
-- **QA Reports (user, 2026-11-03, REQ-072 / REQ-073).** A TR's QR is written with the `qa-report` skill (`scripts/qa-report.ts`): only OK and Fail rows; a bug not fully verified is left off the QR and left alone (still "Not yet verified"), never filed as NotVerified. A scenario that can no longer be completed or triggered by any means counts as fixed (OK, with a Note saying why). Lettered Details like the team's QRs, `qr-review.html` approved by the tester before the IF3 Standard Report is filled and saved once. Replaces the Spec agent's `verify-tr-ebugs` report format here.
+- **QA Reports (user, 2026-11-03, REQ-072 / REQ-073).** A TR's QR is written with the `qa-report` skill (`scripts/qa-report.ts`): only OK and Fail rows; a bug not fully verified is left off the QR and left alone (still "Not yet verified"), never filed as NotVerified. A scenario that can no longer be completed or triggered by any means counts as fixed (OK, with a Note saying why). Lettered Details like the team's QRs, `qr-review.html` approved by the tester before the IF3 Standard Report is filled and saved once. Replaces the Spec agent v1's `verify-tr-ebugs` report format here.
 - **QR review page images (user, 2026-11-30).** `qr-review.html` carries its images inline and is shown from
   `http://127.0.0.1:<port>/` (the run folder served locally), never `file://`; every image is checked loaded before
   hand-over (`qa-report/SKILL.md` step 3).
@@ -180,7 +180,7 @@ belongs to no skill.
   language). At step 0 ask which languages are implemented and for the translation sheet; eBug language tags come
   from the sheet, else ask the user before the run (`mui.json`). MUI bugs: `[AIAgent][MUI]` when every language lacks
   the translation, else `[AIAgent][JPN][DEU]…`, one bug for missing translations, one per language for truncation
-  (`spec-casebook/references/mui.md`, overlay rule 8). A product's own language list and translation sheet are in its profile. **MUI is its
+  (`spec-agent-v2/references/mui.md`, overlay rule 8). A product's own language list and translation sheet are in its profile. **MUI is its
   own phase (user, 2026-11-24)**, run on request and never in a full run; Android translations are read from the
   build's APK (`scripts/mui-strings.ts`, no phone), the phone walks each language for truncation (iOS: translation
   too) and starts no new task.
@@ -204,19 +204,19 @@ belongs to no skill.
   determined (`<platform>/question-status.json`), filed as a PM eBug whose entry names the Q-id (also when no row
   failed on it), or marked not reached with the reason; settled ones leave the Cases page's question list for its
   closed 「Settled」 list and the Dashboard counts only what is open
-  (`spec-casebook/references/ebugs.md` step 1).
+  (`spec-agent-v2/references/ebugs.md` step 1).
 - **Every Open question has a row (user, 2026-11-25).** A question is written together with a row that observes its
   point and is named in it, so the next run reaches it; a new question from a ruling or a wrap-up gets its row in the
-  same draft. `check.ts` warns on a question no active row observes (`spec-casebook/references/analysis.md`).
+  same draft. `check.ts` warns on a question no active row observes (`spec-agent-v2/references/analysis.md`).
 - **MUI rows are numbered (user, 2026-11-25).** Every multi-line cell of an MUI row is numbered, the Expected Result
-  too, never plain line breaks; `check.ts` warns (`spec-casebook/references/mui.md` §2).
+  too, never plain line breaks; `check.ts` warns (`spec-agent-v2/references/mui.md` §2).
 - **One step per line (user, 2026-11-03).** When a table cell holds two or more steps, each goes on its own
   numbered line, whether they were numbered (`1. … 2. …`) or plain sentences (`Open X, then tap Y`); `check.ts`
   warns (`formats.md`, writing rules).
 - **One item per line in Precondition and Expected Result (user, 2026-11-12).** No `;`-joined lines: each
   precondition on its own numbered line, each expected check on its own unnumbered line (a step prefix repeated on
   every line of that step); `check.ts` warns (`formats.md`, writing rules).
-- **Source read before the design check (user, 2026-11-04, REQ-081).** Every Design board the casebook inventories
+- **Source read before the design check (user, 2026-11-04, REQ-081).** Every Design board the spec agent v2 inventories
   is read whole before any design pass walks its rows; `design.ts status` stops on a source gap until it is read or
   excluded with a reason (`figma/references/conformance.md` › *Plan*, `source.md` step 1).
 - **Every Design state is a screen (user, 2026-11-19, video-enhance REQ-030).** A close-up of part of a phone (a
@@ -224,7 +224,7 @@ belongs to no skill.
   its name, and so is a dialog drawn beside the phones (2026-11-19); every other frame on a read board, GROUPs and
   lone boards included, is listed by `design.ts … status` until it is made a screen (`plan --as-screen`) or skipped
   with a reason, with no Figma call (`figma/references/conformance.md` › *What counts as a screen*).
-- **Design captures ride on runs (user, 2026-11-04).** In a casebook run, `device.ts … case <ID>` arms automatic
+- **Design captures ride on runs (user, 2026-11-04).** In a spec agent v2 run, `device.ts … case <ID>` arms automatic
   design captures (every page source already read is matched to the row's Design screens); a design pass walks only
   what runs left (`screens --left`), and the Design tab shows the Progress page's time and usage table for it (`figma/references/conformance.md`
   §2, *The Design tab*).
@@ -246,7 +246,7 @@ belongs to no skill.
   place; texts pair by place when the words differ) is optional: `check <run> --standard`, only when asked, kept for
   that run until `--full`. A run checked before 2026-11-19 (no `rules` in its compare.json) was standard and stays so
   (`figma/references/conformance-check.md` §3, *Standard check, on request*).
-- **Ported from the spec agent's Android branch (user, 2026-11-11).** From rdqe-spec-contract-agent
+- **Ported from the spec agent v1's Android branch (user, 2026-11-11).** From rdqe-spec-contract-agent
   `feat/figma-android-ui-conformance`, copied by hand: Figma replies cut by the host are refused on save; Android
   design captures clear FLAG_SECURE for the screenshot and refuse a blank one; `unspecced` lists tappable app controls
   where Figma draws nothing; icon buttons are measured by the icon they paint (`figma/references/conformance.md`).
@@ -295,12 +295,12 @@ belongs to no skill.
   or still running while a row is still 「Not run」), the newest full run in which every row is Pass, Fail or
   Blocked keeps its media too. MUI rows are not part of a full run (their own phase), so they never make one incomplete. When a run
   finishes, trim each older run in the same `runs/`: move images, video, audio, archives, app builds and any file
-  over 1 MiB to the Trash under `run-media-prune-<YYYYMMDD>/pdr-spec-casebook/`, keeping the folder layout. Keep
+  over 1 MiB to the Trash under `run-media-prune-<YYYYMMDD>/pdr-spec-agent-v2/`, keeping the folder layout. Keep
   small text (notes, JSON/YAML, ledgers, page-source XML, HTML, logs up to 1 MiB) for reference. Never trim
   Git-tracked files, a run still being written, `_`-prefixed setup/debug folders, `ebugs/`, `specs/` or Figma
   sources. Report what moved and its size; the user empties the Trash. Pages already say when a run's images are not
   on this computer.
-- **APK cache (user, 2026-11-20).** In `~/.casebook/android/apks/`, keep the two newest builds and move older ones to
+- **APK cache (user, 2026-11-20).** In `~/.spec-agent-v2/android/apks/`, keep the two newest builds and move older ones to
   the Trash once a newer build is installed for a run.
 - **Page servers after Save (user, 2026-11-06).** Once the user says they saved a table's page, stop the review or
   page servers started for it, without asking; other features' servers stay, and so does a pages server the user
@@ -313,7 +313,7 @@ belongs to no skill.
   controls is also held to the general UI design rules: one control style per kind of choice, a toolbar on one line
   with nothing stranded, visible hierarchy, filter options scoped to their parent, every number labelled, quiet by
   default. Judge the screenshot as a designer would; fix and look again
-  (`spec-casebook/references/page-checks.md`).
+  (`spec-agent-v2/references/page-checks.md`).
 - **Shared page components (user, 2026-12-03).** Links, lines of short facts and icon buttons are one definition in
   `scripts/page-shared.css.tpl` (`.cb-link`, `.cb-meta` drawing its own `·`, `.cb-iconbtn`), used by every page and
   never restyled by one; `scripts/page-lint.ts` enforces it in `npm test` and `pr-check.ts` (`page-checks.md` ›
@@ -332,7 +332,7 @@ belongs to no skill.
   and HTML standards*).
 - **One-off HTML pages (user, 2026-11-05).** A page asked for as HTML is a local file, not an artifact, and never goes
   on the Desktop: it goes in `library/<product>/<feature>/comparisons/` (git-ignored, local only), named
-  `<date>_<topic>.html`. The committed spec agent comparisons stay in `<platform>/comparisons/`.
+  `<date>_<topic>.html`. The committed spec agent v1 comparisons stay in `<platform>/comparisons/`.
 - **First-launch consent on the phone (user, 2026-11-04).** After a (re)install the agent gets past the app's
   GDPR/consent screen itself (「Get Started」 accepts the Terms of Service and Privacy Policy, authorized by the user);
   sign-in stays the user's when the agent cannot log in (the agent never types passwords); where a phone signs in with
@@ -354,7 +354,7 @@ belongs to no skill.
 - **eBug review page by script (user, 2026-11-19).** Every batch's review page is built automatically right after its
   drafts by `node scripts/ebug-review.ts <batch dir>` from `scripts/ebug-review-page.tpl` (per-batch wording in an
   optional `review.json`), never by a batch's own generator, and handed over by opening it in the browser pane and
-  sending the file (`spec-casebook/references/ebugs.md` step 4).
+  sending the file (`spec-agent-v2/references/ebugs.md` step 4).
 - **One Appium server per port (user, 2026-11-12).** Segments never start `appium` by hand; `device-android.ts
   start|restart` starts the shared server only when none exists (also on Windows) and `status` counts them
   (`scripts/lib/appium-server.ts`, `run-android.md`).
@@ -391,3 +391,8 @@ belongs to no skill.
 - **Product rules that stop an action.** Some moved rules forbid something outright; they are in the product's
   profile and still in force: on PowerDirector, never uninstall or reinstall the app on the QA iPhone
   (`app-setup.ts` refuses), and test purchases only on a Google Play test sheet (`library/pdr/profile/preferences.md`).
+- **Old name (2026-12-03).** User: the repo changes from casebook to Spec Agent v2; the GitHub repository was renamed
+  first, then everything in the repo (skill, scripts, docs, records, file names); a pointer from the old name is
+  allowed, so "casebook" still resolves to this repo. Decided the same day: the earlier tool is written Spec Agent
+  v1; records, recorded paths and phone folder names are renamed too; the old state folder and environment
+  variables keep working through `scripts/lib/legacy-names.ts`.

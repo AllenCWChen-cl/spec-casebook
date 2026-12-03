@@ -18,7 +18,7 @@
 
 ## Found by the analysis
 - REQ-022 (Android report, 16.8.0): 19 lead groups mapped to rows (R-309, "Request ledger coverage").
-- Spec agent cross-check found what the iOS analysis missed too: TC-402 (pass 3, discard buttons), TC-403 (pass 8, sheet
+- Spec agent v1 cross-check found what the iOS analysis missed too: TC-402 (pass 3, discard buttons), TC-403 (pass 8, sheet
   exits), TC-404 (pass 1, confirmed Delete), TC-405 (pass 2, video loading state, R-311). The skill's passes are
   sharpened for these; the iOS table lacks the same four checks (follow-up for the iOS table).
 
@@ -35,8 +35,8 @@
 ## PM-only rows
 - Unchanged from the iOS table (the Design spec of this set is the same); each keeps 「PM-only: no Design frame yet」.
 
-## Spec agent cross-check
-Spec agent 5fb039febd3e898dc40d9e7f2e96238c8d1522b6 (181 Android cases), no Android mapping yet; 181 gaps:
+## Spec agent v1 cross-check
+Spec agent v1 5fb039febd3e898dc40d9e7f2e96238c8d1522b6 (181 Android cases), no Android mapping yet; 181 gaps:
 covered 155, pass 7 3, older spec 8, added 13, not from the spec 2. Every gap, spec gaps first:
 - 1012-PM-OUTLINE-LEAVE-WARNING [spec: source/pm-20261012/source.md] Before an outline exists, leaving presents Leave this chat? with Leave anyway and Stay. → covered TC-025, TC-026
 - DESIGN-CHARACTER-FAILURE-001 [spec: source/20261006-751b7ff937e2c78244a16cb2514d1db7b3d5803b631f8ef8fb60a83b492cdf83.pdf] A character-image generation failure presents a failure message stating that credits were refunded and asks the user to try again later. → covered TC-043

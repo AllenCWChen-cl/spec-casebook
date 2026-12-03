@@ -12,16 +12,17 @@
 // Set it with `node scripts/regression.ts <feature> <platform> --jenkins <job URL> …` or the Dashboard's 「Link job」.
 //
 // Credentials stay on this computer: config/at-credentials.json in the repo folder (git-ignored; copy
-// config/at-credentials.example.json), else ~/.casebook/at-credentials.json
+// config/at-credentials.example.json), else ~/.spec-agent-v2/at-credentials.json
 //   { "jenkins": { "<origin>": { "user": "…", "token": "<API token>" } }, "reportportal": { "<origin>": { "token": "…" } } }
 // else JENKINS_USER + JENKINS_TOKEN and RP_TOKEN. Never logged, never sent anywhere but their own origin.
 //
-// What was read is kept on this computer (~/.casebook/at-results.json), like the eBug statuses: reading only, nothing is
+// What was read is kept on this computer (~/.spec-agent-v2/at-results.json), like the eBug statuses: reading only, nothing is
 // written to Jenkins, ReportPortal or eCL.
 //
 // Mapping: Allure passed / failed / broken / skipped (+ unknown) → Pass / Fail / Blocked / Skipped (a broken test stopped
 // on an error before its check, so its case was not judged); ReportPortal executions passed / failed / skipped, and what
 // is left of the total (interrupted) → Blocked; JUnit pass / fail / skip (no Blocked).
+import { STATE_HOME } from './legacy-names.ts';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -47,7 +48,7 @@ export function atBugFigures(bugs: AtBug[] | undefined, result: AtResult | null 
 }
 type Entry = { at: number; result?: AtResult; error?: string; bugs?: AtBug[]; bugs_at?: number; bugs_error?: string };
 
-const HOME = join(homedir(), '.casebook'), CACHE = join(HOME, 'at-results.json');
+const HOME = STATE_HOME, CACHE = join(HOME, 'at-results.json');
 const CREDS = [join(import.meta.dirname, '..', '..', 'config', 'at-credentials.json'), join(HOME, 'at-credentials.json')];
 const fileOf = (feature: string) => join(LIBRARY, feature, 'at.json');
 const SOURCES = ['allure', 'reportportal', 'junit', 'pytest'] as const;

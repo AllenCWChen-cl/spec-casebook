@@ -1,7 +1,7 @@
 # Update plan — pdr/video-enhance / android: approved v6 → draft 20261112-141558
 
-REQ-015 (user, 2026-11-12): the run-cost comparison with the Spec Agent
-(`comparisons/2026-11-12_run-cost-vs-spec-agent.html`) found 4 groups Android R1 missed. Each gap was traced to the
+REQ-015 (user, 2026-11-12): the run-cost comparison with the Spec Agent v1
+(`comparisons/2026-11-12_run-cost-vs-spec-agent-v1.html`) found 4 groups Android R1 missed. Each gap was traced to the
 analysis step that skipped it and fixed there first (analysis.md pass 4: ranges at both outer ends, rules followed
 during a gesture; value check 4: a free route before parking; run-android.md *Judging a drag*;
 `device-android.ts record`; the 1 fps fixture in `make-videos.ts`). This draft applies those fixes to the table.
@@ -34,5 +34,5 @@ TC-097 once the user agrees to the test-card purchase. R1's results for these ro
 ## Not added
 - iOS: REQ-015 names Android. The same gaps hold on the iOS table (TC-052, TC-097 with App Store sandbox, the four drag
   rows); its next draft applies the same analysis passes.
-- The Spec Agent's 4K 60 / 120 playback note (Sony decoder): not a rule in the spec; a question for PM if the user
+- The Spec Agent v1's 4K 60 / 120 playback note (Sony decoder): not a rule in the spec; a question for PM if the user
   wants it asked.

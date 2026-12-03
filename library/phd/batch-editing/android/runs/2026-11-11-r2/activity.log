@@ -146,10 +146,10 @@
 2026-11-11T10:08:12.381Z lbl Batch
 2026-11-11T10:08:15.660Z texts 
 2026-11-11T10:08:19.462Z tap 270 275
-2026-11-11T10:08:21.740Z scrollto Casebook
-2026-11-11T10:08:25.290Z lbl Casebook
+2026-11-11T10:08:21.740Z scrollto Spec Agent v2
+2026-11-11T10:08:25.290Z lbl Spec Agent v2
 2026-11-11T10:08:27.653Z tap 652 407
-2026-11-11T10:08:28.938Z shot r2a-casebook
+2026-11-11T10:08:28.938Z shot r2a-spec-agent-v2
 2026-11-11T10:08:37.963Z do tap 194 694 ;; tap 540 694 ;; tap 884 694 ;; tap 194 1038 ;; expect (4/20)
 2026-11-11T10:08:37.965Z tap 194 694
 2026-11-11T10:08:38.051Z tap 540 694
@@ -240,7 +240,7 @@
 2026-11-11T10:07:43.003Z file screenshots/tc063-1-redo.png
 2026-11-11T10:07:46.723Z file screenshots/tc063-2-p4.png
 2026-11-11T10:08:02.618Z file screenshots/r2a-leave.png
-2026-11-11T10:08:29.584Z file screenshots/r2a-casebook.png
+2026-11-11T10:08:29.584Z file screenshots/r2a-spec-agent-v2.png
 2026-11-11T10:08:48.398Z file screenshots/tc163-0-p4.png
 2026-11-11T10:08:55.702Z file screenshots/tc163-1-pencil.png
 2026-11-11T10:09:05.604Z file screenshots/tc163-2-typed.png
@@ -266,7 +266,7 @@
 2026-11-11T10:12:49.537Z waitfor Batch --timeout 10
 2026-11-11T10:12:50.907Z lbl Batch
 2026-11-11T10:12:53.879Z shot r2b-picker
-2026-11-11T10:13:00.304Z lbl Casebook
+2026-11-11T10:13:00.304Z lbl Spec Agent v2
 2026-11-11T10:13:03.261Z texts 
 2026-11-11T10:13:07.112Z shot r2b-albums
 2026-11-11T10:13:13.092Z fingerdrag 540 700 540 1700

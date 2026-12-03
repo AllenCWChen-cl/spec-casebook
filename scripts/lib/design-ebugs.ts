@@ -105,7 +105,7 @@ export function designEbugs(table: string): Map<string, DesignBug[]> {
 }
 
 export type RunUiBug = { code: string; title: string; tags: string; status: string; open: boolean; cases: string[]; batch: string };
-/** The [UI] eBugs filed from casebook runs rather than from the design check (user, 2026-12-02): the Design page lists
+/** The [UI] eBugs filed from spec agent v2 runs rather than from the design check (user, 2026-12-02): the Design page lists
  *  them apart, each with the cases it was filed from (its draft entry's Report step), so the Dashboard's Design bugs
  *  figure, which opens the Design page, finds every one of them there. */
 export function uiFromRuns(table: string, fromDesign: Set<string>): RunUiBug[] {

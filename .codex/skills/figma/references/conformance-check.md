@@ -95,7 +95,7 @@ the screen; reviewers raise neither, as a candidate or a `visual` item. A run ch
 is not shown, settled or drafted).
 
 **Only this feature's part of a shared screen (user, 2026-11-04).** On a screen other features share (the app's home screen),
-the controls the control trace marks `n/a: other feature: <why>` (spec-casebook `scripts/controls.ts`; a group's
+the controls the control trace marks `n/a: other feature: <why>` (spec-agent-v2 `scripts/controls.ts`; a group's
 single instances in its `other` list) are left out with the area around each: the largest Figma node around it that
 holds none of this feature's controls and under 60 % of the screen (a shortcut tile with its label, a promoted section with its heading, a header of other features' buttons). Their texts, fills and icons are not
 measured, app texts in those areas or equal to their texts are not `extra`, and `compare.json` lists the areas

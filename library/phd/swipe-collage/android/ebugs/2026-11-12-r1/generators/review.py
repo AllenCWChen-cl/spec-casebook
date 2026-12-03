@@ -101,7 +101,7 @@ h2 .zhh,.zhh{font-weight:400;color:var(--mute);font-size:.85em;margin-left:6px}
 </style></head><body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">spec-casebook · PhotoDirector Mobile for Android · eBug filing review</div>
+  <div class="eyebrow">spec-agent-v2 · PhotoDirector Mobile for Android · eBug filing review</div>
   <h1>Swipe Collage Android — run R1 (table v3) on 20.19.0: <span id="ncards"></span> findings from <span id="ncases"></span> cases</h1>
   <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one set file or hold, severity, owner and type, and add any context, then Copy decisions and paste the result back. <b>Nothing has been filed, uploaded or commented.</b><br><span class="zhh" style="margin:0">中文：每張卡片是將送出的 eBug 原文（英文），綠色框是中文說明，只給審核參考、不會送出。請對每張卡片決定送出或保留、嚴重度、歸屬與類型，必要時補充說明，最後按 Copy decisions 把結果貼回來。目前沒有送出、上傳或留言任何東西。</span> No Swipe Collage batch has been filed yet: Creator, TRCode, tag and method are prefilled from the newest PHD Android batch (phd/cutout 2026-11-10-r1); confirm each before filing.</p>
   <dl class="facts">

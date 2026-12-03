@@ -9,7 +9,7 @@
 -rwxrwx--- 1 u0_a261 media_rw 1911362 2025-02-27 13:06 U_20250227130611330.mp4
 -rwxrwx--- 1 u0_a261 media_rw 2033640 2025-06-06 10:47 U_20250606104702135.mp4
 /sdcard/Movies/VE test:
-/sdcard/Movies/casebook-ve:
+/sdcard/Movies/spec-agent-v2-ve:
 -rw-rw---- 1 u0_a261 media_rw    434016 2026-11-30 11:01 ve-000300-720p30.mp4
 -rw-rw---- 1 u0_a261 media_rw    465158 2026-11-30 11:01 ve-000320-720p30.mp4
 -rw-rw---- 1 u0_a261 media_rw  30748316 2026-11-30 11:01 ve-0130-1080p60.mp4

@@ -13,7 +13,7 @@ this file.
   logs `AppTweaks injected <Tool> failure #N`; `status=tool_error` alone is the server's own failure. Re-check any bug
   found with injection on with every fault switch Off (or the correct one), and name the switch in the Repro steps
   (RD rejected DRI261896P0043 for using the wrong switch).
-- **Spec agent cases as an input, Video Enhance (user, 2026-11-10, REQ-008).** For `pdr/video-enhance` the spec agent's
+- **Spec agent v1 cases as an input, Video Enhance (user, 2026-11-10, REQ-008).** For `pdr/video-enhance` the spec agent v1's
   colleague-checked cases are a source: the table covers all of them; their rules win only where today's board is
   silent (ECL pricing, Android tier). Their main PDF is a 2026-10-07 export of the old 26.09_v2 state, so a case that
   today's board contradicts is dropped, never filed (user, 2026-11-11, REQ-011: the 2K+ block, DRA262611P0072). Other
@@ -38,7 +38,7 @@ this file.
 - **Never uninstall PowerDirector on the QA iPhone (user, 2026-10-29, until lifted).** The build cannot be installed
   again for now, so no command may uninstall or reinstall it: `app-setup.ts reinstall` / `fresh` and every
   fresh-install case are off; those cases are recorded Blocked `--as test-data` ("PowerDirector cannot be reinstalled
-  on the QA iPhone"). `app-setup.ts` refuses to uninstall unless `CASEBOOK_ALLOW_REINSTALL=1`, which only the
+  on the QA iPhone"). `app-setup.ts` refuses to uninstall unless `SPEC_AGENT_V2_ALLOW_REINSTALL=1`, which only the
   user lifting this rule allows. WDA is never uninstalled either (below).
 - **Chat waits go to the bottom (user, 2026-11-06, REQ-107).** The AI Mini Drama chat pins the sent message to the
   top (R-250), so a wait or check for a new card taps ↓ first (`waitfor … --bottom`, `expect … --bottom`, `bottom`),

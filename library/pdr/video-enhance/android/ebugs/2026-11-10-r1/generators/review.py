@@ -134,7 +134,7 @@ body = f'''</style>
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">pdr-spec-casebook · PowerDirector Mobile for Android · eBug filing review</div>
+    <div class="eyebrow">pdr-spec-agent-v2 · PowerDirector Mobile for Android · eBug filing review</div>
     <h1>AI Video Enhance Android — round R1 (table v4) on 2611091: {len(entries)} findings from {len(results)} cases</h1>
     <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one, set file or hold, severity, owner and type, and add any context. Then use Copy decisions and paste the result back. {FILED_LINE} R1 ran all 11 segments of table v4 (draft 20261110-160000) on 16.9.0 (2611091), {G.TR}, Stage server, 2026-11-10 17:10 → 22:51: {counts.get("Pass", 0)} Pass, {counts.get("Fail", 0)} Fail, {counts.get("Blocked", 0)} Blocked. Every Fail and observation is mapped in the drafts file. {len(G.HELD_Q)} PM / table questions hold the copy-only rows (「Saved to Gallery」 ×37, 「Video Enhancer」 ×36) and four rows whose rule is a PM proposal; they are listed below, not as cards. Dedupe per OS: no finding repeats an Android ticket (O-12 matches open DRA262608-0072, dedupe.txt only). Failure- and charge-related cards show their logcat excerpt under 「Log」.</p>
     <dl class="facts">
@@ -157,7 +157,7 @@ body = f'''</style>
       </label>
       <label for="tag">Source tag
         <input type="text" id="tag" class="pending" value="AIAgent">
-        <small>[AIAgent], as for every casebook batch.</small>
+        <small>[AIAgent], as for every spec agent v2 batch.</small>
       </label>
       <label for="tr">TRCode
         <input type="text" id="tr" class="pending" value="{G.TR}">

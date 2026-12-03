@@ -1,4 +1,4 @@
-// Automatic design captures during a casebook run (user, 2026-11-04): when the feature has a design plan, the device
+// Automatic design captures during a spec agent v2 run (user, 2026-11-04): when the feature has a design plan, the device
 // scripts watch every page source they already read (taps, els, texts, waitfor…) for the Design screens still to
 // capture, and save a match as a design capture on their own: no extra call, navigation or tokens for the run.
 //   `case ID`  arms the watch: the row's screens (design/plan.json › by_case) and every other routed screen this run
@@ -179,7 +179,7 @@ export function armWatch(runDir: string, caseId: string | null): string[] {
       unlinkSync(watchFile(runDir));
     }
     const feature = featureOfRunDir(runDir);
-    // only a table row arms it: a bug recheck's own labels (`case bp`) are not casebook rows, and its folder must not
+    // only a table row arms it: a bug recheck's own labels (`case bp`) are not spec agent v2 rows, and its folder must not
     // turn into a design pass (user, 2026-11-05: the DRA262610P0347 recheck showed on the Design tab)
     if (!caseId || !/^TC-\d+$/.test(caseId) || !feature || !existsSync(planFile(runDir))) return lines;
     const plan = read(planFile(runDir));

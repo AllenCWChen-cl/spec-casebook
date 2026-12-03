@@ -9,7 +9,7 @@ Two readings are recorded against what the app does; this file does not decide t
 
 ## Setup
 - Phone: Samsung Galaxy A53 (SM-A5360, adb R5CTB22S05Y), Android 15.
-- Build: PowerDirector Mobile for Android **16.8.0 build 2611041** (TR261104-0065), **official build, not debuggable** (`dumpsys package`: versionCode 2611041, flags without DEBUGGABLE; installed APK `~/.casebook/android/apks/…-2611041-original.apk` MD5 `1ff6b186966b8b519cf8851a711cade5` = REQ-090's).
+- Build: PowerDirector Mobile for Android **16.8.0 build 2611041** (TR261104-0065), **official build, not debuggable** (`dumpsys package`: versionCode 2611041, flags without DEBUGGABLE; installed APK `~/.spec-agent-v2/android/apks/…-2611041-original.apk` MD5 `1ff6b186966b8b519cf8851a711cade5` = REQ-090's).
 - Daily chat limit reset (user-authorised): `adb shell pm clear com.cyberlink.powerdirector.DRA140225_01` at 12:45 (no reinstall needed). Then 「Get Started」 on the GDPR screen, notifications 「Allow」 (`screenshots/setup_1_notification.png`), the Pro upsell closed with its ← (nothing bought), Mine › 「User Sign in」 › Google button (no password; `mauth-stage.cyberlink.com`) › 「Account Sign In」 「Got it」: signed in as qau2 CLT, **Free** (Mine 「Free」), 28,121 credits (`screenshots/setup_3_mine_signed_in.png`).
 - Server: **Stage**: yellow Launcher bar (`screenshots/setup_4_launcher_stage.png`), toolbar content-desc `[AID]Stage_Server`; `/sdcard/cyberlink/PDR/testserver.config` present.
 - No fault switches on this build; nothing injected; AI Mini Drama debug info off.

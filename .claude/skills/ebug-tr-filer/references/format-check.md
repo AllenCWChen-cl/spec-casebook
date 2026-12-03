@@ -1,6 +1,6 @@
 # Pre-filing format check — run it, every batch
 
-Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/casebook-overlay.md` first). Step 7 of the order
+Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/spec-agent-v2-overlay.md` first). Step 7 of the order
 of work (`references/filing-run.md`).
 
 Filing is irreversible and emails three people per ticket. A malformed Short Description then has to
@@ -27,7 +27,7 @@ files} }` — and exits non-zero on any error. What it catches:
 | **One action per Repro step, one step per line** — no `>` / `›` / `→`, no two numbered steps on a line | reviewer rule 1, 2026-10-21 |
 | **A `Spec Link:` with a URL or PDF name on every bug** (`--no-link-ok <key>` for a reviewer-approved exception), the URL alone on the next line | reviewer rule 2; user 2026-11-11 |
 | **At least one image per bug; no video** without `--videos-requested` | reviewer rule 3 |
-| **UX basis:** `[UX]` needs `Basis: External — …` / `Basis: None — …`; `Basis: In-product` or no basis line means not `[UX]`; `[AIAgent][UX]` fails (`--allow-agent-ux` is the casebook's revert switch) | RD, 2026-10-21: too many AI-filed UX tickets |
+| **UX basis:** `[UX]` needs `Basis: External — …` / `Basis: None — …`; `Basis: In-product` or no basis line means not `[UX]`; `[AIAgent][UX]` fails (`--allow-agent-ux` is the spec agent v2's revert switch) | RD, 2026-10-21: too many AI-filed UX tickets |
 | ≤140 chars hard, 120 soft | the list view truncates |
 | **Result and Expect Result are each ONE English line ≤120 chars, then exactly one 正體中文 `摘要：` line** | the scannable body; this is the check that enforces *Writing the body* (`SKILL.md`) |
 | All four sections present and in order | a missing `Expect Result:` is invisible in a textarea |

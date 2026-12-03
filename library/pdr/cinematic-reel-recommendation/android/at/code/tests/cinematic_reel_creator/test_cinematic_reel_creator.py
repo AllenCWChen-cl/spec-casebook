@@ -1,7 +1,7 @@
-"""Cinematic Reel Creator, casebook table pdr/cinematic-reel-recommendation android v5, priority P1 (converted 2026-12-03).
+"""Cinematic Reel Creator, spec agent v2 table pdr/cinematic-reel-recommendation android v5, priority P1 (converted 2026-12-03).
 
-Checklist: library/pdr/cinematic-reel-recommendation/android/at/checklist.txt in the spec-casebook repo; flow.json
-there names the casebook case (TC-...) behind every step. Each class is one continuous walk that follows segments
+Checklist: library/pdr/cinematic-reel-recommendation/android/at/checklist.txt in the spec-agent-v2 repo; flow.json
+there names the spec agent v2 case (TC-...) behind every step. Each class is one continuous walk that follows segments
 R4-a and R4-b of run 2026-12-01-r4-full (16.9.0, 2611301, Samsung SM-A5560), whose records it was written from, with
 locators from the page sources saved by the design check of 2026-11-30. Not run yet.
 

@@ -209,7 +209,7 @@ TC-044,系統返回鍵,已開啟 Image to Video 的 Recent 頁,按系統返回�
 TC-045,系統返回鍵,Image to Video 的 Recent 頁處於編輯模式，且勾選了一張卡片,按系統返回鍵,"編輯模式關閉，效果和點「Cancel」相同
 沒有任何任務被刪除，每張卡片都保留標籤",P3,R-070,Q-5：規格只畫了「Cancel」；此列假設返回鍵的作用與它相同。,未變更,新建表格（規格版本 2026-11-23）
 TC-046,系統返回鍵,已開啟帶標籤任務的結果頁（TC-005 步驟 1）,按系統返回鍵,再次顯示 Image to Video 的 Recent 頁，該卡片的標籤沒有改變,P3,R-070,,未變更,新建表格（規格版本 2026-11-23）
-TC-047,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.casebook/android/apks/<build>/`（就是這次執行安裝的那個）
+TC-047,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.spec-agent-v2/android/apks/<build>/`（就是這次執行安裝的那個）
 2. `mui.json` 還沒有這個功能的 `android_prefixes`：這次只讀這張表引用到、三個字以上的字串（功能名稱和提示文字）","1. 執行 `node scripts/mui-strings.ts pdr/recent-task-model-info --apk <build dir> --out <run dir>/mui`
 2. 逐一語言把 `mui-strings.json` 裡的每個字串和它的英文對照著讀","1. 26 種語言（CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR）在讀到的每個字串（「Image to Video」、「Text to Video」、「Text to Image」、「Cinematic Reel Creator」、提示文字「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」）都有自己的翻譯：沒有一個顯示英文預設或其他地區的文字
 2. 沒有字串和英文一模一樣

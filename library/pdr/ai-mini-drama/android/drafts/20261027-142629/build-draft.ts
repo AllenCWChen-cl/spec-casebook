@@ -8,7 +8,7 @@
 // - Android test setup: the debug controls found on the Xperia replace the iOS Pink menu (ANDROID below).
 // - iOS-only inputs leave: REQ-021 build checks (iOS TR RD note). iOS ticket rows stay as cross-platform leads
 //   (rule 10: the same symptom on Android is a related ticket); Android tickets come in with the eCL pull (REQ-012).
-// - REQ-022 (Android problem report, 16.8.0) leads and the spec agent's Android cases (standing input 6) add rows.
+// - REQ-022 (Android problem report, 16.8.0) leads and the spec agent v1's Android cases (standing input 6) add rows.
 // Every row is Change = new (a new table). Re-runnable: node library/pdr/ai-mini-drama/android/drafts/20261027-142629/build-draft.ts
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -108,14 +108,14 @@ T.storyboardLeave = add(T.storyboard, { Section: 'Storyboard', Precondition: 'St
 T.video = add('TC-082', { Section: 'Video', Precondition: 'Video generating', Action: SB, 'Expected Result': 'Toast 「We\'ll keep making your video. Find it in History.」; no stop dialog; the landing page opens, the video keeps generating and its History card shows 「processing..」', Priority: 'P1', 'Spec Ref': 'R-071, R-073, R-308', Notes: '' });
 T.charResult = add('TC-342', { Section: 'Make your character', Precondition: 'Generated character shown', Action: SB, 'Expected Result': 'Same as X: 「Discard this character?」/「It won\'t be saved, and the credits you spent won\'t be refunded.」 with 「Keep」 and a red 「Discard」', Priority: 'P2', 'Spec Ref': 'R-248, R-293', Notes: 'PM 10/21 §13.23 names Android back. PM-only: no Design frame yet (Design 2026-10-19)' });
 
-// Rows the spec agent cross-check found missing (standing input 6; decisions in spec-agent-gaps.json).
-T.discardButtons = add('TC-055', { Section: 'Make your character', Precondition: '「Discard this character?」/「What you\'ve entered won\'t be saved.」 shown after X with a description, Gender, Ethnicity, Age and a reference photo entered', Action: 'Tap 「Keep editing」; tap X again, tap 「Keep editing」; use system back, then tap 「Discard」', 'Expected Result': 'Keep editing closes the dialog and the form keeps every input; system back shows the same dialog as X; Discard closes Make your character and no character is saved to Mine or applied to the slot', Priority: 'P2', 'Spec Ref': 'R-047, R-306', Notes: 'Spec agent 1021-CHAR-DISCARD-KEEP / -LEAVE (Android)' });
-T.multiExits = add('TC-337', { Section: 'Characters', Precondition: 'Finish your characters generating two characters (「Creating 2 characters...」)', Action: 'Tap 「Cancel」, then 「Keep Generating」; tap X, then 「Keep Generating」; tap X again, then 「Leave anyway」', 'Expected Result': 'Cancel and X stay enabled and each asks 「Stop and lose your credits?」/「This is still generating. If you leave now, it\'ll stop and the credits you\'ve spent won\'t be refunded.」 with Leave anyway / Keep Generating; Keep Generating keeps both generating; Leave anyway stops the unfinished character, keeps a finished one, and Credit Details shows no refund', Priority: 'P2', 'Spec Ref': 'R-247', Notes: 'Spec agent 1021-CHAR-MULTIPLE-CANCEL-KEEP / -X-KEEP / -X-LEAVE (Android)' });
-T.deleteConfirm = add('TC-112', { Section: 'History', Precondition: 'History with three test dramas made for this case (never delete other dramas on the shared account)', Action: 'Tap ⋮ › Delete on one of them, then 「Delete」; then Manage, select the other two, tap Delete and confirm in 「Delete 2 dramas?」', 'Expected Result': 'Each confirmed delete closes the dialog and removes exactly those cards from History; the remaining cards keep their order, time and size', Priority: 'P2', 'Spec Ref': 'R-096, R-097', Notes: 'Spec agent PM-RECENT-DELETE-001; TC-111 / TC-112 stop at the dialog' });
-T.videoStatus = add('TC-081', { Section: 'Video', Precondition: 'Video settings card shown; notification pre-prompt already answered', Action: 'Tap Generate Video and watch the chat until the result arrives', 'Expected Result': 'The chat shows 「I\'ll create a video - give me a moment...」 and an in-progress video state (never a blank chat) until 「Here\'s your drama.」 with the video card replaces it', Priority: 'P2', 'Spec Ref': 'R-311', Notes: 'Spec agent PM-VIDEO-GENERATING-001. Rides on a video the run generates anyway' });
+// Rows the spec agent v1 cross-check found missing (standing input 6; decisions in spec-agent-v1-gaps.json).
+T.discardButtons = add('TC-055', { Section: 'Make your character', Precondition: '「Discard this character?」/「What you\'ve entered won\'t be saved.」 shown after X with a description, Gender, Ethnicity, Age and a reference photo entered', Action: 'Tap 「Keep editing」; tap X again, tap 「Keep editing」; use system back, then tap 「Discard」', 'Expected Result': 'Keep editing closes the dialog and the form keeps every input; system back shows the same dialog as X; Discard closes Make your character and no character is saved to Mine or applied to the slot', Priority: 'P2', 'Spec Ref': 'R-047, R-306', Notes: 'Spec agent v1 1021-CHAR-DISCARD-KEEP / -LEAVE (Android)' });
+T.multiExits = add('TC-337', { Section: 'Characters', Precondition: 'Finish your characters generating two characters (「Creating 2 characters...」)', Action: 'Tap 「Cancel」, then 「Keep Generating」; tap X, then 「Keep Generating」; tap X again, then 「Leave anyway」', 'Expected Result': 'Cancel and X stay enabled and each asks 「Stop and lose your credits?」/「This is still generating. If you leave now, it\'ll stop and the credits you\'ve spent won\'t be refunded.」 with Leave anyway / Keep Generating; Keep Generating keeps both generating; Leave anyway stops the unfinished character, keeps a finished one, and Credit Details shows no refund', Priority: 'P2', 'Spec Ref': 'R-247', Notes: 'Spec agent v1 1021-CHAR-MULTIPLE-CANCEL-KEEP / -X-KEEP / -X-LEAVE (Android)' });
+T.deleteConfirm = add('TC-112', { Section: 'History', Precondition: 'History with three test dramas made for this case (never delete other dramas on the shared account)', Action: 'Tap ⋮ › Delete on one of them, then 「Delete」; then Manage, select the other two, tap Delete and confirm in 「Delete 2 dramas?」', 'Expected Result': 'Each confirmed delete closes the dialog and removes exactly those cards from History; the remaining cards keep their order, time and size', Priority: 'P2', 'Spec Ref': 'R-096, R-097', Notes: 'Spec agent v1 PM-RECENT-DELETE-001; TC-111 / TC-112 stop at the dialog' });
+T.videoStatus = add('TC-081', { Section: 'Video', Precondition: 'Video settings card shown; notification pre-prompt already answered', Action: 'Tap Generate Video and watch the chat until the result arrives', 'Expected Result': 'The chat shows 「I\'ll create a video - give me a moment...」 and an in-progress video state (never a blank chat) until 「Here\'s your drama.」 with the video card replaces it', Priority: 'P2', 'Spec Ref': 'R-311', Notes: 'Spec agent v1 PM-VIDEO-GENERATING-001. Rides on a video the run generates anyway' });
 
 
-// REQ-022: the Android problem report (16.8.0) as regression leads; groups as reconciled by the spec agent on 10/19.
+// REQ-022: the Android problem report (16.8.0) as regression leads; groups as reconciled by the spec agent v1 on 10/19.
 const LEADS: [string, string[]][] = [
   ['#1, #4, #27, #38, #39, S3 storyboard regeneration, editing, layout, More ideas+', ['TC-065', 'TC-070', 'TC-138']],
   ['#2 template storyboard moderation', ['TC-067']],
@@ -270,7 +270,7 @@ platform toasts, plus the user's Android problem report (REQ-022) as regression 
 - R-307 [PM:pm-0930-updates] System back during a short generation (storyboard, character, chat update) asks 「Stop and lose your credits?」/「This is still generating. If you leave now, it'll stop and the credits you've spent won't be refunded.」 with Leave anyway / Keep Generating, as Back does (R-051).
 - R-308 [PM:pm-0930-updates, pm-main-flow (10/13)] System back during video generation shows the toast 「We'll keep making your video. Find it in History.」 with no stop dialog, and the video keeps generating (R-071).
 - R-309 [Req: REQ-022] The Android problem report (PowerDirector 16.8.0, Redmi Note 8 Pro, Android 11) is rechecked as regression leads through the rows listed under "Request ledger coverage"; each lead is judged against the spec, not the report.
-- R-311 [PM:pm-main-flow (video settings status); DS:ds-video] While the video generates the chat shows 「I'll create a video - give me a moment...」 and an in-progress state until 「Here's your drama.」 with the video card replaces it. Missed by the iOS analysis (coverage pass 2, the video job's start/loading cell); found by the spec agent cross-check on 2026-10-27.
+- R-311 [PM:pm-main-flow (video settings status); DS:ds-video] While the video generates the chat shows 「I'll create a video - give me a moment...」 and an in-progress state until 「Here's your drama.」 with the video card replaces it. Missed by the iOS analysis (coverage pass 2, the video job's start/loading cell); found by the spec agent v1 cross-check on 2026-10-27.
 - R-312 [Build: TR261021-0082 RD Note (16.8.0.2610212)] AI Mini Drama after the 2610171 tag: character setup, stop/retry, outline and chat, History and clip previews; create, reopen, continue and delete dramas. Walked by: TC-033, TC-334, TC-063, TC-023, TC-104, TC-404, TC-143.
 - R-313 [Build: TR261021-0082 RD Note (16.8.0.2610212)] The French and Japanese AI Mini Drama UI are fully translated (Japanese: TC-277).
 - R-314 [Build: TR261021-0082 RD Note (16.8.0.2610212)] Seedance 2.5 is supported (Best). Walked by: TC-079.
@@ -349,7 +349,7 @@ writeFileSync(join(HERE, 'parked.json'), JSON.stringify(parked, null, 1) + '\n')
 console.log(JSON.stringify({ rows: rows.length, dropped: dropped.map(r => r.ID), added: NEW.map(n => n.row.ID), parked: Object.keys(parked).length, T }));
 
 // ---------- update-plan.md ----------
-const gapsFile = JSON.parse(readFileSync(join(HERE, 'spec-agent-gaps.json'), 'utf8'));
+const gapsFile = JSON.parse(readFileSync(join(HERE, 'spec-agent-v1-gaps.json'), 'utf8'));
 const gaps = [...gapsFile.gaps].sort((a: any, b: any) => +(a.source.kind !== 'spec') - +(b.source.kind !== 'spec'));
 const kindOf = (d: string) => d.match(/^(added|covered|older spec|pass 7|not from the spec|low value)/)?.[1] ?? '?';
 const gapCounts = gaps.reduce((m: Record<string, number>, g: any) => { const k = kindOf(g.decision); m[k] = (m[k] ?? 0) + 1; return m; }, {});
@@ -374,7 +374,7 @@ writeFileSync(join(HERE, 'update-plan.md'), `# Update plan — pdr/ai-mini-drama
 
 ## Found by the analysis
 - REQ-022 (Android report, 16.8.0): ${LEADS.length} lead groups mapped to rows (R-309, "Request ledger coverage").
-- Spec agent cross-check found what the iOS analysis missed too: TC-402 (pass 3, discard buttons), TC-403 (pass 8, sheet
+- Spec agent v1 cross-check found what the iOS analysis missed too: TC-402 (pass 3, discard buttons), TC-403 (pass 8, sheet
   exits), TC-404 (pass 1, confirmed Delete), TC-405 (pass 2, video loading state, R-311). The skill's passes are
   sharpened for these; the iOS table lacks the same four checks (follow-up for the iOS table).
 
@@ -390,8 +390,8 @@ ${ANDROID.midTier ? '' : '- TC-216, TC-367, TC-392 (iOS Pro, 30 chats): MX names
 ## PM-only rows
 - Unchanged from the iOS table (the Design spec of this set is the same); each keeps 「PM-only: no Design frame yet」.
 
-## Spec agent cross-check
-Spec agent ${gapsFile.spec_agent.commit} (${gapsFile.spec_agent.cases} Android cases), no Android mapping yet; ${gaps.length} gaps:
+## Spec agent v1 cross-check
+Spec agent v1 ${gapsFile.spec_agent_v1.commit} (${gapsFile.spec_agent_v1.cases} Android cases), no Android mapping yet; ${gaps.length} gaps:
 ${Object.entries(gapCounts).map(([k, v]) => `${k} ${v}`).join(', ')}. Every gap, spec gaps first:
 ${gaps.map((g: any) => `- ${g.id} [${g.source.kind}: ${g.source.ref}] ${g.claim.replace(/\s+/g, ' ').slice(0, 140)} → ${g.decision}`).join('\n')}
 

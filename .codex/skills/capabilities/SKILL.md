@@ -1,6 +1,6 @@
 ---
 name: capabilities
-description: Tell the person everything this casebook repo can do, and for each capability what it needs from them (information and files), which accounts, sign-ins and permissions, what equipment, what stays their decision, and whether this computer is ready for it. Use when someone types /capabilities, asks for help with the repo, asks "what can you do", "what does this repo do", "how do I start", "what do I need to run / file / convert …", or seems unsure which skill or page fits their goal. Ends by asking what they want to do and starting it. Not for answering a question about one feature's table or run (read that feature's files instead).
+description: Tell the person everything this spec agent v2 repo can do, and for each capability what it needs from them (information and files), which accounts, sign-ins and permissions, what equipment, what stays their decision, and whether this computer is ready for it. Use when someone types /capabilities, asks for help with the repo, asks "what can you do", "what does this repo do", "how do I start", "what do I need to run / file / convert …", or seems unsure which skill or page fits their goal. Ends by asking what they want to do and starting it. Not for answering a question about one feature's table or run (read that feature's files instead).
 ---
 
 # What this repo can do
@@ -31,13 +31,13 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 
 | Group | Capability | Skill / page | Script id |
 |---|---|---|---|
-| Tables and analysis | Turn a spec (PM / Design / MX PDF or Figma link) into a reviewed test-case table per platform; update it for a new spec; reuse an approved one | `spec-casebook` | `table` |
-| Tables and analysis | Answer open questions, add a check or a standing rule, record a ruling | `spec-casebook` (request ledger) | `table` |
+| Tables and analysis | Turn a spec (PM / Design / MX PDF or Figma link) into a reviewed test-case table per platform; update it for a new spec; reuse an approved one | `spec-agent-v2` | `table` |
+| Tables and analysis | Answer open questions, add a check or a standing rule, record a ruling | `spec-agent-v2` (request ledger) | `table` |
 | Tables and analysis | Add domain knowledge (terms, product rules, PM decisions, debug menus, quirks) | `domain-knowledge` | `knowledge` |
-| Tables and analysis | Compare the casebook with another tool's cases (on request only) | `spec-casebook` | `table` |
-| Runs on a phone | Run a table on an Android phone, phase by phase, with logs, credits and screenshots per case | `spec-casebook` (run) | `run-android` |
-| Runs on a phone | Run a table on the QA iPhone | `spec-casebook` (run) | `run-ios` |
-| Runs on a phone | MUI phase: translations and truncation per language | `spec-casebook` (MUI) | `mui` |
+| Tables and analysis | Compare the spec agent v2 with another tool's cases (on request only) | `spec-agent-v2` | `table` |
+| Runs on a phone | Run a table on an Android phone, phase by phase, with logs, credits and screenshots per case | `spec-agent-v2` (run) | `run-android` |
+| Runs on a phone | Run a table on the QA iPhone | `spec-agent-v2` (run) | `run-ios` |
+| Runs on a phone | MUI phase: translations and truncation per language | `spec-agent-v2` (MUI) | `mui` |
 | Bugs, verifies and reports | Draft eBugs from a run's failures and show them on a review page | `ebug-draft-generator` | `ebugs` |
 | Bugs, verifies and reports | Dedupe, format-check and file the reviewed eBugs on a TR | `ebug-tr-filer` | `ebugs` |
 | Bugs, verifies and reports | Verify a TR's bugs on its build and file the QA Report | `qa-report` | `qr` |
@@ -48,7 +48,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 
 ## What each one needs
 
-**Spec → table** (`spec-casebook`)
+**Spec → table** (`spec-agent-v2`)
 - Bring: the spec files (PM, Design, MX PDFs) or the Figma links (a Kanban item: `SPEC:` is PM, `Guideline:` Design);
   the product and feature name; the platforms if not both (iOS + Android, or PC + Mac for desktop specs); for an MUI
   section, the implemented languages and the translation sheet.
@@ -58,7 +58,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Makes: `library/<product>/<feature>/<platform>/cases.csv` (the approved table) and its Chinese reading copy.
 - Say: "Make the Android and iOS test cases for <feature> from these spec files."
 
-**Run on a phone** (`spec-casebook`, run)
+**Run on a phone** (`spec-agent-v2`, run)
 - Bring: which table and platform; the build under test or its TR (the build is downloaded from the TR's folder
   without asking); any fixture the feature's `fixtures.md` lists that the phone lacks.
 - Access: the phone on USB (Android: USB debugging; iPhone: the Mac's WebDriverAgent setup); the app signed in (on
@@ -70,7 +70,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Makes: a run folder with `results.csv`, screenshots, logs and a report; the Progress and Results pages.
 - Say: "Run the <feature> Android table on the phone."
 
-**MUI phase** (`spec-casebook`, MUI)
+**MUI phase** (`spec-agent-v2`, MUI)
 - Bring: the languages implemented and the translation sheet (else the run lists doubtful translations for you).
 - Access: as a run; Android translations are read from the build's APK first.
 - Say: "Run the MUI phase for <feature> on Android."

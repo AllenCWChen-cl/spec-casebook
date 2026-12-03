@@ -1,4 +1,4 @@
-# Spec Casebook
+# Spec Agent v2
 
 Turn a CyberLink product feature spec (PM, Design and MX files: Figma links, Figma-export PDFs, sheets) into a plain,
 reviewed **test-case table**, then run it on a real phone, file the failures as eBugs and convert it to automated
@@ -34,7 +34,7 @@ The repo is self-contained: a table, a run or a filing needs no other QA reposit
 - [Key concepts](#key-concepts)
 - [Rules every table and run follows](#rules-every-table-and-run-follows)
 - [Setup](#setup)
-- [Using the casebook](#using-the-casebook)
+- [Using the spec agent v2](#using-the-spec-agent-v2)
   - [What to ask for](#what-to-ask-for)
   - [Building or updating a table](#building-or-updating-a-table)
   - [Running a table on a phone](#running-a-table-on-a-phone)
@@ -57,11 +57,11 @@ The repo is self-contained: a table, a run or a filing needs no other QA reposit
 ## Quick start
 
 ```bash
-git clone git@github.com:ethan-hsu-cl/spec-casebook.git
+git clone git@github.com:ethan-hsu-cl/spec-agent-v2.git
 ```
 
 ```bash
-cd spec-casebook && npm install
+cd spec-agent-v2 && npm install
 ```
 
 ```bash
@@ -155,13 +155,13 @@ The full list is in [`AGENTS.md`](AGENTS.md) › Team preferences and in the ski
 ### 1. Clone
 
 ```bash
-git clone git@github.com:ethan-hsu-cl/spec-casebook.git
+git clone git@github.com:ethan-hsu-cl/spec-agent-v2.git
 ```
 
 On **Windows**, turn line-ending conversion off, or every `cases.csv` you save shows up as a whole-file change:
 
 ```bash
-git clone -c core.autocrlf=false git@github.com:ethan-hsu-cl/spec-casebook.git
+git clone -c core.autocrlf=false git@github.com:ethan-hsu-cl/spec-agent-v2.git
 ```
 
 ### 2. Install
@@ -173,7 +173,7 @@ npm install
 ```
 
 Python scripts (eBug evidence sheets, Figma and design-check scripts, `npm test`) need Pillow. Install it in a local
-venv (git-ignored); the Node scripts use `.venv` when it exists, else `python3` on PATH (`CASEBOOK_PYTHON`
+venv (git-ignored); the Node scripts use `.venv` when it exists, else `python3` on PATH (`SPEC_AGENT_V2_PYTHON`
 overrides):
 
 ```bash
@@ -262,14 +262,14 @@ forgets the certificate trust.
 
 | Variable | What it is | Default |
 | --- | --- | --- |
-| `CASEBOOK_UDID` | The phone's UDID (`xcrun xctrace list devices`), or pass it to `device.ts start <udid>` | none, required |
-| `CASEBOOK_WDA_TEAM` | Apple team ID that signs WebDriverAgent | `LR55RBG94F` |
-| `CASEBOOK_WDA_BUNDLE` | Bundle ID of your WebDriverAgentRunner | `com.cyberlinkqa1-4.WebDriverAgentRunner` |
-| `CASEBOOK_APP_BUNDLE` | Bundle ID of the app under test | from the product's `product.json` |
-| `CASEBOOK_APP_NAME` | The app name TestFlight lists (`app-setup.ts reinstall`) | from `product.json` |
+| `SPEC_AGENT_V2_UDID` | The phone's UDID (`xcrun xctrace list devices`), or pass it to `device.ts start <udid>` | none, required |
+| `SPEC_AGENT_V2_WDA_TEAM` | Apple team ID that signs WebDriverAgent | `LR55RBG94F` |
+| `SPEC_AGENT_V2_WDA_BUNDLE` | Bundle ID of your WebDriverAgentRunner | `com.cyberlinkqa1-4.WebDriverAgentRunner` |
+| `SPEC_AGENT_V2_APP_BUNDLE` | Bundle ID of the app under test | from the product's `product.json` |
+| `SPEC_AGENT_V2_APP_NAME` | The app name TestFlight lists (`app-setup.ts reinstall`) | from `product.json` |
 
 ```bash
-export CASEBOOK_UDID=<your phone UDID> CASEBOOK_WDA_TEAM=<team ID> CASEBOOK_WDA_BUNDLE=<bundle ID>
+export SPEC_AGENT_V2_UDID=<your phone UDID> SPEC_AGENT_V2_WDA_TEAM=<team ID> SPEC_AGENT_V2_WDA_BUNDLE=<bundle ID>
 ```
 
 Set the WDA values only if you signed WebDriverAgent under another account. The run folder remembers the UDID in
@@ -311,8 +311,8 @@ only when none answers (log `~/Library/Logs/appium-android-4724.log`), so iOS se
 
 | Variable | What it is | Default |
 | --- | --- | --- |
-| `CASEBOOK_SERIAL` | adb serial, or pass it to `device-android.ts start <serial>` | the only adb device |
-| `CASEBOOK_ANDROID_PACKAGE` | Package of the app under test | from `product.json` |
+| `SPEC_AGENT_V2_SERIAL` | adb serial, or pass it to `device-android.ts start <serial>` | the only adb device |
+| `SPEC_AGENT_V2_ANDROID_PACKAGE` | Package of the app under test | from `product.json` |
 | `APPIUM_ANDROID_URL` | Android Appium server | `http://127.0.0.1:4724` |
 | `ANDROID_HOME`, `JAVA_HOME` | SDK and JDK | `~/Library/Android/sdk`, Homebrew `openjdk@17` |
 
@@ -325,7 +325,7 @@ Figma is not a gate: without it an analysis runs **PDF-only** and a computer wit
 each analysis reads the Figma files' dated frames (PDF exports lag behind) and the Design file's screens, controls
 and flow arrows.
 
-The files need two accounts, so the casebook uses **two Figma MCP servers**, each signed in once:
+The files need two accounts, so the spec agent v2 uses **two Figma MCP servers**, each signed in once:
 
 | Server | Figma file | Sign in as | Why |
 | --- | --- | --- | --- |
@@ -383,7 +383,7 @@ token without showing it):
 security add-generic-password -U -a "$USER" -s com.cyberlink.figma-retrieval -w
 ```
 
-`FIGMA_TOKEN` or `~/.casebook/figma-token` (`chmod 600`) work too. Never put it in the repo.
+`FIGMA_TOKEN` or `~/.spec-agent-v2/figma-token` (`chmod 600`) work too. Never put it in the repo.
 
 The agent checks the account (`whoami`) before every read. Figma calls are rationed per seat, so reads go a whole
 board group per call and changes are found by fingerprint.
@@ -398,7 +398,7 @@ of the repo.
 
 **Claude Code** loads skills from `.claude/skills/`, **Codex** from `.codex/skills/`. No global copies are needed.
 
-## Using the casebook
+## Using the spec agent v2
 
 ### What to ask for
 
@@ -419,7 +419,7 @@ of the repo.
 | Check the app against the Design | "Does the app match the Design for …?" |
 | Teach it a fact | "Remember that …" or hand over notes (domain knowledge) |
 | See tables and results | "Open the Dashboard" |
-| Compare with the spec agent | "Compare the casebook with the spec agent" (report only, adds no rows) |
+| Compare with the spec agent v1 | "Compare the spec agent v2 with the spec agent v1" (report only, adds no rows) |
 
 ### Building or updating a table
 
@@ -493,7 +493,7 @@ phone walks each language for truncation. Translation bugs go to PC-Doc; truncat
 ### Design check and full Figma data
 
 The `figma` skill ([`SKILL.md`](.claude/skills/figma/SKILL.md)) answers "does the app match the Design?" screen by
-screen, and reads the Design file's full data when someone needs it. It works beside the casebook or on its own.
+screen, and reads the Design file's full data when someone needs it. It works beside the spec agent v2 or on its own.
 
 - **Source read** ([`source.md`](.claude/skills/figma/references/source.md)): every node's geometry, styling, text,
   components, variables and arrows, by one Figma REST call plus one `use_figma` call (`figma-rest.ts`), or the
@@ -505,9 +505,9 @@ screen, and reads the Design file's full data when someone needs it. It works be
   node scripts/design.ts pdr/ai-mini-drama ios status
   ```
 
-  1. **Plan**: each Design screen with the casebook row that reaches it (else a path along the Design's arrows). A
+  1. **Plan**: each Design screen with the spec agent v2 row that reaches it (else a path along the Design's arrows). A
      screen only the Design reaches is a gap for the analysis.
-  2. **Capture**: during a casebook run, captures happen automatically; a design pass alone walks only what the runs
+  2. **Capture**: during a spec agent v2 run, captures happen automatically; a design pass alone walks only what the runs
      left (`screens --left <run>`).
   3. **Check**: `check <run>` measures each capture against Figma: text and its words, place, truncation, wrapping,
      padding, borders, gaps, font size, colours, icons.
@@ -518,7 +518,7 @@ screen, and reads the Design file's full data when someone needs it. It works be
 
 Both skills keep a feature's Figma files in the same `specs/<set>/extracted/` folder and commit what another computer
 needs (responses, board images, plans, 750 px captures, verdicts), so a pull needs no Figma call and no phone files.
-For a feature the casebook hasn't read: `node scripts/figma-source.ts <product>/<feature> init "<Design link with
+For a feature the spec agent v2 hasn't read: `node scripts/figma-source.ts <product>/<feature> init "<Design link with
 ?node-id=>"`. `npm test` covers the figma scripts with no phone and no Figma call.
 
 ### Live pages and the Dashboard
@@ -702,7 +702,7 @@ current list.
 
 | Skill | Use |
 | --- | --- |
-| `spec-casebook` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs; MUI |
+| `spec-agent-v2` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs; MUI |
 | `ebug-draft-generator` | eBug drafts from failed cases |
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
@@ -713,7 +713,7 @@ current list.
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
 so a run segment doesn't load the analysis rules. A skill's `HISTORY.md` records why its rules exist. The eBug skills
-share their casebook rules in `ebug-tr-filer/references/casebook-overlay.md`.
+share their spec agent v2 rules in `ebug-tr-filer/references/spec-agent-v2-overlay.md`.
 
 **Edit skills under `.claude/skills/` only**, then copy them to `.codex/skills/`:
 
@@ -745,7 +745,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `review.ts <feature> <platform> [--draft <id>]` | Review page and Save |
 | `export.ts <feature> <platform>` | Rebuilds `cases.xlsx` / `cases.html` |
 | `zh-copy.ts <feature> <platform> status \| export \| merge \| adopt` | Keeps the Chinese reading copy current |
-| `spec-agent-gaps.ts <feature> <platform> --draft <id>` | Comparison report data, on request only |
+| `spec-agent-v1-gaps.ts <feature> <platform> --draft <id>` | Comparison report data, on request only |
 
 **Figma**
 
@@ -844,7 +844,7 @@ It fetches `origin/main` and blocks the push on any of these. Fix it on your bra
 - **Anything `.gitignore` keeps local**, even with `git add -f`.
 - **Credentials**: passwords, API keys, tokens, private keys, cookies. `fixtures.md` holds instructions, never secrets.
 - **Files over 5 MB.** Summarise them or keep them local.
-- **Whole exports from other tools** (another repo's index, a knowledge base, a spec agent's cases).
+- **Whole exports from other tools** (another repo's index, a knowledge base, a spec agent v1's cases).
 - **Folders outside the layout**: under `library/` only features, `knowledge/` and product files.
 - **A hand-edited `cases.csv`**: it changes only with its `manifest.json`, through Save.
 
@@ -863,6 +863,24 @@ After the push, `git status` should be empty apart from those.
 - **Shared code**: after the rebase run `npm run typecheck` and `npm test`, and `sync-skills.ts` if you changed a skill.
 - **One topic per PR**: a table update, a script change and a knowledge import are separate PRs.
 
+### Moving a checkout from the old name (before 2026-12-03)
+
+The repo was `spec-casebook` ("the casebook") until 2026-12-03 and is now **Spec Agent v2** (`spec-agent-v2`); the
+earlier, separate Spec Agent is called Spec Agent v1 here. A checkout made before the rename keeps working, and is
+brought fully across like this:
+
+```bash
+git remote set-url origin git@github.com:ethan-hsu-cl/spec-agent-v2.git   # the repository's new address
+mv ~/.casebook ~/.spec-agent-v2                                           # this computer's tokens, APK cache and settings
+```
+
+- Rename any `CASEBOOK_<NAME>` variable in your shell profile to `SPEC_AGENT_V2_<NAME>`. Until you do, the old
+  folder and variables are still read (`scripts/lib/legacy-names.ts`).
+- Rename your local folder if it carries the old name (`pdr-spec-casebook` → `pdr-spec-agent-v2`), then restart any
+  pages or review server and sign in to the pages again from other computers.
+- Test files a run reads from the phone moved with the name (for example `/sdcard/Movies/casebook-ve` →
+  `/sdcard/Movies/spec-agent-v2-ve`); each table's `fixtures.md` lists the folders it needs.
+
 ### Moving a checkout from the old layout (before 2026-10-29)
 
 The library moved from `library/<feature>/` to `library/<product>/<feature>/`. `git pull` moves committed files, but
@@ -876,7 +894,7 @@ rsync -a library/ai-mini-drama/ library/pdr/ai-mini-drama/ && rm -rf library/ai-
 ## Further reading
 
 - [`AGENTS.md`](AGENTS.md): repository rules and team preferences
-- [`.claude/skills/spec-casebook/SKILL.md`](.claude/skills/spec-casebook/SKILL.md): the full workflow, coverage
+- [`.claude/skills/spec-agent-v2/SKILL.md`](.claude/skills/spec-agent-v2/SKILL.md): the full workflow, coverage
   passes, run rules and file formats
 - [`.claude/skills/figma/SKILL.md`](.claude/skills/figma/SKILL.md): the source read and the design check
 - [`scripts/PAGES.md`](scripts/PAGES.md): how the pages and the Dashboard look and behave

@@ -1,6 +1,6 @@
 // App setup on the real QA iPhone through the run's Appium session (the one device.ts started).
 // Adapted from the AT_PDRi automation suite (TestFlight install, first-launch dialogs, credits page), taking only
-// the steps the casebook needs. Never run that suite itself: it can buy credits and consume generations.
+// the steps the spec agent v2 needs. Never run that suite itself: it can buy credits and consume generations.
 // Usage: node scripts/app-setup.ts <run dir> <command> [args]
 //   build                         installed the app version and build (from WDA listApps)
 //   reinstall <version> <build>   uninstall the app, install exactly <version> (<build>) from TestFlight's
@@ -27,12 +27,13 @@
 //                                 via..., pull them with device.ts logs, close the share sheet, return to the Launcher.
 //                                 Then slice them per case: node scripts/log-slice.ts <run dir> <pull dir>
 // Every command prints what it saw; screenshots go to <run dir>/screenshots/setup-*.png.
+import './lib/legacy-names.ts';
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { configForRunDir, productValue } from './lib/feature-config.ts';
 
-// Settings come from CASEBOOK_<name>; the older PDR_<name> spellings still work.
-const env = (k: string, old = k) => process.env[`CASEBOOK_${k}`] ?? process.env[`PDR_${old}`];
+// Settings come from SPEC_AGENT_V2_<name>; the older PDR_<name> spellings still work.
+const env = (k: string, old = k) => process.env[`SPEC_AGENT_V2_${k}`] ?? process.env[`PDR_${old}`];
 const BASE = process.env.APPIUM_URL ?? 'http://127.0.0.1:4723';
 const TF = 'com.apple.TestFlight';
 const [runDir, cmd, ...rest] = process.argv.slice(2);
@@ -123,8 +124,8 @@ switch (cmd) {
     if (!version || !build) throw new Error('reinstall <version> <build>, e.g. reinstall 16.9.0 189631');
     const checkOnly = rest.includes('--check-only');
     // AGENTS.md (user, 2026-10-29): the app cannot be installed again for now, so uninstalling it is off unless the
-    // user lifts that rule and the brief sets CASEBOOK_ALLOW_REINSTALL=1.
-    if (!checkOnly && process.env.CASEBOOK_ALLOW_REINSTALL !== '1') throw new Error(`Refusing to uninstall ${APP_NAME}: it cannot be installed again for now (AGENTS.md, "Never uninstall PowerDirector"). Record fresh-install cases Blocked --as test-data.`);
+    // user lifts that rule and the brief sets SPEC_AGENT_V2_ALLOW_REINSTALL=1.
+    if (!checkOnly && process.env.SPEC_AGENT_V2_ALLOW_REINSTALL !== '1') throw new Error(`Refusing to uninstall ${APP_NAME}: it cannot be installed again for now (AGENTS.md, "Never uninstall PowerDirector"). Record fresh-install cases Blocked --as test-data.`);
     console.log('before:', JSON.stringify(await installed()));
     if (!checkOnly) {
       if (await mobile('isAppInstalled', { bundleId: APP })) { await mobile('removeApp', { bundleId: APP }); await sleep(3); }

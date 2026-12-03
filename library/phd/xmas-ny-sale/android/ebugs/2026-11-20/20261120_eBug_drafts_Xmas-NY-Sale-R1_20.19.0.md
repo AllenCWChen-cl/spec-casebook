@@ -1,6 +1,6 @@
 # Xmas & NY Sale (Android) — eBug drafts, round R1 (table v1), PhotoDirector 20.19.0 build 90201901
 
-**Source:** spec-casebook run `library/phd/xmas-ny-sale/android/runs/2026-11-20-r1/` — phase R1 of draft `drafts/20261120-152114` (table v1, 61 cases), 2026-11-20 15:56 → 17:12, Samsung Galaxy A55 (SM-A5560) / Android 15, Appium / UiAutomator2, Test Server, phone clock moved into the sale period (REQ-003). Tally: 30 Blocked, 10 Fail, 21 Pass.
+**Source:** spec-agent-v2 run `library/phd/xmas-ny-sale/android/runs/2026-11-20-r1/` — phase R1 of draft `drafts/20261120-152114` (table v1, 61 cases), 2026-11-20 15:56 → 17:12, Samsung Galaxy A55 (SM-A5560) / Android 15, Appium / UiAutomator2, Test Server, phone clock moved into the sale period (REQ-003). Tally: 30 Blocked, 10 Fail, 21 Pass.
 
 **Status:** nothing filed, uploaded or commented. No TR was named for this run; ECL product 「PhotoDirector Mobile for Android」. Creator WILLY_WU, [AIAgent], API — from the newest filed PHD Android batch (AI Hair Color Custom 2026-11-18-r2, TR261111-0042; no filed batch for this feature yet): confirm, and confirm the TR names build 20.19.0 (90201901).
 

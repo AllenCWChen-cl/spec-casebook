@@ -102,7 +102,7 @@ button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 </style></head><body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">spec-casebook · PhotoDirector Mobile for Android · eBug filing review</div>
+  <div class="eyebrow">spec-agent-v2 · PhotoDirector Mobile for Android · eBug filing review</div>
   <h1>Batch Editing Android — run R2 (table v5) on 20.19.0: <span id="ncards"></span> findings from <span id="ncases"></span> cases</h1>
   <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one set file or hold, severity, owner and type, and add any context, then Copy decisions and paste the result back. <b>Nothing has been filed, uploaded or commented.</b> Creator, TRCode, tag and method are prefilled from the last filed batch (2026-11-10-r1): confirm each before filing.</p>
   <dl class="facts">

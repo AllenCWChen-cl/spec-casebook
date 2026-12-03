@@ -3,9 +3,9 @@
 Table: approved v3 (`library/pdr/recent-task-model-info/android/cases.csv`, 155 rows, 27 MUI), phase `MUI` of
 `drafts/20261126-111212/phases.json` (added 2026-11-30 for this run, REQ-007: the user asked "run the mui cases on the
 cinematic reel and recent task"). Run folder: `runs/2026-11-30-mui/`. MUI is its own phase, never part of a full run
-(`.claude/skills/spec-casebook/references/mui.md`). Nothing is filed: filing waits for the user.
+(`.claude/skills/spec-agent-v2/references/mui.md`). Nothing is filed: filing waits for the user.
 
-Rules: `.claude/skills/spec-casebook/SKILL.md`, `references/run.md`, `references/run-android.md`, `references/mui.md`;
+Rules: `.claude/skills/spec-agent-v2/SKILL.md`, `references/run.md`, `references/run-android.md`, `references/mui.md`;
 AGENTS.md team preferences; `fixtures.md`. Orchestrator: the chat the user started the run in; every segment is a
 subagent; no questions between segments. Model for the walks: the AIGC Watermark MUI run
 (`library/pdr/aigc-watermark/android/runs/2026-11-25-mui/`, its `recipes/mui-walk.steps`).
@@ -13,7 +13,7 @@ subagent; no questions between segments. Model for the walks: the AIGC Watermark
 ## Setup
 - Phone: **Samsung SM-A5360, adb serial R5CTB22S05Y** (the only phone on USB on 2026-11-30; fixtures.md names the
   Sony XQ-BT52, which R1 used). Pin the serial in the run folder's `.serial`.
-- Build: installed 16.9.0 (2611251), TR261125-0064. APK for TC-047: `~/.casebook/android/apks/2611251/`.
+- Build: installed 16.9.0 (2611251), TR261125-0064. APK for TC-047: `~/.spec-agent-v2/android/apks/2611251/`.
 - Account: the Samsung's Google account by the app's account button (cltqauiap2@gmail.com; never a password). R1's
   tasks are on acda.test7 (Sony), so they are not on this account. The first phone segment checks My Artwork: the
   walk needs, on this account, a finished Image to Video task with a model tag, a finished Text to Video task with a

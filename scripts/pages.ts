@@ -115,7 +115,7 @@ const ensure = (c: Child) => { c.used = Date.now(); return c.port ? Promise.reso
 setInterval(() => { const now = Date.now(); for (const c of live()) if (now - c.used > IDLE_MS) { console.log(`idle: stopped ${c.key}`); stopChild(c); } }, Math.min(60_000, IDLE_MS / 2)).unref();
 const stop = () => { for (const c of live()) stopChild(c); };
 
-// what answers on a port: nothing (null), a casebook server (its /__hub reply) or something else ({})
+// what answers on a port: nothing (null), a spec agent v2 server (its /__hub reply) or something else ({})
 const hubAt = (port: number, query = '') => new Promise<any>(ok => {
   const r = request({ host: '127.0.0.1', port, path: `/__hub${query}`, timeout: 800 }, up => { let s = ''; up.on('data', x => s += x); up.on('end', () => { try { ok(JSON.parse(s)); } catch { ok({}); } }); });
   r.on('error', () => ok(null)); r.on('timeout', () => { r.destroy(); ok({}); }); r.end();
@@ -131,10 +131,10 @@ if (!arg('port')) {
   const ports = Array.from({ length: LAST_PORT - FIRST_PORT + 1 }, (_, i) => FIRST_PORT + i);
   const seen = await Promise.all(ports.map(async p => ({ p, hub: await hubAt(p) })));
   // a server already running here takes over: it is told the run plan, and this start ends
-  const found = seen.find(x => x.hub?.casebook && (x.hub.lan || !lan));
+  const found = seen.find(x => (x.hub?.spec_agent_v2 || x.hub?.casebook) && (x.hub.lan || !lan));
   if (found) {
     if (cli && (arg('plan') || arg('plan-draft'))) await hubAt(found.p, `?${new URLSearchParams({ feature: cli.feature, platform: cli.platform, plan: arg('plan') ?? '', planDraft: arg('plan-draft') ?? '' })}`);
-    console.log(`Casebook pages are already running: http://127.0.0.1:${found.p}${cli ? `${base(cli)}/cases/` : '/'}`);
+    console.log(`Spec Agent v2 pages are already running: http://127.0.0.1:${found.p}${cli ? `${base(cli)}/cases/` : '/'}`);
     if (found.hub.lan) { for (const l of lanLines(found.p)) console.log(l); if (found.hub.passcode) console.log(`  Passcode for other computers: ${found.hub.passcode}`); }
     if (arg('passcode') && arg('passcode') !== found.hub.passcode) console.log('  --passcode ignored: the running server keeps its own. Stop it and start again to change it.');
     process.exit(0);
@@ -239,9 +239,9 @@ if (existsSync(LIBRARY)) watch(LIBRARY, { recursive: true }, debounce(1500, LIBR
 process.on('exit', stop);
 for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(s, () => process.exit(0));
 
-// The tab bar goes in right after <body>; window.CASEBOOK tells each page where the others are, so they can link, and
+// The tab bar goes in right after <body>; window.SPEC_AGENT_V2 tells each page where the others are, so they can link, and
 // which language to show. The bar is the same on every page and holds the one language switch (user, 2026-10-28):
-// the choice is kept per browser (localStorage casebook-lang) and sent to the page as a `casebook-lang` event, so the
+// the choice is kept per browser (localStorage spec-agent-v2-lang) and sent to the page as a `spec-agent-v2-lang` event, so the
 // pages drop their own switches when served here (their static .html files keep them).
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const tx = (en: string, zh: string) => `<span data-en="${esc(en)}" data-zh="${esc(zh)}">${esc(en)}</span>`;
@@ -296,22 +296,22 @@ const atLink = (r: Ref) => existsSync(join(tableDir(r.feature, r.platform), 'at'
 const tabBar = (r: Ref, current: string, version = '', gone = false) => {
   const links = Object.fromEntries(defs.filter(d => !problem(d, r)).map(d => [d.id, `${base(r)}/${d.path}/`]));
   const path = defs.find(d => d.id === current)!.path;
-  return `${barCss}<nav class="cb-tabs" aria-label="Casebook pages"><a class="cb-home" href="/?prod=${encodeURIComponent(r.feature.split('/')[0])}&amp;plat=${encodeURIComponent(r.platform)}">${tx('All features', '全部功能')}</a><b>${esc(r.feature)}</b><span class="cb-sep"></span>${defs.map(d => tabHtml(d, r, current)).join('')}${atLink(r)}<button type="button" class="cb-upd" hidden>${current === 'review' ? tx('Files changed · Reload (unsaved edits are lost)', '檔案已更新 · 重新載入（未儲存的修改會遺失）') : tx('Updated · Reload', '已更新 · 重新載入')}</button><span class="cb-note">${shareNote()}</span>${platformSwitch(r, path)}<span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
-<script>(()=>{let l='en';try{if(localStorage.getItem('casebook-lang')==='zh')l='zh'}catch(e){}
-window.CASEBOOK=Object.assign(${JSON.stringify({ pages: links, current })},{lang:l});
+  return `${barCss}<nav class="cb-tabs" aria-label="Spec Agent v2 pages"><a class="cb-home" href="/?prod=${encodeURIComponent(r.feature.split('/')[0])}&amp;plat=${encodeURIComponent(r.platform)}">${tx('All features', '全部功能')}</a><b>${esc(r.feature)}</b><span class="cb-sep"></span>${defs.map(d => tabHtml(d, r, current)).join('')}${atLink(r)}<button type="button" class="cb-upd" hidden>${current === 'review' ? tx('Files changed · Reload (unsaved edits are lost)', '檔案已更新 · 重新載入（未儲存的修改會遺失）') : tx('Updated · Reload', '已更新 · 重新載入')}</button><span class="cb-note">${shareNote()}</span>${platformSwitch(r, path)}<span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<script>(()=>{let l='en';try{if(localStorage.getItem('spec-agent-v2-lang')==='zh')l='zh'}catch(e){}
+window.SPEC_AGENT_V2=Object.assign(${JSON.stringify({ pages: links, current })},{lang:l});
 const n=document.currentScript.previousElementSibling,b=getComputedStyle(document.body),t=parseFloat(b.paddingTop)||0;
 // the pages pad their bodies differently: pull the bar over that padding so it spans the window the same way on each
 n.style.margin=\`\${-t}px -\${b.paddingRight} \${t?18:0}px -\${b.paddingLeft}\`;
 const show=v=>{n.querySelectorAll('[data-zh]').forEach(e=>e.textContent=e.dataset[v]);n.querySelectorAll('.cb-lang button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===v)))};
 show(l);
 // live updates: on a newer /__stamp the page asks __check whether what it shows changed, and only then a page that set
-// CASEBOOK.onData (every page but Cases) gets the new data and redraws in place inside CASEBOOK.quiet(), where each
+// SPEC_AGENT_V2.onData (every page but Cases) gets the new data and redraws in place inside SPEC_AGENT_V2.quiet(), where each
 // innerHTML write becomes a patch of only the nodes that differ (filters, open items, scroll, focus and loaded images
 // stay; SVG is drawn as before); Cases (unsaved edits) shows the Reload button. New page code (a
 // scripts change) shows the button too, and reloads a hidden tab other than Cases.
 // this table's place on the navigation page: Recent, and the tab it opens on
-try{const k='casebook-seen',m=JSON.parse(localStorage.getItem(k)||'{}');m[${JSON.stringify(base(r))}]={path:${JSON.stringify(path)},at:Date.now()};localStorage.setItem(k,JSON.stringify(m))}catch(e){}
-const C=CASEBOOK,u=n.querySelector('.cb-upd'),cur=${JSON.stringify(current)},F=${JSON.stringify(r.feature)};let d0=${stampOf(r.feature)},c0=${codeStamp},v=${JSON.stringify(version)},gone=${gone},busy=0,again=0,later=0,stale=0;u.onclick=()=>location.reload();
+try{const k='spec-agent-v2-seen',m=JSON.parse(localStorage.getItem(k)||'{}');m[${JSON.stringify(base(r))}]={path:${JSON.stringify(path)},at:Date.now()};localStorage.setItem(k,JSON.stringify(m))}catch(e){}
+const C=SPEC_AGENT_V2,u=n.querySelector('.cb-upd'),cur=${JSON.stringify(current)},F=${JSON.stringify(r.feature)};let d0=${stampOf(r.feature)},c0=${codeStamp},v=${JSON.stringify(version)},gone=${gone},busy=0,again=0,later=0,stale=0;u.onclick=()=>location.reload();
 const H=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),XH='http://www.w3.org/1999/xhtml';
 const same=(o,m)=>o.nodeType===m.nodeType&&(o.nodeType!==1||o.tagName===m.tagName&&o.id===m.id);
 const sync=(a,b)=>{let i=0;for(const m of [...b.childNodes]){const o=a.childNodes[i];
@@ -347,17 +347,17 @@ addEventListener('visibilitychange',async()=>{if(document.hidden)return;if(stale
 // also reads /__stamp once, for what it missed meanwhile (user, 2026-11-09: pages had to be left and entered again).
 // A tab put to sleep while still waiting for the lock leaves the queue too (abort), so the lock never goes to a tab
 // that cannot open the connection; freeze and resume are fired at document.
-if(navigator.locks&&window.BroadcastChannel){const bc=new BroadcastChannel('casebook-stamps');bc.onmessage=e=>got(e.data);let es=null,free=null,wait=null;
-  const hold=()=>{if(free||wait)return;const ac=new AbortController();wait=ac;navigator.locks.request('casebook-events',{signal:ac.signal},()=>new Promise(r=>{wait=null;free=()=>{free=null;es&&es.close();es=null;r()};es=new EventSource('/__events');es.onmessage=e=>{const s=JSON.parse(e.data);bc.postMessage(s);got(s)}})).catch(()=>{if(wait===ac)wait=null})};
+if(navigator.locks&&window.BroadcastChannel){const bc=new BroadcastChannel('spec-agent-v2-stamps');bc.onmessage=e=>got(e.data);let es=null,free=null,wait=null;
+  const hold=()=>{if(free||wait)return;const ac=new AbortController();wait=ac;navigator.locks.request('spec-agent-v2-events',{signal:ac.signal},()=>new Promise(r=>{wait=null;free=()=>{free=null;es&&es.close();es=null;r()};es=new EventSource('/__events');es.onmessage=e=>{const s=JSON.parse(e.data);bc.postMessage(s);got(s)}})).catch(()=>{if(wait===ac)wait=null})};
   const drop=()=>{if(wait){wait.abort();wait=null}free&&free()};
   addEventListener('pagehide',drop);document.addEventListener('freeze',drop);addEventListener('pageshow',e=>{if(e.persisted)hold()});document.addEventListener('resume',hold);hold()}
 else setInterval(async()=>{let s;try{s=await(await fetch('/__stamp',{cache:'no-store'})).json()}catch(e){return}got(s)},3000);
-n.querySelectorAll('.cb-lang button').forEach(x=>x.onclick=()=>{const v=x.dataset.l;if(v===CASEBOOK.lang)return;CASEBOOK.lang=v;try{localStorage.setItem('casebook-lang',v)}catch(e){}show(v);dispatchEvent(new CustomEvent('casebook-lang',{detail:v}))});})();</script>`;
+n.querySelectorAll('.cb-lang button').forEach(x=>x.onclick=()=>{const v=x.dataset.l;if(v===SPEC_AGENT_V2.lang)return;SPEC_AGENT_V2.lang=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}show(v);dispatchEvent(new CustomEvent('spec-agent-v2-lang',{detail:v}))});})();</script>`;
 };
 // What a page shows, for __check: its data.json (pages that redraw in place) or its HTML (the others), less the build time
 const versionOf = (text: string) => createHash('sha1').update(text.replace(/"(built_at|generated)":"[^"]*"/g, '')).digest('hex').slice(0, 16);
 const fetchChild = (c: Child, path: string) => new Promise<{ status: number; body: string }>((ok, fail) => {
-  const r = request({ host: '127.0.0.1', port: c.port, path, headers: { 'x-casebook-stamp': String(stampOf(c.ref.feature)) } }, up => {
+  const r = request({ host: '127.0.0.1', port: c.port, path, headers: { 'x-spec-agent-v2-stamp': String(stampOf(c.ref.feature)) } }, up => {
     const c: Buffer[] = []; up.on('data', x => c.push(x)); up.on('end', () => ok({ status: up.statusCode ?? 0, body: Buffer.concat(c).toString('utf8') }));
   });
   r.on('error', fail); r.end();
@@ -505,7 +505,7 @@ async function signIn(req: import('node:http').IncomingMessage, res: import('nod
   res.writeHead(303, { location: next, 'set-cookie': `${COOKIE}=${session}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${30 * 86_400}` }); res.end();
 }
 // One failed request must not take the pages down for everyone: a file read mid-write ends in an error page
-const failed = (res: import('node:http').ServerResponse, e: any) => { console.error(e); if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }); res.end(`Casebook pages: ${e?.message ?? e}. Reload to try again.`); };
+const failed = (res: import('node:http').ServerResponse, e: any) => { console.error(e); if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }); res.end(`Spec Agent v2 pages: ${e?.message ?? e}. Reload to try again.`); };
 const server = createServer((req, res) => { handle(req, res).catch(e => failed(res, e)); });
 async function handle(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const url = req.url ?? '/';
@@ -530,14 +530,14 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
     res.write(`retry: 3000\ndata: ${stamps()}\n\n`); listeners.add(res); req.on('close', () => listeners.delete(res)); return;
   }
-  // a second `pages.ts` asks whether this is a casebook server, and hands over the run plan it was given
+  // a second `pages.ts` asks whether this is a spec agent v2 server, and hands over the run plan it was given
   if (url.startsWith('/__hub')) {
     const q = new URL(url, 'http://x').searchParams, feature = q.get('feature'), platform = q.get('platform');
     if (feature && platform && isLocal(req.socket.remoteAddress)) {
       assertIds(feature, platform); plans.set(`${feature}|${platform}`, { md: q.get('plan') || undefined, draft: q.get('planDraft') || undefined });
       const c = children.get(`plan|${feature}|${platform}|`); if (c) stopChild(c);
     }
-    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ casebook: true, lan, live: live().map(c => c.key), ...(passcode && isLocal(req.socket.remoteAddress) ? { passcode } : {}) })); return;
+    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ spec_agent_v2: true, lan, live: live().map(c => c.key), ...(passcode && isLocal(req.socket.remoteAddress) ? { passcode } : {}) })); return;
   }
   if (url === '/settings' || url === '/settings/') { if (url === '/settings') { res.writeHead(301, { location: '/settings/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, settingsPage(isLocal(req.socket.remoteAddress))); return; }
   if (url === '/settings/seat' && req.method === 'POST') { await saveSeat(req, res); return; }
@@ -588,7 +588,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   // the restarted one instead of failing with 502 (Windows, user, 2026-11-09); a Save is never sent twice.
   const forward = (again: boolean): void => {
   const used = c.proc;
-  const fwd = request({ host: '127.0.0.1', port: c.port, path: m[5], method: req.method, headers: { ...req.headers, host: `127.0.0.1:${c.port}`, 'x-casebook-stamp': String(stampOf(ref.feature)) } }, up => {
+  const fwd = request({ host: '127.0.0.1', port: c.port, path: m[5], method: req.method, headers: { ...req.headers, host: `127.0.0.1:${c.port}`, 'x-spec-agent-v2-stamp': String(stampOf(ref.feature)) } }, up => {
     const html = /text\/html/.test(String(up.headers['content-type']));
     if (!html) {
       if (!gz(req) || !textType(up.headers['content-type']) || up.headers['content-encoding']) { res.writeHead(up.statusCode ?? 502, up.headers); up.pipe(res); return; }
@@ -629,7 +629,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
 const host = lan ? '0.0.0.0' : '127.0.0.1';
 server.on('error', (e: any) => { if (e.code === 'EADDRINUSE' && port < LAST_PORT) { port++; server.listen(port, host); } else throw e; });
 server.on('listening', () => {
-  console.log(`Casebook pages: http://127.0.0.1:${port}/  — Ctrl+C to stop`);
+  console.log(`Spec Agent v2 pages: http://127.0.0.1:${port}/  — Ctrl+C to stop`);
   if (cli) console.log(`  ${cli.feature} / ${cli.platform}: http://127.0.0.1:${port}${base(cli)}/cases/`);
   if (!lan) return;
   for (const l of lanLines(port)) console.log(l);

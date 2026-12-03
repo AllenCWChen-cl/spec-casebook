@@ -1653,7 +1653,7 @@ TC-079,資料來源,"1. PowerDirector 已用測試帳號登入
 步驟 3–7：App 不會閃退或卡住，每個開啟的面板都能用「Got it」關閉
 步驟 9：恢復連線後，Time Lapse 的面板在「Recommendation」下顯示「Visible Sky」和「Cityscape or Landscape」，在「Avoid」下顯示「Portrait as Subject」、「Indoor Close-up」和「Extreme Close-up」，每項都有圖片
 步驟 4 和 6：沒有任何規格寫到連不上 CMS 時面板要顯示什麼（Q-4），所以任何結果都不算 Pass：記為 Fail（question）交給 PM",P2,"R-014, R-012; REQ-009",Q-4 的離線部分：先載入一個面板，之後才斷網。手機沒有行動網路（device-android.ts wifi off）。Time Lapse 的圖片如果在前面的列載入過，可能還會顯示：要註明。這是真的斷網；不管發生什麼事，步驟 8 都要把 Wi-Fi 打開。,新增,REQ-009：Q-4 — 之前沒有任何一列在斷網後重開已載入的面板，或開啟一個新的面板（R-014）
-TC-076,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.casebook/android/apks/<build>/`（就是這次執行安裝的那個）
+TC-076,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.spec-agent-v2/android/apks/<build>/`（就是這次執行安裝的那個）
 2. `mui.json` 列出這個功能的字串資源（`android_prefixes`：cine_story_view_photo_tips, cine_story_photo_tips_description）","1. 執行 `node scripts/mui-strings.ts pdr/cinematic-reel-recommendation --apk <build dir> --out <run dir>/mui`
 2. 逐一語言把 `mui-strings.json` 裡的每個字串和它的英文對照著讀
 3. 在同一份 dump 裡找出面板標題和按鈕的資源（「Recommendation」、「Avoid」、「Got it」：共用資源，字太短，引號比對抓不到），也一起讀","1. 26 種語言（CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR）的標籤「View photo tips」和句子「For best results with the %1$s template, follow this advice:」都有自己的翻譯：沒有一個顯示英文預設（build 2611231 兩者都沒翻：晶片和句子仍是英文的話就是 DRA262611P0290（Q-2）：引用它，不要重開）

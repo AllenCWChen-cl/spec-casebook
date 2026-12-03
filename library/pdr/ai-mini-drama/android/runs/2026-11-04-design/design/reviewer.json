@@ -1244,8 +1244,8 @@
    "missing:I2778:128897;1902:90188": {
     "verdict": "bug",
     "severity": "major",
-    "note": "The 「More ideas」 chip under the character slots is missing; the casebook also expects 「More ideas +」 at this stage.",
-    "note_zh": "角色欄位下方的「More ideas」選項不見；casebook 也預期此階段有「More ideas +」。"
+    "note": "The 「More ideas」 chip under the character slots is missing; the spec agent v2 also expects 「More ideas +」 at this stage.",
+    "note_zh": "角色欄位下方的「More ideas」選項不見；spec agent v2 也預期此階段有「More ideas +」。"
    },
    "colour:I2778:128893;2620:59766": {
     "verdict": "bug",

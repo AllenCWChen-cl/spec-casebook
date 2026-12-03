@@ -9,7 +9,7 @@ A QR is the tester's answer on a TR: one Standard Report per tester per round, o
 eBug, plus a free-text summary. Saving it changes the TR's verify list (Pass / Fail / Not yet verified) and can move
 each eBug's workflow, so it is filed only after the tester approves the exact text.
 
-**No comments on existing tickets still holds** (`ebug-tr-filer/references/casebook-overlay.md` rule 6): a QR is the
+**No comments on existing tickets still holds** (`ebug-tr-filer/references/spec-agent-v2-overlay.md` rule 6): a QR is the
 one sanctioned way to report results on existing eBugs, and only when the user asks for it in chat. Never add eBug
 comments, reopen tickets or edit a QR to "fix" something after saving (every save can append to every linked bug); a
 correction is a new request.
@@ -69,7 +69,7 @@ through `ebug-tr-filer` only if the user asks).
    page as a 900 px JPEG copy and prints `✗ images not found` for a missing file: fix the draft and render again.
    Before showing it, check in the page that every image loaded (`[...document.querySelectorAll('.imgs img')]` all
    `complete` with `naturalWidth > 0`, after setting `loading = 'eager'`), look at every image yourself, and look at
-   the page at about 1100 px and 375 px (spec-casebook `references/page-checks.md`). The user changes verdicts or
+   the page at about 1100 px and 375 px (spec-agent-v2 `references/page-checks.md`). The user changes verdicts or
    Reasons there and pastes **Copy decisions** back, or approves in chat. Apply the changes to the draft, re-run
    step 2 and get the changed rows approved again. Nothing goes to ECL before a clear "file it" on this exact
    revision. Stop the server once the QR is filed.

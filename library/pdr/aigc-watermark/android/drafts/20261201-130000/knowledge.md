@@ -255,7 +255,7 @@ Each column is a first-layer button and the items under it are what that button 
 places: Video Enhance is under Video and PIP Video › Enhance, Cinematic Reel Creator under Global › AI Magic and
 Photo / PIP Photo › Effects. The newest dated tab is the reference. `node scripts/entry-points.ts pdr fetch` saves it
 and `node scripts/entry-points.ts pdr "<tool>"` lists one tool's places. The primary place gets the full table and every
-other place a UI pass (spec-casebook `analysis.md` pass 12). Launcher, AI Magic tab, Mine and banner entries are not in the sheet.
+other place a UI pass (spec-agent-v2 `analysis.md` pass 12). Launcher, AI Magic tab, Mine and banner entries are not in the sheet.
 
 The sheet marks platform-specific places and behaviours (user, 2026-11-27): 「(4/E IOS)」 and 「(iOS)」 are iOS only,
 「Android沒有」 / 「Andorid 沒有」 are not on Android, 「only Android」 / 「android only」 are Android only, and
@@ -369,11 +369,11 @@ Image to Video 5 s: Kling 4.0 70, Kling O3 25, Pixverse V6 20, Wan 3.0 50, Gemin
 1080p: Kling 4.0 70, Wan 3.0 50, Seedance 2.5 150, Seedance 2.0 40, Gemini Omni Flash 25, Happy Horse 1.1 40, Wan 2.7
 40, Veo 3.1 28, Kling O3 30. Video Edit by Chat Seedance 2.5 14 a second, Kling O3 5. Others as KP-091.
 
-### KP-138 AT suite folders are not casebook features by name (android, authority user, unverified)
+### KP-138 AT suite folders are not spec agent v2 features by name (android, authority user, unverified)
 PowerDirector Android's automated suite (Jenkins `PDR_Android_SFT`, ReportPortal project pdra, launch 「SFT」) groups
 its tests in top-level folders: 1_import, 2_timeline_editing, ai_anime_video, ai_art, ai_sketch, ai_video_upscaler,
 hq_denoise, image_to_video, music_room, sticker, talking_avatar, text_to_image, text_to_video, vip_benefits, bft.
-A folder is linked to a casebook table only when that table's tests were put there; a similar name is no match:
+A folder is linked to a spec agent v2 table only when that table's tests were put there; a similar name is no match:
 `ai_video_upscaler` is AI Video Upscaler, a different feature from AI Video Enhance (`pdr/video-enhance`).
 
 ### KP-157 Intro pages before the Launcher after a reset (android)

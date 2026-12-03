@@ -1,4 +1,4 @@
-// Holds every page to the shared components (user, 2026-12-03; spec-casebook references/page-checks.md › Shared
+// Holds every page to the shared components (user, 2026-12-03; spec-agent-v2 references/page-checks.md › Shared
 // components): links, lines of facts and icon buttons look the same on every page because they come from one place,
 // scripts/page-shared.css.tpl, and are never redrawn by a page for itself. It reads the page templates and builders:
 //   1. a page may place a shared .cb- class (margin, order, flex, alignment) but never restyle it;

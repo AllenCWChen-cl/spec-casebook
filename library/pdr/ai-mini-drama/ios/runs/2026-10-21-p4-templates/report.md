@@ -87,7 +87,7 @@ attempts (DRI261897P0006), so they also need the server fixed.
   3 not checkable (DRI261896P0047, P0049, P0035), 4 questions, Not raised table, reconciliation (O-1…O-8 all mapped).
   Generator `generators/ebugs.py`.
 - `upload/bodies.json` + staged JPEGs; `check_ebug_format.py` 0 errors, 0 warnings; `verify_ebug_drafts.py` fails only
-  the sheet-index checks the casebook overlay exempts. ECL dedupe read-only (`dedupe.txt`): 191 AI Mini Drama
+  the sheet-index checks the spec agent v2 overlay exempts. ECL dedupe read-only (`dedupe.txt`): 191 AI Mini Drama
   candidates, no likely duplicate.
 - Review page `20261021_eBug_review_AI-Mini-Drama-P4_16.9.0.html` (P23 layout, `generators/review.py`) — not published.
 

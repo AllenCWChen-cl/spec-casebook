@@ -209,7 +209,7 @@ TC-044,System Back,The Image to Video Recent page is open,Press system Back,My A
 TC-045,System Back,The Image to Video Recent page is in edit mode with one card ticked,Press system Back,"Edit mode closes as with 「Cancel」
 No task is deleted and every card keeps its tag",P3,R-070,Q-5: the spec draws only 「Cancel」; the row assumes Back acts like it.
 TC-046,System Back,The result page of a tagged task is open (TC-005 step 1),Press system Back,The Image to Video Recent page shows again with the card's tag unchanged,P3,R-070,
-TC-047,MUI,"1. The APK of the build under test in `~/.casebook/android/apks/<build>/` (the one installed for the run)
+TC-047,MUI,"1. The APK of the build under test in `~/.spec-agent-v2/android/apks/<build>/` (the one installed for the run)
 2. `mui.json` has no `android_prefixes` for this feature yet: the read takes the strings of three or more words this table quotes (the feature names and the notice)","1. Run `node scripts/mui-strings.ts pdr/recent-task-model-info --apk <build dir> --out <run dir>/mui`
 2. Read every string of `mui-strings.json` in each language against its English","1. Each of the 26 languages (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR) has its own text for every string read (「Image to Video」, 「Text to Video」, 「Text to Image」, 「Cinematic Reel Creator」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」): none shows the English default or another locale's text
 2. No string is left identical to English

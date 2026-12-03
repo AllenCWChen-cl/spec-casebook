@@ -148,7 +148,7 @@ body = f'''</style>
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">pdr-spec-casebook · PowerDirector Mobile for Android · eBug filing review</div>
+    <div class="eyebrow">pdr-spec-agent-v2 · PowerDirector Mobile for Android · eBug filing review</div>
     <h1>AI Video Enhance Android — round R1, batch 2 on 2611091: {len(entries)} cards ({ND} defects, {NPM} PM decisions)</h1>
     <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one, set file or hold, severity, owner and type, and add any context. Then use Copy decisions and paste the result back. {FILED_LINE} Batch 1 is filed ({DEF['first']} – {DEF['last']}) and nothing here repeats it. This batch follows the rules of 2026-11-11: visible defects that batch 1 held are filed, and every open question the run hit is filed to PM for a decision (BugBelong PM; UI for text, Functional for behaviour), one card per question; a question a ruling or ticket already answers is cited in the table below instead. Run now (with the 2026-11-11 paid reruns): {counts.get("Pass", 0)} Pass, {counts.get("Fail", 0)} Fail, {counts.get("Blocked", 0)} Blocked; every Fail and observation is mapped in the drafts file. TC-201 was withdrawn while drafting: a closed Android ticket (DRA242410-0142) made Back from Add Media go to the Launcher on purpose. Failure- and charge-related cards show their logcat excerpt under 「Log」.</p>
     <dl class="facts">
@@ -171,7 +171,7 @@ body = f'''</style>
       </label>
       <label for="tag">Source tag
         <input type="text" id="tag" class="pending" value="AIAgent">
-        <small>[AIAgent], as for every casebook batch.</small>
+        <small>[AIAgent], as for every spec agent v2 batch.</small>
       </label>
       <label for="tr">TRCode
         <input type="text" id="tr" class="pending" value="{G.TR}">

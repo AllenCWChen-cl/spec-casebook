@@ -291,7 +291,7 @@ def log_lines(t0, t1):
 
 
 def excerpt(n, iss, title, secs):
-    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Samsung SM-S9110 / Android 16, logcat of the app captured by the casebook run",
+    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Samsung SM-S9110 / Android 16, logcat of the app captured by the spec agent v2 run",
          "# Lines about generations, failures and the credit balance (shown only when it changes); tokens and IDs dropped.", ""]
     for label, t0, t1 in secs:
         got, _ = log_lines(t0, t1)
@@ -353,7 +353,7 @@ def main():
     w = L.append
     w(f"# AI Hair Color Custom (Android) — eBug drafts, round R1 (table v1), PhotoDirector {V} build {B}")
     w("")
-    w(f"**Source:** spec-casebook run `library/phd/ai-hair-color-custom/android/runs/2026-11-13-r1/` — round R1 of draft `drafts/20261112-100854` (table v1, {len(rows)} cases), 2026-11-13 10:05 → 11:19 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, a Free account (credits 1994 → 1916). Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
+    w(f"**Source:** spec-agent-v2 run `library/phd/ai-hair-color-custom/android/runs/2026-11-13-r1/` — round R1 of draft `drafts/20261112-100854` (table v1, {len(rows)} cases), 2026-11-13 10:05 → 11:19 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, a Free account (credits 1994 → 1916). Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
     w("")
     w("**Status:** nothing filed, uploaded or commented. TR: TR261111-0042 (user, 2026-11-13); its build 20.19.0.v202611111946 is versionCode 90201900, the build tested. ECL product 「PhotoDirector Mobile for Android」 (from the TR). Creator WILLY_WU and [AIAgent] prefilled from the Swipe Collage batch on the same TR.")
     w("")

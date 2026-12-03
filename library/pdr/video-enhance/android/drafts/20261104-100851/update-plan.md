@@ -2,7 +2,7 @@
 
 Rerun of the analysis on the same spec set (REQ-004) under the passes added on 2026-11-04: analysis.md pass 10
 (**a setting's values are variants**) and pass 11 (**twin and look-alike controls**), plus the new Design arrow
-3393-18071 and the board warnings. Rows come from the spec and the passes only (no spec agent cases were read).
+3393-18071 and the board warnings. Rows come from the spec and the passes only (no spec agent v1 cases were read).
 Rebuild: `node library/pdr/video-enhance/ios/drafts/20261104-100851/build-draft.ts` (both platforms), then
 `controls.ts` and `fill-controls.ts` in the same folder.
 

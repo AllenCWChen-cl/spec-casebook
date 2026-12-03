@@ -115,4 +115,4 @@ Knowledge: inbox I-044 – I-053 and the observations processed by a fresh subag
 KF-005/008, KF-006/KP-079, KF-007, KP-080 corrected; KF-010 – KF-015 and KP-167 – KP-177 added (the P0229 / P0342 /
 P0343 rulings as decisions, the refund sweep, the Storytelling 429); about 25 entries stamped verified on 2611301;
 inbox empty, `knowledge.ts --check` clean. Older run media trimmed: `2026-11-26-e1-entries` (1,003 files, 938 MB)
-moved to the Trash under `run-media-prune-20261202/pdr-spec-casebook/`; this run (complete) keeps its media.
+moved to the Trash under `run-media-prune-20261202/pdr-spec-agent-v2/`; this run (complete) keeps its media.

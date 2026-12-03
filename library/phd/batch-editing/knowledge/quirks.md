@@ -14,7 +14,7 @@ save, not per photo; the trigger count is unknown (RD). Tap 「Not Now」 and ca
 - source: run 2026-11-09-r1 O-18; run 2026-11-13-r3 R3-a, R3-c, R3-e · verified: 20.19.0 (90201900) (2026-11-13)
 
 Every batch save puts its photos first in the picker's 「All」 grid, so fixed tile positions (recipes such as
-`pick12.steps`) pick saved copies after a save. Pick from the 「Casebook」 album or re-read the grid. A screenshot
+`pick12.steps`) pick saved copies after a save. Pick from the 「Spec Agent v2」 album or re-read the grid. A screenshot
 written to /sdcard is media-scanned and shows in 「All」 too.
 
 ## KF-003 Adjustment slider scales (Batch Edit Room)

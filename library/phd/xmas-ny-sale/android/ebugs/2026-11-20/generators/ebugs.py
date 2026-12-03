@@ -196,7 +196,7 @@ def log_lines(pull, day, t0, t1):
 
 
 def excerpt(n, iss, title, secs):
-    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Samsung SM-A5560 / Android 15, logcat of the app captured by the casebook run",
+    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Samsung SM-A5560 / Android 15, logcat of the app captured by the spec agent v2 run",
          "# Times are PHONE time: the run moved the phone clock into the sale period. Campaign, Launcher icon, credit purchase and",
          "# server-query lines only; repeated lines kept once; tokens, purchase tokens and IDs dropped.", ""]
     for label, pull, day, t0, t1 in secs:
@@ -255,7 +255,7 @@ def main():
     w = Lx.append
     w(f"# Xmas & NY Sale (Android) — eBug drafts, round R1 (table v1), PhotoDirector {V} build {B}")
     w("")
-    w(f"**Source:** spec-casebook run `library/phd/xmas-ny-sale/android/runs/2026-11-20-r1/` — phase R1 of draft `drafts/20261120-152114` (table v1, {len(rows)} cases), 2026-11-20 15:56 → 17:12, Samsung Galaxy A55 (SM-A5560) / Android 15, Appium / UiAutomator2, Test Server, phone clock moved into the sale period (REQ-003). Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
+    w(f"**Source:** spec-agent-v2 run `library/phd/xmas-ny-sale/android/runs/2026-11-20-r1/` — phase R1 of draft `drafts/20261120-152114` (table v1, {len(rows)} cases), 2026-11-20 15:56 → 17:12, Samsung Galaxy A55 (SM-A5560) / Android 15, Appium / UiAutomator2, Test Server, phone clock moved into the sale period (REQ-003). Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
     w("")
     w("**Status:** nothing filed, uploaded or commented. No TR was named for this run; ECL product 「PhotoDirector Mobile for Android」. Creator WILLY_WU, [AIAgent], API — from the newest filed PHD Android batch (AI Hair Color Custom 2026-11-18-r2, TR261111-0042; no filed batch for this feature yet): confirm, and confirm the TR names build 20.19.0 (90201901).")
     w("")

@@ -65,7 +65,7 @@ const S3 = [{ id: '1:30', parent: '1:1', type: 'FRAME', name: 'Orphan', abs: [80
 const S4 = [{ id: '1:40', parent: '1:1', type: 'FRAME', name: 'Home_empty', abs: [0, 900, 375, 812] }];
 const S5 = [{ id: '2:50', parent: '2:1', type: 'FRAME', name: 'Island', abs: [3000, 0, 375, 812] }];
 const SCREENS = [S1[0], S2[0], S3[0], S4[0]].map(s => ({ board: '1:1', id: s.id, name: s.name, box: s.abs, abs: s.abs })).concat({ board: '2:1', id: '2:50', name: 'Island', box: S5[0].abs, abs: S5[0].abs });
-// the Design's flow arrows: Home's Start → offline (the casebook traces it too), offline's Try again → Orphan
+// the Design's flow arrows: Home's Start → offline (the spec agent v2 traces it too), offline's Try again → Orphan
 const ARROWS = [{ board: '1:1', id: '1:98', path: [[200, 610], [420, 100]], from: '1:10', control: '1:15', to: '1:20', kind: 'flow' },
   { board: '1:1', id: '1:97', path: [[500, 200], [820, 100]], from: '1:20', control: { id: '1:23', name: 'next' }, to: '1:30', kind: 'flow' }];
 
@@ -164,7 +164,7 @@ test('plan: each screen gets the row that reaches it, or no route', () => {
   assert.equal(by('1:10').route.fit, 'high');
   assert.equal(by('1:20').route.case, 'TC-002');
   assert.equal(by('1:20').route.how, 'arrow');
-  // no row reaches these: the Design's own arrows do, marked as gaps in the casebook table
+  // no row reaches these: the Design's own arrows do, marked as gaps in the spec agent v2 table
   assert.equal(by('1:30').route.how, 'figma'); assert.equal(by('1:30').route.fit, 'path'); assert.equal(by('1:30').gap, true);
   assert.deepEqual(by('1:30').route.steps.map((x: any) => x.screen), ['Home', 'Error_offline']);
   assert.equal(by('1:30').route.steps[0].control, 'btn_start');
@@ -188,11 +188,11 @@ test('plan: a row whose Notes name a frame the inventory lacks reaches it (cited
   } finally { writeFileSync(csv, was); assert.equal(design('plan').status, 0); }
 });
 
-test('plan on its own: no casebook table, the Design arrows are the route', () => {
+test('plan on its own: no spec agent v2 table, the Design arrows are the route', () => {
   const r = run('design.ts', [F, 'android', 'plan']);
   assert.equal(r.status, 0, r.out);
   const plan = read(join(FEAT, 'android', 'design', 'plan.json')), by = (id: string) => plan.screens.find((s: any) => s.id === id);
-  assert.equal(plan.casebook, false);
+  assert.equal(plan.spec_agent_v2, false);
   assert.equal(by('1:10').route.fit, 'entry');
   assert.equal(by('1:20').route.action, 'Home › btn_start');
   assert.equal(by('1:30').route.steps.length, 2);
@@ -515,7 +515,7 @@ test('page: statuses, the newest capture per screen, and the app image', () => {
   rmSync(out);
 });
 
-// ---- automatic captures during a casebook run (lib/design-watch.ts) -------------------------------------------------
+// ---- automatic captures during a spec agent v2 run (lib/design-watch.ts) -------------------------------------------------
 // the plain panel (the row's screen) holds every short text of the tooltip frame: with the tooltip's own line on the
 // phone the panel is not taken from it (2026-11-19), the tooltip is; without it, the panel is
 test('watch: a screen covered by another is not taken while that one\'s own line shows', async () => {
@@ -625,7 +625,7 @@ test('figma-source: scope.json records the list, boards read and ids not found',
   assert.deepEqual(sc.missing, [{ id: '9:9', plan: 'plan-1-1.json', error: 'node not found' }]);
 });
 
-test('source gaps: a Design board the casebook inventories but the read lacks stops the check until read or excluded', () => {
+test('source gaps: a Design board the spec agent v2 inventories but the read lacks stops the check until read or excluded', () => {
   writeOut(); rmSync(join(OUT, 'summary.json'), { force: true });
   const inv = join(EX, 'figma-inventory-d9.json');
   put(inv, { file: 'KEY123', group: 'd9', boards: [['1:1', 'Board', 0, 0, 1200, 1712], ['3:1', '1016_New board', 0, 2000, 800, 812]] });
@@ -665,7 +665,7 @@ test('source gaps: a region board is read once every board inside its box merged
   writeOut();
 });
 
-test('figma-source merge: an incomplete board leaves no stale board file, and a casebook board not planned is named', () => {
+test('figma-source merge: an incomplete board leaves no stale board file, and a spec agent v2 board not planned is named', () => {
   writeOut();
   const resp = join(EX, 'figma-source', 'design', 'responses');
   rmSync(resp, { recursive: true, force: true });
@@ -734,14 +734,14 @@ test('figma-source: board images live in the shared folder, are size-checked and
   put(plan, JSON.stringify({ mode: 'plan', page: ['0:1', 'UI'], read_at: '2026-01-02T00:00:00Z', boards: [{ id: '1:1', name: 'Board', hash: 'abc', box: [0, 0, 1200, 1712] }], chunks: [], missing: [] }));
   const ch = run('figma-source.ts', [F, 'calls', 'chunks', 'design']);
   assert.match(ch.out, /0 screenshot\(s\).*1 board image\(s\) already current/s);
-  // a board the casebook captured (no source_hash) is current while its hash matches figma-hashes.json
+  // a board the spec agent v2 captured (no source_hash) is current while its hash matches figma-hashes.json
   put(join(shared, 'shots.json'), { 'board.png': { board: '1:1', group: 'd1', hash: 'cb1', captured_at: '2026-01-01T00:00:00Z' } });
   put(join(EX, 'figma-hashes.json'), { boards: { '1:1': { hash: 'cb1' } }, files: {} });
   assert.match(run('figma-source.ts', [F, 'calls', 'chunks', 'design']).out, /already current/);
   put(join(EX, 'figma-hashes.json'), { boards: { '1:1': { hash: 'cb2' } }, files: {} });
   assert.match(run('figma-source.ts', [F, 'calls', 'chunks', 'design']).out, /1 screenshot\(s\)/);
   assert.equal(read(join(calls, 'todo.json')).screenshots[0].save_to, 'library/zztest/design-fixture/specs/2026-01-01/extracted/figma/board.png', 'saved over the shared image');
-  // a board this read saw under another fingerprint changed since: the casebook's image is not trusted, even if its
+  // a board this read saw under another fingerprint changed since: the spec agent v2's image is not trusted, even if its
   // own (older) check still matches
   put(join(EX, 'figma-hashes.json'), { boards: { '1:1': { hash: 'cb1' } }, files: {} });
   put(join(EX, 'figma-source', 'design', 'hashes.json'), { '1:1': { hash: 'old', read_at: '2026-01-01T00:00:00Z', name: 'Board', nodes: 1 } });
@@ -775,7 +775,7 @@ test('figma-source chunks: small boards share batch calls, instance-free boards 
   run('figma-source.ts', [F, 'calls', 'chunks', 'design']);
   const saves = read(join(calls, 'todo.json')).screenshots.filter((x: any) => x.nodeId.startsWith('5:')).map((x: any) => x.save_to.split('/').pop());
   assert.deepEqual(saves, ['same.png', 'same-5-2.png']);
-  // an image the casebook cut from a larger render for this very board (box: it holds what is drawn over it) is never
+  // an image the spec agent v2 cut from a larger render for this very board (box: it holds what is drawn over it) is never
   // the save target: a node render would lose those marks (2026-11-12, video-enhance)
   const cut = read(join(shared, 'shots.json')); cut['same.png'] = { board: '5:1', group: 'd', hash: 'old', box: [0, 0, 375, 812], captured_at: '2026-01-01T00:00:00Z' };
   put(join(shared, 'shots.json'), cut);
@@ -802,7 +802,7 @@ test('figma-source: save refuses a return older than its call', () => {
   const proj = join(home, '.claude', 'projects', ROOT.replace(/[^A-Za-z0-9]/g, '-'));
   const ret = JSON.stringify({ mode: 'plan', boards: [], chunks: [], missing: [] });
   const transcript = (at: string) => [
-    { timestamp: at, message: { content: [{ type: 'tool_use', id: 'u1', name: 'mcp__figma-design__use_figma', input: { description: 'casebook figma-source design plan-9-9' } }] } },
+    { timestamp: at, message: { content: [{ type: 'tool_use', id: 'u1', name: 'mcp__figma-design__use_figma', input: { description: 'spec agent v2 figma-source design plan-9-9' } }] } },
     { timestamp: at, message: { content: [{ type: 'tool_result', tool_use_id: 'u1', content: [{ type: 'text', text: ret }] }] } },
   ].map(x => JSON.stringify(x)).join('\n') + '\n';
   put(join(proj, 's.jsonl'), transcript(new Date(Date.now() - 3600_000).toISOString()));

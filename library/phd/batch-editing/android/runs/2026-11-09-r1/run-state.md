@@ -16,7 +16,7 @@ R1-a done (26: 22 Pass, 2 Fail defect copy TC-012 toast / TC-018 「Adjustments�
 ### 2026-11-10T01:26:16.956Z · next TC-048 (R1-c)
 {"Pass":54,"Fail":4,"Blocked":11,"Not run":92}
 
-R1-b done (34: 31 Pass, 2 Fail: TC-037 defect no ‹ at the Crop & Rotate room's top left (R-050), TC-062 question one Undo after 3:2+All leaves photo 1's own 3:2; 1 Blocked TC-155 defect (no ‹ to tap)). Tier Premium (Mine 「Hello VIP!」 at segment start), credits 2000, nothing generated. Phone in Batch Edit Room with 3 photos (stand-ins ① ④ ③ from All, Casebook album not in the picker list; ① ② ③ ④ are the first four tiles of All) on the main screen, no edits applied (room ✕). Logs pulled to logs/R1-b-20261110-092551 and sliced; logcat capture restarted (pid 16568). Observations O-4 – O-6 added (size labels / 2560 px cap, lbl Discard taps the title: use tapif). Nothing half-done.
+R1-b done (34: 31 Pass, 2 Fail: TC-037 defect no ‹ at the Crop & Rotate room's top left (R-050), TC-062 question one Undo after 3:2+All leaves photo 1's own 3:2; 1 Blocked TC-155 defect (no ‹ to tap)). Tier Premium (Mine 「Hello VIP!」 at segment start), credits 2000, nothing generated. Phone in Batch Edit Room with 3 photos (stand-ins ① ④ ③ from All, Spec Agent v2 album not in the picker list; ① ② ③ ④ are the first four tiles of All) on the main screen, no edits applied (room ✕). Logs pulled to logs/R1-b-20261110-092551 and sliced; logcat capture restarted (pid 16568). Observations O-4 – O-6 added (size labels / 2560 px cap, lbl Discard taps the title: use tapif). Nothing half-done.
 
 ### 2026-11-10T02:18:30.418Z · next TC-069 (R1-d)
 {"Pass":65,"Fail":8,"Blocked":11,"Not run":77}

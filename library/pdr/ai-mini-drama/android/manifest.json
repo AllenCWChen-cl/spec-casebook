@@ -2,9 +2,9 @@
   "feature": "pdr/ai-mini-drama",
   "platform": "android",
   "title": "AI Mini Drama",
-  "version": 14,
-  "approved_at": "2026-11-26T00:47:48.991Z",
-  "draft": "20261125-190000",
+  "version": 15,
+  "approved_at": "2026-12-03T09:27:54.901Z",
+  "draft": "edit-20261203-172754",
   "spec_folder": "specs/2026-10-21-2",
   "spec_files": [
     {
@@ -148,6 +148,15 @@
       "approved_at": "2026-11-26T00:47:48.991Z",
       "spec_set_sha256": "2f6431b706887ce2d0ef09f2a20fff26b303e4b2b09bf5378ed4382cd68808fd",
       "draft": "20261125-190000",
+      "cases": 532,
+      "csv": "history/v14.csv",
+      "requirements": "history/v14-requirements.md"
+    },
+    {
+      "version": 15,
+      "approved_at": "2026-12-03T09:27:54.901Z",
+      "spec_set_sha256": "2f6431b706887ce2d0ef09f2a20fff26b303e4b2b09bf5378ed4382cd68808fd",
+      "draft": "edit-20261203-172754",
       "cases": 532,
       "csv": "cases.csv",
       "requirements": "requirements.md"

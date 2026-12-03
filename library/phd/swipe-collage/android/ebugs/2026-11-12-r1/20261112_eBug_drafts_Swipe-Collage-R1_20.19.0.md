@@ -1,6 +1,6 @@
 # Swipe Collage (Android) — eBug drafts, run R1 (table v3), PhotoDirector 20.19.0 build 90201900
 
-**Source:** spec-casebook run `library/phd/swipe-collage/android/runs/2026-11-12-r1/` — phase R1 of draft `drafts/20261112-094820` (table v3, 187 rows), 2026-11-12 on Samsung Galaxy S23 (SM-S9110, Android 16) through Appium / UiAutomator2, Test Server; Free for R1-a, R1-b, R1-g, R1-h, Premium through the debug switch for R1-c – R1-f. Tally: 89 Pass, 76 Fail, 22 Blocked, 0 Not run.
+**Source:** spec-agent-v2 run `library/phd/swipe-collage/android/runs/2026-11-12-r1/` — phase R1 of draft `drafts/20261112-094820` (table v3, 187 rows), 2026-11-12 on Samsung Galaxy S23 (SM-S9110, Android 16) through Appium / UiAutomator2, Test Server; Free for R1-a, R1-b, R1-g, R1-h, Premium through the debug switch for R1-c – R1-f. Tally: 89 Pass, 76 Fail, 22 Blocked, 0 Not run.
 
 **Status:** nothing filed, uploaded or commented. No batch of this feature has been filed, so the review page offers Creator WILLY_WU, [AIAgent], API (newest PHD Android batch, phd/cutout 2026-11-10-r1) and TRCode TR261111-0042 (user, 2026-11-12). Dedupe: see `dedupe.txt` (Android pool only, dedupe per OS).
 

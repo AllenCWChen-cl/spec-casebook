@@ -1,6 +1,6 @@
 # Deduping and calibrating
 
-Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/casebook-overlay.md` first). Run before any review page (hard precondition 5).
+Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/spec-agent-v2-overlay.md` first). Run before any review page (hard precondition 5).
 
 ### Dedupe by API — do this first
 

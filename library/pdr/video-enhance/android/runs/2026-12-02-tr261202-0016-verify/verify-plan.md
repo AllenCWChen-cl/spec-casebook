@@ -12,7 +12,7 @@ bug and RD's Solution name; font weights from view data (debuggable build), size
 ## Setup (segment 0, before any bug)
 
 1. Download the TR's build `16.9.0.2612021` from its OneDrive link (no ask; name + size in chat, MD5 checked) into
-   `~/.casebook/android/apks/`. Keep the two newest builds there.
+   `~/.spec-agent-v2/android/apks/`. Keep the two newest builds there.
 2. Install over each phone **without uninstall**, matching what is installed now (all three are on 2611301):
    | Phone | Installed now | Install |
    | --- | --- | --- |
@@ -56,7 +56,7 @@ scene video update) and C (two short VE tasks, one or two ITV tasks for edit mod
 | P0404 | AI Magic header tabs | 「AI Magic」 and 「My Artwork」 Medium in selected and unselected; colour + underline unchanged | 0 |
 | P0353 | My Artwork › Text to Image list › open an image preview | close/Back from the preview returns to the T2I list; Back from the list returns to My Artwork; a preview opened directly from a Recent thumbnail still closes to My Artwork | 1 T2I if none |
 | **C1 — Video Enhance (SM-A5360)** | | | |
-| P0113 | VE panel, a long source (720p 16:40 like RD's, or `casebook-ve` 12:30) | preview follows the trim handle / playhead while dragging (no long stall at 0), exact frame within ~0.3 s after release; record with `screenrecord` for timing | 0 |
+| P0113 | VE panel, a long source (720p 16:40 like RD's, or `spec-agent-v2-ve` 12:30) | preview follows the trim handle / playhead while dragging (no long stall at 0), exact frame within ~0.3 s after release; record with `screenrecord` for timing | 0 |
 | P0292 | failed VE card(s) in Recent | every failed status: source frame + 「Error」 mask, date only, View Details. 12-01 Fail: cards showed Retry, not View Details → check the cards made on 2612021 for every reachable failure (Home during upload, offline at upload, Wi-Fi off during processing, kill during processing) | 1–2 short tasks |
 | P0293 | View Details on a failed card (ApplyFail / ClientError) | refund dialog 「An Error Has Occurred / Credits have been refunded…」, never 「Need Help?」. Try every way to get ApplyFail / ClientError (debug menu switches if any, Wi-Fi off after upload, killing the app mid-processing); Hold only after all fail | (same) |
 | **C2 — Recent task edit mode (SM-A5360; ITV task(s) in Recent)** | | | |

@@ -59,14 +59,14 @@ a new row that needs a new photo or account state adds it here in the same draft
 | 7 and 10 different photos, landscape and portrait | TC-044, TC-053 – TC-087 | yes (245 landscape, 366 portrait, 28 square) |
 | 299 px short side; exactly 300 px and 4096 px; 4097 px+ long side | TC-045 – TC-047 | made by the run (exact sizes); near ones exist (13 under 300 px short side, e.g. `Jau15.jpg` 197 × 436; 213 over 4096 px long side, e.g. `IMG_5905_12m.jpg` 4212 × 2808) |
 | JPEG 1200 × 1200 padded to 11,000,000 B and 9,900,000 B | TC-048, TC-126 | made by the run; fallbacks `10.jpg` 10,111,088 B (4896 × 3264), `Previous_Source (17).jpg` 9,714,273 B |
-| NSFW test photo | TC-049 | **not on the Pixel**; push one from this computer: `~/Desktop/BUG/PHD/2026/2026 1月/PHD_0128/NSFW/` (local QA material) to `/sdcard/Pictures/Casebook-CR/nsfw/` in R1-c |
+| NSFW test photo | TC-049 | **not on the Pixel**; push one from this computer: `~/Desktop/BUG/PHD/2026/2026 1月/PHD_0128/NSFW/` (local QA material) to `/sdcard/Pictures/Spec-Agent-v2-CR/nsfw/` in R1-c |
 | Celebrity photo | TC-050 | **no** (Blocked up front) |
-| 4 disposable photos per row (12 in all) | TC-137 – TC-139 (each deletes 1 / 2 / 3 of its 4 in the Gallery) | made by the run: copies pushed to `/sdcard/Pictures/Casebook-CR/disposable/` (`d137-1.jpg` … `d139-4.jpg`) at the start of R1-d |
-| Album to open the picker on | TC-051 | no `Casebook` album on the Pixel; `Casebook-CR` appears once the run pushes its files |
+| 4 disposable photos per row (12 in all) | TC-137 – TC-139 (each deletes 1 / 2 / 3 of its 4 in the Gallery) | made by the run: copies pushed to `/sdcard/Pictures/Spec-Agent-v2-CR/disposable/` (`d137-1.jpg` … `d139-4.jpg`) at the start of R1-d |
+| Album to open the picker on | TC-051 | no `Spec Agent v2` album on the Pixel; `Spec-Agent-v2-CR` appears once the run pushes its files |
 
 Test photos the run makes: write them with Python (Pillow 9.5 on this computer) into the scratchpad, `adb -s
-42201JEKB02229 push` to `/sdcard/Pictures/Casebook-CR/`, then `adb -s 42201JEKB02229 shell am broadcast -a
-android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/Casebook-CR/<file>` for each.
+42201JEKB02229 push` to `/sdcard/Pictures/Spec-Agent-v2-CR/`, then `adb -s 42201JEKB02229 shell am broadcast -a
+android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/Spec-Agent-v2-CR/<file>` for each.
 
 ## Not available
 - Deeplink URLs (old Cinematic Reel Creator link, Creative / AI Transition / CineStory template GUIDs, a bad GUID, a
@@ -78,4 +78,4 @@ SM-S9110, serial RFCW2198L7B, Android 16, 1080 × 2340; same build 90201901 (ins
 `runs/_probe-2026-11-17/`: Free, 0 credits; Cinestory 5 templates (no Fast Cut); Creative 「single-color-fastcut」
 1–30 and 「cinematic-grade」 15–40 with grey placeholders; prices 70 / 48 / 72 (above); no Text language row seen on
 the confirm page; the S23 used up its first Preview swipe guide. Its gallery (2045 images) had the `NSFW` album and
-the `Casebook` album the Pixel lacks. Not used for R1.
+the `Spec Agent v2` album the Pixel lacks. Not used for R1.

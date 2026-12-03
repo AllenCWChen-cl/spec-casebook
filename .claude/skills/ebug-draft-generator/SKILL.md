@@ -7,17 +7,17 @@ description: Turn QA verification / sign-off results for a CyberLink product fea
 
 Writes the eBug drafts for one feature and one batch: a Markdown file with one entry per defect, each holding the
 **Short Description** and the **Information → Description** body, plus a folder of the screenshots each entry cites.
-It is the write-up step after a casebook run or a design check. It does not test the app and files nothing:
+It is the write-up step after a spec agent v2 run or a design check. It does not test the app and files nothing:
 `ebug-tr-filer` posts what the reviewer approves.
 
 ## Read first
 
 1. **The product's own rules:** `node scripts/profile.ts <product>/<feature> ebug-draft-generator`. Where they differ
    from this skill, they win.
-2. **The shared eBug rules:** `../ebug-tr-filer/references/casebook-overlay.md`, rules 1–8 (one action per step, a
+2. **The shared eBug rules:** `../ebug-tr-filer/references/spec-agent-v2-overlay.md`, rules 1–8 (one action per step, a
    Spec Link and an image on every entry, logs, no `[UX]` except a PM decision, no comments on existing tickets,
    dedupe per OS, MUI tags). The rule numbers are cited across the repo.
-3. **The order of work for a batch:** spec-casebook `references/ebugs.md` (spec basis check, open questions, red
+3. **The order of work for a batch:** spec-agent-v2 `references/ebugs.md` (spec basis check, open questions, red
    boxes, dedupe, review page, filing).
 4. **The app's names and past decisions:** `node scripts/knowledge.ts <feature> <platform> --for ebug`.
 
@@ -42,7 +42,7 @@ If the user has not named the feature or run, ask in one line: **which feature /
   says the batch is not closed until it is answered.
 - **Withdrawn:** an entry drafted earlier that QA has since overturned keeps its full text, moved to the
   **⛔ Withdrawn by QA** section at the end (`references/batch.md`).
-- **Open questions** the run cannot settle are entries for PM, one per question (spec-casebook `references/ebugs.md`
+- **Open questions** the run cannot settle are entries for PM, one per question (spec-agent-v2 `references/ebugs.md`
   step 1).
 
 ## The draft file
@@ -115,7 +115,7 @@ Spec Link: <source>, <board> board (<what it states>) -
 
 1. Confirm the feature and run; read the four items under *Read first*.
 2. List every failed case and observation of the run: this is the checklist the batch is reconciled against.
-3. Select the findings (above) and run the spec basis check on each (spec-casebook `references/ebugs.md` step 1).
+3. Select the findings (above) and run the spec basis check on each (spec-agent-v2 `references/ebugs.md` step 1).
 4. Read the phone's model and OS for the `Device:` line from the run's own record, not from an earlier batch.
 5. Write the draft file: entries to file first, then the Withdrawn section, then Not raised, then
    `## Reconciliation against the report` (`references/batch.md`).
@@ -130,7 +130,7 @@ Spec Link: <source>, <board> board (<what it states>) -
    batch with errors is not ready for review. When a check fails, read the failure first: fix the draft, or the
    checker when the convention has moved on. Old batches whose
    images were trimmed from this computer fail only on the missing images folder.
-8. Hand over as spec-casebook `references/ebugs.md` step 4 says, and stop: filing waits for the reviewer.
+8. Hand over as spec-agent-v2 `references/ebugs.md` step 4 says, and stop: filing waits for the reviewer.
 
 ## References
 

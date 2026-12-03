@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;650;750&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap">
 <style>
-/* Shared by every casebook page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
+/* Shared by every spec agent v2 page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
    one type scale, and the time and usage strip of Progress and Design. A page's own rules come after and may override. */
 :root {
   --bg: #f4f6f6; --panel: #ffffff; --ink: #172426; --muted: #5b6b6e; --line: #d8e0e1; --accent: #0f6e73; --chip-bg: #eef2f2;
@@ -194,7 +194,7 @@ header .lang button[aria-pressed="true"]{background:var(--edit)}
 </footer>
 <div id="toast" role="status"></div>
 <script>
-// Shared by the casebook pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
+// Shared by the spec agent v2 pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
 // Times: every page shows Taipei time and says so (user, 2026-11-06), whatever the viewer's or the data's zone. Input is
 // an ISO time or the pages' older `YYYY-MM-DD HH:mm UTC`.
 const cbDate = s => { if (!s) return null; const d = new Date(/ UTC$/.test(s) ? String(s).replace(' UTC', 'Z').replace(' ', 'T') : s); return isNaN(d) ? null : d; };
@@ -238,15 +238,15 @@ const EDIT=['Precondition','Action','Expected Result','Spec Ref','Notes'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const REVIEW=D.mode==='review';
-// the other pages: scripts/pages.ts names them (window.CASEBOOK); a static cases.html links to coverage.html beside it
-const PAGES=window.CASEBOOK?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
+// the other pages: scripts/pages.ts names them (window.SPEC_AGENT_V2); a static cases.html links to coverage.html beside it
+const PAGES=window.SPEC_AGENT_V2?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
 // an edit of the approved table gets a new id each time its server starts (pages.ts stops idle ones): edits are kept per
 // approved version, so they are still here after that
-const KEY='casebook:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
+const KEY='spec agent v2:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
 // English / 中文 (user, 2026-10-30): the page chrome in Traditional Chinese (Taiwan wording) and, when the table has a
 // Chinese reading copy (D.zh, review.ts), each row's Chinese text above its English fields. Rows stay English: edits,
-// Copy and Save use the English text. The choice follows pages.ts's tab bar (window.CASEBOOK.lang, 'casebook-lang'
-// event) or the page's own switch, kept in localStorage casebook-lang.
+// Copy and Save use the English text. The choice follows pages.ts's tab bar (window.SPEC_AGENT_V2.lang, 'spec-agent-v2-lang'
+// event) or the page's own switch, kept in localStorage spec-agent-v2-lang.
 const ZH=D.zh||{};
 const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號',Precondition:'前置條件',Action:'操作步驟','Expected Result':'預期結果',Priority:'優先度','Spec Ref':'規格對應',Notes:'備註',Decision:'決定',
   copyCsv:'複製最終 CSV',copyDec:'複製審查決定',save:'儲存為核准版本',savedBtn:v=>`已儲存為版本 ${v}`,savedTip:'已儲存；再修改後才能重新儲存。',keep:'保留',delete:'刪除',add:'+ 新增案例',addTitle:'用自己的話描述新的案例；下一版草稿會把它們寫成正式的列',
@@ -263,7 +263,7 @@ const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號
   noSave:'請透過 scripts/review.ts 開啟這個頁面才能儲存。',
   qTitle:'給團隊的問題',qOpen:'待回答',qAnswered:'已回答',qHint:'規格不清楚的地方，表格先依假設撰寫。知道答案的請填寫，其他的可以先跳過。',qName:'您的名字',qOpt:'選填',
   qRows:'相關案例：',qAssume:'目前表格的假設：',qPh:'如果您知道答案，請填在這裡',qStOpen:'待回答',qStDone:'已套用',qStWait:'已回答 · 等待 agent 處理',qSaveBtn:'儲存回答',qUnsaved:n=>`${n} 則未儲存`,qNoZh:'這題還沒有中文翻譯。'}};
-let L='en';try{L=window.CASEBOOK?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('casebook-lang')==='zh'?'zh':'en')}catch(e){}
+let L='en';try{L=window.SPEC_AGENT_V2?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('spec-agent-v2-lang')==='zh'?'zh':'en')}catch(e){}
 const T=(k,...a)=>{const v=L==='zh'?I18N.zh[k]:undefined;return typeof v==='function'?v(...a):v??null};
 const secZh=s=>{if(L!=='zh')return s;const r=rows.find(r=>r.cur.Section===s&&ZH[r.cur.ID]);return r?ZH[r.cur.ID].Section||s:s};
 function applyLang(){
@@ -271,9 +271,9 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=T(e.dataset.i)??e.dataset.en});
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
 }
-function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('casebook-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
-addEventListener('casebook-lang',e=>setLang(e.detail));
-if(!window.CASEBOOK){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
+function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
+addEventListener('spec-agent-v2-lang',e=>setLang(e.detail));
+if(!window.SPEC_AGENT_V2){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
 // state: each row keeps its original values, current values, and the decision (keep/delete)
 let rows=D.rows.map((r,i)=>({orig:{...r},cur:{...r},dec:r.Change==='removed'?'delete':'keep',added:false,i}));
 // new-case notes (user, 2026-10-28): + Add case opens a free-text box under the section header instead of a blank row;
@@ -319,7 +319,7 @@ function questions(){
   const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${ans?` · ${ans} answered`:''})</span><span class="qhint">Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.</span>`;
   $('#qSum').innerHTML=`<span class="qsum">${qsumText}</span>`;
   const unsaved=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;
-  let by='';try{by=localStorage.getItem('casebook-q-by')||''}catch(e){}
+  let by='';try{by=localStorage.getItem('spec-agent-v2-q-by')||''}catch(e){}
   const QZ=D.questions_zh||{};
   $('#qList').innerHTML=`<label class="qname">${T('qName')??'Your name'} <input id="qBy" value="${esc(by)}" placeholder="${T('qOpt')??'optional'}"></label>`+qs.map(q=>{
     const [text,assume]=qSplit(q.text),a=qSaved(q.id),st=qState(q.id),v=qEdits[q.id]!==undefined?qEdits[q.id]:(a?a.answer:'');
@@ -332,7 +332,7 @@ function questions(){
       <textarea data-qa="${esc(q.id)}" placeholder="${T('qPh')??'Your answer, if you know it'}">${esc(v)}</textarea>
       ${a?`<div class="qmeta">Answered ${esc(a.at.slice(0,16).replace('T',' '))}${a.by?' by '+esc(a.by):''} (${esc(a.platform==='ios'?'iOS':'Android')} page)${a.question!==q.text?' · the question has changed since':''}</div>`:''}${a&&a.resolution?`<div class="qres">${esc(a.resolution)}</div>`:''}</div>`}).join('')+
     `<div class="qfoot"><span class="note" id="qSt">${unsaved?unsaved+' unsaved':''}</span><button class="btn primary" id="qSave"${unsaved&&D.save?'':' disabled'}${D.save?'':' title="Answers can be saved only on the computer running the pages."'}>${T('qSaveBtn')??'Save answers'}</button></div>`;
-  $('#qBy').oninput=e=>{try{localStorage.setItem('casebook-q-by',e.target.value)}catch(x){}};
+  $('#qBy').oninput=e=>{try{localStorage.setItem('spec-agent-v2-q-by',e.target.value)}catch(x){}};
   $('#qList').querySelectorAll('textarea[data-qa]').forEach(t=>t.oninput=()=>{qEdits[t.dataset.qa]=t.value;try{localStorage.setItem(QKEY,JSON.stringify(qEdits))}catch(e){}
     const n=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;$('#qSt').textContent=n?n+' unsaved':'';$('#qSave').disabled=!n||!D.save});
   $('#qSave').onclick=async()=>{

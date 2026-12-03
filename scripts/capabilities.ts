@@ -7,6 +7,7 @@
 //   node scripts/capabilities.ts --json        the same as JSON (for the skill)
 // What each capability needs from the person (files, decisions, sign-ins) is in .claude/skills/capabilities/SKILL.md;
 // this script only answers "is this computer ready".
+import { STATE_HOME } from './lib/legacy-names.ts';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir, platform } from 'node:os';
@@ -32,22 +33,22 @@ const checks: Record<string, () => Check> = {
     return { id: 'figmaMcp', label: 'Figma MCP servers configured (figma-design, figma-pm)', ok, detail: ok ? '.mcp.json lists both; sign-in is checked with whoami in the agent' : '.mcp.json missing them', fix: 'README › Setup 5 (the agent walks you through the sign-ins)' }; },
   figmaToken: () => { let src = process.env.FIGMA_TOKEN ? 'FIGMA_TOKEN' : '';
     if (!src && mac && spawnSync('security', ['find-generic-password', '-s', 'com.cyberlink.figma-retrieval'], { stdio: 'ignore' }).status === 0) src = 'keychain item';
-    if (!src && file(HOME, '.casebook', 'figma-token')) src = '~/.casebook/figma-token';
+    if (!src && file(STATE_HOME, 'figma-token')) src = '~/.spec-agent-v2/figma-token';
     return { id: 'figmaToken', label: 'Figma REST token (full Design data)', ok: !!src, detail: src || 'none', fix: 'README › Setup 5: the Design account\'s personal access token (File content › Read)' }; },
   adb: () => { const v = has('adb', ['devices']); const n = v ? v.split('\n').filter(l => /\tdevice$/.test(l)).length : 0;
     return { id: 'adb', label: 'adb and a connected Android phone', ok: n > 0, detail: v ? `${n} phone(s) connected` : 'adb not found', fix: v ? 'Connect the phone by USB with USB debugging on (README › Setup 4b)' : 'Install Android platform-tools (README › Setup 4b)' }; },
   appium: () => { const v = has('appium', ['--version']) ?? (file(ROOT, 'node_modules', '.bin', 'appium') ? 'local' : null);
     return { id: 'appium', label: 'Appium', ok: !!v, detail: v ?? 'not found', fix: 'npm i -g appium, then the driver (README › Setup 4 / 4b)' }; },
   xcode: () => { const v = mac ? has('xcrun', ['--version']) : null; return { id: 'xcode', label: 'Xcode command line (iPhone runs)', ok: !!v, detail: v ?? 'not found', fix: 'Install Xcode (README › Setup 4)' }; },
-  atCreds: () => { const ok = file(ROOT, 'config', 'at-credentials.json') || file(HOME, '.casebook', 'at-credentials.json') || !!process.env.JENKINS_TOKEN;
+  atCreds: () => { const ok = file(ROOT, 'config', 'at-credentials.json') || file(STATE_HOME, 'at-credentials.json') || !!process.env.JENKINS_TOKEN;
     return { id: 'atCreds', label: 'Jenkins / ReportPortal credentials (AT results)', ok, detail: ok ? 'present' : 'none', fix: 'Copy config/at-credentials.example.json to config/at-credentials.json and fill it' }; },
-  seat: () => { let ok = false; try { ok = (JSON.parse(readFileSync(process.env.CASEBOOK_SETTINGS || join(HOME, '.casebook', 'settings.json'), 'utf8')).seats ?? []).length > 0; } catch {}
+  seat: () => { let ok = false; try { ok = (JSON.parse(readFileSync(process.env.SPEC_AGENT_V2_SETTINGS || join(STATE_HOME, 'settings.json'), 'utf8')).seats ?? []).length > 0; } catch {}
     return { id: 'seat', label: 'Seat size set (usage estimates)', ok, detail: ok ? 'set' : 'not set', fix: 'node scripts/settings.ts seat <N>, or the Settings page (asked once at the first run)' }; },
 };
 
 // capability → the checks it needs (required) and those that only help (optional)
 const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] = [
-  { id: 'table', name: 'Test-case table from a spec (spec-casebook)', need: ['node', 'deps'], optional: ['macos', 'swift', 'figmaMcp'] },
+  { id: 'table', name: 'Test-case table from a spec (spec-agent-v2)', need: ['node', 'deps'], optional: ['macos', 'swift', 'figmaMcp'] },
   { id: 'run-android', name: 'Run a table on an Android phone', need: ['node', 'deps', 'adb', 'appium'], optional: ['seat', 'python'] },
   { id: 'run-ios', name: 'Run a table on the QA iPhone', need: ['node', 'deps', 'macos', 'xcode', 'appium'], optional: ['seat', 'python'] },
   { id: 'ebugs', name: 'Draft and file eBugs (ebug-draft-generator, ebug-tr-filer)', need: ['node', 'python', 'ecl'] },

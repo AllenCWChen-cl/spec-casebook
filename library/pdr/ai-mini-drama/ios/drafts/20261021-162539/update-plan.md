@@ -44,7 +44,7 @@
 - New, no Design frame yet: TC-332 – TC-343 (character wait/Cancel/timeout, Discard dialog, Export toast). They
   change when the Design spec draws them (REQ-024).
 - The six features once listed as PM questions (manual outline editor, storyboard editor, From Text / From Photo,
-  aspect ratio, timeline reorder, inspiration replace) are not in any PM version this casebook received; no rows.
+  aspect ratio, timeline reorder, inspiration replace) are not in any PM version this spec agent v2 received; no rows.
 
 ## Not added (value check)
 - 5-minute timeout rows (TC-335, TC-336, TC-338) are parked: `needs: slow-generation` (observability; no switch delays

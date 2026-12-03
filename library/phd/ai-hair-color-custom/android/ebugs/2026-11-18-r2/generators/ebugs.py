@@ -73,7 +73,7 @@ E = [
       links=[D_GUIDE],
       imgs=[("TC-092_guide", "guide_text", [(60, 865, 440, 925), (80, 1815, 1000, 1880), (370, 2050, 720, 2115)]),
             ("TC-092_picker", "picker_tabs", None)],
-      log=None, rel=["Q-20 (is a hat item expected under Avoid?) is open on the casebook side"]),
+      log=None, rel=["Q-20 (is a hat item expected under Avoid?) is open on the spec agent v2 side"]),
  dict(iss="ISS-HCC-17", title="No-face dialog reads 「A face is required」, not the spec's 「Face is required」", cls="UI", sev=4, owner="RD",
       cases=["TC-009"], rep=(1, 1),
       note="R-010 (11/25 進房檢查 board quotes the 10/E string 「No face detected. Face is required for this feature.」). Re-offered: the same finding was drafted in R1 as ISS-HCC-02 and held by the user on 2026-11-13 with no reason; it still reproduces on 90201901. Owner RD (the spec states the text; the 2026-11-11 rule: never Doc). Hold again if the R1 decision stands.",
@@ -98,7 +98,7 @@ E = [
       imgs=[("TC-015_quick", "quick_action_start", None), ("TC-015_quick_end", "quick_action_end", None)], log=None, rel=[]),
  dict(iss="ISS-HCC-19", title="PM decision: with Solid the Highlight row disappears (PM) or stays greyed (Design)?", cls="UX", sev=3, owner="PM",
       cases=["TC-024", "TC-029"], rep=(2, 2),
-      note="Q-18, filed to PM for a decision (2026-11-11 rule). Design 4-hair_color_case2-1_toast 929:1901 keeps the 「Highlight Color」 row on screen greyed out for Solid; the PM page D6-04 (panel_two_tone) says it does not appear. 90201901 removes the row (title and swatches gone, the Base row moves down); switching back to a two-colour style brings it back with the colour kept (TC-029). The casebook assumed the Design (Design-first rule) but cannot tell which source is newer.",
+      note="Q-18, filed to PM for a decision (2026-11-11 rule). Design 4-hair_color_case2-1_toast 929:1901 keeps the 「Highlight Color」 row on screen greyed out for Solid; the PM page D6-04 (panel_two_tone) says it does not appear. 90201901 removes the row (title and swatches gone, the Base row moves down); switching back to a two-colour style brings it back with the colour kept (TC-029). The spec agent v2 assumed the Design (Design-first rule) but cannot tell which source is newer.",
       short="Custom panel: Solid hides the Highlight Color row; Design greys it, PM hides it — which?",
       steps=PANEL + ["Tap Solid in Style"],
       res="The 「Highlight Color」 row disappears; only 「Base Color」 stays.",
@@ -118,7 +118,7 @@ E = [
       exp="PM to decide: Base alone generates (ruling) or both colours are required (D6-04, Design case 2).",
       exp_zh="請 PM 決定只選 Base 是否可生成，並統一 spec 與 app。",
       links=[P_TWO, D_TOAST],
-      imgs=[("TC-026_base_only_crop", "base_only_generate_disabled", None)], log=None, rel=["REQ-003 / REQ-007 (casebook rulings), Q-19; R1 draft ISS-HCC-05 (held)"]),
+      imgs=[("TC-026_base_only_crop", "base_only_generate_disabled", None)], log=None, rel=["REQ-003 / REQ-007 (spec agent v2 rulings), Q-19; R1 draft ISS-HCC-05 (held)"]),
  dict(iss="ISS-HCC-21", title="Highlight-only Generate shows no 「Select both a base and highlight color.」 toast", cls="Functional", sev=3, owner="RD",
       cases=["TC-027"], rep=(2, 2),
       note="R-029 / R-085 (Design 4-hair_color_case2-1 892:1796 draws the toast 「Select both a base and highlight color.」 over the photo when Generate is tapped without a Base Color; answers Q-16). Balayage with only a Highlight colour: Generate grey, two taps (one recorded at 2 fps): no toast, only the static grey line 「Both Base Color and Highlight Color are required.」 under the rows. No generation, no charge.",
@@ -151,7 +151,7 @@ E = [
       exp="PM to decide: the panel stays open, nothing applied (ruling), or tap outside applies (D6-08).",
       exp_zh="請 PM 決定點照片時面板是否收合套用。",
       links=[P_COLL],
-      imgs=[("TC-039_before_small", "before_photo_tap", None), ("TC-039_after_tap_small", "after_photo_tap", None)], log=None, rel=["REQ-004 (casebook ruling); R1 draft ISS-HCC-09 (held)"]),
+      imgs=[("TC-039_before_small", "before_photo_tap", None), ("TC-039_after_tap_small", "after_photo_tap", None)], log=None, rel=["REQ-004 (spec agent v2 ruling); R1 draft ISS-HCC-09 (held)"]),
  dict(iss="ISS-HCC-24", title="Generate in the panel collapses the panel instead of keeping it open", cls="Functional", sev=3, owner="RD",
       cases=["TC-045", "TC-047"], rep=(13, 13),
       note="R-041 (Spec - Flow, in-panel Generate D6-22 / D6-23: the panel stays open, the swatch row and Generate are disabled during the wait, then the result fills the photo, a 44 pt Intensity row appears above the panel's button, which reads 「Retry」). On 90201901 every in-panel Generate of R2-d / R2-e (13) collapsed the panel at once to the Solid / Multicolor template row with Custom selected; the result and Intensity show there (O-15). R1's 90201900 kept the panel open. The missing 「Applying your new hair color...」 in the same wait is PHA262026P0116 (recheck, not this entry).",
@@ -288,7 +288,7 @@ def log_lines(t0, t1):
 
 
 def excerpt(n, iss, title, secs):
-    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Samsung SM-S9110 / Android 16, logcat of the app captured by the casebook run",
+    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Samsung SM-S9110 / Android 16, logcat of the app captured by the spec agent v2 run",
          "# Lines about generations, failures and the credit balance (shown only when it changes); tokens and IDs dropped.", ""]
     for label, t0, t1 in secs:
         got, _ = log_lines(t0, t1)
@@ -354,7 +354,7 @@ def main():
     w = L.append
     w(f"# AI Hair Color Custom (Android) — eBug drafts, round R2 (table v3), PhotoDirector {V} build {B}")
     w("")
-    w(f"**Source:** spec-casebook run `library/phd/ai-hair-color-custom/android/runs/2026-11-17-r2/` — round R2 of draft `drafts/20261117-151025` (table v3, {len(rows)} cases), 2026-11-17 16:50 → 2026-11-18 10:35 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Free (Premium only for R2-e and TC-071 via the debug 「Set to subscriber」 switch). Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
+    w(f"**Source:** spec-agent-v2 run `library/phd/ai-hair-color-custom/android/runs/2026-11-17-r2/` — round R2 of draft `drafts/20261117-151025` (table v3, {len(rows)} cases), 2026-11-17 16:50 → 2026-11-18 10:35 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Free (Premium only for R2-e and TC-071 via the debug 「Set to subscriber」 switch). Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
     w("")
     w("**Status:** nothing filed, uploaded or commented. Build 20.19.0 / versionCode 90201901 (R1 and the TR261111-0042 batch were 90201900): filing needs the TR whose header names 90201901, or the user's word that TR261111-0042 covers it. ECL product 「PhotoDirector Mobile for Android」. Creator WILLY_WU, [AIAgent], API prefilled from the R1 batch (filed 2026-11-13).")
     w("")

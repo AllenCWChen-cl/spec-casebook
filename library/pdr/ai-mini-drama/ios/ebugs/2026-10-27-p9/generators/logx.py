@@ -1,7 +1,7 @@
 """Log excerpt helper for the P9 batch: pick the earliest log pull that covers a window, keep turn/charge/failure lines."""
 import glob, os, re, sys
 
-RUN = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/ios/runs/2026-10-22-p9-full"
+RUN = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/ios/runs/2026-10-22-p9-full"
 KEEP = re.compile(r"authorize |-> allow|-> deny|tool failed|workflow step failed|send failure|turn end|turn failed|turn complete|"
                   r"turn abandoned|turn ended|send reply|revoke|unused_credit|video turn failed|not covered|denied|token_request|"
                   r"\[AIDrama Toast\]|toast for|HTTP PUT|serverFailed|NSURLErrorDomain|send begin", re.I)

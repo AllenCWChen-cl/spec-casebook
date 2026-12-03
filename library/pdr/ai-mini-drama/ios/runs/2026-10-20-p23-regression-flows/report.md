@@ -67,7 +67,7 @@ Dispositions (Phase column split):
   DRI261896P0016 in dedupe and moved to Rechecks.
 - `upload/bodies.json` (drafts_to_bodies); `check_ebug_format.py`: 6 checked, 0 errors, 0 warnings.
   `verify_ebug_drafts.py`: only the sheet-index checks fail ('unknown sheet' / 'never names that sheet' for the two
-  Spec Link lines), which the casebook overlay says do not apply.
+  Spec Link lines), which the spec agent v2 overlay says do not apply.
 - `dedupe.txt` — read-only `ecl_query.py dedupe`; candidates read with `ecl_query.py bug`. No duplicate left;
   ticket statuses in the Rechecks table were read on 2026-10-21.
 - `20261020_eBug_review_AI-Mini-Drama-P23_16.9.0.html` — self-contained review page (ebug-tr-filer layout, as P1),

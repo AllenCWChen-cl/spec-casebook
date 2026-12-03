@@ -1,6 +1,6 @@
 # Design check bugs — 2026-11-30-design-2
 
-Build (not recorded) · pdr/cinematic-reel-recommendation · android. Drafted through spec-casebook references/ebugs.md: [UI], owner RD (PM when the spec's own text must change), never [UX].
+Build (not recorded) · pdr/cinematic-reel-recommendation · android. Drafted through spec-agent-v2 references/ebugs.md: [UI], owner RD (PM when the spec's own text must change), never [UX].
 
 ## 1. CineStory — position (minor)
 

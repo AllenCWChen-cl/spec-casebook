@@ -81,7 +81,7 @@ One step, one body: do the action, then assert the expected result, with a messa
   and fail the step.
 - **Test files**: the AT phones carry the album `00PDRa_Testing_Material` with fixed files, named in
   `src/core/file_names.py` (`test_folder`, `video_9_16`, `video_16_9`, `video_mp4`, `video_speech`, `video_noise`,
-  `photo_9_16`, `photo_jpg`, …). Use those where the case does not depend on the casebook's own fixture video. A
+  `photo_9_16`, `photo_jpg`, …). Use those where the case does not depend on the spec agent v2's own fixture video. A
   case that needs a particular file (a 12:30 60 fps video) names it in the module docstring under 「Needs on the
   phone」 with a `# TODO: add <file> to the AT material`; do not push files from the test.
 - **Account and tier**: say in the module docstring what the class needs (signed in, Free or Pro, credits). Use what

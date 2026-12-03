@@ -210,7 +210,7 @@ def log_lines(t0, t1):
 
 
 def excerpt(n, iss, title, secs):
-    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}) v202611181947, Google Pixel 8a / Android 16, logcat of the app captured by the casebook run",
+    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}) v202611181947, Google Pixel 8a / Android 16, logcat of the app captured by the spec agent v2 run",
          "# Mixpanel, credit and job lines only (balance shown only when it changes); tokens and IDs dropped.", ""]
     for label, t0, t1 in secs:
         got = log_lines(t0, t1)
@@ -270,7 +270,7 @@ def main():
     w = L.append
     w(f"# Image to Video Reuse (Android) — eBug drafts, round R1 (table v3), PhotoDirector {V} build {B}")
     w("")
-    w(f"**Source:** spec-casebook run `library/phd/i2v-reuse/android/runs/2026-11-19-r1/` — phase R1 of draft `drafts/20261106-115758` (table v3, {len(rows)} cases), 2026-11-19 11:05 → 14:50, Google Pixel 8a / Android 16, Appium / UiAutomator2, Test Server, Free (Premium only for the R1-setup model probes). Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
+    w(f"**Source:** spec-agent-v2 run `library/phd/i2v-reuse/android/runs/2026-11-19-r1/` — phase R1 of draft `drafts/20261106-115758` (table v3, {len(rows)} cases), 2026-11-19 11:05 → 14:50, Google Pixel 8a / Android 16, Appium / UiAutomator2, Test Server, Free (Premium only for the R1-setup model probes). Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
     w("")
     w("**Status:** nothing filed, uploaded or commented. TR261118-0070 names build 20.19.0.v202611181947 (versionCode 90201901), the build tested. ECL product 「PhotoDirector Mobile for Android」. No filed batch for this feature yet: Creator, source tag and method to confirm on the review page.")
     w("")

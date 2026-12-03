@@ -3,7 +3,7 @@
 How the pages server's pages (Dashboard, Cases, Progress, Results, Coverage, Design, AT pages, Settings) must look
 and behave. These are the team's standing preferences for the pages, moved out of `AGENTS.md` on 2026-12-01: read
 this file before changing any `scripts/*.tpl`, `scripts/*-page.ts` or `scripts/pages.ts`. Add new page preferences
-here, dated. Every page is also held to `.claude/skills/spec-casebook/references/page-checks.md` before hand-over,
+here, dated. Every page is also held to `.claude/skills/spec-agent-v2/references/page-checks.md` before hand-over,
 including its usability and HTML standards (user, 2026-12-02: Nielsen's heuristics, WHATWG HTML, WCAG 2.2 AA): the
 rules here decide how a page looks, those standards whether everyone can use it.
 **Shared components (user, 2026-12-03):** links, lines of facts (`.cb-meta`, which draws its own `·`) and icon
@@ -55,7 +55,7 @@ reduced motion, print (`page-checks.md` › *Foundations*).
   (user, 2026-12-02: right-aligned figures crowded the dividers), 18px card corners and fully round badges, tints and chips. Each
   feature has a thin result bar under its name (pass · fail · blocked · not run, or skipped on Regression (AT)), with
   its legend once under the toolbar; PM questions are a chip filled only when something waits. The layout stays: top
-  bar `Casebook / product / platform` (two menus), underline tabs, one section and card per version with its gauge,
+  bar `Spec Agent v2 / product / platform` (two menus), underline tabs, one section and card per version with its gauge,
   the grouped table below. All of it is the repo's own CSS: nothing (stylesheet, script, font, icon) is loaded from a
   third party, and DM Sans is only named (a computer without it shows its system font). Other pages keep the shared
   palette. The interface rules kept from 2026-11-27: 4px grid, keyboard tabs, 24px / 44px touch targets, 16px fields
@@ -84,8 +84,8 @@ reduced motion, print (`page-checks.md` › *Foundations*).
   … --na`). Regression (AT) lists one line per table with its latest completed Jenkins build: Tests, Pass, Fail,
   Blocked, Skipped, [AT Found] eBugs (this run / open: filed since the latest build started, of every one still open; eCL Short Descriptions tagged `[AT Found]`, or `[AT]`; user, 2026-12-02; no PM column), and the build's own
   report last (Allure, ReportPortal, else JUnit). The job is `at.json` in the feature folder (「Link Jenkins job」 or
-  `regression.ts … --jenkins <job URL>`); keys stay in `config/at-credentials.json` (git-ignored, user 2026-11-27: copy `config/at-credentials.example.json`; `~/.casebook/` still read) (`lib/at-results.ts`).
-  **Core AT suite (user, 2026-11-27):** the automated cases the casebook did not create are one line, named after its
+  `regression.ts … --jenkins <job URL>`); keys stay in `config/at-credentials.json` (git-ignored, user 2026-11-27: copy `config/at-credentials.example.json`; `~/.spec-agent-v2/` still read) (`lib/at-results.ts`).
+  **Core AT suite (user, 2026-11-27):** the automated cases the spec agent v2 did not create are one line, named after its
   job, from the product's suite job (`product.json` › `at`; PDR Android: `PDR_Android_SFT`). **SFT only, a section of
   its own (user, 2026-12-03):** the suite shows SFT results alone (no BFT or other jobs) in a 「Core AT suite」 section
   above the versions, in no version and shown whatever version is chosen; its line says the version its build tested
@@ -93,8 +93,8 @@ reduced motion, print (`page-checks.md` › *Foundations*).
   (`http://192.168.17.37:9090`, project pdra, launch 「SFT」), else the console's pytest summary. A converted feature
   whose tests sit in the suite is linked to its top-level folder (`regression.ts <feature> android --folder
   <folder>`, or 「Link AT results」), and its row is that folder of the same launch. **The suite row holds only the
-  cases not created by the casebook (user, 2026-11-27):** a converted table's linked folder leaves its figures. Folders
-  are not casebook features by name: `ai_video_upscaler` is AI Video Upscaler, not Video Enhance (KP-138).
+  cases not created by the spec agent v2 (user, 2026-11-27):** a converted table's linked folder leaves its figures. Folders
+  are not spec agent v2 features by name: `ai_video_upscaler` is AI Video Upscaler, not Video Enhance (KP-138).
 - **Settings: this computer and this browser (user, 2026-11-27).** The Settings page keeps this computer's settings
   (seat size, saved outside the repo) apart from this browser's, which apply at once from any computer: Appearance
   (System / Light / Dark on every page, `lib/page-shared.ts` sets it before the page draws), Language, the name signed
@@ -130,7 +130,7 @@ reduced motion, print (`page-checks.md` › *Foundations*).
 - **Design tab: filed eBugs where they came from (user, 2026-12-02).** Like Results shows a failed case's eBugs, each
   Design item shows the eBug it became once its batch is filed (「Filed as DRA…」, or 「Already filed as」 the ticket it was
   left off for), linked to eCL, and each screen card counts its eBugs; read from the batch's files by
-  `lib/design-ebugs.ts`, nothing recorded by hand. The [UI] eBugs filed from casebook runs instead are one folded list
+  `lib/design-ebugs.ts`, nothing recorded by hand. The [UI] eBugs filed from spec agent v2 runs instead are one folded list
   below the usage box (status, title, cases opening Results), so the Dashboard's Design bugs figure, which opens the
   Design tab, finds all of them there.
 - **Results: one run menu, two tool rows (user, 2026-12-03).** The run is one dropdown (「Latest results」, then every
@@ -162,7 +162,7 @@ reduced motion, print (`page-checks.md` › *Foundations*).
   load in the background behind a small copy; only Design's screen cards use the small copy itself.
 - **Usage table stays on top (user, 2026-11-06).** Progress and Design open with the time and plan usage, clear and
   visible on entering the page: make it more compact, never collapse it or move it below the content.
-  Design's table lists only runs with design work; casebook runs that only carried captures share one line pointing to
+  Design's table lists only runs with design work; spec agent v2 runs that only carried captures share one line pointing to
   Progress, and the five usage tiles sit on one row (user, 2026-12-02: the box had grown to 1.5 screens).
 - **Page layout (user, 2026-11-06).** Every tab has the same page width and side gutter (`--gutter` in
   `scripts/page-shared.css.tpl`); Results shows each case in full by default, with Compact list as the option.

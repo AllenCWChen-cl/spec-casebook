@@ -12,7 +12,7 @@ decisions and past examples are in its profile (`node scripts/profile.ts <produc
 | UI | `[MUI]` or language tags | A finding of the table's MUI section (overlay rule 8) |
 | UX | `[UX]` | Only a user-experience problem filed to PM for a decision (below) |
 
-Casebook findings rest on the spec, so an interaction or flow problem is Functional or `[UI]`, owner RD, never
+Spec Agent v2 findings rest on the spec, so an interaction or flow problem is Functional or `[UI]`, owner RD, never
 `[UX]` (overlay rule 5); RD forwards one to PM when it wants a ruling. Put the Class call in the header and its
 reasoning in the QA note.
 
@@ -59,4 +59,4 @@ RD, PM or PC-Doc, decided by **what the fix is**, not by who noticed it.
   on it). **RD** keeps what the app does with a translation that is itself right: truncation, a break inside a word,
   a translation the build has but does not show. The English source text keeps the text rule above.
 - **A visible defect is filed, not held:** a plainly wrong screen is an entry even when its exact expected wording
-  is only a proposal or an open question (spec-casebook `references/ebugs.md` step 1).
+  is only a proposal or an open question (spec-agent-v2 `references/ebugs.md` step 1).

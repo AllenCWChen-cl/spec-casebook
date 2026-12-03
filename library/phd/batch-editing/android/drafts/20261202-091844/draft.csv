@@ -823,15 +823,15 @@ TC-210,Text,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
 3. Text / Text bubble menu open",Press system Back,The menu closes and Batch Edit Room stays (record it if Back leaves the room),P3,"R-170, R-248","Spec silent on Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-170 system Back, new screen Text menu"
 TC-211,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)",Tap 「All」 with no text on photo ①,「All」 stays disabled and nothing is applied: photos ② ③ ④ keep whatever they had,P2,R-257,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-257 new (DR-04c: no object, 「All」 disabled), variant Text"
 TC-212,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)","1. Add the 「Sky」 preset (it stays selected)
 2. Tap 「All」","Step 1: 「All」 disabled while the text is selected
 Step 2: Toast 「Deselect to apply to all」, nothing applied",P1,"R-251, R-283","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-251, R-283 new (DR-04d, arrow 606:1917)"
 TC-213,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)
 4. 「Sky」 text added on photo ①, moved to the top-left quarter, still selected","1. Tap an empty part of the photo
 2. Tap 「All」
@@ -839,7 +839,7 @@ TC-213,Text,"1. Signed in with a PhotoDirector Premium account
 Step 2: Toast 「Applied to 3 photos」 and 「All」 turns disabled
 Step 3: Each photo shows the same text with the same style at the same relative position (top-left quarter, read on the 100 px grid), sized to the photo's short side",P1,"R-250, R-252, R-253, R-255, R-284","Section 3 stand-ins: 2:3, 4:5, 1:1, 16:9 (fixtures.md). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-250, R-253, R-255, R-284 new (DR-04b, DR-03, arrow 606:1920)"
 TC-214,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)
 4. 「Sky」 text added on photo ①, deselected","1. Select the text
 2. In 「Font」 choose another font
@@ -848,22 +848,22 @@ TC-214,Text,"1. Signed in with a PhotoDirector Premium account
 5. Deselect and tap 「All」
 6. Look at ④","Step 6: The text on ④ has the same font, colour and rotation, is mirrored and has the same content",P2,R-253,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,R-253 new (rotation and mirror copied)
 TC-215,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ④ (16:9)","1. Add the 「LIVE」 preset, enlarge it to almost the photo's width and place it at the right edge
 2. Deselect and tap 「All」
 3. Look at ① (2:3)","Step 3: The text fits inside ①: scaled down in proportion and pushed inwards, nothing outside the photo",P2,R-254,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-254 new (DR-04f out-of-bounds shrink), variant Text"
 TC-216,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ①
 4. Photo ③ already has its own 「Autumn」 text and a ☀️ sticker (added earlier in this room on ③)","1. On ① add the 「Sky」 preset and deselect it
 2. Tap 「All」
 3. Look at ③","Step 3: ③ has only ①'s 「Sky」 text
 Step 3: Its own 「Autumn」 text and ☀️ sticker are gone (the whole set is replaced)",P1,R-256,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-256 new (DR-04c whole-set overwrite), variant Text"
 TC-217,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)",1. Tap ⊕,"A menu with 「Add Photo」, 「Add Text」, 「Add Text Bubble」, 「Add Sticker」",P2,R-258,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,R-258 new (DR-01c ⊕ menu)
 TC-218,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)","1. Add the 「Sky」 preset
 2. ⊕ › 「Add Text Bubble」
 3. ⊕ › 「Add Sticker」 › ☀️
@@ -876,7 +876,7 @@ TC-219,Text,"1. Signed in with a PhotoDirector Premium account
 2. Add a bubble, deselect it and tap 「All」","Step 1: The Text bubble room opens as in Edit Room
 Step 2: Toast 「Applied to 11 photos」 and every photo has the bubble",P2,"R-248, R-252","The spec draws only the Text Room; the bubble room is assumed to follow the same rules (Q-28). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-248, Q-28 new (Text bubble path)"
 TC-220,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)
 4. 「Sky」 text added on photo ①, deselected","1. Select the text and tap ✎
 2. Type 「Trip」
@@ -884,7 +884,7 @@ TC-220,Text,"1. Signed in with a PhotoDirector Premium account
 4. Deselect and tap 「All」","Step 3: The keyboard closes and the text reads 「Trip」
 Step 4: ② ③ ④ show 「Trip」",P2,"R-253, R-249","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,R-253 new (content copied; text input dismissed)
 TC-221,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)
 4. 「Sky」 text applied to all","1. Tap ③ and drag its text lower
 2. Tap Undo
@@ -893,7 +893,7 @@ TC-221,Text,"1. Signed in with a PhotoDirector Premium account
 Step 3: The text is gone from ② ③ ④ (one step for the whole Apply to all)
 Step 4: ② ③ ④ have the text again",P1,"R-259, R-246","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,R-259 new (DR-03 one shared history in Text / Sticker)
 TC-222,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)
 4. 「Sky」 text applied to all","1. Look at 「All」
 2. Move the text on ① and deselect it
@@ -901,7 +901,7 @@ TC-222,Text,"1. Signed in with a PhotoDirector Premium account
 Step 2: 「All」 normal
 Step 3: 「All」 disabled again (back to the applied state)",P2,"R-255, R-234","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-255 new (「All」 back to disabled after Apply, pass 10b)"
 TC-223,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)
 4. 「Sky」 text applied to all","1. Tap ✓
 2. Show ② and tap the main-screen Undo
@@ -909,11 +909,11 @@ TC-223,Text,"1. Signed in with a PhotoDirector Premium account
 Step 2: ② loses the text in one Undo
 Step 3: ③ still has the text",P1,"R-246, R-278","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-246, R-278 new (Text ✓ → main, arrow 595:2431; main-screen history per photo)"
 TC-224,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)",Tap ✕,"Returns to Batch Edit Room at once
 No Discard Dialog",P2,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-247 new, variant Text (no edit)"
 TC-225,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)
 4. 「Sky」 text applied to all","1. Tap ✕
 2. Tap 「Keep Editing」
@@ -923,11 +923,11 @@ Step 2: The dialog closes
 Step 2: The Text Room stays with the text on every photo
 Step 4: Returns to Batch Edit Room with no text on any photo",P1,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-247 new, variant Text (Keep Editing and Discard)"
 TC-226,Text,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)
 4. 「Sky」 text added on photo ①",Press system Back,"Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」",P2,"R-170, R-247","Spec silent on system Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-170 system Back, new screen Text Room"
 TC-227,Text,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Text Room open on photo ① (「Text」 › 「Text」)","1. Add a preset marked as paid and deselect it
 2. Tap 「All」
 3. Tap ✓
@@ -939,26 +939,26 @@ TC-228,Sticker,"1. Signed in with a PhotoDirector Premium account
 「All」 at the top right, disabled
 Bottom: ✕, Undo, Redo, ⊕, ✓",P1,"R-245, R-261, R-287","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-261, R-287 new (Sticker button → Sticker Room)"
 TC-229,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①",Tap 「All」 with no sticker on photo ①,「All」 stays disabled and nothing is applied,P2,"R-257, R-260","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-260 new, variant Sticker (no object)"
 TC-230,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①","1. Add ☀️ (it stays selected)
 2. Tap 「All」","Step 1: 「All」 disabled while the sticker is selected
 Step 2: Toast 「Deselect to apply to all」, nothing applied",P2,"R-260, R-251","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-260 new, variant Sticker (selected)"
 TC-231,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①
 4. ☀️ added on ① at the bottom-right quarter, deselected","1. Tap 「All」
 2. Tap ② ③ ④ in turn","Step 1: Toast 「Applied to 3 photos」, 「All」 disabled
 Step 2: Each photo has ☀️ at the same relative position, sized to its short side",P1,"R-260, R-255","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-260 new, variant Sticker (relative position, short side)"
 TC-232,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ④ (16:9)","1. Add 「LOVE」, enlarge it to almost the photo's width at the right edge, deselect
 2. Tap 「All」
 3. Look at ① (2:3)",Step 3: The sticker fits inside ①: scaled down in proportion and pushed inwards,P2,"R-260, R-254","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-260 new, variant Sticker (out-of-bounds shrink)"
 TC-233,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Photo ① has the 「Sky」 text (Text Room, ✓)
 4. Photo ② has its own 🎃 sticker (Sticker Room, ✓)
 5. Sticker Room open on photo ①","1. Add ⭐ on ①, deselect it
@@ -966,27 +966,27 @@ TC-233,Sticker,"1. Signed in with a PhotoDirector Premium account
 3. Look at ②","Step 3: ② has ①'s 「Sky」 text and ⭐ only
 Step 3: Its own 🎃 is gone (the whole layer replaces the whole set)",P2,"R-260, R-252, R-256","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-260 new, variant Sticker (whole layer, whole-set overwrite)"
 TC-234,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①
 4. ☀️ applied to all","1. Tap ✓
 2. Look at the main screen","Batch Edit Room main screen
 Every photo shows ☀️",P2,"R-279, R-246","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-279 new (Sticker ✓ → main, arrow 595:2434)"
 TC-235,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①",Tap ✕,"Returns to Batch Edit Room at once
 No Discard Dialog",P2,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-247 new, variant Sticker (no edit)"
 TC-236,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①
 4. ☀️ applied to all","1. Tap ✕
 2. Tap 「Discard」","Step 1: The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
 Step 2: Returns to Batch Edit Room with no sticker on any photo",P1,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-247 new, variant Sticker"
 TC-237,Sticker,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①
 4. ☀️ added on ①",Press system Back,"Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」",P3,"R-170, R-247","Spec silent on system Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-170 system Back, new screen Sticker Room"
 TC-238,Sticker,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①","1. Add a sticker marked as paid and deselect it
 2. Tap 「All」
 3. Tap ✓
@@ -994,7 +994,7 @@ TC-238,Sticker,"1. Free: 「set to subscriber」 off in the About debug dialog (
 Step 3: The existing Premium IAP page opens
 Step 4: Back in the Sticker Room with the sticker on every photo",P1,"R-270, R-294","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-270, R-294 new (DR-02b, arrow 701:1670), variant Sticker"
 TC-239,Sticker,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
-2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet
 3. Sticker Room open on photo ①","1. Add a paid sticker
 2. Tap ✓
 3. Press system Back on the Premium IAP page",Step 3: Back in the Sticker Room with the sticker (same as closing the page),P3,"R-170, R-270","Spec silent on Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build.",new,"R-170 system Back, new screen Premium IAP from a feature room"

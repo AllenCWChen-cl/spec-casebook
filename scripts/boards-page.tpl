@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- tab icon (dashboard: four tiles), different on each page so the browser tabs are easy to tell apart -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23171717'/><rect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/><rect x='17' y='7' width='8' height='8' rx='2' fill='%23fff' fill-opacity='.55'/><rect x='7' y='17' width='8' height='8' rx='2' fill='%23fff' fill-opacity='.55'/><rect x='17' y='17' width='8' height='8' rx='2' fill='%23fff'/></svg>">
-<title>Casebook</title>
+<title>Spec Agent v2</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191918" media="(prefers-color-scheme: dark)">
 <style>
@@ -14,8 +14,8 @@
 /* The Dashboard in the Signal style (user, 2026-12-02; replaces the Vercel / Geist style of 2026-11-27). Every rule
    here is written for this page: no stylesheet, script, font or image is loaded from anywhere (the two chevrons are
    inline SVG), and DM Sans is only named, so a computer without it shows its system font (SF Pro, Segoe UI). The rules:
-   Layout   a top bar with slash-separated switchers (Casebook / product / platform), underline tabs beneath it, then the
-            page at the casebook's shared width.
+   Layout   a top bar with slash-separated switchers (Spec Agent v2 / product / platform), underline tabs beneath it, then the
+            page at the spec agent v2's shared width.
    Grouping each version is a section: a 24px tight-tracked heading, its meta beside it (features, GM date), the
             cases-run gauge (green, 6px) at the far right, then one bordered card with an 18px radius; the card's footer
             holds the eBug read. Inside the card the column heads sit under bands (Results · Bugs, open / filed ·
@@ -65,7 +65,7 @@
    AT tab   one line per table in the regression suite (user, 2026-11-27): its latest completed Jenkins build as Tests,
             Pass, Fail, Blocked, Skipped, its [AT Found] eBugs (this run / open), and the build's own report (Allure or
             ReportPortal) last; read by 「Refresh AT」 (and once an hour on opening the tab), lib/at-results.ts. Above the
-            features, 「Core AT suite」: the automated cases the casebook did not create (product.json › at); a
+            features, 「Core AT suite」: the automated cases the spec agent v2 did not create (product.json › at); a
             converted table linked to one of its folders is its own line and leaves the suite's figures.
    Narrow   below 1060px each table is a card with each figure's column name in front; below 600px the gauge takes its
             own line and the two menus share one under the search. */
@@ -79,7 +79,7 @@ h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: i
 button, select, input { font: inherit; color: inherit }
 a, button, select, input, label { touch-action: manipulation }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
-/* the top bar: Casebook / product / platform (user, 2026-11-26: the product first, then its platform; a platform with
+/* the top bar: Spec Agent v2 / product / platform (user, 2026-11-26: the product first, then its platform; a platform with
    no table cannot be chosen), then this computer's note, Settings and the language */
 .cb-tabs { gap: 4px 8px; padding-block: 12px 4px; background: var(--panel); color: var(--ink); font: 500 14px/1.4 var(--body); border-bottom: 0 }
 .cb-tabs b { color: var(--ink); font-weight: 600; letter-spacing: -0.02em }
@@ -211,7 +211,7 @@ footer { color: var(--muted); font-size: 13px; margin-top: 24px }
 </style>
 </head>
 <body>
-<nav class="cb-tabs" aria-label="Casebook"><b>Casebook</b><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="prods"></select></span><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="plats"></select></span><span class="cb-note">__NOTE__</span><a class="cb-set" href="/settings/" data-en="Settings" data-zh="設定">Settings</a><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<nav class="cb-tabs" aria-label="Spec Agent v2"><b>Spec Agent v2</b><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="prods"></select></span><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="plats"></select></span><span class="cb-note">__NOTE__</span><a class="cb-set" href="/settings/" data-en="Settings" data-zh="設定">Settings</a><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <div class="nav2"><div class="tabs" id="tabs" role="tablist"></div></div>
 <h1 id="t"></h1>
 <div class="bar"><input id="q" type="search" autocomplete="off"><select id="fver"></select><select id="sort"></select></div>
@@ -223,14 +223,14 @@ footer { color: var(--muted); font-size: 13px; margin-top: 24px }
 <script>
 /*__SHARED_JS__*/
 let D = __DATA__;
-let L = 'en'; try { if (localStorage.getItem('casebook-lang') === 'zh') L = 'zh'; } catch (e) {}
+let L = 'en'; try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const $ = id => document.getElementById(id), tx = (en, zh) => L === 'zh' ? zh : en;
 const PAGES = [['cases', 'Cases', '案例'], ['progress', 'Progress', '進度'], ['results', 'Results', '結果'], ['coverage', 'Coverage', '覆蓋率'], ['design', 'Design', '設計比對']];
 // Products and platforms the Dashboard offers (user, 2026-11-26), in this order; one without a table yet shows dimmed.
 const CATALOG = [['pdr', 'PowerDirector'], ['phd', 'PhotoDirector'], ['promeo', 'Promeo'], ['myedit-web', 'MyEdit Web']], PLATS = ['pc', 'mac', 'android', 'ios'];
 const platName = p => ({ pc: 'PC', mac: 'Mac', android: 'Android', ios: 'iOS' })[p] ?? '';
 // what this browser opened last, per table (the tab bar writes it): where a feature's name leads
-const seen = () => { try { return JSON.parse(localStorage.getItem('casebook-seen') || '{}'); } catch (e) { return {}; } };
+const seen = () => { try { return JSON.parse(localStorage.getItem('spec-agent-v2-seen') || '{}'); } catch (e) { return {}; } };
 const lastTab = (root, s) => s[root]?.path ?? 'cases';
 // the feature's name opens the tab it was last seen on; on Results always its Latest results with nothing filtered
 // (user, 2026-12-03: it reopened a filter left from an eBugs figure, ?bugs=1, kept for the browser tab)
@@ -302,15 +302,15 @@ const bugsCell = B => { if (!B) return dash; const open = (B.list ?? []).filter(
   const tip = [head, ...open.map(b => `${b.run ? '● ' : ''}${b.code} (${b.status}) ${b.short}`)].join('\n');
   const runFig = B.run == null ? '<span class="dim">–</span>' : `<b${B.run ? ' class="x"' : ''}>${B.run}</b>`;
   return B.filed ? `<a href="${one ? `https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/${encodeURIComponent(one.code)}` : '#'}"${one ? ' target="_blank" rel="noopener"' : ' data-bugs="1"'} title="${cbEsc(tip)}">${runFig}<span class="dim"> / ${B.open}</span></a>` : `<span title="${cbEsc(tx('No [AT Found] eBug found in eCL', 'eCL 中沒有 [AT Found] eBug'))}">0<span class="dim"> / 0</span></span>`; };
-// The product's own suite (user, 2026-11-27): the automated cases the casebook did not create, one line of its own above
-// the features; the folders of converted casebook tables are their own lines and leave its figures (lib/boards.ts)
+// The product's own suite (user, 2026-11-27): the automated cases the spec agent v2 did not create, one line of its own above
+// the features; the folders of converted spec agent v2 tables are their own lines and leave its figures (lib/boards.ts)
 // (product.json › at; lib/at-results.ts). Its figures are the SFT job's latest build, nothing else (user, 2026-12-03:
 // no BFT or other jobs), in a section of its own above the versions: it belongs to no version.
 function suiteRow(x) {
   const r = x.result, when = r ? cbWhen(r.when).slice(0, 5) : '';
   const build = r ? `<a href="${cbEsc(r.build_url)}" target="_blank" rel="noopener">Jenkins #${r.build}${r.status && r.status !== 'SUCCESS' ? ` · ${cbEsc(r.status.toLowerCase())}` : ''}</a>` : x.error ? `<span class="x" title="${cbEsc(x.error)}">${tx('Not read', '讀取失敗')}</span>` : `<span>${tx('Not read yet', '尚未讀取')}</span>`;
   const ex = r?.excluded?.length ? `<span title="${cbEsc(tx(`${num(r.launch_total)} tests in ${r.launch?.name ?? 'the launch'}; these folders are counted on their features' lines:\n`, `${r.launch?.name ?? 'launch'} 共 ${num(r.launch_total)} 個測試；以下資料夾計入各功能列：\n`) + r.excluded.map(e => `tests/${e.folder} → ${e.title} (${e.total})`).join('\n'))}">${tx('without', '不含')} ${r.excluded.map(e => cbEsc(e.title)).join(', ')}</span>` : '';
-  const items = [`<span class="badge">${tx('Not from the casebook', '非 casebook 建立')}</span>`, ex, build, r?.version ? `<span>${tx('on', '版本')} ${cbEsc(r.version)}</span>` : '', when ? `<span>${tx('ran', '執行於')} ${cbEsc(when)}</span>` : ''].filter(Boolean);
+  const items = [`<span class="badge">${tx('Not from the spec agent v2', '非 spec agent v2 建立')}</span>`, ex, build, r?.version ? `<span>${tx('on', '版本')} ${cbEsc(r.version)}</span>` : '', when ? `<span>${tx('ran', '執行於')} ${cbEsc(when)}</span>` : ''].filter(Boolean);
   const sub = `<small class="cb-meta">${items.map((v, i) => `<span${i < 2 ? ' class="cb-nodot"' : ''}>${v}</span>`).join('')}${r?.note ? `<span class="cb-nodot x">${cbEsc(r.note)}</span>` : ''}${r?.warn ? `<span class="cb-nodot"><span class="badge amber" title="${cbEsc(r.warn)}">${tx('From the console: ReportPortal not read', '取自主控台：未讀取 ReportPortal')}</span></span>` : ''}</small>`;
   const fig = (v, cls) => r && v != null && !r.note ? `<span${cls && v ? ` class="${cls}"` : ''}>${num(v)}</span>` : dash;
   return `<div class="feat suite"><div class="name"><b title="${cbEsc(x.job)}">${cbEsc(x.job.split('/').filter(Boolean).at(-1) ?? x.name)}</b>${sub}${resultBar(r?.note ? null : r, r?.total, 'skipped', '略過')}</div>${line([fig(r?.total), fig(r?.pass, 'pp'), fig(r?.fail, 'x pf'), fig(r?.blocked, 'pb'), fig(r?.skip), bugsCell(x.bugs), r ? reportLink(r) : `<a href="${cbEsc(x.job)}" target="_blank" rel="noopener">${tx('Jenkins job', 'Jenkins 工作')} ↗</a>`])}</div>`;
@@ -430,18 +430,18 @@ function tableRoles(root) {
       for (const w of r.querySelectorAll(':scope > .line, :scope > .hdl, :scope > .hdl > .line')) w.setAttribute('role', 'none');
       for (const c of r.querySelectorAll('.line:not(.band) > .c')) { c.setAttribute('role', hd ? 'columnheader' : 'cell'); if (hd) c.setAttribute('aria-label', c.dataset.l); } } } }
 // which versions are folded, per browser (product/platform/version → true or false); unset, a past version is folded
-let FOLD = {}; try { FOLD = JSON.parse(localStorage.getItem('casebook-fold') || '{}'); } catch (e) {}
+let FOLD = {}; try { FOLD = JSON.parse(localStorage.getItem('spec-agent-v2-fold') || '{}'); } catch (e) {}
 // The view (user, 2026-11-25/26): the product, its platform (never two listed together), the tab (agentic runs ·
 // Regression (AT)) and one version or all ('none' = not tested yet). A visit without a view in its address lands on
 // PowerDirector · Android (user, 2026-11-27); the tab and version are remembered per browser.
-let VIEW = { tab: 'runs', ver: '' }; try { const { tab, ver } = JSON.parse(localStorage.getItem('casebook-dash') || '{}'); VIEW = { ...VIEW, ...(tab ? { tab } : {}), ...(ver ? { ver } : {}) }; } catch (e) {}
+let VIEW = { tab: 'runs', ver: '' }; try { const { tab, ver } = JSON.parse(localStorage.getItem('spec-agent-v2-dash') || '{}'); VIEW = { ...VIEW, ...(tab ? { tab } : {}), ...(ver ? { ver } : {}) }; } catch (e) {}
 VIEW.prod = 'pdr'; VIEW.plat = 'android';
-const keep = () => { try { localStorage.setItem('casebook-dash', JSON.stringify(VIEW)); } catch (e) {} };
+const keep = () => { try { localStorage.setItem('spec-agent-v2-dash', JSON.stringify(VIEW)); } catch (e) {} };
 // Sort (user, 2026-11-24), inside each group, remembered per browser: recent activity (a run's last result, an approval or a draft,
 // whichever is newest on either platform), what waits on a person (open questions, answers and notes, then failed
 // cases of the last run), or name.
 const SORTS = [['recent', 'Recent activity', '最近活動'], ['attention', 'Needs attention', '待處理'], ['name', 'Name', '名稱']];
-let SORT = 'recent'; try { SORT = SORTS.some(x => x[0] === localStorage.getItem('casebook-sort')) ? localStorage.getItem('casebook-sort') : 'recent'; } catch (e) {}
+let SORT = 'recent'; try { SORT = SORTS.some(x => x[0] === localStorage.getItem('spec-agent-v2-sort')) ? localStorage.getItem('spec-agent-v2-sort') : 'recent'; } catch (e) {}
 // The view is also in the address (?prod=pdr&plat=android&tab=runs&ver=16.9.0&sort=name&q=…), so a link opens the same
 // view; a link's view wins over what this browser remembers, and is remembered only once the reader changes something.
 { const u = new URLSearchParams(location.search), g = k => u.get(k) ?? '';
@@ -597,7 +597,7 @@ function autoAt(groups) {
 }
 // fold or open a version; remembered per browser (Settings › Remembered views forgets it)
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-fold]'); if (!b) return;
-  FOLD[b.dataset.fold] = b.getAttribute('aria-expanded') === 'true'; try { localStorage.setItem('casebook-fold', JSON.stringify(FOLD)); } catch (x) {}
+  FOLD[b.dataset.fold] = b.getAttribute('aria-expanded') === 'true'; try { localStorage.setItem('spec-agent-v2-fold', JSON.stringify(FOLD)); } catch (x) {}
   render(); document.querySelector(`[data-fold="${CSS.escape(b.dataset.fold)}"]`)?.focus(); });
 $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { VIEW.tab = b.dataset.tab; keep(); render(); } };
 // the tabs move with the arrow keys, Home and End (the tab pattern): the new tab is chosen and keeps the focus
@@ -692,8 +692,8 @@ $('rm').addEventListener('click', async e => {
   } catch (err) { alert(tx(`Not read: ${err.message}`, `未讀取：${err.message}`)); }
   RM_READING = false; render(); $('rmre')?.focus();
 });
-$('sort').onchange = () => { SORT = $('sort').value; try { localStorage.setItem('casebook-sort', SORT); } catch (e) {} render(); };
-document.querySelectorAll('.cb-lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('casebook-lang', L); } catch (e) {} render(); });
+$('sort').onchange = () => { SORT = $('sort').value; try { localStorage.setItem('spec-agent-v2-sort', SORT); } catch (e) {} render(); };
+document.querySelectorAll('.cb-lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('spec-agent-v2-lang', L); } catch (e) {} render(); });
 // back on this page: the list may have moved on
 addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

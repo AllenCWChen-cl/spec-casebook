@@ -1,7 +1,7 @@
-// Conversion of a finished casebook table to automated tests (AT), Android (at-conversion skill, scripts/at.ts).
+// Conversion of a finished spec agent v2 table to automated tests (AT), Android (at-conversion skill, scripts/at.ts).
 // Everything here is pure text work so it can be tested without a phone or the AT repo:
 // - the flow (at/flow.json, written by the agent): classes of steps in the order one continuous walk does them, each
-//   step naming the casebook cases it checks;
+//   step naming the spec agent v2 cases it checks;
 // - the checklist rendered from it in the team's sheet format (at/checklist.xlsx, as the PDR-A SFT workbook: a title bar,
 //   Step / Expected Result / Note, one coloured row per entry, numbered steps, UI names in double quotes), and the same
 //   steps as the AT repo's outline (at/checklist.txt: a class title on a line with no indent, then one tab-indented line
@@ -119,7 +119,7 @@ const words = (slug: string) => slug.split('_').map(w => w.length <= 2 ? w.toUpp
 export const featureTitle = (flow: Flow) => flow.title?.trim() || words(flow.feature);
 /** The checklist as the team's sheet (PDR-A SFT workbook, read 2026-12-01): columns B number, C step, D expected result,
  *  E note. One sheet per feature, named after it; steps are numbered from 1 in every section; the Note of a step names
- *  the casebook cases it checks. */
+ *  the spec agent v2 cases it checks. */
 export function checklistSheet(flow: Flow, product = 'PowerDirector Android'): { name: string; rows: SheetRow[] } {
   const rows: SheetRow[] = [{ kind: 'title', cells: [`${product} ${featureTitle(flow)} Standard Functional Test`, '', '', ''] }, { kind: 'header', cells: ['Step', '', 'Expected Result', 'Note'] }];
   for (const c of flow.classes) {

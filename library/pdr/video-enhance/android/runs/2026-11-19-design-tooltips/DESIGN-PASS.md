@@ -12,7 +12,7 @@ on its own, rather than a full pass of all 35.
 - Phone: Sony XQ-BT52 (HQ61563393), Android 12, 1080 × 2520, en-US.
 - Build: PowerDirector 16.9.0 (2611171), re-signed debuggable (`android-viewdump.ts prepare --yes-uninstall`,
   approved by the user 2026-11-19: app data cleared; the Figma Agent's app state on this phone was lost).
-- Video: `Movies/casebook-ve/ve-0130-1080p30.mp4` (01:30, 1080p, 30 fps), as both frames draw (「01:30」).
+- Video: `Movies/spec-agent-v2-ve/ve-0130-1080p30.mp4` (01:30, 1080p, 30 fps), as both frames draw (「01:30」).
 
 ## Log
 

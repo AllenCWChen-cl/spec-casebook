@@ -1,7 +1,7 @@
 # Update plan — Recent Task Model Info (ios): approved v2 → draft 20261126-111211
 
 Same spec set (2026-11-23). The change comes from the request ledger: REQ-004 (user, 2026-11-26) and pass 12 in
-spec-casebook `analysis.md`, as changed the same day: 「for each entry, it should only check the UI, so click everything
+spec-agent-v2 `analysis.md`, as changed the same day: 「for each entry, it should only check the UI, so click everything
 once and make sure there's no errors for each button and options」. The primary entry keeps the full table; every other
 entry gets a UI pass: the landing and what it lists, the tags against each task's own model, every control once, one generation where the entry starts one, every exit once. (The first build of this draft copied the whole flow per entry, 313 / 334 rows; it is replaced.)
 

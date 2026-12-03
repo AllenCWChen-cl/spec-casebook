@@ -489,7 +489,7 @@ Read first from the PDF's drawn flows (node = `<board>-a<n>`); since REQ-020 eac
 | REQ-001 | every requirement of this table (first Android draft) |
 | REQ-003 | R-013, R-015, R-019, R-022, R-031, R-038, R-050, R-090, R-116, R-123, R-130, R-150, R-153, R-155, R-229, R-230, R-231, R-232, R-233, R-234, R-235 (Design frames and UI UX flow 2) |
 | REQ-004 | R-015, R-016, R-017, R-020, R-021, R-123, R-153 (Design copy over PM wording) |
-| REQ-011 | R-051, R-103, R-104, R-232, R-234, R-236, R-237, R-238 (PM Figma rules the PDF lacks; spec agent comparison) |
+| REQ-011 | R-051, R-103, R-104, R-232, R-234, R-236, R-237, R-238 (PM Figma rules the PDF lacks; spec agent v1 comparison) |
 | REQ-010 | every requirement of this table (kept over main's Android v1 when the branch merged main, re-saved as v4) |
 | REQ-013 | R-238 (hidden clause: folding the Curve / HSL panel keeps its values and selection; TC-169, TC-170) |
 | REQ-019 | R-022 (Design Launcher board 225:3699 draws the 「Batch Edit」 shortcut; TC-022) |

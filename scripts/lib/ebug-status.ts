@@ -1,14 +1,15 @@
-// The current status of eBugs the casebook filed, read from eCL on request (user, 2026-11-25: the Dashboard shows the
+// The current status of eBugs the spec agent v2 filed, read from eCL on request (user, 2026-11-25: the Dashboard shows the
 // bugs still open beside the ones filed, with a Refresh button). One IF3 REST query per bug code (TSR.EbugSearch,
 // BugCode term; the endpoint takes no list of codes) with the filing token (ECL_TOKEN, else ~/.ecl_token; never
-// logged). Only the status is kept, on this computer (~/.casebook/ebug-status.json, never committed): the token reads
+// logged). Only the status is kept, on this computer (~/.spec-agent-v2/ebug-status.json, never committed): the token reads
 // every ticket with no permission filter. Reading only: nothing is written to a ticket (AGENTS.md, No comments on
 // existing eBugs).
+import { STATE_HOME } from './legacy-names.ts';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const CACHE = join(homedir(), '.casebook', 'ebug-status.json');
+const CACHE = join(STATE_HOME, 'ebug-status.json');
 const BASE = process.env.ECL_BASE ?? 'https://ecl.cyberlink.com';
 // Statuses that mean the bug is finished (ebug-tr-filer ecl_query.py CLOSED); everything else is still open
 const CLOSED = new Set(['close', 'closed', 'cancelled', 'canceled', 'nab', "won't fix", 'wont fix', 'notreproducible', 'creatorclose', 'external issue']);
@@ -17,7 +18,7 @@ export const isOpenStatus = (status: string) => !CLOSED.has(status.trim().toLowe
 type Entry = { status: string; at: number };
 let cache: Record<string, Entry> | null = null;
 const load = () => cache ??= (() => { try { return JSON.parse(readFileSync(CACHE, 'utf8')); } catch { return {}; } })();
-const save = () => { try { mkdirSync(join(homedir(), '.casebook'), { recursive: true }); writeFileSync(CACHE, JSON.stringify(cache, null, 1), { mode: 0o600 }); } catch {} };
+const save = () => { try { mkdirSync(STATE_HOME, { recursive: true }); writeFileSync(CACHE, JSON.stringify(cache, null, 1), { mode: 0o600 }); } catch {} };
 export function token(): string {
   const env = (process.env.ECL_TOKEN ?? '').trim();
   if (env) return env;

@@ -1,6 +1,6 @@
 // Draft 20261124-150000 (both platforms; the iOS draft folder holds the same file): the MUI section [Req: REQ-041].
 // Rebuilds draft.csv, requirements.md, spec.json, update-plan.md and phases.json in this folder from the approved table
-// (v10 Android / v7 iOS) plus the MUI rows for the languages of library/pdr/product.json › mui (spec-casebook
+// (v10 Android / v7 iOS) plus the MUI rows for the languages of library/pdr/product.json › mui (spec-agent-v2
 // references/mui.md): Android one APK translation row and one truncation walk per language, iOS one walk per language. Run: node library/pdr/video-enhance/<platform>/drafts/20261124-150000/build-draft.ts
 import { readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import { dirname, join, basename } from 'node:path';
@@ -88,7 +88,7 @@ let n = FIRST_ID;
 if (!ios) {
   // Android: every translation from the build's APK, no phone (references/mui.md §3)
   newRows.push([`TC-${n++}`, 'MUI', [
-    '1. The APK of the build under test in `~/.casebook/android/apks/<build>/` (the one installed for the run)',
+    '1. The APK of the build under test in `~/.spec-agent-v2/android/apks/<build>/` (the one installed for the run)',
     '2. `mui.json` names the feature\'s string prefixes (`android_prefixes`)',
   ].join('\n'), [
     '1. Run `node scripts/mui-strings.ts pdr/video-enhance --apk <build dir> --out <run dir>/mui`',
@@ -120,7 +120,7 @@ writeFileSync(join(DIR, 'draft.csv'), '﻿' + toCsv([head, ...rows, ...newRows])
 // ---- requirements.md ----
 let req = readFileSync(join(TABLE, 'requirements.md'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(TABLE, 'manifest.json'), 'utf8'));
-const intro = `\nDraft 20261124-150000 [Req: REQ-041]: the MUI section (spec-casebook references/mui.md). Every PowerDirector feature is
+const intro = `\nDraft 20261124-150000 [Req: REQ-041]: the MUI section (spec-agent-v2 references/mui.md). Every PowerDirector feature is
 tested in the ${LANGS.length} languages of \`library/pdr/product.json\` › \`mui\` besides English; there is no translation sheet, so
 each translation is judged by the run and doubtful ones go to the eBug review. ${ios
   ? 'iOS reads translations on the phone (the app bundle cannot be read on the QA iPhone): one walk per language checks translation and truncation together.'

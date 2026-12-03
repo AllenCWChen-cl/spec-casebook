@@ -1,6 +1,6 @@
 // Draft 20261125-160000 (both platforms; the iOS draft folder holds the same file): the MUI section [Req: REQ-011, REQ-012].
 // Rebuilds draft.csv, requirements.md, spec.json, update-plan.md and phases.json in this folder from the approved table
-// (v3 on both platforms) plus the MUI rows for the languages of library/pdr/product.json › mui (spec-casebook
+// (v3 on both platforms) plus the MUI rows for the languages of library/pdr/product.json › mui (spec-agent-v2
 // references/mui.md): Android one APK translation row and one truncation walk per language, iOS one walk per language.
 // Run: node library/pdr/aigc-watermark/<platform>/drafts/20261125-160000/build-draft.ts
 import { readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
@@ -84,7 +84,7 @@ const newRows: string[][] = [];
 let n = FIRST_ID;
 if (!ios) {
   newRows.push([`TC-${n++}`, 'MUI', num([
-    'The APK of the build under test in `~/.casebook/android/apks/<build>/` (the one installed for the run)',
+    'The APK of the build under test in `~/.spec-agent-v2/android/apks/<build>/` (the one installed for the run)',
     '`mui.json` names the feature\'s string resources (`android_prefixes`: aigc_watermark, setting_page_remove_aigc_watermark)',
   ]), num([
     'Run `node scripts/mui-strings.ts pdr/aigc-watermark --apk <build dir> --out <run dir>/mui`',
@@ -118,7 +118,7 @@ writeFileSync(join(DIR, 'draft.csv'), '﻿' + toCsv([head, ...rows, ...newRows])
 // ---- requirements.md ----
 let req = readFileSync(join(TABLE, 'requirements.md'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(TABLE, 'manifest.json'), 'utf8'));
-const intro = `Draft ${DRAFT} [Req: REQ-011, REQ-012]: the MUI section (spec-casebook references/mui.md). Every PowerDirector feature is
+const intro = `Draft ${DRAFT} [Req: REQ-011, REQ-012]: the MUI section (spec-agent-v2 references/mui.md). Every PowerDirector feature is
 tested in the ${LANGS.length} languages of \`library/pdr/product.json\` › \`mui\` besides English; there is no translation sheet, so
 each translation is judged by the run and doubtful ones go to the eBug review. ${ios
   ? 'iOS reads translations on the phone (the app bundle cannot be read on the QA iPhone): one walk per language checks translation and truncation together.'

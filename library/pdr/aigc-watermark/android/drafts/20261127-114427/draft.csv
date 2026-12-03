@@ -2083,7 +2083,7 @@ TC-129,Export dialog,"1. Menu › Settings › 「Remove AIGC Watermark」 is Of
 4. Tap 「Export」 again on the same project
 5. Produce and copy both files to the computer","Step 4: no AIGC dialog, the Produce sheet opens directly
 Step 5: both files have the AI label in their first 2 s",P2,R-046,One-way state: runs after every row that needs the export dialog (pass 9 of the coverage rules). Q-8.,unchanged,
-TC-130,MUI,"1. The APK of the build under test in `~/.casebook/android/apks/<build>/` (the one installed for the run)
+TC-130,MUI,"1. The APK of the build under test in `~/.spec-agent-v2/android/apks/<build>/` (the one installed for the run)
 2. `mui.json` names the feature's string resources (`android_prefixes`: aigc_watermark, setting_page_remove_aigc_watermark)","1. Run `node scripts/mui-strings.ts pdr/aigc-watermark --apk <build dir> --out <run dir>/mui`
 2. Read every string of `mui-strings.json` in each language against its English","1. Each of the 26 languages (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR) has its own text for every string of the feature (the Settings row, the info sheet, the export dialog, the music dialog): none shows the English default or another locale's text
 2. The music dialog body 「Your generated music will include an AIGC watermark…」 is in the APK at all (2611231 has none: DRA262611P0229, cited not refiled)

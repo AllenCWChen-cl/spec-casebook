@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casebook</title>
+<title>Spec Agent v2</title>
 <style>
 /*__SHARED_CSS__*/
 body { display: grid; place-items: center; min-height: 100dvh }
@@ -17,7 +17,7 @@ button { font: 600 0.95rem var(--body); color: var(--bg); background: var(--acce
 </head>
 <body>
 <form method="post" action="/__login">
-  <h1>Casebook</h1>
+  <h1>Spec Agent v2</h1>
   <p data-zh="請輸入啟動伺服器的終端機上顯示的通行碼。">Enter the passcode shown in the terminal that started the server.</p>
   <input name="passcode" aria-label="Passcode" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus required>
   <input type="hidden" name="next" value="__NEXT__">
@@ -25,7 +25,7 @@ button { font: 600 0.95rem var(--body); color: var(--bg); background: var(--acce
   <button type="submit" data-zh="進入">Enter</button>
 </form>
 <script>
-let zh = false; try { zh = localStorage.getItem('casebook-lang') === 'zh'; } catch (e) {}
+let zh = false; try { zh = localStorage.getItem('spec-agent-v2-lang') === 'zh'; } catch (e) {}
 if (zh) document.querySelectorAll('[data-zh]').forEach(e => e.textContent = e.dataset.zh);
 // a link to a case or screen keeps its place through the sign-in
 document.querySelector('form').onsubmit = () => { if (location.hash) document.querySelector('[name=next]').value += location.hash; };

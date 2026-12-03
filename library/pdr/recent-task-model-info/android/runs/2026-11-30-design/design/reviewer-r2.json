@@ -766,7 +766,7 @@
    },
    "missing:1285:13530": {
     "verdict": "ok",
-    "note": "The control is there, labelled 「Select」 where Figma writes 「Manage」; wording is not judged in this check (left to the casebook's text rows).",
+    "note": "The control is there, labelled 「Select」 where Figma writes 「Manage」; wording is not judged in this check (left to the spec agent v2's text rows).",
     "note_zh": "控制項存在，Figma 寫「Manage」、App 顯示「Select」；本檢查不判定用字（由測試表的文字列處理）。"
    },
    "size:I1285:13515;12395:9339": {

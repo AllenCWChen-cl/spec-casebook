@@ -11,10 +11,10 @@ from src.core.locator_type import *
 class VideoEnhancePage(BasePage):
     """
     Page object for AI Video Enhance: Demo page, panel, processing and leave dialogs, Recent task,
-    Result, completion banner and the Credit page (casebook table pdr/video-enhance android v16).
+    Result, completion banner and the Credit page (spec agent v2 table pdr/video-enhance android v16).
 
     Note:
-        Every resource-id below was read from the page sources the casebook runs saved
+        Every resource-id below was read from the page sources the spec agent v2 runs saved
         (2026-11-18-r2-full to 2026-12-01-r5-full, PowerDirector 16.9.0 (2611251, 2611301), Samsung SM-A5360).
         Not recorded, and marked TODO where used: the rows of Credit Details, and where the trim
         handles sit inside trim_track (one custom view; the run dragged them by coordinates).

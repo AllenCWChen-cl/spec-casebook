@@ -2158,7 +2158,7 @@
 2026-10-22T14:40:18.079Z drag 210 300 210 800 300
 2026-10-22T14:40:19.039Z lbl AI Mini Drama
 2026-10-22T14:40:22.787Z texts 
-2026-10-22T14:40:29.189Z do /private/tmp/claude-501/-Users-ethanhsu-Desktop-pdr-spec-casebook/0bab510c-9eb7-
+2026-10-22T14:40:29.189Z do /private/tmp/claude-501/-Users-ethanhsu-Desktop-pdr-spec-agent-v2/0bab510c-9eb7-
 2026-10-22T14:40:29.191Z waitfor aiMiniDramaEntry.UIButton.createDrama --timeout 20
 2026-10-22T14:40:30.840Z id aiMiniDramaEntry.UIButton.createDrama
 2026-10-22T14:40:31.471Z waitfor aiMiniDramaComposer --timeout 15
@@ -2787,17 +2787,17 @@
 2026-10-22T16:31:26.403Z lbl Close
 2026-10-22T16:31:29.483Z id aiMiniDramaOutline.UIButton.back
 2026-10-22T16:31:32.660Z tapif Back
-2026-10-22T16:31:37.025Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/ai-mini-drama/ios/recipes/new-
+2026-10-22T16:31:37.025Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/ai-mini-drama/ios/recipes/new-
 2026-10-22T16:31:37.027Z tapif launcher.UIButton.homeButton
 2026-10-22T16:31:37.902Z drag 210 300 210 800 300
 2026-10-22T16:31:38.845Z drag 210 300 210 800 300
 2026-10-22T16:31:39.802Z lbl AI Mini Drama
-2026-10-22T16:31:45.086Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/ai-mini-drama/ios/recipes/new-
+2026-10-22T16:31:45.086Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/ai-mini-drama/ios/recipes/new-
 2026-10-22T16:31:45.089Z tapif launcher.UIButton.homeButton
 2026-10-22T16:31:45.978Z drag 210 300 210 800 300
 2026-10-22T16:31:46.929Z drag 210 300 210 800 300
 2026-10-22T16:31:47.899Z lbl AI Mini Drama
-2026-10-22T16:31:54.186Z do /private/tmp/claude-501/-Users-ethanhsu-Desktop-pdr-spec-casebook/0bab510c-9eb7-
+2026-10-22T16:31:54.186Z do /private/tmp/claude-501/-Users-ethanhsu-Desktop-pdr-spec-agent-v2/0bab510c-9eb7-
 2026-10-22T16:31:54.188Z waitfor aiMiniDramaEntry.UIButton.createDrama --timeout 20
 2026-10-22T16:31:55.900Z id aiMiniDramaEntry.UIButton.createDrama
 2026-10-22T16:31:56.532Z waitfor aiMiniDramaComposer --timeout 15
@@ -4221,7 +4221,7 @@
 2026-10-22T20:04:36.428Z lbl Regenerate
 2026-10-22T20:04:43.128Z els 
 2026-10-22T20:04:44.516Z shot e-276-state
-2026-10-22T20:04:52.212Z do /private/tmp/claude-501/-Users-ethanhsu-Desktop-pdr-spec-casebook/0bab510c-9eb7-
+2026-10-22T20:04:52.212Z do /private/tmp/claude-501/-Users-ethanhsu-Desktop-pdr-spec-agent-v2/0bab510c-9eb7-
 2026-10-22T20:04:52.214Z id aiMiniDramaCast.UIButton.refresh.char_9a8f66aa
 2026-10-22T20:04:53.072Z wait 3
 2026-10-22T20:04:56.256Z texts TC-276-choose-character

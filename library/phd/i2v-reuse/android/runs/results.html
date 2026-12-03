@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;650;750&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap">
 <style>
-/* Shared by every casebook page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
+/* Shared by every spec agent v2 page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
    one type scale, and the time and usage strip of Progress and Design. A page's own rules come after and may override. */
 :root {
   --bg: #f4f6f6; --panel: #ffffff; --ink: #172426; --muted: #5b6b6e; --line: #d8e0e1; --accent: #0f6e73; --chip-bg: #eef2f2;
@@ -172,7 +172,7 @@ a.tk:hover, a.tk:focus-visible { border-color: var(--fail); background: color-mi
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><div class="bar2"><button type="button" id="lbprev">←</button><button type="button" id="lbnext">→</button><span class="cap" id="lbcap"></span><button type="button" id="lbclose">✕</button></div><div class="stage"><img id="lbimg" alt=""></div></div>
 <script>
-// Shared by the casebook pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
+// Shared by the spec agent v2 pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
 // Times: every page shows Taipei time and says so (user, 2026-11-06), whatever the viewer's or the data's zone. Input is
 // an ISO time or the pages' older `YYYY-MM-DD HH:mm UTC`.
 const cbDate = s => { if (!s) return null; const d = new Date(/ UTC$/.test(s) ? String(s).replace(' UTC', 'Z').replace(' ', 'T') : s); return isNaN(d) ? null : d; };
@@ -217,9 +217,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // the run recorded (What happened, Blocked because) stays as recorded.
 // Served by scripts/pages.ts the tab bar holds the switch; a static results.html keeps its own.
 let L = 'en';
-if (window.CASEBOOK) L = window.CASEBOOK.lang; else try { if (localStorage.getItem('casebook-lang') === 'zh') L = 'zh'; } catch (e) {}
+if (window.SPEC_AGENT_V2) L = window.SPEC_AGENT_V2.lang; else try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const T = {
-  en: { eyebrow: 'Casebook results', title: f => `${f} · Results`, run: 'Run', build: 'Build', cases: 'cases', recorded: 'Recorded', all: 'All',
+  en: { eyebrow: 'Spec Agent v2 results', title: f => `${f} · Results`, run: 'Run', build: 'Build', cases: 'cases', recorded: 'Recorded', all: 'All',
     allSeg: 'All segments', allDisp: 'All dispositions', search: 'Search ID, section, action, result or eBug', only: 'With screenshots only',
     compact: 'Compact list', attention: 'Needs attention', noBugF: 'Fail with no eBug', gone: n => `Screenshots for ${n} cases stay on the computer that ran the test, so they are not shown here.`, notHere: 'not on this computer',
     shown: (n, m) => `${n} of ${m}`, pre: 'Precondition', action: 'Action', expected: 'Expected result', actual: 'What happened', why: 'Blocked because',
@@ -244,7 +244,7 @@ const ATTN = ['Fail', 'Blocked', 'Inconclusive'], IMG = /\.(png|jpe?g|webp)$/i;
 const RES_ZH = { Pass: '通過', Fail: '失敗', Blocked: '受阻', Inconclusive: '無法判定', 'Not run': '未執行' };
 const resName = r => L === 'zh' ? RES_ZH[r] ?? r : r;
 const COLOR = r => `var(--${({ Pass: 'pass', Fail: 'fail', Blocked: 'blocked', Inconclusive: 'inc' })[r] ?? 'notrun'})`;
-const PAGES = window.CASEBOOK?.pages ?? {};
+const PAGES = window.SPEC_AGENT_V2?.pages ?? {};
 // served (not a results.html file): the list asks for small copies; the viewer always opens the original
 const THUMB = location.protocol === 'file:' ? '' : '?thumb';
 const fmt = s => s ? cbWhen(s) : '';
@@ -383,12 +383,12 @@ async function showCase() {
   run = r; res = 'all'; seg = disp = q = ''; only = onlyBug = noBug = false; $('q').value = ''; $('only').checked = $('onlybug').checked = $('nobug').checked = false;
   render(); document.getElementById(`c-${focus}`)?.scrollIntoView({ block: 'start' });
 }
-const setLang = l => { L = l; try { localStorage.setItem('casebook-lang', l); } catch (e) {} render(); };
+const setLang = l => { L = l; try { localStorage.setItem('spec-agent-v2-lang', l); } catch (e) {} render(); };
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { L = e.detail; render(); }); }
+if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { L = e.detail; render(); }); }
 addEventListener('hashchange', showCase);
 // served by scripts/pages.ts: new results are drawn in place, on the same run and filters
-if (window.CASEBOOK) CASEBOOK.onData = d => { if (run?.cases) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; run = D.runs.find(r => r.id === run?.id) ?? D.runs[0]; run.cases ??= []; if (shots.length && $('lb').classList.contains('on')) shots = run?.cases.find(c => c.id === cap)?.shots ?? shots; render(); };
+if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => { if (run?.cases) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; run = D.runs.find(r => r.id === run?.id) ?? D.runs[0]; run.cases ??= []; if (shots.length && $('lb').classList.contains('on')) shots = run?.cases.find(c => c.id === cap)?.shots ?? shots; render(); };
 loadView().then(() => { render(); showCase(); });
 </script>
 </body>

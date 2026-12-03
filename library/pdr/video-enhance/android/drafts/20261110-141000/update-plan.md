@@ -13,7 +13,7 @@ v2: the product knowledge gained KP-066 (2026-11-06, Android text held to the Ro
 ## Requirement changes
 | Requirement | Change | Before | After |
 |---|---|---|---|
-| Domain rules | new line | — | KP-066 n/a: a design-check rule (font weights against the Design); no casebook row checks font weight |
+| Domain rules | new line | — | KP-066 n/a: a design-check rule (font weights against the Design); no spec agent v2 row checks font weight |
 
 ## Case changes
 None: all 123 rows `unchanged`.

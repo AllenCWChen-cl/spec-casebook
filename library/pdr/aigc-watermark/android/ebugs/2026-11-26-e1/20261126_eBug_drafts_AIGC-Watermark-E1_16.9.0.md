@@ -1,6 +1,6 @@
 # AIGC Watermark (Android) — eBug drafts, entry round E1, PDR-A 16.9.0 build 2611251
 
-**Source:** pdr-spec-casebook run `library/pdr/aigc-watermark/android/runs/2026-11-26-e1-entries/` — entry round E1 of draft `drafts/20261126-111601` (table v6, 216 rows TC-159 – TC-374: the UI pass of every non-primary entry, REQ-015), 2026-11-26 17:35 → 23:05 (UTC+8), on Sony XQ-BT52 (Xperia 10 III) / Android 12 (adb HQ61563393) through Appium / UiAutomator2, PowerDirector 16.9.0 build 2611251 (Google Play internal test, TR261125-0064), Stage server, account acda.test7@gmail.com (Free until 21:01, then Pro by Play test subscription). Tally: 159 Pass, 41 Fail, 16 Blocked.
+**Source:** pdr-spec-agent-v2 run `library/pdr/aigc-watermark/android/runs/2026-11-26-e1-entries/` — entry round E1 of draft `drafts/20261126-111601` (table v6, 216 rows TC-159 – TC-374: the UI pass of every non-primary entry, REQ-015), 2026-11-26 17:35 → 23:05 (UTC+8), on Sony XQ-BT52 (Xperia 10 III) / Android 12 (adb HQ61563393) through Appium / UiAutomator2, PowerDirector 16.9.0 build 2611251 (Google Play internal test, TR261125-0064), Stage server, account acda.test7@gmail.com (Free until 21:01, then Pro by Play test subscription). Tally: 159 Pass, 41 Fail, 16 Blocked.
 
 **Status:** filed 2026-11-27 on TR261125-0064 over the API: ISS-AWA-20 → DRA262611P0341, ISS-AWA-21 → DRA262611P0342, ISS-AWA-22 → DRA262611P0343, ISS-AWA-23 → DRA262611P0344, ISS-AWA-24 → DRA262611P0345, ISS-AWA-25 → DRA262611P0346, ISS-AWA-26 → DRA262611P0347, ISS-AWA-27 → DRA262611P0348, ISS-AWA-28 → DRA262611P0349, ISS-AWA-29 → DRA262611P0350, ISS-AWA-30 → DRA262611P0351. See `filed_bugcodes.md`. No existing ticket commented on. OS Language still to set on the web form.
 
@@ -210,7 +210,7 @@ https://docs.google.com/spreadsheets/d/1OvToKsZ6tTkROzuznVnVfUfU3oRCY8SQHrMk0xGu
 
 **Report step:** TC-272, TC-273, TC-278, TC-279  ·  **Reproduce:** 4/4  ·  **Verified on:** 16.9.0.2611251
 
-> **QA note — not pasted into eBug.** R-061 (REQ-015): leaving a tool before anything is made returns to the screen it was opened from as it was (for an editor entry: the same project, selection and playhead). Photo toolbar › Tools › Text to Image and PIP Photo toolbar › Tools › Text to Image (label 「Text to Image」, O-10), left with ‹ or system Back with nothing generated: same project and playhead, no credits, timeline unchanged, but the photo is no longer selected (Global toolbar). The other clip-toolbar entries keep the selection (Cinematic Reel Creator TC-206, AI Anime Video TC-236, Video Edit by Chat TC-176). R-061 is the casebook's own entry rule, not a PM line, so this goes to PM.
+> **QA note — not pasted into eBug.** R-061 (REQ-015): leaving a tool before anything is made returns to the screen it was opened from as it was (for an editor entry: the same project, selection and playhead). Photo toolbar › Tools › Text to Image and PIP Photo toolbar › Tools › Text to Image (label 「Text to Image」, O-10), left with ‹ or system Back with nothing generated: same project and playhead, no credits, timeline unchanged, but the photo is no longer selected (Global toolbar). The other clip-toolbar entries keep the selection (Cinematic Reel Creator TC-206, AI Anime Video TC-236, Video Edit by Chat TC-176). R-061 is the spec agent v2's own entry rule, not a PM line, so this goes to PM.
 
 **Short Description:**
 

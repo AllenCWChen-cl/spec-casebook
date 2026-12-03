@@ -292,7 +292,7 @@ export function listBoards() {
     } catch { return []; } }).filter(p => p.version || p.drafts.length);
     if (platforms.length) products.get(product)!.features.push({ id, title: title || id.split('/')[1], platforms });
   }
-  // The product's suite row holds only the cases the casebook did not create (user, 2026-11-27): the folders of the
+  // The product's suite row holds only the cases the spec agent v2 did not create (user, 2026-11-27): the folders of the
   // tables converted to AT and linked to it (at.json "folder") are their own rows, so they leave the suite's figures.
   for (const pr of products.values()) for (const su of pr.at_suites as any[]) {
     const r = su.result; if (!r?.folders) continue;

@@ -1,18 +1,18 @@
 ---
 name: domain-knowledge
-description: Take in and maintain domain knowledge for CyberLink apps (PowerDirector, PhotoDirector and others): facts no single feature spec states, such as terms, product-wide rules, PM decisions, past-bug risks, debug menus, tier and server switches, log lines and quirks. Files each fact at the right scope (CyberLink, product or feature) as a short entry, keeps the original documents local and only summaries in git, dedupes, supersedes and flags disputes, processes the parked inbox and run observations after a run, and promotes facts shared by several features. Use when someone hands over knowledge (a note in chat, "remember that…", a colleague's notes, a wiki page, an RD or PM explanation, an exploration knowledge base), asks to process the knowledge inbox, or a phase wrap-up says to. Reading the knowledge during an analysis or a run is one command in spec-casebook / figma, not this skill.
+description: Take in and maintain domain knowledge for CyberLink apps (PowerDirector, PhotoDirector and others): facts no single feature spec states, such as terms, product-wide rules, PM decisions, past-bug risks, debug menus, tier and server switches, log lines and quirks. Files each fact at the right scope (CyberLink, product or feature) as a short entry, keeps the original documents local and only summaries in git, dedupes, supersedes and flags disputes, processes the parked inbox and run observations after a run, and promotes facts shared by several features. Use when someone hands over knowledge (a note in chat, "remember that…", a colleague's notes, a wiki page, an RD or PM explanation, an exploration knowledge base), asks to process the knowledge inbox, or a phase wrap-up says to. Reading the knowledge during an analysis or a run is one command in spec-agent-v2 / figma, not this skill.
 ---
 
 # Domain knowledge
 
-Keeps `knowledge/` folders that spec-casebook, the figma skill and eBug drafting read (user, 2026-11-03). This skill
+Keeps `knowledge/` folders that spec-agent-v2, the figma skill and eBug drafting read (user, 2026-11-03). This skill
 **writes** them; the skills that use them only run `node scripts/knowledge.ts …` (below, *How the other skills read
 it*). All commands run from the repo root.
 
 **Domain knowledge** is what is true of the app that a feature's spec does not say: terms, rules that hold across a
 product (a failed generation refunds its credits), PM decisions and Won't Fix outcomes, what past bugs say to vary,
 how to reach and drive things on the phone (debug menus, tier and server switches), what the logs call things,
-platform differences, quirks of the app, the phone or the tools. It is **not** the casebook method (the skills), what
+platform differences, quirks of the app, the phone or the tools. It is **not** the spec agent v2 method (the skills), what
 the phone holds for a run (`fixtures.md`), what the scripts read (`feature.json`, `product.json`), requests about a
 table (`requests.md`) or the spec itself (`specs/`).
 
@@ -99,14 +99,14 @@ Every piece goes through the same steps (outside a run segment):
 4. **Check against the spec.** A fact that contradicts the feature's current spec is an Open question in the next
    draft (the current spec wins for its feature until PM answers); the entry is `disputed` until then.
 5. `node scripts/knowledge.ts <product>/<feature> --check`, then tell the user in a few lines what went where (ids and
-   scopes) and what is disputed. A fact that changes a table also makes the next draft (spec-casebook › Standing
+   scopes) and what is disputed. A fact that changes a table also makes the next draft (spec-agent-v2 › Standing
    inputs).
 
 **Generated or second-hand knowledge bases** (an exploration-test knowledge base, a colleague's notes) are a good start
 but not proof. Take one in once, as a source like any other: every rule it gives is `authority: observed` unless it
 records who stated it, `verified` only when it names the build it was seen on, and `source` names the file. Record
 `note: one-time import` in its `source.json`; later changes on the other side arrive only when someone brings them
-again. A large one is split by scope: product-wide files and the features that have a casebook table now become
+again. A large one is split by scope: product-wide files and the features that have a spec agent v2 table now become
 entries; the other feature files wait in `sources/` (local) until that feature gets a table. Several independent
 parts can go to subagents in parallel, each owning one folder and one id range.
 
@@ -133,8 +133,8 @@ Reading is one command, run by the skill doing the work; none of it needs this s
 
 | Who | Command | What it does with it |
 |---|---|---|
-| spec-casebook analysis | `knowledge.ts <feature> <platform> --for analysis --out <draft>/knowledge.md` | Standing inputs 6 (`analysis.md`): `spec` / `team` rules become requirements `[KB: …]`, decisions feed the value check, risks the variants, questions the Open questions; `check.ts` enforces the rules |
-| spec-casebook run segment | `knowledge.ts <feature> <platform> --for run [--tags <area>]` once at its start | How-tos, quirks, facts and decisions in full, the rest as titles (`--grep <id>` prints one), `--now` inbox items on top |
+| spec-agent-v2 analysis | `knowledge.ts <feature> <platform> --for analysis --out <draft>/knowledge.md` | Standing inputs 6 (`analysis.md`): `spec` / `team` rules become requirements `[KB: …]`, decisions feed the value check, risks the variants, questions the Open questions; `check.ts` enforces the rules |
+| spec-agent-v2 run segment | `knowledge.ts <feature> <platform> --for run [--tags <area>]` once at its start | How-tos, quirks, facts and decisions in full, the rest as titles (`--grep <id>` prints one), `--now` inbox items on top |
 | figma design check | `--for analysis --tags <screen words>` | Terms name the screens; a `decision` that rules a difference acceptable keeps it off the eBug list |
 | eBug drafts | `--for ebug` | The app's names for screens and controls; decisions that make a finding not a bug |
 

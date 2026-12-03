@@ -290,7 +290,7 @@ const I18N = {
   },
 };
 let L = 'en';
-try { L = window.CASEBOOK ? window.CASEBOOK.lang : new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : localStorage.getItem('coverage-lang') === 'zh' ? 'zh' : 'en'; } catch {}
+try { L = window.SPEC_AGENT_V2 ? window.SPEC_AGENT_V2.lang : new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : localStorage.getItem('coverage-lang') === 'zh' ? 'zh' : 'en'; } catch {}
 const t = k => I18N[L][k] ?? I18N.en[k];
 const ST = () => t('st');
 // the table's Chinese reading copy of a case field in 中文 mode (lib/zh.ts), else the English
@@ -301,14 +301,14 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const $ = id => document.getElementById(id);
 const show = new Set(['proof', 'ran', 'blocked', 'notrun', 'none', 'na']);
 let board = null, sel = null, vb = null, reasonFilter = '';
-// the other pages: scripts/pages.ts names them (window.CASEBOOK); a static coverage.html links to cases.html beside it
+// the other pages: scripts/pages.ts names them (window.SPEC_AGENT_V2); a static coverage.html links to cases.html beside it
 // Boards load in the background (user, 2026-11-06): served, a board shows its small copy at once and the full image, what
 // the marks are read on, replaces it the moment it has arrived; the boards either side follow, so stepping is instant
 const sharp = new Set();
-const boardSrc = b => !window.CASEBOOK || sharp.has(b.img) ? b.img : `${b.img}?thumb`;
-const sharpen = b => { if (!window.CASEBOOK || !b?.img || sharp.has(b.img)) return; const i = new Image();
+const boardSrc = b => !window.SPEC_AGENT_V2 || sharp.has(b.img) ? b.img : `${b.img}?thumb`;
+const sharpen = b => { if (!window.SPEC_AGENT_V2 || !b?.img || sharp.has(b.img)) return; const i = new Image();
   i.onload = () => { sharp.add(b.img); if (board === b) document.getElementById('bgimg')?.setAttribute('href', b.img); }; i.src = b.img; };
-const PAGES = window.CASEBOOK?.pages ?? (location.protocol === 'file:' ? { review: 'cases.html' } : {});
+const PAGES = window.SPEC_AGENT_V2?.pages ?? (location.protocol === 'file:' ? { review: 'cases.html' } : {});
 // case view (#case=TC-012): the case shown, and its requirements' boards, controls, arrows and named screens
 let kase = null, caseIt = null;
 const fmtDay = s => { const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[2]}/${+m[3]}` : s; };
@@ -748,10 +748,10 @@ function unmatchedList() {
 function render() { header(); strip(); legend(); unmatchedList(); specFilter(); boardsNav(); draw(); renderPanel(); gaps(); caseBar(); }
 for (const b of document.querySelectorAll('.lang button')) b.onclick = () => { L = b.dataset.lang; try { localStorage.setItem('coverage-lang', L); } catch {} render(); };
 // served by scripts/pages.ts: the tab bar holds the one language switch for every page
-if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { L = e.detail; render(); }); }
+if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { L = e.detail; render(); }); }
 // served by scripts/pages.ts: changed data is drawn in place on the same board, view, filters, case and selection (a
 // selected item or case that is gone is dropped)
-if (window.CASEBOOK) CASEBOOK.onData = d => {
+if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => {
   D = d; board = D.boards.find(b => b.name === board?.name) ?? D.boards.find(b => b.img) ?? D.boards[0];
   if (kase && !D.rows[kase]) kase = caseIt = null; else if (kase) caseIt = caseItems(kase);
   if (sel && !(sel.group ? D.groups.some(x => x.group === sel.group) : sel.note ? D.notes.some(x => x.id === sel.note) : D.arrows.some(x => x.id === sel.arrow))) sel = null;

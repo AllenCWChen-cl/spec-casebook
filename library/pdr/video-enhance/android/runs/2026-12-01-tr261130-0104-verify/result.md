@@ -6,7 +6,7 @@ Build 16.9.0.2611301 (versionCode 2611301), Stage (yellow Launcher bar). Account
 balance moved during the run (830 → 557); only 「Video Enhancer」 ledger rows are read for charges. Phone A's system
 language is zh-Hant-TW (found so); the segment ran the app with per-app language English (`launch --lang en`) and reset
 it at the end (per-app locales `[]`). Fixtures: pushed `ve-023001-1080p30` (150.033 s), `ve-res8k` (synthetic 8K HEVC)
-to `Movies/casebook-ve/` and the real 8K Samsung clip to `Movies/casebook-ve-real/ve-real-8k30.mp4`.
+to `Movies/spec-agent-v2-ve/` and the real 8K Samsung clip to `Movies/spec-agent-v2-ve-real/ve-real-8k30.mp4`.
 Evidence in `screenshots/16.9.0.2611301_<BugCode>_NN_*.png`; drag recordings in `A1/recordings/`; logs `A1/logs/A1-20261201-114426/`.
 
 ### DRA262611P0086 — FIXED

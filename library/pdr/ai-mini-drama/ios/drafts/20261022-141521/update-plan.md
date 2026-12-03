@@ -5,7 +5,7 @@
   (low-confidence OCR); confirmed by a render and added to board-notes.
 
 ## Why this draft
-- Manager feedback (2026-10-22, REQ-031): spec agent cases the casebook does not cover are added whenever they are
+- Manager feedback (2026-10-22, REQ-031): spec agent v1 cases the spec agent v2 does not cover are added whenever they are
   derived from the spec files. The 10/22 comparison had left 31 out as "low value"; 6 of them come from the spec.
 
 ## Requirement changes
@@ -21,8 +21,8 @@
 ## Not added (value check)
 - None of the spec-derived gaps. The 25 other gaps are not from the spec files (see the cross-check below).
 
-## Spec agent cross-check
-Spec agent 250ad306 (450 iOS cases) against comparisons/20261022c_casebook-vs-spec-agent.mapping.json; 31 cases not covered before this draft.
+## Spec agent v1 cross-check
+Spec agent v1 250ad306 (450 iOS cases) against comparisons/20261022c_spec-agent-v2-vs-spec-agent-v1.mapping.json; 31 cases not covered before this draft.
 From the spec files (6, all added):
 - 1012-PM-CAPTION-RETRY-SEGMENTS [spec: source/pm-20261012/source.md] Caption retry reruns only failed STT segments; UI completion alone does not prove backend segment selection. → added TC-365
 - 1012-PM-CAPTIONS-NO-STT [spec: source/pm-20261012/source.md] A final-video request with Captions No does not run STT. → added TC-364
@@ -34,7 +34,7 @@ RD build notes (7):
 - TR-DETAIL-DOWNLOAD-SPINNER-001 [build: source/tr-189463-20261007/tr-qa-readback.txt] The scene-detail download control shows a spinner until saving finishes. → not from the spec: RD build note of TR261006-0055 (189463), passed on 189463 and 189631, so retired as a build check (standing input 3); TC-089 checks the spinner on the video download, TC-331 the failure
 - TR-FORMAT-DIVIDER-001 [build: source/tr-189463-20261007/tr-qa-readback.txt] The Format card displays the divider between caption options and Continue. → not from the spec: RD build note of TR261006-0055 (189463), passed on 189463 and 189631, so retired as a build check (standing input 3)
 - TR-MANAGE-NO-SHIFT-001 [build: source/tr-189463-20261007/tr-qa-readback.txt] Selecting and deselecting a Recent Task in management mode does not move its date, name or size. → not from the spec: RD build note of TR261006-0055 (189463), passed on 189463 and 189631, so retired as a build check (standing input 3)
-- TR-SEND-SCROLL-BOTTOM-001 [build: source/tr-189463-20261007/tr-qa-readback.txt] After Send, the sent message moves to the top of the screen and the reply generates below it without the vi… → covered TC-344 (the spec agent rewrote it to PM 10/21 §13.2; the mapping still said low value)
+- TR-SEND-SCROLL-BOTTOM-001 [build: source/tr-189463-20261007/tr-qa-readback.txt] After Send, the sent message moves to the top of the screen and the reply generates below it without the vi… → covered TC-344 (the spec agent v1 rewrote it to PM 10/21 §13.2; the mapping still said low value)
 - TR-UNSET-CAST-PICKER-001 [build: source/tr-189463-20261007/tr-qa-readback.txt] A regeneration request with unset character portraits retains the character-picking flow. → not from the spec: RD build note of TR261006-0055 (189463), passed on 189463 and 189631, so retired as a build check (standing input 3); TC-033 and TC-039 check the unset-cast flow
 - TR-VIDEO-REPEATED-PAUSE-001 [build: source/tr-189463-20261007/tr-qa-readback.txt] Tapping the same playing scene video pauses it across three successive playback cycles. → not from the spec: RD build note of TR261006-0055 (189463), passed on 189463 and 189631, so retired as a build check (standing input 3)
 - TR-VIDEO-TAP-PAUSE-001 [build: source/tr-189463-20261007/tr-qa-readback.txt] Tapping a playing scene video pauses playback. → not from the spec: RD build note of TR261006-0055 (189463), passed on 189463 and 189631, so retired as a build check (standing input 3)

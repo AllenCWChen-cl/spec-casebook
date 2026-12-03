@@ -22,7 +22,7 @@
     "_note": "Languages tested for every PowerDirector feature, with their eBug tags (user, 2026-11-24). code = launch --lang value; android = the APK resource qualifier (mui-strings.ts). A feature's mui.json says \"languages\": \"product\" to use this list.",
     "base": "en-US",
     "sheet": null,
-    "sheet_note": "No translation sheet (user, 2026-11-24): the run judges each translation itself and lists doubtful ones on the eBug review page (spec-casebook references/mui.md).",
+    "sheet_note": "No translation sheet (user, 2026-11-24): the run judges each translation itself and lists doubtful ones on the eBug review page (spec-agent-v2 references/mui.md).",
     "rtl": [
       "ARA",
       "FAR",

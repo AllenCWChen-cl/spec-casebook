@@ -1,7 +1,7 @@
 # Design check: capture while running
 
 Part of the design check (`conformance.md`). This file is §2: how a Design screen is captured on the phone, in a
-casebook run (automatic), in a design pass, and when a set of captures is discarded (*All or again*). What an Android
+spec agent v2 run (automatic), in a design pass, and when a set of captures is discarded (*All or again*). What an Android
 capture also saves from inside the app is in `conformance-android.md`.
 
 ## 2. Capture while running
@@ -16,7 +16,7 @@ else its image) and the keyboard up or down, as `design.ts … screens` lists fo
 it with the reason (the app ignores dark mode: then it is a finding). The automatic watch skips a screen shown in the
 wrong state the same way. Never copy one frame's capture to another frame of different state.
 
-- **In a casebook run (default): automatic (user, 2026-11-04).** `device.ts <run dir> case <TC-…>` (both platforms)
+- **In a spec agent v2 run (default): automatic (user, 2026-11-04).** `device.ts <run dir> case <TC-…>` (both platforms)
   arms a watch (`scripts/lib/design-watch.ts`, local `.design-watch.json`) of the screens the row reaches and of every
   other routed screen the run has not captured. Every page source the device script reads anyway (taps, `els`,
   `texts`, `scrollto`, the end of a `waitfor`; on Android every read) is matched against their short Figma texts, and a
@@ -38,12 +38,12 @@ dark or light background (a board drawing each screen in both) is only taken fro
   re-signed debuggable build (`android-viewdump.ts prepare`) that captures every routed screen. A screen that cannot be
   brought about on the platform (no fault switch) is excluded on the Plan view with that reason first.
 - **A design pass** (asked for on its own, or a feature with no table): its own run folder `runs/<date>-design/`.
-  After a casebook run on the same build, `design.ts … screens --left <run>` lists only what that run did not capture,
+  After a spec agent v2 run on the same build, `design.ts … screens --left <run>` lists only what that run did not capture,
   and the pass walks just those (check both run folders; the Design tab shows the newest capture of each screen).
   Otherwise `design.ts … screens` lists every routed screen in journey order with its row or Design path. Walk them segment by
-  segment (one board or at most 40 screens, each in a clean subagent context) under the casebook's run rules
-  (spec-casebook `references/run.md`: device restart, `scrollto` / `pink`, fixtures, needs, the product profile's no-reinstall rule for a phone, nothing charged beyond what the run allows).
-- **Both asked at once** (a casebook run and the design check): one run. The casebook run captures as it goes; the
+  segment (one board or at most 40 screens, each in a clean subagent context) under the spec agent v2's run rules
+  (spec-agent-v2 `references/run.md`: device restart, `scrollto` / `pink`, fixtures, needs, the product profile's no-reinstall rule for a phone, nothing charged beyond what the run allows).
+- **Both asked at once** (a spec agent v2 run and the design check): one run. The spec agent v2 run captures as it goes; the
   check and the review run at the phase wrap-up on that run folder, and a design pass covers only `--left`.
 - **Only the frame's state.** Match the frame's language (English unless it says otherwise), appearance, tier and the
   state its name says. A screen whose state cannot be brought about is not captured under its id: name it in the

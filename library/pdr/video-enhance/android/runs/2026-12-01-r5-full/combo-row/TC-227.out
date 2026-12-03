@@ -20,7 +20,7 @@ TextView | tv_charge_per_second | Charge 6 credits per second |  | 125,2125,830,
 TextView | tv_selected_length | 00:04 |  | 915,979,97,53
 TextView | tv_enhance_cost | 24 |  | 644,2007,54,65
 TextView | tv_charge_per_second | Charge 6 credits per second |  | 125,2125,830,46
-✓ 19 steps (/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/recipes/combo-price.steps)
+✓ 19 steps (/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/recipes/combo-price.steps)
 enhance tap 22:35:54
 0.0 0% Video uploading... 
 found after 71 s: Processing | Processing… | 82,503,264,264

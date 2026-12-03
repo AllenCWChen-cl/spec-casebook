@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PhDM Roadmap",
- "read": "2026-12-02",
+ "read": "2026-12-03",
  "releases": [
   {
    "platform": "android",
@@ -503,6 +503,11 @@
      "priority": "2",
      "category": "UX",
      "title": "AI Hairstyle: add category"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Launcher: support different ratio in trending banner"
     }
    ]
   },
@@ -515,11 +520,6 @@
      "priority": "1",
      "category": "RD",
      "title": "Log events: sunset Mixpanel and move data to Uma"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Launcher: support different ratio in trending banner (tbd)"
     }
    ]
   },
@@ -581,7 +581,7 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "AI Agent: video generate cost and duration dialog refinement"
+     "title": "AI Agent: I2V dialog refinement for video duration"
     },
     {
      "priority": "2",
@@ -598,7 +598,7 @@
     {
      "priority": "1",
      "category": "Photo",
-     "title": "AI Removal: Add Text & Passerby segmentation"
+     "title": "AI Removal: Add Passerby segmentation"
     },
     {
      "priority": "1",
@@ -633,11 +633,6 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "Edit room: adjust the animation for entering feature, phase 1"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
      "title": "Refine \"Network error\" dialog popup timing (AI Hair volume, AI glow up)"
     }
    ]
@@ -650,7 +645,7 @@
     {
      "priority": "1",
      "category": "Photo",
-     "title": "Adjustment: supports AI Masking (SAM)"
+     "title": "AI Removal: Add Text segmentation"
     },
     {
      "priority": "1",
@@ -691,6 +686,48 @@
      "priority": "2",
      "category": "GAI",
      "title": "Hair volume: upgrade to Gemini 3 & feature room UIUX optimization (including Hairstyle, Hair volume)"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Edit room: adjust the animation for entering feature, phase 1"
+    }
+   ]
+  },
+  {
+   "platform": "android",
+   "version": "20.23.0",
+   "gm": "2027-05-12",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Adjustment: supports AI Masking (SAM)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Abs"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Retake"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Hair Extension (from PF)"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Smile"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Partner Program: Support Custom Offer Codes for KOLs"
     },
     {
      "priority": "2",
@@ -1142,232 +1179,45 @@
   },
   {
    "platform": "ios",
-   "version": "20.20.0",
-   "gm": "2027-01-20",
+   "version": "20.16.6",
+   "gm": "2026-12-10",
    "items": [
     {
      "priority": "1",
      "category": "Photo",
-     "title": "Batch editing: add text, filter, backgound, sticker"
+     "title": "Remove Face Reshape & Body Reshape"
     },
     {
      "priority": "1",
      "category": "GAI",
-     "title": "AI Creative Studio: support inpiration"
+     "title": "My Artwork: Add report button in all GAI results"
     },
     {
      "priority": "1",
      "category": "GAI",
-     "title": "AI Edit Agent (Edit by Chat) Phase 4: support TTV"
+     "title": "Add image celebrity check & NSFW check before generation"
     },
     {
      "priority": "1",
      "category": "GAI",
-     "title": "AI Match (Content Suggestion) – Sticker"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Search - Sticker"
-    },
+     "title": "Remove AI Group Shot & AI Video Try-on"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.16.7",
+   "gm": "2026-12-17",
+   "items": [
     {
      "priority": "1",
      "category": "MX",
-     "title": "Credit System: add Lucky Draw for high-value users"
-    },
-    {
-     "priority": "2",
-     "category": "GAI",
-     "title": "Image to Video: support customize age, user name"
-    },
-    {
-     "priority": "2",
-     "category": "GAI",
-     "title": "Image to Video: Support start/end frame templates"
-    },
-    {
-     "priority": "2",
-     "category": "Photo",
-     "title": "Body Reshape: Supports Background Lock"
-    },
-    {
-     "priority": "2",
-     "category": "Photo",
-     "title": "Auto retouch quality & content optimization"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Quick Actions UIUX optimization"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "AI Face Swap UIUX optimization"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Send feedback optimization: auto-save previous used e-mail address"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
-   "version": "20.21.0",
-   "gm": "2027-03-10",
-   "items": [
-    {
-     "priority": "1",
-     "category": "Photo",
-     "title": "Collage: layer-based editing"
+     "title": "Xmas & NY Sale"
     },
     {
      "priority": "1",
-     "category": "Photo",
-     "title": "Collage: support video input"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "Collage: AI collage support ref. image"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "【TBD】Collage: combine AI collage & static collage in one feature room"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Match (Content Suggestion) – Background"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Search - Background"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Match (Content Suggestion) - Text"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Search – Text"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "Image Harmonization for Background replacement"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "Photo Reflection Removal"
-    },
-    {
-     "priority": "2",
-     "category": "Photo",
-     "title": "AI Facelift"
-    },
-    {
-     "priority": "2",
-     "category": "GAI",
-     "title": "AI Abs"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Send feedback optimization"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Sticker: UIUX optimization"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Image to Video: sample photo support AI localization"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Edit room: adjust the animation for entering feature, phase 1"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Refine \"Network error\" dialog popup timing (AI Hair volume, AI glow up)"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Add 4:5 aspect ratio (IG format) for AI face swap, Instafill"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
-   "version": "20.22.0",
-   "gm": "2027-04-21",
-   "items": [
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Face Swap: model upgrade"
-    },
-    {
-     "priority": "2",
-     "category": "GAI",
-     "title": "AI Face Swap: support to swap non-realistic template photo"
-    },
-    {
-     "priority": "2",
-     "category": "Photo",
-     "title": "Auto Straighten"
-    },
-    {
-     "priority": "2",
-     "category": "GAI",
-     "title": "Hair volume: upgrade to Gemini 3 & feature room UIUX optimization (including Hairstyle, Hair volume)"
-    },
-    {
-     "priority": "2",
-     "category": "Photo",
-     "title": "Makeup looks content optimization"
-    },
-    {
-     "priority": "2",
-     "category": "Photo",
-     "title": "Beautify - Template*8 styles (Retouch+Reshape+Makeup)"
-    },
-    {
-     "priority": "2",
-     "category": "Camera",
-     "title": "Camera Makeup - Eye Colors"
-    },
-    {
-     "priority": "2",
-     "category": "Camera",
-     "title": "Camera Makeup - Hair Color"
-    },
-    {
-     "priority": "2",
-     "category": "Camera",
-     "title": "Camera - Beautify Template"
-    },
-    {
-     "priority": "2",
-     "category": "Camera",
-     "title": "Camera UIUX Improvement"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Edit room: adjust the animation for entering feature, phase 2"
+     "category": "RD",
+     "title": "Log events: AP send data to Uma for Mixpanel sunset project"
     }
    ]
   }

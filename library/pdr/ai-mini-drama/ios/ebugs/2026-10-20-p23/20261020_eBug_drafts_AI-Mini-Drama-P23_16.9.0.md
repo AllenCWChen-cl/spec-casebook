@@ -1,6 +1,6 @@
 # AI Mini Drama (iOS) — eBug drafts, phase P23 (P2 Regression + P3 Flows), PDR-I 16.9.0 build 189729
 
-**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-20-p23-regression-flows/` — the 91 P23 cases of the approved table `cases.csv` v1 (P2 Regression 40 + P3 Flow arrows, text and colleague directions 51), run 2026-10-20 15:35 → 2026-10-21 05:30 on iPhone 17 Air / iOS 26.2.1 through Appium/WebDriverAgent, TestFlight build 16.9.0 (189729), Developer Server, Pro+. Result: 43 Pass, 28 Fail, 20 Blocked, 0 Not run — P2 12/21/7, P3 31/7/13 (Pass/Fail/Blocked). Off-case observations O-1…O-15: `runs/2026-10-20-p23-regression-flows/observations.md`.
+**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-20-p23-regression-flows/` — the 91 P23 cases of the approved table `cases.csv` v1 (P2 Regression 40 + P3 Flow arrows, text and colleague directions 51), run 2026-10-20 15:35 → 2026-10-21 05:30 on iPhone 17 Air / iOS 26.2.1 through Appium/WebDriverAgent, TestFlight build 16.9.0 (189729), Developer Server, Pro+. Result: 43 Pass, 28 Fail, 20 Blocked, 0 Not run — P2 12/21/7, P3 31/7/13 (Pass/Fail/Blocked). Off-case observations O-1…O-15: `runs/2026-10-20-p23-regression-flows/observations.md`.
 
 **Filed by:** ETHAN_HSU on 2026-10-21 via API on TR261019-0014 (16.9.0 build 189729) — ISS-AMD-40 DRI261897P0016, ISS-AMD-41 DRI261897P0017, ISS-AMD-42 DRI261897P0018, ISS-AMD-43 DRI261897P0019, ISS-AMD-44 DRI261897P0020, ISS-AMD-45 DRI261897P0021, ISS-AMD-49 DRI261897P0022. Decisions: `decisions.md`.
 

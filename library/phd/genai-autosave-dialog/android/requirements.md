@@ -29,7 +29,7 @@ Read from the Figma text layer (get_metadata) and the section screenshot; the tr
 - Q-1 The spec does not say where 「Ok」 leads. Assumption: the dialog closes and the Home tap goes on to the Launcher (for AI Glow Up, the Back goes on out of the feature); the row records where it lands. R-003; TC-002.
 - Q-2 The board marks only the first six features as sharing the dialog, but says the AI Exposure download-failed prompt and the AI Background prompt share its title and text. Assumption: those two prompts show the new text too; PM confirms. R-030; TC-011, TC-012.
 - Q-3 The trigger table is RD's notes on the current code (「依目前程式碼」), not a new design. Assumption: the triggers stay as they are and only the text changes; a trigger that differs is asked about, not filed. R-010 – R-016; TC-001 – TC-010.
-- Q-4 Image Fusion is not in the Android Launcher lists the casebook knows (KP-123 / KP-124 name no 「Image Fusion」). Assumption: it is still reachable (RD names the entry); otherwise TC-005 / TC-006 are recorded n/a. R-013.
+- Q-4 Image Fusion is not in the Android Launcher lists the spec agent v2 knows (KP-123 / KP-124 name no 「Image Fusion」). Assumption: it is still reachable (RD names the entry); otherwise TC-005 / TC-006 are recorded n/a. R-013.
 
 ## Added 2026-11-11 — coverage passes and standing inputs
 ### One-way state (pass 9 of the verdict rules)

@@ -14,7 +14,7 @@
 //  4. Written next to the drafts as `<same name with _eBug_review_>.html`.
 //
 // A `## Translation doubts` table in the drafts (MUI, no translation sheet) becomes a panel where each doubt is Filed
-// or judged Fine as is; the choices go into Copy decisions (spec-casebook references/mui.md §4).
+// or judged Fine as is; the choices go into Copy decisions (spec-agent-v2 references/mui.md §4).
 //
 // Optional `review.json` in the batch folder holds what the drafts do not say (all keys optional):
 //   { "run": false (no run tally / Blocked rows), "tr": "TR261118-0074", "build": "2611181", "trNote": "…", "lede": "extra sentence(s)",
@@ -172,7 +172,7 @@ const data = {
 };
 const fill: Record<string, string> = {
   TITLE: esc(`${titlePart.replace(/\s*\(.*?\)\s*/g, ' ').trim()} ${round} eBugs`),
-  EYEBROW: esc(`pdr-spec-casebook · ${product}/${feature} · ${platform} · eBug filing review`),
+  EYEBROW: esc(`pdr-spec-agent-v2 · ${product}/${feature} · ${platform} · eBug filing review`),
   H1: esc(`${titlePart} — round ${round}, build ${version}.${build}: ${pl(entries.length, 'card')} (${pl(defects.length, 'defect')}, ${pl(pms.length, 'PM decision')})`),
   LEDE: esc(lede), FACTS: facts, TR: esc(tr), TR_NOTE: esc('The TR every card is filed on; the line below says where it comes from.'),
   ACCT_NOTE: esc(DEF.found ? 'Becomes Creator on every ticket.' : 'No earlier filed batch: enter the ECL login that becomes Creator on every ticket.'),
@@ -182,9 +182,9 @@ const fill: Record<string, string> = {
 let html = readFileSync(join(ROOT, 'scripts/ebug-review-page.tpl'), 'utf8').replace(/^<!--[^\n]*-->\n/, '');
 for (const [k, v] of Object.entries(fill)) html = html.split(`{{${k}}}`).join(v);
 html = html.replace('/*DATA*/', JSON.stringify(data).replace(/</g, '\\u003c'));
-// the shared foundations and components, as on the casebook pages (user, 2026-12-03; page-checks.md › Foundations)
+// the shared foundations and components, as on the spec agent v2 pages (user, 2026-12-03; page-checks.md › Foundations)
 html = html.replace('/*__SHARED_CSS__*/', () => sharedCss());
-// every dropdown opens on hover, as on the casebook pages (user, 2026-12-02)
+// every dropdown opens on hover, as on the spec agent v2 pages (user, 2026-12-02)
 html = html.replace(/<\/script>(?![\s\S]*<\/script>)/, () => `</script>\n<script>${hoverMenuJs()}</script>`);
 const out = join(DIR, basename(DRAFTS).replace('_eBug_drafts_', '_eBug_review_').replace(/\.md$/, '.html'));
 writeFileSync(out, html);

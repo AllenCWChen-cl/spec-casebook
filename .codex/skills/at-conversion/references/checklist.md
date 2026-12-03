@@ -12,7 +12,7 @@ Upscaler」…). `at.ts checklist` writes the feature's sheet as `at/checklist.x
 | 1, white on black | `<Product> Android <Feature> Standard Functional Test` (across B–D; the product's name as its workbook writes it: the profile) | | | |
 | 2, grey | `Step` (across B–C) | | `Expected Result` | `Note` |
 | section, pink and bold | `<Feature> from <entry>` (across B–D), e.g. `Image to Video from shortcut` | | | empty (the workbook's 「Image」 link is no longer used: user, 2026-12-01) |
-| step | the step's number, from 1 in every section | the action | the expected result | empty in the team's sheets; ours names the casebook cases (`TC-001`) |
+| step | the step's number, from 1 in every section | the action | the expected result | empty in the team's sheets; ours names the spec agent v2 cases (`TC-001`) |
 
 Column A is a narrow black bar; each section's steps are grouped (outline) under its row. Wording as the team writes
 it:
@@ -26,7 +26,7 @@ it:
   check: `Enter Demo page`, `Back to launcher`, `Pop up confirm dialog`, `"10s" is selected`,
   `Button changes to "Cancel"`, `Show "08:00"`. A row never lists several checks: what a screen must show is one
   `Check …` row per thing (`Check the title` → `Show "AI Video Enhance"`, `Check "Selected Length"` →
-  `Show "08:00"`, `Check the price` → `Show "960"`), each naming its casebook case in Note. Only values of one
+  `Show "08:00"`, `Check the price` → `Show "960"`), each naming its spec agent v2 case in Note. Only values of one
   control may share a row (`Check "fps"` → `Show "30fps", "60fps" and "120fps"`). `checklist` warns on an expected
   result that is long or names more than three things outside one quoted message.
 - No image column or link: nothing is put in Note on a section row.
@@ -68,7 +68,7 @@ If the team's sheet changes, replace this section with what the new sample shows
 
 ## `flow.json`
 
-The checklist is rendered from `at/flow.json`, which also keeps the trace from each step to its casebook cases:
+The checklist is rendered from `at/flow.json`, which also keeps the trace from each step to its spec agent v2 cases:
 
 ```json
 {
@@ -91,7 +91,7 @@ The checklist is rendered from `at/flow.json`, which also keeps the trace from e
   AT repo already has a folder for the feature, use its name; a look-alike is not the same feature
   (a folder named after a similar tool is that other tool's; known look-alikes are in the product's profile and
   knowledge).
-- `cases`: the casebook IDs the step's expected result checks. A step without `cases` is a linking step (launch,
+- `cases`: the spec agent v2 IDs the step's expected result checks. A step without `cases` is a linking step (launch,
   navigation, setup, cleanup). One step may check several cases; a case may be checked by several steps.
 - `pages` (optional): `[{ "module": "ai_magic_page", "class": "AiMagicPage", "attr": "ai_magic" }]`, the page objects
   beside the four default ones. Left out, the feature's own `<feature>_page.py` is assumed.

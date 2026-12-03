@@ -190,7 +190,7 @@ const LIVE = __LIVE__;
 // Language: English or 中文 for everything the page writes itself; run data (actions, notes, results text, log) stays
 // as written in the files. The choice is remembered per browser (served by pages.ts: the tab bar's switch).
 let LANG = 'en';
-if (window.CASEBOOK) LANG = window.CASEBOOK.lang; else try { if (localStorage.getItem('plan-lang') === 'zh') LANG = 'zh'; } catch (e) {}
+if (window.SPEC_AGENT_V2) LANG = window.SPEC_AGENT_V2.lang; else try { if (localStorage.getItem('plan-lang') === 'zh') LANG = 'zh'; } catch (e) {}
 const tx = (en, zh) => LANG === 'zh' ? zh : en;
 const RES = ['Pass', 'Fail', 'Blocked', 'Inconclusive', 'Not run'];
 const RES_ZH = { 'Pass': '通過', 'Fail': '失敗', 'Blocked': '受阻', 'Inconclusive': '無法判定', 'Not run': '未執行' };
@@ -199,8 +199,8 @@ const STATE_ZH = { 'Skipped this round': '本輪略過', 'Deferred': '延後', '
 const stateName = s => tx(s, STATE_ZH[s] ?? s);
 const COLOR = { 'Pass': 'var(--pass)', 'Fail': 'var(--fail)', 'Blocked': 'var(--blocked)', 'Inconclusive': 'var(--inc)', 'Not run': 'var(--notrun)' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-// the other pages, when scripts/pages.ts serves this one (window.CASEBOOK); none for the static plan.html
-const PAGES = window.CASEBOOK?.pages ?? {};
+// the other pages, when scripts/pages.ts serves this one (window.SPEC_AGENT_V2); none for the static plan.html
+const PAGES = window.SPEC_AGENT_V2?.pages ?? {};
 const xlinks = id => (PAGES.review || PAGES.coverage || PAGES.results) ? `<div class="xl">${PAGES.review ? `<a href="${esc(PAGES.review)}#${encodeURIComponent(id)}">${tx('cases', '案例')} →</a>` : ''}${PAGES.results ? `<a href="${esc(PAGES.results)}#case=${encodeURIComponent(id)}">${tx('results', '結果')} →</a>` : ''}${PAGES.coverage ? `<a href="${esc(PAGES.coverage)}#case=${encodeURIComponent(id)}">${tx('coverage', '覆蓋率')} →</a>` : ''}</div>` : '';
 let focusCase = '';
 // The run shown at the top: ?run=<phase id> (the run switcher, or Results' 「progress of this run」 link), else the
@@ -391,7 +391,7 @@ openSegs = new Set([...document.querySelectorAll('details.seg[open], details.his
 const cur = picked(), hist = DATA.phases.filter(p => !cur.includes(p));
 const dflt = isDefault();
 document.getElementById('usage-h').textContent = tx('Time and plan usage · this run', `時間與方案用量 · ${dflt ? '本次執行' : '這次執行'}`);
-document.getElementById('eyebrow').textContent = tx(`Casebook progress · ${dflt ? 'current run' : 'earlier run'}`, `測試表進度 · ${dflt ? '本次執行' : '先前的執行'}`);
+document.getElementById('eyebrow').textContent = tx(`Spec Agent v2 progress · ${dflt ? 'current run' : 'earlier run'}`, `測試表進度 · ${dflt ? '本次執行' : '先前的執行'}`);
 // one button per run, newest first (as on Results); the current run's phases share a button
 const choices = [...DATA.phases.filter(p => !p.current && (p.runDir || p.stats)), ...(DATA.phases.some(p => p.current) ? [null] : [])].reverse();
 // one compact picker at the start of the run name line (no extra height): "R2 · 11-18", the current run marked
@@ -440,7 +440,7 @@ function applyStatic() {
 function setLang(l) { LANG = l; try { localStorage.setItem('plan-lang', l); } catch (e) {} applyStatic(); render(); }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
 // served by scripts/pages.ts: the tab bar holds the one language switch for every page
-if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { LANG = e.detail; applyStatic(); render(); }); }
+if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { LANG = e.detail; applyStatic(); render(); }); }
 // #case=TC-012 (a link from the review or coverage page): open the segment that runs it, in the current run when it
 // is there, else the latest earlier run, and scroll to its row
 function showCase() {
@@ -474,7 +474,7 @@ showCase();
 // Served by `plan-page.ts --serve`: pick up each recorded case without a reload. Under scripts/pages.ts the tab bar
 // redraws only when the data changed and patches only what differs; the 10 s check stays for the usage figures, which
 // come from transcripts outside the library.
-if (LIVE && window.CASEBOOK?.check) { CASEBOOK.onData = d => { DATA = d; render(); }; setInterval(() => CASEBOOK.check(true), 10000); }
+if (LIVE && window.SPEC_AGENT_V2?.check) { SPEC_AGENT_V2.onData = d => { DATA = d; render(); }; setInterval(() => SPEC_AGENT_V2.check(true), 10000); }
 else if (LIVE) setInterval(async () => {
   try { const r = await fetch('data.json', { cache: 'no-store' }); if (r.ok) { DATA = await r.json(); render(); } } catch {}
 }, 10000);

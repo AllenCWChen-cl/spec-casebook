@@ -126,7 +126,7 @@
     }
   ],
   "as_screens": [],
-  "casebook": true,
+  "spec_agent_v2": true,
   "counts": {
     "screens": 57,
     "routed": 55,

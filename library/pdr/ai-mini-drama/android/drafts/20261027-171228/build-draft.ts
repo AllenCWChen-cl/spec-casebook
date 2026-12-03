@@ -5,7 +5,7 @@
 // - run findings of the partial round A1 (standing input 5): run-findings.json from the review of results.csv and
 //   observations.md, applied as written there;
 // - tickets (standing input 2): the eCL pull of 2026-10-27 17:15 has 3 new open Android tickets and 2 closed ones;
-// - the new rules of fa6cffd (REQ-036 / REQ-037): no spec agent cross-check in the analysis, so rows it added keep
+// - the new rules of fa6cffd (REQ-036 / REQ-037): no spec agent v1 cross-check in the analysis, so rows it added keep
 //   their place but cite the coverage pass that states their rule; ledger IDs of the Android entries renumbered
 //   (REQ-036 → REQ-042, REQ-037 → REQ-043) after the merge.
 // Re-runnable: node library/pdr/ai-mini-drama/android/drafts/20261027-171228/build-draft.ts
@@ -44,15 +44,15 @@ const REN: Record<string, string> = { 'REQ-036': 'REQ-042', 'REQ-037': 'REQ-043'
 for (const r of rows) for (const c of ['Precondition', 'Action', 'Expected Result', 'Notes'] as const)
   if (/REQ-03[67]\b/.test(r[c])) modify(r.ID, 'Ledger IDs renumbered after the merge (REQ-036 → REQ-042, REQ-037 → REQ-043)', x => { x[c] = x[c].replace(/REQ-03[67]\b/g, m => REN[m]); });
 
-// ---------- rows the spec agent cross-check had added: cite the pass that states the rule (REQ-036 / REQ-037) ----------
+// ---------- rows the spec agent v1 cross-check had added: cite the pass that states the rule (REQ-036 / REQ-037) ----------
 const PASS: Record<string, string> = {
   'TC-402': 'Coverage pass 3 (discard on close: every button of the dialog and every way to close)',
   'TC-403': 'Coverage pass 8 (sheet exits × states)',
   'TC-404': 'Coverage pass 1 (the confirming edge of a dialog)',
   'TC-405': 'Coverage pass 2 (each job\'s own start/loading state)',
 };
-for (const [id, pass] of Object.entries(PASS)) modify(id, 'Source note: the rule comes from the coverage pass, not the spec agent (REQ-036)', r => {
-  r.Notes = r.Notes.replace(/Spec agent [^;.]*(?:\([^)]*\))?\.?/g, '').replace(/^[;\s.]+|[;\s]+$/g, '');
+for (const [id, pass] of Object.entries(PASS)) modify(id, 'Source note: the rule comes from the coverage pass, not the spec agent v1 (REQ-036)', r => {
+  r.Notes = r.Notes.replace(/Spec agent v1 [^;.]*(?:\([^)]*\))?\.?/g, '').replace(/^[;\s.]+|[;\s]+$/g, '');
   r.Notes = [pass, r.Notes].filter(Boolean).join('. ');
 });
 
@@ -143,7 +143,7 @@ console.log(JSON.stringify({ rows: rows.length, active: rows.filter(r => r.Chang
 let req = readFileSync(join(AND, 'requirements.md'), 'utf8').trimEnd();
 const swap = (re: RegExp, s: string | ((m: string, ...g: string[]) => string)) => { if (!re.test(req)) throw new Error(`missing ${re}`); req = req.replace(re, s as any); };
 req = req.replace(/REQ-03[67]\b/g, m => REN[m]);
-swap(/(- R-311 [^\n]*?)Missed by the iOS analysis \(coverage pass 2, the video job's start\/loading cell\); found by the spec agent cross-check on 2026-10-27\./,
+swap(/(- R-311 [^\n]*?)Missed by the iOS analysis \(coverage pass 2, the video job's start\/loading cell\); found by the spec agent v1 cross-check on 2026-10-27\./,
   '$1Missed by the iOS analysis (coverage pass 2, the video job\'s start/loading cell; pass sharpened 2026-10-27). Changed 2026-10-27: PM 10/22 §13.24 adds the stage cards (R-316, R-320).');
 const CH = (id: string, note: string) => swap(new RegExp(`(- ${id} [^\\n]*)`), `$1 — Changed 2026-10-27: ${note}`);
 CH('R-051', 'for the storyboard the 「Stop and lose your credits?」 dialog is void (PM 10/22 §13.24): stage ① asks 「Leave while we\'re preparing?」 (R-318), stage ② shows a toast (R-321); characters keep this dialog.');
@@ -264,7 +264,7 @@ writeFileSync(join(HERE, 'update-plan.md'), `# Update plan — pdr/ai-mini-drama
 - Tickets (eCL pull 2026-10-27 17:15): 3 new open, 2 closed: DRA262610P0296 and P0297 new rows; P0299 in TC-103's Notes
   (the spec contradicts it, REQ-043); P0102 dropped from TC-030's Notes; TC-455 (P0191) retired.
 - Run findings of round A1 (standing input 5): ${addedByFinding.length} new rows (${addedByFinding.join(', ') || 'none'}), ${modifiedByFinding.length} modified (${modifiedByFinding.join(', ') || 'none'}); details in run-findings.json.
-- New rules of fa6cffd (REQ-036 / REQ-037): no spec agent comparison in the analysis; TC-402 – TC-405 now cite the coverage
+- New rules of fa6cffd (REQ-036 / REQ-037): no spec agent v1 comparison in the analysis; TC-402 – TC-405 now cite the coverage
   pass that states their rule. Android ledger entries renumbered REQ-042 – REQ-045 after the merge.
 - Skill fixes for what the run showed the analysis missed (REQ-037): screen titles from the Design (reading step 4);
   retry results and premature "done" messages (pass 2); option lists (pass 3); random picks from a pool (pass 4); a

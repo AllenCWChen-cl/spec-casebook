@@ -78,7 +78,7 @@ Charged ≈ 1,640 (R5-a 2, R5-e 212, R5-f 45, R5-g1 208, R5-g2 1,008, R5-h 124, 
 
 ## Local run media
 
-2,560 files, 1,745.3 MiB to the Trash under `run-media-prune-20261202/pdr-spec-casebook/`: R4 2,444 / 1,661.5 MiB, P0085 recheck 35 / 33.5, TR261130-0104 verify (SM-A5360) 81 / 50.3 (PNG 991.9, MP4 479.7, logs over 1 MiB 273.7). R5 keeps its media (newest complete full run). APK cache: 2611251 and 2611301 only (the two newest PowerDirector builds), nothing moved. The user empties the Trash.
+2,560 files, 1,745.3 MiB to the Trash under `run-media-prune-20261202/pdr-spec-agent-v2/`: R4 2,444 / 1,661.5 MiB, P0085 recheck 35 / 33.5, TR261130-0104 verify (SM-A5360) 81 / 50.3 (PNG 991.9, MP4 479.7, logs over 1 MiB 273.7). R5 keeps its media (newest complete full run). APK cache: 2611251 and 2611301 only (the two newest PowerDirector builds), nothing moved. The user empties the Trash.
 
 ## Knowledge
 

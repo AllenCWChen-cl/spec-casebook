@@ -8,7 +8,7 @@
 2026-12-02T03:00:01.549Z tapif Close
 2026-12-02T03:00:01.805Z texts 
 2026-12-02T03:00:02.048Z tap 120 500
-2026-12-02T03:00:04.459Z lbl casebook-ve-real
+2026-12-02T03:00:04.459Z lbl spec-agent-v2-ve-real
 2026-12-02T03:00:07.853Z tap 864 840
 2026-12-02T03:00:12.267Z texts 
 2026-12-02T03:00:12.515Z shot base24-TC-223-nopanel
@@ -26,7 +26,7 @@
 2026-12-02T03:00:49.249Z tapif Close
 2026-12-02T03:00:49.770Z texts 
 2026-12-02T03:00:50.297Z tap 120 500
-2026-12-02T03:00:52.970Z lbl casebook-ve-real
+2026-12-02T03:00:52.970Z lbl spec-agent-v2-ve-real
 2026-12-02T03:00:56.576Z tap 864 840
 2026-12-02T03:01:01.675Z texts 
 2026-12-02T03:01:01.988Z els tv_credit
@@ -207,7 +207,7 @@
 2026-12-02T03:22:55.458Z lbl 立即試試
 2026-12-02T03:23:01.620Z els 
 2026-12-02T03:23:04.676Z id select_album_area
-2026-12-02T03:23:07.339Z lbl casebook-ve-real
+2026-12-02T03:23:07.339Z lbl spec-agent-v2-ve-real
 2026-12-02T03:23:11.229Z shot a55-picker
 2026-12-02T03:23:16.934Z tap 199 755
 2026-12-02T03:23:21.599Z texts 
@@ -285,7 +285,7 @@
 2026-12-02T03:54:56.047Z tapif 立即試試
 2026-12-02T03:54:59.379Z texts 
 2026-12-02T03:54:59.598Z id select_album_area
-2026-12-02T03:55:01.910Z lbl casebook-ve-real
+2026-12-02T03:55:01.910Z lbl spec-agent-v2-ve-real
 2026-12-02T03:55:05.421Z tap 199 755
 2026-12-02T03:55:19.972Z texts 
 2026-12-02T03:55:20.426Z id layout_enhance
@@ -298,7 +298,7 @@
 2026-12-02T03:58:33.834Z tapif 立即試試
 2026-12-02T03:58:37.153Z texts 
 2026-12-02T03:58:37.456Z id select_album_area
-2026-12-02T03:58:39.718Z lbl casebook-ve-real
+2026-12-02T03:58:39.718Z lbl spec-agent-v2-ve-real
 2026-12-02T03:58:43.163Z tap 199 755
 2026-12-02T03:58:53.260Z texts 
 2026-12-02T03:58:53.593Z id layout_enhance
@@ -311,7 +311,7 @@
 2026-12-02T04:02:08.647Z tapif 立即試試
 2026-12-02T04:02:11.982Z texts 
 2026-12-02T04:02:12.240Z id select_album_area
-2026-12-02T04:02:14.519Z lbl casebook-ve-real
+2026-12-02T04:02:14.519Z lbl spec-agent-v2-ve-real
 2026-12-02T04:02:17.941Z tap 199 755
 2026-12-02T04:02:30.360Z texts 
 2026-12-02T04:02:30.718Z back 

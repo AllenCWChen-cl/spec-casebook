@@ -182,7 +182,7 @@ body = f'''</style>
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">pdr-spec-casebook · PowerDirector Mobile for Android · eBug filing review</div>
+    <div class="eyebrow">pdr-spec-agent-v2 · PowerDirector Mobile for Android · eBug filing review</div>
     <h1>AI Mini Drama Android — phase A2 (table v2) on 2610212: {len(entries)} findings from {len(results)} cases</h1>
     <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one, set file or hold, severity, owner and type, and add any context. Then use Copy decisions and paste the result back. {FILED_LINE} A2 ran {len(results)} cases of table v2 (draft 20261027-171228) on 16.8.0 (2610212), {G.TR}, Stage server, signed in (Free), 2026-10-27 17:22 → 10-28 03:10, plus the 10/28 retest (A2-r1 after a credit top-up, A2-r2 after a fresh install; 11:00 → 14:25): {counts.get("Pass", 0)} Pass, {counts.get("Fail", 0)} Fail, {counts.get("Blocked", 0)} Blocked. The retest added ISS-AMDA-45 / 46 and grew ISS-AMDA-21 / 43 (marked 「retest」 in their QA notes). Every Fail and every observation O-1…O-27 is mapped in the drafts file (entry, Android duplicate, PM question, not a bug). Dedupe per OS (user, 2026-10-28): findings that match an existing Android ticket, open or resolved, are not listed on this page ({ndrop} former cards, the one-character wait of ISS-AMDA-43 and the former recheck rows; {nandr} Android tickets in all, kept only in dedupe.txt). An iOS ticket never makes a finding a duplicate; iOS matches are named only in the related line of a card. No card is on hold. Failure-related cards show their logcat excerpt under 「Log」.</p>
     <dl class="facts">
@@ -201,11 +201,11 @@ body = f'''</style>
     <div class="decisions">
       <label for="acct">Filing account (Creator)
         <input type="text" id="acct" class="pending" placeholder="ECL login, e.g. ETHAN_HSU">
-        <small>No Android casebook batch has been filed yet; the suggestion comes from the iOS batch. Becomes Creator on every ticket.</small>
+        <small>No Android spec agent v2 batch has been filed yet; the suggestion comes from the iOS batch. Becomes Creator on every ticket.</small>
       </label>
       <label for="tag">Source tag
         <input type="text" id="tag" class="pending" value="AIAgent">
-        <small>[AIAgent], as for every casebook batch.</small>
+        <small>[AIAgent], as for every spec agent v2 batch.</small>
       </label>
       <label for="tr">TRCode
         <input type="text" id="tr" class="pending" value="">

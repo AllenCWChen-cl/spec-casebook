@@ -10,7 +10,7 @@ per-class rules (My Artwork, audio, timeline) and the paid Menu are PM-only (pas
 Design draws them. Saved files are checked on the computer: frames by ffmpeg, the label size in pixels, Content
 Credentials with c2patool (fixtures.md).
 
-Draft 20261125-160000 [Req: REQ-011, REQ-012]: the MUI section (spec-casebook references/mui.md). Every PowerDirector feature is
+Draft 20261125-160000 [Req: REQ-011, REQ-012]: the MUI section (spec-agent-v2 references/mui.md). Every PowerDirector feature is
 tested in the 26 languages of `library/pdr/product.json` › `mui` besides English; there is no translation sheet, so
 each translation is judged by the run and doubtful ones go to the eBug review. Android reads every translation from the build's APK (one row, no phone); the phone walks one row per language for truncation only.
 The MUI rows are their own phase (phases.json `MUI`), never part of a full run. New: R-057, R-058; 27 rows, TC-130 – TC-156.

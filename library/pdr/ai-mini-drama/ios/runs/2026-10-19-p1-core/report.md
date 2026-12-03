@@ -2,7 +2,7 @@
 
 Table: `library/pdr/ai-mini-drama/ios/cases.csv` v1, phase P1 (159 cases, segments P1-a … P1-h).
 Run: 2026-10-19 12:19 → 2026-10-20 10:15 (Taiwan time), sessions: session 1 (P1-a), p1-run-b (P1-b),
-casebook-run-p1-c (P1-c), casebook-run-p1-d (P1-d … P1-h and this wrap-up).
+spec-agent-v2-run-p1-c (P1-c), spec-agent-v2-run-p1-d (P1-d … P1-h and this wrap-up).
 
 ## Result
 
@@ -63,6 +63,6 @@ are by design: the History hint says only outline, images and videos are kept).
   (1 h 26 m, 36 m, 1 h 34 m between sessions/usage limits, and 10 h 25 m overnight when the session sat idle and the
   Appium session expired). Per segment: P1-a 36 m, P1-b 1 h 24 m, P1-c 1 h 44 m, P1-d 47 m, P1-e 16 m, P1-f 37 m,
   P1-g 1 h 10 m, P1-h 1 h 09 m (`run-log.ts … time --cases`).
-- Claude tokens since 10/19 04:19Z over all run transcripts (session 1 plus every casebook transcript, which also
+- Claude tokens since 10/19 04:19Z over all run transcripts (session 1 plus every spec agent v2 transcript, which also
   includes the coordinating session): 1,128 messages · input 2,254 · cache write 4.70 M · cache read 359.1 M ·
   output 483 k · 364.2 M processed (`token-usage.ts`). Plan-usage percentages were not captured (no usage card read).

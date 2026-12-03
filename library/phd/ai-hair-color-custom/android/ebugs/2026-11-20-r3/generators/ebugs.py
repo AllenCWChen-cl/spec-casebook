@@ -205,7 +205,7 @@ def log_lines(t0, t1):
 
 
 def excerpt(n, iss, title, secs):
-    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Google Pixel 8a / Android 16, logcat of the app captured by the casebook run",
+    L = [f"# {iss} {title}", f"# PhotoDirector Android {V} ({B}), Google Pixel 8a / Android 16, logcat of the app captured by the spec agent v2 run",
          "# Lines about generations, failures and the credit balance (shown only when it changes); tokens and IDs dropped.", ""]
     for label, t0, t1 in secs:
         got, _ = log_lines(t0, t1)
@@ -271,7 +271,7 @@ def main():
     w = L.append
     w(f"# AI Hair Color Custom (Android) — eBug drafts, round R3 (table v4), PhotoDirector {V} build {B}")
     w("")
-    w(f"**Source:** spec-casebook run `library/phd/ai-hair-color-custom/android/runs/2026-11-20-r3/` — round R3 of draft `drafts/20261118-120459` (table v4, {len(rows)} cases), 2026-11-20 10:06 → 11:30 on Google Pixel 8a / Android 16 through Appium / UiAutomator2, Test Server, Free (Premium only for R3-e via the debug 「Set to subscriber」 switch, KP-131). Credits: 2000 test-card pack bought for the run (REQ-011), 2000 → 1874. Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
+    w(f"**Source:** spec-agent-v2 run `library/phd/ai-hair-color-custom/android/runs/2026-11-20-r3/` — round R3 of draft `drafts/20261118-120459` (table v4, {len(rows)} cases), 2026-11-20 10:06 → 11:30 on Google Pixel 8a / Android 16 through Appium / UiAutomator2, Test Server, Free (Premium only for R3-e via the debug 「Set to subscriber」 switch, KP-131). Credits: 2000 test-card pack bought for the run (REQ-011), 2000 → 1874. Tally: " + ", ".join(f"{v} {k}" for k, v in sorted(tally.items())) + ".")
     w("")
     w("**Status:** nothing filed, uploaded or commented. Build 20.19.0 / versionCode 90201901, the build the user confirmed for TR261111-0042 on 2026-11-18 (R2 batch). ECL product 「PhotoDirector Mobile for Android」. Creator WILLY_WU, TR261111-0042, [AIAgent], API prefilled from the R2 batch (filed 2026-11-18) — confirm.")
     w("")

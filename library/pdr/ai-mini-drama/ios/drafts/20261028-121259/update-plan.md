@@ -23,13 +23,13 @@
 ## Found by the analysis
 - Annotation trace: 475 blocks (R / Q 259, label 58, ui 153, older 5); 66 blocks stated rules no
   requirement fully covered → R-267 – R-305 → new rows TC-370, TC-371, TC-372, TC-373, TC-374, TC-375, TC-376, TC-377, TC-378, TC-379, TC-380, TC-381, TC-382, TC-383, TC-384, TC-385, TC-386, TC-387, TC-388, TC-389, TC-390, TC-391 and the modified rows above.
-- The 6 cases the spec agent found on 10/22 are all found by the new steps: 「只送 crop 後的圖」 by the trace (pm-main-flow@4556,12304 → R-265);
+- The 6 cases the spec agent v1 found on 10/22 are all found by the new steps: 「只送 crop 後的圖」 by the trace (pm-main-flow@4556,12304 → R-265);
   STT not run (R-086) and the caption retry (R-087) by pass 9; the Remote Config allowance (R-142, R-266) by pass 9; Pro and Pro+ chat use by
   pass 10 (R-142).
 - Pass 9 hidden clauses: R-050 (charge breakdown, TC-060), R-063 (TTS log, TC-074), R-084 / R-285 (6xxx after 3 h, TC-379), offline rows now
   name the log and Credit Details (TC-032, TC-300).
 - Pass 10 variants: R-266 per tier (TC-392 Pro, TC-393 Pro+; TC-369 is Free).
-- Notable: the Design note 「點擊 Preview 暫停」 (TC-375) is the spec basis of TR-VIDEO-TAP-PAUSE-001, which the spec agent retired on 10/22 as
+- Notable: the Design note 「點擊 Preview 暫停」 (TC-375) is the spec basis of TR-VIDEO-TAP-PAUSE-001, which the spec agent v1 retired on 10/22 as
   not in the spec; it should be restored and re-sourced to Design ds-video.
 
 ## Not added (value check)
@@ -37,8 +37,8 @@
   does not contradict the Design frame.
 - The signed-out Send Feedback branch (no e-mail, R-303): the test account is signed in; noted on TC-336.
 
-## Spec agent cross-check
-Spec agent 0c7f7e2c (426 iOS cases) against comparisons/20261022d_casebook-vs-spec-agent.mapping.json: 0 gaps. The backstop found nothing
+## Spec agent v1 cross-check
+Spec agent v1 0c7f7e2c (426 iOS cases) against comparisons/20261022d_spec-agent-v2-vs-spec-agent-v1.mapping.json: 0 gaps. The backstop found nothing
 the analysis missed. One case goes the other way: TR-VIDEO-TAP-PAUSE-001 (see above).
 
 ## Run setup (phases.json)

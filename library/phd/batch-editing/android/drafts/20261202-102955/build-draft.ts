@@ -40,6 +40,6 @@ Ruling REQ-029 (user, 2026-12-02): 「TC-012 顯示You can only select 20 photos
 - Nothing.
 
 ## Questions for you
-- The R1 ticket PHA262026P0061 (Assigned) asks for the PM wording. The casebook does not comment on or close existing eBugs; close or reject it in eCL yourself if it is no longer wanted.
+- The R1 ticket PHA262026P0061 (Assigned) asks for the PM wording. The spec agent v2 does not comment on or close existing eBugs; close or reject it in eCL yourself if it is no longer wanted.
 `);
 console.log('draft.csv, requirements.md, update-plan.md written');

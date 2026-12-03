@@ -351,7 +351,7 @@
 2026-11-23T06:54:15.075Z lbl Batch
 2026-11-23T06:54:17.384Z tap 232 294
 2026-11-23T06:54:19.750Z els 
-2026-11-23T06:54:22.945Z scrollto Casebook
+2026-11-23T06:54:22.945Z scrollto Spec Agent v2
 2026-11-23T06:54:29.490Z els 
 2026-11-23T06:54:37.939Z fingerdrag 540 1700 540 700 15
 2026-11-23T06:54:41.024Z els 
@@ -393,14 +393,14 @@
 2026-11-23T06:56:52.620Z drag 540 1700 540 700
 2026-11-23T06:56:54.589Z drag 540 1700 540 700
 2026-11-23T06:56:56.554Z texts b_albumlist3
-2026-11-23T06:57:01.130Z lbl Casebook
-2026-11-23T06:57:04.940Z shot b_p0125_casebook
+2026-11-23T06:57:01.130Z lbl Spec Agent v2
+2026-11-23T06:57:04.940Z shot b_p0125_spec_agent_v2
 2026-11-23T06:57:12.717Z tap 194 1030
 2026-11-23T06:57:14.032Z tap 886 684
 2026-11-23T06:57:15.390Z shot b_p0125_picked
 2026-11-23T06:57:16.455Z lbl Next
 2026-11-23T06:57:21.085Z shot b_p0125_batch_room_before_crop
-2026-11-23T06:57:22Z P0125 case1: Casebook seascape 2730x1535 then teacup 800x800 → Next
+2026-11-23T06:57:22Z P0125 case1: Spec Agent v2 seascape 2730x1535 then teacup 800x800 → Next
 2026-11-23T06:57:28.571Z tap 228 2130
 2026-11-23T06:57:33.112Z shot b_p0125_crop_2730_opened
 2026-11-23T06:57:33.879Z els 
@@ -664,14 +664,14 @@
 2026-11-23T07:16:18.034Z tap 958 1992
 2026-11-23T07:16:19.292Z texts c_P0132_below_next_tap
 2026-11-23T07:16:32Z P0132: 4 picked -> Snap & Sway (6) Import 4 -> white 'Select 6 photos to continue.', Next disabled, tap -> toast 'Upload at least 6 photos'; at 4/4 on Selfie Shake Next enabled. Verdict SPEC_CHANGED_OK
-2026-11-23T07:17:03Z P0133: pushed 8 test photos cr133-1..8.jpg (copies of HairColor photos, marked) to /sdcard/Pictures/Casebook-CR133, media ids 6099-6106
+2026-11-23T07:17:03Z P0133: pushed 8 test photos cr133-1..8.jpg (copies of HairColor photos, marked) to /sdcard/Pictures/Spec-Agent-v2-CR133, media ids 6099-6106
 2026-11-23T07:17:03.366Z tap 192 2096
 2026-11-23T07:17:04.935Z tap 192 2096
 2026-11-23T07:17:06.509Z tap 192 2096
 2026-11-23T07:17:08.052Z tap 192 2096
 2026-11-23T07:17:09.605Z tap 500 294
-2026-11-23T07:17:11.982Z scrollto Casebook-CR133
-2026-11-23T07:17:16.575Z lbl Casebook-CR133
+2026-11-23T07:17:11.982Z scrollto Spec-Agent-v2-CR133
+2026-11-23T07:17:16.575Z lbl Spec-Agent-v2-CR133
 2026-11-23T07:17:19.529Z shot c_P0133_album
 2026-11-23T07:17:28.567Z tap 500 294
 2026-11-23T07:17:29.897Z tap 57 179
@@ -680,8 +680,8 @@
 2026-11-23T07:17:40.534Z texts x
 2026-11-23T07:17:46.454Z lbl Close
 2026-11-23T07:17:48.812Z tap 500 294
-2026-11-23T07:17:51.297Z scrollto Casebook-CR133
-2026-11-23T07:17:59.550Z lbl Casebook-CR133
+2026-11-23T07:17:51.297Z scrollto Spec-Agent-v2-CR133
+2026-11-23T07:17:59.550Z lbl Spec-Agent-v2-CR133
 2026-11-23T07:18:02.418Z shot c_P0133_album
 2026-11-23T07:18:08.005Z texts x
 2026-11-23T07:18:15.710Z drag 540 700 540 1800
@@ -811,7 +811,7 @@
 2026-11-23T07:29:56.658Z lbl Home
 2026-11-23T07:29:57.168Z wifi status
 2026-11-23T07:29:57.782Z pull-logs C
-2026-11-23T07:30:37Z cleanup: rm -r /sdcard/Pictures/Casebook-CR133 + media scan (no cr133 rows left); Mine: Free, 1913 credits (72 refunded); app on Launcher Home; Wi-Fi on; pull-logs C. segment C done: verdicts-C.json written (P0134 SPEC_CHANGED_OK, P0135 FIXED, P0132 SPEC_CHANGED_OK, P0133 FIXED, P0130 FIXED)
+2026-11-23T07:30:37Z cleanup: rm -r /sdcard/Pictures/Spec-Agent-v2-CR133 + media scan (no cr133 rows left); Mine: Free, 1913 credits (72 refunded); app on Launcher Home; Wi-Fi on; pull-logs C. segment C done: verdicts-C.json written (P0134 SPEC_CHANGED_OK, P0135 FIXED, P0132 SPEC_CHANGED_OK, P0133 FIXED, P0130 FIXED)
 2026-11-23T07:31:23.899Z restart 
 2026-11-23T07:31:33.191Z texts d_start
 2026-11-23T07:31:41.138Z lbl Image to Video

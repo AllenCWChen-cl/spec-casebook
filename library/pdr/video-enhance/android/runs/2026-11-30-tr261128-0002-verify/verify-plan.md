@@ -39,7 +39,7 @@ The run folder sits under video-enhance (most bugs); per-bug evidence is named `
 ## Journey (one segment per context, in this order)
 
 1. **S0 Setup.** MD5, install, Stage config, launch, yellow bar, sign-in by the account button if needed, ☰ account and
-   tier, credits, notifications allowed, `logcat start`. Test videos pushed to `Movies/casebook-ve/`
+   tier, credits, notifications allowed, `logcat start`. Test videos pushed to `Movies/spec-agent-v2-ve/`
    (ve-1230-1080p60, ve-1230-1080p30, ve-0130-1080p60, ve-000300-720p30, ve-000320-720p30). Paid tier needed for
    Enhance: buy the Pro test subscription only on a test-card sheet.
 2. **S1 AI Mini Drama, first part.** New chat → P0325 (outline card) → characters → Generate storyboard → P0341

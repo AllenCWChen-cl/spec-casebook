@@ -1,9 +1,9 @@
 ---
 name: at-conversion
-description: Convert a finished agentic casebook run into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm, Appium + pytest) — the table's cases of the priorities the user picks (P1, P2, P3 or a combination) become a checklist in the team's sheet format (one action and one check per row), wired into continuous flows along the last completed run with repeated checks merged and a generation tapped only once, and the checklist becomes pytest code (test file + page object) whose locators come from what the run recorded on the phone (actions.jsonl). Use when the user asks to convert a table, test cases or a run plan to AT, to make an AT checklist, to write the AT code or script for a feature, or to "automate" a casebook table. Android only for now. Not for running the AT suite or reading its Jenkins results (Dashboard, regression.ts).
+description: Convert a finished agentic spec agent v2 run into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm, Appium + pytest) — the table's cases of the priorities the user picks (P1, P2, P3 or a combination) become a checklist in the team's sheet format (one action and one check per row), wired into continuous flows along the last completed run with repeated checks merged and a generation tapped only once, and the checklist becomes pytest code (test file + page object) whose locators come from what the run recorded on the phone (actions.jsonl). Use when the user asks to convert a table, test cases or a run plan to AT, to make an AT checklist, to write the AT code or script for a feature, or to "automate" a spec agent v2 table. Android only for now. Not for running the AT suite or reading its Jenkins results (Dashboard, regression.ts).
 ---
 
-# Casebook table → AT checklist → AT code
+# Spec Agent v2 table → AT checklist → AT code
 
 A table that an agentic run has finished is the input. The output is what the AT team's own tools produce by hand
 today: a checklist (a sheet in their workbook's format, plus the same steps as their plain-text outline) and a pytest
@@ -151,4 +151,4 @@ package dropped), `text`, `desc`, `cls`, `box`, `flags`, `of` / `index` when sev
 (the first text inside an element that has none), `click` (the clickable element around a tapped spot).
 `waitfor` / `expect` record the element they found, which is the element an assertion should read. A `tap X Y` reads
 the page source first to name the element, so runs should prefer `id` and `lbl`, and must call `case <ID>` at every
-row (they already do for design captures). `CASEBOOK_NO_ACTION_LOG=1` turns the recording off.
+row (they already do for design captures). `SPEC_AGENT_V2_NO_ACTION_LOG=1` turns the recording off.

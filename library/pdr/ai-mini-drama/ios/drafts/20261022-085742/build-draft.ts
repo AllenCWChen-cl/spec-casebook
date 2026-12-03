@@ -39,7 +39,7 @@ const newIds = add.map(n => {
 
 const swap = (re: RegExp, s: string) => { if (!re.test(out)) throw new Error(`missing ${re}`); out = out.replace(re, s); };
 swap(/^- Q-12 .*$/m, `- Q-12 Decided 2026-10-22 (user, REQ-028): the newer source wins. The Design "Exceed word limit" frame (1005_Update) is newer than PM §13.11 (10/2): the character description keeps text over 1,000, shows the red count and message, and disables Generate (TC-051, ${newIds[0]}). The idea, scene and scene-video inputs keep §13.11 (no newer Design frame).`);
-swap(/^- Q-14 .*$/m, `- Q-14 Closed 2026-10-22 (REQ-028): only the PM E4 frame exists — a failed Storyboard Preview offers 「Create video anyways」 (${newIds[1]}). The opposing rule came from an older PM this casebook never received.`);
+swap(/^- Q-14 .*$/m, `- Q-14 Closed 2026-10-22 (REQ-028): only the PM E4 frame exists — a failed Storyboard Preview offers 「Create video anyways」 (${newIds[1]}). The opposing rule came from an older PM this spec agent v2 never received.`);
 swap(/^- (R-043 .*)$/m, `- $1 — Changed 2026-10-22 (REQ-028): over-limit text is kept and Generate disabled (see ${rOver}).`);
 swap(/^(\| REQ-026 .*)$/m, `$1\n| REQ-028 decisions Q-12, Q-14 (2026-10-22) | ${rOver}, ${rAnyway}; row TC-051 |`);
 swap(/^(\| Storyboard Preview \|[^|]*\|[^|]*\|[^|]*)\|/m, `$1, ${newIds[1]} |`);

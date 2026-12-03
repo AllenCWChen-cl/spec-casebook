@@ -35,7 +35,7 @@ const montage = (id: string, names: string[], crop: string) => {
 };
 
 // Phone layout (by screen height): Sony XQ-BT52 1080 × 2520; Samsung SM-A5560 1080 × 2340 (R4-c, 2026-12-01).
-const serial = process.env.CASEBOOK_SERIAL ?? readFileSync(join(runDir, '.serial'), 'utf8').trim();
+const serial = process.env.SPEC_AGENT_V2_SERIAL ?? readFileSync(join(runDir, '.serial'), 'utf8').trim();
 const height = Number(/(\d+)x(\d+)/.exec(execFileSync('adb', ['-s', serial, 'shell', 'wm', 'size'], { encoding: 'utf8' }))?.[2] ?? 2520);
 const L = height === 2340
   ? { chip: '335 388', avoidY: 1700, sheetCrop: '1080:1665:0:540', swipeCrop: '1080:480:0:1480' }

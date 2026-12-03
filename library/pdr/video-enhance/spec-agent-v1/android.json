@@ -1,0 +1,2992 @@
+{
+ "repo": "~/Desktop/Spec Agent",
+ "ref": "working tree (uncommitted)",
+ "commit": "uncommitted-20261104",
+ "feature": "video-enhance",
+ "platform": "android",
+ "read_at": "2026-11-04T01:37:30.938Z",
+ "note": "The spec agent v1 keeps one Android case set for Video Enhance (qa_workflow_android_case/v1); 9 cases were reviewed for PDRi (ios_review). Read from its working tree on the user's instruction (2026-11-04): the cases are not committed; a colleague verified them one by one.",
+ "cases": [
+  {
+   "id": "TC-VE2-001",
+   "file": "test-cases/generated/video-enhance/TC-VE2-001.yaml",
+   "title": "Launcher provides the AI Video Enhance entry.",
+   "claim": "Launcher provides the AI Video Enhance entry.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-002",
+   "file": "test-cases/generated/video-enhance/TC-VE2-002.yaml",
+   "title": "AI Magic provides the AI Video Enhance entry.",
+   "claim": "AI Magic provides the AI Video Enhance entry.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-003",
+   "file": "test-cases/generated/video-enhance/TC-VE2-003.yaml",
+   "title": "Timeline Toolbar > Enhance contains the AI Video Enhance entry.",
+   "claim": "With a video clip selected in Timeline, Toolbar > Enhance contains an AI Video Enhance entry.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-004",
+   "file": "test-cases/generated/video-enhance/TC-VE2-004.yaml",
+   "title": "Launcher or AI Magic entry shows the Demo page when its suppression option has not been saved.",
+   "claim": "Launcher or AI Magic entry shows the Demo page when its suppression option has not been saved.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-005",
+   "file": "test-cases/generated/video-enhance/TC-VE2-005.yaml",
+   "title": "The Demo page title is AI Video Enhance.",
+   "claim": "The Demo page title is AI Video Enhance.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-006",
+   "file": "test-cases/generated/video-enhance/TC-VE2-006.yaml",
+   "title": "Try It Now opens Add Media for video selection.",
+   "claim": "Try It Now opens Add Media for video selection.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-007",
+   "file": "test-cases/generated/video-enhance/TC-VE2-007.yaml",
+   "title": "Selecting one video in Media Room opens AI Video Enhance settings for that video.",
+   "claim": "Selecting one video in Media Room opens AI Video Enhance settings for that video.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-008",
+   "file": "test-cases/generated/video-enhance/TC-VE2-008.yaml",
+   "title": "Timeline Toolbar > Enhance > AI Video Enhance loads the selected clip.",
+   "claim": "Timeline > Toolbar > Enhance > AI Video Enhance loads the selected clip directly into AI Video Enhance.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-009",
+   "file": "test-cases/generated/video-enhance/TC-VE2-009.yaml",
+   "title": "Timeline Toolbar > Enhance > AI Video Enhance skips the Demo page.",
+   "claim": "Timeline > Toolbar > Enhance > AI Video Enhance opens settings directly without the Demo page.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-010",
+   "file": "test-cases/generated/video-enhance/TC-VE2-010.yaml",
+   "title": "After Don’t show again is saved on the Demo page, later Launcher/AI Magic entry does not show that Demo.",
+   "claim": "After Don’t show again is saved on the Demo page, later Launcher/AI Magic entry does not show that Demo.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-011",
+   "file": "test-cases/generated/video-enhance/TC-VE2-011.yaml",
+   "title": "The feature settings heading uses AI Video Enhance.",
+   "claim": "The feature settings heading uses AI Video Enhance.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-012",
+   "file": "test-cases/generated/video-enhance/TC-VE2-012.yaml",
+   "title": "The preview shows the source video fps and resolution at its lower-right corner.",
+   "claim": "The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-013",
+   "file": "test-cases/generated/video-enhance/TC-VE2-013.yaml",
+   "title": "In default Standard mode, a source longer than eight minutes initially selects its first eight minutes.",
+   "claim": "In default Standard mode, a source longer than eight minutes initially selects its first eight minutes.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-014",
+   "file": "test-cases/generated/video-enhance/TC-VE2-014.yaml",
+   "title": "In default Standard mode, a source no longer than eight minutes is initially selected in full.",
+   "claim": "In default Standard mode, a source no longer than eight minutes is initially selected in full.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-015",
+   "file": "test-cases/generated/video-enhance/TC-VE2-015.yaml",
+   "title": "In Standard mode, the selected processing segment cannot exceed eight minutes (480 seconds).",
+   "claim": "In Standard mode, the selected processing segment cannot exceed eight minutes (480 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-016",
+   "file": "test-cases/generated/video-enhance/TC-VE2-016.yaml",
+   "title": "The Selected Length explanation bubble appears automatically on first feature entry.",
+   "claim": "The Selected Length explanation bubble appears automatically on first feature entry.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-017",
+   "file": "test-cases/generated/video-enhance/TC-VE2-017.yaml",
+   "title": "Tapping the info control beside Selected Length reopens its explanation bubble.",
+   "claim": "Tapping the info control beside Selected Length reopens its explanation bubble.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-018",
+   "file": "test-cases/generated/video-enhance/TC-VE2-018.yaml",
+   "title": "On first feature entry, the automatically displayed Selected Length explanation bubble disappears after three seconds.",
+   "claim": "On first feature entry, the automatically displayed Selected Length explanation bubble disappears after three seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-019",
+   "file": "test-cases/generated/video-enhance/TC-VE2-019.yaml",
+   "title": "A tap elsewhere on the screen dismisses the explanation bubble while it is visible.",
+   "claim": "A tap elsewhere on the screen dismisses the explanation bubble while it is visible.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-020",
+   "file": "test-cases/generated/video-enhance/TC-VE2-020.yaml",
+   "title": "Dragging the left trim handle changes the selected segment length.",
+   "claim": "Dragging the left trim handle updates the duration beside Selected Length: moving left increases duration and moving right decreases it while the right endpoint remains fixed, bounded by the source and the current Mode cap (Standard 8:00; Professional 2:30), comparing ceiling seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-021",
+   "file": "test-cases/generated/video-enhance/TC-VE2-021.yaml",
+   "title": "Dragging the right trim handle changes the selected segment length.",
+   "claim": "Dragging the right trim handle changes the selected segment length.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-022",
+   "file": "test-cases/generated/video-enhance/TC-VE2-022.yaml",
+   "title": "During left-handle dragging, Preview displays the frame at the dragged endpoint.",
+   "claim": "During left-handle dragging, Preview displays the frame at the dragged endpoint.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-023",
+   "file": "test-cases/generated/video-enhance/TC-VE2-023.yaml",
+   "title": "During right-handle dragging, Preview displays the frame at the dragged endpoint.",
+   "claim": "During right-handle dragging, Preview displays the frame at the dragged endpoint.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-024",
+   "file": "test-cases/generated/video-enhance/TC-VE2-024.yaml",
+   "title": "Dragging the middle of the selection translates the segment without changing its length.",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-025",
+   "file": "test-cases/generated/video-enhance/TC-VE2-025.yaml",
+   "title": "When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "claim": "When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-026",
+   "file": "test-cases/generated/video-enhance/TC-VE2-026.yaml",
+   "title": "Source within active Mode cap fills one filmstrip viewport",
+   "claim": "When source duration is no longer than the active Mode maximum, the entire bottom filmstrip fills one",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-027",
+   "file": "test-cases/generated/video-enhance/TC-VE2-027.yaml",
+   "title": "Mode defaults to Standard regardless of the source video.",
+   "claim": "Mode defaults to Standard regardless of the source video.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-028",
+   "file": "test-cases/generated/video-enhance/TC-VE2-028.yaml",
+   "title": "Enhancement style defaults to Natural rather than the API hd default.",
+   "claim": "Enhancement style defaults to Natural rather than the API hd default.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-029",
+   "file": "test-cases/generated/video-enhance/TC-VE2-029.yaml",
+   "title": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps.",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-030",
+   "file": "test-cases/generated/video-enhance/TC-VE2-030.yaml",
+   "title": "For supported sources below 2K, default resolution is the smallest offered resolution not below the source; supported sources above the highest option use 4K.",
+   "claim": "For a source below the 2K import threshold, the default resolution is the smallest offered resolution not below the source resolution; supported sources above the highest option use 4K.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-031",
+   "file": "test-cases/generated/video-enhance/TC-VE2-031.yaml",
+   "title": "Mode offers Standard and Professional as mutually exclusive choices.",
+   "claim": "Mode offers Standard and Professional as mutually exclusive choices.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-032",
+   "file": "test-cases/generated/video-enhance/TC-VE2-032.yaml",
+   "title": "Enhancement style offers Natural and Sharp as mutually exclusive choices.",
+   "claim": "Enhancement style offers Natural and Sharp as mutually exclusive choices.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-033",
+   "file": "test-cases/generated/video-enhance/TC-VE2-033.yaml",
+   "title": "The fps group offers 30fps, 60fps and 120fps; one supported choice is selected.",
+   "claim": "The fps group offers 30fps, 60fps and 120fps; one supported choice is selected.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-034",
+   "file": "test-cases/generated/video-enhance/TC-VE2-034.yaml",
+   "title": "The Resolution group offers 720p, 1080p and 4K; one supported choice is selected.",
+   "claim": "The Resolution group offers 720p, 1080p and 4K; one supported choice is selected.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-035",
+   "file": "test-cases/generated/video-enhance/TC-VE2-035.yaml",
+   "title": "An enabled unselected chip uses the unselected visual state.",
+   "claim": "An enabled unselected chip uses the unselected visual state.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-036",
+   "file": "test-cases/generated/video-enhance/TC-VE2-036.yaml",
+   "title": "A selected chip uses the selected visual state.",
+   "claim": "A selected chip uses the selected visual state.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-037",
+   "file": "test-cases/generated/video-enhance/TC-VE2-037.yaml",
+   "title": "A setting unsupported by the current Mode is disabled and cannot be selected.",
+   "claim": "A setting unsupported by the current Mode is disabled and cannot be selected.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-038",
+   "file": "test-cases/generated/video-enhance/TC-VE2-038.yaml",
+   "title": "Mode info displays Standard: Great quality · up to 8 min and",
+   "claim": "Mode info displays: Standard: up to 8 minutes. Professional: up to 2m 30s.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-039",
+   "file": "test-cases/generated/video-enhance/TC-VE2-039.yaml",
+   "title": "Enhancement style info describes Natural as lighter/more realistic with fewer artifacts and Sharp as moderate/sharp/clear.",
+   "claim": "Enhancement style info describes Natural as lighter/more realistic with fewer artifacts and Sharp as moderate/sharp/clear.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-040",
+   "file": "test-cases/generated/video-enhance/TC-VE2-040.yaml",
+   "title": "A free user sees a subscription-unlock action for the platform-required tier: Pro on Android and Pro+ on iOS.",
+   "claim": "A free user sees a subscription-unlock action for the platform-required tier: Pro on Android and Pro+ on iOS.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-041",
+   "file": "test-cases/generated/video-enhance/TC-VE2-041.yaml",
+   "title": "A free user is routed to the platform subscription IAP before enhancement can be used (Android Pro; iOS Pro+).",
+   "claim": "A free user is routed to the platform subscription IAP before enhancement can be used (Android Pro; iOS Pro+).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-042",
+   "file": "test-cases/generated/video-enhance/TC-VE2-042.yaml",
+   "title": "Successful subscription purchase returns to AI Video Enhance settings.",
+   "claim": "Successful subscription purchase returns to AI Video Enhance settings.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-043",
+   "file": "test-cases/generated/video-enhance/TC-VE2-043.yaml",
+   "title": "An eligible user with insufficient credits is routed to Credit Page.",
+   "claim": "An eligible user with insufficient credits is routed to Credit Page.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-044",
+   "file": "test-cases/generated/video-enhance/TC-VE2-044.yaml",
+   "title": "A successful credit purchase returns to AI Video Enhance.",
+   "claim": "A successful credit purchase returns to AI Video Enhance.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-045",
+   "file": "test-cases/generated/video-enhance/TC-VE2-045.yaml",
+   "title": "After successful credit purchase, the displayed balance is updated.",
+   "claim": "After successful credit purchase, the displayed balance is updated.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-046",
+   "file": "test-cases/generated/video-enhance/TC-VE2-046.yaml",
+   "title": "After successful credit purchase, the feature’s selected state is preserved.",
+   "claim": "After successful credit purchase, the feature’s selected state is preserved.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-047",
+   "file": "test-cases/generated/video-enhance/TC-VE2-047.yaml",
+   "title": "The displayed enhancement price is selected seconds multiplied by the applicable per-second credit rate.",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-048",
+   "file": "test-cases/generated/video-enhance/TC-VE2-048.yaml",
+   "title": "Changing the selected duration updates the displayed price for the same configuration.",
+   "claim": "Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-049",
+   "file": "test-cases/generated/video-enhance/TC-VE2-049.yaml",
+   "title": "An eligible user with sufficient credits can start enhancement directly.",
+   "claim": "An eligible user with sufficient credits can start enhancement directly.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-050",
+   "file": "test-cases/generated/video-enhance/TC-VE2-050.yaml",
+   "title": "During video upload, the dialog displays Video uploading... and Please keep the app open.",
+   "claim": "During video upload, the dialog displays Video uploading... and Please keep the app open.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-051",
+   "file": "test-cases/generated/video-enhance/TC-VE2-051.yaml",
+   "title": "The upload dialog displays upload progress as a percentage.",
+   "claim": "The upload dialog displays upload progress as a percentage.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-052",
+   "file": "test-cases/generated/video-enhance/TC-VE2-052.yaml",
+   "title": "Tapping Cancel during upload opens the leave confirmation dialog.",
+   "claim": "Tapping Cancel during upload opens the leave confirmation dialog.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-053",
+   "file": "test-cases/generated/video-enhance/TC-VE2-053.yaml",
+   "title": "Keep Uploading dismisses the leave confirmation and continues the upload.",
+   "claim": "Keep Uploading dismisses the leave confirmation and continues the upload.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-054",
+   "file": "test-cases/generated/video-enhance/TC-VE2-054.yaml",
+   "title": "Leave in the upload cancellation confirmation returns to the settings panel.",
+   "claim": "Leave in the upload cancellation confirmation returns to the settings panel.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-055",
+   "file": "test-cases/generated/video-enhance/TC-VE2-055.yaml",
+   "title": "User-initiated cancellation does not refund the consumed credits.",
+   "claim": "User-initiated cancellation does not refund the consumed credits.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-056",
+   "file": "test-cases/generated/video-enhance/TC-VE2-056.yaml",
+   "title": "A generating task is shown in Recent Task with a processing state.",
+   "claim": "A generating task is shown in Recent Task with a processing state.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-057",
+   "file": "test-cases/generated/video-enhance/TC-VE2-057.yaml",
+   "title": "The processing task displays an estimated time remaining.",
+   "claim": "The processing task displays an estimated time remaining.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-058",
+   "file": "test-cases/generated/video-enhance/TC-VE2-058.yaml",
+   "title": "Recent Task displays the one-year cloud-storage notice and advises downloading files to keep locally.",
+   "claim": "Recent Task displays the one-year cloud-storage notice and advises downloading files to keep locally.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-059",
+   "file": "test-cases/generated/video-enhance/TC-VE2-059.yaml",
+   "title": "A completed task offers View.",
+   "claim": "A completed task offers View.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-060",
+   "file": "test-cases/generated/video-enhance/TC-VE2-060.yaml",
+   "title": "Tapping View on a completed task opens its Result page.",
+   "claim": "Tapping View on a completed task opens its Result page.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-061",
+   "file": "test-cases/generated/video-enhance/TC-VE2-061.yaml",
+   "title": "The Result page offers Original and Result viewing choices.",
+   "claim": "The Result page offers Original and Result viewing choices.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-062",
+   "file": "test-cases/generated/video-enhance/TC-VE2-062.yaml",
+   "title": "The Result page provides playback, a seek bar, elapsed/total time and fullscreen controls.",
+   "claim": "The Result page provides playback, a seek bar and elapsed/total time controls.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-063",
+   "file": "test-cases/generated/video-enhance/TC-VE2-063.yaml",
+   "title": "Save Result stores the generated video on the phone as a separate file.",
+   "claim": "Save Result stores the generated video on the phone as a separate file.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-064",
+   "file": "test-cases/generated/video-enhance/TC-VE2-064.yaml",
+   "title": "Add to Timeline opens a new timeline containing the enhanced result.",
+   "claim": "Add to Timeline opens a new timeline containing the enhanced result.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-065",
+   "file": "test-cases/generated/video-enhance/TC-VE2-065.yaml",
+   "title": "Add to Timeline does not replace the original clip in the original timeline.",
+   "claim": "Add to Timeline does not replace the original clip in the original timeline.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-066",
+   "file": "test-cases/generated/video-enhance/TC-VE2-066.yaml",
+   "title": "The result-page continuation action returns to Media Room for another video.",
+   "claim": "The result-page continuation action returns to Media Room for another video.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-067",
+   "file": "test-cases/generated/video-enhance/TC-VE2-067.yaml",
+   "title": "The Home action on Recent Task returns to Launcher while a cloud task is processing.",
+   "claim": "The Home action on Recent Task returns to Launcher while a cloud task is processing.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-068",
+   "file": "test-cases/generated/video-enhance/TC-VE2-068.yaml",
+   "title": "Task completion while away from the task list displays a completion notification.",
+   "claim": "Task completion while away from the task list displays a completion notification.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-069",
+   "file": "test-cases/generated/video-enhance/TC-VE2-069.yaml",
+   "title": "Tapping View in the completion notification opens the completed Result page.",
+   "claim": "Tapping View in the completion notification opens the completed Result page.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-070",
+   "file": "test-cases/generated/video-enhance/TC-VE2-070.yaml",
+   "title": "A failed task shows an Error thumbnail/state in the task list.",
+   "claim": "A failed task shows an Error thumbnail/state in the task list.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-071",
+   "file": "test-cases/generated/video-enhance/TC-VE2-071.yaml",
+   "title": "A failed task offers View Details.",
+   "claim": "A failed task offers View Details.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-072",
+   "file": "test-cases/generated/video-enhance/TC-VE2-072.yaml",
+   "title": "View Details on a failed task opens An Error Has Occurred with the server-busy / try-later-or-different-video explanation.",
+   "claim": "For the documented server-busy failure branch, View Details opens An Error Has Occurred with the server-busy / try-later-or-different-video explanation.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-073",
+   "file": "test-cases/generated/video-enhance/TC-VE2-073.yaml",
+   "title": "The failure-details dialog states Credits have been refunded.",
+   "claim": "The failure-details dialog states Credits have been refunded.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-074",
+   "file": "test-cases/generated/video-enhance/TC-VE2-074.yaml",
+   "title": "System generation failure automatically refunds the credits charged for that task.",
+   "claim": "System generation failure automatically refunds the credits charged for that task.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-075",
+   "file": "test-cases/generated/video-enhance/TC-VE2-075.yaml",
+   "title": "OK dismisses the generation-failure details dialog.",
+   "claim": "OK dismisses the generation-failure details dialog.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-076",
+   "file": "test-cases/generated/video-enhance/TC-VE2-076.yaml",
+   "title": "Every enhancement configuration consumes credits.",
+   "claim": "Every enhancement configuration consumes credits.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-077",
+   "file": "test-cases/generated/video-enhance/TC-VE2-077.yaml",
+   "title": "Task objects are retained in cloud storage for one year.",
+   "claim": "Task objects are retained in cloud storage for one year.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-078",
+   "file": "test-cases/generated/video-enhance/TC-VE2-078.yaml",
+   "title": "Enhancement is performed in the cloud rather than as a local-only processing operation.",
+   "claim": "Enhancement is performed in the cloud rather than as a local-only processing operation.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-079",
+   "file": "test-cases/generated/video-enhance/TC-VE2-079.yaml",
+   "title": "Source 1fps: defaults to 30fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-080",
+   "file": "test-cases/generated/video-enhance/TC-VE2-080.yaml",
+   "title": "Source 24fps: defaults to 30fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-081",
+   "file": "test-cases/generated/video-enhance/TC-VE2-081.yaml",
+   "title": "Source 29fps: defaults to 30fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-082",
+   "file": "test-cases/generated/video-enhance/TC-VE2-082.yaml",
+   "title": "Source 30fps: defaults to 30fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-083",
+   "file": "test-cases/generated/video-enhance/TC-VE2-083.yaml",
+   "title": "Source 31fps: defaults to 60fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-084",
+   "file": "test-cases/generated/video-enhance/TC-VE2-084.yaml",
+   "title": "Source 59fps: defaults to 60fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-085",
+   "file": "test-cases/generated/video-enhance/TC-VE2-085.yaml",
+   "title": "Source 60fps: defaults to 60fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-086",
+   "file": "test-cases/generated/video-enhance/TC-VE2-086.yaml",
+   "title": "Source 61fps: defaults to 120fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-087",
+   "file": "test-cases/generated/video-enhance/TC-VE2-087.yaml",
+   "title": "Source 119fps: defaults to 120fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-088",
+   "file": "test-cases/generated/video-enhance/TC-VE2-088.yaml",
+   "title": "Source 120fps: defaults to 120fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-089",
+   "file": "test-cases/generated/video-enhance/TC-VE2-089.yaml",
+   "title": "Source 144fps: defaults to 120fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-090",
+   "file": "test-cases/generated/video-enhance/TC-VE2-090.yaml",
+   "title": "Source 240fps: defaults to 120fps / Standard / Natural",
+   "claim": "Default fps is the smallest offered fps not below the source fps; sources above the highest option use 120fps. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-091",
+   "file": "test-cases/generated/video-enhance/TC-VE2-091.yaml",
+   "title": "Import source 360p: verify source information and default 720p / Standard / Natural",
+   "claim": "For a source below the 2K import threshold, the default resolution is the smallest offered resolution not below the source resolution; supported sources above the highest option use 4K. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner. · After a supported video below the 2K import threshold is imported into AI Video Enhance, its source resolution is correctly analyzed, its source video information is displayed, and the default resolution is selected according to the specification.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": true
+  },
+  {
+   "id": "TC-VE2-092",
+   "file": "test-cases/generated/video-enhance/TC-VE2-092.yaml",
+   "title": "Import source 719p: verify source information and default 720p / Standard / Natural",
+   "claim": "For a source below the 2K import threshold, the default resolution is the smallest offered resolution not below the source resolution; supported sources above the highest option use 4K. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner. · After a supported video below the 2K import threshold is imported into AI Video Enhance, its source resolution is correctly analyzed, its source video information is displayed, and the default resolution is selected according to the specification.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": true
+  },
+  {
+   "id": "TC-VE2-093",
+   "file": "test-cases/generated/video-enhance/TC-VE2-093.yaml",
+   "title": "Import source 720p: verify source information and default 720p / Standard / Natural",
+   "claim": "For a source below the 2K import threshold, the default resolution is the smallest offered resolution not below the source resolution; supported sources above the highest option use 4K. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner. · After a supported video below the 2K import threshold is imported into AI Video Enhance, its source resolution is correctly analyzed, its source video information is displayed, and the default resolution is selected according to the specification.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": true
+  },
+  {
+   "id": "TC-VE2-094",
+   "file": "test-cases/generated/video-enhance/TC-VE2-094.yaml",
+   "title": "Import source 721p: verify source information and default 1080p / Standard / Natural",
+   "claim": "For a source below the 2K import threshold, the default resolution is the smallest offered resolution not below the source resolution; supported sources above the highest option use 4K. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner. · After a supported video below the 2K import threshold is imported into AI Video Enhance, its source resolution is correctly analyzed, its source video information is displayed, and the default resolution is selected according to the specification.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": true
+  },
+  {
+   "id": "TC-VE2-095",
+   "file": "test-cases/generated/video-enhance/TC-VE2-095.yaml",
+   "title": "Import source 1080p: verify source information and default 1080p / Standard / Natural",
+   "claim": "For a source below the 2K import threshold, the default resolution is the smallest offered resolution not below the source resolution; supported sources above the highest option use 4K. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner. · After a supported video below the 2K import threshold is imported into AI Video Enhance, its source resolution is correctly analyzed, its source video information is displayed, and the default resolution is selected according to the specification.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": true
+  },
+  {
+   "id": "TC-VE2-096",
+   "file": "test-cases/generated/video-enhance/TC-VE2-096.yaml",
+   "title": "Import source 1081p: verify source information and default 4K / Standard / Natural",
+   "claim": "For a source below the 2K import threshold, the default resolution is the smallest offered resolution not below the source resolution; supported sources above the highest option use 4K. · Mode defaults to Standard regardless of the source video. · Enhancement style defaults to Natural rather than the API hd default. · The preview shows the source video fps and resolution at its lower-right corner. · After a supported video below the 2K import threshold is imported into AI Video Enhance, its source resolution is correctly analyzed, its source video information is displayed, and the default resolution is selected according to the specification.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": true
+  },
+  {
+   "id": "TC-VE2-097",
+   "file": "test-cases/generated/video-enhance/TC-VE2-097.yaml",
+   "title": "Import source 2160p: verify 2K+ source is rejected before settings",
+   "claim": "AI Video Enhance rejects importing every source classified by the active specification as 2K or higher before opening the settings flow, regardless of orientation, container or codec, fps, or duration; the source is not loaded and no Enhance task starts.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": true
+  },
+  {
+   "id": "TC-VE2-098",
+   "file": "test-cases/generated/video-enhance/TC-VE2-098.yaml",
+   "title": "Import source 4320p: verify 2K+ source is rejected before settings",
+   "claim": "AI Video Enhance rejects importing every source classified by the active specification as 2K or higher before opening the settings flow, regardless of orientation, container or codec, fps, or duration; the source is not loaded and no Enhance task starts.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": true
+  },
+  {
+   "id": "TC-VE2-099",
+   "file": "test-cases/generated/video-enhance/TC-VE2-099.yaml",
+   "title": "In default Standard mode, a source no longer than eight minutes is initially selected in full.",
+   "claim": "In default Standard mode, a source no longer than eight minutes is initially selected in full.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-100",
+   "file": "test-cases/generated/video-enhance/TC-VE2-100.yaml",
+   "title": "Default Standard initial selection: source 479s",
+   "claim": "In default Standard mode, a source no longer than eight minutes is initially selected in full.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-101",
+   "file": "test-cases/generated/video-enhance/TC-VE2-101.yaml",
+   "title": "Default Standard initial selection: source 480s",
+   "claim": "In default Standard mode, a source no longer than eight minutes is initially selected in full.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-102",
+   "file": "test-cases/generated/video-enhance/TC-VE2-102.yaml",
+   "title": "Default Standard initial selection: source 481s",
+   "claim": "In default Standard mode, a source longer than eight minutes initially selects its first eight minutes.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-103",
+   "file": "test-cases/generated/video-enhance/TC-VE2-103.yaml",
+   "title": "Default Standard initial selection: source 750s",
+   "claim": "In default Standard mode, a source longer than eight minutes initially selects its first eight minutes.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-104",
+   "file": "test-cases/generated/video-enhance/TC-VE2-104.yaml",
+   "title": "Translate a 30s segment earlier without resizing",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length. · When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-105",
+   "file": "test-cases/generated/video-enhance/TC-VE2-105.yaml",
+   "title": "Translate a 30s segment later without resizing",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length. · When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-106",
+   "file": "test-cases/generated/video-enhance/TC-VE2-106.yaml",
+   "title": "Translate a 90s segment earlier without resizing",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length. · When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-107",
+   "file": "test-cases/generated/video-enhance/TC-VE2-107.yaml",
+   "title": "Translate a 90s segment later without resizing",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length. · When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-108",
+   "file": "test-cases/generated/video-enhance/TC-VE2-108.yaml",
+   "title": "Translate a 180s segment earlier without resizing",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length. · When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-109",
+   "file": "test-cases/generated/video-enhance/TC-VE2-109.yaml",
+   "title": "Translate a 180s segment later without resizing",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length. · When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-110",
+   "file": "test-cases/generated/video-enhance/TC-VE2-110.yaml",
+   "title": "During-drag endpoint preview: left handle earlier",
+   "claim": "During left-handle dragging, Preview displays the frame at the dragged endpoint.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-111",
+   "file": "test-cases/generated/video-enhance/TC-VE2-111.yaml",
+   "title": "During-drag endpoint preview: left handle later",
+   "claim": "During left-handle dragging, Preview displays the frame at the dragged endpoint.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-112",
+   "file": "test-cases/generated/video-enhance/TC-VE2-112.yaml",
+   "title": "During-drag endpoint preview: right handle earlier",
+   "claim": "During right-handle dragging, Preview displays the frame at the dragged endpoint.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-113",
+   "file": "test-cases/generated/video-enhance/TC-VE2-113.yaml",
+   "title": "During-drag endpoint preview: right handle later",
+   "claim": "During right-handle dragging, Preview displays the frame at the dragged endpoint.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-114",
+   "file": "test-cases/generated/video-enhance/TC-VE2-114.yaml",
+   "title": "Credit display: Standard / Natural / 30fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-115",
+   "file": "test-cases/generated/video-enhance/TC-VE2-115.yaml",
+   "title": "Credit display: Standard / Natural / 30fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-116",
+   "file": "test-cases/generated/video-enhance/TC-VE2-116.yaml",
+   "title": "Credit display: Standard / Natural / 30fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-117",
+   "file": "test-cases/generated/video-enhance/TC-VE2-117.yaml",
+   "title": "Credit display: Standard / Natural / 60fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-118",
+   "file": "test-cases/generated/video-enhance/TC-VE2-118.yaml",
+   "title": "Credit display: Standard / Natural / 60fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-119",
+   "file": "test-cases/generated/video-enhance/TC-VE2-119.yaml",
+   "title": "Credit display: Standard / Natural / 60fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-120",
+   "file": "test-cases/generated/video-enhance/TC-VE2-120.yaml",
+   "title": "Credit display: Standard / Natural / 120fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-121",
+   "file": "test-cases/generated/video-enhance/TC-VE2-121.yaml",
+   "title": "Credit display: Standard / Natural / 120fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-122",
+   "file": "test-cases/generated/video-enhance/TC-VE2-122.yaml",
+   "title": "Credit display: Standard / Natural / 120fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-123",
+   "file": "test-cases/generated/video-enhance/TC-VE2-123.yaml",
+   "title": "Credit display: Standard / Sharp / 30fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-124",
+   "file": "test-cases/generated/video-enhance/TC-VE2-124.yaml",
+   "title": "Credit display: Standard / Sharp / 30fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-125",
+   "file": "test-cases/generated/video-enhance/TC-VE2-125.yaml",
+   "title": "Credit display: Standard / Sharp / 30fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-126",
+   "file": "test-cases/generated/video-enhance/TC-VE2-126.yaml",
+   "title": "Credit display: Standard / Sharp / 60fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-127",
+   "file": "test-cases/generated/video-enhance/TC-VE2-127.yaml",
+   "title": "Credit display: Standard / Sharp / 60fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-128",
+   "file": "test-cases/generated/video-enhance/TC-VE2-128.yaml",
+   "title": "Credit display: Standard / Sharp / 60fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-129",
+   "file": "test-cases/generated/video-enhance/TC-VE2-129.yaml",
+   "title": "Credit display: Standard / Sharp / 120fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-130",
+   "file": "test-cases/generated/video-enhance/TC-VE2-130.yaml",
+   "title": "Credit display: Standard / Sharp / 120fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-131",
+   "file": "test-cases/generated/video-enhance/TC-VE2-131.yaml",
+   "title": "Credit display: Standard / Sharp / 120fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-132",
+   "file": "test-cases/generated/video-enhance/TC-VE2-132.yaml",
+   "title": "Credit display: Professional / Natural / 30fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-133",
+   "file": "test-cases/generated/video-enhance/TC-VE2-133.yaml",
+   "title": "Credit display: Professional / Natural / 30fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-134",
+   "file": "test-cases/generated/video-enhance/TC-VE2-134.yaml",
+   "title": "Credit display: Professional / Natural / 30fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-135",
+   "file": "test-cases/generated/video-enhance/TC-VE2-135.yaml",
+   "title": "Credit display: Professional / Natural / 60fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-136",
+   "file": "test-cases/generated/video-enhance/TC-VE2-136.yaml",
+   "title": "Credit display: Professional / Natural / 60fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-137",
+   "file": "test-cases/generated/video-enhance/TC-VE2-137.yaml",
+   "title": "Credit display: Professional / Natural / 60fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-138",
+   "file": "test-cases/generated/video-enhance/TC-VE2-138.yaml",
+   "title": "Credit display: Professional / Natural / 120fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-139",
+   "file": "test-cases/generated/video-enhance/TC-VE2-139.yaml",
+   "title": "Credit display: Professional / Natural / 120fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-140",
+   "file": "test-cases/generated/video-enhance/TC-VE2-140.yaml",
+   "title": "Credit display: Professional / Natural / 120fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-141",
+   "file": "test-cases/generated/video-enhance/TC-VE2-141.yaml",
+   "title": "Credit display: Professional / Sharp / 30fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-142",
+   "file": "test-cases/generated/video-enhance/TC-VE2-142.yaml",
+   "title": "Credit display: Professional / Sharp / 30fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-143",
+   "file": "test-cases/generated/video-enhance/TC-VE2-143.yaml",
+   "title": "Credit display: Professional / Sharp / 30fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-144",
+   "file": "test-cases/generated/video-enhance/TC-VE2-144.yaml",
+   "title": "Credit display: Professional / Sharp / 60fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-145",
+   "file": "test-cases/generated/video-enhance/TC-VE2-145.yaml",
+   "title": "Credit display: Professional / Sharp / 60fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-146",
+   "file": "test-cases/generated/video-enhance/TC-VE2-146.yaml",
+   "title": "Credit display: Professional / Sharp / 60fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-147",
+   "file": "test-cases/generated/video-enhance/TC-VE2-147.yaml",
+   "title": "Credit display: Professional / Sharp / 120fps / 720p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-148",
+   "file": "test-cases/generated/video-enhance/TC-VE2-148.yaml",
+   "title": "Credit display: Professional / Sharp / 120fps / 1080p",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-149",
+   "file": "test-cases/generated/video-enhance/TC-VE2-149.yaml",
+   "title": "Credit display: Professional / Sharp / 120fps / 4K",
+   "claim": "The displayed enhancement price equals ceil(selected duration in seconds) multiplied by the applicable platform-specific per-second credit rate, subject to any separately confirmed minimum-charge rule. · Changing the selected duration updates the displayed price for the same configuration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-150",
+   "file": "test-cases/generated/video-enhance/TC-VE2-150.yaml",
+   "title": "Integrated eligible-user journey: Demo to completed Result",
+   "claim": "Try It Now opens Add Media for video selection. · Selecting one video in Media Room opens AI Video Enhance settings for that video. · An eligible user with sufficient credits can start enhancement directly. · During video upload, the dialog displays Video uploading... and Please keep the app open. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-151",
+   "file": "test-cases/generated/video-enhance/TC-VE2-151.yaml",
+   "title": "Final Result button label: Enhance More",
+   "claim": "The final continuation button on Result is labeled Enhance More.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-152",
+   "file": "test-cases/generated/video-enhance/TC-VE2-152.yaml",
+   "title": "Settings scroll: all five groups",
+   "claim": "Scrolling the AI Video Enhance settings exposes all five groups: Selected Length, Mode, Enhancement style, fps and Resolution.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-153",
+   "file": "test-cases/generated/video-enhance/TC-VE2-153.yaml",
+   "title": "Try It Now to Media picker: all source tabs and local albums",
+   "claim": "Try It Now opens Add Media for video selection. · Each available video-capable Media Room source entry, including local albums/folders and third-party library tabs, can import a supported video into AI Video Enhance settings.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-154",
+   "file": "test-cases/generated/video-enhance/TC-VE2-154.yaml",
+   "title": "Import route: Local media",
+   "claim": "Each available video-capable Media Room source entry, including local albums/folders and third-party library tabs, can import a supported video into AI Video Enhance settings.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-155",
+   "file": "test-cases/generated/video-enhance/TC-VE2-155.yaml",
+   "title": "Import route: Pexels stock video",
+   "claim": "Each available video-capable Media Room source entry, including local albums/folders and third-party library tabs, can import a supported video into AI Video Enhance settings.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-156",
+   "file": "test-cases/generated/video-enhance/TC-VE2-156.yaml",
+   "title": "Import route: Pixabay stock video",
+   "claim": "Each available video-capable Media Room source entry, including local albums/folders and third-party library tabs, can import a supported video into AI Video Enhance settings.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-157",
+   "file": "test-cases/generated/video-enhance/TC-VE2-157.yaml",
+   "title": "Left trim handle: left increases",
+   "claim": "Dragging the left trim handle updates the duration beside Selected Length: moving left increases duration and moving right decreases it while the right endpoint remains fixed, bounded by the source and the current Mode cap (Standard 8:00; Professional 2:30), comparing ceiling seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-158",
+   "file": "test-cases/generated/video-enhance/TC-VE2-158.yaml",
+   "title": "Left trim handle: right decreases",
+   "claim": "Dragging the left trim handle updates the duration beside Selected Length: moving left increases duration and moving right decreases it while the right endpoint remains fixed, bounded by the source and the current Mode cap (Standard 8:00; Professional 2:30), comparing ceiling seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-159",
+   "file": "test-cases/generated/video-enhance/TC-VE2-159.yaml",
+   "title": "Double-arrow seek: earlier",
+   "claim": "Holding and dragging the double-arrow seek handle updates Preview and its current-time display continuously with the scrub position.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-160",
+   "file": "test-cases/generated/video-enhance/TC-VE2-160.yaml",
+   "title": "Double-arrow seek: later",
+   "claim": "Holding and dragging the double-arrow seek handle updates Preview and its current-time display continuously with the scrub position.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-161",
+   "file": "test-cases/generated/video-enhance/TC-VE2-161.yaml",
+   "title": "Double-arrow seek: back and forth",
+   "claim": "Holding and dragging the double-arrow seek handle updates Preview and its current-time display continuously with the scrub position.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-162",
+   "file": "test-cases/generated/video-enhance/TC-VE2-162.yaml",
+   "title": "After a trim selection is prepared, Play starts visible playback of the selected source preview.",
+   "claim": "After a trim selection is prepared, Play starts visible playback of the selected source preview.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-163",
+   "file": "test-cases/generated/video-enhance/TC-VE2-163.yaml",
+   "title": "Pause stops visible advancement of the source preview at the current playback position.",
+   "claim": "Pause stops visible advancement of the source preview at the current playback position.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-164",
+   "file": "test-cases/generated/video-enhance/TC-VE2-164.yaml",
+   "title": "The source-preview fullscreen control opens an expanded preview of the same source video.",
+   "claim": "The source-preview fullscreen control opens an expanded preview of the same source video.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-165",
+   "file": "test-cases/generated/video-enhance/TC-VE2-165.yaml",
+   "title": "Close dismisses the AI Video Enhance completion notification.",
+   "claim": "Close dismisses the AI Video Enhance completion notification.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-166",
+   "file": "test-cases/generated/video-enhance/TC-VE2-166.yaml",
+   "title": "A completed enhanced result can be inspected locally against its original using the Result viewer.",
+   "claim": "For a completed enhancement, matched Original and Result frames in the Result viewer show a visible difference.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-167",
+   "file": "test-cases/generated/video-enhance/TC-VE2-167.yaml",
+   "title": "Play on Result starts visible playback of the completed generated video.",
+   "claim": "Play on Result starts visible playback of the completed generated video.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-168",
+   "file": "test-cases/generated/video-enhance/TC-VE2-168.yaml",
+   "title": "Pause on Result stops visible playback at the current result position.",
+   "claim": "Pause on Result stops visible playback at the current result position.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-169",
+   "file": "test-cases/generated/video-enhance/TC-VE2-169.yaml",
+   "title": "Dragging the Result seek bar updates its current-time readout and displayed generated frame.",
+   "claim": "Dragging the Result seek bar updates its current-time readout and displayed generated frame.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-170",
+   "file": "test-cases/generated/video-enhance/TC-VE2-170.yaml",
+   "title": "The fullscreen source-preview return control restores AI Video Enhance settings and the selection.",
+   "claim": "The fullscreen source-preview return control restores AI Video Enhance settings and the selection.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-171",
+   "file": "test-cases/generated/video-enhance/TC-VE2-171.yaml",
+   "title": "The saved generated video uses the selected supported output fps.",
+   "claim": "The saved generated video uses the selected supported output fps.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-172",
+   "file": "test-cases/generated/video-enhance/TC-VE2-172.yaml",
+   "title": "The saved generated video uses the selected supported output Resolution.",
+   "claim": "The saved generated video uses the selected supported output Resolution.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-173",
+   "file": "test-cases/generated/video-enhance/TC-VE2-173.yaml",
+   "title": "Candidate failure setup: NSFW album and one moderation attempt",
+   "claim": "A failed task shows an Error thumbnail/state in the task list. · A failed task offers View Details. · For the documented server-busy failure branch, View Details opens An Error Has Occurred with the server-busy / try-later-or-different-video explanation. · The failure-details dialog states Credits have been refunded. · System generation failure automatically refunds the credits charged for that task. · OK dismisses the generation-failure details dialog.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-174",
+   "file": "test-cases/generated/video-enhance/TC-VE2-174.yaml",
+   "title": "Generation debit attribution in Credit Detail",
+   "claim": "An eligible user with sufficient credits can start enhancement directly. · The credit debit for the submitted enhancement is labeled AI Video Enhance in Credit Detail.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-175",
+   "file": "test-cases/generated/video-enhance/TC-VE2-175.yaml",
+   "title": "Credit rounding: 0.9s → 1 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-176",
+   "file": "test-cases/generated/video-enhance/TC-VE2-176.yaml",
+   "title": "Credit rounding: 1s → 1 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-177",
+   "file": "test-cases/generated/video-enhance/TC-VE2-177.yaml",
+   "title": "Credit rounding: 1.01s → 2 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-178",
+   "file": "test-cases/generated/video-enhance/TC-VE2-178.yaml",
+   "title": "Credit rounding: 2.99s → 3 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-179",
+   "file": "test-cases/generated/video-enhance/TC-VE2-179.yaml",
+   "title": "Credit rounding: 3s → 3 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-180",
+   "file": "test-cases/generated/video-enhance/TC-VE2-180.yaml",
+   "title": "Credit rounding: 3.2s → 4 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-181",
+   "file": "test-cases/generated/video-enhance/TC-VE2-181.yaml",
+   "title": "Credit rounding: 3.99s → 4 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-182",
+   "file": "test-cases/generated/video-enhance/TC-VE2-182.yaml",
+   "title": "Credit rounding: 179.01s → 180 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-183",
+   "file": "test-cases/generated/video-enhance/TC-VE2-183.yaml",
+   "title": "Credit rounding: 179.99s → 180 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-184",
+   "file": "test-cases/generated/video-enhance/TC-VE2-184.yaml",
+   "title": "Credit rounding: 180s → 180 billable seconds",
+   "claim": "Fractional selected seconds are rounded up to whole seconds for credit billing; 3.2 seconds is billed as 4 seconds.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-185",
+   "file": "test-cases/generated/video-enhance/TC-VE2-185.yaml",
+   "title": "Generate combination: Standard / Natural / 30fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-186",
+   "file": "test-cases/generated/video-enhance/TC-VE2-186.yaml",
+   "title": "Generate combination: Standard / Natural / 30fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-187",
+   "file": "test-cases/generated/video-enhance/TC-VE2-187.yaml",
+   "title": "Generate combination: Standard / Natural / 30fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-188",
+   "file": "test-cases/generated/video-enhance/TC-VE2-188.yaml",
+   "title": "Generate combination: Standard / Natural / 60fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-189",
+   "file": "test-cases/generated/video-enhance/TC-VE2-189.yaml",
+   "title": "Generate combination: Standard / Natural / 60fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-190",
+   "file": "test-cases/generated/video-enhance/TC-VE2-190.yaml",
+   "title": "Generate combination: Standard / Natural / 60fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-191",
+   "file": "test-cases/generated/video-enhance/TC-VE2-191.yaml",
+   "title": "Generate combination: Standard / Natural / 120fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-192",
+   "file": "test-cases/generated/video-enhance/TC-VE2-192.yaml",
+   "title": "Generate combination: Standard / Natural / 120fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-193",
+   "file": "test-cases/generated/video-enhance/TC-VE2-193.yaml",
+   "title": "Generate combination: Standard / Natural / 120fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-194",
+   "file": "test-cases/generated/video-enhance/TC-VE2-194.yaml",
+   "title": "Generate combination: Standard / Sharp / 30fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-195",
+   "file": "test-cases/generated/video-enhance/TC-VE2-195.yaml",
+   "title": "Generate combination: Standard / Sharp / 30fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-196",
+   "file": "test-cases/generated/video-enhance/TC-VE2-196.yaml",
+   "title": "Generate combination: Standard / Sharp / 30fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-197",
+   "file": "test-cases/generated/video-enhance/TC-VE2-197.yaml",
+   "title": "Generate combination: Standard / Sharp / 60fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-198",
+   "file": "test-cases/generated/video-enhance/TC-VE2-198.yaml",
+   "title": "Generate combination: Standard / Sharp / 60fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-199",
+   "file": "test-cases/generated/video-enhance/TC-VE2-199.yaml",
+   "title": "Generate combination: Standard / Sharp / 60fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-200",
+   "file": "test-cases/generated/video-enhance/TC-VE2-200.yaml",
+   "title": "Generate combination: Standard / Sharp / 120fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-201",
+   "file": "test-cases/generated/video-enhance/TC-VE2-201.yaml",
+   "title": "Generate combination: Standard / Sharp / 120fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-202",
+   "file": "test-cases/generated/video-enhance/TC-VE2-202.yaml",
+   "title": "Generate combination: Standard / Sharp / 120fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-203",
+   "file": "test-cases/generated/video-enhance/TC-VE2-203.yaml",
+   "title": "Generate combination: Professional / Natural / 30fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-204",
+   "file": "test-cases/generated/video-enhance/TC-VE2-204.yaml",
+   "title": "Generate combination: Professional / Natural / 30fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-205",
+   "file": "test-cases/generated/video-enhance/TC-VE2-205.yaml",
+   "title": "Generate combination: Professional / Natural / 30fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-206",
+   "file": "test-cases/generated/video-enhance/TC-VE2-206.yaml",
+   "title": "Generate combination: Professional / Natural / 60fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-207",
+   "file": "test-cases/generated/video-enhance/TC-VE2-207.yaml",
+   "title": "Generate combination: Professional / Natural / 60fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-208",
+   "file": "test-cases/generated/video-enhance/TC-VE2-208.yaml",
+   "title": "Generate combination: Professional / Natural / 60fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-209",
+   "file": "test-cases/generated/video-enhance/TC-VE2-209.yaml",
+   "title": "Generate combination: Professional / Natural / 120fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-210",
+   "file": "test-cases/generated/video-enhance/TC-VE2-210.yaml",
+   "title": "Generate combination: Professional / Natural / 120fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-211",
+   "file": "test-cases/generated/video-enhance/TC-VE2-211.yaml",
+   "title": "Generate combination: Professional / Natural / 120fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-212",
+   "file": "test-cases/generated/video-enhance/TC-VE2-212.yaml",
+   "title": "Generate combination: Professional / Sharp / 30fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-213",
+   "file": "test-cases/generated/video-enhance/TC-VE2-213.yaml",
+   "title": "Generate combination: Professional / Sharp / 30fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-214",
+   "file": "test-cases/generated/video-enhance/TC-VE2-214.yaml",
+   "title": "Generate combination: Professional / Sharp / 30fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-215",
+   "file": "test-cases/generated/video-enhance/TC-VE2-215.yaml",
+   "title": "Generate combination: Professional / Sharp / 60fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-216",
+   "file": "test-cases/generated/video-enhance/TC-VE2-216.yaml",
+   "title": "Generate combination: Professional / Sharp / 60fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-217",
+   "file": "test-cases/generated/video-enhance/TC-VE2-217.yaml",
+   "title": "Generate combination: Professional / Sharp / 60fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-218",
+   "file": "test-cases/generated/video-enhance/TC-VE2-218.yaml",
+   "title": "Generate combination: Professional / Sharp / 120fps / 720p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-219",
+   "file": "test-cases/generated/video-enhance/TC-VE2-219.yaml",
+   "title": "Generate combination: Professional / Sharp / 120fps / 1080p",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-220",
+   "file": "test-cases/generated/video-enhance/TC-VE2-220.yaml",
+   "title": "Generate combination: Professional / Sharp / 120fps / 4K",
+   "claim": "Every Mode / Enhancement style / fps / Resolution combination supported by the release can complete enhancement and produce its corresponding playable result. · An eligible user with sufficient credits can start enhancement directly. · A generating task is shown in Recent Task with a processing state. · A completed task offers View. · Tapping View on a completed task opens its Result page. · Play on Result starts visible playback of the completed generated video. · Save Result stores the generated video on the phone as a separate file. · The saved generated video uses the selected supported output fps. · The saved generated video uses the selected supported output Resolution. · Every enhancement configuration consumes credits. · For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-221",
+   "file": "test-cases/generated/video-enhance/TC-VE2-221.yaml",
+   "title": "Recent Task performance ratio: 1s / task_list_completion",
+   "claim": "For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-222",
+   "file": "test-cases/generated/video-enhance/TC-VE2-222.yaml",
+   "title": "Recent Task performance ratio: 3.2s / completion_notification",
+   "claim": "For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-223",
+   "file": "test-cases/generated/video-enhance/TC-VE2-223.yaml",
+   "title": "Recent Task performance ratio: 30s / earliest_observed_of_both",
+   "claim": "For every current SPEC-supported Mode/style/fps/Resolution combination, elapsed time from the first observed remaining-time display in Recent Task to the declared same-task completion signal is1.5–2.5 times actual selected video duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-224",
+   "file": "test-cases/generated/video-enhance/TC-VE2-224.yaml",
+   "title": "Recent Task: AI Video Enhance page heading",
+   "claim": "The Recent Task screen heading uses AI Video Enhance as the feature name.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-225",
+   "file": "test-cases/generated/video-enhance/TC-VE2-225.yaml",
+   "title": "Import route: named local album outside All / Recents",
+   "claim": "Each available video-capable Media Room source entry, including local albums/folders and third-party library tabs, can import a supported video into AI Video Enhance settings.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-226",
+   "file": "test-cases/generated/video-enhance/TC-VE2-226.yaml",
+   "title": "Professional switch at 149s boundary",
+   "claim": "After shortening selection so its rounded-up duration is at most 150 seconds, tapping Professional selects Professional.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-227",
+   "file": "test-cases/generated/video-enhance/TC-VE2-227.yaml",
+   "title": "Professional switch at 150s boundary",
+   "claim": "After shortening selection so its rounded-up duration is at most 150 seconds, tapping Professional selects Professional.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-228",
+   "file": "test-cases/generated/video-enhance/TC-VE2-228.yaml",
+   "title": "Professional rejects any Standard selection over 150s (151s boundary)",
+   "claim": "Professional retains its normal selectable appearance when Standard selection exceeds 2:30. · Tapping Professional with a selection longer than 2:30 displays: Professional mode supports up to 2m 30s. Shorten your selection to switch. · Tapping Professional with a selection longer than 2:30 leaves Standard selected. · A rejected Professional switch preserves the entire selected interval: start, end and length; it never automatically shortens or moves the selection.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-230",
+   "file": "test-cases/generated/video-enhance/TC-VE2-230.yaml",
+   "title": "Professional recovery: 05:00 rejected, shorten to 02:20 and switch",
+   "claim": "Tapping Professional with a selection longer than 2:30 displays: Professional mode supports up to 2m 30s. Shorten your selection to switch. · Tapping Professional with a selection longer than 2:30 leaves Standard selected. · After shortening selection so its rounded-up duration is at most 150 seconds, tapping Professional selects Professional. · A rejected Professional switch preserves the entire selected interval: start, end and length; it never automatically shortens or moves the selection.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-231",
+   "file": "test-cases/generated/video-enhance/TC-VE2-231.yaml",
+   "title": "Professional trim cap: 150s cannot extend to 151s",
+   "claim": "In Professional mode, the selected processing segment cannot exceed 2:30 (150 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-232",
+   "file": "test-cases/generated/video-enhance/TC-VE2-232.yaml",
+   "title": "Translate full Standard 480s selection earlier",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length. · When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-233",
+   "file": "test-cases/generated/video-enhance/TC-VE2-233.yaml",
+   "title": "Translate full Standard 480s selection later",
+   "claim": "Dragging the middle of the selection translates the segment without changing its length. · When the selected segment is moved, Preview follows the first frame of the selected range.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-234",
+   "file": "test-cases/generated/video-enhance/TC-VE2-234.yaml",
+   "title": "Keep Uploading keeps Enhance disabled throughout upload",
+   "claim": "Keep Uploading dismisses the leave confirmation and continues the upload. · The Enhance credit action remains disabled while upload is active, including after Keep Uploading.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-235",
+   "file": "test-cases/generated/video-enhance/TC-VE2-235.yaml",
+   "title": "Leave closes upload and restores enabled Enhance",
+   "claim": "Leave in the upload cancellation confirmation returns to the settings panel. · After confirming Leave to cancel upload, the valid settings Enhance credit action is enabled again.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-236",
+   "file": "test-cases/generated/video-enhance/TC-VE2-236.yaml",
+   "title": "Save Result: new file, All picker and usable Timeline import",
+   "claim": "Save Result stores the generated video on the phone as a separate file. · The newly saved Result video is visible in the local Media Picker (All on Android; Recents on iOS). · The saved Result video can be imported from local Media Picker into a new disposable Timeline project.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-237",
+   "file": "test-cases/generated/video-enhance/TC-VE2-237.yaml",
+   "title": "Recent Task Back returns settings: processing",
+   "claim": "The top-left Back control on Recent Task returns to the AI Video Enhance settings page.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-238",
+   "file": "test-cases/generated/video-enhance/TC-VE2-238.yaml",
+   "title": "Recent Task Back returns settings: completed",
+   "claim": "The top-left Back control on Recent Task returns to the AI Video Enhance settings page.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-239",
+   "file": "test-cases/generated/video-enhance/TC-VE2-239.yaml",
+   "title": "Reopen Standard Selected Length bubble with 8-minute copy",
+   "claim": "Tapping the info control beside Selected Length reopens its explanation bubble. · In Standard mode, the Selected Length information bubble says: Max 8 minutes. Drag to choose which part.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-240",
+   "file": "test-cases/generated/video-enhance/TC-VE2-240.yaml",
+   "title": "Imported settings Back returns Add Media",
+   "claim": "The top-left Back action from the Media Room import settings route returns to Add Media.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-241",
+   "file": "test-cases/generated/video-enhance/TC-VE2-241.yaml",
+   "title": "Android Pro unlocks Enhance action without purchasing",
+   "claim": "With valid media and sufficient credits, Android Pro or iOS Pro+ exposes the enabled Enhance credit action.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-242",
+   "file": "test-cases/generated/video-enhance/TC-VE2-242.yaml",
+   "title": "Standard cap: left extension cannot exceed 480s",
+   "claim": "In Standard mode, the selected processing segment cannot exceed eight minutes (480 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-243",
+   "file": "test-cases/generated/video-enhance/TC-VE2-243.yaml",
+   "title": "Standard cap: right extension cannot exceed 480s",
+   "claim": "In Standard mode, the selected processing segment cannot exceed eight minutes (480 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-244",
+   "file": "test-cases/generated/video-enhance/TC-VE2-244.yaml",
+   "title": "Return Professional to Standard and extend up to eight minutes",
+   "claim": "Mode offers Standard and Professional as mutually exclusive choices. · In Standard mode, the selected processing segment cannot exceed eight minutes (480 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-245",
+   "file": "test-cases/generated/video-enhance/TC-VE2-245.yaml",
+   "title": "Initial Professional selection: source 1s",
+   "claim": "When settings entry already has Professional as its current Mode, the initial selection starts at 00:00 and equals min(source duration, 150 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-246",
+   "file": "test-cases/generated/video-enhance/TC-VE2-246.yaml",
+   "title": "Initial Professional selection: source 30s",
+   "claim": "When settings entry already has Professional as its current Mode, the initial selection starts at 00:00 and equals min(source duration, 150 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-247",
+   "file": "test-cases/generated/video-enhance/TC-VE2-247.yaml",
+   "title": "Initial Professional selection: source 149.99s",
+   "claim": "When settings entry already has Professional as its current Mode, the initial selection starts at 00:00 and equals min(source duration, 150 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-248",
+   "file": "test-cases/generated/video-enhance/TC-VE2-248.yaml",
+   "title": "Initial Professional selection: source 150s",
+   "claim": "When settings entry already has Professional as its current Mode, the initial selection starts at 00:00 and equals min(source duration, 150 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-249",
+   "file": "test-cases/generated/video-enhance/TC-VE2-249.yaml",
+   "title": "Initial Professional selection: source 150.01s",
+   "claim": "When settings entry already has Professional as its current Mode, the initial selection starts at 00:00 and equals min(source duration, 150 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-250",
+   "file": "test-cases/generated/video-enhance/TC-VE2-250.yaml",
+   "title": "Initial Professional selection: source 750s",
+   "claim": "When settings entry already has Professional as its current Mode, the initial selection starts at 00:00 and equals min(source duration, 150 seconds).",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-251",
+   "file": "test-cases/generated/video-enhance/TC-VE2-251.yaml",
+   "title": "Initial Standard fractional source: 479.99s",
+   "claim": "In default Standard mode, a source no longer than eight minutes is initially selected in full.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-252",
+   "file": "test-cases/generated/video-enhance/TC-VE2-252.yaml",
+   "title": "Initial Standard fractional source: 480.01s",
+   "claim": "In default Standard mode, a source longer than eight minutes initially selects its first eight minutes.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-253",
+   "file": "test-cases/generated/video-enhance/TC-VE2-253.yaml",
+   "title": "Rounded-up Professional eligibility: 149.99s → 150s",
+   "claim": "Limit comparison uses the ceiling of selected duration in seconds: Standard limit 480, Professional limit 150. · After shortening selection so its rounded-up duration is at most 150 seconds, tapping Professional selects Professional. · A permitted Standard↔Professional switch preserves the selected start, end and length in both directions.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-254",
+   "file": "test-cases/generated/video-enhance/TC-VE2-254.yaml",
+   "title": "Rounded-up Professional eligibility: fractional overrun 150.01–150.99s → 151s",
+   "claim": "Limit comparison uses the ceiling of selected duration in seconds: Standard limit 480, Professional limit 150. · Professional retains its normal selectable appearance when Standard selection exceeds 2:30. · Tapping Professional with a selection longer than 2:30 displays: Professional mode supports up to 2m 30s. Shorten your selection to switch. · Tapping Professional with a selection longer than 2:30 leaves Standard selected. · A rejected Professional switch preserves the entire selected interval: start, end and length; it never automatically shortens or moves the selection.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-256",
+   "file": "test-cases/generated/video-enhance/TC-VE2-256.yaml",
+   "title": "Standard left handle: cap feedback and fractional overrun blocked",
+   "claim": "In Standard mode, the selected processing segment cannot exceed eight minutes (480 seconds). · Reaching the active trim cap displays the matching bubble: Up to 8 minutes in Standard mode / Up to 2m 30s in Professional mode.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-257",
+   "file": "test-cases/generated/video-enhance/TC-VE2-257.yaml",
+   "title": "Standard right handle: cap feedback and fractional overrun blocked",
+   "claim": "In Standard mode, the selected processing segment cannot exceed eight minutes (480 seconds). · Reaching the active trim cap displays the matching bubble: Up to 8 minutes in Standard mode / Up to 2m 30s in Professional mode.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-258",
+   "file": "test-cases/generated/video-enhance/TC-VE2-258.yaml",
+   "title": "Professional left handle: cap feedback and fractional overrun blocked",
+   "claim": "In Professional mode, the selected processing segment cannot exceed 2:30 (150 seconds). · Reaching the active trim cap displays the matching bubble: Up to 8 minutes in Standard mode / Up to 2m 30s in Professional mode.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-259",
+   "file": "test-cases/generated/video-enhance/TC-VE2-259.yaml",
+   "title": "Professional right handle: cap feedback and fractional overrun blocked",
+   "claim": "In Professional mode, the selected processing segment cannot exceed 2:30 (150 seconds). · Reaching the active trim cap displays the matching bubble: Up to 8 minutes in Standard mode / Up to 2m 30s in Professional mode.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-260",
+   "file": "test-cases/generated/video-enhance/TC-VE2-260.yaml",
+   "title": "Switch Standard→Professional: preserve 140s interval and update credits",
+   "claim": "Mode offers Standard and Professional as mutually exclusive choices. · A permitted Standard↔Professional switch preserves the selected start, end and length in both directions. · A permitted Mode switch recalculates displayed required credits for the unchanged selected interval using the new Mode rate.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-261",
+   "file": "test-cases/generated/video-enhance/TC-VE2-261.yaml",
+   "title": "Switch Professional→Standard: preserve 140s interval and update credits",
+   "claim": "Mode offers Standard and Professional as mutually exclusive choices. · A permitted Standard↔Professional switch preserves the selected start, end and length in both directions. · A permitted Mode switch recalculates displayed required credits for the unchanged selected interval using the new Mode rate.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-262",
+   "file": "test-cases/generated/video-enhance/TC-VE2-262.yaml",
+   "title": "Switch Standard→Professional: preserve 150s interval and update credits",
+   "claim": "Mode offers Standard and Professional as mutually exclusive choices. · A permitted Standard↔Professional switch preserves the selected start, end and length in both directions. · A permitted Mode switch recalculates displayed required credits for the unchanged selected interval using the new Mode rate.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-263",
+   "file": "test-cases/generated/video-enhance/TC-VE2-263.yaml",
+   "title": "Switch Professional→Standard: preserve 150s interval and update credits",
+   "claim": "Mode offers Standard and Professional as mutually exclusive choices. · A permitted Standard↔Professional switch preserves the selected start, end and length in both directions. · A permitted Mode switch recalculates displayed required credits for the unchanged selected interval using the new Mode rate.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-264",
+   "file": "test-cases/generated/video-enhance/TC-VE2-264.yaml",
+   "title": "Long-source filmstrip 481s: Mode-specific 480s / 150s viewport",
+   "claim": "When source duration exceeds the active Mode maximum, the filmstrip scrolls horizontally and one viewport represents that Mode maximum: 480 seconds in Standard or 150 seconds in Professional. · Switching Standard / Professional recalculates filmstrip scale from the active Mode maximum. For a source longer than 150 seconds, the visible filmstrip proportion and handle screen positions are expected to change; chronological thumbnail order and any selection valid in both Modes keep the same start, end and duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-265",
+   "file": "test-cases/generated/video-enhance/TC-VE2-265.yaml",
+   "title": "Long-source filmstrip 750s: Mode-specific 480s / 150s viewport",
+   "claim": "When source duration exceeds the active Mode maximum, the filmstrip scrolls horizontally and one viewport represents that Mode maximum: 480 seconds in Standard or 150 seconds in Professional. · Switching Standard / Professional recalculates filmstrip scale from the active Mode maximum. For a source longer than 150 seconds, the visible filmstrip proportion and handle screen positions are expected to change; chronological thumbnail order and any selection valid in both Modes keep the same start, end and duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-266",
+   "file": "test-cases/generated/video-enhance/TC-VE2-266.yaml",
+   "title": "150.01s source: Standard full-width and Professional 150s viewport",
+   "claim": "When source duration is no longer than the active Mode maximum, the entire bottom filmstrip fills one · When source duration exceeds the active Mode maximum, the filmstrip scrolls horizontally and one viewport represents that Mode maximum: 480 seconds in Standard or 150 seconds in Professional. · Switching Standard / Professional recalculates filmstrip scale from the active Mode maximum. For a source longer than 150 seconds, the visible filmstrip proportion and handle screen positions are expected to change; chronological thumbnail order and any selection valid in both Modes keep the same start, end and duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-267",
+   "file": "test-cases/generated/video-enhance/TC-VE2-267.yaml",
+   "title": "480s source: Standard full-width and Professional 150s viewport",
+   "claim": "When source duration is no longer than the active Mode maximum, the entire bottom filmstrip fills one · When source duration exceeds the active Mode maximum, the filmstrip scrolls horizontally and one viewport represents that Mode maximum: 480 seconds in Standard or 150 seconds in Professional. · Switching Standard / Professional recalculates filmstrip scale from the active Mode maximum. For a source longer than 150 seconds, the visible filmstrip proportion and handle screen positions are expected to change; chronological thumbnail order and any selection valid in both Modes keep the same start, end and duration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-268",
+   "file": "test-cases/generated/video-enhance/TC-VE2-268.yaml",
+   "title": "Media Room: 05:00 rejection, three-second toast, shorten and retry",
+   "claim": "Professional retains its normal selectable appearance when Standard selection exceeds 2:30. · Tapping Professional with a selection longer than 2:30 displays: Professional mode supports up to 2m 30s. Shorten your selection to switch. · Tapping Professional with a selection longer than 2:30 leaves Standard selected. · A rejected Professional switch preserves the entire selected interval: start, end and length; it never automatically shortens or moves the selection. · The rejected Professional-switch toast is displayed for three seconds and then disappears. · After shortening selection so its rounded-up duration is at most 150 seconds, tapping Professional selects Professional.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-269",
+   "file": "test-cases/generated/video-enhance/TC-VE2-269.yaml",
+   "title": "Timeline: 05:00 rejection, three-second toast, shorten and retry",
+   "claim": "Professional retains its normal selectable appearance when Standard selection exceeds 2:30. · Tapping Professional with a selection longer than 2:30 displays: Professional mode supports up to 2m 30s. Shorten your selection to switch. · Tapping Professional with a selection longer than 2:30 leaves Standard selected. · A rejected Professional switch preserves the entire selected interval: start, end and length; it never automatically shortens or moves the selection. · The rejected Professional-switch toast is displayed for three seconds and then disappears. · After shortening selection so its rounded-up duration is at most 150 seconds, tapping Professional selects Professional.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-270",
+   "file": "test-cases/generated/video-enhance/TC-VE2-270.yaml",
+   "title": "Human tactile cap confirmation: Standard",
+   "claim": "Reaching the active trim cap produces a light vibration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-271",
+   "file": "test-cases/generated/video-enhance/TC-VE2-271.yaml",
+   "title": "Human tactile cap confirmation: Professional",
+   "claim": "Reaching the active trim cap produces a light vibration.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-c20ece5f893d80a01ffe33e94f20f6d3434e577fc7481636db29ad8be2bfb2dd.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-272",
+   "file": "test-cases/generated/video-enhance/TC-VE2-272.yaml",
+   "title": "Android 500-credit purchase: My Credits balance and enhancement settings preservation",
+   "claim": "A successful credit purchase returns to AI Video Enhance. · After successful credit purchase, the displayed balance is updated. · After successful credit purchase, the feature’s selected state is preserved.",
+   "source": {
+    "kind": "spec",
+    "ref": "20261007-74bcea795449e8e024bff720c14659f913b62ae0493abc92d21432b9a2b9f782.pdf"
+   },
+   "ios_review": false
+  },
+  {
+   "id": "TC-VE2-276",
+   "file": "test-cases/generated/video-enhance/TC-VE2-276.yaml",
+   "title": "Source-player total duration rounds 150.01 seconds up to 02:31",
+   "claim": "The AI Video Enhance source-player time readout displays the ceiling of the imported video's total duration after the slash; 150.01 seconds displays 00:00/02:31 rather than 00:00/02:30 at the initial position.",
+   "source": {
+    "kind": "request",
+    "ref": "User requirement"
+   },
+   "ios_review": true
+  }
+ ]
+}

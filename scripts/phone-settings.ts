@@ -14,14 +14,14 @@
 //                             full, microphone…); permissions this Android no longer grants (READ/WRITE_EXTERNAL_STORAGE
 //                             for an app targeting 33+) are listed as skipped, any other one left ungranted fails
 //   gallery <serial> hide|restore|status [folder…]
-//                             hide: move each /sdcard folder (or single video file, e.g. one straight in DCIM/) into /sdcard/.casebook-hidden/ (a dot folder with .nomedia,
+//                             hide: move each /sdcard folder (or single video file, e.g. one straight in DCIM/) into /sdcard/.spec-agent-v2-hidden/ (a dot folder with .nomedia,
 //                             which MediaStore skips) and rescan, until MediaStore lists no video under it; restore: move
 //                             it back to exactly where it was (refused if something is there now) and rescan until its
 //                             videos are listed again; restore with no folder restores everything held. status: videos
 //                             MediaStore sees in all and per top folder (or per folder given) and what is held.
 //                             Folders: "00PDRa_Testing_Material", "/sdcard/DCIM/Camera" or "/storage/emulated/0/…".
 // [package] may be left out with --feature <product>/<feature> (android.package in library/<product>/product.json) or
-// CASEBOOK_ANDROID_PACKAGE. Restore what a row changed right after the row (run.md step 4).
+// SPEC_AGENT_V2_ANDROID_PACKAGE. Restore what a row changed right after the row (run.md step 4).
 // Exit codes: 0 done, 1 did not take, 2 usage, 75 phone not reachable over adb.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -31,7 +31,7 @@ import { BLOCKER, env } from './lib/device-common.ts';
 
 const ANDROID_HOME = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT ?? join(homedir(), 'Library/Android/sdk');
 const ADB = existsSync(join(ANDROID_HOME, 'platform-tools/adb')) ? join(ANDROID_HOME, 'platform-tools/adb') : 'adb';
-const HOLD = '/sdcard/.casebook-hidden';
+const HOLD = '/sdcard/.spec-agent-v2-hidden';
 const EXT = '/storage/emulated/0';
 
 const argv = process.argv.slice(2);
@@ -170,7 +170,7 @@ function permissions(args: string[]) {
 // ---- gallery ------------------------------------------------------------------------------------------------------
 const norm = (f: string) => {
   const rel = f.replace(/^\/(sdcard|storage\/emulated\/0)\/?/, '').replace(/\/+$/, '');
-  if (!rel || rel.startsWith('.casebook-hidden') || rel.includes('..')) usage(`Not a folder under /sdcard: ${f}`);
+  if (!rel || rel.startsWith('.spec-agent-v2-hidden') || rel.includes('..')) usage(`Not a folder under /sdcard: ${f}`);
   return rel;
 };
 const heldName = (rel: string) => rel.replace(/\//g, '__');

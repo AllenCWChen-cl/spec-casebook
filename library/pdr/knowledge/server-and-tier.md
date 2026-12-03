@@ -2,7 +2,7 @@
 
 ## KP-004 Switching the tier on iOS
 - kind: howto · platform: ios · use: analysis, run · tags: tier, pink
-- source: analysis.md verdict rule 5 (spec agent rules, 2026-10-19); exploration KB ai-mini-drama.md (2026-10-08: default and reset)
+- source: analysis.md verdict rule 5 (spec agent v1 rules, 2026-10-19); exploration KB ai-mini-drama.md (2026-10-08: default and reset)
 
 Launcher › Pink › ☰ › `[0] IAP` › 「status」: Follow account / Free / Pro / Pro+; it defaults to 「System (lock button
 in debug mode)」 and returns to it on relaunch unless set again. Verify the tier in Mine and restore the

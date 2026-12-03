@@ -15,7 +15,7 @@ const PM = 'PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phas
 const PREM = '1. Signed in with a PhotoDirector Premium account';
 const FREE = '1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)';
 const room = (n = 2, extra: string[] = []) => [`${n}. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet`, ...extra.map((e, i) => `${n + 1 + i}. ${e}`)];
-const s3 = (n = 2, extra: string[] = []) => [`${n}. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet`, ...extra.map((e, i) => `${n + 1 + i}. ${e}`)];
+const s3 = (n = 2, extra: string[] = []) => [`${n}. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Spec Agent v2」, selected in that order), no edit yet`, ...extra.map((e, i) => `${n + 1 + i}. ${e}`)];
 const pre = (first: string, rest: string[]) => [first, ...rest].join('\n');
 const DIALOG = 'The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」';
 

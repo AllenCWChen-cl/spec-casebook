@@ -1,7 +1,7 @@
-"""AIGC Watermark, casebook table pdr/aigc-watermark android v9, priority P1 (converted 2026-12-03).
+"""AIGC Watermark, spec agent v2 table pdr/aigc-watermark android v9, priority P1 (converted 2026-12-03).
 
-Checklist: library/pdr/aigc-watermark/android/at/checklist.txt in the spec-casebook repo; flow.json there names the
-casebook case (TC-...) behind every step. Each class is one continuous walk that follows the segments of run
+Checklist: library/pdr/aigc-watermark/android/at/checklist.txt in the spec-agent-v2 repo; flow.json there names the
+spec agent v2 case (TC-...) behind every step. Each class is one continuous walk that follows the segments of run
 2026-12-01-r5-full (16.9.0, 2611301, Samsung SM-A5560), whose records (actions.jsonl) it was written from. Not run yet.
 
 Failed cases are included and asserted as the spec expects. A check known to fail on that build is kept where it is

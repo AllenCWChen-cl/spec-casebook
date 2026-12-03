@@ -10,7 +10,7 @@ of a full run (references/mui.md).
   (2611192); uninstalled and installed again as the user said → 2611201. Stage server (yellow bar).
 - Account: cltqauiap2@gmail.com, signed in with the Google icon; Pro by a Google Play test subscription (yearly, 「Test
   card, always approves」); 30,742 credits.
-- Strings: build 2611201's APK (`~/.casebook/android/apks/2611201-play/base.apk`) has the same 65 Video Enhance strings in
+- Strings: build 2611201's APK (`~/.spec-agent-v2/android/apks/2611201-play/base.apk`) has the same 65 Video Enhance strings in
   all 26 languages as 2611231's (compared 2026-11-24), so TC-321's APK result stands for both.
 
 ## Segments

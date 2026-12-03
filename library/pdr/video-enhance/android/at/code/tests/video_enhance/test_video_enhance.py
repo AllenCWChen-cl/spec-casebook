@@ -1,7 +1,7 @@
-"""AI Video Enhance, casebook table pdr/video-enhance android v16, priority P1 (converted 2026-12-01, refreshed from run R5 2026-12-03).
+"""AI Video Enhance, spec agent v2 table pdr/video-enhance android v16, priority P1 (converted 2026-12-01, refreshed from run R5 2026-12-03).
 
-Checklist: library/pdr/video-enhance/android/at/checklist.txt in the spec-casebook repo; flow.json there names the
-casebook case (TC-...) behind every step. Each class is one continuous walk that follows the segments of run
+Checklist: library/pdr/video-enhance/android/at/checklist.txt in the spec-agent-v2 repo; flow.json there names the
+spec agent v2 case (TC-...) behind every step. Each class is one continuous walk that follows the segments of run
 2026-12-01-r5-full (16.9.0, 2611301, Samsung SM-A5360), whose records it was written from (R4 for the
 steps written before the refresh). Not run yet.
 
@@ -13,8 +13,8 @@ Needs on the phone and account:
       Test_ai_video_enhance_as_a_free_user_from_shortcut, which needs a Free account.
     - The Demo page never dismissed with 'Don't show again' on this install.
     - Preferences > 'Display file name in library' on (MediaPickerPage.select_file_name needs the names).
-    - The casebook's test videos in the albums 'casebook-ve' and 'casebook-ve-real'
-      (spec-casebook: library/pdr/video-enhance/fixtures/make-videos.ts --push <serial>).
+    - The spec agent v2's test videos in the albums 'spec-agent-v2-ve' and 'spec-agent-v2-ve-real'
+      (spec-agent-v2: library/pdr/video-enhance/fixtures/make-videos.ts --push <serial>).
       TODO: add these files to the AT material (00PDRa_Testing_Material) or keep the two albums on the AT phones.
     - ffprobe on the test computer, for the frame rate of saved videos.
 
@@ -43,9 +43,9 @@ from src.pages.timeline_page import TimelinePage
 from src.pages.media_picker_page import MediaPickerPage
 from src.pages.video_enhance_page import VideoEnhancePage
 
-# The casebook's test videos (file names as the media picker shows them)
-ALBUM = 'casebook-ve'
-ALBUM_REAL = 'casebook-ve-real'
+# The spec agent v2's test videos (file names as the media picker shows them)
+ALBUM = 'spec-agent-v2-ve'
+ALBUM_REAL = 'spec-agent-v2-ve-real'
 VIDEO_1230_60 = 've-1230-1080p60.mp4'
 VIDEO_1230_30 = 've-1230-1080p30.mp4'
 VIDEO_0600_30 = 've-0600-1080p30.mp4'

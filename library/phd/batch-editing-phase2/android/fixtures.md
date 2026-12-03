@@ -20,7 +20,7 @@ What a run needs on the phone or the account. Split from phd/batch-editing on 20
 | Photo | Used by | Notes |
 | --- | --- | --- |
 | At least 25 photos of mixed orientation | Picker, room, Enhance, Save rows | The phone's own gallery (≈3,000 photos) |
-| Section 3 stand-ins ① – ④ in album 「Casebook」 (`/sdcard/Pictures/Casebook/`): `casebook_s3_1_escalator_2x3_1706x2559.jpg`, `casebook_s3_2_101_4x5_1576x1970.jpg`, `casebook_s3_3_teacup_1x1_800x800.jpg`, `casebook_s3_4_seascape_16x9_2730x1535.jpg` | TC-048 – TC-061, TC-149 | Generated 2026-11-09 at the exact sizes of PM's Section 3 photos (user approved stand-ins); grid every 100 px, coloured corner discs and a centre dot to read box positions. Select them in the order ① ② ③ ④. On the SM-A5360 regenerated 2026-11-11 at the same names and sizes (PIL: plain colour, 100 px grid, red / green / blue / yellow corner discs at top-left / top-right / bottom-left / bottom-right, white centre dot), pushed with `adb push` and a media-scan broadcast |
+| Section 3 stand-ins ① – ④ in album 「Spec Agent v2」 (`/sdcard/Pictures/Spec-Agent-v2/`): `spec_agent_v2_s3_1_escalator_2x3_1706x2559.jpg`, `spec_agent_v2_s3_2_101_4x5_1576x1970.jpg`, `spec_agent_v2_s3_3_teacup_1x1_800x800.jpg`, `spec_agent_v2_s3_4_seascape_16x9_2730x1535.jpg` | TC-048 – TC-061, TC-149 | Generated 2026-11-09 at the exact sizes of PM's Section 3 photos (user approved stand-ins); grid every 100 px, coloured corner discs and a centre dot to read box positions. Select them in the order ① ② ③ ④. On the SM-A5360 regenerated 2026-11-11 at the same names and sizes (PIL: plain colour, 100 px grid, red / green / blue / yellow corner discs at top-left / top-right / bottom-left / bottom-right, white centre dot), pushed with `adb push` and a media-scan broadcast |
 
 ## Network
 - Offline rows (TC-106 – TC-108) turn Wi-Fi off with `device-android.ts wifi off` only while adb sees the phone over
@@ -32,10 +32,10 @@ What a run needs on the phone or the account. Split from phd/batch-editing on 20
 - Free tier for the paid-content rows (TC-047, TC-068, TC-079, TC-080, TC-088, TC-089): 「set to subscriber」 off in
   the About debug dialog (above); switch back to Premium after the group.
 - Photos of people: at least 12 photos with one clear person each, for Background Art (TC-082 – TC-093): the
-  phone's gallery, or stand-ins pushed to album 「Casebook」 and media-scanned.
+  phone's gallery, or stand-ins pushed to album 「Spec Agent v2」 and media-scanned.
 - Two photos with no subject (a plain wall, sky or texture, no person or object in front): for TC-086, selected as
-  photos 3 and 7. Stand-ins `casebook_p2_nosubject_1.jpg`, `casebook_p2_nosubject_2.jpg` may be generated (plain
-  gradient) and pushed to `/sdcard/Pictures/Casebook/`.
+  photos 3 and 7. Stand-ins `spec_agent_v2_p2_nosubject_1.jpg`, `spec_agent_v2_p2_nosubject_2.jpg` may be generated (plain
+  gradient) and pushed to `/sdcard/Pictures/Spec-Agent-v2/`.
 - A small logo image (PNG with transparency) in the gallery, for ⊕ › 「Add Photo」 (TC-059).
 - 「Don't show again today」 (TC-025, TC-026) holds for the rest of the day: run them last; TC-026 starts with
   `pm clear` and the phone's sign-in.

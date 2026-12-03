@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build draft 20261019-094124: the 118 rows of draft 20261016-164729 plus rows from the spec agent coverage rules
+"""Build draft 20261019-094124: the 118 rows of draft 20261016-164729 plus rows from the spec agent v1 coverage rules
 adopted on 2026-10-19 (skill section "Coverage and verdict rules"). Re-runnable; overwrites draft.csv and
 requirements.md in this folder.
 
@@ -29,7 +29,7 @@ def row(section, pre, action, exp, prio, ref, notes, rule):
     global next_tc
     rows.append({"ID": f"TC-{next_tc:03d}", "Section": section, "Precondition": pre, "Action": action, "Expected Result": exp,
                  "Priority": prio, "Spec Ref": ref, "Notes": notes, "Change": "new",
-                 "Change Reason": f"Added 2026-10-19 from spec agent rule {rule}"})
+                 "Change Reason": f"Added 2026-10-19 from spec agent v1 rule {rule}"})
     next_tc += 1
 
 # ---- Rule 1: flow arrows missing from the table (Design Figma arrow nodes)
@@ -259,8 +259,8 @@ for fid, extra in FRESH.items():
         r["Change"], r["Change Reason"] = "modified", "Fresh install made part of the case 2026-10-19"
 with open(os.path.join(HERE, "draft.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(out_rows)
-added = ("\n\n## Added 2026-10-19 — spec agent coverage rules\n"
-         "Rules 1–10 are in the casebook skill (section \"Coverage and verdict rules\"). Rows for rules 4, 9 and 10 are not needed;\n"
+added = ("\n\n## Added 2026-10-19 — spec agent v1 coverage rules\n"
+         "Rules 1–10 are in the spec agent v2 skill (section \"Coverage and verdict rules\"). Rows for rules 4, 9 and 10 are not needed;\n"
          "they change how runs are judged, ordered and deduplicated.\n" + "\n".join(req_lines) + "\n")
 open(os.path.join(HERE, "requirements.md"), "w", encoding="utf-8").write(old_req + added)
 by = {}

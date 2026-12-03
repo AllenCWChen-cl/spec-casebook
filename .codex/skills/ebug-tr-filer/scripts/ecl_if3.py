@@ -389,7 +389,7 @@ def cmd_create(a):
         cmd = [sys.executable, checker, a.bodies, "--product", short_product,
                "--version", a.version,
                "--upload-dir", os.path.dirname(os.path.abspath(a.bodies))] + a.format_arg
-        if os.environ.get("ALLOW_AGENT_UX") == "1":   # casebook: UX rule restored 2026-11-13 (overlay rule 5)
+        if os.environ.get("ALLOW_AGENT_UX") == "1":   # spec agent v2: UX rule restored 2026-11-13 (overlay rule 5)
             cmd.append("--allow-agent-ux")
         if a.mui:   # MUI language tags ([DEU] [NLD]…) are valid only against the feature's mui.json
             cmd += ["--mui", a.mui]
@@ -875,11 +875,11 @@ def cmd_comment(a):
     the usual comment mail goes out. "Send Event fail." means the comment WAS
     saved and only the mail failed: never resend, read it back instead.
 
-    Casebook overlay rule 6 / AGENTS.md: no comments on existing eBugs until the
+    Spec Agent v2 overlay rule 6 / AGENTS.md: no comments on existing eBugs until the
     user lifts it. Refused unless ALLOW_ECL_COMMENT=1, which only that allows.
     """
     if os.environ.get("ALLOW_ECL_COMMENT") != "1":
-        raise ECLError("Refused: no comments on existing eBugs (casebook overlay rule 6, "
+        raise ECLError("Refused: no comments on existing eBugs (spec agent v2 overlay rule 6, "
                        "AGENTS.md › No comments on existing eBugs). Only the user lifting "
                        "that rule allows ALLOW_ECL_COMMENT=1.")
     code = a.bugcode.upper()

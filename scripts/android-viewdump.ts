@@ -7,11 +7,11 @@
 // the installed release build is re-signed debuggable (lib/apk.ts) and installed in its place.
 // Usage: node scripts/android-viewdump.ts <command> [--serial S] [--package P]
 //   build                 javac + d8 → viewdumper.dex, NDK clang (aarch64-linux-android30) → libviewdump.so, into
-//                         ~/.casebook/android/viewdump/ with the source digest they were built from (local: GitHub
+//                         ~/.spec-agent-v2/android/viewdump/ with the source digest they were built from (local: GitHub
 //                         takes no binaries; a stale build is refused)
 //   prepare [--apk <release.apk>] [--yes-uninstall]
 //                         (--apk: re-sign that release APK, e.g. a newer TR build, instead of the installed one)
-//                         pull the installed APK (kept as ~/.casebook/android/apks/<package>-<versionCode>-original.apk),
+//                         pull the installed APK (kept as ~/.spec-agent-v2/android/apks/<package>-<versionCode>-original.apk),
 //                         re-sign it debuggable (the manifest edit proven the only change, the dex unchanged) and
 //                         install it: over the app when it was signed with the same QA key, else only with
 //                         --yes-uninstall, as an uninstall clears the app's data (sign-in, history). Then checks
@@ -21,11 +21,12 @@
 //                         hash (a library the app has loaded is never overwritten: it crashes the app)
 //   restore [--yes-uninstall]
 //                         put the original APK back (an uninstall again: the signatures differ)
-// The re-sign key is the rdqe tool's shared QA keystore (~/.casebook/android/phd-qa-debug.jks, alias phdqa, password
+// The re-sign key is the rdqe tool's shared QA keystore (~/.spec-agent-v2/android/phd-qa-debug.jks, alias phdqa, password
 // `android`; not committed: a phone re-signed by either tool then updates with `install -r`, data kept), or
-// CASEBOOK_ANDROID_KEYSTORE / _ALIAS / _PASS. The SDK is found at ANDROID_HOME, ANDROID_SDK_ROOT or
+// SPEC_AGENT_V2_ANDROID_KEYSTORE / _ALIAS / _PASS. The SDK is found at ANDROID_HOME, ANDROID_SDK_ROOT or
 // ~/Library/Android/sdk (build-tools with zipalign, apksigner and d8, a platform 31+, an NDK), the JDK at JAVA_HOME
 // or on PATH. A debuggable build runs slower: no timing taken on it counts.
+import './lib/legacy-names.ts';
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
@@ -65,11 +66,11 @@ const phone = () => found ??= opt('serial') ?? (() => { const ds = run('adb', ['
 const adb = (args: string[], o: { check?: boolean } = {}) => run('adb', ['-s', phone(), ...args], o);
 const sh = (cmdline: string, o: { check?: boolean } = {}) => adb(['shell', cmdline], o).out.trim();
 const runAs = (cmdline: string, o: { check?: boolean } = {}) => sh(`run-as ${PKG} ${cmdline}`, o);
-const KEY = { ks: process.env.CASEBOOK_ANDROID_KEYSTORE ?? join(HOME, 'phd-qa-debug.jks'), alias: process.env.CASEBOOK_ANDROID_KEYSTORE_ALIAS ?? 'phdqa', pass: process.env.CASEBOOK_ANDROID_KEYSTORE_PASS ?? 'android' };
+const KEY = { ks: process.env.SPEC_AGENT_V2_ANDROID_KEYSTORE ?? join(HOME, 'phd-qa-debug.jks'), alias: process.env.SPEC_AGENT_V2_ANDROID_KEYSTORE_ALIAS ?? 'phdqa', pass: process.env.SPEC_AGENT_V2_ANDROID_KEYSTORE_PASS ?? 'android' };
 
 // ---- build ---------------------------------------------------------------------------------------------------------
 function build() {
-  const work = join(tmpdir(), `casebook-viewdump-${process.pid}`), jar = androidJar(), bt = buildTools();
+  const work = join(tmpdir(), `spec-agent-v2-viewdump-${process.pid}`), jar = androidJar(), bt = buildTools();
   rmSync(work, { recursive: true, force: true }); mkdirSync(join(work, 'classes'), { recursive: true }); mkdirSync(OUT, { recursive: true });
   run(jdk('javac'), ['-encoding', 'UTF-8', '-source', '8', '-target', '8', '-Xlint:-options', '-nowarn', '-bootclasspath', jar, '-d', join(work, 'classes'), join(SRC, 'ViewDumper.java')]);
   const classes: string[] = []; (function walk(d: string) { for (const e of readdirSync(d, { withFileTypes: true })) e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.class') && classes.push(join(d, e.name)); })(join(work, 'classes'));
@@ -113,15 +114,15 @@ function prepare() {
   if (sum.package !== PKG) die(`${original} is ${sum.package}, not ${PKG}`);
   const out = join(APKS, `${PKG}-${vc}-debuggable.apk`);
   if (!existsSync(out)) {
-    if (!existsSync(KEY.ks)) die(`No re-sign keystore at ${KEY.ks} (the rdqe tool's shared QA keystore, or set CASEBOOK_ANDROID_KEYSTORE).`, 3);
+    if (!existsSync(KEY.ks)) die(`No re-sign keystore at ${KEY.ks} (the rdqe tool's shared QA keystore, or set SPEC_AGENT_V2_ANDROID_KEYSTORE).`, 3);
     const man = zipEntry(rel, 'AndroidManifest.xml')!, edited = setApplicationDebuggable(man), diff = debuggableOnlyDiff(parseAxml(man), parseAxml(edited));
     if (!diff.ok) die(`The manifest edit changed more than android:debuggable, refusing to re-sign:\n  ${diff.problems.join('\n  ')}`);
-    const work = join(tmpdir(), `casebook-resign-${process.pid}`); mkdirSync(work, { recursive: true });
+    const work = join(tmpdir(), `spec-agent-v2-resign-${process.pid}`); mkdirSync(work, { recursive: true });
     writeFileSync(join(work, 'unsigned.apk'), replaceZipEntry(rel, 'AndroidManifest.xml', edited));
     const bt = buildTools();
     run(join(bt, 'zipalign'), ['-p', '-f', '4', join(work, 'unsigned.apk'), join(work, 'aligned.apk')]);
-    run(jdk('java'), ['-jar', join(bt, 'lib', 'apksigner.jar'), 'sign', '--ks', KEY.ks, '--ks-key-alias', KEY.alias, '--ks-pass', 'env:CASEBOOK_KS_PASS', '--key-pass', 'env:CASEBOOK_KS_PASS',
-      '--out', `${out}.partial`, join(work, 'aligned.apk')], { env: { CASEBOOK_KS_PASS: KEY.pass } });
+    run(jdk('java'), ['-jar', join(bt, 'lib', 'apksigner.jar'), 'sign', '--ks', KEY.ks, '--ks-key-alias', KEY.alias, '--ks-pass', 'env:SPEC_AGENT_V2_KS_PASS', '--key-pass', 'env:SPEC_AGENT_V2_KS_PASS',
+      '--out', `${out}.partial`, join(work, 'aligned.apk')], { env: { SPEC_AGENT_V2_KS_PASS: KEY.pass } });
     const signed = readFileSync(`${out}.partial`);
     if (dexDigest(signed) !== dexDigest(rel) || !manifestSummary(parseAxml(zipEntry(signed, 'AndroidManifest.xml')!)).debuggable) { rmSync(`${out}.partial`); die('The re-signed APK is not the release build made debuggable: refusing it.'); }
     renameSync(`${out}.partial`, out); rmSync(`${out}.partial.idsig`, { force: true }); rmSync(work, { recursive: true, force: true });

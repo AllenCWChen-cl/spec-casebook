@@ -437,7 +437,7 @@ def main():
     w = L.append
     w(f"# AI Mini Drama (Android) — eBug drafts, phase A4 (table v3), PDR-A {V} build {B}")
     w("")
-    w(f"**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/android/runs/2026-10-28-a4-full/` — phase A4 of draft `drafts/20261028-164930` (table v3, {len(rows)} cases), 2026-10-28 17:38 → 10-29 06:12 on {DEVICE[8:]} through Appium / UiAutomator2, {TR}, Stage server, account 「ethan.hsu.cl」 (Free). Tally: " + ", ".join(f"{v} {k}" for k, v in tally.items()) + ".")
+    w(f"**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/android/runs/2026-10-28-a4-full/` — phase A4 of draft `drafts/20261028-164930` (table v3, {len(rows)} cases), 2026-10-28 17:38 → 10-29 06:12 on {DEVICE[8:]} through Appium / UiAutomator2, {TR}, Stage server, account 「ethan.hsu.cl」 (Free). Tally: " + ", ".join(f"{v} {k}" for k, v in tally.items()) + ".")
     w("")
     w(INTERIM)
     w("")

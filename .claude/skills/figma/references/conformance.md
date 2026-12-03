@@ -8,7 +8,7 @@ Part of the figma skill (`../SKILL.md`): does the app match the Design, screen b
 plan (automatic) ─► scope review ─► capture while running (automatic) ─► check ─► two review passes ─► settle ─► your decisions ─► eBugs ─► recheck on the next build
 ```
 
-What makes it light: the navigation comes from what is already known (the casebook's rows, else the Design's own
+What makes it light: the navigation comes from what is already known (the spec agent v2's rows, else the Design's own
 arrows), captures ride on runs that already reach the screens, the Figma side is the committed source read (no Figma
 call here), and a machine measures every screen before anyone looks at it, so the reviewers read one image per screen.
 
@@ -32,7 +32,7 @@ and the file it names.
 Why a rule exists (the run or board that showed it) is in `../HISTORY.md`; a product's own facts (its debuggable
 build, phones, design guideline, shared screens) are in `library/<product>/profile/figma.md`.
 
-## Files (same feature folder as the casebook)
+## Files (same feature folder as the spec agent v2)
 
 | File | Written by | Shared in git |
 |---|---|---|
@@ -46,14 +46,14 @@ build, phones, design guideline, shared screens) are in `library/<product>/profi
 | `<run dir>/screenshots/design/<id>.png`, `.xml`, `-sheet.png` | the capture and `check` | no (local, like every run screenshot) |
 | `specs/<set>/extracted/figma-source/design/out/` | `figma-source.ts merge` and `crop`, run by `design.ts` itself after a pull | no (rebuilt from committed files) |
 
-`<table>` is `library/<product>/<feature>/<platform>/`, the casebook's table folder; a feature with no casebook table
+`<table>` is `library/<product>/<feature>/<platform>/`, the spec agent v2's table folder; a feature with no spec agent v2 table
 gets the same folders. A computer that pulls the repo needs no Figma call and no phone file: `design.ts` rebuilds the
 Figma output from the committed responses and board images, and every later step reads the committed copies.
 
 ## 1. Plan (automatic)
 
-→ `conformance-plan.md` §1. **The source read comes first**: a Design board the casebook inventories that is not read
-whole is a *source gap* and `status` stops on it. `plan.json` gives each Design screen its route (a casebook row, else
+→ `conformance-plan.md` §1. **The source read comes first**: a Design board the spec agent v2 inventories that is not read
+whole is a *source gap* and `status` stops on it. `plan.json` gives each Design screen its route (a spec agent v2 row, else
 the Design's arrows; a screen only the arrows reach is a **gap**, one with no route is `no-route`).
 **What counts as a screen (user, 2026-11-19)**: a phone frame, a `partial` close-up, a `dialog` beside the phones;
 every other frame is listed by `status` until made a screen (`plan --as-screen`) or skipped with a reason.
@@ -66,7 +66,7 @@ every other frame is listed by `status` until made a screen (`plan --as-screen`)
 ## 2. Capture while running
 
 → `conformance-capture.md`. `device.ts <run dir> design <screen id>` saves a screenshot and page source of one moment,
-in the frame's state; in a casebook run `case <TC-…>` captures automatically; a design pass walks what is left.
+in the frame's state; in a spec agent v2 run `case <TC-…>` captures automatically; a design pass walks what is left.
 **All or again (user, 2026-11-11)**: a run that left a routed screen uncaptured or in the wrong state (Android: or
 without view data) is discarded for the design check, not topped up, and a design pass captures every screen again.
 
@@ -108,7 +108,7 @@ Everything the Figma Agent's QA covers is covered here, by a different route:
 - **Figma source**: every node, style, variable, component and arrow from one source read (`source.md`), with saved
   returns checked for freshness and board images checked for size.
 - **Per-state plan and arrows**: the plan (§1); arrow crops and pointer arrows in the source read; arrow traces and
-  walked arrows on the casebook's coverage page.
+  walked arrows on the spec agent v2's coverage page.
 - **Capture and arrival**: captures in runs or a design pass, scrolled parts, the `state` check.
 - **Measurement**: presence (texts and icon controls), padding and centring in each box, borders, gaps between
   buttons, font size and weight, colour, radius, wrapping, truncation, unspecified text; the rest visual, on the sheet.
@@ -116,7 +116,7 @@ Everything the Figma Agent's QA covers is covered here, by a different route:
   a `--standard` check leaves them out (user, 2026-11-06).
 - **Independent review**: builder and reviewer passes, every candidate answered, splits to the user.
 - **Report and decisions**: the Design tab with filters, zoom, boxes and per-item decisions.
-- **eBugs and fix verification**: `ebugs` into the casebook's eBug flow; `--recheck` on the next build.
+- **eBugs and fix verification**: `ebugs` into the spec agent v2's eBug flow; `--recheck` on the next build.
 - **Resume**: `status`, from committed files on any computer.
 
 Not carried over: the Windows-only collection (UIA, QML dumper, dialog sweep, registry), React / Tailwind code

@@ -1,5 +1,5 @@
 // Design check plan (figma skill, references/conformance.md): one entry per Design screen that figma-source read,
-// with the casebook row that reaches it on the phone. The casebook analysis already traced every flow arrow and every
+// with the spec agent v2 row that reaches it on the phone. The spec agent v2 analysis already traced every flow arrow and every
 // control to rows, so no separate navigation plan is written: a screen is reached by
 //   on      a row that presses a control drawn on this screen (inventory.json controls → control-trace.json press)
 //   arrow   a row that walks a flow arrow ending on this screen (inventory.json arrows → requirements.md → rows)
@@ -13,9 +13,9 @@
 // else), then the earliest in the journey (phases.json segment order); up to four others are kept as alternatives. On
 // a low fit the row only reaches the area: the runner brings about the state the screen's name shows (a failure, an
 // empty list) the way the row's Precondition does for its own state.
-// On its own (user, 2026-11-03): with no casebook table, or for a screen no row reaches, the route is the shortest
+// On its own (user, 2026-11-03): with no spec agent v2 table, or for a screen no row reaches, the route is the shortest
 // path along the Design's own flow arrows (figma-source out/arrows.json) from a screen no arrow leads into (`how:
-// figma`, `steps`: each screen and the control pressed on it). When the feature has a casebook table, such a screen is
+// figma`, `steps`: each screen and the control pressed on it). When the feature has a spec agent v2 table, such a screen is
 // also marked `gap`: a Design screen the table has no row for, which the analysis answers (reading-the-spec / analysis
 // passes), not the design check. A screen no arrow reaches takes the path of the nearest reached screen on its board
 // (`fit: variant`: a state drawn beside it). A screen with none of these is `no-route`.
@@ -32,7 +32,7 @@
 //   variant  a state drawn beside a reached screen, brought about there (Design path)
 //   drawing  narrower than a phone (under 360 pt): a card or detail drawn on its own, not a whole screen
 //   partial  a close-up of part of a phone (a panel with a tooltip open): the check measures only the area it draws
-//   gap      no casebook row reaches it (the analysis adds one)
+//   gap      no spec agent v2 row reaches it (the analysis adds one)
 // `not_screens` (video-enhance REQ-030): every other frame on a read board that is neither a screen, inside one nor
 // around one, 150 × 150 pt or larger (a lookup table, a note card, a close-up narrower than a phone). `design.ts …
 // status` lists them until each is a screen or skipped with a reason (`plan --skip <id> --skip-reason …`), so a state
@@ -87,7 +87,7 @@ export function ensureSource(feature: string, set: string, quiet = false) {
   for (const step of ['merge', 'crop']) {
     const r = spawnSync(process.execPath, [join(import.meta.dirname, '..', 'figma-source.ts'), feature, set, step, 'design'], { encoding: 'utf8' });
     if (!quiet) console.log(`(figma-source ${step}: ${(r.stdout || r.stderr).trim().split('\n').at(-1)})`);
-    // exit 10 / 11: a board is incomplete / one the casebook knows was never read; the rest is merged and the plan
+    // exit 10 / 11: a board is incomplete / one the spec agent v2 knows was never read; the rest is merged and the plan
     // names the gaps (sourceGaps)
     if (r.status !== 0 && r.status !== 10 && r.status !== 11 && step === 'merge') throw new Error(`figma-source merge failed: ${(r.stderr || r.stdout).trim()}`);
   }
@@ -163,7 +163,7 @@ export function planFresh(feature: string, platform: string, quiet = false) {
 }
 
 // Boards the source read lacks (REQ-080, 2026-11-04: 1016_Chat navigation was never read and its rows went straight
-// into a design pass): every Design board the casebook's inventories hold (figma-inventory-*.json on the Design file)
+// into a design pass): every Design board the spec agent v2's inventories hold (figma-inventory-*.json on the Design file)
 // that has no merged out/<board>.json and is not excluded by the user (`unread`), and every board merge left
 // incomplete (`incomplete`). Both block the design check until read. Boards only the saved `list` return names
 // (`listed`: often superseded versions the spec does not cover) are shown, not blocking: the Plan view and status
@@ -174,7 +174,7 @@ export function sourceGaps(feature: string, set: string, skip: Set<string> = new
   const summary = existsSync(join(dir, 'out', 'summary.json')) ? read(join(dir, 'out', 'summary.json')) : null;
   // a region board ("<parent>/<name>" with a box: loose frames on a page or in a frame) is read when the source read
   // merged every top-level board whose centre lies in its box (2026-11-05, phd/scrollable-collage: a Design page of
-  // loose frames, cut into regions by the casebook, was reported unread although every frame was merged)
+  // loose frames, cut into regions by the spec agent v2, was reported unread although every frame was merged)
   const boxes = new Map<string, number[]>((summary?.boards ?? []).map((b: any) => {
     const p = join(dir, 'out', `${b.id.replace(/[:;]/g, '-')}.json`); return [b.id, existsSync(p) ? read(p).board?.box : null] as [string, number[]];
   }).filter(([, b]: [string, any]) => b));
@@ -209,7 +209,7 @@ export const kept = (old: any) => ({ skip: old?.skip, skipReason: old?.skip_reas
 export const summary = (plan: any) => {
   const fits = ['high', 'mid', 'low'].map(f => `${plan.screens.filter((e: any) => e.route?.fit === f).length} ${f}`).join(' / ');
   return `${plan.counts.screens} screens, ${plan.counts.routed - (plan.counts.figma_paths ?? 0)} reached by ${Object.keys(plan.by_case).length} rows (fit ${fits}), ` +
-    `${plan.counts.figma_paths ?? 0} by Design arrows only${plan.casebook ? ` (${plan.counts.gaps} gaps in the table)` : ' (no casebook table)'}, ${plan.counts.no_route} no route, ${plan.counts.excluded} excluded`;
+    `${plan.counts.figma_paths ?? 0} by Design arrows only${plan.spec_agent_v2 ? ` (${plan.counts.gaps} gaps in the table)` : ' (no spec agent v2 table)'}, ${plan.counts.no_route} no route, ${plan.counts.excluded} excluded`;
 };
 
 type PlanOpt = { set?: string; skip?: string[]; skipReason?: string; reasons?: Record<string, string>; review?: any; included?: string[]; asScreens?: string[] };
@@ -352,7 +352,7 @@ export function buildPlan(feature: string, platform: string, opt: PlanOpt = {}):
     scope_review: opt.review ?? null, scope_included: (opt.included ?? []).filter(id => !skip.has(id) && entries.some((e: any) => e.id === id)),
     source_gaps: sourceGaps(feature, set, skip), not_screens: notScreens(out, screens, skip),
     as_screens: (opt.asScreens ?? []).filter(id => screens.some((s: any) => s.id === id && s.promoted)),
-    casebook: hasTable, counts: { screens: entries.length, routed: count('routed'), figma_paths: entries.filter((e: any) => e.route?.how === 'figma').length,
+    spec_agent_v2: hasTable, counts: { screens: entries.length, routed: count('routed'), figma_paths: entries.filter((e: any) => e.route?.how === 'figma').length,
       gaps: entries.filter((e: any) => e.gap).length, no_route: count('no-route'), excluded: count('excluded') }, by_case: byCase, screens: entries };
   writeJson(planPath(feature, platform), plan);
   return plan;

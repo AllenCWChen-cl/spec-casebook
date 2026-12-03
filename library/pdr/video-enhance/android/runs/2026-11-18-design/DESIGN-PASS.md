@@ -12,13 +12,13 @@ current build, so the check is made on one complete set.
 
 - Phone: Google Pixel 10 (frankel), adb serial 58221FDCR003BJ, Android 16, 1080 × 2424.
 - Build: PowerDirector 16.9.0 (2611171), re-signed debuggable (`android-viewdump.ts prepare --yes-uninstall`,
-  approved by the user 2026-11-18: app data cleared). Original APK kept in `~/.casebook/android/apks/`.
+  approved by the user 2026-11-18: app data cleared). Original APK kept in `~/.spec-agent-v2/android/apks/`.
 - App language: English (per-app locale; the phone's system language is 繁體中文 — always relaunch with
   `launch --lang en`, a plain `launch` puts Chinese back).
 - First launch after the re-install: 「Get Started」 accepted, notifications allowed, the IAP page closed.
 - Server: Stage (`/sdcard/cyberlink/PDR/testserver.config` present, empty).
-- Videos: `Movies/casebook-ve/` holds ve-000320-720p30, ve-0030-1080p30, ve-0130-1080p30, ve-0500-1080p30,
-  ve-1230-1080p60 (casebook-ve-real is not on this phone).
+- Videos: `Movies/spec-agent-v2-ve/` holds ve-000320-720p30, ve-0030-1080p30, ve-0130-1080p30, ve-0500-1080p30,
+  ve-1230-1080p60 (spec-agent-v2-ve-real is not on this phone).
 - Account: chenallencw@gmail.com (AllenCW Chen), signed in with the phone's Google button, **Free** at the start
   (`GoogleBillingWrapper: updateSubscribingStatus: false`). REQ-013 account order: the Free-only screens first (D1),
   the paid ones (D2) once a Pro account is available. Any purchase needs the user's go-ahead in chat with the price.

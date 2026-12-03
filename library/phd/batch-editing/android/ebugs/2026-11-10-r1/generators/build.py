@@ -318,7 +318,7 @@ def main():
     os.makedirs(f"{OUT}/logs", exist_ok=True)
     md = []
     md.append(f"# Batch Edit (Android) — eBug drafts, run R1 (draft v2), PhotoDirector {V} build {B}\n")
-    md.append(f"**Source:** spec-casebook run `library/phd/batch-editing/android/runs/2026-11-09-r1/` — phase R1 of draft "
+    md.append(f"**Source:** spec-agent-v2 run `library/phd/batch-editing/android/runs/2026-11-09-r1/` — phase R1 of draft "
               f"`drafts/20261109-150747` (table v2 draft, 161 rows, not yet saved as the approved table), 2026-11-09 → 11-10 on "
               f"Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Premium through the debug "
               f"switch (R1-g Free). **No TR for this build.** Tally: 130 Pass, 20 Fail, 11 Blocked, 0 Not run.\n")

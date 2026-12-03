@@ -1603,7 +1603,7 @@ TC-019,資料來源,"1. PowerDirector 已用測試帳號登入
 4. 點「Got it」
 5. 拉取 App log","步驟 5：log 裡有從 CMS 取得的 template 資料，每個 template 都帶 recommend_samples
 步驟 5：每個面板顯示的項目和該 template 的 recommend_samples 一致",P3,R-014,隱藏條款（pass 9）。如果 log 看不到 CMS template 資料，這列先擱置（needs: cms-log）。,未變更,
-TC-076,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.casebook/android/apks/<build>/`（就是這次執行安裝的那個）
+TC-076,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.spec-agent-v2/android/apks/<build>/`（就是這次執行安裝的那個）
 2. `mui.json` 列出這個功能的字串資源（`android_prefixes`：cine_story_view_photo_tips, cine_story_photo_tips_description）","1. 執行 `node scripts/mui-strings.ts pdr/cinematic-reel-recommendation --apk <build dir> --out <run dir>/mui`
 2. 逐一語言把 `mui-strings.json` 裡的每個字串和它的英文對照著讀
 3. 在同一份 dump 裡找出面板標題和按鈕的資源（「Recommendation」、「Avoid」、「Got it」：共用資源，字太短，引號比對抓不到），也一起讀","1. 26 種語言（CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR）的標籤「View photo tips」和句子「For best results with the %1$s template, follow this advice:」都有自己的翻譯：沒有一個顯示英文預設（build 2611231 兩者都沒翻：晶片和句子仍是英文的話就是 DRA262611P0290（Q-2）：引用它，不要重開）

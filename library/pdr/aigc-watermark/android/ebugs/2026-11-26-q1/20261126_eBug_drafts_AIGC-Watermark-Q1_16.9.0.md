@@ -1,12 +1,12 @@
 # AIGC Watermark (Android) — eBug drafts, question round Q1, PDR-A 16.9.0 build 2611231
 
-**Source:** pdr-spec-casebook run `library/pdr/aigc-watermark/android/runs/2026-11-26-q1-questions/` — question round Q1 (TC-157 for Q-13, TC-158 for Q-19), 2026-11-26 10:54 → 11:06 (UTC+8) on Samsung SM-A5360 (Galaxy A53 5G) / adb R5CTB22S05Y, build 16.9.0 (2611231), Stage server, Free account (cltqauiap2@gmail.com; Mine shows 「Free」), 29801 credits before, 29731 after (70 on one Image to Video). Tally: 1 Pass, 1 Fail (`question`).
+**Source:** pdr-spec-agent-v2 run `library/pdr/aigc-watermark/android/runs/2026-11-26-q1-questions/` — question round Q1 (TC-157 for Q-13, TC-158 for Q-19), 2026-11-26 10:54 → 11:06 (UTC+8) on Samsung SM-A5360 (Galaxy A53 5G) / adb R5CTB22S05Y, build 16.9.0 (2611231), Stage server, Free account (cltqauiap2@gmail.com; Mine shows 「Free」), 29801 credits before, 29731 after (70 on one Image to Video). Tally: 1 Pass, 1 Fail (`question`).
 
 **Status:** filed 2026-11-26 on TR261123-0070 over the API: ISS-AWA-19 → DRA262611P0322. See `filed_bugcodes.md`. No existing ticket commented on.
 
 Filed by: ETHAN_HSU on 2026-11-26
 
-Rules: spec-casebook `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, no video). The entry is an open question filed to PM for a decision on metadata behaviour (not text, not a user-experience problem), so it is `[AIAgent]` Functional, BugBelong PM. Nothing failed, so no log is attached; the c2patool readings are the evidence (picture and JSON in the run folder's `files/`).
+Rules: spec-agent-v2 `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, no video). The entry is an open question filed to PM for a decision on metadata behaviour (not text, not a user-experience problem), so it is `[AIAgent]` Functional, BugBelong PM. Nothing failed, so no log is attached; the c2patool readings are the evidence (picture and JSON in the run folder's `files/`).
 
 **What is drafted:** 1 entry (Q-13: TC-157, with the switch On export of TC-158 as a second reading). Q-19 is determined by the device (TC-083 + TC-158) and is not filed.
 

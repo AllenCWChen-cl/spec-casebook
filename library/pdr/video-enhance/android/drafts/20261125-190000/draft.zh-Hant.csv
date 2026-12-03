@@ -11,7 +11,7 @@ TC-003,入口,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 編輯器已開啟專案，時間軸上有一段 2:30 以內的影片片段
 3. Demo 頁的「Don't show again」還沒存過（要在 TC-014 之前跑）","1. 點時間軸上的片段
 2. 點片段工具列的「AI Video Enhance」（工具列有分組時，在「Enhance」群組裡）","直接開啟 AI Video Enhance 面板，預覽區就是那段片段
-即使 Demo 還沒關掉，也不會出現 Demo 頁和 Add Media",P1,"R-003, R-130",PM 把這個工具叫「Enhance」（pm-timeline），Design 則是直接畫在工具列上的「AI Video Enhance」；R1 版本把它收在「Enhance」群組下（也是 spec agent 走的路徑，TC-VE2-003）：兩種都算通過，記下有沒有分組。Demo 還沒關掉的情況：spec agent TC-VE2-009 [Req: REQ-016]。裁切範圍是否適用於時間軸片段，見 Q-10。,未變更,
+即使 Demo 還沒關掉，也不會出現 Demo 頁和 Add Media",P1,"R-003, R-130",PM 把這個工具叫「Enhance」（pm-timeline），Design 則是直接畫在工具列上的「AI Video Enhance」；R1 版本把它收在「Enhance」群組下（也是 spec agent v1 走的路徑，TC-VE2-003）：兩種都算通過，記下有沒有分組。Demo 還沒關掉的情況：spec agent v1 TC-VE2-009 [Req: REQ-016]。裁切範圍是否適用於時間軸片段，見 Q-10。,未變更,
 TC-004,入口,編輯器已開啟專案，並選取一段影片片段,查看片段工具列上的「AI Video Enhance」工具,工具上有「Pro」標章，和「Fix Shake」的標章相同（Android 沒有「Pro+」）,P3,R-005,Design（Timeline_default）畫的是 iOS 的「Pro+」；Android 只賣 Free 和 Pro [Req: REQ-012; KP-006]。標章只在 Free 帳號才會顯示。,未變更,
 TC-010,Demo 頁,"1. 從 Launcher 開啟 Demo 頁（TC-001）
 2. 沒有勾選「Don’t show again」",點「Try It Now」,"點之前，Demo 頁上有 ‹、「AI Video Enhance」、範例影片、說明文字、「Don’t show again」和「Try It Now」
@@ -41,12 +41,12 @@ TC-315,Add Media,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 4. 正在錄影（匯入可能不到一秒就結束）","1. 點那支影片的縮圖
 2. 一直看著畫面，直到面板開啟","面板開啟前，會出現匯入畫面，以百分比顯示進度（不檢查實際數字）
 匯入畫面上有「Cancel」
-接著面板開啟，Preview 顯示這支影片",P3,R-205,這是 spec agent 的使用者在 2026-10-12 認可的實機觀察畫面（spec agent TC-VE2-331，VE-1012-S001-B001 / B002，在 iOS 上看到）；Design 和 PM 都沒有畫匯入這一步 [Req: REQ-020]。只檢查有沒有「Cancel」，按下去會怎樣規格沒寫。Android 選本機影片時可能直接開面板、沒有匯入步驟：以錄影判斷。如有不同，屬於 PM 問題：這條規則在 Design 和 PM 都沒有依據（依 AGENTS.md 2026-11-11 開給 PM）。,未變更,REQ-020：本機匯入的進度與 Cancel（spec agent TC-VE2-331）
+接著面板開啟，Preview 顯示這支影片",P3,R-205,這是 spec agent v1 的使用者在 2026-10-12 認可的實機觀察畫面（spec agent v1 TC-VE2-331，VE-1012-S001-B001 / B002，在 iOS 上看到）；Design 和 PM 都沒有畫匯入這一步 [Req: REQ-020]。只檢查有沒有「Cancel」，按下去會怎樣規格沒寫。Android 選本機影片時可能直接開面板、沒有匯入步驟：以錄影判斷。如有不同，屬於 PM 問題：這條規則在 Design 和 PM 都沒有依據（依 AGENTS.md 2026-11-11 開給 PM）。,未變更,REQ-020：本機匯入的進度與 Cancel（spec agent v1 TC-VE2-331）
 TC-316,Add Media,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已從本功能開啟 Add Media","1. 點排序按鈕
 2. 不選任何項目，直接關掉排序面板","步驟 1：排序面板有「Default」、「Date」、「Duration」和「Modified Date」
 步驟 1：兩種順序「Ascending」和「Descending」都有
-步驟 2：面板關閉，影片的排列順序不變",P3,R-206,這是 spec agent 的使用者在 2026-10-12 認可的實機觀察畫面（spec agent TC-VE2-332，VE-1012-S001-B003，在 iOS 上看到）；Design 畫的 Add Media 沒有排序按鈕 [Req: REQ-020]。如有不同，屬於 PM 問題：這條規則在 Design 和 PM 都沒有依據（依 AGENTS.md 2026-11-11 開給 PM）。,未變更,REQ-020：媒體排序選項（spec agent TC-VE2-332）
+步驟 2：面板關閉，影片的排列順序不變",P3,R-206,這是 spec agent v1 的使用者在 2026-10-12 認可的實機觀察畫面（spec agent v1 TC-VE2-332，VE-1012-S001-B003，在 iOS 上看到）；Design 畫的 Add Media 沒有排序按鈕 [Req: REQ-020]。如有不同，屬於 PM 問題：這條規則在 Design 和 PM 都沒有依據（依 AGENTS.md 2026-11-11 開給 PM）。,未變更,REQ-020：媒體排序選項（spec agent v1 TC-VE2-332）
 TC-255,Add Media,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 正在顯示 Demo 頁
 3. 「All / Recents」和至少一個有命名的相簿或資料夾裡都有影片
@@ -54,25 +54,25 @@ TC-255,Add Media,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 記下選擇器提供的每個影片來源：相簿／資料夾選單，以及來源分頁列上的每個分頁（滑動分頁列可看到隱藏的分頁）
 3. 依序開啟每個來源，點其中一支支援的影片，每次面板開啟後都回到 Add Media","步驟 1 開啟 Add Media
 步驟 2：列出每個本機相簿或資料夾，以及每個素材庫分頁（請記錄下來）
-步驟 3：每個來源都列得出影片，點選的影片都會開啟面板，預覽區就是那支影片",P3,"R-202, R-008, R-012",規格沒有寫：來自同事的版本，對應 spec agent 的 TC-VE2-153 [Req: REQ-008]（Design 的 Add Media 只畫一個「Video」分頁，內容是 Recents）。如果某個來源沒辦法匯入影片，就是 bug。,未變更,
+步驟 3：每個來源都列得出影片，點選的影片都會開啟面板，預覽區就是那支影片",P3,"R-202, R-008, R-012",規格沒有寫：來自同事的版本，對應 spec agent v1 的 TC-VE2-153 [Req: REQ-008]（Design 的 Add Media 只畫一個「Video」分頁，內容是 Recents）。如果某個來源沒辦法匯入影片，就是 bug。,未變更,
 TC-256,Add Media,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 從功能進入 Add Media
 3. 網路已開啟","1. 把來源分頁列向左滑，直到出現「Pexels」
 2. 點「Pexels」
 3. 點一支 Pexels 影片","步驟 2 列出 Pexels 影片
-步驟 3 需要時會先下載影片，再開啟面板，預覽區就是那支影片",P3,"R-202, R-012",規格沒有寫：來自同事的版本，對應 spec agent 的 TC-VE2-155 [Req: REQ-008]（Design 的 Add Media 只畫一個「Video」分頁，內容是 Recents）。要滑的是分頁列本身，不是下方的影片格。,未變更,
+步驟 3 需要時會先下載影片，再開啟面板，預覽區就是那支影片",P3,"R-202, R-012",規格沒有寫：來自同事的版本，對應 spec agent v1 的 TC-VE2-155 [Req: REQ-008]（Design 的 Add Media 只畫一個「Video」分頁，內容是 Recents）。要滑的是分頁列本身，不是下方的影片格。,未變更,
 TC-257,Add Media,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 從功能進入 Add Media
 3. 網路已開啟","1. 把來源分頁列向左滑，直到出現「Pixabay」
 2. 點「Pixabay」
 3. 點一支 Pixabay 影片","步驟 2 列出 Pixabay 影片
-步驟 3 需要時會先下載影片，再開啟面板，預覽區就是那支影片",P3,"R-202, R-012",規格沒有寫：來自同事的版本，對應 spec agent 的 TC-VE2-156 [Req: REQ-008]（Design 的 Add Media 只畫一個「Video」分頁，內容是 Recents）。要滑的是分頁列本身，不是下方的影片格。,未變更,
+步驟 3 需要時會先下載影片，再開啟面板，預覽區就是那支影片",P3,"R-202, R-012",規格沒有寫：來自同事的版本，對應 spec agent v1 的 TC-VE2-156 [Req: REQ-008]（Design 的 Add Media 只畫一個「Video」分頁，內容是 Recents）。要滑的是分頁列本身，不是下方的影片格。,未變更,
 TC-258,Add Media,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 有一支影片只存在於某個有命名的相簿（例如「VE test」），不在最前面的 Recents 裡
 3. 從功能進入 Add Media","1. 開啟相簿／資料夾選單
 2. 點該命名相簿
 3. 點那支影片","步驟 2 列出該相簿裡的影片
-步驟 3 開啟面板，預覽區就是那支影片",P3,"R-202, R-012",規格沒有寫：對應 spec agent 的 TC-VE2-225 [Req: REQ-008]。,未變更,
+步驟 3 開啟面板，預覽區就是那支影片",P3,"R-202, R-012",規格沒有寫：對應 spec agent v1 的 TC-VE2-225 [Req: REQ-008]。,未變更,
 TC-021,Add Media,從 Demo 頁開啟 Add Media,點 Add Media 上的 ‹,回到進入 Add Media 之前的那一頁（Demo 頁，或已勾選「Don’t show again」時的 Launcher）,P3,R-014,Q-9：規格有畫 ‹ 但沒有畫箭頭，目前假設是回到上一頁。,未變更,
 TC-022,Add Media,"1. 已開啟 Add Media
 2. 相簿裡有 1440p（2560 × 1440）、4K（3840 × 2160）、8K（7680 × 4320）的影片各一支，另有一支不到 1 秒的影片，以及一支不是 MP4 / MOV 的影片","1. 點 1440p 影片
@@ -80,7 +80,7 @@ TC-022,Add Media,"1. 已開啟 Add Media
 3. 點 8K 影片
 4. 點不到 1 秒的影片
 5. 點不是 MP4 / MOV 的影片","步驟 1–3：每支都和其他來源一樣開啟面板：預設選在「4K」（來源高於最高選項時取最高選項），預覽區顯示並播放該影片，右下角標章顯示來源本身的 fps 和解析度（例如「30fps · 1440p」、「30fps · 2160p」、「30fps · 4320p」）
-步驟 4–5：每支都是灰色的，點下去會顯示「This video isn't supported. Try one up to 4K.」，而且不會開啟面板",P2,"R-196, R-044, R-015",步驟 1–3：Design ds-ai-video-enhance 預設值規則「Resolution 依來源（選不低於來源解析度的最小選項；來源超過最高選項時取最高）」，查表 1081p → 4K [Req: REQ-011]；spec agent 的 2K+ 擋下規則（TC-VE2-097 / 098）依據的是 2026-10-07 匯出的舊版看板，已捨棄。PM E1 [待確認]（≤ 4K，超過 4K 灰色）比 Design 舊（Q-13），所以 8K 這一步若不一致仍要開單。步驟 4–5：PM E1 / A2 [建議] 和 [待確認]（Q-13），若不一致屬於 PM 要決定的問題。需要五個測試素材（fixtures.md）。,未變更,
+步驟 4–5：每支都是灰色的，點下去會顯示「This video isn't supported. Try one up to 4K.」，而且不會開啟面板",P2,"R-196, R-044, R-015",步驟 1–3：Design ds-ai-video-enhance 預設值規則「Resolution 依來源（選不低於來源解析度的最小選項；來源超過最高選項時取最高）」，查表 1081p → 4K [Req: REQ-011]；spec agent v1 的 2K+ 擋下規則（TC-VE2-097 / 098）依據的是 2026-10-07 匯出的舊版看板，已捨棄。PM E1 [待確認]（≤ 4K，超過 4K 灰色）比 Design 舊（Q-13），所以 8K 這一步若不一致仍要開單。步驟 4–5：PM E1 / A2 [建議] 和 [待確認]（Q-13），若不一致屬於 PM 要決定的問題。需要五個測試素材（fixtures.md）。,未變更,
 TC-023,Add Media,相簿裡沒有任何影片（所有影片都已隱藏，或使用只有照片的測試機）,從功能進入 Add Media,Add Media 顯示空白狀態「No videos yet」,P3,R-016,PM A2 [建議]；需要沒有影片的相簿（暫緩：test-data）。,未變更,
 TC-030,面板版面與首次提示泡泡,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 這個安裝版從未開啟過面板
@@ -102,7 +102,7 @@ TC-033,面板版面與首次提示泡泡,"1. 以 Pro 帳號登入（Android 沒�
 「Resolution」有 720p / 1080p / 4K（沒有 2K）
 CTA 按鈕是「Enhance ◆ <credits>」，下方有「Charge X credits per second」",P1,"R-020, R-021, R-045, R-070, R-192",,未變更,
 TC-259,面板版面與首次提示泡泡,"1. 以 Pro 帳號登入（Android 沒有等級切換）
-2. 相簿裡有一支 02:30.01（150.01 秒，長度已用 ffprobe 確認）的影片（為測試另外製作）",用這支影片開啟面板，查看預覽區的時間,預覽區時間顯示「00:00/02:31」（總長無條件進位），不是「00:00/02:30」,P3,R-199,規格沒有寫：來自 2026-10-21 使用者的需求，對應 spec agent 的 TC-VE2-276 [Req: REQ-008]。測試素材與 TC-262、TC-264 相同。,未變更,
+2. 相簿裡有一支 02:30.01（150.01 秒，長度已用 ffprobe 確認）的影片（為測試另外製作）",用這支影片開啟面板，查看預覽區的時間,預覽區時間顯示「00:00/02:31」（總長無條件進位），不是「00:00/02:30」,P3,R-199,規格沒有寫：來自 2026-10-21 使用者的需求，對應 spec agent v1 的 TC-VE2-276 [Req: REQ-008]。測試素材與 TC-262、TC-264 相同。,未變更,
 TC-035,面板版面與首次提示泡泡,已開啟面板,點「Mode」旁的 ⓘ,跳出泡泡，內容是「Standard: Great quality · up to 8 min」和「Professional: Maximum detail · up to 2:30」,P3,R-025,"PM 1002 的「Great quality, quick results」和 PM 9/29 的「Standard: up to 8 minutes…」是較舊的版本。",未變更,
 TC-036,面板版面與首次提示泡泡,已開啟面板,點「Enhancement style」旁的 ⓘ,"跳出泡泡，內容是「Natural: Lighter enhancement with fewer artifacts, for a more realistic look」和「Sharp: Moderate enhancement for a sharp, clear image」",P3,R-026,,未變更,
 TC-037,面板版面與首次提示泡泡,"1. 已用 12:30 的影片開啟面板
@@ -113,7 +113,7 @@ TC-037,面板版面與首次提示泡泡,"1. 已用 12:30 的影片開啟面板
 5. 關閉全螢幕預覽","步驟 1 從播放頭所在的位置開始播放，這個位置一定在選取範圍內（02:00 或更後面），時間從那裡往前走
 步驟 2 暫停，到步驟 3 結束為止時間和畫面都維持不動
 步驟 4 以全螢幕顯示
-步驟 5 回到面板，還是同一支影片，選取範圍 02:00–04:00（「02:00」）、「Professional」、「Sharp」、「60fps」、「4K」和先前記下的 CTA 價格都沒變",P3,"R-027, R-200",暫停：spec agent TC-VE2-163（通用播放器規則，Design 沒有畫）[Req: REQ-008]。這裡用的是裁切過、非預設設定的面板（spec agent TC-VE2-162、TC-VE2-170）[Req: REQ-016]。播放從播放頭的位置開始（REQ-044）；從指定位置開始播放的檢查在 TC-349。,未變更,REQ-044：R-027 改為「從播放頭的位置開始播放」（Q-21 已有答案）
+步驟 5 回到面板，還是同一支影片，選取範圍 02:00–04:00（「02:00」）、「Professional」、「Sharp」、「60fps」、「4K」和先前記下的 CTA 價格都沒變",P3,"R-027, R-200",暫停：spec agent v1 TC-VE2-163（通用播放器規則，Design 沒有畫）[Req: REQ-008]。這裡用的是裁切過、非預設設定的面板（spec agent v1 TC-VE2-162、TC-VE2-170）[Req: REQ-016]。播放從播放頭的位置開始（REQ-044）；從指定位置開始播放的檢查在 TC-349。,未變更,REQ-044：R-027 改為「從播放頭的位置開始播放」（Q-21 已有答案）
 TC-038,面板版面與首次提示泡泡,從 Add Media 進入面板，目前沒有任何處理中的工作,點面板頂端列的 ‹,回到 Add Media,P2,R-028,,未變更,
 TC-040,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有一支 12:30、1080p、30 fps 的影片",在 Add Media 選這支影片,"選取範圍從 00:00 開始，「Selected Length」顯示「08:00」（mm:ss 格式）
@@ -147,7 +147,7 @@ TC-270,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切�
 步驟 9–10：選取整支影片：右側把手所在的畫面是影片最後一格（燒入時間 07:59.99）
 步驟 9–10：「Selected Length」照 App 的進位方式顯示 479.99 s（記錄下來）
 步驟 11–12：選取範圍是 00:00–08:00，不是整支影片：右側把手所在的畫面是 08:00.00，不是最後一格
-步驟 11–12：「Selected Length」顯示「08:00」",P2,"R-030, R-050, R-060",整數和小數長度下的 8:00 預設選取（spec agent TC-VE2-099 – TC-VE2-102、TC-VE2-251、TC-VE2-252）[Req: REQ-016]。價格是 Standard / Natural / 30fps 加上來源的預設解析度（1 s 的影片是 720p，每秒 1 點；其他是 1080p，每秒 2 點）。需要這六支測試素材。步驟 9–12：在 100 fps 下比 8:00 少／多百分之一秒（spec agent TC-VE2-435、TC-VE2-437）[Req: REQ-020]；不檢查價格（100 fps 的來源預設是「120fps」）。,未變更,REQ-020：比 8:00 少／多百分之一秒（100 fps 的 07:59.99、08:00.01；spec agent TC-VE2-435、TC-VE2-437）
+步驟 11–12：「Selected Length」顯示「08:00」",P2,"R-030, R-050, R-060",整數和小數長度下的 8:00 預設選取（spec agent v1 TC-VE2-099 – TC-VE2-102、TC-VE2-251、TC-VE2-252）[Req: REQ-016]。價格是 Standard / Natural / 30fps 加上來源的預設解析度（1 s 的影片是 720p，每秒 1 點；其他是 1080p，每秒 2 點）。需要這六支測試素材。步驟 9–12：在 100 fps 下比 8:00 少／多百分之一秒（spec agent v1 TC-VE2-435、TC-VE2-437）[Req: REQ-020]；不檢查價格（100 fps 的來源預設是「120fps」）。,未變更,REQ-020：比 8:00 少／多百分之一秒（100 fps 的 07:59.99、08:00.01；spec agent v1 TC-VE2-435、TC-VE2-437）
 TC-042,裁切與選取長度,已用 12:30 的影片開啟面板，選取範圍是 00:00–08:00,"1. 開始錄製螢幕
 2. 用 2–3 秒把右側把手向左拖到約 06:00
 3. 停止錄製","步驟 2：拖曳中每個取樣時間點，預覽區都顯示右側把手所在位置的畫面（畫面燒入的時間與把手時間一致，看不出延遲）
@@ -164,7 +164,7 @@ TC-043,裁切與選取長度,已用 12:30 的影片以 Standard 開啟面板，�
 2. 拖曳選取範圍的中間向左，直到起點約在 02:00","步驟 1：兩個把手移動相同的距離，終點停在 12:30（起點 04:30）
 步驟 1：「Selected Length」維持「08:00」，預覽區顯示新起點的畫面（燒入時間 04:30）
 步驟 2：兩個把手往回移動相同的距離（約 02:00–10:00）
-步驟 2：「Selected Length」維持「08:00」，預覽區顯示新起點的畫面",P2,R-032,用完整的 8:00 選取範圍往兩個方向拖（spec agent TC-VE2-232、TC-VE2-233）[Req: REQ-016]。,未變更,
+步驟 2：「Selected Length」維持「08:00」，預覽區顯示新起點的畫面",P2,R-032,用完整的 8:00 選取範圍往兩個方向拖（spec agent v1 TC-VE2-232、TC-VE2-233）[Req: REQ-016]。,未變更,
 TC-271,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有一支畫面燒入時間的 05:24（324 s）、1080p、30 fps 影片（ve-0524-1080p30）
 3. 已用這支影片以 Standard 開啟面板","1. 把選取範圍裁成 01:00–01:30（「00:30」）
@@ -178,7 +178,7 @@ TC-271,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切�
 9. 把中間向左拖，直到起點約在 00:30","每次拖完，兩個把手都移動了相同的距離
 每次拖完「Selected Length」都不變：步驟 2–3 是「00:30」，步驟 5–6 是「01:30」，步驟 8–9 是「03:00」
 每次拖完，預覽區都顯示新起點的畫面（燒入時間等於起點）
-步驟 8：終點停在 05:24（起點 02:24）",P3,R-032,Spec agent TC-VE2-104 – TC-VE2-109（在 324 s 的來源上，把 30 s、90 s 和 180 s 的選取範圍往兩個方向拖）[Req: REQ-016]。需要 ve-0524-1080p30。,未變更,
+步驟 8：終點停在 05:24（起點 02:24）",P3,R-032,Spec agent v1 TC-VE2-104 – TC-VE2-109（在 324 s 的來源上，把 30 s、90 s 和 180 s 的選取範圍往兩個方向拖）[Req: REQ-016]。需要 ve-0524-1080p30。,未變更,
 TC-215,裁切與選取長度,"1. 已用 12:30 的影片開啟面板，選取範圍是 00:00–08:00
 2. 先記下 CTA 的價格","1. 查看縮圖列
 2. 開始錄製螢幕
@@ -255,7 +255,7 @@ TC-044,裁切與選取長度,已用 12:30 的影片以 Standard 開啟面板，�
 4. 停止錄製","步驟 2：拖曳中每個取樣時間點，預覽區都顯示右側把手所在位置的畫面（燒入時間一路跟到 08:00，看不出延遲）
 步驟 2：「Selected Length」跟著把手變長
 步驟 2：把手停在 8:00（「Selected Length」顯示「08:00」），伴隨輕微震動，並跳出泡泡「Up to 8 minutes in Standard mode」
-步驟 3：把手停在 8:00 不動，「Selected Length」始終不會顯示「08:01」",P2,"R-033, R-050",僅 PM 有寫，Design 還沒有對應畫面（PM 9/29 UI）。這列是較晚才拖右側把手（spec agent TC-VE2-023、TC-VE2-113）；TC-042 是較早拖 [Req: REQ-016]。證據：整段拖曳的螢幕錄影（run-android.md，*Judging a drag*）；測試素材每一格都燒入了時間。可接受的延遲：Q-27（暫定：看不出延遲）。,未變更,
+步驟 3：把手停在 8:00 不動，「Selected Length」始終不會顯示「08:01」",P2,"R-033, R-050",僅 PM 有寫，Design 還沒有對應畫面（PM 9/29 UI）。這列是較晚才拖右側把手（spec agent v1 TC-VE2-023、TC-VE2-113）；TC-042 是較早拖 [Req: REQ-016]。證據：整段拖曳的螢幕錄影（run-android.md，*Judging a drag*）；測試素材每一格都燒入了時間。可接受的延遲：Q-27（暫定：看不出延遲）。,未變更,
 TC-216,裁切與選取長度,"1. 已用 12:30 的影片以 Standard 開啟面板
 2. 選取範圍已移動並裁切為 06:30–12:30（「06:00」）","1. 開始錄製螢幕
 2. 用 2–3 秒把左側把手盡可能向左拖
@@ -269,7 +269,7 @@ TC-272,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切�
 3. 停止錄製","步驟 2：拖曳中每個取樣時間點，預覽區都顯示左側把手所在位置的畫面（看不出延遲）
 步驟 2：「Selected Length」跟著拖曳變長，最後是「02:00」（終點 − 起點）
 步驟 2：右側把手停在 03:30 不動
-步驟 2：不會出現長度上限泡泡（還不到 8:00）",P3,"R-031, R-033",用左側把手在上限內拉長選取範圍（spec agent TC-VE2-157）；TC-216 只檢查停在 8:00 的情況 [Req: REQ-016]。證據：整段拖曳的螢幕錄影（run-android.md，*Judging a drag*）；測試素材每一格都燒入了時間。可接受的延遲：Q-27（暫定：看不出延遲）。,未變更,
+步驟 2：不會出現長度上限泡泡（還不到 8:00）",P3,"R-031, R-033",用左側把手在上限內拉長選取範圍（spec agent v1 TC-VE2-157）；TC-216 只檢查停在 8:00 的情況 [Req: REQ-016]。證據：整段拖曳的螢幕錄影（run-android.md，*Judging a drag*）；測試素材每一格都燒入了時間。可接受的延遲：Q-27（暫定：看不出延遲）。,未變更,
 TC-045,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 08:00（480 秒）和 12:30（750 秒）的影片各一支","1. 用 08:00 的影片開啟面板（Standard）
 2. 把右側把手向左拖，直到「Selected Length」顯示「02:00」
@@ -288,7 +288,7 @@ TC-045,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切�
 步驟 6–7：12:30 的縮圖列可左右捲動，8:00 填滿一個寬度
 步驟 9–10：縮圖列重新排列為每個寬度 2:30，而且滑得到最後（12:30 的畫面）
 步驟 11：沒有做任何裁切，回到每個寬度 8:00
-每個步驟中縮圖都依時間順序排列，選取範圍的起點、終點和長度都不變（設定成 00:00–02:00 之後維持此範圍）",P3,"R-034, R-051",Q-24：依 spec agent 對 PM 9/29 ⑥ 的解讀（TC-VE2-026、TC-VE2-265、TC-VE2-267），等 PM 確認 [Req: REQ-008]；在 PM 確認前，若排列方式不同屬於 PM 要決定的問題。僅 PM 有寫，Design 還沒有對應畫面。,未變更,
+每個步驟中縮圖都依時間順序排列，選取範圍的起點、終點和長度都不變（設定成 00:00–02:00 之後維持此範圍）",P3,"R-034, R-051",Q-24：依 spec agent v1 對 PM 9/29 ⑥ 的解讀（TC-VE2-026、TC-VE2-265、TC-VE2-267），等 PM 確認 [Req: REQ-008]；在 PM 確認前，若排列方式不同屬於 PM 要決定的問題。僅 PM 有寫，Design 還沒有對應畫面。,未變更,
 TC-277,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 00:30（ve-0030-1080p30）和 02:30.00（ve-023000-1080p30）的影片各一支","1. 用 00:30 的影片開啟面板（Standard）
 2. 左右滑動縮圖列
@@ -301,7 +301,7 @@ TC-277,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切�
 步驟 3–4：仍然是一個寬度，不能左右捲動
 步驟 5–6：一個寬度，不能左右捲動
 步驟 7–8：仍然是一個寬度（剛好在 2:30 上限），不能左右捲動
-縮圖始終依時間順序排列，選取範圍一直是整支影片",P3,"R-034, R-051",來源長度在兩個上限之內（spec agent TC-VE2-026）[Req: REQ-016]。Q-24 同 TC-045。,未變更,
+縮圖始終依時間順序排列，選取範圍一直是整支影片",P3,"R-034, R-051",來源長度在兩個上限之內（spec agent v1 TC-VE2-026）[Req: REQ-016]。Q-24 同 TC-045。,未變更,
 TC-264,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 02:30.01（150.01 秒）和 08:01（481 秒）的影片各一支（為測試另外製作）","1. 用 02:30.01 的影片開啟面板（Standard）
 2. 把右側把手向左拖，直到「Selected Length」顯示「02:00」
@@ -319,7 +319,7 @@ TC-264,裁切與選取長度,"1. 以 Pro 帳號登入（Android 沒有等級切�
 步驟 6–7：08:01 的縮圖列可左右捲動，每個寬度 8:00
 步驟 9–10：重新排列為每個寬度 2:30，而且滑得到最後（08:01 的畫面）
 步驟 11：回到每個寬度 8:00
-每次切換 Mode，縮圖都依時間順序排列，選取範圍維持 00:00–02:00",P3,"R-034, R-051",Mode 上限再加 1 秒的邊界情況（spec agent TC-VE2-264、TC-VE2-266）[Req: REQ-008]。Q-24 同 TC-045。需要這兩支測試素材。,未變更,
+每次切換 Mode，縮圖都依時間順序排列，選取範圍維持 00:00–02:00",P3,"R-034, R-051",Mode 上限再加 1 秒的邊界情況（spec agent v1 TC-VE2-264、TC-VE2-266）[Req: REQ-008]。Q-24 同 TC-045。需要這兩支測試素材。,未變更,
 TC-046,裁切與選取長度,已用 01:30 的影片開啟面板,把右側把手盡可能向左側把手拖近,選取範圍不能短於 1 秒,P3,R-035,PM B1 [建議]（提案）。,未變更,
 TC-217,裁切與選取長度,已用 01:30 的影片開啟面板,把左側把手盡可能向右側把手拖近,"選取範圍不能短於 1 秒
 右側把手維持在原位",P3,R-035,與 TC-046 成對，改測左側把手。PM B1 [建議]（提案）。,未變更,
@@ -340,14 +340,14 @@ TC-052,預設設定,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：預設選「30fps」
 步驟 3：預覽區標籤顯示「29fps · 1080p」
 步驟 4：預設選「30fps」
-步驟 4：預覽區標籤顯示「30fps · 1080p」",P1,"R-043, R-021",1 fps 是 R-043「1–30」區間的最低值（analysis.md 第 4 輪：範圍的兩個外端都要測）[Req: REQ-015]；29 fps 剛好在上緣之下（spec agent TC-VE2-079、TC-VE2-081）[Req: REQ-016]。Spec Agent 用 1 fps 的來源時，沒有任何 fps 被選取，所有 fps 選項都不能點。,未變更,
+步驟 4：預覽區標籤顯示「30fps · 1080p」",P1,"R-043, R-021",1 fps 是 R-043「1–30」區間的最低值（analysis.md 第 4 輪：範圍的兩個外端都要測）[Req: REQ-015]；29 fps 剛好在上緣之下（spec agent v1 TC-VE2-079、TC-VE2-081）[Req: REQ-016]。Spec Agent v1 用 1 fps 的來源時，沒有任何 fps 被選取，所有 fps 選項都不能點。,未變更,
 TC-053,預設設定,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 50 fps、59 fps（ve-fps59-1080p）和 60 fps 的 1080p 影片各一支","1. 用 50 fps 的影片開啟面板
 2. 返回，改用 59 fps 的影片開啟
 3. 返回，改用 60 fps 的影片開啟","三次都預設選「60fps」
 步驟 1：預覽區標籤顯示「50fps · 1080p」
 步驟 2：預覽區標籤顯示「59fps · 1080p」
-步驟 3：預覽區標籤顯示「60fps · 1080p」",P1,R-043,59 fps 剛好落在 60 fps 這個邊界的下方一點點（spec agent TC-VE2-084）[Req: REQ-016]。,未變更,
+步驟 3：預覽區標籤顯示「60fps · 1080p」",P1,R-043,59 fps 剛好落在 60 fps 這個邊界的下方一點點（spec agent v1 TC-VE2-084）[Req: REQ-016]。,未變更,
 TC-054,預設設定,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 119 fps（ve-fps119-1080p）、120 fps、144 fps（ve-fps144-1080p）和 240 fps（慢動作）的 1080p 影片","1. 用 119 fps 的影片開啟面板
 2. 返回，改用 120 fps 的影片開啟
@@ -356,7 +356,7 @@ TC-054,預設設定,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 1：預覽區標籤顯示「119fps · 1080p」
 步驟 2：預覽區標籤顯示「120fps · 1080p」
 步驟 3：預覽區標籤顯示「144fps · 1080p」
-步驟 4：預覽區標籤顯示「240fps · 1080p」",P2,R-043,119 fps 和 144 fps 分別落在 120 fps 這個邊界的下方和上方（spec agent TC-VE2-087 – TC-VE2-090）[Req: REQ-016]。,未變更,
+步驟 4：預覽區標籤顯示「240fps · 1080p」",P2,R-043,119 fps 和 144 fps 分別落在 120 fps 這個邊界的下方和上方（spec agent v1 TC-VE2-087 – TC-VE2-090）[Req: REQ-016]。,未變更,
 TC-055,預設設定,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 31 fps 和 61 fps 的影片各一支（為測試另外製作）","1. 用 31 fps 的影片開啟面板
 2. 返回，改用 61 fps 的影片開啟","31 fps 預設選「60fps」，61 fps 預設選「120fps」（選不低於來源的最小選項）
@@ -370,13 +370,13 @@ TC-056,預設設定,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 1：預覽區標籤顯示「30fps · 360p」
 步驟 2：預覽區標籤顯示「30fps · 480p」
 步驟 3：預覽區標籤顯示「30fps · 718p」
-步驟 4：預覽區標籤顯示「30fps · 720p」",P1,R-044,360p 和略低於 720p 的來源（spec agent TC-VE2-091 – TC-VE2-093；他們用的 719p 無法編碼，所以測試素材改用 718p）[Req: REQ-016]。,未變更,
+步驟 4：預覽區標籤顯示「30fps · 720p」",P1,R-044,360p 和略低於 720p 的來源（spec agent v1 TC-VE2-091 – TC-VE2-093；他們用的 719p 無法編碼，所以測試素材改用 718p）[Req: REQ-016]。,未變更,
 TC-057,預設設定,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 722p（ve-res722p，1280 × 722，略高於 720p）、900p（例如 1600×900）和 1080p 的影片各一支","1. 用 722p 的影片開啟面板
 2. 返回，改用 900p 的影片開啟
 3. 返回，改用 1080p 的影片開啟","三次都預設選「1080p」
 步驟 1：預覽區標籤顯示「30fps · 722p」
-步驟 3：預覽區標籤顯示「30fps · 1080p」",P1,R-044,"PM B3 的「nearest, tie lower」會讓 900p 變成 720p（解析度反而降低）；以 Design 的規則（不低於來源）為準。略高於 720p 的來源：spec agent TC-VE2-094（他們用的 721p 無法編碼，所以測試素材改用 722p）[Req: REQ-016]。",未變更,
+步驟 3：預覽區標籤顯示「30fps · 1080p」",P1,R-044,"PM B3 的「nearest, tie lower」會讓 900p 變成 720p（解析度反而降低）；以 Design 的規則（不低於來源）為準。略高於 720p 的來源：spec agent v1 TC-VE2-094（他們用的 721p 無法編碼，所以測試素材改用 722p）[Req: REQ-016]。",未變更,
 TC-058,預設設定,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 1081p（例如 1920 × 1081，為測試另外製作）和 1200p（1920 × 1200）的影片各一支","1. 用 1081p 的影片開啟面板
 2. 返回，改用 1200p 的影片開啟","兩次開啟面板後都預設選「4K」（來源從 1081p 到不足 2K，預設都是 4K）
@@ -398,7 +398,7 @@ TC-063,設定選項,"1. 已用 00:30 的 1080p 影片（ve-0030-1080p30）開啟
 5. 點「4K」","步驟 1：點的那個選項被選取，「1080p」取消選取
 步驟 1：CTA 的價格和「Charge X credits per second」變成該解析度的費率
 步驟 3–5：點的那個 Resolution 選項被選取，另外兩個沒有（同時只會選一個）
-步驟 3–5：「Charge X credits per second」變成該解析度在 Professional、30fps 的費率（同 TC-296 – TC-298）",P2,"R-046, R-065",Professional 下逐一點每個 Resolution（spec agent TC-VE2-334）[Req: REQ-020]。,未變更,REQ-020：Professional 下逐一點每個解析度，每次只選一個（spec agent TC-VE2-334）
+步驟 3–5：「Charge X credits per second」變成該解析度在 Professional、30fps 的費率（同 TC-296 – TC-298）",P2,"R-046, R-065",Professional 下逐一點每個 Resolution（spec agent v1 TC-VE2-334）[Req: REQ-020]。,未變更,REQ-020：Professional 下逐一點每個解析度，每次只選一個（spec agent v1 TC-VE2-334）
 TC-064,設定選項,已開啟面板，且目前的 Mode 下有 fps 或 Resolution 選項是停用（灰色）的,點被停用的選項,沒有任何變化：選取狀態維持原樣，也不會跳出提示訊息,P3,R-047,Q-6：哪些組合要停用還在等結果（BytePlus）；PM B5 寫的是點下去會跳出提示。如果這個版本沒有任何選項被停用，就不跑這一列（並記錄下來）。,未變更,
 TC-070,Mode 長度上限,"1. 已用 12:30 的影片開啟面板，Standard 下選取範圍約 02:00
 2. 先記下 CTA 的價格","1. 點「Professional」
@@ -406,7 +406,7 @@ TC-070,Mode 長度上限,"1. 已用 12:30 的影片開啟面板，Standard 下�
 選取範圍和「Selected Length」不變，只有 CTA 的價格會變",P1,"R-051, R-046",,未變更,
 TC-071,Mode 長度上限,已用 12:30 的影片以 Standard 開啟面板，選取範圍是 00:30–05:30（「05:00」）,點「Professional」,"點之前「Professional」看起來是正常狀態（沒有被停用）
 點下去會跳出提示「Professional supports clips up to 2:30. Shorten your selection to switch.」，約 3 秒後消失
-Mode 維持「Standard」，選取範圍也不會被縮短或移動：仍然是 00:30 開始、05:30 結束，顯示「05:00」",P1,R-052,依 Design 「Mode 長度上限」的畫面。PM 9/29 ③ 的提示「Professional mode supports up to 2m 30s…」（spec agent 的 TC-VE2-228、TC-VE2-230、TC-VE2-268 引用的版本）和草稿 B1-1 ② 的自動縮短，都輸給 Design，以 Design 為準。,未變更,
+Mode 維持「Standard」，選取範圍也不會被縮短或移動：仍然是 00:30 開始、05:30 結束，顯示「05:00」",P1,R-052,依 Design 「Mode 長度上限」的畫面。PM 9/29 ③ 的提示「Professional mode supports up to 2m 30s…」（spec agent v1 的 TC-VE2-228、TC-VE2-230、TC-VE2-268 引用的版本）和草稿 B1-1 ② 的自動縮短，都輸給 Design，以 Design 為準。,未變更,
 TC-073,Mode 長度上限,TC-071 已完成（Standard，選取 05:00）,"1. 拖曳右側把手，直到「Selected Length」顯示「02:20」
 2. 點「Professional」","Mode 切換成「Professional」，沒有提示訊息
 選取範圍維持 02:20",P1,R-053,,未變更,
@@ -433,11 +433,11 @@ TC-273,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換�
 步驟 8：左側把手停在 04:59，跳出泡泡「Up to 2m 30s in Professional mode」，顯示「02:30」
 步驟 9：終點 − 起點剛好是 2:30.00（不會是 2:30.0x）
 步驟 11：右側把手停在 07:30，跳出同樣的泡泡，顯示「02:30」
-步驟 12：終點 − 起點剛好是 2:30.00",P2,"R-033, R-050, R-054",四個上限都不能超出小數部分，每個都從差 1 s 的位置開始拖（spec agent TC-VE2-256 – TC-VE2-259）[Req: REQ-016]。播放指示線可能會落在把手旁一格：以把手本身所在的畫面為準。,未變更,
+步驟 12：終點 − 起點剛好是 2:30.00",P2,"R-033, R-050, R-054",四個上限都不能超出小數部分，每個都從差 1 s 的位置開始拖（spec agent v1 TC-VE2-256 – TC-VE2-259）[Req: REQ-016]。播放指示線可能會落在把手旁一格：以把手本身所在的畫面為準。,未變更,
 TC-075,Mode 長度上限,已用 12:30 的影片開啟面板，選 Professional，選取範圍是 00:30–03:00（「02:30」）,"1. 點「Standard」
 2. 把右側把手向右拖到底","步驟 1：Mode 是「Standard」，選取範圍仍是 00:30–03:00（起點、終點和「02:30」都沒變）
 步驟 2：選取範圍可以拉長到超過 2:30，停在 08:30（「08:00」）
-步驟 2：「Selected Length」始終不會顯示「08:01」",P2,R-055,除了長度，也確認起點和終點，以及切換後的 Standard 上限（spec agent TC-VE2-244）[Req: REQ-016]。,未變更,
+步驟 2：「Selected Length」始終不會顯示「08:01」",P2,R-055,除了長度，也確認起點和終點，以及切換後的 Standard 上限（spec agent v1 TC-VE2-244）[Req: REQ-016]。,未變更,
 TC-076,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有一支長 2:30.4 的影片（為測試另外製作）","1. 用這支影片開啟面板（Standard 下整支影片都被選取）
 2. 點「Professional」",跳出提示「Professional supports clips up to 2:30. Shorten your selection to switch.」，Mode 維持 Standard（2:30.4 算 151 秒）,P3,R-056,,未變更,
@@ -445,7 +445,7 @@ TC-263,Mode 長度上限,已用 12:30 的影片以 Standard 開啟面板，選�
 2. 點「Professional」
 3. 把右側把手向左拖，直到「Selected Length」顯示「02:30」
 4. 點「Professional」","步驟 2：跳出提示「Professional supports clips up to 2:30. Shorten your selection to switch.」，約 3 秒後消失，Mode 維持「Standard」，選取範圍維持 00:00–02:31
-步驟 4：Mode 切換成「Professional」，沒有提示訊息，選取範圍維持 00:00–02:30",P2,"R-052, R-053, R-050",151 秒 / 150 秒的邊界值（spec agent TC-VE2-227、TC-VE2-228）[Req: REQ-008]；他們用的提示文案是 PM 9/29 的版本，Design 的文案比較新。,未變更,
+步驟 4：Mode 切換成「Professional」，沒有提示訊息，選取範圍維持 00:00–02:30",P2,"R-052, R-053, R-050",151 秒 / 150 秒的邊界值（spec agent v1 TC-VE2-227、TC-VE2-228）[Req: REQ-008]；他們用的提示文案是 PM 9/29 的版本，Design 的文案比較新。,未變更,
 TC-274,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30 的 1080p 影片開啟面板，設定為 Standard / Natural / 30fps","1. 點「720p」
 2. 把選取範圍裁成 00:30–02:50（「02:20」）
@@ -469,7 +469,7 @@ TC-274,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換�
 步驟 9：切到「Professional」，沒有 toast，00:30–03:00，「Enhance ◆ 300」
 步驟 10：00:30–03:00，「Enhance ◆ 150」
 步驟 11：「Enhance ◆ 151」
-步驟 12：跳出 toast「Professional supports clips up to 2:30. Shorten your selection to switch.」約 3 秒，Mode 維持「Standard」，選取範圍維持 00:30–03:01，「Enhance ◆ 151」",P1,"R-052, R-053, R-055, R-063, R-065, R-061",起點在 00:00 之後時，在 140、149、150 和 151 s 來回切換 Mode，並確認每個方向的價格（spec agent TC-VE2-226、TC-VE2-228、TC-VE2-260 – TC-VE2-263）；步驟 1 點了「720p」，其他列都沒點過（TC-VE2-034）[Req: REQ-016]。ECL 費率：Standard 720p 30fps 每秒 1 點，Professional 每秒 2 點。,未變更,
+步驟 12：跳出 toast「Professional supports clips up to 2:30. Shorten your selection to switch.」約 3 秒，Mode 維持「Standard」，選取範圍維持 00:30–03:01，「Enhance ◆ 151」",P1,"R-052, R-053, R-055, R-063, R-065, R-061",起點在 00:00 之後時，在 140、149、150 和 151 s 來回切換 Mode，並確認每個方向的價格（spec agent v1 TC-VE2-226、TC-VE2-228、TC-VE2-260 – TC-VE2-263）；步驟 1 點了「720p」，其他列都沒點過（TC-VE2-034）[Req: REQ-016]。ECL 費率：Standard 720p 30fps 每秒 1 點，Professional 每秒 2 點。,未變更,
 TC-275,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30 的影片以 Standard 開啟面板（每一格畫面都燒入了時間）","1. 把選取範圍的起點設在 00:30，微調右側把手，直到它所在的畫面顯示 02:59.99（選取 149.99 s）
 2. 點「Professional」
@@ -478,26 +478,26 @@ TC-275,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換�
 5. 點「Professional」","步驟 2：切到「Professional」，沒有 toast
 步驟 2：兩個把手所在的畫面仍是 00:30 和 02:59.99
 步驟 5：跳出 toast「Professional supports clips up to 2:30. Shorten your selection to switch.」，Mode 維持「Standard」
-步驟 5：兩個把手所在的畫面仍是 00:30 和 03:00.01",P3,"R-052, R-053",起點較晚時的小數邊界（spec agent TC-VE2-253、TC-VE2-254）；TC-261 / TC-262 用的是從 00:00 開始的整支影片 [Req: REQ-016]。如果把手沒辦法調到百分之一秒，就記錄實際能停到的最近一格。,未變更,
+步驟 5：兩個把手所在的畫面仍是 00:30 和 03:00.01",P3,"R-052, R-053",起點較晚時的小數邊界（spec agent v1 TC-VE2-253、TC-VE2-254）；TC-261 / TC-262 用的是從 00:00 開始的整支影片 [Req: REQ-016]。如果把手沒辦法調到百分之一秒，就記錄實際能停到的最近一格。,未變更,
 TC-260,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 00:01（1 秒）和 00:30 的影片各一支（720p、30 fps）","1. 用 00:01 的影片開啟面板
 2. 點「Professional」
 3. 返回，改用 00:30 的影片開啟面板
 4. 點「Professional」","步驟 1 和 3：面板以「Standard」開啟，整支影片都被選取（「00:01」、「00:30」）
-步驟 2 和 4：Mode 切換成「Professional」，沒有提示訊息，選取範圍不變",P3,"R-197, R-040, R-030, R-051",spec agent 的 TC-VE2-245 / TC-VE2-246 預期面板一開啟就是 Professional（PM 9/29 ①）；比較新的 Design 預設值規則是每個入口都以 Standard 開啟（R-040），所以邊界值改在切換 Mode 時檢查 [Req: REQ-008]。,未變更,
+步驟 2 和 4：Mode 切換成「Professional」，沒有提示訊息，選取範圍不變",P3,"R-197, R-040, R-030, R-051",spec agent v1 的 TC-VE2-245 / TC-VE2-246 預期面板一開啟就是 Professional（PM 9/29 ①）；比較新的 Design 預設值規則是每個入口都以 Standard 開啟（R-040），所以邊界值改在切換 Mode 時檢查 [Req: REQ-008]。,未變更,
 TC-261,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 02:29.99（149.99 秒）和 02:30（150 秒）的影片各一支（為測試另外製作）","1. 用 02:29.99 的影片開啟面板
 2. 點「Professional」
 3. 返回，改用 02:30 的影片開啟面板
 4. 點「Professional」","步驟 1 和 3：面板以「Standard」開啟，整支影片都被選取
-步驟 2 和 4：Mode 切換成「Professional」，沒有提示訊息，選取範圍不變（149.99 秒進位成 150 秒，仍在 2:30 以內）",P2,"R-197, R-040, R-051, R-056",spec agent 的 TC-VE2-247 / TC-VE2-248 預期面板一開啟就是 Professional（PM 9/29 ①）；比較新的 Design 是每個入口都以 Standard 開啟（R-040）[Req: REQ-008]。,未變更,
+步驟 2 和 4：Mode 切換成「Professional」，沒有提示訊息，選取範圍不變（149.99 秒進位成 150 秒，仍在 2:30 以內）",P2,"R-197, R-040, R-051, R-056",spec agent v1 的 TC-VE2-247 / TC-VE2-248 預期面板一開啟就是 Professional（PM 9/29 ①）；比較新的 Design 是每個入口都以 Standard 開啟（R-040）[Req: REQ-008]。,未變更,
 TC-262,Mode 長度上限,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有 02:30.01（150.01 秒）和 12:30（750 秒）的影片各一支","1. 用 02:30.01 的影片開啟面板
 2. 點「Professional」
 3. 返回，改用 12:30 的影片開啟面板
 4. 點「Professional」","步驟 1：面板以「Standard」開啟，整支影片都被選取
 步驟 3：以「Standard」開啟，選取範圍是 00:00–08:00
-步驟 2 和 4：跳出提示「Professional supports clips up to 2:30. Shorten your selection to switch.」，Mode 維持「Standard」，選取範圍不變（150.01 秒算 151 秒）",P2,"R-197, R-040, R-052, R-056",spec agent 的 TC-VE2-249 / TC-VE2-250 預期面板一開啟就是 Professional 並選取 2:30（PM 9/29 ①）；比較新的 Design 是每個入口都以 Standard 開啟（R-040），提示文案也是 Design 的比較新 [Req: REQ-008]。,未變更,
+步驟 2 和 4：跳出提示「Professional supports clips up to 2:30. Shorten your selection to switch.」，Mode 維持「Standard」，選取範圍不變（150.01 秒算 151 秒）",P2,"R-197, R-040, R-052, R-056",spec agent v1 的 TC-VE2-249 / TC-VE2-250 預期面板一開啟就是 Professional 並選取 2:30（PM 9/29 ①）；比較新的 Design 是每個入口都以 Standard 開啟（R-040），提示文案也是 Design 的比較新 [Req: REQ-008]。,未變更,
 TC-080,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 相簿裡有一支長 00:03.96、1080p、30 fps 的影片",用這支影片開啟面板（整支影片、Standard、Natural、30fps、1080p）,CTA 顯示「Enhance ◆ 8」（3.96 秒進位成 4 秒 × 2 點），下方是「Charge 2 credits per second」,P1,"R-060, R-063",點數數字是硬性規定（formats.md）：價格不同就是 bug。,未變更,
 TC-269,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
@@ -510,10 +510,10 @@ TC-269,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2.99 秒「Enhance ◆ 3」
 3 秒「Enhance ◆ 3」
 3.99 秒「Enhance ◆ 4」
-179.01 秒、179.99 秒和 180 秒都是「Enhance ◆ 180」",P2,"R-060, R-063, R-015",對應 spec agent 的 TC-VE2-175 – TC-VE2-184 的進位邊界值 [Req: REQ-008]（Standard / Natural / 30fps / 720p 的 ECL 費率是 1）。他們的 0.9 秒案例計價 1 點，並註明「subject to a separately confirmed minimum rule」（須另行確認最低限制）：我們的最低限制是 R-015 / R-035（不能選不到 1 秒的範圍）。點數數字是硬性規定。需要這九支測試素材。,未變更,
+179.01 秒、179.99 秒和 180 秒都是「Enhance ◆ 180」",P2,"R-060, R-063, R-015",對應 spec agent v1 的 TC-VE2-175 – TC-VE2-184 的進位邊界值 [Req: REQ-008]（Standard / Natural / 30fps / 720p 的 ECL 費率是 1）。他們的 0.9 秒案例計價 1 點，並註明「subject to a separately confirmed minimum rule」（須另行確認最低限制）：我們的最低限制是 R-015 / R-035（不能選不到 1 秒的範圍）。點數數字是硬性規定。需要這九支測試素材。,未變更,
 TC-083,點數價格,已用 00:03.96、1080p、30 fps 的影片以 Standard 開啟面板（「Enhance ◆ 8」、「Charge 2 credits per second」）,"1. 點「Professional」
 2. 點「Standard」","步驟 1：CTA 顯示「Enhance ◆ 16」，下方是「Charge 4 credits per second」（4 秒 × 4，Professional 1080p 30fps）
-步驟 2：回到「Enhance ◆ 8」和「Charge 2 credits per second」",P2,"R-065, R-064, R-063",ECL 費率表（表單 22061491221；spec agent TC-VE2-115、TC-VE2-133）[Req: REQ-008]；點數數字是硬性規定。,未變更,
+步驟 2：回到「Enhance ◆ 8」和「Charge 2 credits per second」",P2,"R-065, R-064, R-063",ECL 費率表（表單 22061491221；spec agent v1 TC-VE2-115、TC-VE2-133）[Req: REQ-008]；點數數字是硬性規定。,未變更,
 TC-087,點數價格,已用 00:03.96、1080p、30 fps 的影片以 Standard 開啟面板（「Enhance ◆ 8」）,"1. 點「60fps」
 2. 點「120fps」
 3. 點「4K」
@@ -528,7 +528,7 @@ TC-087,點數價格,已用 00:03.96、1080p、30 fps 的影片以 Standard 開�
 步驟 6：「Enhance ◆ 48」（Professional 4K 30fps，每秒 12 點）
 步驟 7：「Enhance ◆ 96」（每秒 24 點）
 步驟 8：「Enhance ◆ 192」（每秒 48 點）
-每次點選後，「Charge X credits per second」都會顯示對應的費率",P2,"R-065, R-063, R-064",ECL 費率表（表單 22061491221；spec agent TC-VE2-117 – TC-VE2-149）[Req: REQ-008]：輸出的 fps 選項會決定任務價格（Q-3 已有答案）。點數數字是硬性規定。如果某個選項是停用的（Q-6），記錄下來並跳過該步驟。,未變更,
+每次點選後，「Charge X credits per second」都會顯示對應的費率",P2,"R-065, R-063, R-064",ECL 費率表（表單 22061491221；spec agent v1 TC-VE2-117 – TC-VE2-149）[Req: REQ-008]：輸出的 fps 選項會決定任務價格（Q-3 已有答案）。點數數字是硬性規定。如果某個選項是停用的（Q-6），記錄下來並跳過該步驟。,未變更,
 TC-278,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「30fps」
 2. 點「720p」
@@ -539,7 +539,7 @@ TC-278,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 30」（30 s × 1）
 步驟 4：按鈕顯示「Enhance ◆ 90」（90 s × 1）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 480」（480 s × 1）
-步驟 6：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 30fps · 720p（在 TC-223 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-114 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 30fps · 720p（在 TC-223 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-114 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-279,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「30fps」
 2. 點「1080p」
@@ -550,7 +550,7 @@ TC-279,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 60」（30 s × 2）
 步驟 4：按鈕顯示「Enhance ◆ 180」（90 s × 2）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 960」（480 s × 2）
-步驟 6：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 30fps · 1080p（在 TC-225 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-115 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 30fps · 1080p（在 TC-225 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-115 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-280,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「30fps」
 2. 點「4K」
@@ -561,7 +561,7 @@ TC-280,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 90」（30 s × 3）
 步驟 4：按鈕顯示「Enhance ◆ 270」（90 s × 3）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 1440」（480 s × 3）
-步驟 6：按鈕回到「Enhance ◆ 90」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 30fps · 4K（在 TC-224 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-116 [Req: REQ-016]。費率每秒 3 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 90」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 30fps · 4K（在 TC-224 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-116 [Req: REQ-016]。費率每秒 3 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-281,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「60fps」
 2. 點「720p」
@@ -572,7 +572,7 @@ TC-281,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 30」（30 s × 1）
 步驟 4：按鈕顯示「Enhance ◆ 90」（90 s × 1）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 480」（480 s × 1）
-步驟 6：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 60fps · 720p（在 TC-226 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-117 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 60fps · 720p（在 TC-226 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-117 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-282,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「60fps」
 2. 點「1080p」
@@ -583,7 +583,7 @@ TC-282,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 60」（30 s × 2）
 步驟 4：按鈕顯示「Enhance ◆ 180」（90 s × 2）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 960」（480 s × 2）
-步驟 6：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 60fps · 1080p（在 TC-221 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-118 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 60fps · 1080p（在 TC-221 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-118 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-283,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「60fps」
 2. 點「4K」
@@ -594,7 +594,7 @@ TC-283,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 180」（30 s × 6）
 步驟 4：按鈕顯示「Enhance ◆ 540」（90 s × 6）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 2880」（480 s × 6）
-步驟 6：按鈕回到「Enhance ◆ 180」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 60fps · 4K（在 TC-227 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-119 [Req: REQ-016]。費率每秒 6 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 180」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 60fps · 4K（在 TC-227 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-119 [Req: REQ-016]。費率每秒 6 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-284,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「120fps」
 2. 點「720p」
@@ -605,7 +605,7 @@ TC-284,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 30」（30 s × 1）
 步驟 4：按鈕顯示「Enhance ◆ 90」（90 s × 1）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 480」（480 s × 1）
-步驟 6：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 120fps · 720p（在 TC-228 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-120 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 120fps · 720p（在 TC-228 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-120 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-285,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「120fps」
 2. 點「1080p」
@@ -616,7 +616,7 @@ TC-285,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 60」（30 s × 2）
 步驟 4：按鈕顯示「Enhance ◆ 180」（90 s × 2）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 960」（480 s × 2）
-步驟 6：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 120fps · 1080p（在 TC-222 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-121 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 120fps · 1080p（在 TC-222 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-121 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-286,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「120fps」
 2. 點「4K」
@@ -627,7 +627,7 @@ TC-286,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 3：按鈕顯示「Enhance ◆ 240」（30 s × 8）
 步驟 4：按鈕顯示「Enhance ◆ 720」（90 s × 8）
 步驟 5：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 3840」（480 s × 8）
-步驟 6：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 120fps · 4K（在 TC-229 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-122 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 6：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Natural · 120fps · 4K（在 TC-229 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-122 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-287,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「30fps」
@@ -639,7 +639,7 @@ TC-287,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 30」（30 s × 1）
 步驟 5：按鈕顯示「Enhance ◆ 90」（90 s × 1）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 480」（480 s × 1）
-步驟 7：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 30fps · 720p（在 TC-230 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-123 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 30fps · 720p（在 TC-230 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-123 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-288,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「30fps」
@@ -651,7 +651,7 @@ TC-288,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 60」（30 s × 2）
 步驟 5：按鈕顯示「Enhance ◆ 180」（90 s × 2）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 960」（480 s × 2）
-步驟 7：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 30fps · 1080p（在 TC-220 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-124 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 30fps · 1080p（在 TC-220 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-124 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-289,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「30fps」
@@ -663,7 +663,7 @@ TC-289,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 90」（30 s × 3）
 步驟 5：按鈕顯示「Enhance ◆ 270」（90 s × 3）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 1440」（480 s × 3）
-步驟 7：按鈕回到「Enhance ◆ 90」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 30fps · 4K（在 TC-231 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-125 [Req: REQ-016]。費率每秒 3 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 90」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 30fps · 4K（在 TC-231 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-125 [Req: REQ-016]。費率每秒 3 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-290,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「60fps」
@@ -675,7 +675,7 @@ TC-290,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 30」（30 s × 1）
 步驟 5：按鈕顯示「Enhance ◆ 90」（90 s × 1）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 480」（480 s × 1）
-步驟 7：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 60fps · 720p（在 TC-232 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-126 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 60fps · 720p（在 TC-232 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-126 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-291,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「60fps」
@@ -687,7 +687,7 @@ TC-291,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 60」（30 s × 2）
 步驟 5：按鈕顯示「Enhance ◆ 180」（90 s × 2）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 960」（480 s × 2）
-步驟 7：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 60fps · 1080p（在 TC-233 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-127 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 60fps · 1080p（在 TC-233 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-127 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-292,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「60fps」
@@ -699,7 +699,7 @@ TC-292,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 180」（30 s × 6）
 步驟 5：按鈕顯示「Enhance ◆ 540」（90 s × 6）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 2880」（480 s × 6）
-步驟 7：按鈕回到「Enhance ◆ 180」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 60fps · 4K（在 TC-234 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-128 [Req: REQ-016]。費率每秒 6 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 180」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 60fps · 4K（在 TC-234 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-128 [Req: REQ-016]。費率每秒 6 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-293,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「120fps」
@@ -711,7 +711,7 @@ TC-293,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 30」（30 s × 1）
 步驟 5：按鈕顯示「Enhance ◆ 90」（90 s × 1）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 480」（480 s × 1）
-步驟 7：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 120fps · 720p（在 TC-235 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-129 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 30」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 120fps · 720p（在 TC-235 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-129 [Req: REQ-016]。費率每秒 1 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-294,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「120fps」
@@ -723,7 +723,7 @@ TC-294,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 60」（30 s × 2）
 步驟 5：按鈕顯示「Enhance ◆ 180」（90 s × 2）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 960」（480 s × 2）
-步驟 7：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 120fps · 1080p（在 TC-236 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-130 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 120fps · 1080p（在 TC-236 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-130 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-295,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 點「Sharp」
 2. 點「120fps」
@@ -735,7 +735,7 @@ TC-295,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4：按鈕顯示「Enhance ◆ 240」（30 s × 8）
 步驟 5：按鈕顯示「Enhance ◆ 720」（90 s × 8）
 步驟 6：「Selected Length」顯示「08:00」，按鈕顯示「Enhance ◆ 3840」（480 s × 8）
-步驟 7：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 120fps · 4K（在 TC-237 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent 的 TC-VE2-131 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Standard · Sharp · 120fps · 4K（在 TC-237 實際產生）在 30 s、90 s 和 Standard 長度上限的價目表；對應 spec agent v1 的 TC-VE2-131 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-296,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -747,7 +747,7 @@ TC-296,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 60」（30 s × 2）
 步驟 5：按鈕顯示「Enhance ◆ 180」（90 s × 2）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 300」（150 s × 2）
-步驟 7：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 30fps · 720p（在 TC-238 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-132 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 30fps · 720p（在 TC-238 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-132 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-297,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -759,7 +759,7 @@ TC-297,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 120」（30 s × 4）
 步驟 5：按鈕顯示「Enhance ◆ 360」（90 s × 4）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 600」（150 s × 4）
-步驟 7：按鈕回到「Enhance ◆ 120」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 30fps · 1080p（在 TC-219 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-133 [Req: REQ-016]。費率每秒 4 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 120」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 30fps · 1080p（在 TC-219 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-133 [Req: REQ-016]。費率每秒 4 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-298,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -771,7 +771,7 @@ TC-298,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 360」（30 s × 12）
 步驟 5：按鈕顯示「Enhance ◆ 1080」（90 s × 12）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 1800」（150 s × 12）
-步驟 7：按鈕回到「Enhance ◆ 360」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 30fps · 4K（在 TC-239 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-134 [Req: REQ-016]。費率每秒 12 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 360」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 30fps · 4K（在 TC-239 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-134 [Req: REQ-016]。費率每秒 12 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-299,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -783,7 +783,7 @@ TC-299,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 120」（30 s × 4）
 步驟 5：按鈕顯示「Enhance ◆ 360」（90 s × 4）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 600」（150 s × 4）
-步驟 7：按鈕回到「Enhance ◆ 120」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 60fps · 720p（在 TC-240 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-135 [Req: REQ-016]。費率每秒 4 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 120」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 60fps · 720p（在 TC-240 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-135 [Req: REQ-016]。費率每秒 4 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-300,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -795,7 +795,7 @@ TC-300,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 240」（30 s × 8）
 步驟 5：按鈕顯示「Enhance ◆ 720」（90 s × 8）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 1200」（150 s × 8）
-步驟 7：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 60fps · 1080p（在 TC-241 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-136 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 60fps · 1080p（在 TC-241 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-136 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-301,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -807,7 +807,7 @@ TC-301,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 720」（30 s × 24）
 步驟 5：按鈕顯示「Enhance ◆ 2160」（90 s × 24）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 3600」（150 s × 24）
-步驟 7：按鈕回到「Enhance ◆ 720」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 60fps · 4K（在 TC-242 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-137 [Req: REQ-016]。費率每秒 24 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 720」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 60fps · 4K（在 TC-242 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-137 [Req: REQ-016]。費率每秒 24 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-302,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -819,7 +819,7 @@ TC-302,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 240」（30 s × 8）
 步驟 5：按鈕顯示「Enhance ◆ 720」（90 s × 8）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 1200」（150 s × 8）
-步驟 7：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 120fps · 720p（在 TC-243 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-138 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 120fps · 720p（在 TC-243 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-138 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-303,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -831,7 +831,7 @@ TC-303,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 480」（30 s × 16）
 步驟 5：按鈕顯示「Enhance ◆ 1440」（90 s × 16）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 2400」（150 s × 16）
-步驟 7：按鈕回到「Enhance ◆ 480」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 120fps · 1080p（在 TC-244 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-139 [Req: REQ-016]。費率每秒 16 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 480」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 120fps · 1080p（在 TC-244 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-139 [Req: REQ-016]。費率每秒 16 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-304,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -843,7 +843,7 @@ TC-304,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 4 之後：按鈕顯示「Enhance ◆ 1440」（30 s × 48）
 步驟 5：按鈕顯示「Enhance ◆ 4320」（90 s × 48）
 步驟 6：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 7200」（150 s × 48）
-步驟 7：按鈕回到「Enhance ◆ 1440」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 120fps · 4K（在 TC-245 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-140 [Req: REQ-016]。費率每秒 48 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 7：按鈕回到「Enhance ◆ 1440」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Natural · 120fps · 4K（在 TC-245 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-140 [Req: REQ-016]。費率每秒 48 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-305,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -856,7 +856,7 @@ TC-305,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 60」（30 s × 2）
 步驟 6：按鈕顯示「Enhance ◆ 180」（90 s × 2）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 300」（150 s × 2）
-步驟 8：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 30fps · 720p（在 TC-246 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-141 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 60」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 30fps · 720p（在 TC-246 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-141 [Req: REQ-016]。費率每秒 2 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-306,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -869,7 +869,7 @@ TC-306,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 120」（30 s × 4）
 步驟 6：按鈕顯示「Enhance ◆ 360」（90 s × 4）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 600」（150 s × 4）
-步驟 8：按鈕回到「Enhance ◆ 120」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 30fps · 1080p（在 TC-247 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-142 [Req: REQ-016]。費率每秒 4 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 120」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 30fps · 1080p（在 TC-247 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-142 [Req: REQ-016]。費率每秒 4 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-307,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -882,7 +882,7 @@ TC-307,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 360」（30 s × 12）
 步驟 6：按鈕顯示「Enhance ◆ 1080」（90 s × 12）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 1800」（150 s × 12）
-步驟 8：按鈕回到「Enhance ◆ 360」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 30fps · 4K（在 TC-248 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-143 [Req: REQ-016]。費率每秒 12 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 360」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 30fps · 4K（在 TC-248 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-143 [Req: REQ-016]。費率每秒 12 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-308,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -895,7 +895,7 @@ TC-308,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 120」（30 s × 4）
 步驟 6：按鈕顯示「Enhance ◆ 360」（90 s × 4）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 600」（150 s × 4）
-步驟 8：按鈕回到「Enhance ◆ 120」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 60fps · 720p（在 TC-249 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-144 [Req: REQ-016]。費率每秒 4 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 120」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 60fps · 720p（在 TC-249 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-144 [Req: REQ-016]。費率每秒 4 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-309,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -908,7 +908,7 @@ TC-309,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 240」（30 s × 8）
 步驟 6：按鈕顯示「Enhance ◆ 720」（90 s × 8）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 1200」（150 s × 8）
-步驟 8：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 60fps · 1080p（在 TC-250 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-145 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 60fps · 1080p（在 TC-250 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-145 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-310,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -921,7 +921,7 @@ TC-310,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 720」（30 s × 24）
 步驟 6：按鈕顯示「Enhance ◆ 2160」（90 s × 24）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 3600」（150 s × 24）
-步驟 8：按鈕回到「Enhance ◆ 720」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 60fps · 4K（在 TC-251 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-146 [Req: REQ-016]。費率每秒 24 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 720」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 60fps · 4K（在 TC-251 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-146 [Req: REQ-016]。費率每秒 24 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-311,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -934,7 +934,7 @@ TC-311,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 240」（30 s × 8）
 步驟 6：按鈕顯示「Enhance ◆ 720」（90 s × 8）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 1200」（150 s × 8）
-步驟 8：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 120fps · 720p（在 TC-252 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-147 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 240」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 120fps · 720p（在 TC-252 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-147 [Req: REQ-016]。費率每秒 8 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-312,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -947,7 +947,7 @@ TC-312,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 480」（30 s × 16）
 步驟 6：按鈕顯示「Enhance ◆ 1440」（90 s × 16）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 2400」（150 s × 16）
-步驟 8：按鈕回到「Enhance ◆ 480」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 120fps · 1080p（在 TC-253 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-148 [Req: REQ-016]。費率每秒 16 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 480」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 120fps · 1080p（在 TC-253 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-148 [Req: REQ-016]。費率每秒 16 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-313,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 已用 12:30、1080p、30 fps 的影片開啟面板，設定為 Standard / Natural / 30fps / 1080p，選取範圍是預設的 00:00–08:00","1. 把右側把手向左拖，直到「Selected Length」顯示「00:30」
 2. 點「Professional」
@@ -960,14 +960,14 @@ TC-313,點數價格,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 步驟 5 之後：按鈕顯示「Enhance ◆ 1440」（30 s × 48）
 步驟 6：按鈕顯示「Enhance ◆ 4320」（90 s × 48）
 步驟 7：「Selected Length」顯示「02:30」，按鈕顯示「Enhance ◆ 7200」（150 s × 48）
-步驟 8：按鈕回到「Enhance ◆ 1440」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 120fps · 4K（在 TC-254 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent 的 TC-VE2-149 [Req: REQ-016]。費率每秒 48 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
+步驟 8：按鈕回到「Enhance ◆ 1440」，四個選項和費率說明文字都不變",P2,"R-060, R-063, R-065",組合 Professional · Sharp · 120fps · 4K（在 TC-254 實際產生）在 30 s、90 s 和 Professional 長度上限的價目表；對應 spec agent v1 的 TC-VE2-149 [Req: REQ-016]。費率每秒 48 點，取自 ECL 費率表（form 22061491221）。不點 Enhance，不花點數。,未變更,
 TC-090,使用資格與購買,"1. 以 Free 帳號登入（Android 沒有等級切換，等級由帳號決定）
 2. 已開啟面板並載入一支影片","1. 查看 CTA
 2. 點 CTA","步驟 1：CTA 是解鎖 Pro 的按鈕，不顯示價格（例如「Unlock Pro to Enhance」），不是「Unlock Pro+ to Enhance」，下方有「Charge X credits per second」
-步驟 2：開啟單一的「PowerDirector Pro」IAP 頁（沒有 Pro / Pro+ 分頁）",P1,"R-070, R-071",Android 的等級依據 2026-10-07 同事的回饋（spec agent TC-VE2-040、TC-VE2-041）[Req: REQ-008]，比 Design 和 PM 9/24 新；後兩者寫的是 Pro+（現在只適用 iOS）。Android 的確切文案見 Q-25，只記錄不判定。,未變更,
+步驟 2：開啟單一的「PowerDirector Pro」IAP 頁（沒有 Pro / Pro+ 分頁）",P1,"R-070, R-071",Android 的等級依據 2026-10-07 同事的回饋（spec agent v1 TC-VE2-040、TC-VE2-041）[Req: REQ-008]，比 Design 和 PM 9/24 新；後兩者寫的是 Pro+（現在只適用 iOS）。Android 的確切文案見 Q-25，只記錄不判定。,未變更,
 TC-091,使用資格與購買,"1. 以 Pro 帳號登入（Android 沒有等級切換），點數足夠
 2. 已開啟面板並載入一支影片",查看 CTA,"Android 上 Pro 就夠用：CTA 是可以按的「Enhance ◆ <credits>」，顯示價格和「Charge X credits per second」
-沒有解鎖按鈕，也不會出現 IAP 頁",P1,R-070,Spec agent TC-VE2-241（2026-10-07 同事回饋第 8–9 項）[Req: REQ-008]。iOS 的表仍然只有 Pro+；Android 沒有 Pro+（REQ-012）。這一列不會真的送出生成。,未變更,
+沒有解鎖按鈕，也不會出現 IAP 頁",P1,R-070,Spec agent v1 TC-VE2-241（2026-10-07 同事回饋第 8–9 項）[Req: REQ-008]。iOS 的表仍然只有 Pro+；Android 沒有 Pro+（REQ-012）。這一列不會真的送出生成。,未變更,
 TC-093,使用資格與購買,從面板開啟 IAP 頁（TC-090）,"1. 點「Monthly」
 2. 點「Yearly」","只有一頁「PowerDirector Pro」，沒有 Pro / Pro+ 分頁：有年訂閱和月訂閱兩個方案、「Continue」，以及頁尾的「Terms of Service」 「Privacy Policy」 「Restore Purchase」
 點哪個方案就選取哪個方案",P3,R-072,Design 的 IAP_US 畫面（有 Pro / Pro+ 分頁和「Tap to compare」）是 iOS 的頁面；Android 只賣 Free 和 Pro [Req: REQ-012; KP-006]。方案標籤、折扣和價格都是商店的資料，不要判定對錯（KP-042）。Q-7（試用說明那一行）不判定。,未變更,
@@ -982,7 +982,7 @@ TC-095,使用資格與購買,"1. 以 Free 帳號登入（Android 沒有等級切
 3. 在 Google Play 視窗用「Test card, always approves」付款，然後點「Subscribe」
 4. 如果跳出 Google Play 的優惠，點「Not now」","步驟 3：Google Play 視窗顯示「PowerDirector Yearly Subscription」、「Starting today」和「Test card, always approves」
 步驟 4 之後 IAP 頁關閉並回到面板（Android 上不會出現「You're all set」對話框，也不是回到首頁或 Pro 頁）
-點數膠囊裡的餘額已更新，選取範圍和「Sharp」都保留，CTA 顯示「Enhance ◆ <credits>」，在點 CTA 之前不會送出任何東西",P1,"R-074, R-075",需要使用者同意（Google Play 測試卡，不會扣款；見 fixtures.md）。年費方案和優惠那一步（spec agent TC-VE2-042）[Req: REQ-016]。「You're all set」 / 「Your purchase was successful.」（Design 箭頭 3293-13678 / 13679）是 iOS 的對話框 [Req: REQ-012]；「no auto-send」（不自動送出）是 PM C2 [建議]。,未變更,
+點數膠囊裡的餘額已更新，選取範圍和「Sharp」都保留，CTA 顯示「Enhance ◆ <credits>」，在點 CTA 之前不會送出任何東西",P1,"R-074, R-075",需要使用者同意（Google Play 測試卡，不會扣款；見 fixtures.md）。年費方案和優惠那一步（spec agent v1 TC-VE2-042）[Req: REQ-016]。「You're all set」 / 「Your purchase was successful.」（Design 箭頭 3293-13678 / 13679）是 iOS 的對話框 [Req: REQ-012]；「no auto-send」（不自動送出）是 PM C2 [建議]。,未變更,
 TC-096,使用資格與購買,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 點數餘額低於 CTA 的價格（例如 0）
 3. 已開啟面板
@@ -991,7 +991,7 @@ TC-096,使用資格與購買,"1. 以 Pro 帳號登入（Android 沒有等級切�
 TC-320,使用資格與購買,"1. 已從面板開啟 Credit 頁（TC-096），還沒購買也還沒領取
 2. 已記下面板上的選取範圍和各項設定",點 Credit 頁上的 ‹,"回到面板，影片、選取範圍和設定都沒變
 餘額沒有變
-沒有開始上傳，Recent task 也沒有多出卡片",P2,R-073,與 TC-096 一起暫緩（需要餘額不足的帳號）。PM C2 [建議]（spec agent TC-VE2-285）[Req: REQ-021]。TC-098 是領取之後才關閉這一頁。,未變更,REQ-021：沒購買也沒領取就關閉 Credit 頁（spec agent TC-VE2-285）
+沒有開始上傳，Recent task 也沒有多出卡片",P2,R-073,與 TC-096 一起暫緩（需要餘額不足的帳號）。PM C2 [建議]（spec agent v1 TC-VE2-285）[Req: REQ-021]。TC-098 是領取之後才關閉這一頁。,未變更,REQ-021：沒購買也沒領取就關閉 Credit 頁（spec agent v1 TC-VE2-285）
 TC-097,使用資格與購買,"1. 同 TC-096 的設定：已從面板開啟點數頁，並記下餘額
 2. 登入的 Google 帳號是 PowerDirector 在 Google Play 的授權測試人員，購買視窗會出現「Test card, always approves」（不會扣款）
 3. 這次購買已取得使用者同意","1. 點「Buy More」
@@ -1001,7 +1001,7 @@ TC-097,使用資格與購買,"1. 同 TC-096 的設定：已從面板開啟點數
 5. 開啟 My Credits","步驟 3：視窗顯示「500 Credits」、「NT$1190」和「Test card, always approves」
 步驟 4 之後 App 回到面板，影片、起點、終點、「Selected Length」、Mode、風格、fps 和解析度都和原本一樣
 點數膠囊顯示先前記下的餘額 + 500
-步驟 5：My Credits 顯示先前記下的餘額 + 500",P2,R-077,需要使用者同意（Google Play 測試卡，不會扣款；見 fixtures.md）[Req: REQ-015]。500 點的點數包、100 點的加購優惠和精確的餘額（spec agent TC-VE2-044、TC-VE2-045、TC-VE2-272）[Req: REQ-016]。Spec Agent 用同樣方式買了同一個點數包，App 回到的是 My Credits，而不是面板。,未變更,
+步驟 5：My Credits 顯示先前記下的餘額 + 500",P2,R-077,需要使用者同意（Google Play 測試卡，不會扣款；見 fixtures.md）[Req: REQ-015]。500 點的點數包、100 點的加購優惠和精確的餘額（spec agent v1 TC-VE2-044、TC-VE2-045、TC-VE2-272）[Req: REQ-016]。Spec Agent v1 用同樣方式買了同一個點數包，App 回到的是 My Credits，而不是面板。,未變更,
 TC-098,使用資格與購買,"1. 已從面板開啟點數頁（TC-096）
 2. 過去 24 小時內沒有領過每日點數","1. 點「Claim」
 2. 點點數頁上的 ‹","步驟 1 會加上每日點數
@@ -1030,13 +1030,13 @@ TC-111,生成與取消,正在顯示處理中的對話框（TC-110）,點「Cance
 TC-112,生成與取消,正在顯示離開確認對話框（TC-111）,"1. 查看對話框後方的「Enhance」 CTA
 2. 點「Keep Uploading」","步驟 1：對話框後方的 CTA 是灰色的（停用）
 步驟 2：離開確認對話框關閉，處理中的對話框從原本的進度繼續，上傳完成（TC-114）
-步驟 2：在那之前 CTA 都維持停用，也不能再開始第二個任務",P2,R-087,CTA 停用：同事回饋第 11 項，對應 spec agent 的 TC-VE2-234 [Req: REQ-008]。,未變更,
+步驟 2：在那之前 CTA 都維持停用，也不能再開始第二個任務",P2,R-087,CTA 停用：同事回饋第 11 項，對應 spec agent v1 的 TC-VE2-234 [Req: REQ-008]。,未變更,
 TC-113,生成與取消,"1. 全新的任務：在處理中對話框點「Cancel」後，正顯示離開確認對話框
 2. 已記下點「Enhance」前的餘額","1. 點「Leave」
 2. 開啟點數紀錄（Credit 頁的「Details」）","步驟 1：回到面板，選取範圍和設定都還在，「Enhance ◆ <credits>」 CTA 重新變成可以按
 步驟 1：處理停止（Recent task 裡不會出現這個任務的完成結果）
 步驟 1：餘額是先前記下的餘額扣掉價格（點數不退，如同對話框所說）
-步驟 2：這個任務有一筆金額等於價格的「AI Video Enhance」扣款，而且沒有對應的退款紀錄",P1,"R-086, R-088",Q-2：PM §8 寫的是在上傳到達伺服器前取消不扣點也不建立任務；Design 比較新，以 Design 為準。不論有沒有扣點，開單前都要先在裝置上確認，並和使用者討論後再決定。點數紀錄的檢查：spec agent TC-VE2-055 [Req: REQ-016]。,未變更,
+步驟 2：這個任務有一筆金額等於價格的「AI Video Enhance」扣款，而且沒有對應的退款紀錄",P1,"R-086, R-088",Q-2：PM §8 寫的是在上傳到達伺服器前取消不扣點也不建立任務；Design 比較新，以 Design 為準。不論有沒有扣點，開單前都要先在裝置上確認，並和使用者討論後再決定。點數紀錄的檢查：spec agent v1 TC-VE2-055 [Req: REQ-016]。,未變更,
 TC-114,生成與取消,"1. 正在顯示處理中的對話框（TC-110）
 2. 已記下點「Enhance」前的餘額",等上傳完成,"開啟 Recent task，裡面有一張處理中的卡片（縮圖、日期、名稱、「processing...」、「<n> minutes left...」、進度條）
 餘額是先前記下的餘額扣掉 CTA 的價格
@@ -1077,14 +1077,14 @@ TC-140,Recent task,已開啟面板,點面板右上角的 Recent task 圖示,開�
 TC-141,Recent task,從面板開啟 Recent task，裡面有一個處理中的任務,"1. 點 Recent task 上的 ‹
 2. 等到沒有處理中的任務後，再從面板開啟 Recent task（只剩已完成的卡片）
 3. 點 ‹","步驟 1：回到面板
-步驟 3：回到面板",P2,R-114,也測只有已完成卡片的情況（spec agent TC-VE2-238）[Req: REQ-016]。,未變更,
+步驟 3：回到面板",P2,R-114,也測只有已完成卡片的情況（spec agent v1 TC-VE2-238）[Req: REQ-016]。,未變更,
 TC-317,Recent task,"1. 登入一個從沒用過 AI Video Enhance 的帳號（例如從沒付費過的 Free 帳號）
 2. 不可以為了清空清單去刪任務
 3. 已用任一影片開啟面板",點面板上方列的 Recent task 圖示,"開啟 Recent task，沒有任何任務卡片
-畫面顯示「No results found」",P3,"R-207, R-113",這是 spec agent 的使用者在 2026-10-12 認可的實機觀察畫面（spec agent TC-VE2-333，VE-1012-S001-B004，在 iOS 上看到）；Design 沒有畫 Recent task 的空白狀態 [Req: REQ-020]。需要一個沒有 Video Enhance 任務的帳號（見 fixtures）。如有不同，屬於 PM 問題：這條規則在 Design 和 PM 都沒有依據（依 AGENTS.md 2026-11-11 開給 PM）。,未變更,REQ-020：Recent task 的空白狀態（spec agent TC-VE2-333）
+畫面顯示「No results found」",P3,"R-207, R-113",這是 spec agent v1 的使用者在 2026-10-12 認可的實機觀察畫面（spec agent v1 TC-VE2-333，VE-1012-S001-B004，在 iOS 上看到）；Design 沒有畫 Recent task 的空白狀態 [Req: REQ-020]。需要一個沒有 Video Enhance 任務的帳號（見 fixtures）。如有不同，屬於 PM 問題：這條規則在 Design 和 PM 都沒有依據（依 AGENTS.md 2026-11-11 開給 PM）。,未變更,REQ-020：Recent task 的空白狀態（spec agent v1 TC-VE2-333）
 TC-142,Recent task,已開啟 Recent task，裡面有一個還在處理中的任務,"1. 點 Recent task 上的 ⌂
 2. 再次開啟 AI Video Enhance 和它的 Recent task","步驟 1：開啟 Launcher
-步驟 2：任務仍在處理中或已完成（沒有被取消）",P2,R-115,在有任務處理中時操作（spec agent TC-VE2-067）[Req: REQ-016]。,未變更,
+步驟 2：任務仍在處理中或已完成（沒有被取消）",P2,R-115,在有任務處理中時操作（spec agent v1 TC-VE2-067）[Req: REQ-016]。,未變更,
 TC-143,Recent task,已開啟 Recent task，裡面有一張處理中的卡片,"1. 停在 Recent task 等任務完成
 2. 點該卡片上的「View」
 3. 點 Result 上的 ‹
@@ -1097,20 +1097,20 @@ TC-265,Recent task,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 3. 準備螢幕錄影或有時間戳記的碼表","1. 用 00:01 的影片開啟面板（整支影片被選取，維持預設值）
 2. 點「Enhance ◆ <credits>」
 3. 從 Recent task 裡該任務的卡片第一次顯示剩餘時間開始計時
-4. 停在 Recent task，當卡片變成已完成並顯示「View」時停止計時",從步驟 3 到最後一個步驟結束的時間是 1.5 – 2.5 秒（選取長度 1 秒的 1.5 – 2.5 倍）,P3,"R-204, R-111",規格沒有寫：這是依使用者指示採用的公司效能標準，對應 spec agent TC-VE2-221 [Req: REQ-008]。會完整生成一次。,未變更,
+4. 停在 Recent task，當卡片變成已完成並顯示「View」時停止計時",從步驟 3 到最後一個步驟結束的時間是 1.5 – 2.5 秒（選取長度 1 秒的 1.5 – 2.5 倍）,P3,"R-204, R-111",規格沒有寫：這是依使用者指示採用的公司效能標準，對應 spec agent v1 TC-VE2-221 [Req: REQ-008]。會完整生成一次。,未變更,
 TC-266,Recent task,"1. 以 Pro 帳號登入（Android 沒有等級切換），點數足夠
 2. 相簿裡有一支 00:03.2、720p、30 fps 的影片
 3. 準備螢幕錄影或有時間戳記的碼表","1. 用 00:03.2 的影片開啟面板（整支影片被選取，維持預設值）
 2. 點「Enhance ◆ <credits>」
 3. 從 Recent task 裡該任務的卡片第一次顯示剩餘時間開始計時
 4. 點 ⌂ 回到 Launcher
-5. 當完成橫幅「Good news! Your AI Video Enhance task has been completed. Tap here to view your results.」出現時停止計時",從步驟 3 到最後一個步驟結束的時間是 4.8 – 8 秒（選取長度 3.2 秒的 1.5 – 2.5 倍）,P3,"R-204, R-111",規格沒有寫：這是依使用者指示採用的公司效能標準，對應 spec agent TC-VE2-222 [Req: REQ-008]。會完整生成一次。,未變更,
+5. 當完成橫幅「Good news! Your AI Video Enhance task has been completed. Tap here to view your results.」出現時停止計時",從步驟 3 到最後一個步驟結束的時間是 4.8 – 8 秒（選取長度 3.2 秒的 1.5 – 2.5 倍）,P3,"R-204, R-111",規格沒有寫：這是依使用者指示採用的公司效能標準，對應 spec agent v1 TC-VE2-222 [Req: REQ-008]。會完整生成一次。,未變更,
 TC-267,Recent task,"1. 以 Pro 帳號登入（Android 沒有等級切換），點數足夠
 2. 相簿裡有一支 00:30、720p、30 fps 的影片
 3. 準備螢幕錄影或有時間戳記的碼表","1. 用 00:30 的影片開啟面板（整支影片被選取，維持預設值）
 2. 點「Enhance ◆ <credits>」
 3. 從 Recent task 裡該任務的卡片第一次顯示剩餘時間開始計時
-4. 以最先看到的為準停止計時：卡片變成已完成，或出現完成橫幅或通知",從步驟 3 到最後一個步驟結束的時間是 45 – 75 秒（選取長度 30 秒的 1.5 – 2.5 倍）,P3,"R-204, R-111",規格沒有寫：這是依使用者指示採用的公司效能標準，對應 spec agent TC-VE2-223 [Req: REQ-008]。會完整生成一次。,未變更,
+4. 以最先看到的為準停止計時：卡片變成已完成，或出現完成橫幅或通知",從步驟 3 到最後一個步驟結束的時間是 45 – 75 秒（選取長度 30 秒的 1.5 – 2.5 倍）,P3,"R-204, R-111",規格沒有寫：這是依使用者指示採用的公司效能標準，對應 spec agent v1 TC-VE2-223 [Req: REQ-008]。會完整生成一次。,未變更,
 TC-144,Recent task,已開啟 Recent task，裡面有一個已完成的任務,點「Manage」,開啟管理已儲存任務的頁面（可以選取、下載或刪除任務）,P3,R-116,Q-8：規格沒有寫 Manage 會開啟什麼；記錄實際的行為。,未變更,
 TC-268,Recent task,"1. Recent task 裡有一個已完成的 Video Enhance 任務，完成時間至少是 2 天前（這次測試最久能等的時間）
 2. 先記下它的日期和名稱","1. 從最近使用的 App 把 PowerDirector 滑掉關閉
@@ -1118,7 +1118,7 @@ TC-268,Recent task,"1. Recent task 裡有一個已完成的 Video Enhance 任務
 3. 閱讀上方提示
 4. 點先前記下的那個任務卡片上的「View」","步驟 2 列出先前記下的任務，狀態是已完成，並顯示日期和名稱
 步驟 3 提示是「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」
-步驟 4 開啟它的 Result 並播放影片",P3,"R-198, R-110",Spec agent TC-VE2-077 [Req: REQ-008]。一年的保存期限本身（R-117）要向 RD 確認，不在這次測試中驗證；執行時記錄該任務的天數。,未變更,
+步驟 4 開啟它的 Result 並播放影片",P3,"R-198, R-110",Spec agent v1 TC-VE2-077 [Req: REQ-008]。一年的保存期限本身（R-117）要向 RD 確認，不在這次測試中驗證；執行時記錄該任務的天數。,未變更,
 TC-150,結果頁,已開啟某個已完成任務的 Result（TC-143）,"1. 點播放
 2. 再點同一個按鈕（暫停）
 3. 等 3 秒
@@ -1127,12 +1127,12 @@ TC-150,結果頁,已開啟某個已完成任務的 Result（TC-143）,"1. 點播
 步驟 1 播放結果
 步驟 2 暫停，到步驟 3 結束為止時間和畫面都維持不動
 步驟 4：時間和畫面跟著滑桿往後走
-步驟 5：時間和畫面跟著滑桿回到前面",P1,"R-120, R-201",PM 的「Edit More」是較舊的版本（D3 [衝突]：「Enhance More」）。暫停：spec agent TC-VE2-168（通用播放器規則，Design 沒有畫）[Req: REQ-008]。,未變更,
+步驟 5：時間和畫面跟著滑桿回到前面",P1,"R-120, R-201",PM 的「Edit More」是較舊的版本（D3 [衝突]：「Enhance More」）。暫停：spec agent v1 TC-VE2-168（通用播放器規則，Design 沒有畫）[Req: REQ-008]。,未變更,
 TC-151,結果頁,已開啟 Result,"1. 點「Original」
 2. 把滑桿拖到 00:02 並暫停
 3. 點「Result」
 4. 把滑桿拖到 00:02 並暫停","「Original」顯示原始影片，「Result」顯示增強後的影片
-兩邊在 00:02 的畫面看得出差異（Result 比較清晰或乾淨）",P2,R-121,比較同一時間點的畫面（spec agent TC-VE2-166）[Req: REQ-016]。,未變更,
+兩邊在 00:02 的畫面看得出差異（Result 比較清晰或乾淨）",P2,R-121,比較同一時間點的畫面（spec agent v1 TC-VE2-166）[Req: REQ-016]。,未變更,
 TC-152,結果頁,已開啟 TC-110 那個任務的結果頁（來源為 01:30、1080p、30 fps 的影片；設定為 Standard、Natural、30fps、1080p）,"1. 點「Save Result」
 2. 讀取儲存檔案的解析度和幀率（相簿的詳細資訊，或用 adb 拉出檔案，在電腦上用 ffprobe 讀取）
 3. 在 PowerDirector 開一個新專案，素材選取畫面切到「All」
@@ -1140,7 +1140,7 @@ TC-152,結果頁,已開啟 TC-110 那個任務的結果頁（來源為 01:30、1
 5. 播放時間軸","10 s 內跳出提示「Saved to your device」
 增強後的影片是手機相簿（Google Photos / Files › Movies 或 DCIM）裡的一個新檔案，長度 01:30、1920 × 1080、30 fps（和面板上選的值一致），原始影片仍在、沒有被改動
 素材選取畫面的「All」裡找得到它
-可以加到時間軸並正常播放",P1,"R-122, R-194",提示文字為 PM D3 [建議]。步驟 3–5：同事回饋第 14 項，對應 spec agent 的 TC-VE2-236 [Req: REQ-008]。這裡用的是 1080p 來源的預設值；四項設定的每種組合都在「Setting combinations」各列中產生（REQ-008）。,未變更,
+可以加到時間軸並正常播放",P1,"R-122, R-194",提示文字為 PM D3 [建議]。步驟 3–5：同事回饋第 14 項，對應 spec agent v1 的 TC-VE2-236 [Req: REQ-008]。這裡用的是 1080p 來源的預設值；四項設定的每種組合都在「Setting combinations」各列中產生（REQ-008）。,未變更,
 TC-153,結果頁,已開啟從 Add Media 開始的任務的結果頁,點「Add to Timeline」,"開啟一個新專案，時間軸上放的是增強後的影片
 沒有改動任何既有專案，相簿裡的原始影片也維持不變",P1,"R-123, R-126",,未變更,
 TC-314,結果頁,"1. 以 Pro 帳號登入（Android 沒有等級切換）
@@ -1150,7 +1150,7 @@ TC-314,結果頁,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 3. 等任務完成後點「View」
 4. 點「Add to Timeline」
 5. 回到專案列表，開啟那個已儲存的專案","步驟 4：開啟一個新專案，時間軸上是增強後的影片
-步驟 5：已儲存的專案仍是原本的片段，位置和長度都一樣（沒有換成增強後的影片）",P2,"R-123, R-126",專案裡已經用了這支來源影片（spec agent TC-VE2-065）[Req: REQ-016]。Q-11（時間軸入口的取代行為）不適用：這個任務是從 Add Media 開始的。需完整產生一次影片。,未變更,
+步驟 5：已儲存的專案仍是原本的片段，位置和長度都一樣（沒有換成增強後的影片）",P2,"R-123, R-126",專案裡已經用了這支來源影片（spec agent v1 TC-VE2-065）[Req: REQ-016]。Q-11（時間軸入口的取代行為）不適用：這個任務是從 Add Media 開始的。需完整產生一次影片。,未變更,
 TC-154,結果頁,已開啟 Result,點「Enhance More」,開啟 Add Media，可以選下一支影片,P2,R-124,,未變更,
 TC-155,結果頁,從 Recent task 的任務卡片開啟結果頁,點結果頁上的 ‹,回到 Recent task 畫面,P3,R-125,Q-9：規格沒有畫箭頭，先假設是回到上一頁。,未變更,
 TC-223,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 4 點
@@ -1175,7 +1175,7 @@ TC-223,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1280 × 720、30 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_720p_30fps）；對應 spec agent 的 TC-VE2-185（產生）和 TC-VE2-114（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_720p_30fps）；對應 spec agent v1 的 TC-VE2-185（產生）和 TC-VE2-114（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。,未變更,
 TC-225,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 8 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1198,7 +1198,7 @@ TC-225,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1920 × 1080、30 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_1080p_30fps）；對應 spec agent 的 TC-VE2-186（產生）和 TC-VE2-115（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent 的 TC-VE2-186（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_1080p_30fps）；對應 spec agent v1 的 TC-VE2-186（產生）和 TC-VE2-115（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent v1 的 TC-VE2-186（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-224,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 12 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1221,7 +1221,7 @@ TC-224,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、3840 × 2160、30 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 12 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 3 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_4k_30fps）；對應 spec agent 的 TC-VE2-187（產生）和 TC-VE2-116（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 12 點。處理時間：對應 spec agent 的 TC-VE2-187（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 12 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 3 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_4k_30fps）；對應 spec agent v1 的 TC-VE2-187（產生）和 TC-VE2-116（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 12 點。處理時間：對應 spec agent v1 的 TC-VE2-187（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-226,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 4 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1244,7 +1244,7 @@ TC-226,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1280 × 720、60 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_720p_60fps）；對應 spec agent 的 TC-VE2-188（產生）和 TC-VE2-117（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent 的 TC-VE2-188（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_720p_60fps）；對應 spec agent v1 的 TC-VE2-188（產生）和 TC-VE2-117（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent v1 的 TC-VE2-188（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-221,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 8 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1268,7 +1268,7 @@ TC-221,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1920 × 1080、60 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_1080p_60fps）；對應 spec agent 的 TC-VE2-189（產生）和 TC-VE2-118（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent 的 TC-VE2-189（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_1080p_60fps）；對應 spec agent v1 的 TC-VE2-189（產生）和 TC-VE2-118（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent v1 的 TC-VE2-189（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-227,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 24 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1292,7 +1292,7 @@ TC-227,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、3840 × 2160、60 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 24 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 6 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_4k_60fps）；對應 spec agent 的 TC-VE2-190（產生）和 TC-VE2-119（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 24 點。處理時間：對應 spec agent 的 TC-VE2-190（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 24 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 6 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_4k_60fps）；對應 spec agent v1 的 TC-VE2-190（產生）和 TC-VE2-119（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 24 點。處理時間：對應 spec agent v1 的 TC-VE2-190（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-228,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 4 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1315,7 +1315,7 @@ TC-228,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1280 × 720、120 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_720p_120fps）；對應 spec agent 的 TC-VE2-191（產生）和 TC-VE2-120（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent 的 TC-VE2-191（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_720p_120fps）；對應 spec agent v1 的 TC-VE2-191（產生）和 TC-VE2-120（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent v1 的 TC-VE2-191（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-222,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 8 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1339,7 +1339,7 @@ TC-222,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1920 × 1080、120 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_1080p_120fps）；對應 spec agent 的 TC-VE2-192（產生）和 TC-VE2-121（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent 的 TC-VE2-192（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_1080p_120fps）；對應 spec agent v1 的 TC-VE2-192（產生）和 TC-VE2-121（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent v1 的 TC-VE2-192（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-229,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 32 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1363,7 +1363,7 @@ TC-229,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、3840 × 2160、120 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 32 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_4k_120fps）；對應 spec agent 的 TC-VE2-193（產生）和 TC-VE2-122（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 32 點。處理時間：對應 spec agent 的 TC-VE2-193（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 32 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_natural_4k_120fps）；對應 spec agent v1 的 TC-VE2-193（產生）和 TC-VE2-122（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 32 點。處理時間：對應 spec agent v1 的 TC-VE2-193（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-230,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 4 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1386,7 +1386,7 @@ TC-230,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1280 × 720、30 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_720p_30fps）；對應 spec agent 的 TC-VE2-194（產生）和 TC-VE2-123（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent 的 TC-VE2-194（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_720p_30fps）；對應 spec agent v1 的 TC-VE2-194（產生）和 TC-VE2-123（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent v1 的 TC-VE2-194（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-220,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 8 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1410,7 +1410,7 @@ TC-220,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1920 × 1080、30 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_1080p_30fps）；對應 spec agent 的 TC-VE2-195（產生）和 TC-VE2-124（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent 的 TC-VE2-195（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_1080p_30fps）；對應 spec agent v1 的 TC-VE2-195（產生）和 TC-VE2-124（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent v1 的 TC-VE2-195（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-231,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 12 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1434,7 +1434,7 @@ TC-231,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、3840 × 2160、30 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 12 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 3 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_4k_30fps）；對應 spec agent 的 TC-VE2-196（產生）和 TC-VE2-125（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 12 點。處理時間：對應 spec agent 的 TC-VE2-196（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 12 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 3 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_4k_30fps）；對應 spec agent v1 的 TC-VE2-196（產生）和 TC-VE2-125（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 12 點。處理時間：對應 spec agent v1 的 TC-VE2-196（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-232,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 4 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1458,7 +1458,7 @@ TC-232,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1280 × 720、60 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_720p_60fps）；對應 spec agent 的 TC-VE2-197（產生）和 TC-VE2-126（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent 的 TC-VE2-197（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_720p_60fps）；對應 spec agent v1 的 TC-VE2-197（產生）和 TC-VE2-126（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent v1 的 TC-VE2-197（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-233,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 8 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1483,7 +1483,7 @@ TC-233,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1920 × 1080、60 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_1080p_60fps）；對應 spec agent 的 TC-VE2-198（產生）和 TC-VE2-127（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent 的 TC-VE2-198（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_1080p_60fps）；對應 spec agent v1 的 TC-VE2-198（產生）和 TC-VE2-127（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent v1 的 TC-VE2-198（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-234,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 24 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1508,7 +1508,7 @@ TC-234,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、3840 × 2160、60 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 24 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 6 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_4k_60fps）；對應 spec agent 的 TC-VE2-199（產生）和 TC-VE2-128（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 24 點。處理時間：對應 spec agent 的 TC-VE2-199（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 24 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 6 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_4k_60fps）；對應 spec agent v1 的 TC-VE2-199（產生）和 TC-VE2-128（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 24 點。處理時間：對應 spec agent v1 的 TC-VE2-199（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-235,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 4 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1532,7 +1532,7 @@ TC-235,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1280 × 720、120 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_720p_120fps）；對應 spec agent 的 TC-VE2-200（產生）和 TC-VE2-129（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent 的 TC-VE2-200（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 4 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 1 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_720p_120fps）；對應 spec agent v1 的 TC-VE2-200（產生）和 TC-VE2-129（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 4 點。處理時間：對應 spec agent v1 的 TC-VE2-200（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-236,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 8 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1557,7 +1557,7 @@ TC-236,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1920 × 1080、120 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_1080p_120fps）；對應 spec agent 的 TC-VE2-201（產生）和 TC-VE2-130（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent 的 TC-VE2-201（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_1080p_120fps）；對應 spec agent v1 的 TC-VE2-201（產生）和 TC-VE2-130（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent v1 的 TC-VE2-201（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-237,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 32 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1582,7 +1582,7 @@ TC-237,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比「Original」畫質有提升（「Great quality」），而且畫面更銳利清晰（「Moderate enhancement for a sharp, clear image」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、3840 × 2160、120 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 32 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_4k_120fps）；對應 spec agent 的 TC-VE2-202（產生）和 TC-VE2-131（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 32 點。處理時間：對應 spec agent 的 TC-VE2-202（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 32 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_std_hd_4k_120fps）；對應 spec agent v1 的 TC-VE2-202（產生）和 TC-VE2-131（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 32 點。處理時間：對應 spec agent v1 的 TC-VE2-202（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-238,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 8 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用 3.2 s 的影片開啟設定面板（選取整支影片）
@@ -1605,7 +1605,7 @@ TC-238,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」的細節比 Standard 的結果更豐富（「Maximum detail」），而且增強幅度較輕、看起來自然（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 點「Save Result」會顯示「Saved to your device」
 儲存的影片長度 3.2 s、1280 × 720、30 fps
-點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_720p_30fps）；對應 spec agent 的 TC-VE2-203（產生）和 TC-VE2-132（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent 的 TC-VE2-203（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數紀錄最新的一筆是扣款「AI Video Enhance」，共 8 點",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，出自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_720p_30fps）；對應 spec agent v1 的 TC-VE2-203（產生）和 TC-VE2-132（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。完整產生一次，花 8 點。處理時間：對應 spec agent v1 的 TC-VE2-203（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-219,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 16 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1629,7 +1629,7 @@ TC-219,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且增強幅度較輕、看起來更貼近真實（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1920 × 1080、30 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 4 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_1080p_30fps）；對應 spec agent 的 TC-VE2-204（產生）和 TC-VE2-133（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 16 credits。處理時間：對應 spec agent 的 TC-VE2-204（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204",組合：Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 4 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_1080p_30fps）；對應 spec agent v1 的 TC-VE2-204（產生）和 TC-VE2-133（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 16 credits。處理時間：對應 spec agent v1 的 TC-VE2-204（公司效能標準，規格沒有寫）[Req: REQ-016]。,未變更,
 TC-239,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 48 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1653,7 +1653,7 @@ TC-239,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且增強幅度較輕、看起來更貼近真實（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、3840 × 2160、30 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 48 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 12 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_4k_30fps）；對應 spec agent 的 TC-VE2-205（產生）和 TC-VE2-134（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 48 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 48 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 12 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_4k_30fps）；對應 spec agent v1 的 TC-VE2-205（產生）和 TC-VE2-134（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 48 credits。,未變更,
 TC-240,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 16 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1677,7 +1677,7 @@ TC-240,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且增強幅度較輕、看起來更貼近真實（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1280 × 720、60 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 4 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_720p_60fps）；對應 spec agent 的 TC-VE2-206（產生）和 TC-VE2-135（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 16 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 4 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_720p_60fps）；對應 spec agent v1 的 TC-VE2-206（產生）和 TC-VE2-135（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 16 credits。,未變更,
 TC-241,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 32 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1702,7 +1702,7 @@ TC-241,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且增強幅度較輕、看起來更貼近真實（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1920 × 1080、60 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_1080p_60fps）；對應 spec agent 的 TC-VE2-207（產生）和 TC-VE2-136（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 32 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_1080p_60fps）；對應 spec agent v1 的 TC-VE2-207（產生）和 TC-VE2-136（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 32 credits。,未變更,
 TC-242,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 96 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1727,7 +1727,7 @@ TC-242,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且增強幅度較輕、看起來更貼近真實（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、3840 × 2160、60 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 96 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 24 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_4k_60fps）；對應 spec agent 的 TC-VE2-208（產生）和 TC-VE2-137（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 96 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 96 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 24 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_4k_60fps）；對應 spec agent v1 的 TC-VE2-208（產生）和 TC-VE2-137（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 96 credits。,未變更,
 TC-243,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 32 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1751,7 +1751,7 @@ TC-243,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且增強幅度較輕、看起來更貼近真實（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1280 × 720、120 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_720p_120fps）；對應 spec agent 的 TC-VE2-209（產生）和 TC-VE2-138（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 32 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_720p_120fps）；對應 spec agent v1 的 TC-VE2-209（產生）和 TC-VE2-138（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 32 credits。,未變更,
 TC-244,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 64 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1776,7 +1776,7 @@ TC-244,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且增強幅度較輕、看起來更貼近真實（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1920 × 1080、120 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 64 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 16 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_1080p_120fps）；對應 spec agent 的 TC-VE2-210（產生）和 TC-VE2-139（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 64 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 64 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 16 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_1080p_120fps）；對應 spec agent v1 的 TC-VE2-210（產生）和 TC-VE2-139（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 64 credits。,未變更,
 TC-245,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 192 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1801,7 +1801,7 @@ TC-245,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且增強幅度較輕、看起來更貼近真實（「Lighter enhancement with fewer artifacts, for a more realistic look」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、3840 × 2160、120 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 192 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 48 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_4k_120fps）；對應 spec agent 的 TC-VE2-211（產生）和 TC-VE2-140（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 192 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 192 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 48 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_natural_4k_120fps）；對應 spec agent v1 的 TC-VE2-211（產生）和 TC-VE2-140（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 192 credits。,未變更,
 TC-246,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 8 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1825,7 +1825,7 @@ TC-246,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1280 × 720、30 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_720p_30fps）；對應 spec agent 的 TC-VE2-212（產生）和 TC-VE2-141（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 8 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 2 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_720p_30fps）；對應 spec agent v1 的 TC-VE2-212（產生）和 TC-VE2-141（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 8 credits。,未變更,
 TC-247,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 16 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1850,7 +1850,7 @@ TC-247,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1920 × 1080、30 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 4 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_1080p_30fps）；對應 spec agent 的 TC-VE2-213（產生）和 TC-VE2-142（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 16 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 4 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_1080p_30fps）；對應 spec agent v1 的 TC-VE2-213（產生）和 TC-VE2-142（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 16 credits。,未變更,
 TC-248,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 48 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1875,7 +1875,7 @@ TC-248,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、3840 × 2160、30 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 48 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 12 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_4k_30fps）；對應 spec agent 的 TC-VE2-214（產生）和 TC-VE2-143（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 48 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 48 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 12 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_4k_30fps）；對應 spec agent v1 的 TC-VE2-214（產生）和 TC-VE2-143（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 48 credits。,未變更,
 TC-249,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 16 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1900,7 +1900,7 @@ TC-249,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1280 × 720、60 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 4 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_720p_60fps）；對應 spec agent 的 TC-VE2-215（產生）和 TC-VE2-144（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 16 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 4 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_720p_60fps）；對應 spec agent v1 的 TC-VE2-215（產生）和 TC-VE2-144（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 16 credits。,未變更,
 TC-250,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 32 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1926,7 +1926,7 @@ TC-250,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1920 × 1080、60 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_1080p_60fps）；對應 spec agent 的 TC-VE2-216（產生）和 TC-VE2-145（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 32 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_1080p_60fps）；對應 spec agent v1 的 TC-VE2-216（產生）和 TC-VE2-145（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 32 credits。,未變更,
 TC-251,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 96 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1952,7 +1952,7 @@ TC-251,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、3840 × 2160、60 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 96 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 24 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_4k_60fps）；對應 spec agent 的 TC-VE2-217（產生）和 TC-VE2-146（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 96 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 96 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 24 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_4k_60fps）；對應 spec agent v1 的 TC-VE2-217（產生）和 TC-VE2-146（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 96 credits。,未變更,
 TC-252,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開關），點數至少 32 點
 2. 相簿裡有一支 00:03.2（3.2 s）、720p、30 fps 的橫式影片（為測試另外製作，所有組合列都用同一支）
 3. 先記下目前的點數餘額，以及點數紀錄裡最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -1977,7 +1977,7 @@ TC-252,設定組合,"1. 以 Pro 帳號登入（Android 沒有切換方案的開�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1280 × 720、120 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_720p_120fps）；對應 spec agent 的 TC-VE2-218（產生）和 TC-VE2-147（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 32 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=720p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 8 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_720p_120fps）；對應 spec agent v1 的 TC-VE2-218（產生）和 TC-VE2-147（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 32 credits。,未變更,
 TC-253,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 64 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -2003,7 +2003,7 @@ TC-253,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、1920 × 1080、120 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 64 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 16 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_1080p_120fps）；對應 spec agent 的 TC-VE2-219（產生）和 TC-VE2-148（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 64 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 64 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=1080p（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 16 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_1080p_120fps）；對應 spec agent v1 的 TC-VE2-219（產生）和 TC-VE2-148（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 64 credits。,未變更,
 TC-254,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），至少有 192 credits
 2. 相簿裡有一支 00:03.2（3.2 秒）、720p、30 fps 的橫式影片（為測試製作，所有組合列都用同一支）
 3. 先記下目前的餘額和點數記錄中最新的一筆","1. 用這支 3.2 秒的影片開啟面板（整支影片都選取）
@@ -2029,21 +2029,21 @@ TC-254,設定組合,"1. 以 Pro 帳號登入（Android 沒有等級切換），�
 「Result」比 Standard 的結果更細緻（「Maximum detail」），而且畫面更銳利清楚（「Moderate enhancement for a sharp, clear image」）
 「Save Result」顯示「Saved to your device」
 儲存的影片長 3.2 秒、3840 × 2160、120 fps
-點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 192 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 48 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_4k_120fps）；對應 spec agent 的 TC-VE2-220（產生）和 TC-VE2-149（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 192 credits。,未變更,
+點數記錄最新一筆是一筆「AI Video Enhance」扣款，共 192 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203",組合：Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=4K（`### Combinations`，analysis pass 10）[Req: REQ-008]。費率每秒 48 點，取自 ECL 費率表（form 22061491221，action genvideo_1_sec_byteplus_pro_hd_4k_120fps）；對應 spec agent v1 的 TC-VE2-220（產生）和 TC-VE2-149（價格顯示）。點數數字必須完全一致。若這個組合的選項在畫面上是灰色的（Q-6），記為 Blocked --as question。需完整產生一次影片，花 192 credits。,未變更,
 TC-160,時間軸入口,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 專案裡有一段 05:00 的片段
 3. 已從片段工具列對它開啟面板","1. 點「Professional」
 2. 把右側把手往左拖，直到「Selected Length」顯示「02:20」
 3. 再點一次「Professional」","步驟 1：「Professional」外觀正常
 步驟 1：跳出 toast「Professional supports clips up to 2:30. Shorten your selection to switch.」約 3 秒，Mode 維持 Standard，選取長度仍是 05:00
-步驟 3：切換成「Professional」，不會跳 toast，選取長度維持 02:20",P2,"R-057, R-052, R-053",Q-10：draft B1-1 ⑦ 把這個 chip 設成不能按，並顯示「Professional mode supports clips up to 2m 30s. Split the clip to use it.」；要在手機上確認後與使用者決定。spec agent 的 TC-VE2-269 引用的是 PM 9/29 的 toast；Design 的文字較新。,未變更,
+步驟 3：切換成「Professional」，不會跳 toast，選取長度維持 02:20",P2,"R-057, R-052, R-053",Q-10：draft B1-1 ⑦ 把這個 chip 設成不能按，並顯示「Professional mode supports clips up to 2m 30s. Split the clip to use it.」；要在手機上確認後與使用者決定。spec agent v1 的 TC-VE2-269 引用的是 PM 9/29 的 toast；Design 的文字較新。,未變更,
 TC-276,時間軸入口,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 有一個專案，裡面有一段 06:00 的片段（ve-0600-1080p30）
 3. 已從片段工具列對它開啟面板","1. 把選取範圍裁成 00:30–05:30（「05:00」）
 2. 點「Professional」
 3. 把右側把手向左拖到 02:50（「02:20」）
 4. 點「Professional」","步驟 2：跳出 toast「Professional supports clips up to 2:30. Shorten your selection to switch.」約 3 秒，Mode 維持「Standard」，選取範圍維持 00:30–05:30
-步驟 4：切到「Professional」，沒有 toast，選取範圍維持 00:30–02:50",P3,"R-057, R-052, R-053",時間軸片段的選取範圍從 00:00 之後開始（spec agent TC-VE2-269）[Req: REQ-016]。Q-10 同 TC-160。需要 ve-0600-1080p30。,未變更,
+步驟 4：切到「Professional」，沒有 toast，選取範圍維持 00:30–02:50",P3,"R-057, R-052, R-053",時間軸片段的選取範圍從 00:00 之後開始（spec agent v1 TC-VE2-269）[Req: REQ-016]。Q-10 同 TC-160。需要 ve-0600-1080p30。,未變更,
 TC-161,時間軸入口,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 專案裡有一段 10:00 的片段","1. 點選該片段
 2. 點片段工具列上的「AI Video Enhance」","面板不會開啟
@@ -2054,20 +2054,20 @@ TC-162,時間軸入口,"1. 以 Pro 帳號登入（Android 沒有等級切換）
 2. 留在編輯器，等到任務完成","上傳對話框和 Recent task 的流程與主流程相同
 任務完成後，時間軸上的片段會在原位置換成處理後的結果，並顯示「Applied Video Enhance」
 片段前後兩端的轉場都還在
-片段的聲音和音樂軌的播放都和原來一樣",P2,"R-131, R-130",PM-only：還沒有 Design frame（pm-timeline 397:1888；通知的形式未定，D4 提議用 3 秒的 toast「Video Enhance applied」）。Q-11：Design 的備註寫結果永遠不會取代原片段。轉場和音訊要保留：PM D4 [建議]「位置、轉場、音訊保留」（spec agent TC-VE2-298）[Req: REQ-021]。,未變更,REQ-021：貼回後轉場和音訊都保留（spec agent TC-VE2-298）
+片段的聲音和音樂軌的播放都和原來一樣",P2,"R-131, R-130",PM-only：還沒有 Design frame（pm-timeline 397:1888；通知的形式未定，D4 提議用 3 秒的 toast「Video Enhance applied」）。Q-11：Design 的備註寫結果永遠不會取代原片段。轉場和音訊要保留：PM D4 [建議]「位置、轉場、音訊保留」（spec agent v1 TC-VE2-298）[Req: REQ-021]。,未變更,REQ-021：貼回後轉場和音訊都保留（spec agent v1 TC-VE2-298）
 TC-163,時間軸入口,從片段工具列開啟面板，目前沒有任務在跑,點面板頂端列的 ‹,回到編輯器，專案和片段都沒有改變,P2,R-133,,未變更,
 TC-164,時間軸入口,時間軸上有一個任務正在處理（TC-162 的設定）,"1. 從時間軸刪除該片段
 2. 等到任務完成","不會有任何內容貼進專案
 結果會出現在 Recent task",P3,R-132,PM D4 [建議]（Gap 10）。,未變更,
 TC-318,時間軸入口,時間軸上有一個任務正在處理（TC-162 的設定）,"1. 把時間軸上那段片段的結尾剪掉 5 秒
 2. 等到任務完成","專案裡沒有貼入任何東西：剪過的片段維持原樣
-結果在 Recent task 裡",P3,R-132,TC-164 的對照案例，改成修改片段（spec agent TC-VE2-300）[Req: REQ-021]。PM D4 [建議]（提議）：有差異就向 PM 提問。PM-only：還沒有 Design frame（Q-11）。會用掉一次 00:30 的任務。,未變更,REQ-021：片段被修改後不貼回（spec agent TC-VE2-300）
+結果在 Recent task 裡",P3,R-132,TC-164 的對照案例，改成修改片段（spec agent v1 TC-VE2-300）[Req: REQ-021]。PM D4 [建議]（提議）：有差異就向 PM 提問。PM-only：還沒有 Design frame（Q-11）。會用掉一次 00:30 的任務。,未變更,REQ-021：片段被修改後不貼回（spec agent v1 TC-VE2-300）
 TC-319,時間軸入口,時間軸上有一個任務正在處理（TC-162 的設定）,"1. 離開編輯器回到 Launcher（專案會關閉）
 2. 等到任務完成
 3. 再打開這個專案","步驟 3：專案裡沒有貼入任何東西：原本的片段還在
-結果在 Recent task 裡",P3,R-132,TC-164 的對照案例，改成關閉專案（spec agent TC-VE2-301）[Req: REQ-021]。PM D4 [建議]（提議）：有差異就向 PM 提問。PM-only：還沒有 Design frame（Q-11）。會用掉一次 00:30 的任務。,未變更,REQ-021：專案關閉後不貼回（spec agent TC-VE2-301）
+結果在 Recent task 裡",P3,R-132,TC-164 的對照案例，改成關閉專案（spec agent v1 TC-VE2-301）[Req: REQ-021]。PM D4 [建議]（提議）：有差異就向 PM 提問。PM-only：還沒有 Design frame（Q-11）。會用掉一次 00:30 的任務。,未變更,REQ-021：專案關閉後不貼回（spec agent v1 TC-VE2-301）
 TC-165,時間軸入口,已開啟一個從時間軸啟動的任務結果,點「Add to Timeline」,開啟原本的專案（不會建立新專案）,P3,R-134,PM D4 [建議]；與 Design 的「Add to Timeline → 開新 timeline」不一致（Q-11）。,未變更,
-TC-170,失敗與退款,有一個在伺服器端失敗的 Video Enhance 任務,開啟 Recent task,失敗任務的卡片顯示「Error」縮圖和「View Details」（沒有 Retry）,P1,R-140,暫緩：需要先有可重現失敗的條件（目前不知道 Video Enhance 有沒有故障開關，要問 RD）。spec agent 的做法之一（TC-VE2-173，[Req: REQ-008]）：拿一支會被內容審核擋下的影片（NSFW 測試相簿）只試一次。,未變更,
+TC-170,失敗與退款,有一個在伺服器端失敗的 Video Enhance 任務,開啟 Recent task,失敗任務的卡片顯示「Error」縮圖和「View Details」（沒有 Retry）,P1,R-140,暫緩：需要先有可重現失敗的條件（目前不知道 Video Enhance 有沒有故障開關，要問 RD）。spec agent v1 的做法之一（TC-VE2-173，[Req: REQ-008]）：拿一支會被內容審核擋下的影片（NSFW 測試相簿）只試一次。,未變更,
 TC-171,失敗與退款,Recent task 裡有一張失敗的卡片（TC-170）,"1. 點「View Details」
 2. 點「OK」","第 1 步顯示「An Error Has Occurred」／「Credits have been refunded.」／「The server may be busy. Please try again later or use a different video.」，並附「OK」按鈕
 第 2 步關閉視窗，畫面停留在 Recent task",P1,"R-141, R-191",與 TC-170 一併暫緩。走 Design 箭頭 3393-18071（Recent 的「View Details」→ 對話框）。,未變更,
@@ -2093,7 +2093,7 @@ TC-210,系統返回鍵,「An Error Has Occurred」對話框顯示中,按系統�
 TC-211,系統返回鍵,正在顯示「Turn on notifications」對話框（同 TC-118 的設定）,按系統返回鍵,對話框關閉，效果同按「Later」,P3,"R-095, R-190",Q-20（假設）。這是只有 PM 有畫的畫面。,未變更,
 TC-212,系統返回鍵,從面板開啟全螢幕預覽,按系統返回鍵,全螢幕預覽關閉，回到面板，內容不變,P3,"R-027, R-190",,未變更,
 TC-213,系統返回鍵,從片段工具列開啟面板，目前沒有任務在跑,按系統返回鍵,回到編輯器，專案不變（與 ‹ 相同）,P2,"R-133, R-190",,未變更,
-TC-321,MUI 多國語系,"1. 受測 build 的 APK 在 `~/.casebook/android/apks/<build>/`（就是這次 run 安裝的那個）
+TC-321,MUI 多國語系,"1. 受測 build 的 APK 在 `~/.spec-agent-v2/android/apks/<build>/`（就是這次 run 安裝的那個）
 2. `mui.json` 列出這個功能的字串前綴（`android_prefixes`）","1. 執行 `node scripts/mui-strings.ts pdr/video-enhance --apk <build dir> --out <run dir>/mui`
 2. 逐一語言把 `mui-strings.json` 的每個字串和英文對照著看","1. 26 個語言（CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR）的每個功能字串都有自己的翻譯：沒有顯示英文預設值或別的地區的文字
 2. 除了名稱和單位（「fps」、「1080p」、產品名稱），沒有字串和英文一模一樣

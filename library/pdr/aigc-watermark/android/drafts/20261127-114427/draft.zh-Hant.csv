@@ -2083,7 +2083,7 @@ TC-129,匯出對話框,"1. Menu › Settings › 「Remove AIGC Watermark」為 
 4. 在同一個專案再點一次「Export」
 5. 輸出後把兩個檔案都複製到電腦","步驟 4：不會跳出 AIGC 提示視窗，直接開啟 Produce 頁面
 步驟 5：兩個檔案的前 2 s 都有 AI 標記",P2,R-046,單向狀態：要排在所有需要匯出提示視窗的列之後執行（覆蓋規則第 9 輪）。Q-8。,未變更,新表格（REQ-001）
-TC-130,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.casebook/android/apks/<build>/`（就是這次執行安裝的那個）
+TC-130,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.spec-agent-v2/android/apks/<build>/`（就是這次執行安裝的那個）
 2. `mui.json` 列出這個功能的字串資源（`android_prefixes`：aigc_watermark, setting_page_remove_aigc_watermark）","1. 執行 `node scripts/mui-strings.ts pdr/aigc-watermark --apk <build dir> --out <run dir>/mui`
 2. 逐一語言把 `mui-strings.json` 裡的每個字串和它的英文對照著讀","1. 26 種語言（CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR）在這個功能的每個字串（Settings 列、說明面板、匯出對話框、音樂對話框）都有自己的翻譯：沒有一個顯示英文預設或其他地區的文字
 2. APK 裡確實有音樂對話框的內文「Your generated music will include an AIGC watermark…」（2611231 沒有：DRA262611P0229，引用即可，不重開）

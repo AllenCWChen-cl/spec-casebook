@@ -1,6 +1,6 @@
 # AI Video Enhance (Android) — eBug drafts, round R5, PDR-A 16.9.0 build 2611301
 
-**Source:** pdr-spec-casebook run `library/pdr/video-enhance/android/runs/2026-12-01-r5-full/` — round R5 (table Android v16, draft 20261126-170000, 246 rows), 2026-12-01 17:53 → 2026-12-02 05:00 on Samsung SM-A5360 (Galaxy A53 5G) / Android 15, build 16.9.0.2611301 (CL_Deluxe.16.9.0.2611301_DRA261109-01_R10, SR DRA261109-01; re-signed debuggable APK of the same build, MD5 of the original 14D66DF377B8DCB471DADE8EC7C22FB3), Stage server, account cltqauiap2@gmail.com (Pro test subscription on the Play test sheet).
+**Source:** pdr-spec-agent-v2 run `library/pdr/video-enhance/android/runs/2026-12-01-r5-full/` — round R5 (table Android v16, draft 20261126-170000, 246 rows), 2026-12-01 17:53 → 2026-12-02 05:00 on Samsung SM-A5360 (Galaxy A53 5G) / Android 15, build 16.9.0.2611301 (CL_Deluxe.16.9.0.2611301_DRA261109-01_R10, SR DRA261109-01; re-signed debuggable APK of the same build, MD5 of the original 14D66DF377B8DCB471DADE8EC7C22FB3), Stage server, account cltqauiap2@gmail.com (Pro test subscription on the Play test sheet).
 
 **TR:** TR261130-0104 (header 「16.9.0.2611301 (Deluxe) … (R10)」, product PowerDirector Mobile for Android, template Generic v16.9; read 2026-12-02).
 
@@ -8,7 +8,7 @@
 
 Filed by: ETHAN_HSU on 2026-12-02
 
-Rules: casebook overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, the log on failure-related entries, no video); Design links only from 「AI Video Enhance_26.09_v2」 (REQ-010); PM decisions propose a solution (2026-11-27).
+Rules: spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, the log on failure-related entries, no video); Design links only from 「AI Video Enhance_26.09_v2」 (REQ-010); PM decisions propose a solution (2026-11-27).
 
 **What is drafted:** 3 entries for failures new in R5 or no longer carried by an open ticket (2 RD, 1 PM). Every other R5 failure sits on an Android ticket or a ruling (`dedupe.txt`). Deduped against the whole Android pool on 2026-12-02 (`dedupe-query.txt`).
 

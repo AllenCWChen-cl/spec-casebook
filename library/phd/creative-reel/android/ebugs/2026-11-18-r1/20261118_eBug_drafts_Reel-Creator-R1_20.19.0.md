@@ -1,6 +1,6 @@
 # Reel Creator / Creative Reel (Android) — eBug drafts, round R1 (table v4), PhotoDirector 20.19.0 build 90201901
 
-**Source:** spec-casebook run `library/phd/creative-reel/android/runs/2026-11-17-r1/` — phase R1 of draft `drafts/20261117-150251` (table v4, 150 cases), 2026-11-18 08:48 → 15:45, TC-001 – TC-007 on Google Pixel 8a / Android 16, the rest on Samsung Galaxy S23 (SM-S9110) / Android 16, Appium / UiAutomator2, Test Server, Free. Tally: 16 Blocked, 42 Fail, 2 Not run, 90 Pass. TC-072 / TC-073 (R1-h) are Not run yet.
+**Source:** spec-agent-v2 run `library/phd/creative-reel/android/runs/2026-11-17-r1/` — phase R1 of draft `drafts/20261117-150251` (table v4, 150 cases), 2026-11-18 08:48 → 15:45, TC-001 – TC-007 on Google Pixel 8a / Android 16, the rest on Samsung Galaxy S23 (SM-S9110) / Android 16, Appium / UiAutomator2, Test Server, Free. Tally: 16 Blocked, 42 Fail, 2 Not run, 90 Pass. TC-072 / TC-073 (R1-h) are Not run yet.
 
 **Status:** nothing filed, uploaded or commented. TR261113-0038 (build 20.19.0.v202611132003, R4) names the build tested (versionCode 90201901). ECL product 「PhotoDirector Mobile for Android」. Creator WILLY_WU, [AIAgent], API — from the batch-editing batch on the same TR (no filed batch for this feature yet): confirm.
 
@@ -612,7 +612,7 @@ https://www.figma.com/design/qdzVXIFZeYwcsa6fipmcLH/Cinematic-Reel-Creator--Cine
 
 **Report step:** TC-139  ·  **Reproduce:** 1/1  ·  **Verified on:** 20.19.0.90201901
 
-> **QA note — not pasted into eBug.** Q-27, filed to PM for a decision. Design 03-4 draws 「Use the photo you picked last time?」 with one thumbnail; the PM says no prompt when 1 photo was picked (R-057). After 3 of 4 remembered photos were deleted from the Gallery the app shows no prompt (it follows the PM). The casebook assumed the Design card shows (Design first).
+> **QA note — not pasted into eBug.** Q-27, filed to PM for a decision. Design 03-4 draws 「Use the photo you picked last time?」 with one thumbnail; the PM says no prompt when 1 photo was picked (R-057). After 3 of 4 remembered photos were deleted from the Gallery the app shows no prompt (it follows the PM). The spec agent v2 assumed the Design card shows (Design first).
 
 **Short Description:**
 
@@ -1410,7 +1410,7 @@ https://www.figma.com/design/m0AHKf3UhHVYlf8kcXPoU0/CineStory?node-id=7336-931
 | O-10 | Credit Shop showed 52 after the 1000 top-up until reopened. | Credit Shop, not this feature; listed in report.md. |
 | O-11 | R1-f jobs, upload while picking, stale pages, lost refund. | ISS-CR-23 / -24 / -25. |
 | O-12 | R1-g jobs, stale cards, re-creation, large photos rejected. | ISS-CR-24 / -27 / -28 / -29; 6000 px rejection is the spec's 4096 px limit. |
-| O-13 | Phone used outside the run 16:26–19:11 (subscriber on, AI Background, three crashes 17:28–17:37). | Not from a casebook row: not drafted (report.md). |
+| O-13 | Phone used outside the run 16:26–19:11 (subscriber on, AI Background, three crashes 17:28–17:37). | Not from a spec agent v2 row: not drafted (report.md). |
 | Blocked (16) | 8 defect, 8 test-data | 8 deeplink rows (no URLs, Q-15); 8 rows behind ISS-CR-16 (no Text Language bar): TC-077, TC-078, TC-140, TC-109, TC-079, TC-080, TC-081, TC-082. |
 
 # Reconciliation against the run

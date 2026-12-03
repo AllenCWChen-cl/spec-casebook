@@ -1,9 +1,9 @@
-# spec-casebook — agent instructions
+# spec-agent-v2 — agent instructions
 
 This repo turns CyberLink product feature specs (PowerDirector first, any product with specs) into reviewed test-case tables, one per feature and platform.
-Follow the skill in `.claude/skills/spec-casebook/SKILL.md` and the `references/` file it names for the task. The
+Follow the skill in `.claude/skills/spec-agent-v2/SKILL.md` and the `references/` file it names for the task. The
 repo also carries its own `ebug-draft-generator` and `ebug-tr-filer` skills for filing failures found while running a
-table; their casebook overlay (`ebug-tr-filer/references/casebook-overlay.md`) comes first. A finished table is turned
+table; their spec agent v2 overlay (`ebug-tr-filer/references/spec-agent-v2-overlay.md`) comes first. A finished table is turned
 into an AT checklist and AT code with the `at-conversion` skill. Edit skills only under
 `.claude/skills/`, then run `node scripts/sync-skills.ts` to copy them to `.codex/skills/` (`check.ts` warns when the
 two differ).
@@ -17,7 +17,7 @@ skill or from the preferences below, the profile wins.
 
 - The approved table for a feature is `library/<product>/<feature>/<ios|android|pc|mac>/cases.csv`. Treat it as the correct answer
   for that feature; change it only through the review page's Save or an explicit user request.
-- Keep this repo independent from the exploration-test folder, the spec agent repo and other QA tools. (One user-approved
+- Keep this repo independent from the exploration-test folder, the spec agent v1 repo and other QA tools. (One user-approved
   exception, 2026-11-03: a one-time copy of the exploration knowledge bases into `knowledge/sources/`, see below.)
 - Table rows are written in English.
 - Scripts are TypeScript run directly with Node ≥ 22.18 (types are stripped, not checked). Keep new scripts in
@@ -25,6 +25,12 @@ skill or from the preferences below, the profile wins.
 - Each feature lives in `library/<product>/<feature>/` (see its generated `README.md`): `specs/<date>/` holds every spec set
   received (original files git-ignored; `spec-set.json` and `extracted/` text kept), and `ios/` / `android/` hold
   the platform tables. Never put spec files anywhere else.
+- **Old name (2026-12-03).** This repo and its main skill were called `spec-casebook`, in speech "the casebook", until
+  2026-12-03; it is now **Spec Agent v2** (repo and skill `spec-agent-v2`). When someone says "casebook", "the casebook"
+  or "spec-casebook", they mean this repo, its tables or its `spec-agent-v2` skill: act on it under the new name and
+  write the new name. "Spec agent" with no version, or "Spec Agent v1", is the earlier, separate tool. The old state
+  folder and environment variables still work (`scripts/lib/legacy-names.ts`; README › *Moving a checkout from the old
+  name*); nothing new is written under the old name.
 - **Old layout (2026-10-29).** The library was `library/<feature>/` before 2026-10-29. If a checkout still has a
   folder straight under `library/` that holds `ios/`, `android/` or `specs/` (e.g. `library/ai-mini-drama/`), it is a
   pre-move checkout's local files: before any other work, tell the user and move them as README › *Moving a checkout
@@ -49,9 +55,9 @@ or reference file that applies it:
 - how a page or the Dashboard looks and behaves → `scripts/PAGES.md` (read it before changing a page);
 - why a skill's rule exists (the incident, the ticket) → that skill's `HISTORY.md`.
 
-Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; `conformance*.md` and `source.md` are under
+Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conformance*.md` and `source.md` are under
 `figma/references/`, `verify.md` and `evidence.md` under `qa-report/references/`, `owner.md` and `entry.md` under
-`ebug-draft-generator/references/`; other files are under `spec-casebook/`.
+`ebug-draft-generator/references/`; other files are under `spec-agent-v2/`.
 
 ### eBugs
 
@@ -74,7 +80,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; `conforman
 - **Dedupe per OS (2026-10-28).** A ticket on the other OS never makes a finding a duplicate; a same-OS match is left
   off the drafts and review page (kept in `dedupe.txt`) unless it is closed and the bug is back: then a new card
   naming it (overlay, *Dedupe per OS*).
-- **eBug owner and type (RD, 2026-10-21; revertible).** Casebook findings are `[AIAgent]` Functional or `[UI]`, owner
+- **eBug owner and type (RD, 2026-10-21; revertible).** Spec Agent v2 findings are `[AIAgent]` Functional or `[UI]`, owner
   RD, never `[UX]`; a finding with no spec basis goes to PM for a decision; exploration (`[AIFound]`) keeps `[UX]`.
   The 2026-10-20 rule and how to restore it: `AGENTS-HISTORY.md` (same title, "Revert") and overlay rule 5.
 - **Text bugs go to RD or PM (2026-11-11).** RD when the spec states the text and the app shows something else; PM
@@ -101,7 +107,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; `conforman
 
 - **What the repo is for (2026-10-27, REQ-036 / REQ-037).** A thorough spec analysis, then a run that does not drain
   tokens. Missed rules are fixed in the reading step or pass that skipped them, never by copying another tool's
-  cases; the spec agent comparison is a report on request only (`SKILL.md`, `analysis.md`).
+  cases; the spec agent v1 comparison is a report on request only (`SKILL.md`, `analysis.md`).
 - **Request ledger (2026-10-21).** Every request about a feature's tables or runs goes into
   `library/<product>/<feature>/requests.md` the same session with the next REQ ID (`analysis.md` › Standing inputs).
 - **Design vs PM (2026-10-21/22, REQ-029; Design first 2026-11-13).** PM-only features become rows now (「PM-only: no
@@ -173,14 +179,14 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; `conforman
 - **Full Figma data by script (2026-10-30; route 2026-11-11).** Every node's geometry and styling comes from the
   `figma` skill's source branch, on Design links only, never per-frame MCP reads. Default route: REST + one
   `use_figma` call (`scripts/figma-rest.ts`); the use_figma-only route (`figma-source.ts`) when the user asks. Token:
-  `FIGMA_TOKEN`, else keychain `com.cyberlink.figma-retrieval`, else `~/.casebook/figma-token`; never in the repo or
+  `FIGMA_TOKEN`, else keychain `com.cyberlink.figma-retrieval`, else `~/.spec-agent-v2/figma-token`; never in the repo or
   a log (`source.md`).
 - **What is drawn over a board (2026-11-04, REQ-078).** Arrows, connectors and notes over a board are part of it:
   reads, the change check and board images include them, and a changed board's words are compared with its spec
   notes (`figma-text.ts`, `board-lint.ts`; `reading-the-spec.md` step 10).
 - **Figma data shared, one folder per feature (2026-11-03).** Both skills keep a feature's Figma files in
   `specs/<set>/extracted/` and commit what another computer needs (`figma/SKILL.md` › *One feature folder*).
-- **Design check on the casebook's flows (2026-11-03).** The `figma` skill's conformance branch (`scripts/design.ts`):
+- **Design check on the spec agent v2's flows (2026-11-03).** The `figma` skill's conformance branch (`scripts/design.ts`):
   the rows that reach each Design screen are its navigation, captures ride on runs, two independent passes settle
   the findings; a screen only the Design's arrows reach is a gap for the analysis (`conformance.md`).
 - **Source read before the design check (2026-11-04, REQ-081).** Every inventoried Design board is read whole first;
@@ -201,7 +207,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; `conforman
   routed screen again (`conformance.md` §2, *All or again*).
 - **Full design check by default (2026-11-19).** `design.ts … check` also holds the app to a text's words (`copy`)
   and place (`position`); `--standard` only when asked, kept for that run until `--full` (`conformance-check.md` §3).
-- **Ported from the spec agent's Android branch (2026-11-11).** Cut Figma replies are refused on save; Android
+- **Ported from the spec agent v1's Android branch (2026-11-11).** Cut Figma replies are refused on save; Android
   captures clear FLAG_SECURE and refuse a blank screenshot; `unspecced` lists app controls Figma does not draw; icon
   buttons are measured by the icon they paint (`conformance.md`).
 - **One design problem, one eBug (2026-11-30).** A problem repeated on several Design screens is linked
@@ -315,10 +321,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/casebook-overlay.md`; `conforman
   full run plus any recheck, verify or design run made after it (an aborted run with no media doesn't count); when
   that full run is partial, the newest complete full run keeps its media too (MUI rows are not part of a full run).
   When a run finishes, move each older run's images, video, audio, archives, app builds and files over 1 MiB to the
-  Trash under `run-media-prune-<YYYYMMDD>/pdr-spec-casebook/`, keeping the layout and the small text files. Never
+  Trash under `run-media-prune-<YYYYMMDD>/pdr-spec-agent-v2/`, keeping the layout and the small text files. Never
   trim Git-tracked files, a run still being written, `_`-prefixed folders, `ebugs/`, `specs/` or Figma sources.
   Report what moved and its size; the user empties the Trash.
-- **APK cache (2026-11-20).** `~/.casebook/android/apks/` keeps the two newest builds; older ones go to the Trash once
+- **APK cache (2026-11-20).** `~/.spec-agent-v2/android/apks/` keeps the two newest builds; older ones go to the Trash once
   a newer build is installed for a run.
 - **What never gets pushed (2026-11-04).** Run `node scripts/pr-check.ts` before every push or PR and fix each
   blocker (git-ignored files or `add -f`, credentials, files over 5 MB, whole exports from other tools, a hand-edited

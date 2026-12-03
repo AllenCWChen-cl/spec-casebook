@@ -1,5 +1,5 @@
 // MUI translation check from the build (user, 2026-11-24): read a feature's strings in every language straight from
-// the Android APK, so translations need no phone, no language switch and no credits (spec-casebook references/mui.md).
+// the Android APK, so translations need no phone, no language switch and no credits (spec-agent-v2 references/mui.md).
 // Usage: node scripts/mui-strings.ts <product>/<feature> --apk <file.apk | build dir> [--out <dir>] [--prefix a,b]
 //
 //   The feature's strings: every string resource whose name starts with a prefix of the feature's mui.json
@@ -27,7 +27,7 @@ if (!feature || !opt('--apk')) die('Usage: node scripts/mui-strings.ts <product>
 const [product] = feature!.split('/');
 const FDIR = join(ROOT, 'library', feature!);
 
-// the APK (a build dir from ~/.casebook/android/apks/<build>/ holds it somewhere below)
+// the APK (a build dir from ~/.spec-agent-v2/android/apks/<build>/ holds it somewhere below)
 function findApk(p: string): string {
   if (statSync(p).isFile()) return p;
   for (const e of readdirSync(p)) { const q = join(p, e); if (statSync(q).isDirectory()) { const f = findApk(q); if (f) return f; } else if (/\.apk$/i.test(e)) return q; }

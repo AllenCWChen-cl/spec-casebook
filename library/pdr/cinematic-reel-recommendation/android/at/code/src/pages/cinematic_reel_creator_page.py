@@ -9,10 +9,10 @@ class CinematicReelCreatorPage(BasePage):
     """
     Page object for Cinematic Reel Creator: its entries (launcher, AI Magic tab, editor toolbars), the template
     page, the photo tips sheet, the Add Media room it opens, the preview with 'Generate', Analyzing & Generating,
-    the task list and the result page (casebook table pdr/cinematic-reel-recommendation android v5).
+    the task list and the result page (spec agent v2 table pdr/cinematic-reel-recommendation android v5).
 
     Note:
-        Locators are the resource-ids the casebook run 2026-12-01-r4-full recorded on the phone (actions.jsonl,
+        Locators are the resource-ids the spec agent v2 run 2026-12-01-r4-full recorded on the phone (actions.jsonl,
         PowerDirector 16.9.0 (2611301), Samsung SM-A5560) and the page sources the design check saved on
         2026-11-30 (runs/2026-11-30-design-2, 16.9.0 (2611251)). Texts used as locators are labels under test
         or texts those runs read on the screen.

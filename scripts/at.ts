@@ -1,4 +1,4 @@
-// Convert a finished casebook table into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm):
+// Convert a finished spec agent v2 table into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm):
 // the cases of the chosen priorities → a checklist in the AT outline format, ordered as one continuous flow → pytest
 // code whose locators come from what the agentic run recorded (at-conversion skill; user, 2026-12-01).
 // Everything is kept in library/<product>/<feature>/android/at/:
@@ -180,8 +180,8 @@ switch (cmd) {
       const plan = planOf(sel.order_from), used = new Set<string>();
       const constName = (id: string) => { let n = id.replace(/[^A-Za-z0-9]+/g, '_').replace(/([a-z0-9])([A-Z])/g, '$1_$2').toUpperCase(); while (used.has(n)) n += '_'; used.add(n); return n; };
       writeFileSync(page, ['from src.pages.base_page import BasePage', 'from src.core.locator_type import *', '', '', `class ${fp.class}(BasePage):`, '    """',
-        `    Page object for ${feature.split('/')[1]} (casebook table v${sel.table_version}).`, '', '    Note:',
-        `        Locators are the resource-ids recorded in the casebook run ${sel.order_from}`, `        (${[plan.build && `PowerDirector ${plan.build}`, plan.phone].filter(Boolean).join(', ') || 'build and phone: see the run plan'}).`,
+        `    Page object for ${feature.split('/')[1]} (spec agent v2 table v${sel.table_version}).`, '', '    Note:',
+        `        Locators are the resource-ids recorded in the spec agent v2 run ${sel.order_from}`, `        (${[plan.build && `PowerDirector ${plan.build}`, plan.phone].filter(Boolean).join(', ') || 'build and phone: see the run plan'}).`,
         '        Remove the ones no method uses; add none that a run or a phone did not show.', '    """', '',
         ...(locs.size ? [...locs].map(([id, v]) => `    ${constName(id)} = ${v.loc}  # ${v.note}`) : ['    # No resource-id was recorded for the chosen cases: read them on a phone before adding locators.']), ''].join('\n'));
       console.log(`Page object start → ${rel(page)} (${locs.size} recorded locators)`);

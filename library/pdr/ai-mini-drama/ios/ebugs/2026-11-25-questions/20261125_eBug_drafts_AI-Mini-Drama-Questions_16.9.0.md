@@ -1,6 +1,6 @@
 # AI Mini Drama (iOS) — eBug drafts, Open questions to PM, PDR-I 16.9.0 build 189872
 
-**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-22-p9-full/` (P9, the newest iOS run: 2026-10-22 15:33 → 2026-10-23 10:00 on iPhone 17 Air / iOS 26.2.1, TestFlight build 16.9.0 (189872), TR261022-0031, Developer Server, Pro+). No device was used for this batch: every statement is from that run's `results.csv` and `screenshots/`. Spec set `specs/2026-10-21-2`. Questions: `requirements.md` › Open questions; their state: `question-status.json` (the four flagged `to-file`: Q-5, Q-18, Q-28, Q-31).
+**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-22-p9-full/` (P9, the newest iOS run: 2026-10-22 15:33 → 2026-10-23 10:00 on iPhone 17 Air / iOS 26.2.1, TestFlight build 16.9.0 (189872), TR261022-0031, Developer Server, Pro+). No device was used for this batch: every statement is from that run's `results.csv` and `screenshots/`. Spec set `specs/2026-10-21-2`. Questions: `requirements.md` › Open questions; their state: `question-status.json` (the four flagged `to-file`: Q-5, Q-18, Q-28, Q-31).
 
 **Status:** DRAFT, 2026-11-25. Nothing filed, nothing uploaded, no existing ticket touched.
 

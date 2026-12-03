@@ -5,9 +5,10 @@
 // context have their own transcripts: pass every transcript the run used.
 // Also a module: plan-page.ts imports transcriptMessages()/projectTranscripts(), which read each transcript
 // incrementally (only the bytes appended since the last call), so a 10 s poll stays cheap. What has been read is also
-// kept on disk (node_modules/.cache/casebook-transcripts/, one file per transcript), so a page server that starts or
+// kept on disk (node_modules/.cache/spec-agent-v2-transcripts/, one file per transcript), so a page server that starts or
 // restarts does not read every transcript again (a project's can pass 1 GB: about 6 s on the first Progress load).
 import { createHash } from 'node:crypto';
+import { adoptOldCache } from './lib/legacy-names.ts';
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -21,7 +22,7 @@ type Entry = { offset: number; mtime: number; rest: Buffer; msgs: Map<string, Ms
 const cache = new Map<string, Entry>();
 // The disk copy holds everything up to the last whole line; it is written a few seconds after a read moved on (a
 // copy lost to a restart only means those bytes are read again).
-const diskDir = join(import.meta.dirname, '..', 'node_modules', '.cache', 'casebook-transcripts');
+const diskDir = adoptOldCache(join(import.meta.dirname, '..', 'node_modules', '.cache', 'spec-agent-v2-transcripts'));
 const diskFile = (file: string) => join(diskDir, createHash('sha1').update(file).digest('hex').slice(0, 16) + '.json');
 function fromDisk(file: string): Entry | undefined {
   try {

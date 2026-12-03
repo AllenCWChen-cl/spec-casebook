@@ -1,6 +1,6 @@
 // Chinese reading copy of a table (cases.zh-Hant.csv / draft.zh-Hant.csv), kept up to date row by row
 // (user, 2026-11-11). The English table stays the source of truth (AGENTS.md); this copy is for reading in 中文 mode
-// on Cases, Results, Progress and Coverage. Translation style: spec-casebook/references/zh-copy.md.
+// on Cases, Results, Progress and Coverage. Translation style: spec-agent-v2/references/zh-copy.md.
 //
 // Usage: node scripts/zh-copy.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>] <command>
 //   status            rows translated, stale (English changed since) and missing
@@ -85,7 +85,7 @@ function memory() {
   return mem;
 }
 
-const RULES = 'Translate into natural Traditional Chinese as a Taiwanese QA tester would write it (spec-casebook/references/zh-copy.md): ' +
+const RULES = 'Translate into natural Traditional Chinese as a Taiwanese QA tester would write it (spec-agent-v2/references/zh-copy.md): ' +
   'rewrite each sentence the way it is said in Chinese, never word by word; keep every 「…」 UI string, ID (TC-, R-, KP-, Q-), ' +
   'eBug code, file name, number and unit exactly; keep numbered steps one per line with the same numbers; in Precondition, ' +
   'Action and Expected Result keep the English lines one for one (same count, same numbers, the same 「步驟 N：」 prefix), ' +

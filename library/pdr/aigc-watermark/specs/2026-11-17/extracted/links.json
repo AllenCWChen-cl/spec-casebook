@@ -14,7 +14,7 @@
       "items": [
         {
           "label": "Not readable",
-          "text": "SharePoint presentation; no access from the casebook session. May hold placement, margin, opacity or per-feature rules the Figma lacks (Q-14)."
+          "text": "SharePoint presentation; no access from the spec agent v2 session. May hold placement, margin, opacity or per-feature rules the Figma lacks (Q-14)."
         }
       ]
     },
@@ -54,7 +54,7 @@
       "items": [
         {
           "label": "Not readable",
-          "text": "SharePoint audio file of the canned clip; no access from the casebook session. Its voice and the languages it comes in are unknown (Q-5)."
+          "text": "SharePoint audio file of the canned clip; no access from the spec agent v2 session. Its voice and the languages it comes in are unknown (Q-5)."
         }
       ]
     }

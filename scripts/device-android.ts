@@ -95,7 +95,7 @@
 //                             version, host_inputs, engine events, chat history and perf.
 //   stop                      delete this run's session (the Appium server keeps running)
 // Defaults (override with env): ANDROID_HOME ~/Library/Android/sdk, JAVA_HOME Homebrew openjdk@17,
-// CASEBOOK_ANDROID_PACKAGE (else android.package in library/<product>/product.json), CASEBOOK_SERIAL (else the only adb device).
+// SPEC_AGENT_V2_ANDROID_PACKAGE (else android.package in library/<product>/product.json), SPEC_AGENT_V2_SERIAL (else the only adb device).
 // Every command stamps <run dir>/activity.log (run-log.ts `time` reads it). Every press, gesture, text entry, wait and
 // check is also written to <run dir>/actions.jsonl with the case running and the element it hit (lib/device-common.ts
 // logAction): the record the at-conversion skill turns into automated tests. A `tap X Y` reads the page source first
@@ -129,7 +129,7 @@ logActivity(runDir, cmd, rest);
 
 const { call, sid, s, mobile, pointer } = webdriver(BASE, SID);
 
-// adb on the run's phone. `serial()` is the stored one, else CASEBOOK_SERIAL, else the only device adb lists.
+// adb on the run's phone. `serial()` is the stored one, else SPEC_AGENT_V2_SERIAL, else the only device adb lists.
 function serial(): string {
   if (existsSync(SERIAL_FILE)) return readFileSync(SERIAL_FILE, 'utf8').trim();
   const fromEnv = env('SERIAL');
@@ -137,7 +137,7 @@ function serial(): string {
   const devs = adbDevices();
   if (devs.length === 1) return devs[0].serial;
   if (!devs.length) blocker('adb lists no Android device.');
-  throw new Error(`Several adb devices (${devs.map(d => d.serial).join(', ')}): pass the serial to start or set CASEBOOK_SERIAL.`);
+  throw new Error(`Several adb devices (${devs.map(d => d.serial).join(', ')}): pass the serial to start or set SPEC_AGENT_V2_SERIAL.`);
 }
 function adbDevices() {
   const out = execFileSync(ADB, ['devices', '-l'], { encoding: 'utf8' });

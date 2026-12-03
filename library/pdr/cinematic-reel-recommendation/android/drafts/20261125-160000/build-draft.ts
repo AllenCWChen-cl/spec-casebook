@@ -1,6 +1,6 @@
 // Draft 20261125-160000 (both platforms; the iOS draft folder holds the same file): the MUI section [Req: REQ-002, REQ-007].
 // Rebuilds draft.csv, requirements.md, spec.json, update-plan.md and phases.json in this folder from the approved table
-// (Android v2, iOS v1) plus the MUI rows for the languages of library/pdr/product.json › mui (spec-casebook
+// (Android v2, iOS v1) plus the MUI rows for the languages of library/pdr/product.json › mui (spec-agent-v2
 // references/mui.md).
 //   Android: one APK translation row for the app's own strings. The Language rows (TC-017 – TC-075) already walk every
 //   language with the CMS text checked exactly and 「not cut off」; they also carry the truncation check of the chip
@@ -56,7 +56,7 @@ const Q2 = 'the chip and the sentence still in English is DRA262611P0290 (Q-2): 
 if (!ios) {
   // ---- Android: the app's strings from the APK ----
   newRows.push([tc(n++), 'MUI', num([
-    'The APK of the build under test in `~/.casebook/android/apks/<build>/` (the one installed for the run)',
+    'The APK of the build under test in `~/.spec-agent-v2/android/apks/<build>/` (the one installed for the run)',
     '`mui.json` names the feature\'s string resources (`android_prefixes`: cine_story_view_photo_tips, cine_story_photo_tips_description)',
   ]), num([
     'Run `node scripts/mui-strings.ts pdr/cinematic-reel-recommendation --apk <build dir> --out <run dir>/mui`',
@@ -140,7 +140,7 @@ writeFileSync(join(DIR, 'draft.csv'), '﻿' + toCsv([head, ...rows, ...newRows])
 // ---- requirements.md ----
 let req = readFileSync(join(TABLE, 'requirements.md'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(TABLE, 'manifest.json'), 'utf8'));
-const intro = `Draft ${DRAFT} [Req: REQ-002, REQ-007]: the MUI section (spec-casebook references/mui.md) for the ${LANGS.length} languages of
+const intro = `Draft ${DRAFT} [Req: REQ-002, REQ-007]: the MUI section (spec-agent-v2 references/mui.md) for the ${LANGS.length} languages of
 \`library/pdr/product.json\` › \`mui\` besides English. ${ios
   ? `iOS: one walk per language checks translation and truncation together; the CMS text (names, descriptions, captions) is compared with the 2026-11-25 sheets, the app's own strings are judged (no sheet).`
   : `Android: one row reads the app's own strings from the build's APK; the CMS text is already checked per language by the Language rows, which now also check the truncation of the chip and the sheet sentence (no second walk per language).`}

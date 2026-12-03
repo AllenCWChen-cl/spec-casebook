@@ -71,7 +71,7 @@ Charged ≈ 1,644 (R4-i 2, c 20, e 212, f 45, g1 209, g2 1,008, h 124, j 24); re
 
 ## Local run media
 
-2,658 files, 1,498.1 MiB to the Trash under `run-media-prune-20261127/pdr-spec-casebook/`: R3 2,475 / 1,380.1 MiB, R3 upload recheck 77 / 59.9, Q1 106 / 58.1 (PNG 830.8, MP4 457.7, logs over 1 MiB 209.5). The user empties the Trash.
+2,658 files, 1,498.1 MiB to the Trash under `run-media-prune-20261127/pdr-spec-agent-v2/`: R3 2,475 / 1,380.1 MiB, R3 upload recheck 77 / 59.9, Q1 106 / 58.1 (PNG 830.8, MP4 457.7, logs over 1 MiB 209.5). The user empties the Trash.
 
 ## Knowledge
 

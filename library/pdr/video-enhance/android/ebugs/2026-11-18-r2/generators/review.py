@@ -23,8 +23,8 @@ WHY = {
  "ISS-VEA-40": "Defect: 「View Details」 on the failed card opens a customer-service 「Need Help?」 dialog, not the Design's error dialog that says the credits were refunded.",
  "ISS-VEA-41": "Defect (KP-007: a missing refund has its own eBug): two failed tasks were refunded only 2.5–3 h after the failure.",
  "ISS-VEA-42": "PM decision (Q-27), proposed Type UX: the Preview frame freezes behind a dragged trim handle. The knob version is DRA262611P0208 (RD); set Belong RD here if you want the two to match.",
- "ISS-VEA-43": "PM decision, proposed Type UX: no import overlay on Android; the expected overlay is iOS UI the spec agent's user approved (no Design or PM frame).",
- "ISS-VEA-44": "PM decision, proposed Type UX: Android's sort keys differ from the iOS list the spec agent's user approved (no Design or PM frame).",
+ "ISS-VEA-43": "PM decision, proposed Type UX: no import overlay on Android; the expected overlay is iOS UI the spec agent v1's user approved (no Design or PM frame).",
+ "ISS-VEA-44": "PM decision, proposed Type UX: Android's sort keys differ from the iOS list the spec agent v1's user approved (no Design or PM frame).",
  "ISS-VEA-45": "PM decision (text): the empty Recent task copy; Android 「No Generated Videos」 vs iOS 「No results found」 (no Design or PM frame).",
 }
 RELATED = {
@@ -143,7 +143,7 @@ body = f'''</style>
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">pdr-spec-casebook · PowerDirector Mobile for Android · eBug filing review</div>
+    <div class="eyebrow">pdr-spec-agent-v2 · PowerDirector Mobile for Android · eBug filing review</div>
     <h1>AI Video Enhance Android — round R2, rechecked on {G.B}: {len(entries)} new cards ({ND} defects, {NPM} PM decisions)</h1>
     <p class="lede">These cards are the eBug entries exactly as they would be filed, for the failures R2 found (on 2611091) that no Android ticket covers yet, each re-exercised on {G.V}.{G.B}, the build of {G.TR}, on 2026-11-19 (recheck-2611181/verdicts.md); the evidence on every card is from {G.B}. {len(G.E_HELD)} R2 findings ({", ".join(e["iss"] for e in G.E_HELD)}) could not be re-exercised on {G.B} and are held, listed below with the reason. For each one, set file or hold, severity, owner and type, then use Copy decisions and paste the result back. {FILED_LINE} R1's DRA262611P0071 – P0101 and the Android tickets DRA262611P0113 – P0117 (filed 2026-11-12) are not repeated: every R2 failure they cover is listed below as already filed (dedupe.txt only, no comment added). Three R1 PM tickets were closed on this same build (P0088, P0096, P0097); they are cited as rulings, not re-filed, and their rows need a table update. Run: {counts.get("Pass", 0)} Pass, {counts.get("Fail", 0)} Fail, {counts.get("Blocked", 0)} Blocked of {len(results)}; every Fail and observation is mapped in the drafts file. Failure- and charge-related cards show their logcat excerpt under 「Log」. Cards proposed as Type UX are drafted as Functional (the format checks) and preset to UX here.</p>
     <dl class="facts">
@@ -166,7 +166,7 @@ body = f'''</style>
       </label>
       <label for="tag">Source tag
         <input type="text" id="tag" class="pending" value="AIAgent">
-        <small>[AIAgent], as for every casebook batch.</small>
+        <small>[AIAgent], as for every spec agent v2 batch.</small>
       </label>
       <label for="tr">TRCode
         <input type="text" id="tr" class="pending" value="{G.TR}">
