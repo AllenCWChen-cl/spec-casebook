@@ -1,0 +1,21 @@
+{
+  "feature": "phd/swipe-collage-custom",
+  "folder": "2026-12-02",
+  "received_at": "2026-12-02T01:27:16.299Z",
+  "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
+  "files": [
+    {
+      "name": "Swipe Collage Custom - PM Figma 2864-2.md",
+      "sha256": "695008934bd1f75c487110eb21b1d35ab604b3addfc2cc36a3894be98a849721",
+      "bytes": 11455
+    }
+  ],
+  "figma_only": true,
+  "figma": {
+    "pm": "https://www.figma.com/design/zrl1BBEyqTvdLfjtaT8g6I/Collage?node-id=2864-2"
+  },
+  "source_priority": [
+    "pm"
+  ],
+  "note": "Figma-only spec set (user, 2026-12-02): the spec file is the text snapshot of the PM page 2864:2 「27 1M Swipe Collage supports Custom & Cutout」 (figma-pm, qa1), read in one inventory call; no PDF export and no Design link supplied."
+}

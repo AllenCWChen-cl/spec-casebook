@@ -1,0 +1,3 @@
+{ "run": false, "tr": "TR261124-0075", "build": "202611241937",
+  "trNote": "Found on TR261124-0075's own build (20.19.0.v202611241937, R11) on the Pixel 8a.",
+  "lede": "The one crash from today's AI Removal / Batch Edit crash hunt on the Pixel 8a. It happened once (logs kept) and did not reproduce in 16 further tries, so Reproduce is 1/17 and Severity is proposed S2. No AI Removal spec exists, so the Spec Link is waived." }

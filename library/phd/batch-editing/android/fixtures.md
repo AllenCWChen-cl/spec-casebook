@@ -26,3 +26,5 @@ a new row that needs a new photo or account state adds it here in the same draft
 ## Network
 - Offline rows (TC-106 – TC-108) turn Wi-Fi off with `device-android.ts wifi off` only while adb sees the phone over
   USB; turn it back on right after and confirm the app is online.
+
+Phase 2 (27 1M) fixtures moved with its rows to phd/batch-editing-phase2 on 2026-12-02 (REQ-031).

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-02",
+  "how": "Figma-only spec set. PM page 2864:2 「27 1M Swipe Collage supports Custom & Cutout」 (figma-pm, qa1): sections 1–8 and 「待確認 / Open items」, each read as a board. The phone mockups are PM wireframes; the Design for this release was not supplied.",
+  "pm_checked_at": "2026-12-02",
+  "files": {
+    "pm": {
+      "fileKey": "zrl1BBEyqTvdLfjtaT8g6I",
+      "page": "2864:2",
+      "url": "https://www.figma.com/design/zrl1BBEyqTvdLfjtaT8g6I/Collage?node-id=2864-2",
+      "account": "qa1@cyberlink.com (Dev seat, PM Workspace)"
+    }
+  },
+  "frames": []
+}

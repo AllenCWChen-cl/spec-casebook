@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-02T07:59:18.294Z",
+  "set": "2026-12-02",
+  "boards": [
+    {
+      "board": "pm-1-custom-entry",
+      "id": "2876:4",
+      "group": "pm-a",
+      "baseline": "figma-snapshot",
+      "added": [],
+      "removed": [
+        {
+          "text": "NEW",
+          "reqs": []
+        }
+      ],
+      "reqs": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-009",
+        "R-010"
+      ]
+    }
+  ],
+  "no_texts": []
+}

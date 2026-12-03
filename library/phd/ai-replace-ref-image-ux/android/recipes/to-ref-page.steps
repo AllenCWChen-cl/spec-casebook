@@ -1,0 +1,10 @@
+# From the AI Replace mask step (mask drawn, 「Next」 enabled) to the reference image page.
+# $1 = tap X, $2 = tap Y of the reference photo in the picker's current album (Sample Photos grid).
+lbl Next
+waitfor "Upload a reference image"
+id ai_replace_menu_import_reference_image_btn
+waitfor "Continue"
+lbl Continue
+waitfor "Stock"
+tap $1 $2
+waitfor "Replace Area"

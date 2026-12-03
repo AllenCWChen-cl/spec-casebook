@@ -1,0 +1,3 @@
+> clc2pa-cli verify 2026-12-03-12-50-56-753.jpg --summary   (kit 1.0.1127)
+exit=3
+clc2pa: sdk: no JUMBF data found

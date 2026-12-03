@@ -42,8 +42,8 @@ TC-156,Photo Picker,"1. Signed in with a Free (non-Premium) account
 4. Tap 「Next」","No IAP page or Premium prompt at any count (not at the 7th or the 13th photo)
 All 20 are selected
 Batch Edit Room opens with 20 photos",P1,"R-013, R-004",Q2 decided 10/30: no Premium lock day-1 (pm-decisions).
-TC-012,Photo Picker,Photo Picker on 「Batch」 with 20 photos selected,Tap a 21st photo,"The 21st photo is not selected and the toast 「Please pick at most 20 photos.」 appears
-The 20 stay selected",P1,R-018,
+TC-012,Photo Picker,Photo Picker on 「Batch」 with 20 photos selected,Tap a 21st photo,"The 21st photo is not selected and the toast 「You can only select 20 photos.」 appears
+The 20 stay selected",P1,R-018,"Ruling REQ-029 (user, 2026-12-02): the app's copy is the expected one; PM wrote 「Please pick at most 20 photos.」 (R1 ticket PHA262026P0061 was filed on the old wording)."
 TC-013,Photo Picker,Photo Picker on 「Batch」 with 20 photos selected,Tap 「Next」,Batch Edit Room opens with 20 thumbnails,P2,R-013,
 TC-014,Photo Picker,"Photo Picker from 「Edit」 on 「Batch」, 1 photo selected (「Select 1 to 20 photos to continue. (1/20)」)",Tap 「Next」,The single-photo Edit Room opens (not Batch Edit Room),P1,"R-016, R-218",
 TC-015,Photo Picker,"Photo Picker from the 「AI Enhance」 shortcut on 「Batch」, 1 photo selected",Tap 「Next」,The single-photo flow opens as today (not Batch Edit Room),P2,"R-016, R-013",
@@ -61,20 +61,19 @@ TC-022,Entry,"1. Signed in with a PhotoDirector Premium account
 Step 2: Batch Edit opens
 Step 2: The run records where it lands (assumed: the Photo Picker on 「Batch」, Q-15)",P2,R-022,Design Launcher board 225:3699 (read 2026-11-18) draws the shortcut and names it 「Batch Edit」; UI UX flow 2 still says its icon is to be designed. No arrow from it: landing still Q-15. Deeplink: TC-152.
 TC-152,Entry,"1. Signed in with a PhotoDirector Premium account
-2. Phone on USB","Open the deeplink phd://navigate/page?name=batch_edit (adb shell am start -a android.intent.action.VIEW -d ""phd://navigate/page?name=batch_edit"")","PhotoDirector opens on the Batch Edit entry
-Record where it lands (expected: the Photo Picker on 「Batch」)",P2,R-022,Landing not stated (Q-15).
+2. Phone on USB","Open the deeplink phd://navigate/page?name=batch_edit (adb shell am start -a android.intent.action.VIEW -d ""phd://navigate/page?name=batch_edit"")",PhotoDirector opens the Photo Picker directly on the 「Batch」 tab (the same as the Launcher shortcut),P2,R-022,Ruling REQ-028 (Q-15 answered: 「和捷徑一樣」).
 TC-023,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Look at the main screen,"Looks like Edit Room
 The bottom bar has only 「Crop & Rotate」, 「Adjustment」, 「AI Enhance」 in that order (no Filter, no Preset, no other tool)",P1,"R-030, R-003",
 TC-024,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Look at the top bar,"Home and Replace photo at the left
-A feedback button (speech bubble with !), Save (download icon, as Edit Room) and Setting at the right",P2,R-031,Feedback button drawn by Design only (Q-21): record if absent.
+A feedback button (speech bubble with !), Save (download icon, as Edit Room) and Setting at the right",P2,R-031,Ruling REQ-028 (Q-21 answered): the feedback button belongs in the batch room; missing = Fail.
 TC-025,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap the Setting button,"The same Setting page as the single-photo Edit Room's Setting opens
 Closing it returns to Batch Edit Room with nothing changed",P3,R-039,Ruling REQ-021 (Q-3).
 TC-154,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
-2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap the feedback button (speech bubble with !) in the top bar,"Record what opens
-Closing it returns to Batch Edit Room with nothing changed",P3,R-031,Drawn by Design only (Q-21).
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap the feedback button (speech bubble with !) in the top bar,"The feedback page opens (for sending feedback to CyberLink)
+Closing it returns to Batch Edit Room with nothing changed",P3,R-031,Ruling REQ-028 (Q-21 answered: 「這個feedback會開啟feedback page」).
 TC-026,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)","1. Press and hold the compare button on the photo
 2. Release it","While held the original photo 1 is shown
@@ -128,8 +127,7 @@ The pencil opens the manual pixel input",P2,"R-050, R-066",
 TC-155,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
 3. Crop & Rotate room open on photo 1
-4. 3:2 applied to all",Tap ‹ at the top left,"Same as ✕: back to Batch Edit Room with the room's changes dropped
-Record if they are kept (as ✓)",P3,"R-050, R-085",Spec silent on ‹ beside ✕ (Q-22).
+4. 3:2 applied to all",Tap ‹ at the top left,Same as ✕: back to Batch Edit Room with the room's changes dropped,P3,"R-050, R-085",Ruling REQ-028 (Q-22 answered: ‹ is the same as ✕).
 TC-038,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
 3. Crop & Rotate room open on photo 1",Look at the top right,An 「Apply to all」 button with an icon and 「All」 on a semi-transparent dark capsule,P2,R-051,
@@ -301,26 +299,19 @@ TC-070,Adjustment,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
 3. Adjustment room open on photo 1",Look at the room: tabs Light / Color / Details and every tool,"Same as the 26'10/E Adjustment room
 No Subject Detection
-「AI Exposure」 is in the tool row between 「Exposure」 and 「Contrast」 (Design)
+No 「AI Exposure」 in the tool row (AI Exposure is in the single-photo Edit Room only)
 「Apply to all」 (icon + 「All」, semi-transparent dark capsule) at the top right
 ⓘ at the top left
-Batch strip at the bottom",P2,"R-090, R-091, R-097, R-239","Every Design Adjustment frame draws 「AI Exposure」; PM DR-06 says none (Q-18): rows follow the Design (Design first, 2026-11-13)."
+Batch strip at the bottom",P2,"R-090, R-091, R-097, R-239","Ruling REQ-028 (Q-18 answered: 「單張才會出現ai exposure, batch的不會出現」): PM DR-06 holds over the Design frames that draw it."
 TC-175,Adjustment,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
 3. Adjustment room open on photo 1",Tap ⓘ at the top left,"The existing help for Adjustment opens
-Closing it returns to the batch Adjustment room with nothing changed",P3,R-239,Design-only icon; what it opens is not stated (Q-23).
+Closing it returns to the batch Adjustment room with nothing changed",P3,R-239,Ruling REQ-028 (Q-23 answered: 「會 就跟目前Adjustment一樣」).
 TC-172,Adjustment,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
-3. Adjustment room open on photo 1","1. On 「Light」 tap Exposure, Contrast and Highlight in turn and move the slider for each
-2. Tap 「AI Exposure」","Step 1: Each tool changes photo 1 only
-Step 1: Each tool enables 「All」
-Step 2: A Premium user gets the 「Try it」 dialog, and 「Try it」 opens the AI Exposure screen (KP-014)
-Step 2: Record what the batch room does after AI Exposure (whether its result comes back to photo 1)",P2,"R-090, R-095",AI Exposure in batch is Design-only (Q-18); its Android paid entry is KP-014.
-TC-173,Adjustment,"1. Signed in with a Free (non-Premium) account
-2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
-3. Adjustment room open on photo 1",Tap 「AI Exposure」,"The 「Upgrade to VIP」 dialog opens (no Try Before Buy)
-「Upgrade」 opens the IAP page
-Closing the IAP page returns to the batch Adjustment room",P2,R-090,Free variant of TC-172 (KP-014); batch Crop / Adjustment stay free (TC-082).
+3. Adjustment room open on photo 1","On 「Light」 tap Exposure, Contrast and Highlight in turn and move the slider for each","Each tool changes photo 1 only
+Each tool enables 「All」
+No 「AI Exposure」 tool among them",P2,"R-090, R-095",Ruling REQ-028 (Q-18): no AI Exposure in batch; the 「Try it」 step is gone.
 TC-174,Adjustment,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
 3. Adjustment room open on photo 1","1. Tap 「Auto」
@@ -467,7 +458,8 @@ TC-083,AI Enhance,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap 「AI Enhance」,"The AI Enhance page opens: one 「Enhance」 button with 「Maximize detail and clarity with advanced AI.」, no Standard / Advanced tab, no scenario or Scene Presets, thumbnail strip above the button",P1,"R-110, R-115, R-208",Mockup reads 「detaill」 (Q-10): a typo in the app is a copy bug.
 TC-084,AI Enhance,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
-3. AI Enhance page open on photo 1, no photo enhanced yet",Look at the 「Enhance」 button and the credit pill; note the balance,The button shows no credit count,P1,R-113,
+3. AI Enhance page open on photo 1, no photo enhanced yet",Look at the 「Enhance」 button and the credit pill; note the balance,"The button shows no credit count
+No credit pill on the page",P1,R-113,Ruling REQ-028 (Q-19 answered: 「不會出現credit」); the Design Discard frame's pill is not in the app.
 TC-085,AI Enhance,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
 3. AI Enhance page open on photo 1, no photo enhanced yet",Tap thumbnails above the button,The current photo switches,P2,R-115,
@@ -647,9 +639,9 @@ The 20 originals are still there unchanged",P1,R-151,
 TC-126,Save,"Batch of 20 (5 edited, 15 unedited) just saved",Count the new files,"All 20 input photos are saved as new files, the 15 unedited ones included",P1,R-152,
 TC-127,Save,"1. Signed in with a PhotoDirector Premium account
 2. Batch Edit Room with 12 photos, AI Enhance running",Tap Save,Save does not start before the enhance has finished,P2,R-122,
-TC-128,Batch Save page,Batch of 12 just saved,Look at the page,"A thumbnail grid of the 12 saved photos under the title 「Save 12 photos」
+TC-128,Batch Save page,Batch of 12 just saved,Look at the page,"A thumbnail grid of the 12 saved photos under the title 「Saved 12 photos」
 「‹」 top left, Home top right, 「Edit Next Batch」 fixed at the bottom
-No Video tab and no 「Turn it to video」",P1,"R-153, R-157, R-221",Design copy; PM writes 「Saved 12 photos」 (Q-20).
+No Video tab and no 「Turn it to video」",P1,"R-153, R-157, R-221","Ruling REQ-028 (Q-20 answered): 「Saved 12 photos」 (PM D1-07), not the Design's 「Save 12 photos」."
 TC-129,Batch Save page,Batch Save page with 12 photos,Tap a few thumbnails,Nothing opens (no full-screen viewer),P2,R-156,
 TC-130,Batch Save page,Batch Save page,Scroll to the bottom of the grid,「Edit Next Batch」 stays fixed at the bottom while the grid scrolls,P3,R-155,
 TC-131,Batch Save page,Batch Save page after saving an edited batch,Tap 「‹」,Returns to Batch Edit Room,P1,"R-154, R-222",Record whether the edits are still there and whether Save again creates another set of files (Q-14).

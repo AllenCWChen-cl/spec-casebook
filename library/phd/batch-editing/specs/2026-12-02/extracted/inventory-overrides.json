@@ -1,0 +1,275 @@
+{
+  "add": [
+    {
+      "screen": "592:935",
+      "label": "All",
+      "box": [
+        342,
+        64,
+        18,
+        17
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): 「All」 (Apply to all) at the top right of the Text Room: drawn as plain text in a capsule; plain text in the mockup, no instance",
+      "screens": [
+        "644:1837",
+        "592:1392",
+        "593:1083"
+      ],
+      "layer": "manual/all"
+    },
+    {
+      "screen": "592:1491",
+      "label": "Text",
+      "box": [
+        220,
+        804,
+        58,
+        13
+      ],
+      "kind": "item",
+      "why": "PM 1/M (REQ-027): Text / Text bubble menu options (DR-01c); plain text in the mockup, no instance",
+      "layer": "manual/text"
+    },
+    {
+      "screen": "592:1491",
+      "label": "Text bubble",
+      "box": [
+        255,
+        734,
+        63,
+        13
+      ],
+      "kind": "item",
+      "why": "PM 1/M (REQ-027): Text / Text bubble menu options (DR-01c); plain text in the mockup, no instance",
+      "layer": "manual/text-bubble"
+    },
+    {
+      "screen": "592:824",
+      "label": "Preset",
+      "box": [
+        110,
+        594,
+        41,
+        16
+      ],
+      "kind": "tab",
+      "why": "PM 1/M (REQ-027): Text Room tabs (as Edit Room); plain text in the mockup, no instance"
+    },
+    {
+      "screen": "592:824",
+      "label": "Font",
+      "box": [
+        174,
+        594,
+        28,
+        16
+      ],
+      "kind": "tab",
+      "why": "PM 1/M (REQ-027): Text Room tabs (as Edit Room); plain text in the mockup, no instance"
+    },
+    {
+      "screen": "592:824",
+      "label": "Style",
+      "box": [
+        238,
+        594,
+        31,
+        16
+      ],
+      "kind": "tab",
+      "why": "PM 1/M (REQ-027): Text Room tabs (as Edit Room); plain text in the mockup, no instance"
+    },
+    {
+      "screen": "593:1083",
+      "label": "Background",
+      "box": [
+        120,
+        594,
+        76,
+        16
+      ],
+      "kind": "tab",
+      "why": "PM 1/M (REQ-027): Background Art Room tabs (D1-05); plain text in the mockup, no instance",
+      "layer": "manual/background"
+    },
+    {
+      "screen": "593:1083",
+      "label": "Template",
+      "box": [
+        210,
+        594,
+        57,
+        16
+      ],
+      "kind": "tab",
+      "why": "PM 1/M (REQ-027): Background Art Room tabs (D1-05); plain text in the mockup, no instance",
+      "layer": "manual/template"
+    },
+    {
+      "screen": "689:1651",
+      "label": "Done",
+      "box": [
+        12,
+        709,
+        58,
+        30
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): delete mode Done and × on a thumbnail (刪除 D1-01, D1-11); plain text in the mockup, no instance",
+      "layer": "manual/done"
+    },
+    {
+      "screen": "689:1651",
+      "label": "× (remove photo)",
+      "box": [
+        118,
+        691,
+        22,
+        22
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): delete mode Done and × on a thumbnail (刪除 D1-01, D1-11); plain text in the mockup, no instance",
+      "layer": "manual/remove-photo"
+    },
+    {
+      "screen": "689:1969",
+      "label": "Remove",
+      "box": [
+        50,
+        498,
+        140,
+        18
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): Remove dialog actions and checkbox (刪除 D1-09, D1-10); plain text in the mockup, no instance",
+      "layer": "manual/remove"
+    },
+    {
+      "screen": "689:1969",
+      "label": "Cancel",
+      "box": [
+        200,
+        498,
+        140,
+        18
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): Remove dialog actions and checkbox (刪除 D1-09, D1-10); plain text in the mockup, no instance",
+      "layer": "manual/cancel"
+    },
+    {
+      "screen": "689:1969",
+      "label": "Don't show again today",
+      "box": [
+        78,
+        425,
+        144,
+        16
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): Remove dialog actions and checkbox (刪除 D1-09, D1-10); plain text in the mockup, no instance",
+      "layer": "manual/don-t-show-again-today"
+    },
+    {
+      "screen": "689:2419",
+      "label": "Discard",
+      "box": [
+        50,
+        427,
+        140,
+        18
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): feature-room Discard Dialog actions (刪除 D1-08); plain text in the mockup, no instance",
+      "layer": "manual/discard"
+    },
+    {
+      "screen": "689:2419",
+      "label": "Keep Editing",
+      "box": [
+        200,
+        427,
+        140,
+        18
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): feature-room Discard Dialog actions (刪除 D1-08); plain text in the mockup, no instance",
+      "layer": "manual/keep-editing"
+    },
+    {
+      "screen": "592:1276",
+      "label": "Add Photo",
+      "box": [
+        44,
+        732,
+        55,
+        13
+      ],
+      "kind": "item",
+      "why": "PM 1/M (REQ-027): ⊕ menu items (DR-01c); plain text in the mockup, no instance"
+    },
+    {
+      "screen": "592:1276",
+      "label": "Add Text",
+      "box": [
+        117,
+        732,
+        47,
+        13
+      ],
+      "kind": "item",
+      "why": "PM 1/M (REQ-027): ⊕ menu items (DR-01c); plain text in the mockup, no instance"
+    },
+    {
+      "screen": "592:1276",
+      "label": "Add Text Bubble",
+      "box": [
+        182,
+        732,
+        86,
+        13
+      ],
+      "kind": "item",
+      "why": "PM 1/M (REQ-027): ⊕ menu items (DR-01c); plain text in the mockup, no instance"
+    },
+    {
+      "screen": "592:1276",
+      "label": "Add Sticker",
+      "box": [
+        286,
+        732,
+        61,
+        13
+      ],
+      "kind": "item",
+      "why": "PM 1/M (REQ-027): ⊕ menu items (DR-01c); plain text in the mockup, no instance"
+    },
+    {
+      "screen": "644:1837",
+      "label": "Custom Filter",
+      "box": [
+        12,
+        738,
+        64,
+        12
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): Custom Filter tile (DR-01d); plain text in the mockup, no instance",
+      "layer": "manual/custom-filter"
+    },
+    {
+      "screen": "590:4878",
+      "label": "Background",
+      "box": [
+        329,
+        804,
+        58,
+        13
+      ],
+      "kind": "button",
+      "why": "PM 1/M (REQ-027): seventh tool 「Background」 in the bottom bar (D1-01): its instance is clipped at the bar edge in the read; plain text in the mockup, no instance",
+      "layer": "manual/background"
+    }
+  ]
+}

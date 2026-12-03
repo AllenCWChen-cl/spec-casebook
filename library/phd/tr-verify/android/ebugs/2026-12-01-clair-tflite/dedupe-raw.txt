@@ -1,0 +1,16 @@
+
+0 of 3 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Clair-TFLite-01] PHD-A 20.19.5 - [AIAgent] Camera: Live makeup shown in the preview is missing from the saved photo
+      feature='Camera'  terms=['Camera']  searched 56 candidate(s)
+      no likely duplicate
+
+[Clair-TFLite-02] PHD-A 20.19.5 - [AIAgent] AI_Denoise: Processing gets slower with each run (7.5 s to 12 s) until the APP restarts
+      feature='AI_Denoise'  terms=['AI_Denoise']  searched 1 candidate(s)
+      no likely duplicate
+
+[Clair-TFLite-03] PHD-A 20.19.5 - [AIAgent] Edit_Room: Native memory grows with each Deblur or Filter use and is not freed after leaving
+      feature='Edit_Room'  terms=['Edit_Room']  searched 123 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.19.5: 0 ticket(s) of 180 searched. Judge every entry against each one; the ranking above misses rewordings.

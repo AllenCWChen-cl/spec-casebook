@@ -1,0 +1,4 @@
+# Dedupe 2026-11-27 — PhotoDirector Mobile for Android only (rule 7), since 2026-08-01
+# Searches: "Reel_Creator", "Reel Creator", "Cinematic Reel", "celebrity", "CELEBRITY", "Generate again", "charged twice", "duplicate" (raw: runs/2026-11-27-dup-generate/dedupe_raw.txt)
+ISS-CR-30 (Back after Generate → filled confirm page): no same-OS match.
+ISS-CR-31 (CELEBRITY false positive, no reason): overlaps PHA262026P0153 (Assigned, RD, "!" with no reason after Next) and PHA262026P0154 (NewCreated, PM, runway model rejected, cat accepted). User 2026-11-27: file only what they lack (CELEBRITY false positive per log, tapped "!" gives nothing, Next toast names no reason); Related line names both.

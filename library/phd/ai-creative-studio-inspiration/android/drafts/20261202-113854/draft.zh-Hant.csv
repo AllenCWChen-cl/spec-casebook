@@ -1,0 +1,142 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,Inspiration 列,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）",查看「Custom」頁面，從「Add your images」往下看到「Prompts」,"「Inspiration」標題位於「Add your images (n/m)」區塊下方、「Prompts」上方
+標題下方顯示單排的 Inspiration 縮圖，最後一張在畫面邊緣被截斷",P2,R-001,,新增,新資料表
+TC-002,Inspiration 列,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）","1. 將「Inspiration」列向左滑到底
+2. 再向右滑回來","步驟 1：這一列橫向捲動並露出更多縮圖，頁面本身不會上下捲動
+步驟 2：這一列回到第一張縮圖
+滑動不會點到任何縮圖：「Model」與「Prompts」輸入框都維持原樣",P2,R-001,,新增,新資料表
+TC-003,Inspiration 列,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）",查看「Inspiration」列的每一張縮圖（滑動以看到其餘縮圖）,每張縮圖都是正方形（1:1），大小與其他縮圖一致,P3,R-002,,新增,新資料表
+TC-004,Inspiration 列,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）",查看「Inspiration」列每張縮圖的左上角（滑動以看到其餘縮圖）,"每張縮圖的左上角都有模型圖示
+圖示只會是 GPT 圖示或 Banana 圖示，不會出現其他模型圖示
+這一列中兩種圖示都有出現",P2,"R-003, R-004",Q-5：「目前」（CMS）只有 GPT 與 Banana 兩種；若出現第三種圖示只記錄、不判 Fail，等 PM 新增後再處理,新增,新資料表
+TC-005,點選 Inspiration,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 手動將「Model」設為「GPT-Image-2」",點選一張有 Banana 圖示的縮圖,「Model」下拉選單由「GPT-Image-2」改為某個 Nano Banana 模型（該 Inspiration 的推薦模型）,P1,R-005,Q-5：Banana 圖示並未指明是哪個 Nano Banana 模型，記錄實際被選到的那一個,新增,新資料表
+TC-006,點選 Inspiration,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 手動將「Model」設為某個 Nano Banana 模型（例如「Banana Pro」）",點選一張有 GPT 圖示的縮圖,「Model」下拉選單改為「GPT-Image-2」（該 Inspiration 的推薦模型）,P1,R-005,Q-5,新增,新資料表
+TC-007,點選 Inspiration,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 「Model」已是 TC-005 中 Banana 圖示 Inspiration 所選到的模型",再點一次同一張 Banana 圖示的縮圖,"「Model」下拉選單維持同一個 Nano Banana 模型
+不會出現錯誤或任何訊息",P3,R-005,,新增,新資料表
+TC-008,點選 Inspiration,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 「Prompts」輸入框是空的（若有文字，點其 x 清除）",點選任一張 Inspiration 縮圖,"「Prompts」輸入框填入該 Inspiration 的提示詞文字
+輸入框下方的計數器顯示提示詞長度與所選模型的上限（例如「212/5000」）",P1,R-009,Q-1,新增,新資料表
+TC-009,點選 Inspiration,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 「Prompts」輸入框裡已手動輸入提示詞「Hello」",點選任一張 Inspiration 縮圖,"「Prompts」輸入框改為該 Inspiration 的提示詞，取代原本的「Hello」
+若「Hello」還在，或新文字是接在它後面，記為 Fail（question）交給 PM",P2,R-009,Q-1：設計稿沒畫出是取代還是附加,新增,新資料表
+TC-010,點選 Inspiration,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 已點過一張 GPT 圖示的 Inspiration（提示詞與「GPT-Image-2」都已填入）",點選一張 Banana 圖示的 Inspiration,"「Prompts」輸入框改為第二張 Inspiration 的提示詞
+「Model」下拉選單顯示第二張 Inspiration 的 Nano Banana 模型",P2,"R-005, R-009",,新增,新資料表
+TC-011,點選 Inspiration,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 「Add your images」下已加入 2 張相片（「Add your images (2/n)」）",點選任一張 Inspiration 縮圖,"兩張相片都還留在「Add your images」下，且各自保有 x 按鈕
+計數仍為 2",P2,R-015,Q-1：規格沒寫圖片是否保留，此為假設,新增,新資料表
+TC-012,點選 Inspiration,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 已點過一張 Inspiration（其提示詞在「Prompts」輸入框中）",點「Prompts」輸入框右上角的 x,"「Prompts」輸入框清空，計數器顯示 0 與上限
+「Model」下拉選單維持該 Inspiration 的推薦模型",P3,"R-009, R-007",,新增,新資料表
+TC-013,點選後的模型與上限,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 手動將「Model」設為「GPT-Image-2」
+4. 已點過一張 Banana 圖示的 Inspiration（模型現在是 Nano Banana 模型）","1. 開啟「Model」下拉選單
+2. 選擇「GPT-Image-2」","「Model」下拉選單再次顯示「GPT-Image-2」
+「Prompts」輸入框仍保留該 Inspiration 的提示詞",P1,R-007,,新增,新資料表
+TC-014,點選後的模型與上限,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 已記下手動選「GPT-Image-2」時，以及手動選該 Banana 圖示 Inspiration 的模型時，「Generate」上的價格","1. 將「Model」設為「GPT-Image-2」
+2. 點選一張 Banana 圖示的 Inspiration
+3. 讀取「Generate」上的價格
+4. 在「Model」下拉選單再次選擇「GPT-Image-2」
+5. 讀取「Generate」上的價格","步驟 3：價格與先前記下的該 Inspiration 的 Nano Banana 模型價格相同
+步驟 5：價格與先前記下的「GPT-Image-2」價格相同",P1,"R-016, R-007",,新增,新資料表
+TC-015,點選後的模型與上限,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 先輸入一小段提示詞，手動切換各模型，記下每個模型在計數器上顯示的上限","1. 若有的話，將「Model」設為上限與 GPT 圖示 Inspiration 的模型不同的模型
+2. 點選一張 GPT 圖示的 Inspiration
+3. 讀取計數器
+4. 在「Model」下拉選單再次選回第一個模型
+5. 讀取計數器","步驟 3：計數器顯示該 Inspiration 的提示詞長度，以及先前記下的「GPT-Image-2」上限
+步驟 5：計數器顯示先前記下的第一個模型上限，與手動切換時相同
+若所有模型上限都相同，記錄該上限，並以計數器與之相符判 Pass",P2,R-008,Q-2：本次規格並未重述目前切換模型時的處理方式,新增,新資料表
+TC-016,點選後的模型與上限,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 已找出這一列中最長的 Inspiration 提示詞（點選後比較計數器）
+4. 若存在，已從 TC-015 得知有哪個模型的上限小於該提示詞長度","1. 點選最長的那張 Inspiration
+2. 在「Model」下拉選單選擇上限較小的模型
+3. 在該模型下的空白輸入框手動輸入相同的文字，並比較","步驟 2：超過上限的提示詞，處理方式與步驟 3 手動輸入的文字完全相同（被截斷、計數器變紅或「Generate」不能按，以目前 App 的行為為準）
+只要模型仍是推薦模型，Inspiration 的提示詞就不會被截斷
+若沒有任何模型的上限更小，記為 n/a 並寫下看到的各上限",P3,R-008,Q-2。KP-077：Inspiration 被模型截斷後，先前看起來像是使用者自己改過,新增,新資料表
+TC-017,點選後的模型與上限,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 手動將「Model」設為「GPT-Image-2」
+4. 已加入 8 張相片（計數顯示「Add your images (8/n)」，「GPT-Image-2」的 n ≥ 8）",點選一張 Banana 圖示的 Inspiration，其模型可加入的圖片較少（例如「Banana Pro」，5 張）,"「Add your images (8/5)」的 8 顯示為紅色
+即使「Prompts」輸入框已有該 Inspiration 的提示詞，「Generate」仍不能按
+8 張相片都還在，且各自保有 x 按鈕",P1,"R-014, R-005",,新增,新資料表
+TC-018,點選後的模型與上限,延續 TC-017 的狀態（8 張相片，紅色的「Add your images (8/5)」）,點其中 3 張相片的 x,"計數顯示「Add your images (5/5)」，不再是紅色
+「Generate」變成可以按，並帶有該 Inspiration 的提示詞",P2,R-014,,新增,新資料表
+TC-019,Generate 與 My Prompt,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 已記下目前點數
+4. 若該 Inspiration 需要相片，已在推薦模型的上限內加入相片","1. 點選一張 Inspiration 縮圖
+2. 不更動任何內容
+3. 點「Generate」
+4. 等待結果","圖片以該 Inspiration 的推薦模型生成（顯示在結果或其詳細資料中）
+點數只扣一次，扣掉「Generate」上顯示的價格",P1,"R-017, R-016",會用掉一次生成,新增,新資料表
+TC-020,Generate 與 My Prompt,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 已完成 TC-019（已用未修改的 Inspiration 生成過）","1. 回到「Custom」頁面
+2. 點「My Prompt」",TC-019 用到的 Inspiration 提示詞不會出現在「My Prompt」中,P1,R-010,,新增,新資料表
+TC-021,Generate 與 My Prompt,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 點數足夠生成一次","1. 點選一張 Inspiration 縮圖
+2. 點「Prompts」輸入框內文字的結尾
+3. 輸入「 at sunset」
+4. 點輸入框外面以收起鍵盤
+5. 點「Generate」並等待結果
+6. 點「My Prompt」","步驟 4：鍵盤收起，修改後的文字仍保留
+步驟 6：修改過的提示詞（結尾為「at sunset」）會列在「My Prompt」中",P1,R-011,會用掉一次生成,新增,新資料表
+TC-022,Generate 與 My Prompt,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 點數足夠生成一次
+4. 「Prompts」輸入框是空的","1. 在「Prompts」輸入框輸入「A red bicycle in the rain」
+2. 點輸入框外面以收起鍵盤
+3. 點「Generate」並等待結果
+4. 點「My Prompt」",「A red bicycle in the rain」會列在「My Prompt」中，與這次改版前一樣,P2,R-012,會用掉一次生成,新增,新資料表
+TC-023,Generate 與 My Prompt,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 點數足夠生成一次
+4. 手動將「Model」設為「GPT-Image-2」","1. 點選一張 Banana 圖示的 Inspiration
+2. 在「Model」下拉選單再次選擇「GPT-Image-2」
+3. 不更動提示詞
+4. 點「Generate」並等待結果
+5. 點「My Prompt」","該 Inspiration 的提示詞不會列在「My Prompt」中（換模型不算調整提示詞）
+若有列出，記為 Fail（question）交給 PM",P2,"R-010, R-007",Q-3：規格沒有說明什麼算「調整」。會用掉一次生成,新增,新資料表
+TC-024,Generate 與 My Prompt,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠
+2. 已開啟 AI Creative Studio › 「Custom」（Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」）
+3. 點數足夠生成一次","1. 點選一張 Inspiration 縮圖
+2. 在提示詞結尾輸入一個字母
+3. 刪除該字母
+4. 點輸入框外面以收起鍵盤
+5. 點「Generate」並等待結果
+6. 點「My Prompt」","提示詞（與 Inspiration 的完全相同）不會列在「My Prompt」中
+若有列出，記為 Fail（question）交給 PM",P3,R-010,Q-3。會用掉一次生成,新增,新資料表
+TC-025,Image to Video（I2V 亦同）,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠生成 Image to Video
+2. 已開啟 AI Videos › 「Image to Video」 › 「Custom」，並已加入一張相片","1. 點選「Try with inspirations」下的一張 Inspiration
+2. 不更動任何內容
+3. 點「Generate」並等待影片
+4. 回到 Image to Video 輸入頁
+5. 開啟其「My Prompt」清單",該 Inspiration 的提示詞不會列在「My Prompt」中,P1,R-013,Q-6：I2V 在哪裡顯示 Inspiration 與 My Prompt，是以目前 App 的畫面為準。會用掉一次影片生成,新增,新資料表
+TC-026,Image to Video（I2V 亦同）,"1. Android 手機，PhotoDirector（受測版本），已登入且點數足夠生成 Image to Video
+2. 已開啟 AI Videos › 「Image to Video」 › 「Custom」，並已加入一張相片","1. 點選「Try with inspirations」下的一張 Inspiration
+2. 在其提示詞結尾輸入「 slowly」
+3. 點輸入框外面以收起鍵盤
+4. 點「Generate」並等待影片
+5. 開啟「My Prompt」清單",修改過的提示詞（結尾為「slowly」）會列在「My Prompt」中,P2,R-013,Q-6。會用掉一次影片生成,新增,新資料表

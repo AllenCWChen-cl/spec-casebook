@@ -73,6 +73,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 details{border:1px solid var(--line);border-radius:6px;background:var(--soft)}
 details summary{cursor:pointer;padding:7px 10px;font-weight:600;font-size:14px}
 details pre{margin:0;padding:0 10px 10px;font:13px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+details.zh pre{font:14px/1.65 var(--body),"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;max-width:75ch}
 .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .strip button{padding:0;border:1px solid var(--line);background:var(--soft);flex:0 0 auto;width:104px;position:relative}
 .strip img{display:block;width:104px;height:150px;object-fit:cover;object-position:top;border-radius:5px}
@@ -246,6 +247,7 @@ function card(e){
     <div class="chips">${chips}</div>
     <p class="why">${esc(e.why)}</p>
     <div class="sd">${esc(e.short)}</div>
+    ${e.zh ? `<details class="zh" open lang="zh-Hant"><summary>中文（閱讀用，不貼入 eBug）</summary><pre>${esc(e.zh)}</pre></details>` : ""}
     <details><summary>Repro steps, result and note as filed</summary><pre>${esc(e.desc)}</pre></details>
     ${(e.logs||[]).map(l => `<details class="logbox"><summary>Log <span>${esc(l.name)}</span></summary><pre>${esc(l.text)}</pre></details>`).join("")}
     <div class="strip">${e.imgs.map((im,i) => `<button type="button" data-n="${e.n}" data-i="${i}" aria-label="Open ${esc(im.name)}"><img src="${im.src}" alt="${esc(im.name)}" loading="lazy"><span>${i+1}/${e.imgs.length}</span></button>`).join("")}</div>

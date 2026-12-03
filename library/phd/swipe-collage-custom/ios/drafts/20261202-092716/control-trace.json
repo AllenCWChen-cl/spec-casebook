@@ -1,0 +1,256 @@
+{
+  "spec_folder": "specs/2026-12-02",
+  "platform": "ios",
+  "inventory": "specs/2026-12-02/extracted/inventory.json",
+  "entries": [
+    {
+      "group": "K-246911",
+      "kind": "button",
+      "board": "pm-1-custom-entry",
+      "boards": [
+        "pm-1-custom-entry"
+      ],
+      "name": "manual/button",
+      "label": "Custom my canvas",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Template Page · Custom my canvas (NEW)"
+      ],
+      "controls": [
+        "M-20149d"
+      ],
+      "app": [],
+      "press": "TC-004, TC-012",
+      "how": "label"
+    },
+    {
+      "group": "C-b51adf",
+      "kind": "button",
+      "board": "pm-1-custom-entry",
+      "boards": [
+        "pm-1-custom-entry"
+      ],
+      "name": "manual/button",
+      "label": "choice of 5: 「Background」 「Layers」 「Add layer」 「Ratio」 …",
+      "set": true,
+      "instances": 5,
+      "screens": [
+        "Canvas · custom 1:1 white (NEW)"
+      ],
+      "controls": [
+        "M-68ec8f",
+        "M-c6f2be",
+        "M-99e2cd",
+        "M-7cdee8",
+        "M-3e8ffe"
+      ],
+      "app": [],
+      "press": "TC-007, TC-013, TC-010, TC-040, TC-006, TC-008",
+      "how": "label"
+    },
+    {
+      "group": "C-8e1f6a",
+      "kind": "button",
+      "board": "pm-1-custom-entry",
+      "boards": [
+        "pm-1-custom-entry"
+      ],
+      "name": "manual/button",
+      "label": "choice of 4: 「Export」 「Undo」 「Redo」 「Back」",
+      "set": true,
+      "instances": 4,
+      "screens": [
+        "Canvas · custom 1:1 white (NEW)"
+      ],
+      "controls": [
+        "M-fa7f17",
+        "M-8f60c3",
+        "M-bc1379",
+        "M-de64a7"
+      ],
+      "app": [],
+      "press": "TC-011, TC-012, TC-052, TC-121, TC-122, TC-053",
+      "how": "label"
+    },
+    {
+      "group": "K-b7ff6a",
+      "kind": "item",
+      "board": "pm-1-custom-entry",
+      "boards": [
+        "pm-1-custom-entry"
+      ],
+      "name": "manual/item",
+      "label": "Template card",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Template Page · Custom my canvas (NEW)"
+      ],
+      "controls": [
+        "M-f182fe"
+      ],
+      "app": [],
+      "press": "TC-013",
+      "how": "manual"
+    },
+    {
+      "group": "K-db8b01",
+      "kind": "tab",
+      "board": "pm-1-custom-entry",
+      "boards": [
+        "pm-1-custom-entry"
+      ],
+      "name": "tab Category 2",
+      "label": "Category 2",
+      "set": false,
+      "instances": 2,
+      "screens": [
+        "Template Page · Custom my canvas (NEW)"
+      ],
+      "controls": [
+        "K-d16898",
+        "K-941f73"
+      ],
+      "app": [],
+      "press": "TC-002",
+      "how": "manual"
+    },
+    {
+      "group": "K-418ce3",
+      "kind": "tab",
+      "board": "pm-1-custom-entry",
+      "boards": [
+        "pm-1-custom-entry"
+      ],
+      "name": "tab Year End",
+      "label": "Year End",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Template Page · Custom my canvas (NEW)"
+      ],
+      "controls": [
+        "K-a65852"
+      ],
+      "app": [],
+      "press": "TC-002",
+      "how": "manual"
+    },
+    {
+      "group": "C-7cd38c",
+      "kind": "button",
+      "board": "pm-2-cutout",
+      "boards": [
+        "pm-2-cutout"
+      ],
+      "name": "manual/button",
+      "label": "choice of 6: 「Cutout」 「Replace」 「Flip H」 「Flip V」 …",
+      "set": true,
+      "instances": 6,
+      "screens": [
+        "Canvas · free layer image select · Cutou"
+      ],
+      "controls": [
+        "M-221376",
+        "M-e0db4c",
+        "M-8e63ff",
+        "M-1dea23",
+        "M-60042c",
+        "M-9a443c"
+      ],
+      "app": [],
+      "press": "TC-042, TC-050, TC-051, TC-052, TC-066, TC-068",
+      "how": "label"
+    },
+    {
+      "group": "K-80b4c4",
+      "kind": "button",
+      "board": "pm-2-cutout",
+      "boards": [
+        "pm-2-cutout"
+      ],
+      "name": "manual/button",
+      "label": "Removal",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Canvas · frame photo image select · no C"
+      ],
+      "controls": [
+        "M-866980"
+      ],
+      "app": [],
+      "press": "TC-082, TC-090, TC-094, TC-096, TC-097, TC-098",
+      "how": "label"
+    },
+    {
+      "group": "C-336b7d",
+      "kind": "button",
+      "board": "pm-2-cutout",
+      "boards": [
+        "pm-2-cutout",
+        "pm-7-empty-frame"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Cutout slot」 「Empty frame」",
+      "set": true,
+      "instances": 3,
+      "screens": [
+        "Canvas · template cutout slot (NEW)",
+        "Canvas · empty frame"
+      ],
+      "controls": [
+        "M-5a9145",
+        "M-96aedb",
+        "M-d19601"
+      ],
+      "app": [],
+      "press": "TC-066, TC-030, TC-032",
+      "how": "label"
+    },
+    {
+      "group": "C-89d0df",
+      "kind": "button",
+      "board": "pm-4-gai-alpha",
+      "boards": [
+        "pm-4-gai-alpha"
+      ],
+      "name": "manual/button",
+      "label": "choice of 2: 「Cancel」 「Continue」",
+      "set": true,
+      "instances": 2,
+      "screens": [
+        "Alpha warning dialog (NEW)"
+      ],
+      "controls": [
+        "M-42c6be",
+        "M-2cdd1c"
+      ],
+      "app": [],
+      "press": "TC-091, TC-093, TC-097, TC-092, TC-094",
+      "how": "label"
+    },
+    {
+      "group": "K-775c6a",
+      "kind": "toggle",
+      "board": "pm-4-gai-alpha",
+      "boards": [
+        "pm-4-gai-alpha"
+      ],
+      "name": "manual/toggle",
+      "label": "Don't show again today",
+      "set": false,
+      "instances": 1,
+      "screens": [
+        "Alpha warning dialog (NEW)"
+      ],
+      "controls": [
+        "M-7ad7d5"
+      ],
+      "app": [],
+      "press": "TC-094, TC-097",
+      "how": "manual"
+    }
+  ]
+}

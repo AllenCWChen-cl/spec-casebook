@@ -1,0 +1,89 @@
+PHA262026P0181    Assigned        2    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [ATFound] Collage: Adjustments keeps loading forever once the photo's Filter panel was opened
+PHA262026P0172    RDResolved      2    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [UX]Swipe_Collage: The categories in Text page are not sync to the spec
+PHA262026P0171    RDResolved      2    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [UX]Swipe_Collage: The [X/V] buttons are showing in Color Picker page
+PHA262026P0168    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Black frames are almost invisible on the Frame panel's dark tiles
+PHA262026P0167    Cancelled       4    PM         202611232  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Frame selection box far exceeds the frame; its menu covers nearby text
+PHA262026P0166    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: At 10 pages the strip's move and ••• buttons shrink to about 12 dp
+PHA262026P0165    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Cross-page frame hangs past the last page after a page move or page removal
+PHA262026P0164    RDResolved      3    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages ✓ returns the Canvas to page 3, not the selected new page 4
+PHA262026P0163    Assigned        4    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: A tap outside the page selects a template sticker
+PHA262026P0162    Close           3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Removal room shows the photo without its Adjustments
+PHA262026P0161    RDResolved      3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Year-end Recap 3-photo template text falls off the page and is cut on save
+PHA262026P0160    Close           3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Frame 「+」 needs two taps; the first selects the layer over it
+PHA262026P0159    Cancelled       1    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App still crashes on every open after a force stop with a canvas being edited
+PHA262026P0148    NewCreated      3    PM         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Text colour cancelled with Back is still added as a recent swatch
+PHA262026P0147    Close           1    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App crashes on every open after it was closed with a canvas being edited
+PHA262026P0106    Close           2    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: No 「Continue editing?」 after the app is killed during editing; edits are lost
+PHA262026P0105    Close           2    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Free user gets no IAP page at the 3rd export or any later one
+PHA262026P0104    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Background textures and Add Layer frames carry no PRO crown or NEW tag
+PHA262026P0103    Close           2    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Free user tapping a PRO template card gets the IAP page instead of the preview
+PHA262026P0102    Cancelled       3    PM         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Save & Share row has no Twitter (X) or Line target
+PHA262026P0101    NewCreated      3    PM         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Exports are always 1080 x 1920 whatever the Image Quality setting
+PHA262026P0100    NewCreated      3    PM         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Save & Share saves on opening, with no Save, counter or single-image save
+PHA262026P0099    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Template cards read 「1 pages」 and Save & Share reads 「1 images」
+PHA262026P0098    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Pages controls overlap from 5 pages; at 10 only the last ••• can be reached
+PHA262026P0097    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Pages move button selects on a tap; dragging shows no enlarged page or hint
+PHA262026P0096    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages keeps ↶ and ↷ on screen and they undo page changes there
+PHA262026P0095    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages has no ✓ or ✕; leaving keeps every page change without 「Discard changes?」
+PHA262026P0094    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Pages has no 「Page n / N」 or − / + stepper and selects no page on entry
+PHA262026P0093    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Ratio change resizes the canvas from its centre and squashes the frames
+PHA262026P0092    NewCreated      3    PM         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Ratio sheet offers 7 fixed ratios, no Custom, Original, 2:3 or 3:2
+PHA262026P0091    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Text Bubble panel has no 「∅」 none item first and no ✕ / ✓ bar
+PHA262026P0090    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Sticker panel lacks the store, Favorites, AI Sticker, More tile and ✕ / ✓
+PHA262026P0089    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: System Back on the Custom color picker applies the colour instead of cancelling
+PHA262026P0088    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Background eyedropper pin cannot be moved, so no photo colour can be picked
+PHA262026P0087    Cancelled       3    PM         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Canvas sheets have only a round ✕, no ✓ or collapse ⌄ as the Design draws
+PHA262026P0086    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Credit button reads 「--」 and opens nothing
+PHA262026P0085    Close           2    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: 「Removal」 on the image tool bar opens nothing
+PHA262026P0084    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: 「Lock」 on the image tool bar does nothing; the photo can still be moved
+PHA262026P0083    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Frame panel thumbnails carry no photo count
+PHA262026P0082    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: No 「Long press & drag to swap」 hint while dragging a photo to swap
+PHA262026P0081    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Image tool bar labels are not the spec's Flip H / Flip V / Adjust / Enhance
+PHA262026P0080    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: A tap in image focus clears the selection instead of returning to frame focus
+PHA262026P0079    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Frame tool bar has no Flip H, Flip V or Shadow, and the floating icons no Lock
+PHA262026P0078    Close           2    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Text and text bubble content cannot be typed or edited
+PHA262026P0077    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: System Back does not close the 「Discard changes?」 dialog
+PHA262026P0076    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: 「Discard」 goes to the Template Page, not the Template Preview
+PHA262026P0075    Cancelled       3    PM         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Canvas has a top bar and no ✕ / ✓ row, unlike the Design
+PHA262026P0074    Close           2    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Photo picker limit counts only the current page's frames and has no 20 cap
+PHA262026P0073    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Selected photos are not marked in the photo picker grid
+PHA262026P0072    Close           3    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Template opens with more empty frames than its photo count
+PHA262026P0071    Close           2    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Template card thumbnails and the Template Preview stay blank, with no page dots
+PHA262026P0052    Close           2    RD         202610291  ALBERT_CHANG    PHD-A 20.18.0 - Collage-adjustment: Tapping [compare] button has no reaction after AI exposure has applied
+PHA262026-0435    NewCreated      2    RD         202609241  WILLY_WU        PHD-A 20.17.0 - [AIFound][UX]Collage: The preview in Adjustment is for photo not for the whole collage (user cannot know if the adjustment is fit the collage or not)
+PHA262026-0434    Close           2    RD         202609241  WILLY_WU        PHD-A 20.17.0 - [AIFound]Collage: The right part of the toolbar has no shadow to tell user there is more feature to use
+PHA262026-0404    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - [CS003193407]Collage: The photo is set to the original size after shrinking the photo and saving
+PHA262026-0266    NewCreated      2    RD         202605061  WILLY_WU        PHD-A 20.13.0 - [VN/ARA]Collage-search: The search result shows "No Result" after tapping the default search tabs
+PHA262026-0032    Close           2    RD         202601162  WILLY_WU        PHD-A 20.10.0 - Collage: The APP is showing the search page after changing language in Collage
+PHA252025-0721    Close           3    RD         202511142  WILLY_WU        PHD-A 20.8.0 - [UX]Collage: There is a dialog that connect to Youtube after entering feature
+PHA252025-0655    Close           2    RD         202510071  WILLY_WU        PHD-A 20.7.0 - Collage: The preview show nothing after selecting a collage, tapping the [Library] button and selecting a photo
+PHA252025-0653    Close           2    PM         202510011  WILLY_WU        PHD-A 20.6.0 - Collage: The word "Beutuful" is a typo
+PHA252025-0562    Close           2    RD         202508210  WILLY_WU        PHD-A 20.5.0 - My_AI_Artwork: The [Create More] button is overlapping with the bottom bar after back from Collage and selecting a photo
+PHA252025-0452    Assigned        2    RD         202507111  WILLY_WU        PHD-A 20.4.0 - Collage: The preview briefly flashes the original photo before showing the edited version
+PHA252025-0359    Close           1    RD         202506181  WILLY_WU        PHD-A 20.3.0 - [ATFound][SideEffect]Collage: The APP crashes after tapping the [1~6] buttons on the top bar
+PHA252025-0027    Close           2    RD         202501101  WILLY_WU        PHD-A 19.11.0 - [DEU/RUS]Collage: The "select photos" text is overlapping with the selected photo number
+PHA242024-1406    NewCreated      2    PM         202412132  WILLY_WU        PHD-A 19.10.0 - [UX]Collage: No "favorites" category for collage
+PHA242024-0773    NewCreated      1    RD         202406032  WILLY_WU        PHD-A 19.3.0 - [Stage][SideEffect]Collage: The APP crashes after selecting a collage
+PHA242024-0653    NewCreated      2    RD         202405172  WILLY_WU        PHD-A 19.3.0 - AIHeadshot: The APP go back to Launcher after tapping the [Collage] button and tapping the [Back] button
+PHA242024-0652    NewCreated      2    RD         202405172  WILLY_WU        PHD-A 19.3.0 - AIOutfit: The APP go back to Launcher after tapping the [Collage] button and tapping the [Back] button
+PHA242024-0651    NewCreated      2    RD         202405172  WILLY_WU        PHD-A 19.3.0 - AI Avatar: The APP go back to Launcher after tapping the [Collage] button and tapping the [Back] button
+PHA242024-0093    NewCreated      2    RD         202401192  WILLY_WU        PHD-A 18.10.0 - [UX]Collage: The performance of the Collage is lagger then the Collage page in template store
+PHA232023-0413    NewCreated      2    RD         202312011  WILLY_WU        PHD-A 18.8.5 - Collage: The year shown on the pictures are still 2022 after selecting Christmas collage
+PHA232023-0404    NewCreated      2    PM         202311281  HINGIS_CHAO     PHD-A 18.8.0 - [UX] Collage: Should add the Category of the Collage styles at Edit photo page
+PHA232023-0382    NewCreated      2    RD         202311221  WILLY_WU        PHD-A 18.8.0 - Text_to_Image: The APP will go back to Launcher after tapping the [Back] button in the Collage page
+PHA232023-0346    NewCreated      2    RD         202311101  WILLY_WU        PHD-A 18.8.0 - Collage: Quality of saved collage image is not sync to settings (saved image quality is too low)
+PHA232023-0116    Close           2    PM         202307252  POYI_KUO        PHD-A - Collage 8/E FCS + 36(Autumn 06): Can't apply
+PHA232023-0115    Close           2    PM         202307252  POYI_KUO        PHD-A - Collage 8/E FCS + 36(Silver_Week_12): Can't apply
+PHA232023-0093    NewCreated      2    RD         202307281  WILLY_WU        PHD-A 18.4.0 - Collage-Search: Sometimes the spinning circle will not be displayed when loading
+PHA2300NA-0005    Close           1    PM         N/A        ENYA_LIU        PHD-A 18.2.2 - Collage[Father's Day_T_02_06]: Failed to load the collage.
+PHA2300NA-0004    Close           2    PM         N/A        ENYA_LIU        PHD-A 18.2.2 - Collage[Backtoschool_02_06]: Image's order is not sync with thumbnail.
+PHA2300NA-0003    Close           2    PM         N/A        ENYA_LIU        PHD-A 18.2.2 - Collage[Backtoschool_02_03]: Image is truncated.
+PHA2300NA-0002    Close           1    PM         N/A        ENYA_LIU        PHD-A 18.2.2 - Collage[Backtoschool_02_01]: Unable to apply the collage.
+PHA181982-0003    NewCreated      3    RD         198273     KEVIN_CHENG     _CS: PHDA crashes after selecing photos in Photo Collage. CS001927277
+PHA170118-0004    NewCreated      3    RD         0118       IVES_LIAO       _CS: Cannot find "screenshot" folder when importing photos to collage. Google Review
+PHA160728-0003    NewCreated      3    RD         0728       WEICHI_WANG     _CS: User can NOT import the picture into Collage from snapshot folder. CS001645303
+PHA160602-0011    NewFeature      3    PM         0602       RIVER_CHAN      _CS[Suggestion]: Add more transverse templates in collage feature (CS001621107)
+PHA160119-0002    NewFeature      4    PM         NONE       LINA_QIU        _CS[Suggestion]: User wants simple templates for collages and would like to add extra decoration
+PHA151210-0001    NewFeature      4    RD         NONE       LINA_QIU        _CS[Suggestion]: User wants to edit 2 photos at same time, and suggests to add fisheye and collage
+
+87 bug(s)

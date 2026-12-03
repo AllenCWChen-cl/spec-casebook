@@ -1,0 +1,17 @@
+Filing as Creator: WILLY_WU
+  Creator verified — last filed PHA262026P0186 on 2026-12-01
+  Template 「PHD_Android_Generic 20.19」 (23298) = the TR's template
+Format check: PHD-A 20.19.5
+
+1 bug(s) checked �X 0 error(s), 0 warning(s)
+Format OK �X clear to file.
+
+[Swipe-Collage-R2-11] created PHA262026P0187
+  PHA262026P0187  sev 3  RD  NewCreated  build 202612022136  by WILLY_WU
+
+created 1 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  PHA262026P0187  sev 3  RD  NewCreated  build 202612022136  by WILLY_WU
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).

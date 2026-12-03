@@ -1,0 +1,185 @@
+{
+  "p2-flow-bgart.png": {
+    "board": "594:1047/p2-flow-bgart",
+    "group": "p2-flow-b",
+    "hash": "002a54da",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:19:58.130Z",
+    "box": [
+      0,
+      7678,
+      4360,
+      1294
+    ]
+  },
+  "p2-flow-delete.png": {
+    "board": "594:1047/p2-flow-delete",
+    "group": "p2-flow-b",
+    "hash": "de388563",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:19:58.792Z",
+    "box": [
+      0,
+      8972,
+      4360,
+      1354
+    ]
+  },
+  "p2-flow-entry.png": {
+    "board": "594:1047/p2-flow-entry",
+    "group": "p2-flow-a",
+    "hash": "12446f60",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:19:59.642Z",
+    "box": [
+      0,
+      2102,
+      4360,
+      1694
+    ]
+  },
+  "p2-flow-filter.png": {
+    "board": "594:1047/p2-flow-filter",
+    "group": "p2-flow-b",
+    "hash": "b2574075",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:00.547Z",
+    "box": [
+      0,
+      6384,
+      4360,
+      1294
+    ]
+  },
+  "p2-flow-sticker.png": {
+    "board": "594:1047/p2-flow-sticker",
+    "group": "p2-flow-b",
+    "hash": "e268f1ad",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:01.191Z",
+    "box": [
+      0,
+      5090,
+      4360,
+      1294
+    ]
+  },
+  "p2-flow-text.png": {
+    "board": "594:1047/p2-flow-text",
+    "group": "p2-flow-a",
+    "hash": "89b2122a",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:01.890Z",
+    "box": [
+      0,
+      3796,
+      4360,
+      1294
+    ]
+  },
+  "p2-ui-bgart.png": {
+    "board": "596:2356/p2-ui-bgart",
+    "group": "p2-ui-b",
+    "hash": "64d6dfac",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:02.593Z",
+    "box": [
+      4541,
+      6607,
+      7160,
+      1185
+    ]
+  },
+  "p2-ui-delete.png": {
+    "board": "596:2356/p2-ui-delete",
+    "group": "p2-ui-c",
+    "hash": "a9616d8b",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:03.656Z",
+    "box": [
+      4541,
+      9016,
+      7160,
+      2298
+    ]
+  },
+  "p2-ui-filter.png": {
+    "board": "596:2356/p2-ui-filter",
+    "group": "p2-ui-b",
+    "hash": "41f2fa88",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:04.392Z",
+    "box": [
+      4541,
+      5422,
+      7160,
+      1185
+    ]
+  },
+  "p2-ui-iap.png": {
+    "board": "596:2356/p2-ui-iap",
+    "group": "p2-ui-c",
+    "hash": "065a859d",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:05.080Z",
+    "box": [
+      4541,
+      7792,
+      7160,
+      1224
+    ]
+  },
+  "p2-ui-room.png": {
+    "board": "596:2356/p2-ui-room",
+    "group": "p2-ui-a",
+    "hash": "07365b79",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:05.811Z",
+    "box": [
+      4541,
+      1820,
+      7160,
+      1234
+    ]
+  },
+  "p2-ui-sticker.png": {
+    "board": "596:2356/p2-ui-sticker",
+    "group": "p2-ui-b",
+    "hash": "eb630a31",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:06.478Z",
+    "box": [
+      4541,
+      4238,
+      7160,
+      1184
+    ]
+  },
+  "p2-ui-text.png": {
+    "board": "596:2356/p2-ui-text",
+    "group": "p2-ui-a",
+    "hash": "20ca1828",
+    "overlay": "",
+    "captured_at": "2026-12-02T01:20:07.283Z",
+    "box": [
+      4541,
+      3054,
+      7160,
+      1184
+    ]
+  },
+  "p2-del-flow.png": {
+    "board": "703:4440",
+    "group": "p2-del-flow",
+    "hash": "70fa876b",
+    "overlay": "70fa876b",
+    "captured_at": "2026-12-02T08:10:21.036Z"
+  },
+  "p2-del-ui.png": {
+    "board": "703:9077",
+    "group": "p2-del-ui",
+    "hash": "2498423f",
+    "overlay": "19002d37",
+    "captured_at": "2026-12-02T08:10:21.923Z"
+  }
+}

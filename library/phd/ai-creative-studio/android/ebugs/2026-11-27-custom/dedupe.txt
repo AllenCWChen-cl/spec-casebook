@@ -1,0 +1,5 @@
+# Dedupe 2026-11-27 — PhotoDirector Mobile for Android only (rule 7)
+# Searches: "Creative_Studio", "Creative Studio", "Creative_Lab", "Creative Lab" (raw: runs/2026-11-27-custom-image-lost/dedupe_raw.txt)
+ISS-CS-01 (Custom images cleared after Template and back): no open same-OS match.
+Related, closed: PHA262026-0040 (Custom photos carried into Template; RD fix stores Custom and Template images separately) — opposite symptom, named as Related.
+Related, closed: PHA262026-0079 (photos not reset after selecting another template) — Template side, not Custom.

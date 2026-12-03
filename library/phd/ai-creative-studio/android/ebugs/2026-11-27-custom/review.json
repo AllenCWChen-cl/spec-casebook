@@ -1,0 +1,3 @@
+{ "run": false, "tr": "TR261124-0075", "build": "202611241937",
+  "trNote": "Verified on TR261124-0075's own build (20.19.0.v202611241937, R11) on the Pixel 8a.",
+  "lede": "Your AI Creative Studio Custom report (2026-11-27), reproduced twice on the Pixel 8a. Proposed Functional / RD because RD's fix for PHA262026-0040 promised Custom images are kept separately; switch to UX / PM if you prefer." }

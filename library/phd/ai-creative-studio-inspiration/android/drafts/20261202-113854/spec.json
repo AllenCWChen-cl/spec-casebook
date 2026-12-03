@@ -1,0 +1,17 @@
+{
+  "feature": "phd/ai-creative-studio-inspiration",
+  "platform": "android",
+  "title": "AI Creative Studio Inspiration",
+  "draft": "20261202-113854",
+  "created_at": "2026-12-02T03:38:54.291Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-02",
+  "spec_files": [
+    {
+      "name": "AI Creative Studio Inspiration - PM Figma 3863-53.md",
+      "sha256": "5a322e056a978ccf4269bcf9e6b11d4c764b71f389e9f1c8defd1ad732178ca9",
+      "bytes": 2825
+    }
+  ],
+  "spec_set_sha256": "409a77704e458f1cf2575ec05772368b92b48dc50a01ea83b7898866902b1235"
+}

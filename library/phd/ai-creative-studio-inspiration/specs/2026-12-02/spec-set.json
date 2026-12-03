@@ -1,0 +1,24 @@
+{
+  "feature": "phd/ai-creative-studio-inspiration",
+  "folder": "2026-12-02",
+  "received_at": "2026-12-02T03:38:54.289Z",
+  "spec_set_sha256": "409a77704e458f1cf2575ec05772368b92b48dc50a01ea83b7898866902b1235",
+  "files": [
+    {
+      "name": "AI Creative Studio Inspiration - PM Figma 3863-53.md",
+      "sha256": "5a322e056a978ccf4269bcf9e6b11d4c764b71f389e9f1c8defd1ad732178ca9",
+      "bytes": 2825
+    }
+  ],
+  "source_priority": [
+    "design",
+    "pm"
+  ],
+  "figma": {
+    "pm": "https://www.figma.com/design/6QzcJRmn3l1HRkg4ePtdOC/AI-Creative-Studio?node-id=3863-53",
+    "design": null,
+    "pm_section": "page 3863:53 「27 1M Add inspiration」; context page 2873:47 「9E Add Model List in Custom」 sections 3457:6047 ORG, 3457:6046 9/9 UPDATE"
+  },
+  "figma_only": true,
+  "note": "Figma-only spec set (user, 2026-12-02): the spec file is a text snapshot of PM page 「27 1M Add inspiration」 (AI Creative Studio file), read with get_metadata and a page screenshot on figma-pm (qa1); the 9E model-list page was read as context (its image-limit rule). No PDF, no Design or MX file. Inventory read (step 10) owed: controls listed by eye in board-notes.md."
+}

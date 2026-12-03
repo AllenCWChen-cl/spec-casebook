@@ -1,0 +1,18 @@
+{
+  "saved_at": "2026-12-03T03:24:20.969Z",
+  "version": 6,
+  "decisions": [
+    {
+      "type": "delete",
+      "id": "TC-150",
+      "was_change": "removed"
+    },
+    {
+      "type": "delete",
+      "id": "TC-151",
+      "was_change": "removed"
+    }
+  ],
+  "summary": "Review: phd/swipe-collage / android · draft 20261203-102244\nFinal table: 194 cases · kept 194 · edited 0 · added 0 · deleted 2\n\nDELETE TC-150\nDELETE TC-151",
+  "notes": []
+}

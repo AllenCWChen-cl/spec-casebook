@@ -1,0 +1,64 @@
+# warm attempts Mon Nov 30 15:36:04     2026
+try 2 delay=0.2 pid 3930 -> 3930 15:36:09
+try 3 delay=0.3 pid 3930 -> 3930 15:36:14
+try 4 delay=0.5 pid 3930 -> 3930 15:36:19
+try 5 delay=0 pid 3930 -> 3930 15:36:24
+try 6 delay=0.1 pid 3930 -> 3930 15:36:28
+try 7 delay=0.2 pid 3930 -> 3930 15:36:33
+try 8 delay=0.3 pid 3930 -> 3930 15:36:38
+try 9 delay=0.5 pid 3930 -> 3930 15:36:43
+try 10 delay=0 pid 3930 -> 3930 15:36:48
+try 11 delay=0.1 pid 3930 -> 3930 15:36:53
+try 12 delay=0.2 pid 3930 -> 3930 15:36:58
+try 13 delay=0.3 pid 3930 -> 3930 15:37:03
+try 14 delay=0.5 pid 3930 -> 3930 15:37:08
+try 15 delay=0 pid 3930 -> 3930 15:37:13
+try 16 delay=0.1 pid 3930 -> 3930 15:37:18
+# tries 2-16 above invalid: Keep dialog not dismissed; rerun Mon Nov 30 15:37:25     2026
+try 2 delay=0.2 pid 3930 -> 3930 15:37:30
+try 3 delay=0.3 pid 3930 -> 3930 15:37:35
+try 4 delay=0.5 pid 3930 -> 3930 15:37:40
+try 5 delay=0 pid 3930 -> 3930 15:37:45
+try 6 delay=0.1 pid 3930 -> 3930 15:37:50
+try 7 delay=0.2 pid 3930 -> 3930 15:37:55
+try 8 delay=0.3 pid 3930 -> 3930 15:38:00
+try 9 delay=0.5 pid 3930 -> 3930 15:38:05
+try 10 delay=0 pid 3930 -> 3930 15:38:10
+try 11 delay=0.1 pid 3930 -> 3930 15:38:15
+try 12 delay=0.2 pid 3930 -> 3930 15:38:20
+# tries in the previous block also invalid (uiautomator dump blocked by Appium); rerun with Appium Keep Mon Nov 30 15:40:42     2026
+try 2 delay=0.2 pid 3930 -> 3930 15:40:49
+try 3 delay=0.3 pid 3930 -> 3930 15:40:55
+try 4 delay=0.5 pid 3930 -> 3930 15:41:00
+try 5 delay=0 pid 3930 -> 3930 15:41:05
+try 6 delay=0.1 pid 3930 -> 3930 15:41:10
+try 7 delay=0.2 pid 3930 -> 3930 15:41:16
+try 8 delay=0.3 pid 3930 -> 3930 15:41:21
+try 9 delay=0.5 pid 3930 -> 3930 15:41:27
+try 10 delay=0 pid 3930 -> 3930 15:41:32
+try 11 delay=0.1 pid 3930 -> 3930 15:41:37
+try 12 delay=0.2 pid 3930 -> 3930 15:41:42
+try 13 delay=0.3 pid 3930 -> 3930 15:41:48
+try 14 delay=0.5 pid 3930 -> 3930 15:41:53
+try 15 delay=0 pid 3930 -> 3930 15:41:58
+try 16 delay=0.1 pid 3930 -> 3930 15:42:04
+try 17 delay=0.2 pid 3930 -> 3930 15:42:09
+try 18 delay=0.3 pid 3930 -> 3930 15:42:14
+try 19 delay=0.5 pid 3930 -> 3930 15:42:20
+try 20 delay=0 pid 3930 -> 3930 15:42:25
+try 21 delay=0.1 pid 3930 -> 3930 15:42:30
+# previous block invalid too: Remove tapped before Smart Select finished. Valid tries start here (selection wait 2 s, removal ~1-2 s) Mon Nov 30 15:43:27     2026
+valid try 1 delay=0.2 pid 3930 -> 3930 15:43:35
+valid try 2 delay=0.4 pid 3930 -> 3930 15:43:42
+valid try 3 delay=0.7 pid 3930 -> 3930 15:43:49
+valid try 4 delay=1.0 pid 3930 -> 3930 15:43:58
+valid try 5 delay=0 pid 3930 -> 3930 15:44:04
+valid try 6 delay=0.2 pid 3930 -> 3930 15:44:11
+valid try 7 delay=0.4 pid 3930 -> 3930 15:44:18
+# RD repro (resolve note): repeated Smart Select Box selections in one removal visit, Clear between; cold start Mon Nov 30 15:51:06     2026
+selections done: 60, pid 11187 -> 11187 15:54:42
+re-entry orig-seq 1 delay=0 pid 11187
+re-entry orig-seq 2 delay=0.3 pid 11187
+re-entry orig-seq 3 delay=0.6 pid 11187
+re-entry orig-seq 4 delay=0.9 pid 11187
+re-entry orig-seq 5 delay=1.2 pid 11187

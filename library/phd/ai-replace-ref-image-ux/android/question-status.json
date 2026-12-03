@@ -1,0 +1,20 @@
+{
+  "Q-1": {
+    "state": "determined",
+    "by": "R1 (2026-12-03-r1, 20.19.5)",
+    "at": "2026-12-03",
+    "note": "Team answer (question-answers.json, 2026-11-11): the badge to remove is the 「NEW」 tag. The app shows no 「NEW」 tag, credit cost or other badge on 「Upload a reference image」 / 「Describe with text」 (TC-001 Pass). TC-001's Expected Result can drop 「credit cost or other tag」 at the next draft."
+  },
+  "Q-2": {
+    "state": "determined",
+    "by": "R1 (2026-12-03-r1, 20.19.5)",
+    "at": "2026-12-03",
+    "note": "Moot by REQ-004 (2026-12-03): back returns to the mask step as expected, so no picker is opened by back; the picker reached by the replace button returns to the reference image page with the previous image (seen in R1). TC-010 reworded in draft 20261203-153732."
+  },
+  "Q-3": {
+    "state": "determined",
+    "by": "R1 (2026-12-03-r1, 20.19.5)",
+    "at": "2026-12-03",
+    "note": "The button shows 6 credits (as 「6」, the mockup's 「-6」) and each reference-image generation charged 6 (TC-004: 877 → 871; TC-005: 871 → 865; Credits › Detail 「AI Replace -6」 twice; ledger featureId AIReplacementV3_1). The wording 「Replace」 vs 「Generate」 is ISS-ARR-02."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "feature": "phd/swipe-collage-custom",
+  "platform": "android",
+  "title": "Swipe Collage Custom",
+  "draft": "20261202-092716",
+  "created_at": "2026-12-02T01:27:16.446Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-02",
+  "spec_files": [
+    {
+      "name": "Swipe Collage Custom - PM Figma 2864-2.md",
+      "sha256": "695008934bd1f75c487110eb21b1d35ab604b3addfc2cc36a3894be98a849721",
+      "bytes": 11455
+    }
+  ],
+  "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205"
+}

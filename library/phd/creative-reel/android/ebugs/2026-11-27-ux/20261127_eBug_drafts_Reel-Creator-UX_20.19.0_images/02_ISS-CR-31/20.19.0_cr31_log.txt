@@ -1,0 +1,2 @@
+11-27 09:44:07.332 D/LibraryPickerActivity(19309): [startReelCreatorContentCheck] 543 failed: CELEBRITY
+11-27 09:44:15.984 D/LibraryPickerActivity(19309): [startReelCreatorContentCheck] 555 failed: CELEBRITY

@@ -70,8 +70,8 @@ const h1 = (md.match(/^# (.+)$/m) || [, `${feature} eBug drafts`])[1]!;
 const line = (label: string) => (md.match(new RegExp(`^\\*\\*${label}[^*]*:\\*\\*(.*)$`, 'm')) || [, ''])[1]!.trim();
 const recheck = line('Recheck'), source = line('Source');
 const version = pv?.[2] || (h1.match(/(\d+\.\d+\.\d+)/) || [, ''])[1]!;
-const buildRe = /(\d+\.\d+\.\d+)\.(\d{6,7})/;
-const build: string = extra.build || (recheck.match(buildRe) || [])[2] || (h1.match(/build (\d{6,7})/) || [])[1] || (source.match(/build (\d{6,7})/) || [])[1] || '';
+const buildRe = /(\d+\.\d+\.\d+)\.(\d{6,8})/;
+const build: string = extra.build || (recheck.match(buildRe) || [])[2] || (h1.match(/build (\d{6,8})/) || [])[1] || (source.match(/build (\d{6,8})/) || [])[1] || '';
 const tr: string = extra.tr || (recheck.match(/TR\d{6}-\d{3,4}/) || source.match(/TR\d{6}-\d{3,4}/) || [''])[0];
 const titlePart = h1.split(' — ')[0].trim();
 const round = (basename(DRAFTS).match(/_eBug_drafts_[^_]*?-([A-Za-z0-9]+)_/) || [, batch])[1]!;
@@ -80,6 +80,10 @@ const device = (first?.desc.match(/^Device: (.+)$/m) || [, ''])[1]!;
 // entry headers carry Report step (cases) and the class; the body JSON has the rest
 const cases: Record<string, string[]> = {};
 for (const m of md.matchAll(/^## \d+\. (ISS-[\w-]+) — [\s\S]*?\*\*Report step:\*\* ([^·\n]+)/gm)) cases[m[1]] = m[2].split(',').map(s => s.trim()).filter(Boolean);
+// optional Chinese reading copy under an entry (user, 2026-12-03): **中文（…）：** then a > block, never filed
+const zh: Record<string, string> = {};
+for (const m of md.replace(/\r\n/g, '\n').matchAll(/^## \d+\. (ISS-[\w-]+) — [^\n]*\n(?:(?!^## )[\s\S])*?^\*\*中文[^*\n]*\*\*\s*\n((?:\s*\n|>.*\n)+)/gm))
+  zh[m[1]] = m[2].split('\n').map(l => l.replace(/^>\s?/, '').replace(/\*\*/g, '').replace(/\s+$/, '')).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 
 // tables under the non-entry sections → the "Held, already filed, cited and not raised" list
 const section = (title: RegExp) => { const m = md.match(new RegExp(`^## (${title.source})[^\\n]*\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, 'm')); return m ? m[2] : ''; };
@@ -138,7 +142,7 @@ const entries = Object.values(bodies).map(b => {
   const ux = b.ux === true || b.ux === 'True';
   return { n: +b.entry, iss: b.iss, title: b.title, type: ux ? 'UX' : b.type, sev: +b.sev, belong: b.belong, out: +b.out, times: +b.times,
     short: b.short, desc: b.desc, note: b.qa_note, why: extra.why?.[b.iss] || `${pm ? 'PM decision' : 'Defect'}: ${b.title}`,
-    imgs, cases: cases[b.iss] || [], dup: null, related, logs, action: 'file', kind: pm ? 'pm' : 'defect' };
+    imgs, cases: cases[b.iss] || [], dup: null, related, logs, zh: zh[b.iss] || '', action: 'file', kind: pm ? 'pm' : 'defect' };
 });
 rmSync(tmp, { recursive: true, force: true });
 

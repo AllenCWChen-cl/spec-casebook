@@ -1,0 +1,177 @@
+2026-12-03T07:44:26.973Z restart 42201JEKB02229
+2026-12-03T07:44:36.126Z logcat start
+2026-12-03T07:44:36.489Z build 
+2026-12-03T07:44:36.823Z texts 
+2026-12-03T07:44:37.457Z shot start
+2026-12-03T07:44:42.374Z lbl Mine
+2026-12-03T07:44:45.535Z texts 
+2026-12-03T07:44:46.037Z shot setup-mine
+2026-12-03T07:44:53.182Z lbl AI Photos
+2026-12-03T07:44:54.743Z scrollto AI Replace
+2026-12-03T07:44:55.683Z lbl AI Replace
+2026-12-03T07:44:58.541Z texts 
+2026-12-03T07:44:58.810Z shot setup-1
+2026-12-03T07:45:03.796Z lbl Try now
+2026-12-03T07:45:07.706Z texts 
+2026-12-03T07:45:08.079Z lbl Continue
+2026-12-03T07:45:11.881Z texts 
+2026-12-03T07:45:15.808Z shot setup-sample
+2026-12-03T07:45:23.360Z tap 480 860
+2026-12-03T07:45:27.032Z texts 
+2026-12-03T07:45:27.451Z shot setup-edit
+2026-12-03T07:45:33.608Z fingerdrag 720 700 1040 700 8
+2026-12-03T07:45:34.884Z fingerdrag 720 750 1040 750 8
+2026-12-03T07:45:36.120Z fingerdrag 720 800 1040 800 8
+2026-12-03T07:45:37.332Z fingerdrag 720 850 1040 850 8
+2026-12-03T07:45:38.525Z fingerdrag 720 900 1040 900 8
+2026-12-03T07:45:39.939Z fingerdrag 720 950 1040 950 8
+2026-12-03T07:45:41.135Z shot setup-mask
+2026-12-03T07:45:48.963Z case TC-001
+2026-12-03T07:45:49.156Z lbl Next
+2026-12-03T07:45:52.880Z els 
+2026-12-03T07:45:53.287Z shot TC-001
+2026-12-03T07:46:03.916Z run-log set TC-001 Pass
+2026-12-03T07:46:04.085Z case TC-002
+2026-12-03T07:46:04.280Z id ai_replace_menu_import_reference_image_btn
+2026-12-03T07:46:06.907Z texts 
+2026-12-03T07:46:07.157Z shot TC-002-s1
+2026-12-03T07:46:13.349Z lbl Continue
+2026-12-03T07:46:16.051Z texts 
+2026-12-03T07:46:16.526Z shot TC-002-s2
+2026-12-03T07:46:20.308Z tap 520 1240
+2026-12-03T07:46:23.933Z els 
+2026-12-03T07:46:24.213Z shot TC-002-s3
+2026-12-03T07:46:37.113Z run-log set TC-002 Pass
+2026-12-03T07:46:37.318Z case TC-003
+2026-12-03T07:46:37.511Z shot TC-003
+2026-12-03T07:46:39.981Z run-log set TC-003 Pass
+2026-12-03T07:46:40.145Z case TC-006
+2026-12-03T07:46:40.346Z id top_back_btn
+2026-12-03T07:46:43.616Z els 
+2026-12-03T07:46:43.991Z shot TC-006
+2026-12-03T07:46:54.457Z run-log set TC-006 Pass
+2026-12-03T07:46:54.660Z do library/phd/ai-replace-ref-image-ux/android/recipes/to-ref-page.steps 520 1240
+2026-12-03T07:46:54.662Z lbl Next
+2026-12-03T07:46:56.102Z waitfor Upload a reference image
+2026-12-03T07:46:56.260Z id ai_replace_menu_import_reference_image_btn
+2026-12-03T07:46:56.586Z waitfor Continue
+2026-12-03T07:46:58.748Z lbl Continue
+2026-12-03T07:46:58.899Z waitfor Stock
+2026-12-03T07:46:59.572Z tap 520 1240
+2026-12-03T07:46:59.672Z waitfor Replace Area
+2026-12-03T07:47:01.049Z case TC-007
+2026-12-03T07:47:01.442Z id chance_reference_image_btn
+2026-12-03T07:47:05.249Z texts 
+2026-12-03T07:47:06.018Z els 
+2026-12-03T07:47:06.782Z shot TC-007
+2026-12-03T07:47:08.217Z lbl Continue
+2026-12-03T07:47:11.165Z texts 
+2026-12-03T07:47:11.791Z shot TC-007-picker
+2026-12-03T07:47:19.080Z run-log set TC-007 Pass
+2026-12-03T07:47:19.266Z case TC-008
+2026-12-03T07:47:19.456Z tap 540 560
+2026-12-03T07:47:23.004Z els 
+2026-12-03T07:47:23.371Z shot TC-008
+2026-12-03T07:47:31.197Z run-log set TC-008 Pass
+2026-12-03T07:47:31.426Z case TC-009
+2026-12-03T07:47:31.643Z back 
+2026-12-03T07:47:34.111Z els 
+2026-12-03T07:47:34.480Z shot TC-009
+2026-12-03T07:47:46.242Z run-log set TC-009 Pass
+2026-12-03T07:47:46.424Z case TC-010
+2026-12-03T07:47:46.605Z do library/phd/ai-replace-ref-image-ux/android/recipes/to-ref-page.steps 520 1240
+2026-12-03T07:47:46.607Z lbl Next
+2026-12-03T07:47:48.064Z waitfor Upload a reference image
+2026-12-03T07:47:48.287Z id ai_replace_menu_import_reference_image_btn
+2026-12-03T07:47:48.512Z waitfor Continue
+2026-12-03T07:47:50.715Z lbl Continue
+2026-12-03T07:47:51.451Z waitfor Stock
+2026-12-03T07:47:51.528Z tap 520 1240
+2026-12-03T07:47:51.646Z waitfor Replace Area
+2026-12-03T07:47:52.987Z id chance_reference_image_btn
+2026-12-03T07:47:54.543Z waitfor Continue
+2026-12-03T07:47:54.991Z lbl Continue
+2026-12-03T07:47:55.626Z waitfor Stock
+2026-12-03T07:47:56.378Z shot TC-010-picker
+2026-12-03T07:48:00.649Z els 
+2026-12-03T07:48:05.096Z id editToolBarBack
+2026-12-03T07:48:08.392Z els 
+2026-12-03T07:48:08.833Z shot TC-010-s1
+2026-12-03T07:48:10.477Z id chance_reference_image_btn
+2026-12-03T07:48:11.088Z waitfor Continue
+2026-12-03T07:48:12.325Z lbl Continue
+2026-12-03T07:48:12.791Z waitfor Stock
+2026-12-03T07:48:13.403Z back 
+2026-12-03T07:48:16.325Z els 
+2026-12-03T07:48:16.721Z shot TC-010-s3
+2026-12-03T07:48:31.991Z run-log set TC-010 Pass
+2026-12-03T07:48:32.165Z case TC-004
+2026-12-03T07:48:32.347Z shot TC-004-before
+2026-12-03T07:48:34.888Z id generate_btn
+2026-12-03T07:48:38.425Z shot TC-004-tap
+2026-12-03T07:48:41.362Z waitfor Create More --timeout 120
+2026-12-03T07:48:53.938Z texts 
+2026-12-03T07:48:54.239Z shot TC-004-artwork
+2026-12-03T07:48:59.666Z texts 
+2026-12-03T07:49:10.225Z texts 
+2026-12-03T07:49:20.830Z texts 
+2026-12-03T07:49:31.404Z texts 
+2026-12-03T07:49:31.833Z texts 
+2026-12-03T07:49:32.261Z shot TC-004-done
+2026-12-03T07:50:21.750Z shot TC-004-result-grid
+2026-12-03T07:50:30.811Z back 
+2026-12-03T07:50:33.861Z els 
+2026-12-03T07:50:34.210Z shot TC-004-after
+2026-12-03T07:50:45.379Z run-log set TC-004 Pass
+2026-12-03T07:50:45.541Z case TC-005
+2026-12-03T07:50:45.715Z shot TC-005-before
+2026-12-03T07:50:48.131Z burst 540 2153 3
+2026-12-03T07:50:49.900Z shot TC-005-burst
+2026-12-03T07:50:51.159Z waitfor Create More --timeout 60
+2026-12-03T07:51:09.224Z texts 
+2026-12-03T07:51:14.416Z shot TC-005-processing
+2026-12-03T07:51:15.439Z texts 
+2026-12-03T07:51:25.966Z texts 
+2026-12-03T07:51:36.567Z texts 
+2026-12-03T07:51:47.073Z texts 
+2026-12-03T07:52:17.561Z shot TC-005-artwork
+2026-12-03T07:52:29.449Z back 
+2026-12-03T07:52:32.482Z els 
+2026-12-03T07:52:32.821Z id creditArea
+2026-12-03T07:52:36.376Z lbl Detail
+2026-12-03T07:52:41.226Z texts 
+2026-12-03T07:52:42.566Z shot TC-005-ledger
+2026-12-03T07:52:52.304Z run-log set TC-005 Pass
+2026-12-03T07:52:52.462Z pull-logs R2-a
+2026-12-03T07:44:38.487Z file screenshots\start.png
+2026-12-03T07:44:48.755Z file screenshots\setup-mine.png
+2026-12-03T07:45:00.059Z file screenshots\setup-1.png
+2026-12-03T07:45:17.718Z file screenshots\setup-sample.png
+2026-12-03T07:45:29.450Z file screenshots\setup-edit.png
+2026-12-03T07:45:43.031Z file screenshots\setup-mask.png
+2026-12-03T07:45:56.831Z file screenshots\TC-001.png
+2026-12-03T07:46:08.844Z file screenshots\TC-002-s1.png
+2026-12-03T07:46:20.053Z file screenshots\TC-002-s2.png
+2026-12-03T07:46:26.226Z file screenshots\TC-002-s3.png
+2026-12-03T07:46:39.800Z file screenshots\TC-003.png
+2026-12-03T07:46:46.247Z file screenshots\TC-006.png
+2026-12-03T07:47:07.917Z file screenshots\TC-007.png
+2026-12-03T07:47:13.461Z file screenshots\TC-007-picker.png
+2026-12-03T07:47:24.433Z file screenshots\TC-008.png
+2026-12-03T07:47:37.196Z file screenshots\TC-009.png
+2026-12-03T07:48:00.362Z file screenshots\TC-010-picker.png
+2026-12-03T07:48:10.177Z file screenshots\TC-010-s1.png
+2026-12-03T07:48:19.207Z file screenshots\TC-010-s3.png
+2026-12-03T07:48:34.601Z file screenshots\TC-004-before.png
+2026-12-03T07:48:41.188Z file screenshots\TC-004-tap.png
+2026-12-03T07:48:54.678Z file screenshots\TC-004-artwork.png
+2026-12-03T07:49:33.537Z file screenshots\TC-004-done.png
+2026-12-03T07:50:24.531Z file screenshots\TC-004-result-grid.png
+2026-12-03T07:50:36.610Z file screenshots\TC-004-after.png
+2026-12-03T07:50:47.911Z file screenshots\TC-005-before.png
+2026-12-03T07:50:50.976Z file screenshots\TC-005-burst.png
+2026-12-03T07:51:15.190Z file screenshots\TC-005-processing.png
+2026-12-03T07:52:22.091Z file screenshots\TC-005-artwork.png
+2026-12-03T07:52:43.071Z file screenshots\TC-005-ledger.png
+2026-12-03T07:52:53.322Z file logs\.live
+2026-12-03T07:53:07.490Z file logs\R2-a-20261203-155252

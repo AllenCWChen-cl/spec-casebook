@@ -1,0 +1,5 @@
+Dedupe 2026-11-30, PhotoDirector Mobile for Android only (overlay rule 7).
+ecl_query.py dedupe on the Short Description (AI_Removal, 9 candidates): no likely duplicate.
+ecl_query.py bugs --text Removal / crash / Crash / "Smart Select" / "Object Removal" since 2026-06-01 (dedupe-search.txt):
+no AI_Removal crash ticket. Open on 20.19.0 for AI_Removal: PHA262026P0170 ([UX] Smart Select tab squeezed) — different.
+Related, not duplicates: PHA262026P0022 (20.18.0, GAI False Network Error after backgrounding), PHA262026P0169 (Mosaic crash after ~100 entries).

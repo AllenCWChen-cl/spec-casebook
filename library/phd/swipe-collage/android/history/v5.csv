@@ -1,0 +1,264 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,Entry,Fresh launch of the build under test,Open the Collage room from the Launcher,"A Swipe Collage banner is shown at the top of the Collage room, under the layout filter tabs (「All」, 1–6) and above 「New」: 「Try Swipe Collage!」, 「Create the perfect year-end recap post.」, 「›」 and a collage picture",P1,"R-001, R-003",Copy from the Design (Q-1 answered). The PM entry flow also draws a 「NEW」 tag the Design does not: record whether the app shows one (Q-18). PM copy 「Try Scrollable Collage!」 / 「Swipe-able multi-page collage」 is older wording.
+TC-002,Entry,Swipe Collage has been opened at least once from the banner,"Leave the Collage room, then open it again; repeat after an app restart",The banner is still shown at the top every time the Collage room is entered,P2,R-002,
+TC-003,Entry,In the Collage room,Tap the Swipe Collage banner,"The Template Page titled 「Swipe Collage」 opens: a separate room with its own category tabs, not a category inside Collage",P1,R-004,PM title 「Scrollable Collage」; TBD-9 proposed 「Carousel Collage」. Design (Figma 20261029) differs from the PM mock: check on device (Q-28).
+TC-004,Entry,Launcher open,Look through the Launcher (and its shortcuts / tool lists) for a Swipe Collage shortcut,There is no Launcher shortcut for Swipe Collage in this build; the only in-app entry is the Collage banner,P3,R-005,
+TC-005,Entry,"PhotoDirector installed, app closed; deeplink `scrollable_collage` from RD (no parameters)",Open the deeplink (adb `am start -a android.intent.action.VIEW -d <link>`),"PhotoDirector opens on the Swipe Collage Template Page (waterfall), with the first category 「Year End」 selected",P2,R-007,needs: deeplink URLs from RD (Q-10).
+TC-006,Entry,Deeplink `scrollable_collage` with the `category_guid` of a category other than Year End,Open the deeplink,"The Template Page opens with that category tab selected and scrolled into view, and its templates listed",P2,R-008,needs: deeplink URLs from RD (Q-10).
+TC-007,Entry,Deeplink `scrollable_collage` with a `template_guid`,Open the deeplink,The Template Preview of that template opens directly (photo count / page count of that template),P2,R-009,needs: deeplink URLs from RD (Q-10).
+TC-008,Entry,Template Preview opened by a `template_guid` deeplink,"Tap 「‹」, then 「‹」 again",The first ‹ goes to the Template Page; the second goes to the Collage room (or the app's previous page),P3,"R-009, R-027, R-020",Spec does not say where ‹ leads after a deeplink entry; record the result (Q-10).
+TC-009,Template Page,Template Page open,Look at the template list,Templates are laid out as a waterfall (staggered two-column list); the title is 「Swipe Collage」 with a 「‹」,P2,R-010,Design (Figma 20261029) differs from the PM mock: check on device (Q-28).
+TC-010,Template Page,Template Page open,Read the label under several template cards,"Each card shows only the photo count and the page count, e.g. 「6 photos · 3 pages」; no portrait / landscape label",P2,R-011,
+TC-011,Template Page,Template Page open,Compare a card thumbnail with the first page in its Template Preview,The card thumbnail shows the template's first page,P3,R-012,
+TC-012,Template Page,Template Page open,Read the category tabs,3 to 4 category tabs are shown; 「Year End」 is the first tab and is selected on entry,P2,R-013,
+TC-013,Template Page,Template Page open,Tap each category tab in turn,Each tab is highlighted and the list shows that category's templates,P2,R-014,
+TC-014,Template Page,Template Page open; CMS tags at least one template NEW,Look for NEW tags on cards,Templates tagged NEW in the CMS show a 「NEW」 tag; untagged templates show none,P3,R-015,
+TC-015,Template Page,Template Page open,Look at the cards of PRO templates,Each PRO template shows a PRO crown icon at the top right of its card; free templates show none,P2,R-016,The Design draws a crown; the PM mock a 「PRO」 label.
+TC-016,Template Page,Template Page open,Swipe a card thumbnail to the right (horizontal swipe on the card) through all its pages,"The thumbnail shows that template's next pages one by one, every page of the template; the page dots on the card follow the page shown; the list does not scroll",P2,"R-017, R-205",
+TC-017,Template Page,Template Page open,Count the templates in all categories together,20 templates in total (Day 1); note duplicates across categories,P3,R-019,
+TC-018,Template Page,Template Page open,"Set the app language in turn to Traditional Chinese and Japanese (East), then to English and German (West); after each change reopen the Template Page and swipe through every template page",Traditional Chinese and Japanese show the East thumbnail set; English and German show the West set (every page of that set),P3,R-018,"Languages per REQ-004. Whether the set follows the app language or the phone region is not stated (Q-12): if a language shows the other set, record the phone region too."
+TC-019,Template Page,Template Page open,Tap 「‹」,Returns to the Collage room,P2,R-020,
+TC-020,Template Page,Template Page open,Tap a template thumbnail,The Template Preview of that template opens,P1,R-021,
+TC-021,Template Preview,Template Preview of a free template,Read the screen,"Title 「Template」 with 「‹」; under the image the page dots, the photo and page count (e.g. 「9 photos · 5 pages」) and the category (「Year End」); a 「Use Template」 button",P2,R-022,The Design writes 「9 photos · 5pages」 (no space): a missing space in the app is a text finding (Q-30).
+TC-022,Template Preview,Template Preview of a template with 3+ pages,Swipe left and right on the preview,The preview moves one page per swipe; the page dots follow; the shown layout is the template's default layout with sample photos,P2,"R-023, R-024",
+TC-023,Template Preview,Template Preview open,Tap 「‹」,Returns to the Template Page with the same category selected,P2,R-027,
+TC-024,Template Preview,Template Preview of a free template,Tap 「Use Template」,The Canvas opens with the template's pages and layout; its empty frames show 「+」,P1,"R-025, R-029",
+TC-025,Template Preview,Signed in with a Free (non-Premium) account; Template Preview of a PRO template,"Look at the preview, then tap 「Use Template」",The preview shows a 「PRO」 icon at the top right; Use Template opens the Canvas with no IAP page,P1,R-026,
+TC-026,Canvas,On the Canvas of a Year End template (opened from Template Preview › 「Use Template」),Look at the Canvas,"No top bar. At the bottom: a tool bar 「Background」, 「Layers」, a round 「+」, 「Ratio」, 「Pages」, and under it ✕, ↶, ↷, ✓",P1,R-031,"PM mock: top 「‹」, ↶ / ↷ and 「Export」. Design (Figma 20261029) differs from the PM mock: check on device (Q-28)."
+TC-027,Canvas,On the Canvas of a Year End template (opened from Template Preview › 「Use Template」),"Pinch to zoom the view in and out, then scroll left and right across the pages",The view zooms freely and scrolls across all pages of the canvas,P1,R-028,
+TC-028,Canvas,On the Canvas of a Year End template (opened from Template Preview › 「Use Template」),Look at every hole in the layout on every page,Each hole is a frame with a 「+」 (add image),P2,R-029,
+TC-029,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; the template has a text element (「a year in pictures」)","Tap the text element and change its content, colour and font","The text shows the new content, colour and font on the canvas",P1,R-032,
+TC-030,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos",Drag a photo inside its frame to move its position (image focus),The photo moves inside its frame and stays where it was left,P1,R-032,
+TC-031,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos","1. Move a photo
+2. Flip a frame
+3. Change the background
+4. Add a sticker
+5. Tap ↶ (bottom row) four times
+6. Tap ↷ four times",Each ↶ undoes the last operation in reverse order; each ↷ redoes it,P1,R-030,
+TC-180,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos, no edit made yet","1. Look at ↷
+2. Move a photo and flip a frame
+3. Tap ↶ once
+4. Look at ↷",Before any undo ↷ is unavailable; one ↶ undoes only the flip; ↷ is then available,P3,R-217,KP-041 (team rule).
+TC-032,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), at least one edit made",Tap ✕ (bottom left),A 「Discard changes?」 dialog with 「Discard」 and 「Keep」 appears (same as Edit Room),P1,R-033,"PM: 「‹」 at the top; the Design draws ✕ in the bottom row (check on device, Q-28)."
+TC-033,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), at least one edit made; 「Discard changes?」 dialog open (from ✕)",Tap 「Keep」,The dialog closes; the Canvas keeps every edit,P1,R-033,
+TC-034,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), at least one edit made; 「Discard changes?」 dialog open (from ✕)",Tap 「Discard」,Returns to the Template Preview; opening Use Template again gives the untouched template,P1,R-033,
+TC-035,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), no edit made",Tap ✕ (bottom left),The 「Discard changes?」 dialog appears (the spec asks first on every exit from the Canvas),P3,R-033,Check on device: the spec does not say whether an unedited canvas skips the dialog (Q-17).
+TC-036,Canvas,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos, several edits made","Force-stop PhotoDirector (adb `am force-stop`), relaunch it and open the Collage room › Swipe Collage",A 「Continue editing?」 dialog appears (copy and buttons as Edit Room),P1,R-034,Where the dialog appears (launch or room entry) is not stated; record it (Q-16).
+TC-037,Canvas,「Continue editing?」 dialog shown after a force-stop during editing,Choose to continue,"The Canvas reopens with the latest edits of that project (pages, photos, background)",P1,"R-034, R-035",
+TC-038,Canvas,「Continue editing?」 dialog shown after a force-stop during editing,Choose not to continue (the Edit Room dismiss button),The dialog closes and no project is restored; it does not appear again on the next entry,P2,R-034,
+TC-039,Canvas,A Swipe Collage project was being edited and an Edit Room photo edit was then started; the app is force-stopped,Relaunch PhotoDirector,"Only the latest edit (the most recent one) is offered for restoring, not both",P3,R-035,
+TC-040,Photos,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), 3 empty frames",Tap 「+」 in an empty frame,"The photo picker opens (same as the Collage picker): 「‹」, tabs 「Photo」 / 「Stock」, albums 「Recents」 「Sample Photos」 「Favorites」 「Instagram」, the photo grid, and a tray reading 「Please select 3 photos to continue.」 with 「(0/3)」",P1,"R-036, R-037",PM mock: title 「Select up to 3 photos」. Design (Figma 20261029) differs from the PM mock: check on device (Q-28).
+TC-041,Photos,Photo picker opened from a canvas with 3 empty frames,Select 2 photos,"The 2 photos are marked in the grid and appear as thumbnails in the tray, each with a ✕; the tray count reads 「(2/3)」",P2,R-037,"PM mock: selection numbers 1, 2 and 「Done (2)」."
+TC-170,Photos,"Photo picker opened from a canvas with 3 empty frames, 2 photos selected (tray 「(2/3)」)",Tap the ✕ on one thumbnail in the tray,That photo is deselected in the grid and leaves the tray; the count reads 「(1/3)」,P2,R-213,
+TC-171,Photos,Photo picker opened from a canvas with 3 empty frames,"1. Tap the 「Stock」 tab
+2. Select one stock photo
+3. Tap the tray ✓",Stock photos are listed; the stock photo fills an empty frame on the Canvas,P3,R-214,Same as the Collage picker; needs network.
+TC-042,Photos,Photo picker opened from a canvas with 3 empty frames,Try to select a 4th photo,No more than 3 can be selected (limit = empty frames); the tray count stays at 「(3/3)」,P1,R-037,
+TC-043,Photos,"Photo picker opened from a canvas with 3 empty frames, 2 photos selected (tray 「(2/3)」)",Tap the orange ✓ in the tray,"Returns to the Canvas; the 2 photos fill empty frames in order (selection order into frames left→right, top→bottom); one frame keeps its 「+」",P1,R-039,PM: 「Done (2)」.
+TC-044,Photos,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), several empty frames","1. Tap 「+」 in an empty frame
+2. Select one photo
+3. Tap the tray ✓",The photo fills one empty frame,P2,R-040,
+TC-045,Photos,On the Canvas of a Year End template (opened from Template Preview › 「Use Template」) with 10 pages and more than 20 empty frames (add frames with + › Frame if needed),Tap 「+」 in an empty frame and select photos until the picker stops,The tray allows 20 photos (count 「(n/20)」 or as the app words it); Android is not held to its default limit of 6,P2,R-038,
+TC-046,Photos,On the Canvas of a Year End template (opened from Template Preview › 「Use Template」) with 7 to 20 empty frames,"1. Tap 「+」 in an empty frame
+2. Select 7 photos
+3. Tap the tray ✓",7 photos can be selected (more than the Android default 6) and fill 7 frames,P2,R-038,
+TC-047,Photos,Photo picker opened from a frame 「+」,Tap 「‹」 in the picker,Returns to the Canvas with nothing added,P2,R-036,
+TC-048,Frame focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos",Tap a filled frame,The frame is selected (「Frame selected」): orange outline with corner handles; floating Delete / Duplicate / Lock icons appear above it; the toolbar shows 「Opacity」 「Shadow」 「Flip H」 「Flip V」 「Duplicate」 「Lock」 「Delete」,P1,"R-041, R-042, R-043",The Design labels the 7th toolbar item 「Removal」 (Q-19): record its label.
+TC-049,Frame focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a frame in frame focus","Tap the frame again, then tap it once more","The second tap switches to image focus (「Image selected」, image toolbar); the third tap returns to frame focus",P1,R-041,
+TC-050,Frame focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a frame in frame focus",Pinch / drag a corner to scale the frame,The frame scales and keeps its photo,P2,R-048,
+TC-051,Frame focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a frame in frame focus",Tap the floating Delete icon,The whole frame (with its photo) is removed from the canvas,P1,R-044,
+TC-052,Frame focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a frame in frame focus",Tap 「Delete」 on the frame toolbar,The whole frame is removed from the canvas,P2,R-044,
+TC-053,Frame focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a frame in frame focus","Tap the floating Duplicate icon, then 「Duplicate」 on the toolbar",Each tap adds a copy of the frame (same style and photo) on the canvas,P2,R-045,
+TC-054,Frame focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a frame in frame focus","Tap 「Flip H」, then 「Flip V」","The frame flips horizontally at once, then vertically at once",P2,R-046,
+TC-055,Frame focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a frame in frame focus","Tap 「Opacity」, move its control; tap 「Shadow」, move its control",Opacity and shadow of the frame change on the canvas (expected per TBD-1: the Collage room's Opacity / Shadow sliders),P2,R-047,TBD-1 pending with PM (Q-2).
+TC-056,Image focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus",Look at the bottom bar and scroll it horizontally,"One horizontally scrolling bar: 「Replace」 「Horizontal Flip」 「Vertical Flip」 「Adjustments」 「Filter」 「Removal」 「AI Enhance」 「Lock」 「Delete」
+Removal and AI Enhance carry a 「PRO」 tag",P1,"R-049, R-054","The Design draws no PRO tag on Removal / Enhance (Q-20) and spells 「Fliter」 (Q-30): record what the app shows. Ruling REQ-013 (2026-11-23, PHA262026P0081 OK) 「P0081是對的」: the build's labels Horizontal Flip / Vertical Flip / Adjustments / AI Enhance are accepted (R-049)."
+TC-057,Image focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus","Tap 「Replace」, pick another photo",The picker opens; the chosen photo replaces the image in that frame,P1,R-050,
+TC-058,Image focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus","Tap 「Flip H」, then 「Flip V」","The photo flips horizontally at once, then vertically at once, inside its frame",P2,R-051,
+TC-059,Image focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus","Tap 「Adjust」, change a value, apply; tap 「Filter」, pick a filter, apply",Adjust and Filter open the same panels as the Collage room and the change shows on that photo only,P2,R-052,
+TC-060,Image focus,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus",Tap 「Delete」,"The photo is removed; the frame stays, empty, with its 「+」 add-image icon",P1,R-053,
+TC-061,Image focus,"Signed in with a Free (non-Premium) account; On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus","1. Tap 「Removal」
+2. Remove an object (e.g. 「Smart Select」, 「Remove」)
+3. Tap ✓ (apply)","The Object Removal room opens (「Smart Select」 / 「Manual」 / 「One-Tap」, 「Box」 / 「Circle」 / 「Swipe」, 「Remove」, ✕ / ✓); applying shows the IAP page 「PhotoDirector Premium」 with a ✕, and nothing is applied yet",P1,"R-055, R-061",Which IAP page ships is Q-21 (PM: existing page with 「Continue」; Design: 「Start 7-Day Free Trial」): record the layout.
+TC-062,Image focus,"Signed in with a Free (non-Premium) account; On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus","1. Tap 「Enhance」
+2. Run an enhance
+3. Tap ✓ (apply)","The AI Enhance room opens (「Standard」 / 「Advanced」, 「General」 「Portrait」 「Anime」 「Product」 「Scenery」 「Pets」 「Concert」, 「Enhance」, ✕ / ✓); applying shows the IAP page 「PhotoDirector Premium」",P1,"R-056, R-061",
+TC-063,Image focus,Signed in with a Free (non-Premium) account; IAP page shown from Removal apply,Tap ✕ on the IAP page,The IAP page closes (as the existing IAP page does); the photo on the Canvas is unchanged,P2,R-061,
+TC-064,Image focus,"Signed in with a PhotoDirector Premium account; On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus","Tap 「Removal」, remove an object, tap ✓",No IAP page; returns to the Canvas and the result replaces that frame's photo,P1,R-057,
+TC-065,Image focus,"Signed in with a PhotoDirector Premium account; On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus","Tap 「Enhance」, run an enhance, tap ✓",No IAP page; returns to the Canvas and the enhanced photo replaces that frame's photo,P1,R-057,
+TC-172,Image focus,"Signed in with a PhotoDirector Premium account; On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus; note the credit balance","1. Tap 「Enhance」
+2. Tap 「Advanced」
+3. Read the 「Enhance」 button and the top bar
+4. Tap 「Enhance」
+5. Tap ✓","Step 3: The top bar has no credit button
+Step 3: 「Enhance」 shows a price of 5 credits under 「Advanced」 (「Maximize detail and clarity with advanced AI.」)
+Step 5: The balance after ✓ is recorded",P2,R-211,"D4-01 says the feature charges no credits; the Design draws 5 credits (Q-27). Record the charge; do not file before Q-27 is answered. Ruling REQ-018 (2026-11-23, PHA262026P0086 OK) 「UI已經改動了 算過」: the credit button was removed from this room (R-211)."
+TC-066,Image focus,Signed in with a PhotoDirector Premium account; a Removal result just applied on the Canvas,"Tap ↶, then ↷",↶ brings back the original photo; ↷ brings back the Removal result,P2,R-058,
+TC-067,Image focus,Signed in with a PhotoDirector Premium account; note the newest item in the Gallery 「PhotoDirector」 album,"Apply a Removal and an Enhance result on the Canvas, then open the Gallery",No new image was saved to the album by Removal or Enhance,P2,R-059,
+TC-068,Image focus,"Signed in with a PhotoDirector Premium account; On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus","Tap 「Removal」, make a change, tap ✕; repeat with 「Enhance」",Returns to the Canvas each time with the photo unchanged,P2,R-060,
+TC-069,Swap and drag,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos, two single-image frames","Long-press a photo, drag it onto another frame and release","While dragging, 「Long press & drag to swap」 is shown; on release the two photos swap frames",P1,R-062,
+TC-070,Swap and drag,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), a multi-image frame (e.g. 「3 photos」 film strip) on the canvas, all cells filled","Long-press the photo in one cell, drag it to another cell of the same frame and release",The two photos swap cells,P2,R-063,
+TC-071,Swap and drag,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), a multi-image frame (e.g. 「3 photos」 film strip) on the canvas; a single-image frame filled too","Long-press a photo in the multi-image frame, drag it onto the single-image frame",The two photos swap between the frames,P2,R-062,
+TC-072,Swap and drag,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), 3 pages; an element lies across the line between page 1 and 2 with its centre on page 1, others wholly on page 2","1. Open 「Pages」
+2. Hold the move button (↔) under page 1 and drag the page after page 2
+3. Tap ✓",Each element moves with the page holding its centre; the cross-page element moves with page 1 and still spans a page line afterwards,P2,R-064,PM: ≡; the Design draws a ↔ move button.
+TC-073,Frame styles,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a single-image frame in frame focus",Open the frame-style switch on the frame toolbar,"The 「Frame」 panel opens with square thumbnails, each labelled with its photo count (「1 photo」, 「3 photos」 …); dragging a frame onto another does not change its style",P1,"R-065, R-066",Entry of the switch is TBD-2 (proposed a first 「Frame」 button; the mock toolbar starts with Opacity) (Q-3).
+TC-074,Frame styles,Frame panel open from a filled single-image frame,Tap a 「3 photos」 frame,"The frame becomes the 3-cell frame; the photo is in the first cell (left→right, top→bottom); the other cells show 「+」",P1,R-067,
+TC-075,Frame styles,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), a multi-image frame (e.g. 「3 photos」 film strip) on the canvas, 3 cells filled (A, B, C in left→right order)",Switch the frame to a 「1 photo」 style,Only A (the first photo) is kept; B and C are removed,P1,R-068,
+TC-076,Frame styles,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), a 4-cell frame filled A, B, C, D (left→right, top→bottom)",Switch the frame to a 2-cell style,A and B are kept in order; C and D are removed,P2,R-069,
+TC-077,Frame styles,A 3-cell frame was switched to a single-image style (B and C removed),Switch it back to the 3-cell style,Only A comes back; the other cells show 「+」 (B and C are not restored),P2,R-070,
+TC-078,Frame styles,A 3-cell frame was switched to a single-image style (B and C removed),Tap ↶,"The 3-cell frame comes back with A, B and C; ↷ removes them again",P2,R-070,
+TC-079,Locks,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a frame in frame focus",Tap the floating Lock icon,The frame shows 「Frame locked」; floating icons become Delete / Duplicate / Unlock,P1,"R-071, R-073",
+TC-080,Locks,A locked frame,"Try to drag, rotate and scale the frame","The frame does not move, rotate or scale",P1,R-071,
+TC-081,Locks,A locked frame in focus,Tap each item of the toolbar (「Opacity」 「Shadow」 「Flip H」 「Flip V」 「Duplicate」 「Unlock」 「Delete」),"The toolbar is shown; only Duplicate, Unlock and Delete respond, the others are disabled",P2,R-072,
+TC-082,Locks,A locked frame in focus,"Tap the floating Duplicate, then the floating Delete",Duplicate adds a copy; Delete removes the frame (same as unlocked),P2,R-073,
+TC-083,Locks,A locked frame on page 3 of 3,"Open 「Pages」, tap ••• on page 3 › 「Delete page」, tap ✓",Page 3 and the locked frame on it are deleted,P2,"R-074, R-109",
+TC-084,Locks,A locked frame on the last page,"Open 「Pages」, tap the bottom 「−」, tap ✓",The last page is removed with the locked frame on it,P3,R-074,
+TC-085,Locks,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; a photo in image focus",Tap 「Lock」 on the image toolbar,The photo shows 「Image locked」; floating icons Delete / Duplicate / Unlock,P1,"R-075, R-077",
+TC-086,Locks,A locked image,Try to drag and pinch-zoom the photo in its frame; long-press it to swap,The photo does not move or zoom,P1,R-075,
+TC-087,Locks,A locked image in focus,Tap each item of the image toolbar,"One toolbar is shown; only 「Unlock」 and 「Delete」 respond, the others are disabled",P2,R-076,
+TC-088,Locks,A locked image in focus,"Tap the floating Duplicate, then the floating Delete",Duplicate adds a copy; Delete empties the frame (「+」 shown),P3,R-077,
+TC-089,Locks,A locked frame and a locked image,Tap 「Unlock」 (floating and toolbar) on each,"Each returns to normal focus; drag, scale and every tool work again",P1,R-078,
+TC-090,Background,On the Canvas of a Year End template (opened from Template Preview › 「Use Template」),Tap 「Background」,"The 「Background」 sheet opens with a collapse ⌄, tabs 「Solid」 and 「Texture」, ✕ and ✓ at the bottom; Solid shows a colour-wheel 「Custom color」 swatch first and 32 colour swatches; no gradients",P1,"R-079, R-080",PM: 8 × 4 grid and a 「Custom color」 button; the Design draws rows of 7 (Q-22): count the swatches.
+TC-091,Background,"Background sheet, Solid tab",Tap several swatches,"Each swatch becomes the canvas background at once, on every page",P1,R-080,
+TC-092,Background,Background sheet,Tap 「Texture」 and tap a texture,The texture becomes the background and repeats seamlessly over every page (no seams at page lines),P1,R-081,
+TC-093,Background,"Signed in with a Free (non-Premium) account; Background sheet, Texture tab",Look for PRO and NEW tags; apply a PRO texture,PRO textures carry a crown icon and NEW ones a 「NEW」 tag; a PRO texture can be applied without an IAP page,P2,R-082,
+TC-094,Background,"Background sheet, Solid tab",Tap the colour-wheel swatch (「Custom color」),"A picker opens with a saturation / brightness square, a hue bar and an eyedropper, 「Cancel」 and 「Done」 (same as the Text color picker)",P2,R-083,
+TC-095,Background,Custom color picker open; the canvas has a photo,"Tap the eyedropper, then a point on the photo",The picker takes the colour of that point,P2,R-084,
+TC-096,Background,"Custom color picker open, a new colour chosen",Tap 「Cancel」,The picker closes; the background keeps its previous colour,P2,R-085,
+TC-097,Background,"Custom color picker open, a new colour chosen",Tap 「Done」,The chosen colour becomes the background,P1,R-085,
+TC-098,Background,"Background sheet open, a swatch applied",Tap ✕,"The sheet closes and the applied background stays (TBD-4 proposal); if ✕ undoes the swatch, record it (Q-5)",P2,R-086,"The Design draws ✓ beside ✕, which may mean ✕ discards (Q-5)."
+TC-173,Background,"Background sheet open, a swatch applied",Tap ✓,The sheet closes and the applied background stays on every page,P2,R-206,
+TC-099,Add Layer,On the Canvas of a Year End template (opened from Template Preview › 「Use Template」),Tap the round 「+」 in the tool bar,"The Add Layer card opens above the tool bar with 「Image」 「Text」 「Sticker」 「Frame」 「Text Bubble」; no video, file, grid, shape or drawing option",P1,R-087,"The Design draws no title, ✕ or NEW tag on Frame; the PM draws 「Add Layer」, ✕ and Frame NEW (Q-23): record them."
+TC-100,Add Layer,Add Layer sheet open,"1. Tap 「Image」
+2. Tap a photo",The Collage photo picker opens (the Design draws no selection tray); back on the Canvas the photo is added as a new single-image frame (TBD-5 proposal),P1,"R-088, R-093",TBD-5 pending with PM (Q-6).
+TC-101,Add Layer,Add Layer sheet open,"1. Tap 「Text」
+2. Type 「Hello 2026」
+3. Tap ✓","The text editor opens: a bar with ✕, 「B」, 「I」, align left / centre / right and ✓ above a text field with ⓧ and the keyboard; ✓ closes the keyboard and the text is on the Canvas",P1,"R-089, R-093",PM: Collage text input with 「Cancel」 / 「Done」.
+TC-174,Add Layer,"Text editor opened from Add Layer, 「Hello 2026」 typed","1. Tap 「B」
+2. Tap 「I」
+3. Tap each alignment (left, centre, right)
+4. Tap ⓧ in the field
+5. Type 「Hi」 and tap ✓","The text turns bold, then italic, and follows each alignment; ⓧ empties the field; 「Hi」 is placed on the Canvas with the chosen style",P2,R-215,
+TC-175,Add Layer,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), a text added with Add Layer › Text and a text bubble added with Text Bubble","1. Tap the text
+2. Tap the floating duplicate icon
+3. Tap the floating edit icon
+4. Tap ✕ in the editor
+5. Tap the floating delete icon
+6. Repeat steps 1–5 on the text bubble","A selected text or bubble shows a floating edit / duplicate / delete bar and a rotate handle; duplicate adds a copy, edit opens its editor, delete removes it",P2,R-216,
+TC-102,Add Layer,"Text editor opened from Add Layer, text typed",Tap ✕ in the editor bar,The keyboard closes and no text is added,P2,R-089,
+TC-103,Add Layer,Add Layer sheet open,"1. Tap 「Sticker」
+2. Tap another category tab
+3. Tap a sticker
+4. Tap ✓","The Sticker panel opens with category tabs such as 「Favorites」 and 「Trending」 and ✕ / ✓
+The panel has no store button, 「AI Sticker」 tab or 「More」 tile
+The sticker is added to the Canvas and stays after ✓",P1,"R-090, R-093","Category names come from content. The PM mock draws 「Search by keywords」: if the panel has it, search one keyword and close the keyboard. Ruling REQ-014 (2026-11-23, PHA262026P0090 OK) 「sticker已經把這些按鈕取消了 不需要出現」: store, AI Sticker and More were removed on purpose (R-090)."
+TC-104,Add Layer,Add Layer sheet open,"1. Tap 「Frame」
+2. Tap a thumbnail
+3. Tap ✓","The new Frame panel with square thumbnails (「1 photo」, 「3 photos」 …) and ✕ / ✓ opens; the tapped frame is added to the Canvas with empty 「+」 cells",P1,"R-091, R-093",The Design's 4_frame board draws texture tiles (Q-24): record what the panel shows.
+TC-105,Add Layer,Signed in with a Free (non-Premium) account; Frame panel open from Add Layer,Look for NEW and PRO tags; add a PRO frame,NEW and PRO tags show on the thumbnails the CMS marks; the PRO frame is added without an IAP page,P2,R-094,
+TC-106,Add Layer,Add Layer sheet open,"1. Tap 「Text Bubble」
+2. Tap a bubble style
+3. Tap ✓","The Text Bubble panel opens with bubble styles and ✕ / ✓ (no 「∅」 item)
+The bubble is added to the Canvas",P1,"R-092, R-093","Ruling REQ-015 (2026-11-23, PHA262026P0091 OK) 「第一個那個不需要」: no 「∅」 item is needed (R-092)."
+TC-107,Add Layer,Add Layer card open,Close the card: tap the round 「+」 again (or outside the card),The card closes; nothing is added,P3,R-086,"The Design draws no ✕ on the card (Q-23); the PM does: if the app shows ✕, tap it."
+TC-108,Layers,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos with a text and a sticker",Tap 「Layers」,"The Layers list opens with a collapse ⌄ and ✕ / ✓; each layer shows its thumbnail on a transparency grid, ⋯ on the left and ≡ on the right",P2,R-095,
+TC-109,Layers,Layers list open,Tap ⋯ on a layer,"A menu with 「Delete」 「Duplicate」 「Lock」, each with an icon",P2,R-096,
+TC-110,Layers,Layers list open,"Use ⋯ › 「Duplicate」, then ⋯ › 「Delete」 on a layer",Duplicate adds a copy of the element; Delete removes it from the list and the canvas,P2,R-097,
+TC-111,Layers,Layers list open,"Use ⋯ › 「Lock」 on a frame layer, then open ⋯ on it again",The element is locked on the canvas (locked behaviour); its menu now shows 「Unlock」,P2,"R-096, R-097",
+TC-112,Layers,Layers list with 3+ layers,Hold ≡ on a layer and drag it to another position,Per TBD-3 proposal the layer order changes (front / back on the canvas),P3,R-098,TBD-3 pending with PM (Q-4).
+TC-113,Layers,Layers list open after a change,"1. Tap ✕
+2. Open 「Layers」 and make the change again
+3. Tap ✓","✕ closes the list and, per TBD-4, the change stays (record if it is undone, Q-5); ✓ closes it with the change kept",P3,"R-086, R-206",TBD-4 (Q-5).
+TC-114,Ratio,On the Canvas of a Year End template (opened from Template Preview › 「Use Template」),Tap 「Ratio」,"The Ratio bar opens with ✕ / ✓ and 「Custom」 「Original」 「Square」 「2:3」 「3:2」 「3:4」 and the rest of the bar (scroll it to the end), each with a crop-style icon; no AI Expand promotion",P1,"R-099, R-102",PM: 1:1 / 4:5 / 5:4 / 3:4 / 4:3 / 9:16 / 16:9 (Q-25); the Design writes 「Squre」 (Q-30). List every ratio the app offers.
+TC-115,Ratio,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; Ratio sheet open","Tap each ratio the bar offers in turn (「Custom」, 「Original」, 「Square」, 「2:3」, 「3:2」, 「3:4」 and any further)","Each fixed ratio gives every page that ratio: the page width (short side) stays, only the long side changes
+No frame is squashed or stretched (the canvas may resize from its centre and elements may move)
+「Original」 and 「Custom」: record what they do (Q-25)",P1,"R-100, R-101","Ruling REQ-016 (2026-11-23, PHA262026P0093 OK) 「看起來不會被壓扁就好」: only no squashed frames is required (R-101)."
+TC-116,Ratio,Ratio 3:4 applied and the canvas exported and saved,Check the exported image's width and height,Width : height is 3 : 4 (short side as in R-100 / Q-8),P2,R-100,
+TC-117,Ratio,"Ratio sheet open, a ratio applied",Tap ✕,The sheet closes and the ratio stays (TBD-4 proposal); record if ✕ undoes it (Q-5),P3,R-086,TBD-4 (Q-5).
+TC-176,Ratio,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos; Ratio bar open, 「3:2」 tapped",Tap ✓,The bar closes and every page keeps 3:2,P2,R-206,
+TC-118,Pages,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos, 3 pages, viewing page 2",Tap 「Pages」,"Pages opens: the pages joined in one strip with only a thin line between them, a move button (↔) and ••• under each page and a 「+」 at the end of the strip; page 2 is selected and the small text reads 「Page 2 / 3」 above a − | + stepper; ✕ and ✓ at the bottom",P1,"R-103, R-104",
+TC-119,Pages,Pages open,Tap the thumbnail of page 3; then try to tap or drag an element inside a thumbnail,Page 3 is selected (「Page 3 / 3」); elements cannot be edited here,P2,R-105,
+TC-120,Pages,"Pages open, 3 pages",Tap the move button (↔) under a page without holding,Nothing happens,P3,R-107,PM: ≡; the Design draws ↔.
+TC-121,Pages,"Pages open, 3 pages","1. Hold the move button (↔) under page 1
+2. Drag it after page 3
+3. Release","While dragging the thumbnail is enlarged and translucent, 「Hold ≡ & drag to reorder」 shows and the others make room; on release page 1 is last",P1,R-106,PM: ≡; the Design draws ↔ with normal / press / selected / disabled states.
+TC-122,Pages,"Pages open, 3 pages",Tap ••• under page 2 › 「Duplicate page」,A copy of page 2 is inserted right after page 2 (4 pages),P1,R-108,
+TC-123,Pages,"Pages open, 3 pages",Tap ••• under page 2 › 「Delete page」,"Page 2 and everything on it is deleted at once, with no confirmation",P1,"R-108, R-109",
+TC-124,Pages,"Pages open, 3 pages, page 1 selected",Tap the 「+」 at the end of the page strip,A new page is added at the end and the strip scrolls to it (4 pages),P1,R-110,
+TC-125,Pages,"Pages open, 3 pages","1. Tap the stepper 「+」
+2. Tap the stepper 「−」",「+」 adds a page at the end and scrolls to it; 「−」 removes the last page,P2,R-110,
+TC-126,Pages,"Pages open, 9 pages","1. Tap the stepper 「+」 once
+2. Try the strip 「+」, the stepper 「+」 and ••• › 「Duplicate page」","The 10th page is added (「Page n / 10」); after that the strip +, the stepper + and Duplicate page are greyed and do nothing",P1,"R-111, R-112",
+TC-127,Pages,"Pages open, 2 pages","1. Tap the stepper 「−」
+2. Try 「−」 again and ••• › 「Delete page」",One page is left (「Page 1 / 1」); then the stepper − is greyed and − and Delete page do nothing,P1,"R-111, R-113",
+TC-128,Pages,Pages open,Look for undo / redo,Pages has no ↶ / ↷,P3,R-114,
+TC-129,Pages,"Pages open, pages reordered and page 3 selected",Tap ✓,"Returns to the Canvas with the new page order, showing the selected page",P1,R-115,
+TC-130,Pages,"Pages open, no change made",Tap ✕,Returns to the Canvas with no dialog,P2,R-116,
+TC-131,Pages,"Pages open, a page added and pages reordered",Tap ✕,A 「Discard changes?」 dialog with 「Discard」 and 「Keep」 appears,P1,R-116,
+TC-132,Pages,Pages 「Discard changes?」 dialog open after changes,Tap 「Keep」,The dialog closes; Pages still shows the changes,P2,R-116,
+TC-133,Pages,Pages 「Discard changes?」 dialog open after changes,Tap 「Discard」,Returns to the Canvas; every page change of this visit is dropped,P1,R-116,
+TC-134,Pages,Pages applied with ✓ after reordering,Tap ↶ on the Canvas,Record whether ↶ reverts the page change,P3,R-030,Spec silent whether Canvas undo covers a Pages apply (Q-13).
+TC-135,Pages,An element spans the line between page 2 and 3,"Open Pages, delete page 3, tap ✓",Per TBD-6 proposal the whole element is deleted,P3,R-117,TBD-6 pending with PM (Q-7).
+TC-136,Export,"Signed in with a PhotoDirector Premium account; On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), every frame filled with photos, 5 pages, free content only",Tap ✓ (bottom right),"The 「Save & Share」 page opens (「‹」): 「5 images in this set」, 「Swipe to view」, the first image with 「1/5」 and page dots, 「Save」, 「Save this image only」 and 「Share to」; nothing is saved yet",P1,"R-119, R-120",The Design has no 「Export」 button; ✓ is assumed to export (Q-29). PM: images saved at once and 「5 images」. Check on device (Q-28).
+TC-177,Export,Save & Share page of a 5-page canvas,"1. Swipe the preview left four times
+2. Swipe it right once","The preview moves one image per swipe through all 5 pages in order; the counter reads 「2/5」 … 「5/5」, then 「4/5」, and the dots follow",P2,R-208,
+TC-137,Export,Save & Share page of a 5-page canvas,"1. Tap 「Save」
+2. Open the Gallery › 「PhotoDirector」 album","5 new images, one per page in page order, all saved together; each matches its page in the Save & Share preview and on the Canvas",P1,"R-119, R-120, R-212",
+TC-178,Export,Save & Share page of a 5-page canvas; note the newest item of the Gallery 「PhotoDirector」 album,"1. Swipe to image 3 (「3/5」)
+2. Tap 「Save this image only」
+3. Open the Gallery › 「PhotoDirector」 album",Exactly one new image is saved: page 3,P1,R-207,Whether this counts toward the every-3 IAP is Q-15.
+TC-179,Export,"Signed in with a PhotoDirector Premium account; On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), reduced to 1 page with free content",Tap ✓ (Export),"「Save & Share」 shows the single image, 「Save」, 「Share to」 and 「You might also like」 (other features); no 「images in this set」 line, counter or 「Save this image only」",P2,R-209,
+TC-138,Export,5-page canvas saved with 「Save」,Open each exported image full size,No watermark on any image,P1,R-123,
+TC-139,Export,Settings › Image Quality set to the lowest option for the first export and to the highest for the second,"1. Export (✓) and tap 「Save」 with the lowest setting
+2. Export and 「Save」 the same canvas with the highest setting
+3. Check both images' pixel sizes",The long side of each image follows the Image Quality setting,P2,R-121,TBD-7 proposes canvas size (short side 1200 px) instead (Q-8).
+TC-140,Export,Export just finished,Open My AI Artwork,The exported collage is not listed there,P2,R-124,
+TC-141,Export,Save & Share page of a 5-page canvas; Instagram installed,Tap 「Instagram」 under 「Share to」,Instagram opens with all exported images when it accepts several; otherwise Instagram just opens,P2,R-122,
+TC-142,Export,Save & Share page of a 5-page canvas; Facebook installed,Tap 「Facebook」 under 「Share to」,Facebook opens with all exported images when it accepts several; otherwise Facebook just opens,P2,R-122,
+TC-143,Export,Save & Share page of a 5-page canvas,Scroll the 「Share to」 row to its end and tap 「More」,"The Android share sheet opens with all exported images; if the row has no 「More」, record the targets it offers",P2,R-122,The Design draws Instagram / Facebook / Twitter / Line / Tiktok and no More (Q-26); share targets also depend on region and installed apps (KP-063).
+TC-181,Export,Save & Share page of a 5-page canvas; Twitter (X) installed,Tap 「Twitter」 under 「Share to」,Twitter opens with all exported images when it accepts several; otherwise it just opens,P3,R-122,Design target (Q-26); depends on region and installs (KP-063).
+TC-182,Export,Save & Share page of a 5-page canvas; LINE installed,Tap 「Line」 under 「Share to」,LINE opens with all exported images when it accepts several; otherwise it just opens,P3,R-122,Design target (Q-26); depends on region and installs (KP-063).
+TC-183,Export,Save & Share page of a 5-page canvas; TikTok installed,Tap 「Tiktok」 under 「Share to」,TikTok opens with all exported images when it accepts several; otherwise it just opens,P3,R-122,Design target; PM D5-01 rules out TikTok share on Day 1 (Q-26).
+TC-144,Export,Save & Share page,Tap 「‹」,Returns to the Canvas with every edit kept,P2,R-125,
+TC-145,Monetization,Signed in with a Free (non-Premium) account; the free-export counter fresh (new install or new account); a canvas with free content only,"1. Tap ✓
+2. Tap 「Save」
+3. Tap 「‹」 back to the Canvas
+4. Repeat steps 1–3 twice more",The first two saves go through with no IAP page; the 3rd save shows the IAP page (「PhotoDirector Premium」),P1,R-126,Whether the IAP comes at the 3rd save or after it is not exact (Q-15).
+TC-146,Monetization,Signed in with a Free (non-Premium) account; counter fresh; a canvas with 10 pages and one with 1 page,"1. Export (✓, 「Save」) the 10-page canvas twice
+2. Export the 1-page canvas once","The IAP page comes at the 3rd export, not earlier: images are not counted",P2,R-126,
+TC-147,Monetization,Signed in with a PhotoDirector Premium account,"Export (✓, 「Save」) a free-content canvas 4 times",No IAP page at any export,P2,R-131,
+TC-148,Monetization,"Any account, export just finished",Wait on the Save & Share page and return to the Canvas,No rating dialog appears,P3,R-127,
+TC-149,Monetization,Signed in with a Free (non-Premium) account; a canvas from a PRO template,Tap ✓ (Export),The IAP page with 「Paid style applied」 appears before anything is saved,P1,R-128,
+TC-150,Monetization,Signed in with a Free (non-Premium) account; a free template with a PRO frame added,Tap ✓ (Export),The IAP page with 「Paid style applied」 appears before anything is saved,P1,R-128,
+TC-151,Monetization,Signed in with a Free (non-Premium) account; a free template with a PRO texture background,Tap ✓ (Export),The IAP page with 「Paid style applied」 appears before anything is saved,P1,R-128,
+TC-152,Monetization,Signed in with a Free (non-Premium) account; PRO content IAP page shown at Export,Tap ✕,The IAP page closes (as the existing IAP page); nothing is saved; the Canvas keeps its edits,P2,"R-128, R-061",Spec says only 「同既有」; record where ✕ lands.
+TC-153,Monetization,Signed in with a PhotoDirector Premium account; a canvas from a PRO template with a PRO frame and PRO texture,"1. Tap ✓ (Export)
+2. Tap 「Save」",No IAP page; the images are saved,P1,R-131,
+TC-154,Monetization,"Signed in with a Free (non-Premium) account; free template, free content only; export counter at 0","1. Tap ✓ (Export)
+2. Tap 「Save」","No 「Paid style applied」 IAP page: Removal / Enhance are gated in their rooms, not here; the images save",P2,R-129,
+TC-155,Monetization,Any account; note the credit balance (if the account shows one),Go through a full journey: template → photos → Removal (Premium) → ✓ → 「Save」,No credits are charged at any step; the IAP page offers only the existing plans (no new SKU),P2,R-130,"Enhance is left out: the Design prices it at 5 credits (Q-27, TC-172)."
+TC-156,Android Back,Template Page open,Press system Back,Same as 「‹」: returns to the Collage room,P2,R-134,
+TC-157,Android Back,Template Preview open,Press system Back,Same as 「‹」: returns to the Template Page,P2,R-134,
+TC-158,Android Back,"On the Canvas of a Year End template (opened from Template Preview › 「Use Template」), an edit made",Press system Back,Same as ✕: the 「Discard changes?」 dialog appears,P1,R-134,
+TC-159,Android Back,Canvas 「Discard changes?」 dialog open,Press system Back,The dialog closes and the Canvas keeps its edits (as Keep),P2,R-134,Spec silent (Q-14): record.
+TC-160,Android Back,Canvas with a frame or image in focus,Press system Back,"Record: the focus clears, or the Discard dialog appears",P3,R-134,Spec silent (Q-14).
+TC-161,Android Back,"Photo picker opened from a frame 「+」, 1 photo selected",Press system Back,Returns to the Canvas with nothing added (as the picker 「‹」),P2,R-134,
+TC-162,Android Back,"Background sheet open (also: Layers, Ratio, Sticker, Frame, Text Bubble)",Press system Back on each sheet,The sheet closes like its ✕; applied changes stay,P2,R-134,TBD-4 (Q-5).
+TC-163,Android Back,"Custom color picker open, a colour chosen",Press system Back,The picker closes like 「Cancel」 (colour not applied),P3,R-134,Spec silent (Q-14).
+TC-164,Android Back,Text editor from Add Layer with the keyboard open,Press system Back twice,The first Back closes the keyboard; the second closes the text editor like ✕,P2,R-134,
+TC-184,Android Back,Add Layer card open,Press system Back,The card closes and nothing is added; the Canvas stays (no Discard dialog yet),P3,R-134,"The card has no ✕ (Q-23, Q-14)."
+TC-165,Android Back,Pages open with changes,Press system Back,Same as ✕: the 「Discard changes?」 dialog appears,P1,R-134,
+TC-166,Android Back,"Pages open, no change",Press system Back,Same as ✕: returns to the Canvas with no dialog,P3,R-134,
+TC-167,Android Back,Object Removal room opened from image focus,Press system Back,"Same as ✕: returns to the Canvas, nothing applied",P2,R-134,
+TC-185,Android Back,AI Enhance room opened from image focus,Press system Back,"Same as ✕: returns to the Canvas, nothing applied",P3,R-134,
+TC-168,Android Back,Signed in with a Free (non-Premium) account; IAP page shown (any trigger),Press system Back,Same as the IAP page ✕,P3,R-134,
+TC-169,Android Back,Save & Share page,Press system Back,Same as 「‹」: returns to the Canvas with the edits kept,P2,R-134,
+TC-186,Appearance,Phone in dark theme (system setting; ask the user before changing it),"1. Open Collage › the Swipe Collage banner
+2. Open a template and 「Use Template」
+3. Open each sheet (Background, Layers, Ratio, Pages)
+4. Export with ✓","Every screen shows the Design's dark version (dark backgrounds, light icons and text, the dark canvas icon buttons), all text legible",P3,R-210,Which setting drives it is Q-31.
+TC-187,Appearance,Phone in light theme,"1. Open Collage › the Swipe Collage banner
+2. Open a template and 「Use Template」
+3. Open each sheet (Background, Layers, Ratio, Pages)
+4. Export with ✓","Every screen shows the Design's light version, all text legible",P3,R-210,Which setting drives it is Q-31.

@@ -1,0 +1,12 @@
+11-27 09:39:24.341 I/[PHD-A][Analytics](19309): GenAI_Feature_Generate:{"is_previous_images_applied":"FALSE","from":"Launcher_Shortcut","style":"Style_11_CreativeReel_paper-play_Opus","feature":"cinematic_reel_creator","is_customize":"FALSE
+11-27 09:39:25.331 D/a       (19309): getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1300, data=[…]
+11-27 09:39:28.366 D/AIEditorPreferenceUtil(19309): addNewPack: {"option":"","retry_times":0,"version":1,"created_time":1795743568363,"id":"credit_create_CreativeReel_1795743565547","status":"Init","credit_member_token":"","credit_unique_id
+11-27 09:39:35.667 D/AIEditorPreferenceUtil(19309): updatePackItems column value: UploadFile
+11-27 09:39:36.922 D/a       (19309): getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1210, data=[…]
+11-27 09:39:36.943 D/AIEditorPreferenceUtil(19309): updatePackItems column value: Apply
+11-27 09:39:36.980 D/AIEditorPreferenceUtil(19309): updatePackItems column value: 1795743576979
+11-27 09:39:36.995 D/AIEditorPreferenceUtil(19309): updatePackItems column value: 1795743576979
+11-27 09:39:37.006 D/AIEditorPreferenceUtil(19309): updatePackItems column value: 1
+11-27 09:39:37.017 D/AIEditorPreferenceUtil(19309): updatePackItems column value: 91746030
+11-27 09:39:37.162 D/VRI[ArtWorkActivity](19309): WindowInsets changed: 1080x2400 navigationBars:[0,0,0,126] mandatorySystemGestures:[0,153,0,126] 
+11-27 09:39:37.652 D/VRI[ReelCreatorActivity](19309): visibilityChanged oldVisibility=true newVisibility=false

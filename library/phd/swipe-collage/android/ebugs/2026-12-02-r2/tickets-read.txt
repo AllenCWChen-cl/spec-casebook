@@ -1,0 +1,418 @@
+==============================================================================
+PHA262026P0071  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Template card thumbnails and the Template Preview stay blank, with no page dots
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611232103
+  Severity   2   Priority 5   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:03:13
+  TR         TR261111-0042
+  Reproduce  3/3   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-24T14:35  WILLY_WU: Verified OK with 202611232103 build. Template cards now show the template's first page with page dots, and the Template Preview shows its pages and dots. Risk test: n/a
+
+==============================================================================
+PHA262026P0075  —  PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Canvas has a top bar and no ✕ / ✓ row, unlike the Design
+==============================================================================
+  Status     Cancelled   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-12T21:03:24
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-26T10:10  WILLY_WU: Behavior changed
+
+==============================================================================
+PHA262026P0077  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: System Back does not close the 「Discard changes?」 dialog
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611241407
+  Severity   3   Priority 2   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:03:29
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T15:14  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage，20.19.0），因重現步驟從「Try Scrollable Collage!」橫幅進入 Year End 範本並出現「Discard changes?」對話框，故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-25T09:51  WILLY_WU: Verified OK with 202611241407 build. System Back now closes the 「Discard changes?」 dialog as Keep does. Risk test: n/a
+
+==============================================================================
+PHA262026P0078  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Text and text bubble content cannot be typed or edited
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611231214
+  Severity   2   Priority 2   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:03:32
+  TR         TR261111-0042
+  Reproduce  4/4   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T15:14  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage（Swipe Collage）」（Jira PHDA-642：Year End Recap: Scrollable Collage），重現步驟從 Collage 的 Scrollable Collage 入口進入 Year End 範本，故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-23T16:54  WILLY_WU: Verified OK with 202611231214 build. Text and Text Bubble now open a text field with the keyboard, and the typed words replace the text on the canvas. Risk test: n/a
+
+==============================================================================
+PHA262026P0081  —  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Image tool bar labels are not the spec's Flip H / Flip V / Adjust / Enhance
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611231214
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:03:40
+  TR         TR261111-0042
+  Reproduce  1/1   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T15:44  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage 圖片工具列標籤」（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-23T16:54  WILLY_WU: Verified OK with 202611231214 build. The image tool bar shows Horizontal Flip, Vertical Flip, Adjustments and AI Enhance, accepted by the tester as the intended labels. Risk test: n/a
+
+==============================================================================
+PHA262026P0082  —  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: No 「Long press & drag to swap」 hint while dragging a photo to swap
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611241407
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:03:42
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T15:44  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），依據為標題功能 Swipe_Collage 與重現步驟（Scrollable Collage banner、Year End 範本），故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-25T09:51  WILLY_WU: Verified OK with 202611241407 build. Long-press and drag swaps the photos; per RD's resolution no extra hint is shown, as in the original Collage. Risk test: n/a
+
+==============================================================================
+PHA262026P0083  —  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Frame panel thumbnails carry no photo count
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611241407
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:03:45
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T15:45  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。依據：標題功能為 Swipe_Collage，且重現步驟經由 Scrollable Collage 的 Year End 範本進入 Frame 面板。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-25T09:51  WILLY_WU: Verified OK with 202611241407 build. Frame thumbnails in Add Layer › Frame and Replace frame show their slot layout, which per RD's resolution indicates the photo count. Risk test: n/a
+
+==============================================================================
+PHA262026P0084  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: 「Lock」 on the image tool bar does nothing; the photo can still be moved
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611181947
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:03:48
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T15:45  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。判斷依據：標題功能為 Swipe_Collage，重現步驟從「Try Scrollable Collage!」banner 進入 Year End 模板，且 PHDA-642 屬 20.19.0。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-19T16:28  WILLY_WU: Verified OK with 202611181947 build. Lock now locks the photo: it can no longer be dragged or zoomed in its frame, and the floating lock unlocks it. Risk test: n/a
+
+==============================================================================
+PHA262026P0087  —  PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Canvas sheets have only a round ✕, no ✓ or collapse ⌄ as the Design draws
+==============================================================================
+  Status     Cancelled   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-12T21:03:56
+  TR         TR261111-0042
+  Reproduce  5/5   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-26T10:10  WILLY_WU: Behavior changed
+
+==============================================================================
+PHA262026P0088  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Background eyedropper pin cannot be moved, so no photo colour can be picked
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611231214
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:03:59
+  TR         TR261111-0042
+  Reproduce  4/4   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T15:45  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe_Collage（Scrollable Collage）背景自訂顏色滴管」（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。依據：標題版本 20.19.0，且重現步驟經由 Scrollable Collage 的 Year End 範本進入。若判斷有誤（例如問題出在共用的色彩選取元件），請直接改派給正確的負責人，謝謝。
+  2026-11-23T16:54  WILLY_WU: Verified OK with 202611231214 build. The eyedropper pin now moves to the touched point and follows a drag, and it picks the photo's colour under its tip. Risk test: n/a
+
+==============================================================================
+PHA262026P0092  —  PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Ratio sheet offers 7 fixed ratios, no Custom, Original, 2:3 or 3:2
+==============================================================================
+  Status     NewCreated
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-12T21:04:12
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+==============================================================================
+PHA262026P0094  —  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Pages has no 「Page n / N」 or − / + stepper and selects no page on entry
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611241407
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:04:18
+  TR         TR261111-0042
+  Reproduce  3/3   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T16:46  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable (Swipe) Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），Pages 面板進入時未選取目前頁、缺少頁碼與步進器的問題落在此功能範圍內，故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-25T09:51  WILLY_WU: Verified OK with 202611241407 build. Pages now shows the − | + stepper above the bottom panel and 「Page N / total」 for the selected page, as RD's fix describes. Risk test: n/a
+
+==============================================================================
+PHA262026P0097  —  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Pages move button selects on a tap; dragging shows no enlarged page or hint
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611241407
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:04:26
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T16:46  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage」（Jira PHDA-642：Year End Recap: Scrollable Collage），repro 步驟為 Scrollable Collage 的 Pages 頁面（≡ 移動按鈕），故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-19T16:28  WILLY_WU: Verified Fail with 202611181947 build. Result: Tapping the move button under a page still selects that page (orange frame, Insert Left / Insert Right / Delete enabled). Dragging now lifts the page enlarged, tilted and translucent, but no 「Hold ≡ & drag to reorder」 hint appears. 摘要：點頁面下方的移動鈕仍會選取該頁；拖…
+  2026-11-25T09:51  WILLY_WU: Verified OK with 202611241407 build. A dragged page is now enlarged, tilted and translucent, and long-press-and-drag reorders pages, as RD's fix describes. Risk test: n/a
+
+==============================================================================
+PHA262026P0099  —  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: Template cards read 「1 pages」 and Save & Share reads 「1 images」
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611181947
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:04:31
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-13T17:17  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Scrollable Collage / Year End Recap」（Jira PHDA-642：Year End Recap: Scrollable Collage），故先指派給 Archer Chen。判斷依據：標題功能為 Swipe_Collage，重現路徑為 Collage 的「Try Scrollable Collage!」banner，與 20.19.0 該 story 範圍相符。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-19T16:28  WILLY_WU: Verified OK with 202611181947 build. One-page template cards now read 「1 page」 and the one-page Save & Share no longer shows 「1 images」. Risk test: n/a
+
+==============================================================================
+PHA262026P0100  —  PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Save & Share saves on opening, with no Save, counter or single-image save
+==============================================================================
+  Status     NewCreated
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-12T21:04:35
+  TR         TR261111-0042
+  Reproduce  4/4   previous build: Unknown
+
+==============================================================================
+PHA262026P0101  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Exports are always 1080 x 1920 whatever the Image Quality setting
+==============================================================================
+  Status     NewCreated
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-12T21:04:38
+  TR         TR261111-0042
+  Reproduce  3/3   previous build: Unknown
+
+==============================================================================
+PHA262026P0102  —  PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Save & Share row has no Twitter (X) or Line target
+==============================================================================
+  Status     Cancelled   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-12T21:04:41
+  TR         TR261111-0042
+  Reproduce  1/1   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-26T10:18  WILLY_WU: Behavior changed
+
+==============================================================================
+PHA262026P0103  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Free user tapping a PRO template card gets the IAP page instead of the preview
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611241407
+  Severity   2   Priority 2   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:04:44
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-25T09:51  WILLY_WU: Verified OK with 202611241407 build. Tapping a crowned PRO template no longer opens the IAP; the template can be previewed and used on the Canvas, and the IAP shows only at export, as RD's fix describes. Risk test: n/a
+
+==============================================================================
+PHA262026P0104  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Background textures and Add Layer frames carry no PRO crown or NEW tag
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611232103
+  Severity   3   Priority 5   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:04:46
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-24T14:35  WILLY_WU: Verified OK with 202611232103 build. PRO textures and frames now carry a crown; no item shows a NEW tag, as none appears to be marked new in the CMS. Risk test: n/a
+
+==============================================================================
+PHA262026P0105  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Free user gets no IAP page at the 3rd export or any later one
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611232103
+  Severity   2   Priority 5   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:04:49
+  TR         TR261111-0042
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-24T14:35  WILLY_WU: Verified OK with 202611232103 build. A Free user now gets the PhotoDirector Premium page at the 3rd and 6th export. Risk test: n/a
+
+==============================================================================
+PHA262026P0106  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: No 「Continue editing?」 after the app is killed during editing; edits are lost
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611111946   fixed in 20.19.0.v202611232103
+  Severity   2   Priority 5   BugBelong RD
+  Creator    WILLY_WU   2026-11-12T21:04:52
+  TR         TR261111-0042
+  Reproduce  1/1   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-24T14:35  WILLY_WU: Verified OK with 202611232103 build. After the app is closed with a Swipe Collage edit open, 「Continue editing?」 appears on entering Swipe Collage and Continue restores the edit. Risk test: n/a
+
+==============================================================================
+PHA262026P0147  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App crashes on every open after it was closed with a canvas being edited
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611181947   fixed in 20.19.0.v202611232103
+  Severity   1   Priority 1   BugBelong RD
+  Creator    WILLY_WU   2026-11-19T16:36:52
+  TR         TR261118-0070
+  Reproduce  3/3   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-19T17:01  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage（Year End Recap）」（Jira PHDA-642：Year End Recap: Swipe Collage），故先指派給 Archer Chen。依據：標題功能為 Swipe_Collage，且重現流程位於 Year-end Recap 的 Swipe Collage。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-23T16:54  WILLY_WU: Verified Fail with 202611231214 build. Result: After Removal, Try First, ✕ and a force stop, Swipe Collage still crashes at once on every open (ClassCastException in SwipeCollageDraftUseCase). 摘要：強制關閉後再進入 Swipe Collage 仍每次立即閃退。 Expected Result: No crash: 「Continue editing?」 restores the project, or…
+  2026-11-23T17:18  JANE_LAI: [RD Note] https://console.firebase.google.com/project/just-function-651/crashlytics/app/android:com.cyberlink.photodirector/issues/e9146e77d963dd5dc033eddbbea50c52
+  2026-11-24T14:35  WILLY_WU: Verified OK with 202611232103 build. Swipe Collage now opens normally after a force stop with a canvas being edited, and a saved draft restores without a crash. Risk test: n/a
+
+==============================================================================
+PHA262026P0159  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App still crashes on every open after a force stop with a canvas being edited
+==============================================================================
+  Status     Cancelled   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611231214
+  Severity   1   Priority 1   BugBelong RD
+  Creator    WILLY_WU   2026-11-23T16:45:56
+  TR         TR261123-0041
+  Reproduce  4/4   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-23T16:49  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage」（Jira PHDA-642：Year End Recap: Swipe Collage），故先指派給 Archer Chen。判斷依據：標題功能為 Swipe_Collage，版本 20.19.0，且症狀為 Swipe Collage 草稿載入時閃退，落在該 story 範圍內。另注意票內提到與 PHA262026P0147 為相同閃退。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-23T16:50  WILLY_WU: Same as PHA262026P0147
+
+==============================================================================
+PHA262026P0160  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Frame 「+」 needs two taps; the first selects the layer over it
+==============================================================================
+  Status     Close   (closed)
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611231214   fixed in 20.19.0.v202611241407
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-23T17:59:37
+  TR         TR261123-0041
+  Reproduce  5/5   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-23T18:19  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage（Year End Recap）」（Jira PHDA-642：Year End Recap: Swipe Collage），故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。
+  2026-11-25T09:51  WILLY_WU: Verified OK with 202611241407 build. Tapping a frame cycles between the element and its slot, and the slot's 「+」 opens the photo picker, as RD's fix describes. Risk test: n/a
+
+==============================================================================
+PHA262026P0161  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Year-end Recap 3-photo template text falls off the page and is cut on save
+==============================================================================
+  Status     RDResolved
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611231214
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-23T17:59:41
+  TR         TR261123-0041
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-23T18:19  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage／Year End Recap」（Jira PHDA-642：Year End Recap: Swipe Collage），故先指派給 Archer Chen。判斷依據：標題功能為 Swipe_Collage，且問題出在 Year-end Recap 模板的文字排版與存檔。若判斷有誤，請直接改派給正確的負責人，謝謝。
+
+==============================================================================
+PHA262026P0163  —  PHD-A 20.19.0 - [AIAgent][UI] Swipe_Collage: A tap outside the page selects a template sticker
+==============================================================================
+  Status     Assigned
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611231214
+  Severity   4   Priority 4   BugBelong RD
+  Creator    WILLY_WU   2026-11-23T17:59:48
+  TR         TR261123-0041
+  Reproduce  2/2   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-23T18:19  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage（Year End Recap）」（Jira PHDA-642：Year End Recap: Swipe Collage），依據為標題功能名稱 Swipe_Collage 與重現步驟（Year-end Recap 範本），故先指派給 Archer Chen。若判斷有誤，請直接改派給正確的負責人，謝謝。
+
+==============================================================================
+PHA262026P0164  —  PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Pages ✓ returns the Canvas to page 3, not the selected new page 4
+==============================================================================
+  Status     RDResolved
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611241407
+  Severity   3   Priority 3   BugBelong RD
+  Creator    WILLY_WU   2026-11-24T17:11:13
+  TR         TR261124-0032
+  Reproduce  1/1   previous build: Unknown
+
+--- Comments -----------------------------------------------------------------
+  2026-11-24T17:21  AGENT_MANTIS: [自動分派] 此 ticket 由自動分派程式初步判斷屬於「Swipe Collage（Pages 頁面）」（Jira PHDA-642：Year End Recap: Swipe Collage），故先指派給 Archer Chen。判斷依據是標題功能為 Swipe_Collage，且版本 20.19.0 的 PHDA-642 由 Archer Chen 負責。若判斷有誤，請直接改派給正確的負責人，謝謝。
+
+==============================================================================
+PHA262026P0165  —  PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Cross-page frame hangs past the last page after a page move or page removal
+==============================================================================
+  Status     NewCreated
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611241407
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-24T17:11:17
+  TR         TR261124-0032
+  Reproduce  1/1   previous build: Unknown
+
+==============================================================================
+PHA262026P0166  —  PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: At 10 pages the strip's move and ••• buttons shrink to about 12 dp
+==============================================================================
+  Status     NewCreated
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611241407
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-24T17:11:21
+  TR         TR261124-0032
+  Reproduce  1/1   previous build: Unknown
+
+==============================================================================
+PHA262026P0168  —  PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Black frames are almost invisible on the Frame panel's dark tiles
+==============================================================================
+  Status     NewCreated
+  Product    PhotoDirector Mobile for Android  ·  PHD_Android_Generic 20.19
+  Version    20.19.0 / build 202611241407
+  Severity   3   Priority 5   BugBelong PM
+  Creator    WILLY_WU   2026-11-24T17:40:42
+  TR         TR261124-0032
+  Reproduce  5/5   previous build: Unknown
+

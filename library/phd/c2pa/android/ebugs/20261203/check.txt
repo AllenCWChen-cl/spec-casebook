@@ -1,0 +1,2 @@
+7 bug(s) checked — 0 error(s), 0 warning(s) (--no-link-ok C2PA-01..07, see decisions.md)
+Format OK — clear to file.

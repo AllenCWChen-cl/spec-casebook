@@ -175,7 +175,7 @@
     "K-08ba4b"
    ],
    "app": [],
-   "press": "TC-098, TC-102, TC-113, TC-117",
+   "press": "TC-102, TC-117",
    "how": "manual"
   },
   {
@@ -338,7 +338,7 @@
     "K-06d8ee"
    ],
    "app": [],
-   "press": "n/a: collapse ⌄ of a sheet; the spec gives it no rule (closing is ✕ / ✓, TC-098, TC-173)",
+   "press": "TC-098, TC-108, TC-113, TC-173",
    "how": "manual"
   },
   {
@@ -1689,7 +1689,7 @@
     "K-c67aa9"
    ],
    "app": [],
-   "press": "TC-043, TC-101, TC-103, TC-173",
+   "press": "TC-043, TC-101, TC-103, TC-176",
    "how": "manual"
   },
   {
@@ -1717,7 +1717,7 @@
     "K-fd97ce"
    ],
    "app": [],
-   "press": "TC-171",
+   "press": "n/a: ruled out (REQ-021 F-1 「本來就這樣設計」): the picker has no Photo / Stock tabs by design; TC-040 and TC-171 check their absence",
    "how": "manual"
   },
   {

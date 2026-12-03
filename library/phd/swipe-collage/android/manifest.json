@@ -2,9 +2,9 @@
   "feature": "phd/swipe-collage",
   "platform": "android",
   "title": "Swipe Collage",
-  "version": 5,
-  "approved_at": "2026-11-23T08:57:57.971Z",
-  "draft": "edit-20261123-165738",
+  "version": 6,
+  "approved_at": "2026-12-03T03:24:20.969Z",
+  "draft": "20261203-102244",
   "spec_folder": "specs/2026-11-05",
   "spec_files": [
     {
@@ -14,7 +14,7 @@
     }
   ],
   "spec_set_sha256": "39ec8cd506d551c19b6602fab628954fc02ace53cbbaf456fa5b7acd7a91cea2",
-  "cases": 187,
+  "cases": 194,
   "history": [
     {
       "version": 1,
@@ -58,6 +58,15 @@
       "spec_set_sha256": "39ec8cd506d551c19b6602fab628954fc02ace53cbbaf456fa5b7acd7a91cea2",
       "draft": "edit-20261123-165738",
       "cases": 187,
+      "csv": "history/v5.csv",
+      "requirements": "history/v5-requirements.md"
+    },
+    {
+      "version": 6,
+      "approved_at": "2026-12-03T03:24:20.969Z",
+      "spec_set_sha256": "39ec8cd506d551c19b6602fab628954fc02ace53cbbaf456fa5b7acd7a91cea2",
+      "draft": "20261203-102244",
+      "cases": 194,
       "csv": "cases.csv",
       "requirements": "requirements.md"
     }

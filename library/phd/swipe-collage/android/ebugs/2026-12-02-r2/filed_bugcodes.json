@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261202-0071",
+    "server": "Test",
+    "version": "20.19.5",
+    "build": "202612022136",
+    "filed_on": "2026-12-03"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0187",
+      "short": "PHD-A 20.19.5 - [AIAgent][UI] Swipe_Collage: Template Preview of a PRO template shows no 「PRO」 icon",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "created": "2026-12-03T10:19:45",
+      "build": "202612022136",
+      "tr": "TR261202-0071",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "JANE_LAI",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Swipe the Launcher tool grid left\n3. Tap Collage\n4. Tap the 「Try Swipe Collage!」 banner\n5. Tap the crowned Year-end Recap 「10 photos · 1 page」 card\n6. Check the top right of the preview\n\nResult:\nOn Free the PRO template's Template Preview shows no 「PRO」 icon or crown.\n摘要：免費帳號的 PRO 範本預覽沒有 PRO 圖示或皇冠。\n{20.19.5_swc211_preview_no_pro_icon.jpg}\n\nExpect Result:\nThe preview of a PRO template shows a 「PRO」 icon at the top right.\n摘要：PRO 範本預覽右上角應有 PRO 圖示。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nRelated: PHA262026P0103 (closed: the preview is now reachable on Free)\nSpec Link: Swipe Collage PhDM Spec.pdf (PM), states-template-preview board (D3-02 / D3-04: PRO icon at the top right; free user can use it, IAP at export)\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.5_swc211_preview_no_pro_icon.jpg"
+      ],
+      "key": "Swipe-Collage-R2-11",
+      "iss": "ISS-SWC2-11",
+      "feature": "Swipe-Collage-R2",
+      "problem_type": "UI"
+    }
+  ],
+  "dispositions": {
+    "F-1": "不開單（審核者裁示：本來就這樣設計）",
+    "F-2": "不開單（審核者裁示：選圖上限設定成畫框上限）",
+    "F-3": "不開單（審核者裁示：可以保留）",
+    "F-4": "不開單（審核者裁示：設計就是這樣）",
+    "F-5": "不開單（審核者裁示：打開樣式面板後再點一次text就可以修改了）",
+    "F-6": "不開單（審核者裁示：鎖住之後不能delete是正常的, 鎖住的可以正常duplicate）",
+    "F-7": "不開單（審核者裁示：滴管可以正常運作）",
+    "F-8": "不開單（審核者裁示：點↔按鈕有顯示）",
+    "F-9": "不開單（審核者裁示：排序提示在移動到指定位置後就會顯示）",
+    "F-10": "不開單（審核者裁示：System Back會關閉dialog）",
+    "F-12": "不開單（審核者裁示：不用跳，有顯示IAP代表沒有存成功）",
+    "F-13": "不開單（審核者裁示：預期行為）",
+    "F-14": "不開單（審核者裁示：有正常還原）",
+    "F-15": "不開單（審核者裁示：這兩個是分別存的 不干涉彼此）",
+    "F-16": "不開單（審核者裁示：設計就是如此）",
+    "F-17": "不開單（審核者裁示：正常設計）",
+    "F-18": "不開單（審核者裁示：正常設計）",
+    "F-19": "不開單（審核者裁示：正常設計）",
+    "F-20": "不開單（審核者裁示：正常設計）"
+  }
+}

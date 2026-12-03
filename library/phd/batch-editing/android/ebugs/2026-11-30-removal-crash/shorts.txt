@@ -1,0 +1,1 @@
+PHD-A 20.19.0 - AI_Removal: The APP crashes after switching tabs and pressing Back while removal is processing

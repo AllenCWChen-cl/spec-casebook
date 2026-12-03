@@ -1,0 +1,26 @@
+2026-12-01 11:13:45.384 13150 14078 D NativeDump: face_num: 1
+2026-12-01 11:13:45.388 13150 14076 D NativeDump: setClairFaceLandmarks face_count: 1
+2026-12-01 11:13:45.401 13150 14076 D NativeDump: is_face_detected... 1
+2026-12-01 11:13:45.425 13150 13150 I [PHD-A][Mixpanel]: Camera_Shutter_Tap:{"subscription_plan":"free"}
+2026-12-01 11:13:45.461 13150 14078 D NativeDump: face_num: 1
+2026-12-01 11:13:45.466 13150 14076 D NativeDump: setClairFaceLandmarks face_count: 1
+2026-12-01 11:13:45.478 13150 14076 D NativeDump: is_face_detected... 1
+2026-12-01 11:13:45.558 13150 14078 D NativeDump: face_num: 1
+2026-12-01 11:13:45.563 13150 14076 D NativeDump: setClairFaceLandmarks face_count: 1
+2026-12-01 11:13:45.576 13150 14076 D NativeDump: is_face_detected... 1
+2026-12-01 11:13:45.626 13150 14078 D NativeDump: face_num: 1
+2026-12-01 11:13:45.632 13150 14076 D NativeDump: setClairFaceLandmarks face_count: 1
+2026-12-01 11:13:45.645 13150 14076 D NativeDump: is_face_detected... 1
+2026-12-01 11:13:45.717 13150 14078 D NativeDump: face_num: 1
+2026-12-01 11:13:45.722 13150 14076 D NativeDump: setClairFaceLandmarks face_count: 1
+2026-12-01 11:13:45.735 13150 14076 D NativeDump: is_face_detected... 1
+2026-12-01 11:13:45.811 13150 14078 D NativeDump: face_num: 1
+2026-12-01 11:13:45.816 13150 14076 D NativeDump: setClairFaceLandmarks face_count: 1
+2026-12-01 11:13:45.830 13150 14076 D NativeDump: is_face_detected... 1
+2026-12-01 11:13:46.243 13150 13563 D [CLImageCodec]: [3]INTERFACE: RotateFlip() entry
+2026-12-01 11:13:46.388 13150 14078 D NativeDump: doClairLiveFaceDetect ResetTracking 0x0
+2026-12-01 11:13:46.406 13150 14078 D NativeDump: face_num: 0
+2026-12-01 11:13:46.553 13150 13563 D NativeDump: setClairFaceLandmarks face_count: 0
+2026-12-01 11:13:46.605 13150 13563 D NativeDump: is_face_detected... 0
+--- earlier capture without makeup (11:03, printed face) opened in Edit > Portrait > Makeup: the still-image detection finds the face ---
+2026-12-01 11:06:22.129  2641  4259 D NativeDump: doClairFaceDetect2 faceNum 1

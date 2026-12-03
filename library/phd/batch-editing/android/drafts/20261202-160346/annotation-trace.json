@@ -1,0 +1,699 @@
+{
+  "spec_folder": "specs/2026-12-02",
+  "skip": [],
+  "skip_reason": "",
+  "grouping": {
+    "x_tolerance": 120,
+    "y_gap": 140
+  },
+  "blocks": [
+    {
+      "id": "p2-del-flow@60,95",
+      "board": "p2-del-flow",
+      "x": 60,
+      "y": 95,
+      "low": false,
+      "text": "・Batch Edit Room 與各 feature room：長按縮圖 → 進入刪除模式（每張右上 ×、縮圖列最前端橢圓 Done）  [D1-01][D1-02][D1-11] ・點 × → Delete Confirm Dialog 告知照片會從這批移除、編輯無法復原；Don't show again today 以天計、00:00 刷新，Batch Edit Room 與 feature room 共用  [D1-09][D1-10] ・刪除不在 Undo / Redo 內，刪了叫不回；feature room 按 Discard 也不會還原  [D1-03][D1-04][D1-12] ・刪到剩 1 張 → 轉單張 Edit Room  [D1-05] ・有編輯時離開跳 Discard dialog：Edit Room 按 Home（沿用）、所有 feature room 按 ×（新增）  [D1-06][D1-07] ・輸入（Photo Picker 批次 Tab，最多 20 張）與輸出（Batch Save Page）同 26'11/E Batch Edit；點數不受影響  [D2-01][D2-02][D3-01]",
+      "trace": "R-272, R-273, R-274, R-276, R-277, R-295, R-296, R-297, R-247, R-299, R-300"
+    },
+    {
+      "id": "p2-del-flow@60,460",
+      "board": "p2-del-flow",
+      "x": 60,
+      "y": 460,
+      "low": false,
+      "text": "Entry: Batch Edit Room 長按縮圖刪除單張 / 長按縮圖  [D1-01]",
+      "trace": "R-272, R-301"
+    },
+    {
+      "id": "p2-del-flow@550,549",
+      "board": "p2-del-flow",
+      "x": 550,
+      "y": 549,
+      "low": false,
+      "text": "進入刪除模式：每張右上 ×、最前端 Done  [D1-01][D1-11]",
+      "trace": "R-272, R-273"
+    },
+    {
+      "id": "p2-del-flow@1040,549",
+      "board": "p2-del-flow",
+      "x": 1040,
+      "y": 549,
+      "low": false,
+      "text": "告知從這批移除、編輯無法復原；可勾 Don't show again today  [D1-09][D1-10]",
+      "trace": "R-274, R-276"
+    },
+    {
+      "id": "p2-del-flow@2020,549",
+      "board": "p2-del-flow",
+      "x": 2020,
+      "y": 549,
+      "low": false,
+      "text": "點 Done 離開；刪除不進 Undo / Redo  [D1-11][D1-04]",
+      "trace": "R-273, R-295"
+    },
+    {
+      "id": "p2-del-flow@1530,556",
+      "board": "p2-del-flow",
+      "x": 1530,
+      "y": 556,
+      "low": false,
+      "text": "刪除後仍在刪除模式  [D1-19]",
+      "trace": "R-273"
+    },
+    {
+      "id": "p2-del-flow@60,1880",
+      "board": "p2-del-flow",
+      "x": 60,
+      "y": 1880,
+      "low": false,
+      "text": "Entry: Feature room 長按縮圖刪除單張 → × 離開（以 Adjustment 示意） / feature room 縮圖列同樣可長按  [D1-02]",
+      "trace": "R-277, R-306"
+    },
+    {
+      "id": "p2-del-flow@550,1976",
+      "board": "p2-del-flow",
+      "x": 550,
+      "y": 1976,
+      "low": false,
+      "text": "刪除模式同 Batch Edit Room  [D1-02]",
+      "trace": "R-277"
+    },
+    {
+      "id": "p2-del-flow@1040,1976",
+      "board": "p2-del-flow",
+      "x": 1040,
+      "y": 1976,
+      "low": false,
+      "text": "同 Delete Confirm Dialog  [D1-09]",
+      "trace": "R-277"
+    },
+    {
+      "id": "p2-del-flow@1530,1976",
+      "board": "p2-del-flow",
+      "x": 1530,
+      "y": 1976,
+      "low": false,
+      "text": "刪除後仍在刪除模式  [D1-19]",
+      "trace": "R-273"
+    },
+    {
+      "id": "p2-del-flow@2020,1976",
+      "board": "p2-del-flow",
+      "x": 2020,
+      "y": 1976,
+      "low": false,
+      "text": "這次 room 有編輯 → 按 ×  [D1-07]",
+      "trace": "R-247, R-310"
+    },
+    {
+      "id": "p2-del-flow@2510,1976",
+      "board": "p2-del-flow",
+      "x": 2510,
+      "y": 1976,
+      "low": false,
+      "text": "Discard 不會還原已刪照片  [D1-08][D1-12]",
+      "trace": "R-297, R-312"
+    },
+    {
+      "id": "p2-del-flow@3000,1976",
+      "board": "p2-del-flow",
+      "x": 3000,
+      "y": 1976,
+      "low": false,
+      "text": "Discard 後回 Batch Edit Room  [D1-08]",
+      "trace": "R-247, R-312"
+    },
+    {
+      "id": "p2-del-flow@60,3300",
+      "board": "p2-del-flow",
+      "x": 60,
+      "y": 3300,
+      "low": false,
+      "text": "Entry: 刪到剩 1 張 → 單張 Edit Room / 剩 2 張時刪 1 張  [D1-05]",
+      "trace": "R-296, R-314"
+    },
+    {
+      "id": "p2-del-flow@1040,3389",
+      "board": "p2-del-flow",
+      "x": 1040,
+      "y": 3389,
+      "low": false,
+      "text": "剩 1 張 → 轉單張 Edit Room，跳 toast  [D1-05][D1-17]",
+      "trace": "R-296, R-315"
+    },
+    {
+      "id": "p2-del-flow@550,3396",
+      "board": "p2-del-flow",
+      "x": 550,
+      "y": 3396,
+      "low": false,
+      "text": "同 Delete Confirm Dialog  [D1-09]",
+      "trace": "R-274"
+    },
+    {
+      "id": "p2-del-flow@60,4720",
+      "board": "p2-del-flow",
+      "x": 60,
+      "y": 4720,
+      "low": false,
+      "text": "Entry: Batch Edit Room 有編輯時按 Home 離開 / 有任何編輯 → 按 Home  [D1-06]",
+      "trace": "R-299, R-317"
+    },
+    {
+      "id": "p2-del-flow@550,4816",
+      "board": "p2-del-flow",
+      "x": 550,
+      "y": 4816,
+      "low": false,
+      "text": "同 Batch Edit Discard Dialog  [D1-06]",
+      "trace": "R-299, R-140"
+    },
+    {
+      "id": "p2-del-flow@1040,4816",
+      "board": "p2-del-flow",
+      "x": 1040,
+      "y": 4816,
+      "low": false,
+      "text": "Discard 後回 Launcher  [D1-06]",
+      "trace": "R-299, R-318"
+    },
+    {
+      "id": "p2-del-flow@60,5974",
+      "board": "p2-del-flow",
+      "x": 60,
+      "y": 5974,
+      "low": false,
+      "text": "— 藍線＝去程（點擊觸發）　— 紅線＝回程（Cancel / Discard / Keep Editing 返回）",
+      "trace": "label: legend of the flow arrows (blue = forward, red = return)"
+    },
+    {
+      "id": "p2-del-ui@58,54",
+      "board": "p2-del-ui",
+      "x": 58,
+      "y": 54,
+      "low": false,
+      "text": "Batch Edit Room · 刪除模式",
+      "trace": "label: board title"
+    },
+    {
+      "id": "p2-del-ui@1018,144",
+      "board": "p2-del-ui",
+      "x": 1018,
+      "y": 144,
+      "low": false,
+      "text": "【Requirement 】 ・長按縮圖列任一張小縮圖 → 進入刪除模式  [D1-01] ・所有縮圖右上都出現 delete btn（×）  [D1-20] ・縮圖列最前端一顆橢圓小 Done btn，點了離開刪除模式  [D1-11]",
+      "trace": "R-272, R-273"
+    },
+    {
+      "id": "p2-del-ui@2478,144",
+      "board": "p2-del-ui",
+      "x": 2478,
+      "y": 144,
+      "low": false,
+      "text": "【Requirement 】 ・刪除為永久：沒有垃圾桶，Undo / Redo 也叫不回  [D1-03] ・刪完留在刪除模式，直到按 Done  [D1-19] ・刪掉目前這張 → 切到右邊下一張；刪的是最後一張則切到左邊  [D1-13]",
+      "trace": "R-295, R-273, R-275"
+    },
+    {
+      "id": "p2-del-ui@3938,144",
+      "board": "p2-del-ui",
+      "x": 3938,
+      "y": 144,
+      "low": false,
+      "text": "【Requirement 】 ・點 Done 回一般狀態  [D1-11] ・刪除不算 Undo / Redo 步驟；其他編輯的 Undo / Redo 照舊  [D1-04] ・取代舊頁「照片不能移除」  [D0-02]",
+      "trace": "R-273, R-295, R-033"
+    },
+    {
+      "id": "p2-del-ui@5398,144",
+      "board": "p2-del-ui",
+      "x": 5398,
+      "y": 144,
+      "low": false,
+      "text": "【Requirement 】 ・剩 2 張時再刪 1 張 → 轉去單張 Edit Room  [D1-05] ・剩下那張已 ✓ 的編輯帶過去  [D1-16] ・轉過去時跳 toast「Switched to single photo editing」  [D1-17]",
+      "trace": "R-296"
+    },
+    {
+      "id": "p2-del-ui@1018,1244",
+      "board": "p2-del-ui",
+      "x": 1018,
+      "y": 1244,
+      "low": false,
+      "text": "【Requirement 】 ・點 × 跳此 Dialog，告知照片會從這批移除、編輯無法復原（暗示不在 Undo / Redo 內）  [D1-09] ・Don't show again today checkbox 以「天」計：勾了當天不再跳，每天 00:00 刷新後會再跳；Batch Edit Room 與 feature room 共用（任一處勾選，當天兩邊都不再跳）  [D1-10] ・Batch Edit Room 與 feature room 共用  [D1-02] ・文案：Remove this photo? ／ This photo will be removed from this batch, and its edits can't be recovered. ／ Remove、Cancel  [D1-18]",
+      "trace": "R-274, R-276, R-277"
+    },
+    {
+      "id": "p2-del-ui@58,2254",
+      "board": "p2-del-ui",
+      "x": 58,
+      "y": 2254,
+      "low": false,
+      "text": "Feature room · 刪除模式（以 Adjustment 示意）",
+      "trace": "label: board title"
+    },
+    {
+      "id": "p2-del-ui@1018,2344",
+      "board": "p2-del-ui",
+      "x": 1018,
+      "y": 2344,
+      "low": false,
+      "text": "【Requirement 】 ・同 Batch Edit Room 刪除模式  [D1-02] ・Crop & Rotate、AI Enhance 的縮圖列同 Adjustment  [D1-02]",
+      "trace": "R-277"
+    },
+    {
+      "id": "p2-del-ui@2478,2344",
+      "board": "p2-del-ui",
+      "x": 2478,
+      "y": 2344,
+      "low": false,
+      "text": "【Requirement 】 ・刪除永久生效，room 內 Undo / Redo 叫不回  [D1-03][D1-04] ・之後按 × → Discard 也不會還原已刪的照片  [D1-12] ・在 room 內刪到剩 1 張 → 先自動 ✓ 再轉單張 Edit Room  [D1-16]",
+      "trace": "R-295, R-297, R-296"
+    },
+    {
+      "id": "p2-del-ui@1018,3444",
+      "board": "p2-del-ui",
+      "x": 1018,
+      "y": 3444,
+      "low": false,
+      "text": "【Requirement 】 ・所有 feature room 都要：這次進 room 有任何編輯 → 按左下 × 跳此 Dialog；沒編輯 → 直接回 Batch Edit Room  [D1-07] ・取代舊頁「× 直接丟掉修改」  [D0-02] ・Discard → 丟掉這次 room 的修改、回 Batch Edit Room（已刪照片不會回來）；Keep Editing → 留在 room  [D1-08][D1-12] ・只刪照片、沒做其他編輯不算「有編輯」，按 × 直接回 Batch Edit Room  [D1-14] ・文案：Discard changes? ／ Changes made in this tool will be lost. ／ Discard、Keep Editing  [D1-15]",
+      "trace": "R-247, R-297, R-298"
+    },
+    {
+      "id": "p2-del-ui@58,4611",
+      "board": "p2-del-ui",
+      "x": 58,
+      "y": 4611,
+      "low": false,
+      "text": "Edit Room（同 Edit Room）",
+      "trace": "label: board title"
+    },
+    {
+      "id": "p2-del-ui@1018,4701",
+      "board": "p2-del-ui",
+      "x": 1018,
+      "y": 4701,
+      "low": false,
+      "text": "【Requirement 】 ・刪到剩 1 張 → 轉單張 Edit Room（同今天的 Edit Room）  [D1-05] ・轉過去時跳 toast「Switched to single photo editing」  [D1-17] ・剩下那張已 ✓ 的編輯帶過去  [D1-16]",
+      "trace": "R-296"
+    },
+    {
+      "id": "p2-flow-bgart@60,96",
+      "board": "p2-flow-bgart",
+      "x": 60,
+      "y": 96,
+      "low": false,
+      "text": "點 Background",
+      "trace": "R-292",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-bgart@490,96",
+      "board": "p2-flow-bgart",
+      "x": 490,
+      "y": 96,
+      "low": false,
+      "text": "只套選了哪張背景",
+      "trace": "R-267",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-bgart@920,96",
+      "board": "p2-flow-bgart",
+      "x": 920,
+      "y": 96,
+      "low": false,
+      "text": "抓不到主體的照片跳過並標 !",
+      "trace": "R-269, R-293",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-delete@60,20",
+      "board": "p2-flow-delete",
+      "x": 60,
+      "y": 20,
+      "low": false,
+      "text": "Flow: 付費內容擋的時機（同 Edit Room：按 ✓ 擋） / 選了付費內容按 ✓",
+      "trace": "R-270, R-294",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-delete@490,96",
+      "board": "p2-flow-delete",
+      "x": 490,
+      "y": 96,
+      "low": false,
+      "text": "付費牆（同既有）",
+      "trace": "R-270",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-delete@60,1254",
+      "board": "p2-flow-delete",
+      "x": 60,
+      "y": 1254,
+      "low": false,
+      "text": "— 藍線＝去程（點擊觸發）　— 紅線＝回程（✓ / Cancel 返回）",
+      "trace": "label: flow legend (blue = forward on a tap, red = return on ✓ / Cancel); the arrows are R-278 – R-294",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-entry@60,110",
+      "board": "p2-flow-entry",
+      "x": 60,
+      "y": 110,
+      "low": false,
+      "text": "•  為何做：已排進 kanban 1 月項目，讓 Batch Editing 功能更全面 [D0-01] / •  功能名維持 Batch Edit / •  入口：Launcher「Edit」Picker（預設停在單張 Tab，可切到批次 Tab）＋ Batch edit Shortcut（Picker 直接停在批次 Tab）→ Done → Batch Edit Room [D0-04b][D0-04c] / •  成功指標：沿用 11/E 進入比例（主）＋存檔比例（次），新增各 feature 在 batch 的使用率 [D0-02]",
+      "trace": "R-242, R-243",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-entry@60,496",
+      "board": "p2-flow-entry",
+      "x": 60,
+      "y": 496,
+      "low": false,
+      "text": "點 Edit",
+      "trace": "R-286",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-entry@490,496",
+      "board": "p2-flow-entry",
+      "x": 490,
+      "y": 496,
+      "low": false,
+      "text": "預設停在單張 Tab，可切到批次 Tab",
+      "trace": "R-242, R-288",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-entry@920,496",
+      "board": "p2-flow-entry",
+      "x": 920,
+      "y": 496,
+      "low": false,
+      "text": "批次 Tab 多選後 Done（Batch edit Shortcut 直接停在這裡）",
+      "trace": "R-242, R-280",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-filter@60,96",
+      "board": "p2-flow-filter",
+      "x": 60,
+      "y": 96,
+      "low": false,
+      "text": "點 Filter",
+      "trace": "R-290",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-filter@490,96",
+      "board": "p2-flow-filter",
+      "x": 490,
+      "y": 96,
+      "low": false,
+      "text": "縮圖一律用第 1 張預覽",
+      "trace": "R-263",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-filter@920,96",
+      "board": "p2-flow-filter",
+      "x": 920,
+      "y": 96,
+      "low": false,
+      "text": "按 All 套同一濾鏡＋強度",
+      "trace": "R-265, R-291",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-sticker@60,96",
+      "board": "p2-flow-sticker",
+      "x": 60,
+      "y": 96,
+      "low": false,
+      "text": "點 Sticker",
+      "trace": "R-287",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-sticker@490,96",
+      "board": "p2-flow-sticker",
+      "x": 490,
+      "y": 96,
+      "low": false,
+      "text": "規則同 Text",
+      "trace": "R-260",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-text@60,96",
+      "board": "p2-flow-text",
+      "x": 60,
+      "y": 96,
+      "low": false,
+      "text": "點 Text",
+      "trace": "R-282",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-text@490,96",
+      "board": "p2-flow-text",
+      "x": 490,
+      "y": 96,
+      "low": false,
+      "text": "先選 Text / Text Bubble（同今天 edit room）",
+      "trace": "R-248, R-285",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-text@920,96",
+      "board": "p2-flow-text",
+      "x": 920,
+      "y": 96,
+      "low": false,
+      "text": "沒有選取物件時 All 可按",
+      "trace": "R-250",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-text@1350,96",
+      "board": "p2-flow-text",
+      "x": 1350,
+      "y": 96,
+      "low": false,
+      "text": "選取物件中 All disabled＋toast",
+      "trace": "R-251, R-283",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-flow-text@1780,96",
+      "board": "p2-flow-text",
+      "x": 1780,
+      "y": 96,
+      "low": false,
+      "text": "取消選取後按 All → 套到其他張",
+      "trace": "R-250, R-284",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-notice@60,60",
+      "board": "p2-notice",
+      "x": 60,
+      "y": 60,
+      "low": false,
+      "text": "⭐ Background Art 的圖庫圖（Getty / iStock、Pexels）在 batch 裡 Premium 才能用：套 N 張算 N 次；免費用戶按 Apply to all → 升級 Dialog／付費牆，其他張都不套。單張今天免費用戶每天 1 次，batch 刻意不同（付費誘因） [DR-02c][DR-02d] / ⭐ 付費內容（Text preset、Sticker、Filter 等）在 feature room 按 ✓ 時擋、跳 IAP page（同 Edit Room，也同 Meitu）；Apply to all 不擋（try before buy） [DR-02b][D5-02]",
+      "trace": "R-268, R-270, R-271",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-bgart@490,176",
+      "board": "p2-ui-bgart",
+      "x": 490,
+      "y": 176,
+      "low": false,
+      "text": "•  同今天 Background / Template 兩 tab；Template 也支援 Apply to all（版型套全部、主體各用自己去背） [D1-05] / •  Apply to all 只套「選了哪張背景」，每張用自己的自動去背；Brush / Eraser 修改不帶過去 [D1-03] / •  圖庫圖（Getty / iStock、Pexels）在 batch 裡 Premium 才能用：套 N 張算 N 次；免費用戶按 Apply to all → 升級 Dialog／付費牆，其他張不套 [DR-02c][DR-02d] / •  ⭐ waiting time?",
+      "trace": "R-266, R-267, R-268, Q-25",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-bgart@1950,176",
+      "board": "p2-ui-bgart",
+      "x": 1950,
+      "y": 176,
+      "low": false,
+      "text": "•  偵測不到主體的照片不套背景、保持原樣，縮圖標紅色 !，toast「2 photos skipped: no subject detected」（RD 可行性待確認） [D1-04]",
+      "trace": "R-269",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-delete@490,176",
+      "board": "p2-ui-delete",
+      "x": 490,
+      "y": 176,
+      "low": false,
+      "text": "•  長按縮圖列小縮圖 → 進入刪除模式，縮圖右上出現 delete btn（×） [刪除 D1-01] / •  縮圖列最前端一顆橢圓小 Done btn，點了離開刪除模式 [刪除 D1-11]",
+      "trace": "R-272, R-273",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-delete@1950,176",
+      "board": "p2-ui-delete",
+      "x": 1950,
+      "y": 176,
+      "low": false,
+      "text": "•  點 × 跳出，說明照片會從這批移除、編輯無法復原 [刪除 D1-09] / •  Don't show again today checkbox：Batch Edit Room 與 feature room 共用，任一處勾選當天兩邊都不再跳 [刪除 D1-10] / •  文案：Remove this photo? ／ This photo will be removed from this batch, and its edits can't be recovered. ／ Remove、Cancel [刪除 D1-18]",
+      "trace": "R-274, R-275, R-276",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-delete@60,1204",
+      "board": "p2-ui-delete",
+      "x": 60,
+      "y": 1204,
+      "low": false,
+      "text": "Feature room（以 Text Room 示意）",
+      "trace": "label: board title (Feature room, shown with the Text Room)",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-delete@490,1360",
+      "board": "p2-ui-delete",
+      "x": 490,
+      "y": 1360,
+      "low": false,
+      "text": "•  所有 feature room 的縮圖列同 Batch Edit Room 刪除模式（× ＋ Done） [刪除 D1-02]",
+      "trace": "R-277",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-delete@1950,1360",
+      "board": "p2-ui-delete",
+      "x": 1950,
+      "y": 1360,
+      "low": false,
+      "text": "•  所有 feature room（Crop & Rotate / Adjustment / AI Enhance / Filter / Text / Sticker / Background Art）有編輯時按左下 ✕ 跳出 [刪除 D1-07] / •  樣式同 Batch Edit Room Discard Dialog；文案：Discard changes? ／ Changes made in this tool will be lost. ／ Discard、Keep Editing [刪除 D1-08][刪除 D1-15]",
+      "trace": "R-247",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-filter@490,177",
+      "board": "p2-ui-filter",
+      "x": 490,
+      "y": 177,
+      "low": false,
+      "text": "•  內容同 Edit Room：強度滑桿、Basic / Pure / Warm…、Custom Filter [DR-02] / •  縮圖用 CMS load 的, 不用用戶自己的圖片 / •  Custom Filter：來源照片照今天 picker 選；Apply to all 套同一個抽出的濾鏡＋同強度；今天免費 [DR-01d]",
+      "trace": "R-262, R-263, R-264",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-filter@1950,177",
+      "board": "p2-ui-filter",
+      "x": 1950,
+      "y": 177,
+      "low": false,
+      "text": "•  toast「Applied to 19 photos」；沒有選取物件，按鈕狀態照 11/E Adjustment [DR-04d]",
+      "trace": "R-265",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-iap@60,20",
+      "board": "p2-ui-iap",
+      "x": 60,
+      "y": 20,
+      "low": false,
+      "text": "Premium IAP（同既有 IAP）",
+      "trace": "label: board title (Premium IAP, the existing page)",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-iap@490,176",
+      "board": "p2-ui-iap",
+      "x": 490,
+      "y": 176,
+      "low": false,
+      "text": "•  ⭐ 付費內容（Text preset、Sticker、Filter 等）在 feature room 按 ✓ 時跳 IAP page（同 Edit Room）；Apply to all 不擋（try before buy） [DR-02b][D5-02] / •  Background Art 圖庫圖：免費用戶按 Apply to all 時就擋 [DR-02c]",
+      "trace": "R-270, R-271",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-room@490,216",
+      "board": "p2-ui-room",
+      "x": 490,
+      "y": 216,
+      "low": false,
+      "text": "•  底部 7 個按鈕：Crop & Rotate → Adjustment → AI Enhance → Filter → Text → Sticker → Background（11/E 三個不動，新四個接後面；參考美圖順序與各 feature 用量） [D1-01] / •  新增的四個 feature icon 及內容都比照 Edit Room（分類、付費標、⊕ 物件） [DR-01][DR-02] / •  其他規則全部沿用 11/E： / Apply to all 為一次性按鈕、tab 後該 image 參數設定覆蓋其他 image / room 內所有照片共用一條 Undo, Redo, Reset / room 內有編輯時 click ✕ button 跳 Discard Dialog，Discard 後參數全丟（所有 feature room 都要） / batch editing 外層 room 每張 image 有各自 Undo, Redo [DR-03]",
+      "trace": "R-244, R-245, R-246, R-247",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-room@1950,216",
+      "board": "p2-ui-room",
+      "x": 1950,
+      "y": 216,
+      "low": false,
+      "text": "•  點 Text 先跳 Text / Text Bubble（同今天 Edit Room） [DR-01c]",
+      "trace": "R-248",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-sticker@490,176",
+      "board": "p2-ui-sticker",
+      "x": 490,
+      "y": 176,
+      "low": false,
+      "text": "•  規則同 Text Room：選取中 disabled、套整層物件、相對位置＋短邊等比、超出縮小、整組覆蓋 [DR-04][DR-04e] / •  內容同 Edit Room Sticker 面板；付費 sticker 有標 [DR-02]",
+      "trace": "R-260, R-261",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-text@490,176",
+      "board": "p2-ui-text",
+      "x": 490,
+      "y": 176,
+      "low": false,
+      "text": "•  內容同 Edit Room：Preset / Font / Style；付費 preset 有標 [DR-02] / •  沒有選取物件時才能按右上 All（Apply to all） [DR-04] / •  Apply to all 套「這一層」全部物件：Text、Text Bubble、⊕ 加的 Sticker / Photo [DR-04e] / •  位置照照片相對比例；大小依照片短邊等比；內容、樣式、旋轉、鏡像全照抄 [DR-04b] / •  換算後超出照片 → 等比縮小到放得進照片、位置往內推 [DR-04f]",
+      "trace": "R-249, R-250, R-252, R-253, R-254",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-text@1950,176",
+      "board": "p2-ui-text",
+      "x": 1950,
+      "y": 176,
+      "low": false,
+      "text": "•  有物件被選取 → All disabled；點了 toast「Deselect to apply to all」 [DR-04d]",
+      "trace": "R-251",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-text@3410,176",
+      "board": "p2-ui-text",
+      "x": 3410,
+      "y": 176,
+      "low": false,
+      "text": "•  套用後 toast「Applied to 19 photos」（數字＝目前這張以外的張數），All 回 disabled（同 11/E） [DR-03] / •  其他照片原有的物件整組覆蓋 [DR-04c]",
+      "trace": "R-255, R-256",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-text@4870,176",
+      "board": "p2-ui-text",
+      "x": 4870,
+      "y": 176,
+      "low": false,
+      "text": "•  來源照片沒有任何物件 → All disabled，避免一鍵清空其他張 [DR-04c]",
+      "trace": "R-257",
+      "carried_from": "20261202-102955"
+    },
+    {
+      "id": "p2-ui-text@6330,176",
+      "board": "p2-ui-text",
+      "x": 6330,
+      "y": 176,
+      "low": false,
+      "text": "•  ⊕ 同今天：Add Photo / Add Text / Add Text Bubble / Add Sticker 四個都保留 [DR-01c] / •  Add Photo ＝ 整批商品照加 logo / 浮水印 [DR-01c] / •  Text / Sticker room 今天各自的 Undo / Redo，在 batch 併成 room 內一條共用歷史 [DR-03]",
+      "trace": "R-258, R-259",
+      "carried_from": "20261202-102955"
+    }
+  ]
+}

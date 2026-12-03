@@ -1,0 +1,17 @@
+{"at":"2026-12-03T02:17:14.714Z","case":"TC-025","cmd":"lbl","args":["About"],"el":{"id":"message","text":"About","cls":"TextView","box":[84,1494,120,61]}}
+{"at":"2026-12-03T02:17:20.244Z","case":"TC-025","cmd":"burst","args":["58","299","10"]}
+{"at":"2026-12-03T02:17:25.773Z","case":"TC-025","cmd":"id","args":["confirmButton"],"el":{"id":"confirmButton","text":"OK","cls":"TextView","box":[837,1546,134,135]}}
+{"at":"2026-12-03T02:17:26.935Z","case":"TC-025","cmd":"back","args":[]}
+{"at":"2026-12-03T02:17:28.004Z","case":"TC-025","cmd":"back","args":[]}
+{"at":"2026-12-03T02:17:33.464Z","case":"TC-025","cmd":"back","args":[]}
+{"at":"2026-12-03T02:17:40.721Z","case":"TC-025","cmd":"lbl","args":["Mine"],"el":{"id":"tabText","text":"Mine","cls":"TextView","box":[823,2211,244,42]}}
+{"at":"2026-12-03T02:17:46.515Z","case":"TC-025","cmd":"lbl","args":["Home"],"el":{"id":"tabText","text":"Home","cls":"TextView","box":[13,2211,244,42]}}
+{"at":"2026-12-03T02:18:16.093Z","case":"TC-025","cmd":"drag","args":["950","1250","130","1250","400"]}
+{"at":"2026-12-03T02:18:21.411Z","case":"TC-025","cmd":"tap","args":["917","1300"],"el":{"id":"itemIcon","cls":"ImageView","box":[880,1245,74,74],"of":8,"index":7,"click":{"cls":"ViewGroup","box":[791,1219,252,242],"label":"Collage"}}}
+{"at":"2026-12-03T02:18:30.586Z","case":"TC-025","cmd":"lbl","args":["Try Swipe Collage!"],"el":{"id":"swipeCollageEntryTitle","text":"Try Swipe Collage!","cls":"TextView","box":[74,492,452,57]}}
+{"at":"2026-12-03T02:18:40.777Z","case":"TC-025","cmd":"tap","args":["799","800"],"el":{"id":"template_thumbnail_pager","cls":"ViewPager","box":[551,377,497,884],"of":6,"index":1,"click":{"cls":"FrameLayout","box":[551,377,497,884]}}}
+{"at":"2026-12-03T02:18:55.701Z","case":"TC-025","cmd":"id","args":["use_template_btn"],"el":{"id":"use_template_btn","text":"Use Template","cls":"TextView","box":[63,2119,954,116]}}
+{"at":"2026-12-03T02:19:09.717Z","case":"TC-025","cmd":"tap","args":["81","2215"],"el":{"id":"closeBtn","cls":"ImageView","box":[34,2158,95,116]}}
+{"at":"2026-12-03T02:19:16.247Z","case":"TC-025","cmd":"back","args":[]}
+{"at":"2026-12-03T02:19:17.490Z","case":"TC-025","cmd":"back","args":[]}
+{"at":"2026-12-03T02:19:18.603Z","case":"TC-025","cmd":"back","args":[]}

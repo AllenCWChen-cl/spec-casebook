@@ -1,0 +1,38 @@
+Filing as Creator: WILLY_WU
+  Creator verified — last filed PHA262026P0186 on 2026-12-01
+  Template 「PHD_Android_Generic 20.19」 (23298) = the TR's template
+Format check: PHD-A 20.19.5
+
+1 bug(s) checked �X 0 error(s), 0 warning(s)
+Format OK �X clear to file.
+
+
+--- [Swipe-Collage-R2-11] would POST /api/TSR/Ebug/Create ---
+{
+  "Creator": "WILLY_WU",
+  "ProductID": 216,
+  "ProductName": "PhotoDirector Mobile for Android",
+  "ProductCode": "PHA",
+  "TemplateID": 23298,
+  "TemplateName": "PHD_Android_Generic 20.19",
+  "Version": "20.19.5",
+  "BuildNo": "202612022136",
+  "IsOEM": false,
+  "BugSource": "QA",
+  "ParentTRCode": "TR261202-0071",
+  "ParentSRCode": "",
+  "BugBelong": "RD",
+  "ReproduceOut": 2,
+  "ReproduceTimes": 2,
+  "IsHappened": "Unknown",
+  "IssueType": "",
+  "CustomerIssueID": "",
+  "DueDate": "2026-12-07",
+  "ShortDescription": "PHD-A 20.19.5 - [AIAgent][UI] Swipe_Collage: Template Preview of a PRO template shows no 「PRO」 icon",
+  "IssueReproducer": "QA",
+  "Priority": 5,
+  "Severity": 3,
+  "DescribeIssue": "Repro Steps:\n1. Launch the APP\n2. Swipe the Launcher tool grid left\n3. Tap Collage\n4. Tap the 「Try Swipe Collage!」 banner\n5. Tap the crowned Year-end Recap 「10 photos · 1 page」 card\n6. Check the top right of the preview\n\nResult:\nOn Free the PRO template's Template Preview shows no 「PRO」 icon or crown.\n摘要：免費帳號的 PRO 範本預覽沒有 PRO 圖示或皇冠。\n{20.19.5_swc211_preview_no_pro_icon.jpg}\n\nExpect Result:\nThe preview of a PRO template shows a 「PRO」 icon at the top right.\n摘要：PRO 範本預覽右上角應有 PRO 圖示。\n\nNote:\nDevice: Google Pixel 8a / Android 16\nRelated: PHA262026P0103 (closed: the preview is now reachable on Free)\nSpec Link: Swipe Collage PhDM Spec.pdf (PM), states-template-preview board (D3-02 / D3-04: PRO icon at the top right; free user can use it, IAP at export)\n<Claude Reviewed>"
+}
+
+Dry run — 1 bug(s) would be created. Nothing was sent.

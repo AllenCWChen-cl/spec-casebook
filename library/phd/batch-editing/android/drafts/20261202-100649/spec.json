@@ -1,0 +1,17 @@
+{
+  "feature": "phd/batch-editing",
+  "platform": "android",
+  "title": "Batch Editing",
+  "draft": "20261202-100649",
+  "created_at": "2026-12-02T02:06:49.447Z",
+  "based_on_version": 11,
+  "spec_folder": "specs/2026-12-02",
+  "spec_files": [
+    {
+      "name": "Batch Edit 1M - PM Figma.md",
+      "sha256": "29d4995ee2d8390eaf77355221b261b9746e596279f83e4ca9f19b6bc0eeb168",
+      "bytes": 18734
+    }
+  ],
+  "spec_set_sha256": "9afaaedea24f40fd98a55932c1357fa346472362a4a9500963721eb13e76ae36"
+}

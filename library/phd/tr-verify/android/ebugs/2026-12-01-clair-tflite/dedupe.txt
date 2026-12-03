@@ -1,0 +1,5 @@
+Dedupe 2026-12-01, PhotoDirector Mobile for Android only (overlay rule 7).
+ecl_query.py dedupe on the 3 Short Descriptions (dedupe-raw.txt): Camera 56, AI_Denoise 1, Edit_Room 123 candidates searched: no likely duplicate.
+ecl_query.py bugs --text Camera / Makeup / "live makeup" / Denoise / slow / memory / Memory / leak / OOM / Native since 2026-01-01: no matching ticket.
+Open since 2026-11-01 (54 tickets) read for camera / makeup / denoise / deblur / memory / Edit Room / face: none matches.
+  Related, not duplicates: PHA262026P0177 (closed, 20.19.0, Camera preview stuck after Auto off), PHA262026P0183 (Makeup two-face picker frame), PHA262026-0221 (AI_Denoise translation).

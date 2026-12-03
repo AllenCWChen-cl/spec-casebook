@@ -371,7 +371,8 @@ def cmd_create(a):
     else:
         print(f"  Template 「{t['TemplateName']}」 ({t['TemplateID']}) = the TR's template")
     tr_build = str(tr.get("TRBuild") or "")
-    if f"{a.version}.{a.build}" not in tr_build:
+    # some products write the build with a "v" (「20.19.5.v202612022136」, 2026-12-03)
+    if not re.search(rf"(?<![\d.]){re.escape(a.version)}\.v?{re.escape(a.build)}(?!\d)", tr_build):
         raise ECLError(f"{a.tr} is for 「{tr_build}」, not {a.version}.{a.build}. Nothing was sent.")
 
     # The format check is a GATE, not a separate step someone can forget. Filing is

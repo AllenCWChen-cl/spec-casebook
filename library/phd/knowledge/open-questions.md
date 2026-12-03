@@ -42,9 +42,10 @@ Returns with Network error; Assigned, not covered by the closed foreground-resum
 
 ## KP-119 Language switch refresh
 - kind: question · platform: android · use: analysis · tags: locale, cms
-- source: PHD domain open-questions.md (PHA262026-0342, -0243)
+- source: PHD domain open-questions.md (PHA262026-0342, -0243); swipe-collage run 2026-12-02-r2-pixel8a O-26 (Pixel 8a, 20.19.5)
 
-Banners and Image to Video samples not updating after switching language.
+Banners and Image to Video samples not updating after switching language. Seen again on 20.19.5: after an app-language
+change back to English the Launcher hero banner kept its German text 「Collage mit einem Wisch」 until the next relaunch.
 
 ## KP-120 ID Photo cutout cancel
 - kind: question · platform: android · use: analysis · tags: id-photo, cutout

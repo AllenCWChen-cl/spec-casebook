@@ -1,0 +1,6 @@
+AI Replace: Reference image UX Android R1 (20.19.5 / 90201950, Pixel 8a) — dedupe per OS, 2026-12-03
+Pool: PhotoDirector Mobile for Android, feature AI_Replace (dedupe-raw.txt: 17 candidates per entry; 0 tickets open on 20.19.5).
+
+No duplicates:
+ISS-ARR-01  PHA262026-0260 (Close, 20.13.0: Replace button disabled after a reference image) is another defect; not a duplicate.
+ISS-ARR-02  PHA262026-0260 (as above) and PHA262026-0283 (Close, 20.13.0: top bar missing in AI Replace) are other defects; not duplicates.

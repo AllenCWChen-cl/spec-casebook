@@ -1,0 +1,35 @@
+== text: Removal
+PHA262026P0170    Assigned        3    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [UX] AI_Removal: The [Smart Select] tab is squeezed into two lines by the [Reset] button for paid users
+PHA262026P0165    NewCreated      3    PM         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UX] Swipe_Collage: Cross-page frame hangs past the last page after a page move or page removal
+PHA262026P0162    Close           3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: Removal room shows the photo without its Adjustments
+PHA262026P0085    Close           2    RD         202611111  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: 「Removal」 on the image tool bar opens nothing
+PHA262026P0022    Assigned        2    RD         202610201  WILLY_WU        PHD-A 20.18.0 - [AIFound] AI_Removal: False Network Error and credits lost after backgrounding during Generate
+PHA262026P0021    Close           3    RD         202610201  WILLY_WU        PHD-A 20.18.0 - [AIFound][UI] AI_Removal: Swipe Size label shows 100 while the slider thumb is at about 25%
+PHA262026P0020    Close           2    RD         202610201  WILLY_WU        PHD-A 20.18.0 - [AIFound] AI_Removal: Manual loses the mask and disables Remove after switching back from One-Tap
+PHA262026-0299    Close           3    RD         202606111  WILLY_WU        PHD-A 20.14.0 - [UX][IND]Edit Room: The feature name of AI Removal is cut into two lines
+PHA262026-0296    Close           2    RD         202606111  WILLY_WU        PHD-A 20.14.0 - [CS003168221]AI_Removal: The error dialog pops up after using specific photo and pro+ removal
+== text: crash
+PHA262026P0169    Assigned        2    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Mosaic: The APP crashes after entering and leaving Mosaic about 100 times in one session
+PHA262026P0159    Cancelled       1    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App still crashes on every open after a force stop with a canvas being edited
+PHA262026P0147    Close           1    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App crashes on every open after it was closed with a canvas being edited
+PHA262026P0130    Close           1    RD         202611132  WILLY_WU        PHD-A 20.19.0 - Reel_Creator: The APP crashes after tapping the [Import] button
+PHA262026P0125    Close           1    RD         202611132  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Batch_Editing: App crashes when Crop & Rotate shows a 2730 x 1535 or 1706 x 2559 photo
+PHA262026-0424    Close           1    RD         202609211  WILLY_WU        PHD-A 20.17.0 - My_AI_Artwork: The APP crashes after tapping the [Add Text] button
+PHA262026-0385    Close           1    RD         202609021  WILLY_WU        PHD-A 20.17.0 - [ATFound][SideEffect]ID_Photo: The APP crashes after taking a photo and tapping the [Next] button
+PHA262026-0358    Close           1    RD         202608051  WILLY_WU        PHD-A 20.15.0 - AI_Creative_Studio: The APP crashes after selecting a style
+PHA262026-0303    Close           1    RD         202606111  WILLY_WU        PHD-A 20.14.0 - IAP: The APP crashes after entering IAP and changing language
+PHA262026-0298    Close           1    RD         202606111  WILLY_WU        PHD-A 20.14.0 - [IND]IAP: The APP crashes after entering IAP page
+== text: Crash
+PHA262026P0169    Assigned        2    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Mosaic: The APP crashes after entering and leaving Mosaic about 100 times in one session
+PHA262026P0159    Cancelled       1    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App still crashes on every open after a force stop with a canvas being edited
+PHA262026P0147    Close           1    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Swipe_Collage: App crashes on every open after it was closed with a canvas being edited
+PHA262026P0130    Close           1    RD         202611132  WILLY_WU        PHD-A 20.19.0 - Reel_Creator: The APP crashes after tapping the [Import] button
+PHA262026P0125    Close           1    RD         202611132  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Batch_Editing: App crashes when Crop & Rotate shows a 2730 x 1535 or 1706 x 2559 photo
+PHA262026-0424    Close           1    RD         202609211  WILLY_WU        PHD-A 20.17.0 - My_AI_Artwork: The APP crashes after tapping the [Add Text] button
+PHA262026-0385    Close           1    RD         202609021  WILLY_WU        PHD-A 20.17.0 - [ATFound][SideEffect]ID_Photo: The APP crashes after taking a photo and tapping the [Next] button
+PHA262026-0358    Close           1    RD         202608051  WILLY_WU        PHD-A 20.15.0 - AI_Creative_Studio: The APP crashes after selecting a style
+PHA262026-0303    Close           1    RD         202606111  WILLY_WU        PHD-A 20.14.0 - IAP: The APP crashes after entering IAP and changing language
+PHA262026-0298    Close           1    RD         202606111  WILLY_WU        PHD-A 20.14.0 - [IND]IAP: The APP crashes after entering IAP page
+== text: Smart Select
+PHA262026P0170    Assigned        3    RD         202611241  WILLY_WU        PHD-A 20.19.0 - [UX] AI_Removal: The [Smart Select] tab is squeezed into two lines by the [Reset] button for paid users
+== text: Object Removal

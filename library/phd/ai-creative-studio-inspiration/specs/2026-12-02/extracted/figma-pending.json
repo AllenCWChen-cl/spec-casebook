@@ -1,0 +1,12 @@
+{
+ "since": "2026-12-02",
+ "reason": "PM Figma file AI Creative Studio (6QzcJRmn3l1HRkg4ePtdOC), page 「27 1M Add inspiration」 3863:53: texts read from get_metadata and the page screenshot on 2026-12-02 (Figma-only spec, no PDF). Step 10 owed: the page holds two phone frames and one note, so the inventory read (use_figma) was not run; controls listed by eye in board-notes.md.",
+ "links": {
+  "design": null,
+  "pm": "https://www.figma.com/design/6QzcJRmn3l1HRkg4ePtdOC/AI-Creative-Studio?node-id=3863-53",
+  "mx": null
+ },
+ "owed": [
+  "step 10"
+ ]
+}
