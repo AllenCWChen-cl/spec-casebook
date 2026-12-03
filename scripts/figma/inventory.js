@@ -162,6 +162,8 @@ const arrowPts = async v => {
   const adj = net.vertices.map(() => []);
   for (const s of net.segments) { adj[s.start].push(s.end); adj[s.end].push(s.start); }
   const head = hi >= 0 ? hi : adj.findIndex(a => a.length === 1);
+  // a 「-->」-named vector with no arrowhead and no free end (a closed shape) is no arrow (2026-12-02, PHD Batch Edit 1/M page)
+  if (head < 0) return null;
   let tail = adj.findIndex((a, i) => a.length === 1 && i !== head); if (tail < 0) tail = 0;
   const order = [tail], seen = new Set([tail]);
   for (let cur = tail; cur !== head;) { const nx = adj[cur].find(j => !seen.has(j)); if (nx === undefined) break; order.push(nx); seen.add(nx); cur = nx; }

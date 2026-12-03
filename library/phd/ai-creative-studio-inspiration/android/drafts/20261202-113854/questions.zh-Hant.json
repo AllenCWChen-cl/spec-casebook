@@ -1,0 +1,7 @@
+{
+  "Q-1": "規格沒畫出點選靈感後「Prompts」框和已加入的相片會怎樣。假設：靈感的 prompt 取代框內原本的文字（不是接在後面），已加入的相片保留；若「Hello」仍在或被接在後面，記為 Fail（問題）。",
+  "Q-2": "「字數上限在 model 切換時的 handle 不變」指的是現有切換模型時的字數上限處理，但這份規格沒有重述（截斷、計數變紅或 Generate 不能按）。假設：經由靈感切換的處理和手動切換同樣文字時完全一樣，且在推薦模型下靈感 prompt 不會被截斷（KP-077）。",
+  "Q-3": "「毫無調整」沒說哪些改動算調整。假設：只有改 prompt 文字才算；手動把模型換回、或把文字改回一模一樣都不算，所以這些生成不記入「My Prompt」。其他結果記為 Fail（問題）給 PM。",
+  "Q-5": "圖示只有 GPT 和 Banana，但模型清單有多個 Nano Banana 模型（Nano Banana Pro、Nano Banana 2、Nano Banana 2 Lite）。假設：GPT 圖示選「GPT-Image-2」，Banana 圖示選 CMS 為該靈感設定的某個 Nano Banana 模型；測試記下選到哪一個。",
+  "Q-6": "「I2V 亦同」沒畫出 Image to Video 的靈感和「My Prompt」在哪。假設：就是目前 App 的 Image to Video ›「Custom」›「Try with inspirations」，以及 I2V 輸入頁的「My Prompt」清單。"
+}

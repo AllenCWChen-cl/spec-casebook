@@ -1,0 +1,13 @@
+{
+  "saved_at": "2026-12-02T02:27:57.127Z",
+  "version": 12,
+  "decisions": [
+    {
+      "type": "delete",
+      "id": "TC-173",
+      "was_change": "removed"
+    }
+  ],
+  "summary": "Review: phd/batch-editing / android · draft 20261202-100649\nFinal table: 257 cases · kept 257 · edited 0 · added 0 · deleted 1\n\nDELETE TC-173",
+  "notes": []
+}

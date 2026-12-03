@@ -1,0 +1,47 @@
+{
+  "feature": "phd/swipe-collage-custom",
+  "platform": "android",
+  "title": "Swipe Collage Custom",
+  "version": 3,
+  "approved_at": "2026-12-02T08:16:13.533Z",
+  "draft": "20261202-160121",
+  "spec_folder": "specs/2026-12-02",
+  "spec_files": [
+    {
+      "name": "Swipe Collage Custom - PM Figma 2864-2.md",
+      "sha256": "695008934bd1f75c487110eb21b1d35ab604b3addfc2cc36a3894be98a849721",
+      "bytes": 11455
+    }
+  ],
+  "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
+  "cases": 79,
+  "history": [
+    {
+      "version": 1,
+      "approved_at": "2026-12-02T01:41:23.158Z",
+      "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
+      "draft": "20261202-092716",
+      "cases": 79,
+      "csv": "history/v1.csv",
+      "requirements": "history/v1-requirements.md"
+    },
+    {
+      "version": 2,
+      "approved_at": "2026-12-02T03:35:25.508Z",
+      "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
+      "draft": "20261202-105810",
+      "cases": 79,
+      "csv": "history/v2.csv",
+      "requirements": "history/v2-requirements.md"
+    },
+    {
+      "version": 3,
+      "approved_at": "2026-12-02T08:16:13.533Z",
+      "spec_set_sha256": "f5a0aca5fc1348c667dd1645f53202e0be911518ce7bc65cc38425751538f205",
+      "draft": "20261202-160121",
+      "cases": 79,
+      "csv": "cases.csv",
+      "requirements": "requirements.md"
+    }
+  ]
+}

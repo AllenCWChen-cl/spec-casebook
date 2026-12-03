@@ -1,0 +1,38 @@
+{
+  "spec_folder": "specs/2026-12-02",
+  "skip": [],
+  "skip_reason": "",
+  "grouping": {
+    "x_tolerance": 120,
+    "y_gap": 140
+  },
+  "blocks": [
+    {
+      "id": "pm-add-inspiration@860,120",
+      "board": "pm-add-inspiration",
+      "x": 860,
+      "y": 120,
+      "low": false,
+      "text": "• thumbnail ratio 1:1 / • thumbnail 上會放 model icon, 目前只會有 GPT 跟 Banana 兩種 (吃 CMS) / • tap inspiration 會將 model list 的所選 model 換成推薦的 / • 用戶可以再自己換回他想用的 / • 字數上限在 model 切換時的 handle 不變 / • inspiration 毫無調整就 generate 的, 不記 My Prompt (I2V 亦同)",
+      "trace": "R-001, R-002, R-003, R-004, R-005, R-007, R-008, R-009, R-010, R-011, R-013, Q-2, Q-3, Q-5, Q-6"
+    },
+    {
+      "id": "pm-model-list-context@932,100",
+      "board": "pm-model-list-context",
+      "x": 932,
+      "y": 100,
+      "low": false,
+      "text": "9/E GM add model list, CMS config UI · AI Creative Studio room default at Custom · Layout basically no change, need to add a scroll bar, first view show 5 個完整 model 以及第 6 個的一點點 · Model (TBD, 以 cms 為準): GPT-Image-2 [hot], Seedream 5.0 [new], Nano Banana Pro, Nano Banana 2, Nano Banana 2 Lite [new], Seedream 5.0 Lite, FlUX.2 Pro, FLUX 3(TBD) [new] · CMS type:",
+      "trace": "label: context from the 9/E model-list page (the model list itself is not changed by this spec); its model names inform Q-5"
+    },
+    {
+      "id": "pm-model-list-context@932,1130",
+      "board": "pm-model-list-context",
+      "x": 932,
+      "y": 1130,
+      "low": false,
+      "text": "UI UX 需要 handle 所選圖片數量超出限制的 case / photo picker & UI 上顯示的圖片數量限制 data from CMS, 但 user 依舊有機會切換到限制不同的 model / 超出上限時, 所選圖片數量會變成紅字, 無法生成 / photo picker 踩到上限的行為與 current flow 一致 / 即便已經有 prompt, 圖片超過數量上限, generate btn 依舊 disable",
+      "trace": "R-014"
+    }
+  ]
+}

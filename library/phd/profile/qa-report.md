@@ -55,3 +55,14 @@ on every PHD-A verify. What it has meant so far:
 - Operation System lists Android 11–15 only: an Android 16 phone leaves it unticked.
 - The TR's verify list and the tickets moved to Close about two minutes after Create, not at once.
 - `PHA25…` / `PHA262026-…` bugs are old ASP: no API uploads.
+- **Final Report (By lead), PHD-A (QR261126-0069, 2026-11-26).** Template `QRTemplateID=1655`
+  (`…/NewCreated?QRTemplateID=1655&TRCode=<TR>`). Team format (template QR261030-0025): Short Description = the TR's
+  Short Description + ` - Final Report`; Test Scope ☑ Basic Functional Test, plus ☑ Bug Verification when bugs were
+  verified on the TR; QA Lead Note (`#QALeadNote`) `Failed with new issue (S1:n, S2:n, S3:n)` when bugs were filed on
+  the TR (counts per severity), else `Failed with known issue (…)` from the TR page's Known Bug(s) toggle counts.
+  Severities (user, 2026-11-26): write each of S1, S2, S3, S4 that has at least one bug, in that order, and leave out
+  those with 0 (`(S2:13, S3:33, S4:2)`). New-issue counts are the TR page's 「QA Generated Bugs: n ( S1… S4…)」 line
+  (Cancelled bugs left out; same as `ecl_query.py bugs --tr <TR>` without Cancelled). The user may name another Test
+  Scope (Fully Test, QR261126-0070); Bug Verification is added when the TR's verify list was verified. Every other
+  field empty. Fields: `#QR_Edit_ShortDescription`, checkboxes under `[data-if3-path="FormData.TestScope"]` (value 2 =
+  BFT, 9 = Bug Verification). Create takes ~10 s.

@@ -1,0 +1,325 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,Custom canvas entry,"Template page open (Collage room › 「Scrollable Collage」 banner), first category tab",Look at the top of the thumbnail list,A full-width bar 「＋ Custom my canvas」 with a 「NEW」 badge sits above the first row of thumbnails,P1,R-001,Strings from the PM mockup (Q-11).
+TC-002,Custom canvas entry,Template page open,"1. Tap each category tab in turn, every tab the page shows
+2. On each, look at the top of the list",Every category tab shows the 「Custom my canvas」 bar above its first row of thumbnails,P2,R-002,Record the tab names checked.
+TC-003,Custom canvas entry,"Template page open (Collage room › 「Scrollable Collage」 banner), first category tab","1. Scroll the thumbnail list down by two screens
+2. Scroll back to the top","Step 1: the bar scrolls away with the thumbnails (it is not pinned to the top)
+Step 2: the bar is back above the first row",P2,R-003,
+TC-004,Custom canvas entry,"Template page open (Collage room › 「Scrollable Collage」 banner), first category tab",Tap 「Custom my canvas」,"The canvas opens directly
+No Template Preview is shown in between",P1,"R-004, R-011",
+TC-005,Custom canvas entry,Canvas opened from 「Custom my canvas」 (TC-004),Look at the canvas and at 「Pages」,"The canvas has 1 page
+The page is square (1:1)
+The background is solid white
+There is no frame, text or sticker on it",P1,R-005,
+TC-006,Custom canvas entry,Canvas opened from 「Custom my canvas」 (TC-004),Tap 「Ratio」,The Ratio panel opens with 「1:1」 selected,P2,R-006,
+TC-007,Custom canvas entry,Canvas opened from 「Custom my canvas」 (TC-004),Tap 「Background」,The Background panel opens with the white swatch selected,P2,R-007,
+TC-008,Custom canvas entry,Canvas opened from 「Custom my canvas」 (TC-004),"1. Tap 「Ratio」
+2. Choose 「9:16」
+3. Tap ✓","The page changes to 9:16 as on a template canvas
+The background stays white",P2,R-008,
+TC-009,Custom canvas entry,Canvas opened from 「Custom my canvas」 (TC-004),"1. Tap 「Pages」
+2. Add a page","A second page is added as on a template canvas
+The new page is 1:1 with a white background",P2,R-008,Q-13: the spec does not say what a new page looks like; the row assumes it copies the first page.
+TC-010,Custom canvas entry,Canvas opened from 「Custom my canvas」 (TC-004),"1. Tap ＋ (Add Layer)
+2. Add a text, a sticker and an image, one after the other",Each layer is added as on a template canvas,P2,R-008,
+TC-011,Custom canvas entry,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. One image layer added","1. Tap 「Export」
+2. Save the result
+3. Open the saved image in the gallery","The saved image is square, white, with the image layer as placed on the canvas",P1,"R-008, R-068",
+TC-012,Custom canvas entry,"1. Logcat capture started (KP-140)
+2. Template page open","1. Tap 「Custom my canvas」
+2. Tap 「Export」 and save
+3. Pull the log",The template events of this canvas carry template_guid 「custom」 (「[PHD-A][Mixpanel]」 lines),P3,R-009,Hidden clause: tracking. Observed in logcat (KP-140).
+TC-013,Custom canvas entry,Template page open,"1. Open a template whose ratio is not 1:1 and whose background is not white, with 「Use Template」
+2. Tap 「Ratio」
+3. Tap 「Background」","Step 2: the template's own ratio is selected, not 1:1
+Step 3: the template's own background is selected, not white",P2,R-010,Changed base rule D2-02 / F10 applies only to the Custom entry.
+TC-014,Custom canvas entry,Canvas opened from 「Custom my canvas」 (TC-004),Tap ‹,The app returns to the Template page as it does from a template canvas,P2,R-008,Leaving the canvas follows the base table (phd/scrollable-collage).
+TC-020,Template thumbnail motion,"1. Template page open (Collage room › 「Scrollable Collage」 banner), first category tab
+2. A template with 3 or more pages in view
+3. Screen recording on",Watch that thumbnail for 10 s without touching the screen,"It moves to the next page every 1.5 s
+Each change slides to the left
+After the last page it shows page 1 again and keeps looping",P2,"R-012, R-013, R-014",Evidence: screen recording; time the changes from the recording.
+TC-021,Template thumbnail motion,"1. Template page open (Collage room › 「Scrollable Collage」 banner), first category tab
+2. A template with only 1 page in view
+3. Screen recording on",Watch that thumbnail for 6 s,It never moves and always shows page 1,P2,R-015,Evidence: screen recording.
+TC-022,Template thumbnail motion,"1. Template page open (Collage room › 「Scrollable Collage」 banner), first category tab
+2. Templates with 2, 3 and 5 pages in view together (fixtures.md)
+3. Screen recording on",Watch them for 9 s,"All of them change page at the same moment
+None moves while another stands still
+The 2-page one loops p1 p2 p1, the 5-page one p1 to p5 then p1",P2,"R-016, R-017","Evidence: screen recording, frame by frame at each tick."
+TC-023,Template thumbnail motion,"1. Template page open (Collage room › 「Scrollable Collage」 banner), first category tab
+2. Screen recording on","1. Wait until the visible thumbnails are past page 1
+2. Scroll so a multi-page template comes into view between two ticks
+3. Watch it until the next tick","Step 2: the new thumbnail shows page 1
+Step 3: it moves to page 2 at the same moment the others change page",P2,R-018,Evidence: screen recording.
+TC-030,Empty frame tap,"A template opened with 「Use Template」, its frames still empty",Tap an empty frame,"The Photo Picker opens directly
+The frame is not selected first (no 「Frame selected」)",P1,"R-019, R-020, R-023",
+TC-031,Empty frame tap,"1. A template opened with 「Use Template」, its frames still empty
+2. The Photo Picker opened from an empty frame (TC-030)",Choose a photo,"The picker closes
+The photo is placed in the frame that was tapped",P1,R-019,
+TC-032,Empty frame tap,"A template opened with 「Use Template」, its frames still empty",Long-press an empty frame,"The frame enters frame select (「Frame selected」)
+The Photo Picker does not open",P2,"R-021, R-024",
+TC-033,Empty frame tap,"1. A template opened with 「Use Template」, its frames still empty
+2. An empty frame in frame select (TC-032)","1. Drag the frame to a new place
+2. Pinch to scale it
+3. Change the frame
+4. Delete the frame","Steps 1–3: the frame moves, scales and changes as for a frame with a photo
+Step 4: the frame is removed",P2,R-021,
+TC-034,Empty frame tap,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. Nothing selected",Tap the frame that holds the photo,"The app behaves as before this change (base rule F6)
+Record whether the tap selects the frame or the photo (Q-4)",P2,R-022,Q-4: the board writes 「進 image focus」; base F6 says frame focus first. Any difference from the base table is recorded as a Fail (question) for PM.
+TC-035,Empty frame tap,"1. A template opened with 「Use Template」, its frames still empty
+2. The Photo Picker opened from an empty frame (TC-030)",Close the Photo Picker without choosing a photo,"The canvas is back as it was
+The frame is still empty and not selected",P3,R-019,Q-12: the spec does not say what closing the picker does; the row assumes nothing changes.
+TC-040,Cutout: free image layer,Canvas opened from 「Custom my canvas」 (TC-004),"1. Tap ＋ (Add Layer)
+2. Tap 「Image」
+3. Choose a photo","The original photo is added at once as a free image layer
+No question or dialog appears before it is added",P1,R-025,
+TC-041,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)",Tap the image layer,"「Image selected」 shows
+The first tool of the bottom toolbar is 「Cutout」
+The next tools are 「Replace」 「Flip H」 「Flip V」 「Adjust」 「Filter」",P1,R-026,Scroll the toolbar to record every tool after 「Filter」.
+TC-042,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The layer selected",Tap 「Cutout」,"The Cutout panel opens at the bottom of the same room
+No other room opens
+The background of the photo is removed automatically",P1,"R-027, R-042",
+TC-043,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The Cutout panel open (TC-042)",Look at the panel's tools,"Brush / Eraser and Stroke are there
+There is no Background tool",P1,R-039,
+TC-044,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The Cutout panel open (TC-042)",Look at the panel right after it opens,The hint bubble 「Tap to edit cutout area manually」 shows,P2,R-040,
+TC-045,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The Cutout panel open with its hint bubble (TC-044)",Compare the hint bubble with the one in the existing Cutout room,"The bubble has the same style as the existing Cutout room's bubble (day-1 style)
+Record its colour",P3,R-041,Q-8: PM asks RD / Yvonne to check the colour; any change is a later decision.
+TC-046,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The Cutout panel open (TC-042)","1. With Brush, paint over a removed area
+2. With Eraser, erase part of the kept area","Step 1: the painted area comes back
+Step 2: the erased area is removed
+The canvas preview follows each stroke",P2,R-028,
+TC-047,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The Cutout panel open (TC-042)","1. Tap Stroke
+2. Choose a stroke",An outline is drawn around the cut-out,P2,R-029,
+TC-048,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The Cutout panel open with a stroke added (TC-047)",Tap ✓,"The panel closes
+The canvas shows the cut-out with its stroke
+The layer is still selected (image select)",P1,"R-027, R-043",
+TC-049,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The Cutout panel open (TC-042)","1. Erase part of the photo
+2. Tap ✕","The panel closes
+The layer is back to the photo as it was before 「Cutout」 was tapped",P2,R-044,
+TC-050,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A free image layer cut out with 「Cutout」 › ✓ (TC-048)","1. Select the cut-out layer
+2. Tap 「Cutout」","The Cutout panel opens with the earlier mask and stroke
+The background is not removed again from scratch",P1,"R-037, R-038",
+TC-051,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The Cutout panel reopened (TC-050)","1. Paint back part of the photo with Brush
+2. Change the stroke
+3. Tap ✓
+4. Tap 「Cutout」 again","Step 3: the canvas shows the new mask and stroke
+Step 4: the panel shows the mask and stroke of step 3",P2,R-038,
+TC-052,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A free image layer cut out with 「Cutout」 › ✓ (TC-048)","1. Tap 「Export」 and save
+2. Open the saved image
+3. Back in the room, select the layer and tap 「Cutout」","Step 2: the saved image shows the cut-out with its stroke, as on the canvas
+Step 3: record whether the mask can still be edited (Q-6)",P2,"R-037, R-068",Q-6: 「flattened when saved」 may mean only the file. Any outcome of step 3 is recorded as a Fail (question) until PM answers.
+TC-053,Cutout: free image layer,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A free image layer cut out with 「Cutout」 › ✓ (TC-048)","1. Tap Undo
+2. Tap Redo","Step 1: the layer is back to the photo before the cutout
+Step 2: the cut-out with its stroke is back",P2,R-037,KP-041 Undo / Redo.
+TC-060,Cutout: photo in a frame,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)",Scroll the bottom toolbar from start to end,"There is no 「Cutout」 anywhere
+The toolbar starts with 「Replace」, then 「Flip H」 「Flip V」 「Adjust」 「Filter」 「Removal」 (PRO badge)",P1,R-030,
+TC-065,Cutout: template cutout slot,A template with a cutout slot opened with 「Use Template」 (fixtures.md),Look at the empty cutout slot,"It is a square with a dashed outline
+It shows a 「+」 with a person-silhouette icon above it",P1,R-032,Q-9: the cutout grid component may still change (D1-55).
+TC-066,Cutout: template cutout slot,A template with a cutout slot opened with 「Use Template」,Tap the empty cutout slot,The Photo Picker opens,P1,R-033,
+TC-067,Cutout: template cutout slot,"1. A template with a cutout slot opened with 「Use Template」
+2. The Photo Picker opened from the slot (TC-066)",Choose a photo of a person,"The photo is cut out automatically and placed in the slot
+No mask-drawing step or Cutout panel opens",P1,"R-033, R-036",
+TC-068,Cutout: template cutout slot,"1. A template with a cutout slot
+2. A photo placed in the slot (TC-067)","1. Tap the photo in the slot
+2. Tap 「Cutout」","Step 1: 「Image selected」 shows and the first tool is 「Cutout」
+Step 2: the Cutout panel opens with the automatic mask",P2,R-034,
+TC-069,Cutout: template cutout slot,"1. A template with a cutout slot
+2. The slot photo's Cutout panel open (TC-068)","1. Erase part of the person with Eraser
+2. Tap ✓
+3. Tap 「Cutout」 again","Step 2: the slot shows the edited cut-out
+Step 3: the panel shows the mask of step 1, still editable",P2,"R-037, R-038",
+TC-075,In-room Adjust / Filter panels,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)",Tap 「Adjust」,"The Adjust panel opens at the bottom of this room
+No other room opens",P1,"R-042, R-046, R-047",
+TC-076,In-room Adjust / Filter panels,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)
+4. The Adjust panel open (TC-075)","1. Change one adjustment value
+2. Tap ✓","The panel closes and the photo shows the change
+The photo is still in image focus",P1,"R-043, R-048",
+TC-077,In-room Adjust / Filter panels,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)
+4. The Adjust panel open (TC-075)","1. Change one adjustment value
+2. Tap ✕","The panel closes and the photo is as before
+The photo is still in image focus",P2,"R-044, R-048",
+TC-078,In-room Adjust / Filter panels,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)",Tap 「Filter」,"The Filter panel opens at the bottom of this room
+No other room opens",P1,"R-042, R-046",
+TC-079,In-room Adjust / Filter panels,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)
+4. The Filter panel open (TC-078)","1. Choose a filter
+2. Tap ✓","The panel closes and the photo shows the filter
+The photo is still in image focus",P1,R-043,
+TC-080,In-room Adjust / Filter panels,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)
+4. The Filter panel open (TC-078)","1. Choose a filter
+2. Tap ✕","The panel closes and the photo is as before
+The photo is still in image focus",P2,R-044,
+TC-081,In-room Adjust / Filter panels,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The layer selected","1. Tap 「Adjust」
+2. Change a value
+3. Tap ✓
+4. Tap 「Filter」
+5. Choose a filter
+6. Tap ✓","Steps 1 and 4: each panel opens in this room
+Steps 3 and 6: each change shows on the free layer",P2,"R-042, R-043",
+TC-082,In-room Adjust / Filter panels,"1. Premium (VIP) account, KP-012
+2. A JPG photo (no transparency) in a frame, in image focus",Tap 「Removal」,"The Removal room opens directly
+No transparency dialog appears",P2,"R-045, R-050, R-058",
+TC-083,In-room Adjust / Filter panels,"1. Premium (VIP) account, KP-012
+2. A JPG photo (no transparency) in a frame, in image focus",Scroll the toolbar and tap 「Enhance」,"The Enhance room opens directly
+No transparency dialog appears",P2,"R-045, R-050",
+TC-090,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 not ticked today",Tap 「Removal」,"A dialog appears with the title 「Transparent area detected」
+The text reads 「This image contains transparent areas. Transparent parts may turn black or white in the result.」
+A checkbox 「Don't show again today」, not ticked
+The buttons 「Cancel」 and 「Continue」",P1,"R-049, R-051, R-057, R-059",Q-1: the mockup draws the two buttons without words; the flow names them Cancel / Continue.
+TC-091,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 not ticked today
+5. The transparency dialog open (TC-090)",Tap 「Cancel」,"The dialog closes
+The canvas stays, with the layer still selected
+No room opens",P1,"R-053, R-061",
+TC-092,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 not ticked today
+5. The transparency dialog open (TC-090)",Tap 「Continue」,The Removal room opens with the cut-out image,P1,"R-054, R-060",
+TC-093,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 not ticked today","1. Tap 「Enhance」
+2. Tap 「Cancel」
+3. Tap 「Enhance」 again
+4. Tap 「Continue」","Step 1: the transparency dialog appears
+Step 2: the canvas stays
+Step 4: the Enhance room opens",P2,"R-049, R-053, R-054",
+TC-094,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 not ticked today","1. Tap 「Removal」
+2. Tick 「Don't show again today」
+3. Tap 「Continue」
+4. Return to the canvas
+5. Tap 「Removal」 again","Step 3: the Removal room opens
+Step 5: no dialog appears
+Step 5: the Removal room opens directly",P1,"R-052, R-058",
+TC-095,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 ticked and continued today (TC-094)",Tap 「Enhance」,"No dialog appears
+The Enhance room opens directly",P2,"R-052, R-058",Q-3: one daily tick for both tools is assumed.
+TC-096,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 ticked yesterday (phone date moved one day ahead after TC-094)",Tap 「Removal」,The transparency dialog appears again,P3,R-052,Hidden clause 「today」: move the phone date one day ahead (or run the next day); restore the date after.
+TC-097,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 not ticked today","1. Tap 「Removal」
+2. Tick 「Don't show again today」
+3. Tap 「Cancel」
+4. Tap 「Removal」 again","Step 3: the canvas stays
+Step 4: record whether the dialog appears (Q-2)",P2,"R-052, R-053",Q-2: the spec does not say whether a tick with Cancel counts. Any outcome of step 4 is recorded as a Fail (question) until PM answers. Run before TC-094 on a day with no tick (one-way state).
+TC-098,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. A PNG with transparent areas in the phone gallery (fixtures.md)
+3. That PNG placed in a frame of a template, in image focus
+4. No tick today",Tap 「Removal」,The transparency dialog appears,P2,R-055,"Variant: imported PNG, not a cutout."
+TC-099,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. A cut-out photo in a template cutout slot (TC-067), in image focus
+3. No tick today",Tap 「Removal」,The transparency dialog appears,P2,R-055,Variant: template cutout slot.
+TC-100,Transparent image warning (Removal / Enhance),"1. Premium (VIP) account, KP-012
+2. A PNG with transparent areas in the phone gallery (fixtures.md)
+3. No tick today","1. Open the PNG in the photo editor (Edit)
+2. Tap 「Removal」",The transparency dialog appears there too,P3,R-056,Q-10: the check is app-wide; this table checks one room outside the collage.
+TC-110,Photo alignment inside a frame,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)",Drag the photo inside its frame until its centre nears the frame's vertical centre line,"A guide line appears on the vertical centre line
+The photo snaps to it",P2,R-063,Evidence: screen recording of the whole drag.
+TC-111,Photo alignment inside a frame,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)",Drag the photo inside its frame until its centre nears the frame's horizontal centre line,"A guide line appears on the horizontal centre line
+The photo snaps to it",P2,R-063,Evidence: screen recording of the whole drag.
+TC-112,Photo alignment inside a frame,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)","1. Drag the photo until its left edge nears the frame's left edge
+2. Repeat for the right, top and bottom edges",Steps 1–2: at each edge a guide line appears and the photo snaps to the edge,P2,"R-063, R-066",Q-5: edges are assumed to snap. Evidence: screen recording.
+TC-113,Photo alignment inside a frame,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)",Pinch to scale the photo inside its frame until its edge nears a frame edge or its centre a centre line,"A guide line appears
+The photo snaps while scaling",P2,R-064,Evidence: screen recording of the whole pinch.
+TC-114,Photo alignment inside a frame,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)
+4. A sticker on the page","1. Drag the sticker next to another element until a guide shows
+2. Drag the photo inside its frame until a guide shows","Step 1: the element guide still appears and snaps
+Step 2: the frame guide has the same colour and thickness as the element guide of step 1",P2,"R-062, R-065",
+TC-120,Outside the page and Export,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A sticker on the page",Drag the sticker so half of it lies outside the page,"The part outside the page is covered by a semi-transparent mask
+The part inside looks normal",P2,R-067,
+TC-121,Outside the page and Export,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A sticker half outside the page (TC-120)","1. Tap 「Export」 and save
+2. Open the saved image",Only the part of the sticker inside the page is in the saved image,P2,R-068,
+TC-122,Outside the page and Export,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A second page added
+3. A sticker placed across the edge between page 1 and page 2","1. Tap 「Export」 and save
+2. Open the saved images","Each page's image holds only the part of the sticker inside that page
+Record whether page 2 shows the other half (Q-7)",P3,R-068,Q-7: the spec does not say how an element across two pages is exported.
+TC-130,Android system Back,"1. Template page open
+2. The Photo Picker opened from an empty frame (TC-030)",Press system Back,The picker closes and the canvas is back with the frame still empty,P2,R-019,System Back (KP-098).
+TC-131,Android system Back,"1. Canvas opened from 「Custom my canvas」 (TC-004)
+2. A photo added with ＋ › 「Image」 (free image layer)
+3. The Cutout panel open with a mask change (TC-042)",Press system Back,The panel closes as with ✕: the change is discarded and the layer stays selected,P2,R-044,Q-14: the spec draws no Back; the row assumes it acts as ✕.
+TC-132,Android system Back,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)
+4. The Adjust panel open with a change",Press system Back,"The panel closes as with ✕: the change is discarded, the photo stays in image focus",P2,R-044,Q-14.
+TC-133,Android system Back,"1. A template opened with 「Use Template」
+2. A photo placed in one of its frames
+3. That photo in image focus (「Image selected」)
+4. The Filter panel open with a filter chosen",Press system Back,"The panel closes as with ✕: the filter is discarded, the photo stays in image focus",P2,R-044,Q-14.
+TC-134,Android system Back,"1. Premium (VIP) account, KP-012
+2. Canvas opened from 「Custom my canvas」 (TC-004), with a free image layer cut out with 「Cutout」 › ✓ (TC-048)
+3. The cut-out layer selected
+4. 「Don't show again today」 not ticked today
+5. The transparency dialog open (TC-090)",Press system Back,The dialog closes as with 「Cancel」 and the canvas stays,P2,R-053,Q-14.
+TC-135,Android system Back,"1. A template opened with 「Use Template」
+2. An empty frame in frame select (TC-032)",Press system Back,"Record what system Back does (deselects the frame, or the leave flow of the base table)",P3,R-021,Q-14: any outcome is recorded as a Fail (question) until PM answers.
+TC-136,Android system Back,Canvas opened from 「Custom my canvas」 (TC-004),Press system Back,The app leaves the canvas as with ‹ (TC-014),P2,R-008,Leaving follows the base table.

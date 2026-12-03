@@ -1,0 +1,3 @@
+> clc2pa-cli verify 2026-12-03-13-12-56-934.jpg --summary   (kit 1.0.1127)
+exit=0
+{"validation_state":"Valid","manifest_count":1,"title":"2026-12-03-13-12-56-934.jpg","issuer":"CyberLink","sign_time":"","source_type":"trainedAlgorithmicMedia","source_type_known":true,"generative_ai_declared_here":true,"generative_ai":true,"ai":true,"actions":["c2pa.created"]}

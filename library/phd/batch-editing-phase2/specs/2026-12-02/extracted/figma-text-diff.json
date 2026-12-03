@@ -1,0 +1,192 @@
+{
+  "checked_at": "2026-12-02T08:02:22.584Z",
+  "set": "2026-12-02",
+  "boards": [
+    {
+      "board": "p2-flow-delete",
+      "id": "594:1047/p2-flow-delete",
+      "group": "p2-flow-b",
+      "baseline": "figma-snapshot",
+      "added": [
+        {
+          "text": "All",
+          "inPhone": true,
+          "reqs": []
+        },
+        {
+          "text": "Favorites",
+          "inPhone": true,
+          "reqs": []
+        },
+        {
+          "text": "Trending",
+          "inPhone": true,
+          "reqs": []
+        },
+        {
+          "text": "Halloween",
+          "inPhone": true,
+          "reqs": []
+        },
+        {
+          "text": "Seasonal",
+          "inPhone": true,
+          "reqs": []
+        },
+        {
+          "text": "Love",
+          "inPhone": true,
+          "reqs": []
+        },
+        {
+          "text": "LOVE",
+          "inPhone": true,
+          "reqs": []
+        },
+        {
+          "text": "LOVE",
+          "inPhone": true,
+          "reqs": []
+        },
+        {
+          "text": "Applied to 19 photos",
+          "inPhone": true,
+          "reqs": []
+        }
+      ],
+      "removed": [
+        {
+          "text": "9:41\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "All\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "☀️\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "Premium IAP\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "LOVE\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "沿用既有 Premium IAP 頁（本檔無畫面）\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "Applied to 19 photos\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "Favorites\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "Trending\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "Halloween\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "Seasonal\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "Love\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "☀️\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "🌼\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "💗\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "LOVE\t[phone]",
+          "reqs": []
+        },
+        {
+          "text": "✨\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "🎃\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "⭐\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "🍀\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        }
+      ],
+      "reqs": [
+        "R-270",
+        "R-294",
+        "R-278"
+      ]
+    },
+    {
+      "board": "p2-ui-iap",
+      "id": "596:2356/p2-ui-iap",
+      "group": "p2-ui-c",
+      "baseline": "figma-snapshot",
+      "added": [],
+      "removed": [
+        {
+          "text": "Premium IAP\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        },
+        {
+          "text": "沿用既有 Premium IAP 頁（本檔無畫面）\t[phone]",
+          "reqs": [
+            "R-270"
+          ]
+        }
+      ],
+      "reqs": [
+        "R-270",
+        "R-271"
+      ]
+    }
+  ],
+  "no_texts": []
+}

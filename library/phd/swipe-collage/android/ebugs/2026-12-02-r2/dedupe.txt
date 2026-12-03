@@ -1,0 +1,32 @@
+Swipe Collage Android R2 (20.19.5 / 90201950, Pixel 8a) — dedupe per OS, 2026-12-02
+Pool: PhotoDirector Mobile for Android, text 「Collage」 (pool-collage.txt, 87 tickets) and 「Swipe」; ecl_query dedupe on
+upload/bodies.json (dedupe-raw.txt: 50 Swipe_Collage candidates per entry; 0 tickets open on 20.19.5). Every ticket R1
+filed (PHA262026P0071 – P0106) and the later P0147 – P0168 was read with its comments (tickets-read.txt).
+
+Same-OS, left off the drafts (open, or ended with a ruling):
+TC-114, TC-176  Ratio list (Q-25)                       PHA262026P0092  NewCreated (PM)   Q-25 PHA262026P0092
+TC-139          Image Quality ignored (Q-8)              PHA262026P0101  NewCreated (PM)   Q-8 PHA262026P0101
+TC-179          one-page Save & Share, no 「You might also like」  PHA262026P0100  NewCreated (PM)
+TC-069          no swap hint                             PHA262026P0082  Close (ruling: no hint, per RD's resolution)
+TC-073, TC-104  Frame thumbnails without photo count (Q-24)  PHA262026P0083  Close (ruling: slot layout shows the count; Q-24 determined)
+TC-040 (part)   first tap selects the frame              PHA262026P0160  Close (as RD's fix describes)
+TC-182          share targets                            PHA262026P0102  Cancelled 「Behavior changed」 (Blocked here: LINE not installed)
+O-1             text past the page                       PHA262026P0161  RDResolved
+O-7             selection outline wider than the frame   PHA262026P0167  Cancelled
+O-18            tiny Pages controls at 10 pages          PHA262026P0166  NewCreated (PM)
+
+Closed / cancelled same-OS tickets whose bug is back → new cards naming them:
+ISS-SWC2-02  PHA262026P0074 (Close: per-page limit fixed; 20 cap still missing)
+ISS-SWC2-03  PHA262026P0075 (Cancelled 「Behavior changed」; top 「‹」 remains)
+ISS-SWC2-04  PHA262026P0087 (Cancelled 「Behavior changed」; Background / Layers still lack ✓)
+ISS-SWC2-05  PHA262026P0078 (Close; placed text cannot be edited)
+ISS-SWC2-06  PHA262026P0084 (Close; new lock aspects)
+ISS-SWC2-07  PHA262026P0088 (Close; pin fixed again)
+ISS-SWC2-08  PHA262026P0094 (Close; no page selected on entry)
+ISS-SWC2-09  PHA262026P0097 (Close, verified for the lift only)
+ISS-SWC2-10  PHA262026P0077 (Close; 1/2)
+ISS-SWC2-11  PHA262026P0103 (Close; preview reachable, no PRO icon)
+ISS-SWC2-13  PHA262026P0104 (Close; crowns shown, gate at the tap)
+ISS-SWC2-14  PHA262026P0106 (Close; snapshot only on leaving the foreground)
+
+No same-OS match: ISS-SWC2-01, 12, 15, 16, 17, 18, 19, 20.

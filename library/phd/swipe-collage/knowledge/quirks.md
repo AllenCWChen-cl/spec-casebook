@@ -16,3 +16,11 @@ before calling an item missing or clipped.
 `pm clear` puts the app back on its default server. Switch it back to the demo (test) server before going on;
 otherwise every Swipe Collage template opens blank and Add Layer › Frame says No connection. On 20.19.0 the debug
 dialog (KP-131) lists a 「Test server」 switch.
+
+## KF-006 An app-language relaunch loses the restore dialog
+- kind: quirk · platform: android · use: run, ebug · tags: restore, locale, lifecycle
+- source: swipe-collage run 2026-12-02-r2-pixel8a O-27 (Pixel 8a; TC-036, TC-039; log WindowLeaked at SwipeCollageActivityViewModel.askResumeDraft) · verified: 20.19.5 (90201950) (2026-12-02)
+
+On the first Swipe Collage entry after `launch --lang <code>` the activity is re-created while 「askResumeDraft」 shows
+the restore dialog, so the dialog vanishes (log 「WindowLeaked」) and the Template Page shows; the draft survives and is
+offered at the next entry. Run restore rows outside language launches, or enter twice before judging.

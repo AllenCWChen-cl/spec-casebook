@@ -1,0 +1,371 @@
+{
+  "spec_folder": "specs/2026-12-02",
+  "skip": [],
+  "skip_reason": "",
+  "grouping": {
+    "x_tolerance": 120,
+    "y_gap": 140
+  },
+  "blocks": [
+    {
+      "id": "pm-1-custom-entry@60,50",
+      "board": "pm-1-custom-entry",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "1. Custom canvas 入口 / • Template page 每個 category 分頁，瀑布流縮圖的最上方，加一條橫跨全寬的長條按鈕「Custom my canvas」  [D1-44] / • 每個 category 都有，位置固定在第一排縮圖之上，跟著列表一起捲動  [D1-44] / • 直接進畫布，不經過 template preview  [D1-44] / • 畫布 = 1 頁、比例 1:1、白色純色背景，沒有任何 frame / 文字 / 貼圖  [D1-44] / • 打開 Ratio 面板時 1:1 為選取狀態；打開 Background 面板時白色色塊為選取狀態  [D1-44] / • 之後的編輯（加頁、換比例、Add Layer…）與從 template 進來完全相同  [D1-44] / • template_guid 記為 custom，用來跟一般 template 區分  [D1-44] / 受影響的既有規則 / • D2-02 / F10：從 Custom 入口進來時，預設比例與背景改為 1:1、白色  [D2-02]",
+      "trace": "R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010"
+    },
+    {
+      "id": "pm-1-custom-entry@1040,130",
+      "board": "pm-1-custom-entry",
+      "x": 1040,
+      "y": 130,
+      "low": false,
+      "text": "Template page（加長條按鈕）",
+      "trace": "label: board title (Template page with the new bar)"
+    },
+    {
+      "id": "pm-1-custom-entry@1510,130",
+      "board": "pm-1-custom-entry",
+      "x": 1510,
+      "y": 130,
+      "low": false,
+      "text": "點擊後：1 頁 · 1:1 · 白色空白畫布",
+      "trace": "R-005"
+    },
+    {
+      "id": "pm-2-cutout@60,50",
+      "board": "pm-2-cutout",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "2. Cutout（自由圖層 & Template cutout 格） / A. 自由圖層（Add Layer → Image） / • Add image 時不再詢問，直接新增原圖自由圖層  [D1-45] / • 選取自由圖層（image select）→ 下方工具列第一顆改為 Cutout  [D1-45] / • 點 Cutout → 在本房間內開 Cutout 面板（見第 3 點），自動去背，可再用 Brush / Eraser 修 mask、加 Stroke  [D1-52] / B. Frame 內的照片 / • Frame 內照片即使在 image select 狀態也不支援 Cutout，工具列沒有 Cutout 這顆  [D1-45] / • 原「frame 內照片 cutout 後是否壓平」（TBD-11）題目取消  [D1-51] / C. Template 的 cutout 格 / • 未放圖：方形、虛線 stroke ＋ [+] 上加人像剪影 icon  [D1-46] / • 點格 → Photo Picker → 選完照片直接 auto cutout 放進格子，不帶用戶去畫 mask  [D1-46] / • 要調整：用戶自己選取該照片（image select）點 Cutout，才打開 Cutout 面板  [D1-46] / • Archer 協助提供 cutout grid 元件，實作方式待討論  [D1-55] / D. 不壓平 / • 自由圖層、template cutout 格的結果都保留 mask，直到儲存（Export）才壓平  [D1-47] / • 再點 Cutout → 回 Cutout 面板，先前的 mask 與 Stroke 都保留可再改  [D1-47] / E. Cutout 面板內容（參考現有 Cutout 房間） / • 保留：Brush / Eraser、Stroke；拿掉：Background  [D1-47] / • hint bubble（Tap to edit cutout area manually）保留  [D1-54] / • bubble 顏色跟其他地方不一致 → 請 RD / Yvonne 檢查  [D1-54] / • 參考：本段右側「SCRL 做法」（PM 截圖）",
+      "trace": "R-025, R-026, R-027, R-028, R-029, R-030, R-031, R-032, R-033, R-034, R-035, R-037, R-038, R-039, R-040, R-041"
+    },
+    {
+      "id": "pm-2-cutout@3312,124",
+      "board": "pm-2-cutout",
+      "x": 3312,
+      "y": 124,
+      "low": false,
+      "text": "SCRL 做法",
+      "trace": "label: PM reference screenshots of the competitor SCRL, not spec"
+    },
+    {
+      "id": "pm-2-cutout@1040,130",
+      "board": "pm-2-cutout",
+      "x": 1040,
+      "y": 130,
+      "low": false,
+      "text": "A. 自由圖層 image select：第一顆 Cutout",
+      "trace": "R-026"
+    },
+    {
+      "id": "pm-2-cutout@1510,130",
+      "board": "pm-2-cutout",
+      "x": 1510,
+      "y": 130,
+      "low": false,
+      "text": "B. Frame 照片 image select：沒有 Cutout",
+      "trace": "R-030"
+    },
+    {
+      "id": "pm-2-cutout@1980,130",
+      "board": "pm-2-cutout",
+      "x": 1980,
+      "y": 130,
+      "low": false,
+      "text": "C. Template cutout 格（未放圖）",
+      "trace": "R-032"
+    },
+    {
+      "id": "pm-2-cutout@2450,130",
+      "board": "pm-2-cutout",
+      "x": 2450,
+      "y": 130,
+      "low": false,
+      "text": "C. 選完照片 → 直接 auto cutout",
+      "trace": "R-033"
+    },
+    {
+      "id": "pm-2-cutout@1510,1024",
+      "board": "pm-2-cutout",
+      "x": 1510,
+      "y": 1024,
+      "low": false,
+      "text": "工具列維持原樣（Replace 起頭），不支援 Cutout / Background ✕ 拿掉",
+      "trace": "R-030, R-039"
+    },
+    {
+      "id": "pm-2-cutout@2380,1024",
+      "board": "pm-2-cutout",
+      "x": 2380,
+      "y": 1024,
+      "low": false,
+      "text": "tap 格 → Photo Picker → 選照片",
+      "trace": "R-033"
+    },
+    {
+      "id": "pm-2-cutout@1040,1104",
+      "board": "pm-2-cutout",
+      "x": 1040,
+      "y": 1104,
+      "low": false,
+      "text": "D. Cutout 面板（只在 image select 點 Cutout 才打開，本房間內）→ 保留 Brush/Eraser、Stroke，拿掉 Background / Brush / Eraser ✓ 保留",
+      "trace": "R-034, R-039"
+    },
+    {
+      "id": "pm-2-cutout@1330,1154",
+      "board": "pm-2-cutout",
+      "x": 1330,
+      "y": 1154,
+      "low": false,
+      "text": "Stroke ✓ 保留",
+      "trace": "R-039"
+    },
+    {
+      "id": "pm-2-cutout@1040,1730",
+      "board": "pm-2-cutout",
+      "x": 1040,
+      "y": 1730,
+      "low": false,
+      "text": "hint bubble（Tap to edit cutout area manually）保留；bubble 顏色跟其他地方不一致 → 請 RD / Yvonne 檢查  [D1-54]",
+      "trace": "R-040, R-041"
+    },
+    {
+      "id": "pm-3-in-room-tools@60,50",
+      "board": "pm-3-in-room-tools",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "3. Adjustment / Filter / Cutout 都在本房間內處理 / • 在 image focus 點 Adjust / Filter / Cutout，面板直接在 Scrollable Collage 房間底部開啟，不跳到其他房間再回來  [D1-52] / • Adjustment、Filter：RD 已在處理改成房間內面板；Cutout 比照辦理  [D1-52] / • 面板 ✓ → 套用並回到 image focus；✕ → 放棄本次修改、回到 image focus  [D1-52] / • Removal / Enhance 仍是跳房間（GAI 房間），不在此範圍  [D1-52] / 受影響的既有規則 / • F8「Adjust / Filter 同 Collage 房間（跳房）」→ 改為本房間內開面板  [F8]",
+      "trace": "R-042, R-043, R-044, R-045, R-046"
+    },
+    {
+      "id": "pm-3-in-room-tools@1432,193",
+      "board": "pm-3-in-room-tools",
+      "x": 1432,
+      "y": 193,
+      "low": false,
+      "text": "Adjust / Filter / Cutout 面板 / （本房間內，NEW）",
+      "trace": "R-042"
+    },
+    {
+      "id": "pm-3-in-room-tools@1872,215",
+      "board": "pm-3-in-room-tools",
+      "x": 1872,
+      "y": 215,
+      "low": false,
+      "text": "（套用結果）",
+      "trace": "R-043"
+    },
+    {
+      "id": "pm-3-in-room-tools@1210,335",
+      "board": "pm-3-in-room-tools",
+      "x": 1210,
+      "y": 335,
+      "low": false,
+      "text": "✕ 不再這樣做",
+      "trace": "R-046"
+    },
+    {
+      "id": "pm-3-in-room-tools@1432,363",
+      "board": "pm-3-in-room-tools",
+      "x": 1432,
+      "y": 363,
+      "low": false,
+      "text": "舊：跳到 Adjust / Filter / Cutout 房間 → 回 Collage",
+      "trace": "R-046"
+    },
+    {
+      "id": "pm-4-gai-alpha@60,50",
+      "board": "pm-4-gai-alpha",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "4. GAI 功能遇到透明圖：alpha 提醒 / • GAI（Removal / Enhance）不支援帶透明度的圖；cutout 後的圖層有 alpha，送進去透明處會變全黑或全白  [D1-53] / 處理（RD 確認可做） / • 進 Removal / Enhance 房間前，偵測選取圖片是否帶 alpha（任何來源的圖都偵測）  [D1-53] / • 沒有 alpha → 直接進房間（照舊）  [D1-53] / • 有 alpha → 跳提醒 dialog：透明部分在結果中會變成黑色或白色  [D1-53] / • dialog 附「Don't show again today」；勾選後當天不再跳，直接進房間  [D1-53] / • Cancel → 留在畫布；Continue → 進 Removal / Enhance 房間（按鈕與文案 PM 已確認）  [D1-53] / • 偵測範圍：所有帶 alpha 的圖（含用戶匯入的 PNG），不只 cutout 圖層；這是全 app 全房間的改動，Scrollable Collage 這邊剛好也要支援  [D1-53]",
+      "trace": "R-049, R-050, R-051, R-052, R-053, R-054, R-055, R-056"
+    },
+    {
+      "id": "pm-4-gai-alpha@1980,130",
+      "board": "pm-4-gai-alpha",
+      "x": 1980,
+      "y": 130,
+      "low": false,
+      "text": "Alpha 提醒 dialog（NEW，按鈕與文案 PM 已確認）",
+      "trace": "R-051"
+    },
+    {
+      "id": "pm-4-gai-alpha@1052,215",
+      "board": "pm-4-gai-alpha",
+      "x": 1052,
+      "y": 215,
+      "low": false,
+      "text": "點 Removal / Enhance",
+      "trace": "R-057"
+    },
+    {
+      "id": "pm-4-gai-alpha@1112,364",
+      "board": "pm-4-gai-alpha",
+      "x": 1112,
+      "y": 364,
+      "low": false,
+      "text": "圖片帶 alpha？",
+      "trace": "R-049"
+    },
+    {
+      "id": "pm-4-gai-alpha@1472,505",
+      "board": "pm-4-gai-alpha",
+      "x": 1472,
+      "y": 505,
+      "low": false,
+      "text": "（今天未勾 Don't show）",
+      "trace": "R-052, R-059"
+    },
+    {
+      "id": "pm-4-gai-alpha@1192,540",
+      "board": "pm-4-gai-alpha",
+      "x": 1192,
+      "y": 540,
+      "low": false,
+      "text": "否 / 今天已勾",
+      "trace": "R-058"
+    },
+    {
+      "id": "pm-4-gai-alpha@1052,764",
+      "board": "pm-4-gai-alpha",
+      "x": 1052,
+      "y": 764,
+      "low": false,
+      "text": "進 Removal / Enhance 房間",
+      "trace": "R-054, R-058"
+    },
+    {
+      "id": "pm-4-gai-alpha@1472,764",
+      "board": "pm-4-gai-alpha",
+      "x": 1472,
+      "y": 764,
+      "low": false,
+      "text": "留在畫布",
+      "trace": "R-053, R-061"
+    },
+    {
+      "id": "pm-5-frame-align@60,50",
+      "board": "pm-5-frame-align",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "5. Frame 內的 image 對齊 / • 元件與元件之間的對齊 guide 已支援（沿用）  [D1-48] / • 新增：在 frame 內拖曳 / 縮放照片時，照片對齊 frame 的中線與邊緣，出現 guide 線並吸附  [D1-48] / • guide 樣式沿用元件對齊的 guide（顏色、粗細相同）  [D1-48] / • 吸附的細節（吸附距離、是否含邊緣）為示意，依現有元件對齊規則",
+      "trace": "R-062, R-063, R-064, R-065, R-066"
+    },
+    {
+      "id": "pm-5-frame-align@1040,130",
+      "board": "pm-5-frame-align",
+      "x": 1040,
+      "y": 130,
+      "low": false,
+      "text": "拖曳 frame 內照片 → 對齊 frame 中線",
+      "trace": "R-063"
+    },
+    {
+      "id": "pm-6-offcanvas-mask@60,50",
+      "board": "pm-6-offcanvas-mask",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "6. 畫布範圍外 mask / • 元件拖到畫布（頁面）範圍外時，超出部分以半透明 mask 顯示，提示用戶這部分不會被匯出  [D1-49] / • UI 已畫在主 spec（Canvas 畫面），此處補文字說明  [D1-49] / • 匯出時只輸出各頁範圍內的內容  [D1-49]",
+      "trace": "R-067, R-068"
+    },
+    {
+      "id": "pm-6-offcanvas-mask@820,130",
+      "board": "pm-6-offcanvas-mask",
+      "x": 820,
+      "y": 130,
+      "low": false,
+      "text": "超出頁面的部分蓋 mask",
+      "trace": "R-067"
+    },
+    {
+      "id": "pm-7-empty-frame@60,50",
+      "board": "pm-7-empty-frame",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "7. 無圖 frame 的點擊 / • frame 尚未放圖（通常剛從 Template 進來）時，點擊 → 直接開 Photo Picker，選完照片放進這格  [D1-50] / • 不再先進 frame select / frame focus  [D1-50] / • 長按無圖 frame → 才進 frame select（可移動、縮放、刪除、換 frame）  [D1-50] / • 已有圖的 frame：點擊行為不變（進 image focus）  [D1-50] / 受影響的既有規則 / • F6（點 frame → frame focus）不適用於無圖 frame  [F6]",
+      "trace": "R-019, R-020, R-021, R-022"
+    },
+    {
+      "id": "pm-7-empty-frame@1040,130",
+      "board": "pm-7-empty-frame",
+      "x": 1040,
+      "y": 130,
+      "low": false,
+      "text": "Canvas（frame + 4 未放圖）",
+      "trace": "R-019"
+    },
+    {
+      "id": "pm-7-empty-frame@1600,130",
+      "board": "pm-7-empty-frame",
+      "x": 1600,
+      "y": 130,
+      "low": false,
+      "text": "tap → Photo Picker（沿用）",
+      "trace": "R-019, R-023"
+    },
+    {
+      "id": "pm-8-thumbnail-motion@60,50",
+      "board": "pm-8-thumbnail-motion",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "8. Template thumbnail 動態  Vivistickers 參考 / • Template page 瀑布流的 thumbnail 自動輪播該 template 的各頁，每 1.5 秒換下一張  [D1-56] / • 最後一頁後回第 1 頁，循環播放  [D1-56] / • 換頁動效：slide（往左滑到下一頁）  [D1-56] / • 只有單頁的 template 不會有動畫，固定顯示第 1 頁  [D1-56] / 節奏一致（RD handle） / • 所有 template 共用同一個計時：同一個時間點一起換頁，不能有的在動、有的靜止  [D1-56] / • 不同頁數的 template 一起換頁，各自循環自己的頁數  [D1-56] / • 捲動列表時新出現的 thumbnail 從第 1 頁開始，但不另起計時：在下一個全域 tick 跟大家一起換到第 2 頁  [D1-56]",
+      "trace": "R-012, R-013, R-014, R-015, R-016, R-017, R-018"
+    },
+    {
+      "id": "pm-8-thumbnail-motion@1040,130",
+      "board": "pm-8-thumbnail-motion",
+      "x": 1040,
+      "y": 130,
+      "low": false,
+      "text": "示意：所有 template 同一個 clock，每 1.5 秒一起換頁",
+      "trace": "R-016"
+    },
+    {
+      "id": "pm-8-thumbnail-motion@1040,281",
+      "board": "pm-8-thumbnail-motion",
+      "x": 1040,
+      "y": 281,
+      "low": false,
+      "text": "Template A（3 頁） / Template B（5 頁） / Template C（2 頁） / Template D（1 頁，不動） / Template E（4 頁） / 3.0s 才捲進畫面 / peach 框 = 這個 tick 有換頁；藍框 = 剛捲進畫面，從 p1 開始；單頁 template 永遠 p1/1",
+      "trace": "R-012, R-013, R-015, R-017"
+    },
+    {
+      "id": "pm-8-thumbnail-motion@1340,822",
+      "board": "pm-8-thumbnail-motion",
+      "x": 1340,
+      "y": 822,
+      "low": false,
+      "text": "不在畫面",
+      "trace": "R-018"
+    },
+    {
+      "id": "pm-8-thumbnail-motion@1510,822",
+      "board": "pm-8-thumbnail-motion",
+      "x": 1510,
+      "y": 822,
+      "low": false,
+      "text": "不在畫面",
+      "trace": "R-018"
+    },
+    {
+      "id": "pm-open-items@60,50",
+      "board": "pm-open-items",
+      "x": 60,
+      "y": 50,
+      "low": false,
+      "text": "待確認 / Open items / • D1-54：Cutout hint bubble 顏色跟其他地方不一致 → 請 RD / Yvonne 檢查（day-1 沿用現有樣式）  [D1-54] / • D1-55：Archer 協助提供 cutout grid 元件，實作方式待討論  [D1-55]",
+      "trace": "R-041, R-035"
+    }
+  ]
+}

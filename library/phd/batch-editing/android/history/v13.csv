@@ -1,0 +1,1174 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes
+TC-001,Photo Picker,"1. Signed in with a PhotoDirector Premium account
+2. Gallery holds at least 25 photos of mixed orientation",On the Launcher tap 「Edit」,The Photo Picker opens with a 「Single」 / 「Batch」 tab at the top and 「Single」 selected,P1,"R-010, R-200",
+TC-002,Photo Picker,"1. Photo Picker opened from 「Edit」 with the 「Batch」 tab chosen earlier
+2. The picker closed with ‹",Tap 「Edit」 again (also after an app restart),The picker opens on 「Single」 again every time,P2,R-010,
+TC-003,Photo Picker,Photo Picker from 「Edit」 on 「Single」,Tap one photo,"The existing single-photo Edit Room opens with that photo (full Edit Room toolbar, flow unchanged)",P1,R-011,
+TC-004,Photo Picker,Photo Picker from 「Edit」 on 「Single」,Try to select a second photo,Only one photo can be chosen on 「Single」 (the first tap opens Edit Room; no multi-select),P2,R-013,
+TC-005,Photo Picker,Photo Picker from 「Edit」,Tap 「Batch」 and look at the tab and the bottom bar,"The 「Batch」 tab is highlighted
+A bottom bar shows the hint 「Select 1 to 20 photos to continue. (0/20)」 and 「Next」
+「Next」 is grey (no photo selected)",P1,"R-012, R-015","Design copy (REQ-004). Ruling REQ-021 (Q-1, Q-13): 「Next」 is grey until a photo is selected."
+TC-006,Photo Picker,"1. Signed in with a PhotoDirector Premium account
+2. Gallery holds at least 25 photos of mixed orientation",On the Launcher tap the 「AI Enhance」 shortcut,"The Photo Picker opens with the same 「Single」 / 「Batch」 tab, 「Single」 selected",P1,"R-012, R-010, R-214",
+TC-007,Photo Picker,Photo Picker on 「Batch」,Tap 3 photos one after another,"Each selected thumbnail shows its order number 1, 2, 3
+The hint ends 「(3/20)」
+The tray under the bar lists the 3 photos in that order
+「Next」 is enabled",P1,"R-013, R-014, R-015, R-019",
+TC-008,Photo Picker,"Photo Picker on 「Batch」 with photos A, B, C selected in that order",Tap 「Next」 and look at the thumbnail strip of Batch Edit Room,"The strip lists A, B, C in the selection order (not the gallery order)",P1,R-014,
+TC-009,Photo Picker,"Photo Picker on 「Batch」 with 3 photos selected (1, 2, 3)",Tap photo 2 again to deselect it,"Photo 2 is deselected
+Photo 3 is renumbered to 2
+The hint ends 「(2/20)」",P2,R-014,Ruling REQ-021 (Q-13).
+TC-150,Photo Picker,"Photo Picker on 「Batch」 with photos 1, 2, 3 selected",Tap ✕ on photo 2 in the tray under the bottom bar,"Photo 2 leaves the tray and its tile loses the number
+The hint ends 「(2/20)」
+Photo 3 is renumbered to 2 on its tile and in the tray",P2,"R-019, R-014",Ruling REQ-021 (Q-13).
+TC-151,Photo Picker,"Photo Picker on 「Batch」, nothing selected","1. Tap the album name with ▼ at the top of the picker
+2. Tap ▲ to close the album selection screen
+3. Tap the expand icon at the bottom right of a tile
+4. Close what opens with system Back","Step 1: The album selection screen opens (the list of albums)
+Step 2: The picker returns on 「Batch」 with nothing selected (0/20)
+Step 3: The photo opens full size in a viewer and nothing gets selected
+Step 4: The picker returns on 「Batch」 with nothing selected (0/20)",P3,R-233,"Ruling REQ-021 (Q-13) 「上面expand會打開相簿選擇畫面」: the expand at the top (album name ▼) opens the album selection screen; row corrected by REQ-023 (it had read the ruling as the tile icon). No source says what the tile icon opens: Step 3 follows the build (R3, R4)."
+TC-010,Photo Picker,"Photo Picker on 「Batch」, nothing selected",Tap 「Next」,"「Next」 is grey
+Tapping it does nothing
+Batch Edit Room does not open",P2,R-015,Ruling REQ-021 (Q-13).
+TC-011,Photo Picker,"1. Signed in with a PhotoDirector Premium account
+2. Photo Picker on 「Batch」
+3. Gallery holds at least 25 photos of mixed orientation",Select 20 photos,"All 20 can be selected (numbers 1–20)
+The hint ends 「(20/20)」",P1,R-013,"Android is held to 20 like iOS, not a lower platform cap. Free users: TC-156."
+TC-156,Photo Picker,"1. Signed in with a Free (non-Premium) account
+2. Gallery holds at least 25 photos of mixed orientation","1. On the Launcher tap 「Edit」
+2. Choose 「Batch」
+3. Select 20 photos one by one
+4. Tap 「Next」","No IAP page or Premium prompt at any count (not at the 7th or the 13th photo)
+All 20 are selected
+Batch Edit Room opens with 20 photos",P1,"R-013, R-004",Q2 decided 10/30: no Premium lock day-1 (pm-decisions).
+TC-012,Photo Picker,Photo Picker on 「Batch」 with 20 photos selected,Tap a 21st photo,"The 21st photo is not selected and the toast 「You can only select 20 photos.」 appears
+The 20 stay selected",P1,R-018,"Ruling REQ-029 (user, 2026-12-02): the app's copy is the expected one; PM wrote 「Please pick at most 20 photos.」 (R1 ticket PHA262026P0061 was filed on the old wording)."
+TC-013,Photo Picker,Photo Picker on 「Batch」 with 20 photos selected,Tap 「Next」,Batch Edit Room opens with 20 thumbnails,P2,R-013,
+TC-014,Photo Picker,"Photo Picker from 「Edit」 on 「Batch」, 1 photo selected (「Select 1 to 20 photos to continue. (1/20)」)",Tap 「Next」,The single-photo Edit Room opens (not Batch Edit Room),P1,"R-016, R-218",
+TC-015,Photo Picker,"Photo Picker from the 「AI Enhance」 shortcut on 「Batch」, 1 photo selected",Tap 「Next」,The single-photo flow opens as today (not Batch Edit Room),P2,"R-016, R-013",
+TC-016,Photo Picker,"Photo Picker from 「Edit」, 2 photos selected on 「Batch」",Tap 「‹」,Returns to the Launcher,P2,R-203,
+TC-017,Photo Picker,Photo Picker from the 「AI Enhance」 shortcut,Tap 「‹」,Returns to the Launcher,P2,R-216,
+TC-018,Entry,"1. Signed in with a PhotoDirector Premium account
+2. Photo Picker from 「Edit」 on 「Batch」 with 12 photos selected",Tap 「Next」,"The Batch Edit Room main screen opens (photo 1 shown, thumbnail strip, the seven tools 「Crop & Rotate」 … 「Background」)",P1,"R-020, R-001, R-201, R-225, R-242, R-280","Phase 2 (27 1M, REQ-027): seven tools from the 1/M build; an 11/E build shows only the first three."
+TC-019,Entry,"1. Signed in with a PhotoDirector Premium account
+2. Photo Picker from the 「AI Enhance」 shortcut on 「Batch」 with 3 photos selected (「(3/20)」)",Tap 「Next」,"Batch Edit Room opens directly on its AI Enhance page (「Enhance」 button, thumbnail strip of the 3 photos)",P1,"R-021, R-001, R-215",
+TC-020,Entry,"Single-photo Edit Room open on one photo, no edit","Tap Replace photo, switch the picker to 「Batch」, select 3 photos and tap 「Next」",The picker allows the 「Batch」 tab and 「Next」 opens Batch Edit Room with the 3 photos,P1,"R-017, R-219",
+TC-021,Entry,Single-photo Edit Room open,"Look through every Edit Room tool tab (Quick Action, Edit, Enhance, Portrait …)",No Batch Edit tool or entry in Edit Room itself,P3,R-002,
+TC-022,Entry,"1. Signed in with a PhotoDirector Premium account
+2. Launcher open","1. On the Launcher look at the 「Features」 grid
+2. Tap 「Batch Edit」","Step 1: 「Batch Edit」 with its own icon is in the second row of the Features grid, between 「AI Removal」 and 「Beautify」
+Step 2: The Photo Picker opens directly on the 「Batch」 tab",P2,"R-022, R-242","Design Launcher board 225:3699 (read 2026-11-18) draws the shortcut. Landing from the 1/M PM overview (D0-04c: 「Picker 直接停在批次 Tab」, REQ-027); Q-15 now asks only about the deeplink (TC-152)."
+TC-152,Entry,"1. Signed in with a PhotoDirector Premium account
+2. Phone on USB","Open the deeplink phd://navigate/page?name=batch_edit (adb shell am start -a android.intent.action.VIEW -d ""phd://navigate/page?name=batch_edit"")",PhotoDirector opens the Photo Picker directly on the 「Batch」 tab (the same as the Launcher shortcut),P2,R-022,Ruling REQ-028 (Q-15 answered: 「和捷徑一樣」).
+TC-023,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Look at the main screen,"Looks like Edit Room
+The bottom bar has seven tools in this order: 「Crop & Rotate」, 「Adjustment」, 「AI Enhance」, 「Filter」, 「Text」, 「Sticker」, 「Background」 (no Preset, no other tool)",P1,"R-030, R-003, R-244","Phase 2 (27 1M, REQ-027): the 11/E three stay in place and the four new tools follow (D1-01). An 11/E build shows only the first three."
+TC-024,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Look at the top bar,"Home and Replace photo at the left
+A feedback button (speech bubble with !), Save (download icon, as Edit Room) and Setting at the right",P2,R-031,Ruling REQ-028 (Q-21 answered): the feedback button belongs in the batch room; missing = Fail.
+TC-025,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap the Setting button,"The same Setting page as the single-photo Edit Room's Setting opens
+Closing it returns to Batch Edit Room with nothing changed",P3,R-039,Ruling REQ-021 (Q-3).
+TC-154,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap the feedback button (speech bubble with !) in the top bar,"The feedback page opens (for sending feedback to CyberLink)
+Closing it returns to Batch Edit Room with nothing changed",P3,R-031,Ruling REQ-028 (Q-21 answered: 「這個feedback會開啟feedback page」).
+TC-026,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)","1. Press and hold the compare button on the photo
+2. Release it","While held the original photo 1 is shown
+On release the edited one returns (as Edit Room)",P3,R-039,"Ruling REQ-021 (Q-4): hold shows the original, as in Edit Room."
+TC-027,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet","Tap thumbnails 5, 12 and 1 in the strip","The large photo switches to each tapped photo
+The strip highlights the current one",P1,R-032,
+TC-028,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Look at the thumbnails and the strip ends without long-pressing,"No × on any thumbnail and no add (+) button: photos cannot be added, and removal is only offered in delete mode (long press, TC-178)",P2,"R-033, R-272","Phase 2 (27 1M, REQ-027): long press now enters delete mode (刪除 D1-01); still no way to add photos."
+TC-178,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Long-press the thumbnail of photo 3 in the strip,"Delete mode opens: a × at the top right of every thumbnail
+An oval 「Done」 button at the front of the strip",P1,"R-272, R-273","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-179,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Delete mode open (long press on a thumbnail)",Tap 「Done」,"Delete mode closes: no × on the thumbnails, no 「Done」
+All 12 photos are still in the strip",P2,R-273,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-180,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Delete mode open",Tap × on photo 3,"A dialog opens: 「Remove this photo?」, 「This photo will be removed from this batch, and its edits can't be recovered.」, an unticked checkbox 「Don't show again today」, 「Remove」, 「Cancel」",P1,R-274,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-181,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Delete mode open
+4. Remove dialog open for photo 3",Tap 「Cancel」,"The dialog closes
+Photo 3 is still in the strip (12 photos)
+The strip stays in delete mode (record it if it closes)",P2,R-275,"Whether delete mode stays after Cancel / Remove: Q-31. PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-182,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」)
+3. Photo 3 cropped to Square and back on the main screen (✓)
+4. Delete mode open","1. Tap × on photo 3
+2. Tap 「Remove」
+3. Tap 「Done」
+4. Tap Save and wait for the Batch Save page","Step 2: Photo 3 is gone from the strip and the batch has 11 photos
+Step 4: 「Saved 11 photos」 and 11 new files in the gallery, none of them the Square crop of photo 3",P1,"R-275, R-151","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-183,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Photo 5 is the current photo
+4. Delete mode open","1. Tap × on photo 5 (the current photo)
+2. Tap 「Remove」","Photo 5 is removed
+The next photo (photo 6) becomes current",P2,R-275,"Ruling REQ-028 (Q-26 answered: 「換下一張」). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-184,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 3 photos (Launcher 「Edit」 › 「Batch」)
+3. 「Don't show again today」 not ticked
+4. Delete mode open","1. Remove photo 3
+2. Remove photo 2","Step 1: 2 photos left
+Step 2: The run records what is offered with 2 and with 1 photo left (× still shown? the room stays Batch Edit Room?)
+Any outcome is recorded as Fail (question) for PM, not a pass",P3,R-275,"Spec silent on the smallest batch (Q-26). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-185,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1","1. Long-press a thumbnail in the room's strip
+2. Tap 「Done」","Step 1: Delete mode opens in the Crop & Rotate room: × on every thumbnail and 「Done」 at the front of the strip
+Step 2: Delete mode closes",P2,R-277,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-186,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","1. Long-press a thumbnail in the room's strip
+2. Tap 「Done」","Step 1: Delete mode opens in the Adjustment room: × on every thumbnail and 「Done」 at the front of the strip
+Step 2: Delete mode closes",P2,R-277,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-187,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet","1. Long-press a thumbnail in the room's strip
+2. Tap 「Done」","Step 1: Delete mode opens in the AI Enhance room: × on every thumbnail and 「Done」 at the front of the strip
+Step 2: Delete mode closes",P2,R-277,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-188,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1","1. Long-press a thumbnail in the room's strip
+2. Tap 「Done」","Step 1: Delete mode opens in the Filter room: × on every thumbnail and 「Done」 at the front of the strip
+Step 2: Delete mode closes",P2,R-277,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-189,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Text Room open on photo 1 (「Text」 › 「Text」)","1. Long-press a thumbnail in the room's strip
+2. Tap 「Done」","Step 1: Delete mode opens in the Text room: × on every thumbnail and 「Done」 at the front of the strip
+Step 2: Delete mode closes",P1,R-277,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-190,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Sticker Room open on photo 1","1. Long-press a thumbnail in the room's strip
+2. Tap 「Done」","Step 1: Delete mode opens in the Sticker room: × on every thumbnail and 「Done」 at the front of the strip
+Step 2: Delete mode closes",P2,R-277,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-191,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1","1. Long-press a thumbnail in the room's strip
+2. Tap 「Done」","Step 1: Delete mode opens in the Background room: × on every thumbnail and 「Done」 at the front of the strip
+Step 2: Delete mode closes",P2,R-277,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-192,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1
+4. 「Don't show again today」 not ticked","1. Long-press a thumbnail, tap × on photo 5 and tap 「Remove」
+2. Tap 「Done」
+3. Choose 「Warm」 on photo 1
+4. Tap 「All」","Step 1: Photo 5 is gone from the room's strip (11 photos)
+Step 4: Toast 「Applied to 10 photos」",P2,"R-277, R-275, R-255","The toast counts the photos left after the removal. PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-193,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. 「Don't show again today」 never ticked today (Reset (part of this case): pm clear and the phone's sign-in, if ticked by an earlier row)
+4. Delete mode open","1. Tap × on photo 2, tick 「Don't show again today」 and tap 「Remove」
+2. Tap × on photo 3
+3. Open 「Filter」, long-press a thumbnail and tap × on photo 4","Step 1: Photo 2 is removed
+Step 2: Photo 3 is removed at once, no dialog
+Step 3: Photo 4 is removed at once, no dialog (the tick holds in the feature rooms too)",P2,R-276,"One-way for the day: run after every row that needs the dialog (analysis pass 9). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-194,Delete photo,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Reset (part of this case): pm clear and the phone's sign-in, so 「Don't show again today」 is not ticked
+4. Sticker Room open on photo 1","1. Long-press a thumbnail, tap × on photo 2, tick 「Don't show again today」 and tap 「Remove」
+2. Tap ✕ to leave the room
+3. On the main screen long-press a thumbnail and tap × on photo 3","Step 1: Photo 2 is removed
+Step 3: Photo 3 is removed at once, no dialog (a tick in a feature room holds in Batch Edit Room)",P3,R-276,"Last in its phase, behind its own reset (one-way state). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-029,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap 「Crop & Rotate」,The Crop & Rotate room opens on the current photo,P1,"R-030, R-202",
+TC-030,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 12 photos
+3. Photo 1 cropped to Square (✓)
+4. Photo 2 cropped to 3:2 (✓) after that
+5. Photo 2 is current",Tap Undo on the main screen,"Only photo 2 goes back to uncropped
+Photo 1 stays Square",P1,R-036,
+TC-031,Batch Edit Room,"As above, after the Undo","1. Switch to photo 1
+2. Tap Undo
+3. Tap Redo","Undo takes photo 1 back to uncropped (photo 2 untouched)
+Redo makes it Square again",P1,R-036,
+TC-032,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. In the Crop & Rotate room photo 1 set to 3:2 and 「All」 tapped
+4. Photo 3 rotated 90°
+5. ✓ tapped","On the main screen, with photo 3 current, tap Undo once","Photo 3 goes back to its state before this room visit (no 3:2, no rotation) in one step
+The other photos keep 3:2",P1,"R-036, R-086",
+TC-033,Batch Edit Room,As above,Switch to photo 5 and tap Undo once,"Photo 5 loses its 3:2 in one step
+Photo 3 and the others are not changed by this Undo",P2,"R-036, R-086",Section 3 「Undo」 rule may mean one Undo here reverts all photos (Q-9): record.
+TC-034,Batch Edit Room,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 3 photos all enhanced (AI Enhance), back on the main screen, photo 2 current",Tap Undo,"Only photo 2 returns to its pre-Enhance look
+Photos 1 and 3 stay enhanced",P1,R-037,
+TC-035,Batch Edit Room,"As above, photo 2 undone",Tap Redo,Photo 2 shows its Enhance result again,P1,R-037,
+TC-036,Batch Edit Room,"As above, photo 2 undone (Enhance taken back)","1. Crop photo 2 to Square (✓)
+2. Look at Redo
+3. Open AI Enhance on photo 2","Redo is no longer available and the Enhance result of photo 2 cannot be brought back
+On AI Enhance the button reads 「Enhance」 (enabled): photo 2 can be enhanced again",P1,"R-038, R-229",
+TC-037,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1",Look at the room,"Same as the current Crop & Rotate room (Rotate, Flip, Flip Vertically, Original, Custom, Square, 2:3, 3:2, 3:4 …, angle slider, ✕ / undo / redo / ✓)
+No title above the tool panel
+Top bar ‹, 「W x H」 with a pencil, 「All」
+Batch thumbnail strip at the bottom",P2,"R-050, R-080",The Design draws 「Squre」 (Q-10) and no reset button.
+TC-161,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1","1. Look at the top bar
+2. Switch to a photo of another size
+3. Tap the pencil","The top bar shows photo 1's pixel size 「W x H」 with a pencil
+It changes to the other photo's size on switching
+The pencil opens the manual pixel input",P2,"R-050, R-066",
+TC-155,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all","1. Tap ‹ at the top left
+2. Tap 「Discard」","Step 1: Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
+Step 2: Back to Batch Edit Room with the room's changes dropped",P3,"R-050, R-085, R-247",Ruling REQ-028 (Q-22 answered: ‹ is the same as ✕). The dialog is the 1/M rule (REQ-027); an 11/E build returns at once.
+TC-038,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1",Look at the top right,An 「Apply to all」 button with an icon and 「All」 on a semi-transparent dark capsule,P2,R-051,
+TC-039,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1",Tap thumbnails in the room strip,The current photo switches to the tapped one,P2,R-080,
+TC-040,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1",Choose 3:2 on photo 1 and tap 「All」,"Every photo gets 3:2
+The room stays open
+The toast 「Applied to 11 photos」 appears
+The strip shows all 12 thumbnails cropped at once",P1,"R-052, R-053, R-054, R-071",
+TC-041,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 3 photos
+3. Crop & Rotate room open",Choose Square and tap 「All」,The toast reads 「Applied to 2 photos」 (photos other than the current one),P2,R-053,
+TC-042,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all","1. Look at 「All」
+2. Tap 「All」","「All」 is greyed (disabled) right after the apply
+Tapping it does nothing: no toast, no photo changes",P2,"R-234, R-051",
+TC-153,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1","1. Look at 「All」 before any change
+2. Choose 3:2 and look again
+3. Tap 「All」 and look again","「All」 is greyed (disabled) on entering with no change, normal after 3:2, and greyed again once applied",P2,"R-234, R-051",
+TC-162,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1","1. Choose 3:2 on photo 1 (do not tap 「All」)
+2. Tap photo 2's thumbnail and look at 「All」
+3. Tap photo 1's thumbnail and look at 「All」",「All」 is greyed on photo 2 (no change of its own) and normal again on photo 1 (its 3:2 not yet applied),P2,R-234,
+TC-043,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all",Switch to photo 4 and choose Square,"Only photo 4 changes to Square
+The others keep 3:2",P1,R-055,
+TC-044,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all
+5. Photo 4 changed to Square","Switch to photo 1, choose 2:3 and tap 「All」","Every other photo, photo 4 included, is re-cropped to 2:3 from its original (photo 4's Square is overwritten)
+The strip updates at once",P1,"R-056, R-054",
+TC-045,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1","1. On photo 1 tap Rotate once
+2. Tap Flip
+3. Tap Flip Vertically
+4. Tap 「All」",Every photo is rotated 90° and flipped horizontally and vertically the same way,P1,"R-057, R-068",
+TC-046,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1",Set the angle slider on photo 1 to +10° and tap 「All」,"Every photo is straightened by the same +10°
+Each photo's crop box shrinks by its own size so no black edges show",P1,R-069,
+TC-047,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. Photo 1 is portrait, photo 2 landscape","1. On photo 1 choose 2:3
+2. Rotate +5°
+3. Tap 「All」
+4. Check photo 2","Photo 2 has 2:3 at +5° with its own largest box inside the rotated photo, placed by the relative-position rule",P2,"R-069, R-060",
+TC-048,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open","1. Choose 「Free」 on photo ①
+2. Drag the box
+3. Tap 「All」",The Free box is accepted as a custom ratio and applied to the others (see the Free rows below),P2,"R-057, R-063",
+TC-049,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open","Without tapping 「All」, on ④ seascape choose 3:4 (C1)","Only ④ changes: largest 3:4 box 1151×1535, full height, centred
+①②③ unchanged",P2,R-070,
+TC-050,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open",On ① escalator choose 3:2 and tap 「All」 (C5),"All four photos get their own largest 3:2 box, centred",P1,"R-071, R-059",
+TC-051,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open","On ④ seascape choose Square, drag the box fully left, tap 「All」 (C6)","④ keeps its box at the left
+①②③ have no horizontal room in 1:1, so their boxes are centred",P2,"R-072, R-061, R-058",
+TC-052,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open","On ② 101 choose Square, drag the box fully down, tap 「All」 (C7)","① escalator's largest square sits at the bottom (vertical position synced, 1)
+④ seascape has no vertical room and is centred
+③ tea cup whole",P1,"R-073, R-060, R-061",DR-07 says centred by default; rows follow Section 3 結論 (Q-5).
+TC-053,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open","On ④ seascape choose Square, shrink the box to 865×865 at the bottom right, tap 「All」 (C8)","④ keeps 865×865 at the bottom right
+① gets 1706×1706 flush with the bottom
+② gets 1576×1576 flush with the bottom
+③ tea cup stays whole
+The other boxes are NOT shrunk to ≈56 % (Meitu does that)",P1,"R-074, R-058, R-059, R-060",
+TC-054,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open",On ④ seascape choose Square and tap 「All」; look at ③ tea cup (C9),③ tea cup (already 1:1) is not cropped: the box is the whole photo,P2,"R-075, R-065",
+TC-055,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open","On ① escalator choose 「Free」, drag the box to 1236×611 at the top left, tap 「All」 (C10)","The others get the same ≈2:1 ratio with their own largest box, placed at the top left (horizontal and vertical where they have room)
+Not 72 % of their width",P1,"R-076, R-063, R-059",
+TC-056,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open
+4. All four set to 3:2 by 「All」",On any photo choose 「Original」 and tap 「All」 (C11),"All four return to their own original ratio, uncropped",P1,"R-077, R-064",
+TC-057,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open",On ④ seascape choose 「Custom」 / pencil and type 3000 × 3000 (C12),"The value is refused with a toast (PhD copy, Q-6)
+The range shown is 238 – 2730 × 238 – 1535 px (this photo's size)",P2,R-066,Meitu toast 「Width and height exceed the range」; PhD copy not stated (Q-6).
+TC-058,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open",On ④ seascape type 237 × 237 in the pixel input,Refused with the out-of-range toast (minimum 238 px),P3,R-066,
+TC-163,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open","1. On ④ seascape tap the pencil
+2. With width and height linked, type a smaller width and confirm
+3. Look at the height and 「All」",The height follows (ratio kept) and 「All」 stays greyed (disabled): a size-only change has nothing to apply,P2,"R-236, R-234",
+TC-059,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open","1. On ④ seascape tap the pencil
+2. Unlink width and height
+3. Type 1000 × 500 and confirm
+4. Look at the ratio and 「All」
+5. Tap 「All」","④ is cropped to 1000×500, the ratio switches to 「Free」 and 「All」 turns normal
+After 「All」 the others get the 2:1 ratio with their own largest box (not 1000×500 px)",P1,"R-067, R-059, R-236",
+TC-060,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open
+4. Square applied to all
+5. Saved",Compare the saved files' pixel sizes,"Sizes differ per photo (each from its own original: e.g. 1706×1706, 1576×1576, 865-or-larger…)
+This is expected",P3,R-062,
+TC-061,Crop rules (Section 3),"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open
+4. Square applied to all
+5. ① afterwards cropped to 2:3 on its own",On ④ choose 3:2 and tap 「All」,"① is recomputed from its original to its largest 3:2 box
+Its own 2:3 crop is gone",P2,R-056,
+TC-062,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1","1. Choose 3:2
+2. Tap 「All」
+3. Tap Undo once","All 12 photos return to uncropped together in one step
+「All」 turns normal (enabled) again",P1,"R-081, R-082, R-087, R-234",
+TC-063,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all
+5. That change undone",Tap Redo once,"All 11 other photos and photo 1 get 3:2 back together
+「All」 is greyed again",P1,"R-082, R-087, R-234",
+TC-064,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all
+5. Photo 4 afterwards changed to Square",Switch to photo 7 and tap Undo,"Only photo 4 goes back to 3:2 and the room switches to photo 4 (strip selects it)
+Photo 7 is unchanged",P1,"R-082, R-084",
+TC-065,Crop & Rotate,"As above, after that Undo",Tap Undo again,The Apply to all step is undone on all photos,P2,"R-081, R-082",
+TC-066,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. Photo 1 rotated, photo 2 flipped","1. Switch between photos 1, 2 and 5 several times
+2. Tap Undo twice","The history is intact after switching: the first Undo takes back photo 2's flip (switching to photo 2), the second photo 1's rotation (switching to photo 1)",P2,"R-083, R-084",
+TC-067,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all
+5. Photo 4 afterwards changed to Square","1. Tap ✕
+2. Tap 「Discard」","Step 1: The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
+Step 2: Returns to Batch Edit Room
+Step 2: Every photo is as before entering the room (no 3:2, no Square)",P1,"R-085, R-247","Phase 2 (27 1M, REQ-027): every feature room asks before ✕ drops an edit (DR-03, 刪除 D1-07 / D1-08). An 11/E build returns at once."
+TC-255,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1",Tap ✕ with no change made,"Returns to Batch Edit Room at once
+No Discard Dialog",P3,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-253,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all","1. Tap ✕
+2. Tap 「Keep Editing」",Step 2: The dialog closes and the Crop & Rotate room stays with 3:2 on every photo,P2,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-068,Crop & Rotate,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all",Tap ✓,"Returns to Batch Edit Room
+Every photo keeps 3:2",P1,"R-086, R-204",
+TC-069,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap 「Adjustment」,The Adjustment room opens on the current photo,P1,"R-030, R-205",
+TC-070,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1",Look at the room: tabs Light / Color / Details and every tool,"Same as the 26'10/E Adjustment room
+No Subject Detection
+No 「AI Exposure」 in the tool row (AI Exposure is in the single-photo Edit Room only)
+「Apply to all」 (icon + 「All」, semi-transparent dark capsule) at the top right
+ⓘ at the top left
+Batch strip at the bottom",P2,"R-090, R-091, R-097, R-239","Ruling REQ-028 (Q-18 answered: 「單張才會出現ai exposure, batch的不會出現」): PM DR-06 holds over the Design frames that draw it."
+TC-175,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1",Tap ⓘ at the top left,"The existing help for Adjustment opens
+Closing it returns to the batch Adjustment room with nothing changed",P3,R-239,Ruling REQ-028 (Q-23 answered: 「會 就跟目前Adjustment一樣」).
+TC-172,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","On 「Light」 tap Exposure, Contrast and Highlight in turn and move the slider for each","Each tool changes photo 1 only
+Each tool enables 「All」
+No 「AI Exposure」 tool among them",P2,"R-090, R-095",Ruling REQ-028 (Q-18): no AI Exposure in batch; the 「Try it」 step is gone.
+TC-174,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","1. Tap 「Auto」
+2. Tap 「All」","Step 1: Auto adjusts photo 1
+Step 2: The toast 「Applied to 11 photos」 shows
+Step 2: Every other photo gets the same settings in the strip",P2,"R-240, R-092, R-093",
+TC-159,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","1. Open the 「Color」 tab and open HSL
+2. Fold the panel with ﹀
+3. Open it again with ︿
+4. Open Curve and fold and open it the same way","HSL shows 「Hue」 / 「Saturation」 / 「Lightness」 and eight colour dots
+Curve shows RGB / red / green / blue channels beside the curve
+﹀ folds the panel and the photo grows, ︿ opens it again
+Reset and compare sit on the photo",P2,R-230,
+TC-169,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Color › Curve open","1. Tap the red channel
+2. Drag the middle of the curve up
+3. Tap ﹀ to collapse the panel
+4. Tap ︿ to open it again","Step 3: the photo keeps the stronger reds while the panel is folded
+Step 4: the red channel is still selected
+Step 4: the curve keeps the point where it was dragged",P2,"R-230, R-238","Folding only hides the panel (hidden clause, REQ-013). No spec states which channel / colour is selected after reopening; a reset selection is filed to PM for a decision."
+TC-170,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Color › HSL open","1. Tap the green colour dot
+2. Set 「Hue」 +30, 「Saturation」 -20 and 「Lightness」 +10
+3. Tap ﹀ to collapse the panel
+4. Tap ︿ to open it again","Step 3: the photo keeps the green shift while the panel is folded
+Step 4: the green dot is still selected
+Step 4: 「Hue」 +30, 「Saturation」 -20 and 「Lightness」 +10 are shown",P2,"R-230, R-238","Folding only hides the panel (hidden clause, REQ-013). No spec states which channel / colour is selected after reopening; a reset selection is filed to PM for a decision."
+TC-176,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Color › Curve open with the RGB curve pulled up in the middle","1. Press and hold the compare button on the photo
+2. Release it
+3. Tap the reset button","Step 1: The photo shows without the curve while held
+Step 2: The curve shows again
+Step 3: The curve goes back to a straight line and photo 1 to its look before the curve",P3,R-230,
+TC-166,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","1. Tap 「Color」
+2. Open Curve
+3. Tap where photo 2's thumbnail was","While Curve is open the thumbnail strip fades out and does not react: photo 1 stays current
+「All」 is still shown at the top right",P2,R-237,
+TC-167,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Color › Curve open (strip hidden)","1. Tap 「Light」
+2. Tap Exposure
+3. Tap photo 2's thumbnail","The strip shows again once a slider tool (Exposure) is chosen
+Tapping photo 2 makes it current",P2,R-238,
+TC-168,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","1. Tap 「Color」
+2. Open HSL and look at the strip and 「All」
+3. Fold the panel with ﹀
+4. Tap photo 2's thumbnail","With HSL open the strip is hidden and 「All」 is shown
+After folding the strip shows again and photo 2 becomes current",P2,"R-237, R-238",
+TC-071,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1",Set Exposure +20 on photo 1 and tap 「All」,"The room stays open
+The toast 「Applied to 11 photos」 appears
+Every thumbnail shows the brighter result",P1,"R-092, R-093, R-094, R-206",
+TC-072,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all",Switch to photo 3 and set Contrast +10,Only photo 3 gets Contrast +10,P1,R-095,
+TC-073,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all
+5. Photo 3 Contrast +10","Switch to photo 1, set Exposure +30 and tap 「All」","Every other photo now has exactly photo 1's set (Exposure +30)
+Photo 3 loses its Contrast +10",P1,R-096,
+TC-074,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","1. On photo 1 set Exposure +20 (Light), Saturation (Color) and Sharpness (Details)
+2. Tap 「All」",All three tabs' values are applied to every photo as one set,P2,R-092,
+TC-158,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","1. On photo 1 set HSL red Hue +20
+2. Pull the RGB curve up in the middle
+3. Tap 「All」
+4. Look at photos 2 and 5","Photos 2 and 5 get the same HSL and Curve values (reds shifted, mid-tones brighter)
+The toast 「Applied to 11 photos」 appears",P1,"R-231, R-092",
+TC-075,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all","1. Look at 「All」
+2. Tap 「All」","「All」 is greyed (disabled) right after the apply
+Tapping it does nothing: no toast, no photo changes",P3,"R-234, R-091",
+TC-164,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1","1. Look at 「All」
+2. Set Exposure +20 and look again
+3. Tap photo 2's thumbnail and look again
+4. Tap photo 1's thumbnail and look again","「All」 is greyed on entering, normal after Exposure +20, greyed on photo 2 (no change of its own) and normal again on photo 1",P2,"R-234, R-091",
+TC-076,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all",Tap Undo once,"Exposure +20 is removed from all 12 photos together
+「All」 turns normal (enabled) again",P1,"R-098, R-099, R-105, R-234",
+TC-165,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all and undone once",Tap Redo once,"Exposure +20 is back on all 12 photos together
+「All」 is greyed again",P2,"R-099, R-105, R-234",
+TC-077,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all
+5. Photo 3 afterwards set to Contrast +10",Switch to photo 6 and tap Undo,"Only photo 3's Contrast +10 is undone and the room switches to photo 3 (strip follows)
+Then Redo puts it back",P1,"R-099, R-101",
+TC-078,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Photo 1 Exposure +20, photo 2 Contrast +10","1. Switch photos several times
+2. Tap Undo twice","History survives switching: Undo removes photo 2's Contrast, then photo 1's Exposure",P2,R-100,
+TC-079,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Photo 1 Exposure +20 (Light)
+5. Photo 1 Saturation +10 (Color) after that
+6. Details tab now shown",Tap Undo twice,"Both values are undone, and each Undo switches to the tab of the value it undid: 「Color」 after the first (Saturation), 「Light」 after the second (Exposure)",P2,R-104,
+TC-080,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all, photo 3 Contrast +10","1. Tap ✕
+2. Tap 「Discard」","Step 1: The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
+Step 2: Returns to Batch Edit Room
+Step 2: Every photo is as before entering the room",P1,"R-102, R-247","Phase 2 (27 1M, REQ-027): every feature room asks before ✕ drops an edit. An 11/E build returns at once."
+TC-254,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1",Tap ✕ with no change made,"Returns to Batch Edit Room at once
+No Discard Dialog",P3,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-081,Adjustment,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all
+5. Contrast +10 and Saturation +10 afterwards set on photo 4 (not applied)","1. Tap ✓
+2. On the main screen show photo 4
+3. Tap Undo once","Back in Batch Edit Room all photos keep +20
+One Undo takes photo 4 back to its state before the room (no Exposure, Contrast or Saturation change)
+The other photos keep +20",P1,"R-103, R-036, R-207",
+TC-082,Adjustment,"1. Signed in with a Free (non-Premium) account
+2. Batch Edit Room with 5 photos",Crop to 3:2 with 「All」 (✓) and set Exposure +20 with 「All」 (✓),Both work without an IAP page or credit charge,P2,R-004,
+TC-083,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap 「AI Enhance」,"The AI Enhance page opens: one 「Enhance」 button with 「Maximize detail and clarity with advanced AI.」, no Standard / Advanced tab, no scenario or Scene Presets, thumbnail strip above the button",P1,"R-110, R-115, R-208",Mockup reads 「detaill」 (Q-10): a typo in the app is a copy bug.
+TC-084,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet",Look at the 「Enhance」 button and the credit pill; note the balance,"The button shows no credit count
+No credit pill on the page",P1,R-113,Ruling REQ-028 (Q-19 answered: 「不會出現credit」); the Design Discard frame's pill is not in the app.
+TC-085,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet",Tap thumbnails above the button,The current photo switches,P2,R-115,
+TC-086,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 12 photos",Tap 「Enhance」,"The Confirm Dialog opens: 「Enhance 12 photos?」, 「Processing takes a moment and cannot be canceled once started.」, 「Cancel」, 「Start」
+No credits shown",P1,"R-112, R-135, R-136, R-209",
+TC-087,AI Enhance,Confirm Dialog open,Tap 「Cancel」,"Returns to the AI Enhance page
+Nothing is processed",P1,"R-137, R-212",
+TC-088,AI Enhance,After 「Cancel」 on the Confirm Dialog,Tap 「Enhance」 again,The Confirm Dialog appears again (every tap),P2,R-136,
+TC-089,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 12 photos",Tap 「Enhance」 › 「Start」 and watch the screen,"The loading screen shows 「Creating Your AI Image」 and 「Enhancing k / 12」 counting up
+A mask covers the whole screen with the strip under it",P1,"R-120, R-137, R-210",
+TC-090,AI Enhance,Batch enhance processing,"Tap 「Crop & Rotate」, 「Adjustment」, a thumbnail and Save","Nothing responds until every photo has finished (no switching, no save)",P1,"R-121, R-122",
+TC-091,AI Enhance,Batch enhance processing,Look for a cancel / ✕ control,"There is none
+Processing cannot be cancelled",P2,R-122,
+TC-092,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 12 photos, all succeed
+5. Note the credit balance",Let the batch finish,"Every photo shows its enhanced result (no per-photo ✓)
+The strip shows them
+The button reads 「Enhanced」 disabled
+The credit balance is unchanged",P1,"R-114, R-116, R-004, R-119",
+TC-177,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open","1. Tap 「Enhance」 › 「Start」 and let the batch finish
+2. Tap ✓","Step 2: Batch Edit Room shows
+Step 2: Every photo in the strip shows its enhanced result",P1,R-241,
+TC-093,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 12 photos
+5. Credit balance noted",Run a batch enhance to the end and compare the balance,No credits are deducted,P1,"R-004, R-113",Q1 decided 10/30 (Judy with Samuel): no credits day-1.
+TC-094,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 20 photos",Time the batch from 「Start」 to the last result,"The count advances steadily
+Record the total time
+No stall longer than 10 s with the animation running",P2,R-120,Rule 2 wait thresholds.
+TC-095,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. A photo 1 also enhanced alone in the single Edit Room AI Enhance Standard · Portrait",Batch-enhance and compare photo 1 with the single-room result,The batch result matches Standard · Portrait,P2,R-111,Log pull can confirm the mode sent.
+TC-096,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 12 photos
+5. After a batch with 3 failures the summary shows 「9 completed, 3 failed」","1. Tap 「Retry Failed (3)」
+2. Read the Confirm Dialog if it appears
+3. Read the loading count","Only the 3 not-yet-enhanced photos count: 「Enhance 3 photos?」 (if the dialog is shown) and 「Enhancing k / 3」
+The 9 enhanced photos are not in N",P1,"R-124, R-135, R-120",needs: an AI Enhance failure fixture (server fault or RD switch) for some photos of the batch; record Blocked --as test-data without one. Spec does not say whether Retry asks first; record.
+TC-097,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 3 photos all enhanced
+3. Photo 2 Enhance undone on the main screen","1. Open AI Enhance
+2. Tap 「Enhance」
+3. Tap 「Start」","The button reads 「Enhance」 (enabled) on this new visit
+The dialog reads 「Enhance 3 photos?」
+Photo 2 is enhanced from its state now, photos 1 and 3 from their enhanced results",P1,"R-229, R-116, R-038","Was: 「Enhanced」 greyed, photo 2 cannot be enhanced again (removed from UI UX flow 2)."
+TC-157,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 3 photos, all enhanced in one AI Enhance visit, back on the main screen","1. Tap 「AI Enhance」 again
+2. Tap 「Enhance」
+3. Tap 「Start」
+4. Tap 「Enhanced」","Step 1: On the new visit the button reads 「Enhance」 (enabled)
+Step 2: The dialog reads 「Enhance 3 photos?」
+Step 3: All 3 are enhanced again from their enhanced results
+Step 3: Then the button reads 「Enhanced」 greyed
+Step 4: Nothing happens (no dialog, no processing)",P1,"R-229, R-116",UI UX flow 2 (was: once per photo).
+TC-098,AI Enhance,"1. Signed in with a Free (non-Premium) account
+2. Batch Edit Room with 5 photos
+3. AI Enhance page",Tap 「Enhance」,"The existing Premium IAP page opens straight away (no Confirm Dialog, no trial of one photo, nothing processed)",P1,"R-119, R-217",
+TC-099,AI Enhance,"1. Signed in with a Free (non-Premium) account
+2. Premium IAP page from batch AI Enhance",Close the IAP page with ✕,Returns to the AI Enhance page with no photo enhanced,P2,R-119,Existing IAP page; record where ✕ lands.
+TC-100,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. Enhance finished","1. Tap ✕
+2. Tap 「Keep Editing」
+3. Tap ✕ again
+4. Tap 「Discard」","Step 1: The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
+Step 2: The dialog closes and the AI Enhance page stays with every photo enhanced
+Step 4: Returns to Batch Edit Room with no photo enhanced",P1,"R-130, R-114, R-213, R-247","Ruling REQ-018 (Q-19): with edits made, ✕ asks first. Copy and the Discard / Keep Editing results from the 1/M spec (刪除 D1-08, D1-15; REQ-027)."
+TC-171,AI Enhance,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet",Tap ✕,"Returns to the Batch Edit Room main screen at once
+No Discard Dialog",P2,R-130,Ruling REQ-018: no dialog when nothing was edited.
+TC-101,AI Enhance failures,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 15 photos
+5. 3 set to fail",Run the batch to the end,"No dialog per photo
+At the end one summary card 「12 completed, 3 failed」 「Failed photos are marked with ! on the thumbnails.」 with a ✕
+A red ! at the top right of the 3 failed thumbnails only
+The button reads 「Retry Failed (3)」",P1,"R-123, R-124, R-211",needs: an AI Enhance failure fixture (server fault or RD switch) for some photos of the batch; record Blocked --as test-data without one.
+TC-102,AI Enhance failures,Partial-failure summary shown,Tap a failed thumbnail,The current photo switches to that failed photo,P2,R-123,needs: an AI Enhance failure fixture (server fault or RD switch) for some photos of the batch; record Blocked --as test-data without one.
+TC-160,AI Enhance failures,Partial-failure summary card shown,Tap ✕ on the card,"The card closes
+The red ! marks and 「Retry Failed (3)」 stay",P3,R-123,needs: an AI Enhance failure fixture (server fault or RD switch) for some photos of the batch; record Blocked --as test-data without one.
+TC-103,AI Enhance failures,"1. Partial-failure summary 「12 completed, 3 failed」
+2. 2 of the 3 will succeed on retry",Tap 「Retry Failed (3)」 (and 「Start」 if the dialog appears),"Only the 3 failed photos are processed (count k / 3)
+The 12 successes are not redone
+Then 「14 completed, 1 failed」 and 「Retry Failed (1)」
+The ! disappears from the 2 retried successes",P1,"R-124, R-125",needs: an AI Enhance failure fixture (server fault or RD switch) for some photos of the batch; record Blocked --as test-data without one.
+TC-104,AI Enhance failures,"1. Summary 「14 completed, 1 failed」
+2. The last photo fails again",Tap 「Retry Failed (1)」,"The summary still counts the whole batch: 「14 completed, 1 failed」, ! stays on that photo, 「Retry Failed (1)」 again",P2,R-125,needs: an AI Enhance failure fixture (server fault or RD switch) for some photos of the batch; record Blocked --as test-data without one.
+TC-105,AI Enhance failures,"1. Summary 「14 completed, 1 failed」
+2. The last photo succeeds on retry",Tap 「Retry Failed (1)」,"All 15 done: the failure message and the Retry button are gone
+The button reads 「Enhanced」",P1,"R-125, R-116",
+TC-106,AI Enhance failures,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 15 photos",Start the batch and turn Wi-Fi and mobile data off after about 8 photos,"Finished photos are kept
+Unfinished ones get a red !
+The message reads 「8 completed, 7 failed」 (actual counts) and 「Connection lost. Check your connection and retry.」
+The button reads 「Retry Failed (7)」",P1,R-126,Wi-Fi toggle allowed once the phone is on USB (AGENTS.md).
+TC-107,AI Enhance failures,"Connection-lost summary shown, still offline",Tap 「Retry Failed (x)」,The toast 「No internet connection」 appears and nothing starts,P1,R-127,
+TC-108,AI Enhance failures,"1. Connection-lost summary shown
+2. Connection restored",Tap 「Retry Failed (x)」,"Only the unfinished photos are processed
+Then the summary updates for the whole batch",P1,"R-127, R-125",
+TC-109,AI Enhance failures,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 15 photos
+5. 2 set to fail
+6. Connection drops before the end",Let the batch end,"Failures and unfinished photos are counted together in 「X completed, Y failed」
+The second line shows 「Connection lost. Check your connection and retry.」 (not the thumbnail note)",P2,R-126,needs: an AI Enhance failure fixture (server fault or RD switch) for some photos of the batch; record Blocked --as test-data without one.
+TC-110,AI Enhance failures,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 12 photos","1. During processing press Home (send the app to the background) for 30 s
+2. Return to the app","Processing paused while away and continues from where it was on return
+It finishes normally",P1,R-129,
+TC-111,AI Enhance failures,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. 12 photos
+5. Some enhanced","1. During or after processing (before Save) kill the app from Recents
+2. Relaunch it","Batch Edit Room is gone (no restore)
+The finished Enhance results are not kept anywhere (gallery, My AI Artwork)",P1,R-128,
+TC-112,AI Enhance failures,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 3 photos enhanced and saved",Open My AI Artwork,The batch Enhance results are not in My AI Artwork (Standard results are not saved there),P2,"R-143, R-128",
+TC-195,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap 「Filter」,"The Filter room opens on the current photo, as the Edit Room Filter: a strength slider, categories (「Trending」, 「Pure」, 「Warm」, 「Vintage」, 「Life」, 「Nature」 …) and 「Custom Filter」
+「All」 at the top right, disabled
+Bottom: ✕, Reset, Undo, Redo, ✓
+The batch thumbnail strip is shown",P1,"R-245, R-262, R-265, R-290","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-196,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1",Look at the filter thumbnails,"The thumbnails show the stock (CMS) preview images, not the user's photo 1",P3,R-263,"Ruling REQ-028 (Q-24 answered: 「用CMS的」); the flow callout 「縮圖一律用第 1 張預覽」 is superseded. PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-197,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1","1. Choose 「Warm」 and set the strength to 60
+2. Tap 「All」
+3. Tap photo 5 in the strip","Step 1: 「All」 turns normal
+Step 2: Toast 「Applied to 11 photos」 and 「All」 turns disabled
+Step 3: Photo 5 shows 「Warm」 at strength 60",P1,"R-265, R-255, R-246, R-291","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-198,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1","1. Look at 「All」
+2. Choose 「Lomo」 on photo 1
+3. Tap 「All」
+4. Tap Undo
+5. Tap Redo","Step 1: 「All」 disabled
+Step 2: 「All」 normal
+Step 3: 「All」 disabled
+Step 4: 「All」 normal
+Step 5: 「All」 disabled",P2,"R-265, R-234","「All」 states follow the 11/E Adjustment room (DR-04d). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-199,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1","1. Choose 「B&W」 on photo 1 without tapping 「All」
+2. Tap photo 4 in the strip and look at 「All」
+3. Tap photo 1 in the strip and look at 「All」","Step 2: 「All」 disabled (photo 4 has no change of its own)
+Step 3: 「All」 normal (photo 1 has an unapplied change)",P2,"R-265, R-234","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-200,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1
+4. 「Warm」 applied to all","1. Tap photo 4 and set its strength to 20
+2. Tap Undo
+3. Tap Undo again
+4. Tap Redo twice","Step 2: Photo 4 goes back to strength 60 (the room switches to photo 4 if it was not current)
+Step 3: 「Warm」 is gone from every photo
+Step 4: Every photo has 「Warm」 60 again and photo 4 has 20",P1,"R-246, R-259","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-201,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1","1. Choose 「Vintage」 on photo 1 and tap 「All」
+2. Tap Reset
+3. Tap Undo","Step 2: The run records what Reset clears (current photo or every photo)
+Step 3: Undo brings back what Reset cleared (Reset is one history step)",P3,R-246,"Ruling REQ-028 (Q-27): Reset is one history step; its reach is still being asked (Q-27 open), so step 2 is recorded as Fail (question) for PM, not a pass. PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-202,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1","1. Choose 「Warm」 on photo 3 only (no 「All」)
+2. Tap ✓
+3. On the main screen show photo 3 and tap Undo
+4. Show photo 2","Step 2: Main screen, only photo 3 has 「Warm」
+Step 3: Photo 3 loses 「Warm」 in one Undo
+Step 4: Photo 2 is unchanged",P2,R-246,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-203,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1","1. Tap 「Custom Filter」
+2. Pick a source photo in the picker as in Edit Room
+3. Tap 「All」
+4. Tap ✓ and read the credit balance","Step 2: The filter taken from the source photo is applied to photo 1
+Step 3: Toast 「Applied to 11 photos」: every photo gets the same extracted filter at the same strength
+Step 4: No IAP page, no credit deducted (free)",P2,R-264,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-204,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1",Tap ✕,"Returns to Batch Edit Room at once
+No Discard Dialog",P2,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-205,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1
+4. 「Warm」 applied to all","1. Tap ✕
+2. Tap 「Discard」","Step 1: The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
+Step 2: Returns to Batch Edit Room with no filter on any photo",P1,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-258,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1
+4. 「Warm」 chosen on photo 1",Press system Back,"Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」",P3,"R-170, R-247","Spec silent on system Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-206,Filter,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1","1. Choose a filter marked as paid
+2. Tap 「All」
+3. Tap ✓
+4. Close the Premium IAP page","Step 2: Not blocked: toast 「Applied to 11 photos」 (try before buy)
+Step 3: The existing Premium IAP page opens
+Step 4: Back in the Filter room with the paid filter still on every photo",P1,"R-270, R-245","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-207,Filter,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Filter room open on photo 1
+4. 「Warm」 on photo 1 and photo 2 (own edits)","1. Tap ✓
+2. Tap Save and wait for the Batch Save page","Step 2: 12 new files
+Step 2: Photos 1 and 2 have 「Warm」, the others are unedited copies",P2,"R-151, R-152, R-246","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-208,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap 「Text」,"A Text / Text bubble menu opens above the bottom bar (as in Edit Room) with 「Text」 and 「Text bubble」
+The photo stays on the main screen",P1,"R-248, R-282","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-209,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Text / Text bubble menu open",Tap 「Text」,"The Text Room opens on the current photo: tabs 「Preset」, 「Font」, 「Style」, preset categories (「Favorites」, 「Trending」, 「Background」, 「Color」, 「Neon」), paid presets marked
+「All」 at the top right, disabled (no object yet)
+Bottom: ✕, Undo, Redo, ⊕, ✓",P1,"R-249, R-257, R-285","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-210,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Text / Text bubble menu open",Press system Back,The menu closes and Batch Edit Room stays (record it if Back leaves the room),P3,"R-170, R-248","Spec silent on Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-211,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)",Tap 「All」 with no text on photo ①,「All」 stays disabled and nothing is applied: photos ② ③ ④ keep whatever they had,P2,R-257,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-212,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)","1. Add the 「Sky」 preset (it stays selected)
+2. Tap 「All」","Step 1: 「All」 disabled while the text is selected
+Step 2: Toast 「Deselect to apply to all」, nothing applied",P1,"R-251, R-283","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-213,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)
+4. 「Sky」 text added on photo ①, moved to the top-left quarter, still selected","1. Tap an empty part of the photo
+2. Tap 「All」
+3. Tap ② ③ ④ in turn","Step 1: The text is deselected and 「All」 turns normal
+Step 2: Toast 「Applied to 3 photos」 and 「All」 turns disabled
+Step 3: Each photo shows the same text with the same style at the same relative position (top-left quarter, read on the 100 px grid), sized to the photo's short side",P1,"R-250, R-252, R-253, R-255, R-284","Section 3 stand-ins: 2:3, 4:5, 1:1, 16:9 (fixtures.md). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-214,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)
+4. 「Sky」 text added on photo ①, deselected","1. Select the text
+2. In 「Font」 choose another font
+3. In 「Style」 choose another colour
+4. Rotate the text about 30° and mirror it from its toolbar
+5. Deselect and tap 「All」
+6. Look at ④","Step 6: The text on ④ has the same font, colour and rotation, is mirrored and has the same content",P2,R-253,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-215,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ④ (16:9)","1. Add the 「LIVE」 preset, enlarge it to almost the photo's width and place it at the right edge
+2. Deselect and tap 「All」
+3. Look at ① (2:3)","Step 3: The text fits inside ①: scaled down in proportion and pushed inwards, nothing outside the photo",P2,R-254,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-216,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ①
+4. Photo ③ already has its own 「Autumn」 text and a ☀️ sticker (added earlier in this room on ③)","1. On ① add the 「Sky」 preset and deselect it
+2. Tap 「All」
+3. Look at ③","Step 3: ③ has only ①'s 「Sky」 text
+Step 3: Its own 「Autumn」 text and ☀️ sticker are gone (the whole set is replaced)",P1,R-256,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-217,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)",1. Tap ⊕,"A menu with 「Add Photo」, 「Add Text」, 「Add Text Bubble」, 「Add Sticker」",P2,R-258,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-218,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)","1. Add the 「Sky」 preset
+2. ⊕ › 「Add Text Bubble」
+3. ⊕ › 「Add Sticker」 › ☀️
+4. ⊕ › 「Add Photo」 and pick a small logo image
+5. Deselect everything and tap 「All」
+6. Look at ② and ④","Step 6: ② and ④ each carry all four objects (text, text bubble, sticker, photo) at the same relative positions",P1,"R-252, R-258","Add Photo = a logo or watermark for a whole batch (DR-01c). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-219,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Text / Text bubble menu open","1. Tap 「Text bubble」
+2. Add a bubble, deselect it and tap 「All」","Step 1: The Text bubble room opens as in Edit Room
+Step 2: Toast 「Applied to 11 photos」 and every photo has the bubble",P2,"R-248, R-252","Ruling REQ-028 (Q-28 answered: the bubble room follows the Text Room rules). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-220,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)
+4. 「Sky」 text added on photo ①, deselected","1. Select the text and tap ✎
+2. Type 「Trip」
+3. Tap the keyboard's Done (or outside the box)
+4. Deselect and tap 「All」","Step 3: The keyboard closes and the text reads 「Trip」
+Step 4: ② ③ ④ show 「Trip」",P2,"R-253, R-249","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-221,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)
+4. 「Sky」 text applied to all","1. Tap ③ and drag its text lower
+2. Tap Undo
+3. Tap Undo again
+4. Tap Redo","Step 2: ③'s text goes back to where 「All」 put it
+Step 3: The text is gone from ② ③ ④ (one step for the whole Apply to all)
+Step 4: ② ③ ④ have the text again",P1,"R-259, R-246","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-222,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)
+4. 「Sky」 text applied to all","1. Look at 「All」
+2. Move the text on ① and deselect it
+3. Tap Undo","Step 1: 「All」 disabled
+Step 2: 「All」 normal
+Step 3: 「All」 disabled again (back to the applied state)",P2,"R-255, R-234","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-223,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)
+4. 「Sky」 text applied to all","1. Tap ✓
+2. Show ② and tap the main-screen Undo
+3. Show ③","Step 1: Batch Edit Room main screen, every photo with the text
+Step 2: ② loses the text in one Undo
+Step 3: ③ still has the text",P1,"R-246, R-278","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-224,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)",Tap ✕,"Returns to Batch Edit Room at once
+No Discard Dialog",P2,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-225,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)
+4. 「Sky」 text applied to all","1. Tap ✕
+2. Tap 「Keep Editing」
+3. Tap ✕ again
+4. Tap 「Discard」","Step 1: The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
+Step 2: The dialog closes
+Step 2: The Text Room stays with the text on every photo
+Step 4: Returns to Batch Edit Room with no text on any photo",P1,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-226,Text,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)
+4. 「Sky」 text added on photo ①",Press system Back,"Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」",P2,"R-170, R-247","Spec silent on system Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-227,Text,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Text Room open on photo ① (「Text」 › 「Text」)","1. Add a preset marked as paid and deselect it
+2. Tap 「All」
+3. Tap ✓
+4. Close the Premium IAP page","Step 2: Not blocked: toast 「Applied to 3 photos」 (try before buy)
+Step 3: The existing Premium IAP page opens
+Step 4: Back in the Text Room with the text on every photo",P1,"R-270, R-249","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-228,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap 「Sticker」,"The Sticker Room opens directly (no menu) on the current photo, as the Edit Room Sticker panel: categories (「Favorites」, 「Trending」, 「Halloween」, 「Seasonal」, 「Love」 …), paid stickers marked
+「All」 at the top right, disabled
+Bottom: ✕, Undo, Redo, ⊕, ✓",P1,"R-245, R-261, R-287","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-229,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①",Tap 「All」 with no sticker on photo ①,「All」 stays disabled and nothing is applied,P2,"R-257, R-260","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-230,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①","1. Add ☀️ (it stays selected)
+2. Tap 「All」","Step 1: 「All」 disabled while the sticker is selected
+Step 2: Toast 「Deselect to apply to all」, nothing applied",P2,"R-260, R-251","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-231,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①
+4. ☀️ added on ① at the bottom-right quarter, deselected","1. Tap 「All」
+2. Tap ② ③ ④ in turn","Step 1: Toast 「Applied to 3 photos」, 「All」 disabled
+Step 2: Each photo has ☀️ at the same relative position, sized to its short side",P1,"R-260, R-255","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-232,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ④ (16:9)","1. Add 「LOVE」, enlarge it to almost the photo's width at the right edge, deselect
+2. Tap 「All」
+3. Look at ① (2:3)",Step 3: The sticker fits inside ①: scaled down in proportion and pushed inwards,P2,"R-260, R-254","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-233,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Photo ① has the 「Sky」 text (Text Room, ✓)
+4. Photo ② has its own 🎃 sticker (Sticker Room, ✓)
+5. Sticker Room open on photo ①","1. Add ⭐ on ①, deselect it
+2. Tap 「All」
+3. Look at ②","Step 3: ② has ①'s 「Sky」 text and ⭐ only
+Step 3: Its own 🎃 is gone (the whole layer replaces the whole set)",P2,"R-260, R-252, R-256","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-234,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①
+4. ☀️ applied to all","1. Tap ✓
+2. Look at the main screen","Batch Edit Room main screen
+Every photo shows ☀️",P2,"R-279, R-246","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-235,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①",Tap ✕,"Returns to Batch Edit Room at once
+No Discard Dialog",P2,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-236,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①
+4. ☀️ applied to all","1. Tap ✕
+2. Tap 「Discard」","Step 1: The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
+Step 2: Returns to Batch Edit Room with no sticker on any photo",P1,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-237,Sticker,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①
+4. ☀️ added on ①",Press system Back,"Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」",P3,"R-170, R-247","Spec silent on system Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-238,Sticker,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①","1. Add a sticker marked as paid and deselect it
+2. Tap 「All」
+3. Tap ✓
+4. Close the Premium IAP page","Step 2: Not blocked: toast 「Applied to 3 photos」 (try before buy)
+Step 3: The existing Premium IAP page opens
+Step 4: Back in the Sticker Room with the sticker on every photo",P1,"R-270, R-294","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-239,Sticker,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
+2. Batch Edit Room open with the Section 3 stand-ins ① ② ③ ④ (album 「Casebook」, selected in that order), no edit yet
+3. Sticker Room open on photo ①","1. Add a paid sticker
+2. Tap ✓
+3. Press system Back on the Premium IAP page",Step 3: Back in the Sticker Room with the sticker (same as closing the page),P3,"R-170, R-270","Spec silent on Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-240,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap 「Background」,"The Background Art Room opens on the current photo with the subject cut out: tabs 「Background」 and 「Template」, categories (「Favorites」, 「Trending」, 「Back to School」, 「Teens」 …), Brush and Eraser on the photo
+「All」 at the top right
+Bottom: ✕, ⊕, ✓",P1,"R-266, R-292","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-241,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1","1. Choose a background (not a stock photo) for photo 1
+2. Tap 「All」 and wait
+3. Tap photos 2 – 5 in turn","Step 2: Toast 「Applied to 11 photos」
+Step 3: Every photo has the same background behind its own subject (its own automatic cutout)",P1,"R-267, R-255","Ruling REQ-028 (Q-29 answered: the toast shows here too). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-242,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1","1. Choose a background
+2. Tap 「All」
+3. Watch the screen until every photo is done","A progress indicator or animation shows while the cutouts run
+No wait longer than 5 s without animation or 10 s with one (QA wait rule)
+The run records the total time for 12 photos",P2,"R-267, R-269","PM note 「⭐ waiting time?」 is open (Q-25). Evidence: screen recording of the whole wait. PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-243,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1","1. Choose a background
+2. With 「Eraser」 remove part of the subject on photo 1, with 「Brush」 add an area on photo 1
+3. Tap 「All」
+4. Look at photo 2","Step 4: Photo 2 has the background behind its own automatic cutout
+Step 4: None of photo 1's Brush / Eraser changes are copied",P2,R-267,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-244,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1","1. Open the 「Template」 tab and choose a template
+2. Tap 「All」
+3. Tap photos 2 – 4","Every photo has the same template, each with its own subject cut out",P1,R-266,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-245,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 10 photos of people and the two no-subject photos (fixtures.md) as photos 3 and 7, no edit yet
+3. Background Art Room open on photo 1","1. Choose a background
+2. Tap 「All」
+3. Look at the strip and at photos 3 and 7","Step 2: Toast 「2 photos skipped: no subject detected」
+Step 3: Thumbnails 3 and 7 carry a red !
+Step 3: Photos 3 and 7 are unchanged (no background)",P1,"R-269, R-293","RD feasibility of the skip still to be confirmed (D1-04). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-246,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1","1. Choose a stock photo background (Getty / iStock or Pexels)
+2. Tap 「All」
+3. Pull the app log","Step 2: Every photo gets the stock background
+Step 2: No upgrade dialog for Premium
+Step 3: The run records how the log counts the uses (assumed one per photo, 12)",P1,R-268,"「套 N 張算 N 次」: what is counted is not stated (Q-30). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-247,Background Art,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1","1. Choose a stock photo background
+2. Tap 「All」
+3. Close the dialog or page that opens
+4. Look at photos 1 and 2","Step 2: An upgrade dialog or the Premium paywall opens
+Step 4: Photo 2 has no background (nothing applied to the others)
+Step 4: The run records what photo 1 keeps",P1,"R-268, R-271","Blocked at 「All」, not at ✓ (DR-02c). Photo 1 afterwards: Q-32. PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-248,Background Art,"1. Free: 「set to subscriber」 off in the About debug dialog (fixtures.md)
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1","1. Choose a background that is not a stock photo and not marked as paid
+2. Tap 「All」
+3. Tap ✓","Step 2: Applied to every photo, no upgrade dialog
+Step 3: Back on the main screen, no IAP page",P2,"R-268, R-270","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-249,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1
+4. A background applied to all","1. Tap Undo
+2. Tap Redo
+3. Tap ✓","Step 1: The background is gone from every photo
+Step 2: Every photo has it again
+Step 3: Batch Edit Room main screen with the backgrounds",P2,"R-246, R-281","PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-250,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1",Tap ✕,"Returns to Batch Edit Room at once
+No Discard Dialog",P2,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-251,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1
+4. A background applied to all","1. Tap ✕
+2. Tap 「Discard」","Step 1: The Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」
+Step 2: Returns to Batch Edit Room with no background on any photo",P1,R-247,"PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-252,Background Art,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos of people (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Background Art Room open on photo 1
+4. A background chosen for photo 1",Press system Back,"Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」",P3,"R-170, R-247","Spec silent on system Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-113,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap Home,Goes straight to the Launcher with no dialog,P1,"R-034, R-141",
+TC-114,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Tap Replace photo,"Goes straight to the Photo Picker on 「Batch」 with the 12 photos still selected (numbers kept), no dialog",P1,"R-035, R-141",
+TC-115,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)",Tap Home,"The Discard Dialog opens: 「Discard changes?」, 「Your edits to these photos will be lost.」, 「Discard」, 「Keep Editing」",P1,"R-034, R-140, R-226",
+TC-116,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)
+3. Discard Dialog opened from Home",Tap 「Discard」,"Goes to the Launcher
+Nothing is saved",P1,R-034,
+TC-117,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)","1. Tap Replace photo
+2. Tap 「Discard」","The Photo Picker opens on 「Batch」 with the 12 photos still selected
+「Next」 opens Batch Edit Room with every photo unedited (photo 1 no longer Square)",P1,"R-035, R-227",
+TC-118,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)
+3. Discard Dialog open",Tap 「Keep Editing」,"Stays in Batch Edit Room
+Photo 1 is still Square and Undo still works",P1,"R-142, R-228",
+TC-119,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)
+3. Replace photo › 「Discard」 › Photo Picker on 「Batch」","Deselect 2 photos, select 3 new ones and tap 「Next」",Batch Edit Room opens with the new selection in its selection order,P2,"R-035, R-014",
+TC-120,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 3 photos, only AI Enhance done",Tap Home,The Discard Dialog appears (an Enhance counts as an edit),P2,R-141,Spec says 「做過編輯」; record if Enhance alone does not ask.
+TC-121,Leaving Batch Edit,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)",Kill the app from Recents and relaunch,"Batch Edit Room is not restored (no 「Continue editing?」 is stated for batch)
+Record what the app shows",P2,R-128,Spec states only the Enhance case (D1-05); record.
+TC-122,Save,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 20 photos, 5 edited, 15 unedited
+3. Note the gallery count",Tap Save,"「Saving k / 20」 and 「Please do not leave this page or quit the app.」 with a progress bar over the main screen
+The top bar is dimmed (no feedback button) and does not respond
+K counts up
+The Batch Save page opens only when all are saved",P1,"R-150, R-220",
+TC-123,Save,Saving in progress with 20 photos,Time from Save to the Batch Save page,"Record the time
+No stall longer than 10 s with the progress bar moving",P2,R-150,Rule 2 wait thresholds.
+TC-124,Save,Saving in progress,Press Home (background) for 10 s and return,Record: saving continues or resumes and ends on the Batch Save page with every photo saved,P2,R-150,Spec only asks the user not to leave; record.
+TC-125,Save,Batch of 20 just saved,Open the phone gallery,"20 new files dated now
+The 20 originals are still there unchanged",P1,R-151,
+TC-126,Save,"Batch of 20 (5 edited, 15 unedited) just saved",Count the new files,"All 20 input photos are saved as new files, the 15 unedited ones included",P1,R-152,
+TC-127,Save,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 12 photos, AI Enhance running",Tap Save,Save does not start before the enhance has finished,P2,R-122,
+TC-128,Batch Save page,Batch of 12 just saved,Look at the page,"A thumbnail grid of the 12 saved photos under the title 「Saved 12 photos」
+「‹」 top left, Home top right, 「Edit Next Batch」 fixed at the bottom
+No Video tab and no 「Turn it to video」",P1,"R-153, R-157, R-221","Ruling REQ-028 (Q-20 answered): 「Saved 12 photos」 (PM D1-07), not the Design's 「Save 12 photos」."
+TC-129,Batch Save page,Batch Save page with 12 photos,Tap a few thumbnails,Nothing opens (no full-screen viewer),P2,R-156,
+TC-130,Batch Save page,Batch Save page,Scroll to the bottom of the grid,「Edit Next Batch」 stays fixed at the bottom while the grid scrolls,P3,R-155,
+TC-131,Batch Save page,Batch Save page after saving an edited batch,Tap 「‹」,Returns to Batch Edit Room,P1,"R-154, R-222",Record whether the edits are still there and whether Save again creates another set of files (Q-14).
+TC-132,Batch Save page,Batch Save page,Tap Home,Goes to the Launcher,P1,"R-154, R-223",
+TC-133,Batch Save page,Batch Save page,Tap 「Edit Next Batch」,The Photo Picker opens on 「Batch」 with no photo selected,P1,"R-155, R-224",
+TC-134,Batch Save page,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 12 photos, photo 1 cropped to Square
+3. Saved
+4. Photo Picker opened by 「Edit Next Batch」",Tap 「‹」,"Returns to Batch Edit Room showing the edits as they were (photo 1 still Square), not the Launcher and not the Batch Save page",P1,"R-155, R-235",UI UX flow 2: day-1 follows the Android single Edit Room (iOS single goes to the Launcher today).
+TC-135,Batch Save page,"1. Signed in with a Free (non-Premium) account
+2. IAP flyer / ad frequency as on the test account",Save a batch of 5,"IAP flyers and ads appear as they do after a normal save (no extra, none dropped)",P3,R-158,
+TC-136,Batch Save page,"1. Signed in with a PhotoDirector Premium account
+2. The rating dialog trigger count from RD (n saves)",Save n batches of several photos each,"The rating dialog counts each batch as one save (it appears after n batches, not after n photos)",P3,R-158,needs: rating trigger count from RD.
+TC-137,Android Back,"Photo Picker from 「Edit」 on 「Batch」, 2 selected",Press system Back,Same as 「‹」: returns to the Launcher,P2,R-170,
+TC-138,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet",Press system Back,"Record: leaves to the Launcher (as Home) or the picker (as Replace photo), with no dialog",P1,R-170,Spec silent on Back here (Q-11).
+TC-139,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)",Press system Back,"The Discard Dialog appears (edits are not dropped silently)
+Record where 「Discard」 then leads",P1,"R-170, R-140",Spec silent (Q-11).
+TC-140,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Crop & Rotate room open on photo 1
+4. 3:2 applied to all",Press system Back,"Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」",P2,"R-170, R-085, R-247","Spec silent on system Back (Q-11); follows ✕, which asks first from the 1/M build (REQ-027)."
+TC-141,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Adjustment room open on photo 1
+4. Exposure +20 applied to all",Press system Back,"Same as ✕: the Discard Dialog opens: 「Discard changes?」, 「Changes made in this tool will be lost.」, 「Discard」, 「Keep Editing」",P2,"R-170, R-102, R-247","Spec silent on system Back (Q-11); follows ✕, which asks first from the 1/M build (REQ-027)."
+TC-142,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. AI Enhance page open on photo 1, no photo enhanced yet
+4. Enhance finished",Press system Back,Same as ✕: the Discard Dialog opens (「Discard changes?」),P2,"R-170, R-130","Ruling REQ-018 (Q-19 answered): with edits made, Back asks first."
+TC-143,Android Back,Batch enhance processing,Press system Back,"Processing is not interrupted or cancelled
+The screen stays under the mask",P1,"R-170, R-121, R-122",
+TC-144,Android Back,Confirm Dialog open,Press system Back,Same as 「Cancel」: the dialog closes and nothing is processed,P2,"R-170, R-137",
+TC-145,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos, photo 1 cropped to Square and back on the main screen (✓)
+3. Discard Dialog open",Press system Back,Same as 「Keep Editing」: stays in Batch Edit Room with the edits,P2,"R-170, R-142",Spec silent (Q-11).
+TC-146,Android Back,Saving in progress,Press system Back,"Saving is not interrupted
+The Batch Save page follows",P2,"R-170, R-150",Spec silent (Q-11).
+TC-147,Android Back,Batch Save page,Press system Back,Same as 「‹」: returns to Batch Edit Room,P2,"R-170, R-154",
+TC-148,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room with 12 photos, photo 1 cropped to Square
+3. Saved
+4. Photo Picker opened by 「Edit Next Batch」",Press system Back,"Same as 「‹」: returns to Batch Edit Room with the edits (photo 1 still Square), not the Batch Save page",P2,"R-170, R-155, R-235",
+TC-149,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with the Section 3 test set in this order: ① escalator 2:3 (1706×2559), ② 101 4:5 (1576×1970), ③ tea cup 1:1 (small), ④ seascape 16:9 (2730×1535)
+3. Crop & Rotate room open
+4. Pixel input open with the keyboard",Press system Back twice,"The first Back closes the keyboard
+The second closes the pixel input without applying a value",P3,"R-170, R-066",
+TC-256,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Delete mode open",Press system Back,Delete mode closes as with 「Done」 (record it if Back leaves the room),P3,"R-170, R-273","Spec silent on Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."
+TC-257,Android Back,"1. Signed in with a PhotoDirector Premium account
+2. Batch Edit Room open with 12 photos (Launcher 「Edit」 › 「Batch」), no edit yet
+3. Delete mode open
+4. Remove dialog open for photo 3",Press system Back,Same as 「Cancel」: the dialog closes and photo 3 stays,P3,"R-170, R-275","Spec silent on Back (Q-11). PM-only: no Design frame yet (Design 12:2321, read 2026-11-18). Phase 2 (27 1M, REQ-027): needs a 1/M build."

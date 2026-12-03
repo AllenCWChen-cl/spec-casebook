@@ -1,0 +1,38 @@
+# Native Heap PSS of com.cyberlink.photodirector (adb shell dumpsys meminfo com.cyberlink.photodirector), Samsung S23, PhotoDirector 20.19.5, Premium (debug subscriber)
+# Photo: 00PHDa_Testing_Material, woman in a red top (2560 px tall). Each Deblur run: Enhance > Deblur > Deblur (dialog) > wait 4 s > X (cancel)
+
+Run A, Deblur, fresh process:
+  Launcher after cold start ..... 77,020 KB
+  Edit Room with the photo ...... 149,207 KB
+  after  5 Deblur ............... 351,171 KB
+  after 10 Deblur ............... 432,683 KB
+  after 15 Deblur ............... 517,727 KB
+  after 20 Deblur ............... 621,271 KB
+  Edit Room closed, picker ...... 720,551 KB
+  Launcher +30 s ................ 633,443 KB
+  after am send-trim-memory RUNNING_CRITICAL ... 631,864 KB
+
+Run B, Filter (no AI), fresh process; each run: Enhance > Filter > tap Vlogger 05 > tap HDR 07 > X:
+  Edit Room with the photo ...... 145,724 KB
+  after  1 Filter ............... 224,416 KB
+  after  5 Filter ............... 273,296 KB
+  after 10 Filter ............... 302,608 KB
+  after 15 Filter ............... 353,136 KB
+  after 20 Filter ............... 452,896 KB
+  Launcher +30 s ................ 394,420 KB
+
+Run C, the same process as run B, Edit Room opened again, 50 Deblur:
+  start ....................... 453,048 KB
+  after 10 .................... 769,456 KB
+  after 20 .................... 938,912 KB
+  after 30 .................... 1,110,132 KB
+  after 40 .................... 1,247,720 KB
+  after 50 .................... 1,279,798 KB   (no crash, 50 of 50 Deblur succeeded)
+
+Thread count stays flat (203-234). Log lines of the kind seen throughout (89 by 10:40):
+2026-12-01 10:04:38.040 10819 10836 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x64b6
+2026-12-01 10:04:57.325 10819 10836 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x586a
+2026-12-01 10:06:03.951 10819 10836 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x8c6e
+2026-12-01 10:06:12.852 10819 10836 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x8aaa
+2026-12-01 10:06:21.313 10819 10836 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x88f6
+2026-12-01 10:06:35.996 10819 10836 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x8c4a

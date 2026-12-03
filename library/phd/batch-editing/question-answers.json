@@ -43,5 +43,137 @@
     "platform": "android",
     "status": "done",
     "resolution": "REQ-021: R-015, R-019, R-233; TC-009, TC-010, TC-150, TC-151 modified"
+  },
+  "Q-15": {
+    "question": "Where does the deeplink `phd://navigate/page?name=batch_edit` land (Photo Picker on 「Batch」?)? The 1/M overview (D0-04c, REQ-027) now says the Launcher shortcut opens the Picker on 「Batch」 (TC-022); the deeplink is still unstated. Assumption: the same; TC-152 records it. (R-022)",
+    "answer": "和捷徑一樣",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-022; TC-152 (deeplink lands on the Picker 「Batch」 tab)",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-18": {
+    "question": "PM (DR-06, also in the re-exported PDF) says the Adjustment room shows no AI Exposure; every Design Adjustment frame draws 「AI Exposure」 between 「Exposure」 and 「Contrast」. Which holds? Assumption (REQ-020, Design first): AI Exposure is shown, with its Android paid entry (KP-014); the rows record what the app shows. (R-090, TC-070, TC-172, TC-173)",
+    "answer": "單張才會出現ai exposure, batch的不會出現",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-090 (no AI Exposure in batch); TC-070, TC-172 modified, TC-173 removed",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-19": {
+    "question": "The Design's Discard Dialog frame over the AI Enhance page shows a credit pill 「100」 and a history icon at the top right, which batch AI Enhance does not otherwise draw. Does the page show a credit pill? Assumption: not asserted. (Whether ✕ / Back asks first is answered: REQ-018, R-130.)",
+    "answer": "不會出現credit",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-113 (no credit pill); TC-084",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-20": {
+    "question": "Batch Save page title: Design 「Save 12 photos」, PM 「Saved 12 photos」 (D1-07). Assumption: the Design copy. (R-153, TC-128)",
+    "answer": "Saved 12 photos",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-153 (「Saved N photos」); TC-128, TC-182",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-21": {
+    "question": "The Design adds a feedback button (speech bubble with !) to the Batch Edit Room top bar; PM lists only Home, Replace photo, Save and Setting. Is it in the batch room, and what does it open? Assumption: present; rows record what opens. (R-031, TC-024, TC-154)",
+    "answer": "這個feedback會開啟feedback page, 用來送feedback給我們, 他應該要出現",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-031 (feedback button present, opens the feedback page); TC-024, TC-154",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-22": {
+    "question": "The Design Crop & Rotate room has ‹ at the top left as well as ✕ at the bottom. Is ‹ the same as ✕ (drop the room's changes) or as ✓? Assumption: same as ✕; rows record it. (R-050, TC-155)",
+    "answer": "一樣",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-050 (‹ = ✕); TC-155",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-23": {
+    "question": "The Design draws ⓘ at the top left of the batch Adjustment room; PM does not mention it. Does it open the existing Adjustment help? Assumption: yes; the row records what opens. (R-239, TC-175)",
+    "answer": "會 就跟目前Adjustment一樣",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-239; TC-175",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-24": {
+    "question": "Filter thumbnails: the Spec - UI note says 「縮圖用 CMS load 的, 不用用戶自己的圖片」, the flow callout says 「縮圖一律用第 1 張預覽」. Which one? Assumption: the CMS images (the UI note). (R-263, TC-196)",
+    "answer": "用CMS的",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-263 (CMS thumbnails); TC-196",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-26": {
+    "question": "Removing photos: which photo becomes current when the current one is removed, and what happens near the smallest batch (2 → 1 photo)? Assumption: the next photo becomes current; the rows record it. (R-275, TC-183, TC-184)",
+    "answer": "換下一張",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-275 (next photo becomes current); TC-183",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-27": {
+    "question": "DR-03 names one shared Reset in each room, but not its reach: does Reset in the Filter room clear the current photo or every photo, and is it a history step? Assumption: none; TC-201 records it.",
+    "answer": "清除範圍還要再詢問，算一個歷史步驟",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "open",
+    "resolution": "REQ-028: R-246 (Reset is a history step); TC-201. Still open: what Reset clears (Q-27 reworded)",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-28": {
+    "question": "Only the Text Room is drawn: does the Text bubble room follow the same 「All」 rules? Assumption: yes. (R-248, R-252, TC-219)",
+    "answer": "一樣",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-248 (bubble room follows Text Room rules); TC-219",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
+  },
+  "Q-29": {
+    "question": "Background Art: the spec draws only the skipped toast. Does a plain 「All」 show 「Applied to N photos」 like the other rooms? Assumption: yes; TC-241 records it. (R-267)",
+    "answer": "會",
+    "by": "user",
+    "at": "2026-12-02T02:00:00.000Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-028: R-267 (toast shows); TC-241",
+    "draft": "20261202-100649",
+    "note": "Restored 2026-12-02 from requests.md REQ-028 after the working copy was reverted by mistake; original save time not kept."
   }
 }

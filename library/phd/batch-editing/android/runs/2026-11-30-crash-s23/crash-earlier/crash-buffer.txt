@@ -1,0 +1,46 @@
+--------- beginning of crash
+11-30 14:04:50.527 27054 21959 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x6c67ec7e0c in tid 21959 (DefaultDispatch), pid 27054 (k.photodirector)
+11-30 14:04:51.121 21974 21974 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-30 14:04:51.121 21974 21974 F DEBUG   : Build fingerprint: 'samsung/dm1qzhx/dm1q:16/BP4A.251205.006/S9110ZHS8FZH3:user/release-keys'
+11-30 14:04:51.121 21974 21974 F DEBUG   : Kernel Release: '5.15.189-android13-8-33413713-abS9110ZHS8FZH3'
+11-30 14:04:51.121 21974 21974 F DEBUG   : Revision: '14'
+11-30 14:04:51.121 21974 21974 F DEBUG   : ABI: 'arm64'
+11-30 14:04:51.121 21974 21974 F DEBUG   : Processor: '3'
+11-30 14:04:51.121 21974 21974 F DEBUG   : Timestamp: 2026-11-30 14:04:50.699561149+0800
+11-30 14:04:51.121 21974 21974 F DEBUG   : Process uptime: 255235s
+11-30 14:04:51.121 21974 21974 F DEBUG   : Executable: /system/bin/app_process64
+11-30 14:04:51.121 21974 21974 F DEBUG   : Cmdline: com.cyberlink.photodirector
+11-30 14:04:51.121 21974 21974 F DEBUG   : pid: 27054, tid: 21959, name: DefaultDispatch  >>> com.cyberlink.photodirector <<<
+11-30 14:04:51.121 21974 21974 F DEBUG   : uid: 13126
+11-30 14:04:51.121 21974 21974 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+11-30 14:04:51.121 21974 21974 F DEBUG   : pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+11-30 14:04:51.121 21974 21974 F DEBUG   : esr: 0000000082000007 (Instruction Abort Exception 0x20)
+11-30 14:04:51.122 21974 21974 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000006c67ec7e0c (read)
+11-30 14:04:51.122 21974 21974 F DEBUG   :     x0  0000000000000000  x1  0000000000000080  x2  0000000000000002  x3  0000000000000000
+11-30 14:04:51.122 21974 21974 F DEBUG   :     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000006c4fe007a8
+11-30 14:04:51.122 21974 21974 F DEBUG   :     x8  0000000000000062  x9  0000000000000002  x10 0000000000000000  x11 00000000fffffffe
+11-30 14:04:51.122 21974 21974 F DEBUG   :     x12 00000000ffffffff  x13 0000000000000000  x14 0000000024000000  x15 0000000001000000
+11-30 14:04:51.122 21974 21974 F DEBUG   :     x16 0000006c67fa1098  x17 00000071fbd8c7c0  x18 0000006c4e508000  x19 b400006c55b9a0ac
+11-30 14:04:51.122 21974 21974 F DEBUG   :     x20 0000000000000002  x21 b400006c55b9a0ac  x22 0000006c4fe014c0  x23 b400006c55b9a0a8
+11-30 14:04:51.122 21974 21974 F DEBUG   :     x24 0000000000000001  x25 0000006c4fe014a8  x26 0000000000404000  x27 0000006c4fa00000
+11-30 14:04:51.122 21974 21974 F DEBUG   :     x28 0000000000406000  x29 0000006c4fe01080
+11-30 14:04:51.122 21974 21974 F DEBUG   :     lr  0000006c67ec7e0c  sp  0000006c4fe01070  pc  0000006c67ec7e0c  pst 0000000000001000
+11-30 14:04:51.122 21974 21974 F DEBUG   :     esr 0000000082000007
+11-30 14:04:51.122 21974 21974 F DEBUG   : 1 total frames
+11-30 14:04:51.122 21974 21974 F DEBUG   : backtrace:
+11-30 14:04:51.122 21974 21974 F DEBUG   :       #00 pc 0000006c67ec7e0c  <unknown>
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: FATAL EXCEPTION: Instr: androidx.test.runner.AndroidJUnitRunner
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: Process: io.appium.uiautomator2.server, PID: 31055
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: java.lang.RuntimeException: Error while disconnecting UiAutomation@727110f[id=-1, displayId=0, flags=0]
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:460)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at android.app.Instrumentation.finish(Instrumentation.java:311)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at androidx.test.runner.MonitoringInstrumentation.finish(MonitoringInstrumentation.java:381)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at androidx.test.runner.AndroidJUnitRunner.finish(AndroidJUnitRunner.java:463)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:452)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2683)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: Caused by: android.os.DeadObjectException
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:670)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at android.app.IUiAutomationConnection$Stub$Proxy.disconnect(IUiAutomationConnection.java:568)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:458)
+11-30 14:40:08.593 31055 31068 E AndroidRuntime: 	... 5 more

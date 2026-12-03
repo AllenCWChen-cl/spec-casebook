@@ -1,0 +1,264 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-001,,,,Entry,Open the Collage room from the Launcher,"A Swipe Collage banner is shown at the top of the Collage room, under the layout filter tabs (「All」, 1–6) and above 「New」: 「Try Swipe Collage!」, 「Create the perfect year-end recap post.」, 「›」 and a collage picture",Not run,,,,
+TC-002,,,,Entry,"Leave the Collage room, then open it again; repeat after an app restart",The banner is still shown at the top every time the Collage room is entered,Not run,,,,
+TC-003,,,,Entry,Tap the Swipe Collage banner,"The Template Page titled 「Swipe Collage」 opens: a separate room with its own category tabs, not a category inside Collage",Not run,,,,
+TC-004,,,,Entry,Look through the Launcher (and its shortcuts / tool lists) for a Swipe Collage shortcut,There is no Launcher shortcut for Swipe Collage in this build; the only in-app entry is the Collage banner,Not run,,,,
+TC-005,,,,Entry,Open the deeplink (adb `am start -a android.intent.action.VIEW -d <link>`),"PhotoDirector opens on the Swipe Collage Template Page (waterfall), with the first category 「Year End」 selected",Not run,,,,
+TC-006,,,,Entry,Open the deeplink,"The Template Page opens with that category tab selected and scrolled into view, and its templates listed",Not run,,,,
+TC-007,,,,Entry,Open the deeplink,The Template Preview of that template opens directly (photo count / page count of that template),Not run,,,,
+TC-008,,,,Entry,"Tap 「‹」, then 「‹」 again",The first ‹ goes to the Template Page; the second goes to the Collage room (or the app's previous page),Not run,,,,
+TC-009,,,,Template Page,Look at the template list,Templates are laid out as a waterfall (staggered two-column list); the title is 「Swipe Collage」 with a 「‹」,Not run,,,,
+TC-010,,,,Template Page,Read the label under several template cards,"Each card shows only the photo count and the page count, e.g. 「6 photos · 3 pages」; no portrait / landscape label",Not run,,,,
+TC-011,,,,Template Page,Compare a card thumbnail with the first page in its Template Preview,The card thumbnail shows the template's first page,Not run,,,,
+TC-012,,,,Template Page,Read the category tabs,3 to 4 category tabs are shown; 「Year End」 is the first tab and is selected on entry,Not run,,,,
+TC-013,,,,Template Page,Tap each category tab in turn,Each tab is highlighted and the list shows that category's templates,Not run,,,,
+TC-014,,,,Template Page,Look for NEW tags on cards,Templates tagged NEW in the CMS show a 「NEW」 tag; untagged templates show none,Not run,,,,
+TC-015,,,,Template Page,Look at the cards of PRO templates,Each PRO template shows a PRO crown icon at the top right of its card; free templates show none,Not run,,,,
+TC-016,,,,Template Page,Swipe a card thumbnail to the right (horizontal swipe on the card) through all its pages,"The thumbnail shows that template's next pages one by one, every page of the template; the page dots on the card follow the page shown; the list does not scroll",Not run,,,,
+TC-017,,,,Template Page,Count the templates in all categories together,20 templates in total (Day 1); note duplicates across categories,Not run,,,,
+TC-018,,,,Template Page,"Set the app language in turn to Traditional Chinese and Japanese (East), then to English and German (West); after each change reopen the Template Page and swipe through every template page",Traditional Chinese and Japanese show the East thumbnail set; English and German show the West set (every page of that set),Not run,,,,
+TC-019,,,,Template Page,Tap 「‹」,Returns to the Collage room,Not run,,,,
+TC-020,,,,Template Page,Tap a template thumbnail,The Template Preview of that template opens,Not run,,,,
+TC-021,,,,Template Preview,Read the screen,"Title 「Template」 with 「‹」; under the image the page dots, the photo and page count (e.g. 「9 photos · 5 pages」) and the category (「Year End」); a 「Use Template」 button",Not run,,,,
+TC-022,,,,Template Preview,Swipe left and right on the preview,The preview moves one page per swipe; the page dots follow; the shown layout is the template's default layout with sample photos,Not run,,,,
+TC-023,,,,Template Preview,Tap 「‹」,Returns to the Template Page with the same category selected,Not run,,,,
+TC-024,,,,Template Preview,Tap 「Use Template」,The Canvas opens with the template's pages and layout; its empty frames show 「+」,Not run,,,,
+TC-025,,,,Template Preview,"Look at the preview, then tap 「Use Template」",The preview shows a 「PRO」 icon at the top right; Use Template opens the Canvas with no IAP page,Fail,defect,"20.19.5 (202612022136), Free (Set to subscriber OFF, Mine 'Upgrade to Premium!'), Test Server. Year-end Recap '10 photos · 1 page' card shows the crown (is_premium_imageview) on the Template page, but its Template Preview shows no PRO icon at the top right: screenshot and page source hold only top_back_btn, title 'Template', preview_pager, info texts, use_template_btn (no premium/pro element). Use Template opens the Canvas (Background/Layers/Ratio/Pages) with no IAP page. ISS-SWC2-11 reproduces.",screenshots/05-template-page-crown.png screenshots/06-tc025-template-preview-free.png screenshots/06-tc025-template-preview-free.xml screenshots/07-tc025-after-use-template.png,2026-12-03T02:19:09.264Z
+TC-026,,,,Canvas,Look at the Canvas,"No top bar. At the bottom: a tool bar 「Background」, 「Layers」, a round 「+」, 「Ratio」, 「Pages」, and under it ✕, ↶, ↷, ✓",Not run,,,,
+TC-027,,,,Canvas,"Pinch to zoom the view in and out, then scroll left and right across the pages",The view zooms freely and scrolls across all pages of the canvas,Not run,,,,
+TC-028,,,,Canvas,Look at every hole in the layout on every page,Each hole is a frame with a 「+」 (add image),Not run,,,,
+TC-029,,,,Canvas,"Tap the text element and change its content, colour and font","The text shows the new content, colour and font on the canvas",Not run,,,,
+TC-030,,,,Canvas,Drag a photo inside its frame to move its position (image focus),The photo moves inside its frame and stays where it was left,Not run,,,,
+TC-031,,,,Canvas,"1. Move a photo
+2. Flip a frame
+3. Change the background
+4. Add a sticker
+5. Tap ↶ (bottom row) four times
+6. Tap ↷ four times",Each ↶ undoes the last operation in reverse order; each ↷ redoes it,Not run,,,,
+TC-180,,,,Canvas,"1. Look at ↷
+2. Move a photo and flip a frame
+3. Tap ↶ once
+4. Look at ↷",Before any undo ↷ is unavailable; one ↶ undoes only the flip; ↷ is then available,Not run,,,,
+TC-032,,,,Canvas,Tap ✕ (bottom left),A 「Discard changes?」 dialog with 「Discard」 and 「Keep」 appears (same as Edit Room),Not run,,,,
+TC-033,,,,Canvas,Tap 「Keep」,The dialog closes; the Canvas keeps every edit,Not run,,,,
+TC-034,,,,Canvas,Tap 「Discard」,Returns to the Template Preview; opening Use Template again gives the untouched template,Not run,,,,
+TC-035,,,,Canvas,Tap ✕ (bottom left),The 「Discard changes?」 dialog appears (the spec asks first on every exit from the Canvas),Not run,,,,
+TC-036,,,,Canvas,"Force-stop PhotoDirector (adb `am force-stop`), relaunch it and open the Collage room › Swipe Collage",A 「Continue editing?」 dialog appears (copy and buttons as Edit Room),Not run,,,,
+TC-037,,,,Canvas,Choose to continue,"The Canvas reopens with the latest edits of that project (pages, photos, background)",Not run,,,,
+TC-038,,,,Canvas,Choose not to continue (the Edit Room dismiss button),The dialog closes and no project is restored; it does not appear again on the next entry,Not run,,,,
+TC-039,,,,Canvas,Relaunch PhotoDirector,"Only the latest edit (the most recent one) is offered for restoring, not both",Not run,,,,
+TC-040,,,,Photos,Tap 「+」 in an empty frame,"The photo picker opens (same as the Collage picker): 「‹」, tabs 「Photo」 / 「Stock」, albums 「Recents」 「Sample Photos」 「Favorites」 「Instagram」, the photo grid, and a tray reading 「Please select 3 photos to continue.」 with 「(0/3)」",Not run,,,,
+TC-041,,,,Photos,Select 2 photos,"The 2 photos are marked in the grid and appear as thumbnails in the tray, each with a ✕; the tray count reads 「(2/3)」",Not run,,,,
+TC-170,,,,Photos,Tap the ✕ on one thumbnail in the tray,That photo is deselected in the grid and leaves the tray; the count reads 「(1/3)」,Not run,,,,
+TC-171,,,,Photos,"1. Tap the 「Stock」 tab
+2. Select one stock photo
+3. Tap the tray ✓",Stock photos are listed; the stock photo fills an empty frame on the Canvas,Not run,,,,
+TC-042,,,,Photos,Try to select a 4th photo,No more than 3 can be selected (limit = empty frames); the tray count stays at 「(3/3)」,Not run,,,,
+TC-043,,,,Photos,Tap the orange ✓ in the tray,"Returns to the Canvas; the 2 photos fill empty frames in order (selection order into frames left→right, top→bottom); one frame keeps its 「+」",Not run,,,,
+TC-044,,,,Photos,"1. Tap 「+」 in an empty frame
+2. Select one photo
+3. Tap the tray ✓",The photo fills one empty frame,Not run,,,,
+TC-045,,,,Photos,Tap 「+」 in an empty frame and select photos until the picker stops,The tray allows 20 photos (count 「(n/20)」 or as the app words it); Android is not held to its default limit of 6,Not run,,,,
+TC-046,,,,Photos,"1. Tap 「+」 in an empty frame
+2. Select 7 photos
+3. Tap the tray ✓",7 photos can be selected (more than the Android default 6) and fill 7 frames,Not run,,,,
+TC-047,,,,Photos,Tap 「‹」 in the picker,Returns to the Canvas with nothing added,Not run,,,,
+TC-048,,,,Frame focus,Tap a filled frame,The frame is selected (「Frame selected」): orange outline with corner handles; floating Delete / Duplicate / Lock icons appear above it; the toolbar shows 「Opacity」 「Shadow」 「Flip H」 「Flip V」 「Duplicate」 「Lock」 「Delete」,Not run,,,,
+TC-049,,,,Frame focus,"Tap the frame again, then tap it once more","The second tap switches to image focus (「Image selected」, image toolbar); the third tap returns to frame focus",Not run,,,,
+TC-050,,,,Frame focus,Pinch / drag a corner to scale the frame,The frame scales and keeps its photo,Not run,,,,
+TC-051,,,,Frame focus,Tap the floating Delete icon,The whole frame (with its photo) is removed from the canvas,Not run,,,,
+TC-052,,,,Frame focus,Tap 「Delete」 on the frame toolbar,The whole frame is removed from the canvas,Not run,,,,
+TC-053,,,,Frame focus,"Tap the floating Duplicate icon, then 「Duplicate」 on the toolbar",Each tap adds a copy of the frame (same style and photo) on the canvas,Not run,,,,
+TC-054,,,,Frame focus,"Tap 「Flip H」, then 「Flip V」","The frame flips horizontally at once, then vertically at once",Not run,,,,
+TC-055,,,,Frame focus,"Tap 「Opacity」, move its control; tap 「Shadow」, move its control",Opacity and shadow of the frame change on the canvas (expected per TBD-1: the Collage room's Opacity / Shadow sliders),Not run,,,,
+TC-056,,,,Image focus,Look at the bottom bar and scroll it horizontally,"One horizontally scrolling bar: 「Replace」 「Horizontal Flip」 「Vertical Flip」 「Adjustments」 「Filter」 「Removal」 「AI Enhance」 「Lock」 「Delete」
+Removal and AI Enhance carry a 「PRO」 tag",Not run,,,,
+TC-057,,,,Image focus,"Tap 「Replace」, pick another photo",The picker opens; the chosen photo replaces the image in that frame,Not run,,,,
+TC-058,,,,Image focus,"Tap 「Flip H」, then 「Flip V」","The photo flips horizontally at once, then vertically at once, inside its frame",Not run,,,,
+TC-059,,,,Image focus,"Tap 「Adjust」, change a value, apply; tap 「Filter」, pick a filter, apply",Adjust and Filter open the same panels as the Collage room and the change shows on that photo only,Not run,,,,
+TC-060,,,,Image focus,Tap 「Delete」,"The photo is removed; the frame stays, empty, with its 「+」 add-image icon",Not run,,,,
+TC-061,,,,Image focus,"1. Tap 「Removal」
+2. Remove an object (e.g. 「Smart Select」, 「Remove」)
+3. Tap ✓ (apply)","The Object Removal room opens (「Smart Select」 / 「Manual」 / 「One-Tap」, 「Box」 / 「Circle」 / 「Swipe」, 「Remove」, ✕ / ✓); applying shows the IAP page 「PhotoDirector Premium」 with a ✕, and nothing is applied yet",Not run,,,,
+TC-062,,,,Image focus,"1. Tap 「Enhance」
+2. Run an enhance
+3. Tap ✓ (apply)","The AI Enhance room opens (「Standard」 / 「Advanced」, 「General」 「Portrait」 「Anime」 「Product」 「Scenery」 「Pets」 「Concert」, 「Enhance」, ✕ / ✓); applying shows the IAP page 「PhotoDirector Premium」",Not run,,,,
+TC-063,,,,Image focus,Tap ✕ on the IAP page,The IAP page closes (as the existing IAP page does); the photo on the Canvas is unchanged,Not run,,,,
+TC-064,,,,Image focus,"Tap 「Removal」, remove an object, tap ✓",No IAP page; returns to the Canvas and the result replaces that frame's photo,Not run,,,,
+TC-065,,,,Image focus,"Tap 「Enhance」, run an enhance, tap ✓",No IAP page; returns to the Canvas and the enhanced photo replaces that frame's photo,Not run,,,,
+TC-172,,,,Image focus,"1. Tap 「Enhance」
+2. Tap 「Advanced」
+3. Read the 「Enhance」 button and the top bar
+4. Tap 「Enhance」
+5. Tap ✓","Step 3: The top bar has no credit button
+Step 3: 「Enhance」 shows a price of 5 credits under 「Advanced」 (「Maximize detail and clarity with advanced AI.」)
+Step 5: The balance after ✓ is recorded",Not run,,,,
+TC-066,,,,Image focus,"Tap ↶, then ↷",↶ brings back the original photo; ↷ brings back the Removal result,Not run,,,,
+TC-067,,,,Image focus,"Apply a Removal and an Enhance result on the Canvas, then open the Gallery",No new image was saved to the album by Removal or Enhance,Not run,,,,
+TC-068,,,,Image focus,"Tap 「Removal」, make a change, tap ✕; repeat with 「Enhance」",Returns to the Canvas each time with the photo unchanged,Not run,,,,
+TC-069,,,,Swap and drag,"Long-press a photo, drag it onto another frame and release","While dragging, 「Long press & drag to swap」 is shown; on release the two photos swap frames",Not run,,,,
+TC-070,,,,Swap and drag,"Long-press the photo in one cell, drag it to another cell of the same frame and release",The two photos swap cells,Not run,,,,
+TC-071,,,,Swap and drag,"Long-press a photo in the multi-image frame, drag it onto the single-image frame",The two photos swap between the frames,Not run,,,,
+TC-072,,,,Swap and drag,"1. Open 「Pages」
+2. Hold the move button (↔) under page 1 and drag the page after page 2
+3. Tap ✓",Each element moves with the page holding its centre; the cross-page element moves with page 1 and still spans a page line afterwards,Not run,,,,
+TC-073,,,,Frame styles,Open the frame-style switch on the frame toolbar,"The 「Frame」 panel opens with square thumbnails, each labelled with its photo count (「1 photo」, 「3 photos」 …); dragging a frame onto another does not change its style",Not run,,,,
+TC-074,,,,Frame styles,Tap a 「3 photos」 frame,"The frame becomes the 3-cell frame; the photo is in the first cell (left→right, top→bottom); the other cells show 「+」",Not run,,,,
+TC-075,,,,Frame styles,Switch the frame to a 「1 photo」 style,Only A (the first photo) is kept; B and C are removed,Not run,,,,
+TC-076,,,,Frame styles,Switch the frame to a 2-cell style,A and B are kept in order; C and D are removed,Not run,,,,
+TC-077,,,,Frame styles,Switch it back to the 3-cell style,Only A comes back; the other cells show 「+」 (B and C are not restored),Not run,,,,
+TC-078,,,,Frame styles,Tap ↶,"The 3-cell frame comes back with A, B and C; ↷ removes them again",Not run,,,,
+TC-079,,,,Locks,Tap the floating Lock icon,The frame shows 「Frame locked」; floating icons become Delete / Duplicate / Unlock,Not run,,,,
+TC-080,,,,Locks,"Try to drag, rotate and scale the frame","The frame does not move, rotate or scale",Not run,,,,
+TC-081,,,,Locks,Tap each item of the toolbar (「Opacity」 「Shadow」 「Flip H」 「Flip V」 「Duplicate」 「Unlock」 「Delete」),"The toolbar is shown; only Duplicate, Unlock and Delete respond, the others are disabled",Not run,,,,
+TC-082,,,,Locks,"Tap the floating Duplicate, then the floating Delete",Duplicate adds a copy; Delete removes the frame (same as unlocked),Not run,,,,
+TC-083,,,,Locks,"Open 「Pages」, tap ••• on page 3 › 「Delete page」, tap ✓",Page 3 and the locked frame on it are deleted,Not run,,,,
+TC-084,,,,Locks,"Open 「Pages」, tap the bottom 「−」, tap ✓",The last page is removed with the locked frame on it,Not run,,,,
+TC-085,,,,Locks,Tap 「Lock」 on the image toolbar,The photo shows 「Image locked」; floating icons Delete / Duplicate / Unlock,Not run,,,,
+TC-086,,,,Locks,Try to drag and pinch-zoom the photo in its frame; long-press it to swap,The photo does not move or zoom,Not run,,,,
+TC-087,,,,Locks,Tap each item of the image toolbar,"One toolbar is shown; only 「Unlock」 and 「Delete」 respond, the others are disabled",Not run,,,,
+TC-088,,,,Locks,"Tap the floating Duplicate, then the floating Delete",Duplicate adds a copy; Delete empties the frame (「+」 shown),Not run,,,,
+TC-089,,,,Locks,Tap 「Unlock」 (floating and toolbar) on each,"Each returns to normal focus; drag, scale and every tool work again",Not run,,,,
+TC-090,,,,Background,Tap 「Background」,"The 「Background」 sheet opens with a collapse ⌄, tabs 「Solid」 and 「Texture」, ✕ and ✓ at the bottom; Solid shows a colour-wheel 「Custom color」 swatch first and 32 colour swatches; no gradients",Not run,,,,
+TC-091,,,,Background,Tap several swatches,"Each swatch becomes the canvas background at once, on every page",Not run,,,,
+TC-092,,,,Background,Tap 「Texture」 and tap a texture,The texture becomes the background and repeats seamlessly over every page (no seams at page lines),Not run,,,,
+TC-093,,,,Background,Look for PRO and NEW tags; apply a PRO texture,PRO textures carry a crown icon and NEW ones a 「NEW」 tag; a PRO texture can be applied without an IAP page,Not run,,,,
+TC-094,,,,Background,Tap the colour-wheel swatch (「Custom color」),"A picker opens with a saturation / brightness square, a hue bar and an eyedropper, 「Cancel」 and 「Done」 (same as the Text color picker)",Not run,,,,
+TC-095,,,,Background,"Tap the eyedropper, then a point on the photo",The picker takes the colour of that point,Not run,,,,
+TC-096,,,,Background,Tap 「Cancel」,The picker closes; the background keeps its previous colour,Not run,,,,
+TC-097,,,,Background,Tap 「Done」,The chosen colour becomes the background,Not run,,,,
+TC-098,,,,Background,Tap ✕,"The sheet closes and the applied background stays (TBD-4 proposal); if ✕ undoes the swatch, record it (Q-5)",Not run,,,,
+TC-173,,,,Background,Tap ✓,The sheet closes and the applied background stays on every page,Not run,,,,
+TC-099,,,,Add Layer,Tap the round 「+」 in the tool bar,"The Add Layer card opens above the tool bar with 「Image」 「Text」 「Sticker」 「Frame」 「Text Bubble」; no video, file, grid, shape or drawing option",Not run,,,,
+TC-100,,,,Add Layer,"1. Tap 「Image」
+2. Tap a photo",The Collage photo picker opens (the Design draws no selection tray); back on the Canvas the photo is added as a new single-image frame (TBD-5 proposal),Not run,,,,
+TC-101,,,,Add Layer,"1. Tap 「Text」
+2. Type 「Hello 2026」
+3. Tap ✓","The text editor opens: a bar with ✕, 「B」, 「I」, align left / centre / right and ✓ above a text field with ⓧ and the keyboard; ✓ closes the keyboard and the text is on the Canvas",Not run,,,,
+TC-174,,,,Add Layer,"1. Tap 「B」
+2. Tap 「I」
+3. Tap each alignment (left, centre, right)
+4. Tap ⓧ in the field
+5. Type 「Hi」 and tap ✓","The text turns bold, then italic, and follows each alignment; ⓧ empties the field; 「Hi」 is placed on the Canvas with the chosen style",Not run,,,,
+TC-175,,,,Add Layer,"1. Tap the text
+2. Tap the floating duplicate icon
+3. Tap the floating edit icon
+4. Tap ✕ in the editor
+5. Tap the floating delete icon
+6. Repeat steps 1–5 on the text bubble","A selected text or bubble shows a floating edit / duplicate / delete bar and a rotate handle; duplicate adds a copy, edit opens its editor, delete removes it",Not run,,,,
+TC-102,,,,Add Layer,Tap ✕ in the editor bar,The keyboard closes and no text is added,Not run,,,,
+TC-103,,,,Add Layer,"1. Tap 「Sticker」
+2. Tap another category tab
+3. Tap a sticker
+4. Tap ✓","The Sticker panel opens with category tabs such as 「Favorites」 and 「Trending」 and ✕ / ✓
+The panel has no store button, 「AI Sticker」 tab or 「More」 tile
+The sticker is added to the Canvas and stays after ✓",Not run,,,,
+TC-104,,,,Add Layer,"1. Tap 「Frame」
+2. Tap a thumbnail
+3. Tap ✓","The new Frame panel with square thumbnails (「1 photo」, 「3 photos」 …) and ✕ / ✓ opens; the tapped frame is added to the Canvas with empty 「+」 cells",Not run,,,,
+TC-105,,,,Add Layer,Look for NEW and PRO tags; add a PRO frame,NEW and PRO tags show on the thumbnails the CMS marks; the PRO frame is added without an IAP page,Not run,,,,
+TC-106,,,,Add Layer,"1. Tap 「Text Bubble」
+2. Tap a bubble style
+3. Tap ✓","The Text Bubble panel opens with bubble styles and ✕ / ✓ (no 「∅」 item)
+The bubble is added to the Canvas",Not run,,,,
+TC-107,,,,Add Layer,Close the card: tap the round 「+」 again (or outside the card),The card closes; nothing is added,Not run,,,,
+TC-108,,,,Layers,Tap 「Layers」,"The Layers list opens with a collapse ⌄ and ✕ / ✓; each layer shows its thumbnail on a transparency grid, ⋯ on the left and ≡ on the right",Not run,,,,
+TC-109,,,,Layers,Tap ⋯ on a layer,"A menu with 「Delete」 「Duplicate」 「Lock」, each with an icon",Not run,,,,
+TC-110,,,,Layers,"Use ⋯ › 「Duplicate」, then ⋯ › 「Delete」 on a layer",Duplicate adds a copy of the element; Delete removes it from the list and the canvas,Not run,,,,
+TC-111,,,,Layers,"Use ⋯ › 「Lock」 on a frame layer, then open ⋯ on it again",The element is locked on the canvas (locked behaviour); its menu now shows 「Unlock」,Not run,,,,
+TC-112,,,,Layers,Hold ≡ on a layer and drag it to another position,Per TBD-3 proposal the layer order changes (front / back on the canvas),Not run,,,,
+TC-113,,,,Layers,"1. Tap ✕
+2. Open 「Layers」 and make the change again
+3. Tap ✓","✕ closes the list and, per TBD-4, the change stays (record if it is undone, Q-5); ✓ closes it with the change kept",Not run,,,,
+TC-114,,,,Ratio,Tap 「Ratio」,"The Ratio bar opens with ✕ / ✓ and 「Custom」 「Original」 「Square」 「2:3」 「3:2」 「3:4」 and the rest of the bar (scroll it to the end), each with a crop-style icon; no AI Expand promotion",Not run,,,,
+TC-115,,,,Ratio,"Tap each ratio the bar offers in turn (「Custom」, 「Original」, 「Square」, 「2:3」, 「3:2」, 「3:4」 and any further)","Each fixed ratio gives every page that ratio: the page width (short side) stays, only the long side changes
+No frame is squashed or stretched (the canvas may resize from its centre and elements may move)
+「Original」 and 「Custom」: record what they do (Q-25)",Not run,,,,
+TC-116,,,,Ratio,Check the exported image's width and height,Width : height is 3 : 4 (short side as in R-100 / Q-8),Not run,,,,
+TC-117,,,,Ratio,Tap ✕,The sheet closes and the ratio stays (TBD-4 proposal); record if ✕ undoes it (Q-5),Not run,,,,
+TC-176,,,,Ratio,Tap ✓,The bar closes and every page keeps 3:2,Not run,,,,
+TC-118,,,,Pages,Tap 「Pages」,"Pages opens: the pages joined in one strip with only a thin line between them, a move button (↔) and ••• under each page and a 「+」 at the end of the strip; page 2 is selected and the small text reads 「Page 2 / 3」 above a − | + stepper; ✕ and ✓ at the bottom",Not run,,,,
+TC-119,,,,Pages,Tap the thumbnail of page 3; then try to tap or drag an element inside a thumbnail,Page 3 is selected (「Page 3 / 3」); elements cannot be edited here,Not run,,,,
+TC-120,,,,Pages,Tap the move button (↔) under a page without holding,Nothing happens,Not run,,,,
+TC-121,,,,Pages,"1. Hold the move button (↔) under page 1
+2. Drag it after page 3
+3. Release","While dragging the thumbnail is enlarged and translucent, 「Hold ≡ & drag to reorder」 shows and the others make room; on release page 1 is last",Not run,,,,
+TC-122,,,,Pages,Tap ••• under page 2 › 「Duplicate page」,A copy of page 2 is inserted right after page 2 (4 pages),Not run,,,,
+TC-123,,,,Pages,Tap ••• under page 2 › 「Delete page」,"Page 2 and everything on it is deleted at once, with no confirmation",Not run,,,,
+TC-124,,,,Pages,Tap the 「+」 at the end of the page strip,A new page is added at the end and the strip scrolls to it (4 pages),Not run,,,,
+TC-125,,,,Pages,"1. Tap the stepper 「+」
+2. Tap the stepper 「−」",「+」 adds a page at the end and scrolls to it; 「−」 removes the last page,Not run,,,,
+TC-126,,,,Pages,"1. Tap the stepper 「+」 once
+2. Try the strip 「+」, the stepper 「+」 and ••• › 「Duplicate page」","The 10th page is added (「Page n / 10」); after that the strip +, the stepper + and Duplicate page are greyed and do nothing",Not run,,,,
+TC-127,,,,Pages,"1. Tap the stepper 「−」
+2. Try 「−」 again and ••• › 「Delete page」",One page is left (「Page 1 / 1」); then the stepper − is greyed and − and Delete page do nothing,Not run,,,,
+TC-128,,,,Pages,Look for undo / redo,Pages has no ↶ / ↷,Not run,,,,
+TC-129,,,,Pages,Tap ✓,"Returns to the Canvas with the new page order, showing the selected page",Not run,,,,
+TC-130,,,,Pages,Tap ✕,Returns to the Canvas with no dialog,Not run,,,,
+TC-131,,,,Pages,Tap ✕,A 「Discard changes?」 dialog with 「Discard」 and 「Keep」 appears,Not run,,,,
+TC-132,,,,Pages,Tap 「Keep」,The dialog closes; Pages still shows the changes,Not run,,,,
+TC-133,,,,Pages,Tap 「Discard」,Returns to the Canvas; every page change of this visit is dropped,Not run,,,,
+TC-134,,,,Pages,Tap ↶ on the Canvas,Record whether ↶ reverts the page change,Not run,,,,
+TC-135,,,,Pages,"Open Pages, delete page 3, tap ✓",Per TBD-6 proposal the whole element is deleted,Not run,,,,
+TC-136,,,,Export,Tap ✓ (bottom right),"The 「Save & Share」 page opens (「‹」): 「5 images in this set」, 「Swipe to view」, the first image with 「1/5」 and page dots, 「Save」, 「Save this image only」 and 「Share to」; nothing is saved yet",Not run,,,,
+TC-177,,,,Export,"1. Swipe the preview left four times
+2. Swipe it right once","The preview moves one image per swipe through all 5 pages in order; the counter reads 「2/5」 … 「5/5」, then 「4/5」, and the dots follow",Not run,,,,
+TC-137,,,,Export,"1. Tap 「Save」
+2. Open the Gallery › 「PhotoDirector」 album","5 new images, one per page in page order, all saved together; each matches its page in the Save & Share preview and on the Canvas",Not run,,,,
+TC-178,,,,Export,"1. Swipe to image 3 (「3/5」)
+2. Tap 「Save this image only」
+3. Open the Gallery › 「PhotoDirector」 album",Exactly one new image is saved: page 3,Not run,,,,
+TC-179,,,,Export,Tap ✓ (Export),"「Save & Share」 shows the single image, 「Save」, 「Share to」 and 「You might also like」 (other features); no 「images in this set」 line, counter or 「Save this image only」",Not run,,,,
+TC-138,,,,Export,Open each exported image full size,No watermark on any image,Not run,,,,
+TC-139,,,,Export,"1. Export (✓) and tap 「Save」 with the lowest setting
+2. Export and 「Save」 the same canvas with the highest setting
+3. Check both images' pixel sizes",The long side of each image follows the Image Quality setting,Not run,,,,
+TC-140,,,,Export,Open My AI Artwork,The exported collage is not listed there,Not run,,,,
+TC-141,,,,Export,Tap 「Instagram」 under 「Share to」,Instagram opens with all exported images when it accepts several; otherwise Instagram just opens,Not run,,,,
+TC-142,,,,Export,Tap 「Facebook」 under 「Share to」,Facebook opens with all exported images when it accepts several; otherwise Facebook just opens,Not run,,,,
+TC-143,,,,Export,Scroll the 「Share to」 row to its end and tap 「More」,"The Android share sheet opens with all exported images; if the row has no 「More」, record the targets it offers",Not run,,,,
+TC-181,,,,Export,Tap 「Twitter」 under 「Share to」,Twitter opens with all exported images when it accepts several; otherwise it just opens,Not run,,,,
+TC-182,,,,Export,Tap 「Line」 under 「Share to」,LINE opens with all exported images when it accepts several; otherwise it just opens,Not run,,,,
+TC-183,,,,Export,Tap 「Tiktok」 under 「Share to」,TikTok opens with all exported images when it accepts several; otherwise it just opens,Not run,,,,
+TC-144,,,,Export,Tap 「‹」,Returns to the Canvas with every edit kept,Not run,,,,
+TC-145,,,,Monetization,"1. Tap ✓
+2. Tap 「Save」
+3. Tap 「‹」 back to the Canvas
+4. Repeat steps 1–3 twice more",The first two saves go through with no IAP page; the 3rd save shows the IAP page (「PhotoDirector Premium」),Not run,,,,
+TC-146,,,,Monetization,"1. Export (✓, 「Save」) the 10-page canvas twice
+2. Export the 1-page canvas once","The IAP page comes at the 3rd export, not earlier: images are not counted",Not run,,,,
+TC-147,,,,Monetization,"Export (✓, 「Save」) a free-content canvas 4 times",No IAP page at any export,Not run,,,,
+TC-148,,,,Monetization,Wait on the Save & Share page and return to the Canvas,No rating dialog appears,Not run,,,,
+TC-149,,,,Monetization,Tap ✓ (Export),The IAP page with 「Paid style applied」 appears before anything is saved,Not run,,,,
+TC-150,,,,Monetization,Tap ✓ (Export),The IAP page with 「Paid style applied」 appears before anything is saved,Not run,,,,
+TC-151,,,,Monetization,Tap ✓ (Export),The IAP page with 「Paid style applied」 appears before anything is saved,Not run,,,,
+TC-152,,,,Monetization,Tap ✕,The IAP page closes (as the existing IAP page); nothing is saved; the Canvas keeps its edits,Not run,,,,
+TC-153,,,,Monetization,"1. Tap ✓ (Export)
+2. Tap 「Save」",No IAP page; the images are saved,Not run,,,,
+TC-154,,,,Monetization,"1. Tap ✓ (Export)
+2. Tap 「Save」","No 「Paid style applied」 IAP page: Removal / Enhance are gated in their rooms, not here; the images save",Not run,,,,
+TC-155,,,,Monetization,Go through a full journey: template → photos → Removal (Premium) → ✓ → 「Save」,No credits are charged at any step; the IAP page offers only the existing plans (no new SKU),Not run,,,,
+TC-156,,,,Android Back,Press system Back,Same as 「‹」: returns to the Collage room,Not run,,,,
+TC-157,,,,Android Back,Press system Back,Same as 「‹」: returns to the Template Page,Not run,,,,
+TC-158,,,,Android Back,Press system Back,Same as ✕: the 「Discard changes?」 dialog appears,Not run,,,,
+TC-159,,,,Android Back,Press system Back,The dialog closes and the Canvas keeps its edits (as Keep),Not run,,,,
+TC-160,,,,Android Back,Press system Back,"Record: the focus clears, or the Discard dialog appears",Not run,,,,
+TC-161,,,,Android Back,Press system Back,Returns to the Canvas with nothing added (as the picker 「‹」),Not run,,,,
+TC-162,,,,Android Back,Press system Back on each sheet,The sheet closes like its ✕; applied changes stay,Not run,,,,
+TC-163,,,,Android Back,Press system Back,The picker closes like 「Cancel」 (colour not applied),Not run,,,,
+TC-164,,,,Android Back,Press system Back twice,The first Back closes the keyboard; the second closes the text editor like ✕,Not run,,,,
+TC-184,,,,Android Back,Press system Back,The card closes and nothing is added; the Canvas stays (no Discard dialog yet),Not run,,,,
+TC-165,,,,Android Back,Press system Back,Same as ✕: the 「Discard changes?」 dialog appears,Not run,,,,
+TC-166,,,,Android Back,Press system Back,Same as ✕: returns to the Canvas with no dialog,Not run,,,,
+TC-167,,,,Android Back,Press system Back,"Same as ✕: returns to the Canvas, nothing applied",Not run,,,,
+TC-185,,,,Android Back,Press system Back,"Same as ✕: returns to the Canvas, nothing applied",Not run,,,,
+TC-168,,,,Android Back,Press system Back,Same as the IAP page ✕,Not run,,,,
+TC-169,,,,Android Back,Press system Back,Same as 「‹」: returns to the Canvas with the edits kept,Not run,,,,
+TC-186,,,,Appearance,"1. Open Collage › the Swipe Collage banner
+2. Open a template and 「Use Template」
+3. Open each sheet (Background, Layers, Ratio, Pages)
+4. Export with ✓","Every screen shows the Design's dark version (dark backgrounds, light icons and text, the dark canvas icon buttons), all text legible",Not run,,,,
+TC-187,,,,Appearance,"1. Open Collage › the Swipe Collage banner
+2. Open a template and 「Use Template」
+3. Open each sheet (Background, Layers, Ratio, Pages)
+4. Export with ✓","Every screen shows the Design's light version, all text legible",Not run,,,,

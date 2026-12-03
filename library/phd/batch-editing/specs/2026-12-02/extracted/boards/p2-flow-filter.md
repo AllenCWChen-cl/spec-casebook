@@ -1,0 +1,47 @@
+# p2-flow-filter — Figma text layer (PM page 584:2617, 594:1047/p2-flow-filter)
+
+Written from the figma-pm inventory read of 2026-12-02 (no OCR); y / x relative to the board top-left.
+
+20	60	Flow: Filter
+96	60	點 Filter
+96	490	縮圖一律用第 1 張預覽
+96	920	按 All 套同一濾鏡＋強度
+155	87	9:41	[phone]
+156	516	9:41	[phone]
+156	946	9:41	[phone]
+204	832	All	[phone]
+204	1262	All	[phone]
+666	1048	Applied to 19 photos	[phone]
+770	830	33	[phone]
+770	1260	33	[phone]
+799	505	Trending	[phone]
+799	575	Pure	[phone]
+799	631	Warm	[phone]
+799	694	Vintage	[phone]
+799	768	Life	[phone]
+799	819	Nature	[phone]
+799	935	Trending	[phone]
+799	1005	Pure	[phone]
+799	1061	Warm	[phone]
+799	1124	Vintage	[phone]
+799	1198	Life	[phone]
+799	1249	Nature	[phone]
+839	522	✦	[phone]
+839	952	✦	[phone]
+878	502	Custom Filter	[phone]
+878	593	Lomo	[phone]
+878	661	Artistic	[phone]
+878	736	Warm	[phone]
+878	811	B&W	[phone]
+878	932	Custom Filter	[phone]
+878	1023	Lomo	[phone]
+878	1091	Artistic	[phone]
+878	1166	Warm	[phone]
+878	1241	B&W	[phone]
+944	63	Crop & Rotate	[phone]
+944	117	Adjustment	[phone]
+944	172	AI Enhance	[phone]
+944	226	Filter	[phone]
+944	280	Text	[phone]
+944	335	Sticker	[phone]
+944	389	Background	[phone]

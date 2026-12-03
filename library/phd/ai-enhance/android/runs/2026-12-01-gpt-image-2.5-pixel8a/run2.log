@@ -1,0 +1,48 @@
+[Advanced/Anime] try1 done 37.7s credit 1533->1527 btn=Enhanced
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {"effect":"ImageToImageProcess","style_id":"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst","batch_size":1,"params":{"mode":"anime","source_images":["s3:@ap-northeas
+    I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{"generate_status":"succeed"}
+    I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+[Advanced/Product] try1 done 41.4s credit 1527->1521 btn=Enhanced
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PRODUCT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PRODUCT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {"effect":"ImageToImageProcess","style_id":"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst","batch_size":1,"params":{"mode":"product","source_images":["s3:@ap-northe
+    I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{"generate_status":"succeed"}
+    I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PRODUCT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PRODUCT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+[Advanced/Scenery] try1 done 30.5s credit 1521->1515 btn=Enhanced
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: SCENERY, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: SCENERY, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {"effect":"ImageToImageProcess","style_id":"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst","batch_size":1,"params":{"mode":"scene","source_images":["s3:@ap-northeas
+    I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{"generate_status":"succeed"}
+    I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: SCENERY, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: SCENERY, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+[Advanced/Pets] try1 done 36.0s credit 1515->1509 btn=Enhanced
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PETS, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PETS, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {"effect":"ImageToImageProcess","style_id":"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst","batch_size":1,"params":{"mode":"pets","source_images":["s3:@ap-northeast
+    I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{"generate_status":"succeed"}
+    I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PETS, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PETS, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+[Advanced/Concert] try1 done 35.9s credit 1509->1503 btn=Enhanced
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: CONCERT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: CONCERT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {"effect":"ImageToImageProcess","style_id":"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst","batch_size":1,"params":{"mode":"concerts","source_images":["s3:@ap-north
+    I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{"generate_status":"succeed"}
+    I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{"subscription_plan":"paid","generate_status":"succeed"}
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: CONCERT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+    D/AIEnhanceViewModel(16465): [advancedActionId] scenario: CONCERT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst
+ALL DONE
+[Standard/Portrait] try1 done 12.5s credit 1503->1503 btn=Enhanced
+ALL DONE

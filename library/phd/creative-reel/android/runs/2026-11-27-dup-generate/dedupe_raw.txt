@@ -1,0 +1,49 @@
+== Reel_Creator
+PHA262026P0157    Assigned        2    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIFound] Cinematic_Reel_Creator: Entry from Edit Room does not carry the edi
+PHA262026P0156    NewCreated      3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIFound] Cinematic_Reel_Creator: Artwork tile stays Processing after the ree
+PHA262026P0155    Assigned        3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIFound] Cinematic_Reel_Creator: System Back is ignored on the video editor 
+PHA262026P0154    NewCreated      3    PM         202611231  WILLY_WU        PHD-A 20.19.0 - [AIFound] Cinematic_Reel_Creator: Full-body person photos rejected while a no
+PHA262026P0153    Assigned        3    RD         202611231  WILLY_WU        PHD-A 20.19.0 - [AIFound][UX] Cinematic_Reel_Creator: Photo rejected after Next shows only a 
+PHA262026P0140    Assigned        3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Reel_Creator: 「Don’t keep activities」: 「Next」 in the pick
+PHA262026P0139    Propose Wont F  2    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Reel_Creator: Micro Cinema reel is 1176 × 1760, not 9:16
+PHA262026P0138    Close           2    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Reel_Creator: Wi-Fi lost during upload: 70 charged, 「Credits refu
+PHA262026P0137    Assigned        3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Reel_Creator: Creative card shows 「Almost Done」 at once, no rem
+PHA262026P0136    Assigned        3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Reel_Creator: 「Use Template」, 「Your photos」 and Import 
+PHA262026P0135    Close           3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Reel_Creator: Confirm page: count below min (14/40) is not red
+PHA262026P0134    Close           3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Reel_Creator: Confirm page: no 「9:16」 ratio and no reorder 
+PHA262026P0133    Close           2    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Reel_Creator: Photo picker Import: imported photos unticked; tappin
+PHA262026P0132    Close           3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent] Reel_Creator: Photo picker: imported count out of range shows no re
+PHA262026P0131    RDResolved      3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Reel_Creator: Launcher shortcut and AI Videos card still read �
+PHA262026P0130    Close           1    RD         202611132  WILLY_WU        PHD-A 20.19.0 - Reel_Creator: The APP crashes after tapping the [Import] button
+PHA262026P0129    Close           2    RD         202611132  WILLY_WU        PHD-A 20.19.0 - [UX]Reel_Creator: The mask is not covering the preview below the [Use Templat
+PHA262026-0399    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - [ATFound]Cinematic_Reel_Creator: There is no [Edit] button in the bottom bar 
+PHA262026-0382    Close           2    RD         202608241  WILLY_WU        PHD-A 20.16.0 - [AIFound]Cinematic_Reel_Creator: The original photo instead of the edited pho
+PHA262026-0373    Close           2    RD         202608141  WILLY_WU        PHD-A 20.16.0 - Cinematic_Reel_Creator: The system notification showing no text and showing "
+PHA262026-0366    Close           2    RD         202608141  WILLY_WU        PHD-A 20.16.0 - Cinematic_Reel_Creator: The resolution of the sample images in template is ve
+
+21 bug(s)
+== Reel Creator
+PHA262026P0131    RDResolved      3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Reel_Creator: Launcher shortcut and AI Videos card still read �
+
+1 bug(s)
+== Cinematic Reel
+PHA262026P0131    RDResolved      3    RD         202611181  WILLY_WU        PHD-A 20.19.0 - [AIAgent][UI] Reel_Creator: Launcher shortcut and AI Videos card still read �
+
+1 bug(s)
+== celebrity
+
+0 bug(s)
+== CELEBRITY
+
+0 bug(s)
+== Generate again
+
+0 bug(s)
+== charged twice
+
+0 bug(s)
+== duplicate
+PHA262026P0031    Propose Wont F  2    RD         202610222  ALBERT_CHANG    PHD-A 20.18.0 - [Quality]AI_haircolor: Face line is changed after hair color process and caus
+PHA262026-0445    Close           3    RD         202610011  ALBERT_CHANG    PHD-A 20.17.0- [UX]Video_Editing: Duplicated [layer up/down] buttons on UI
+
+2 bug(s)

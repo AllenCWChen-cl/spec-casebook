@@ -1,0 +1,25 @@
+# AI Denoise processing time, Samsung S23, PhotoDirector 20.19.5. Each round starts from a fresh app process (force-stopped and relaunched).
+# Round 1 (pid 547): runs 1-4 back to back, run 5 after 100 s idle (AP temperature 45.0 -> 36.5 C, thermal status 0).
+2026-12-01 10:55:11.243   547  1335 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 7543 ms, w = 1279, h = 1920
+2026-12-01 10:55:33.211   547  1335 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 9559 ms, w = 1279, h = 1920
+2026-12-01 10:55:55.242   547  1335 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11550 ms, w = 1279, h = 1920
+2026-12-01 10:56:15.868   547  1335 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 12134 ms, w = 1279, h = 1920
+2026-12-01 10:58:23.167   547  1335 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11330 ms, w = 1279, h = 1920
+# Round 2 (pid 2641): runs 1-4 back to back
+2026-12-01 10:59:24.860  2641  4259 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 7402 ms, w = 1279, h = 1920
+2026-12-01 10:59:52.381  2641  4259 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 8764 ms, w = 1279, h = 1920
+2026-12-01 11:00:18.755  2641  4259 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 9561 ms, w = 1279, h = 1920
+2026-12-01 11:00:46.037  2641  4259 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11546 ms, w = 1279, h = 1920
+# Round 0 (pid 14788, first session): 5 runs
+2026-12-01 10:17:30.714 14788 15287 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 7112 ms, w = 1279, h = 1920
+2026-12-01 10:17:56.196 14788 15287 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 8498 ms, w = 1279, h = 1920
+2026-12-01 10:18:15.199 14788 15287 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11408 ms, w = 1279, h = 1920
+2026-12-01 10:18:39.164 14788 15287 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11394 ms, w = 1279, h = 1920
+2026-12-01 10:19:03.544 14788 15287 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11837 ms, w = 1279, h = 1920
+# For comparison, AI Deblur in one process (pid 28753, 50 runs): no slowdown
+2026-12-01 10:47:39.336 28753 30482 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1217 ms, w=1706, h=2560
+2026-12-01 10:48:53.849 28753 30482 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1193 ms, w=1706, h=2560
+2026-12-01 10:50:15.092 28753 30482 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1195 ms, w=1706, h=2560
+2026-12-01 10:51:36.364 28753 30482 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1224 ms, w=1706, h=2560
+2026-12-01 10:52:57.213 28753 30482 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1144 ms, w=1706, h=2560
+2026-12-01 10:54:18.246 28753 30482 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1188 ms, w=1706, h=2560

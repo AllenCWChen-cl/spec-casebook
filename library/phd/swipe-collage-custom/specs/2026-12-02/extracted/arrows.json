@@ -1,0 +1,89 @@
+{
+  "arrows": [
+    {
+      "arrow": "pm1-tap",
+      "node": "2876-4",
+      "edge": "Template Page 「Custom my canvas」 → Canvas · custom 1:1 white",
+      "expected": "The canvas opens directly (R-011)",
+      "how": "drawn as the text 「tap →」 between the two phones of pm-1-custom-entry, no vector; listed by hand (reading-the-spec.md, Figma-only spec)"
+    },
+    {
+      "arrow": "2888-188",
+      "node": "2888-188",
+      "edge": "Template cutout slot → slot with auto cutout done",
+      "expected": "The chosen photo is cut out automatically into the slot (R-036)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2879-16",
+      "node": "2879-16",
+      "edge": "image focus → Adjust / Filter / Cutout panel in this room",
+      "expected": "The panel opens at the bottom of this room (R-047)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2879-18",
+      "node": "2879-18",
+      "edge": "Panel ✓ / ✕ → image focus",
+      "expected": "Back to image focus with the result applied or discarded (R-048)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2879-22",
+      "node": "2879-22",
+      "edge": "image focus → old Adjust / Filter / Cutout room (crossed out)",
+      "expected": "No longer happens (R-046)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2879-58",
+      "node": "2879-58",
+      "edge": "image focus Removal / Enhance → alpha check",
+      "expected": "The image is checked for transparency (R-057)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2879-59",
+      "node": "2879-59",
+      "edge": "alpha check: no / ticked today → Removal / Enhance room",
+      "expected": "The room opens directly (R-058)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2879-61",
+      "node": "2879-61",
+      "edge": "alpha check: yes → Alpha dialog",
+      "expected": "The transparency dialog appears (R-059)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2879-63",
+      "node": "2879-63",
+      "edge": "Alpha dialog Continue → Removal / Enhance room",
+      "expected": "The room opens (R-060)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2879-65",
+      "node": "2879-65",
+      "edge": "Alpha dialog Cancel → stay on canvas",
+      "expected": "The canvas stays (R-061)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2880-303",
+      "node": "2880-303",
+      "edge": "Empty frame tap → Photo Picker",
+      "expected": "The Photo Picker opens directly (R-023)",
+      "source": "figma-inventory"
+    },
+    {
+      "arrow": "2880-305",
+      "node": "2880-305",
+      "edge": "Empty frame long press → frame select",
+      "expected": "Frame select (R-024)",
+      "source": "figma-inventory"
+    }
+  ],
+  "count": 12
+}

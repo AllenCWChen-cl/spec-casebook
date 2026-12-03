@@ -1,0 +1,15 @@
+PhotoDirector Android 20.19.5 (90201950), Google Pixel 8a / Android 16 — logcat excerpt, Swipe Collage.
+Credit balance lines around Removal (R2-c 17:54: 2000 → 1998), Advanced Enhance (17:57: 1998 → 1992) and the journey's Removal (R2-f 19:15: 1992 → 1990).
+Times are the phone's (CST); lines cut at 220 characters.
+
+2026-12-02 17:53:53.316 14136 19274 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=2000, data=[BonusItem(remainCredit=2000, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 17:54:04.376 14136 19274 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1998, data=[BonusItem(remainCredit=1998, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 17:57:06.166 14136 19274 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1998, data=[BonusItem(remainCredit=1998, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 17:57:07.926 14136 19274 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1992, data=[BonusItem(remainCredit=1992, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 17:57:45.900 14136 18420 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1992, data=[BonusItem(remainCredit=1992, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 19:13:44.097 14136 29558 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1992, data=[BonusItem(remainCredit=1992, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 19:13:47.923 14136 29661 D a       : getCreditHistory, gGetMemberUsageResponse: GGetMemberUsageResponse(totalRecord=3, categoryList=[], data=[RecordItem(creditUsage=-6, featureId=PhotoEnhanceV2, unit=1, action
+2026-12-02 19:14:34.425 14136 29925 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1992, data=[BonusItem(remainCredit=1992, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 19:15:05.443 14136 30093 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1992, data=[BonusItem(remainCredit=1992, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 19:15:17.623 14136 30093 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1990, data=[BonusItem(remainCredit=1990, category=purchase, eventId=purchase_cp2000, s
+2026-12-02 19:17:05.624 14136 30093 D a       : getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=1990, data=[BonusItem(remainCredit=1990, category=purchase, eventId=purchase_cp2000, s

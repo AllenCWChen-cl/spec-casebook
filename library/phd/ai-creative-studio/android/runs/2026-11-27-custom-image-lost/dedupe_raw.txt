@@ -1,0 +1,49 @@
+== Creative_Studio
+PHA262026P0002    Close           3    RD         202610141  WILLY_WU        PHD-A 20.18.0 - [AIAgent] AI_Exposure: Credit Detail shows AI Creative Studio instead of AI Exposure.
+PHA262026-0459    Close           3    RD         202610141  WILLY_WU        PHD-A 20.18.0 - [AIAgent] AI_Exposure: The generated AI Exposure artwork is displayed under AI Creative Studio instead of AI Exposure
+PHA262026-0453    Close           2    RD         202610021  ALBERT_CHANG    PHD-A 20.17.0- [MUI]AI_creative_Studio: "Sensitive content" mask UI and warning dialog are not localized
+PHA262026-0359    Close           2    RD         202608071  WILLY_WU        PHD-A 20.15.0 - [AIFound]AI_Creative_Studio: The text shows "videos" instead of "images" in My Prompts
+PHA262026-0358    Close           1    RD         202608051  WILLY_WU        PHD-A 20.15.0 - AI_Creative_Studio: The APP crashes after selecting a style
+PHA262026-0330    Close           2    RD         202607130  WILLY_WU        PHD-A 20.15.0 - AI_Creative_Studio: The model's name is showing "Nana Banana" instead of "Nano Banana"
+PHA262026-0327    Close           2    RD         202607031  WILLY_WU        PHD-A 20.15.0 - [Fold7]AI_Creative_Studio: The bottom part of the prompt area is truncated
+PHA262026-0308    Close           2    RD         202606181  WILLY_WU        PHD-A 20.14.0 - [UX]AI_Creative_Studio: The selected category is not related to the selected style
+PHA262026-0257    Close           2    RD         202604241  WILLY_WU        PHD-A 20.13.0 - [CS]AI_Creative_Studio: The text limit of prompt area is 600 instead of 5000
+PHA262026-0153    Close           2    RD         202603111  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: The categories are not showing after tapping the [Don't show again] checkbox
+PHA262026-0126    Close           2    RD         202602261  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: The keyboard is not closed after tapping the [My Prompts] button
+PHA262026-0125    Close           1    RD         202602261  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: The APP crashes after selecting photos, moving the APP to background and re-launching the APP
+PHA262026-0124    Close           2    RD         202602261  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: There is no waiting cursor after tapping the [Next] button
+PHA262026-0120    Close           2    RD         202602131  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: The templates in AI Creative Studio are not showing after moving the APP to background and relaunching after 10 minutes
+PHA262026-0119    Close           2    RD         202602131  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: The preview is turning 90 degrees after selecting a photo taken from camera
+PHA262026-0118    Close           2    RD         202602131  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: The APP leave the Photo Picker after tapping the [Camera] button and taking a photo
+PHA262026-0117    Close           2    RD         202602131  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: The text limit shows 500 instead of 5000
+PHA262026-0088    Close           2    RD         202602041  WILLY_WU        PHD-A 20.10.0 - [UX]AI_Creative_Studio: The sample photo is too small
+PHA262026-0087    Close           2    RD         202602041  WILLY_WU        PHD-A 20.10.0 - [Light mode]AI_Creative_Studio: The [+] button is not change to Light mode
+PHA262026-0084    Close           2    RD         202602041  WILLY_WU        PHD-A 20.10.0 - [PM]AI_Creative_Studio: The wording of "add reference image" should change to "import your image"
+PHA262026-0081    Close           2    RD         202602040  WILLY_WU        PHD-A 20.10.0 - [RUS/PTB]AI_Creative_Studio: The title is truncated with the CTA bar
+PHA262026-0079    Close           2    RD         202602021  WILLY_WU        PHD-A 20.10.0 - AI_Creative_Studio: The photos are not reset after selecting another template
+PHA262026-0073    Close           2    RD         202601281  WILLY_WU        PHD-A 20.10.0 - AI_Creative_Studio: The templates are moving or flashing when sliding the template area
+PHA262026-0064    NewCreated      1    PM         202601281  WILLY_WU        PHD-A 20.10.0 - [NSFW]AI_Creative_Studio: The APP does not check if the source photo is NSFW
+PHA262026-0060    Close           1    RD         202601271  WILLY_WU        PHD-A 20.10.0 - [JPN]AI_Creative_Studio: The APP crashes after selecting a template
+PHA262026-0054    Close           2    RD         202601232  WILLY_WU        PHD-A 20.10.0 - AI_Creative_Studio: The upgrade dialog pops up twice after tapping the [Generate] button with no credits
+PHA262026-0046    Close           2    RD         202601211  WILLY_WU        PHD-A 20.10.0 - [UX]AI_Creative_Studio: There is no [Clear all] button to clear all photos
+PHA262026-0040    Close           2    RD         202601162  WILLY_WU        PHD-A 20.10.0 - [UX]AI_Creative_Studio: The photos selected in Custom is bringing to Template
+PHA262026-0039    Close           2    RD         202601162  WILLY_WU        PHD-A 20.10.0 - AI_Creative_Studio: The APP hangs in template page after first time importing photos
+PHA262026-0038    Close           2    RD         202601162  WILLY_WU        PHD-A 20.10.0 - AI_Creative_Studio: The [Credits] button is unable to tap after selecting a template
+PHA262026-0037    Close           2    RD         202601162  WILLY_WU        PHD-A 20.10.0 - AI_Creative_Studio: The upgrade dialog is popping up after it first appears when leaving the photo picker
+PHA262026-0036    Close           2    RD         202601162  WILLY_WU        PHD-A 20.10.0 - My_AI_Arkwork-AI_Creative_Studio: The network error dialog pops up after trying to download the just generated image
+PHA262026-0035    Close           2    RD         202601162  WILLY_WU        PHD-A 20.10.0 - My_AI_Arkwork-AI_Creative_Studio: The loading cursor is tappable when generating
+PHA262026-0034    Close           2    RD         202601162  WILLY_WU        PHD-A 20.10.0 - AI_Creative_Studio: The image is unable to generate without a reference photo
+
+34 bug(s)
+== Creative Studio
+PHA262026P0002    Close           3    RD         202610141  WILLY_WU        PHD-A 20.18.0 - [AIAgent] AI_Exposure: Credit Detail shows AI Creative Studio instead of AI Exposure.
+PHA262026-0459    Close           3    RD         202610141  WILLY_WU        PHD-A 20.18.0 - [AIAgent] AI_Exposure: The generated AI Exposure artwork is displayed under AI Creative Studio instead of AI Exposure
+PHA262026-0120    Close           2    RD         202602131  WILLY_WU        PHD-A 20.11.0 - AI_Creative_Studio: The templates in AI Creative Studio are not showing after moving the APP to background and relaunching after 10 minutes
+
+3 bug(s)
+== Creative_Lab
+
+0 bug(s)
+== Creative Lab
+
+0 bug(s)

@@ -1,0 +1,10 @@
+{
+  "spec_folder": "specs/2026-11-09-figma",
+  "skip": [],
+  "skip_reason": "",
+  "grouping": {
+    "x_tolerance": 120,
+    "y_gap": 140
+  },
+  "blocks": []
+}

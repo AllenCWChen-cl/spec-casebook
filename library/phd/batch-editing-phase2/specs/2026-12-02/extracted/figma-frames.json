@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-02",
+  "pm_checked_at": "2026-12-02",
+  "how": "Figma-only spec set (REQ-027). PM page 584:2617 right half: regions of section 594:1047 (Spec - Flow, six rows: entry, Text, Sticker, Filter, Background Art, paid-content block), 596:2356 (Spec - UI: room, text, sticker, filter, bgart, IAP, delete) and the notice section 594:1044. Left half (x < 0, 「UI/UX Optimization」) not read: outside the request. Design page 12:2321 has no phase-2 frames (checked by name only through the phase-1 set; PM-only rows).",
+  "files": {
+    "pm": {
+      "fileKey": "iWlQTjlmfykHfmlNvg9J4p",
+      "page": "584:2617",
+      "url": "https://www.figma.com/design/iWlQTjlmfykHfmlNvg9J4p/Batch-Edit?node-id=584-2617",
+      "account": "qa1@cyberlink.com"
+    }
+  },
+  "frames": []
+}

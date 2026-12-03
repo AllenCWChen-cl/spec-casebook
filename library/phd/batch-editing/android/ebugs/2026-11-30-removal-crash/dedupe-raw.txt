@@ -1,0 +1,9 @@
+
+0 of 1 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[1] PHD-A 20.19.0 - AI_Removal: The APP crashes after switching tabs and pressing Back while removal is processing
+      feature='AI_Removal'  terms=['AI_Removal']  searched 9 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.19.0: 1 ticket(s) of 9 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0170  Assigned     RD   202611241937  PHD-A 20.19.0 - [UX] AI_Removal: The [Smart Select] tab is squeezed into two lines by the [Reset] button for paid users

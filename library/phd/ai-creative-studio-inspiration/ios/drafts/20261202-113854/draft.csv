@@ -1,0 +1,142 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Inspiration row,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)",Look at the 「Custom」 page from 「Add your images」 down to 「Prompts」,"An 「Inspiration」 heading sits below the 「Add your images (n/m)」 area and above 「Prompts」
+A single row of inspiration thumbnails is shown under the heading, the last visible one cut at the screen edge",P2,R-001,,new,New table
+TC-002,Inspiration row,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)","1. Swipe the 「Inspiration」 row to the left until its end
+2. Swipe it back to the right","Step 1: the row scrolls sideways and shows further thumbnails, the page itself does not scroll up or down
+Step 2: the row returns to its first thumbnail
+No thumbnail is tapped by the swipes: the 「Model」 and the 「Prompts」 box stay as they were",P2,R-001,,new,New table
+TC-003,Inspiration row,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)",Look at every thumbnail of the 「Inspiration」 row (swipe to reach the rest),"Every thumbnail is square (1:1), the same size as the others",P3,R-002,,new,New table
+TC-004,Inspiration row,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)",Look at the top-left corner of every thumbnail of the 「Inspiration」 row (swipe to reach the rest),"Every thumbnail shows a model icon at its top-left corner
+Each icon is either the GPT icon or the Banana icon, no other model icon
+Both icons appear in the row",P2,"R-003, R-004","Q-5: only GPT and Banana exist 「目前」 (CMS); a third icon is recorded, not failed, until PM adds it",new,New table
+TC-005,Tap an inspiration,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. 「Model」 set by hand to 「GPT-Image-2」",Tap a thumbnail with the Banana icon,The 「Model」 dropdown changes from 「GPT-Image-2」 to a Nano Banana model (the inspiration's recommended model),P1,R-005,Q-5: the Banana icon does not say which Nano Banana model; record the one selected,new,New table
+TC-006,Tap an inspiration,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. 「Model」 set by hand to a Nano Banana model (e.g. 「Banana Pro」)",Tap a thumbnail with the GPT icon,The 「Model」 dropdown changes to 「GPT-Image-2」 (the inspiration's recommended model),P1,R-005,Q-5,new,New table
+TC-007,Tap an inspiration,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. 「Model」 already set to the model a Banana-icon inspiration selected in TC-005",Tap the same Banana-icon thumbnail again,"The 「Model」 dropdown keeps the same Nano Banana model
+No error or message appears",P3,R-005,,new,New table
+TC-008,Tap an inspiration,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. The 「Prompts」 box empty (tap its x if it holds text)",Tap any inspiration thumbnail,"The 「Prompts」 box is filled with that inspiration's prompt text
+The counter under the box shows the prompt's length against the selected model's limit (e.g. 「212/5000」)",P1,R-009,Q-1,new,New table
+TC-009,Tap an inspiration,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. The 「Prompts」 box holds a typed prompt 「Hello」",Tap any inspiration thumbnail,"The 「Prompts」 box now holds the inspiration's prompt in place of 「Hello」
+If 「Hello」 is kept or the text is appended to it, record it as Fail (question) for PM",P2,R-009,Q-1: replace or append is not drawn,new,New table
+TC-010,Tap an inspiration,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. An inspiration with the GPT icon tapped (prompt and 「GPT-Image-2」 filled in)",Tap an inspiration with the Banana icon,"The 「Prompts」 box holds the second inspiration's prompt
+The 「Model」 dropdown shows the second inspiration's Nano Banana model",P2,"R-005, R-009",,new,New table
+TC-011,Tap an inspiration,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. 2 photos added under 「Add your images」 (「Add your images (2/n)」)",Tap any inspiration thumbnail,"Both photos stay under 「Add your images」 with their x buttons
+The count still reads 2",P2,R-015,Q-1: the spec does not say images stay; assumption,new,New table
+TC-012,Tap an inspiration,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. An inspiration tapped (its prompt in the 「Prompts」 box)",Tap the x at the top right of the 「Prompts」 box,"The 「Prompts」 box is empty and the counter reads 0 against the limit
+The 「Model」 dropdown keeps the inspiration's recommended model",P3,"R-009, R-007",,new,New table
+TC-013,Model and limits after a tap,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. 「Model」 set by hand to 「GPT-Image-2」
+4. A Banana-icon inspiration tapped (model now a Nano Banana model)","1. Open the 「Model」 dropdown
+2. Choose 「GPT-Image-2」","The 「Model」 dropdown shows 「GPT-Image-2」 again
+The 「Prompts」 box still holds the inspiration's prompt",P1,R-007,,new,New table
+TC-014,Model and limits after a tap,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. The 「Generate」 price noted with 「GPT-Image-2」 chosen by hand and with the Banana-icon inspiration's model chosen by hand","1. Set 「Model」 to 「GPT-Image-2」
+2. Tap a Banana-icon inspiration
+3. Read the price on 「Generate」
+4. Choose 「GPT-Image-2」 again in the 「Model」 dropdown
+5. Read the price on 「Generate」","Step 3: the price equals the one noted for the inspiration's Nano Banana model
+Step 5: the price equals the one noted for 「GPT-Image-2」",P1,"R-016, R-007",,new,New table
+TC-015,Model and limits after a tap,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. The limit each model shows on the counter noted by switching models by hand with a short typed prompt","1. Set 「Model」 to a model whose limit differs from the GPT-icon inspiration's model, if any
+2. Tap a GPT-icon inspiration
+3. Read the counter
+4. Choose the first model again in the 「Model」 dropdown
+5. Read the counter","Step 3: the counter shows the inspiration's prompt length against the limit noted for 「GPT-Image-2」
+Step 5: the counter shows the limit noted for the first model, as on any switch by hand
+If every model has the same limit, record the one limit and pass on the counter matching it",P2,R-008,Q-2: the current handling on a model switch is not restated in this spec set,new,New table
+TC-016,Model and limits after a tap,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. The longest inspiration prompt in the row found (compare counters after tapping)
+4. A model with a smaller limit than that prompt's length known from TC-015, if one exists","1. Tap the longest inspiration
+2. Choose the smaller-limit model in the 「Model」 dropdown
+3. Type the same text by hand into an empty box on that model and compare","Step 2: the prompt over the limit is handled exactly as the typed text of step 3 (cut, red counter or 「Generate」 disabled, whichever the app does today)
+The inspiration prompt is never cut while the model stays the recommended one
+If no model has a smaller limit, record n/a with the limits seen",P3,R-008,Q-2. KP-077: an inspiration cut by a model looked user-edited before,new,New table
+TC-017,Model and limits after a tap,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. 「Model」 set by hand to 「GPT-Image-2」
+4. 8 photos added (count reads 「Add your images (8/n)」, n ≥ 8 for 「GPT-Image-2」)","Tap an inspiration with the Banana icon whose model allows fewer images (e.g. 「Banana Pro」, 5)","「Add your images (8/5)」 shows the 8 in red
+「Generate」 is disabled although the 「Prompts」 box holds the inspiration's prompt
+All 8 photos stay with their x buttons",P1,"R-014, R-005",,new,New table
+TC-018,Model and limits after a tap,"State left by TC-017 (8 photos, 「Add your images (8/5)」 in red)",Tap x on 3 of the photos,"The count reads 「Add your images (5/5)」, no longer red
+「Generate」 becomes enabled with the inspiration's prompt",P2,R-014,,new,New table
+TC-019,Generate and My Prompt,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. Credits noted
+4. Photos added within the recommended model's limit if the inspiration needs one","1. Tap an inspiration thumbnail
+2. Change nothing
+3. Tap 「Generate」
+4. Wait for the result","The image is generated with the inspiration's recommended model (shown on the result or in its details)
+The credits drop by the price shown on 「Generate」, once",P1,"R-017, R-016",Uses one generation,new,New table
+TC-020,Generate and My Prompt,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. TC-019 done (an unchanged inspiration generated)","1. Return to the 「Custom」 page
+2. Tap 「My Prompt」",The inspiration's prompt used in TC-019 is not listed in 「My Prompt」,P1,R-010,,new,New table
+TC-021,Generate and My Prompt,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. Credits enough for one generation","1. Tap an inspiration thumbnail
+2. Tap the end of the text in the 「Prompts」 box
+3. Type 「 at sunset」
+4. Tap outside the box to close the keyboard
+5. Tap 「Generate」 and wait for the result
+6. Tap 「My Prompt」","Step 4: the keyboard closes and the edited text stays
+Step 6: the edited prompt (ending 「at sunset」) is listed in 「My Prompt」",P1,R-011,Uses one generation,new,New table
+TC-022,Generate and My Prompt,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. Credits enough for one generation
+4. The 「Prompts」 box empty","1. Type 「A red bicycle in the rain」 in the 「Prompts」 box
+2. Tap outside the box to close the keyboard
+3. Tap 「Generate」 and wait for the result
+4. Tap 「My Prompt」",「A red bicycle in the rain」 is listed in 「My Prompt」 as before this change,P2,R-012,Uses one generation,new,New table
+TC-023,Generate and My Prompt,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. Credits enough for one generation
+4. 「Model」 set by hand to 「GPT-Image-2」","1. Tap a Banana-icon inspiration
+2. Choose 「GPT-Image-2」 again in the 「Model」 dropdown
+3. Leave the prompt untouched
+4. Tap 「Generate」 and wait for the result
+5. Tap 「My Prompt」","The inspiration's prompt is not listed in 「My Prompt」 (a model change is not a prompt adjustment)
+If it is listed, record it as Fail (question) for PM",P2,"R-010, R-007",Q-3: what counts as 「調整」 is not stated. Uses one generation,new,New table
+TC-024,Generate and My Prompt,"1. iPhone, PhotoDirector (build under test), signed in with enough credits
+2. AI Creative Studio › 「Custom」 open (Launcher › 「AI Creative Studio」 › 「Try now」 › 「Custom」)
+3. Credits enough for one generation","1. Tap an inspiration thumbnail
+2. Type one letter at the end of the prompt
+3. Delete that letter
+4. Tap outside the box to close the keyboard
+5. Tap 「Generate」 and wait for the result
+6. Tap 「My Prompt」","The prompt (identical to the inspiration's) is not listed in 「My Prompt」
+If it is listed, record it as Fail (question) for PM",P3,R-010,Q-3. Uses one generation,new,New table
+TC-025,Image to Video (I2V 亦同),"1. iPhone, PhotoDirector (build under test), signed in with enough credits for Image to Video
+2. AI Videos › 「Image to Video」 › 「Custom」 open with one photo added","1. Tap an inspiration under 「Try with inspirations」
+2. Change nothing
+3. Tap 「Generate」 and wait for the video
+4. Return to the Image to Video input page
+5. Open its 「My Prompt」 list",The inspiration's prompt is not listed in 「My Prompt」,P1,R-013,Q-6: where I2V shows inspirations and My Prompt is taken from today's app. Uses one video generation,new,New table
+TC-026,Image to Video (I2V 亦同),"1. iPhone, PhotoDirector (build under test), signed in with enough credits for Image to Video
+2. AI Videos › 「Image to Video」 › 「Custom」 open with one photo added","1. Tap an inspiration under 「Try with inspirations」
+2. Type 「 slowly」 at the end of its prompt
+3. Tap outside the box to close the keyboard
+4. Tap 「Generate」 and wait for the video
+5. Open the 「My Prompt」 list",The edited prompt (ending 「slowly」) is listed in 「My Prompt」,P2,R-013,Q-6. Uses one video generation,new,New table

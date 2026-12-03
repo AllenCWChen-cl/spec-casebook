@@ -47,3 +47,18 @@ charged to a VIP account. Version-bound.
 - source: PHDi exploration editor-navigation-map.md ISS-01 (2026-07-24) · verified: 20.15.0 (2607222248) 2026-07-24
 
 The displayed price does not always equal the actual charge for VIP: match the ledger, not the badge.
+
+## KP-149 Credit costs seen on Android 20.19.5
+- kind: fact · platform: android · use: analysis, run · tags: credits, price, removal, ai-enhance
+- source: swipe-collage run 2026-12-02-r2-pixel8a O-11, O-23, R2-c, R2-f, R2-g (Pixel 8a, Test Server; log getCreditHistory) · verified: 20.19.5 (90201950) (2026-12-02)
+
+Premium (「Set to subscriber」 on): Removal 2 (ledger ObjectRemovalV2 −2), Standard Enhance 0, Advanced Enhance 6
+(PhotoEnhanceV2 −6). Free: Removal (no price shown, 「VIP FREE TRIAL」 badge after a removal) and Standard Enhance cost
+nothing. Version-bound: check the ledger, not this list.
+
+## KP-150 AI Edit Agent charges at once; Free has 3 lifetime chats
+- kind: fact · platform: android · use: analysis, run · tags: credits, price, agent
+- source: tr-verify run 2026-11-25-tr261124-0075-verify segment B (S23; inbox I-013, one observation)
+
+An Edit Agent image request charges 6 credits at once with no cost dialog; a video request shows one (4 credits per
+second). A Free user gets 3 Edit Agent chats in all; 「Set to subscriber」 lifts the limit.

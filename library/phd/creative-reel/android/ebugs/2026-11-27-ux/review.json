@@ -1,0 +1,3 @@
+{ "run": false, "tr": "TR261124-0075", "build": "202611241937",
+  "trNote": "Verified on TR261124-0075's own build (20.19.0.v202611241937, R11) on the Pixel 8a.",
+  "lede": "Your two Reel Creator UX reports (2026-11-27), both reproduced on the Pixel 8a and filed as [AIAgent][UX] to PM. Entry 1: one Generate was spent (1300 → 1210); Generate was not tapped twice. Entry 2 is narrowed to what PHA262026P0153 / P0154 don't already say, and names them as Related." }

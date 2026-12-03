@@ -1,0 +1,329 @@
+{
+  "arrows": [
+    {
+      "arrow": "606-1902",
+      "node": "606-1902",
+      "edge": "p2: Launcher 「Edit」 → Photo Picker · single",
+      "expected": "Picker opens on 「Single」 (R-242)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1905",
+      "node": "606-1905",
+      "edge": "p2: Photo Picker tab 「Batch」 → Photo Picker · batch",
+      "expected": "Batch tab, multi-select (R-242)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1908",
+      "node": "606-1908",
+      "edge": "p2: Photo Picker · batch 「Next」 → Batch Edit Room · default",
+      "expected": "Batch Edit Room main, 7 tools (R-242, R-244)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "595-2431",
+      "node": "595-2431",
+      "edge": "p2: Text Room ✓ → Batch Edit Room · default",
+      "expected": "main screen with the text on the photos (R-246)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1911",
+      "node": "606-1911",
+      "edge": "p2: Batch Edit Room 「Text」 → Text Menu",
+      "expected": "Text / Text bubble menu (R-248)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1917",
+      "node": "606-1917",
+      "edge": "p2: Text Room text object 「Day 1」 → Text Room · object_selected",
+      "expected": "object selected, 「All」 disabled (R-251)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1920",
+      "node": "606-1920",
+      "edge": "p2: Text Room 「All」 → Text Room · applied",
+      "expected": "toast 「Applied to 19 photos」 (R-255)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "609-1932",
+      "node": "609-1932",
+      "edge": "p2: Text Menu 「Text」 → Text Room · default",
+      "expected": "Text Room (R-248)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "595-2434",
+      "node": "595-2434",
+      "edge": "p2: Sticker Room ✓ → Batch Edit Room",
+      "expected": "main screen with the sticker (R-246)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1923",
+      "node": "606-1923",
+      "edge": "p2: Batch Edit Room 「Sticker」 → Sticker Room",
+      "expected": "Sticker Room, no menu (R-261)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1926",
+      "node": "606-1926",
+      "edge": "p2: Batch Edit Room 「Filter」 → Filter Room · default",
+      "expected": "Filter Room (R-262)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1929",
+      "node": "606-1929",
+      "edge": "p2: Filter Room 「All」 → Filter Room · applied",
+      "expected": "toast 「Applied to 19 photos」 (R-265)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "644-2134",
+      "node": "644-2134",
+      "edge": "p2: Filter Room ✓ → Batch Edit Room",
+      "expected": "main screen with the filter (R-246)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "595-2440",
+      "node": "595-2440",
+      "edge": "p2: Background Art Room ✓ → Batch Edit Room",
+      "expected": "main screen with the backgrounds (R-246)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1932",
+      "node": "606-1932",
+      "edge": "p2: Batch Edit Room 「Background」 → Background Art Room · default",
+      "expected": "Background Art Room (R-266)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "606-1938",
+      "node": "606-1938",
+      "edge": "p2: Background Art Room 「All」 → Background Art Room · skipped",
+      "expected": "skipped photos marked ! with toast (R-269)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "701-1670",
+      "node": "701-1670",
+      "edge": "p2: Sticker Room (paid sticker) ✓ → Premium IAP",
+      "expected": "existing Premium IAP page (R-270)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: direction from the arrow name and its separate 「· head」 vector (the line itself has no cap, so the read took the wrong end)"
+    },
+    {
+      "arrow": "703-9000",
+      "node": "703-9000",
+      "edge": "p2 delete: thumb 3 (long press) → Batch Edit Room · delete_mode",
+      "expected": "delete mode opens (R-272)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9004",
+      "node": "703-9004",
+      "edge": "p2 delete: delete × → Delete Confirm Dialog",
+      "expected": "Remove dialog (R-274)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9008",
+      "node": "703-9008",
+      "edge": "p2 delete: Remove → Batch Edit Room · deleted_delete_mode",
+      "expected": "photo gone, delete mode stays (R-273, R-275)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9012",
+      "node": "703-9012",
+      "edge": "p2 delete: Done → Batch Edit Room · deleted",
+      "expected": "delete mode closes (R-273)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9016",
+      "node": "703-9016",
+      "edge": "p2 delete: Cancel → Batch Edit Room · delete_mode",
+      "expected": "photo kept, delete mode stays (R-273)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9020",
+      "node": "703-9020",
+      "edge": "p2 delete: Adjustment thumb (long press) → Adjustment · delete_mode",
+      "expected": "delete mode in the room (R-277)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9024",
+      "node": "703-9024",
+      "edge": "p2 delete: delete × (Adjustment) → Delete Confirm Dialog",
+      "expected": "same dialog in the room (R-277)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9028",
+      "node": "703-9028",
+      "edge": "p2 delete: Remove → Adjustment · deleted_delete_mode",
+      "expected": "photo gone, delete mode stays (R-273)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9032",
+      "node": "703-9032",
+      "edge": "p2 delete: Done → Adjustment · deleted",
+      "expected": "delete mode closes (R-273)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9036",
+      "node": "703-9036",
+      "edge": "p2 delete: ✕ (room edited) → Feature room Discard Dialog",
+      "expected": "Discard Dialog (R-247)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9040",
+      "node": "703-9040",
+      "edge": "p2 delete: Cancel → Adjustment · delete_mode",
+      "expected": "photo kept (R-273)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9044",
+      "node": "703-9044",
+      "edge": "p2 delete: Discard → Batch Edit Room",
+      "expected": "room edits dropped, removed photo stays gone (R-297)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9048",
+      "node": "703-9048",
+      "edge": "p2 delete: Keep Editing → Adjustment · deleted",
+      "expected": "stays in the room (R-247)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9052",
+      "node": "703-9052",
+      "edge": "p2 delete: delete × (2 left) → Delete Confirm Dialog",
+      "expected": "dialog with 2 photos left (R-296)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9056",
+      "node": "703-9056",
+      "edge": "p2 delete: Remove (2 left) → single Edit Room",
+      "expected": "switch with toast (R-296)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9060",
+      "node": "703-9060",
+      "edge": "p2 delete: Cancel (2 left) → two_left_delete_mode",
+      "expected": "photo kept (R-273)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9064",
+      "node": "703-9064",
+      "edge": "p2 delete: Home (edited) → Discard Dialog",
+      "expected": "Batch Edit Discard Dialog (R-299)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9068",
+      "node": "703-9068",
+      "edge": "p2 delete: Discard → Launcher",
+      "expected": "Launcher (R-299)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    },
+    {
+      "arrow": "703-9072",
+      "node": "703-9072",
+      "edge": "p2 delete: Keep Editing → Batch Edit Room · deleted",
+      "expected": "room as it was (R-299)",
+      "source": "figma-inventory",
+      "flow": true,
+      "checked": "2026-12-02: a GROUP (line + 「· head」) named 「<from> --> <to>」 in 「Spec - Flow」 703:4440; direction and ends from its name (REQ-030)"
+    }
+  ],
+  "count": 36
+}

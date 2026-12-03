@@ -1,0 +1,28 @@
+{
+ "add": [
+  { "screen": "2876:18", "label": "Custom my canvas", "box": [16, 148, 358, 50], "kind": "button", "why": "PM mockup draws the bar as a plain frame 「Custom my canvas bar (NEW)」; the extractor skipped it (by hand 2026-12-02 from the read's boxes)" },
+  { "screen": "2876:18", "label": "Template card", "box": [16, 212, 171, 300], "kind": "item", "why": "Masonry tiles drawn as plain frames 「tile 1」…「tile 6」: one choice set (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Background", "box": [10, 730, 74, 70], "kind": "button", "why": "Canvas bottom bar drawn as plain frames (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Layers", "box": [84, 730, 74, 70], "kind": "button", "why": "Canvas bottom bar drawn as plain frames (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Add layer", "box": [166, 730, 58, 58], "kind": "button", "why": "Canvas ＋ drawn as a plain frame 「+ add layer」 (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Ratio", "box": [232, 730, 74, 70], "kind": "button", "why": "Canvas bottom bar drawn as plain frames (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Pages", "box": [306, 730, 74, 70], "kind": "button", "why": "Canvas bottom bar drawn as plain frames (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Export", "box": [290, 52, 84, 36], "kind": "button", "why": "Top bar drawn as plain frames (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Undo", "box": [128, 52, 52, 36], "kind": "button", "why": "Top bar 「undo redo」 frame, left half (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Redo", "box": [180, 52, 52, 36], "kind": "button", "why": "Top bar 「undo redo」 frame, right half (by hand 2026-12-02)" },
+  { "screen": "2876:83", "label": "Back", "box": [10, 44, 30, 48], "kind": "button", "why": "‹ drawn as text (by hand 2026-12-02)" },
+  { "screen": "2877:88", "label": "Cutout", "box": [20, 700, 58, 64], "kind": "button", "why": "Free-layer toolbar 「tool panel (single row, scroll)」 drawn as plain frames (by hand 2026-12-02)" },
+  { "screen": "2877:88", "label": "Replace", "box": [78, 700, 58, 64], "kind": "button", "why": "Free-layer toolbar (by hand 2026-12-02)" },
+  { "screen": "2877:88", "label": "Flip H", "box": [136, 700, 58, 64], "kind": "button", "why": "Free-layer toolbar (by hand 2026-12-02)" },
+  { "screen": "2877:88", "label": "Flip V", "box": [194, 700, 58, 64], "kind": "button", "why": "Free-layer toolbar (by hand 2026-12-02)" },
+  { "screen": "2877:88", "label": "Adjust", "box": [252, 700, 58, 64], "kind": "button", "why": "Free-layer toolbar (by hand 2026-12-02)" },
+  { "screen": "2877:88", "label": "Filter", "box": [310, 700, 58, 64], "kind": "button", "why": "Free-layer toolbar (by hand 2026-12-02)" },
+  { "screen": "2888:29", "label": "Removal", "box": [310, 700, 58, 64], "kind": "button", "why": "Frame-photo toolbar, last visible tool with its PRO badge (by hand 2026-12-02)" },
+  { "screen": "2877:196", "label": "Cutout slot", "box": [148, 295, 148, 187], "kind": "button", "why": "Empty cutout slot drawn as a dashed rectangle with + and a person icon (by hand 2026-12-02 from the board image)" },
+  { "screen": "2877:196", "label": "Empty frame", "box": [76, 135, 60, 70], "kind": "button", "why": "Empty frames with + drawn as plain shapes (by hand 2026-12-02)" },
+  { "screen": "2879:35", "label": "Don't show again today", "box": [46, 418, 200, 22], "kind": "toggle", "why": "Checkbox drawn as a plain shape (by hand 2026-12-02 from the board image)" },
+  { "screen": "2879:35", "label": "Cancel", "box": [48, 465, 131, 42], "kind": "button", "why": "Grey left button drawn without words; the flow names it Cancel (Q-1, by hand 2026-12-02)" },
+  { "screen": "2879:35", "label": "Continue", "box": [199, 465, 131, 42], "kind": "button", "why": "Peach right button drawn without words; the flow names it Continue (Q-1, by hand 2026-12-02)" },
+  { "screen": "2880:181", "label": "Empty frame", "box": [76, 290, 60, 70], "kind": "button", "why": "Empty frames with + drawn as plain shapes (by hand 2026-12-02)" }
+ ]
+}

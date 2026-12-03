@@ -1,0 +1,182 @@
+{
+ "Q-2": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Opacity and Shadow open the Collage room's sliders (TC-055 Pass)."
+ },
+ "Q-3": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The frame-style switch is the frame tool bar's 「Replace」, which opens the Frame sheet (TC-073 / TC-076); TC-073's expectation of a 「Frame」 button changes at the next draft."
+ },
+ "Q-4": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Hold ≡ and drag reorders layers (TC-112 Pass)."
+ },
+ "Q-5": {
+  "state": "filed",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Ratio / Sticker / Text Bubble ✕ discards, Background ⌄ keeps (TC-117, TC-162): filed to PM as ISS-SWC2-19 (batch 2026-12-02-r2)."
+ },
+ "Q-6": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Add Layer › Image adds a single-image element in the middle of the page (TC-100 Pass)."
+ },
+ "Q-7": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Deleting a page deletes a cross-page frame whole (TC-135 Pass)."
+ },
+ "Q-8": {
+  "state": "filed",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Exports stay 1080 × 1920 whatever Image Quality says (TC-139).",
+  "codes": [
+   "PHA262026P0101"
+  ]
+ },
+ "Q-9": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The denominator is the total page count (「Page 10 / 10」, TC-126 / TC-118)."
+ },
+ "Q-10": {
+  "state": "not-reached",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Deeplink URLs not supplied by RD; TC-005 – TC-008 Blocked (test-data)."
+ },
+ "Q-12": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The East / West thumbnail set follows the app language (zh-Hant, ja East; en, de West) with the phone region unchanged (US) (TC-018 Pass)."
+ },
+ "Q-13": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Canvas ↶ reverts a page change applied in Pages in one step (TC-134 Pass)."
+ },
+ "Q-14": {
+  "state": "filed",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "System Back equals the screen's own close everywhere (TC-156 – TC-169, TC-184, TC-185 Pass) except once on 「Discard changes?」 (TC-159): filed as ISS-SWC2-10 (batch 2026-12-02-r2)."
+ },
+ "Q-15": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The IAP comes on the 3rd export's ✓ before saving, counted per export (10-page export = 1), and is a prompt: ✕ then Save saves (TC-145, TC-146, O-24). Count across sessions not checked (pm clear resets it)."
+ },
+ "Q-16": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "「Continue editing?」 appears on entering Swipe Collage (Launcher tile or Collage room banner), not at launch (TC-036); restore defects are ISS-SWC2-14 / 15."
+ },
+ "Q-17": {
+  "state": "filed",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "✕ on an unedited Canvas leaves without asking (TC-035): filed to PM as ISS-SWC2-18 (batch 2026-12-02-r2)."
+ },
+ "Q-18": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The Collage room banner has 「›」 and no NEW tag, as the Design (TC-001 Pass); the Launcher tile carries NEW (ISS-SWC2-16)."
+ },
+ "Q-19": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The frame tool bar ends with 「Delete」 (TC-048 Pass)."
+ },
+ "Q-20": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Free shows a crown on Removal / AI Enhance (TC-061), Premium hides crowns (TC-056); the Design draws none and outranks the PM (Design first, user 2026-11-13). TC-056's expectation changes at the next draft."
+ },
+ "Q-21": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The IAP page is the Design's B layout (Yearly NT$549 Best Deal / Monthly NT$199, 「Start 7-Day Free Trial」) (TC-149, TC-152)."
+ },
+ "Q-22": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "32 swatches in an 8 × 4 grid with 「Custom color +」 as a pill under it (TC-090); no colour wheel first."
+ },
+ "Q-23": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The Add Layer card closes by a tap outside it or system Back; a second tap on 「+」 does not close it (TC-107, TC-184)."
+ },
+ "Q-24": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Frame panel shows decorative frames with their slot layout and no photo-count label; ruled by PHA262026P0083 (Close: the slot layout shows the count)."
+ },
+ "Q-25": {
+  "state": "filed",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Ratio bar offers PM's 7 ratios (TC-114, TC-115, TC-176).",
+  "codes": [
+   "PHA262026P0092"
+  ]
+ },
+ "Q-26": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Share row: Instagram, Snapchat, TikTok, Pinterest, Facebook, More (TC-143); PHA262026P0102 (Twitter / Line) was cancelled 「Behavior changed」."
+ },
+ "Q-27": {
+  "state": "filed",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Removal 2 credits, Advanced Enhance 6, Standard free (TC-155, TC-172): filed to PM as ISS-SWC2-20 (batch 2026-12-02-r2)."
+ },
+ "Q-28": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "Settled by the team rule Design first (user 2026-11-13): the Design wins where it and the PM differ unless the PM item is newer."
+ },
+ "Q-29": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The Canvas ✓ opens Save & Share (TC-136 Pass)."
+ },
+ "Q-30": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The app spells them correctly: 「Filter」, 「Receive 30 credits」, 「Maximize detail and clarity…」, 「n photos · n pages」 (TC-056, TC-149, TC-172, TC-009); 「Square」 is 1:1."
+ },
+ "Q-31": {
+  "state": "determined",
+  "by": "R2 (2026-12-02-r2-pixel8a, 20.19.5)",
+  "at": "2026-12-02",
+  "note": "The app follows the phone's dark / light theme (TC-186, TC-187 Pass; KP-141)."
+ }
+}

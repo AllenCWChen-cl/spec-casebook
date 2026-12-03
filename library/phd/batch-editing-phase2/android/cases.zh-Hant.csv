@@ -1,0 +1,618 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-100,入口,"1. 以 PhotoDirector Premium 帳號登入
+2. 1/M 版本，停在 Launcher","1. 點「Edit」
+2. 點「Batch」分頁
+3. 選 3 張照片，點「Next」","步驟 1：照片挑選器開啟，停在「Single」分頁
+步驟 2：開啟「Batch」分頁，可以多選
+步驟 3：開啟 Batch Edit Room，帶入這 3 張照片",P1,"R-242, R-286, R-288",D0-04b：從「Edit」開啟的挑選器預設停在「Single」，可以切換到「Batch」。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M）：需要 1/M 版本。,新增,R-242：挑選器分頁（流程箭頭 606-1902 / 606-1905）在 Batch Editing 中只有 11/E 的列（REQ-001）
+TC-001,入口,"1. 以 PhotoDirector Premium 帳號登入
+2. 從「Edit」開啟的照片挑選器在「Batch」分頁，已選 12 張",點「Next」,開啟 Batch Edit Room 主畫面（顯示第 1 張照片、縮圖列，以及七個工具「Crop & Rotate」…「Background」）,P1,"R-020, R-001, R-201, R-225, R-242, R-280",第 2 階段（27 1M，REQ-027）：1/M 版本有七個工具；11/E 版本只有前三個。（Batch Editing TC-018，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-018 拆出（REQ-001；Batch Editing REQ-031）
+TC-002,入口,"1. 已登入 PhotoDirector Premium 帳號
+2. 停在 Launcher","1. 在 Launcher 看「Features」區的功能格
+2. 點「Batch Edit」","步驟 1：「Batch Edit」有自己的圖示，位在 Features 功能格的第二排，介於「AI Removal」與「Beautify」之間
+步驟 2：照片挑選器直接開在「Batch」分頁",P2,"R-022, R-242",Design Launcher 畫板 225:3699（2026-11-18 讀取）有畫出這個捷徑。進入畫面依 1/M PM 總覽（D0-04c：「Picker 直接停在批次 Tab」，REQ-027）；Q-15 現在只問 deeplink（Batch Editing #152）。（Batch Editing TC-022，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-022 拆出（REQ-001；Batch Editing REQ-031）
+TC-003,Batch Edit Room 主畫面,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯",查看主畫面,"外觀與 Edit Room 相同
+底部工具列依序有七個工具：「Crop & Rotate」、「Adjustment」、「AI Enhance」、「Filter」、「Text」、「Sticker」、「Background」（沒有 Preset，也沒有其他工具）",P1,"R-030, R-003, R-244",第 2 階段（27 1M，REQ-027）：11/E 的前三個工具維持原位，後面接四個新工具（D1-01）。11/E 版本只有前三個。（Batch Editing TC-023，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-023 拆出（REQ-001；Batch Editing REQ-031）
+TC-004,Batch Edit Room 主畫面,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯",不要長按，查看縮圖與縮圖列兩端,任何縮圖上都沒有 ×，也沒有新增（+）按鈕：不能加照片，只有在刪除模式（長按，TC-005）才能移除照片,P2,"R-033, R-272",第 2 階段（27 1M，REQ-027）：長按現在會進入刪除模式（刪除 D1-01）；仍然沒有新增照片的方式。（Batch Editing TC-028，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-028 拆出（REQ-001；Batch Editing REQ-031）
+TC-005,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯",在縮圖列長按第 3 張照片的縮圖,"開啟刪除模式：每張縮圖右上角都有 ×
+縮圖列最前面出現橢圓形的「Done」按鈕",P1,"R-272, R-273, R-301",對應流程箭頭 703-9000。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-178）,新增,從 phd/batch-editing v14 TC-178 拆出（REQ-001；Batch Editing REQ-031）
+TC-006,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已開啟刪除模式（長按縮圖）",點「Done」,"刪除模式關閉：縮圖上沒有 ×，也沒有「Done」
+12 張照片都還在縮圖列裡",P2,R-273,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-179）,新增,從 phd/batch-editing v14 TC-179 拆出（REQ-001；Batch Editing REQ-031）
+TC-007,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已開啟刪除模式",點第 3 張照片的 ×,"跳出對話框：「Remove this photo?」、「This photo will be removed from this batch, and its edits can't be recovered.」、未勾選的核取方塊「Don't show again today」、「Remove」、「Cancel」",P1,"R-274, R-302",對應流程箭頭 703-9004。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-180）,新增,從 phd/batch-editing v14 TC-180 拆出（REQ-001；Batch Editing REQ-031）
+TC-008,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已開啟刪除模式
+4. 已跳出第 3 張照片的移除對話框",點「Cancel」,"對話框關閉
+第 3 張照片還在縮圖列裡（共 12 張）
+縮圖列仍維持刪除模式（每張縮圖都有 ×，「Done」仍顯示）",P2,"R-275, R-273, R-305",Q-31 已由改版圖回答：D1-19 與紅色箭頭 703-9016（Cancel → delete_mode）。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-181）,新增,從 phd/batch-editing v14 TC-181 拆出（REQ-001；Batch Editing REQ-031）
+TC-009,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」）
+3. 第 3 張照片已裁成 Square，並已回到主畫面（✓）
+4. 已開啟刪除模式","1. 點第 3 張照片的 ×
+2. 點「Remove」
+3. 點「Done」
+4. 點儲存，等到 Batch Save 頁面出現","步驟 2：第 3 張照片從縮圖列消失，批次剩 11 張照片
+步驟 2：縮圖列仍維持刪除模式（每張縮圖都有 ×，「Done」仍顯示）
+步驟 3：刪除模式關閉
+步驟 4：顯示「Saved 11 photos」，相簿多了 11 個新檔案，其中沒有第 3 張的 Square 裁切版本",P1,"R-275, R-273, R-151, R-303, R-304",D1-19：刪除模式會維持到按「Done」為止。對應流程箭頭 703-9008、703-9012。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-182）,新增,從 phd/batch-editing v14 TC-182 拆出（REQ-001；Batch Editing REQ-031）
+TC-010,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」）
+3. 第 1 張照片已裁成 Square，並已回到主畫面（✓），目前顯示第 1 張
+4. 未勾選「Don't show again today」","1. 長按一張縮圖，點第 3 張照片的 ×，再點「Remove」
+2. 點「Done」
+3. 點 Undo
+4. 點 Redo","步驟 2：剩 11 張照片，刪除模式關閉
+步驟 3：第 1 張照片的 Square 裁切被還原
+步驟 3：第 3 張照片不會回來（仍是 11 張）
+步驟 4：第 1 張照片再度變成 Square，第 3 張照片仍然不見",P1,R-295,D1-03 / D1-04：移除照片不算 Undo / Redo 的一步，也無法復原；其他編輯仍可 Undo / Redo。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-260）,新增,從 phd/batch-editing v14 TC-260 拆出（REQ-001；Batch Editing REQ-031）
+TC-011,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 目前顯示的是第 5 張照片
+4. 已開啟刪除模式","1. 點第 5 張照片（目前這張）的 ×
+2. 點「Remove」","第 5 張照片被移除
+右邊的下一張（第 6 張）變成目前顯示的照片",P2,R-275,裁定 REQ-028（Q-26）與 D1-13（「切到右邊下一張」）。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-183）,新增,從 phd/batch-editing v14 TC-183 拆出（REQ-001；Batch Editing REQ-031）
+TC-012,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 目前顯示的是第 12 張照片（最後一張）
+4. 已開啟刪除模式","1. 點第 12 張照片的 ×
+2. 點「Remove」","第 12 張照片被移除
+左邊的上一張（第 11 張）變成目前顯示的照片",P2,R-275,D1-13：移除最後一張時改切到左邊。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-259）,新增,從 phd/batch-editing v14 TC-259 拆出（REQ-001；Batch Editing REQ-031）
+TC-013,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 3 張照片（Launcher「Edit」›「Batch」）
+3. 第 1 張照片已裁成 Square，並已回到主畫面（✓）
+4. 未勾選「Don't show again today」
+5. 已開啟刪除模式","1. 點第 3 張照片的 ×，再點「Remove」
+2. 點第 2 張照片的 ×
+3. 點「Cancel」
+4. 再點一次第 2 張照片的 ×
+5. 點「Remove」","步驟 1：剩 2 張照片，仍停在 Batch Edit Room 的刪除模式
+步驟 2：開啟 Delete Confirm Dialog（文案與照片較多時相同）
+步驟 3：對話框關閉，仍剩 2 張照片，仍在刪除模式
+步驟 5：在第 1 張照片開啟單張 Edit Room（現有的 Edit Room：Quick Action / Edit / Enhance / Portrait / Effects）
+步驟 5：跳出 toast「Switched to single photo editing」
+步驟 5：第 1 張照片仍保留 Square 裁切",P1,"R-296, R-275, R-314, R-315, R-316",D1-05、D1-16、D1-17 取代原本未決的最小批次問題。對應流程箭頭 703-9052、703-9060、703-9056。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-184）,新增,從 phd/batch-editing v14 TC-184 拆出（REQ-001；Batch Editing REQ-031）
+TC-014,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Crop & Rotate room","1. 長按該 room 縮圖列中的一張縮圖
+2. 點「Done」","步驟 1：Crop & Rotate room 開啟刪除模式：每張縮圖都有 ×，縮圖列最前面有「Done」
+步驟 2：刪除模式關閉",P2,R-277,D1-02：Crop & Rotate 的縮圖列與 Adjustment 一樣有刪除模式。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-185）,新增,從 phd/batch-editing v14 TC-185 拆出（REQ-001；Batch Editing REQ-031）
+TC-015,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Adjustment room","1. 長按該 room 縮圖列中的一張縮圖
+2. 點「Done」","步驟 1：Adjustment room 開啟刪除模式：每張縮圖都有 ×，縮圖列最前面有「Done」
+步驟 2：刪除模式關閉",P2,"R-277, R-306",對應流程箭頭 703-9020。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-186）,新增,從 phd/batch-editing v14 TC-186 拆出（REQ-001；Batch Editing REQ-031）
+TC-016,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Adjustment room
+4. 第 1 張照片的 Exposure 設為 +20
+5. 未勾選「Don't show again today」","1. 長按第 3 張照片的縮圖，再點它的 ×
+2. 點「Cancel」
+3. 再點第 3 張照片的 ×，然後點「Remove」
+4. 點「Done」
+5. 在 room 內點 Undo
+6. 點 Redo
+7. 點 ✕
+8. 點「Keep Editing」
+9. 再點一次 ✕
+10. 點「Discard」","步驟 1：Adjustment room 上方開啟 Delete Confirm Dialog：「Remove this photo?」、「This photo will be removed from this batch, and its edits can't be recovered.」、未勾選的核取方塊「Don't show again today」、「Remove」、「Cancel」
+步驟 2：對話框關閉，第 3 張照片仍在，仍停在刪除模式
+步驟 3：第 3 張照片從 room 的縮圖列消失（剩 11 張），仍停在刪除模式
+步驟 4：刪除模式關閉
+步驟 5：第 1 張照片的 Exposure +20 被還原
+步驟 5：第 3 張照片不會回來
+步驟 6：Exposure +20 回復
+步驟 7：開啟 feature room 的 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 8：對話框關閉
+步驟 8：仍停在 Adjustment room，剩 11 張照片，Exposure +20 仍在
+步驟 10：回到 Batch Edit Room，剩 11 張照片
+步驟 10：第 1 張照片沒有 Exposure 的變更
+步驟 10：第 3 張照片不會回來",P1,"R-277, R-295, R-297, R-247, R-307, R-308, R-309, R-310, R-311, R-312, R-313",D1-03、D1-04、D1-07、D1-08、D1-12、D1-19。對應流程箭頭 703-9024、703-9040、703-9028、703-9032、703-9036、703-9048、703-9044。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-261）,新增,從 phd/batch-editing v14 TC-261 拆出（REQ-001；Batch Editing REQ-031）
+TC-017,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Adjustment room，尚未做任何調整
+4. 未勾選「Don't show again today」","1. 長按一張縮圖，點第 3 張照片的 ×，再點「Remove」
+2. 點「Done」
+3. 點 ✕","步驟 3：立刻回到 Batch Edit Room，不會跳出 Discard Dialog
+步驟 3：批次剩 11 張照片（第 3 張維持已移除）",P2,R-298,D1-14：只移除照片不算編輯。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-262）,新增,從 phd/batch-editing v14 TC-262 拆出（REQ-001；Batch Editing REQ-031）
+TC-018,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 2 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Adjustment room
+4. 第 1 張照片的 Exposure 設為 +20（尚未按 ✓ 確認）
+5. 未勾選「Don't show again today」",1. 長按一張縮圖，點第 2 張照片的 ×，再點「Remove」,"room 自動確認（等同按 ✓），並在第 1 張照片開啟單張 Edit Room
+跳出 toast「Switched to single photo editing」
+第 1 張照片保留 Exposure +20",P2,R-296,D1-16：在 feature room 裡，剩兩張時移除其中一張，會先套用該 room 的變更（自動 ✓）。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-263）,新增,從 phd/batch-editing v14 TC-263 拆出（REQ-001；Batch Editing REQ-031）
+TC-019,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 AI Enhance 頁，尚未 Enhance 任何照片","1. 長按該 room 縮圖列中的一張縮圖
+2. 點「Done」","步驟 1：AI Enhance room 開啟刪除模式：每張縮圖都有 ×，縮圖列最前面有「Done」
+步驟 2：刪除模式關閉",P2,R-277,D1-02：AI Enhance 的縮圖列與 Adjustment 一樣有刪除模式。刪除流程：PM Figma「Spec - Flow」703:4440 /「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-187）,新增,從 phd/batch-editing v14 TC-187 拆出（REQ-001；Batch Editing REQ-031）
+TC-020,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room","1. 長按該 room 縮圖列中的一張縮圖
+2. 點「Done」","步驟 1：Filter room 開啟刪除模式：每張縮圖都有 ×，縮圖列最前面有「Done」
+步驟 2：刪除模式關閉",P2,R-277,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-188）,新增,從 phd/batch-editing v14 TC-188 拆出（REQ-001；Batch Editing REQ-031）
+TC-021,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Text Room（「Text」›「Text」）","1. 長按該 room 縮圖列中的一張縮圖
+2. 點「Done」","步驟 1：Text room 開啟刪除模式：每張縮圖都有 ×，縮圖列最前面有「Done」
+步驟 2：刪除模式關閉",P1,R-277,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-189）,新增,從 phd/batch-editing v14 TC-189 拆出（REQ-001；Batch Editing REQ-031）
+TC-022,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Sticker Room","1. 長按該 room 縮圖列中的一張縮圖
+2. 點「Done」","步驟 1：Sticker room 開啟刪除模式：每張縮圖都有 ×，縮圖列最前面有「Done」
+步驟 2：刪除模式關閉",P2,R-277,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-190）,新增,從 phd/batch-editing v14 TC-190 拆出（REQ-001；Batch Editing REQ-031）
+TC-023,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Background Art Room","1. 長按該 room 縮圖列中的一張縮圖
+2. 點「Done」","步驟 1：Background room 開啟刪除模式：每張縮圖都有 ×，縮圖列最前面有「Done」
+步驟 2：刪除模式關閉",P2,R-277,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-191）,新增,從 phd/batch-editing v14 TC-191 拆出（REQ-001；Batch Editing REQ-031）
+TC-024,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room
+4. 未勾選「Don't show again today」","1. 長按縮圖，點第 5 張照片的 ×，再點「Remove」
+2. 點「Done」
+3. 在第 1 張照片選「Warm」
+4. 點「All」","步驟 1：第 5 張照片從該 room 的縮圖列消失（剩 11 張）
+步驟 4：跳出提示「Applied to 10 photos」",P2,"R-277, R-275, R-255",提示的張數是移除後剩下的照片數。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-192）,新增,從 phd/batch-editing v14 TC-192 拆出（REQ-001；Batch Editing REQ-031）
+TC-025,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 今天從未勾選過「Don't show again today」（重置（屬於本案例）：若先前的列勾選過，就執行 pm clear 並重新登入手機帳號）
+4. 已開啟刪除模式","1. 點第 2 張照片的 ×，勾選「Don't show again today」，再點「Remove」
+2. 點第 3 張照片的 ×
+3. 開啟「Filter」，長按縮圖，再點第 4 張照片的 ×","步驟 1：第 2 張照片被移除
+步驟 2：第 3 張照片直接移除，沒有對話框
+步驟 3：第 4 張照片直接移除，沒有對話框（勾選在功能 room 裡也有效）",P2,R-276,當天不可逆：要排在所有需要看到對話框的列之後（analysis pass 9）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-193）,新增,從 phd/batch-editing v14 TC-193 拆出（REQ-001；Batch Editing REQ-031）
+TC-026,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 重置（屬於本案例）：執行 pm clear 並重新登入手機帳號，讓「Don't show again today」處於未勾選狀態
+4. 已在第 1 張開啟 Sticker Room","1. 長按縮圖，點第 2 張照片的 ×，勾選「Don't show again today」，再點「Remove」
+2. 點 ✕ 離開該 room
+3. 在主畫面長按縮圖，點第 3 張照片的 ×","步驟 1：第 2 張照片被移除
+步驟 3：第 3 張照片直接移除，沒有對話框（在功能 room 勾選的結果，在 Batch Edit Room 也有效）",P3,R-276,本階段最後執行，前面要先做自己的重置（不可逆狀態）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-194）,新增,從 phd/batch-editing v14 TC-194 拆出（REQ-001；Batch Editing REQ-031）
+TC-027,刪除照片,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，內有 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 今天已勾選「Don't show again today」（由 TC-026 勾選，或在此於某次移除時勾選）
+4. 已進入刪除模式","1. 點照片 2 的 ×
+2. 把手機日期改成隔天（設定 › 日期和時間：關閉自動）
+3. 回到 App
+4. 點照片 3 的 ×
+5. 點「Cancel」
+6. 把手機日期改回自動","步驟 1：照片 2 立即被移除，不會跳出對話框
+步驟 4：再次跳出 Delete Confirm Dialog：「Remove this photo?」、「This photo will be removed from this batch, and its edits can't be recovered.」、未勾選的核取方塊「Don't show again today」、「Remove」、「Cancel」",P3,R-276,D1-10：勾選只在當天有效，00:00 會清除。此列最後才跑（單向狀態），日期在步驟 6 還原。刪除流程：PM Figma「Spec - Flow」703:4440／「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-264）,新增,從 phd/batch-editing v14 TC-264 拆出（REQ-001；Batch Editing REQ-031）
+TC-028,裁切與旋轉,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Crop & Rotate room
+4. 3:2 已套用到全部","1. 點左上角的 ‹
+2. 點「Discard」","步驟 1：和 ✕ 一樣，開啟 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 2：回到 Batch Edit Room，這個 room 的變更都被捨棄",P3,"R-050, R-085, R-247",裁定 REQ-028（Q-22 已回覆：‹ 和 ✕ 一樣）。這個對話框是 1/M 的規則（REQ-027）；11/E 版本會直接返回。（Batch Editing TC-155，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-155 拆出（REQ-001；Batch Editing REQ-031）
+TC-029,裁切與旋轉,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Crop & Rotate room
+4. 已套用 3:2 到全部
+5. 之後把第 4 張改成 Square","1. 點 ✕
+2. 點「Discard」","步驟 1：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 2：回到 Batch Edit Room
+步驟 2：每張照片都和進入 room 前一樣（沒有 3:2，也沒有 Square）",P1,"R-085, R-247",第 2 階段（27 1M，REQ-027）：每個功能 room 在按 ✕ 放棄編輯前都會先詢問（DR-03，刪除 D1-07 / D1-08）。11/E 版本會直接返回。（Batch Editing TC-067，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-067 拆出（REQ-001；Batch Editing REQ-031）
+TC-030,裁切與旋轉,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Crop & Rotate room",沒做任何更動，直接點 ✕,"直接回到 Batch Edit Room
+不會跳出 Discard Dialog",P3,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-255）,新增,從 phd/batch-editing v14 TC-255 拆出（REQ-001；Batch Editing REQ-031）
+TC-031,裁切與旋轉,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Crop & Rotate room
+4. 3:2 已套用到全部","1. 點 ✕
+2. 點「Keep Editing」",步驟 2：對話框關閉，停留在 Crop & Rotate room，每張照片仍是 3:2,P2,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-253）,新增,從 phd/batch-editing v14 TC-253 拆出（REQ-001；Batch Editing REQ-031）
+TC-032,調整,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Adjustment room
+4. 已套用 Exposure +20 到全部，第 3 張 Contrast +10","1. 點 ✕
+2. 點「Discard」","步驟 1：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 2：回到 Batch Edit Room
+步驟 2：每張照片都和進入 room 前一樣",P1,"R-102, R-247",第 2 階段（27 1M，REQ-027）：每個功能 room 在按 ✕ 放棄編輯前都會先詢問。11/E 版本會直接返回。（Batch Editing TC-080，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-080 拆出（REQ-001；Batch Editing REQ-031）
+TC-033,調整,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Adjustment room",沒做任何更動，直接點 ✕,"直接回到 Batch Edit Room
+不會跳出 Discard Dialog",P3,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-254）,新增,從 phd/batch-editing v14 TC-254 拆出（REQ-001；Batch Editing REQ-031）
+TC-034,AI Enhance,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 AI Enhance 頁，尚未 Enhance 任何照片
+4. Enhance 已完成","1. 點 ✕
+2. 點「Keep Editing」
+3. 再點一次 ✕
+4. 點「Discard」","步驟 1：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 2：對話框關閉，停留在 AI Enhance 頁，每張照片都已 Enhance
+步驟 4：回到 Batch Edit Room，沒有任何照片被 Enhance",P1,"R-130, R-114, R-213, R-247",裁決 REQ-018（Q-19）：有編輯時，按 ✕ 會先詢問。對話框文字與 Discard / Keep Editing 的結果依 1/M 規格（刪除 D1-08、D1-15；REQ-027）。（Batch Editing TC-100，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-100 拆出（REQ-001；Batch Editing REQ-031）
+TC-035,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯",點「Filter」,"Filter room 開在目前這張照片上，和 Edit Room 的 Filter 一樣：強度滑桿、分類（「Trending」、「Pure」、「Warm」、「Vintage」、「Life」、「Nature」…）與「Custom Filter」
+右上角的「All」是灰色（不能按）
+底部：✕、Reset、Undo、Redo、✓
+顯示批次縮圖列",P1,"R-245, R-262, R-265, R-290",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-195）,新增,從 phd/batch-editing v14 TC-195 拆出（REQ-001；Batch Editing REQ-031）
+TC-036,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room",查看濾鏡縮圖,縮圖顯示的是預設的（CMS）範例圖，不是使用者的第 1 張照片,P3,R-263,裁定 REQ-028（Q-24 已回覆：「用CMS的」）；流程說明「縮圖一律用第 1 張預覽」已被取代。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-196）,新增,從 phd/batch-editing v14 TC-196 拆出（REQ-001；Batch Editing REQ-031）
+TC-037,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room","1. 選「Warm」，並把強度設為 60
+2. 點「All」
+3. 點縮圖列中的第 5 張照片","步驟 1：「All」變成可以按
+步驟 2：跳出提示「Applied to 11 photos」，「All」變回灰色（不能按）
+步驟 3：第 5 張照片套用了強度 60 的「Warm」",P1,"R-265, R-255, R-246, R-291",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-197）,新增,從 phd/batch-editing v14 TC-197 拆出（REQ-001；Batch Editing REQ-031）
+TC-038,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room","1. 查看「All」
+2. 在第 1 張照片選「Lomo」
+3. 點「All」
+4. 點 Undo
+5. 點 Redo","步驟 1：「All」是灰色（不能按）
+步驟 2：「All」可以按
+步驟 3：「All」是灰色（不能按）
+步驟 4：「All」可以按
+步驟 5：「All」是灰色（不能按）",P2,"R-265, R-234",「All」的狀態與 11/E 的 Adjustment room 一致（DR-04d）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-198）,新增,從 phd/batch-editing v14 TC-198 拆出（REQ-001；Batch Editing REQ-031）
+TC-039,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room","1. 在第 1 張照片選「B&W」，不要點「All」
+2. 點縮圖列中的第 4 張照片，查看「All」
+3. 點縮圖列中的第 1 張照片，查看「All」","步驟 2：「All」是灰色（不能按）（第 4 張照片沒有自己的變更）
+步驟 3：「All」可以按（第 1 張照片有尚未套用到全部的變更）",P2,"R-265, R-234",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-199）,新增,從 phd/batch-editing v14 TC-199 拆出（REQ-001；Batch Editing REQ-031）
+TC-040,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room
+4. 已把「Warm」套用到全部","1. 點第 4 張照片，把它的強度設為 20
+2. 點 Undo
+3. 再點一次 Undo
+4. 點 Redo 兩次","步驟 2：第 4 張照片的強度回到 60（若它不是目前這張，room 會切到第 4 張）
+步驟 3：每張照片的「Warm」都消失
+步驟 4：每張照片又回到「Warm」60，第 4 張是 20",P1,"R-246, R-259",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-200）,新增,從 phd/batch-editing v14 TC-200 拆出（REQ-001；Batch Editing REQ-031）
+TC-041,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room","1. 在第 1 張選「Vintage」，並點「All」
+2. 點 Reset
+3. 點 Undo","步驟 2：記錄 Reset 清掉的範圍（只有目前這張，還是每一張）
+步驟 3：Undo 會把 Reset 清掉的內容復原（Reset 算一個歷程步驟）",P3,R-246,裁定 REQ-028（Q-27）：Reset 算一個歷程步驟；它的影響範圍還在詢問（Q-27 未決），所以步驟 2 先記為 Fail（待確認問題）交給 PM，不算通過。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-201）,新增,從 phd/batch-editing v14 TC-201 拆出（REQ-001；Batch Editing REQ-031）
+TC-042,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room","1. 只在第 3 張照片選「Warm」（不點「All」）
+2. 點 ✓
+3. 在主畫面切到第 3 張照片，點 Undo
+4. 切到第 2 張照片","步驟 2：回到主畫面，只有第 3 張照片有「Warm」
+步驟 3：第 3 張照片按一次 Undo 就去掉「Warm」
+步驟 4：第 2 張照片沒有變化",P2,R-246,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-202）,新增,從 phd/batch-editing v14 TC-202 拆出（REQ-001；Batch Editing REQ-031）
+TC-043,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room","1. 點「Custom Filter」
+2. 和 Edit Room 一樣，在挑選器選一張來源照片
+3. 點「All」
+4. 點 ✓，並查看點數餘額","步驟 2：從來源照片取得的濾鏡套用到第 1 張照片
+步驟 3：跳出提示「Applied to 11 photos」：每張照片都套用同一個取得的濾鏡，強度也相同
+步驟 4：沒有跳出 IAP 頁面，也沒有扣點數（免費）",P2,R-264,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-203）,新增,從 phd/batch-editing v14 TC-203 拆出（REQ-001；Batch Editing REQ-031）
+TC-044,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room",點 ✕,"直接回到 Batch Edit Room
+不會跳出 Discard Dialog",P2,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-204）,新增,從 phd/batch-editing v14 TC-204 拆出（REQ-001；Batch Editing REQ-031）
+TC-045,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room
+4. 已把「Warm」套用到全部","1. 點 ✕
+2. 點「Discard」","步驟 1：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 2：回到 Batch Edit Room，任何照片都沒有濾鏡",P1,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-205）,新增,從 phd/batch-editing v14 TC-205 拆出（REQ-001；Batch Editing REQ-031）
+TC-046,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room
+4. 已在第 1 張照片選了「Warm」",按系統返回鍵,和點 ✕ 一樣：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」,P3,"R-170, R-247",規格沒寫系統返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-258）,新增,從 phd/batch-editing v14 TC-258 拆出（REQ-001；Batch Editing REQ-031）
+TC-047,Filter,"1. Free 帳號：About 除錯對話框中的「set to subscriber」已關閉（fixtures.md）
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room","1. 選一個標示為付費的濾鏡
+2. 點「All」
+3. 點 ✓
+4. 關閉 Premium IAP 頁面","步驟 2：不會被擋下：跳出提示「Applied to 11 photos」（先試用再買）
+步驟 3：開啟既有的 Premium IAP 頁面
+步驟 4：回到 Filter room，每張照片仍套用著該付費濾鏡",P1,"R-270, R-245",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-206）,新增,從 phd/batch-editing v14 TC-206 拆出（REQ-001；Batch Editing REQ-031）
+TC-048,Filter,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Filter room
+4. 第 1 張與第 2 張照片各自套用了「Warm」（各自的編輯）","1. 點 ✓
+2. 點儲存，等到 Batch Save 頁面出現","步驟 2：產生 12 個新檔案
+步驟 2：第 1 張與第 2 張照片有「Warm」，其餘是沒有編輯的副本",P2,"R-151, R-152, R-246",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-207）,新增,從 phd/batch-editing v14 TC-207 拆出（REQ-001；Batch Editing REQ-031）
+TC-049,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯",點「Text」,"底部工具列上方跳出 Text / Text bubble 選單（和 Edit Room 一樣），有「Text」與「Text bubble」
+照片仍停在主畫面",P1,"R-248, R-282",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-208）,新增,從 phd/batch-editing v14 TC-208 拆出（REQ-001；Batch Editing REQ-031）
+TC-050,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已開啟 Text / Text bubble 選單",點「Text」,"Text Room 開在目前這張照片上：分頁「Preset」、「Font」、「Style」，預設分類（「Favorites」、「Trending」、「Background」、「Color」、「Neon」），付費預設有標示
+右上角的「All」是灰色（不能按）（還沒有任何物件）
+底部：✕、Undo、Redo、⊕、✓",P1,"R-249, R-257, R-285",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-209）,新增,從 phd/batch-editing v14 TC-209 拆出（REQ-001；Batch Editing REQ-031）
+TC-051,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已開啟 Text / Text bubble 選單",按系統返回鍵,選單關閉，停留在 Batch Edit Room（若返回鍵直接離開了 room，請記錄下來）,P3,"R-170, R-248",規格沒寫返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-210）,新增,從 phd/batch-editing v14 TC-210 拆出（REQ-001；Batch Editing REQ-031）
+TC-052,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）",照片 ① 上沒有任何文字，直接點「All」,「All」維持灰色（不能按），也沒有套用任何東西：照片 ② ③ ④ 保持原狀,P2,R-257,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-211）,新增,從 phd/batch-editing v14 TC-211 拆出（REQ-001；Batch Editing REQ-031）
+TC-053,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）","1. 加入「Sky」預設（維持選取狀態）
+2. 點「All」","步驟 1：文字處於選取狀態時，「All」是灰色（不能按）
+步驟 2：跳出提示「Deselect to apply to all」，沒有套用任何東西",P1,"R-251, R-283",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-212）,新增,從 phd/batch-editing v14 TC-212 拆出（REQ-001；Batch Editing REQ-031）
+TC-054,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
+4. 照片 ① 已加入「Sky」文字，移到左上四分之一處，仍處於選取狀態","1. 點照片上的空白處
+2. 點「All」
+3. 依序點 ② ③ ④","步驟 1：文字取消選取，「All」變成可以按
+步驟 2：跳出提示「Applied to 3 photos」，「All」變回灰色（不能按）
+步驟 3：每張照片都出現相同的文字、相同的樣式，且在相同的相對位置（左上四分之一，以 100 px 格線判讀），大小依照片的短邊調整",P1,"R-250, R-252, R-253, R-255, R-284",Section 3 的替身照片：2:3、4:5、1:1、16:9（fixtures.md）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-213）,新增,從 phd/batch-editing v14 TC-213 拆出（REQ-001；Batch Editing REQ-031）
+TC-055,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
+4. 照片 ① 已加入「Sky」文字，並已取消選取","1. 選取該文字
+2. 在「Font」選另一個字型
+3. 在「Style」選另一個顏色
+4. 把文字旋轉約 30°，並用它的工具列做鏡像
+5. 取消選取，再點「All」
+6. 查看 ④",步驟 6：④ 上的文字字型、顏色與旋轉角度都相同，也是鏡像，內容也一樣,P2,R-253,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-214）,新增,從 phd/batch-editing v14 TC-214 拆出（REQ-001；Batch Editing REQ-031）
+TC-056,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ④（16:9）開啟 Text Room","1. 加入「LIVE」預設，放大到接近照片的寬度，並放在右邊緣
+2. 取消選取，再點「All」
+3. 查看 ①（2:3）",步驟 3：文字完整落在 ① 內：依比例縮小並往內推，沒有任何部分超出照片,P2,R-254,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-215）,新增,從 phd/batch-editing v14 TC-215 拆出（REQ-001；Batch Editing REQ-031）
+TC-057,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room
+4. 照片 ③ 已有自己的「Autumn」文字和 ☀️ 貼圖（先前在本 room 內加在 ③ 上）","1. 在 ① 加入「Sky」預設，並取消選取
+2. 點「All」
+3. 查看 ③","步驟 3：③ 上只剩 ① 的「Sky」文字
+步驟 3：它原本的「Autumn」文字和 ☀️ 貼圖都不見了（整組被取代）",P1,R-256,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-216）,新增,從 phd/batch-editing v14 TC-216 拆出（REQ-001；Batch Editing REQ-031）
+TC-058,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）",1. 點 ⊕,跳出選單，有「Add Photo」、「Add Text」、「Add Text Bubble」、「Add Sticker」,P2,R-258,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-217）,新增,從 phd/batch-editing v14 TC-217 拆出（REQ-001；Batch Editing REQ-031）
+TC-059,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）","1. 加入「Sky」預設
+2. ⊕ ›「Add Text Bubble」
+3. ⊕ ›「Add Sticker」› ☀️
+4. ⊕ ›「Add Photo」，選一張小的 logo 圖片
+5. 取消選取所有物件，再點「All」
+6. 查看 ② 和 ④",步驟 6：② 和 ④ 各自都有全部四個物件（文字、文字泡泡、貼圖、照片），且相對位置相同,P1,"R-252, R-258",Add Photo 是用來替整批照片加上 logo 或浮水印（DR-01c）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-218）,新增,從 phd/batch-editing v14 TC-218 拆出（REQ-001；Batch Editing REQ-031）
+TC-060,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已開啟 Text / Text bubble 選單","1. 點「Text bubble」
+2. 新增一個對話框，取消選取後點「All」","步驟 1：開啟 Text bubble room，和 Edit Room 的一樣
+步驟 2：跳出提示「Applied to 11 photos」，且每張照片都有這個對話框",P2,"R-248, R-252",裁定 REQ-028（Q-28 已回覆：Text bubble room 比照 Text Room 的規則）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-219）,新增,從 phd/batch-editing v14 TC-219 拆出（REQ-001；Batch Editing REQ-031）
+TC-061,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
+4. 照片 ① 已加入「Sky」文字，並已取消選取","1. 選取該文字，點 ✎
+2. 輸入「Trip」
+3. 點鍵盤的完成鍵（或點文字框外面）
+4. 取消選取後點「All」","步驟 3：鍵盤收起，文字顯示為「Trip」
+步驟 4：② ③ ④ 都顯示「Trip」",P2,"R-253, R-249",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-220）,新增,從 phd/batch-editing v14 TC-220 拆出（REQ-001；Batch Editing REQ-031）
+TC-062,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
+4. 「Sky」文字已套用到全部","1. 點 ③，把它的文字往下拖
+2. 點 Undo
+3. 再點一次 Undo
+4. 點 Redo","步驟 2：③ 的文字回到「All」套用時的位置
+步驟 3：② ③ ④ 的文字都消失（整個套用到全部只算一步）
+步驟 4：② ③ ④ 的文字又出現",P1,"R-259, R-246",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-221）,新增,從 phd/batch-editing v14 TC-221 拆出（REQ-001；Batch Editing REQ-031）
+TC-063,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
+4. 「Sky」文字已套用到全部","1. 看「All」的狀態
+2. 移動 ① 的文字並取消選取
+3. 點 Undo","步驟 1：「All」為灰色（不能按）
+步驟 2：「All」恢復正常（可以按）
+步驟 3：「All」再次變成灰色（回到已套用的狀態）",P2,"R-255, R-234",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-222）,新增,從 phd/batch-editing v14 TC-222 拆出（REQ-001；Batch Editing REQ-031）
+TC-064,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
+4. 「Sky」文字已套用到全部","1. 點 ✓
+2. 切到 ②，點主畫面的 Undo
+3. 切到 ③","步驟 1：回到 Batch Edit Room 主畫面，每張照片都有該文字
+步驟 2：按一次 Undo，② 的文字就消失
+步驟 3：③ 仍有該文字",P1,"R-246, R-278",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-223）,新增,從 phd/batch-editing v14 TC-223 拆出（REQ-001；Batch Editing REQ-031）
+TC-065,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）",點 ✕,"直接回到 Batch Edit Room
+不會跳出 Discard Dialog",P2,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-224）,新增,從 phd/batch-editing v14 TC-224 拆出（REQ-001；Batch Editing REQ-031）
+TC-066,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
+4. 「Sky」文字已套用到全部","1. 點 ✕
+2. 點「Keep Editing」
+3. 再點一次 ✕
+4. 點「Discard」","步驟 1：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 2：彈出視窗關閉
+步驟 2：停留在 Text Room，每張照片都還有該文字
+步驟 4：回到 Batch Edit Room，所有照片都沒有該文字",P1,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-225）,新增,從 phd/batch-editing v14 TC-225 拆出（REQ-001；Batch Editing REQ-031）
+TC-067,文字,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
+4. 照片 ① 已新增「Sky」文字",按系統返回鍵,和點 ✕ 一樣：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」,P2,"R-170, R-247",規格沒寫系統返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-226）,新增,從 phd/batch-editing v14 TC-226 拆出（REQ-001；Batch Editing REQ-031）
+TC-068,文字,"1. Free：About 除錯視窗中的「set to subscriber」為關閉（fixtures.md）
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）","1. 新增一個標示為付費的預設樣式，並取消選取
+2. 點「All」
+3. 點 ✓
+4. 關閉 Premium IAP 頁面","步驟 2：不會被擋下：跳出提示「Applied to 3 photos」（先試用再購買）
+步驟 3：開啟既有的 Premium IAP 頁面
+步驟 4：回到 Text Room，每張照片都有該文字",P1,"R-270, R-249",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-227）,新增,從 phd/batch-editing v14 TC-227 拆出（REQ-001；Batch Editing REQ-031）
+TC-069,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯",點「Sticker」,"直接開啟 Sticker Room（沒有選單），顯示目前這張照片，版面和 Edit Room 的 Sticker 面板一樣：有分類（「Favorites」、「Trending」、「Halloween」、「Seasonal」、「Love」……），付費貼圖有標示
+右上角有「All」，為灰色（不能按）
+底部：✕、Undo、Redo、⊕、✓",P1,"R-245, R-261, R-287",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-228）,新增,從 phd/batch-editing v14 TC-228 拆出（REQ-001；Batch Editing REQ-031）
+TC-070,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room",照片 ① 上沒有任何貼圖時，點「All」,「All」維持灰色（不能按），也不會套用任何東西,P2,"R-257, R-260",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-229）,新增,從 phd/batch-editing v14 TC-229 拆出（REQ-001；Batch Editing REQ-031）
+TC-071,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room","1. 新增 ☀️（保持選取狀態）
+2. 點「All」","步驟 1：貼圖被選取時，「All」為灰色（不能按）
+步驟 2：跳出提示「Deselect to apply to all」，沒有套用任何東西",P2,"R-260, R-251",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-230）,新增,從 phd/batch-editing v14 TC-230 拆出（REQ-001；Batch Editing REQ-031）
+TC-072,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room
+4. ① 的右下四分之一處已新增 ☀️，且已取消選取","1. 點「All」
+2. 依序點 ② ③ ④","步驟 1：跳出提示「Applied to 3 photos」，「All」變成灰色（不能按）
+步驟 2：每張照片的 ☀️ 都在相同的相對位置，大小依該照片的短邊等比縮放",P1,"R-260, R-255",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-231）,新增,從 phd/batch-editing v14 TC-231 拆出（REQ-001；Batch Editing REQ-031）
+TC-073,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ④（16:9）開啟 Sticker Room","1. 新增「LOVE」，放大到幾乎和照片同寬並貼在右邊緣，然後取消選取
+2. 點「All」
+3. 看 ①（2:3）",步驟 3：貼圖完整落在 ① 範圍內：等比例縮小並往內推,P2,"R-260, R-254",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-232）,新增,從 phd/batch-editing v14 TC-232 拆出（REQ-001；Batch Editing REQ-031）
+TC-074,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 照片 ① 已有「Sky」文字（Text Room，✓）
+4. 照片 ② 已有自己的 🎃 貼圖（Sticker Room，✓）
+5. 已在照片 ① 開啟 Sticker Room","1. 在 ① 新增 ⭐，並取消選取
+2. 點「All」
+3. 看 ②","步驟 3：② 只有 ① 的「Sky」文字和 ⭐
+步驟 3：它原本的 🎃 不見了（整個圖層會取代原本的整組內容）",P2,"R-260, R-252, R-256",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-233）,新增,從 phd/batch-editing v14 TC-233 拆出（REQ-001；Batch Editing REQ-031）
+TC-075,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room
+4. ☀️ 已套用到全部","1. 點 ✓
+2. 看主畫面","Batch Edit Room 主畫面
+每張照片都顯示 ☀️",P2,"R-279, R-246",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-234）,新增,從 phd/batch-editing v14 TC-234 拆出（REQ-001；Batch Editing REQ-031）
+TC-076,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room",點 ✕,"直接回到 Batch Edit Room
+不會跳出 Discard Dialog",P2,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-235）,新增,從 phd/batch-editing v14 TC-235 拆出（REQ-001；Batch Editing REQ-031）
+TC-077,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room
+4. ☀️ 已套用到全部","1. 點 ✕
+2. 點「Discard」","步驟 1：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 2：回到 Batch Edit Room，所有照片都沒有貼圖",P1,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-236）,新增,從 phd/batch-editing v14 TC-236 拆出（REQ-001；Batch Editing REQ-031）
+TC-078,貼圖,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room
+4. ① 已新增 ☀️",按系統返回鍵,和點 ✕ 一樣：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」,P3,"R-170, R-247",規格沒寫系統返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-237）,新增,從 phd/batch-editing v14 TC-237 拆出（REQ-001；Batch Editing REQ-031）
+TC-079,貼圖,"1. Free：About 除錯視窗中的「set to subscriber」為關閉（fixtures.md）
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room","1. 新增一個標示為付費的貼圖，並取消選取
+2. 點「All」
+3. 點 ✓
+4. 關閉 Premium IAP 頁面","步驟 2：不會被擋下：跳出提示「Applied to 3 photos」（先試用再購買）
+步驟 3：開啟既有的 Premium IAP 頁面
+步驟 4：回到 Sticker Room，每張照片都有該貼圖",P1,"R-270, R-294",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-238）,新增,從 phd/batch-editing v14 TC-238 拆出（REQ-001；Batch Editing REQ-031）
+TC-080,貼圖,"1. Free：About 除錯視窗中的「set to subscriber」為關閉（fixtures.md）
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+3. 已在照片 ① 開啟 Sticker Room","1. 新增一個付費貼圖
+2. 點 ✓
+3. 在 Premium IAP 頁面按系統返回鍵",步驟 3：回到 Sticker Room，貼圖還在（和關閉頁面的結果相同）,P3,"R-170, R-270",規格沒寫返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-239）,新增,從 phd/batch-editing v14 TC-239 拆出（REQ-001；Batch Editing REQ-031）
+TC-081,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯",點「Background」,"開啟 Background Art Room，顯示目前這張照片且主體已去背：有「Background」和「Template」兩個分頁、分類（「Favorites」、「Trending」、「Back to School」、「Teens」……），照片上有 Brush 和 Eraser
+右上角有「All」
+底部：✕、⊕、✓",P1,"R-266, R-292",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-240）,新增,從 phd/batch-editing v14 TC-240 拆出（REQ-001；Batch Editing REQ-031）
+TC-082,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room","1. 為照片 1 選一個背景（不是圖庫照片）
+2. 點「All」並等待
+3. 依序點照片 2 – 5","步驟 2：跳出提示「Applied to 11 photos」
+步驟 3：每張照片的背景都相同，主體則是各自的（各自的自動去背）",P1,"R-267, R-255",裁定 REQ-028（Q-29 已回覆：這裡也會跳出提示）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-241）,新增,從 phd/batch-editing v14 TC-241 拆出（REQ-001；Batch Editing REQ-031）
+TC-083,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room","1. 選一個背景
+2. 點「All」
+3. 一直看著畫面，直到每張照片都處理完成","去背進行中會顯示進度指示或動畫
+沒有動畫時等待不超過 5 秒，有動畫時不超過 10 秒（QA 等待規則）
+執行時記錄 12 張照片的總耗時",P2,"R-267, R-269",PM 備註「⭐ waiting time?」尚未定案（Q-25）。佐證：整段等待過程的螢幕錄影。僅 PM 有規格：Design 尚未有對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-242）,新增,從 phd/batch-editing v14 TC-242 拆出（REQ-001；Batch Editing REQ-031）
+TC-084,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room","1. 選一個背景
+2. 在照片 1 用「Eraser」擦掉部分主體，再用「Brush」補上一塊區域
+3. 點「All」
+4. 看照片 2","步驟 4：照片 2 的背景在它自己的自動去背主體後面
+步驟 4：照片 1 的 Brush / Eraser 修改都沒有被複製過來",P2,R-267,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-243）,新增,從 phd/batch-editing v14 TC-243 拆出（REQ-001；Batch Editing REQ-031）
+TC-085,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room","1. 開啟「Template」分頁，選一個範本
+2. 點「All」
+3. 點照片 2 – 4",每張照片都套用同一個範本，且各自的主體都已去背,P1,R-266,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-244）,新增,從 phd/batch-editing v14 TC-244 拆出（REQ-001；Batch Editing REQ-031）
+TC-086,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 10 張人物照片，加上兩張沒有主體的照片（fixtures.md）放在第 3 和第 7 張，尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room","1. 選一個背景
+2. 點「All」
+3. 看縮圖列，以及照片 3 和 7","步驟 2：跳出提示「2 photos skipped: no subject detected」
+步驟 3：縮圖 3 和 7 帶有紅色 !
+步驟 3：照片 3 和 7 沒有變化（沒有背景）",P1,"R-269, R-293",RD 是否能做到略過仍待確認（D1-04）。僅 PM 有規格：Design 尚未有對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-245）,新增,從 phd/batch-editing v14 TC-245 拆出（REQ-001；Batch Editing REQ-031）
+TC-087,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room","1. 選一個圖庫照片背景（Getty / iStock 或 Pexels）
+2. 點「All」
+3. 匯出 app log","步驟 2：每張照片都套用該圖庫背景
+步驟 2：不會跳出 Premium 升級視窗
+步驟 3：執行時記錄 log 如何計算使用次數（假設每張照片算一次，共 12 次）",P1,R-268,「套 N 張算 N 次」：規格沒有說明計算的是什麼（Q-30）。僅 PM 有規格：Design 尚未有對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-246）,新增,從 phd/batch-editing v14 TC-246 拆出（REQ-001；Batch Editing REQ-031）
+TC-088,Background Art,"1. Free：About 除錯視窗中的「set to subscriber」為關閉（fixtures.md）
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room","1. 選一個圖庫照片背景
+2. 點「All」
+3. 關閉跳出的視窗或頁面
+4. 看照片 1 和 2","步驟 2：跳出升級視窗或 Premium 付費頁面
+步驟 4：照片 2 沒有背景（其他照片都沒有套用）
+步驟 4：執行時記錄照片 1 保留了什麼",P1,"R-268, R-271",是在點「All」時被擋下，不是在點 ✓ 時（DR-02c）。之後照片 1 的狀態：Q-32。僅 PM 有規格：Design 尚未有對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-247）,新增,從 phd/batch-editing v14 TC-247 拆出（REQ-001；Batch Editing REQ-031）
+TC-089,Background Art,"1. Free：About 除錯視窗中的「set to subscriber」為關閉（fixtures.md）
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room","1. 選一個不是圖庫照片、也沒有標示為付費的背景
+2. 點「All」
+3. 點 ✓","步驟 2：套用到每張照片，不會跳出升級視窗
+步驟 3：回到主畫面，沒有 IAP 頁面",P2,"R-268, R-270",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-248）,新增,從 phd/batch-editing v14 TC-248 拆出（REQ-001；Batch Editing REQ-031）
+TC-090,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room
+4. 背景已套用到全部","1. 點 Undo
+2. 點 Redo
+3. 點 ✓","步驟 1：每張照片的背景都消失
+步驟 2：每張照片的背景又出現
+步驟 3：Batch Edit Room 主畫面，帶有背景",P2,"R-246, R-281",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-249）,新增,從 phd/batch-editing v14 TC-249 拆出（REQ-001；Batch Editing REQ-031）
+TC-091,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Background Art Room",點 ✕,"直接回到 Batch Edit Room
+不會跳出 Discard Dialog",P2,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-250）,新增,從 phd/batch-editing v14 TC-250 拆出（REQ-001；Batch Editing REQ-031）
+TC-092,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room
+4. 背景已套用到全部","1. 點 ✕
+2. 點「Discard」","步驟 1：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
+步驟 2：回到 Batch Edit Room，所有照片都沒有背景",P1,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-251）,新增,從 phd/batch-editing v14 TC-251 拆出（REQ-001；Batch Editing REQ-031）
+TC-093,Background Art,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張人物照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在照片 1 開啟 Background Art Room
+4. 照片 1 已選好一個背景",按系統返回鍵,和點 ✕ 一樣：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」,P3,"R-170, R-247",規格沒寫系統返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-252）,新增,從 phd/batch-editing v14 TC-252 拆出（REQ-001；Batch Editing REQ-031）
+TC-094,離開 Batch Edit,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，內有 12 張照片，照片 1 已裁切成 Square，並已回到主畫面（✓）
+3. 已移除照片 3（刪除模式、「Remove」、「Done」）","1. 點 Home
+2. 點「Keep Editing」
+3. 再點一次 Home
+4. 點「Discard」","步驟 1：開啟 Batch Edit Discard Dialog：「Discard changes?」、「Your edits to these photos will be lost.」、「Discard」、「Keep Editing」
+步驟 2：回到 Batch Edit Room，剩 11 張照片，照片 1 仍是 Square
+步驟 4：回到 Launcher
+步驟 4：不會儲存任何內容",P2,"R-299, R-034, R-317, R-318, R-319",D1-06。走過流程箭頭 703-9064、703-9072、703-9068。刪除流程：PM Figma「Spec - Flow」703:4440／「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-265）,新增,從 phd/batch-editing v14 TC-265 拆出（REQ-001；Batch Editing REQ-031）
+TC-095,離開 Batch Edit,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，內有 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 未勾選「Don't show again today」","1. 長按縮圖，點照片 3 的 ×，再點「Remove」
+2. 點「Done」
+3. 點 Home","步驟 3：執行時記錄是跳出 Discard Dialog，還是直接回到 Launcher
+不論結果為何，一律記為 Fail（question）交給 PM 判斷，不算通過",P3,R-299,Q-33：在主畫面只移除照片，點 Home 時算不算有編輯過（D1-14 說功能室內不算）？刪除流程：PM Figma「Spec - Flow」703:4440／「Spec - UI」703:9077（REQ-030）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-266）,新增,從 phd/batch-editing v14 TC-266 拆出（REQ-001；Batch Editing REQ-031）
+TC-096,Android 返回鍵,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Crop & Rotate room
+4. 3:2 已套用到全部",按系統返回鍵,和點 ✕ 一樣：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」,P2,"R-170, R-085, R-247",規格未提到系統返回鍵（Q-11）；比照 ✕，從 1/M 版本起會先詢問（REQ-027）。（Batch Editing TC-140，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-140 拆出（REQ-001；Batch Editing REQ-031）
+TC-097,Android 返回鍵,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已在第 1 張開啟 Adjustment room
+4. 已套用 Exposure +20 到全部",按系統返回鍵,和點 ✕ 一樣：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」,P2,"R-170, R-102, R-247",規格未提到系統返回鍵（Q-11）；比照 ✕，從 1/M 版本起會先詢問（REQ-027）。（Batch Editing TC-141，1/M 文案；11/E 的列留在 phd/batch-editing）,新增,從 phd/batch-editing v14 TC-141 拆出（REQ-001；Batch Editing REQ-031）
+TC-098,Android 返回鍵,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已開啟刪除模式",按系統返回鍵,刪除模式關閉，和點「Done」一樣（若返回鍵直接離開 room，請記錄下來）,P3,"R-170, R-273",規格沒寫返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-256）,新增,從 phd/batch-editing v14 TC-256 拆出（REQ-001；Batch Editing REQ-031）
+TC-099,Android 返回鍵,"1. 以 PhotoDirector Premium 帳號登入
+2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
+3. 已開啟刪除模式
+4. 已跳出第 3 張照片的移除對話框",按系統返回鍵,和點「Cancel」一樣：視窗關閉，照片 3 仍在,P3,"R-170, R-275",規格沒寫返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。（Batch Editing TC-257）,新增,從 phd/batch-editing v14 TC-257 拆出（REQ-001；Batch Editing REQ-031）

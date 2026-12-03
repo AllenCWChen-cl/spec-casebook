@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261124-0075",
+    "server": "",
+    "version": "20.19.0",
+    "build": "202611241937",
+    "filed_on": "2026-11-27"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0175",
+      "short": "PHD-A 20.19.0 - [AIAgent][UX] Reel_Creator: Back after Generate reopens the filled confirm page, risking a 2nd charge",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "PM",
+      "creator": "WILLY_WU",
+      "created": "2026-11-27T10:16:54",
+      "build": "202611241937",
+      "tr": "TR261124-0075",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "MEG_CHEN",
+      "version": "20.19.0",
+      "bug_source": "QA",
+      "reproduce": "1/1",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Reel Creator on the Launcher\n3. Tap Try Now\n4. Tap Paper Play\n5. Tap Use Template\n6. Select 11 photos\n7. Tap Next\n8. Tap Generate (90 credits)\n9. Wait for My AI Artwork to open\n10. Tap Back\n11. Check the result\n\nResult:\nBack returns to the same filled confirm page and Generate | 90 stays enabled, inviting a duplicate paid generation.\n摘要：Generate 後按返回回到同一個已填好的確認頁，Generate 仍可按，容易重複扣 90 點。\n{20.19.0_cr30_artwork_processing.jpg}\n{20.19.0_cr30_back_same_confirm.jpg}\n{20.19.0_cr30_log.txt}\n\nExpect Result:\nBack after Generate leads to the room or Preview, or clears the page; repeating the same job soon asks to confirm.\n摘要：產生後返回應回到列表或預覽頁，或清空確認頁；至少在短時間內送出相同內容時先提示確認。\n\nNote:\nDevice: Google Pixel 8a / Android 16, Test Server\nSpec Link: Reel Creator PM Figma (26 11E Reel Creator, section spec = Creative Reel.pdf), 6. Confirm page frame (Generate | 60) -\nhttps://www.figma.com/design/m0AHKf3UhHVYlf8kcXPoU0/CineStory?node-id=7336-931\nBasis: None — the spec does not say where Back goes after Generate\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.0_cr30_artwork_processing.jpg",
+        "20.19.0_cr30_back_same_confirm.jpg",
+        "20.19.0_cr30_log.txt"
+      ],
+      "key": "Reel-Creator-UX-01",
+      "iss": "ISS-CR-30",
+      "feature": "Reel-Creator-UX",
+      "problem_type": "UX"
+    },
+    {
+      "bugcode": "PHA262026P0176",
+      "short": "PHD-A 20.19.0 - [AIAgent][UX] Reel_Creator: Ordinary face photos rejected as CELEBRITY, with no reason on 「!」 or Next",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "PM",
+      "creator": "WILLY_WU",
+      "created": "2026-11-27T10:17:16",
+      "build": "202611241937",
+      "tr": "TR261124-0075",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "assignee": null,
+      "handler": "MEG_CHEN",
+      "version": "20.19.0",
+      "bug_source": "QA",
+      "reproduce": "1/1",
+      "happened": "Unknown",
+      "desc": "Repro Steps:\n1. Launch the APP\n2. Tap Reel Creator on the Launcher\n3. Tap Try Now\n4. Swipe up to the Transitions section\n5. Tap Selfie Shake\n6. Tap Use Template\n7. Tap the album name at the top\n8. Tap 00PHDa_Testing_Material\n9. Tap the photo of a man sitting on a wall\n10. Tap the smiling woman in red\n11. Tap the redhead close-up\n12. Tap the runway model photo\n13. Wait 15 seconds\n14. Tap a photo marked 「!」\n15. Tap Next\n16. Check the result\n\nResult:\nTwo ordinary face photos get 「!」 and leave the tray (log: CELEBRITY); tapping 「!」 does nothing, no reason shown.\n摘要：兩張一般人臉照被標「!」移出托盤（log：CELEBRITY），點「!」沒反應，也沒說明原因。\n{20.19.0_cr31_celebrity_flagged.jpg}\n{20.19.0_cr31_log.txt}\n\nExpect Result:\nOrdinary faces pass the celebrity check; a tapped 「!」 and the Next toast say why (celebrity, size, file size).\n摘要：一般人臉不應被判為名人；點「!」與 Next 的提示應說明原因（名人、尺寸、檔案大小）。\n\nNote:\nDevice: Google Pixel 8a / Android 16, Test Server\nSpec Link: Reel Creator Design Figma (page 261109_AI_transition_feature, section Design), 03_Photo_Picker frame -\nhttps://www.figma.com/design/qdzVXIFZeYwcsa6fipmcLH/Cinematic-Reel-Creator--CineStory-?node-id=950-5298\nBasis: None — the spec draws no message for a photo the content check rejects\nRelated: PHA262026P0153, PHA262026P0154\n<Claude Reviewed>",
+      "attachments": [
+        "20.19.0_cr31_celebrity_flagged.jpg",
+        "20.19.0_cr31_log.txt"
+      ],
+      "key": "Reel-Creator-UX-02",
+      "iss": "ISS-CR-31",
+      "feature": "Reel-Creator-UX",
+      "problem_type": "UX"
+    }
+  ],
+  "dispositions": {}
+}

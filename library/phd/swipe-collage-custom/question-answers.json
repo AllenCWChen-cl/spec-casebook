@@ -1,0 +1,20 @@
+{
+  "Q-3": {
+    "question": "Is 「Don't show again today」 one flag for Removal and Enhance together, or one per tool? Assumption: one flag for both. (R-052; TC-095)",
+    "answer": "分開",
+    "by": "",
+    "at": "2026-12-02T02:55:34.056Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-002: R-052 changed (separate ticks per tool); TC-095 modified (iOS draft 20261202-092716, Android draft 20261202-105810)."
+  },
+  "Q-12": {
+    "question": "Closing the Photo Picker opened from an empty frame without choosing a photo is not described. Assumption: the canvas is unchanged and the frame stays empty. (R-019; TC-035)",
+    "answer": "畫布不變，相框維持空的。",
+    "by": "",
+    "at": "2026-12-02T02:56:09.721Z",
+    "platform": "android",
+    "status": "done",
+    "resolution": "REQ-002: R-019 states the ruling; TC-035 note updated (both drafts)."
+  }
+}

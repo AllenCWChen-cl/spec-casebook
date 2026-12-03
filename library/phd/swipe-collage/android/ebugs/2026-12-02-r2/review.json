@@ -1,0 +1,26 @@
+{
+ "trNote": "No TR was named for 20.19.5 (90201950); confirm a TR for this build before filing.",
+ "lede": "Run R2 on the Pixel 8a: 129 Pass, 47 Fail, 11 Blocked. Closed R1 tickets whose bug is back are new cards that name them; open tickets and rulings are listed below, not carded.",
+ "why": {
+  "ISS-SWC2-01": "R-036 / R-214: the Design's picker has Photo / Stock tabs and Stock imports like a gallery photo. 20.19.5 dropped the tab.",
+  "ISS-SWC2-02": "R-038: D2-06 caps the import at 20 on both platforms. P0074 is closed for the per-page part; the cap is still missing, so a new card names it.",
+  "ISS-SWC2-03": "R-031 (Design): no top bar. P0075 was cancelled because the bottom row came; the top ‹ it also named is still there.",
+  "ISS-SWC2-04": "R-086 / R-206: the Design draws ⌄ and ✕ / ✓ on every sheet. Four of the sheets have them now; Background and Layers do not.",
+  "ISS-SWC2-05": "R-087 / D1-42 and the Design's 2_add_text: Text opens the editor; 5_Text_bubble: the floating bar has an edit icon. P0078 is closed (typing works), but a placed text still cannot be edited.",
+  "ISS-SWC2-06": "R-071 – R-077 (D1-33 / D1-34): the locked label, Delete kept working, and Duplicate on the locked image. 20.19.5 locks but disables Delete and shows no label.",
+  "ISS-SWC2-07": "R-084 (D1-23): the eyedropper picks a colour from the canvas. P0088 is closed but the pin is fixed again: a closed ticket whose bug is back.",
+  "ISS-SWC2-08": "R-104 / D1-41: the current page is selected on entry with its page text. P0094's title named 「selects no page on entry」; that part is back.",
+  "ISS-SWC2-09": "R-107 (D1-25): the move button does nothing on a tap and the drag shows a hint. P0097 was verified for the lifted page only; reviewer may judge the rest accepted.",
+  "ISS-SWC2-10": "Team rule R-134 (Q-14). P0077 is closed; the dialog ignored Back again once on 20.19.5, so reproduce is 1/2.",
+  "ISS-SWC2-11": "R-026 (D3-02): a PRO template shows a PRO icon on its preview. The card has the crown; the preview has nothing.",
+  "ISS-SWC2-12": "R-128 (D3-04) names the message 「Paid style applied」 on this IAP. The IAP comes at the right time but without it.",
+  "ISS-SWC2-13": "R-128 / R-026: PRO content can be used by a Free user and gates at Export (as PRO templates now do). Frames and textures gate at the tap instead.",
+  "ISS-SWC2-14": "R-034: continuing restores the project. The draft is saved only when the app leaves the foreground, so a crash or kill while editing loses everything since. P0106 was verified with a kill after Home.",
+  "ISS-SWC2-15": "R-035 (D1-18): one task at a time, only the latest record is restored. Both records were offered, one after the other.",
+  "ISS-SWC2-16": "R-001 / D1-07 say the Collage banner is the only entry. The build adds two Launcher entries: likely a product change after the spec, so PM decides.",
+  "ISS-SWC2-17": "The spec does not say a page background is a photo slot; the app treats it as one, which changes both import and Background. Behaviour may be intended, so PM decides.",
+  "ISS-SWC2-18": "Q-17 is open; a completed run files it. R1 held the same question (F-10).",
+  "ISS-SWC2-19": "Q-5 is open: the PM proposal (✕ keeps) and the Design's ✕ / ✓ pair disagree, and the app does both. PM decides.",
+  "ISS-SWC2-20": "Q-27 is open: D4-01 (no credits) and the Design's 5-credit Enhance disagree with each other and with the app. PM decides the price."
+ }
+}

@@ -1,0 +1,3 @@
+{ "run": false, "tr": "TR261130-0103", "build": "202611301952",
+  "trNote": "Found on TR261130-0103's build (20.19.5.v202611301952, R13) on the Samsung S23.",
+  "lede": "Three findings from the Clair 3.0 / TensorFlow Lite 2.18.0 regression run on the S23 (no crash found). Camera makeup missing from saved photos reproduced 7 of 7, also with a real face. Denoise slowdown and the Edit Room memory growth were not compared with the build before the update; the memory growth also happens with Filter, so it is probably older. No spec exists for these screens, so the Spec Link is waived." }

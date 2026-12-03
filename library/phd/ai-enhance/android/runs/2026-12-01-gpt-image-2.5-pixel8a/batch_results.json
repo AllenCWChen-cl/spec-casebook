@@ -1,0 +1,247 @@
+[
+ {
+  "tab": "Advanced",
+  "scenario": "Portrait",
+  "attempts": [
+   {
+    "attempt": 1,
+    "selected_verified": true,
+    "button_enabled_before": true,
+    "shown_cost": "6",
+    "credit_before": 1539,
+    "seconds": 41.3,
+    "waiting_texts": [
+     "Analyzing your image...",
+     "Enhancing details...",
+     "Refining textures...",
+     "Optimizing clarity..."
+    ],
+    "credit_after": 1533,
+    "button_text_after": "",
+    "screen": "screenshots\\Advanced_Portrait_try1.png",
+    "log": [
+     "12-01 10:16:55.640 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PORTRAIT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:16:55.642 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PORTRAIT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:16:58.379 D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {\"effect\":\"ImageToImageProcess\",\"style_id\":\"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst\",\"batch_size\":1,\"params\":{\"mode\":\"portrait\",\"source_images\":[\"s3:@ap-northeast-1://cl-aol-media-demo/source/Ext/3hycq35mpxcse/input.1.png\"]}}",
+     "12-01 10:17:29.956 I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{\"generate_status\":\"succeed\"}",
+     "12-01 10:17:29.956 I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:17:29.957 I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:17:29.957 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PORTRAIT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:17:29.961 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PORTRAIT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst"
+    ],
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "tab": "Standard",
+  "scenario": "General",
+  "attempts": [
+   {
+    "attempt": 1,
+    "selected_verified": true,
+    "button_enabled_before": true,
+    "shown_cost": null,
+    "credit_before": 1533,
+    "seconds": 18.1,
+    "waiting_texts": [
+     "Creating Your AI Image"
+    ],
+    "credit_after": 1533,
+    "button_text_after": "",
+    "screen": "screenshots\\Standard_General_try1.png",
+    "log": [],
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "tab": "Advanced",
+  "scenario": "Anime",
+  "attempts": [
+   {
+    "attempt": 1,
+    "selected_verified": true,
+    "button_enabled_before": true,
+    "shown_cost": "6",
+    "credit_before": 1533,
+    "seconds": 37.7,
+    "waiting_texts": [
+     "Analyzing your image...",
+     "Enhancing details...",
+     "Refining textures...",
+     "Optimizing clarity..."
+    ],
+    "credit_after": 1527,
+    "button_text_after": "Enhanced",
+    "screen": "screenshots\\Advanced_Anime_try1.png",
+    "log": [
+     "12-01 10:24:38.569 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:24:38.571 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:24:42.786 D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {\"effect\":\"ImageToImageProcess\",\"style_id\":\"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst\",\"batch_size\":1,\"params\":{\"mode\":\"anime\",\"source_images\":[\"s3:@ap-northeast-1://cl-aol-media-demo/source/Ext/73of4a1cyu50/input.1.png\"]}}",
+     "12-01 10:25:13.752 I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{\"generate_status\":\"succeed\"}",
+     "12-01 10:25:13.752 I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:25:13.753 I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:25:13.753 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:25:13.756 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: ANIME, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst"
+    ],
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "tab": "Advanced",
+  "scenario": "Product",
+  "attempts": [
+   {
+    "attempt": 1,
+    "selected_verified": true,
+    "button_enabled_before": true,
+    "shown_cost": "6",
+    "credit_before": 1527,
+    "seconds": 41.4,
+    "waiting_texts": [
+     "Analyzing your image...",
+     "Enhancing details...",
+     "Refining textures...",
+     "Optimizing clarity..."
+    ],
+    "credit_after": 1521,
+    "button_text_after": "Enhanced",
+    "screen": "screenshots\\Advanced_Product_try1.png",
+    "log": [
+     "12-01 10:26:00.749 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PRODUCT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:26:00.751 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PRODUCT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:26:02.436 D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {\"effect\":\"ImageToImageProcess\",\"style_id\":\"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst\",\"batch_size\":1,\"params\":{\"mode\":\"product\",\"source_images\":[\"s3:@ap-northeast-1://cl-aol-media-demo/source/Ext/1ujjiy9yqqnoh/input.1.png\"]}}",
+     "12-01 10:26:35.217 I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{\"generate_status\":\"succeed\"}",
+     "12-01 10:26:35.217 I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:26:35.217 I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:26:35.218 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PRODUCT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:26:35.225 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PRODUCT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst"
+    ],
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "tab": "Advanced",
+  "scenario": "Scenery",
+  "attempts": [
+   {
+    "attempt": 1,
+    "selected_verified": true,
+    "button_enabled_before": true,
+    "shown_cost": "6",
+    "credit_before": 1521,
+    "seconds": 30.5,
+    "waiting_texts": [
+     "Analyzing your image...",
+     "Enhancing details...",
+     "Refining textures..."
+    ],
+    "credit_after": 1515,
+    "button_text_after": "Enhanced",
+    "screen": "screenshots\\Advanced_Scenery_try1.png",
+    "log": [
+     "12-01 10:27:26.924 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: SCENERY, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:27:26.928 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: SCENERY, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:27:28.651 D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {\"effect\":\"ImageToImageProcess\",\"style_id\":\"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst\",\"batch_size\":1,\"params\":{\"mode\":\"scene\",\"source_images\":[\"s3:@ap-northeast-1://cl-aol-media-demo/source/Ext/e6vse4uej5kx/input.1.png\"]}}",
+     "12-01 10:27:54.979 I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{\"generate_status\":\"succeed\"}",
+     "12-01 10:27:54.979 I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:27:54.980 I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:27:54.982 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: SCENERY, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:27:54.988 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: SCENERY, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst"
+    ],
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "tab": "Advanced",
+  "scenario": "Pets",
+  "attempts": [
+   {
+    "attempt": 1,
+    "selected_verified": true,
+    "button_enabled_before": true,
+    "shown_cost": "6",
+    "credit_before": 1515,
+    "seconds": 36.0,
+    "waiting_texts": [
+     "Analyzing your image...",
+     "Enhancing details...",
+     "Refining textures..."
+    ],
+    "credit_after": 1509,
+    "button_text_after": "Enhanced",
+    "screen": "screenshots\\Advanced_Pets_try1.png",
+    "log": [
+     "12-01 10:28:42.338 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PETS, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:28:42.340 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PETS, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:28:44.269 D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {\"effect\":\"ImageToImageProcess\",\"style_id\":\"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst\",\"batch_size\":1,\"params\":{\"mode\":\"pets\",\"source_images\":[\"s3:@ap-northeast-1://cl-aol-media-demo/source/Ext/2bzrfvh5lmikh/input.1.png\"]}}",
+     "12-01 10:29:12.090 I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{\"generate_status\":\"succeed\"}",
+     "12-01 10:29:12.090 I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:29:12.091 I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:29:12.091 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PETS, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:29:12.095 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: PETS, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst"
+    ],
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "tab": "Advanced",
+  "scenario": "Concert",
+  "attempts": [
+   {
+    "attempt": 1,
+    "selected_verified": true,
+    "button_enabled_before": true,
+    "shown_cost": "6",
+    "credit_before": 1509,
+    "seconds": 35.9,
+    "waiting_texts": [
+     "Analyzing your image...",
+     "Enhancing details...",
+     "Refining textures..."
+    ],
+    "credit_after": 1503,
+    "button_text_after": "Enhanced",
+    "screen": "screenshots\\Advanced_Concert_try1.png",
+    "log": [
+     "12-01 10:30:06.844 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: CONCERT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:30:06.846 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: CONCERT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:30:08.812 D/AIEnhanceAdvancedActionUseCase(16465): [applyEffect] payload: {\"effect\":\"ImageToImageProcess\",\"style_id\":\"Style_003_Custom_AIImageEnhancement_gpt-image-2.5-sunburst\",\"batch_size\":1,\"params\":{\"mode\":\"concerts\",\"source_images\":[\"s3:@ap-northeast-1://cl-aol-media-demo/source/Ext/25g6tjxlfae8l/input.1.png\"]}}",
+     "12-01 10:30:39.921 I/[PHD-A][Analytics](16465): AIEnhanceAdvanced_Generate_Status:{\"generate_status\":\"succeed\"}",
+     "12-01 10:30:39.921 I/[PHD-A][Mixpanel](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:30:39.923 I/[PHD-A][UMA](16465): AIEnhanceAdvanced_Generate_Status:{\"subscription_plan\":\"paid\",\"generate_status\":\"succeed\"}",
+     "12-01 10:30:39.924 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: CONCERT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst",
+     "12-01 10:30:39.928 D/AIEnhanceViewModel(16465): [advancedActionId] scenario: CONCERT, featureId: PhotoEnhanceV2, actionId: genimage_1_img_openai_gptimage2.5sunburst"
+    ],
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "tab": "Standard",
+  "scenario": "Portrait",
+  "attempts": [
+   {
+    "attempt": 1,
+    "selected_verified": true,
+    "button_enabled_before": true,
+    "shown_cost": null,
+    "credit_before": 1503,
+    "seconds": 12.5,
+    "waiting_texts": [
+     "Creating Your AI Image"
+    ],
+    "credit_after": 1503,
+    "button_text_after": "Enhanced",
+    "screen": "screenshots\\Standard_Portrait_try1.png",
+    "log": [],
+    "status": "done"
+   }
+  ]
+ }
+]

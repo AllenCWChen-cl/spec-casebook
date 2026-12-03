@@ -1,0 +1,23 @@
+{
+  "feature": "phd/batch-editing",
+  "folder": "2026-12-02",
+  "received_at": "2026-12-02T01:18:44.280Z",
+  "spec_set_sha256": "9afaaedea24f40fd98a55932c1357fa346472362a4a9500963721eb13e76ae36",
+  "files": [
+    {
+      "name": "Batch Edit 1M - PM Figma.md",
+      "sha256": "29d4995ee2d8390eaf77355221b261b9746e596279f83e4ca9f19b6bc0eeb168",
+      "bytes": 18734
+    }
+  ],
+  "source_priority": [
+    "design",
+    "pm"
+  ],
+  "figma": {
+    "pm": "https://www.figma.com/design/iWlQTjlmfykHfmlNvg9J4p/Batch-Edit?node-id=584-2617",
+    "design": "https://www.figma.com/design/qZXJfrM5gb5g4tFoCIS1YU/Batch-Edit?node-id=12-2321"
+  },
+  "figma_only": true,
+  "note": "Figma-only spec set (user, 2026-12-02, REQ-027): Batch Edit phase 2, PM page 584:2617 「27 1M UI/UX optimization & Support new features」, right half 「1/M support new features」 only (sections 594:1044 notice, 594:1047 Spec - Flow, 596:2356 Spec - UI). The left half 「UI/UX Optimization」 is not part of this request. Phase 1 (26′11/E) rules stay in spec set 2026-11-09-figma. No Design frames for phase 2 yet."
+}

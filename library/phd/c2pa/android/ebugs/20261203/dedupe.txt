@@ -1,0 +1,40 @@
+
+0 of 6 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[C2PA-01] PHD-A 20.19.5 - [AIAgent] AI Removal: Saved AI result has no C2PA Content Credentials (no manifest)
+      feature='AI Removal'  terms=['AI Removal', 'Removal']  searched 66 candidate(s)
+      no likely duplicate
+
+[C2PA-02] PHD-A 20.19.5 - [AIAgent] AI Glow Up: Saved AI result has no C2PA Content Credentials (no manifest)
+      feature='AI Glow Up'  terms=['AI Glow Up', 'Glow Up']  searched 2 candidate(s)
+      no likely duplicate
+
+[C2PA-03] PHD-A 20.19.5 - [AIAgent] AI Background: Saved AI result has no C2PA Content Credentials (no manifest)
+      feature='AI Background'  terms=['AI Background', 'Background']  searched 176 candidate(s)
+      no likely duplicate
+
+[C2PA-04] PHD-A 20.19.5 - [AIAgent] AI Scene: Saved AI result has no C2PA Content Credentials (no manifest)
+      feature='AI Scene'  terms=['AI Scene', 'Scene']  searched 31 candidate(s)
+      no likely duplicate
+
+[C2PA-05] PHD-A 20.19.5 - [AIAgent] AI Enhance: Saved AI result has no C2PA Content Credentials (no manifest)
+      feature='AI Enhance'  terms=['AI Enhance', 'Enhance']  searched 27 candidate(s)
+      no likely duplicate
+
+[C2PA-06] PHD-A 20.19.5 - [AIAgent] AI Exposure: Saved AI result has no C2PA Content Credentials (no manifest)
+      feature='AI Exposure'  terms=['AI Exposure', 'Exposure']  searched 10 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 20.19.5: 0 ticket(s) of 299 searched. Judge every entry against each one; the ranking above misses rewordings.
+== C2PA
+
+0 bug(s)
+== Content Credentials
+
+0 bug(s)
+== JUMBF
+
+0 bug(s)
+== manifest
+
+0 bug(s)

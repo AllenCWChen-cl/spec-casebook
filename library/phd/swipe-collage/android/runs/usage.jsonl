@@ -1,1 +1,10 @@
 {"at":"2026-11-19T03:02:03.967Z","fiveHourPct":null,"fiveHourResetsAt":null,"weeklyPct":null,"weeklyResetsAt":null,"proMultiplier":1.25,"note":"seat set on the Settings page"}
+{"at":"2026-12-02T08:40:48.459Z","fiveHourPct":34,"fiveHourResetsAt":"2026-12-02T11:10:00.000Z","weeklyPct":66,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2 start (orchestrator)"}
+{"at":"2026-12-02T09:03:46.672Z","fiveHourPct":41,"fiveHourResetsAt":"2026-12-02T11:10:00.000Z","weeklyPct":68,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2-a end / R2-b start"}
+{"at":"2026-12-02T09:32:23.438Z","fiveHourPct":51,"fiveHourResetsAt":"2026-12-02T11:10:00.000Z","weeklyPct":69,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2-b end / R2-c start"}
+{"at":"2026-12-02T10:01:27.411Z","fiveHourPct":59,"fiveHourResetsAt":"2026-12-02T11:10:00.000Z","weeklyPct":71,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2-c end / R2-d start"}
+{"at":"2026-12-02T10:32:57.391Z","fiveHourPct":69,"fiveHourResetsAt":"2026-12-02T11:10:00.000Z","weeklyPct":72,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2-d end / R2-e start"}
+{"at":"2026-12-02T10:53:41.436Z","fiveHourPct":75,"fiveHourResetsAt":"2026-12-02T11:10:00.000Z","weeklyPct":73,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2-e end / R2-f start"}
+{"at":"2026-12-02T11:18:21.911Z","fiveHourPct":2,"fiveHourResetsAt":"2026-12-02T16:10:00.000Z","weeklyPct":74,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2-f end / R2-g start (5-hour window reset)"}
+{"at":"2026-12-02T11:57:18.791Z","fiveHourPct":10,"fiveHourResetsAt":"2026-12-02T16:10:00.000Z","weeklyPct":76,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2-g end / R2-h start"}
+{"at":"2026-12-02T12:39:11.511Z","fiveHourPct":26,"fiveHourResetsAt":"2026-12-02T16:10:00.000Z","weeklyPct":78,"weeklyResetsAt":"2026-12-04T00:00:00.000Z","proMultiplier":1.25,"note":"R2 wrap-up done"}

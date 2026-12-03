@@ -19,6 +19,8 @@ of that page: it lacks the 【NEW】 「All」 states and the width / height rul
 and has DR-05g before its 2026-11-11 change (KF-005). Where the two differ, the Figma page wins.
 
 ## Scope
+Phase 2 (27 1M: Filter, Text, Sticker, Background Art, photo removal, feature-room Discard Dialog; REQ-027, REQ-030) is its own feature since 2026-12-02: phd/batch-editing-phase2, app 20.20.0 (REQ-031). This table covers 26'11/E only.
+
 - R-001 [PM:overview; D0-04, D0-04b] The feature is named 「Batch Edit」 / 「Batch Edit Room」 and is reached only from the Photo Picker of the Launcher 「Edit」 button and of the Launcher 「AI Enhance」 shortcut.
 - R-002 [PM:overview; D0-04] Edit Room itself offers no Batch Edit tool (its toolbar has no batch entry); the only way from Edit Room is Replace photo → Picker Batch tab (R-017).
 - R-003 [PM:overview, room-default; D0-07, D0-06, DR-03, D1-11] Batch Edit offers only three tools: 「Crop & Rotate」, 「Adjustment」, 「AI Enhance」 (no Filter, no Preset).
@@ -36,16 +38,16 @@ and has DR-05g before its 2026-11-11 change (KF-005). Where the two differ, the 
 - R-233 [DS:ds-photo-picker; ruling REQ-021, REQ-023] The expand at the top of the picker (the album name with ▼) opens the album selection screen (Q-13 answered: 「上面expand」). Every tile also carries an expand icon at its bottom right; no source says what it opens (the build opens the photo in a full-size viewer, R3 / R4).
 - R-016 [PM:picker-batch-one, batch-one; DR-01b] On the 「Batch」 tab, 「Next」 with only one photo selected opens the single-photo Edit Room.
 - R-017 [PM:picker-batch-one, batch-one; D1-08c, DR-13] In the single-photo Edit Room, Replace photo opens the Photo Picker, where switching to 「Batch」 and choosing several photos goes to Batch Edit Room.
-- R-018 [PM:picker-over-max; DR-01] Selecting a 21st photo is blocked with the toast 「Please pick at most 20 photos.」.
+- R-018 [PM:picker-over-max; DR-01; ruling REQ-029] Selecting a 21st photo is blocked with the toast 「You can only select 20 photos.」 (user, 2026-12-02: the app's copy is expected; PM wrote 「Please pick at most 20 photos.」).
 
 ## Entry
 - R-020 [PM:entry-edit; D1-01] From the Launcher 「Edit」 picker, Batch tab → 「Next」 lands on the Batch Edit Room main screen.
 - R-021 [PM:entry-enhance-shortcut, enhance-default; DR-02] From the Launcher 「AI Enhance」 shortcut picker, Batch tab with several photos → 「Next」 lands directly on the Batch Edit Room AI Enhance page.
-- R-022 [PM:entry-batch-shortcut; DS:design-launcher 225:3699] The Launcher has a Batch Edit shortcut: the Design Figma (read 2026-11-18) draws 「Batch Edit」 with its own icon in the Launcher 「Features」 grid, second row between 「AI Removal」 and 「Beautify」 (UI UX flow 2: icon still to be designed, after Meitu; Design first). The deeplink `phd://navigate/page?name=batch_edit` opens Batch Edit; where the shortcut and the deeplink land is not stated (Q-15).
+- R-022 [PM:entry-batch-shortcut; DS:design-launcher 225:3699] The Launcher has a Batch Edit shortcut: the Design Figma (read 2026-11-18) draws 「Batch Edit」 with its own icon in the Launcher 「Features」 grid, second row between 「AI Removal」 and 「Beautify」 (UI UX flow 2: icon still to be designed, after Meitu; Design first). The deeplink `phd://navigate/page?name=batch_edit` opens Batch Edit; where the shortcut and the deeplink land is not stated (Q-15). **Ruling REQ-028 (Q-15):** the deeplink lands like the shortcut, on the Picker 「Batch」 tab (TC-152).
 
 ## Batch Edit Room
 - R-030 [PM:room-default; D1-11, D1-01] The main screen looks like the current Edit Room; its bottom bar has only three buttons, in the order 「Crop & Rotate」 → 「Adjustment」 → 「AI Enhance」, each opening a room like the current feature room.
-- R-031 [PM:room-default; D1-11; DS:ds-canvas-img-focus] Top bar: Home and Replace photo at the left; a feedback button (speech bubble with !), Save (unchanged from Edit Room) and a Setting button at the right (the feedback button is drawn by Design only: Q-21).
+- R-031 [PM:room-default; D1-11; DS:ds-canvas-img-focus] Top bar: Home and Replace photo at the left; a feedback button (speech bubble with !), Save (unchanged from Edit Room) and a Setting button at the right (the feedback button is drawn by Design only: Q-21). **Ruling REQ-028 (Q-21):** the feedback button belongs in the batch room and opens the feedback page for sending feedback to CyberLink (TC-024, TC-154).
 - R-032 [PM:room-default; D1-12] A thumbnail strip on the main screen; tapping a thumbnail switches the current photo.
 - R-033 [PM:room-default; D1-09] Photos cannot be removed or added in Batch Edit Room (no × on thumbnails, no add button).
 - R-034 [PM:room-default; D1-08] Home with no edit yet goes straight to the Launcher; after an edit it opens the Discard Dialog, and 「Discard」 goes to the Launcher.
@@ -56,7 +58,7 @@ and has DR-05g before its 2026-11-11 change (KF-005). Where the two differ, the 
 - R-039 [PM:room-default; ruling REQ-021] The Setting button opens the same Setting page as the single-photo Edit Room (Q-3 answered); the compare button drawn on the photo works as in Edit Room: hold shows the original (Q-4 answered).
 
 ## Crop & Rotate room
-- R-050 [PM:crop-default; D1-11, DR-03; DS:ds-3, ds-main-down-tool-box] The room matches the current Crop & Rotate room (Rotate, Flip, Flip Vertically, Original, Custom, Square, 2:3, 3:2, 3:4 and more ratios, angle slider, ✕ / undo / redo / ✓), with no title above the tool panel. Its top bar has ‹ at the left, the current photo's pixel size 「W x H」 with a pencil (manual pixel input, R-066) in the middle and 「All」 at the right (‹ beside ✕: Q-22).
+- R-050 [PM:crop-default; D1-11, DR-03; DS:ds-3, ds-main-down-tool-box] The room matches the current Crop & Rotate room (Rotate, Flip, Flip Vertically, Original, Custom, Square, 2:3, 3:2, 3:4 and more ratios, angle slider, ✕ / undo / redo / ✓), with no title above the tool panel. Its top bar has ‹ at the left, the current photo's pixel size 「W x H」 with a pencil (manual pixel input, R-066) in the middle and 「All」 at the right (‹ beside ✕: Q-22). **Ruling REQ-028 (Q-22):** ‹ is the same as ✕: it drops the room's changes (TC-155).
 - R-051 [PM:crop-default; DR-04] Top right: an 「Apply to all」 button (icon + 「All」, semi-transparent dark capsule). It is a one-shot button, not a checkbox; it has a normal and a disabled state (R-234).
 - R-234 [DS:ds-status; PMF:pm-ui-3, pm-ui-4 DR-04 【NEW】] 「All」 (Crop & Rotate and Adjustment) is normal or disabled by the current photo: disabled on entering the room while the current photo has no change; normal once it has a change not yet applied; disabled once applied, until the current photo changes again; on switching photos, set by that photo's own unapplied changes; Undo of the Apply to all step → normal, Redo of it → disabled.
 - R-236 [PMF:pm-ui-3 DR-04 【NEW】] Crop manual size (W x H ✎): with width and height linked, a size-only change keeps the ratio, so there is nothing to apply and 「All」 stays disabled; with them unlinked the ratio changes to 「Free」 (custom) and 「All」 turns normal, applying that Free ratio.
@@ -96,9 +98,9 @@ and has DR-05g before its 2026-11-11 change (KF-005). Where the two differ, the 
 - R-087 [PM:crop-applied; DR-05b; S3:meitu-conclusion] Apply to all is one step of the room history: one Undo takes it back on all photos, one Redo restores it on all (Section 3 「Undo」 rule; whether it also means the main screen: Q-9).
 
 ## Adjustment room
-- R-090 [PM:adjust-default; D1-11, DR-03, DR-06; DS:design-light-adjust 「adjust」 41:923; REQ-020] The room matches the 26'10/E Adjustment room (Light / Color / Details), without Subject Detection; the tool row has 「AI Exposure」 between 「Exposure」 and 「Contrast」 as every Design Adjustment frame draws (PM DR-06 says none: Q-18; Design first). On Android AI Exposure keeps its paid-only entry (KP-014).
+- R-090 [PM:adjust-default; D1-11, DR-03, DR-06; DS:design-light-adjust 「adjust」 41:923; REQ-020; ruling REQ-028] The room matches the 26'10/E Adjustment room (Light / Color / Details), without Subject Detection and without 「AI Exposure」: AI Exposure is in the single-photo Edit Room only (user, Q-18 answered: 「單張才會出現ai exposure, batch的不會出現」; PM DR-06 holds over the Design frames that draw it).
 - R-230 [DS:ds-9-adjust-hsl, ds-9-adjust-curve, ds-9-adjust-hsl-collapse, ds-9-adjust-curve-collapse; PM:adjust-guideline-note] The Color tab has an HSL panel (「Hue」 / 「Saturation」 / 「Lightness」 sliders and eight colour dots: red, orange, yellow, green, cyan, blue, purple, magenta) and a Curve panel (channel buttons RGB / red / green / blue beside the tone curve), as the current Adjustment room; each panel folds down with a chevron (﹀) and opens again with ︿, and reset and compare sit on the photo.
-- R-239 [DS:design-light-adjust 41:923 「top/ic_info」; REQ-020] ⓘ at the top left of the batch Adjustment room opens the existing help for Adjustment (Design-only; what it opens: Q-23).
+- R-239 [DS:design-light-adjust 41:923 「top/ic_info」; REQ-020; ruling REQ-028] ⓘ at the top left of the batch Adjustment room opens the existing help for Adjustment, as in today's Adjustment room (Q-23 answered).
 - R-240 [DS:design-light-adjust 「adjust」 「ic_magic_wand」; PMF:pm-flow-2 「Auto」; REQ-020] The first tool, 「Auto」, adjusts the current photo automatically; like any setting of the room, 「All」 copies it to every other photo (R-092).
 - R-231 [PM:adjust-default; DR-04, DR-04c; DS:ds-9-adjust-hsl, ds-9-adjust-curve] 「All」 carries the HSL and Curve values with the rest of the set (the whole set of the room, R-092).
 - R-232 [PM:adjust-guideline-note] PM asks Design for the HSL / Curve layout with the thumbnail strip (the photo gets small) and prefers the proposal 「Adjustment 縮圖列（draft）」: A. thumbnails 50→40 px, strip 62→48 px; B. the strip fades out while a finger holds a slider or a curve point and fades back on release. — NOT TESTABLE: direction only, not drawn yet (Q-17). Decided in the PM Figma (D1-12): R-237, R-238.
@@ -124,7 +126,7 @@ and has DR-05g before its 2026-11-11 change (KF-005). Where the two differ, the 
 - R-110 [PM:enhance-default; DR-09, DR-12a, D1-11, DR-09b] Batch AI Enhance supports only Standard: no Standard / Advanced tab, no scenario / Scene Presets (General, Portrait, Scenery, Pets, Concert, Product, Anime), only one 「Enhance」 button with 「Maximize detaill and clarity with advanced AI.」 (spelling: Q-10).
 - R-111 [PM:enhance-default; DR-09d] The 「Enhance」 button runs the 10/E Standard · Portrait enhancement on each photo.
 - R-112 [PM:enhance-default, confirm-dialog; DR-12h, DR-12] 「Enhance」 applies to all photos of the batch and first opens the AI Enhance Confirm Dialog, every time.
-- R-113 [PM:enhance-default; DR-11, D5-01b] The 「Enhance」 button shows no credit count and no credits are deducted.
+- R-113 [PM:enhance-default; DR-11, D5-01b] The 「Enhance」 button shows no credit count and no credits are deducted. **Ruling REQ-028 (Q-19):** the AI Enhance page shows no credit pill either (TC-084).
 - R-114 [PM:enhance-default; DR-10] Results are applied as soon as they finish; there is no per-photo ✓.
 - R-115 [PM:enhance-default; D1-12] The thumbnail strip is above the 「Enhance」 button; tapping a thumbnail switches the current photo.
 - R-116 [PM:enhance-done; DR-12e, DR-12h] Each visit of the AI Enhance room allows one Enhance, applied to every photo of the batch; after it the button reads 「Enhanced」 and is disabled for the rest of the visit.
@@ -159,7 +161,7 @@ and has DR-05g before its 2026-11-11 change (KF-005). Where the two differ, the 
 - R-150 [PM:save-saving; D5-01b; DS:ds-canvas-img-focus-8] While saving, 「Saving k / N」 and 「Please do not leave this page or quit the app.」 are shown with progress over the main screen, whose top bar is dimmed (no feedback button); the Batch Save page opens only when saving has finished.
 - R-151 [PM:save-saving; D1-06] Every photo is saved as a new file; originals are not overwritten.
 - R-152 [PM:save-saving; D1-06] Every input photo is saved, unedited ones included, each as a new file.
-- R-153 [PM:save-saved; D1-07; DS:ds-save2] The new Batch Save page shows a thumbnail grid under the title 「Save N photos」 (Design copy; PM writes 「Saved N photos」: Q-20).
+- R-153 [PM:save-saved; D1-07; DS:ds-save2; ruling REQ-028] The new Batch Save page shows a thumbnail grid under the title 「Saved N photos」 (user, Q-20 answered: the PM copy, not the Design's 「Save N photos」).
 - R-154 [PM:save-saved; D1-07] 「‹」 at the top left returns to Batch Edit Room; Home at the top right goes to the Launcher.
 - R-155 [PM:save-saved, leave-flow; D1-07] 「Edit Next Batch」, fixed at the bottom, opens the Photo Picker on the Batch tab with nothing selected; Back (‹) from that Picker returns to Batch Edit Room showing the edits as they were (day-1 follows the Android single Edit Room; iOS single goes to the Launcher today, batch follows Android).
 - R-156 [PM:save-saved; D1-07] Thumbnails on the Batch Save page cannot be opened.
@@ -176,10 +178,18 @@ and has DR-05g before its 2026-11-11 change (KF-005). Where the two differ, the 
 - Q-6 PhD toast copy for a manual pixel value out of range (Meitu: 「Width and height exceed the range」). (R-066)
 - Q-9 Section 3 「Undo（Apply to all 後回到編輯頁按 Undo）」 says one Undo reverts the application on all photos. If 「編輯頁」 means the main screen, it conflicts with D1/DR-05d (main-screen Undo per photo). Rows: in the room all photos (R-087), on the main screen per photo (R-036). Confirm.
 - Q-10 「Maximize detaill and clarity with advanced AI.」 has 「detaill」; the Crop panel shows 「Squre」 and Adjustment 「Hightlight」. Typos in the mockups or in the app strings? Rows expect correct spelling.
-- Q-11 Android system Back is not specified for Batch Edit Room main (Home or Replace photo behaviour?), the rooms, the processing mask and the saving dialog. Rows record what Back does.
+- Q-11 Android system Back is not specified for Batch Edit Room main (Home or Replace photo behaviour?), the rooms, the processing mask and the saving dialog. Rows record what Back does. Rows: TC-137 – TC-149.
 - Q-14 Does 「‹」 on the Batch Save page return to an editable Batch Edit Room (edits kept, Save again saves another N new files)? Spec only says it returns. (R-154)
 
+
 ## Answered questions
+- Q-15 — answered by the user, 2026-12-02 (REQ-028): the deeplink lands like the shortcut (「和捷徑一樣」): R-022; TC-152.
+- Q-18 — answered by the user, 2026-12-02 (REQ-028): no AI Exposure in batch, only in the single Edit Room (「單張才會出現ai exposure, batch的不會出現」): R-090; TC-070, TC-172 modified, TC-173 removed.
+- Q-19 — answered by the user, 2026-12-02 (REQ-028): no credit pill (「不會出現credit」): R-113; TC-084.
+- Q-20 — answered by the user, 2026-12-02 (REQ-028): 「Saved 12 photos」: R-153; TC-128.
+- Q-21 — answered by the user, 2026-12-02 (REQ-028): the feedback button is there and opens the feedback page: R-031; TC-024, TC-154.
+- Q-22 — answered by the user, 2026-12-02 (REQ-028): ‹ is the same as ✕ (「一樣」): R-050; TC-155.
+- Q-23 — answered by the user, 2026-12-02 (REQ-028): ⓘ opens the help as in today's Adjustment room: R-239; TC-175.
 - Q-1 (「Next」 state on the picker) — answered by the user, 2026-11-18 (REQ-021): 「Next」 lights up once a photo is selected; the copy stays the Design's (REQ-004): R-015; TC-005, TC-007.
 - Q-3 (Setting in the Batch Edit Room) — answered by the user, 2026-11-18 (REQ-021): the same Setting as the Edit Room: R-039; TC-025.
 - Q-4 (compare on the photo) — answered by the user, 2026-11-18 (REQ-021): hold shows the original: R-039; TC-026.
@@ -250,8 +260,6 @@ and has DR-05g before its 2026-11-11 change (KF-005). Where the two differ, the 
 | R-004 | Free user (Crop / Adjustment free) | TC-082 |
 | R-004 | Premium user (AI Enhance without credits) | TC-093 |
 | R-013 | Free user, 20 photos (no IAP at any count) | TC-156 |
-| R-090 | Premium user, AI Exposure (「Try it」, KP-014) | TC-172 |
-| R-090 | Free user, AI Exposure (「Upgrade to VIP」, KP-014) | TC-173 |
 | R-013 | Premium user, 20 photos | TC-011 |
 | R-234 | Crop & Rotate room | TC-153, TC-162, TC-042, TC-062, TC-063 |
 | R-234 | Adjustment room | TC-164, TC-075, TC-076, TC-165 |
@@ -309,16 +317,16 @@ Read first from the PDF's drawn flows (node = `<board>-a<n>`); since REQ-020 eac
 |---|---|
 | KP-134 | R-104 |
 | KP-012 | n/a (batch has no paid mode split: Free and Premium are R-004, R-013, R-119) |
-| KP-014 | R-090 (AI Exposure shown per the Design: Premium 「Try it」 TC-172, Free 「Upgrade to VIP」 TC-173) |
+| KP-014 | n/a (batch has no AI Exposure: ruling REQ-028, Q-18; R-090) |
 | KP-015 | n/a (no purchase in this feature) |
 | KP-016 | n/a (no free trial in batch, R-119) |
 | KP-017 | n/a (batch AI Enhance deducts no credits, R-004) |
 | KP-018 | n/a (no Credit Auto Pass) |
 | KP-019 | R-112, R-136 (every Enhance tap opens the Confirm Dialog; one batch per Start) |
-| KP-020 | n/a (the batch AI Enhance page shows no credit count, R-113; a pill drawn on the Discard frame: Q-19) |
+| KP-020 | n/a (the batch AI Enhance page shows no credit count and no credit pill, R-113, ruling REQ-028) |
 | KP-021 | n/a (no chat) |
 | KP-024 | n/a (spec: Standard batch results are not saved to My AI Artwork, R-143) |
-| KP-025 | n/a (where an AI Exposure result from the batch room goes is recorded by TC-172; batch saves go to the gallery, R-150) |
+| KP-025 | n/a (batch has no AI Exposure, R-090; batch saves go to the gallery, R-150) |
 | KP-026 | n/a (no History button drawn in the batch AI Enhance room; Q-19 notes one on the Discard frame) |
 | KP-027 | n/a (batch results are not artworks, R-143) |
 | KP-028 | n/a (no Artwork filter) |
@@ -356,10 +364,20 @@ Read first from the PDF's drawn flows (node = `<board>-a<n>`); since REQ-020 eac
 | REQ-013 | R-238 (hidden clause: folding the Curve / HSL panel keeps its values and selection; TC-169, TC-170) |
 | REQ-019 | R-022 (Design Launcher board 225:3699 draws the 「Batch Edit」 shortcut; TC-022) |
 | REQ-020 | R-090, R-116, R-230, R-239, R-240, R-241 (Figma as the base: every Figma control and flow arrow traced; TC-070, TC-157 modified, TC-172 – TC-177 new) |
-- Q-15 Where do the Launcher 「Batch Edit」 shortcut and the deeplink `phd://navigate/page?name=batch_edit` land (Photo Picker on 「Batch」?), and is the shortcut in 26'11/E? The Design Launcher board 225:3699 (2026-11-18) now draws the shortcut in the Features grid but no arrow from it, while D0-04 still says Batch Edit appears only in the two pickers. Assumption: both open the Photo Picker on 「Batch」; rows record it. (R-022, TC-022, TC-152)
-- Q-18 PM (DR-06, also in the re-exported PDF) says the Adjustment room shows no AI Exposure; every Design Adjustment frame draws 「AI Exposure」 between 「Exposure」 and 「Contrast」. Which holds? Assumption (REQ-020, Design first): AI Exposure is shown, with its Android paid entry (KP-014); the rows record what the app shows. (R-090, TC-070, TC-172, TC-173)
-- Q-19 The Design's Discard Dialog frame over the AI Enhance page shows a credit pill 「100」 and a history icon at the top right, which batch AI Enhance does not otherwise draw. Does the page show a credit pill? Assumption: not asserted. (Whether ✕ / Back asks first is answered: REQ-018, R-130.)
-- Q-20 Batch Save page title: Design 「Save 12 photos」, PM 「Saved 12 photos」 (D1-07). Assumption: the Design copy. (R-153, TC-128)
-- Q-21 The Design adds a feedback button (speech bubble with !) to the Batch Edit Room top bar; PM lists only Home, Replace photo, Save and Setting. Is it in the batch room, and what does it open? Assumption: present; rows record what opens. (R-031, TC-024, TC-154)
-- Q-22 The Design Crop & Rotate room has ‹ at the top left as well as ✕ at the bottom. Is ‹ the same as ✕ (drop the room's changes) or as ✓? Assumption: same as ✕; rows record it. (R-050, TC-155)
-- Q-23 The Design draws ⓘ at the top left of the batch Adjustment room; PM does not mention it. Does it open the existing Adjustment help? Assumption: yes; the row records what opens. (R-239, TC-175)
+| REQ-028 | R-022, R-031, R-050, R-090, R-113, R-153, R-239 (11/E answers to Q-15, Q-18 – Q-23; TC-024, TC-070, TC-084, TC-128, TC-152, TC-154, TC-155, TC-172, TC-175 modified, TC-173 removed) |
+| REQ-029 | R-018 (21st-photo toast copy; TC-012) |
+| REQ-031 | scope: phase 2 moved to phd/batch-editing-phase2; the v11 – v14 phase-2 rows and requirements left this table |
+
+### Repeated screens
+
+Screens drawn more than once on one board (pass 10, added 2026-12-02 with REQ-031).
+
+| Board | Screen | What differs | Rows |
+|---|---|---|---|
+| design-light-enhance | Enhance_1 | the AI Enhance page in its states | same: one frame name reused for the states named by the board's own labels; each state has its AI Enhance row (R-110 – R-129) |
+| design-dark-enhance | Enhance_1 | the AI Enhance page in its states (dark) | same: the dark copies of design-light-enhance, checked by the design check |
+| design-light-save | canvas_img_focus | the Batch Save page before / after scrolling | same: one layout drawn twice; R-153 – R-157 rows |
+| design-dark-save | canvas_img_focus | the Batch Save page (dark) | same: the dark copies of design-light-save |
+| pm-flow-1 | Launcher（同 Launcher） | flow repeat | same: the Launcher drawn again where another flow starts |
+| pm-flow-3 | Batch Edit Room · default (NEW) | flow repeat | same: the same state where another flow returns |
+| pm-ui-5 | Batch Edit Room · AI Enhance · network_i | flow repeat | same: the network-interrupted state drawn for both failure counts (R-126) |

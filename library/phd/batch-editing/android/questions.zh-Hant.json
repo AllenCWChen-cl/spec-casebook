@@ -1,0 +1,7 @@
+{
+  "Q-6": "手動輸入的像素值超出範圍時，PhD 要顯示什麼 toast 文案？（美圖：「Width and height exceed the range」）（R-066）",
+  "Q-9": "Section 3「Undo（Apply to all 後回到編輯頁按 Undo）」說按一次 Undo 會把所有照片的套用一起復原。如果「編輯頁」指的是主畫面，就和 D1/DR-05d（主畫面 Undo 一張一張算）衝突。目前的列：在 room 裡是全部照片（R-087），在主畫面是單張（R-036）。請確認。",
+  "Q-10": "「Maximize detaill and clarity with advanced AI.」裡的「detaill」、Crop 面板的「Squre」、Adjustment 的「Hightlight」，是設計稿的錯字還是 app 字串本身就這樣？測試列以正確拼字為準。",
+  "Q-11": "Android 系統返回鍵在 Batch Edit Room 主畫面（等同 Home 還是 Replace photo？）、各個 room、處理中遮罩和儲存中視窗都沒有規格。由測試列記錄實際行為（TC-137 – TC-149）。",
+  "Q-14": "Batch Save 頁的「‹」回到的 Batch Edit Room 還能繼續編輯嗎（編輯保留，再按 Save 會再存 N 個新檔）？規格只說會回去。（R-154）"
+}

@@ -1,264 +1,462 @@
-﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註
-TC-001,入口,剛啟動受測版本,從 Launcher 進入 Collage 房間,Collage 房間最上方、版面篩選分頁（「All」、1–6）下方、「New」上方，出現 Swipe Collage 橫幅：「Try Swipe Collage!」、「Create the perfect year-end recap post.」、「›」和一張拼貼圖片,P1,"R-001, R-003",文案依 Design（Q-1 已回覆）。PM 的進入流程另外畫了「NEW」標籤，Design 沒有：請記錄 app 是否顯示（Q-18）。PM 文案「Try Scrollable Collage!」／「Swipe-able multi-page collage」是較舊的寫法。
-TC-002,入口,已從橫幅進入過 Swipe Collage 至少一次,離開 Collage 房間再進入；重新啟動 App 後再做一次,每次進入 Collage 房間，頂端都仍顯示橫幅,P2,R-002,
-TC-003,入口,在 Collage 房間,點選 Swipe Collage 橫幅,開啟標題為「Swipe Collage」的 Template Page：是獨立的房間，有自己的分類分頁，不是 Collage 裡的一個分類,P1,R-004,PM 標題為「Scrollable Collage」；TBD-9 曾提議「Carousel Collage」。Design（Figma 20261029）與 PM mock 不同：請在實機確認（Q-28）。
-TC-004,入口,在 Launcher,在 Launcher（含捷徑、工具清單）中尋找 Swipe Collage 捷徑,本版本的 Launcher 沒有 Swipe Collage 捷徑；App 內唯一入口是 Collage 橫幅,P3,R-005,
-TC-005,入口,已安裝 PhotoDirector、App 已關閉；RD 提供的 deeplink `scrollable_collage`（不帶參數）,開啟 deeplink（adb `am start -a android.intent.action.VIEW -d <link>`）,PhotoDirector 開在 Swipe Collage 版型頁（瀑布流），並選取第一個分類「Year End」,P2,R-007,需要：RD 提供 deeplink 網址（Q-10）。
-TC-006,入口,deeplink `scrollable_collage` 帶入非 Year End 分類的 `category_guid`,開啟 deeplink,開啟 Template Page，該分類分頁已選取並捲動到可見位置，下方列出它的版型,P2,R-008,需要：RD 提供 deeplink 網址（Q-10）。
-TC-007,入口,deeplink `scrollable_collage` 帶入 `template_guid`,開啟 deeplink,直接開啟該版型的 Template Preview（顯示該版型的照片數／頁數）,P2,R-009,需要：RD 提供 deeplink 網址（Q-10）。
-TC-008,入口,由帶 `template_guid` 的 deeplink 開啟的 Template Preview,點「‹」，再點一次「‹」,第一次 ‹ 回到版型頁；第二次回到 Collage 房間（或 App 的前一頁）,P3,"R-009, R-027, R-020",規格沒寫 deeplink 進入後 ‹ 會回到哪裡；請記錄結果（Q-10）。
-TC-009,版型頁,已開啟版型頁,查看版型清單,版型以瀑布流排列（錯落的兩欄清單）；標題為「Swipe Collage」，旁邊有「‹」,P2,R-010,Design（Figma 20261029）與 PM mock 不同：請在實機確認（Q-28）。
-TC-010,版型頁,已開啟版型頁,查看數張版型卡片下方的標示,每張卡片只顯示照片數與頁數，例如「6 photos · 3 pages」；沒有直式／橫式標示,P2,R-011,
-TC-011,版型頁,已開啟版型頁,比對卡片縮圖與該版型 Template Preview 的第一頁,卡片縮圖顯示的是版型的第一頁,P3,R-012,
-TC-012,版型頁,已開啟版型頁,查看分類標籤,顯示 3 到 4 個分類標籤；「Year End」是第一個，進入時即為選取狀態,P2,R-013,
-TC-013,版型頁,已開啟版型頁,依序點選每個分類標籤,每個標籤都會反白，清單切換成該分類的版型,P2,R-014,
-TC-014,版型頁,已開啟版型頁；CMS 至少將一個版型設為 NEW,尋找卡片上的 NEW 標籤,CMS 設為 NEW 的版型顯示「NEW」標籤；其他版型沒有,P3,R-015,
-TC-015,版型頁,已開啟版型頁,查看 PRO 版型的卡片,每個 PRO 版型的卡片右上角都有 PRO 皇冠圖示；免費版型則沒有,P2,R-016,Design 畫的是皇冠；PM mock 畫的是「PRO」標籤。
-TC-016,版型頁,已開啟版型頁,在卡片縮圖上向右滑（在卡片上水平滑動），看完所有頁,縮圖會一頁一頁顯示該版型的後續頁面，涵蓋版型的每一頁；卡片上的頁面圓點跟著目前顯示的頁面移動；清單本身不會捲動,P2,"R-017, R-205",
-TC-017,版型頁,已開啟版型頁,合計所有分類的版型數量,共 20 個版型（Day 1）；跨分類重複的版型請另外記下,P3,R-019,
-TC-018,版型頁,已開啟版型頁,依序把 App 語言切到繁體中文、日文（東方），再切到英文、德文（西方）；每次切換後重新開啟版型頁，滑過每一頁版型,繁體中文和日文顯示東方縮圖組；英文和德文顯示西方縮圖組（該組的每一頁）,P3,R-018,語言依 REQ-004。規格沒寫縮圖組是依 App 語言還是手機地區決定（Q-12）：如果某個語言顯示另一組，請一併記錄手機地區。
-TC-019,版型頁,已開啟版型頁,點「‹」,回到 Collage 房間,P2,R-020,
-TC-020,版型頁,已開啟版型頁,點選一個版型縮圖,開啟該版型的 Template Preview,P1,R-021,
-TC-021,版型預覽,免費版型的 Template Preview,查看畫面,標題為「Template」，旁邊有「‹」；圖片下方有頁面圓點、照片與頁數（例如「9 photos · 5 pages」）和分類（「Year End」）；另有「Use Template」按鈕,P2,R-022,Design 寫成「9 photos · 5pages」（中間沒有空格）：app 若少了空格，算文字問題（Q-30）。
-TC-022,版型預覽,3 頁以上版型的 Template Preview,在預覽上左右滑動,每滑一次換一頁，頁面指示點跟著移動；顯示的是版型的預設配置與範例照片,P2,"R-023, R-024",
-TC-023,版型預覽,已開啟 Template Preview,點「‹」,回到版型頁，仍停在原本選取的分類,P2,R-027,
-TC-024,版型預覽,免費版型的 Template Preview,點「Use Template」,開啟 Canvas，帶入該版型的頁面與配置；空的 frame 顯示「+」,P1,"R-025, R-029",
-TC-025,版型預覽,以 Free（非 Premium）帳號登入；PRO 版型的 Template Preview,查看預覽，再點「Use Template」,預覽右上角有「PRO」圖示；點 Use Template 會開啟 Canvas，不會跳出 IAP 頁,P1,R-026,
-TC-026,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,查看 Canvas,上方沒有工具列。下方有一排工具列：「Background」、「Layers」、圓形「+」、「Ratio」、「Pages」，再下面一排是 ✕、↶、↷、✓,P1,R-031,PM mock：上方有「‹」、↶ / ↷ 和「Export」。Design（Figma 20261029）與 PM mock 不同：請在實機確認（Q-28）。
-TC-027,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,雙指縮放畫面，再左右捲動瀏覽各頁,畫面可以自由縮放，並可左右捲動瀏覽畫布的所有頁面,P1,R-028,
-TC-028,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,查看每一頁版面上的每個空位,每個空位都是帶有「+」（新增照片）的 frame,P2,R-029,
-TC-029,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；版型中有文字元件（「a year in pictures」）,點選文字元件，修改內容、顏色與字型,畫布上的文字顯示新的內容、顏色與字型,P1,R-032,
-TC-030,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片,在 frame 內拖曳照片，調整位置（照片選取狀態）,照片在 frame 內移動，放開後停在新的位置,P1,R-032,
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,入口,剛啟動受測版本,從 Launcher 進入 Collage 房間,Collage 房間最上方、版面篩選分頁（「All」、1–6）下方、「New」上方，出現 Swipe Collage 橫幅：「Try Swipe Collage!」、「Create the perfect year-end recap post.」、「›」和一張拼貼圖片,P1,"R-001, R-003",文案依 Design（Q-1 已回覆）。PM 的進入流程另外畫了「NEW」標籤，Design 沒有：請記錄 app 是否顯示（Q-18）。PM 文案「Try Scrollable Collage!」／「Swipe-able multi-page collage」是較舊的寫法。,未變更,
+TC-002,入口,已從橫幅進入過 Swipe Collage 至少一次,離開 Collage 房間再進入；重新啟動 App 後再做一次,每次進入 Collage 房間，頂端都仍顯示橫幅,P2,R-002,,未變更,
+TC-003,入口,在 Collage 房間,點選 Swipe Collage 橫幅,開啟標題為「Swipe Collage」的 Template Page：是獨立的房間，有自己的分類分頁，不是 Collage 裡的一個分類,P1,R-004,PM 標題為「Scrollable Collage」；TBD-9 曾提議「Carousel Collage」。Design（Figma 20261029）與 PM mock 不同：請在實機確認（Q-28）。,未變更,
+TC-004,入口,在 Launcher,"1. 瀏覽 Launcher 工具格第 1 頁
+2. 觀看（或滑動）Launcher 主視覺 banner，看完所有 banner","步驟 1：工具格中有一個帶「NEW」標籤的「Swipe Collage」圖示
+步驟 2：其中一張主視覺 banner 寫著「Swipe Collages」並有「›」",P2,"R-005, R-001",裁決 REQ-021 F-16 「設計就是如此」：兩個 Launcher 入口都是刻意設計（規格原本寫沒有 Launcher 捷徑）。兩者都開啟 Template Page；它們的 UI 走查是「Entry › Launcher …」各 Section（TC-189 – TC-196）。banner 上的複數「Swipe Collages」是 app 本身的用字。,修改,REQ-021 F-16 「設計就是如此」：Launcher 圖示與主視覺 banner 都是刻意設計的入口（R-005 推翻、R-001）
+TC-005,入口,已安裝 PhotoDirector、App 已關閉；RD 提供的 deeplink `scrollable_collage`（不帶參數）,開啟 deeplink（adb `am start -a android.intent.action.VIEW -d <link>`）,PhotoDirector 開在 Swipe Collage 版型頁（瀑布流），並選取第一個分類「Year End」,P2,R-007,需要：RD 提供 deeplink 網址（Q-10）。,未變更,
+TC-006,入口,deeplink `scrollable_collage` 帶入非 Year End 分類的 `category_guid`,開啟 deeplink,開啟 Template Page，該分類分頁已選取並捲動到可見位置，下方列出它的版型,P2,R-008,需要：RD 提供 deeplink 網址（Q-10）。,未變更,
+TC-007,入口,deeplink `scrollable_collage` 帶入 `template_guid`,開啟 deeplink,直接開啟該版型的 Template Preview（顯示該版型的照片數／頁數）,P2,R-009,需要：RD 提供 deeplink 網址（Q-10）。,未變更,
+TC-008,入口,由帶 `template_guid` 的 deeplink 開啟的 Template Preview,點「‹」，再點一次「‹」,第一次 ‹ 回到版型頁；第二次回到 Collage 房間（或 App 的前一頁）,P3,"R-009, R-027, R-020",規格沒寫 deeplink 進入後 ‹ 會回到哪裡；請記錄結果（Q-10）。,未變更,
+TC-189,入口 › Launcher › Swipe Collage 圖示,Launcher 已開啟，工具格在第 1 頁,在 Launcher 工具格點「Swipe Collage」圖示（「NEW」）,開啟標題為「Swipe Collage」的 Template Page，左上有「‹」，上方是分類頁籤（第一個為選取狀態），版型以兩欄瀑布流排列，和從 Collage banner 進入時一樣（TC-003、TC-009）,P2,"R-005, R-004, R-010",Launcher 圖示入口的 UI 走查（analysis pass 12）；檢查清單 = 主要列的控制項（TC-003 – TC-035、control-trace.json）。裁決 REQ-021 F-16 「設計就是如此」。,新增,REQ-021 F-16 「設計就是如此」：Launcher 圖示是刻意設計的入口；其 UI 走查（pass 12）
+TC-190,入口 › Launcher › Swipe Collage 圖示,從 Launcher 圖示開啟 Template Page,"1. 點另一個分類頁籤
+2. 把版型卡片縮圖往右滑
+3. 點一張卡片
+4. 把預覽往左滑
+5. 在 Template Preview 點「‹」
+6. 再點一次該卡片
+7. 點「Use Template」","步驟 1：清單切換到該分類
+步驟 2：縮圖顯示版型的下一頁
+步驟 3：開啟 Template Preview
+步驟 4：預覽移動一頁
+步驟 5：回到 Template Page
+步驟 7：開啟 Canvas 並套用該版型，空白框顯示「+」
+每個步驟都沒有出現錯誤、當機或空白畫面",P2,"R-005, R-014, R-017, R-021, R-023, R-025, R-027",Launcher 圖示入口的 UI 走查（analysis pass 12）；檢查清單 = 主要列的控制項（TC-003 – TC-035、control-trace.json）。裁決 REQ-021 F-16 「設計就是如此」。,新增,REQ-021 F-16 「設計就是如此」：Launcher 圖示是刻意設計的入口；其 UI 走查（pass 12）
+TC-191,入口 › Launcher › Swipe Collage 圖示,"1. 以 PhotoDirector Premium 帳號登入
+2. 從 Launcher 圖示開啟 Canvas","1. 點框中的「+」
+2. 為空白位置選好照片並確認
+3. 點「Background」
+4. 點一個色塊
+5. 點 ⌄
+6. 點「Layers」
+7. 點 ⌄
+8. 點圓形的「+」
+9. 點卡片外面
+10. 點「Ratio」
+11. 點 ✕
+12. 點「Pages」
+13. 點 ✕
+14. 點 ↶
+15. 點 ↷
+16. 點 ✓（Export）
+17. 點「Save」","步驟 2：照片填滿空白位置
+步驟 3–13：每個面板或卡片都能正常開啟、關閉，沒有錯誤
+步驟 14：復原上一次編輯
+步驟 15：重做該編輯
+步驟 16：開啟「Save & Share」，每一頁各一張圖
+步驟 17：圖片儲存到相簿的「PhotoDirector」資料夾",P2,"R-005, R-031, R-036, R-079, R-087, R-095, R-099, R-103, R-030, R-119, R-120",Launcher 圖示入口的 UI 走查（analysis pass 12）；檢查清單 = 主要列的控制項（TC-003 – TC-035、control-trace.json）。裁決 REQ-021 F-16 「設計就是如此」。,新增,REQ-021 F-16 「設計就是如此」：Launcher 圖示是刻意設計的入口；其 UI 走查（pass 12）
+TC-192,入口 › Launcher › Swipe Collage 圖示,從 Launcher 圖示開啟 Canvas，已做過一次編輯,"1. 點 ✕
+2. 點「Discard」
+3. 在 Template Preview 點「‹」
+4. 在 Template Page 點「‹」
+5. 再從 Launcher 圖示開啟 Template Page
+6. 按系統返回鍵","步驟 1：跳出「Discard changes?」
+步驟 2：開啟 Template Preview
+步驟 3：開啟 Template Page
+步驟 4：回到 Launcher（原本開啟的地方）
+步驟 6：回到 Launcher",P2,"R-005, R-033, R-027, R-020, R-134",Launcher 圖示入口的 UI 走查（analysis pass 12）；檢查清單 = 主要列的控制項（TC-003 – TC-035、control-trace.json）。裁決 REQ-021 F-16 「設計就是如此」。規格在 banner 入口把 ‹ 畫成回到 Collage room（R-020）；從 Launcher 進入則回到開啟它的地方。,新增,REQ-021 F-16 「設計就是如此」：Launcher 圖示是刻意設計的入口；其 UI 走查（pass 12）
+TC-193,入口 › Launcher › 主橫幅,Launcher 已開啟，主視覺 banner 顯示「Swipe Collages」（等 banner 輪播到它，或手動滑到）,點「Swipe Collages」主視覺 banner,開啟標題為「Swipe Collage」的 Template Page，左上有「‹」，上方是分類頁籤（第一個為選取狀態），版型以兩欄瀑布流排列，和從 Collage banner 進入時一樣（TC-003、TC-009）,P2,"R-005, R-004, R-010",Launcher 主視覺 banner入口的 UI 走查（analysis pass 12）；檢查清單 = 主要列的控制項（TC-003 – TC-035、control-trace.json）。裁決 REQ-021 F-16 「設計就是如此」。,新增,REQ-021 F-16 「設計就是如此」：Launcher 主視覺 banner 是刻意設計的入口；其 UI 走查（pass 12）
+TC-194,入口 › Launcher › 主橫幅,從 Launcher 主視覺 banner 開啟 Template Page,"1. 點另一個分類頁籤
+2. 把版型卡片縮圖往右滑
+3. 點一張卡片
+4. 把預覽往左滑
+5. 在 Template Preview 點「‹」
+6. 再點一次該卡片
+7. 點「Use Template」","步驟 1：清單切換到該分類
+步驟 2：縮圖顯示版型的下一頁
+步驟 3：開啟 Template Preview
+步驟 4：預覽移動一頁
+步驟 5：回到 Template Page
+步驟 7：開啟 Canvas 並套用該版型，空白框顯示「+」
+每個步驟都沒有出現錯誤、當機或空白畫面",P2,"R-005, R-014, R-017, R-021, R-023, R-025, R-027",Launcher 主視覺 banner入口的 UI 走查（analysis pass 12）；檢查清單 = 主要列的控制項（TC-003 – TC-035、control-trace.json）。裁決 REQ-021 F-16 「設計就是如此」。,新增,REQ-021 F-16 「設計就是如此」：Launcher 主視覺 banner 是刻意設計的入口；其 UI 走查（pass 12）
+TC-195,入口 › Launcher › 主橫幅,"1. 以 PhotoDirector Premium 帳號登入
+2. 從 Launcher 主視覺 banner 開啟 Canvas","1. 點框中的「+」
+2. 為空白位置選好照片並確認
+3. 點「Background」
+4. 點一個色塊
+5. 點 ⌄
+6. 點「Layers」
+7. 點 ⌄
+8. 點圓形的「+」
+9. 點卡片外面
+10. 點「Ratio」
+11. 點 ✕
+12. 點「Pages」
+13. 點 ✕
+14. 點 ↶
+15. 點 ↷
+16. 點 ✓（Export）
+17. 點「Save」","步驟 2：照片填滿空白位置
+步驟 3–13：每個面板或卡片都能正常開啟、關閉，沒有錯誤
+步驟 14：復原上一次編輯
+步驟 15：重做該編輯
+步驟 16：開啟「Save & Share」，每一頁各一張圖
+步驟 17：圖片儲存到相簿的「PhotoDirector」資料夾",P2,"R-005, R-031, R-036, R-079, R-087, R-095, R-099, R-103, R-030, R-119, R-120",Launcher 主視覺 banner入口的 UI 走查（analysis pass 12）；檢查清單 = 主要列的控制項（TC-003 – TC-035、control-trace.json）。裁決 REQ-021 F-16 「設計就是如此」。,新增,REQ-021 F-16 「設計就是如此」：Launcher 主視覺 banner 是刻意設計的入口；其 UI 走查（pass 12）
+TC-196,入口 › Launcher › 主橫幅,從 Launcher 主視覺 banner 開啟 Canvas，已做過一次編輯,"1. 點 ✕
+2. 點「Discard」
+3. 在 Template Preview 點「‹」
+4. 在 Template Page 點「‹」
+5. 再從 Launcher 主視覺 banner開啟 Template Page
+6. 按系統返回鍵","步驟 1：跳出「Discard changes?」
+步驟 2：開啟 Template Preview
+步驟 3：開啟 Template Page
+步驟 4：回到 Launcher（原本開啟的地方）
+步驟 6：回到 Launcher",P2,"R-005, R-033, R-027, R-020, R-134",Launcher 主視覺 banner入口的 UI 走查（analysis pass 12）；檢查清單 = 主要列的控制項（TC-003 – TC-035、control-trace.json）。裁決 REQ-021 F-16 「設計就是如此」。規格在 banner 入口把 ‹ 畫成回到 Collage room（R-020）；從 Launcher 進入則回到開啟它的地方。,新增,REQ-021 F-16 「設計就是如此」：Launcher 主視覺 banner 是刻意設計的入口；其 UI 走查（pass 12）
+TC-009,版型頁,已開啟版型頁,查看版型清單,版型以瀑布流排列（錯落的兩欄清單）；標題為「Swipe Collage」，旁邊有「‹」,P2,R-010,Design（Figma 20261029）與 PM mock 不同：請在實機確認（Q-28）。,未變更,
+TC-010,版型頁,已開啟版型頁,查看數張版型卡片下方的標示,每張卡片只顯示照片數與頁數，例如「6 photos · 3 pages」；沒有直式／橫式標示,P2,R-011,,未變更,
+TC-011,版型頁,已開啟版型頁,比對卡片縮圖與該版型 Template Preview 的第一頁,卡片縮圖顯示的是版型的第一頁,P3,R-012,,未變更,
+TC-012,版型頁,已開啟版型頁,查看分類標籤,顯示 3 到 4 個分類標籤；「Year End」是第一個，進入時即為選取狀態,P2,R-013,,未變更,
+TC-013,版型頁,已開啟版型頁,依序點選每個分類標籤,每個標籤都會反白，清單切換成該分類的版型,P2,R-014,,未變更,
+TC-014,版型頁,已開啟版型頁；CMS 至少將一個版型設為 NEW,尋找卡片上的 NEW 標籤,CMS 設為 NEW 的版型顯示「NEW」標籤；其他版型沒有,P3,R-015,,未變更,
+TC-015,版型頁,已開啟版型頁,查看 PRO 版型的卡片,每個 PRO 版型的卡片右上角都有 PRO 皇冠圖示；免費版型則沒有,P2,R-016,Design 畫的是皇冠；PM mock 畫的是「PRO」標籤。,未變更,
+TC-016,版型頁,已開啟版型頁,在卡片縮圖上向右滑（在卡片上水平滑動），看完所有頁,縮圖會一頁一頁顯示該版型的後續頁面，涵蓋版型的每一頁；卡片上的頁面圓點跟著目前顯示的頁面移動；清單本身不會捲動,P2,"R-017, R-205",,未變更,
+TC-017,版型頁,已開啟版型頁,合計所有分類的版型數量,共 20 個版型（Day 1）；跨分類重複的版型請另外記下,P3,R-019,,未變更,
+TC-018,版型頁,已開啟版型頁,依序把 App 語言切到繁體中文、日文（東方），再切到英文、德文（西方）；每次切換後重新開啟版型頁，滑過每一頁版型,繁體中文和日文顯示東方縮圖組；英文和德文顯示西方縮圖組（該組的每一頁）,P3,R-018,語言依 REQ-004。規格沒寫縮圖組是依 App 語言還是手機地區決定（Q-12）：如果某個語言顯示另一組，請一併記錄手機地區。,未變更,
+TC-019,版型頁,已開啟版型頁,點「‹」,回到 Collage 房間,P2,R-020,,未變更,
+TC-020,版型頁,已開啟版型頁,點選一個版型縮圖,開啟該版型的 Template Preview,P1,R-021,,未變更,
+TC-021,版型預覽,免費版型的 Template Preview,查看畫面,標題為「Template」，旁邊有「‹」；圖片下方有頁面圓點、照片與頁數（例如「9 photos · 5 pages」）和分類（「Year End」）；另有「Use Template」按鈕,P2,R-022,Design 寫成「9 photos · 5pages」（中間沒有空格）：app 若少了空格，算文字問題（Q-30）。,未變更,
+TC-022,版型預覽,3 頁以上版型的 Template Preview,在預覽上左右滑動,每滑一次換一頁，頁面指示點跟著移動；顯示的是版型的預設配置與範例照片,P2,"R-023, R-024",,未變更,
+TC-023,版型預覽,已開啟 Template Preview,點「‹」,回到版型頁，仍停在原本選取的分類,P2,R-027,,未變更,
+TC-024,版型預覽,免費版型的 Template Preview,點「Use Template」,開啟 Canvas，帶入該版型的頁面與配置；空的 frame 顯示「+」,P1,"R-025, R-029",,未變更,
+TC-025,版型預覽,以 Free（非 Premium）帳號登入；PRO 版型的 Template Preview,查看預覽，再點「Use Template」,預覽右上角有「PRO」圖示；點 Use Template 會開啟 Canvas，不會跳出 IAP 頁,P1,R-026,,未變更,
+TC-026,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,查看 Canvas,"左上角只有一個「‹」（頂端列沒有其他控制項）
+底部：工具列有「Background」、「Layers」、圓形的「+」、「Ratio」、「Pages」，其下方是 ✕、↶、↷、✓",P1,R-031,裁決 REQ-021 F-3 「可以保留」：頂端的「‹」可以保留（Design 沒有畫，於 TC-188 點按）。PM 示意圖：頂端有「‹」、↶ / ↷ 與「Export」。,修改,REQ-021 F-3 「可以保留」：Canvas 保留左上角的「‹」（R-031）
+TC-027,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,雙指縮放畫面，再左右捲動瀏覽各頁,畫面可以自由縮放，並可左右捲動瀏覽畫布的所有頁面,P1,R-028,,未變更,
+TC-028,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,查看每一頁版面上的每個空位,每個空位都是帶有「+」（新增照片）的 frame,P2,R-029,,未變更,
+TC-029,畫布,"1. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），每個框都已放入照片
+2. 版型中有一個文字元素（「a year in pictures」）","1. 點文字元素
+2. 在它的工具列點「Text」（樣式面板開啟）
+3. 再點一次文字元素
+4. 修改文字內容，並在編輯器點 ✓
+5. 在樣式面板變更字型與顏色","步驟 3：文字編輯器開啟並跳出鍵盤
+步驟 4：Canvas 上的文字顯示新的內容
+步驟 5：Canvas 上的文字顯示新的字型與顏色",P1,R-032,裁決 REQ-021 F-5 「打開樣式面板後再點一次text就可以修改了」：已放置的文字，要在樣式面板開啟的狀態下再點一次才能修改。若版型本身的文字不能選取，就用 + › 「Text」另外加一個。,修改,REQ-021 F-5 「打開樣式面板後再點一次text就可以修改了」：已放置文字的內容，透過樣式面板加上再點一次來修改（R-032、R-216）
+TC-030,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片,在 frame 內拖曳照片，調整位置（照片選取狀態）,照片在 frame 內移動，放開後停在新的位置,P1,R-032,,未變更,
 TC-031,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片,"1. 移動一張照片
 2. 翻轉一個 frame
 3. 更換背景
 4. 加入一個貼圖
 5. 點 ↶（下方一排）四次
-6. 點 ↷ 四次",每點一次 ↶ 依相反順序復原上一個動作；每點一次 ↷ 重做一個動作,P1,R-030,
+6. 點 ↷ 四次",每點一次 ↶ 依相反順序復原上一個動作；每點一次 ↷ 重做一個動作,P1,R-030,,未變更,
 TC-180,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，尚未做任何編輯,"1. 查看 ↷
 2. 移動一張照片並翻轉一個 frame
 3. 點 ↶ 一次
-4. 查看 ↷",還沒復原過時 ↷ 不能按；點一次 ↶ 只會復原翻轉；這時 ↷ 變成可以按,P3,R-217,KP-041（團隊規則）。
-TC-032,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），至少做過一次編輯,點 ✕（左下角）,跳出「Discard changes?」對話框，有「Discard」和「Keep」（與 Edit Room 相同）,P1,R-033,PM：「‹」在上方；Design 把 ✕ 畫在下方一排（請在實機確認，Q-28）。
-TC-033,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），至少做過一次編輯；已跳出「Discard changes?」對話框（由 ✕ 開啟）,點「Keep」,對話框關閉；Canvas 保留所有編輯,P1,R-033,
-TC-034,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），至少做過一次編輯；已跳出「Discard changes?」對話框（由 ✕ 開啟）,點「Discard」,回到 Template Preview；再點一次 Use Template，得到的是未編輯過的版型,P1,R-033,
-TC-035,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），尚未做任何編輯,點 ✕（左下角）,跳出「Discard changes?」對話框（規格要求每次離開 Canvas 都要先詢問）,P3,R-033,請在實機確認：規格沒寫未編輯的畫布是否會略過對話框（Q-17）。
-TC-036,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，已做過數次編輯,強制停止 PhotoDirector（adb `am force-stop`），重新啟動後進入 Collage 房間 › Swipe Collage,跳出「Continue editing?」對話框（文案與按鈕與 Edit Room 相同）,P1,R-034,規格沒寫對話框出現的時機（啟動 App 時或進入房間時）；請記錄（Q-16）。
-TC-037,畫布,編輯中被強制停止後，已跳出「Continue editing?」對話框,選擇繼續編輯,Canvas 重新開啟，保留該專案最後的編輯（頁面、照片、背景）,P1,"R-034, R-035",
-TC-038,畫布,編輯中被強制停止後，已跳出「Continue editing?」對話框,選擇不繼續（Edit Room 的關閉按鈕）,對話框關閉，不會還原任何專案；下次進入時也不會再出現,P2,R-034,
-TC-039,畫布,正在編輯 Swipe Collage 專案，之後又開始一個 Edit Room 的照片編輯；接著強制停止 App,重新啟動 PhotoDirector,只提供還原最後一筆（最新的）編輯，不會兩筆都提供,P3,R-035,
-TC-040,照片,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），有 3 個空 frame,點空 frame 中的「+」,開啟照片挑選器（與 Collage 的挑選器相同）：「‹」、分頁「Photo」/「Stock」、相簿「Recents」「Sample Photos」「Favorites」「Instagram」、照片格狀清單，以及一個寫著「Please select 3 photos to continue.」並附「(0/3)」的選取列,P1,"R-036, R-037",PM mock：標題為「Select up to 3 photos」。Design（Figma 20261029）與 PM mock 不同：請在實機確認（Q-28）。
-TC-041,照片,從有 3 個空 frame 的畫布開啟照片挑選器,選 2 張照片,這 2 張照片在格狀清單中被標記，並以縮圖顯示在選取列，每張都有 ✕；選取列的數量顯示「(2/3)」,P2,R-037,PM mock：選取編號 1、2 和「Done (2)」。
-TC-170,照片,從有 3 個空 frame 的畫布開啟照片挑選器，已選 2 張照片（選取列顯示「(2/3)」）,點選取列中某張縮圖上的 ✕,該照片在格狀清單中取消選取，並從選取列移除；數量顯示「(1/3)」,P2,R-213,
+4. 查看 ↷",還沒復原過時 ↷ 不能按；點一次 ↶ 只會復原翻轉；這時 ↷ 變成可以按,P3,R-217,KP-041（團隊規則）。,未變更,
+TC-032,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），至少做過一次編輯,點 ✕（左下角）,跳出「Discard changes?」對話框，有「Discard」和「Keep」（與 Edit Room 相同）,P1,R-033,PM：「‹」在上方；Design 把 ✕ 畫在下方一排（請在實機確認，Q-28）。,未變更,
+TC-188,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），至少做過一次編輯,點「‹」（左上角）,和 ✕ 一樣：跳出有「Discard」與「Keep」的「Discard changes?」對話框,P2,"R-031, R-033",裁決 REQ-021 F-3 「可以保留」保留頂端的「‹」；規格沒有給它任何規則。假設：它的離開行為和 ✕ 相同（編輯過會詢問，未編輯就直接離開，TC-035）。,新增,REQ-021 F-3 「可以保留」：保留下來的頂端「‹」是每組列都必須點按的控制項（R-031）
+TC-033,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），至少做過一次編輯；已跳出「Discard changes?」對話框（由 ✕ 開啟）,點「Keep」,對話框關閉；Canvas 保留所有編輯,P1,R-033,,未變更,
+TC-034,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），至少做過一次編輯；已跳出「Discard changes?」對話框（由 ✕ 開啟）,點「Discard」,回到 Template Preview；再點一次 Use Template，得到的是未編輯過的版型,P1,R-033,,未變更,
+TC-035,畫布,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），尚未做任何編輯,"1. 只對 Canvas 做縮放與平移
+2. 點 ✕（左下角）",不會跳出「Discard changes?」對話框：Canvas 直接關閉並回到 Template Preview（縮放與平移不算編輯）,P3,R-033,裁決 REQ-021 F-18 「正常設計」：未編輯的 Canvas 點 ✕ 直接離開，不會詢問（Q-17 已回覆）。,修改,REQ-021 F-18 「正常設計」：未編輯的 Canvas 點 ✕ 直接離開，不跳出「Discard changes?」（R-033、Q-17）
+TC-036,畫布,"1. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）
+2. 已做過幾項編輯（放入照片、翻轉、背景）","1. 按 Home 鍵（App 退到背景）
+2. 重新開啟 PhotoDirector（回到 Canvas）
+3. 強制停止 PhotoDirector（adb `am force-stop`）
+4. 重新啟動 PhotoDirector
+5. 進入 Collage room › 點 Swipe Collage banner","步驟 4：啟動時不會跳出對話框
+步驟 5：進入 Swipe Collage 時跳出「Do you want to continue editing?」/「You have an unsaved image from a previous edit.」，按鈕為「Cancel」/「Continue」（沿用 Edit Room 的文案和按鈕）",P1,R-034,裁示 REQ-021 F-14 「有正常還原」：還原功能運作正常。對話框是在進入 Swipe Collage 時跳出（從 Collage banner 或 Launcher 圖示進入皆同），不是在啟動時（Q-16 已於 R2 確定）。還原紀錄是在 App 退到背景時儲存，所以沒先按 Home 就強制停止的話，不會有任何還原提示（R2 TC-036）。,修改,REQ-021 F-14 「有正常還原」：還原對話框在進入 Swipe Collage 時跳出，內容來自最後一次按 Home 時儲存的紀錄（R-034、Q-16）
+TC-037,畫布,"1. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）
+2. 已做編輯 A（放入 3 張照片、背景改藍色）
+3. 已按 Home 鍵
+4. 重新開啟 App，回到 Canvas
+5. 已做編輯 B（再翻轉一張照片）
+6. 強制停止 App
+7. 重新啟動 App
+8. 進入 Swipe Collage 時已跳出「Do you want to continue editing?」",點「Continue」,"Canvas 還原成按 Home 當時的樣子：編輯 A（版型、頁數、比例、照片和背景都相同）
+App 回來之後才做的編輯 B 不會還原",P1,"R-034, R-035",裁示 REQ-021 F-14 「有正常還原」：Continue 會還原 App 最後一次退到背景時儲存的狀態，不保留復原（Undo）紀錄。「有正常還原」的解讀已在 update-plan.md 標給審閱者確認。,修改,REQ-021 F-14 「有正常還原」：Continue 還原 App 最後一次退到背景時儲存的紀錄（R-034）
+TC-038,畫布,編輯中被強制停止後，已跳出「Continue editing?」對話框,選擇不繼續（Edit Room 的關閉按鈕）,對話框關閉，不會還原任何專案；下次進入時也不會再出現,P2,R-034,,未變更,
+TC-039,畫布,"1. Swipe Collage 的 Canvas 已編輯（背景改藍色）
+2. 已按 Home 鍵
+3. 開始一次 Edit Room 的照片編輯（Crop › 「Flip Horizontally」 › ✓）
+4. 強制停止 App","1. 重新啟動 PhotoDirector
+2. 點對話框上的「Cancel」
+3. 進入 Collage room › 點 Swipe Collage banner
+4. 點「Continue」","步驟 1：啟動時跳出 Edit Room 的「Do you want to continue editing?」（它自己的紀錄）
+步驟 3：進入時 Swipe Collage 提供它自己的紀錄，不受 Edit Room 按「Cancel」影響
+步驟 4：還原 Swipe Collage 的 Canvas（藍色背景）",P3,R-035,裁示 REQ-021 F-15 「這兩個是分別存的 不干涉彼此」：Edit Room 和 Swipe Collage 各自儲存還原紀錄，各自在自己的入口提示，互不影響。,修改,REQ-021 F-15 「這兩個是分別存的 不干涉彼此」：Edit Room 和 Swipe Collage 各自儲存還原紀錄（R-035 推翻：不是「only the latest」）
+TC-040,照片,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），有 3 個空 frame,點空 frame 中的「+」,"開啟照片選取頁（和 Collage 的選取頁相同）：有「‹」、相簿「Recents」「Sample Photos」「Favorites」「Instagram」、照片格狀清單，以及底部提示列顯示「Select 1 to 3 photos to continue.」和「(0/3)」
+沒有「Photo」/「Stock」分頁",P1,"R-036, R-037",裁示 REQ-021 F-1 「本來就這樣設計」：選取頁依設計就沒有 Stock 分頁。提示列文案依 REQ-021 F-2 「選圖上限設定成畫框上限」（上限 = Canvas 上的空 frame 數）。PM mock 的標題為「Select up to 3 photos」；Design 畫的是「Please select 3 photos to continue.」。,修改,REQ-021 F-1 「本來就這樣設計」：沒有 Photo / Stock 分頁（R-036）；REQ-021 F-2 「選圖上限設定成畫框上限」：提示列顯示空 frame 的上限（R-037）
+TC-041,照片,從有 3 個空 frame 的畫布開啟照片挑選器,選 2 張照片,這 2 張照片在格狀清單中被標記，並以縮圖顯示在選取列，每張都有 ✕；選取列的數量顯示「(2/3)」,P2,R-037,PM mock：選取編號 1、2 和「Done (2)」。,未變更,
+TC-170,照片,從有 3 個空 frame 的畫布開啟照片挑選器，已選 2 張照片（選取列顯示「(2/3)」）,點選取列中某張縮圖上的 ✕,該照片在格狀清單中取消選取，並從選取列移除；數量顯示「(1/3)」,P2,R-213,,未變更,
 TC-171,照片,從有 3 個空 frame 的畫布開啟照片挑選器,"1. 點「Stock」分頁
 2. 選一張圖庫照片
-3. 點選取列的 ✓",列出圖庫照片；選的圖庫照片填入 Canvas 上一個空 frame,P3,R-214,與 Collage 的挑選器相同；需要網路。
-TC-042,照片,從有 3 個空 frame 的畫布開啟照片挑選器,嘗試選第 4 張照片,最多只能選 3 張（上限 = 空 frame 數）；選取列數量維持「(3/3)」,P1,R-037,
-TC-043,照片,從有 3 個空 frame 的畫布開啟照片挑選器，已選 2 張照片（選取列顯示「(2/3)」）,點選取列中橘色的 ✓,回到 Canvas；2 張照片依序填入空 frame（依選取順序，由左到右、由上到下）；剩下一個 frame 仍顯示「+」,P1,R-039,PM：「Done (2)」。
+3. 點選取列的 ✓",列出圖庫照片；選的圖庫照片填入 Canvas 上一個空 frame,P3,R-214,與 Collage 的挑選器相同；需要網路。,未變更,
+TC-042,照片,從有 3 個空 frame 的畫布開啟照片挑選器,嘗試選第 4 張照片,最多只能選 3 張（上限 = 空 frame 數）；選取列數量維持「(3/3)」,P1,R-037,,未變更,
+TC-043,照片,從有 3 個空 frame 的畫布開啟照片挑選器，已選 2 張照片（選取列顯示「(2/3)」）,點選取列中橘色的 ✓,回到 Canvas；2 張照片依序填入空 frame（依選取順序，由左到右、由上到下）；剩下一個 frame 仍顯示「+」,P1,R-039,PM：「Done (2)」。,未變更,
 TC-044,照片,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），有數個空 frame,"1. 點空 frame 中的「+」
 2. 選一張照片
-3. 點選取列的 ✓",照片填入一個空 frame,P2,R-040,
-TC-045,照片,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），共 10 頁，空 frame 超過 20 個（必要時用 + › Frame 新增 frame）,點空 frame 的「+」，一直選照片直到挑選器不能再選,選取列最多可選 20 張照片（數量顯示「(n/20)」，或依 app 的實際寫法）；Android 不受預設上限 6 張的限制,P2,R-038,
-TC-046,照片,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），有 7 到 20 個空 frame,"1. 點空 frame 中的「+」
+3. 點選取列的 ✓",照片填入一個空 frame,P2,R-040,,未變更,
+TC-045,照片,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），空照片位置超過 20 個（不夠時用 + › Frame 增加 frame）,"1. 點空 frame 中的「+」
+2. 一直選照片，直到選不下去為止","步驟 1：提示列顯示「Select 1 to N photos to continue.」和「(0/N)」，N = Canvas 的空位數（超過 20）
+步驟 2：剛好可以選 N 張照片：沒有 20 張的上限，Android 也不受預設的 6 張限制",P2,R-038,裁示 REQ-021 F-2 「選圖上限設定成畫框上限」：匯入上限是 Canvas 的空 frame 數，不是 20。頁面背景的照片位置也算空位（F-17）。,修改,REQ-021 F-2 「選圖上限設定成畫框上限」：上限就是空 frame 的數量，沒有 20 張的上限（R-038 推翻）
+TC-046,照片,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），有 7 到 20 個空照片位置,"1. 點空 frame 中的「+」
 2. 選 7 張照片
-3. 點選取列的 ✓",可以選 7 張照片（超過 Android 預設的 6 張），並填入 7 個 frame,P2,R-038,
-TC-047,照片,從 frame 的「+」開啟照片挑選器,點挑選器的「‹」,回到 Canvas，沒有加入任何照片,P2,R-036,
-TC-048,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片,點選一個已放照片的 frame,該 frame 被選取（「Frame selected」）：橘色外框，四角有控制點；上方出現浮動的 Delete / Duplicate / Lock 圖示；工具列顯示「Opacity」「Shadow」「Flip H」「Flip V」「Duplicate」「Lock」「Delete」,P1,"R-041, R-042, R-043",Design 把工具列第 7 個項目標為「Removal」（Q-19）：請記錄它的標籤。
-TC-049,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,再點一次 frame，然後再點一次,第二次點選切換成照片選取（「Image selected」，照片工具列）；第三次點選回到 frame 選取,P1,R-041,
-TC-050,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,用雙指縮放或拖曳角落來縮放 frame,frame 改變大小，照片仍在 frame 內,P2,R-048,
-TC-051,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點浮動的 Delete 圖示,整個 frame（連同照片）從畫布上移除,P1,R-044,
-TC-052,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點 frame 工具列的「Delete」,整個 frame 從畫布上移除,P2,R-044,
-TC-053,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點浮動的 Duplicate 圖示，再點工具列的「Duplicate」,每點一次就在畫布上多一個相同的 frame（樣式與照片都相同）,P2,R-045,
-TC-054,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點「Flip H」，再點「Flip V」,frame 立即水平翻轉，接著立即垂直翻轉,P2,R-046,
-TC-055,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點「Opacity」並調整控制項；點「Shadow」並調整控制項,畫布上 frame 的透明度與陰影跟著改變（依 TBD-1 建議：沿用 Collage 房間的 Opacity／Shadow 滑桿）,P2,R-047,TBD-1 待 PM 回覆（Q-2）。
-TC-056,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,查看下方工具列並左右捲動,"只有一條可左右捲動的工具列：「Replace」「Horizontal Flip」「Vertical Flip」「Adjustments」「Filter」「Removal」「AI Enhance」「Lock」「Delete」
-Removal 和 AI Enhance 有「PRO」標籤",P1,"R-049, R-054",Design 的 Removal / Enhance 沒有畫 PRO 標籤（Q-20），且把 Filter 拼成「Fliter」（Q-30）：請記錄 app 實際顯示的內容。裁示 REQ-013（2026-11-23，PHA262026P0081 判 OK）「P0081是對的」：接受 build 上的標籤 Horizontal Flip / Vertical Flip / Adjustments / AI Enhance（R-049）。
-TC-057,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Replace」並選另一張照片,開啟照片挑選器；選的照片取代該 frame 中的照片,P1,R-050,
-TC-058,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Flip H」，再點「Flip V」,照片在 frame 內立即水平翻轉，接著立即垂直翻轉,P2,R-051,
-TC-059,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Adjust」調整一個數值並套用；點「Filter」選一個濾鏡並套用,Adjust 和 Filter 開啟的面板與 Collage 房間相同，變更只套用在這張照片,P2,R-052,
-TC-060,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Delete」,照片被移除；frame 保留下來變成空的，顯示「+」新增照片圖示,P1,R-053,
+3. 點提示列的確認按鈕","可以選 7 張照片（超過 Android 預設的 6 張）
+這 7 張照片填入 7 個空照片位置：frame 和版型的頁面背景位置都會放入照片",P2,R-038,裁示 REQ-021 F-17 「正常設計」：版型的頁面背景是鎖定的照片位置，選的照片可以變成頁面背景。提示列的張數依 F-2（「(7/N)」）。,修改,REQ-021 F-17 「正常設計」：頁面背景是照片位置，會被選取的照片填入（R-037）
+TC-047,照片,從 frame 的「+」開啟照片挑選器,點挑選器的「‹」,回到 Canvas，沒有加入任何照片,P2,R-036,,未變更,
+TC-048,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片,點選一個已放照片的 frame,該 frame 被選取（「Frame selected」）：橘色外框，四角有控制點；上方出現浮動的 Delete / Duplicate / Lock 圖示；工具列顯示「Opacity」「Shadow」「Flip H」「Flip V」「Duplicate」「Lock」「Delete」,P1,"R-041, R-042, R-043",Design 把工具列第 7 個項目標為「Removal」（Q-19）：請記錄它的標籤。,未變更,
+TC-049,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,再點一次 frame，然後再點一次,第二次點選切換成照片選取（「Image selected」，照片工具列）；第三次點選回到 frame 選取,P1,R-041,,未變更,
+TC-050,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,用雙指縮放或拖曳角落來縮放 frame,frame 改變大小，照片仍在 frame 內,P2,R-048,,未變更,
+TC-051,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點浮動的 Delete 圖示,整個 frame（連同照片）從畫布上移除,P1,R-044,,未變更,
+TC-052,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點 frame 工具列的「Delete」,整個 frame 從畫布上移除,P2,R-044,,未變更,
+TC-053,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點浮動的 Duplicate 圖示，再點工具列的「Duplicate」,每點一次就在畫布上多一個相同的 frame（樣式與照片都相同）,P2,R-045,,未變更,
+TC-054,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點「Flip H」，再點「Flip V」,frame 立即水平翻轉，接著立即垂直翻轉,P2,R-046,,未變更,
+TC-055,Frame 選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點「Opacity」並調整控制項；點「Shadow」並調整控制項,畫布上 frame 的透明度與陰影跟著改變（依 TBD-1 建議：沿用 Collage 房間的 Opacity／Shadow 滑桿）,P2,R-047,TBD-1 待 PM 回覆（Q-2）。,未變更,
+TC-056,照片選取,"1. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），每個 frame 都已放入照片
+2. 一張照片為選取（image focus）狀態",查看下方工具列並左右捲動,"只有一條可左右捲動的工具列：「Replace」「Horizontal Flip」「Vertical Flip」「Adjustments」「Filter」「Removal」「AI Enhance」「Lock」「Delete」
+Removal 和 AI Enhance 沒有「PRO」標籤或皇冠（Premium）",P1,"R-049, R-054",Q-20 已於 R2 確定：Premium 不顯示標籤，Free 兩者都顯示皇冠（TC-061）；Design 沒有畫，且優先於 PM（Design 優先，2026-11-13）。裁示 REQ-013（2026-11-23，PHA262026P0081 OK）「P0081是對的」：build 上的名稱 Horizontal Flip / Vertical Flip / Adjustments / AI Enhance 予以接受（R-049）。,修改,R-054：Q-20 於 R2 收尾時確定（Premium 沒有 PRO 標籤，Design 優先）
+TC-057,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Replace」並選另一張照片,開啟照片挑選器；選的照片取代該 frame 中的照片,P1,R-050,,未變更,
+TC-058,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Flip H」，再點「Flip V」,照片在 frame 內立即水平翻轉，接著立即垂直翻轉,P2,R-051,,未變更,
+TC-059,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Adjust」調整一個數值並套用；點「Filter」選一個濾鏡並套用,Adjust 和 Filter 開啟的面板與 Collage 房間相同，變更只套用在這張照片,P2,R-052,,未變更,
+TC-060,照片選取,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Delete」,照片被移除；frame 保留下來變成空的，顯示「+」新增照片圖示,P1,R-053,,未變更,
 TC-061,照片選取,以 Free（非 Premium）帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,"1. 點「Removal」
 2. 移除一個物件（例如用「Smart Select」、「Remove」）
-3. 點 ✓（套用）",開啟 Object Removal 房間（「Smart Select」/「Manual」/「One-Tap」、「Box」/「Circle」/「Swipe」、「Remove」、✕ / ✓）；套用時跳出 IAP 頁面「PhotoDirector Premium」，右上有 ✕，且尚未套用任何效果,P1,"R-055, R-061",最後上線的是哪個 IAP 頁面尚未定案（Q-21；PM：沿用現有頁面，按鈕為「Continue」；Design：「Start 7-Day Free Trial」）：請記錄實際版面。
+3. 點 ✓（套用）",開啟 Object Removal 房間（「Smart Select」/「Manual」/「One-Tap」、「Box」/「Circle」/「Swipe」、「Remove」、✕ / ✓）；套用時跳出 IAP 頁面「PhotoDirector Premium」，右上有 ✕，且尚未套用任何效果,P1,"R-055, R-061",最後上線的是哪個 IAP 頁面尚未定案（Q-21；PM：沿用現有頁面，按鈕為「Continue」；Design：「Start 7-Day Free Trial」）：請記錄實際版面。,未變更,
 TC-062,照片選取,以 Free（非 Premium）帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,"1. 點「Enhance」
 2. 執行一次 Enhance
-3. 點 ✓（套用）",開啟 AI Enhance 房間（「Standard」/「Advanced」、「General」「Portrait」「Anime」「Product」「Scenery」「Pets」「Concert」、「Enhance」、✕ / ✓）；套用時跳出 IAP 頁面「PhotoDirector Premium」,P1,"R-056, R-061",
-TC-063,照片選取,以 Free（非 Premium）帳號登入；套用 Removal 時跳出的 IAP 頁,點 IAP 頁的 ✕,IAP 頁關閉（與既有 IAP 頁的行為相同）；Canvas 上的照片沒有改變,P2,R-061,
-TC-064,照片選取,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Removal」，移除一個物件，點 ✓,不會跳出 IAP 頁；回到 Canvas，結果取代該 frame 的照片,P1,R-057,
-TC-065,照片選取,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Enhance」，執行強化，點 ✓,不會跳出 IAP 頁；回到 Canvas，強化後的照片取代該 frame 的照片,P1,R-057,
-TC-172,照片選取,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態；先記下點數餘額,"1. 點「Enhance」
+3. 點 ✓（套用）",開啟 AI Enhance 房間（「Standard」/「Advanced」、「General」「Portrait」「Anime」「Product」「Scenery」「Pets」「Concert」、「Enhance」、✕ / ✓）；套用時跳出 IAP 頁面「PhotoDirector Premium」,P1,"R-056, R-061",,未變更,
+TC-063,照片選取,以 Free（非 Premium）帳號登入；套用 Removal 時跳出的 IAP 頁,點 IAP 頁的 ✕,IAP 頁關閉（與既有 IAP 頁的行為相同）；Canvas 上的照片沒有改變,P2,R-061,,未變更,
+TC-064,照片選取,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Removal」，移除一個物件，點 ✓,不會跳出 IAP 頁；回到 Canvas，結果取代該 frame 的照片,P1,R-057,,未變更,
+TC-065,照片選取,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Enhance」，執行強化，點 ✓,不會跳出 IAP 頁；回到 Canvas，強化後的照片取代該 frame 的照片,P1,R-057,,未變更,
+TC-172,照片選取,"1. 以 PhotoDirector Premium 帳號登入
+2. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），每個 frame 都已放入照片
+3. 一張照片為選取（image focus）狀態
+4. 記下目前的點數餘額","1. 點「AI Enhance」
 2. 點「Advanced」
-3. 查看「Enhance」按鈕和上方列
+3. 查看「Enhance」按鈕和頂端列
 4. 點「Enhance」
-5. 點 ✓","步驟 3：上方列沒有點數按鈕
-步驟 3：「Advanced」下的「Enhance」顯示價格 5 點（「Maximize detail and clarity with advanced AI.」）
-步驟 5：記錄點 ✓ 之後的餘額",P2,R-211,D4-01 寫此功能不扣點；Design 畫的是 5 點（Q-27）。請記錄實際扣點；Q-27 回覆前先不要開單。裁示 REQ-018（2026-11-23，PHA262026P0086 判 OK）「UI已經改動了 算過」：這個房間的點數按鈕已拿掉（R-211）。
-TC-066,照片選取,以 PhotoDirector Premium 帳號登入；Canvas 上剛套用 Removal 結果,點 ↶，再點 ↷,↶ 恢復原本的照片；↷ 再換回 Removal 的結果,P2,R-058,
-TC-067,照片選取,以 PhotoDirector Premium 帳號登入；先記下手機相簿中「PhotoDirector」相簿最新的一張,在 Canvas 上套用一次 Removal 和一次 Enhance，再開啟相簿,Removal 和 Enhance 都沒有另外存新圖片到相簿,P2,R-059,
-TC-068,照片選取,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Removal」，做一些變更後點 ✕；再用「Enhance」做一次,每次都回到 Canvas，照片沒有改變,P2,R-060,
-TC-069,交換與拖曳,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，有兩個單圖 frame,長按一張照片，拖到另一個 frame 上放開,拖曳時顯示「Long press & drag to swap」；放開後兩張照片互換 frame,P1,R-062,
-TC-070,交換與拖曳,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），畫布上有一個多圖 frame（例如「3 photos」底片款），所有格子都有照片,長按其中一格的照片，拖到同一個 frame 的另一格放開,兩張照片互換格子,P2,R-063,
-TC-071,交換與拖曳,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），畫布上有一個多圖 frame（例如「3 photos」底片款）；另有一個已放照片的單圖 frame,長按多圖 frame 中的一張照片，拖到單圖 frame 上,兩張照片在兩個 frame 之間互換,P2,R-062,
+5. 點 ✓","步驟 3：頂端列沒有點數按鈕
+步驟 3：「Enhance」在「Advanced」（「Maximize detail and clarity with advanced AI.」）下顯示價格 6 點
+步驟 4–5：餘額扣 6 點",P2,R-211,裁示 REQ-021 F-20 「正常設計」：Swipe Collage 的 Advanced Enhance 收 6 點，Standard 免費（TC-065）；Design 的 5 點是舊的（Q-27 已回答）。裁示 REQ-018（2026-11-23，PHA262026P0086 OK）「UI已經改動了 算過」：這個 room 已移除點數按鈕（R-211）。,修改,REQ-021 F-20 「正常設計」：Advanced Enhance 收 6 點（R-211、Q-27）
+TC-066,照片選取,以 PhotoDirector Premium 帳號登入；Canvas 上剛套用 Removal 結果,點 ↶，再點 ↷,↶ 恢復原本的照片；↷ 再換回 Removal 的結果,P2,R-058,,未變更,
+TC-067,照片選取,以 PhotoDirector Premium 帳號登入；先記下手機相簿中「PhotoDirector」相簿最新的一張,在 Canvas 上套用一次 Removal 和一次 Enhance，再開啟相簿,Removal 和 Enhance 都沒有另外存新圖片到相簿,P2,R-059,,未變更,
+TC-068,照片選取,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點「Removal」，做一些變更後點 ✕；再用「Enhance」做一次,每次都回到 Canvas，照片沒有改變,P2,R-060,,未變更,
+TC-069,交換與拖曳,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，有兩個單圖 frame,長按一張照片，拖到另一個 frame 上放開,拖曳時顯示「Long press & drag to swap」；放開後兩張照片互換 frame,P1,R-062,,未變更,
+TC-070,交換與拖曳,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），畫布上有一個多圖 frame（例如「3 photos」底片款），所有格子都有照片,長按其中一格的照片，拖到同一個 frame 的另一格放開,兩張照片互換格子,P2,R-063,,未變更,
+TC-071,交換與拖曳,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），畫布上有一個多圖 frame（例如「3 photos」底片款）；另有一個已放照片的單圖 frame,長按多圖 frame 中的一張照片，拖到單圖 frame 上,兩張照片在兩個 frame 之間互換,P2,R-062,,未變更,
 TC-072,交換與拖曳,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），共 3 頁；有一個元件跨在第 1、2 頁交界、中心點在第 1 頁，其他元件完全在第 2 頁,"1. 開啟「Pages」
 2. 按住第 1 頁下方的移動按鈕（↔），把該頁拖到第 2 頁之後
-3. 點 ✓",每個元件跟著它中心點所在的頁面移動；跨頁元件跟著第 1 頁移動，移動後仍然跨在頁面交界上,P2,R-064,PM：≡；Design 畫的是 ↔ 移動按鈕。
-TC-073,Frame 樣式,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；單圖 frame 為選取狀態,從 frame 工具列開啟切換樣式,開啟「Frame」面板，縮圖為正方形，每個都標示可放幾張照片（「1 photo」、「3 photos」…）；把 frame 拖到另一個 frame 上不會改變樣式,P1,"R-065, R-066",切換樣式的入口是 TBD-2（建議在工具列第一顆加「Frame」，但 mock 的工具列是從 Opacity 開始）（Q-3）。
-TC-074,Frame 樣式,從已放照片的單圖 frame 開啟 Frame 面板,點選一個「3 photos」的 frame,frame 變成 3 格；原本的照片放在第一格（由左到右、由上到下），其他格顯示「+」,P1,R-067,
-TC-075,Frame 樣式,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），畫布上有一個多圖 frame（例如「3 photos」底片款），3 格都有照片（由左到右為 A、B、C）,把 frame 切換成「1 photo」樣式,只保留 A（第一張）；B 和 C 被移除,P1,R-068,
-TC-076,Frame 樣式,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），有一個 4 格 frame，依序放 A、B、C、D（由左到右、由上到下）,把 frame 切換成 2 格樣式,依序保留 A 和 B；C 和 D 被移除,P2,R-069,
-TC-077,Frame 樣式,3 格 frame 已切換成單圖樣式（B、C 已被移除）,再切換回 3 格樣式,只有 A 回來；其他格顯示「+」（B、C 不會復原）,P2,R-070,
-TC-078,Frame 樣式,3 格 frame 已切換成單圖樣式（B、C 已被移除）,點 ↶,3 格 frame 連同 A、B、C 都回來；再點 ↷ 又會移除,P2,R-070,
-TC-079,鎖定,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；frame 為選取狀態,點浮動的 Lock 圖示,frame 顯示「Frame locked」；浮動圖示變成 Delete／Duplicate／Unlock,P1,"R-071, R-073",
-TC-080,鎖定,已鎖定的 frame,嘗試拖曳、旋轉和縮放 frame,frame 不會移動、旋轉或縮放,P1,R-071,
-TC-081,鎖定,已鎖定的 frame 為選取狀態,逐一點工具列的每個項目（「Opacity」「Shadow」「Flip H」「Flip V」「Duplicate」「Unlock」「Delete」）,工具列仍會顯示；只有 Duplicate、Unlock、Delete 有反應，其他都是停用狀態,P2,R-072,
-TC-082,鎖定,已鎖定的 frame 為選取狀態,點浮動的 Duplicate，再點浮動的 Delete,Duplicate 會新增一個副本；Delete 會移除 frame（與未鎖定時相同）,P2,R-073,
-TC-083,鎖定,共 3 頁，第 3 頁有一個已鎖定的 frame,開啟「Pages」，點第 3 頁的 ••• › 「Delete page」，點 ✓,第 3 頁連同上面已鎖定的 frame 一起被刪除,P2,"R-074, R-109",
-TC-084,鎖定,最後一頁有一個已鎖定的 frame,開啟「Pages」，點下方的「−」，點 ✓,最後一頁連同上面已鎖定的 frame 一起被移除,P3,R-074,
-TC-085,鎖定,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；照片為選取狀態,點照片工具列的「Lock」,照片顯示「Image locked」；浮動圖示為 Delete／Duplicate／Unlock,P1,"R-075, R-077",
-TC-086,鎖定,已鎖定的照片,嘗試在 frame 內拖曳和雙指縮放照片；長按照片嘗試交換,照片不會移動或縮放,P1,R-075,
-TC-087,鎖定,已鎖定的照片為選取狀態,逐一點照片工具列的每個項目,只顯示一條工具列；只有「Unlock」和「Delete」有反應，其他都是停用狀態,P2,R-076,
-TC-088,鎖定,已鎖定的照片為選取狀態,點浮動的 Duplicate，再點浮動的 Delete,Duplicate 會新增一個副本；Delete 會清空 frame（顯示「+」）,P3,R-077,
-TC-089,鎖定,一個已鎖定的 frame 和一張已鎖定的照片,分別點「Unlock」（浮動圖示和工具列）,兩者都回到一般選取狀態；拖曳、縮放與所有工具都恢復可用,P1,R-078,
-TC-090,背景,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,點「Background」,開啟「Background」面板，有收合鈕 ⌄、分頁「Solid」和「Texture」，下方有 ✕ 和 ✓；Solid 分頁最前面是色環圖樣的「Custom color」色票，接著 32 個色票；沒有漸層,P1,"R-079, R-080",PM：8 × 4 的格狀排列加一個「Custom color」按鈕；Design 畫成每列 7 個（Q-22）：請數一下色票數量。
-TC-091,背景,Background 面板，Solid 分頁,點選幾個色票,每個色票都立即套用為畫布背景，每一頁都會套用,P1,R-080,
-TC-092,背景,Background 面板,點「Texture」，再點一個材質,材質套用為背景，在每一頁無縫重複（頁面交界沒有接縫）,P1,R-081,
-TC-093,背景,以 Free（非 Premium）帳號登入；Background 面板，Texture 分頁,尋找 PRO 和 NEW 標籤；套用一個 PRO 材質,PRO 材質有皇冠圖示，NEW 的材質有「NEW」標籤；PRO 材質可以直接套用，不會跳出 IAP 頁面,P2,R-082,
-TC-094,背景,Background 面板，Solid 分頁,點色環色票（「Custom color」）,開啟調色盤，有飽和度／明度方塊、色相條和滴管，以及「Cancel」和「Done」（與 Text color picker 相同）,P2,R-083,
-TC-095,背景,已開啟 Custom color 調色盤；畫布上有照片,點滴管，再點照片上的某一點,調色盤取到該點的顏色,P2,R-084,
-TC-096,背景,已開啟 Custom color 調色盤，已選新顏色,點「Cancel」,調色盤關閉；背景維持原本的顏色,P2,R-085,
-TC-097,背景,已開啟 Custom color 調色盤，已選新顏色,點「Done」,選的顏色成為背景色,P1,R-085,
-TC-098,背景,已開啟 Background 面板，已套用一個色票,點 ✕,面板關閉，已套用的背景保留（TBD-4 的提議）；若 ✕ 會還原該色票，請記錄下來（Q-5）,P2,R-086,Design 在 ✕ 旁邊畫了 ✓，可能代表 ✕ 是捨棄變更（Q-5）。
-TC-173,背景,已開啟 Background 面板，已套用一個色票,點 ✓,面板關閉，已套用的背景保留在每一頁,P2,R-206,
-TC-099,新增圖層,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,點工具列中的圓形「+」,工具列上方開啟 Add Layer 卡片，有「Image」「Text」「Sticker」「Frame」「Text Bubble」；沒有影片、檔案、格線、形狀或繪圖選項,P1,R-087,Design 沒有畫標題、✕，Frame 上也沒有 NEW 標籤；PM 畫了「Add Layer」、✕ 和 Frame 的 NEW（Q-23）：請記錄 app 是否顯示。
+3. 點 ✓",每個元件跟著它中心點所在的頁面移動；跨頁元件跟著第 1 頁移動，移動後仍然跨在頁面交界上,P2,R-064,PM：≡；Design 畫的是 ↔ 移動按鈕。,未變更,
+TC-073,Frame 樣式,"1. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），每個 frame 都已放入照片
+2. 一個單張照片的 frame 為選取（frame focus）狀態",點「Replace」（frame 工具列的第一個項目）,"開啟 Frame 面板，顯示方形縮圖，每個縮圖都標有照片張數（「1 photo」、「3 photos」……）
+把一個 frame 拖到另一個 frame 上，不會改變它的樣式",P1,"R-065, R-066",Q-3 已於 R2 確定：切換 frame 樣式用的是 frame 工具列的「Replace」（TBD-2 曾提議加「Frame」按鈕）。照片張數標籤：PHA262026P0083 已關閉（版面本身就看得出張數）；這份草稿沒有修改（update-plan.md）。,修改,R-066：Q-3 於 R2 收尾時確定（切換樣式的是「Replace」）
+TC-074,Frame 樣式,從已放照片的單圖 frame 開啟 Frame 面板,點選一個「3 photos」的 frame,frame 變成 3 格；原本的照片放在第一格（由左到右、由上到下），其他格顯示「+」,P1,R-067,,未變更,
+TC-075,Frame 樣式,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），畫布上有一個多圖 frame（例如「3 photos」底片款），3 格都有照片（由左到右為 A、B、C）,把 frame 切換成「1 photo」樣式,只保留 A（第一張）；B 和 C 被移除,P1,R-068,,未變更,
+TC-076,Frame 樣式,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），有一個 4 格 frame，依序放 A、B、C、D（由左到右、由上到下）,把 frame 切換成 2 格樣式,依序保留 A 和 B；C 和 D 被移除,P2,R-069,,未變更,
+TC-077,Frame 樣式,3 格 frame 已切換成單圖樣式（B、C 已被移除）,再切換回 3 格樣式,只有 A 回來；其他格顯示「+」（B、C 不會復原）,P2,R-070,,未變更,
+TC-078,Frame 樣式,3 格 frame 已切換成單圖樣式（B、C 已被移除）,點 ↶,3 格 frame 連同 A、B、C 都回來；再點 ↷ 又會移除,P2,R-070,,未變更,
+TC-079,鎖定,"1. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），每個 frame 都已放入照片
+2. 一個 frame 為選取（frame focus）狀態",點浮動的 Lock 圖示,"frame 顯示「Frame locked」
+浮動圖示變成 Delete（不能按）/ Duplicate / Unlock",P1,"R-071, R-073","裁示 REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」：鎖定的 frame 不能刪除，但可以 Duplicate。鎖定標籤沒有被裁示，維持現狀。",修改,"REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」：鎖定的 frame 上 Delete 不能按（R-073）"
+TC-080,鎖定,已鎖定的 frame,嘗試拖曳、旋轉和縮放 frame,frame 不會移動、旋轉或縮放,P1,R-071,,未變更,
+TC-081,鎖定,已鎖定的 frame 為選取狀態,逐一點工具列的每個項目（「Opacity」「Shadow」「Flip H」「Flip V」「Duplicate」「Unlock」「Delete」）,"工具列有顯示
+只有 Duplicate 和 Unlock 有反應
+Delete 和其他項目都不能按",P2,R-072,"裁示 REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」。",修改,"REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」：鎖定的 frame 不能從工具列刪除（R-072）"
+TC-082,鎖定,已鎖定的 frame 為選取狀態,"1. 點浮動的 Duplicate
+2. 點浮動的 Delete","Duplicate 會新增一個 frame 的副本
+浮動的 Delete 不能按：frame 還在",P2,R-073,"裁示 REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」。",修改,"REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」：鎖定的 frame 可以 Duplicate，不能 Delete（R-073）"
+TC-083,鎖定,共 3 頁，第 3 頁有一個已鎖定的 frame,開啟「Pages」，點第 3 頁的 ••• › 「Delete page」，點 ✓,第 3 頁連同上面已鎖定的 frame 一起被刪除,P2,"R-074, R-109",,未變更,
+TC-084,鎖定,最後一頁有一個已鎖定的 frame,開啟「Pages」，點下方的「−」，點 ✓,最後一頁連同上面已鎖定的 frame 一起被移除,P3,R-074,,未變更,
+TC-085,鎖定,"1. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），每個 frame 都已放入照片
+2. 一張照片為選取（image focus）狀態",點照片工具列的「Lock」,"照片顯示「Image locked」
+浮動圖示變成 Delete（不能按）/ Duplicate / Unlock",P1,"R-075, R-077","裁示 REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」。R2 時鎖定的照片顯示的是 Delete / Replace / Unlock（沒有 Duplicate）：鎖定的照片是否必須提供 Duplicate，已在 update-plan.md 提問。鎖定標籤沒有被裁示，維持現狀。",修改,"REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」：鎖定的照片上 Delete 不能按（R-077）"
+TC-086,鎖定,已鎖定的照片,嘗試在 frame 內拖曳和雙指縮放照片；長按照片嘗試交換,照片不會移動或縮放,P1,R-075,,未變更,
+TC-087,鎖定,已鎖定的照片為選取狀態,逐一點照片工具列的每個項目,"只顯示一條工具列
+只有「Unlock」有反應
+「Delete」和其他項目都不能按",P2,R-076,"裁示 REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」。",修改,"REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」：鎖定的照片不能從工具列刪除（R-076）"
+TC-088,鎖定,已鎖定的照片為選取狀態,"1. 點浮動的 Duplicate
+2. 點浮動的 Delete","Duplicate 會新增一個副本
+浮動的 Delete 不能按：照片還在 frame 裡",P3,R-077,"裁示 REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」。浮動的 Duplicate 缺少的問題見 TC-085。",修改,"REQ-021 F-6 「鎖住之後不能delete是正常的, 鎖住的可以正常duplicate」：鎖定的照片可以 Duplicate，不能 Delete（R-077）"
+TC-089,鎖定,一個已鎖定的 frame 和一張已鎖定的照片,分別點「Unlock」（浮動圖示和工具列）,兩者都回到一般選取狀態；拖曳、縮放與所有工具都恢復可用,P1,R-078,,未變更,
+TC-090,背景,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,點「Background」,"開啟「Background」面板，上方有收合鈕 ⌄，以及「Solid」和「Texture」兩個分頁
+面板上沒有 ✕ / ✓（用 ⌄ 或返回鍵關閉）
+Solid 第一個是色輪樣式的「Custom color」色票，後面接 32 個色票
+Solid 裡沒有漸層",P1,"R-079, R-080",裁示 REQ-021 F-4 「設計就是這樣」：Background 與 Layers 依設計用 ⌄ 關閉，沒有 ✕ / ✓。PM：8 × 4 的格子加一個「Custom color」按鈕；Design 畫的是每列 7 個（Q-22），請實際數色票。,修改,REQ-021 F-4 「設計就是這樣」：Background 面板沒有 ✕ / ✓（R-079）
+TC-091,背景,"1. 在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），該版型的頁面有頁面背景照片欄位
+2. Background 面板，Solid 分頁","1. 點選幾個色票
+2. 用 ⌄ 關閉面板
+3. 開啟「Layers」，解鎖並刪除第 1 頁的背景欄位（最下面有鎖頭的那一列）
+4. 看第 1 頁","步驟 1：每個色票點了就立刻被選取
+步驟 1：被頁面背景欄位蓋住的頁面仍顯示該欄位
+步驟 4：第 1 頁的背景是最後選的那個色票",P1,R-080,裁示 REQ-021 F-17 「正常設計」：頁面背景是上鎖的照片欄位；欄位蓋住頁面時，Background 色票會被遮住。,修改,REQ-021 F-17 「正常設計」：頁面背景照片欄位會遮住 Background 色票（R-080）
+TC-092,背景,Background 面板,點「Texture」，再點一個材質,材質套用為背景，在每一頁無縫重複（頁面交界沒有接縫）,P1,R-081,,未變更,
+TC-093,背景,"1. 以 Free（非 Premium）帳號登入
+2. Background 面板，Texture 分頁","1. 找 PRO 和 NEW 標籤
+2. 點一個 PRO 材質
+3. 點 IAP 頁的 ✕","步驟 1：PRO 材質有皇冠圖示，NEW 的材質有「NEW」標籤
+步驟 2：開啟 IAP 頁「PhotoDirector Premium」
+步驟 2：該材質沒有被套用
+步驟 3：回到 Texture 分頁，沒有套用任何東西",P2,R-082,裁示 REQ-021 F-13 「預期行為」：Free 帳號點 PRO 材質會開啟 IAP，這是設計如此（PM 說的是匯出時才跳 IAP）。,修改,REQ-021 F-13 「預期行為」：Free 帳號點 PRO 材質會開啟 IAP（R-082 反轉）
+TC-094,背景,Background 面板，Solid 分頁,點色環色票（「Custom color」）,開啟調色盤，有飽和度／明度方塊、色相條和滴管，以及「Cancel」和「Done」（與 Text color picker 相同）,P2,R-083,,未變更,
+TC-095,背景,已開啟 Custom color 調色盤；畫布上有照片,點滴管，再點照片上的某一點,調色盤取到該點的顏色,P2,R-084,,未變更,
+TC-096,背景,已開啟 Custom color 調色盤，已選新顏色,點「Cancel」,調色盤關閉；背景維持原本的顏色,P2,R-085,,未變更,
+TC-097,背景,已開啟 Custom color 調色盤，已選新顏色,點「Done」,選的顏色成為背景色,P1,R-085,,未變更,
+TC-098,背景,已開啟 Background 面板，已套用一個色票,點 ⌄（面板右上角）,面板關閉，已套用的背景保留,P2,R-086,裁示 REQ-021 F-4 「設計就是這樣」 / REQ-021 F-19 「正常設計」：Background 沒有 ✕；用 ⌄（或返回鍵）關閉並保留變更（Q-5 已有答案）。,修改,REQ-021 F-4 「設計就是這樣」、REQ-021 F-19 「正常設計」：Background 用 ⌄ 關閉並保留變更（R-086）
+TC-173,背景,已開啟 Background 面板，Texture 分頁，已套用一個免費材質,點 ⌄（面板右上角）,面板關閉，材質保留在每一頁上,P2,"R-086, R-206",裁示 REQ-021 F-4 「設計就是這樣」：Background 沒有 ✓；⌄ 會保留已套用的內容。,修改,REQ-021 F-4 「設計就是這樣」：Background 沒有 ✓；此列改為用 ⌄ 關閉材質面板（R-206）
+TC-099,新增圖層,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,點工具列中的圓形「+」,工具列上方開啟 Add Layer 卡片，有「Image」「Text」「Sticker」「Frame」「Text Bubble」；沒有影片、檔案、格線、形狀或繪圖選項,P1,R-087,Design 沒有畫標題、✕，Frame 上也沒有 NEW 標籤；PM 畫了「Add Layer」、✕ 和 Frame 的 NEW（Q-23）：請記錄 app 是否顯示。,未變更,
 TC-100,新增圖層,已開啟 Add Layer 面板,"1. 點「Image」
-2. 點一張照片",開啟 Collage 的照片挑選器（Design 沒有畫選取列）；回到 Canvas 後，該照片會加成一個新的單張照片 frame（TBD-5 的提議）,P1,"R-088, R-093",TBD-5 待 PM 回覆（Q-6）。
+2. 點一張照片",開啟 Collage 的照片挑選器（Design 沒有畫選取列）；回到 Canvas 後，該照片會加成一個新的單張照片 frame（TBD-5 的提議）,P1,"R-088, R-093",TBD-5 待 PM 回覆（Q-6）。,未變更,
 TC-101,新增圖層,已開啟 Add Layer 面板,"1. 點「Text」
-2. 輸入「Hello 2026」
-3. 點 ✓",開啟文字編輯器：上方一列有 ✕、「B」、「I」、靠左／置中／靠右對齊和 ✓，下方是附 ⓧ 的文字欄位與鍵盤；點 ✓ 後鍵盤收起，文字出現在 Canvas 上,P1,"R-089, R-093",PM：Collage 文字輸入使用「Cancel」／「Done」。
+2. 點頁面上的「Add text」框
+3. 輸入「Hello 2026」
+4. 點 ✓","步驟 1：頁面上加入一個「Add text」框，並開啟文字樣式面板（PRESET / FONT / STYLE，✕ / ✓）
+步驟 2：開啟文字編輯器：上方是有 ✕、「B」、「I」、靠左 / 置中 / 靠右對齊和 ✓ 的工具列，下方是有 ⓧ 的輸入欄和鍵盤
+步驟 3：「Add text」只是提示文字：輸入的字會取代它
+步驟 4：鍵盤收起，Canvas 上出現「Hello 2026」",P1,"R-089, R-093",裁示 REQ-021 F-5 「打開樣式面板後再點一次text就可以修改了」：Text 會加入一個文字框並開啟樣式面板；再點一下文字才會開啟編輯器。「Add text」是否為提示文字沒有裁示（R2：它是真正的文字，輸入會接在後面）。PM：Collage 的文字輸入有「Cancel」/「Done」。,修改,REQ-021 F-5 「打開樣式面板後再點一次text就可以修改了」：Add Layer › Text 會加入文字框並開啟樣式面板；再點一下才開啟編輯器（R-089）
 TC-174,新增圖層,從 Add Layer 開啟文字編輯器，已輸入「Hello 2026」,"1. 點「B」
 2. 點「I」
 3. 依序點每種對齊方式（靠左、置中、靠右）
 4. 點欄位中的 ⓧ
-5. 輸入「Hi」後點 ✓",文字先變粗體，再變斜體，並隨每種對齊方式改變；ⓧ 會清空欄位；「Hi」以所選樣式放到 Canvas 上,P2,R-215,
-TC-175,新增圖層,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），已用 Add Layer › Text 加入一段文字，並用 Text Bubble 加入一個文字泡泡,"1. 點該文字
-2. 點浮動的複製圖示
-3. 點浮動的編輯圖示
-4. 點編輯器中的 ✕
-5. 點浮動的刪除圖示
-6. 對文字泡泡重複步驟 1–5",選取文字或泡泡時，會出現浮動的編輯／複製／刪除列和旋轉控點；複製會新增一份，編輯會開啟其編輯器，刪除會將它移除,P2,R-216,
-TC-102,新增圖層,從 Add Layer 開啟文字編輯器，已輸入文字,點編輯器上方列的 ✕,鍵盤收起，沒有加入文字,P2,R-089,
+5. 輸入「Hi」後點 ✓",文字先變粗體，再變斜體，並隨每種對齊方式改變；ⓧ 會清空欄位；「Hi」以所選樣式放到 Canvas 上,P2,R-215,,未變更,
+TC-175,新增圖層,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），已用 Add Layer › Text 加入一段文字，並用 Text Bubble 加入一個文字泡泡,"1. 點文字
+2. 點浮動的 Duplicate 圖示
+3. 點工具列的「Text」（開啟樣式面板）
+4. 再點一次文字
+5. 點編輯器的 ✕
+6. 點浮動的 Delete 圖示
+7. 對文字泡泡重做步驟 1–6","步驟 1：出現浮動的 Delete / Duplicate / Lock 列（泡泡還有 Flip）和旋轉把手
+步驟 2：多出一份複製
+步驟 4：開啟編輯器並跳出鍵盤
+步驟 5：編輯器關閉，沒有任何變更
+步驟 6：複製的那份被移除",P2,R-216,裁示 REQ-021 F-5 「打開樣式面板後再點一次text就可以修改了」：已放上去的文字或泡泡，要在樣式面板開著時再點一次才能編輯，不需要浮動的編輯圖示。,修改,REQ-021 F-5 「打開樣式面板後再點一次text就可以修改了」：編輯已放上去的文字是透過樣式面板加再點一次，不是浮動的編輯圖示（R-216）
+TC-102,新增圖層,從 Add Layer 開啟文字編輯器，已輸入文字,點編輯器上方列的 ✕,鍵盤收起，沒有加入文字,P2,R-089,,未變更,
 TC-103,新增圖層,已開啟 Add Layer 面板,"1. 點「Sticker」
 2. 點另一個分類頁籤
 3. 點一張貼圖
 4. 點 ✓","開啟貼圖面板，有「Favorites」「Trending」等分類頁籤和 ✕ / ✓
 面板沒有商店按鈕、「AI Sticker」頁籤或「More」圖塊
-貼圖加到 Canvas 上，點 ✓ 後仍保留",P1,"R-090, R-093",分類名稱由內容決定。PM 的示意圖畫有「Search by keywords」：若面板有這個欄位，搜尋一個關鍵字後收起鍵盤。裁示 REQ-014（2026-11-23，PHA262026P0090 判 OK）「sticker已經把這些按鈕取消了 不需要出現」：商店、AI Sticker 和 More 是刻意拿掉的（R-090）。
+貼圖加到 Canvas 上，點 ✓ 後仍保留",P1,"R-090, R-093",分類名稱由內容決定。PM 的示意圖畫有「Search by keywords」：若面板有這個欄位，搜尋一個關鍵字後收起鍵盤。裁示 REQ-014（2026-11-23，PHA262026P0090 判 OK）「sticker已經把這些按鈕取消了 不需要出現」：商店、AI Sticker 和 More 是刻意拿掉的（R-090）。,未變更,
 TC-104,新增圖層,已開啟 Add Layer 面板,"1. 點「Frame」
 2. 點一個縮圖
-3. 點 ✓",開啟新的 Frame 面板，內有方形縮圖（「1 photo」、「3 photos」……）和 ✕ / ✓；點選的 frame 加到 Canvas 上，格子是空的「+」,P1,"R-091, R-093",Design 的 4_frame 畫面畫的是材質圖塊（Q-24）：記錄面板實際顯示的內容。
-TC-105,新增圖層,以 Free（非 Premium）帳號登入；從 Add Layer 開啟 Frame 面板,尋找 NEW 和 PRO 標籤；加入一個 PRO frame,CMS 標記的縮圖顯示 NEW 和 PRO 標籤；PRO frame 可以直接加入，不會跳出 IAP 頁,P2,R-094,
+3. 點 ✓",開啟新的 Frame 面板，內有方形縮圖（「1 photo」、「3 photos」……）和 ✕ / ✓；點選的 frame 加到 Canvas 上，格子是空的「+」,P1,"R-091, R-093",Design 的 4_frame 畫面畫的是材質圖塊（Q-24）：記錄面板實際顯示的內容。,未變更,
+TC-105,新增圖層,"1. 以 Free（非 Premium）帳號登入
+2. 從 Add Layer 開啟 Frame 面板","1. 找 NEW 和 PRO 標籤
+2. 點一個 PRO frame
+3. 點 IAP 頁的 ✕","步驟 1：CMS 標記的縮圖上有 NEW 和 PRO（皇冠）標籤
+步驟 2：開啟 IAP 頁「PhotoDirector Premium」
+步驟 2：該 frame 沒有被加入
+步驟 3：回到 Frame 面板，沒有加入任何東西",P2,R-094,裁示 REQ-021 F-13 「預期行為」：Free 帳號點 PRO frame 會開啟 IAP，這是設計如此（PM 說的是匯出時才跳 IAP）。,修改,REQ-021 F-13 「預期行為」：Free 帳號點 PRO frame 會開啟 IAP（R-094 反轉）
 TC-106,新增圖層,已開啟 Add Layer 面板,"1. 點「Text Bubble」
 2. 點一種泡泡樣式
 3. 點 ✓","開啟文字泡泡面板，有各種泡泡樣式和 ✕ / ✓（沒有「∅」選項）
-泡泡加到 Canvas 上",P1,"R-092, R-093",裁示 REQ-015（2026-11-23，PHA262026P0091 判 OK）「第一個那個不需要」：不需要「∅」選項（R-092）。
-TC-107,新增圖層,已開啟 Add Layer 卡片,關閉卡片：再點一次圓形的「+」（或點卡片外面）,卡片關閉，沒有加入任何東西,P3,R-086,Design 的卡片上沒有畫 ✕（Q-23），PM 有畫：若 App 有顯示 ✕，就點它試試。
-TC-108,圖層,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，另有文字和貼圖,點「Layers」,開啟 Layers 清單，有收合 ⌄ 和 ✕ / ✓；每個圖層在透明格紋底上顯示縮圖，左邊是 ⋯，右邊是 ≡,P2,R-095,
-TC-109,圖層,已開啟 Layers 清單,點某個圖層的 ⋯,跳出選單：「Delete」「Duplicate」「Lock」，每項都有圖示,P2,R-096,
-TC-110,圖層,已開啟 Layers 清單,對某個圖層使用 ⋯ › 「Duplicate」，再使用 ⋯ › 「Delete」,Duplicate 新增該元件的副本；Delete 把它從清單和畫布上移除,P2,R-097,
-TC-111,圖層,已開啟 Layers 清單,對一個 frame 圖層使用 ⋯ › 「Lock」，再開一次它的 ⋯,該元件在畫布上變成鎖定（鎖定後的行為）；選單現在顯示「Unlock」,P2,"R-096, R-097",
-TC-112,圖層,Layers 清單有 3 個以上圖層,按住某個圖層的 ≡，拖到另一個位置,依 TBD-3 建議，圖層順序改變（畫布上的前後關係跟著改變）,P3,R-098,TBD-3 待 PM 回覆（Q-4）。
-TC-113,圖層,做過變更後的 Layers 清單,"1. 點 ✕
-2. 開啟「Layers」，再做一次同樣的變更
-3. 點 ✓",✕ 會關閉清單，依 TBD-4 變更會保留（記錄是否被還原，Q-5）；✓ 關閉清單並保留變更,P3,"R-086, R-206",TBD-4（Q-5）。
-TC-114,比例,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,點「Ratio」,開啟 Ratio 列，有 ✕ / ✓ 和「Custom」「Original」「Square」「2:3」「3:2」「3:4」，以及列上其餘選項（捲到最右邊），每個都有裁切樣式的圖示；沒有 AI Expand 推廣,P1,"R-099, R-102",PM：1:1 / 4:5 / 5:4 / 3:4 / 4:3 / 9:16 / 16:9（Q-25）；Design 寫成「Squre」（Q-30）。列出 App 提供的每一種比例。
+泡泡加到 Canvas 上",P1,"R-092, R-093",裁示 REQ-015（2026-11-23，PHA262026P0091 判 OK）「第一個那個不需要」：不需要「∅」選項（R-092）。,未變更,
+TC-107,新增圖層,已開啟 Add Layer 卡片,關閉卡片：再點一次圓形的「+」（或點卡片外面）,卡片關閉，沒有加入任何東西,P3,R-086,Design 的卡片上沒有畫 ✕（Q-23），PM 有畫：若 App 有顯示 ✕，就點它試試。,未變更,
+TC-108,圖層,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，另有文字和貼圖,點「Layers」,"開啟 Layers 清單，上方有收合鈕 ⌄，沒有 ✕ / ✓
+每個圖層都顯示縮圖（底下是透明格紋），左邊是 ⋯，右邊是 ≡",P2,R-095,裁示 REQ-021 F-4 「設計就是這樣」：Layers 用 ⌄（或返回鍵）關閉，沒有 ✕ / ✓。,修改,REQ-021 F-4 「設計就是這樣」：Layers 清單沒有 ✕ / ✓（R-095）
+TC-109,圖層,已開啟 Layers 清單,點某個圖層的 ⋯,跳出選單：「Delete」「Duplicate」「Lock」，每項都有圖示,P2,R-096,,未變更,
+TC-110,圖層,已開啟 Layers 清單,對某個圖層使用 ⋯ › 「Duplicate」，再使用 ⋯ › 「Delete」,Duplicate 新增該元件的副本；Delete 把它從清單和畫布上移除,P2,R-097,,未變更,
+TC-111,圖層,已開啟 Layers 清單,對一個 frame 圖層使用 ⋯ › 「Lock」，再開一次它的 ⋯,該元件在畫布上變成鎖定（鎖定後的行為）；選單現在顯示「Unlock」,P2,"R-096, R-097",,未變更,
+TC-112,圖層,Layers 清單有 3 個以上圖層,按住某個圖層的 ≡，拖到另一個位置,依 TBD-3 建議，圖層順序改變（畫布上的前後關係跟著改變）,P3,R-098,TBD-3 待 PM 回覆（Q-4）。,未變更,
+TC-113,圖層,做過變更後的 Layers 清單,"1. 點 ⌄
+2. 開啟「Layers」再做另一個變更
+3. 按系統返回鍵
+4. 開啟「Layers」","步驟 1：清單關閉，變更保留
+步驟 3：清單關閉，變更保留
+步驟 4：清單裡看得到兩次變更",P3,"R-086, R-095",裁示 REQ-021 F-4 「設計就是這樣」 / REQ-021 F-19 「正常設計」：Layers 用 ⌄ 或返回鍵關閉並保留變更（Q-5 已有答案）。,修改,REQ-021 F-4 「設計就是這樣」、REQ-021 F-19 「正常設計」：Layers 用 ⌄ 或返回鍵關閉並保留變更（R-086、R-095）
+TC-114,比例,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入）,點「Ratio」,開啟 Ratio 列，有 ✕ / ✓ 和「Custom」「Original」「Square」「2:3」「3:2」「3:4」，以及列上其餘選項（捲到最右邊），每個都有裁切樣式的圖示；沒有 AI Expand 推廣,P1,"R-099, R-102",PM：1:1 / 4:5 / 5:4 / 3:4 / 4:3 / 9:16 / 16:9（Q-25）；Design 寫成「Squre」（Q-30）。列出 App 提供的每一種比例。,未變更,
 TC-115,比例,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；已開啟 Ratio 面板,依序點列上提供的每個比例（「Custom」、「Original」、「Square」、「2:3」、「3:2」、「3:4」及其他更多選項）,"每個固定比例都會讓每一頁變成該比例：頁面寬度（短邊）不變，只有長邊改變
 沒有任何 frame 被壓扁或拉長（畫布可以從中心縮放，元素位置也可以移動）
-「Original」和「Custom」：記錄它們的行為（Q-25）",P1,"R-100, R-101",裁示 REQ-016（2026-11-23，PHA262026P0093 判 OK）「看起來不會被壓扁就好」：只要求 frame 不被壓扁（R-101）。
-TC-116,比例,已套用 Ratio 3:4，並已匯出畫布且儲存,查看匯出圖片的寬與高,寬：高為 3 : 4（短邊依 R-100 / Q-8）,P2,R-100,
-TC-117,比例,已開啟 Ratio 面板，已套用一個比例,點 ✕,面板關閉，比例保留（TBD-4 建議）；記錄 ✕ 是否會還原比例（Q-5）,P3,R-086,TBD-4（Q-5）。
-TC-176,比例,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；已開啟 Ratio 列，並已點「3:2」,點 ✓,列關閉，每一頁都維持 3:2,P2,R-206,
-TC-118,頁面,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，共 3 頁，目前在第 2 頁,點「Pages」,開啟 Pages：各頁接成一長條，頁與頁之間只有一條細線，每頁下方有移動按鈕（↔）和 •••，長條最後有一個「+」；第 2 頁被選取，小字顯示「Page 2 / 3」，上方是 − | + 步進器；底部有 ✕ 和 ✓,P1,"R-103, R-104",
-TC-119,頁面,已開啟 Pages,點第 3 頁的縮圖；再嘗試點選或拖曳縮圖中的元件,選取第 3 頁（「Page 3 / 3」）；在這個畫面無法編輯元件,P2,R-105,
-TC-120,頁面,已開啟 Pages，共 3 頁,點一頁下方的移動按鈕（↔），不要按住,沒有任何反應,P3,R-107,PM：≡；Design 畫的是 ↔。
+「Original」和「Custom」：記錄它們的行為（Q-25）",P1,"R-100, R-101",裁示 REQ-016（2026-11-23，PHA262026P0093 判 OK）「看起來不會被壓扁就好」：只要求 frame 不被壓扁（R-101）。,未變更,
+TC-116,比例,已套用 Ratio 3:4，並已匯出畫布且儲存,查看匯出圖片的寬與高,寬：高為 3 : 4（短邊依 R-100 / Q-8）,P2,R-100,,未變更,
+TC-117,比例,已開啟 Ratio 列並停在某個比例，之後又套用了另一個比例,點 ✕,Ratio 列關閉，畫布回到開啟 Ratio 列時的比例,P3,R-086,裁示 REQ-021 F-19 「正常設計」：✕ 會捨棄這個面板所做的變更（Q-5 已有答案）。,修改,REQ-021 F-19 「正常設計」：Ratio 的 ✕ 會捨棄面板的變更（R-086、Q-5）
+TC-176,比例,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片；已開啟 Ratio 列，並已點「3:2」,點 ✓,列關閉，每一頁都維持 3:2,P2,R-206,,未變更,
+TC-118,頁面,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，共 3 頁，目前在第 2 頁,"1. 點「Pages」
+2. 點第 2 頁的縮圖","步驟 1：開啟 Pages：各頁連成一條，中間只隔一條細線，每頁下方有移動按鈕（↔）和 •••，條的最後是「+」，下方有 − | + 加減鈕、✕ 和 ✓
+步驟 1：這時還沒有選取任何一頁
+步驟 2：選取第 2 頁，加減鈕上方出現小字「Page 2 / 3」",P1,"R-103, R-104",裁示 REQ-021 F-8 「點↔按鈕有顯示」：點選某一頁之後才會顯示「Page n / N」；Pages 開啟時可以沒有選取任何頁。,修改,REQ-021 F-8 「點↔按鈕有顯示」：Pages 開啟時可以沒有選取任何頁；點選後才顯示「Page n / N」（R-104）
+TC-119,頁面,已開啟 Pages,點第 3 頁的縮圖；再嘗試點選或拖曳縮圖中的元件,選取第 3 頁（「Page 3 / 3」）；在這個畫面無法編輯元件,P2,R-105,,未變更,
+TC-120,頁面,已開啟 Pages，共 3 頁,點一頁下方的移動按鈕（↔），不要按住,"該頁不會移動
+這一點會選取該頁（「Page n / 3」）",P3,R-107,裁示 REQ-021 F-9 「排序提示在移動到指定位置後就會顯示」：點 ↔ 會選取該頁，可接受。PM：≡；Design 畫的是 ↔。,修改,REQ-021 F-9 「排序提示在移動到指定位置後就會顯示」：點 ↔ 會選取該頁，可接受（R-107）
 TC-121,頁面,已開啟 Pages，共 3 頁,"1. 按住第 1 頁下方的移動按鈕（↔）
 2. 拖到第 3 頁後面
-3. 放開",拖曳時縮圖放大並變半透明，顯示「Hold ≡ & drag to reorder」，其他頁面讓出位置；放開後第 1 頁移到最後,P1,R-106,PM：≡；Design 畫的是 ↔，並有一般／按下／選取／停用狀態。
-TC-122,頁面,已開啟 Pages，共 3 頁,點第 2 頁下方的 ••• › 「Duplicate page」,第 2 頁的副本插在第 2 頁後面（共 4 頁）,P1,R-108,
-TC-123,頁面,已開啟 Pages，共 3 頁,點第 2 頁下方的 ••• › 「Delete page」,第 2 頁和上面所有東西立即被刪除，沒有確認視窗,P1,"R-108, R-109",
-TC-124,頁面,已開啟 Pages，共 3 頁，選取第 1 頁,點頁面長條最後的「+」,在最後新增一頁，長條捲到該頁（共 4 頁）,P1,R-110,
+3. 放開","拖曳時縮圖會放大並變半透明，其他頁讓出位置
+被拖的頁面到達新位置後，才會出現「Hold ≡ & drag to reorder」
+放開後第 1 頁變成最後一頁",P1,R-106,裁示 REQ-021 F-9 「排序提示在移動到指定位置後就會顯示」：排序提示在頁面到達新位置後才顯示。PM：≡；Design 畫的是 ↔，有 normal / press / selected / disabled 四種狀態。,修改,REQ-021 F-9 「排序提示在移動到指定位置後就會顯示」：排序提示在頁面到達新位置後才顯示（R-106）
+TC-122,頁面,已開啟 Pages，共 3 頁,點第 2 頁下方的 ••• › 「Duplicate page」,第 2 頁的副本插在第 2 頁後面（共 4 頁）,P1,R-108,,未變更,
+TC-123,頁面,已開啟 Pages，共 3 頁,點第 2 頁下方的 ••• › 「Delete page」,第 2 頁和上面所有東西立即被刪除，沒有確認視窗,P1,"R-108, R-109",,未變更,
+TC-124,頁面,已開啟 Pages，共 3 頁，選取第 1 頁,點頁面長條最後的「+」,在最後新增一頁，長條捲到該頁（共 4 頁）,P1,R-110,,未變更,
 TC-125,頁面,已開啟 Pages，共 3 頁,"1. 點步進器的「+」
-2. 點步進器的「−」",「+」在最後新增一頁並捲到該頁；「−」移除最後一頁,P2,R-110,
+2. 點步進器的「−」",「+」在最後新增一頁並捲到該頁；「−」移除最後一頁,P2,R-110,,未變更,
 TC-126,頁面,已開啟 Pages，共 9 頁,"1. 點一次步進器的「+」
-2. 試著點長條的「+」、步進器的「+」和 ••• › 「Duplicate page」",新增第 10 頁（「Page n / 10」）；之後長條的 +、步進器的 + 和 Duplicate page 都呈灰色，點了沒有反應,P1,"R-111, R-112",
+2. 試著點長條的「+」、步進器的「+」和 ••• › 「Duplicate page」",新增第 10 頁（「Page n / 10」）；之後長條的 +、步進器的 + 和 Duplicate page 都呈灰色，點了沒有反應,P1,"R-111, R-112",,未變更,
 TC-127,頁面,已開啟 Pages，共 2 頁,"1. 點步進器的「−」
-2. 再試著點「−」和 ••• › 「Delete page」",只剩一頁（「Page 1 / 1」）；之後步進器的 − 呈灰色，點 − 和 Delete page 都沒有反應,P1,"R-111, R-113",
-TC-128,頁面,已開啟 Pages,尋找復原／重做,Pages 沒有 ↶／↷,P3,R-114,
-TC-129,頁面,已開啟 Pages，已調整頁面順序並選取第 3 頁,點 ✓,回到 Canvas，套用新的頁面順序，並停在選取的那一頁,P1,R-115,
-TC-130,頁面,已開啟 Pages，沒有做任何變更,點 ✕,回到 Canvas，不會跳出對話框,P2,R-116,
-TC-131,頁面,已開啟 Pages，已新增一頁並調整順序,點 ✕,跳出「Discard changes?」對話框，有「Discard」和「Keep」,P1,R-116,
-TC-132,頁面,做過變更後，Pages 已跳出「Discard changes?」對話框,點「Keep」,對話框關閉；Pages 仍保留變更,P2,R-116,
-TC-133,頁面,做過變更後，Pages 已跳出「Discard changes?」對話框,點「Discard」,回到 Canvas；這次在 Pages 所做的變更全部放棄,P1,R-116,
-TC-134,頁面,調整頁面順序後已按 ✓ 套用,在 Canvas 上點 ↶,記錄 ↶ 是否會還原頁面變更,P3,R-030,規格沒寫 Canvas 的復原是否包含 Pages 的套用（Q-13）。
-TC-135,頁面,有一個元件跨在第 2、3 頁交界,開啟 Pages，刪除第 3 頁，點 ✓,依 TBD-6 建議，整個元件被刪除,P3,R-117,TBD-6 待 PM 回覆（Q-7）。
-TC-136,匯出,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，共 5 頁，只用免費內容,點右下角的 ✓,開啟「Save & Share」頁（「‹」）：顯示「5 images in this set」、「Swipe to view」、第一張圖片連同「1/5」和頁面圓點，以及「Save」、「Save this image only」和「Share to」；此時還沒有儲存任何東西,P1,"R-119, R-120",Design 沒有「Export」按鈕；假設 ✓ 就是匯出（Q-29）。PM：圖片立即儲存，並顯示「5 images」。以實機確認（Q-28）。
+2. 再試著點「−」和 ••• › 「Delete page」",只剩一頁（「Page 1 / 1」）；之後步進器的 − 呈灰色，點 − 和 Delete page 都沒有反應,P1,"R-111, R-113",,未變更,
+TC-128,頁面,已開啟 Pages,尋找復原／重做,Pages 沒有 ↶／↷,P3,R-114,,未變更,
+TC-129,頁面,已開啟 Pages，已調整頁面順序並選取第 3 頁,點 ✓,回到 Canvas，套用新的頁面順序，並停在選取的那一頁,P1,R-115,,未變更,
+TC-130,頁面,已開啟 Pages，沒有做任何變更,點 ✕,回到 Canvas，不會跳出對話框,P2,R-116,,未變更,
+TC-131,頁面,已開啟 Pages，已新增一頁並調整順序,點 ✕,跳出「Discard changes?」對話框，有「Discard」和「Keep」,P1,R-116,,未變更,
+TC-132,頁面,做過變更後，Pages 已跳出「Discard changes?」對話框,點「Keep」,對話框關閉；Pages 仍保留變更,P2,R-116,,未變更,
+TC-133,頁面,做過變更後，Pages 已跳出「Discard changes?」對話框,點「Discard」,回到 Canvas；這次在 Pages 所做的變更全部放棄,P1,R-116,,未變更,
+TC-134,頁面,調整頁面順序後已按 ✓ 套用,在 Canvas 上點 ↶,記錄 ↶ 是否會還原頁面變更,P3,R-030,規格沒寫 Canvas 的復原是否包含 Pages 的套用（Q-13）。,未變更,
+TC-135,頁面,有一個元件跨在第 2、3 頁交界,開啟 Pages，刪除第 3 頁，點 ✓,依 TBD-6 建議，整個元件被刪除,P3,R-117,TBD-6 待 PM 回覆（Q-7）。,未變更,
+TC-136,匯出,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），所有 frame 都已放入照片，共 5 頁，只用免費內容,點右下角的 ✓,開啟「Save & Share」頁（「‹」）：顯示「5 images in this set」、「Swipe to view」、第一張圖片連同「1/5」和頁面圓點，以及「Save」、「Save this image only」和「Share to」；此時還沒有儲存任何東西,P1,"R-119, R-120",Design 沒有「Export」按鈕；假設 ✓ 就是匯出（Q-29）。PM：圖片立即儲存，並顯示「5 images」。以實機確認（Q-28）。,未變更,
 TC-177,匯出,5 頁畫布的 Save & Share 頁,"1. 向左滑動預覽四次
-2. 向右滑動一次",預覽每滑一次移動一張，依序走過全部 5 頁；計數依序顯示「2/5」……「5/5」，再變成「4/5」，圓點也跟著移動,P2,R-208,
+2. 向右滑動一次",預覽每滑一次移動一張，依序走過全部 5 頁；計數依序顯示「2/5」……「5/5」，再變成「4/5」，圓點也跟著移動,P2,R-208,,未變更,
 TC-137,匯出,5 頁畫布的 Save & Share 頁,"1. 點「Save」
-2. 開啟相簿 › 「PhotoDirector」相簿",新增 5 張圖片，依頁面順序一頁一張，一次全部儲存；每張都和 Save & Share 預覽及 Canvas 上對應的頁面一致,P1,"R-119, R-120, R-212",
+2. 開啟相簿 › 「PhotoDirector」相簿",新增 5 張圖片，依頁面順序一頁一張，一次全部儲存；每張都和 Save & Share 預覽及 Canvas 上對應的頁面一致,P1,"R-119, R-120, R-212",,未變更,
 TC-178,匯出,5 頁畫布的 Save & Share 頁；先記下相簿「PhotoDirector」中最新的一個項目,"1. 滑到第 3 張圖片（「3/5」）
 2. 點「Save this image only」
-3. 開啟相簿 › 「PhotoDirector」相簿",只新增一張圖片：第 3 頁,P1,R-207,這是否計入每 3 次的 IAP，見 Q-15。
-TC-179,匯出,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），已縮減為 1 頁，使用免費內容,點 ✓（Export）,「Save & Share」顯示單張圖片、「Save」、「Share to」和「You might also like」（其他功能）；沒有「images in this set」那一行、計數或「Save this image only」,P2,R-209,
-TC-138,匯出,5 頁畫布已用「Save」儲存,逐張以原尺寸開啟匯出的圖片,每張圖片都沒有浮水印,P1,R-123,
+3. 開啟相簿 › 「PhotoDirector」相簿",只新增一張圖片：第 3 頁,P1,R-207,這是否計入每 3 次的 IAP，見 Q-15。,未變更,
+TC-179,匯出,以 PhotoDirector Premium 帳號登入；在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），已縮減為 1 頁，使用免費內容,點 ✓（Export）,「Save & Share」顯示單張圖片、「Save」、「Share to」和「You might also like」（其他功能）；沒有「images in this set」那一行、計數或「Save this image only」,P2,R-209,,未變更,
+TC-138,匯出,5 頁畫布已用「Save」儲存,逐張以原尺寸開啟匯出的圖片,每張圖片都沒有浮水印,P1,R-123,,未變更,
 TC-139,匯出,Settings › Image Quality 第一次匯出設為最低選項，第二次設為最高選項,"1. 以最低設定匯出（✓）並點「Save」
 2. 以最高設定匯出同一個畫布並「Save」
-3. 檢查兩張圖片的像素尺寸",每張圖片的長邊都依 Image Quality 設定,P2,R-121,TBD-7 建議改依畫布尺寸（短邊 1200 px）（Q-8）。
-TC-140,匯出,剛匯出完成,開啟 My AI Artwork,匯出的拼貼不會出現在 My AI Artwork,P2,R-124,
-TC-141,匯出,5 頁畫布的 Save & Share 頁；已安裝 Instagram,點「Share to」下的「Instagram」,若 Instagram 能一次接收多張，開啟 Instagram 並帶入所有匯出的圖片；不行的話只開啟 Instagram,P2,R-122,
-TC-142,匯出,5 頁畫布的 Save & Share 頁；已安裝 Facebook,點「Share to」下的「Facebook」,若 Facebook 能一次接收多張，開啟 Facebook 並帶入所有匯出的圖片；不行的話只開啟 Facebook,P2,R-122,
-TC-143,匯出,5 頁畫布的 Save & Share 頁,將「Share to」列捲到最右邊，點「More」,開啟 Android 分享選單，帶入所有匯出的圖片；若該列沒有「More」，記錄它提供哪些分享對象,P2,R-122,Design 畫的是 Instagram / Facebook / Twitter / Line / Tiktok，沒有 More（Q-26）；分享對象也會因地區和已安裝的 App 而異（KP-063）。
-TC-181,匯出,5 頁畫布的 Save & Share 頁；已安裝 Twitter (X),點「Share to」下的「Twitter」,若 Twitter 能一次接收多張，開啟 Twitter 並帶入所有匯出的圖片；不行的話只開啟 Twitter,P3,R-122,Design 的分享對象（Q-26）；依地區和已安裝的 App 而異（KP-063）。
-TC-182,匯出,5 頁畫布的 Save & Share 頁；已安裝 LINE,點「Share to」下的「Line」,若 LINE 能一次接收多張，開啟 LINE 並帶入所有匯出的圖片；不行的話只開啟 LINE,P3,R-122,Design 的分享對象（Q-26）；依地區和已安裝的 App 而異（KP-063）。
-TC-183,匯出,5 頁畫布的 Save & Share 頁；已安裝 TikTok,點「Share to」下的「Tiktok」,若 TikTok 能一次接收多張，開啟 TikTok 並帶入所有匯出的圖片；不行的話只開啟 TikTok,P3,R-122,Design 的分享對象；PM D5-01 排除第 1 天上線 TikTok 分享（Q-26）。
-TC-144,匯出,Save & Share 頁,點「‹」,回到 Canvas，所有編輯都保留,P2,R-125,
+3. 檢查兩張圖片的像素尺寸",每張圖片的長邊都依 Image Quality 設定,P2,R-121,TBD-7 建議改依畫布尺寸（短邊 1200 px）（Q-8）。,未變更,
+TC-140,匯出,剛匯出完成,開啟 My AI Artwork,匯出的拼貼不會出現在 My AI Artwork,P2,R-124,,未變更,
+TC-141,匯出,5 頁畫布的 Save & Share 頁；已安裝 Instagram,點「Share to」下的「Instagram」,若 Instagram 能一次接收多張，開啟 Instagram 並帶入所有匯出的圖片；不行的話只開啟 Instagram,P2,R-122,,未變更,
+TC-142,匯出,5 頁畫布的 Save & Share 頁；已安裝 Facebook,點「Share to」下的「Facebook」,若 Facebook 能一次接收多張，開啟 Facebook 並帶入所有匯出的圖片；不行的話只開啟 Facebook,P2,R-122,,未變更,
+TC-143,匯出,5 頁畫布的 Save & Share 頁,將「Share to」列捲到最右邊，點「More」,開啟 Android 分享選單，帶入所有匯出的圖片；若該列沒有「More」，記錄它提供哪些分享對象,P2,R-122,Design 畫的是 Instagram / Facebook / Twitter / Line / Tiktok，沒有 More（Q-26）；分享對象也會因地區和已安裝的 App 而異（KP-063）。,未變更,
+TC-181,匯出,5 頁畫布的 Save & Share 頁；已安裝 Twitter (X),點「Share to」下的「Twitter」,若 Twitter 能一次接收多張，開啟 Twitter 並帶入所有匯出的圖片；不行的話只開啟 Twitter,P3,R-122,Design 的分享對象（Q-26）；依地區和已安裝的 App 而異（KP-063）。,未變更,
+TC-182,匯出,5 頁畫布的 Save & Share 頁；已安裝 LINE,點「Share to」下的「Line」,若 LINE 能一次接收多張，開啟 LINE 並帶入所有匯出的圖片；不行的話只開啟 LINE,P3,R-122,Design 的分享對象（Q-26）；依地區和已安裝的 App 而異（KP-063）。,未變更,
+TC-183,匯出,5 頁畫布的 Save & Share 頁；已安裝 TikTok,點「Share to」下的「Tiktok」,若 TikTok 能一次接收多張，開啟 TikTok 並帶入所有匯出的圖片；不行的話只開啟 TikTok,P3,R-122,Design 的分享對象；PM D5-01 排除第 1 天上線 TikTok 分享（Q-26）。,未變更,
+TC-144,匯出,Save & Share 頁,點「‹」,回到 Canvas，所有編輯都保留,P2,R-125,,未變更,
 TC-145,付費,以 Free（非 Premium）帳號登入；免費匯出次數從零開始（重新安裝或新帳號）；畫布只用免費內容,"1. 點 ✓
 2. 點「Save」
 3. 點「‹」回到 Canvas
-4. 再重複步驟 1–3 兩次",前兩次儲存順利完成，不會出現 IAP 頁；第 3 次儲存時跳出 IAP 頁（「PhotoDirector Premium」）,P1,R-126,規格沒寫清楚 IAP 是在第 3 次存檔時還是存檔後跳出（Q-15）。
+4. 再重複步驟 1–3 兩次",前兩次儲存順利完成，不會出現 IAP 頁；第 3 次儲存時跳出 IAP 頁（「PhotoDirector Premium」）,P1,R-126,規格沒寫清楚 IAP 是在第 3 次存檔時還是存檔後跳出（Q-15）。,未變更,
 TC-146,付費,以 Free（非 Premium）帳號登入；匯出次數從零開始；準備一個 10 頁和一個 1 頁的畫布,"1. 將 10 頁的畫布匯出兩次（✓、「Save」）
-2. 將 1 頁的畫布匯出一次",IAP 頁在第 3 次匯出時才出現，不會提早：計算的是匯出次數，不是張數,P2,R-126,
-TC-147,付費,以 PhotoDirector Premium 帳號登入,將免費內容的畫布匯出 4 次（✓、「Save」）,每次匯出都不會跳出 IAP 頁,P2,R-131,
-TC-148,付費,任何帳號，剛匯出完成,在 Save & Share 頁停留一下，再回到 Canvas,不會跳出評分對話框,P3,R-127,
-TC-149,付費,以 Free（非 Premium）帳號登入；使用 PRO 版型的畫布,點 ✓（Export）,存檔前先跳出 IAP 頁，顯示「Paid style applied」,P1,R-128,
-TC-150,付費,以 Free（非 Premium）帳號登入；免費版型上加了 PRO frame,點 ✓（Export）,存檔前先跳出 IAP 頁，顯示「Paid style applied」,P1,R-128,
-TC-151,付費,以 Free（非 Premium）帳號登入；免費版型使用 PRO 材質背景,點 ✓（Export）,存檔前先跳出 IAP 頁，顯示「Paid style applied」,P1,R-128,
-TC-152,付費,以 Free（非 Premium）帳號登入；匯出時因 PRO 內容跳出的 IAP 頁,點 ✕,IAP 頁關閉（與既有 IAP 頁相同）；沒有存任何圖片；Canvas 保留所有編輯,P2,"R-128, R-061",規格只寫「同既有」；請記錄 ✕ 之後回到哪裡。
+2. 將 1 頁的畫布匯出一次",IAP 頁在第 3 次匯出時才出現，不會提早：計算的是匯出次數，不是張數,P2,R-126,,未變更,
+TC-147,付費,以 PhotoDirector Premium 帳號登入,將免費內容的畫布匯出 4 次（✓、「Save」）,每次匯出都不會跳出 IAP 頁,P2,R-131,,未變更,
+TC-148,付費,任何帳號，剛匯出完成,在 Save & Share 頁停留一下，再回到 Canvas,不會跳出評分對話框,P3,R-127,,未變更,
+TC-149,付費,"1. 以 Free（非 Premium）帳號登入
+2. 一個來自 PRO 版型的畫布",點 ✓（Export）,"在儲存任何東西之前，先跳出 IAP 頁「PhotoDirector Premium」
+相簿「PhotoDirector」裡沒有新增圖片",P1,R-128,裁示 REQ-021 F-12 「不用跳，有顯示IAP代表沒有存成功」：不需要跳出「Paid style applied」訊息；出現 IAP 本身就代表沒有儲存成功。,修改,REQ-021 F-12 「不用跳，有顯示IAP代表沒有存成功」：PRO 內容的 IAP 不需要「Paid style applied」（R-128）
+TC-150,付費,以 Free（非 Premium）帳號登入；免費版型上加了 PRO frame,點 ✓（Export）,存檔前先跳出 IAP 頁，顯示「Paid style applied」,P1,R-128,依裁示 REQ-021 F-13 「預期行為」移除：Free 帳號無法加入 PRO frame（TC-105），所以不會有這種匯出。,移除,REQ-021 F-13 「預期行為」：Free 使用者無法加入 PRO frame，因此不會有帶 PRO frame 的匯出（R-128）
+TC-151,付費,以 Free（非 Premium）帳號登入；免費版型使用 PRO 材質背景,點 ✓（Export）,存檔前先跳出 IAP 頁，顯示「Paid style applied」,P1,R-128,依裁示 REQ-021 F-13 「預期行為」移除：Free 帳號無法套用 PRO 材質（TC-093），所以不會有這種匯出。,移除,REQ-021 F-13 「預期行為」：Free 使用者無法套用 PRO 材質，因此不會有帶 PRO 材質的匯出（R-128）
+TC-152,付費,以 Free（非 Premium）帳號登入；匯出時因 PRO 內容跳出的 IAP 頁,點 ✕,IAP 頁關閉（與既有 IAP 頁相同）；沒有存任何圖片；Canvas 保留所有編輯,P2,"R-128, R-061",規格只寫「同既有」；請記錄 ✕ 之後回到哪裡。,未變更,
 TC-153,付費,以 PhotoDirector Premium 帳號登入；使用 PRO 版型、加了 PRO frame 與 PRO 材質的畫布,"1. 點 ✓（Export）
-2. 點「Save」",不會跳出 IAP 頁；圖片直接存檔,P1,R-131,
-TC-154,付費,以 Free（非 Premium）帳號登入；免費版型、只用免費內容；匯出次數為 0,"1. 點 ✓（Export）
-2. 點「Save」",不會跳出「Paid style applied」IAP 頁：Removal／Enhance 是在各自房間擋，不在這裡擋；圖片直接存檔,P2,R-129,
-TC-155,付費,任何帳號；先記下點數餘額（若帳號有顯示）,完整走過一輪流程：版型 → 照片 → Removal（Premium）→ ✓ → 「Save」,每一步都不扣點數；IAP 頁只提供既有方案（沒有新的 SKU）,P2,R-130,不含 Enhance：Design 為它標價 5 點（Q-27、TC-172）。
-TC-156,Android 返回鍵,已開啟版型頁,按系統返回鍵,與「‹」相同：回到 Collage 房間,P2,R-134,
-TC-157,Android 返回鍵,已開啟 Template Preview,按系統返回鍵,與「‹」相同：回到版型頁,P2,R-134,
-TC-158,Android 返回鍵,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），已做過編輯,按系統返回鍵,與 ✕ 相同：跳出「Discard changes?」對話框,P1,R-134,
-TC-159,Android 返回鍵,Canvas 已跳出「Discard changes?」對話框,按系統返回鍵,對話框關閉，Canvas 保留所有編輯（與 Keep 相同）,P2,R-134,規格沒寫（Q-14）：請記錄。
-TC-160,Android 返回鍵,Canvas 上有 frame 或照片為選取狀態,按系統返回鍵,記錄：是取消選取，還是跳出 Discard 對話框,P3,R-134,規格沒寫（Q-14）。
-TC-161,Android 返回鍵,從 frame 的「+」開啟照片挑選器，已選 1 張,按系統返回鍵,回到 Canvas，沒有加入照片（與挑選器的「‹」相同）,P2,R-134,
-TC-162,Android 返回鍵,已開啟 Background 面板（也包括：Layers、Ratio、Sticker、Frame、Text Bubble）,在每個面板上按系統返回鍵,面板像按 ✕ 一樣關閉；已套用的變更保留,P2,R-134,TBD-4（Q-5）。
-TC-163,Android 返回鍵,已開啟 Custom color 調色盤，已選一個顏色,按系統返回鍵,調色盤像按「Cancel」一樣關閉（不套用顏色）,P3,R-134,規格沒寫（Q-14）。
-TC-164,Android 返回鍵,從 Add Layer 開啟文字編輯器，鍵盤已開啟,按兩次系統返回鍵,第一次返回收起鍵盤；第二次像按 ✕ 一樣關閉文字編輯器,P2,R-134,
-TC-184,Android 返回鍵,已開啟 Add Layer 卡片,按系統返回鍵,卡片關閉，沒有加入任何東西；停留在 Canvas（還不會跳出 Discard 對話框）,P3,R-134,卡片上沒有 ✕（Q-23、Q-14）。
-TC-165,Android 返回鍵,已開啟 Pages，有做變更,按系統返回鍵,與 ✕ 相同：跳出「Discard changes?」對話框,P1,R-134,
-TC-166,Android 返回鍵,已開啟 Pages，沒有變更,按系統返回鍵,與 ✕ 相同：回到 Canvas，不會跳出對話框,P3,R-134,
-TC-167,Android 返回鍵,從照片選取狀態開啟 Object Removal 房間,按系統返回鍵,與 ✕ 相同：回到 Canvas，沒有套用任何變更,P2,R-134,
-TC-185,Android 返回鍵,從圖片聚焦狀態開啟 AI Enhance 房間,按系統返回鍵,與 ✕ 相同：回到 Canvas，沒有套用任何變更,P3,R-134,
-TC-168,Android 返回鍵,以 Free（非 Premium）帳號登入；已跳出 IAP 頁（任何觸發方式）,按系統返回鍵,與 IAP 頁的 ✕ 相同,P3,R-134,
-TC-169,Android 返回鍵,Save & Share 頁,按系統返回鍵,與「‹」相同：回到 Canvas，編輯保留,P2,R-134,
+2. 點「Save」",不會跳出 IAP 頁；圖片直接存檔,P1,R-131,,未變更,
+TC-154,付費,"1. 以 Free（非 Premium）帳號登入
+2. 免費版型，只用免費內容
+3. 匯出次數計數為 0","1. 點 ✓（Export）
+2. 點「Save」","匯出時不會跳出 IAP 頁：Removal / Enhance 是在各自的畫面裡限制，不是在這裡
+圖片儲存成功",P2,R-129,,修改,REQ-021 F-12 「不用跳，有顯示IAP代表沒有存成功」：移除反向的「Paid style applied」說法（R-128、R-129）
+TC-155,付費,"1. 任何帳號
+2. 記下點數餘額（帳號有顯示的話）",完整走過一輪流程：版型 → 照片 → Removal（Premium）→ ✓ → 「Save」,"Removal 套用時扣 2 點（餘額少 2）
+其他步驟都不扣點（版型、照片、✓、「Save」）",P2,R-130,裁示 REQ-021 F-20 「正常設計」：在 Swipe Collage 裡，Removal 扣 2 點，Advanced Enhance 扣 6 點（Q-27 已有答案；Enhance 見 TC-172）。Free 的 IAP 頁（TC-061、TC-149）上看不到新的 SKU（R-130）。,修改,REQ-021 F-20 「正常設計」：在 Swipe Collage 裡 Removal 扣 2 點（R-130、Q-27）
+TC-156,Android 返回鍵,已開啟版型頁,按系統返回鍵,與「‹」相同：回到 Collage 房間,P2,R-134,,未變更,
+TC-157,Android 返回鍵,已開啟 Template Preview,按系統返回鍵,與「‹」相同：回到版型頁,P2,R-134,,未變更,
+TC-158,Android 返回鍵,在 Year End 版型的 Canvas 上（從 Template Preview › 「Use Template」進入），已做過編輯,按系統返回鍵,與 ✕ 相同：跳出「Discard changes?」對話框,P1,R-134,,未變更,
+TC-159,Android 返回鍵,Canvas 已跳出「Discard changes?」對話框,按系統返回鍵,對話框關閉，Canvas 保留所有編輯（與 Keep 相同）,P2,R-134,規格沒寫（Q-14）：請記錄。,未變更,
+TC-160,Android 返回鍵,Canvas 上有 frame 或照片為選取狀態,按系統返回鍵,記錄：是取消選取，還是跳出 Discard 對話框,P3,R-134,規格沒寫（Q-14）。,未變更,
+TC-161,Android 返回鍵,從 frame 的「+」開啟照片挑選器，已選 1 張,按系統返回鍵,回到 Canvas，沒有加入照片（與挑選器的「‹」相同）,P2,R-134,,未變更,
+TC-162,Android 返回鍵,依序開啟 Canvas 的每個面板（Background、Layers、Ratio、Sticker、Frame、Text Bubble），並在面板裡做一個變更,在每個面板上按系統返回鍵,"Background 和 Layers 的行為和 ⌄ 一樣：變更保留
+Ratio、Sticker、Frame 和 Text Bubble 的行為和 ✕ 一樣：面板所做的變更被還原",P2,R-134,裁示 REQ-021 F-19 「正常設計」 / REQ-021 F-4 「設計就是這樣」：Ratio、Sticker、Text Bubble 的面板 ✕（和返回鍵）會捨棄變更；Background 和 Layers 的 ⌄ / 返回鍵會保留變更（Q-5 已有答案）。,修改,REQ-021 F-19 「正常設計」、REQ-021 F-4 「設計就是這樣」：返回鍵在 Ratio / Sticker / Text Bubble 上和 ✕ 一樣捨棄變更，在 Background / Layers 上則保留（R-086、R-134）
+TC-163,Android 返回鍵,已開啟 Custom color 調色盤，已選一個顏色,按系統返回鍵,調色盤像按「Cancel」一樣關閉（不套用顏色）,P3,R-134,規格沒寫（Q-14）。,未變更,
+TC-164,Android 返回鍵,從 Add Layer 開啟文字編輯器，鍵盤已開啟,按兩次系統返回鍵,第一次返回收起鍵盤；第二次像按 ✕ 一樣關閉文字編輯器,P2,R-134,,未變更,
+TC-184,Android 返回鍵,已開啟 Add Layer 卡片,按系統返回鍵,卡片關閉，沒有加入任何東西；停留在 Canvas（還不會跳出 Discard 對話框）,P3,R-134,卡片上沒有 ✕（Q-23、Q-14）。,未變更,
+TC-165,Android 返回鍵,已開啟 Pages，有做變更,按系統返回鍵,與 ✕ 相同：跳出「Discard changes?」對話框,P1,R-134,,未變更,
+TC-166,Android 返回鍵,已開啟 Pages，沒有變更,按系統返回鍵,與 ✕ 相同：回到 Canvas，不會跳出對話框,P3,R-134,,未變更,
+TC-167,Android 返回鍵,從照片選取狀態開啟 Object Removal 房間,按系統返回鍵,與 ✕ 相同：回到 Canvas，沒有套用任何變更,P2,R-134,,未變更,
+TC-185,Android 返回鍵,從圖片聚焦狀態開啟 AI Enhance 房間,按系統返回鍵,與 ✕ 相同：回到 Canvas，沒有套用任何變更,P3,R-134,,未變更,
+TC-168,Android 返回鍵,以 Free（非 Premium）帳號登入；已跳出 IAP 頁（任何觸發方式）,按系統返回鍵,與 IAP 頁的 ✕ 相同,P3,R-134,,未變更,
+TC-169,Android 返回鍵,Save & Share 頁,按系統返回鍵,與「‹」相同：回到 Canvas，編輯保留,P2,R-134,,未變更,
 TC-186,外觀,手機為深色主題（系統設定；更改前先問使用者）,"1. 開啟 Collage › Swipe Collage 橫幅
 2. 開啟一個版型並點「Use Template」
 3. 開啟每個面板（Background、Layers、Ratio、Pages）
-4. 用 ✓ 匯出",每個畫面都呈現 Design 的深色版本（深色背景、淺色圖示與文字、深色的畫布圖示按鈕），所有文字都清楚可讀,P3,R-210,由哪個設定決定深淺色，見 Q-31。
+4. 用 ✓ 匯出",每個畫面都呈現 Design 的深色版本（深色背景、淺色圖示與文字、深色的畫布圖示按鈕），所有文字都清楚可讀,P3,R-210,由哪個設定決定深淺色，見 Q-31。,未變更,
 TC-187,外觀,手機為淺色主題,"1. 開啟 Collage › Swipe Collage 橫幅
 2. 開啟一個版型並點「Use Template」
 3. 開啟每個面板（Background、Layers、Ratio、Pages）
-4. 用 ✓ 匯出",每個畫面都呈現 Design 的淺色版本，所有文字都清楚可讀,P3,R-210,由哪個設定決定深淺色，見 Q-31。
+4. 用 ✓ 匯出",每個畫面都呈現 Design 的淺色版本，所有文字都清楚可讀,P3,R-210,由哪個設定決定深淺色，見 Q-31。,未變更,

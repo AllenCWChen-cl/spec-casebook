@@ -1,0 +1,36 @@
+{
+  "pm-1-custom-entry.png": {
+    "board": "2876:4",
+    "group": "pm-a",
+    "hash": "167121ad",
+    "overlay": "4475283b",
+    "captured_at": "2026-12-02T07:59:44.025Z",
+    "box": [
+      0,
+      600,
+      2000,
+      1094
+    ]
+  },
+  "pm-2-cutout.png": {
+    "board": "2877:2",
+    "group": "pm-a",
+    "hash": "9ff82a1a",
+    "overlay": "5d83d74c",
+    "captured_at": "2026-12-02T01:28:21.069Z"
+  },
+  "pm-4-gai-alpha.png": {
+    "board": "2879:24",
+    "group": "pm-a",
+    "hash": "391f515b",
+    "overlay": "391f515b",
+    "captured_at": "2026-12-02T01:28:21.582Z"
+  },
+  "pm-7-empty-frame.png": {
+    "board": "2880:173",
+    "group": "pm-b",
+    "hash": "660f5e5a",
+    "overlay": "660f5e5a",
+    "captured_at": "2026-12-02T01:28:22.119Z"
+  }
+}

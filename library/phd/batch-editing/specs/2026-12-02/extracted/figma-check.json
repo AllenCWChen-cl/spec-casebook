@@ -1,0 +1,205 @@
+{
+  "checked_at": "2026-12-02T07:57:56.453Z",
+  "set": "2026-12-02",
+  "unchanged": [
+    {
+      "id": "594:1044/p2-notice",
+      "group": "p2-flow-a",
+      "box": [
+        0,
+        1820,
+        4360,
+        202
+      ],
+      "holder": "594:1044"
+    },
+    {
+      "id": "594:1047/p2-flow-entry",
+      "group": "p2-flow-a",
+      "box": [
+        0,
+        2102,
+        4360,
+        1694
+      ],
+      "holder": "594:1047"
+    },
+    {
+      "id": "594:1047/p2-flow-text",
+      "group": "p2-flow-a",
+      "box": [
+        0,
+        3796,
+        4360,
+        1294
+      ],
+      "holder": "594:1047"
+    },
+    {
+      "id": "594:1047/p2-flow-sticker",
+      "group": "p2-flow-b",
+      "box": [
+        0,
+        5090,
+        4360,
+        1294
+      ],
+      "holder": "594:1047"
+    },
+    {
+      "id": "594:1047/p2-flow-filter",
+      "group": "p2-flow-b",
+      "box": [
+        0,
+        6384,
+        4360,
+        1294
+      ],
+      "holder": "594:1047"
+    },
+    {
+      "id": "594:1047/p2-flow-bgart",
+      "group": "p2-flow-b",
+      "box": [
+        0,
+        7678,
+        4360,
+        1294
+      ],
+      "holder": "594:1047"
+    },
+    {
+      "id": "596:2356/p2-ui-room",
+      "group": "p2-ui-a",
+      "box": [
+        4541,
+        1820,
+        7160,
+        1234
+      ],
+      "holder": "596:2356"
+    },
+    {
+      "id": "596:2356/p2-ui-text",
+      "group": "p2-ui-a",
+      "box": [
+        4541,
+        3054,
+        7160,
+        1184
+      ],
+      "holder": "596:2356"
+    },
+    {
+      "id": "596:2356/p2-ui-sticker",
+      "group": "p2-ui-b",
+      "box": [
+        4541,
+        4238,
+        7160,
+        1184
+      ],
+      "holder": "596:2356"
+    },
+    {
+      "id": "596:2356/p2-ui-filter",
+      "group": "p2-ui-b",
+      "box": [
+        4541,
+        5422,
+        7160,
+        1185
+      ],
+      "holder": "596:2356"
+    },
+    {
+      "id": "596:2356/p2-ui-bgart",
+      "group": "p2-ui-b",
+      "box": [
+        4541,
+        6607,
+        7160,
+        1185
+      ],
+      "holder": "596:2356"
+    },
+    {
+      "id": "596:2356/p2-ui-delete",
+      "group": "p2-ui-c",
+      "box": [
+        4541,
+        9016,
+        7160,
+        2298
+      ],
+      "holder": "596:2356"
+    }
+  ],
+  "changed": [
+    {
+      "id": "594:1047/p2-flow-delete",
+      "group": "p2-flow-b",
+      "box": [
+        0,
+        8972,
+        4360,
+        1354
+      ],
+      "holder": "594:1047",
+      "why": [
+        "board"
+      ]
+    },
+    {
+      "id": "596:2356/p2-ui-iap",
+      "group": "p2-ui-c",
+      "box": [
+        4541,
+        7792,
+        7160,
+        1224
+      ],
+      "holder": "596:2356",
+      "why": [
+        "board"
+      ]
+    }
+  ],
+  "removed": [],
+  "baseline": [],
+  "new_boards": [
+    {
+      "id": "703:4440",
+      "name": "Spec - Flow",
+      "file": "pm"
+    },
+    {
+      "id": "703:9077",
+      "name": "Spec - UI",
+      "file": "pm"
+    }
+  ],
+  "missed_arrows": [],
+  "reread": [
+    {
+      "group": "p2-flow-b",
+      "server": "figma-pm",
+      "save_as": "library\\phd\\batch-editing\\specs\\2026-12-02\\extracted\\figma-inventory-p2-flow-b.json"
+    },
+    {
+      "group": "p2-ui-c",
+      "server": "figma-pm",
+      "save_as": "library\\phd\\batch-editing\\specs\\2026-12-02\\extracted\\figma-inventory-p2-ui-c.json"
+    }
+  ],
+  "shots": [
+    {
+      "png": "p2-flow-delete.png",
+      "board": "594:1047/p2-flow-delete"
+    },
+    {
+      "png": "p2-ui-iap.png",
+      "board": "596:2356/p2-ui-iap"
+    }
+  ]
+}
