@@ -303,6 +303,14 @@
      "title": "(Mini Drama) Update agent to GPT6.0 Luna"
     },
     {
+     "category": "UI",
+     "title": "Support foldable UI (EX: Samsung Fold) - Internal develop"
+    },
+    {
+     "category": "UI",
+     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
+    },
+    {
      "category": "UX",
      "title": "Title template panel支援拉滿全螢幕 (sync. Sticker)"
     },
@@ -313,18 +321,6 @@
     {
      "category": "UX",
      "title": "Support switch music category by left, right swipe"
-    },
-    {
-     "category": "UX",
-     "title": "Auto Captions add more languages in caption translation & bilingual caption"
-    },
-    {
-     "category": "UI",
-     "title": "Support foldable UI (EX: Samsung Fold) - Internal develop"
-    },
-    {
-     "category": "UI",
-     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
     },
     {
      "category": "UX",
@@ -339,7 +335,7 @@
    "items": [
     {
      "category": "Feature",
-     "title": "AI Assistant (Entry in Timeline, assistant base)"
+     "title": "Story to Video (up to 30s, cost?) (TBD)"
     },
     {
      "category": "Feature",
@@ -350,16 +346,8 @@
      "title": "Video Enhance add BytePlus solution + UIUX revamp [Landscape]"
     },
     {
-     "category": "Feature",
-     "title": "Stylized Text (花字) with new templates"
-    },
-    {
-     "category": "Feature",
-     "title": "AI Match (Sticker)"
-    },
-    {
-     "category": "Feature",
-     "title": "Auto Reframe"
+     "category": "UX",
+     "title": "Auto Captions add more languages in caption translation & bilingual caption"
     },
     {
      "category": "UX",
@@ -410,10 +398,6 @@
    "items": [
     {
      "category": "Feature",
-     "title": "Story to Video (up to 30s, cost?) (TBD)"
-    },
-    {
-     "category": "Feature",
      "title": "[AI Mini Drama] Support batch generation for multi-episode workflows"
     },
     {
@@ -425,7 +409,23 @@
      "title": "Image to Video (custom support start end frame) [Portrait + Landscape + Chromebook Landscape]"
     },
     {
-     "category": "UI",
+     "category": "Feature",
+     "title": "Stylized Text (花字) with new templates"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Assistant (Entry in Timeline, assistant base)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Match (Sticker)"
+    },
+    {
+     "category": "Feature",
+     "title": "Auto Reframe"
+    },
+    {
+     "category": "Feature",
      "title": "Formal release support Foldable UI (EX: Samsung Fold8)"
     },
     {
@@ -695,125 +695,6 @@
   },
   {
    "platform": "ios",
-   "version": "16.9.0",
-   "gm": "2026-11-11",
-   "items": [
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "AI Mini-drama Edit by Chat"
-    },
-    {
-     "category": "Feature",
-     "title": "Mini Drama support Seedance 2.5"
-    },
-    {
-     "category": "Feature",
-     "title": "Mini Drama support changing character look by chatting"
-    },
-    {
-     "category": "Feature",
-     "title": "Mini Drama support TTS Gemini Flash 3.8 for better voice quality"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Video Enhance add BytePlus solution + UIUX revamp [Portrait]"
-    },
-    {
-     "category": "Feature",
-     "title": "Cinematic Reel Creator supports seedance 2.0 templates"
-    },
-    {
-     "category": "MX",
-     "title": "Black Friday Sales (11/27-12/02)"
-    },
-    {
-     "category": "MX",
-     "title": "Ultra Subscription Plan [Portrait]"
-    },
-    {
-     "category": "MX",
-     "title": "Ultra Subscription Plan [Landscape]"
-    },
-    {
-     "priority": "1",
-     "category": "Engine",
-     "title": "Video Agent (整合前置作業)"
-    },
-    {
-     "category": "UX",
-     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
-    },
-    {
-     "category": "UX",
-     "title": "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page"
-    },
-    {
-     "category": "UX",
-     "title": "Filter/Effect Overlay(Decor)/ Background support my favorite"
-    },
-    {
-     "category": "UX",
-     "title": "OK/Cancel button and category list are each on a separate line in the UI"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Should auto sync. captions and video after adjusting video speed"
-    },
-    {
-     "category": "UX",
-     "title": "Select the object on preview directly, even it’s covered by another object"
-    },
-    {
-     "category": "UX",
-     "title": "Soundstripe unlock 15 songs for free user"
-    },
-    {
-     "category": "UX",
-     "title": "when tap Undo/redo pop up toast"
-    },
-    {
-     "category": "UI",
-     "title": "Title Room UI refinement (from new design guideline)"
-    },
-    {
-     "category": "UX",
-     "title": "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動"
-    },
-    {
-     "category": "UX",
-     "title": "(Beats Marker) Allow user to preview the audio in Beats Marker"
-    },
-    {
-     "category": "UI",
-     "title": "Make reset button style consistent"
-    },
-    {
-     "category": "UX",
-     "title": "Support AI Art/TTI produce page can add to timeline directly"
-    },
-    {
-     "category": "UI",
-     "title": "Refine Text animation duration adjustment UI"
-    },
-    {
-     "category": "UX",
-     "title": "Cannot apply Motion for video/photo at master track"
-    },
-    {
-     "category": "UI",
-     "title": "Resize the framework for the GDPR (dark/light mode) [Landscape]"
-    },
-    {
-     "category": "UX",
-     "title": "Add Cutout Photo in Sticker"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
    "version": "16.8.6",
    "gm": "2026-12-09",
    "items": [
@@ -829,76 +710,16 @@
   },
   {
    "platform": "ios",
-   "version": "17.0.0",
-   "gm": "2026-12-09",
-   "items": [
-    {
-     "category": "Feature",
-     "title": "[Mini Drama V2] support free trial (from characters -> storyboard for 3 times)"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "[TTS] Auto-split voiceovers & captions into editable timeline clips"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Support Photo Enhancer in Timeline"
-    },
-    {
-     "priority": "1",
-     "category": "RD excellent",
-     "title": "Credit security enhancement"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Result video, image with AIGC Watermark (visible) + 掛上 meta data"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Auto Captions UIUX Revamp"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Template page support category"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Add model information in recent task (I2V/T2V/TTI)"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Expand caption translation & to all supported UI languages"
-    },
-    {
-     "priority": "1",
-     "category": "UI",
-     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
-    },
-    {
-     "category": "MX",
-     "title": "Christmas & New Year Sales"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
    "version": "16.8.7",
    "gm": "2026-12-15",
    "items": [
     {
      "category": "MX",
-     "title": "X'mas/new year sales promotion"
+     "title": "Christmas & New Year Sales"
     },
     {
      "category": "UX",
-     "title": "Add AIGC and C2PA watermark for GenAI feature"
+     "title": "Add AIGC (C2PA) for GenAI features"
     },
     {
      "category": "UX",
@@ -967,7 +788,7 @@
   {
    "platform": "ios",
    "version": "17.1.0",
-   "gm": "2027-02-10",
+   "gm": "2027-02-17",
    "items": [
     {
      "category": "Feature",
@@ -976,6 +797,172 @@
     {
      "category": "Feature",
      "title": "Opus5.5 in Reel Creator as new templates"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "16.9.0",
+   "gm": "2027-03-31",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "AI Mini-drama Edit by Chat (Luna)"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support Seedance 2.0, 2.5, mini"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support changing character look by chatting"
+    },
+    {
+     "category": "Feature",
+     "title": "Mini Drama support TTS Gemini Flash 3.8 for better voice quality"
+    },
+    {
+     "category": "UI",
+     "title": "Title Room UI refinement (from new design guideline)"
+    },
+    {
+     "category": "UI",
+     "title": "Make reset button style consistent"
+    },
+    {
+     "category": "UI",
+     "title": "Refine Text animation duration adjustment UI"
+    },
+    {
+     "category": "UI",
+     "title": "Resize the framework for the GDPR (dark/light mode) [Landscape]"
+    },
+    {
+     "category": "UX",
+     "title": "Cannot apply Motion for video/photo at master track"
+    },
+    {
+     "category": "UX",
+     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
+    },
+    {
+     "category": "UX",
+     "title": "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page"
+    },
+    {
+     "category": "UX",
+     "title": "Filter/Effect Overlay(Decor)/ Background support my favorite"
+    },
+    {
+     "category": "UX",
+     "title": "OK/Cancel button and category list are each on a separate line in the UI"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Should auto sync. captions and video after adjusting video speed"
+    },
+    {
+     "category": "UX",
+     "title": "Select the object on preview directly, even it’s covered by another object"
+    },
+    {
+     "category": "UX",
+     "title": "Soundstripe unlock 15 songs for free user"
+    },
+    {
+     "category": "UX",
+     "title": "when tap Undo/redo pop up toast"
+    },
+    {
+     "category": "UX",
+     "title": "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動"
+    },
+    {
+     "category": "UX",
+     "title": "(Beats Marker) Allow user to preview the audio in Beats Marker"
+    },
+    {
+     "category": "UX",
+     "title": "Support AI Art/TTI produce page can add to timeline directly"
+    },
+    {
+     "category": "UX",
+     "title": "Add Cutout Photo in Sticker"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "17.0.0",
+   "gm": "2027-05-12",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "[Mini Drama V2] support free trial (from characters -> storyboard for 3 times)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[TTS] Auto-split voiceovers & captions into editable timeline clips"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Support Photo Enhancer in Timeline"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Video Enhance add BytePlus solution + UIUX revamp [Portrait]"
+    },
+    {
+     "category": "Feature",
+     "title": "Cinematic Reel Creator supports seedance 2.0 templates"
+    },
+    {
+     "priority": "1",
+     "category": "RD excellent",
+     "title": "Credit security enhancement"
+    },
+    {
+     "category": "MX",
+     "title": "Ultra Subscription Plan [Portrait]"
+    },
+    {
+     "category": "MX",
+     "title": "Ultra Subscription Plan [Landscape]"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Template page support category"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Add model information in recent task (I2V/T2V/TTI)"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Result video, image with AIGC Watermark (visible) + 掛上 meta data"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Auto Captions UIUX Revamp"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Expand caption translation & to all supported UI languages"
     }
    ]
   }

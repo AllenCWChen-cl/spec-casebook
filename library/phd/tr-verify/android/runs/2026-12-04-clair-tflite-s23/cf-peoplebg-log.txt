@@ -1,0 +1,43 @@
+PhotoDirector Android 20.19.5 (TR261204-0014), Samsung S23, Free tier. People Background opened x10 (X, no Generate), fresh process.
+# dumpsys meminfo (KB)
+[12:02:11 peoplebg cold Launcher +5s]   Native Heap   108922   108880       12       14   111548   147324   139858     7465
+[12:02:11 peoplebg cold Launcher +5s]     GL mtrack    53088    53088        0        0    53088                           
+[12:02:11 peoplebg cold Launcher +5s]          Native Heap:   108880                         111548
+[12:02:11 peoplebg cold Launcher +5s]             Graphics:    93376                          93376
+[12:02:11 peoplebg cold Launcher +5s]            TOTAL PSS:   385998            TOTAL RSS:   555860       TOTAL SWAP PSS:      118
+[12:02:19 peoplebg editor open]   Native Heap   173394   173352       12       14   176020   215840   207885     7954
+[12:02:19 peoplebg editor open]     GL mtrack    51252    51252        0        0    51252                           
+[12:02:19 peoplebg editor open]          Native Heap:   173352                         176020
+[12:02:19 peoplebg editor open]             Graphics:   111976                         111976
+[12:02:19 peoplebg editor open]            TOTAL PSS:   476026            TOTAL RSS:   649760       TOTAL SWAP PSS:       67
+[12:02:51 peoplebg after use 1]   Native Heap   262070   262024       16       14   264684   321236   314968     6267
+[12:02:51 peoplebg after use 1]     GL mtrack    60984    60984        0        0    60984                           
+[12:02:51 peoplebg after use 1]          Native Heap:   262024                         264684
+[12:02:51 peoplebg after use 1]             Graphics:   121708                         121708
+[12:02:51 peoplebg after use 1]            TOTAL PSS:   586996            TOTAL RSS:   761708       TOTAL SWAP PSS:       67
+[12:03:52 peoplebg after use 5]   Native Heap   415454   415408       16       14   418064   499208   493277     5930
+[12:03:52 peoplebg after use 5]     GL mtrack    90944    90944        0        0    90944                           
+[12:03:52 peoplebg after use 5]          Native Heap:   415408                         418064
+[12:03:52 peoplebg after use 5]             Graphics:   151668                         151668
+[12:03:52 peoplebg after use 5]            TOTAL PSS:   806671            TOTAL RSS:   981792       TOTAL SWAP PSS:       67
+[12:05:20 peoplebg after use 10]   Native Heap   584270   584224       16       14   586880   692084   685404     6679
+[12:05:20 peoplebg after use 10]     GL mtrack   122048   122048        0        0   122048                           
+[12:05:20 peoplebg after use 10]          Native Heap:   584224                         586880
+[12:05:20 peoplebg after use 10]             Graphics:   182772                         182772
+[12:05:20 peoplebg after use 10]            TOTAL PSS:   997998            TOTAL RSS:  1173476       TOTAL SWAP PSS:       67
+[12:05:37 peoplebg Launcher after leaving +10s]   Native Heap   546414   546368       16       14   549024   647068   633603    13464
+[12:05:37 peoplebg Launcher after leaving +10s]     GL mtrack    61284    61284        0        0    61284                           
+[12:05:37 peoplebg Launcher after leaving +10s]          Native Heap:   546368                         549024
+[12:05:37 peoplebg Launcher after leaving +10s]             Graphics:   101572                         101572
+[12:05:37 peoplebg Launcher after leaving +10s]            TOTAL PSS:   887364            TOTAL RSS:  1063096       TOTAL SWAP PSS:       67
+[12:05:44 peoplebg after trim RUNNING_CRITICAL]   Native Heap   546838   546792       16       14   549448   647316   625750    21565
+[12:05:44 peoplebg after trim RUNNING_CRITICAL]     GL mtrack    61284    61284        0        0    61284                           
+[12:05:44 peoplebg after trim RUNNING_CRITICAL]          Native Heap:   546792                         549448
+[12:05:44 peoplebg after trim RUNNING_CRITICAL]             Graphics:   101572                         101572
+[12:05:44 peoplebg after trim RUNNING_CRITICAL]            TOTAL PSS:   872042            TOTAL RSS:  1047984       TOTAL SWAP PSS:       67
+# logcat
+2026-12-04 12:02:27.580   444   444 D BackgroundArtPanel: [initViewer]
+2026-12-04 12:02:27.580   444   444 D BackgroundArtPanel: [initViewer] skip, mViewer = null, mActivityCreated = false
+2026-12-04 12:02:27.908   444   757 W System.err: java.io.FileNotFoundException: /storage/emulated/0/Android/data/com.cyberlink.photodirector/files/SceneReplacement/phdm_202306_SurrealArt_Magazine_01/
+2026-12-04 12:02:27.909   444   757 W System.err: java.io.FileNotFoundException: /storage/emulated/0/Android/data/com.cyberlink.photodirector/files/SceneReplacement/phdm_202306_SurrealArt_Magazine_02/
+(343 FileNotFoundException lines for SceneReplacement content.json; 0 CImageBuffer leak lines in process 444)

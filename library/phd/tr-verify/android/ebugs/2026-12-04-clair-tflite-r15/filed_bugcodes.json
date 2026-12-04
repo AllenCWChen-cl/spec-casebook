@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "creator": "WILLY_WU",
+    "creators_read_back": [
+      "WILLY_WU"
+    ],
+    "token_owner": "",
+    "method": "api",
+    "tr": "TR261204-0014",
+    "server": "",
+    "version": "20.19.5",
+    "build": "202612040909",
+    "filed_on": "2026-12-04"
+  },
+  "bugs": [
+    {
+      "bugcode": "PHA262026P0190",
+      "short": "PHD-A 20.19.5 - [AIAgent] Cutout: Each use keeps about 90 MB of graphics memory, not freed after leaving the Editor",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "build": "202612040909",
+      "tr": "TR261204-0014",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "4/4",
+      "attachments": [
+        "20.19.5_cr01_cutout_gl_memory.jpg",
+        "20.19.5_cr01_cutout_room.jpg",
+        "20.19.5_cr01_cutout_memory_log.txt"
+      ]
+    },
+    {
+      "bugcode": "PHA262026P0191",
+      "short": "PHD-A 20.19.5 - [AIAgent] Edit_Room: People Background and Body Reshape keep native memory after leaving the Editor",
+      "status": "NewCreated",
+      "severity": 3,
+      "priority": 5,
+      "belong": "RD",
+      "creator": "WILLY_WU",
+      "build": "202612040909",
+      "tr": "TR261204-0014",
+      "product": "PhotoDirector Mobile for Android",
+      "template": "PHD_Android_Generic 20.19",
+      "version": "20.19.5",
+      "bug_source": "QA",
+      "reproduce": "2/2",
+      "attachments": [
+        "20.19.5_cr02_native_heap.jpg",
+        "20.19.5_cr02_people_background.jpg",
+        "20.19.5_cr02_body_reshape.jpg",
+        "20.19.5_cr02_memory_log.txt"
+      ]
+    }
+  ]
+}

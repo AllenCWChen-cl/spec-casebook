@@ -1,0 +1,23 @@
+
+1 of 2 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Clair-TFLite-R15-01] PHD-A 20.19.5 - [AIAgent] Cutout: Each use keeps about 90 MB of graphics memory, not freed after leaving the Editor
+      feature='Cutout'  terms=['Cutout']  searched 31 candidate(s)
+      no likely duplicate
+
+[Clair-TFLite-R15-02] PHD-A 20.19.5 - [AIAgent] Edit_Room: People Background and Body Reshape keep native memory after leaving the Editor
+      feature='Edit_Room'  terms=['Edit_Room']  searched 124 candidate(s)
+    ! 33%  OPEN      PHA262026P0186  PHD-A 20.19.5 - [AIAgent] Edit_Room: Native memory grows with each Deblur or Filter use 
+              shares phrase "native memory"
+    ! 22%  closed    PHA242024-0545  PHD-A 19.3.0 - Body Reshape: The hint bubble in Edit Room appears after entering Body Re
+              shares phrase "body reshape"
+              why Close: old ASP ticket, no comment API — `bug PHA242024-0545 --log`
+    ! 22%  closed    PHA242024-0540  PHD-A 19.3.0 - Body Reshape: The [Undo/Redo/Compare] buttons in Edit Room appears after 
+              shares phrase "body reshape"
+              why Close: old ASP ticket, no comment API — `bug PHA242024-0540 --log`
+    ! 11%  closed    PHA242024-0528  PHD-A 19.3.0 - Edit Room: The text of the [Background Art] button is showing "Background
+              shares label "background"
+              why Close: old ASP ticket, no comment API — `bug PHA242024-0528 --log`
+
+== Open in the pool on 20.19.5: 1 ticket(s) of 154 searched. Judge every entry against each one; the ranking above misses rewordings.
+      PHA262026P0186  NeedCodeRevi RD   202611301952  PHD-A 20.19.5 - [AIAgent] Edit_Room: Native memory grows with each Deblur or Filter use and is not freed after leaving
