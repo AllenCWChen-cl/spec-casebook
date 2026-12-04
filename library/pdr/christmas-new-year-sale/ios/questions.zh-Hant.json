@@ -1,0 +1,10 @@
+{
+ "Q-7": "Launcher 頂部 banner 標題「Make Christmas magic with AI ›」（新年版「Bring New Year moments to life ›」）點了會去哪？沒畫。假設：沿用既有 banner 目標，案例只檢查 banner 本身。",
+ "Q-13": "免費使用者的 500 點 Special Offer 沒有 Design 畫面，也沒有特價（「右側原價劃掉，顯示原價」看起來寫了兩次原價）。假設：原價劃線，旁邊顯示 pdrm_500_credit_freeuser_christmas 在 Play 的價格。",
+ "Q-18": "新年檔期的倒數（Launcher 與 Mine 的膠囊按鈕、IAP 頁 CTA 下方、點數頁 CTA 上方）是倒數到什麼時候？從哪天開始顯示？PM 新年規則寫「12/21 開始倒數 7天」，但 12/21 還沒進新年檔期（12/28 開始），看起來是從聖誕規則複製過來的。假設：倒數到新年檔期結束（2027-01-05 23:59:59 本地時間），整個檔期都顯示。",
+ "Q-19": "規格沒有提供點數不足彈窗的翻譯（多國文案表只涵蓋插頁，PM 與 Design 也只畫了英文版）。假設：App 自己的翻譯只要意思與英文相同、內容完整且排得下就算通過；每個語言都記錄實際顯示的文字，留下英文、被截斷或重疊則視為缺陷。R-070、TC-153 – TC-204。",
+ "Q-20": "（iOS）PM 的優惠規則 ➊ 標題是「[Android]」：年方案原價含 7 天試用、月方案 85 折、Android 的 SKU，以及印度／印尼／菲律賓預設落在月方案；讀到的 SKU 表只有 Android 區塊，點數特賣的 SKU 也是 Android 的 ID。iOS 是否有同樣的訂閱與點數特賣？用哪些 App Store 商品、什麼價格？假設：iOS 套用相同優惠與規則，使用 iOS 自己的活動商品與 App Store 價格；測試列檢查 App Store 付款視窗上的方案與價格，並從 App log 記下商品 ID。",
+ "Q-21": "（iOS）Android 依 Q-8 裁定把膠囊按鈕寫成「Try Pro 7 days for free」；iOS 有 Pro 和 Pro+（付費牆有「Pro | Pro+」分頁，KP-039），Mine 目前已顯示「Try Pro+ 7 days for free」（KP-030）。iOS 活動賣的是哪個方案？膠囊按鈕、插頁和 IAP 頁要怎麼寫？假設：膠囊按鈕照設計稿寫「Try Pro+ 7 days for free」，插頁與 IAP 頁賣 Pro（IAP 頁照 Design 顯示「PowerDirector Pro」）。",
+ "Q-22": "（iOS）規格中的試用條款寫「Cancel in Google Play at any time before the trial ends」。假設：iOS 顯示 App Store 自己的續訂與取消說明，年費與大字價格相同，不出現 Google Play 字樣。",
+ "Q-23": "（iOS）Credit Auto Pass（「Subscribe for 3000 free credits!」、「Auto Pass activated」）在設計稿上沒有標平台。假設：iOS 也有販售，頁面依 Q-14 裁定；若 iOS 沒有 Auto Pass，相關測試列標為 Blocked，2000 點特惠的規則需要重新裁定。"
+}
