@@ -2885,7 +2885,7 @@
           "expect": "Enter \"Add Media\" room"
         },
         {
-          "action": "Tap the 06:00 1080p 30fps video",
+          "action": "Tap the 1080p 30fps video",
           "expect": "Enter AI Video Enhance room"
         },
         {

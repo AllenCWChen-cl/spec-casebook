@@ -13,8 +13,12 @@ Needs on the phone and account:
       Test_ai_video_enhance_as_a_free_user_from_shortcut, which needs a Free account.
     - The Demo page never dismissed with 'Don't show again' on this install.
     - Preferences > 'Display file name in library' on (MediaPickerPage.select_file_name needs the names).
-    - The spec agent v2's test videos in the albums 'spec-agent-v2-ve' and 'spec-agent-v2-ve-real'
-      (spec-agent-v2: library/pdr/video-enhance/fixtures/make-videos.ts --push <serial>).
+    - The AT material album (test_folder): video.mp4, 20min.mp4 and 'Project_02-02(3)_Full HD 1080p_HIGH_FR60.mp4'
+      stand in for four of the spec agent v2's videos (the constants below say which).
+    - The spec agent v2's other 19 test videos, in the albums 'spec-agent-v2-ve' and 'spec-agent-v2-ve-real'
+      (spec-agent-v2: library/pdr/video-enhance/fixtures/make-videos.ts --push <serial>): no album file has their
+      length, boundary, frame rate or size (12:30, 8:00 and 2:30 limits, 3.96 s price rounding, 1/24/29/50/59/120 fps,
+      360/480/718/722/900p, the 3.2 s 720p clip of the one generation).
       TODO: add these files to the AT material (00PDRa_Testing_Material) or keep the two albums on the AT phones.
     - ffprobe on the test computer, for the frame rate of saved videos.
 
@@ -43,32 +47,36 @@ from src.pages.timeline_page import TimelinePage
 from src.pages.media_picker_page import MediaPickerPage
 from src.pages.video_enhance_page import VideoEnhancePage
 
-# The spec agent v2's test videos (file names as the media picker shows them)
+# Test material: the AT phones' album (test_folder, 00PDRa_Testing_Material). Each file stands in for a spec agent v2
+# fixture video with every property its steps check (frame rate and size from the album's file data, 2026-12-04).
+VIDEO_FPS30 = 'video.mp4'  # 30 fps, 1920 x 1080, 21.1 s (was ve-fps30-1080p)
+VIDEO_0600_30 = VIDEO_FPS30  # Free user: only the CTA, price and 1080p charge line are checked (was ve-0600-1080p30)
+VIDEO_FPS60 = 'Project_02-02(3)_Full HD 1080p_HIGH_FR60.mp4'  # 60 fps, 1920 x 1080, 5.4 s (was ve-fps60-1080p)
+VIDEO_RES720 = '20min.mp4'  # 30 fps, 1280 x 720, 20 min (was ve-res720p)
+
+# The spec agent v2's own test videos that no album file can serve: each tests a length, a boundary, a frame rate or
+# a size the album does not have (spec-agent-v2: library/pdr/video-enhance/fixtures/make-videos.ts --push <serial>).
 ALBUM = 'spec-agent-v2-ve'
 ALBUM_REAL = 'spec-agent-v2-ve-real'
-VIDEO_1230_60 = 've-1230-1080p60.mp4'
-VIDEO_1230_30 = 've-1230-1080p30.mp4'
-VIDEO_0600_30 = 've-0600-1080p30.mp4'
-VIDEO_0130_60 = 've-0130-1080p60.mp4'
-VIDEO_0130_30 = 've-0130-1080p30.mp4'
-VIDEO_0030_1080 = 've-0030-1080p30.mp4'
-VIDEO_0030_720 = 've-0030-720p30.mp4'
-VIDEO_000396 = 've-000396-1080p30.mp4'
-VIDEO_000320 = 've-real-000320-720p30.mp4'
-VIDEO_FPS1 = 've-fps1-1080p.mp4'
-VIDEO_FPS24 = 've-fps24-1080p.mp4'
-VIDEO_FPS29 = 've-fps29-1080p.mp4'
-VIDEO_FPS30 = 've-fps30-1080p.mp4'
-VIDEO_FPS50 = 've-fps50-1080p.mp4'
-VIDEO_FPS59 = 've-fps59-1080p.mp4'
-VIDEO_FPS60 = 've-fps60-1080p.mp4'
-VIDEO_FPS120 = 've-fps120-1080p.mp4'
-VIDEO_RES360 = 've-res360p.mp4'
-VIDEO_RES480 = 've-res480p.mp4'
-VIDEO_RES718 = 've-res718p.mp4'
-VIDEO_RES720 = 've-res720p.mp4'
-VIDEO_RES722 = 've-res722p.mp4'
-VIDEO_RES900 = 've-res900p.mp4'
+VIDEO_1230_60 = 've-1230-1080p60.mp4'  # TODO: add ve-1230-1080p60.mp4 to the AT material
+VIDEO_1230_30 = 've-1230-1080p30.mp4'  # TODO: add ve-1230-1080p30.mp4 to the AT material
+VIDEO_0130_60 = 've-0130-1080p60.mp4'  # TODO: add ve-0130-1080p60.mp4 to the AT material
+VIDEO_0130_30 = 've-0130-1080p30.mp4'  # TODO: add ve-0130-1080p30.mp4 to the AT material
+VIDEO_0030_1080 = 've-0030-1080p30.mp4'  # TODO: add ve-0030-1080p30.mp4 to the AT material
+VIDEO_0030_720 = 've-0030-720p30.mp4'  # TODO: add ve-0030-720p30.mp4 to the AT material
+VIDEO_000396 = 've-000396-1080p30.mp4'  # TODO: add ve-000396-1080p30.mp4 to the AT material
+VIDEO_000320 = 've-real-000320-720p30.mp4'  # TODO: add ve-real-000320-720p30.mp4 to the AT material
+VIDEO_FPS1 = 've-fps1-1080p.mp4'  # TODO: add ve-fps1-1080p.mp4 to the AT material
+VIDEO_FPS24 = 've-fps24-1080p.mp4'  # TODO: add ve-fps24-1080p.mp4 to the AT material
+VIDEO_FPS29 = 've-fps29-1080p.mp4'  # TODO: add ve-fps29-1080p.mp4 to the AT material
+VIDEO_FPS50 = 've-fps50-1080p.mp4'  # TODO: add ve-fps50-1080p.mp4 to the AT material
+VIDEO_FPS59 = 've-fps59-1080p.mp4'  # TODO: add ve-fps59-1080p.mp4 to the AT material
+VIDEO_FPS120 = 've-fps120-1080p.mp4'  # TODO: add ve-fps120-1080p.mp4 to the AT material
+VIDEO_RES360 = 've-res360p.mp4'  # TODO: add ve-res360p.mp4 to the AT material
+VIDEO_RES480 = 've-res480p.mp4'  # TODO: add ve-res480p.mp4 to the AT material
+VIDEO_RES718 = 've-res718p.mp4'  # TODO: add ve-res718p.mp4 to the AT material
+VIDEO_RES722 = 've-res722p.mp4'  # TODO: add ve-res722p.mp4 to the AT material
+VIDEO_RES900 = 've-res900p.mp4'  # TODO: add ve-res900p.mp4 to the AT material
 
 
 class Test_ai_video_enhance_from_shortcut:
@@ -643,7 +651,7 @@ class Test_ai_video_enhance_from_shortcut:
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_shortcut::test_096'])
     def test_097(self):
         """Tap the 60 fps video → Enter AI Video Enhance room"""
-        self.media.select_album(ALBUM)
+        self.media.select_album(test_folder)
         assert self.media.select_file_name(VIDEO_FPS60), f'{VIDEO_FPS60} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
@@ -759,7 +767,7 @@ class Test_ai_video_enhance_from_shortcut:
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_shortcut::test_116'])
     def test_117(self):
         """Tap the 720p video → Enter AI Video Enhance room"""
-        self.media.select_album(ALBUM)
+        self.media.select_album(test_folder)
         assert self.media.select_file_name(VIDEO_RES720), f'{VIDEO_RES720} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
@@ -846,7 +854,7 @@ class Test_ai_video_enhance_from_shortcut:
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_from_shortcut::test_131'])
     def test_132(self):
         """Tap the 30 fps 1080p video → Enter AI Video Enhance room"""
-        self.media.select_album(ALBUM)
+        self.media.select_album(test_folder)
         assert self.media.select_file_name(VIDEO_FPS30), f'{VIDEO_FPS30} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 
@@ -2762,8 +2770,8 @@ class Test_ai_video_enhance_as_a_free_user_from_shortcut:
 
     @pytest.mark.dependency(depends=['Test_ai_video_enhance_as_a_free_user_from_shortcut::test_003'])
     def test_004(self):
-        """Tap the 06:00 1080p 30fps video → Enter AI Video Enhance room"""
-        self.media.select_album(ALBUM)
+        """Tap the 1080p 30fps video → Enter AI Video Enhance room"""
+        self.media.select_album(test_folder)
         assert self.media.select_file_name(VIDEO_0600_30), f'{VIDEO_0600_30} not found in the album'
         assert self.video_enhance.is_on_panel(), 'Panel not opened'
 

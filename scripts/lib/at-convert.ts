@@ -253,6 +253,31 @@ export function knownIds(runDirs: string[]): Set<string> {
   return ids;
 }
 
+/** The product's AT test material: the album the AT phones carry (product.json › at.material). */
+export type Material = { album: string; url?: string; read?: string; files: { name: string; size?: string; size_px?: string; seconds?: number; fps?: number }[] };
+const MEDIA = /\.(mp4|mov|mkv|3gp|webm|avi|m4v|jpe?g|png|gif|bmp|webp|heic|heif|mp3|wav|m4a|aac|flac|ogg|ttf|otf)$/i;
+
+/** Media files the code names that are not in the AT material album. A line saying `# TODO: add <file> to the AT
+ *  material` (a case no album file can serve) or `# not test material` (a name the app writes, not one the test picks)
+ *  is let through; docstrings and comments are not read. */
+export function checkMaterial(files: { path: string; text: string }[], material: Material | null): { errors: string[]; warnings: string[] } {
+  const errors: string[] = [], warnings: string[] = [];
+  if (!material?.files?.length) return { errors, warnings: ['the product has no AT material list (product.json › at.material): the test files the code names are not checked'] };
+  const album = new Set(material.files.map(f => f.name));
+  for (const f of files) {
+    const lines = f.text.replace(/("""|''')[\s\S]*?\1/g, m => m.replace(/[^\n]/g, ' ')).split('\n');
+    lines.forEach((line, i) => {
+      if (/#\s*(TODO: add .* AT material|not test material)/i.test(line)) return;
+      const code = line.replace(/#(?=(?:[^'"]*['"][^'"]*['"])*[^'"]*$).*/, '');
+      for (const m of code.matchAll(/(['"])([^'"\n{}]+?)\1/g)) {
+        const name = m[2].split('/').at(-1)!;
+        if (MEDIA.test(name) && !album.has(name)) errors.push(`${f.path}:${i + 1}: '${name}' is not in the AT material album ${material.album}: use one of its files (material.md › Test material), or mark the line \`# TODO: add ${name} to the AT material\` when none can serve`);
+      }
+    });
+  }
+  return { errors, warnings };
+}
+
 /** Problems in the code folder's Python beyond the test file's shape: unseen resource-ids, pages importing pages, pixel taps. */
 export function checkCode(files: { path: string; text: string }[], known: Set<string>): { errors: string[]; warnings: string[] } {
   const errors: string[] = [], warnings: string[] = []; const unseen = new Map<string, string[]>();

@@ -430,7 +430,7 @@ AI Video Enhance as a Free user from shortcut
 	Launch AP → Enter launcher
 	Tap shortcut 'Video Enhance' → Enter Demo page
 	Tap 'Try It Now' → Enter 'Add Media' room
-	Tap the 06:00 1080p 30fps video → Enter AI Video Enhance room
+	Tap the 1080p 30fps video → Enter AI Video Enhance room
 	Check the CTA → Show 'Unlock Pro to Enhance'
 	Check the price → No price
 	Check the charge line → Show 'Charge 2 credits per second'

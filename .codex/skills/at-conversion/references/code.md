@@ -79,11 +79,21 @@ One step, one body: do the action, then assert the expected result, with a messa
   one failed; use it only on a step that starts from the Launcher.
 - **Never confirm a destructive system dialog** from a script (MediaStore 「Allow … to delete N files?」): detect it
   and fail the step.
-- **Test files**: the AT phones carry the album `00PDRa_Testing_Material` with fixed files, named in
-  `src/core/file_names.py` (`test_folder`, `video_9_16`, `video_16_9`, `video_mp4`, `video_speech`, `video_noise`,
-  `photo_9_16`, `photo_jpg`, …). Use those where the case does not depend on the spec agent v2's own fixture video. A
-  case that needs a particular file (a 12:30 60 fps video) names it in the module docstring under 「Needs on the
-  phone」 with a `# TODO: add <file> to the AT material`; do not push files from the test.
+- **Test files come only from the AT material album** (user, 2026-12-04). The AT phones carry the team's album of
+  fixed files, the source every AT test uses; the product names it, its link and its file list in `product.json` ›
+  `at.material` (each video's length, frame rate and pixel size too), and `material.md` / `steps.md` end with that list
+  by kind (*Test material*). The repo names the files
+  in `src/core/file_names.py` (`test_folder`, `video_9_16`, `video_16_9`, `video_mp4`, `video_speech`, `video_noise`,
+  `photo_9_16`, `photo_jpg`, …): use those names where it has one, else the album file's own name. The spec agent
+  v2's own fixture files (the run's pushed test videos) are **not** on the AT phones: for each case pick the album
+  file that serves it (its ratio, length, frame rate, resolution, speech or noise), and say in the module docstring
+  which file stands in for which fixture. A file stands in only when it has every property the fixture's steps
+  check (a label, a default chip, a charge line); never change an expected value to fit an album file the run did
+  not walk. Only a case no album file can serve (a 12:30 60 fps video) names the file
+  it needs, on its own line marked `# TODO: add <file> to the AT material`, and under 「Needs on the phone」. `check`
+  refuses any other media file name not in the album (`# not test material` on a line for a name the app writes,
+  such as a saved file). Do not push files from the test. When the list may be stale (the team added files), read
+  the album's folder again in the browser pane and update `product.json`.
 - **Account and tier**: say in the module docstring what the class needs (signed in, Free or Pro, credits). Use what
   `LaunchFlow` offers in the checkout (`login`, `handle_subscribe`); do not type credentials in a test.
 - **A case that failed in the run** (always included, user 2026-12-03): assert what the spec expects, and put

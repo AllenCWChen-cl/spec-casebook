@@ -83,3 +83,14 @@ test('recorded actions give locators; activity.log fills in for runs without act
   assert.ok(c.errors.some(e => e.includes('imports another page (home_page)')));
   assert.deepEqual(c.warnings.filter(w => w.includes('not seen')).length, 1);
 });
+
+test('checkMaterial: media names outside the AT album are refused, TODO lines and docstrings let through', async () => {
+  const { checkMaterial } = await import('../lib/at-convert.ts');
+  const album = { album: 'ALBUM', files: [{ name: 'photo.jpg' }, { name: 'video_9_16.mp4' }] };
+  const text = ['"""Uses own.mp4 in a docstring."""', "A = 'photo.jpg'", "B = 've-1230.mp4'", "C = 'x-60fps.mp4'  # TODO: add x-60fps.mp4 to the AT material",
+    "D = f'[AID]TimeLinePhoto_{photo_jpg}'", "E = '/sdcard/DCIM/video_9_16.mp4'", "# 'old.mp4' in a comment", "F = 'Saved.mp4'  # not test material"].join('\n');
+  const r = checkMaterial([{ path: 't.py', text }], album);
+  assert.deepEqual(r.errors.map(e => e.split(':')[1]), ['3']);
+  assert.match(r.errors[0], /'ve-1230\.mp4' is not in the AT material album ALBUM/);
+  assert.match(checkMaterial([], null).warnings[0], /no AT material list/);
+});

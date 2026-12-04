@@ -104,12 +104,14 @@ to the code in the same turn unless they asked for the checklist only.
    (`tests/<feature>/test_<feature>.py`), the start of the page object with every recorded resource-id
    (`src/pages/<feature>_page.py`), and `steps.md` (generated, not committed): per step, its cases' recorded actions.
    An existing test file is kept; `--force` resets it to the skeleton.
-2. Fill the page object and every test body from `steps.md`, following `references/code.md`. When the AT checkout is
+2. Fill the page object and every test body from `steps.md`, following `references/code.md`. Media come only from
+   the AT material album listed at the end of `steps.md`, never the run's own fixture files. When the AT checkout is
    on this computer (ask for its folder once; never clone or pull it yourself), read its current `src/pages/` and
    `src/flows/` for the methods that exist today; else use the snapshot in `references/code.md`.
 3. `at.ts <feature> check [--at-repo <AT checkout>]` until it prints 「No errors」: the test file still equals the
    checklist (classes, numbering, dependency chain, docstrings), pages import no other page, every `id_()` was seen
-   in a run, the Python parses. Read every warning; an `id_()` no run saw is removed or confirmed on a phone.
+   in a run, every media file the code names is in the product's AT material album (`references/code.md`, *Test
+   files*), the Python parses. Read every warning; an `id_()` no run saw is removed or confirmed on a phone.
 
 **Steps with no recorded element.** A run made before 2026-12-01 has only `activity.log`: `id` presses still give
 their resource-id, `lbl` gives a text, `tap X Y` gives nothing. **Look in the runs' saved page sources first**
