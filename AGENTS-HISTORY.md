@@ -203,6 +203,13 @@ belongs to no skill.
   user gave the link to the album the team's AT tests use (「00PDRa_Testing_Material」 on AllenCW Chen's OneDrive) and
   said the scripts created must use it too; its list is `library/pdr/product.json` › `at.material`, and `at.ts check`
   refuses a media file the code names that is not in it, unless the line says `# TODO: add <file> to the AT material`.
+- **AT results linked by themselves (user, 2026-12-04).** Video Enhance Android had been converted and run in the SFT
+  suite (ReportPortal launch 「SFT」, folder `video_enhance`), but the Regression (AT) tab showed 「No Jenkins job
+  linked」: a table was read only after someone linked it by hand. The user expected the Dashboard to pick the results
+  up by itself. Now `refreshAt` (`scripts/lib/at-results.ts`) links a converted table with no link to the suite folder
+  named exactly as the one folder under its `at/code/tests/`, when the launch has it, and writes `at.json` as
+  「Link AT results」 would. Never by a similar name (KP-138: `ai_video_upscaler` is not Video Enhance). Unlinking a
+  converted table writes `{ "auto": false }` so the refresh does not link it again.
 - **No question left open by a completed run (user, 2026-11-25).** At every phase wrap-up each Open question is
   determined (`<platform>/question-status.json`), filed as a PM eBug whose entry names the Q-id (also when no row
   failed on it), or marked not reached with the reason; settled ones leave the Cases page's question list for its

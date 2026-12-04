@@ -92,7 +92,9 @@ reduced motion, print (`page-checks.md` › *Foundations*).
   (「on 16.9.0」). Its figures and report are the build's ReportPortal launch
   (`http://192.168.17.37:9090`, project pdra, launch 「SFT」), else the console's pytest summary. A converted feature
   whose tests sit in the suite is linked to its top-level folder (`regression.ts <feature> android --folder
-  <folder>`, or 「Link AT results」), and its row is that folder of the same launch. **The suite row holds only the
+  <folder>`, or 「Link AT results」), and its row is that folder of the same launch. **Linked by itself (user,
+  2026-12-04):** a converted table with no link is linked at the next refresh when its AT code's one tests folder
+  (`at/code/tests/<folder>`) is a folder of that launch by exactly that name; unlinking keeps it off (`"auto": false`). **The suite row holds only the
   cases not created by the spec agent v2 (user, 2026-11-27):** a converted table's linked folder leaves its figures. Folders
   are not spec agent v2 features by name: `ai_video_upscaler` is AI Video Upscaler, not Video Enhance (KP-138).
 - **Settings: this computer and this browser (user, 2026-11-27).** The Settings page keeps this computer's settings

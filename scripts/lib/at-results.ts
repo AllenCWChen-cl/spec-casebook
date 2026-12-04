@@ -11,6 +11,11 @@
 //                     "ebugs"?: "<words every [AT] eBug's Short Description holds>" } }   (unset: the table's title)
 // Set it with `node scripts/regression.ts <feature> <platform> --jenkins <job URL> …` or the Dashboard's 「Link job」.
 //
+// Linked by itself (user, 2026-12-04): a converted table with no link whose AT code has one tests folder
+// (<platform>/at/code/tests/<folder>, the at-conversion skill's output) is linked at a refresh to the suite folder of
+// exactly that name, when the product's suite launch has one; never by a similar name (KP-138). Unlinking writes
+// { "auto": false }, which keeps it unlinked.
+//
 // Credentials stay on this computer: config/at-credentials.json in the repo folder (git-ignored; copy
 // config/at-credentials.example.json), else ~/.spec-agent-v2/at-credentials.json
 //   { "jenkins": { "<origin>": { "user": "…", "token": "<API token>" } }, "reportportal": { "<origin>": { "token": "…" } } }
@@ -23,13 +28,13 @@
 // on an error before its check, so its case was not judged); ReportPortal executions passed / failed / skipped, and what
 // is left of the total (interrupted) → Blocked; JUnit pass / fail / skip (no Blocked).
 import { STATE_HOME } from './legacy-names.ts';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { LIBRARY, assertIds, readManifest, tableDir, writeJson } from './library.ts';
 import { eclSearch, isOpenStatus, token as eclToken } from './ebug-status.ts';
 
-export type AtSource = { jenkins?: string; suite?: string; folder?: string; source?: 'allure' | 'reportportal' | 'junit' | 'pytest'; reportportal?: { url?: string; project?: string; launch?: string }; ebugs?: string };
+export type AtSource = { auto?: false; jenkins?: string; suite?: string; folder?: string; source?: 'allure' | 'reportportal' | 'junit' | 'pytest'; reportportal?: { url?: string; project?: string; launch?: string }; ebugs?: string };
 export type AtResult = { build: number; build_url: string; when: string; status: string; kind: 'allure' | 'reportportal' | 'junit' | 'pytest'; total: number; pass: number; fail: number; blocked: number | null; skip: number; report: string;
   version?: string; note?: string; warn?: string; report_kind?: 'reportportal';
   // a ReportPortal launch: where it is, and each top-level folder of its tests (tests/<folder>) counted on its own
@@ -58,12 +63,25 @@ export function readAtSources(feature: string): Record<string, AtSource> {
 }
 const cleanUrl = (u: string) => { const x = new URL(u.trim()); if (!/^https?:$/.test(x.protocol)) throw new Error('Jenkins and ReportPortal take an http(s) URL'); x.hash = ''; x.search = ''; return x.toString().replace(/\/+$/, ''); };
 
-/** Where the table's AT runs; null removes it. */
+/** The table's link, if it has one (an entry of only { auto: false } is none). */
+export function atLink(feature: string, platform: string): AtSource | undefined {
+  const s = readAtSources(feature)[platform]; return s?.folder || s?.jenkins ? s : undefined;
+}
+/** The one tests folder of the table's converted AT code (<platform>/at/code/tests/<folder>), or null. */
+export function convertedTestsFolder(feature: string, platform: string): string | null {
+  const dir = join(tableDir(feature, platform), 'at', 'code', 'tests');
+  try {
+    const f = readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && /^[\w.-]+$/.test(d.name) && !d.name.startsWith('_') && !d.name.startsWith('.'));
+    return f.length === 1 ? f[0].name : null;
+  } catch { return null; }
+}
+
+/** Where the table's AT runs; null removes it (and keeps it from being linked by itself). */
 export function setAtSource(feature: string, platform: string, src: Partial<AtSource> | null): AtSource | null {
   assertIds(feature, platform);
   if (!existsSync(tableDir(feature, platform))) throw new Error(`No ${platform} table for ${feature}`);
   const all = readAtSources(feature);
-  if (!src) delete all[platform];
+  if (!src) { if (convertedTestsFolder(feature, platform)) all[platform] = { auto: false }; else delete all[platform]; }
   else {
     // the table's tests as one folder of the product's suite (product.json › at): no job of its own
     if (src.folder) {
@@ -244,6 +262,17 @@ export async function readAtBugs(feature: string, platform: string, words: strin
   return [...out.values()];
 }
 
+/** A converted table with no link: link it to the suite folder named exactly as its AT code's tests folder, when the
+ *  suite's latest launch has that folder (user, 2026-12-04). Writes at.json as 「Link AT results」 would. */
+async function autoLink(feature: string, platform: string): Promise<AtSource | null> {
+  const folder = convertedTestsFolder(feature, platform); if (!folder) return null;
+  const product = feature.split('/')[0], suite = readSuites(product, platform).find(x => x.id === 'core'); if (!suite) return null;
+  const sk = suiteKey(product, platform, suite.id), was = load()[sk];
+  if (!was?.result || Date.now() - was.at > 300_000) await readSuite(product, platform, suite, []);
+  if (!load()[sk]?.result?.folders?.[folder]) return null;
+  return setAtSource(feature, platform, { folder, suite: suite.id });
+}
+
 let busy: Promise<unknown> | null = null;
 /** Read the tables' latest builds (and their [AT] eBugs) now; one refresh at a time, each table's error kept with it. */
 export async function refreshAt(tables: [string, string][]): Promise<{ asked: number; read: number; errors: string[] }> {
@@ -252,22 +281,24 @@ export async function refreshAt(tables: [string, string][]): Promise<{ asked: nu
   const run = (async () => {
     for (const [feature, platform] of tables) {
       assertIds(feature, platform);
-      const src = readAtSources(feature)[platform], k = key(feature, platform), e: Entry = { ...load()[k], at: Date.now() };
+      let src: AtSource | undefined = readAtSources(feature)[platform];
+      const k = key(feature, platform), e: Entry = { ...load()[k], at: Date.now() };
+      if (!src) src = await autoLink(feature, platform) ?? undefined;
       if (src?.folder) {
         // a folder of the product's suite: its latest reading (read again when older than 5 minutes)
-        const product = feature.split('/')[0], suite = readSuites(product, platform).find(x => x.id === (src.suite ?? 'core'));
+        const want = src.suite ?? 'core', product = feature.split('/')[0], suite = readSuites(product, platform).find(x => x.id === want);
         const sk = suiteKey(product, platform, suite?.id ?? ''), was = load()[sk];
         if (suite && (!was?.result || Date.now() - was.at > 300_000)) await readSuite(product, platform, suite, []);
-        const r = load()[sk]?.result, f = r?.folders?.[src.folder];
-        if (!suite) { e.error = `No suite "${src.suite ?? 'core'}" in ${product}/product.json › at.${platform}`; delete e.result; }
+        const r = load()[sk]?.result, folder = src.folder, f = r?.folders?.[folder];
+        if (!suite) { e.error = `No suite "${want}" in ${product}/product.json › at.${platform}`; delete e.result; }
         else if (!r) { e.error = load()[sk]?.error ?? 'The suite was not read'; delete e.result; }
-        else if (!f) { e.error = r.folders ? `No folder "${src.folder}" in ${r.launch?.name ?? 'the launch'} (folders: ${Object.keys(r.folders).join(', ')})` : 'The suite\'s results have no folders (ReportPortal not read)'; delete e.result; }
-        else { e.result = { ...r, folders: undefined, folder: src.folder, total: f.total, pass: f.pass, fail: f.fail, skip: f.skip, blocked: Math.max(0, f.total - f.pass - f.fail - f.skip), report: `${r.launch!.url}/ui/#${r.launch!.project}/launches/all/${r.launch!.id}/${f.id}`, note: undefined, warn: undefined }; delete e.error; read++; }
+        else if (!f) { e.error = r.folders ? `No folder "${folder}" in ${r.launch?.name ?? 'the launch'} (folders: ${Object.keys(r.folders).join(', ')})` : 'The suite\'s results have no folders (ReportPortal not read)'; delete e.result; }
+        else { e.result = { ...r, folders: undefined, folder, total: f.total, pass: f.pass, fail: f.fail, skip: f.skip, blocked: Math.max(0, f.total - f.pass - f.fail - f.skip), report: `${r.launch!.url}/ui/#${r.launch!.project}/launches/all/${r.launch!.id}/${f.id}`, note: undefined, warn: undefined }; delete e.error; read++; }
         if (e.error) errors.push(`${feature} ${platform}: ${e.error}`);
       } else if (src?.jenkins) {
         try { e.result = await readJenkins(src); delete e.error; read++; }
         catch (err: any) { e.error = String(err?.message ?? err).slice(0, 200); errors.push(`${feature} ${platform}: ${e.error}`); }
-      } else { delete e.result; e.error = 'No Jenkins job linked'; }
+      } else { delete e.result; e.error = src?.auto === false ? 'Unlinked' : 'No Jenkins job linked'; }
       if (eclToken()) {
         const words = src?.ebugs || readManifest(feature, platform)?.title || feature.split('/')[1].replace(/-/g, ' ');
         try { e.bugs = await readAtBugs(feature, platform, words); e.bugs_at = Date.now(); delete e.bugs_error; }

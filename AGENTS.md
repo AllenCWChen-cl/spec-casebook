@@ -347,3 +347,5 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   `library/<product>/<feature>/android/at/`, and nothing is copied into the AT checkout or marked as AT until the
   user says so; test files come only from the product's AT material album, `product.json` › `at.material`
   (2026-12-04, `at-conversion/references/code.md` › *Test files*) (`at-conversion/SKILL.md`).
+- **AT results linked by themselves (2026-12-04).** A converted table's Regression (AT) row links itself to the suite
+  launch's folder named exactly as its `at/code/tests/<folder>`; never by a similar name (`scripts/PAGES.md`).

@@ -7,7 +7,7 @@ import { LIBRARY, PLATFORMS, draftsDir, listFeatures, readManifest, tableDir } f
 import { parseQuestions, readAnswers, readSettled } from './questions.ts';
 import { bugStatus, isOpenStatus } from './ebug-status.ts';
 import { readRegression } from './regression.ts';
-import { atBugFigures, atReading, readAtSources, readSuites, suiteOf } from './at-results.ts';
+import { atBugFigures, atLink, atReading, readSuites, suiteOf } from './at-results.ts';
 import { tableTr, trInfo } from './tr-info.ts';
 import { roadmapChecked, roadmapConfig } from './roadmap.ts';
 
@@ -268,7 +268,7 @@ export function latestTally(feature: string, platform: string): { pass: number; 
 /** A table's AT side (user, 2026-11-27): its Jenkins job (at.json), the latest build read from it and its [AT] eBugs
  *  (lib/at-results.ts, this computer's last refresh). */
 function atOf(feature: string, platform: string) {
-  const src = readAtSources(feature)[platform], r = atReading(feature, platform);
+  const src = atLink(feature, platform), r = atReading(feature, platform);
   const bugs = atBugFigures(r?.bugs, src ? r?.result : null);
   return { at_job: src ? { url: src.jenkins ?? '', kind: src.source ?? null, suite: src.folder ? src.suite ?? 'core' : null, folder: src.folder ?? null } : null, at_result: src ? r?.result ?? null : null, at_error: src ? r?.error ?? null : null, at_read: r?.at ?? 0, at_bugs: bugs, at_bugs_error: r?.bugs_error ?? null };
 }

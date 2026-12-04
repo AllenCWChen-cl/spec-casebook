@@ -39,7 +39,7 @@ import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, asser
 import { isLocal } from './lib/local.ts';
 import { readRegression, setRegression } from './lib/regression.ts';
 import { readRecords } from './lib/csv.ts';
-import { atReading, readAtSources, refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
+import { atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
@@ -459,7 +459,7 @@ function atData(ref: Ref, local: boolean) {
   try { for (const r of readRecords(readFileSync(join(tableDir(ref.feature, ref.platform), 'cases.csv'), 'utf8'))) if (r.ID) cases[r.ID] = { section: r.Section, priority: r.Priority, action: r.Action.split('\n')[0].slice(0, 160) }; } catch {}
   return { feature: ref.feature, platform: ref.platform, title: m?.title ?? ref.feature.split('/')[1], table_version: m?.version ?? null, dir: `library/${ref.feature}/${ref.platform}/at`,
     flow: j('flow.json'), selection: j('selection.json'), conversion: j('conversion.json'), cases, at: readRegression(ref.feature)[ref.platform] ?? null,
-    job: readAtSources(ref.feature)[ref.platform] ?? null, result: reading?.result ?? null, result_error: reading?.error ?? null, local };
+    job: atLinkOf(ref.feature, ref.platform) ?? null, result: reading?.result ?? null, result_error: reading?.error ?? null, local };
 }
 const atPage = (ref: Ref, local: boolean) => withShared(readFileSync(script('at-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(atData(ref, local)).replace(/</g, '\\u003c'));
