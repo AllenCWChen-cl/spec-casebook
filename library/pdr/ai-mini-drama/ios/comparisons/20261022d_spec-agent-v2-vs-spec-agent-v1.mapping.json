@@ -821,5 +821,5 @@
   "TC-368": "full",
   "TC-369": "full"
  },
- "note": "2026-10-22d: after spec agent v2 v7 (REQ-031). cov = covered; nonspec = not from the spec files (decision in drafts/20261022-141521/spec-agent-v1-gaps.json)."
+ "note": "2026-10-22d: after spec agent v2 table v7 (REQ-031). cov = covered; nonspec = not from the spec files (decision in drafts/20261022-141521/spec-agent-v1-gaps.json)."
 }

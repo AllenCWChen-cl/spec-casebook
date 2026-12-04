@@ -174,7 +174,7 @@ const REVIEW=D.mode==='review';
 const PAGES=window.SPEC_AGENT_V2?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
 // an edit of the approved table gets a new id each time its server starts (pages.ts stops idle ones): edits are kept per
 // approved version, so they are still here after that
-const KEY='spec agent v2:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
+const KEY='spec-agent-v2:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
 // English / 中文 (user, 2026-10-30): the page chrome in Traditional Chinese (Taiwan wording) and, when the table has a
 // Chinese reading copy (D.zh, review.ts), each row's Chinese text above its English fields. Rows stay English: edits,
 // Copy and Save use the English text. The choice follows pages.ts's tab bar (window.SPEC_AGENT_V2.lang, 'spec-agent-v2-lang'

@@ -23,6 +23,7 @@
 // [package] may be left out with --feature <product>/<feature> (android.package in library/<product>/product.json) or
 // SPEC_AGENT_V2_ANDROID_PACKAGE. Restore what a row changed right after the row (run.md step 4).
 // Exit codes: 0 done, 1 did not take, 2 usage, 75 phone not reachable over adb.
+import { OLD_NAME } from './lib/legacy-names.ts';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -31,7 +32,10 @@ import { BLOCKER, env } from './lib/device-common.ts';
 
 const ANDROID_HOME = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT ?? join(homedir(), 'Library/Android/sdk');
 const ADB = existsSync(join(ANDROID_HOME, 'platform-tools/adb')) ? join(ANDROID_HOME, 'platform-tools/adb') : 'adb';
-const HOLD = '/sdcard/.spec-agent-v2-hidden';
+let HOLD = '/sdcard/.spec-agent-v2-hidden';
+// a phone that still holds folders under the repo's old name (lib/legacy-names.ts) keeps using that folder until it is
+// empty, so `restore` finds what an earlier run hid
+const HOLD_OLD = `/sdcard/.${OLD_NAME}-hidden`;
 const EXT = '/storage/emulated/0';
 
 const argv = process.argv.slice(2);
@@ -249,6 +253,7 @@ function gallery(args: string[]) {
   if (short.length) fail(`MediaStore lists fewer videos than before under ${short.map(x => x.path).join(', ')} (files are back; a rescan may still be running)`);
 }
 
+if (shTry(`ls ${HOLD_OLD}/*.json 2>/dev/null`).out.trim()) HOLD = HOLD_OLD;
 switch (cmd) {
   case 'notifications': notifications(rest); break;
   case 'permissions': permissions(rest); break;

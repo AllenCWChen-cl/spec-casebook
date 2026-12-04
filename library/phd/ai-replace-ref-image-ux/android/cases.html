@@ -297,6 +297,8 @@ header .lang button{border:0;background:transparent;color:#fff;font:600 12px var
 header .lang button[aria-pressed="true"]{background:var(--edit)}
 </style>
 <script>(function () {
+  // keys saved under the repo's old name (lib/legacy-names.ts) are carried over once, so nobody loses their choices
+  try { for (var i = localStorage.length - 1; i >= 0; i--) { var o = localStorage.key(i); if (o && (o.indexOf('casebook-') === 0 || o.indexOf('casebook:') === 0)) { var n = 'spec-agent-v2' + o.slice(8); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(o)); } } } catch (e) {}
   var K = 'spec-agent-v2-theme';
   function apply() {
     var t = ''; try { t = localStorage.getItem(K) || ''; } catch (e) {}
@@ -452,7 +454,7 @@ const REVIEW=D.mode==='review';
 const PAGES=window.SPEC_AGENT_V2?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
 // an edit of the approved table gets a new id each time its server starts (pages.ts stops idle ones): edits are kept per
 // approved version, so they are still here after that
-const KEY='spec agent v2:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
+const KEY='spec-agent-v2:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
 // English / 中文 (user, 2026-10-30): the page chrome in Traditional Chinese (Taiwan wording) and, when the table has a
 // Chinese reading copy (D.zh, review.ts), each row's Chinese text above its English fields. Rows stay English: edits,
 // Copy and Save use the English text. The choice follows pages.ts's tab bar (window.SPEC_AGENT_V2.lang, 'spec-agent-v2-lang'

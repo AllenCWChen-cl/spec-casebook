@@ -2,13 +2,8 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PhDM Roadmap",
- "read": "2026-12-03",
+ "read": "2026-12-04",
  "releases": [
-  {
-   "platform": "android",
-   "version": "20.8.0",
-   "gm": "2025-12-03"
-  },
   {
    "platform": "android",
    "version": "20.8.5",
@@ -851,13 +846,94 @@
   },
   {
    "platform": "ios",
+   "version": "20.17.1",
+   "gm": "2026-10-07",
+   "items": [
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Halloween: Content Collection Page (PM+MX+Content)"
+    },
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Content Reward: Trick or Treat & Bingo game after Halloween content generation"
+    },
+    {
+     "priority": "2",
+     "category": "MX",
+     "title": "Halloween: Creative Studio content mask"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.16.6",
+   "gm": "2026-12-10",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Remove Face Reshape & Body Reshape"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "My Artwork: Add report button in all GAI results"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Add image celebrity check & NSFW check before generation"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Remove AI Group Shot & AI Video Try-on"
+    },
+    {
+     "priority": "1",
+     "category": "RD",
+     "title": "AIGC Metadata"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.16.7",
+   "gm": "2026-12-17",
+   "items": [
+    {
+     "priority": "1",
+     "category": "MX",
+     "title": "Xmas & NY Sale"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Enhance: switch default mode to non GAI version"
+    },
+    {
+     "priority": "1",
+     "category": "RD",
+     "title": "Log events: AP send data to Uma for Mixpanel sunset project"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
    "version": "20.17.0",
-   "gm": "2026-09-30",
+   "gm": "2027-01-27",
    "items": [
     {
      "priority": "1",
      "category": "GAI",
-     "title": "AI Edit Agent (Edit by Chat) Phase 2: Support I2V, Change IRIS to GPT-6 Luna, Xpromo PDRM"
+     "title": "AI Edit Agent (Edit by Chat) Phase 2: Support I2V"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Edit Agent: switch I2I model to GPT Image 2.5, change IRIS to GPT-6 Luna, Xpromo PDRM"
     },
     {
      "priority": "1",
@@ -877,12 +953,12 @@
     {
      "priority": "1",
      "category": "GAI",
-     "title": "Image to Video: Add inspiration"
+     "title": "AI Enhance: Support 7 Different Scenarios (GPT Image 2.5)"
     },
     {
      "priority": "1",
-     "category": "Video",
-     "title": "【Release】Support Video Editing (add text/music/stickers) in CineStory, I2V, AI Edit Agent, Motion Swap"
+     "category": "UX",
+     "title": "AI Enhance: Feature room UI Refinement"
     },
     {
      "priority": "1",
@@ -891,28 +967,18 @@
     },
     {
      "priority": "1",
-     "category": "UX",
-     "title": "Content Thumbnails support AI localization (Indonesia)"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Filter: Apply user's image as thumbnails"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Save Page: Refine social media order & add a \"Photo/ Video Saved\" toast"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Image to Video: Move generate button into model list & add a Quick-return button"
+     "category": "Video",
+     "title": "【Release】Support Video Editing (add text/music/stickers) in CineStory, I2V, AI Edit Agent, Motion Swap"
     },
     {
      "priority": "1",
      "category": "RD",
      "title": "Change to support iOS above 17"
+    },
+    {
+     "priority": "2",
+     "category": "GAI",
+     "title": "AI Creative Studio: support customized age, user name"
     },
     {
      "priority": "2",
@@ -946,6 +1012,16 @@
     },
     {
      "priority": "2",
+     "category": "UX",
+     "title": "AI Hairstyle: add category"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Launcher: support different ratio in trending banner"
+    },
+    {
+     "priority": "2",
      "category": "RD",
      "title": "Update Firebase SDK"
     },
@@ -968,30 +1044,8 @@
   },
   {
    "platform": "ios",
-   "version": "20.17.1",
-   "gm": "2026-10-07",
-   "items": [
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Halloween: Content Collection Page (PM+MX+Content)"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Content Reward: Trick or Treat & Bingo game after Halloween content generation"
-    },
-    {
-     "priority": "2",
-     "category": "MX",
-     "title": "Halloween: Creative Studio content mask"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
    "version": "20.18.0",
-   "gm": "2026-11-04",
+   "gm": "2027-03-17",
    "items": [
     {
      "priority": "1",
@@ -1002,6 +1056,11 @@
      "priority": "1",
      "category": "GAI",
      "title": "Adjustment: AI Exposure"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image to Video: Add inspiration"
     },
     {
      "priority": "1",
@@ -1031,17 +1090,7 @@
     {
      "priority": "1",
      "category": "GAI",
-     "title": "AI Enhance: Support 4 Different Scenarios"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "AI Enhance: Feature room UI Refinement"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "Hair Color (GPT Image 2.5 Flare)"
+     "title": "Hair Color (Template & Custom, GPT Image 2.5 Flare)"
     },
     {
      "priority": "1",
@@ -1051,27 +1100,22 @@
     {
      "priority": "1",
      "category": "MX",
-     "title": "Black Friday Sale"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "New Installer 3 Day Free Premium Access"
+     "title": "New Installer 3 Day Free Premium Access (TBD)"
     },
     {
      "priority": "1",
      "category": "UX",
-     "title": "AIGC Metadata"
+     "title": "Save Page: Refine social media order & add a \"Photo/ Video Saved\" toast"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Image to Video: Move generate button into model list & add a Quick-return button"
     },
     {
      "priority": "1",
      "category": "UX",
      "title": "AI Edit Agent: support image tag"
-    },
-    {
-     "priority": "2",
-     "category": "GAI",
-     "title": "AI Creative Studio: support customized age, user name"
     },
     {
      "priority": "2",
@@ -1087,13 +1131,18 @@
      "priority": "2",
      "category": "UX",
      "title": "App Verification: Add dialog for users with no UUID detected"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "My Artwork: Handle AI Removal result errors"
     }
    ]
   },
   {
    "platform": "ios",
    "version": "20.19.0",
-   "gm": "2026-12-02",
+   "gm": "2027-04-14",
    "items": [
     {
      "priority": "1",
@@ -1174,50 +1223,61 @@
      "priority": "2",
      "category": "UX",
      "title": "All Feature room：remove top bar feature naming"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
-   "version": "20.16.6",
-   "gm": "2026-12-10",
-   "items": [
+    },
     {
      "priority": "1",
      "category": "Photo",
-     "title": "Remove Face Reshape & Body Reshape"
+     "title": "Batch Editing: AI Enhance, Crop/Rotate, Adjustments, Text, Filter, Backgound, Stickers"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Swipe Collage"
     },
     {
      "priority": "1",
      "category": "GAI",
-     "title": "My Artwork: Add report button in all GAI results"
+     "title": "Creative Reel (Opus 5.5)"
     },
     {
      "priority": "1",
      "category": "GAI",
-     "title": "Add image celebrity check & NSFW check before generation"
+     "title": "AI Transition (Seedance 2.5)"
     },
     {
-     "priority": "1",
-     "category": "GAI",
-     "title": "Remove AI Group Shot & AI Video Try-on"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
-   "version": "20.16.7",
-   "gm": "2026-12-17",
-   "items": [
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Xmas & NY Sale"
+     "priority": "2",
+     "category": "UX",
+     "title": "CMS Config Opening Intro Video & Feature Banner"
     },
     {
-     "priority": "1",
-     "category": "RD",
-     "title": "Log events: AP send data to Uma for Mixpanel sunset project"
+     "priority": "2",
+     "category": "UX",
+     "title": "My Artwork: Add report button in all GAI results (for google review)"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "My Artwork: add category list"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "GenAI dialog string refinement"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Replace: Ref. Image UX Flow Refinement"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "App Verification: Add dialog for users with no UUID detected"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Swipe Collage: support Adjustment & Filter in canvas"
     }
    ]
   }

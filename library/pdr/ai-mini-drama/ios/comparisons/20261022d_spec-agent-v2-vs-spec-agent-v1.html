@@ -6,7 +6,7 @@
 <style>
 /* Layout: one short reading column. Answer first (three numbers + one bar), then plain sections; long lists
    collapsed at the end. Every text exists in 繁體中文 and English; a toggle picks one (中文 default).
-   Same design as the 2026-10-22 page; this version adds spec agent v2 v7 and spec agent v1 0c7f7e2c. */
+   Same design as the 2026-10-22 page; this version adds spec agent v2 table v7 and spec agent v1 0c7f7e2c. */
 :root{
   --bg:#f1f3f2; --panel:#ffffff; --ink:#18211d; --muted:#5a6762; --line:#d6ddd9; --soft:#f6f8f7;
   --s-v1:#2a78d6; --s-v2:#1baf7a; --s-v3:#7b5fc7; --s-wait:#eda100; --s-gap:#d4553f; --s-out:#c9d0cc; --focus:#2a78d6;
@@ -138,7 +138,7 @@ details > div{padding:0 12px 12px}
     <h2 id="h-done"><span class="zh">這一版改了什麼</span><span class="en">What changed in this version</span></h2>
     <div class="two">
       <div>
-        <h3><span class="zh">測試表 v7</span><span class="en">Spec Agent v2 v7</span></h3>
+        <h3><span class="zh">測試表 v7</span><span class="en">Spec Agent v2 table v7</span></h3>
         <ul class="plain">
           <li><span class="zh">新增 6 列（TC-364～TC-369）與 2 條需求（R-265 裁切、R-266 Remote Config）；其餘 362 列不變。</span><span class="en">6 new rows (TC-364 – TC-369) and 2 requirements (R-265 crop, R-266 Remote Config); the other 362 rows are unchanged.</span></li>
           <li><span class="zh">新的分析步驟：Spec Agent v1 交叉比對移到寫測試列之前，結果列在更新計畫中（skill、check.ts、AGENTS.md、REQ-031）。</span><span class="en">New analysis step: the spec agent v1 cross-check now runs before the rows are written, and its result is listed in the update plan (skill, check.ts, AGENTS.md, REQ-031).</span></li>
@@ -170,7 +170,7 @@ details > div{padding:0 12px 12px}
     <h2 id="h-tested"><span class="zh">有涵蓋不等於已經測過</span><span class="en">Covered is not the same as tested</span></h2>
     <div class="two">
       <div>
-        <h3><span class="zh">測試表 v7</span><span class="en">Spec Agent v2 v7</span></h3>
+        <h3><span class="zh">測試表 v7</span><span class="en">Spec Agent v2 table v7</span></h3>
         <ul class="plain">
           <li><span class="zh"><b>320</b> 個現在可以跑；<b>48</b> 個標為 Blocked（20 個範本完整生成、6 個需購買、6 個需低餘額、4 個需聊天次數、4 個需語音辨識失敗、3 個需新帳號、3 個需 5 分鐘逾時、1 個需語音、1 個需 RD 改 Remote Config）。</span><span class="en"><b>320</b> can run now; <b>48</b> are Blocked (20 template full generations, 6 purchase, 6 low balance, 4 chat count, 4 speech-to-text failure, 3 new account, 3 five-minute timeout, 1 voice, 1 Remote Config change by RD).</span></li>
           <li><span class="zh">可跑的案例中 <b>43</b> 個需要完成的影片；10/19–10/21 在 189729 上影片都失敗（DRI261897P0006）。</span><span class="en"><b>43</b> runnable cases need a finished video; video failed on 189729 throughout 10/19–10/21 (DRI261897P0006).</span></li>

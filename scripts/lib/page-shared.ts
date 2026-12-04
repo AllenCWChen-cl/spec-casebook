@@ -11,7 +11,7 @@ const part = (name: string) => readFileSync(join(import.meta.dirname, '..', name
 // changing the choice redraws this one (storage event), and so does coming back to it (pageshow, visibilitychange). window.cbTheme() applies it again after a change here.
 export const THEME_JS = `(function () {
   // keys saved under the repo's old name (lib/legacy-names.ts) are carried over once, so nobody loses their choices
-  try { for (var i = localStorage.length - 1; i >= 0; i--) { var o = localStorage.key(i); if (o && o.indexOf('casebook-') === 0) { var n = 'spec-agent-v2-' + o.slice(9); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(o)); } } } catch (e) {}
+  try { for (var i = localStorage.length - 1; i >= 0; i--) { var o = localStorage.key(i); if (o && (o.indexOf('casebook-') === 0 || o.indexOf('casebook:') === 0)) { var n = 'spec-agent-v2' + o.slice(8); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(o)); } } } catch (e) {}
   var K = 'spec-agent-v2-theme';
   function apply() {
     var t = ''; try { t = localStorage.getItem(K) || ''; } catch (e) {}
