@@ -1,0 +1,1353 @@
+﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,活動期間,"1. 已登入免費帳號（未訂閱）
+2. 連開發伺服器，測試日期 2026-12-10 23:59","1. 開啟 App
+2. 進入 Mine
+3. 開啟 IAP 頁","不會出現活動插頁
+Launcher 上方橫幅、Mine 分頁圖示與 IAP 頁都是一般版本（沒有「Christmas Special」，也沒有聖誕標籤）
+New User Offer 照常顯示",P1,"R-001, R-003, R-004",年份為 2026（Q-2 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-001
+TC-002,活動期間,"1. 已登入免費帳號（未訂閱）
+2. 連開發伺服器，","1. 測試日期為 2026-12-10 23:59 時開啟 App
+2. 測試日期改為 2026-12-11 00:00 後，把 App 完全關閉再開一次","步驟 1：不會出現活動插頁
+步驟 2：出現聖誕插頁「Christmas Special」
+步驟 2：插頁後方的 Launcher 顯示聖誕上方橫幅",P1,"R-001, R-012",,新增,iOS 新表（REQ-018），來自 Android TC-002
+TC-003,活動期間,"1. 已登入免費帳號（未訂閱）
+2. 連開發伺服器，","1. 測試日期為 2026-12-27 23:59 時開啟 App
+2. 測試日期改為 2026-12-28 00:00 後，把 App 完全關閉再開一次","步驟 1：顯示聖誕視覺
+步驟 2：插頁變成「New Year Special」
+步驟 2：Launcher 上方橫幅顯示「Bring New Year moments to life」
+步驟 2：Launcher、Mine、IAP 上都不再有聖誕視覺",P1,R-002,,新增,iOS 新表（REQ-018），來自 Android TC-003
+TC-004,活動期間,"1. 已登入免費帳號（未訂閱）
+2. 連開發伺服器，","1. 測試日期為 2027-01-05 23:59 時開啟 App
+2. 測試日期改為 2027-01-06 00:00 後，把 App 完全關閉再開一次
+3. 進入 Mine
+4. 開啟 IAP 頁","步驟 1：顯示新年視覺
+步驟 2–4：不會出現活動插頁
+步驟 2–4：Launcher、Mine 分頁圖示與 IAP 頁都是一般版本
+步驟 2–4：New User Offer 重新出現",P1,"R-002, R-003, R-004",,新增,iOS 新表（REQ-018），來自 Android TC-004
+TC-005,活動期間,"1. 已登入免費帳號（未訂閱）
+2. 手機時區設為 UTC+8
+3. 連開發伺服器，測試日期為 UTC+8 的 2026-12-11 00:05（UTC 仍是 12/10）",開啟 App,顯示聖誕活動：活動期間以手機本地時間為準，不看 UTC,P2,R-001,PM：「User Local Time」。,新增,iOS 新表（REQ-018），來自 Android TC-005
+TC-006,活動期間,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 帳號原本會看到 New User Offer（全新安裝）","1. 開啟 App
+2. 逐一開啟所有訂閱入口：插頁、Launcher 膠囊按鈕、Mine 的「Claim Holiday Deal」",活動期間任何地方都不會出現 New User Offer,P1,R-004,QA iPhone 目前不能重裝 PowerDirector（AGENTS.md，2026-10-29），在這台會是 Blocked：請改用其他 iPhone，或等規則解除後再跑。,新增,iOS 新表（REQ-018），來自 Android TC-006
+TC-007,活動期間,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 帳號原本會看到 New User Offer（全新安裝）","1. 開啟 App
+2. 逐一開啟所有訂閱入口：插頁、Launcher 膠囊按鈕、Mine 的「Claim Holiday Deal」",活動期間任何地方都不會出現 New User Offer,P1,R-004,QA iPhone 目前不能重裝 PowerDirector（AGENTS.md，2026-10-29），在這台會是 Blocked：請改用其他 iPhone，或等規則解除後再跑。,新增,iOS 新表（REQ-018），來自 Android TC-007
+TC-008,插頁,"1. 全新安裝（刪除 App 後再安裝待測版本）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15","1. 開啟 App
+2. 同意 GDPR 畫面（「Get Started」）",GDPR 之後立刻跳出聖誕插頁（在 Launcher 之前）,P1,R-010,QA iPhone 目前不能重裝 PowerDirector（AGENTS.md，2026-10-29），在這台會是 Blocked：請改用其他 iPhone，或等規則解除後再跑。,新增,iOS 新表（REQ-018），來自 Android TC-008
+TC-009,插頁,"1. 上一列已做完（第 1 次開啟已結束）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15","1. 完全關閉 App
+2. 再開啟一次（第 2 次開啟）","先出現 Open intro
+intro 結束後跳出聖誕插頁",P1,R-011,,新增,iOS 新表（REQ-018），來自 Android TC-009
+TC-010,插頁,"1. 第 2 次開啟已結束
+2. 測試日期改到檔期內的隔天（2026-12-16）","1. 完全關閉 App
+2. 再開啟一次（第 3 次開啟）
+3. 同一天內把 App 完全關閉後再開一次","步驟 2：直接顯示聖誕插頁，沒有開場動畫
+步驟 3：不會出現插頁（一天一次）
+步驟 3：進到 Launcher",P1,R-012,Q-4 裁定（REQ-002）：一天一次。,新增,iOS 新表（REQ-018），來自 Android TC-010
+TC-011,插頁,"1. 免費帳號裝著前一版 App，已經過了前幾次啟動
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 直接覆蓋安裝待測版本（TestFlight 更新，保留 App 資料）",開啟 App（更新後第 1 次開啟）,"先出現 Open intro
+接著跳出聖誕插頁",P1,R-013,,新增,iOS 新表（REQ-018），來自 Android TC-011
+TC-012,插頁,"1. 上一列已做完
+2. 測試日期改到檔期內的隔天","1. 完全關閉 App
+2. 再開啟一次",直接跳出聖誕插頁，不出現 intro,P1,R-014,,新增,iOS 新表（REQ-018），來自 Android TC-012
+TC-013,插頁,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號為美國 App Store
+3. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+4. App 語言為英文",開啟 App，查看插頁,"標題圖為「Christmas Special」（不會是「Sale」）
+「SAVE」「<xx>」「%」是最大的元素，xx 依 App Store 活動價計算（R-036）
+下方顯示「vs. paying <monthly price>/mo × 12」，用 App Store 活動月費
+「<annual price>/year」，為 App Store 活動年費
+黃色 CTA「Get 7-Day Free Trial」
+試用條款、「More subscription plan」、「Terms of Service」|「Privacy Policy」|「Restore purchase」
+沒有刪除線價格，也沒有倒數",P1,"R-018, R-022",Design 2749:17877；PM 1104 Update。Q-3 裁定（REQ-002）：價格依價格表、% 由 App 計算；目前讀到的 SKU 表沒有 iOS 活動價（Q-20）。示意圖上的 57% / $6.79 / $34.99 只記錄，不作為判斷依據。,新增,iOS 新表（REQ-018），來自 Android TC-013
+TC-014,插頁,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號為美國 App Store
+3. 聖誕檔期：連開發伺服器，測試日期 2026-12-15",閱讀 CTA 下方的試用條款,"「7 days free, then <annual price>/year.」，後面接 App Store 的續訂與取消說明（Q-22），不出現 Android 商店名稱
+年費與大字價格相同",P2,R-020,Q-6 裁定（REQ-002）：前後是同一個年費。規格的文字寫「Cancel in Google Play」（Android）；iOS 的寫法見 Q-22。,新增,iOS 新表（REQ-018），來自 Android TC-014
+TC-015,插頁,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 插頁顯示中",點 X,插頁關閉，顯示 Launcher,P1,"R-015, R-065",,新增,iOS 新表（REQ-018），來自 Android TC-015
+TC-016,插頁,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 插頁顯示中",在插頁上往下滑,"插頁不動（不是可滑掉的 sheet），或像點 X 一樣關閉回到 Launcher
+不會停在空白或關到一半的畫面",P2,R-025,iOS 沒有系統返回鍵（Android TC-016）；iOS 的 R-025。,新增,iOS 新表（REQ-018），來自 Android TC-016
+TC-151,插頁,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15","1. 完全關閉 App
+2. 開啟 App
+3. RD 把測試日期改到 2026-12-30（新年檔期），再開一次 App","步驟 2：不會出現訂閱插頁
+步驟 2：直接進到 Launcher
+步驟 3：不會出現訂閱插頁",P2,R-077,Q-5 裁定（REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-151
+TC-017,插頁,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 插頁顯示中
+4. App log 已開啟（Launcher ⋯ › Write Log）",點「Get 7-Day Free Trial」,"開啟 App Store 付款視窗，內容為含 7 天免費試用的年訂閱方案
+付款視窗為 （App log 中的商品 ID），價格為商店的活動價（價格表，Q-20）",P1,"R-016, R-005, R-009",,新增,iOS 新表（REQ-018），來自 Android TC-017
+TC-018,插頁,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 已從插頁的 CTA 開啟App Store 付款視窗",關閉 App Store 付款視窗（點 ✕ 或往下滑）,"付款視窗關閉，沒有購買
+插頁仍在",P2,R-064,,新增,iOS 新表（REQ-018），來自 Android TC-018
+TC-019,插頁,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 插頁顯示中",點「More subscription plan」,開啟聖誕版的 IAP 頁,P1,"R-017, R-066",,新增,iOS 新表（REQ-018），來自 Android TC-019
+TC-020,插頁,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號為美國 App Store
+3. 新年檔期：連開發伺服器，測試日期 2026-12-30
+4. App 語言為英文",開啟 App，查看插頁,"標題圖為「New Year Special」（不會是「Sale」）
+「SAVE」「<xx>」「%」是最大的元素，xx 依 App Store 活動價計算（R-036）
+下方顯示「vs. paying <monthly price>/mo × 12」，用 App Store 活動月費
+「<annual price>/year」，為 App Store 活動年費
+黃色 CTA「Get 7-Day Free Trial」
+試用條款、「More subscription plan」、「Terms of Service」|「Privacy Policy」|「Restore purchase」
+沒有刪除線價格，也沒有倒數",P1,"R-019, R-022",Design 2844:27481；PM 1104 Update。Q-3 裁定（REQ-002）：價格依價格表、% 由 App 計算；目前讀到的 SKU 表沒有 iOS 活動價（Q-20）。,新增,iOS 新表（REQ-018），來自 Android TC-020
+TC-021,插頁,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號為美國 App Store
+3. 新年檔期：連開發伺服器，測試日期 2026-12-30",閱讀 CTA 下方的試用條款,"「7 days free, then <annual price>/year.」，後面接 App Store 的續訂與取消說明（Q-22），不出現 Android 商店名稱
+年費與大字價格相同",P2,R-020,Q-6 裁定（REQ-002）：前後是同一個年費。規格的文字寫「Cancel in Google Play」（Android）；iOS 的寫法見 Q-22。,新增,iOS 新表（REQ-018），來自 Android TC-021
+TC-022,插頁,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 插頁顯示中",點 X,插頁關閉，顯示 Launcher,P1,"R-015, R-071",,新增,iOS 新表（REQ-018），來自 Android TC-022
+TC-023,插頁,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 插頁顯示中",在插頁上往下滑,"插頁不動（不是可滑掉的 sheet），或像點 X 一樣關閉回到 Launcher
+不會停在空白或關到一半的畫面",P2,R-025,iOS 沒有系統返回鍵（Android TC-023）；iOS 的 R-025。,新增,iOS 新表（REQ-018），來自 Android TC-023
+TC-024,插頁,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 插頁顯示中
+4. App log 已開啟（Launcher ⋯ › Write Log）",點「Get 7-Day Free Trial」,"開啟 App Store 付款視窗，內容為含 7 天免費試用的年訂閱方案
+付款視窗為 （App log 中的商品 ID），價格為商店的活動價（價格表，Q-20）",P1,"R-016, R-005, R-009",,新增,iOS 新表（REQ-018），來自 Android TC-024
+TC-025,插頁,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 已從插頁的 CTA 開啟App Store 付款視窗",關閉 App Store 付款視窗（點 ✕ 或往下滑）,"付款視窗關閉，沒有購買
+插頁仍在",P2,R-064,,新增,iOS 新表（REQ-018），來自 Android TC-025
+TC-026,插頁,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 插頁顯示中",點「More subscription plan」,開啟新年版的 IAP 頁,P1,"R-017, R-072",,新增,iOS 新表（REQ-018），來自 Android TC-026
+TC-027,插頁,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 插頁顯示中","1. 點「Terms of Service」
+2. 返回
+3. 點「Privacy Policy」
+4. 返回","步驟 1：開啟 Terms of Service 頁
+步驟 2：回到插頁
+步驟 3：開啟 Privacy Policy 頁
+步驟 4：回到插頁",P3,R-021,,新增,iOS 新表（REQ-018），來自 Android TC-027
+TC-028,插頁,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 插頁顯示中",點「Restore purchase」,"App 向 App Store 查詢購買紀錄
+查不到時會提示沒有購買紀錄，帳號仍是 Free",P3,R-021,,新增,iOS 新表（REQ-018），來自 Android TC-028
+TC-029,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 英文（美國）（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Christmas Special」
+「Save <xx>%」，xx 依商店的年費與月費計算
+「vs. <monthly price>/mo」，帶入商店的月費價格
+CTA「Get 7-Day Free Trial」
+文字沒有被截斷或重疊，也沒有出現其他語言",P2,R-022,多國文案表，聖誕 Special，ENG。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-029
+TC-030,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 中文（台灣）（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「聖誕節 限定」
+「現省 <xx>%」，xx 依商店的年費與月費計算
+「相較於每月<monthly price>」，帶入商店的月費價格
+CTA「７天免費試用」
+文字沒有被截斷或重疊，也沒有出現其他語言",P2,R-022,多國文案表，聖誕 Special，CHT。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-030
+TC-031,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 中文（简体）（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「圣诞节 限定」
+「现省<xx>%」，xx 依商店的年費與月費計算
+「相较于每月<monthly price>」，帶入商店的月費價格
+CTA「7天免费试用」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，CHS。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-031
+TC-032,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Français（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Vente de Noël」
+「Économisez <xx>%」，xx 依商店的年費與月費計算
+「vs. <monthly price>/mo」，帶入商店的月費價格
+CTA「Essai gratuit de 7 jours」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，FRA。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-032
+TC-033,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Deutsch（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Weihnachts- Special」
+「<xx>% sparen」，xx 依商店的年費與月費計算
+「vs.<monthly price> /Monat」，帶入商店的月費價格
+CTA「7 Tage gratis testen」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，DEU。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-033
+TC-034,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 हिन्दी（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「क्रिसमस की विशेष पेशकश」
+「<xx>% बचत करें」，xx 依商店的年費與月費計算
+「<monthly price>/महीने की तुलना में」，帶入商店的月費價格
+CTA「पाएँ 7-दिन का मुफ़्त परीक्षण」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Hindi。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-034
+TC-035,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Bahasa Indonesia（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Spesial Natal」
+「Hemat <xx>%」，xx 依商店的年費與月費計算
+「dibanding <monthly price>/bulan」，帶入商店的月費價格
+CTA「Dapatkan Uji Coba Gratis 7 Hari」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，IND。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-035
+TC-036,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Italiano（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Natale Speciale」
+「Sconto <xx>%」，xx 依商店的年費與月費計算
+「rispetto a <monthly price>/mese」，帶入商店的月費價格
+CTA「Prova Gratis per 7gg.」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，ITA。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-036
+TC-037,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 日本語（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「クリスマス セール」
+「<xx>% オフ」，xx 依商店的年費與月費計算
+「通常月額 <monthly price>」，帶入商店的月費價格
+CTA「7 日間無料で試す」
+文字沒有被截斷或重疊，也沒有出現其他語言",P2,R-022,多國文案表，聖誕 Special，JPN。27 種語言全部上線（Q-16 裁定，REQ-002）。表上寫「通常月額 ¥6.79」：App 顯示商店價格（Q-3 裁定）。,新增,iOS 新表（REQ-018），來自 Android TC-037
+TC-038,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 한국어（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Christmas Special」
+「<xx>% 세일」，xx 依商店的年費與月費計算
+「정가 : 월 <monthly price>」，帶入商店的月費價格
+CTA「7일 무료 체험 시작하기」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，KOR。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-038
+TC-039,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Español (España)（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Especial Navidad」
+「Ahorra un <xx> %」，xx 依商店的年費與月費計算
+「frente a <monthly price>/mes」，帶入商店的月費價格
+CTA「Prueba 7 días gratis」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，ESP。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-039
+TC-040,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Bahasa Melayu（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Hari Natal Istimewa」
+「Jimat <xx>%」，xx 依商店的年費與月費計算
+「berbanding <monthly price>/bulan」，帶入商店的月費價格
+CTA「Dapatkan Percubaan Percuma 7 Hari」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Malay。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-040
+TC-041,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Português (Brasil)（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Especial de Natal」
+「Economize <xx>%」，xx 依商店的年費與月費計算
+「em vez de <monthly price>/mês」，帶入商店的月費價格
+CTA「Obtenha a avaliação gratuita de 7 dias」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，PTB。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-041
+TC-042,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Русский（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Рождественская акция」
+「Экономия <xx>%」，xx 依商店的年費與月費計算
+「вместо <monthly price>/мес.」，帶入商店的月費價格
+CTA「Попробовать 7 дней бесплатно」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，RUS。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-042
+TC-043,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 ไทย（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「คริสต์มาส สุดพิเศษ」
+「ประหยัด <xx>%」，xx 依商店的年費與月費計算
+「เทียบกับ <monthly price>/เดือน」，帶入商店的月費價格
+CTA「เชิญทดลองใช้ฟรี 7 วัน」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Thai。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-043
+TC-044,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Español (México)（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Especial de Navidad」
+「Ahorra <xx> %」，xx 依商店的年費與月費計算
+「frente a <monthly price>/mes」，帶入商店的月費價格
+CTA「Prueba gratis por 7 días」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，ESP (MX)。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-044
+TC-045,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Tiếng Việt（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Ưu đãi Giáng sinh」
+「Tiết kiệm <xx>%」，xx 依商店的年費與月費計算
+「so với <monthly price>/tháng」，帶入商店的月費價格
+CTA「Dùng thử miễn phí 7 ngày」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Viet。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-045
+TC-046,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Nederlands（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Kerst- aanbieding」
+「Bespaar <xx>%」，xx 依商店的年費與月費計算
+「in plaats van <monthly price>/maand」，帶入商店的月費價格
+CTA「Probeer 7 dagen gratis」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Dutch。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-046
+TC-047,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Türkçe（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Noel'e Özel」
+「%<xx> Tasarruf」，xx 依商店的年費與月費計算
+「<monthly price>/ay yerine」，帶入商店的月費價格
+CTA「7 günlük ücretsiz denemeyi başlat」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Turkish。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-047
+TC-048,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 العربية（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「عرض عيد الميلاد الخاص」
+「وفّر <xx>%」，xx 依商店的年費與月費計算
+「بدلاً من <monthly price>/شهر」，帶入商店的月費價格
+CTA「بدء تجربة مجانية لمدة 7 أيام」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Arabic。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-048
+TC-049,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Polski（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Świąteczna promocja」
+「Zaoszczędź <xx>%」，xx 依商店的年費與月費計算
+「zamiast <monthly price>/mies.」，帶入商店的月費價格
+CTA「Rozpocznij 7-dniowy bezpłatny okres próbny」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Polish。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-049
+TC-050,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 فارسی（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「کریسمس پیشنهاد ویژه」
+「تخفیف <xx>٪」，xx 依商店的年費與月費計算
+「در مقایسه با <monthly price>/ماه」，帶入商店的月費價格
+CTA「شروع دوره آزمایشی رایگان ۷ روزه」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Persian。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-050
+TC-051,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 עברית（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「מבצע מיוחד לחג המולד」
+「חסכו <xx>%」，xx 依商店的年費與月費計算
+「לעומת <monthly price>/חודש」，帶入商店的月費價格
+CTA「ניסיון חינם ל-7 ימים」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，Hebrew。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-051
+TC-052,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Svenska（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Julens erbjudande」
+「Spara <xx> %」，xx 依商店的年費與月費計算
+「jämfört med <monthly price>/mån」，帶入商店的月費價格
+CTA「Prova gratis i 7 dagar」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，SVE。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-052
+TC-053,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Dansk（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Julens Særtilbud」
+「Spar <xx> %」，xx 依商店的年費與月費計算
+「mod <monthly price>/måned」，帶入商店的月費價格
+CTA「Få 7-dages gratis prøveperiode」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，DAN。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-053
+TC-054,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Norsk bokmål（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Jule- tilbud」
+「Spar <xx> %」，xx 依商店的年費與月費計算
+「sammenlignet med <monthly price>/mnd」，帶入商店的月費價格
+CTA「Prøv gratis i 7 dager」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，NOR。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-054
+TC-055,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言設為 Українська（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Різдвяна пропозиція」
+「Заощадьте <xx>%」，xx 依商店的年費與月費計算
+「замість <monthly price>/міс.」，帶入商店的月費價格
+CTA「Спробуйте 7 днів безкоштовно」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，聖誕 Special，UKR。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-055
+TC-056,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 英文（美國）（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「New Year Special」
+「Save <xx>%」，xx 依商店的年費與月費計算
+「vs. <monthly price>/mo」，帶入商店的月費價格
+CTA「Get 7-Day Free Trial」
+文字沒有被截斷或重疊，也沒有出現其他語言",P2,R-022,多國文案表，新年 Special，ENG。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-056
+TC-057,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 中文（台灣）（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「新年 限定」
+「現省 <xx>%」，xx 依商店的年費與月費計算
+「相較於每月<monthly price>」，帶入商店的月費價格
+CTA「７天免費試用」
+文字沒有被截斷或重疊，也沒有出現其他語言",P2,R-022,多國文案表，新年 Special，CHT。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-057
+TC-058,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 中文（简体）（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「新年 限定」
+「现省<xx>%」，xx 依商店的年費與月費計算
+「相较于每月<monthly price>」，帶入商店的月費價格
+CTA「7天免费试用」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，CHS。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-058
+TC-059,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Français（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Vente du Nouvel An」
+「Économisez <xx>%」，xx 依商店的年費與月費計算
+「vs. <monthly price>/mo」，帶入商店的月費價格
+CTA「Essai gratuit de 7 jours」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，FRA。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-059
+TC-060,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Deutsch（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Neujahrs- Special」
+「<xx>% sparen」，xx 依商店的年費與月費計算
+「vs.<monthly price> /Monat」，帶入商店的月費價格
+CTA「7 Tage gratis testen」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，DEU。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-060
+TC-061,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 हिन्दी（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「नए साल की विशेष पेशकश」
+「<xx>% बचत करें」，xx 依商店的年費與月費計算
+「<monthly price>/महीने की तुलना में」，帶入商店的月費價格
+CTA「पाएँ 7-दिन का मुफ़्त परीक्षण」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Hindi。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-061
+TC-062,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Bahasa Indonesia（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Spesial Tahun Baru」
+「Hemat <xx>%」，xx 依商店的年費與月費計算
+「dibanding <monthly price>/bulan」，帶入商店的月費價格
+CTA「Dapatkan Uji Coba Gratis 7 Hari」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，IND。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-062
+TC-063,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Italiano（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Capodanno Speciale」
+「Sconto <xx>%」，xx 依商店的年費與月費計算
+「rispetto a <monthly price>/mese」，帶入商店的月費價格
+CTA「Prova Gratis per 7gg.」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，ITA。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-063
+TC-064,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 日本語（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「お正月 セール」
+「<xx>% オフ」，xx 依商店的年費與月費計算
+「通常月額 <monthly price>」，帶入商店的月費價格
+CTA「7 日間無料で試す」
+文字沒有被截斷或重疊，也沒有出現其他語言",P2,R-022,多國文案表，新年 Special，JPN。27 種語言全部上線（Q-16 裁定，REQ-002）。表上寫「通常月額 ¥6.79」：App 顯示商店價格（Q-3 裁定）。,新增,iOS 新表（REQ-018），來自 Android TC-064
+TC-065,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 한국어（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「New Year Special」
+「<xx>% 세일」，xx 依商店的年費與月費計算
+「정가 : 월 <monthly price>」，帶入商店的月費價格
+CTA「7일 무료 체험 시작하기」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，KOR。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-065
+TC-066,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Español (España)（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Especial Año Nuevo」
+「Ahorra un <xx> %」，xx 依商店的年費與月費計算
+「frente a <monthly price>/mes」，帶入商店的月費價格
+CTA「Prueba 7 días gratis」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，ESP。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-066
+TC-067,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Bahasa Melayu（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Tahun Baharu Istimewa」
+「Jimat <xx>%」，xx 依商店的年費與月費計算
+「berbanding <monthly price>/bulan」，帶入商店的月費價格
+CTA「Dapatkan Percubaan Percuma 7 Hari」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Malay。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-067
+TC-068,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Português (Brasil)（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Especial de Ano Novo」
+「Economize <xx>%」，xx 依商店的年費與月費計算
+「em vez de <monthly price>/mês」，帶入商店的月費價格
+CTA「Obtenha a avaliação gratuita de 7 dias」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，PTB。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-068
+TC-069,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Русский（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Новогодняя акция」
+「Экономия <xx>%」，xx 依商店的年費與月費計算
+「вместо <monthly price>/мес.」，帶入商店的月費價格
+CTA「Попробовать 7 дней бесплатно」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，RUS。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-069
+TC-070,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 ไทย（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「ปีใหม่ สุดพิเศษ」
+「ประหยัด <xx>%」，xx 依商店的年費與月費計算
+「เทียบกับ <monthly price>/เดือน」，帶入商店的月費價格
+CTA「เชิญทดลองใช้ฟรี 7 วัน」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Thai。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-070
+TC-071,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Español (México)（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Especial de Año Nuevo」
+「Ahorra <xx> %」，xx 依商店的年費與月費計算
+「frente a <monthly price>/mes」，帶入商店的月費價格
+CTA「Prueba gratis por 7 días」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，ESP (MX)。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-071
+TC-072,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Tiếng Việt（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Ưu đãi Năm mới」
+「Tiết kiệm <xx>%」，xx 依商店的年費與月費計算
+「so với <monthly price>/tháng」，帶入商店的月費價格
+CTA「Dùng thử miễn phí 7 ngày」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Viet。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-072
+TC-073,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Nederlands（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Nieuwjaars- aanbieding」
+「Bespaar <xx>%」，xx 依商店的年費與月費計算
+「in plaats van <monthly price>/maand」，帶入商店的月費價格
+CTA「Probeer 7 dagen gratis」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Dutch。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-073
+TC-074,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Türkçe（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Yeni Yıla Özel」
+「%<xx> Tasarruf」，xx 依商店的年費與月費計算
+「<monthly price>/ay yerine」，帶入商店的月費價格
+CTA「7 günlük ücretsiz denemeyi başlat」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Turkish。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-074
+TC-075,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 العربية（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「عرض رأس السنة الخاص」
+「وفّر <xx>%」，xx 依商店的年費與月費計算
+「بدلاً من <monthly price>/شهر」，帶入商店的月費價格
+CTA「بدء تجربة مجانية لمدة 7 أيام」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Arabic。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-075
+TC-076,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Polski（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Noworoczna promocja」
+「Zaoszczędź <xx>%」，xx 依商店的年費與月費計算
+「zamiast <monthly price>/mies.」，帶入商店的月費價格
+CTA「Rozpocznij 7-dniowy bezpłatny okres próbny」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Polish。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-076
+TC-077,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 فارسی（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「سال نو پیشنهاد ویژه」
+「تخفیف <xx>٪」，xx 依商店的年費與月費計算
+「در مقایسه با <monthly price>/ماه」，帶入商店的月費價格
+CTA「شروع دوره آزمایشی رایگان ۷ روزه」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Persian。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-077
+TC-078,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 עברית（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「מבצע מיוחד לשנה החדשה」
+「חסכו <xx>%」，xx 依商店的年費與月費計算
+「לעומת <monthly price>/חודש」，帶入商店的月費價格
+CTA「ניסיון חינם ל-7 ימים」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，Hebrew。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-078
+TC-079,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Svenska（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Nyårets erbjudande」
+「Spara <xx> %」，xx 依商店的年費與月費計算
+「jämfört med <monthly price>/mån」，帶入商店的月費價格
+CTA「Prova gratis i 7 dagar」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，SVE。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-079
+TC-080,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Dansk（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Nytårets Særtilbud」
+「Spar <xx> %」，xx 依商店的年費與月費計算
+「mod <monthly price>/måned」，帶入商店的月費價格
+CTA「Få 7-dages gratis prøveperiode」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，DAN。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-080
+TC-081,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Norsk bokmål（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖顯示「Nyttårs- tilbud」
+「Spar <xx> %」，xx 依商店的年費與月費計算
+「sammenlignet med <monthly price>/mnd」，帶入商店的月費價格
+CTA「Prøv gratis i 7 dager」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，NOR。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-081
+TC-082,插頁語言,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. App 語言設為 Українська（手機或 App 語言設定）",開啟 App，查看插頁,"標題圖寫著「Новорічна пропозиція」
+「Заощадьте <xx>%」，xx 依商店的年費與月費計算
+「замість <monthly price>/міс.」，帶入商店的月費價格
+CTA「Спробуйте 7 днів безкоштовно」
+文字沒有被截斷或重疊，也沒有出現其他語言",P3,R-022,多國文案表，新年 Special，UKR。27 種語言全部上線（Q-16 裁定，REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-082
+TC-083,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 手機為深色模式",關閉插頁，查看 Launcher 頂端,"聖誕頂端橫幅，標題為「Make Christmas magic with AI」 ›
+橫幅在深色模式下清楚可讀（沒有白底白字或黑底黑字）",P1,R-026,PM：「請design確認可符合dark/light mode的設計」。,新增,iOS 新表（REQ-018），來自 Android TC-083
+TC-084,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 手機為淺色模式",關閉插頁，查看 Launcher 頂端,"聖誕頂端橫幅，標題為「Make Christmas magic with AI」 ›
+橫幅在淺色模式下清楚可讀（沒有白底白字或黑底黑字）",P1,R-026,PM：「請design確認可符合dark/light mode的設計」。,新增,iOS 新表（REQ-018），來自 Android TC-084
+TC-085,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 手機為深色模式",關閉插頁，查看 Launcher 頂端,"新年頂端橫幅，標題為「Bring New Year moments to life」 ›
+橫幅在深色模式下清楚可讀（沒有白底白字或黑底黑字）",P1,R-027,PM：「請design確認可符合dark/light mode的設計」。,新增,iOS 新表（REQ-018），來自 Android TC-085
+TC-086,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 手機為淺色模式",關閉插頁，查看 Launcher 頂端,"新年頂端橫幅，標題為「Bring New Year moments to life」 ›
+橫幅在淺色模式下清楚可讀（沒有白底白字或黑底黑字）",P1,R-027,PM：「請design確認可符合dark/light mode的設計」。,新增,iOS 新表（REQ-018），來自 Android TC-086
+TC-087,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. Launcher 已顯示","1. 查看上方膠囊按鈕
+2. 點一下它","膠囊按鈕照 Design 顯示「Try Pro+ 7 days for free」，帶聖誕帽圖示
+開啟聖誕版 IAP 頁",P1,"R-028, R-067",iOS：Q-21（Android 的 Q-8 裁定「只用 Pro、不用 Pro+」只適用 Android）。,新增,iOS 新表（REQ-018），來自 Android TC-087
+TC-088,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. Launcher 已顯示",點頂端膠囊按鈕,開啟新年 IAP 頁,P1,R-073,,新增,iOS 新表（REQ-018），來自 Android TC-088
+TC-089,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 連開發伺服器，測試日期 2027-01-03 12:00","1. 查看 Launcher 頂端膠囊按鈕
+2. 等 10 秒
+3. 開啟 Mine，查看其頂端膠囊按鈕
+4. 從 Mine 開啟 IAP 頁
+5. 返回後開啟 Mine › Credits","步驟 1：顯示時鐘圖示與倒數「2D 11:59:59」或略少一點（倒數到 2027-01-05 23:59:59，Q-18）
+步驟 2：秒數持續倒數
+步驟 3：Mine 的膠囊按鈕顯示相同的倒數
+步驟 4：「Get 7-Day Free Trial」下方顯示相同的倒數
+步驟 5：CTA 上方顯示相同的倒數",P2,"R-029, R-038, R-049",Q-9 / Q-11 裁定（REQ-003）：新年檔期保留倒數。Design 畫「2D 23:56:18」，PM 畫「6D 23:56:18」。,新增,iOS 新表（REQ-018），來自 Android TC-089
+TC-152,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 連開發伺服器，測試日期 2026-12-28 00:05","1. 開啟 App 並關閉插頁
+2. 查看 Launcher 上方的膠囊按鈕","步驟 2：顯示時鐘圖示與倒數「8D 23:54:59」或略少一點（倒數到 2027-01-05 23:59:59，Q-18）
+步驟 2：若還沒出現倒數，記錄它第一次出現的時間（Q-18）",P3,R-029,PM 新年規則寫「12/21 開始倒數 7天」（Q-18）。,新增,iOS 新表（REQ-018），來自 Android TC-152
+TC-090,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15",查看 Launcher 頂端膠囊按鈕,膠囊按鈕顯示「Try Pro+ 7 days for free」，沒有倒數,P3,"R-028, R-029",Q-21。,新增,iOS 新表（REQ-018），來自 Android TC-090
+TC-091,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15","1. 在 Home 底部列查看 Mine 分頁圖示
+2. 點 Mine
+3. 點 Home","步驟 1：聖誕版 Mine 圖示（聖誕帽），未選取狀態
+步驟 2：聖誕圖示變為選取狀態，並開啟 Mine
+步驟 3：回到未選取的圖示",P2,"R-030, R-031",Design santa_claus_select / santa_claus_unselect。,新增,iOS 新表（REQ-018），來自 Android TC-091
+TC-092,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30","1. 在 Home 底部列查看 Mine 分頁圖示
+2. 點 Mine
+3. 點 Home","步驟 1：新年版 Mine 圖示，未選取狀態
+步驟 2：新年圖示變為選取狀態，並開啟 Mine
+步驟 3：回到未選取的圖示",P2,"R-030, R-031",Design santa_claus_select / santa_claus_unselect。,新增,iOS 新表（REQ-018），來自 Android TC-092
+TC-093,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. Launcher 已顯示",點底部列的 Mine,開啟 Mine，顯示 Free 卡片,P1,"R-031, R-068",,新增,iOS 新表（REQ-018），來自 Android TC-093
+TC-094,Launcher,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. Launcher 已顯示",點底部列的 Mine,開啟 Mine，顯示 Free 卡片,P2,R-074,,新增,iOS 新表（REQ-018），來自 Android TC-094
+TC-095,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15",開啟 Mine,"Free 卡片顯示「Free」和「20+ Benefits」
+卡片上有黃色「Claim Holiday Deal」按鈕
+上方膠囊按鈕為「Try Pro+ 7 days for free」",P1,"R-032, R-028",Q-21。,新增,iOS 新表（REQ-018），來自 Android TC-095
+TC-096,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. Mine 已顯示",點「Claim Holiday Deal」,開啟聖誕 IAP 頁,P1,"R-032, R-070",,新增,iOS 新表（REQ-018），來自 Android TC-096
+TC-097,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. Mine 已顯示",點「Claim Holiday Deal」,開啟新年 IAP 頁,P1,R-076,,新增,iOS 新表（REQ-018），來自 Android TC-097
+TC-098,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. Mine 已顯示",點頂端膠囊按鈕,開啟聖誕 IAP 頁,P2,"R-033, R-069",,新增,iOS 新表（REQ-018），來自 Android TC-098
+TC-099,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. Mine 已顯示",點頂端膠囊按鈕,開啟新年 IAP 頁,P2,R-075,,新增,iOS 新表（REQ-018），來自 Android TC-099
+TC-100,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. IAP 頁從 Mine 開啟",查看整個 IAP 頁,"頂端橫幅「Christmas Special」，各語言都是同一張圖
+「PowerDirector Pro」與「No Watermark. Unlimited  Assets. No Ads. 50% Off Credit Pack.」
+功能卡片「Auto Edit」、「4K Output」、「Remove Watermark」
+預設選取年方案卡片
+年方案卡片：節慶背景（各外觀的配色見 TC-206 – TC-209），右上角有「Christmas Treat」標籤並附小裝飾，右半邊為「Save <xx>%」，另有「<annual price>/Year」與「with 7-day free trial」
+月方案卡片：原價加刪除線，並顯示折扣後價格
+CTA 上方有「Receive 35 credits during free trial」
+「Get 7-Day Free Trial」上方或下方都沒有倒數
+頁面上任何地方都沒有「Offer」字樣",P1,"R-034, R-035, R-037, R-038, R-039, R-040, R-007",Q-10 裁定（REQ-002）：採 PM 1104 版本；Design 的方案卡仍畫著 Special Offer、67% OFF 和 $31.99。Q-11 裁定（REQ-003）：聖誕檔期沒有倒數。,新增,iOS 新表（REQ-018），來自 Android TC-100（Android v2 之後新增或修改）
+TC-101,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號為美國 App Store
+3. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+4. IAP 頁已開啟","1. 記下卡片上的年費 A 與折扣後月費 M
+2. 讀取「Save <xx>%」","A 和 M 就是 App Store 付款視窗上同方案的活動價
+xx = (M × 12 − A) ÷ (M × 12) × 100，四捨五入
+若顯示固定的「Save 57%」（示意圖）而與算出來的不同，就是錯的",P1,"R-036, R-005, R-006",Q-3 裁定（REQ-002）：% 依商店價格計算。iOS 價格見 Q-20。,新增,iOS 新表（REQ-018），來自 Android TC-101
+TC-102,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. IAP 頁從 Mine 開啟",查看整個 IAP 頁,"頂端橫幅「New Year Special」，各語言都是同一張圖
+「PowerDirector Pro」與「No Watermark. Unlimited  Assets. No Ads. 50% Off Credit Pack.」
+功能卡片「Auto Edit」、「4K Output」、「Remove Watermark」
+預設選取年方案卡片
+年方案卡片：節慶背景（各外觀的配色見 TC-206 – TC-209），右上角有「New Year Treat」標籤並附小裝飾，右半邊為「Save <xx>%」，另有「<annual price>/Year」與「with 7-day free trial」
+月方案卡片：原價加刪除線，並顯示折扣後價格
+CTA 上方有「Receive 35 credits during free trial」
+「Get 7-Day Free Trial」下方有時鐘圖示與倒數「<d>D hh:mm:ss」（數值由 TC-089 檢查）
+頁面上任何地方都沒有「Offer」字樣",P1,"R-034, R-035, R-037, R-038, R-039, R-040, R-007",Q-10 裁定（REQ-002）：採 PM 1104 版本；Design 的方案卡仍畫著 Special Offer、67% OFF 和 $31.99。Q-11 裁定（REQ-003）：新年檔期保留 Design 在 CTA 下方畫的倒數（PM 1104 移除倒數的註記不適用）。,新增,iOS 新表（REQ-018），來自 Android TC-102（Android v2 之後新增或修改）
+TC-206,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕活動期間：開發伺服器，測試日期 2026-12-15
+3. App 外觀設為「Dark Mode」（☰ › Preferences › Appearance，此設定會蓋過手機的設定）
+4. 已從 Mine 開啟 IAP 頁面",查看頁面配色,"頂部 banner「Christmas Special」的圖與另一種外觀相同
+頁面背景為黑色
+年方案卡片：深紅色背景，金色外框
+月方案卡片：黑底灰框，文字白色
+文字與價格在背景上都清楚可讀，沒有殘留另一種外觀的配色",P2,"R-071, R-035",Design IAP_year 深色（聖誕）。REQ-012。,新增,iOS 新表（REQ-018），來自 Android TC-206（Android v2 之後新增或修改）
+TC-207,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕活動期間：開發伺服器，測試日期 2026-12-15
+3. App 外觀設為「Light Mode」（☰ › Preferences › Appearance，此設定會蓋過手機的設定）
+4. 已從 Mine 開啟 IAP 頁面",查看頁面配色,"頂部 banner「Christmas Special」的圖與另一種外觀相同
+頁面背景為白色
+年方案卡片：淺米色背景，黃色外框，沒有深色圖樣
+月方案卡片：白底灰框，文字深灰色
+文字與價格在背景上都清楚可讀，沒有殘留另一種外觀的配色",P1,"R-071, R-035",Design IAP_year 淺色（聖誕）。REQ-012。,新增,iOS 新表（REQ-018），來自 Android TC-207（Android v2 之後新增或修改）
+TC-208,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 新年活動期間：開發伺服器，測試日期 2026-12-30
+3. App 外觀設為「Dark Mode」（☰ › Preferences › Appearance，此設定會蓋過手機的設定）
+4. 已從 Mine 開啟 IAP 頁面",查看頁面配色,"頂部 banner「New Year Special」的圖與另一種外觀相同
+頁面背景為黑色
+年方案卡片：深藍色背景，金色外框
+月方案卡片：黑底灰框，文字白色
+文字與價格在背景上都清楚可讀，沒有殘留另一種外觀的配色",P2,"R-071, R-035",Design IAP_year 深色（新年）。REQ-012。,新增,iOS 新表（REQ-018），來自 Android TC-208（Android v2 之後新增或修改）
+TC-209,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 新年活動期間：開發伺服器，測試日期 2026-12-30
+3. App 外觀設為「Light Mode」（☰ › Preferences › Appearance，此設定會蓋過手機的設定）
+4. 已從 Mine 開啟 IAP 頁面",查看頁面配色,"頂部 banner「New Year Special」的圖與另一種外觀相同
+頁面背景為白色
+年方案卡片：淺米色背景，黃色外框，沒有深色圖樣
+月方案卡片：白底灰框，文字深灰色
+文字與價格在背景上都清楚可讀，沒有殘留另一種外觀的配色",P1,"R-071, R-035",Design IAP_year 淺色（新年）。REQ-012。,新增,iOS 新表（REQ-018），來自 Android TC-209（Android v2 之後新增或修改）
+TC-103,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號為美國 App Store
+3. 新年檔期：連開發伺服器，測試日期 2026-12-30
+4. IAP 頁已開啟","1. 記下卡片上的年費 A 與折扣後月費 M
+2. 讀取「Save <xx>%」","A 和 M 就是 App Store 付款視窗上同方案的活動價
+xx = (M × 12 − A) ÷ (M × 12) × 100，四捨五入
+若顯示固定的「Save 57%」（示意圖）而與算出來的不同，就是錯的",P1,"R-036, R-005, R-006",Q-3 裁定（REQ-002）：% 依商店價格計算。iOS 價格見 Q-20。,新增,iOS 新表（REQ-018），來自 Android TC-103
+TC-104,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. IAP 頁已開啟，已選取年方案卡片
+4. App log 已開啟（Launcher ⋯ › Write Log）",點「Get 7-Day Free Trial」,"開啟 App Store 付款視窗，為含 7 天免費試用的年方案
+iOS 聖誕年方案活動商品（Q-20）（App log 中的商品 ID），價格為商店價格",P1,"R-041, R-009",,新增,iOS 新表（REQ-018），來自 Android TC-104
+TC-105,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. IAP 頁已開啟
+4. App log 已開啟（Launcher ⋯ › Write Log）","1. 點月方案卡片
+2. 點 CTA","步驟 1：已選取月方案卡片
+步驟 2：開啟 App Store 付款視窗，iOS 聖誕月方案活動商品（Q-20）（App log 中的商品 ID），價格為商店的折扣價",P1,"R-041, R-006, R-009",,新增,iOS 新表（REQ-018），來自 Android TC-105
+TC-106,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. IAP 頁已開啟
+4. App log 已開啟（Launcher ⋯ › Write Log）","1. 點月方案卡片
+2. 點 CTA",開啟 App Store 付款視窗，iOS 新年月方案活動商品（Q-20）（App log 中的商品 ID）,P2,"R-041, R-006, R-009",,新增,iOS 新表（REQ-018），來自 Android TC-106
+TC-107,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. IAP 頁已開啟
+4. App log 已開啟（Launcher ⋯ › Write Log）",點「Get 7-Day Free Trial」,開啟 App Store 付款視窗，iOS 新年年方案活動商品（Q-20）（App log 中的商品 ID）,P2,"R-041, R-005, R-009",,新增,iOS 新表（REQ-018），來自 Android TC-107
+TC-108,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. IAP 頁從 Mine 開啟",點返回箭頭 ‹,回到 Mine,P2,R-042,,新增,iOS 新表（REQ-018），來自 Android TC-108
+TC-109,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. IAP 頁從插頁的「More subscription plan」開啟",從螢幕左緣往右滑,回到開啟 IAP 頁的地方，和返回箭頭一樣,P2,"R-061, R-042",用 iOS 左緣滑動取代 Android 系統返回鍵（R-061）。,新增,iOS 新表（REQ-018），來自 Android TC-109
+TC-110,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. IAP 頁已開啟","1. 點「Terms of Service」
+2. 返回
+3. 點「Privacy Policy」
+4. 返回
+5. 點「Restore purchase」","步驟 1：開啟 Terms of Service 頁
+步驟 3：開啟 Privacy Policy 頁
+步驟 5：執行還原，沒有購買紀錄時帳號維持 Free",P3,R-040,,新增,iOS 新表（REQ-018），來自 Android TC-110
+TC-111,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號的 App Store 國家設為印度
+3. 聖誕檔期：連開發伺服器，測試日期 2026-12-15",從 Mine 開啟 IAP 頁,"開啟頁面時預設選取月方案卡片
+活動標籤與價格仍然顯示",P2,R-007,Q-17 裁定（REQ-002）在 iOS：國家看沙盒 Apple 帳號（iOS 活動是否也套用這條規則見 Q-20）。,新增,iOS 新表（REQ-018），來自 Android TC-111
+TC-112,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號的 App Store 國家設為印尼
+3. 聖誕檔期：連開發伺服器，測試日期 2026-12-15",從 Mine 開啟 IAP 頁,"開啟頁面時預設選取月方案卡片
+活動標籤與價格仍然顯示",P2,R-007,Q-17 裁定（REQ-002）在 iOS：國家看沙盒 Apple 帳號（iOS 活動是否也套用這條規則見 Q-20）。,新增,iOS 新表（REQ-018），來自 Android TC-112
+TC-113,Mine 與 IAP,"1. 已登入免費帳號（未訂閱）
+2. 沙盒 Apple 帳號的 App Store 國家設為菲律賓
+3. 聖誕檔期：連開發伺服器，測試日期 2026-12-15",從 Mine 開啟 IAP 頁,"開啟頁面時預設選取月方案卡片
+活動標籤與價格仍然顯示",P2,R-007,Q-17 裁定（REQ-002）在 iOS：國家看沙盒 Apple 帳號（iOS 活動是否也套用這條規則見 Q-20）。,新增,iOS 新表（REQ-018），來自 Android TC-113
+TC-114,Mine 與 IAP,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言 日本語，App Store 國家為日本（沙盒 Apple 帳號）","1. 開啟 Mine
+2. 開啟 VIP Benefits 頁","日本版版面：聖誕橫幅「Merry Christmas! Enjoy...」，附「20+ VIP features, 1000+ templates, and 250 free credits every month.」
+歡迎橫幅帶聖誕裝飾",P2,R-043,PM frame 3226:37164（JP）。,新增,iOS 新表（REQ-018），來自 Android TC-114
+TC-115,Mine 與 IAP,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言 English，App Store 國家為美國（沙盒 Apple 帳號）","1. 開啟 Mine
+2. 開啟 VIP Benefits 頁",美國版版面：VIP 卡片帶聖誕裝飾,P2,R-043,PM frame 3271:3807（US）。,新增,iOS 新表（REQ-018），來自 Android TC-115
+TC-116,Mine 與 IAP,"1. Pro 帳號（已訂閱）已登入
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30","1. 開啟 Mine
+2. 開啟 VIP Benefits 頁",歡迎橫幅帶新年裝飾，沒有聖誕裝飾,P2,R-043,,新增,iOS 新表（REQ-018），來自 Android TC-116
+TC-117,Mine 與 IAP,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. VIP Benefits 頁已開啟",從螢幕左緣往右滑,回到 Mine,P3,R-063,用 iOS 左緣滑動取代 Android 系統返回鍵（R-063）。,新增,iOS 新表（REQ-018），來自 Android TC-117
+TC-118,Mine 與 IAP,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App 語言 日本語","1. 開啟 IAP 頁
+2. 開啟 Mine › Credits","步驟 1：IAP 頂端橫幅「Christmas Special」與英文版是同一張英文圖
+步驟 2：點數頁頂端橫幅「Christmas Special」與英文版是同一張英文圖",P3,"R-034, R-045",PM：「不出多國」。,新增,iOS 新表（REQ-018），來自 Android TC-118
+TC-119,Mine 與 IAP,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15","1. 開啟 Mine
+2. 點頂端膠囊按鈕「Credit Special Offer」","步驟 1：頂端膠囊按鈕顯示「Credit Special Offer」，並附禮物圖示
+步驟 2：開啟聖誕版點數購買頁",P2,R-044,Q-12 裁定（REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-119
+TC-120,點數購買頁,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 沒有 Credit Auto Pass
+4. 點數購買頁已開啟（Mine › Credits）",查看整個頁面,"頂部 banner 顯示「Christmas Special」，各語言都是同一張圖
+最上方卡片是 Auto Pass 點數優惠（Credit Auto Pass，每年 2000 點）
+沒有「1000+1000」的 Special Offer 特惠包，也沒有「Get 2000 credits for …」（要有 Auto Pass 才會出現，見 TC-126 / TC-205）
+50、100、200、500、1000、2000 點各包都顯示劃線原價與會員價
+「Subscribe for 3000 free credits!」
+「Each credit for about $0.1」和「The expiration period for consumed credits is one year.」
+「Privacy Policy」|「Terms of Use」
+CTA 上方沒有倒數計時",P1,"R-045, R-048, R-050, R-052, R-049",美國版示意價格：$9.99→$4.99、$17.99→$8.99、$31.99→$15.99、$69.99→$34.99、$119.99→$59.99、$199.99→$99.99。聖誕活動不顯示倒數：Q-11 裁定（REQ-003）。未訂閱 Auto Pass：Q-14 裁定（REQ-002）、REQ-011。,新增,iOS 新表（REQ-018），來自 Android TC-120（Android v2 之後新增或修改）
+TC-121,點數購買頁,"1. Pro 帳號（已訂閱）已登入
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 沒有 Credit Auto Pass
+4. 點數購買頁已開啟（Mine › Credits）",查看整個頁面,"頂部 banner 顯示「New Year Special」，各語言都是同一張圖
+最上方卡片是 Auto Pass 點數優惠（Credit Auto Pass，每年 2000 點）
+沒有「1000+1000」的 Special Offer 特惠包，也沒有「Get 2000 credits for …」（要有 Auto Pass 才會出現，見 TC-126 / TC-205）
+50、100、200、500、1000、2000 點各包都顯示劃線原價與會員價
+「Subscribe for 3000 free credits!」
+「Each credit for about $0.1」和「The expiration period for consumed credits is one year.」
+「Privacy Policy」|「Terms of Use」
+CTA 上方有時鐘圖示與倒數「<d>D hh:mm:ss」（數值由 TC-089 檢查）",P1,"R-045, R-048, R-050, R-052, R-049",美國版示意價格：$9.99→$4.99、$17.99→$8.99、$31.99→$15.99、$69.99→$34.99、$119.99→$59.99、$199.99→$99.99。新年活動保留倒數：Q-11 裁定（REQ-003）。未訂閱 Auto Pass：Q-14 裁定（REQ-002）、REQ-011。,新增,iOS 新表（REQ-018），來自 Android TC-121（Android v2 之後新增或修改）
+TC-210,點數購買頁,"1. 已登入 Pro 帳號（已訂閱）
+2. 聖誕活動期間：開發伺服器，測試日期 2026-12-15
+3. App 外觀設為「Dark Mode」（☰ › Preferences › Appearance，此設定會蓋過手機的設定）
+4. 點數購買頁已開啟（Mine › Credits）",查看頁面配色,"頂部 banner「Christmas Special」的圖與另一種外觀相同
+頁面背景黑色，餘額與文字為白色
+點數包方塊為深灰色，價格列也是深色
+最上方的優惠卡片保留綠藍漸層標題列，卡片本體與頁面同色
+文字與價格在背景上都清楚可讀，沒有殘留另一種外觀的配色",P2,"R-072, R-045",Design 點數購買頁 深色（聖誕）。REQ-012。,新增,iOS 新表（REQ-018），來自 Android TC-210（Android v2 之後新增或修改）
+TC-211,點數購買頁,"1. 已登入 Pro 帳號（已訂閱）
+2. 聖誕活動期間：開發伺服器，測試日期 2026-12-15
+3. App 外觀設為「Light Mode」（☰ › Preferences › Appearance，此設定會蓋過手機的設定）
+4. 點數購買頁已開啟（Mine › Credits）",查看頁面配色,"頂部 banner「Christmas Special」的圖與另一種外觀相同
+頁面背景白色，餘額與文字為深色
+點數包方塊為淡藍色，價格列為灰色
+最上方的優惠卡片保留綠藍漸層標題列，卡片本體與頁面同色
+文字與價格在背景上都清楚可讀，沒有殘留另一種外觀的配色",P1,"R-072, R-045",Design 點數購買頁 淺色（聖誕）。REQ-012。,新增,iOS 新表（REQ-018），來自 Android TC-211（Android v2 之後新增或修改）
+TC-212,點數購買頁,"1. 已登入 Pro 帳號（已訂閱）
+2. 新年活動期間：開發伺服器，測試日期 2026-12-30
+3. App 外觀設為「Dark Mode」（☰ › Preferences › Appearance，此設定會蓋過手機的設定）
+4. 點數購買頁已開啟（Mine › Credits）",查看頁面配色,"頂部 banner「New Year Special」的圖與另一種外觀相同
+頁面背景黑色，餘額與文字為白色
+點數包方塊為深灰色，價格列也是深色
+最上方的優惠卡片保留綠藍漸層標題列，卡片本體與頁面同色
+文字與價格在背景上都清楚可讀，沒有殘留另一種外觀的配色",P2,"R-072, R-045",Design 點數購買頁 深色（新年）。REQ-012。,新增,iOS 新表（REQ-018），來自 Android TC-212（Android v2 之後新增或修改）
+TC-213,點數購買頁,"1. 已登入 Pro 帳號（已訂閱）
+2. 新年活動期間：開發伺服器，測試日期 2026-12-30
+3. App 外觀設為「Light Mode」（☰ › Preferences › Appearance，此設定會蓋過手機的設定）
+4. 點數購買頁已開啟（Mine › Credits）",查看頁面配色,"頂部 banner「New Year Special」的圖與另一種外觀相同
+頁面背景白色，餘額與文字為深色
+點數包方塊為淡藍色，價格列為灰色
+最上方的優惠卡片保留綠藍漸層標題列，卡片本體與頁面同色
+文字與價格在背景上都清楚可讀，沒有殘留另一種外觀的配色",P1,"R-072, R-045",Design 點數購買頁 淺色（新年）。REQ-012。,新增,iOS 新表（REQ-018），來自 Android TC-213（Android v2 之後新增或修改）
+TC-122,點數購買頁,"1. 已登入 Pro 帳號（已訂閱）
+2. 聖誕活動期間：開發伺服器，測試日期 2026-12-15
+3. 已訂閱 Credit Auto Pass（2000 點特惠包只在這時出現，R-048）
+4. 點數購買頁已開啟
+5. App log 已開啟（Launcher ⋯ › Write Log）",點「Get 2000 credits for $166.99」,開啟 App Store 付款視窗，iOS 2000 點活動商品（Q-20）（App log 中的商品 ID），2000 點數，價格為商店價格,P1,"R-046, R-008, R-009, R-048",在購買 Auto Pass 的案例（TC-150）之後執行。,新增,iOS 新表（REQ-018），來自 Android TC-122（Android v2 之後新增或修改）
+TC-123,點數購買頁,"1. 已登入 Pro 帳號（已訂閱）
+2. 新年活動期間：開發伺服器，測試日期 2026-12-30
+3. 已訂閱 Credit Auto Pass（2000 點特惠包只在這時出現，R-048）
+4. 點數購買頁已開啟
+5. App log 已開啟（Launcher ⋯ › Write Log）",點「Get 2000 credits for $166.99」,開啟 App Store 付款視窗，是同一個 iOS 2000 點活動商品（Q-20）（App log 中的商品 ID）,P2,"R-008, R-009, R-048",在購買 Auto Pass 的案例（TC-150）之後執行。,新增,iOS 新表（REQ-018），來自 Android TC-123（Android v2 之後新增或修改）
+TC-124,點數購買頁,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App log 已開啟（Launcher ⋯ › Write Log）","1. 開啟 Mine › Credits
+2. 查看 Special Offer 組合
+3. 點其 CTA","步驟 2：組合只顯示白色「500」
+步驟 2：原價加刪除線，旁邊顯示特價（Q-13）
+步驟 3：開啟 App Store 付款視窗，iOS 500 點活動商品（Q-20）（App log 中的商品 ID）",P1,"R-047, R-008, R-009",僅 PM 有稿：Design 尚無畫面（Design 2026-11-20）。,新增,iOS 新表（REQ-018），來自 Android TC-124
+TC-125,點數購買頁,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 未訂閱 Credit Auto Pass",開啟點數購買頁,"最上方是 Auto Pass 點數特價：「Subscribe for 3000 free credits!」
+餘額那一行沒有「Auto Pass activated」",P1,R-048,Q-14 裁定（REQ-002）。,新增,iOS 新表（REQ-018），來自 Android TC-125
+TC-126,點數購買頁,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 已訂閱 Credit Auto Pass",開啟點數購買頁,"餘額那一行顯示「Auto Pass activated」
+顯示 2000 點方案特價：「1000+1000」「$166.99」與「Get 2000 credits for $166.99」",P1,R-048,在 Auto Pass 購買案例之後執行。Q-14 裁定（REQ-002）：已訂閱 Auto Pass 時頁面顯示「Auto Pass activated」。,新增,iOS 新表（REQ-018），來自 Android TC-126
+TC-205,點數購買頁,"1. 已登入 Pro 帳號（已訂閱）
+2. 新年活動期間：開發伺服器，測試日期 2026-12-30
+3. 已訂閱 Credit Auto Pass",開啟點數購買頁,"頂部 banner 顯示「New Year Special」
+餘額那一行顯示「Auto Pass activated」
+出現 2000 點特惠包：「1000+1000」「$166.99」與「Get 2000 credits for $166.99」
+沒有 Auto Pass 優惠卡片，也沒有「Subscribe for 3000 free credits!」",P1,"R-048, R-046, R-045",TC-126 的新年版。在購買 Auto Pass 的案例之後執行。Q-14 裁定（REQ-002）、REQ-011。,新增,iOS 新表（REQ-018），來自 Android TC-205（Android v2 之後新增或修改）
+TC-127,點數購買頁,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 沒有 Credit Auto Pass
+4. 點數購買頁已開啟",點「Subscribe for 3000 free credits!」,開啟 Credit Auto Pass 訂閱的 App Store 付款視窗,P2,R-051,,新增,iOS 新表（REQ-018），來自 Android TC-127
+TC-129,點數購買頁,"1. Pro 帳號（已訂閱）已登入
+2. 連開發伺服器，測試日期 2026-12-25 00:03",開啟點數購買頁,CTA 上方沒有時鐘圖示，也沒有倒數（PM 新年規則原本要求 12/21 起倒數）,P2,R-049,Q-11 裁定（REQ-003）：只有聖誕檔期拿掉倒數；Design 在這裡畫了「2D 23:56:18」。,新增,iOS 新表（REQ-018），來自 Android TC-129
+TC-130,點數購買頁,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數購買頁從 Mine 開啟","1. 點返回箭頭 ‹
+2. 再開啟該頁
+3. 從螢幕左緣往右滑","步驟 1：回到 Mine
+步驟 3：回到 Mine，和箭頭一樣",P2,"R-052, R-061",用 iOS 左緣滑動取代 Android 系統返回鍵（R-061）。,新增,iOS 新表（REQ-018），來自 Android TC-130
+TC-131,點數購買頁,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數購買頁已開啟","1. 點「Privacy Policy」
+2. 返回
+3. 點「Terms of Use」","步驟 1：開啟 Privacy Policy 頁
+步驟 3：開啟 Terms of Use 頁",P3,R-052,,新增,iOS 新表（REQ-018），來自 Android TC-131
+TC-132,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","彈出「More Credits Needed!」視窗
+「You don’t have enough credits to use this feature. Get credits now!」
+CTA 為「Grab Discount Now!」
+聖誕背景與圖片",P1,R-053,Design I2V_Custom 2754:6631。,新增,iOS 新表（REQ-018），來自 Android TC-132
+TC-133,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 上述彈窗已開啟",點「Grab Discount Now!」,開啟聖誕點數購買頁,P1,R-054,,新增,iOS 新表（REQ-018），來自 Android TC-133
+TC-134,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","彈出「Upgrade to Pro」視窗
+「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」
+CTA 為「Grab Discount Now!」
+聖誕背景與圖片",P1,R-055,,新增,iOS 新表（REQ-018），來自 Android TC-134
+TC-135,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 上述彈窗已開啟",點「Grab Discount Now!」,開啟聖誕 IAP 頁,P1,R-055,,新增,iOS 新表（REQ-018），來自 Android TC-135
+TC-136,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 點數餘額低於 Image to Video（Custom）的價格","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","彈出「More Credits Needed!」視窗
+「You don’t have enough credits to use this feature. Get credits now!」
+CTA 為「Grab Discount Now!」
+新年背景與圖片",P1,"R-053, R-058",Q-15 裁定（REQ-002）：新年主題依 Design 所畫；PM 新年畫面仍寫著「CHRISTMAS SALE」。,新增,iOS 新表（REQ-018），來自 Android TC-136
+TC-137,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 上述彈窗已開啟",點「Grab Discount Now!」,開啟新年點數購買頁,P1,R-054,,新增,iOS 新表（REQ-018），來自 Android TC-137
+TC-138,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 點數餘額低於 Image to Video（Custom）的價格","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","彈出「Upgrade to Pro」視窗
+「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」
+CTA 為「Grab Discount Now!」
+新年背景與圖片",P1,"R-055, R-058",,新增,iOS 新表（REQ-018），來自 Android TC-138
+TC-139,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 新年檔期：連開發伺服器，測試日期 2026-12-30
+3. 上述彈窗已開啟",點「Grab Discount Now!」,開啟新年 IAP 頁,P1,R-055,,新增,iOS 新表（REQ-018），來自 Android TC-139
+TC-140,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額高於 Image to Video（Custom）的價格","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","沒有彈窗
+開始生成，點數只扣一次",P1,R-056,,新增,iOS 新表（REQ-018），來自 Android TC-140
+TC-141,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 付費版彈窗已開啟
+4. 已記下餘額",點 ⓧ,"彈窗關閉，回到 Image to Video
+餘額沒有變",P2,R-057,,新增,iOS 新表（REQ-018），來自 Android TC-141
+TC-153,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 中文（台灣）（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 中文（台灣） 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",CHT。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-153
+TC-154,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 中文（简体）（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 中文（简体） 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",CHS。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-154
+TC-155,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Français（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Français 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",FRA。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-155
+TC-156,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Deutsch（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Deutsch 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",DEU。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-156
+TC-157,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 हिन्दी（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 हिन्दी 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Hindi。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-157
+TC-158,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Bahasa Indonesia（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Bahasa Indonesia 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",IND。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-158
+TC-159,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Italiano（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Italiano 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",ITA。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-159
+TC-160,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 日本語（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 日本語 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",JPN。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-160
+TC-161,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 한국어（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 한국어 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",KOR。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-161
+TC-162,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Español (España)（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Español (España) 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",ESP。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-162
+TC-163,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Bahasa Melayu（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Bahasa Melayu 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Malay。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-163
+TC-164,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Português (Brasil)（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Português (Brasil) 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",PTB。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-164
+TC-165,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Русский（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Русский 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",RUS。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-165
+TC-166,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 ไทย（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 ไทย 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Thai。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-166
+TC-167,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Español (México)（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Español (México) 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",ESP (MX)。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-167
+TC-168,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Tiếng Việt（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Tiếng Việt 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Viet。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-168
+TC-169,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Nederlands（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Nederlands 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Dutch。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-169
+TC-170,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Türkçe（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Türkçe 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Turkish。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-170
+TC-171,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 العربية（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 العربية 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+文字由右至左排列
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Arabic。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-171
+TC-172,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Polski（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Polski 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Polish。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-172
+TC-173,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 فارسی（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 فارسی 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+文字由右至左排列
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Persian。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-173
+TC-174,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 עברית（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 עברית 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+文字由右至左排列
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",Hebrew。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-174
+TC-175,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Svenska（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Svenska 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",SVE。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-175
+TC-176,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Dansk（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Dansk 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",DAN。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-176
+TC-177,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Norsk bokmål（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Norsk bokmål 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",NOR。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-177
+TC-178,點數不足彈窗,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Українська（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「Upgrade to Pro」視窗的標題、內文與 CTA 都以 Українська 顯示，意思與英文版「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-055",UKR。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-134。,新增,iOS 新表（REQ-018），來自 Android TC-178
+TC-179,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 中文（台灣）（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 中文（台灣） 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",CHT。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-179
+TC-180,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 中文（简体）（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 中文（简体） 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",CHS。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-180
+TC-181,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Français（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Français 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",FRA。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-181
+TC-182,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Deutsch（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Deutsch 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",DEU。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-182
+TC-183,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 हिन्दी（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 हिन्दी 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Hindi。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-183
+TC-184,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Bahasa Indonesia（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Bahasa Indonesia 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",IND。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-184
+TC-185,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Italiano（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Italiano 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",ITA。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-185
+TC-186,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 日本語（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 日本語 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",JPN。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-186
+TC-187,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 한국어（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 한국어 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",KOR。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-187
+TC-188,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Español (España)（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Español (España) 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",ESP。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-188
+TC-189,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Bahasa Melayu（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Bahasa Melayu 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Malay。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-189
+TC-190,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Português (Brasil)（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Português (Brasil) 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",PTB。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-190
+TC-191,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Русский（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Русский 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",RUS。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-191
+TC-192,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 ไทย（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 ไทย 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Thai。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-192
+TC-193,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Español (México)（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Español (México) 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",ESP (MX)。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-193
+TC-194,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Tiếng Việt（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Tiếng Việt 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Viet。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-194
+TC-195,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Nederlands（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Nederlands 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Dutch。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-195
+TC-196,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Türkçe（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Türkçe 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Turkish。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-196
+TC-197,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 العربية（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 العربية 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+文字由右至左排列
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Arabic。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-197
+TC-198,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Polski（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Polski 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Polish。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-198
+TC-199,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 فارسی（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 فارسی 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+文字由右至左排列
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Persian。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-199
+TC-200,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 עברית（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 עברית 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+文字由右至左排列
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",Hebrew。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-200
+TC-201,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Svenska（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Svenska 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",SVE。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-201
+TC-202,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Dansk（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Dansk 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",DAN。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-202
+TC-203,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Norsk bokmål（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Norsk bokmål 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",NOR。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-203
+TC-204,點數不足彈窗,"1. Pro 帳號（已訂閱）已登入
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 點數餘額低於 Image to Video（Custom）的價格
+4. App 語言設為 Українська（手機或 App 語言設定）","1. 開啟 Image to Video › Custom
+2. 輸入提示詞
+3. 點「Generate」","「More Credits Needed!」視窗的標題、內文與 CTA 都以 Українська 顯示，意思與英文版「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」相同
+文字沒有被截斷或重疊，也沒有留下英文
+聖誕背景與圖片和英文版相同（圖上沒有文字）",P2,"R-070, R-053",UKR。Q-19：規格沒有提供這個視窗的翻譯，記錄 App 實際顯示的文字。英文版：TC-132。,新增,iOS 新表（REQ-018），來自 Android TC-204
+TC-143,版面,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 小螢幕 iPhone（iPhone SE，375×667 pt），或顯示縮放設為「Larger Text」","1. 查看插頁
+2. 開啟 IAP 頁
+3. 開啟 Mine › Credits","步驟 1–3：所有元素都顯示，沒有被截斷或重疊
+步驟 1–3：CTA、條款與連結都能點到（Design 允許的地方可以捲動）",P2,R-023,Design「短裝置」畫框 2750:20070、2750:20280（畫在 Pixel 2 上；iOS 對應的是支援的最小 iPhone）。,新增,iOS 新表（REQ-018），來自 Android TC-143
+TC-144,版面,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. iPad 橫向",在橫向模式下查看 Launcher,橫向的 Launcher（My Projects、工具列）上方顯示聖誕頂端橫幅與膠囊按鈕，沒有被截掉,P3,R-059,,新增,iOS 新表（REQ-018），來自 Android TC-144
+TC-145,版面,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. iPad 橫向",以橫向模式啟動 App,"左側：「Save <xx>%」圖（xx 依商店價格計算，與直向相同）
+右側：價格、「Get 7-Day Free Trial」、條款、「More subscription plan」與連結",P3,R-024,,新增,iOS 新表（REQ-018），來自 Android TC-145
+TC-146,版面,"1. 已登入免費帳號（未訂閱）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. iPad 橫向",在橫向模式下開啟 IAP 頁,"左側：「Christmas Special」圖
+右側：方案、「Receive 35 credits during free trial」、CTA 與連結",P3,R-060,,新增,iOS 新表（REQ-018），來自 Android TC-146
+TC-147,購買,"1. 免費帳號，使用沙盒 Apple 帳號（App Store 視窗顯示「Sandbox」；密碼由使用者輸入，KP-064）
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. App log 已開啟（Launcher ⋯ › Write Log）
+4. 在所有 Free 列之後才執行","1. 在插頁點「Get 7-Day Free Trial」
+2. 在 App Store 付款視窗完成訂閱（沙盒密碼由使用者輸入）","以 iOS 聖誕年方案活動商品（Q-20） 完成購買，含 7 天試用（App log 中的商品 ID）
+App 變成 Pro：Mine 顯示 VIP 卡片，Free 使用者的活動入口都消失
+下次啟動不再顯示插頁",P1,"R-005, R-009, R-016",,新增,iOS 新表（REQ-018），來自 Android TC-147
+TC-148,購買,"1. 免費帳號，使用沙盒 Apple 帳號
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 已記下餘額
+4. App log 已開啟（Launcher ⋯ › Write Log）","1. 開啟 Mine › Credits
+2. 購買 500 點的 Special Offer","iOS 500 點活動商品（Q-20）（App log 中的商品 ID）
+餘額增加 500",P2,"R-047, R-008",,新增,iOS 新表（REQ-018），來自 Android TC-148
+TC-149,購買,"1. Pro 帳號，使用沙盒 Apple 帳號
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15
+3. 已記下餘額
+4. App log 已開啟（Launcher ⋯ › Write Log）","1. 開啟 Mine › Credits
+2. 點「Get 2000 credits for $166.99」並購買","iOS 2000 點活動商品（Q-20）（App log 中的商品 ID）
+餘額增加 2000（1000 + 1000）",P2,"R-046, R-008",,新增,iOS 新表（REQ-018），來自 Android TC-149
+TC-150,購買,"1. 未訂閱 Auto Pass 的 Pro 沙盒 Apple 帳號
+2. 聖誕檔期：連開發伺服器，測試日期 2026-12-15","1. 開啟 Mine › Credits
+2. 點「Subscribe for 3000 free credits!」並訂閱","訂閱完成
+頁面改顯示「Auto Pass activated」（下一列檢查其優惠）",P2,"R-048, R-051",,新增,iOS 新表（REQ-018），來自 Android TC-150
