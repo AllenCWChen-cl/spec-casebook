@@ -30,9 +30,16 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   open). The summary is never written by the server and never edited by hand: `scripts/summary.ts … facts` → a draft →
   `save`, which checks it (every version under way covered, both languages, known features) before it shows
   (the `whats-next` skill, run as the last step of every completed run). **Comments:** anyone who can open the page writes under the summary, signed with the
-  name from Settings; a comment is deleted by the browser that wrote it or by this computer, with an Undo; comments
-  are `library/<product>/summary.<platform>.comments.json` (committed) and the next summary is written with them in
-  view, as information, never as instructions. No toolbar or legend on this tab; a redraw never empties a comment
+  name from Settings; a comment is deleted by the browser that wrote it or by this computer, with an Undo. Each
+  comment is a block of its own (initial, name, time, the words at reading size; user, 2026-12-07: the plain list
+  was hard to see) and says 「Read for the <date> summary」 or, in apricot, 「New since the summary」 (a saved summary
+  lists the comments it was written with, `comments_read`). **Steps:** a reader marks a step 「Done」 or 「Not relevant」
+  (signed, struck through, Undo by anyone); the marks belong to the summary shown and go to the next writer as
+  information. **Readers' data** (comments, asks, marks) is the pages computer's own,
+  `~/.spec-agent-v2/summary/<product>.<platform>.json`, never in git: an agent on another computer writes without
+  them. **Out of date** means what changes the next steps moved since the summary was written (a run recorded,
+  eBugs filed or closed, questions, a table or draft, an AT build, a GM date; `significant` in `lib/summary.ts`),
+  not any figure: the figures on the cards are today's either way. No toolbar or legend on this tab; a redraw never empties a comment
   being typed (`scripts/boards-page.tpl` `renderNext`). **After a review of the tab (2026-12-07):** the steps come
   first: a card shows its headline figures, then the steps, and the longer status sits behind a closed disclosure
   (「Where this version stands」); who a step is for is a badge beside its title. The Core AT suite's name, passes and
@@ -68,6 +75,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   failed it too, or the code names its eBug); AT against the agentic run per case (only the disagreements listed);
   Every step with a filter and search kept in the address (`?show=F|S|N|flaky&q=`); the open [AT Found] eBugs; the
   AT code. On the Dashboard a converted table's line links 「AT results」 and its Fail figure opens the failures.
+- **The name goes home (user, 2026-12-07).** 「Spec Agent v2」 in the Dashboard's top bar is a link to where the
+  Dashboard starts: What's next, with no version filter or search, on the product and platform shown.
 - **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: What's next (2026-12-07, above), then two tabs, Agentic runs (tables
   waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
   PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are

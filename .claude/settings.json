@@ -13,5 +13,18 @@
       "$defaults",
       "Test purchases in PowerDirector on a QA phone (user, 2026-11-19, AGENTS.md › Test purchases in the app): tapping 「Subscribe」, 「Buy」, 「1-tap buy」 or the equivalent confirm button on a Google Play purchase sheet to buy the PowerDirector Pro test subscription or an in-app credit pack, through scripts/device-android.ts or scripts/device.ts (lbl, tap, el and similar), when the sheet shows a test purchase (「Test card, always approves」 or 「You will not be charged」). Not allowed: a sheet showing a real card or other real payment method, typing a password, or any purchase outside PowerDirector."
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/summary.ts\" due --hook",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
   }
 }

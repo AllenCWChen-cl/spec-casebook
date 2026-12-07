@@ -89,6 +89,9 @@ a, button, select, input, label { touch-action: manipulation }
    no table cannot be chosen), then this computer's note, Settings and the language */
 .cb-tabs { gap: 4px 8px; padding-block: 12px 4px; background: var(--panel); color: var(--ink); font: 500 var(--fs-md)/1.4 var(--body); border-bottom: 0 }
 .cb-tabs b { color: var(--ink); font-weight: 600; letter-spacing: -0.02em }
+/* the name is the way back to where the Dashboard starts, What's next (user, 2026-12-07) */
+.cb-tabs a.cb-brand { display: inline-flex; align-items: center; min-height: 32px; padding: 0 8px; margin-left: -8px; border-radius: var(--r-lg) } .cb-tabs a.cb-brand:hover { background: var(--hover) }
+@media (pointer: coarse) { .cb-tabs a.cb-brand { min-height: 44px } }
 .cb-tabs .crumb { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; max-width: 100% } /* a slash stays with the menu after it */
 .cb-tabs .sl { color: var(--slash); font-size: var(--fs-lg); line-height: 1; font-weight: 400 }
 .cb-tabs select { appearance: none; -webkit-appearance: none; field-sizing: content; height: 32px; padding: 0 28px 0 8px; border: 0; border-radius: var(--r-lg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10'/%3E%3C/svg%3E") no-repeat right 8px center; font-weight: 500; cursor: pointer; max-width: 100% }
@@ -229,20 +232,30 @@ h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03
 .steps li:last-child { border-bottom: 0; padding-bottom: 0 }
 .steps li::before { content: counter(step); display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: var(--r-pill); background: var(--sel); color: var(--ink); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums }
 .steps p { margin: 0; max-width: 76ch; text-wrap: pretty } .steps .do { font-weight: 600 } .steps .why { color: var(--muted) } .steps .go { font-size: var(--fs-sm); color: var(--muted) }
-.steps .tx { display: grid; gap: 4px } .steps .do .badge { margin-left: 4px; vertical-align: 1px; font-weight: 500 }
-.cms { list-style: none; margin: 0; padding: 0 }
-.cms li { padding: 12px 0; border-bottom: 1px solid var(--line) } .cms li:first-child { padding-top: 0 }
-.cms .who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: var(--fs-sm) } .cms .who b { color: var(--ink); font-weight: 600; font-size: var(--fs-md) }
-.cms .who .ghost { margin-left: auto; height: 24px; padding: 0 8px }
-.cms p { margin: 4px 0 0; max-width: 76ch; white-space: pre-wrap; overflow-wrap: anywhere }
-.cform { display: grid; gap: 8px; margin-top: 16px } .cms:empty + .cform { margin-top: 0 }
-.cform label { font-size: var(--fs-sm); font-weight: 500 } .cform .hint { color: var(--muted); font-size: var(--fs-sm) }
-.cform input, .cform textarea { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); padding: 8px 12px } .cform input { height: 40px; width: min(320px, 100%) }
-.cform textarea { min-height: 88px; width: 100%; max-width: 76ch; resize: vertical; line-height: 1.5 }
+.steps .tx { display: grid; gap: 4px }
+.steps .acts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px } .steps .lk { border: 0; padding: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; cursor: pointer; min-height: 24px } .steps .lk:hover { color: var(--ink); text-decoration-color: currentColor }
+.steps .marked .do .t { text-decoration: line-through; color: var(--muted); font-weight: 500 } .steps .marked .why { display: none } .steps .marked::before { background: var(--track); color: var(--muted) }
+.steps .mk { font-weight: 600 } .steps .mk.done { color: var(--accent-ink) } .steps .mk.na { color: var(--ink) }
+@media (pointer: coarse) { .steps .lk { min-height: 44px } } .steps .do .badge { margin-left: 4px; vertical-align: 1px; font-weight: 500 }
+.cms { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
+.cm { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start }
+.cm .av { display: inline-flex; justify-content: center; align-items: center; width: 32px; height: 32px; border-radius: var(--r-pill); background: var(--sel); color: var(--ink); font-weight: 600 }
+.cm .bd { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg) } .cm.new .bd { border-color: var(--amber); background: var(--amber-bg) } .cm.new .av { background: var(--amber-bg); color: var(--amber) }
+.cm .who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: var(--fs-sm) } .cm .who b { color: var(--ink); font-weight: 600; font-size: var(--fs-md) }
+.cm .who .ghost { margin-left: auto; height: 24px; padding: 0 8px }
+.cm p { margin: 8px 0 0; max-width: 76ch; color: var(--ink); font-size: var(--fs-md); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere }
+.cnone { margin: 0; color: var(--muted); max-width: 76ch }
+.sec .meta b.am { color: var(--amber); font-weight: 600 }
+.cform { display: grid; gap: 8px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line) } .cform h3 { margin: 0 0 4px; font-size: var(--fs-md); font-weight: 600 }
+.cform label { font-size: var(--fs-sm); font-weight: 600 } .cform .hint { color: var(--muted); font-size: var(--fs-sm) }
+.cform input, .cform textarea { border: 1px solid var(--slash); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); padding: 8px 12px } .cform input { height: 40px; width: min(320px, 100%) }
+.cform textarea { min-height: 104px; width: 100%; max-width: 76ch; resize: vertical; line-height: 1.5 } .cform textarea::placeholder { color: var(--muted) }
 .cform input:hover, .cform textarea:hover { border-color: var(--muted) }
+.solid { height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: var(--r-lg); background: var(--ink); color: var(--panel); font: 600 var(--fs-sm)/1 var(--body); white-space: nowrap; cursor: pointer } .solid:hover { opacity: .88 } .solid:disabled { opacity: .5; cursor: default }
 .cform .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
 @media (max-width: 600px) { .sumtop .ghost { margin-left: 0 } .vhd .right { margin-left: 0; flex: 1 1 100% } .vcard { padding: 16px } }
-@media (pointer: coarse) { .cform input, .cms .who .ghost { min-height: 44px } }
+@media (pointer: coarse) { .cform input, .cm .who .ghost, .solid { min-height: 44px } }
+@media (max-width: 600px) { .cm { grid-template-columns: minmax(0, 1fr) } .cm .av { display: none } }
 /* narrow: a card per table, each figure with its column's name in front */
 @media (max-width: 1060px) {
   .feat { grid-template-columns: minmax(0, 1fr); gap: 8px }
@@ -264,7 +277,7 @@ footer { color: var(--muted); font-size: var(--fs-sm); margin-top: 24px }
 </style>
 </head>
 <body>
-<nav class="cb-tabs" aria-label="Spec Agent v2"><b>Spec Agent v2</b><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="prods"></select></span><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="plats"></select></span><span class="cb-note">__NOTE__</span><a class="cb-set" href="/settings/" data-en="Settings" data-zh="設定">Settings</a><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-brand" id="brand" href="/?tab=next"><b>Spec Agent v2</b></a><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="prods"></select></span><span class="crumb"><span class="sl" aria-hidden="true">/</span><select id="plats"></select></span><span class="cb-note">__NOTE__</span><a class="cb-set" href="/settings/" data-en="Settings" data-zh="設定">Settings</a><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <div class="nav2"><div class="tabs" id="tabs" role="tablist"></div></div>
 <h1 id="t"></h1>
 <div class="bar"><input id="q" type="search" autocomplete="off"><select id="fver"></select><select id="sort"></select></div>
@@ -547,7 +560,11 @@ function stepsHtml(list) {
   const feats = new Map(D.products.flatMap(p => p.features.map(f => [f.id, f.title])));
   return `<ol class="steps">${list.map(s => { const title = feats.get(s.feature), page = s.link ?? 'results';
     const href = s.feature && title ? `/${s.feature}/${VIEW.plat}/${page === 'at' ? 'at/' : page === 'at-results' ? 'at/results/' : `${page}/${page === 'results' ? '?run=latest&res=all' : ''}`}` : '';
-    return `<li><div class="tx"><p class="do">${tt(s.do)} <span class="badge">${WHO()[s.who] ?? cbEsc(s.who)}</span></p>${s.why ? `<p class="why">${tt(s.why)}</p>` : ''}${href ? `<p class="go"><a class="cb-link" href="${href}">${cbEsc(title)} · ${LINK_NAMES()[page]}</a></p>` : ''}</div></li>`; }).join('')}</ol>`;
+    // a reader's word on the step (user, 2026-12-07): done or not relevant, signed, shown struck through until the next
+    // summary; anyone can take it back
+    const m = s.mark, said = m ? `<span class="mk ${m.mark}">${m.mark === 'done' ? tx('Done', '已完成') : tx('Not relevant', '不適用')}</span><span>${cbEsc(m.by || tx('Someone', '匿名'))} · ${cbWhen(m.at)}</span><button type="button" class="lk" data-mark="" data-key="${s.key}">${tx('Undo', '復原')}</button>`
+      : s.key ? `<button type="button" class="lk" data-mark="done" data-key="${s.key}">${tx('Mark done', '標為已完成')}</button><button type="button" class="lk" data-mark="na" data-key="${s.key}">${tx('Not relevant', '不適用')}</button>` : '';
+    return `<li${m ? ' class="marked"' : ''}><div class="tx"><p class="do"><span class="t">${tt(s.do)}</span> <span class="badge">${WHO()[s.who] ?? cbEsc(s.who)}</span></p>${s.why ? `<p class="why">${tt(s.why)}</p>` : ''}<p class="go cb-meta">${href ? `<span><a class="cb-link" href="${href}">${cbEsc(title)} · ${LINK_NAMES()[page]}</a></span>` : ''}${said ? `<span class="acts${href ? '' : ' cb-nodot'}">${said}</span>` : ''}</p></div></li>`; }).join('')}</ol>`;
 }
 // the longer status sits behind a disclosure so the first step is near the top (2026-12-07); one opened stays open
 // across redraws in this visit
@@ -621,11 +638,17 @@ function renderNext(prodName, nTables) {
   const vk = `${VIEW.prod}/${VIEW.plat}`, was = $('ctext'), same = was?.dataset.view === vk;
   const draft = { text: C_DRAFT[vk] ?? '', by: $('cby')?.value ?? signedAs(), focus: same ? document.activeElement?.id : '', sel: was ? [was.selectionStart, was.selectionEnd] : [0, 0] };
   const mineIds = new Set(myComments());
-  const cms = S.comments.map(c => `<li><div class="who"><b>${cbEsc(c.by || tx('Someone', '匿名'))}</b><span>${cbWhen(c.at)}</span>${sum && c.at < sum.written_at ? `<span class="badge" title="${cbEsc(tx('Written before the summary now shown, which was written with it in view', '寫於目前摘要之前；目前摘要撰寫時已參考此留言'))}">${tx('Before this summary', '早於此摘要')}</span>` : ''}${D.local || mineIds.has(c.id) ? `<button type="button" class="ghost" data-del="${cbEsc(c.id)}">${tx('Delete', '刪除')}</button>` : ''}</div><p>${cbEsc(c.text)}</p></li>`).join('');
-  const comments = `<section><div class="sec"><h2>${foldBtn('comments', tx('Comments', '留言'))}</h2><span class="meta">${S.comments.length ? tx(`${S.comments.length} on ${where}`, `${where}：${S.comments.length} 則`) : tx(`None on ${where} yet`, `${where} 尚無留言`)}</span></div><div class="card vcard" id="c-comments"${shut('comments') ? ' hidden' : ''}><ul class="cms">${cms}</ul>
-    <form class="cform" id="cform"><div class="row"><label for="cby">${tx('Your name', '你的名字')}</label><input id="cby" type="text" maxlength="60" autocomplete="name" value="${cbEsc(draft.by)}"></div>
-    <label for="ctext">${tx('Comment on this summary', '對此摘要留言')}</label><textarea id="ctext" maxlength="2000" required data-view="${cbEsc(vk)}">${cbEsc(draft.text)}</textarea>
-    <div class="row"><button type="submit" class="ghost">${tx('Post comment', '送出留言')}</button><span class="hint">${tx('Everyone who can open this page sees it, and the next summary is written with it in view.', '所有能開啟此頁的人都看得到；下一版摘要撰寫時會參考。')}</span></div></form></div></section>`;
+  // each comment is a block of its own (user, 2026-12-07: 「hard to see」): the writer's initial, name and time on one
+  // line, the words at reading size, and whether the summary shown was written with it in view
+  const nNew = S.comments.filter(c => !c.read).length, sumDay = sum ? cbWhen(sum.written_at).slice(0, 5) : '';
+  const cms = S.comments.map(c => { const name = c.by || tx('Someone', '匿名');
+    const state = !sum ? '' : c.read ? `<span class="badge" title="${cbEsc(tx('The summary now shown was written with this comment in view', '目前的摘要撰寫時已參考此留言'))}">${tx(`Read for the ${sumDay} summary`, `${sumDay} 摘要已參考`)}</span>` : `<span class="badge amber" title="${cbEsc(tx('Written after the summary now shown: the next one is written with it in view', '寫於目前摘要之後：下一版摘要撰寫時會參考'))}">${tx('New since the summary', '摘要後新增')}</span>`;
+    return `<li class="cm${c.read ? '' : ' new'}"><span class="av" aria-hidden="true">${cbEsc([...name.trim()][0]?.toUpperCase() ?? '?')}</span><div class="bd"><div class="who"><b>${cbEsc(name)}</b><time datetime="${cbEsc(c.at)}">${cbWhen(c.at)}</time>${state}${D.local || mineIds.has(c.id) ? `<button type="button" class="ghost" data-del="${cbEsc(c.id)}">${tx('Delete', '刪除')}</button>` : ''}</div><p>${cbEsc(c.text)}</p></div></li>`; }).join('');
+  const count = `<span>${S.comments.length ? tx(`${S.comments.length} on ${where}`, `${where}：${S.comments.length} 則`) : tx(`None on ${where} yet`, `${where} 尚無留言`)}</span>${nNew && sum ? `<span><b class="am">${tx(`${nNew} new since the summary`, `${nNew} 則為摘要後新增`)}</b></span>` : ''}`;
+  const comments = `<section><div class="sec"><h2>${foldBtn('comments', tx('Comments', '留言'))}</h2><span class="meta cb-meta">${count}</span></div><div class="card vcard" id="c-comments"${shut('comments') ? ' hidden' : ''}>${cms ? `<ul class="cms">${cms}</ul>` : `<p class="cnone">${tx('No comment yet. Say what is wrong, missing or already done: the next summary is written with it in view.', '尚無留言。寫下哪裡不對、缺了什麼或已完成的事：下一版摘要撰寫時會參考。')}</p>`}
+    <form class="cform" id="cform"><h3>${tx('Add a comment', '新增留言')}</h3><div class="row"><label for="cby">${tx('Your name', '你的名字')}</label><input id="cby" type="text" maxlength="60" autocomplete="name" value="${cbEsc(draft.by)}"></div>
+    <label for="ctext">${tx('Comment', '留言')}</label><textarea id="ctext" maxlength="2000" required data-view="${cbEsc(vk)}" placeholder="${cbEsc(tx('What is wrong, missing or already done?', '哪裡不對、缺了什麼，或哪些已完成？'))}">${cbEsc(draft.text)}</textarea>
+    <div class="row"><button type="submit" class="solid">${tx('Post comment', '送出留言')}</button><span class="hint">${tx('Everyone who can open this page sees it. Comments are kept on the computer that serves these pages.', '所有能開啟此頁的人都看得到。留言保存在提供此頁面的電腦上。')}</span></div></form></div></section>`;
   $('list').innerHTML = top() + agentic + at + comments;
   if (draft.focus === 'ctext' || draft.focus === 'cby') { const el = $(draft.focus); el.focus(); if (draft.focus === 'ctext') el.setSelectionRange(...draft.sel); }
 }
@@ -653,6 +676,10 @@ $('list').addEventListener('click', async e => {
   if (ask) { ask.disabled = true;
     try { await sumPost('/summary/ask', { by: $('cby')?.value.trim() || signedAs() }); render(); toast(cbEsc(tx('Update asked: the next Claude or Codex session in this repo writes it.', '已要求更新：此專案的下一個 Claude 或 Codex 工作階段會撰寫。'))); }
     catch (err) { ask.disabled = false; alert(tx(`Not asked: ${err.message}`, `未送出：${err.message}`)); } return; }
+  const mk = e.target.closest('[data-mark]');
+  if (mk) { mk.disabled = true; const key = mk.dataset.key;
+    try { await sumPost('/summary/step', { key, mark: mk.dataset.mark, by: $('cby')?.value.trim() || signedAs() }); render(); document.querySelector(`[data-key="${key}"]`)?.focus(); }
+    catch (err) { mk.disabled = false; alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); } return; }
   const del = e.target.closest('[data-del]');
   if (del) { del.disabled = true;
     try { const j = await sumPost('/summary/comment', { delete: del.dataset.del, token: cid() }), c = j.deleted; render();
@@ -808,6 +835,11 @@ function autoAt(groups) {
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-fold]'); if (!b) return;
   FOLD[b.dataset.fold] = b.getAttribute('aria-expanded') === 'true'; try { localStorage.setItem('spec-agent-v2-fold', JSON.stringify(FOLD)); } catch (x) {}
   render(); document.querySelector(`[data-fold="${CSS.escape(b.dataset.fold)}"]`)?.focus(); });
+// the name in the top bar: back to where the Dashboard starts (What's next, no version filter or search), keeping the
+// product and platform; its own history entry, so Back returns to the tab left
+$('brand').onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault();
+  if (VIEW.tab !== 'next') history.pushState(null, '', location.href);
+  VIEW.tab = 'next'; VIEW.ver = ''; $('q').value = ''; keep(); render(); scrollTo(0, 0); $('tab-next')?.focus(); };
 $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { VIEW.tab = b.dataset.tab; keep(); render(); } };
 // the tabs move with the arrow keys, Home and End (the tab pattern): the new tab is chosen and keeps the focus
 $('tabs').onkeydown = e => {

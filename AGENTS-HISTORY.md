@@ -432,4 +432,8 @@ belongs to no skill.
   the days to GM itself. User, same day: the launch in ReportPortal says 「Total: 7610」 but the AT section showed
   only the older tests (5,666): the whole launch is the headline figure, with a status bar like the agentic cards;
   on Regression (AT) Pass, Fail, Blocked and Skipped each get a colour in the table and the same colours in the
-  progress bar.
+  progress bar. Process review, same day (user: 「Do all five, also make the comment clearer」): a session start
+  lists the summaries due (hook; Codex runs `due`); a summary is out of date only when what changes the next steps
+  moved (runs, eBugs, questions, tables, AT builds, GM), not on every figure; each comment shows whether the
+  summary shown was written with it in view; a reader can mark a step done or not relevant; readers' data moved out
+  of git to the pages computer's state folder; comments are drawn as blocks of their own, new ones in apricot.

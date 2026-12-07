@@ -33,7 +33,7 @@ import { networkInterfaces } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { createGzip, gzipSync } from 'node:zlib';
 import { filedBugs, hasDraft, listBoards, newestPlan, openDrafts } from './lib/boards.ts';
-import { addComment, allSummaries, askUpdate, deleteComment } from './lib/summary.ts';
+import { addComment, allSummaries, askUpdate, deleteComment, markStep } from './lib/summary.ts';
 import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
 import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, atDir, readManifest, tableDir } from './lib/library.ts';
@@ -400,13 +400,14 @@ async function saveRegression(req: import('node:http').IncomingMessage, res: imp
 // The 「What's next」 tab (user, 2026-12-07): anyone who reached the page may comment under the summary, delete a
 // comment of their own browser (this computer: any) and ask for a new summary; the summary itself is written by an
 // agent with scripts/summary.ts (lib/summary.ts).
-async function summaryPost(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: 'comment' | 'ask') {
+async function summaryPost(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: 'comment' | 'ask' | 'step') {
   const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 12_000) break; }
   try {
     const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? ''), local = isLocal(req.socket.remoteAddress);
     let extra = {};
     if (what === 'ask') askUpdate(product, platform, body.by);
+    else if (what === 'step') markStep(product, platform, body.key, body.mark, body.by);
     else if (body.delete) { const { k, ...gone } = deleteComment(product, platform, String(body.delete), body.token, local); extra = { deleted: gone }; }
     else extra = { added: addComment(product, platform, body).id };
     json(200, { ...boardsData(local), ...extra });
@@ -553,6 +554,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }
   if (url === '/summary/comment' && req.method === 'POST') { await summaryPost(req, res, 'comment'); return; }
   if (url === '/summary/ask' && req.method === 'POST') { await summaryPost(req, res, 'ask'); return; }
+  if (url === '/summary/step' && req.method === 'POST') { await summaryPost(req, res, 'step'); return; }
   if (url === '/at/source' && req.method === 'POST') { await saveAtSource(req, res); return; }
   if (url === '/at/refresh' && req.method === 'POST') { await refreshAtResults(req, res); return; }
   if (url === '/__stamp') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(stamps()); return; }

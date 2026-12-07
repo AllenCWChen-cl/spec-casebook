@@ -8,16 +8,19 @@
 //   summary  what an agent wrote from those facts: library/<product>/summary.<platform>.json (committed), stamped with
 //            the facts it was written from. When today's facts differ, the page says the summary is out of date and
 //            lists what changed, and `node scripts/summary.ts due` lists it for the next agent session.
-// Comments (and a reader's 「Ask for an update」) are library/<product>/summary.<platform>.comments.json (committed):
-// the next summary is written with them in view.
+// What readers leave under a summary (comments, 「Ask for an update」, a step marked done or not relevant) is this
+// computer's own: ~/.spec-agent-v2/summary/<product>.<platform>.json, never in git (2026-12-07: written by the pages
+// server at any moment, it kept the working tree changed and reached other computers only by a push). The next
+// summary is written with it in view on the computer that serves the pages, and records which comments it read.
 import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { readRecords } from './csv.ts';
 import { LIBRARY, PLATFORMS, platformName, tableDir, writeJson } from './library.ts';
 import { listBoards } from './boards.ts';
 import { atReading } from './at-results.ts';
 import { taipeiToday } from './regression.ts';
+import { STATE_HOME } from './legacy-names.ts';
 
 export type T = { en: string; zh: string };
 export const WHO = ['QA', 'Agent', 'PM', 'RD', 'Design'] as const;
@@ -26,11 +29,15 @@ export const LINKS = ['cases', 'progress', 'results', 'coverage', 'design', 'at'
 export type Step = { do: T; why?: T; who: typeof WHO[number]; feature?: string; link?: typeof LINKS[number] };
 export type Summary = {
   product: string; platform: string; written_at: string; by: string; fingerprint: string; facts: Facts;
+  /** ids of the readers' comments on this computer when it was saved: the ones it was written with in view */
+  comments_read?: string[];
   agentic: { headline: T; versions: { version: string; status: T; next: Step[] }[] };
   at: { headline: T; next: Step[] };
 };
 export type Comment = { id: string; at: string; by: string; text: string; on: string; k?: string };
-export type Thread = { asked: { at: string; by: string } | null; comments: Comment[] };
+/** A reader's word on one step of the summary shown: done, or not relevant. Kept for that summary only. */
+export type Mark = { mark: 'done' | 'na'; by: string; at: string };
+export type Thread = { asked: { at: string; by: string } | null; comments: Comment[]; marks_on?: string; marks?: Record<string, Mark> };
 
 type Pair = { open: number; filed: number };
 export type TableFacts = {
@@ -138,10 +145,27 @@ export function summaryFacts(product: string, platform: string, products: any[] 
 
 /** The facts without what moves by the calendar alone (today, the days left), hashed: a summary is out of date when
  *  this differs from the one it was written from. */
-export function fingerprint(f: Facts): string {
-  const still = { ...f, today: undefined, versions: f.versions.map(v => ({ ...v, days_to_gm: undefined })) };
-  return createHash('sha256').update(JSON.stringify(still)).digest('hex').slice(0, 16);
+/** The part of the facts that changes what is to be done next (2026-12-07). The page marks a summary out of date only
+ *  when this differs: a run recorded, an eBug filed or closed, a question asked or answered, a table or draft added, a
+ *  new AT build, a GM moved. What drifts by itself is left out (a run going, the day, which tests failed, titles), so
+ *  「Figures changed since」 is not on the page most of the time; the figures shown are always today's either way. */
+function significant(f: Facts) {
+  const pair = (p?: Pair) => [p?.open ?? 0, p?.filed ?? 0];
+  return {
+    versions: f.versions.map(v => ({ version: v.version, stage: v.stage, gm: v.gm, uncovered: v.uncovered_items.length,
+      tables: v.tables.map(t => ({ feature: t.feature, cases: t.cases, ran: t.ran, pass: t.pass, fail: t.fail, blocked: t.blocked, drafts: t.drafts, questions: t.questions_open, answers: t.answers_to_apply,
+        bugs: pair(t.bugs), design_bugs: pair(t.design_bugs), mui_bugs: pair(t.mui_bugs), mui: t.mui, design: typeof t.design === 'string' ? t.design : [t.design.differs, t.design.unreviewed], at: t.at })) })),
+    at: { tables: f.at.tables.map(t => ({ feature: t.feature, state: t.state, linked: t.linked, error: !!t.error, build: t.build, tests: t.tests, pass: t.pass, fail: t.fail, skip: t.skip, bugs_open: t.bugs_open, todo: t.checklist?.todo ?? 0 })),
+      suite: f.at.suite ? { build: f.at.suite.build, tests: f.at.suite.launch?.tests ?? f.at.suite.tests, pass: f.at.suite.launch?.pass ?? f.at.suite.pass, fail: f.at.suite.launch?.fail ?? f.at.suite.fail } : null,
+      candidates: f.at.candidates.map(c => c.feature) },
+  };
 }
+export function fingerprint(f: Facts): string {
+  return createHash('sha256').update(JSON.stringify(significant(f))).digest('hex').slice(0, 16);
+}
+/** Out of date: the facts it was written from differ from today's in what matters. Both sides are fingerprinted
+ *  now, so a change to what counts never makes every saved summary look out of date. */
+export const isStale = (s: Summary, facts: Facts) => fingerprint(s.facts) !== fingerprint(facts);
 
 /** What changed between the facts a summary was written from and today's, one short line each (both languages). */
 export function changesSince(was: Facts, now: Facts): T[] {
@@ -189,11 +213,14 @@ export function changesSince(was: Facts, now: Facts): T[] {
 const SAFE = /^[a-z0-9-]+$/;
 const ok = (product: string, platform: string) => { if (!SAFE.test(product) || !PLATFORMS.includes(platform) || !existsSync(join(LIBRARY, product))) throw new Error(`No such product and platform: ${product} ${platform}`); };
 export const summaryFile = (product: string, platform: string) => join(LIBRARY, product, `summary.${platform}.json`);
-export const threadFile = (product: string, platform: string) => join(LIBRARY, product, `summary.${platform}.comments.json`);
+export const threadFile = (product: string, platform: string) => join(STATE_HOME, 'summary', `${product}.${platform}.json`);
+const writeThread = (product: string, platform: string, t: Thread) => { mkdirSync(join(STATE_HOME, 'summary'), { recursive: true }); writeJson(threadFile(product, platform), t); };
+/** A step's key within one summary: its card (a version, or 「at」) and its English title. */
+export const stepKey = (scope: string, s: Step) => createHash('sha256').update(`${scope}|${s.do.en}`).digest('hex').slice(0, 10);
 export const readSummary = (product: string, platform: string): Summary | null => byFile(summaryFile(product, platform), () => json(summaryFile(product, platform)));
 export function readThread(product: string, platform: string): Thread {
   const t = byFile(threadFile(product, platform), () => json(threadFile(product, platform))) as Thread | null;
-  return { asked: t?.asked ?? null, comments: Array.isArray(t?.comments) ? t!.comments : [] };
+  return { asked: t?.asked ?? null, comments: Array.isArray(t?.comments) ? t!.comments : [], ...(t?.marks_on ? { marks_on: t.marks_on, marks: t.marks ?? {} } : {}) };
 }
 
 const text = (v: unknown, max: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -235,12 +262,13 @@ export function saveSummary(product: string, platform: string, draft: any, by: s
   });
   const missing = facts.versions.filter(v => v.ongoing && !seen.has(v.version)).map(v => v.version);
   if (missing.length) throw new Error(`agentic: every version under way needs an entry; missing ${missing.join(', ')}`);
-  const s: Summary = { product, platform, written_at: new Date().toISOString(), by: text(by, 60) || 'Agent', fingerprint: fingerprint(facts), facts,
+  const t = readThread(product, platform);
+  const s: Summary = { product, platform, written_at: new Date().toISOString(), by: text(by, 60) || 'Agent', fingerprint: fingerprint(facts), facts, comments_read: t.comments.map(c => c.id),
     agentic: { headline: both(draft.agentic.headline, 'agentic "headline"', 600), versions },
     at: { headline: both(draft?.at?.headline, 'at "headline"', 600), next: steps(draft?.at?.next, 'at', features) } };
   writeJson(summaryFile(product, platform), s);
-  const t = readThread(product, platform);
-  if (t.asked) writeJson(threadFile(product, platform), { ...t, asked: null });
+  // the request is answered, and the marks were on the steps of the summary this one replaces
+  if (t.asked || t.marks_on) writeThread(product, platform, { asked: null, comments: t.comments });
   return s;
 }
 
@@ -258,7 +286,7 @@ export function addComment(product: string, platform: string, body: { by?: unkno
   const r = body.restore, back = r && /^[\w-]{6,40}$/.test(String(r.id)) && !t.comments.some(c => c.id === r.id) && !Number.isNaN(Date.parse(r.at));
   const c: Comment = { id: back ? String(r.id) : randomBytes(6).toString('hex'), at: back ? new Date(r.at).toISOString() : new Date().toISOString(), by: text(body.by, 60), text: words,
     on: back && typeof r.on === 'string' ? r.on.slice(0, 40) : readSummary(product, platform)?.written_at ?? '', k: keyOf(body.token) };
-  writeJson(threadFile(product, platform), { ...t, comments: [...t.comments, c].sort((a, b) => a.at.localeCompare(b.at)) });
+  writeThread(product, platform, { ...t, comments: [...t.comments, c].sort((a, b) => a.at.localeCompare(b.at)) });
   return c;
 }
 export function deleteComment(product: string, platform: string, id: string, token: unknown, local: boolean): Comment {
@@ -266,22 +294,46 @@ export function deleteComment(product: string, platform: string, id: string, tok
   const t = readThread(product, platform), c = t.comments.find(x => x.id === id);
   if (!c) throw new Error('That comment is already gone.');
   if (!local && !(goodToken(token) && c.k === keyOf(token))) throw new Error('Only the browser that wrote a comment, or the computer running the pages, can delete it.');
-  writeJson(threadFile(product, platform), { ...t, comments: t.comments.filter(x => x.id !== id) });
+  writeThread(product, platform, { ...t, comments: t.comments.filter(x => x.id !== id) });
   return c;
 }
 /** A reader asks for a new summary: kept until one is saved, and listed by `summary.ts due`. */
 export function askUpdate(product: string, platform: string, by: unknown) {
   ok(product, platform);
   const t = readThread(product, platform);
-  writeJson(threadFile(product, platform), { ...t, asked: { at: new Date().toISOString(), by: text(by, 60) } });
+  writeThread(product, platform, { ...t, asked: { at: new Date().toISOString(), by: text(by, 60) } });
+}
+/** The marks that belong to the summary now shown, with each step they are on. */
+export function stepMarks(product: string, platform: string) {
+  const s = readSummary(product, platform), t = readThread(product, platform); if (!s) return [];
+  const marks = t.marks_on === s.written_at ? t.marks ?? {} : {};
+  const all = [...s.agentic.versions.flatMap(v => v.next.map(x => ({ scope: v.version, step: x }))), ...s.at.next.map(x => ({ scope: 'at', step: x }))];
+  return all.map(x => ({ ...x, key: stepKey(x.scope, x.step), mark: marks[stepKey(x.scope, x.step)] })).filter(x => x.mark) as { scope: string; step: Step; key: string; mark: Mark }[];
+}
+/** A reader marks a step of the summary shown as done or not relevant (or takes the mark back): anyone who can open the
+ *  pages, signed with their name. Information for the next summary; the summary itself is not changed. */
+export function markStep(product: string, platform: string, key: unknown, mark: unknown, by: unknown) {
+  ok(product, platform);
+  const s = readSummary(product, platform); if (!s) throw new Error('There is no summary to mark yet.');
+  const keys = new Set([...s.agentic.versions.flatMap(v => v.next.map(x => stepKey(v.version, x))), ...s.at.next.map(x => stepKey('at', x))]);
+  if (typeof key !== 'string' || !keys.has(key)) throw new Error('That step is not in the summary now shown; reload the page.');
+  if (mark !== 'done' && mark !== 'na' && mark !== '') throw new Error('A step is marked done, not relevant, or unmarked.');
+  const t = readThread(product, platform), marks = t.marks_on === s.written_at ? { ...t.marks } : {};
+  if (mark) marks[key] = { mark, by: text(by, 60), at: new Date().toISOString() }; else delete marks[key];
+  writeThread(product, platform, { asked: t.asked, comments: t.comments, marks_on: s.written_at, marks });
 }
 
 /** What the page shows for one product and platform: the summary, whether today's facts still match it, the thread. */
 export function summaryView(product: string, platform: string, products?: any[]) {
   const facts = summaryFacts(product, platform, products); if (!facts) return null;
-  const s = readSummary(product, platform), t = readThread(product, platform), stale = !!s && s.fingerprint !== fingerprint(facts);
-  return { facts, summary: s ? { written_at: s.written_at, by: s.by, agentic: s.agentic, at: s.at } : null, stale, changes: stale ? changesSince(s!.facts, facts).slice(0, 40) : [],
-    asked: t.asked, comments: t.comments.map(({ k, ...c }) => c) };
+  const s = readSummary(product, platform), t = readThread(product, platform), stale = !!s && isStale(s, facts);
+  // each step carries its key and a reader's mark; each comment says whether the summary shown was written with it in
+  // view (a summary from before 2026-12-07 has no list: then whatever is older than it)
+  const marks = s && t.marks_on === s.written_at ? t.marks ?? {} : {}, keyed = (scope: string, list: Step[]) => list.map(x => { const key = stepKey(scope, x); return { ...x, key, ...(marks[key] ? { mark: marks[key] } : {}) }; });
+  const read = (c: Comment) => !!s && (s.comments_read ? s.comments_read.includes(c.id) : c.at < s.written_at);
+  return { facts, summary: s ? { written_at: s.written_at, by: s.by, agentic: { ...s.agentic, versions: s.agentic.versions.map(v => ({ ...v, next: keyed(v.version, v.next) })) }, at: { ...s.at, next: keyed('at', s.at.next) } } : null,
+    stale, changes: stale ? changesSince(s!.facts, facts).slice(0, 40) : [],
+    asked: t.asked, comments: t.comments.map(({ k, ...c }) => ({ ...c, read: read(c) })) };
 }
 /** Every product and platform with tables, for the Dashboard's data. */
 export function allSummaries(products: any[] = listBoards()) {
@@ -292,7 +344,7 @@ export function allSummaries(products: any[] = listBoards()) {
 /** Summaries to write: none yet, out of date, asked for by a reader, or commented on since it was written. */
 export function dueSummaries(products: any[] = listBoards()) {
   return Object.entries(allSummaries(products)).flatMap(([product, byPlat]) => Object.entries(byPlat).map(([platform, v]) => {
-    const since = v.summary?.written_at ?? '', newComments = v.comments.filter(c => c.at > since).length;
+    const newComments = v.comments.filter(c => !c.read).length;
     const why = [!v.summary ? 'not written yet' : '', v.stale ? `out of date (${v.changes.length} ${v.changes.length === 1 ? 'change' : 'changes'})` : '', v.asked ? `asked by ${v.asked.by || 'a reader'} ${v.asked.at.slice(0, 10)}` : '', v.summary && newComments ? `${newComments} new ${newComments === 1 ? 'comment' : 'comments'}` : ''].filter(Boolean);
     return { product, platform, why, ongoing: v.facts.versions.filter(x => x.ongoing).map(x => x.version) };
   })).filter(x => x.why.length);

@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-07T07:01:37.542Z",
+  "written_at": "2026-12-07T07:44:04.173Z",
   "by": "Claude",
-  "fingerprint": "24358310dfe8d8d9",
+  "fingerprint": "b8e4fa7539bb9f0f",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -421,6 +421,9 @@
       ]
     }
   },
+  "comments_read": [
+    "a19638e0389b"
+  ],
   "agentic": {
     "headline": {
       "en": "17.0.0 goes GM on 2026-12-16: both Reel Creator tables are fully run, but generation fails on every Opus5.5 template, so 42 of its cases wait on one RD fix. One 17.0.0 roadmap item has no table yet.",

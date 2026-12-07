@@ -2,7 +2,7 @@
 // page lists as changed since.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { changesSince, fingerprint, type Facts, type TableFacts } from '../lib/summary.ts';
+import { changesSince, fingerprint, stepKey, type Facts, type TableFacts } from '../lib/summary.ts';
 
 const table = (over: Partial<TableFacts> = {}): TableFacts => ({ feature: 'x/one', title: 'One', cases: 10, ran: 4, pass: 3, fail: 1, blocked: 0, not_run: 6, last_run: '2026-12-01', tested_on: '1.2.0', running: false,
   drafts: 0, questions_open: 2, answers_to_apply: 0, notes_open: 0, bugs: { open: 1, filed: 1 }, design_bugs: { open: 0, filed: 0 }, mui_bugs: { open: 0, filed: 0 }, mui: 'none', design: 'none', at: 'waiting', blocked_why: [], ...over });
@@ -31,4 +31,19 @@ test('tables that arrive, leave for AT, and new AT builds are listed', () => {
   assert.ok(lines.includes('AT · One: now on the AT side'));
   const c = facts([table({ feature: 'x/two', title: 'Two' })], { at: { tables: [{ ...at, build: 6, pass: 38, fail: 0, skip: 2 }], suite: null, candidates: [] } });
   assert.deepEqual(changesSince(b, c).map(x => x.en), ['AT · One: new build #6, pass 30 → 38, fail 2 → 0, skipped 8 → 2']);
+});
+
+test('drift that changes no next step leaves a summary up to date', () => {
+  // a run going, the day of the last run, which cases are blocked and why: the cards show them live
+  const a = facts([table()]), b = facts([table({ running: true, last_run: '2026-12-07', notes_open: 3, blocked_why: [{ n: 1, why: 'Upstream TC-001' }] })]);
+  assert.equal(fingerprint(a), fingerprint(b));
+  // a question answered, or an eBug closed, does change what is next
+  assert.notEqual(fingerprint(a), fingerprint(facts([table({ questions_open: 1 })])));
+  assert.notEqual(fingerprint(a), fingerprint(facts([table({ bugs: { open: 0, filed: 1 } })])));
+});
+
+test('a step keeps its key while its title and card stay the same', () => {
+  const s = { do: { en: 'Run it again', zh: '重跑' }, who: 'QA' as const };
+  assert.equal(stepKey('1.2.0', s), stepKey('1.2.0', { ...s, why: { en: 'because', zh: '因為' } }));
+  assert.notEqual(stepKey('1.2.0', s), stepKey('at', s));
 });

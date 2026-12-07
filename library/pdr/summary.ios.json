@@ -1,15 +1,61 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-07T06:52:40.273Z",
+  "written_at": "2026-12-07T07:45:45.323Z",
   "by": "Claude",
-  "fingerprint": "4221acd6302f0811",
+  "fingerprint": "186cd74d3589de80",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "ios",
     "today": "2026-12-07",
     "versions": [
+      {
+        "version": "16.8.7",
+        "gm": "2026-12-15",
+        "stage": "later",
+        "ongoing": true,
+        "days_to_gm": 8,
+        "uncovered_items": [
+          "Add AIGC (C2PA) for GenAI features",
+          "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
+        ],
+        "tables": [
+          {
+            "feature": "pdr/christmas-new-year-sale",
+            "title": "(MX) Christmas & New Year Sales",
+            "cases": 211,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 211,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 6,
+            "answers_to_apply": 2,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          }
+        ]
+      },
       {
         "version": "16.9.0",
         "gm": "2027-03-31",
@@ -289,12 +335,61 @@
       "candidates": []
     }
   },
+  "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "On iOS only AI Mini Drama has ever been run, and that was on 10-22. Five other tables (855 cases) are written and waiting for their first run on an iOS build.",
-      "zh": "iOS 目前只有 AI Mini Drama 跑過，而且是 10-22 的事。另外五個表格（855 個案例）已寫好，等待在 iOS build 上第一次執行。"
+      "en": "On iOS only AI Mini Drama has ever been run, and that was on 10-22. Six other tables (1,066 cases) are written and waiting for their first run on an iOS build; the nearest GM is 16.8.7 on 2026-12-15, whose Christmas & New Year Sales table has not run.",
+      "zh": "iOS 目前只有 AI Mini Drama 跑過，而且是 10-22 的事。另外六個表格（1,066 個案例）已寫好，等待在 iOS build 上第一次執行；最近的 GM 是 2026-12-15 的 16.8.7，其 Christmas & New Year Sales 表格尚未執行。"
     },
     "versions": [
+      {
+        "version": "16.8.7",
+        "status": {
+          "en": "GM is on 2026-12-15. The Christmas & New Year Sales table (211 cases) is written and has never run on iOS. Six PM questions are open and two answers already given are not yet applied to the table. Two roadmap items of this version have no table: AIGC (C2PA) for GenAI features and Report AI Issue on the generation result pages.",
+          "zh": "GM 在 2026-12-15。Christmas & New Year Sales 表格（211 個案例）已寫好，但從未在 iOS 上執行。PM 待答問題 6 個，另有 2 個已回覆的答案尚未套用到表格。此版本有兩個路線圖項目沒有表格：GenAI 功能的 AIGC（C2PA），以及生成結果頁的 Report AI Issue。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Apply the two PM answers to the Christmas & New Year Sales table",
+              "zh": "把兩個 PM 回覆套用到 Christmas & New Year Sales 表格"
+            },
+            "why": {
+              "en": "The table should be final before its first run, and GM is on 2026-12-15.",
+              "zh": "表格應在第一次執行前定稿，而 GM 在 2026-12-15。"
+            },
+            "who": "Agent",
+            "feature": "pdr/christmas-new-year-sale",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Run the Christmas & New Year Sales table on the 16.8.7 iOS build",
+              "zh": "在 16.8.7 的 iOS build 上執行 Christmas & New Year Sales 表格"
+            },
+            "why": {
+              "en": "None of its 211 cases has a result, and this is the iOS version closest to its GM.",
+              "zh": "211 個案例都還沒有結果，而這是最接近 GM 的 iOS 版本。"
+            },
+            "who": "Agent",
+            "feature": "pdr/christmas-new-year-sale",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Answer the six open questions on Christmas & New Year Sales",
+              "zh": "回覆 Christmas & New Year Sales 的 6 個待答問題"
+            },
+            "why": {
+              "en": "Cases that depend on them cannot be judged until they are settled.",
+              "zh": "相關案例在問題釐清前無法判定。"
+            },
+            "who": "PM",
+            "feature": "pdr/christmas-new-year-sale",
+            "link": "cases"
+          }
+        ]
+      },
       {
         "version": "16.9.0",
         "status": {
