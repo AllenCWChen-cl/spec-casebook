@@ -316,7 +316,9 @@ export function listBoards() {
     if (!linked.length) continue;
     const less = (k: 'total' | 'pass' | 'fail' | 'skip') => r[k] - linked.reduce((n: number, x: any) => n + x[k], 0);
     const total = less('total'), pass = less('pass'), fail = less('fail'), skip = less('skip');
-    su.result = { ...r, total, pass, fail, skip, blocked: Math.max(0, total - pass - fail - skip), excluded: linked.map((x: any) => ({ folder: x.folder, title: x.title, total: x.total })), launch_total: r.total };
+    su.result = { ...r, total, pass, fail, skip, blocked: Math.max(0, total - pass - fail - skip), excluded: linked.map((x: any) => ({ folder: x.folder, title: x.title, total: x.total })), launch_total: r.total,
+      // the whole launch as ReportPortal shows it (user, 2026-12-07: its 「Total」 is the figure people check against)
+      launch_all: { total: r.total, pass: r.pass, fail: r.fail, skip: r.skip, blocked: r.blocked ?? 0 } };
   }
   return [...products.values()].filter(p => p.features.length);
 }

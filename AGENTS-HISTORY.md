@@ -429,4 +429,7 @@ belongs to no skill.
   steps before the status (now a disclosure), the owner badge beside the step title, the AT suite figures as
   wrapping facts, comment drafts per product and platform, Back from 「2 tables」 returns to the summary, `save`
   refuses a draft whose `written_from` fingerprint is not today's, and sentences give dates while the page counts
-  the days to GM itself.
+  the days to GM itself. User, same day: the launch in ReportPortal says 「Total: 7610」 but the AT section showed
+  only the older tests (5,666): the whole launch is the headline figure, with a status bar like the agentic cards;
+  on Regression (AT) Pass, Fail, Blocked and Skipped each get a colour in the table and the same colours in the
+  progress bar.

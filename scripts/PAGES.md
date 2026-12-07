@@ -41,6 +41,13 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Back returns to the summary. The days to GM are counted in the browser from the reader's date, and the summary's
   own sentences give dates, never countdowns. `save` takes a draft only when its `written_from` is the fingerprint
   `facts` printed and still today's, so 「Up to date」 means the facts the writer read.
+  **AT figures (user, 2026-12-07):** the AT card leads with the suite's whole launch, the 「Total」 ReportPortal shows
+  (7,610, not the 5,666 left once the converted tables' folders are taken out), with a bar beside its heading as the
+  version cards have; the converted tables' share is the second line. On Regression (AT) the Core AT suite's
+  heading counts the whole launch too, and a 「Whole launch」 row above the suite's own row gives its complete figures
+  (how many of them are in converted tables, how many are the suite's other tests); the suite's row stays the tests no table was converted into. Pass, Fail,
+  Blocked and Skipped each have a colour (green, rose, apricot, indigo `--skip`): the figures above 0 in the
+  table, the bar under a name and the heading's gauge (`stackGauge`) all use the same four.
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<feature>/` at the repo root
   (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
   while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is

@@ -73,11 +73,11 @@
             converted table linked to one of its folders is its own line and leaves the suite's figures.
    Narrow   below 1060px each table is a card with each figure's column name in front; below 600px the gauge takes its
             own line and the two menus share one under the search. */
-:root { --bg: #f7f7f5; --panel: #fff; --line: #e6e5e1; --slash: #cfcdc6; --ink: #1a1a19; --muted: #6b6a65; --hover: #f7f7f4; --sel: #efeeea; --track: #ecebe7; --fail: #c2334d; --fail-bg: #fdedf0; --amber: #a8500e; --amber-bg: #fcefe1; --blue: #0068d6; --blue-bg: #e9f4ff; --accent: #1f9d6c; --accent-bg: #dcf3e8; --accent-ink: #157a53;
+:root { --bg: #f7f7f5; --panel: #fff; --line: #e6e5e1; --slash: #cfcdc6; --ink: #1a1a19; --muted: #6b6a65; --hover: #f7f7f4; --sel: #efeeea; --track: #ecebe7; --fail: #c2334d; --fail-bg: #fdedf0; --amber: #a8500e; --amber-bg: #fcefe1; --blue: #0068d6; --blue-bg: #e9f4ff; --accent: #1f9d6c; --accent-bg: #dcf3e8; --accent-ink: #157a53; --skip: #4f52b8; --skip-bg: #ececfb;
   --body: "DM Sans", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; --display: var(--body);
   --mono: var(--body) } /* figures: the body face with tabular numerals, not a typewriter face */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; color-scheme: dark } }
-:root[data-theme="dark"] { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; color-scheme: dark }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; --skip: #a5a8f5; --skip-bg: #1f2040; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; --skip: #a5a8f5; --skip-bg: #1f2040; color-scheme: dark }
 /* the shared scale with Signal's own values: 14px text, a 20px slash, 10px controls, 18px cards */
 :root { --fs-md: 14px; --fs-lg: 20px; --r-lg: 10px; --r-card: 18px }
 body { padding-bottom: 48px; font: var(--fs-md)/1.5 var(--body); -webkit-font-smoothing: antialiased }
@@ -160,19 +160,22 @@ h2 .fold:hover, h3 .fold:hover { background: var(--hover) }
 .feat.hd .c.cut::before { top: -8px; bottom: -8px }
 .line.band > .cut::before { top: -8px; bottom: -8px }
 .feat.hd .line:not(.band) .c.cut::before { top: -8px; bottom: -8px }
-.c .pp, .c .pf, .c .pb { display: inline-block; padding: 0 8px; border-radius: var(--r-pill); font-weight: 600 }
+.c .pp, .c .pf, .c .pb, .c .ps { display: inline-block; padding: 0 8px; border-radius: var(--r-pill); font-weight: 600 }
 /* PM questions: a round chip, filled only when something waits; the result bar under a feature's name: pass, fail,
    blocked and not run (or skipped) as shares of its cases, explained once by the legend under the toolbar */
 .c .qc { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: var(--r-pill); font-weight: 600 }
 .c .qc.has { background: var(--sel); color: var(--ink) } .c .qc:not(.has) { color: var(--muted); font-weight: 400 }
 .rbar { display: flex; width: 180px; max-width: 100%; height: 5px; margin-top: 8px; border-radius: var(--r-sm); overflow: hidden; background: var(--track) }
-.rbar i, .legend i { display: block; height: 100% } .rbar .p, .legend .p { background: var(--accent) } .rbar .f, .legend .f { background: var(--fail) } .rbar .b, .legend .b { background: var(--amber) }
+.rbar i, .legend i { display: block; height: 100% } .rbar .p, .legend .p { background: var(--accent) } .rbar .f, .legend .f { background: var(--fail) } .rbar .b, .legend .b { background: var(--amber) } .rbar .s, .legend .s { background: var(--skip) }
+/* a gauge in the four result colours (AT: every test is passed, failed, blocked or skipped), the same as the columns */
+.gauge.stack { display: flex } .gauge.stack i { border-radius: 0; flex: none } .gauge.stack .f { background: var(--fail) } .gauge.stack .b { background: var(--amber) } .gauge.stack .s { background: var(--skip) }
+.fx b.sk { color: var(--skip) } .fx b.ok { color: var(--accent-ink) }
 .legend { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; --warn: var(--amber); margin: 8px 0 0; color: var(--muted); font-size: var(--fs-xs) }
 /* the note under the toolbar is a shared .cb-meta line (count · Kanban roadmap ↗ ↻ · read time); page-shared.css.tpl */
 .legend > .cb-meta { margin-right: auto }
 
 .legend .lgk { display: inline-flex; flex-wrap: wrap; gap: 4px 12px } .legend .lgk > span { display: inline-flex; align-items: center; gap: 6px } .legend i { width: 10px; height: 5px; border-radius: var(--r-sm) } .legend .n { background: var(--track); box-shadow: inset 0 0 0 1px var(--line) }
-.c .pp { background: var(--accent-bg); color: var(--accent-ink) } .c .pf { background: var(--fail-bg) } .c .pb { background: var(--amber-bg); color: var(--amber) }
+.c .pp { background: var(--accent-bg); color: var(--accent-ink) } .c .pf { background: var(--fail-bg) } .c .pb { background: var(--amber-bg); color: var(--amber) } .c .ps { background: var(--skip-bg); color: var(--skip) }
 .c { min-width: 0; text-align: center; white-space: nowrap } /* centred in its column, clear of the dividers (user, 2026-12-02) */
 .c a { color: inherit; text-decoration: none } .c a:hover { text-decoration: underline }
 .c b { font-weight: 500 }
@@ -357,6 +360,16 @@ const bugsCell = B => { if (!B) return dash; const open = (B.list ?? []).filter(
 // the features; the folders of converted spec agent v2 tables are their own lines and leave its figures (lib/boards.ts)
 // (product.json › at; lib/at-results.ts). Its figures are the SFT job's latest build, nothing else (user, 2026-12-03:
 // no BFT or other jobs), in a section of its own above the versions: it belongs to no version.
+// The complete picture above the suite's own row (user, 2026-12-07): the whole launch as ReportPortal's 「Total」 has it,
+// converted tables and the suite's other tests together. Only when folders were taken out of the suite's row; with
+// none, that row is already the whole launch.
+function launchRow(x) {
+  const r = x.result, a = r?.launch_all; if (!a || r.note) return '';
+  const conv = r.excluded ?? [], nConv = conv.reduce((n, e) => n + e.total, 0);
+  const fig = (v, cls) => `<span${cls && v ? ` class="${cls}"` : ''}>${num(v)}</span>`;
+  const sub = `<small class="cb-meta"><span class="cb-nodot">${tx(`${num(nConv)} in the ${conv.length} converted ${conv.length === 1 ? 'table' : 'tables'}`, `${conv.length} 個已轉換表格 ${num(nConv)} 個`)}</span><span>${tx(`${num(r.total)} other tests of the suite`, `套件其他測試 ${num(r.total)} 個`)}</span></small>`;
+  return `<div class="feat tot launch"><div class="name"><b>${tx('Whole launch', '整個 launch')}${r.launch?.name ? ` · ${cbEsc(r.launch.name)}` : ''}</b>${sub}${resultBar(a, a.total, 'skipped', '略過')}</div>${line([fig(a.total), fig(a.pass, 'pp'), fig(a.fail, 'x pf'), fig(a.blocked, 'pb'), fig(a.skip, 'ps'), dash, reportLink(r)])}</div>`;
+}
 function suiteRow(x) {
   const r = x.result, when = r ? cbWhen(r.when).slice(0, 5) : '';
   const build = r ? `<a href="${cbEsc(r.build_url)}" target="_blank" rel="noopener">Jenkins #${r.build}${r.status && r.status !== 'SUCCESS' ? ` · ${cbEsc(r.status.toLowerCase())}` : ''}</a>` : x.error ? `<span class="x" title="${cbEsc(x.error)}">${tx('Not read', '讀取失敗')}</span>` : `<span>${tx('Not read yet', '尚未讀取')}</span>`;
@@ -364,7 +377,7 @@ function suiteRow(x) {
   const items = [`<span class="badge">${tx('Not from the spec agent v2', '非 spec agent v2 建立')}</span>`, ex, build, r?.version ? `<span>${tx('on', '版本')} ${cbEsc(r.version)}</span>` : '', when ? `<span>${tx('ran', '執行於')} ${cbEsc(when)}</span>` : ''].filter(Boolean);
   const sub = `<small class="cb-meta">${items.map((v, i) => `<span${i < 2 ? ' class="cb-nodot"' : ''}>${v}</span>`).join('')}${r?.note ? `<span class="cb-nodot x">${cbEsc(r.note)}</span>` : ''}${r?.warn ? `<span class="cb-nodot"><span class="badge amber" title="${cbEsc(r.warn)}">${tx('From the console: ReportPortal not read', '取自主控台：未讀取 ReportPortal')}</span></span>` : ''}</small>`;
   const fig = (v, cls) => r && v != null && !r.note ? `<span${cls && v ? ` class="${cls}"` : ''}>${num(v)}</span>` : dash;
-  return `<div class="feat suite"><div class="name"><b title="${cbEsc(x.job)}">${cbEsc(x.job.split('/').filter(Boolean).at(-1) ?? x.name)}</b>${sub}${resultBar(r?.note ? null : r, r?.total, 'skipped', '略過')}</div>${line([fig(r?.total), fig(r?.pass, 'pp'), fig(r?.fail, 'x pf'), fig(r?.blocked, 'pb'), fig(r?.skip), bugsCell(x.bugs), r ? reportLink(r) : `<a href="${cbEsc(x.job)}" target="_blank" rel="noopener">${tx('Jenkins job', 'Jenkins 工作')} ↗</a>`])}</div>`;
+  return `<div class="feat suite"><div class="name"><b title="${cbEsc(x.job)}">${cbEsc(x.job.split('/').filter(Boolean).at(-1) ?? x.name)}</b>${sub}${resultBar(r?.note ? null : r, r?.total, 'skipped', '略過')}</div>${line([fig(r?.total), fig(r?.pass, 'pp'), fig(r?.fail, 'x pf'), fig(r?.blocked, 'pb'), fig(r?.skip, 'ps'), bugsCell(x.bugs), r ? reportLink(r) : `<a href="${cbEsc(x.job)}" target="_blank" rel="noopener">${tx('Jenkins job', 'Jenkins 工作')} ↗</a>`])}</div>`;
 }
 function atSubLine(f, p) {
   const r = p.at_result, when = r ? cbWhen(r.when).slice(0, 5) : '';
@@ -391,13 +404,13 @@ function atLine(f, p) {
   const report = r ? reportLink(r)
     : p.at_job ? `<a class="x" href="${cbEsc(p.at_job.url || '#')}" target="_blank" rel="noopener" title="${cbEsc(p.at_error || tx('Not read yet: Refresh AT', '尚未讀取：請按「更新 AT」'))}">${p.at_error ? tx('Not read', '讀取失敗') : tx('Not read yet', '尚未讀取')} ↗</a>`
     : D.local ? `<button type="button" class="atb quiet" data-link="1" data-f="${cbEsc(f.id)}" data-p="${p.platform}" data-t="${cbEsc(`${f.title} · ${platName(p.platform)}`)}" title="${cbEsc(tx('Not in the latest suite launch yet: it links by itself once its tests folder runs. Click to link it by hand.', '尚未出現在最新一次套件執行中：其測試資料夾執行後會自動連結。按一下可手動連結。'))}">${tx('Link AT results', '連結 AT 結果')}</button>` : `<span class="no">${tx('Not run yet', '尚未執行')}</span>`;
-  return line([fig(r?.total), fig(r?.pass, 'pp'), failFig, fig(r?.blocked, 'pb'), fig(r?.skip), bugs, report]);
+  return line([fig(r?.total), fig(r?.pass, 'pp'), failFig, fig(r?.blocked, 'pb'), fig(r?.skip, 'ps'), bugs, report]);
 }
 function atTotalLine(list) {
   const t = list.map(x => x.p).filter(p => p.at_result), sum = k => t.reduce((a, p) => a + (p.at_result[k] ?? 0), 0);
   const B = list.map(x => x.p.at_bugs).filter(Boolean), run = B.reduce((a, b) => a + (b.run ?? 0), 0), open = B.reduce((a, b) => a + b.open, 0);
   const fig = k => t.length ? num(sum(k)) : dash;
-  return line([fig('total'), t.length ? `<span${sum('pass') ? ' class="pp"' : ''}>${num(sum('pass'))}</span>` : dash, t.length ? `<span${sum('fail') ? ' class="x pf"' : ''}>${num(sum('fail'))}</span>` : dash, t.length ? `<span${sum('blocked') ? ' class="pb"' : ''}>${num(sum('blocked'))}</span>` : dash, fig('skip'),
+  return line([fig('total'), t.length ? `<span${sum('pass') ? ' class="pp"' : ''}>${num(sum('pass'))}</span>` : dash, t.length ? `<span${sum('fail') ? ' class="x pf"' : ''}>${num(sum('fail'))}</span>` : dash, t.length ? `<span${sum('blocked') ? ' class="pb"' : ''}>${num(sum('blocked'))}</span>` : dash, t.length ? `<span${sum('skip') ? ' class="ps"' : ''}>${num(sum('skip'))}</span>` : dash,
     B.length ? `<span${run ? ' class="x"' : ''}>${num(run)}</span><span class="dim"> / ${num(open)}</span>` : dash, '']);
 }
 // when the group's AT results were last read from Jenkins, and the button that reads them again
@@ -416,7 +429,14 @@ function resultBar(r, total, en, zh) {
   if (!r || !total) return '';
   const w = n => `${Math.max(0, n) / total * 100}%`, rest = total - (r.pass ?? 0) - (r.fail ?? 0) - (r.blocked ?? 0);
   const label = tx(`${r.pass ?? 0} pass, ${r.fail ?? 0} fail, ${r.blocked ?? 0} blocked, ${rest} ${en} of ${total}`, `${total} 個中：${r.pass ?? 0} 通過、${r.fail ?? 0} 失敗、${r.blocked ?? 0} 受阻、${rest} ${zh}`);
-  return `<span class="rbar" role="img" aria-label="${cbEsc(label)}" title="${cbEsc(label)}"><i class="p" style="width:${w(r.pass ?? 0)}"></i><i class="f" style="width:${w(r.fail ?? 0)}"></i><i class="b" style="width:${w(r.blocked ?? 0)}"></i></span>`;
+  return `<span class="rbar" role="img" aria-label="${cbEsc(label)}" title="${cbEsc(label)}"><i class="p" style="width:${w(r.pass ?? 0)}"></i><i class="f" style="width:${w(r.fail ?? 0)}"></i><i class="b" style="width:${w(r.blocked ?? 0)}"></i>${en === 'skipped' ? `<i class="s" style="width:${w(rest)}"></i>` : ''}</span>`;
+}
+// A gauge in the result colours (user, 2026-12-07): pass, fail, blocked and skipped as shares of the tests, the colours
+// of the table's columns; the figure beside it stays 「passed / tests」.
+function stackGauge(r, title) {
+  const total = r.total, w = n => `${Math.max(0, n ?? 0) / total * 100}%`, pct = Math.round(r.pass / total * 100);
+  const label = tx(`${num(r.pass)} passed, ${num(r.fail)} failed, ${num(r.blocked ?? 0)} blocked, ${num(r.skip ?? 0)} skipped of ${num(total)} tests (${pct}% passed)`, `${num(total)} 個測試：${num(r.pass)} 通過、${num(r.fail)} 失敗、${num(r.blocked ?? 0)} 受阻、${num(r.skip ?? 0)} 略過（通過 ${pct}%）`) + (title ? `\n${title}` : '');
+  return `<span class="right" title="${cbEsc(label)}"><span class="gauge stack" role="img" aria-label="${cbEsc(label)}"><i class="p" style="width:${w(r.pass)}"></i><i class="f" style="width:${w(r.fail)}"></i><i class="b" style="width:${w(r.blocked)}"></i><i class="s" style="width:${w(r.skip)}"></i></span><span class="mono"><b>${num(r.pass)}</b>/${num(total)}</span><span class="meta">${tx('tests passed', '測試通過')}</span></span>`;
 }
 function tableLine(f, p, s) {
   const root = `/${f.id}/${p.platform}`, r = p.latest, w = p.waiting ?? {}, m = p.mui, B = p.bugs ?? {};
@@ -475,10 +495,10 @@ const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, items,
   // column): .tbl takes role table and its lines rows, cells and headers (tableRoles); a folded version keeps a header
   // row that only screen readers see, so its one line is still read with its column names
   const tbl = rows => `<div class="tbl" aria-label="${cbEsc(title)}">${rows}</div>`, hdRow = cls => `<div class="feat hd${cls}"><div class="name">${tx('Feature', '功能')}</div>${headLine()}</div>`;
-  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(suiteRow).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
+  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(x => launchRow(x) + suiteRow(x)).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
   const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : featHref(root, s)}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(p.latest, p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
   const none = !list.length && !items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
-  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(suiteRow).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
+  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => launchRow(x) + suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
 function tableRoles(root) {
   for (const t of root.querySelectorAll('.tbl')) { t.setAttribute('role', 'table');
     for (const r of t.querySelectorAll(':scope > .feat')) { const hd = r.classList.contains('hd'); r.setAttribute('role', 'row');
@@ -584,12 +604,18 @@ function renderNext(prodName, nTables) {
   const agentic = `<section><div class="sec"><h2>${tx('Agentic runs: what\'s next', 'Agent 執行：下一步')}</h2><span class="meta">${tx(`${vers.length} ${vers.length === 1 ? 'version' : 'versions'} under way`, `${vers.length} 個版本進行中`)}</span></div>${sum ? `<p class="lede">${tt(sum.agentic.headline)}</p>` : ''}${vers.map(vCard).join('') || `<div class="card vcard"><p class="none" style="margin:0">${tx('No version is under way: no table or draft belongs to a version still before its GM.', '沒有進行中的版本：尚未 GM 的版本都還沒有表格或草稿。')}</p></div>`}</section>`;
   // the AT side: today's figures of the converted tables and the product's suite, then the agent's steps
   const A = F.at, inAt = A.tables.filter(x => x.state === 'in-at'), toConfirm = A.tables.length - inAt.length, sumA = k => A.tables.reduce((n, x) => n + x[k], 0);
+  const resFacts = (r, tests) => [fact(tx('Tests', '測試'), num(tests)), fact(tx('Pass', '通過'), num(r.pass), 'ok'), fact(tx('Fail', '失敗'), num(r.fail), 'x'), r.blocked ? fact(tx('Blocked', '受阻'), num(r.blocked), 'am') : '', fact(tx('Skipped', '略過'), num(r.skip), 'sk')].join('');
   const atFacts = [`<span><a class="cb-link" href="?prod=${VIEW.prod}&plat=${VIEW.plat}&tab=at" data-go="at">${tx(`${A.tables.length} converted ${A.tables.length === 1 ? 'table' : 'tables'}`, `${A.tables.length} 個已轉換表格`)}</a></span>`,
-    A.tables.length ? fact(tx('Tests', '測試'), num(sumA('tests'))) : '', A.tables.length ? fact(tx('Pass', '通過'), num(sumA('pass'))) : '', A.tables.length ? fact(tx('Fail', '失敗'), num(sumA('fail')), 'x') : '', A.tables.length ? fact(tx('Skipped', '略過'), num(sumA('skip')), 'am') : '',
+    A.tables.length ? resFacts({ pass: sumA('pass'), fail: sumA('fail'), skip: sumA('skip') }, sumA('tests')) : '',
     toConfirm ? fact(tx('Waiting to be confirmed', '待確認'), toConfirm, 'am') : '', fact(tx('Ready to convert', '可轉換'), A.candidates.length),
-    ...(A.suite ? [`<span>${cbEsc(A.suite.name)} #${A.suite.build}</span>`, `<span>${tx(`<b>${num(A.suite.pass)}</b> of ${num(A.suite.tests)} passed`, `${num(A.suite.tests)} 個中 <b>${num(A.suite.pass)}</b> 個通過`)}</span>`, `<span><b${A.suite.fail ? ' class="x"' : ''}>${num(A.suite.fail)}</b> ${tx('failed', '個失敗')}</span>`] : [])].filter(Boolean).join('');
+    ].filter(Boolean).join('');
+  // the suite's launch whole, as ReportPortal's 「Total」 has it (user, 2026-12-07): converted tables and the older tests
+  // together, with the bar the version cards carry; the converted tables' share is the second line
+  const LA = A.suite?.launch;
+  const launchFacts = LA ? `<div class="fx cb-meta" style="margin-top:0"><span>${cbEsc(A.suite.name)} #${A.suite.build}${LA.name ? ` · ${cbEsc(LA.name)}` : ''}</span>${resFacts(LA, LA.tests)}</div>` : '';
+  const atGaugeN = LA?.tests ? stackGauge({ total: LA.tests, ...LA }) : '';
   const atBody = sum ? `${statusHtml('at', tx('Where AT stands', 'AT 目前狀況'), tt(sum.at.headline))}${sum.at.next.length ? stepsHtml(sum.at.next) : `<p class="none">${tx('Nothing to do next for AT.', 'AT 目前沒有待辦事項。')}</p>`}` : `<p class="none">${tx('The summary is not written yet; the figures above are today\'s.', '摘要尚未撰寫；以上為今日數字。')}</p>`;
-  const at = `<section><div class="sec"><h2>${foldBtn('at', tx('Regression (AT): what\'s next', '回歸測試（AT）：下一步'))}</h2></div><article class="card vcard${shut('at') ? ' shut' : ''}" id="c-at" aria-label="${cbEsc(tx('Regression (AT)', '回歸測試（AT）'))}"><div class="fx cb-meta" style="margin-top:0">${atFacts}</div>${atBody}</article></section>`;
+  const at = `<section><div class="sec"><h2>${foldBtn('at', tx('Regression (AT): what\'s next', '回歸測試（AT）：下一步'))}</h2>${atGaugeN}</div><article class="card vcard${shut('at') ? ' shut' : ''}" id="c-at" aria-label="${cbEsc(tx('Regression (AT)', '回歸測試（AT）'))}">${launchFacts}<div class="fx cb-meta"${launchFacts ? '' : ' style="margin-top:0"'}>${atFacts}</div>${atBody}</article></section>`;
   // comments: anyone who can open the page; a draft being typed survives a redraw
   // (a draft belongs to the product and platform it was typed under: switching views never carries it along)
   const vk = `${VIEW.prod}/${VIEW.plat}`, was = $('ctext'), same = was?.dataset.view === vk;
@@ -702,7 +728,7 @@ function render() {
     + `<optgroup label="${cbEsc(tx('One version', '單一版本'))}">${vers.map(v => opt(v, vName(v), nVer(v))).join('')}</optgroup>`;
   $('q').placeholder = tx('Search features…', '搜尋功能…'); $('q').setAttribute('aria-label', tx('Search features', '搜尋功能'));
   const lgi = (c, en, zh) => `<span><i class="${c}" aria-hidden="true"></i>${tx(en, zh)}</span>`;
-  $('lg').innerHTML = `<span>${tx('Bar under each feature:', '功能下方長條：')}</span>${lgi('p', 'Pass', '通過')}${lgi('f', 'Fail', '失敗')}${lgi('b', 'Blocked', '受阻')}${lgi('n', VIEW.tab === 'at' ? 'Skipped' : 'Not run', VIEW.tab === 'at' ? '略過' : '尚未執行')}`;
+  $('lg').innerHTML = `<span>${tx('Bar under each feature:', '功能下方長條：')}</span>${lgi('p', 'Pass', '通過')}${lgi('f', 'Fail', '失敗')}${lgi('b', 'Blocked', '受阻')}${VIEW.tab === 'at' ? lgi('s', 'Skipped', '略過') : lgi('n', 'Not run', '尚未執行')}`;
   $('sort').setAttribute('aria-label', tx('Sort features', '功能排序'));
   $('sort').innerHTML = SORTS.map(([id, en, zh]) => `<option value="${id}"${id === SORT ? ' selected' : ''}>${tx(`Sort: ${en}`, `排序：${zh}`)}</option>`).join('');
   document.querySelector('.bar').hidden = !platted.length;
@@ -713,9 +739,12 @@ function render() {
   // tables' rows without MUI, and those of them with a Pass, Fail or Blocked result from any run (lib/boards.ts ranCases). Every table of the version counts, whatever the tab or the search shows.
   NEWEST = platted.map(x => x.p.ran).filter(Boolean).sort((a, b) => verKey(a).localeCompare(verKey(b))).at(-1) ?? '';
   // the suite's line leaves out its converted folders, so the suite and the tables add up to the whole launch
-  const atGauge = (v, suites = []) => { const all = [...suites.filter(x => x.result).map(x => x.result), ...tabbed.filter(x => vOf(x) === v && x.p.at_result).map(x => x.p.at_result)];
-    const total = all.reduce((n, r) => n + r.total, 0), pass = all.reduce((n, r) => n + r.pass, 0);
-    return total ? `<span class="right" title="${cbEsc(tx(`${num(pass)} of the ${num(total)} automated tests passed in the latest Jenkins builds (${Math.round(pass / total * 100)}%)`, `最近一次 Jenkins 建置共 ${num(total)} 個自動化測試，${num(pass)} 個通過（${Math.round(pass / total * 100)}%）`))}"><span class="gauge"><i style="width:${pass / total * 100}%"></i></span><span class="mono"><b>${num(pass)}</b>/${num(total)}</span><span class="meta">${tx('tests passed', '測試通過')}</span></span>` : ''; };
+  // The Core suite's section counts its whole launch, the 「Total」 ReportPortal shows (user, 2026-12-07); its line below
+  // leaves out the converted folders, which are lines under their versions.
+  const atGauge = (v, suites = []) => { const core = suites.filter(x => x.result && !x.result.note).map(x => x.result.launch_all ?? x.result);
+    const all = core.length ? core : tabbed.filter(x => vOf(x) === v && x.p.at_result).map(x => x.p.at_result), sumK = k => all.reduce((n, r) => n + (r[k] ?? 0), 0);
+    const total = sumK('total'), conv = suites.flatMap(x => x.result?.excluded ?? []);
+    return total ? stackGauge({ total, pass: sumK('pass'), fail: sumK('fail'), blocked: sumK('blocked'), skip: sumK('skip') }, conv.length ? tx(`The whole launch: ${num(conv.reduce((n, e) => n + e.total, 0))} of these tests belong to the ${conv.length} converted tables listed under their versions.`, `整個 launch：其中 ${num(conv.reduce((n, e) => n + e.total, 0))} 個測試屬於列在各版本下的 ${conv.length} 個已轉換表格。`) : '') : ''; };
   const casesHtml = v => { if (VIEW.tab === 'at') return atGauge(v); const all = platted.filter(x => vOf(x) === v && x.p.version), total = all.reduce((n, x) => n + (x.p.cases ?? 0), 0);
     const ran = all.reduce((n, x) => n + (x.p.ran_cases ?? 0), 0);
     return total ? `<span class="right" title="${cbEsc(tx(`${num(ran)} of the ${num(total)} cases created in this version's tables have a result from a run on a device (${Math.round(ran / total * 100)}%)`, `此版本的表格共建立 ${num(total)} 個案例，其中 ${num(ran)} 個已在裝置上執行並有結果（${Math.round(ran / total * 100)}%）`))}"><span class="gauge"><i style="width:${ran / total * 100}%"></i></span><span class="mono"><b>${num(ran)}</b>/${num(total)}</span><span class="meta">${tx('cases run', '案例已執行')}</span></span>` : ''; };

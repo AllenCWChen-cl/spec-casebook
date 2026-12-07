@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-07T06:52:39.561Z",
+  "written_at": "2026-12-07T07:01:37.542Z",
   "by": "Claude",
-  "fingerprint": "ca8150a76f0d8884",
+  "fingerprint": "24358310dfe8d8d9",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -365,6 +365,14 @@
         "pass": 3591,
         "fail": 329,
         "skip": 1746,
+        "launch": {
+          "name": "SFT #335",
+          "tests": 7610,
+          "pass": 3720,
+          "fail": 352,
+          "blocked": 0,
+          "skip": 3538
+        },
         "worst": [
           {
             "folder": "2_timeline_editing",
@@ -534,8 +542,8 @@
   },
   "at": {
     "headline": {
-      "en": "Four tables are converted and ran in SFT build #799 on 12-04, but only 129 of their 1,944 tests passed: 23 failed and 1,792 were skipped because an earlier step in the same flow failed. Almost every failure is a setup problem on the AT phone (test videos missing from the album, a screen that did not open, the wrong account), not a product bug, so fixing a handful of first steps should unlock most of the skipped tests. Both 17.0.0 Reel Creator tables are fully run and can be converted next.",
-      "zh": "已有四個表格轉成 AT，並在 12-04 的 SFT build #799 執行，但 1,944 個測試只通過 129 個：23 個失敗，另有 1,792 個因同一流程中前面的步驟失敗而被略過。幾乎所有失敗都是 AT 手機的環境問題（相簿缺測試影片、畫面沒開啟、帳號不對），不是產品 bug；只要修好少數幾個起始步驟，大部分被略過的測試就能跑起來。17.0.0 的兩個 Reel Creator 表格已全部跑完，可以接著轉換。"
+      "en": "SFT build #799 (launch SFT #335) ran 7,610 tests on 12-04: 3,720 passed, 352 failed and 3,538 were skipped. The four converted tables are 1,944 of those tests, and only 129 of them passed: 23 failed and 1,792 were skipped because an earlier step in the same flow failed. Almost every failure is a setup problem on the AT phone (test videos missing from the album, a screen that did not open, the wrong account), not a product bug, so fixing a handful of first steps should unlock most of the skipped tests. Both 17.0.0 Reel Creator tables are fully run and can be converted next.",
+      "zh": "12-04 的 SFT build #799（launch SFT #335）共執行 7,610 個測試：3,720 個通過、352 個失敗、3,538 個略過。其中 1,944 個屬於四個已轉成 AT 的表格，只通過 129 個：23 個失敗，另有 1,792 個因同一流程中前面的步驟失敗而被略過。幾乎所有失敗都是 AT 手機的環境問題（相簿缺測試影片、畫面沒開啟、帳號不對），不是產品 bug；只要修好少數幾個起始步驟，大部分被略過的測試就能跑起來。17.0.0 的兩個 Reel Creator 表格已全部跑完，可以接著轉換。"
     },
     "next": [
       {
@@ -635,8 +643,8 @@
           "zh": "檢查 Core AT suite 的 timeline editing 資料夾：237 個測試中有 161 個失敗"
         },
         "why": {
-          "en": "It is by far the worst folder of SFT #799 (329 failures in all, on 17.0.0), and a failure rate that high usually means one broken first step rather than 161 bugs.",
-          "zh": "這是 SFT #799 中狀況最差的資料夾（17.0.0 上共 329 個失敗）；失敗率這麼高，通常代表某個起始步驟壞了，而不是有 161 個 bug。"
+          "en": "It is by far the worst folder of SFT #799 (352 failures in the whole launch on 17.0.0, 329 of them outside the converted tables), and a failure rate that high usually means one broken first step rather than 161 bugs.",
+          "zh": "這是 SFT #799 中狀況最差的資料夾（17.0.0 上整個 launch 共 352 個失敗，其中 329 個不在已轉換的表格內）；失敗率這麼高，通常代表某個起始步驟壞了，而不是有 161 個 bug。"
         },
         "who": "QA"
       }

@@ -110,6 +110,9 @@ Several products or platforms due at once: one subagent per product, each replyi
   shows it, no run ids, no case ids unless one case is the cause, no tool or script names in `do` (a command belongs
   in `why` only when the reader must run it).
 - Figures come from the facts and are few: the page already shows the totals beside your text.
+- The AT suite has two sets of figures: `suite.launch` is the whole launch as the report portal shows it (its
+  「Total」, converted tables included), `suite.tests`…`skip` are only the tests no table was converted into. Say
+  which one a number is; lead with the launch's.
 - Dates, never countdowns or ages: 「GM on 12-16」, 「last run on 10-22」, not 「in 9 days」 or 「six weeks old」. The page
   shows the days to GM itself, from today's date, and a summary stays on the page after the day it was written.
 - `status` is read on demand (it sits behind a disclosure on the card); what a reader must not miss goes in the

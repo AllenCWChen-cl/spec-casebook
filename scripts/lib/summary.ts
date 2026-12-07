@@ -49,7 +49,7 @@ export type AtTableFacts = {
 export type Facts = {
   product: string; product_name: string; platform: string; today?: string;
   versions: VersionFacts[];
-  at: { tables: AtTableFacts[]; suite: { name: string; build: number; build_on: string; version: string; tests: number; pass: number; fail: number; skip: number; worst: { folder: string; fail: number; tests: number }[] } | null; candidates: { feature: string; title: string; version: string; cases: number; fail: number; blocked: number }[] };
+  at: { tables: AtTableFacts[]; suite: { name: string; build: number; build_on: string; version: string; tests: number; pass: number; fail: number; skip: number; launch: { name: string; tests: number; pass: number; fail: number; blocked: number; skip: number }; worst: { folder: string; fail: number; tests: number }[] } | null; candidates: { feature: string; title: string; version: string; cases: number; fail: number; blocked: number }[] };
 };
 
 const verKey = (v: string) => v.split('.').map(n => n.padStart(6, '0')).join('.');
@@ -125,6 +125,9 @@ export function summaryFacts(product: string, platform: string, products: any[] 
   }).sort((a, b) => a.title.localeCompare(b.title));
   const su = (pr.at_suites ?? []).find((x: any) => x.platform === platform && x.result), sr = su?.result;
   const suite = sr ? { name: su.name, build: sr.build, build_on: sr.when?.slice(0, 10) ?? '', version: sr.version ?? '', tests: sr.total, pass: sr.pass, fail: sr.fail, skip: sr.skip,
+    // `tests`…`skip` are the suite's own tests (the converted tables' folders left out: they are `tables`); `launch` is the
+    // whole launch, converted tables included, the 「Total」 ReportPortal shows (user, 2026-12-07)
+    launch: (a => ({ name: String(sr.launch?.name ?? ''), tests: a.total, pass: a.pass, fail: a.fail, blocked: a.blocked ?? 0, skip: a.skip }))(sr.launch_all ?? sr),
     worst: Object.entries<any>(sr.folders ?? {}).filter(([folder]) => !(sr.excluded ?? []).some((e: any) => e.folder === folder)).map(([folder, x]) => ({ folder, fail: x.fail, tests: x.total })).filter(x => x.fail).sort((a, b) => b.fail - a.fail).slice(0, 5) } : null;
   // ready for its conversion: every case run, nothing going, still 「Waiting」
   // (a table of a version past its GM is still a candidate: AT is where it goes next)
