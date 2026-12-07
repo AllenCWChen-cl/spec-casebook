@@ -1,0 +1,2291 @@
+{
+  "built_at": "2026-12-07T06:14:49.600Z",
+  "spec_set": "2026-12-07",
+  "file": {
+    "fileKey": "w2cTi3WTU9vGDE3laY1H1t",
+    "page": "1423:37776",
+    "url": "https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1423-37776&t=dVRRB2wsePP0GcC2-4"
+  },
+  "phases": null,
+  "skip": [
+    "1423:37777",
+    "1423:38624",
+    "1423:37781",
+    "1423:38158",
+    "1458:11685",
+    "1423:38738",
+    "1432:10179",
+    "1438:11601",
+    "1432:10206"
+  ],
+  "skip_reason": null,
+  "skip_reasons": {
+    "1423:37777": "Spec board, not an app screen: header, guideline link, routing diagram or node index",
+    "1423:38624": "Design note beside the phones (rules or open question), not an app screen",
+    "1423:37781": "Spec board, not an app screen: header, guideline link, routing diagram or node index",
+    "1423:38158": "Spec board, not an app screen: header, guideline link, routing diagram or node index",
+    "1458:11685": "Spec board, not an app screen: header, guideline link, routing diagram or node index",
+    "1423:38738": "Design note beside the phones (rules or open question), not an app screen",
+    "1432:10179": "Design note beside the phones (rules or open question), not an app screen",
+    "1438:11601": "Design note beside the phones (rules or open question), not an app screen",
+    "1432:10206": "Design note beside the phones (rules or open question), not an app screen"
+  },
+  "scope_review": {
+    "at": "2026-12-07",
+    "by": "user",
+    "ids": [
+      "1425:37205",
+      "1425:37773",
+      "1425:37822",
+      "1425:38424",
+      "1425:38481",
+      "1425:40425",
+      "1425:40468",
+      "1437:10180",
+      "1437:10954",
+      "1437:11728",
+      "1427:45286",
+      "1427:45337",
+      "1427:45831",
+      "1427:45858",
+      "1427:46048",
+      "1449:11587",
+      "1423:38873",
+      "1423:37791",
+      "1423:37981",
+      "1423:38107",
+      "1423:38248",
+      "1423:38440",
+      "1423:38515",
+      "1423:38555",
+      "1423:38596",
+      "1423:38627",
+      "1423:38687",
+      "1423:38741",
+      "1423:38771",
+      "1423:38807",
+      "1427:42082",
+      "1427:42220",
+      "1427:42271",
+      "1427:42318",
+      "1427:42663",
+      "1427:42718",
+      "1427:42774",
+      "1427:42830",
+      "1424:36610",
+      "1424:36648",
+      "1424:36676",
+      "1424:36776",
+      "1424:36876",
+      "1424:37116",
+      "1424:37224",
+      "1424:37252",
+      "1553:11",
+      "1553:39"
+    ]
+  },
+  "scope_included": [
+    "1423:37791",
+    "1423:37981",
+    "1423:38107",
+    "1424:36876",
+    "1424:37116",
+    "1424:37224",
+    "1424:37252",
+    "1425:37205",
+    "1437:10180",
+    "1437:10954",
+    "1437:11728",
+    "1427:42082",
+    "1427:42830"
+  ],
+  "source_gaps": {
+    "unread": [],
+    "incomplete": [],
+    "listed": [],
+    "page_listed": true
+  },
+  "not_screens": [],
+  "as_screens": [],
+  "spec_agent_v2": false,
+  "counts": {
+    "screens": 48,
+    "routed": 45,
+    "figma_paths": 45,
+    "gaps": 0,
+    "no_route": 3,
+    "excluded": 0
+  },
+  "by_case": {},
+  "screens": [
+    {
+      "id": "1425:37205",
+      "name": "Reel Creator / iOS / Add Media · 1 Photo / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        -2159,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Add Media · 1 Photo / Dark」 here)",
+            "variant_of": "1425:37773"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Add Media · 1 Photo / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark › (bring about 「Reel Creator / iOS / Add Media · 1 Photo / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1425:37773",
+      "name": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        -1485,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1425:37822",
+      "name": "Reel Creator / iOS / Add Media · 2-10 Photos · 未達下限點 Next / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        -1010,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark",
+            "control": "Media Room/Thumb",
+            "arrow": "1425:39744"
+          }
+        ],
+        "edge": "Media Room/Thumb",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark › Media Room/Thumb",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1425:38424",
+      "name": "Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        -535,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark",
+            "control": "Media Room/Thumb",
+            "arrow": "1425:39744"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 未達下限點 Next / Dark",
+            "control": "(arrow without a control)",
+            "arrow": "1428:109639"
+          }
+        ],
+        "edge": "(arrow without a control)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark › Media Room/Thumb › Reel Creator / iOS / Add Media · 2-10 Photos · 未達下限點 Next / Dark › (arrow without a control)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1425:38481",
+      "name": "Reel Creator / iOS / Add Media · 2-10 Photos · 選滿再點 / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        -60,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark",
+            "control": "Media Room/Thumb",
+            "arrow": "1425:39744"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 未達下限點 Next / Dark",
+            "control": "(arrow without a control)",
+            "arrow": "1428:109639"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark",
+            "control": "(arrow without a control)",
+            "arrow": "1425:40419"
+          }
+        ],
+        "edge": "(arrow without a control)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Add Media · 2-10 Photos · 0/10 / Dark › Media Room/Thumb › Reel Creator / iOS / Add Media · 2-10 Photos · 未達下限點 Next / Dark › (arrow without a control) › Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark › (arrow without a control)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1425:40425",
+      "name": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        655,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1425:40468",
+      "name": "Reel Creator / iOS / Add Media · Photos & Videos · 10/20 / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        1130,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark",
+            "control": "Media Room/Thumb",
+            "arrow": "1425:42536"
+          }
+        ],
+        "edge": "Media Room/Thumb",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark › Media Room/Thumb",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1437:10180",
+      "name": "Reel Creator / iOS / Add Media · Photos & Videos · 檔案數已滿 / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        1605,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark",
+            "control": "Media Room/Thumb",
+            "arrow": "1425:42536"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · Photos & Videos · 10/20 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 檔案數已滿 / Dark」 here)",
+            "variant_of": "1425:40468"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 檔案數已滿 / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark › Media Room/Thumb › Reel Creator / iOS / Add Media · Photos & Videos · 10/20 / Dark › (bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 檔案數已滿 / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1437:10954",
+      "name": "Reel Creator / iOS / Add Media · Photos & Videos · 影片時間不夠 / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        2080,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark",
+            "control": "Media Room/Thumb",
+            "arrow": "1425:42536"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · Photos & Videos · 10/20 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 影片時間不夠 / Dark」 here)",
+            "variant_of": "1425:40468"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 影片時間不夠 / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark › Media Room/Thumb › Reel Creator / iOS / Add Media · Photos & Videos · 10/20 / Dark › (bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 影片時間不夠 / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1437:11728",
+      "name": "Reel Creator / iOS / Add Media · Photos & Videos · 兩個都撞到 / Dark",
+      "board": "1425:37201",
+      "board_name": "Add Media",
+      "abs": [
+        2555,
+        564,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -196,
+        5567,
+        1772
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/add-media.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark",
+            "control": "Media Room/Thumb",
+            "arrow": "1425:42536"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · Photos & Videos · 10/20 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 兩個都撞到 / Dark」 here)",
+            "variant_of": "1425:40468"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 兩個都撞到 / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Add Media · Photos & Videos · 0/20 / Dark › Media Room/Thumb › Reel Creator / iOS / Add Media · Photos & Videos · 10/20 / Dark › (bring about 「Reel Creator / iOS / Add Media · Photos & Videos · 兩個都撞到 / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1427:45286",
+      "name": "Reel Creator / iOS / Preview · credits 不足 / Dark",
+      "board": "1427:45278",
+      "board_name": "Alternative & Exception",
+      "abs": [
+        -2079,
+        4108,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        3648,
+        5556,
+        1604
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/alternative-exception.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:45337",
+      "name": "Reel Creator / iOS / Credit page / Dark",
+      "board": "1427:45278",
+      "board_name": "Alternative & Exception",
+      "abs": [
+        -1604,
+        4108,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        3648,
+        5556,
+        1604
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/alternative-exception.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Preview · credits 不足 / Dark",
+            "control": "Frame 758532662",
+            "arrow": "1427:46261"
+          }
+        ],
+        "edge": "Frame 758532662",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Preview · credits 不足 / Dark › Frame 758532662",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:45831",
+      "name": "Reel Creator / iOS / Recent Task · Processing（離開前）/ Dark",
+      "board": "1427:45278",
+      "board_name": "Alternative & Exception",
+      "abs": [
+        -654,
+        4108,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        3648,
+        5556,
+        1604
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/alternative-exception.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:45858",
+      "name": "Reel Creator / iOS / Launcher · 完成通知 / Dark",
+      "board": "1427:45278",
+      "board_name": "Alternative & Exception",
+      "abs": [
+        -179,
+        4108,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        3648,
+        5556,
+        1604
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/alternative-exception.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Recent Task · Processing（離開前）/ Dark",
+            "control": "btn",
+            "arrow": "1427:46898"
+          }
+        ],
+        "edge": "btn",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Recent Task · Processing（離開前）/ Dark › btn",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:46048",
+      "name": "Reel Creator / iOS / Result（從通知進入）/ Dark",
+      "board": "1427:45278",
+      "board_name": "Alternative & Exception",
+      "abs": [
+        296,
+        4108,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        3648,
+        5556,
+        1604
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/alternative-exception.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Recent Task · Processing（離開前）/ Dark",
+            "control": "btn",
+            "arrow": "1427:46898"
+          },
+          {
+            "screen": "Reel Creator / iOS / Launcher · 完成通知 / Dark",
+            "control": "Nav/Top/TextButton",
+            "arrow": "1427:46902"
+          }
+        ],
+        "edge": "Nav/Top/TextButton",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Recent Task · Processing（離開前）/ Dark › btn › Reel Creator / iOS / Launcher · 完成通知 / Dark › Nav/Top/TextButton",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1449:11587",
+      "name": "Reel Creator / iOS / Result · 回饋入口 / Dark",
+      "board": "1427:45278",
+      "board_name": "Alternative & Exception",
+      "abs": [
+        1246,
+        4108,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        3648,
+        5556,
+        1604
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/alternative-exception.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38873",
+      "name": "Reel Creator / iOS / Send Feedback / Dark",
+      "board": "1427:45278",
+      "board_name": "Alternative & Exception",
+      "abs": [
+        1721,
+        4108,
+        375,
+        984
+      ],
+      "board_box": [
+        -2310,
+        3648,
+        5556,
+        1604
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/alternative-exception.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Result · 回饋入口 / Dark",
+            "control": "icon",
+            "arrow": "1423:41326"
+          }
+        ],
+        "edge": "icon",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Result · 回饋入口 / Dark › icon",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:37791",
+      "name": "Reel Creator / iOS / Launcher / Dark",
+      "board": "1423:37789",
+      "board_name": "Entry Points",
+      "abs": [
+        -2079,
+        -4484,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -4904,
+        1756,
+        1432
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/entry-points.png",
+      "inventory_screen": null,
+      "status": "no-route",
+      "why": "no Design flow arrow leads to it",
+      "flags": []
+    },
+    {
+      "id": "1423:37981",
+      "name": "Reel Creator / iOS / AI Magic / Dark",
+      "board": "1423:37789",
+      "board_name": "Entry Points",
+      "abs": [
+        -1604,
+        -4484,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -4904,
+        1756,
+        1432
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/entry-points.png",
+      "inventory_screen": null,
+      "status": "no-route",
+      "why": "no Design flow arrow leads to it",
+      "flags": []
+    },
+    {
+      "id": "1423:38107",
+      "name": "Reel Creator / iOS / My Artwork / Dark",
+      "board": "1423:37789",
+      "board_name": "Entry Points",
+      "abs": [
+        -1129,
+        -4484,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -4904,
+        1756,
+        1432
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/entry-points.png",
+      "inventory_screen": null,
+      "status": "no-route",
+      "why": "no Design flow arrow leads to it",
+      "flags": []
+    },
+    {
+      "id": "1423:38248",
+      "name": "Reel Creator / iOS / Launcher / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        -2079,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38440",
+      "name": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        -1604,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          }
+        ],
+        "edge": "round/ic_cinematic_reel_creator",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38515",
+      "name": "Reel Creator / iOS / Home (theme shelf) / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        -1129,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          },
+          {
+            "screen": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+            "control": "icon",
+            "arrow": "1423:39429"
+          }
+        ],
+        "edge": "icon",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator › Reel Creator / iOS / Demo（第一次進入）/ Dark › icon",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38555",
+      "name": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        -654,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          },
+          {
+            "screen": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+            "control": "icon",
+            "arrow": "1423:39429"
+          },
+          {
+            "screen": "Reel Creator / iOS / Home (theme shelf) / Dark",
+            "control": "HomeIndicator",
+            "arrow": "1423:39491"
+          }
+        ],
+        "edge": "HomeIndicator",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator › Reel Creator / iOS / Demo（第一次進入）/ Dark › icon › Reel Creator / iOS / Home (theme shelf) / Dark › HomeIndicator",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38596",
+      "name": "Reel Creator / iOS / Template Preview / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        -179,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          },
+          {
+            "screen": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+            "control": "icon",
+            "arrow": "1423:39429"
+          },
+          {
+            "screen": "Reel Creator / iOS / Home (theme shelf) / Dark",
+            "control": "HomeIndicator",
+            "arrow": "1423:39491"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1423:39567"
+          }
+        ],
+        "edge": "hint2",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator › Reel Creator / iOS / Demo（第一次進入）/ Dark › icon › Reel Creator / iOS / Home (theme shelf) / Dark › HomeIndicator › Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38627",
+      "name": "Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        296,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          },
+          {
+            "screen": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+            "control": "icon",
+            "arrow": "1423:39429"
+          },
+          {
+            "screen": "Reel Creator / iOS / Home (theme shelf) / Dark",
+            "control": "HomeIndicator",
+            "arrow": "1423:39491"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1423:39567"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview / Dark",
+            "control": "Button/Pill",
+            "arrow": "1423:41318"
+          }
+        ],
+        "edge": "Button/Pill",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator › Reel Creator / iOS / Demo（第一次進入）/ Dark › icon › Reel Creator / iOS / Home (theme shelf) / Dark › HomeIndicator › Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview / Dark › Button/Pill",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38687",
+      "name": "Reel Creator / iOS / Preview · 2-10 Photos / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        771,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          },
+          {
+            "screen": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+            "control": "icon",
+            "arrow": "1423:39429"
+          },
+          {
+            "screen": "Reel Creator / iOS / Home (theme shelf) / Dark",
+            "control": "HomeIndicator",
+            "arrow": "1423:39491"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1423:39567"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview / Dark",
+            "control": "Button/Pill",
+            "arrow": "1423:41318"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark",
+            "control": "Nav/Top/TextButton",
+            "arrow": "1423:41320"
+          }
+        ],
+        "edge": "Nav/Top/TextButton",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator › Reel Creator / iOS / Demo（第一次進入）/ Dark › icon › Reel Creator / iOS / Home (theme shelf) / Dark › HomeIndicator › Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview / Dark › Button/Pill › Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark › Nav/Top/TextButton",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38741",
+      "name": "Reel Creator / iOS / Recent Task · Processing / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        1246,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          },
+          {
+            "screen": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+            "control": "icon",
+            "arrow": "1423:39429"
+          },
+          {
+            "screen": "Reel Creator / iOS / Home (theme shelf) / Dark",
+            "control": "HomeIndicator",
+            "arrow": "1423:39491"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1423:39567"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview / Dark",
+            "control": "Button/Pill",
+            "arrow": "1423:41318"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark",
+            "control": "Nav/Top/TextButton",
+            "arrow": "1423:41320"
+          },
+          {
+            "screen": "Reel Creator / iOS / Preview · 2-10 Photos / Dark",
+            "control": "Button/Action",
+            "arrow": "1423:41322"
+          }
+        ],
+        "edge": "Button/Action",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator › Reel Creator / iOS / Demo（第一次進入）/ Dark › icon › Reel Creator / iOS / Home (theme shelf) / Dark › HomeIndicator › Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview / Dark › Button/Pill › Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark › Nav/Top/TextButton › Reel Creator / iOS / Preview · 2-10 Photos / Dark › Button/Action",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38771",
+      "name": "Reel Creator / iOS / Recent Task · Done / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        1721,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          },
+          {
+            "screen": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+            "control": "icon",
+            "arrow": "1423:39429"
+          },
+          {
+            "screen": "Reel Creator / iOS / Home (theme shelf) / Dark",
+            "control": "HomeIndicator",
+            "arrow": "1423:39491"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1423:39567"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview / Dark",
+            "control": "Button/Pill",
+            "arrow": "1423:41318"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark",
+            "control": "Nav/Top/TextButton",
+            "arrow": "1423:41320"
+          },
+          {
+            "screen": "Reel Creator / iOS / Preview · 2-10 Photos / Dark",
+            "control": "Button/Action",
+            "arrow": "1423:41322"
+          },
+          {
+            "screen": "Reel Creator / iOS / Recent Task · Processing / Dark",
+            "control": "cards",
+            "arrow": "1423:40476"
+          }
+        ],
+        "edge": "cards",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator › Reel Creator / iOS / Demo（第一次進入）/ Dark › icon › Reel Creator / iOS / Home (theme shelf) / Dark › HomeIndicator › Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview / Dark › Button/Pill › Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark › Nav/Top/TextButton › Reel Creator / iOS / Preview · 2-10 Photos / Dark › Button/Action › Reel Creator / iOS / Recent Task · Processing / Dark › cards",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1423:38807",
+      "name": "Reel Creator / iOS / Result / Dark",
+      "board": "1423:38244",
+      "board_name": "Main Flow · 2-10 Photos（主線）",
+      "abs": [
+        2196,
+        -2912,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -3372,
+        5556,
+        1492
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/main-flow-2-10-photos.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Launcher / Dark",
+            "control": "round/ic_cinematic_reel_creator",
+            "arrow": "1423:39355"
+          },
+          {
+            "screen": "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+            "control": "icon",
+            "arrow": "1423:39429"
+          },
+          {
+            "screen": "Reel Creator / iOS / Home (theme shelf) / Dark",
+            "control": "HomeIndicator",
+            "arrow": "1423:39491"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1423:39567"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview / Dark",
+            "control": "Button/Pill",
+            "arrow": "1423:41318"
+          },
+          {
+            "screen": "Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark",
+            "control": "Nav/Top/TextButton",
+            "arrow": "1423:41320"
+          },
+          {
+            "screen": "Reel Creator / iOS / Preview · 2-10 Photos / Dark",
+            "control": "Button/Action",
+            "arrow": "1423:41322"
+          },
+          {
+            "screen": "Reel Creator / iOS / Recent Task · Processing / Dark",
+            "control": "cards",
+            "arrow": "1423:40476"
+          },
+          {
+            "screen": "Reel Creator / iOS / Recent Task · Done / Dark",
+            "control": "Button/Pill",
+            "arrow": "1423:41324"
+          }
+        ],
+        "edge": "Button/Pill",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Launcher / Dark › round/ic_cinematic_reel_creator › Reel Creator / iOS / Demo（第一次進入）/ Dark › icon › Reel Creator / iOS / Home (theme shelf) / Dark › HomeIndicator › Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview / Dark › Button/Pill › Reel Creator / iOS / Add Media · 2-10 Photos · 6/10 / Dark › Nav/Top/TextButton › Reel Creator / iOS / Preview · 2-10 Photos / Dark › Button/Action › Reel Creator / iOS / Recent Task · Processing / Dark › cards › Reel Creator / iOS / Recent Task · Done / Dark › Button/Pill",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:42082",
+      "name": "Reel Creator / iOS / Preview · 1 Photo / Dark",
+      "board": "1427:42078",
+      "board_name": "Preview",
+      "abs": [
+        -2079,
+        2436,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        1676,
+        5556,
+        1872
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Preview · 2-10 Photos / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Preview · 1 Photo / Dark」 here)",
+            "variant_of": "1427:42220"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Preview · 1 Photo / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Preview · 2-10 Photos / Dark › (bring about 「Reel Creator / iOS / Preview · 1 Photo / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1427:42220",
+      "name": "Reel Creator / iOS / Preview · 2-10 Photos / Dark",
+      "board": "1427:42078",
+      "board_name": "Preview",
+      "abs": [
+        -993,
+        2436,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        1676,
+        5556,
+        1872
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:42271",
+      "name": "Reel Creator / iOS / Preview · 2-10 Photos · 低於下限 / Dark",
+      "board": "1427:42078",
+      "board_name": "Preview",
+      "abs": [
+        -518,
+        2436,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        1676,
+        5556,
+        1872
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Preview · 2-10 Photos / Dark",
+            "control": "round/ic_xmark",
+            "arrow": "1427:42653"
+          }
+        ],
+        "edge": "round/ic_xmark",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Preview · 2-10 Photos / Dark › round/ic_xmark",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:42318",
+      "name": "Reel Creator / iOS / Preview · 2-10 Photos · 達到上限 / Dark",
+      "board": "1427:42078",
+      "board_name": "Preview",
+      "abs": [
+        -43,
+        2436,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        1676,
+        5556,
+        1872
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Preview · 2-10 Photos / Dark",
+            "control": "Media Import",
+            "arrow": "1427:46906"
+          }
+        ],
+        "edge": "Media Import",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Preview · 2-10 Photos / Dark › Media Import",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:42663",
+      "name": "Reel Creator / iOS / Preview · Photos & Videos / Dark",
+      "board": "1427:42078",
+      "board_name": "Preview",
+      "abs": [
+        1157,
+        2436,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        1676,
+        5556,
+        1872
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:42718",
+      "name": "Reel Creator / iOS / Preview · Photos & Videos · Language 展開 / Dark",
+      "board": "1427:42078",
+      "board_name": "Preview",
+      "abs": [
+        1632,
+        2436,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        1676,
+        5556,
+        1872
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Preview · Photos & Videos / Dark",
+            "control": "round/ic_chevron_down",
+            "arrow": "1427:43069"
+          }
+        ],
+        "edge": "round/ic_chevron_down",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Preview · Photos & Videos / Dark › round/ic_chevron_down",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:42774",
+      "name": "Reel Creator / iOS / Preview · Photos & Videos · Aspect Ratio 展開 / Dark",
+      "board": "1427:42078",
+      "board_name": "Preview",
+      "abs": [
+        2107,
+        2436,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        1676,
+        5556,
+        1872
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Preview · Photos & Videos / Dark",
+            "control": "Dropdown/Select",
+            "arrow": "1427:43073"
+          }
+        ],
+        "edge": "Dropdown/Select",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Preview · Photos & Videos / Dark › Dropdown/Select",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1427:42830",
+      "name": "Reel Creator / iOS / Preview · Photos & Videos · 無設定項 / Dark",
+      "board": "1427:42078",
+      "board_name": "Preview",
+      "abs": [
+        2582,
+        2436,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        1676,
+        5556,
+        1872
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Preview · Photos & Videos / Dark",
+            "control": "Dropdown/Select",
+            "arrow": "1427:43073"
+          },
+          {
+            "screen": "Reel Creator / iOS / Preview · Photos & Videos · Aspect Ratio 展開 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Preview · Photos & Videos · 無設定項 / Dark」 here)",
+            "variant_of": "1427:42774"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Preview · Photos & Videos · 無設定項 / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Preview · Photos & Videos / Dark › Dropdown/Select › Reel Creator / iOS / Preview · Photos & Videos · Aspect Ratio 展開 / Dark › (bring about 「Reel Creator / iOS / Preview · Photos & Videos · 無設定項 / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1424:36610",
+      "name": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        -2079,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1424:36648",
+      "name": "Reel Creator / iOS / Template Preview · 播放中 / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        -1604,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1424:37026"
+          }
+        ],
+        "edge": "hint2",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1424:36676",
+      "name": "Reel Creator / iOS / Template Preview · 暫停 / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        -1129,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1424:37026"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 播放中 / Dark",
+            "control": "(arrow without a control)",
+            "arrow": "1424:37102"
+          }
+        ],
+        "edge": "(arrow without a control)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview · 播放中 / Dark › (arrow without a control)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1424:36776",
+      "name": "Reel Creator / iOS / Template Preview · 拖曳時間軸 / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        -654,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1424:37026"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 播放中 / Dark",
+            "control": "time",
+            "arrow": "1424:37106"
+          }
+        ],
+        "edge": "time",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview · 播放中 / Dark › time",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1424:36876",
+      "name": "Reel Creator / iOS / Demo（點 ? 開啟）/ Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        -179,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1424:37026"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 播放中 / Dark",
+            "control": "time",
+            "arrow": "1424:37106"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 拖曳時間軸 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Demo（點 ? 開啟）/ Dark」 here)",
+            "variant_of": "1424:36776"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Demo（點 ? 開啟）/ Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview · 播放中 / Dark › time › Reel Creator / iOS / Template Preview · 拖曳時間軸 / Dark › (bring about 「Reel Creator / iOS / Demo（點 ? 開啟）/ Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1424:37116",
+      "name": "Reel Creator / iOS / Template Preview · 1 Photo / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        649,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 首次教學 / Dark",
+            "control": "hint2",
+            "arrow": "1424:37026"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 播放中 / Dark",
+            "control": "time",
+            "arrow": "1424:37106"
+          },
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 拖曳時間軸 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Template Preview · 1 Photo / Dark」 here)",
+            "variant_of": "1424:36776"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Template Preview · 1 Photo / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Template Preview · 首次教學 / Dark › hint2 › Reel Creator / iOS / Template Preview · 播放中 / Dark › time › Reel Creator / iOS / Template Preview · 拖曳時間軸 / Dark › (bring about 「Reel Creator / iOS / Template Preview · 1 Photo / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1424:37224",
+      "name": "Reel Creator / iOS / Template Preview · 2-10 Photos / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        1124,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 說明超過兩行 · 收合 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Template Preview · 2-10 Photos / Dark」 here)",
+            "variant_of": "1553:11"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Template Preview · 2-10 Photos / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Template Preview · 說明超過兩行 · 收合 / Dark › (bring about 「Reel Creator / iOS / Template Preview · 2-10 Photos / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1424:37252",
+      "name": "Reel Creator / iOS / Template Preview · Photos & Videos / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        1599,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "variant",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 說明超過兩行 · 收合 / Dark",
+            "control": "(bring about 「Reel Creator / iOS / Template Preview · Photos & Videos / Dark」 here)",
+            "variant_of": "1553:11"
+          }
+        ],
+        "edge": "(bring about 「Reel Creator / iOS / Template Preview · Photos & Videos / Dark」 here)",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Template Preview · 說明超過兩行 · 收合 / Dark › (bring about 「Reel Creator / iOS / Template Preview · Photos & Videos / Dark」 here)",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": [
+        "variant"
+      ]
+    },
+    {
+      "id": "1553:11",
+      "name": "Reel Creator / iOS / Template Preview · 說明超過兩行 · 收合 / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        2074,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "entry",
+        "steps": [],
+        "edge": "",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "the first screen of its flow",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "1553:39",
+      "name": "Reel Creator / iOS / Template Preview · 說明展開 / Dark",
+      "board": "1424:36606",
+      "board_name": "Template Preview",
+      "abs": [
+        2549,
+        -1280,
+        375,
+        812
+      ],
+      "board_box": [
+        -2310,
+        -1780,
+        5556,
+        1484
+      ],
+      "board_png": "specs/2026-12-07/extracted/figma/template-preview.png",
+      "inventory_screen": null,
+      "status": "routed",
+      "route": {
+        "case": "",
+        "how": "figma",
+        "fit": "path",
+        "steps": [
+          {
+            "screen": "Reel Creator / iOS / Template Preview · 說明超過兩行 · 收合 / Dark",
+            "control": "description",
+            "arrow": "1553:270"
+          }
+        ],
+        "edge": "description",
+        "segment": "",
+        "section": "",
+        "precondition": "",
+        "action": "Reel Creator / iOS / Template Preview · 說明超過兩行 · 收合 / Dark › description",
+        "result": "",
+        "run": ""
+      },
+      "alternatives": [],
+      "flags": []
+    }
+  ]
+}

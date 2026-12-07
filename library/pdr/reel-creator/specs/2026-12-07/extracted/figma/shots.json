@@ -1,0 +1,51 @@
+{
+  "entry-points.png": {
+    "board": "1423:37789",
+    "group": null,
+    "hash": null,
+    "source_hash": "efbae553",
+    "captured_at": "2026-12-07T03:19:46.245Z"
+  },
+  "main-flow-2-10-photos.png": {
+    "board": "1423:38244",
+    "group": null,
+    "hash": null,
+    "source_hash": "8d9b24a1",
+    "captured_at": "2026-12-07T03:19:47.028Z"
+  },
+  "template-preview.png": {
+    "board": "1424:36606",
+    "group": null,
+    "hash": null,
+    "source_hash": "0c8f9778",
+    "captured_at": "2026-12-07T03:19:47.782Z"
+  },
+  "add-media.png": {
+    "board": "1425:37201",
+    "group": null,
+    "hash": null,
+    "source_hash": "3adf74c6",
+    "captured_at": "2026-12-07T03:19:48.468Z"
+  },
+  "preview.png": {
+    "board": "1427:42078",
+    "group": null,
+    "hash": null,
+    "source_hash": "3fc5ee07",
+    "captured_at": "2026-12-07T03:19:49.068Z"
+  },
+  "alternative-exception.png": {
+    "board": "1427:45278",
+    "group": null,
+    "hash": null,
+    "source_hash": "e2c61990",
+    "captured_at": "2026-12-07T03:19:49.683Z"
+  },
+  "routing-logic.png": {
+    "board": "1423:38158",
+    "group": null,
+    "hash": null,
+    "source_hash": "f3a24978",
+    "captured_at": "2026-12-07T03:19:50.041Z"
+  }
+}

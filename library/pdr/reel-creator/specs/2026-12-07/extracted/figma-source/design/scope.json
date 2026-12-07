@@ -1,0 +1,133 @@
+{
+  "written_at": "2026-12-07T03:19:39.567Z",
+  "file": "w2cTi3WTU9vGDE3laY1H1t",
+  "page": [
+    "1249:3697",
+    "2026.11_Reel Creator"
+  ],
+  "listed": [
+    [
+      "1423:37777",
+      "Header",
+      "FRAME"
+    ],
+    [
+      "1423:37781",
+      "Guideline 連結",
+      "FRAME"
+    ],
+    [
+      "1423:37789",
+      "Entry Points",
+      "FRAME"
+    ],
+    [
+      "1423:38158",
+      "Routing Logic",
+      "FRAME"
+    ],
+    [
+      "1423:38244",
+      "Main Flow · 2-10 Photos（主線）",
+      "FRAME"
+    ],
+    [
+      "1424:36606",
+      "Template Preview",
+      "FRAME"
+    ],
+    [
+      "1425:37201",
+      "Add Media",
+      "FRAME"
+    ],
+    [
+      "1427:42078",
+      "Preview",
+      "FRAME"
+    ],
+    [
+      "1427:45278",
+      "Alternative & Exception",
+      "FRAME"
+    ],
+    [
+      "1458:11685",
+      "節點索引",
+      "FRAME"
+    ]
+  ],
+  "read": [
+    {
+      "id": "1423:37777",
+      "name": "Header",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "1f2b2fd9",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1423:37781",
+      "name": "Guideline 連結",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "ff60e05a",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1423:37789",
+      "name": "Entry Points",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "efbae553",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1423:38158",
+      "name": "Routing Logic",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "f3a24978",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1423:38244",
+      "name": "Main Flow · 2-10 Photos（主線）",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "8d9b24a1",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1424:36606",
+      "name": "Template Preview",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "0c8f9778",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1425:37201",
+      "name": "Add Media",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "3adf74c6",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1427:42078",
+      "name": "Preview",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "3fc5ee07",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1427:45278",
+      "name": "Alternative & Exception",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "e2c61990",
+      "plan": "plan-1423-37776.json"
+    },
+    {
+      "id": "1458:11685",
+      "name": "節點索引",
+      "read_at": "2026-12-07T02:49:35.276Z",
+      "hash": "739eede6",
+      "plan": "plan-1423-37776.json"
+    }
+  ],
+  "missing": []
+}
