@@ -62,6 +62,10 @@
             the browser also remembers it for the next visit without one.
    Quiet    the AT menu (Waiting · Mark as AT · Not AT-capable) is borderless until the pointer or focus is on its line.
    Default  a visit without a view in its address opens PowerDirector · Android (user, 2026-11-27); a link's view wins.
+   Next tab 「What's next」, the first tab (user, 2026-12-07): an agent's summary of what is to be done next for the
+            agentic versions under way and for the AT side, with today's figures on each card, a mark when the figures
+            moved on since it was written, 「Ask for an update」 and the readers' comments (lib/summary.ts,
+            scripts/summary.ts). Every card folds to its heading and figures, one by one or all at once. No toolbar or legend there: it is read, not searched.
    AT tab   one line per table in the regression suite (user, 2026-11-27): its latest completed Jenkins build as Tests,
             Pass, Fail, Blocked, Skipped, its [AT Found] eBugs (this run / open), and the build's own report (Allure or
             ReportPortal) last; read by 「Refresh AT」 (and once an hour on opening the tab), lib/at-results.ts. Above the
@@ -74,26 +78,28 @@
   --mono: var(--body) } /* figures: the body face with tabular numerals, not a typewriter face */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; color-scheme: dark } }
 :root[data-theme="dark"] { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; color-scheme: dark }
-body { padding-bottom: 48px; font: 14px/1.5 var(--body); -webkit-font-smoothing: antialiased }
+/* the shared scale with Signal's own values: 14px text, a 20px slash, 10px controls, 18px cards */
+:root { --fs-md: 14px; --fs-lg: 20px; --r-lg: 10px; --r-card: 18px }
+body { padding-bottom: 48px; font: var(--fs-md)/1.5 var(--body); -webkit-font-smoothing: antialiased }
 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0 }
 button, select, input { font: inherit; color: inherit }
 a, button, select, input, label { touch-action: manipulation }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
 /* the top bar: Spec Agent v2 / product / platform (user, 2026-11-26: the product first, then its platform; a platform with
    no table cannot be chosen), then this computer's note, Settings and the language */
-.cb-tabs { gap: 4px 8px; padding-block: 12px 4px; background: var(--panel); color: var(--ink); font: 500 14px/1.4 var(--body); border-bottom: 0 }
+.cb-tabs { gap: 4px 8px; padding-block: 12px 4px; background: var(--panel); color: var(--ink); font: 500 var(--fs-md)/1.4 var(--body); border-bottom: 0 }
 .cb-tabs b { color: var(--ink); font-weight: 600; letter-spacing: -0.02em }
 .cb-tabs .crumb { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; max-width: 100% } /* a slash stays with the menu after it */
-.cb-tabs .sl { color: var(--slash); font-size: 20px; line-height: 1; font-weight: 400 }
-.cb-tabs select { appearance: none; -webkit-appearance: none; field-sizing: content; height: 32px; padding: 0 28px 0 8px; border: 0; border-radius: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10'/%3E%3C/svg%3E") no-repeat right 8px center; font-weight: 500; cursor: pointer; max-width: 100% }
+.cb-tabs .sl { color: var(--slash); font-size: var(--fs-lg); line-height: 1; font-weight: 400 }
+.cb-tabs select { appearance: none; -webkit-appearance: none; field-sizing: content; height: 32px; padding: 0 28px 0 8px; border: 0; border-radius: var(--r-lg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6 8 2.5 11.5 6M4.5 10 8 13.5 11.5 10'/%3E%3C/svg%3E") no-repeat right 8px center; font-weight: 500; cursor: pointer; max-width: 100% }
 .cb-tabs select:hover { background-color: var(--hover) }
 /* every select here, the switches included, opens on hover through the shared scripts/hover-menu.js.tpl (user, 2026-12-02) */
 .cb-tabs .crumb { position: relative }
-.cb-tabs .cb-note { color: var(--muted); font-size: 13px; font-weight: 400; opacity: 1 }
-.cb-tabs a.cb-set { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink) }
+.cb-tabs .cb-note { color: var(--muted); font-size: var(--fs-sm); font-weight: 400; opacity: 1 }
+.cb-tabs a.cb-set { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--ink) }
 .cb-tabs a.cb-set:hover { background: var(--hover); color: var(--ink) }
 .cb-tabs .cb-lang { height: 32px; border-color: var(--line); margin-left: 0 }
-.cb-tabs .cb-lang button { color: var(--muted); font-size: 13px; font-weight: 500; padding: 0 12px }
+.cb-tabs .cb-lang button { color: var(--muted); font-size: var(--fs-sm); font-weight: 500; padding: 0 12px }
 .cb-tabs .cb-lang button[aria-pressed="true"] { background: var(--sel); color: var(--ink) }
 .nav2 { margin-inline: calc(-1 * var(--gutter)); padding-inline: calc(var(--gutter) - 12px); background: var(--panel); border-bottom: 1px solid var(--line) }
 .tabs { display: flex; gap: 4px; overflow-x: auto }
@@ -102,22 +108,22 @@ a, button, select, input, label { touch-action: manipulation }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent) }
 /* one toolbar: the search, then Version and Sort, the same height */
 .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0 }
-.bar input, .bar select { height: 40px; border: 1px solid var(--line); border-radius: 10px; background-color: var(--panel); min-width: 0 }
+.bar input, .bar select { height: 40px; border: 1px solid var(--line); border-radius: var(--r-lg); background-color: var(--panel); min-width: 0 }
 .bar input { flex: 1 1 240px; padding: 0 12px 0 36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='M10.5 10.5 14 14'/%3E%3C/svg%3E") no-repeat 12px center } /* the magnifier keeps saying 「search」 once the placeholder is gone */
 .bar input::placeholder { color: var(--muted) }
 .bar select { appearance: none; -webkit-appearance: none; flex: 0 1 auto; padding: 0 36px 0 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; cursor: pointer }
 .bar input:hover, .bar select:hover { border-color: var(--muted) }
 /* a version: heading, meta, the cases-run gauge, then its card */
 .sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 32px 0 12px }
-h2 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.3; font-variant-numeric: tabular-nums }
+h2 { margin: 0; font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.035em; line-height: 1.3; font-variant-numeric: tabular-nums }
 .meta { color: var(--muted) } .meta b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums }
 .sec .right { margin-left: auto; display: inline-flex; align-items: center; gap: 8px }
-.gauge { width: 120px; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden } .gauge i { display: block; height: 100%; border-radius: 3px; background: var(--accent) }
+.gauge { width: 120px; height: 6px; border-radius: var(--r-sm); background: var(--track); overflow: hidden } .gauge i { display: block; height: 100%; border-radius: var(--r-sm); background: var(--accent) }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums } .mono b { font-weight: 600 }
-h2 .fold { display: inline-flex; align-items: center; gap: 4px; margin-left: -4px; padding: 0 4px 0 0; min-height: 32px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; text-align: left }
-h2 .fold:hover { background: var(--hover) }
-h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease } h2 .fold[aria-expanded="true"] svg { transform: rotate(90deg) }
-@media (prefers-reduced-motion: reduce) { h2 .fold svg { transition: none } }
+h2 .fold, h3 .fold { display: inline-flex; align-items: center; gap: 4px; margin-left: -4px; padding: 0 4px 0 0; min-height: 32px; border: 0; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; text-align: left }
+h2 .fold:hover, h3 .fold:hover { background: var(--hover) }
+:is(h2, h3) .fold svg { flex: none; color: var(--muted); transition: transform var(--dur) ease } :is(h2, h3) .fold[aria-expanded="true"] svg { transform: rotate(90deg) }
+@media (prefers-reduced-motion: reduce) { :is(h2, h3) .fold svg { transition: none } }
 .folded h2 { color: var(--muted) } .folded .sec { margin-bottom: 8px }
 .nw { white-space: nowrap }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
@@ -126,20 +132,20 @@ h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease 
 .feat.road .name > b { font-weight: 500; color: var(--ink) } 
 .feat.empty { color: var(--muted) }
 .feat.suite .name > b { font-weight: 600 } .feat.suite { background: var(--bg) } /* the product's own suite: set apart from the features under it */
-.card { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 1px 0 rgba(0, 0, 0, .03); overflow: hidden }
+.card { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--panel); box-shadow: 0 1px 0 rgba(0, 0, 0, .03); overflow: hidden }
 /* a feature: its name over a muted line, then the figures; the columns have fixed widths, so they line up down the page */
 .feat { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 0 16px; padding: 14px 20px; border-top: 1px solid var(--line); align-items: center }
 .feat:not(.hd):not(.tot):hover { background: var(--hover) }
-.feat.hd { border-top: 0; padding-block: 8px; align-items: end; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.35 }
+.feat.hd { border-top: 0; padding-block: 8px; align-items: end; font-size: var(--fs-xs); font-weight: 500; color: var(--muted); line-height: 1.35 }
 .name { min-width: 0; overflow-wrap: anywhere }
 .name > a, .name > b { display: block; font-weight: 600; color: var(--ink); text-decoration: none }
 .name > a:hover { text-decoration: underline }
-.name small { font-size: 13px; color: var(--muted) } .name small:not(.cb-meta) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px }
+.name small { font-size: var(--fs-sm); color: var(--muted) } .name small:not(.cb-meta) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px }
 .name small a { color: inherit; text-decoration: none; white-space: nowrap } .name small a:hover { color: var(--ink); text-decoration: underline }
 .name small a.draft { color: var(--amber) } .name small a.x { color: var(--fail) }
 /* a feature's sub-line is a shared .cb-meta line (page-shared.css.tpl): its dots are drawn there */
 .feat.hd .name, .feat.tot .name > b { font-weight: inherit } .feat.tot { font-weight: 600; background: var(--hover) } .feat.tot .name small, .feat.tot .dim { font-weight: 400 }
-.line { display: grid; grid-template-columns: 52px 48px 52px 60px 84px 84px 88px 72px 112px; gap: 0 14px; align-items: center; font: 14px/1.5 var(--mono); font-variant-numeric: tabular-nums }
+.line { display: grid; grid-template-columns: 52px 48px 52px 60px 84px 84px 88px 72px 112px; gap: 0 14px; align-items: center; font: var(--fs-md)/1.5 var(--mono); font-variant-numeric: tabular-nums }
 .line.atl { grid-template-columns: 56px 48px 48px 60px 64px 96px 160px }
 .feat.hd .line { font: inherit; align-items: end }
 /* grouped table (user, 2026-12-02): bands over the column heads, a divider before each later band down the card, and
@@ -147,49 +153,93 @@ h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease 
 .feat > .line, .feat > .hdl { align-self: stretch }
 .feat > .line { align-items: center }
 .hdl { display: grid; gap: 8px; align-content: end }
-.line.band > div { padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; text-align: center }
+.line.band > div { padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; text-align: center }
 .line.band > div:empty { border-bottom-color: transparent }
 .c.cut, .line.band > .cut { position: relative }
 .c.cut::before, .line.band > .cut::before { content: ""; position: absolute; left: -7px; top: -14px; bottom: -14px; border-left: 1px solid var(--line) }
 .feat.hd .c.cut::before { top: -8px; bottom: -8px }
 .line.band > .cut::before { top: -8px; bottom: -8px }
 .feat.hd .line:not(.band) .c.cut::before { top: -8px; bottom: -8px }
-.c .pp, .c .pf, .c .pb { display: inline-block; padding: 0 8px; border-radius: 999px; font-weight: 600 }
+.c .pp, .c .pf, .c .pb { display: inline-block; padding: 0 8px; border-radius: var(--r-pill); font-weight: 600 }
 /* PM questions: a round chip, filled only when something waits; the result bar under a feature's name: pass, fail,
    blocked and not run (or skipped) as shares of its cases, explained once by the legend under the toolbar */
-.c .qc { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; font-weight: 600 }
+.c .qc { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: var(--r-pill); font-weight: 600 }
 .c .qc.has { background: var(--sel); color: var(--ink) } .c .qc:not(.has) { color: var(--muted); font-weight: 400 }
-.rbar { display: flex; width: 180px; max-width: 100%; height: 5px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: var(--track) }
+.rbar { display: flex; width: 180px; max-width: 100%; height: 5px; margin-top: 8px; border-radius: var(--r-sm); overflow: hidden; background: var(--track) }
 .rbar i, .legend i { display: block; height: 100% } .rbar .p, .legend .p { background: var(--accent) } .rbar .f, .legend .f { background: var(--fail) } .rbar .b, .legend .b { background: var(--amber) }
-.legend { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; --warn: var(--amber); margin: 8px 0 0; color: var(--muted); font-size: 12px }
+.legend { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; --warn: var(--amber); margin: 8px 0 0; color: var(--muted); font-size: var(--fs-xs) }
 /* the note under the toolbar is a shared .cb-meta line (count · Kanban roadmap ↗ ↻ · read time); page-shared.css.tpl */
 .legend > .cb-meta { margin-right: auto }
 
-.legend .lgk { display: inline-flex; flex-wrap: wrap; gap: 4px 12px } .legend .lgk > span { display: inline-flex; align-items: center; gap: 6px } .legend i { width: 10px; height: 5px; border-radius: 3px } .legend .n { background: var(--track); box-shadow: inset 0 0 0 1px var(--line) }
+.legend .lgk { display: inline-flex; flex-wrap: wrap; gap: 4px 12px } .legend .lgk > span { display: inline-flex; align-items: center; gap: 6px } .legend i { width: 10px; height: 5px; border-radius: var(--r-sm) } .legend .n { background: var(--track); box-shadow: inset 0 0 0 1px var(--line) }
 .c .pp { background: var(--accent-bg); color: var(--accent-ink) } .c .pf { background: var(--fail-bg) } .c .pb { background: var(--amber-bg); color: var(--amber) }
 .c { min-width: 0; text-align: center; white-space: nowrap } /* centred in its column, clear of the dividers (user, 2026-12-02) */
 .c a { color: inherit; text-decoration: none } .c a:hover { text-decoration: underline }
 .c b { font-weight: 500 }
-.c-at, .c-report { font-family: var(--body); font-size: 13px }
+.c-at, .c-report { font-family: var(--body); font-size: var(--fs-sm) }
 .c-report a { color: var(--ink) } .c-report .x { color: var(--fail) }
 .dim, .c .no { color: var(--muted) } .x, .c a.x { color: var(--fail) }
 .at-in { color: var(--ink) }
-.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 999px; background: var(--sel); color: var(--muted); font: 500 12px/1 var(--body); white-space: nowrap }
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: var(--r-pill); background: var(--sel); color: var(--muted); font: 500 var(--fs-xs)/1 var(--body); white-space: nowrap }
 .badge.blue { background: var(--blue-bg); color: var(--blue) } .badge.go { background: var(--accent-bg); color: var(--accent-ink) } .badge.amber { background: var(--amber-bg); color: var(--amber) }
 /* ghost buttons: Refresh eBugs in a card's footer, 「Mark as AT」 on a line (this computer only) */
-.ghost, .atb { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: 500 13px/1 var(--body); white-space: nowrap; cursor: pointer }
+.ghost, .atb { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); font: 500 var(--fs-sm)/1 var(--body); white-space: nowrap; cursor: pointer }
 .atb { height: 28px; padding: 0 8px }
 .ghost:hover, .atb:hover { background: var(--hover); border-color: var(--muted) } .ghost:disabled { color: var(--muted); cursor: progress }
+.atb.quiet { border-color: transparent; background: none; color: var(--muted); font-weight: 400 }
+.atb.quiet:hover, .atb.quiet:focus-visible { border-color: var(--line); background: var(--hover); color: var(--ink) }
 .atb.undo { height: 24px; padding: 0 4px; border: 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline }
-.cfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 13px }
+.cfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: var(--fs-sm) }
 /* the AT menu: a quiet select (its border shows on the line under the pointer or with focus) */
-.atsel { appearance: none; -webkit-appearance: none; field-sizing: content; height: 28px; max-width: 100%; padding: 0 24px 0 8px; border: 1px solid transparent; border-radius: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center; color: var(--muted); font: 500 13px/1 var(--body); cursor: pointer; text-align: center }
+.atsel { appearance: none; -webkit-appearance: none; field-sizing: content; height: 28px; max-width: 100%; padding: 0 24px 0 8px; border: 1px solid transparent; border-radius: var(--r-lg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center; color: var(--muted); font: 500 var(--fs-sm)/1 var(--body); cursor: pointer; text-align: center }
 .atsel.na { color: var(--ink) }
 .feat:hover .atsel, .atsel:focus-visible { border-color: var(--line); background-color: var(--panel) }
-.name small .atsel { height: 24px; text-align: left }
+.name small .atsel { height: 20px; margin-block: -2px; padding: 0 18px 0 0; border: 0; border-radius: var(--r-sm); background-position: right 0 center; font: inherit; color: var(--muted); text-align: left }
+.feat:hover .name small .atsel { background-color: transparent }
+.name small .atsel:hover, .name small .atsel:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 2px }
+.name small .atsel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 /* 「Moved to … · Undo」 after the AT state of a table changes */
-#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font-size: 13px; z-index: 5 }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); font-size: var(--fs-sm); z-index: 5 }
 #toast[hidden] { display: none }
+/* 「What's next」 (user, 2026-12-07): the first tab. Per product and platform, what an agent wrote is to be done next
+   (lib/summary.ts): one card per version under way, one for the AT side, then the readers' comments. The figures on
+   each card are today's, read by the server; the sentences are the agent's, dated, and marked when the figures have
+   moved on since. Steps are a numbered list: what to do (600), why (muted), who it waits on, and the page to open. */
+.sumtop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 24px 0 0; color: var(--muted); font-size: var(--fs-sm); --warn: var(--amber) }
+.sumtop .ghost { margin-left: auto }
+.sumtop details { flex: 1 1 100% } .sumtop summary { cursor: pointer; width: fit-content; color: var(--amber); font-weight: 500; min-height: 24px }
+.sumtop details ul { margin: 8px 0 0; padding: 12px 16px 12px 32px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); max-height: 240px; overflow: auto }
+.lede { margin: 0 0 16px; max-width: 76ch; font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; text-wrap: pretty }
+.vcard { padding: 20px } .vcard + .vcard, .card.vcard { margin-top: 12px } .sec + .card.vcard, .lede + .card.vcard { margin-top: 0 }
+.vhd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px }
+h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; font-variant-numeric: tabular-nums }
+.vcard.shut > :not(.vhd):not(.fx) { display: none } .vcard.shut > .fx { margin-top: 4px } /* folded: its heading and today's figures stay */
+.sumtop .ghost + .ghost { margin-left: 0 }
+.vhd .right { margin-left: auto; display: inline-flex; align-items: center; gap: 8px }
+.fx { margin-top: 8px; color: var(--muted); font-size: var(--fs-sm) } .fx b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums } .fx b.x { color: var(--fail) } .fx b.am { color: var(--amber) }
+.vcard .st { margin: 12px 0 0; max-width: 76ch } .vcard .st summary { width: fit-content; min-height: 24px; cursor: pointer; color: var(--muted); font-size: var(--fs-sm); font-weight: 500 } .vcard .st summary:hover { color: var(--ink) }
+.vcard .st p { margin: 8px 0 0; text-wrap: pretty } .vcard .st + .steps { margin-top: 12px }
+@media (pointer: coarse) { .vcard .st summary { min-height: 44px; display: flex; align-items: center } }
+.vcard .none { margin: 16px 0 0; color: var(--muted) }
+.steps { list-style: none; margin: 16px 0 0; padding: 0; counter-reset: step; border-top: 1px solid var(--line) }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line) }
+.steps li:last-child { border-bottom: 0; padding-bottom: 0 }
+.steps li::before { content: counter(step); display: inline-flex; justify-content: center; align-items: center; width: 24px; height: 24px; border-radius: var(--r-pill); background: var(--sel); color: var(--ink); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums }
+.steps p { margin: 0; max-width: 76ch; text-wrap: pretty } .steps .do { font-weight: 600 } .steps .why { color: var(--muted) } .steps .go { font-size: var(--fs-sm); color: var(--muted) }
+.steps .tx { display: grid; gap: 4px } .steps .do .badge { margin-left: 4px; vertical-align: 1px; font-weight: 500 }
+.cms { list-style: none; margin: 0; padding: 0 }
+.cms li { padding: 12px 0; border-bottom: 1px solid var(--line) } .cms li:first-child { padding-top: 0 }
+.cms .who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: var(--fs-sm) } .cms .who b { color: var(--ink); font-weight: 600; font-size: var(--fs-md) }
+.cms .who .ghost { margin-left: auto; height: 24px; padding: 0 8px }
+.cms p { margin: 4px 0 0; max-width: 76ch; white-space: pre-wrap; overflow-wrap: anywhere }
+.cform { display: grid; gap: 8px; margin-top: 16px } .cms:empty + .cform { margin-top: 0 }
+.cform label { font-size: var(--fs-sm); font-weight: 500 } .cform .hint { color: var(--muted); font-size: var(--fs-sm) }
+.cform input, .cform textarea { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); padding: 8px 12px } .cform input { height: 40px; width: min(320px, 100%) }
+.cform textarea { min-height: 88px; width: 100%; max-width: 76ch; resize: vertical; line-height: 1.5 }
+.cform input:hover, .cform textarea:hover { border-color: var(--muted) }
+.cform .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+@media (max-width: 600px) { .sumtop .ghost { margin-left: 0 } .vhd .right { margin-left: 0; flex: 1 1 100% } .vcard { padding: 16px } }
+@media (pointer: coarse) { .cform input, .cms .who .ghost { min-height: 44px } }
 /* narrow: a card per table, each figure with its column's name in front */
 @media (max-width: 1060px) {
   .feat { grid-template-columns: minmax(0, 1fr); gap: 8px }
@@ -197,16 +247,16 @@ h2 .fold svg { flex: none; color: var(--muted); transition: transform .15s ease 
   .feat:first-child, .feat.hd + .feat { border-top: 0 }
   .line { display: flex; flex-wrap: wrap; gap: 4px 16px }
   .c { text-align: left } .c .atsel { text-align: left }
-  .c[data-l]::before { content: attr(data-l) ' '; font: 12px var(--body); color: var(--muted) }
+  .c[data-l]::before { content: attr(data-l) ' '; font: var(--fs-xs) var(--body); color: var(--muted) }
   .c.blank { display: none }
   .c.cut::before { position: static; border-left: 0 } /* the label, not the divider */
 }
-footer { color: var(--muted); font-size: 13px; margin-top: 24px }
-#none { margin: 32px 0 0; padding: 48px 24px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); text-align: center }
+footer { color: var(--muted); font-size: var(--fs-sm); margin-top: 24px }
+#none { margin: 32px 0 0; padding: 48px 24px; border: 1px dashed var(--line); border-radius: var(--r-card); color: var(--muted); text-align: center }
 /* a phone: the gauge takes its own line, the two menus share one under the search */
 /* a touch screen: every control 44px tall; a phone: 16px text in fields and menus, or iOS zooms in on them */
 @media (pointer: coarse) { .cb-tabs select, .cb-tabs a.cb-set, .cb-tabs .cb-lang, .bar input, .bar select, .ghost, .atb, .atb.undo, .atsel { min-height: 44px } .tabs button { min-height: 44px } }
-@media (max-width: 600px) { .bar input, .bar select, .cb-tabs select { font-size: 16px } }
+@media (max-width: 600px) { .bar input, .bar select, .cb-tabs select { font-size: max(16px, 1em) } }
 @media (max-width: 600px) { .cb-tabs .cb-note { display: none } .cb-tabs a.cb-set { margin-left: auto } .sec .right { margin-left: 0; flex: 1 1 100% } .bar input { flex-basis: 100% } .bar select { flex: 1 1 0 } }
 </style>
 </head>
@@ -289,9 +339,10 @@ function atMenu(f, p) {
     return D.local ? `<button type="button" class="atb atconfirm" data-f="${cbEsc(f.id)}" data-p="${p.platform}" data-t="${cbEsc(`${f.title} · ${platName(p.platform)}`)}" title="${cbEsc(tip)}">${tx('Confirm AT', '確認 AT')}</button>`
       : `<a href="${atHref(f, p)}" title="${cbEsc(tip)}">${tx('To confirm', '待確認')}</a>`; }
   const st = atState(p), tip = p.at ? [st === 'na' ? tx(`Marked not AT-capable on ${p.at.since}`, `${p.at.since} 標為無法轉 AT`) : tx(`In regression (AT) since ${p.at.since}`, `${p.at.since} 起納入回歸（AT）`), p.at.note].filter(Boolean).join('\n') : tx('Waiting for its conversion to AT', '待轉成 AT');
-  if (!D.local) return `<span class="${st === 'na' ? '' : 'no'}" title="${cbEsc(tip)}">${AT_NAMES()[st]}</span>`;
+  const named = st === 'at' ? tx(`In AT since ${md(p.at.since)}`, `${md(p.at.since)} 起已轉 AT`) : AT_NAMES()[st];
+  if (!D.local) return `<span class="${st === 'na' ? '' : 'no'}" title="${cbEsc(tip)}">${named}</span>`;
   const opts = [['', tx('Waiting', '待轉')], ['at', tx('Mark as AT', '標為已轉 AT')], ['na', tx('Not AT-capable', '無法轉 AT')]];
-  return `<select class="atsel${st === 'na' ? ' na' : ''}" data-f="${cbEsc(f.id)}" data-p="${p.platform}" data-t="${cbEsc(`${f.title} · ${platName(p.platform)}`)}" aria-label="${cbEsc(tx(`AT state of ${f.title}`, `${f.title} 的 AT 狀態`))}" title="${cbEsc(tip)}">${opts.map(([v, l]) => `<option value="${v}"${v === st ? ' selected' : ''}>${st === 'at' && v === 'at' ? AT_NAMES().at : l}</option>`).join('')}</select>`;
+  return `<select class="atsel${st === 'na' ? ' na' : ''}" data-f="${cbEsc(f.id)}" data-p="${p.platform}" data-t="${cbEsc(`${f.title} · ${platName(p.platform)}`)}" aria-label="${cbEsc(tx(`AT state of ${f.title}`, `${f.title} 的 AT 狀態`))}" title="${cbEsc(tip)}">${opts.map(([v, l]) => `<option value="${v}"${v === st ? ' selected' : ''}>${st === 'at' && v === 'at' ? named : l}</option>`).join('')}</select>`;
 }
 // ---- Regression (AT): the latest completed Jenkins build of each table (lib/at-results.ts)
 const KIND = { allure: 'Allure', reportportal: 'ReportPortal', junit: 'JUnit', pytest: 'Jenkins' };
@@ -322,20 +373,25 @@ function atSubLine(f, p) {
   const suiteName = (D.products.find(x => x.id === VIEW.prod)?.at_suites ?? []).find(x => x.id === p.at_job?.suite && x.platform === p.platform)?.name;
   const folder = p.at_job?.folder ? `<span title="${cbEsc(tx(`Its tests are the folder tests/${p.at_job.folder} of ${suiteName ?? 'the suite'}`, `其測試為 ${suiteName ?? '套件'} 的 tests/${p.at_job.folder} 資料夾`))}">${cbEsc(suiteName ?? '')} › ${cbEsc(p.at_job.folder)}</span>` : '';
   const ran = when ? `<span>${tx('ran', '執行於')} ${cbEsc(when)}</span>` : '';
-  const since = p.at ? `<span title="${cbEsc(p.at.note ?? '')}">${tx('AT since', 'AT 起始')} ${md(p.at.since)}</span>` : '';
+  // the AT mark and its date are one item: the menu (or, on a shared page, its text) says 「In AT since 12-04」
+  const mark = D.local || p.at ? atMenu(f, p) : '';
   // the converted checklist (opens the table's AT pages), and whether it still waits for its confirmation
   const c = p.conversion, list = c ? `<a href="${atHref(f, p)}" title="${cbEsc(tx(`The AT checklist converted ${c.made} from table v${c.table_version} (${c.priorities.join(' + ')}): ${c.cases.in_steps} of ${c.cases.chosen} chosen cases`, `${c.made} 由表格 v${c.table_version} 轉換的 AT 清單（${c.priorities.join(' + ')}）：選取 ${c.cases.chosen} 個案例中的 ${c.cases.in_steps} 個`))}">${tx(`Checklist · ${num(c.steps)} steps`, `清單 · ${num(c.steps)} 個步驟`)}</a>` : '';
+  // its AT results page (user, 2026-12-04: the Dashboard had no way to it): the latest launch test by test
+  const res = c ? `<a href="${atHref(f, p)}results/" title="${cbEsc(tx('The latest automated run test by test: failures and why, AT against the agentic run, every step\'s last runs', '最近一次自動化執行的逐項結果：失敗與原因、AT 與 Agent 執行比較、每個步驟的最近執行'))}">${tx('AT results', 'AT 結果')}</a>` : '';
   const wait = awaiting(p) ? `<span class="badge amber" title="${cbEsc(tx('Converted, not confirmed yet: it is still under Agentic runs too', '已轉換、尚未確認：仍列在「Agent 執行」'))}">${tx('Waiting to be confirmed', '待確認')}</span>` : '';
-  const items = [wait, list, folder, build, ran, since, D.local ? atMenu(f, p) : ''].filter(Boolean);
+  const items = [wait, list, res, folder, build, ran, mark].filter(Boolean);
   return `<small class="cb-meta">${items.map(x => `<span>${x}</span>`).join('')}</small>`;
 }
 function atLine(f, p) {
   const r = p.at_result, fig = (v, cls) => r && v != null ? `<span${cls && v ? ` class="${cls}"` : ''}>${num(v)}</span>` : dash;
+  // a converted table's failures open on its AT results page
+  const failFig = r && r.fail && p.conversion ? `<a class="x pf" href="${atHref(f, p)}results/#h-fail" title="${cbEsc(tx('Open the failures on the AT results page', '在 AT 結果頁查看失敗'))}">${num(r.fail)}</a>` : fig(r?.fail, 'x pf');
   const bugs = bugsCell(p.at_bugs);
   const report = r ? reportLink(r)
     : p.at_job ? `<a class="x" href="${cbEsc(p.at_job.url || '#')}" target="_blank" rel="noopener" title="${cbEsc(p.at_error || tx('Not read yet: Refresh AT', '尚未讀取：請按「更新 AT」'))}">${p.at_error ? tx('Not read', '讀取失敗') : tx('Not read yet', '尚未讀取')} ↗</a>`
-    : D.local ? `<button type="button" class="atb" data-link="1" data-f="${cbEsc(f.id)}" data-p="${p.platform}" data-t="${cbEsc(`${f.title} · ${platName(p.platform)}`)}">${tx('Link AT results', '連結 AT 結果')}</button>` : `<span class="no">${tx('No Jenkins job', '未連結 Jenkins')}</span>`;
-  return line([fig(r?.total), fig(r?.pass, 'pp'), fig(r?.fail, 'x pf'), fig(r?.blocked, 'pb'), fig(r?.skip), bugs, report]);
+    : D.local ? `<button type="button" class="atb quiet" data-link="1" data-f="${cbEsc(f.id)}" data-p="${p.platform}" data-t="${cbEsc(`${f.title} · ${platName(p.platform)}`)}" title="${cbEsc(tx('Not in the latest suite launch yet: it links by itself once its tests folder runs. Click to link it by hand.', '尚未出現在最新一次套件執行中：其測試資料夾執行後會自動連結。按一下可手動連結。'))}">${tx('Link AT results', '連結 AT 結果')}</button>` : `<span class="no">${tx('Not run yet', '尚未執行')}</span>`;
+  return line([fig(r?.total), fig(r?.pass, 'pp'), failFig, fig(r?.blocked, 'pb'), fig(r?.skip), bugs, report]);
 }
 function atTotalLine(list) {
   const t = list.map(x => x.p).filter(p => p.at_result), sum = k => t.reduce((a, p) => a + (p.at_result[k] ?? 0), 0);
@@ -431,10 +487,10 @@ function tableRoles(root) {
       for (const c of r.querySelectorAll('.line:not(.band) > .c')) { c.setAttribute('role', hd ? 'columnheader' : 'cell'); if (hd) c.setAttribute('aria-label', c.dataset.l); } } } }
 // which versions are folded, per browser (product/platform/version → true or false); unset, a past version is folded
 let FOLD = {}; try { FOLD = JSON.parse(localStorage.getItem('spec-agent-v2-fold') || '{}'); } catch (e) {}
-// The view (user, 2026-11-25/26): the product, its platform (never two listed together), the tab (agentic runs ·
-// Regression (AT)) and one version or all ('none' = not tested yet). A visit without a view in its address lands on
+// The view (user, 2026-11-25/26): the product, its platform (never two listed together), the tab (What's next, the
+// first one and where a first visit lands, user 2026-12-07 · agentic runs · Regression (AT)) and one version or all ('none' = not tested yet). A visit without a view in its address lands on
 // PowerDirector · Android (user, 2026-11-27); the tab and version are remembered per browser.
-let VIEW = { tab: 'runs', ver: '' }; try { const { tab, ver } = JSON.parse(localStorage.getItem('spec-agent-v2-dash') || '{}'); VIEW = { ...VIEW, ...(tab ? { tab } : {}), ...(ver ? { ver } : {}) }; } catch (e) {}
+let VIEW = { tab: 'next', ver: '' }; try { const { tab, ver } = JSON.parse(localStorage.getItem('spec-agent-v2-dash') || '{}'); VIEW = { ...VIEW, ...(tab ? { tab } : {}), ...(ver ? { ver } : {}) }; } catch (e) {}
 VIEW.prod = 'pdr'; VIEW.plat = 'android';
 const keep = () => { try { localStorage.setItem('spec-agent-v2-dash', JSON.stringify(VIEW)); } catch (e) {} };
 // Sort (user, 2026-11-24), inside each group, remembered per browser: recent activity (a run's last result, an approval or a draft,
@@ -444,9 +500,11 @@ const SORTS = [['recent', 'Recent activity', '最近活動'], ['attention', 'Nee
 let SORT = 'recent'; try { SORT = SORTS.some(x => x[0] === localStorage.getItem('spec-agent-v2-sort')) ? localStorage.getItem('spec-agent-v2-sort') : 'recent'; } catch (e) {}
 // The view is also in the address (?prod=pdr&plat=android&tab=runs&ver=16.9.0&sort=name&q=…), so a link opens the same
 // view; a link's view wins over what this browser remembers, and is remembered only once the reader changes something.
-{ const u = new URLSearchParams(location.search), g = k => u.get(k) ?? '';
-  if (g('prod')) VIEW.prod = g('prod'); if (g('plat')) VIEW.plat = g('plat'); if (['runs', 'at'].includes(g('tab'))) VIEW.tab = g('tab');
-  if (u.has('ver')) VIEW.ver = g('ver'); if (SORTS.some(x => x[0] === g('sort'))) SORT = g('sort'); if (g('q')) $('q').value = g('q'); }
+const fromUrl = () => { const u = new URLSearchParams(location.search), g = k => u.get(k) ?? '';
+  if (g('prod')) VIEW.prod = g('prod'); if (g('plat')) VIEW.plat = g('plat'); if (['next', 'runs', 'at'].includes(g('tab'))) VIEW.tab = g('tab');
+  if (u.has('ver')) VIEW.ver = g('ver'); if (SORTS.some(x => x[0] === g('sort'))) SORT = g('sort'); if (g('q')) $('q').value = g('q'); };
+fromUrl();
+addEventListener('popstate', () => { VIEW.ver = ''; $('q').value = ''; fromUrl(); keep(); render(); });
 const toUrl = () => { const u = new URLSearchParams(), q = $('q').value.trim();
   for (const [k, v] of [['prod', VIEW.prod], ['plat', VIEW.plat], ['tab', VIEW.tab], ['ver', VIEW.ver], ['sort', SORT], ['q', q]]) if (v || k === 'ver') u.set(k, v);
   const next = `${location.pathname}?${u}`; if (next !== location.pathname + location.search) history.replaceState(null, '', next); };
@@ -456,6 +514,125 @@ const attention = f => f.platforms.reduce((n, p) => n + (p.waiting?.questions ??
 const fails = f => f.platforms.reduce((n, p) => n + (p.latest?.fail ?? 0), 0);
 const byName = (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
 const order = (a, b) => SORT === 'name' ? byName(a, b) : SORT === 'attention' ? attention(b) - attention(a) || fails(b) - fails(a) || byName(a, b) : activity(b).localeCompare(activity(a)) || byName(a, b);
+// ---- 「What's next」 (user, 2026-12-07): the agent's summary for this product and platform (D.summaries, lib/summary.ts)
+const WHO = () => ({ QA: tx('For QA', 'QA 處理'), Agent: tx('For the agent', 'Agent 處理'), PM: tx('For PM', 'PM 處理'), RD: tx('For RD', 'RD 處理'), Design: tx('For Design', '設計處理') });
+const LINK_NAMES = () => ({ cases: tx('Cases', '案例'), progress: tx('Progress', '進度'), results: tx('Results', '結果'), coverage: tx('Coverage', '覆蓋率'), design: tx('Design', '設計比對'), at: tx('AT checklist', 'AT 清單'), 'at-results': tx('AT results', 'AT 結果') });
+const tt = t => cbEsc(t?.[L] || t?.en || '');
+// this browser's own secret for its comments (only it, or the computer running the pages, can delete them) and the
+// comments it wrote
+const cid = () => { try { let t = localStorage.getItem('spec-agent-v2-cid'); if (!t) { t = [...crypto.getRandomValues(new Uint8Array(18))].map(b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('spec-agent-v2-cid', t); } return t; } catch (e) { return ''; } };
+const myComments = () => { try { return JSON.parse(localStorage.getItem('spec-agent-v2-my-comments') || '[]'); } catch (e) { return []; } };
+const signedAs = () => { try { return localStorage.getItem('spec-agent-v2-q-by') || ''; } catch (e) { return ''; } };
+function stepsHtml(list) {
+  const feats = new Map(D.products.flatMap(p => p.features.map(f => [f.id, f.title])));
+  return `<ol class="steps">${list.map(s => { const title = feats.get(s.feature), page = s.link ?? 'results';
+    const href = s.feature && title ? `/${s.feature}/${VIEW.plat}/${page === 'at' ? 'at/' : page === 'at-results' ? 'at/results/' : `${page}/${page === 'results' ? '?run=latest&res=all' : ''}`}` : '';
+    return `<li><div class="tx"><p class="do">${tt(s.do)} <span class="badge">${WHO()[s.who] ?? cbEsc(s.who)}</span></p>${s.why ? `<p class="why">${tt(s.why)}</p>` : ''}${href ? `<p class="go"><a class="cb-link" href="${href}">${cbEsc(title)} · ${LINK_NAMES()[page]}</a></p>` : ''}</div></li>`; }).join('')}</ol>`;
+}
+// the longer status sits behind a disclosure so the first step is near the top (2026-12-07); one opened stays open
+// across redraws in this visit
+const ST_OPEN = new Set();
+const daysUntil = ymd => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(ymd); if (!m) return null; const n = new Date(); return Math.round((Date.UTC(+m[1], m[2] - 1, +m[3]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5); };
+const statusHtml = (id, label, text) => { const k = `${VIEW.prod}/${VIEW.plat}/${id}`; return `<details class="st" data-st="${cbEsc(k)}"${ST_OPEN.has(k) ? ' open' : ''}><summary>${label}</summary><p>${text}</p></details>`; };
+const fact = (label, v, cls) => `<span>${label} <b${cls && v ? ` class="${cls}"` : ''}>${v}</b></span>`;
+let NEXT_KEY = '';
+const C_DRAFT = {};   // comment drafts, per product/platform
+$('list').addEventListener('input', e => { if (e.target.id === 'ctext') C_DRAFT[e.target.dataset.view] = e.target.value; });
+$('list').addEventListener('toggle', e => { const k = e.target.dataset?.st; if (k) ST_OPEN[e.target.open ? 'add' : 'delete'](k); }, true);
+function renderNext(prodName, nTables) {
+  document.querySelector('.bar').hidden = true; $('none').hidden = true;
+  const S = D.summaries?.[VIEW.prod]?.[VIEW.plat], where = `${prodName} ${platName(VIEW.plat)}`;
+  $('f').textContent = tx('The sentences are written by an agent (Claude or Codex) from the figures of the day it names; the figures on each card are today\'s. All times Taipei.', '文字由 Agent（Claude 或 Codex）依其註明日期的數字撰寫；每張卡片上的數字為今日數字。時間皆為台北時間。');
+  toUrl();
+  if (!S) { NEXT_KEY = ''; $('list').innerHTML = ''; $('none').hidden = false; $('none').textContent = nTables ? tx(`No ${where} table yet.`, `${where} 還沒有表格。`) : tx(`No table for ${prodName} yet.`, `${prodName} 還沒有表格。`); return; }
+  // drawn again only when what it shows changed: a redraw would empty a comment being typed
+  const key = JSON.stringify([L, VIEW.prod, VIEW.plat, D.local, S, myComments(), FOLD]);
+  if (key === NEXT_KEY && $('list').firstChild) return;
+  NEXT_KEY = key;
+  const sum = S.summary, F = S.facts;
+  // the line on top: who wrote it and when, whether the figures moved on since, and the way to ask for a new one
+  const state = !sum ? `<span class="badge amber">${tx('Not written yet', '尚未撰寫')}</span>` : S.stale ? `<span class="badge amber">${tx('Figures changed since', '數字已有變動')}</span>` : `<span class="badge go">${tx('Up to date', '最新')}</span>`;
+  const asked = S.asked ? `<span>${tx(`Update asked ${cbWhen(S.asked.at)}${S.asked.by ? ` by ${cbEsc(S.asked.by)}` : ''}: the next agent session writes it`, `${cbWhen(S.asked.at)}${S.asked.by ? ` ${cbEsc(S.asked.by)} ` : ''}已要求更新：下一個 Agent 工作階段會撰寫`)}</span>`
+    : `<button type="button" class="ghost" data-ask title="${cbEsc(tx('Leaves a request for the next Claude or Codex session in this repo (node scripts/summary.ts due)', '留下請求，由此專案的下一個 Claude 或 Codex 工作階段處理（node scripts/summary.ts due）'))}">${tx('Ask for an update', '要求更新')}</button>`;
+  const changes = sum && S.stale && S.changes.length ? `<details><summary>${tx(`What changed since it was written (${S.changes.length})`, `撰寫後的變動（${S.changes.length}）`)}</summary><ul>${S.changes.map(c => `<li>${tt(c)}</li>`).join('')}</ul></details>` : '';
+  const top = () => `<div class="sumtop"><span class="cb-meta">${sum ? `<span>${tx(`Written ${cbWhen(sum.written_at)} by ${cbEsc(sum.by)}`, `${cbWhen(sum.written_at)} 由 ${cbEsc(sum.by)} 撰寫`)}</span>` : `<span>${tx('An agent writes this summary: node scripts/summary.ts due', '此摘要由 Agent 撰寫：node scripts/summary.ts due')}</span>`}<span class="cb-nodot">${state}</span></span>${asked}${foldAll}${changes}</div>`;
+  // one card per version under way (today's facts), with what the agent wrote for it
+  const stageTag = v => v.stage === 'next' ? `<span class="badge go">${tx('Next GM', '下一個 GM')}</span>` : v.stage === 'past' ? `<span class="badge">${tx('GM passed', '已過 GM')}</span>` : '';
+  const written = new Map((sum?.agentic.versions ?? []).map(v => [v.version, v]));
+  const vers = F.versions.filter(v => v.ongoing);
+  // every card folds to its heading and figures (user, 2026-12-07), remembered per browser like the versions elsewhere
+  const CHEV = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
+  const fkey = id => `next/${VIEW.prod}/${VIEW.plat}/${id}`, shut = id => !!FOLD[fkey(id)];
+  const foldBtn = (id, label) => `<button type="button" class="fold" data-fold="${cbEsc(fkey(id))}" aria-expanded="${!shut(id)}" aria-controls="c-${cbEsc(id)}">${CHEV}${label}</button>`;
+  const cardIds = [...vers.map(v => v.version), 'at', 'comments'], allShut = cardIds.every(shut);
+  const foldAll = `<button type="button" class="ghost" data-foldall="${allShut ? 'open' : 'shut'}" data-ids="${cbEsc(cardIds.map(fkey).join('|'))}">${allShut ? tx('Expand all', '全部展開') : tx('Collapse all', '全部收合')}</button>`;
+  const vCard = v => { const w = written.get(v.version), t = v.tables, sumOf = k => t.reduce((n, x) => n + x[k], 0), cases = sumOf('cases'), ran = sumOf('ran');
+    const open = t.reduce((n, x) => n + x.bugs.open + x.design_bugs.open + x.mui_bugs.open, 0), name = v.version === 'none' ? tx('Not tested yet', '尚未測試') : v.version;
+    // the countdown is counted here, from the reader's own date: a page left open overnight, or a summary written
+    // days ago, never shows yesterday's number (2026-12-07)
+    const left = v.gm ? daysUntil(v.gm) : null;
+    const gm = v.gm ? `<span>GM <b>${cbEsc(v.gm)}</b>${left != null && left >= 0 ? ` · ${left === 0 ? tx('today', '今天') : tx(`in ${left} ${left === 1 ? 'day' : 'days'}`, `還有 ${left} 天`)}` : ''}</span>` : '';
+    const gauge = cases ? `<span class="right"><span class="gauge"><i style="width:${ran / cases * 100}%"></i></span><span class="mono"><b>${num(ran)}</b>/${num(cases)}</span><span class="meta">${tx('cases run', '案例已執行')}</span></span>` : '';
+    const facts = [t.length ? `<span><a class="cb-link" href="?prod=${VIEW.prod}&plat=${VIEW.plat}&tab=runs&ver=${encodeURIComponent(v.version)}" data-go="runs" data-ver="${cbEsc(v.version)}">${tx(`${t.length} ${t.length === 1 ? 'table' : 'tables'}`, `${t.length} 個表格`)}</a></span>` : `<span>${tx('No table yet', '尚無表格')}</span>`,
+      ran ? fact(tx('Pass', '通過'), num(sumOf('pass'))) : cases ? `<span>${tx('Not run yet', '尚未執行')}</span>` : '', ran ? fact(tx('Fail', '失敗'), num(sumOf('fail')), 'x') : '', ran ? fact(tx('Blocked', '受阻'), num(sumOf('blocked')), 'am') : '',
+      t.length ? fact(tx('Open eBugs', '未結 eBug'), num(open), 'x') : '', t.length ? fact(tx('PM questions', 'PM 待答問題'), num(sumOf('questions_open'))) : '',
+      t.some(x => x.running) ? `<span class="cb-nodot"><span class="badge blue">${tx('Running', '執行中')}</span></span>` : '',
+      v.uncovered_items.length ? `<span title="${cbEsc(v.uncovered_items.join('\n'))}">${tx('Roadmap items without a table', '尚無表格的路線圖項目')} <b class="am">${v.uncovered_items.length}</b></span>` : ''].filter(Boolean).join('');
+    const body = w ? `${statusHtml(v.version, tx('Where this version stands', '此版本目前狀況'), tt(w.status))}${w.next.length ? stepsHtml(w.next) : `<p class="none">${tx('Nothing to do next for this version.', '此版本目前沒有待辦事項。')}</p>`}`
+      : `<p class="none">${sum ? tx('Not in the summary yet: this version came under way after it was written.', '尚未列入摘要：此版本在摘要撰寫後才開始進行。') : tx('The summary is not written yet; the figures above are today\'s.', '摘要尚未撰寫；以上為今日數字。')}</p>`;
+    return `<article class="card vcard${shut(v.version) ? ' shut' : ''}" id="c-${cbEsc(v.version)}" aria-label="${cbEsc(`${prodName} ${name}`)}"><div class="vhd"><h3>${foldBtn(v.version, cbEsc(`${prodName} ${name}`))}</h3><span class="meta cb-meta"><span class="cb-nodot">${stageTag(v)}</span>${gm}</span>${gauge}</div><div class="fx cb-meta">${facts}</div>${body}</article>`; };
+  const agentic = `<section><div class="sec"><h2>${tx('Agentic runs: what\'s next', 'Agent 執行：下一步')}</h2><span class="meta">${tx(`${vers.length} ${vers.length === 1 ? 'version' : 'versions'} under way`, `${vers.length} 個版本進行中`)}</span></div>${sum ? `<p class="lede">${tt(sum.agentic.headline)}</p>` : ''}${vers.map(vCard).join('') || `<div class="card vcard"><p class="none" style="margin:0">${tx('No version is under way: no table or draft belongs to a version still before its GM.', '沒有進行中的版本：尚未 GM 的版本都還沒有表格或草稿。')}</p></div>`}</section>`;
+  // the AT side: today's figures of the converted tables and the product's suite, then the agent's steps
+  const A = F.at, inAt = A.tables.filter(x => x.state === 'in-at'), toConfirm = A.tables.length - inAt.length, sumA = k => A.tables.reduce((n, x) => n + x[k], 0);
+  const atFacts = [`<span><a class="cb-link" href="?prod=${VIEW.prod}&plat=${VIEW.plat}&tab=at" data-go="at">${tx(`${A.tables.length} converted ${A.tables.length === 1 ? 'table' : 'tables'}`, `${A.tables.length} 個已轉換表格`)}</a></span>`,
+    A.tables.length ? fact(tx('Tests', '測試'), num(sumA('tests'))) : '', A.tables.length ? fact(tx('Pass', '通過'), num(sumA('pass'))) : '', A.tables.length ? fact(tx('Fail', '失敗'), num(sumA('fail')), 'x') : '', A.tables.length ? fact(tx('Skipped', '略過'), num(sumA('skip')), 'am') : '',
+    toConfirm ? fact(tx('Waiting to be confirmed', '待確認'), toConfirm, 'am') : '', fact(tx('Ready to convert', '可轉換'), A.candidates.length),
+    ...(A.suite ? [`<span>${cbEsc(A.suite.name)} #${A.suite.build}</span>`, `<span>${tx(`<b>${num(A.suite.pass)}</b> of ${num(A.suite.tests)} passed`, `${num(A.suite.tests)} 個中 <b>${num(A.suite.pass)}</b> 個通過`)}</span>`, `<span><b${A.suite.fail ? ' class="x"' : ''}>${num(A.suite.fail)}</b> ${tx('failed', '個失敗')}</span>`] : [])].filter(Boolean).join('');
+  const atBody = sum ? `${statusHtml('at', tx('Where AT stands', 'AT 目前狀況'), tt(sum.at.headline))}${sum.at.next.length ? stepsHtml(sum.at.next) : `<p class="none">${tx('Nothing to do next for AT.', 'AT 目前沒有待辦事項。')}</p>`}` : `<p class="none">${tx('The summary is not written yet; the figures above are today\'s.', '摘要尚未撰寫；以上為今日數字。')}</p>`;
+  const at = `<section><div class="sec"><h2>${foldBtn('at', tx('Regression (AT): what\'s next', '回歸測試（AT）：下一步'))}</h2></div><article class="card vcard${shut('at') ? ' shut' : ''}" id="c-at" aria-label="${cbEsc(tx('Regression (AT)', '回歸測試（AT）'))}"><div class="fx cb-meta" style="margin-top:0">${atFacts}</div>${atBody}</article></section>`;
+  // comments: anyone who can open the page; a draft being typed survives a redraw
+  // (a draft belongs to the product and platform it was typed under: switching views never carries it along)
+  const vk = `${VIEW.prod}/${VIEW.plat}`, was = $('ctext'), same = was?.dataset.view === vk;
+  const draft = { text: C_DRAFT[vk] ?? '', by: $('cby')?.value ?? signedAs(), focus: same ? document.activeElement?.id : '', sel: was ? [was.selectionStart, was.selectionEnd] : [0, 0] };
+  const mineIds = new Set(myComments());
+  const cms = S.comments.map(c => `<li><div class="who"><b>${cbEsc(c.by || tx('Someone', '匿名'))}</b><span>${cbWhen(c.at)}</span>${sum && c.at < sum.written_at ? `<span class="badge" title="${cbEsc(tx('Written before the summary now shown, which was written with it in view', '寫於目前摘要之前；目前摘要撰寫時已參考此留言'))}">${tx('Before this summary', '早於此摘要')}</span>` : ''}${D.local || mineIds.has(c.id) ? `<button type="button" class="ghost" data-del="${cbEsc(c.id)}">${tx('Delete', '刪除')}</button>` : ''}</div><p>${cbEsc(c.text)}</p></li>`).join('');
+  const comments = `<section><div class="sec"><h2>${foldBtn('comments', tx('Comments', '留言'))}</h2><span class="meta">${S.comments.length ? tx(`${S.comments.length} on ${where}`, `${where}：${S.comments.length} 則`) : tx(`None on ${where} yet`, `${where} 尚無留言`)}</span></div><div class="card vcard" id="c-comments"${shut('comments') ? ' hidden' : ''}><ul class="cms">${cms}</ul>
+    <form class="cform" id="cform"><div class="row"><label for="cby">${tx('Your name', '你的名字')}</label><input id="cby" type="text" maxlength="60" autocomplete="name" value="${cbEsc(draft.by)}"></div>
+    <label for="ctext">${tx('Comment on this summary', '對此摘要留言')}</label><textarea id="ctext" maxlength="2000" required data-view="${cbEsc(vk)}">${cbEsc(draft.text)}</textarea>
+    <div class="row"><button type="submit" class="ghost">${tx('Post comment', '送出留言')}</button><span class="hint">${tx('Everyone who can open this page sees it, and the next summary is written with it in view.', '所有能開啟此頁的人都看得到；下一版摘要撰寫時會參考。')}</span></div></form></div></section>`;
+  $('list').innerHTML = top() + agentic + at + comments;
+  if (draft.focus === 'ctext' || draft.focus === 'cby') { const el = $(draft.focus); el.focus(); if (draft.focus === 'ctext') el.setSelectionRange(...draft.sel); }
+}
+async function sumPost(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product: VIEW.prod, platform: VIEW.plat, ...body }) }), j = await r.json();
+  if (!r.ok) throw new Error(j.error ?? r.status);
+  D = j; return j;
+}
+const rememberMine = id => { try { localStorage.setItem('spec-agent-v2-my-comments', JSON.stringify([...new Set([...myComments(), id])].slice(-200))); } catch (e) {} };
+$('list').addEventListener('submit', async e => {
+  if (e.target.id !== 'cform') return; e.preventDefault();
+  const text = $('ctext').value.trim(), by = $('cby').value.trim(), b = e.target.querySelector('button[type=submit]'); if (!text) return;
+  b.disabled = true;
+  try { try { if (by) localStorage.setItem('spec-agent-v2-q-by', by); } catch (err) {}
+    const j = await sumPost('/summary/comment', { by, text, token: cid() }); rememberMine(j.added); delete C_DRAFT[`${VIEW.prod}/${VIEW.plat}`]; $('ctext').value = ''; render(); toast(cbEsc(tx('Comment posted.', '留言已送出。'))); }
+  catch (err) { b.disabled = false; alert(tx(`Not posted: ${err.message}`, `未送出：${err.message}`)); }
+});
+$('list').addEventListener('click', async e => {
+  const go = e.target.closest('[data-go]');
+  // its own history entry (the view otherwise replaces the address in place), so Back returns to the summary
+  if (go) { e.preventDefault(); history.pushState(null, '', location.href); VIEW.tab = go.dataset.go; VIEW.ver = go.dataset.ver ?? ''; keep(); render(); scrollTo(0, 0); $(`tab-${VIEW.tab}`)?.focus(); return; }
+  const all = e.target.closest('[data-foldall]');
+  if (all) { for (const k of all.dataset.ids.split('|')) FOLD[k] = all.dataset.foldall === 'shut'; try { localStorage.setItem('spec-agent-v2-fold', JSON.stringify(FOLD)); } catch (x) {} render(); document.querySelector('[data-foldall]')?.focus(); return; }
+  const ask = e.target.closest('[data-ask]');
+  if (ask) { ask.disabled = true;
+    try { await sumPost('/summary/ask', { by: $('cby')?.value.trim() || signedAs() }); render(); toast(cbEsc(tx('Update asked: the next Claude or Codex session in this repo writes it.', '已要求更新：此專案的下一個 Claude 或 Codex 工作階段會撰寫。'))); }
+    catch (err) { ask.disabled = false; alert(tx(`Not asked: ${err.message}`, `未送出：${err.message}`)); } return; }
+  const del = e.target.closest('[data-del]');
+  if (del) { del.disabled = true;
+    try { const j = await sumPost('/summary/comment', { delete: del.dataset.del, token: cid() }), c = j.deleted; render();
+      toast(cbEsc(tx('Comment deleted.', '留言已刪除。')), async () => { const k = await sumPost('/summary/comment', { by: c.by, text: c.text, token: cid(), restore: c }); rememberMine(k.added); render(); }); }
+    catch (err) { del.disabled = false; alert(tx(`Not deleted: ${err.message}`, `未刪除：${err.message}`)); } }
+});
 function render() {
   document.documentElement.lang = L === 'zh' ? 'zh-Hant' : 'en';
   document.querySelectorAll('.cb-tabs [data-zh]').forEach(e => e.textContent = e.dataset[L]);
@@ -480,9 +657,12 @@ function render() {
   if (!nPlat(VIEW.plat)) VIEW.plat = mine.length ? [...PLATS].sort((a, b) => nPlat(b) - nPlat(a))[0] : '';
   $('plats').innerHTML = (VIEW.plat ? '' : `<option value="" selected disabled hidden>${tx('No platform yet', '尚無平台')}</option>`) + PLATS.map(pl => `<option value="${pl}"${VIEW.plat === pl ? ' selected' : ''}${nPlat(pl) ? '' : ' disabled'}>${platName(pl)}</option>`).join('');
   const platted = mine.filter(x => x.p.platform === VIEW.plat), nAt = platted.filter(isAt).length;
-  $('tabs').innerHTML = [['runs', tx('Agentic runs', 'Agent 執行'), platted.length - nAt, tx('Tables tested by the agent, waiting for their conversion to AT', '由 Agent 測試、待轉成 AT 的表格')], ['at', tx('Regression (AT)', '回歸測試（AT）'), nAt, tx('Tables converted to automated tests', '已轉成自動化測試的表格')]]
+  $('tabs').innerHTML = [['next', tx('What\'s next', '下一步'), 0, tx('What is to be done next for the versions under way and for AT, summarised by an agent', '進行中版本與 AT 接下來要做的事，由 Agent 摘要')], ['runs', tx('Agentic runs', 'Agent 執行'), platted.length - nAt, tx('Tables tested by the agent, waiting for their conversion to AT', '由 Agent 測試、待轉成 AT 的表格')], ['at', tx('Regression (AT)', '回歸測試（AT）'), nAt, tx('Tables converted to automated tests', '已轉成自動化測試的表格')]]
     .map(([id, label, n, tip]) => `<button type="button" role="tab" id="tab-${id}" data-tab="${id}" aria-controls="list" aria-selected="${VIEW.tab === id}" tabindex="${VIEW.tab === id ? 0 : -1}" title="${cbEsc(tip)}">${label}</button>`).join('');
   $('list').setAttribute('aria-labelledby', `tab-${VIEW.tab}`);
+  document.querySelector('.legend').hidden = VIEW.tab === 'next';
+  if (VIEW.tab === 'next') { renderNext(prodName, mine.length); return; }
+  NEXT_KEY = '';
   // the version menu offers what this product, platform and tab hold; a choice that no longer exists falls back to All
   const tabbed = platted.filter(inTab), vOf = x => x.p.app || 'none';
   // Versions by their GM date on the roadmap (user, 2026-11-27): the next version still before its GM on top (shown on

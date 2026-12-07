@@ -1,0 +1,32 @@
+{
+  "feature": "pdr/reel-creator-opus",
+  "platform": "ios",
+  "title": "Reel Creator — Opus5.5 templates",
+  "draft": "20261204-153133",
+  "created_at": "2026-12-04T07:31:33.287Z",
+  "based_on_version": null,
+  "spec_folder": "specs/2026-12-04",
+  "spec_files": [
+    {
+      "name": "Reel Creator - PM Figma 899-2.md",
+      "sha256": "03c00783f41e026278b39de4eefd34081a36ea2039894ae42cf6d5d7d0ee2c8c",
+      "bytes": 16592
+    },
+    {
+      "name": "reel-creator-pm-spec.md",
+      "sha256": "b6247580ee3171b93c5fd5a9f62d7db82a5e7607d3765f02de38da2db87e9cc5",
+      "bytes": 11411
+    },
+    {
+      "name": "Reel Creator - Design Figma 1423-37776.md",
+      "sha256": "db8affeac8914820c1562bd50674a49dafe4f75e466894b9155723515ee475c0",
+      "bytes": 37971
+    },
+    {
+      "name": "PDRA-701 Jira description.md",
+      "sha256": "f59f3275101ae4de57c49fdda0bea44e60cbc9658f11af0f91323e09908d0e32",
+      "bytes": 2111
+    }
+  ],
+  "spec_set_sha256": "fc8cd71a8ce548cbfb3c22a7da7cb7c3e07108c8bc0ca48403b8e10b2c14229e"
+}

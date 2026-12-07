@@ -1,0 +1,23 @@
+# Snap & Sway (Transitions, 「6 Photos」) preview page with the first six photos of the Photo tab (R1-c stand-in for the
+# range template). Starts: the Launcher Home (en-US). Ends: the preview page, 「6/6」, 「Generate ◆54」; charges nothing.
+# Positions are the SM-A5560's (1080 × 2340): Transitions row after one long drag, Snap & Sway its third card. 2026-12-07, 2612041.
+lbl Cinematic Reel Creator
+waitfor Trending --timeout 30
+fingerdrag 540 1900 540 700
+wait 1
+tap 930 1860
+wait 3
+expect Snap & Sway
+tap 915 2065
+wait 3
+id photo_switch
+wait 2
+tap 180 800
+tap 520 800
+tap 860 800
+tap 180 1140
+tap 520 1140
+tap 860 1140
+lbl Next
+wait 3
+expect 6/6

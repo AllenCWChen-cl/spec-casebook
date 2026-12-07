@@ -1,7 +1,6 @@
 {
- "_note": "What existed per page file when each rule began (scripts/page-lint.ts): a file may only lower its counts. separators: typed · between elements (use .cb-meta); breakpoints: off the 600 / 760 / 1060 scale; tinyText: text under 12px.",
+ "_note": "What existed per page file when each rule began (scripts/page-lint.ts): a file may only lower its counts. separators: typed · between elements (use .cb-meta); breakpoints: off the 600 / 760 / 1060 scale; tinyText: text under 12px; ownType, ownRadius, ownDuration: a text size, corner or transition time not from the --fs-, --r- and --dur tokens.",
  "separators": {
-  "at-page.tpl": 1,
   "design-page.tpl": 8,
   "plan-page.tpl": 4,
   "settings-page.tpl": 4,
@@ -15,9 +14,8 @@
   "ebug-review-page.tpl": 2,
   "plan-page.tpl": 1
  },
- "tinyText": {
-  "design-page.tpl": 1,
-  "ebug-review-page.tpl": 4,
-  "../templates/table.html": 3
- }
+ "tinyText": {},
+ "ownType": {},
+ "ownRadius": {},
+ "ownDuration": {}
 }

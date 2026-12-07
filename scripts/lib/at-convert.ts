@@ -7,7 +7,7 @@
 //   steps as the AT repo's outline (at/checklist.txt: a class title on a line with no indent, then one tab-indented line
 //   per step, 「action → expected result」, UI names in single quotes as the docstrings need them);
 // - the pytest skeleton in the AT repo's shape (one Test_<title> class per class, test_001… chained with
-//   pytest.mark.dependency, the step text as the docstring), and the checks that a filled-in test file still matches;
+//   pytest.mark.dependency (each step on the last step that acted: Check steps are no links), the step text as the docstring), and the checks that a filled-in test file still matches;
 // - what a run recorded per case (actions.jsonl, else the commands in activity.log) and the locator each press gives.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,6 +28,21 @@ export const camel = (name: string) => name.split('_').filter(Boolean).map(w => 
 /** A step as the outline and the test's docstring hold it: the sheet's double quotes become single quotes (a docstring ends at three double quotes). */
 export const stepLine = (s: Step) => (s.expect ? `${s.action.trim()} → ${s.expect.trim()}` : s.action.trim()).replace(/"/g, "'");
 const num = (i: number) => String(i + 1).padStart(3, '0');
+/** A 「Check …」 step only reads the screen (checklist.md: one Check row per thing shown), so it is no link of the
+ *  chain (user, 2026-12-07): the step after it depends on the last step that acted. A failed check then skips nothing;
+ *  a failed action still skips the rest, since the walk cannot go on from the wrong screen. */
+export const isCheckStep = (s: Step) => /^check\b/i.test(s.action.trim());
+/** The index of the step a step depends on: the nearest earlier step that is not a Check step (step 1 has none). */
+export function linkOf(steps: Step[], i: number): number | null {
+  if (!i) return null;
+  for (let j = i - 1; j > 0; j--) if (!isCheckStep(steps[j])) return j;
+  return 0;
+}
+/** The dependency decorator of step i, as the skeleton writes it and check expects it. */
+export const dependencyOf = (cls: string, steps: Step[], i: number) => {
+  const j = linkOf(steps, i);
+  return j === null ? '    @pytest.mark.dependency()' : `    @pytest.mark.dependency(depends=['${cls}::test_${num(j)}'])`;
+};
 
 /** The pages every test class gets, then the feature's own page object (src/pages/<feature>_page.py) unless flow.pages names others. */
 export const DEFAULT_PAGES: PageRef[] = [
@@ -83,14 +98,15 @@ export function checkFlow(flow: Flow, sel: Selection | null): { errors: string[]
       if (bare.length > 60 || (bare.match(/""/g)?.length ?? 0) > 3) warnings.push(`${at}: the expected result holds several checks or is long (「${(s.expect ?? '').slice(0, 70)}…」); give each check its own row`);
       if (s.cases?.length && !s.expect?.trim()) errors.push(`${at}: checks ${s.cases.join(', ')} but has no expected result`);
       // later steps that check another case are the ones a failure would hide (once per failed case)
+      // (a Check step is no link of the chain: a failure there hides nothing)
       if (failedAt && s.cases?.some(id => id !== failedAt)) { warned.add(failedAt); failedAt = ''; }
       for (const id of s.cases ?? []) {
         if (sel && !picked.has(id)) warnings.push(`${at}: ${id} is not among the chosen cases (${sel.priorities.join(', ')})`);
-        if (/^fail/i.test(picked.get(id)?.result ?? '')) failedAt = id;
+        if (/^fail/i.test(picked.get(id)?.result ?? '') && !isCheckStep(s)) failedAt = id;
         used.set(id, at);
       }
     });
-    if (warned.size) warnings.push(`${where}: ${warned.size} case(s) that failed in the run are followed by other cases' steps (${[...warned].slice(0, 6).join(', ')}${warned.size > 6 ? '…' : ''}); a failing step skips the rest of its section, so their failing checks must be the section's last steps (seen where they happen, asserted at the end)`);
+    if (warned.size) warnings.push(`${where}: ${warned.size} case(s) that failed in the run are followed by other cases' steps (${[...warned].slice(0, 6).join(', ')}${warned.size > 6 ? '…' : ''}); a failing action step skips the rest of its section, so make their failing check a 「Check …」 step of its own (no link of the chain), or the section's last step`);
   }
   // The run walked each segment as one continuous flow: its cases belong in one section (two or three when the walk
   // must restart), not one section per case with a fresh launch each.
@@ -140,7 +156,7 @@ export function renderSkeleton(flow: Flow): string {
     const cls = className(c.title);
     out.push('', `class ${cls}:`, '    @pytest.fixture(autouse=True)', '    def _setup(self, driver):', '        self.driver = driver',
       ...pages.map(p => `        self.${p.attr} = ${p.class}(driver)`));
-    c.steps.forEach((s, i) => out.push('', i ? `    @pytest.mark.dependency(depends=['${cls}::test_${num(i - 1)}'])` : '    @pytest.mark.dependency()',
+    c.steps.forEach((s, i) => out.push('', dependencyOf(cls, c.steps, i),
       `    def test_${num(i)}(self):`, `        """${stepLine(s)}"""`));
     out.push('');
   }
@@ -178,7 +194,7 @@ export function checkTests(py: string, flow: Flow): { errors: string[]; warnings
     c.steps.forEach((s, i) => {
       const t = g.tests[i]; if (!t) return; steps++;
       if (t.name !== `test_${num(i)}`) errors.push(`${cls}: method ${i + 1} is ${t.name}, expected test_${num(i)} (number only, no description)`);
-      const want = i ? `${cls}::test_${num(i - 1)}` : '';
+      const link = linkOf(c.steps, i), want = link === null ? '' : `${cls}::test_${num(link)}`;
       if (t.depends === null) errors.push(`${cls}::${t.name}: no @pytest.mark.dependency`);
       else if (t.depends !== want) errors.push(`${cls}::${t.name}: depends on 「${t.depends || '(nothing)'}」, expected 「${want || '(nothing: bare decorator)'}」`);
       if (t.doc !== stepLine(s)) errors.push(`${cls}::${t.name}: docstring 「${t.doc}」 is not the checklist step 「${stepLine(s)}」`);

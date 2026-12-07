@@ -165,9 +165,9 @@ const fact = (k: string, v: string, id = '', need = false) => `<div><dt>${esc(k)
 const facts = [fact('Version', version), fact('Build No', build), device ? fact('Device', device) : '',
   fact('Account', 'needed', 'f-acct', true), fact('TRCode', `${tr}? confirm`, 'f-tr', true)].join('');
 const data = {
-  meta: { key: `${product}-${feature}-${platform}-${batch}`, cases: nCases, round, trNote },
+  meta: { key: `${product}-${feature}-${platform}-${batch}`, cases: nCases, round, trNote, tr },
   entries: entries.map(({ kind, ...e }) => e), blocked, counts, rechecks: [], fixes, doubts,
-  defaults: DEF.found ? { ...DEF, from: `the ${feature} ${platform} batch ${DEF.from} (filed ${DEF.filed_on})`, tr, tr_prev: DEF.tr, version, build } : { found: false },
+  defaults: DEF.found ? { ...DEF, from: `the ${DEF.fallback ? String(DEF.feature).replace(/^[^/]+\//, '') : feature} ${platform} batch ${DEF.from} (filed ${DEF.filed_on})`, tr, tr_prev: DEF.tr, version, build } : { found: false },
   filed,
 };
 const fill: Record<string, string> = {

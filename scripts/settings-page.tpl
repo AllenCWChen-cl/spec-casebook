@@ -10,42 +10,42 @@
 /*__SHARED_CSS__*/
 /*__BAR_CSS__*/
 body { padding-bottom: 40px }
-h1 { font: 700 1.6rem/1.2 var(--display); margin: 24px 0 4px; letter-spacing: -0.01em }
+h1 { font: 700 var(--fs-xl)/1.2 var(--display); margin: 24px 0 4px; letter-spacing: -0.01em }
 .lead { margin: 0 0 18px; color: var(--muted); max-width: 760px }
-section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin: 0 0 16px; max-width: 760px }
-h2.grp { font: 700 0.8rem var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 24px 0 8px }
-h3 { font: 700 1.05rem var(--display); margin: 0 0 4px }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; margin: 0 0 16px; max-width: 760px }
+h2.grp { font: 700 var(--fs-sm) var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 24px 0 8px }
+h3 { font: 700 var(--fs-lg) var(--display); margin: 0 0 4px }
 
 .opts input[type=radio] { accent-color: var(--accent) }
-#qby { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; width: min(320px, 100%) }
-.kept { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: 0.92rem }
-.ghost { font: inherit; font-weight: 600; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); padding: 6px 14px; cursor: pointer }
+#qby { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 10px; width: min(320px, 100%) }
+.kept { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: var(--fs-md) }
+.ghost { font: inherit; font-weight: 600; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); padding: 6px 14px; cursor: pointer }
 .ghost:hover { border-color: var(--muted) } .ghost:disabled { color: var(--muted); cursor: default }
-.done { color: var(--pass); font-size: 0.92rem; margin-left: 8px }
+.done { color: var(--pass); font-size: var(--fs-md); margin-left: 8px }
 section + h2.grp { margin-top: 32px }
 @media (pointer: coarse) { .opts label, .ghost, #save, #note, #qby { min-height: 44px } }
-@media (max-width: 600px) { #note, #qby, .opts input[type=number] { font-size: 16px } }
-.why { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; max-width: 70ch }
+@media (max-width: 600px) { #note, #qby, .opts input[type=number] { font-size: max(16px, 1em) } }
+.why { margin: 0 0 12px; color: var(--muted); font-size: var(--fs-md); max-width: 70ch }
 .now { margin: 0 0 12px }
-.now b { font-size: 1.15rem }
+.now b { font-size: var(--fs-lg) }
 .now .unset { color: var(--fail); font-weight: 650 }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px }
-.opts label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer }
+.opts label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 10px; cursor: pointer }
 .opts label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
-.opts input[type=number] { font: inherit; color: inherit; background: transparent; width: 6em; border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px }
+.opts input[type=number] { font: inherit; color: inherit; background: transparent; width: 6em; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 2px 6px }
 .row2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
-#note { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; flex: 1 1 260px; min-width: 0 }
-#save { font: inherit; font-weight: 650; border: 0; border-radius: 6px; background: var(--accent); color: #fff; padding: 7px 16px; cursor: pointer }
+#note { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 10px; flex: 1 1 260px; min-width: 0 }
+#save { font: inherit; font-weight: 650; border: 0; border-radius: var(--r-md); background: var(--accent); color: #fff; padding: 7px 16px; cursor: pointer }
 #save:disabled { opacity: .5; cursor: not-allowed }
-#msg { margin: 10px 0 0; font-size: 0.92rem }
+#msg { margin: 10px 0 0; font-size: var(--fs-md) }
 #msg.ok { color: var(--pass) } #msg.err { color: var(--fail) }
-#msg code, .hist code { font: 0.82rem var(--mono); overflow-wrap: anywhere }
-.hist { margin: 14px 0 0; padding: 0; list-style: none; font-size: 0.88rem; color: var(--muted) }
+#msg code, .hist code { font: var(--fs-sm) var(--mono); overflow-wrap: anywhere }
+.hist { margin: 14px 0 0; padding: 0; list-style: none; font-size: var(--fs-md); color: var(--muted) }
 .hist li { padding: 3px 0; border-top: 1px solid var(--line) }
 .hist li:first-child { border-top: 0 }
 .hist b { color: var(--text, inherit) }
-.file { margin-top: 12px; font-size: 0.82rem; color: var(--muted) }
-.file code { font: 0.8rem var(--mono); overflow-wrap: anywhere }
+.file { margin-top: 12px; font-size: var(--fs-sm); color: var(--muted) }
+.file code { font: var(--fs-sm) var(--mono); overflow-wrap: anywhere }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
 </style>
 </head>

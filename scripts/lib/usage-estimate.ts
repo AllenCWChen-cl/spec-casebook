@@ -1,7 +1,7 @@
 // Plan-usage figures shared by the Progress page (plan-page.ts) and the Design tab (design-page.ts), so both show the
 // same numbers for the same messages: the price-ratio weight of a message, a run folder's active spans, the account
 // snapshots of runs/usage.jsonl and their increments, and the token-rate estimate calibrated in
-// runs/usage-calibration.json (plan-page.ts header has the method).
+// library/usage-calibration.json, shared by every feature (plan-page.ts header has the method).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { activityPoints } from './run-ledger.ts';
@@ -81,8 +81,11 @@ export function increments(snaps: Snap[], key: 'fiveHour' | 'weekly', dur: numbe
 
 
 export type Calibration = { basis: string; fiveHourPct: number; seat?: number; source?: string; weekPerFiveHour?: number | null; basisWeightedTokens?: number };
-export function readCalibration(runsDir: string): Calibration | null {
-  const f = join(runsDir, 'usage-calibration.json');
+/** The one calibration every feature and platform uses: library/usage-calibration.json. The rate is Claude's, not a
+ *  feature's, so there are no per-feature copies (2026-12-04: features copied it by hand into runs/, and two new
+ *  features that had no copy showed blank 5-hour and weekly estimates). `_runsDir` is kept for the callers. */
+export function readCalibration(_runsDir?: string): Calibration | null {
+  const f = join(import.meta.dirname, '..', '..', 'library', 'usage-calibration.json');
   return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
 }
 

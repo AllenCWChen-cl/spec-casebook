@@ -1,0 +1,296 @@
+// The Dashboard's 「What's next」 tab (user, 2026-12-07): per product and platform, a summary of what is to be done
+// next for the agentic versions still under way and for the AT side, written by an agent (Claude or Codex), with
+// comments from anyone who can open the pages.
+//
+// The server cannot write the summary itself, so it is split in two:
+//   facts    what the library says right now (this file, no agent): each version under way with its tables' figures,
+//            (not past its GM, and with a table or a draft), the converted tables' latest AT build, the product's suite. Numbers on the page always come from here.
+//   summary  what an agent wrote from those facts: library/<product>/summary.<platform>.json (committed), stamped with
+//            the facts it was written from. When today's facts differ, the page says the summary is out of date and
+//            lists what changed, and `node scripts/summary.ts due` lists it for the next agent session.
+// Comments (and a reader's 「Ask for an update」) are library/<product>/summary.<platform>.comments.json (committed):
+// the next summary is written with them in view.
+import { createHash, randomBytes } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { readRecords } from './csv.ts';
+import { LIBRARY, PLATFORMS, platformName, tableDir, writeJson } from './library.ts';
+import { listBoards } from './boards.ts';
+import { atReading } from './at-results.ts';
+import { taipeiToday } from './regression.ts';
+
+export type T = { en: string; zh: string };
+export const WHO = ['QA', 'Agent', 'PM', 'RD', 'Design'] as const;
+/** Where a step's link opens: a page of the table it names, or its AT pages. */
+export const LINKS = ['cases', 'progress', 'results', 'coverage', 'design', 'at', 'at-results'] as const;
+export type Step = { do: T; why?: T; who: typeof WHO[number]; feature?: string; link?: typeof LINKS[number] };
+export type Summary = {
+  product: string; platform: string; written_at: string; by: string; fingerprint: string; facts: Facts;
+  agentic: { headline: T; versions: { version: string; status: T; next: Step[] }[] };
+  at: { headline: T; next: Step[] };
+};
+export type Comment = { id: string; at: string; by: string; text: string; on: string; k?: string };
+export type Thread = { asked: { at: string; by: string } | null; comments: Comment[] };
+
+type Pair = { open: number; filed: number };
+export type TableFacts = {
+  feature: string; title: string; cases: number; ran: number; pass: number; fail: number; blocked: number; not_run: number;
+  last_run: string; tested_on: string; running: boolean; drafts: number; questions_open: number; answers_to_apply: number; notes_open: number;
+  bugs: Pair; design_bugs: Pair; mui_bugs: Pair; mui: 'due' | 'run' | 'none'; design: 'due' | 'none' | { screens: number; differs: number; unreviewed: number };
+  at: 'waiting' | 'to-confirm' | 'not-capable'; blocked_why: { n: number; why: string }[];
+};
+export type VersionFacts = { version: string; gm: string; stage: 'next' | 'later' | 'past' | 'none'; ongoing: boolean; days_to_gm?: number; uncovered_items: string[]; tables: TableFacts[] };
+export type AtTableFacts = {
+  feature: string; title: string; version: string; state: 'in-at' | 'to-confirm'; linked: boolean; error: string;
+  build: number; build_on: string; tests: number; pass: number; fail: number; skip: number; bugs_open: number;
+  checklist: { steps: number; todo: number; cases_chosen: number; left_out: number; not_ready: number } | null;
+  agentic_fail: number; failures: { test: string; step: string; msg: string; bugs: string[] }[];
+};
+export type Facts = {
+  product: string; product_name: string; platform: string; today?: string;
+  versions: VersionFacts[];
+  at: { tables: AtTableFacts[]; suite: { name: string; build: number; build_on: string; version: string; tests: number; pass: number; fail: number; skip: number; worst: { folder: string; fail: number; tests: number }[] } | null; candidates: { feature: string; title: string; version: string; cases: number; fail: number; blocked: number }[] };
+};
+
+const verKey = (v: string) => v.split('.').map(n => n.padStart(6, '0')).join('.');
+const json = (file: string) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
+const memo = new Map<string, { key: string; value: unknown }>();
+function byFile<V>(file: string, read: () => V): V | null {
+  let st; try { st = statSync(file); } catch { return null; }
+  const key = `${st.mtimeMs}|${st.size}`, was = memo.get(file);
+  if (was?.key === key) return was.value as V;
+  const value = read(); memo.set(file, { key, value }); return value;
+}
+
+/** Why the table's cases are blocked: each case at its newest result, the blocked ones grouped by the first sentence
+ *  recorded, the three largest groups. */
+function blockedWhy(feature: string, platform: string): { n: number; why: string }[] {
+  const dir = join(tableDir(feature, platform), 'runs'), best = new Map<string, { at: number; result: string; why: string }>();
+  let names: string[] = []; try { names = readdirSync(dir).sort(); } catch { return []; }
+  for (const n of names) {
+    if (n.startsWith('_')) continue;
+    const c = join(dir, n, 'results.csv');
+    const recs = byFile(c, () => readRecords(readFileSync(c, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && r.Result && !/^not run/i.test(r.Result))
+      .map(r => ({ id: r.ID, at: Date.parse(r['Recorded At']) || 0, result: r.Result, why: String(r.Actual ?? '').split(/(?<=[.。])\s|\n/)[0].trim().slice(0, 160) }))) ?? [];
+    for (const r of recs) if ((best.get(r.id)?.at ?? -1) <= r.at) best.set(r.id, r);
+  }
+  // cases stopped by the same earlier case (「Upstream TC-019: …」) are one group, shown with its first wording
+  const groups = new Map<string, { n: number; why: string }>();
+  for (const r of best.values()) if (/^block/i.test(r.result) && r.why) { const k = r.why.match(/^Upstream TC-\d+/)?.[0] ?? r.why, g = groups.get(k) ?? { n: 0, why: r.why }; g.n++; groups.set(k, g); }
+  return [...groups.values()].sort((a, b) => b.n - a.n).slice(0, 3);
+}
+
+/** What the library says right now about one product on one platform. `products`: listBoards() when already read. */
+export function summaryFacts(product: string, platform: string, products: any[] = listBoards()): Facts | null {
+  const pr = products.find(p => p.id === product); if (!pr) return null;
+  const tables: { f: any; p: any }[] = pr.features.flatMap((f: any) => f.platforms.filter((p: any) => p.platform === platform).map((p: any) => ({ f, p })));
+  if (!tables.length) return null;
+  const today = taipeiToday(), rels: any[] = (pr.releases ?? []).filter((r: any) => r.platform === platform), relOf = (v: string) => rels.find(r => r.version === v);
+  const upcoming = rels.filter(r => r.gm >= today).sort((a, b) => a.gm.localeCompare(b.gm) || verKey(a.version).localeCompare(verKey(b.version)));
+  const next = upcoming[0]?.version ?? '';
+  const stageOf = (v: string): VersionFacts['stage'] => v === 'none' ? 'none' : v === next ? 'next' : relOf(v)?.gm ? (relOf(v).gm < today ? 'past' : 'later') : next && verKey(v) > verKey(next) ? 'later' : 'past';
+  const isAt = (p: any) => !!(p.version && p.at && p.at.state !== 'na'), awaiting = (p: any) => !!(p.conversion && p.version && !p.at);
+  const vOf = (x: { p: any }) => x.p.app || 'none';
+  const agentic = tables.filter(x => x.p.version && !isAt(x.p)), drafted = tables.filter(x => !x.p.version);
+  const tableFacts = ({ f, p }: { f: any; p: any }): TableFacts => {
+    const l = p.latest ?? { pass: 0, fail: 0, blocked: 0 }, cases = p.cases ?? 0;
+    return { feature: f.id, title: f.title, cases, ran: p.ran_cases ?? 0, pass: l.pass, fail: l.fail, blocked: l.blocked, not_run: Math.max(0, cases - (p.ran_cases ?? 0)),
+      last_run: p.tested?.date ?? p.last?.at?.slice(0, 10) ?? '', tested_on: p.ran ?? '', running: !!p.last?.live, drafts: p.drafts.length,
+      questions_open: p.waiting?.questions ?? 0, answers_to_apply: p.waiting?.answers ?? 0, notes_open: p.waiting?.notes ?? 0,
+      bugs: p.bugs.fn, design_bugs: p.bugs.ui, mui_bugs: p.bugs.mui, mui: p.mui?.due ? 'due' : p.mui ? 'run' : 'none',
+      design: p.design?.due ? 'due' : p.design ? { screens: p.design.screens, differs: p.design.differs, unreviewed: p.design.unreviewed } : 'none',
+      at: awaiting(p) ? 'to-confirm' : p.at?.state === 'na' ? 'not-capable' : 'waiting', blocked_why: l.blocked ? blockedWhy(f.id, platform) : [] };
+  };
+  // Versions under way (user, 2026-12-07): those still before their GM (or not on the roadmap yet) that have a table
+  // or at least a draft. A version past its GM is done here, and one with roadmap items but no table or draft is not
+  // being prepared yet (no cases, usually no build): neither is summarised.
+  const covered = new Set(tables.flatMap(x => x.p.items ?? []).map((t: string) => t.trim().toLowerCase()));
+  const vers = [...new Set([...agentic, ...drafted].map(vOf))].filter(v => stageOf(v) !== 'past');
+  const RANK = { next: 0, later: 1, past: 2, none: 3 };
+  const versions = vers.map((version): VersionFacts => {
+    const stage = stageOf(version), list = agentic.filter(x => vOf(x) === version).map(tableFacts).sort((a, b) => a.title.localeCompare(b.title));
+    const gm = relOf(version)?.gm ?? '', uncovered = stage === 'next' || stage === 'later' ? (relOf(version)?.items ?? []).filter((it: any) => !covered.has(String(it.title).trim().toLowerCase())).map((it: any) => String(it.title)) : [];
+    return { version, gm, stage, ongoing: true, ...(gm && gm >= today ? { days_to_gm: Math.round((Date.parse(gm) - Date.parse(today)) / 86_400_000) } : {}), uncovered_items: uncovered, tables: list };
+  }).sort((a, b) => RANK[a.stage] - RANK[b.stage] || (a.stage === 'past' || a.stage === 'none' ? verKey(b.version).localeCompare(verKey(a.version)) : verKey(a.version).localeCompare(verKey(b.version))));
+  // a feature with only a draft (never saved) waits for its review: listed with its version as a table of 0 cases
+  for (const x of drafted) versions.find(g => g.version === vOf(x))?.tables.push({ ...tableFacts(x), cases: 0, not_run: 0 });
+
+  const atTables = tables.filter(x => isAt(x.p) || awaiting(x.p)).map(({ f, p }): AtTableFacts => {
+    const r = p.at_result, c = p.conversion, tests = atReading(f.id, platform)?.tests?.items ?? [];
+    return { feature: f.id, title: f.title, version: p.app || '', state: isAt(p) ? 'in-at' : 'to-confirm', linked: !!p.at_job, error: r ? '' : String(p.at_error ?? ''),
+      build: r?.build ?? 0, build_on: r?.when?.slice(0, 10) ?? '', tests: r?.total ?? 0, pass: r?.pass ?? 0, fail: r?.fail ?? 0, skip: r?.skip ?? 0, bugs_open: p.at_bugs?.open ?? 0,
+      checklist: c ? { steps: c.steps ?? 0, todo: c.code?.todo ?? 0, cases_chosen: c.cases?.chosen ?? 0, left_out: c.cases?.left_out ?? 0, not_ready: c.cases?.not_ready ?? 0 } : null,
+      agentic_fail: p.latest?.fail ?? 0,
+      failures: tests.filter(t => t.s === 'F').slice(0, 8).map(t => ({ test: `${t.c}::${t.n}`, step: String(t.d ?? '').slice(0, 140), msg: String(t.msg ?? '').split('\n')[0].slice(0, 160), bugs: t.bugs ?? [] })) };
+  }).sort((a, b) => a.title.localeCompare(b.title));
+  const su = (pr.at_suites ?? []).find((x: any) => x.platform === platform && x.result), sr = su?.result;
+  const suite = sr ? { name: su.name, build: sr.build, build_on: sr.when?.slice(0, 10) ?? '', version: sr.version ?? '', tests: sr.total, pass: sr.pass, fail: sr.fail, skip: sr.skip,
+    worst: Object.entries<any>(sr.folders ?? {}).filter(([folder]) => !(sr.excluded ?? []).some((e: any) => e.folder === folder)).map(([folder, x]) => ({ folder, fail: x.fail, tests: x.total })).filter(x => x.fail).sort((a, b) => b.fail - a.fail).slice(0, 5) } : null;
+  // ready for its conversion: every case run, nothing going, still 「Waiting」
+  // (a table of a version past its GM is still a candidate: AT is where it goes next)
+  const candidates = agentic.filter(({ p }) => !p.at && !p.conversion && (p.cases ?? 0) > 0 && p.ran_cases >= p.cases && !p.last?.live)
+    .map(({ f, p }) => ({ feature: f.id, title: f.title, version: p.app || '', cases: p.cases, fail: p.latest?.fail ?? 0, blocked: p.latest?.blocked ?? 0 })).sort((a, b) => a.title.localeCompare(b.title));
+  return { product, product_name: pr.name, platform, today, versions, at: { tables: atTables, suite, candidates } };
+}
+
+/** The facts without what moves by the calendar alone (today, the days left), hashed: a summary is out of date when
+ *  this differs from the one it was written from. */
+export function fingerprint(f: Facts): string {
+  const still = { ...f, today: undefined, versions: f.versions.map(v => ({ ...v, days_to_gm: undefined })) };
+  return createHash('sha256').update(JSON.stringify(still)).digest('hex').slice(0, 16);
+}
+
+/** What changed between the facts a summary was written from and today's, one short line each (both languages). */
+export function changesSince(was: Facts, now: Facts): T[] {
+  const out: T[] = [], say = (en: string, zh: string) => out.push({ en, zh });
+  const flat = (f: Facts) => new Map(f.versions.flatMap(v => v.tables.map(t => [t.feature, { v, t }] as const)));
+  const a = flat(was), b = flat(now);
+  for (const v of now.versions) { const o = was.versions.find(x => x.version === v.version);
+    if (!o) say(`${v.version} is new on the list`, `${v.version} 新列入`);
+    else { if (o.stage !== v.stage) say(`${v.version} is now ${v.stage === 'past' ? 'past its GM' : v.stage === 'next' ? 'the next GM' : v.stage}`, `${v.version} 現為${v.stage === 'past' ? '已過 GM' : v.stage === 'next' ? '下一個 GM' : v.stage}`);
+      if (o.gm !== v.gm) say(`${v.version} GM moved ${o.gm || '–'} → ${v.gm || '–'}`, `${v.version} GM 由 ${o.gm || '–'} 改為 ${v.gm || '–'}`);
+      const d = v.uncovered_items.length - o.uncovered_items.length; if (d) say(`${v.version}: ${Math.abs(d)} ${d > 0 ? 'more' : 'fewer'} roadmap ${Math.abs(d) === 1 ? 'item' : 'items'} without a table`, `${v.version}：尚無表格的路線圖項目${d > 0 ? '增加' : '減少'} ${Math.abs(d)} 項`); } }
+  for (const [id, { v, t }] of b) { const o = a.get(id);
+    if (!o) { say(`${t.title}: new table under ${v.version}`, `${t.title}：${v.version} 的新表格`); continue; }
+    const bits: [string, string][] = [], n = (k: 'cases' | 'ran' | 'pass' | 'fail' | 'blocked' | 'drafts' | 'questions_open' | 'answers_to_apply', en: string, zh: string) => { if (o.t[k] !== t[k]) bits.push([`${en} ${o.t[k]} → ${t[k]}`, `${zh} ${o.t[k]} → ${t[k]}`]); };
+    if (o.v.version !== v.version) bits.push([`moved ${o.v.version} → ${v.version}`, `由 ${o.v.version} 移至 ${v.version}`]);
+    n('cases', 'cases', '案例'); n('ran', 'run', '已執行'); n('pass', 'pass', '通過'); n('fail', 'fail', '失敗'); n('blocked', 'blocked', '受阻'); n('drafts', 'drafts', '草稿'); n('questions_open', 'PM questions', 'PM 待答問題'); n('answers_to_apply', 'answers to apply', '待套用回答');
+    for (const [k, en, zh] of [['bugs', 'open eBugs', '未結 eBug'], ['design_bugs', 'open Design bugs', '未結設計 bug'], ['mui_bugs', 'open MUI bugs', '未結 MUI bug']] as const) if (o.t[k].open !== t[k].open || o.t[k].filed !== t[k].filed) bits.push([`${en} ${o.t[k].open}/${o.t[k].filed} → ${t[k].open}/${t[k].filed}`, `${zh} ${o.t[k].open}/${o.t[k].filed} → ${t[k].open}/${t[k].filed}`]);
+    if (o.t.running !== t.running) bits.push(t.running ? ['a run is going', '執行中'] : ['its run stopped', '執行已停止']);
+    if (o.t.at !== t.at) bits.push([`AT: ${o.t.at} → ${t.at}`, `AT：${o.t.at} → ${t.at}`]);
+    if (bits.length) say(`${t.title}: ${bits.map(x => x[0]).join(', ')}`, `${t.title}：${bits.map(x => x[1]).join('、')}`);
+  }
+  for (const [id, { t }] of a) if (!b.has(id)) say(`${t.title}: no longer under Agentic runs`, `${t.title}：已不在「Agent 執行」`);
+  const at = (f: Facts) => new Map(f.at.tables.map(t => [t.feature, t]));
+  const x = at(was), y = at(now);
+  for (const [id, t] of y) { const o = x.get(id);
+    if (!o) { say(`AT · ${t.title}: now on the AT side`, `AT・${t.title}：已進入 AT`); continue; }
+    const bits: [string, string][] = [];
+    if (o.state !== t.state) bits.push(['confirmed', '已確認']);
+    if (o.build !== t.build) bits.push([`new build #${t.build}`, `新建置 #${t.build}`]);
+    if (o.pass !== t.pass || o.fail !== t.fail || o.skip !== t.skip) bits.push([`pass ${o.pass} → ${t.pass}, fail ${o.fail} → ${t.fail}, skipped ${o.skip} → ${t.skip}`, `通過 ${o.pass} → ${t.pass}、失敗 ${o.fail} → ${t.fail}、略過 ${o.skip} → ${t.skip}`]);
+    if (o.bugs_open !== t.bugs_open) bits.push([`open [AT Found] eBugs ${o.bugs_open} → ${t.bugs_open}`, `未結 [AT Found] eBug ${o.bugs_open} → ${t.bugs_open}`]);
+    if (o.linked !== t.linked || o.error !== t.error) bits.push(['its results link changed', '結果連結有變']);
+    if (bits.length) say(`AT · ${t.title}: ${bits.map(b => b[0]).join(', ')}`, `AT・${t.title}：${bits.map(b => b[1]).join('、')}`);
+  }
+  for (const [id, t] of x) if (!y.has(id)) say(`AT · ${t.title}: no longer on the AT side`, `AT・${t.title}：已不在 AT`);
+  const s0 = was.at.suite, s1 = now.at.suite;
+  if (s1 && (!s0 || s0.build !== s1.build)) say(`AT · ${s1.name}: new build #${s1.build} (${s1.fail} failed of ${s1.tests})`, `AT・${s1.name}：新建置 #${s1.build}（${s1.tests} 個測試、${s1.fail} 個失敗）`);
+  const c0 = new Set(was.at.candidates.map(c => c.feature));
+  for (const c of now.at.candidates) if (!c0.has(c.feature)) say(`AT · ${c.title}: fully run, ready for its conversion`, `AT・${c.title}：已全部執行，可轉成 AT`);
+  if (!out.length) say('Small changes in the figures', '數字有小幅變動');
+  return out;
+}
+
+// ---- files
+const SAFE = /^[a-z0-9-]+$/;
+const ok = (product: string, platform: string) => { if (!SAFE.test(product) || !PLATFORMS.includes(platform) || !existsSync(join(LIBRARY, product))) throw new Error(`No such product and platform: ${product} ${platform}`); };
+export const summaryFile = (product: string, platform: string) => join(LIBRARY, product, `summary.${platform}.json`);
+export const threadFile = (product: string, platform: string) => join(LIBRARY, product, `summary.${platform}.comments.json`);
+export const readSummary = (product: string, platform: string): Summary | null => byFile(summaryFile(product, platform), () => json(summaryFile(product, platform)));
+export function readThread(product: string, platform: string): Thread {
+  const t = byFile(threadFile(product, platform), () => json(threadFile(product, platform))) as Thread | null;
+  return { asked: t?.asked ?? null, comments: Array.isArray(t?.comments) ? t!.comments : [] };
+}
+
+const text = (v: unknown, max: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+const both = (v: any, what: string, max: number): T => {
+  const t = { en: text(v?.en, max), zh: text(v?.zh, max) };
+  if (!t.en || !t.zh) throw new Error(`${what}: needs both "en" and "zh"`);
+  return t;
+};
+const steps = (list: unknown, what: string, features: Set<string>): Step[] => {
+  if (!Array.isArray(list)) throw new Error(`${what}: "next" must be a list`);
+  if (list.length > 12) throw new Error(`${what}: at most 12 steps (${list.length}); keep the ones that matter next`);
+  return list.map((s: any, i): Step => {
+    const at = `${what} step ${i + 1}`;
+    if (!WHO.includes(s?.who)) throw new Error(`${at}: "who" is one of ${WHO.join(', ')}`);
+    if (s.feature != null && !features.has(s.feature)) throw new Error(`${at}: "${s.feature}" is not a feature in the facts`);
+    if (s.link != null && (!LINKS.includes(s.link) || !s.feature)) throw new Error(`${at}: "link" is one of ${LINKS.join(', ')} and needs "feature"`);
+    return { do: both(s.do, `${at} "do"`, 400), ...(s.why ? { why: both(s.why, `${at} "why"`, 500) } : {}), who: s.who, ...(s.feature ? { feature: s.feature } : {}), ...(s.link ? { link: s.link } : {}) };
+  });
+};
+
+/** Check an agent's draft against today's facts and save it as the summary. The draft holds `agentic` and `at` only;
+ *  the rest (when, the facts it was written from) is stamped here. Clears a reader's 「Ask for an update」. */
+export function saveSummary(product: string, platform: string, draft: any, by: string): Summary {
+  ok(product, platform);
+  const facts = summaryFacts(product, platform); if (!facts) throw new Error(`${product} has no table on ${platformName(platform)}`);
+  // 「Up to date」 must mean the facts the writer read (2026-12-07): the draft names the fingerprint `facts` printed, and
+  // a draft written from facts that have moved on since is sent back rather than stamped with the newer ones
+  const from = String(draft?.written_from ?? '');
+  if (!from) throw new Error('the draft needs "written_from": the "fingerprint" that `facts` printed when you read them');
+  if (from !== fingerprint(facts)) throw new Error('the facts changed since this draft was written (a result, an eBug, a build or the roadmap moved): run `facts` again, revise the draft where they differ (`current.changes_since` lists what moved), set "written_from" to the new fingerprint and save');
+  const features = new Set([...facts.versions.flatMap(v => v.tables.map(t => t.feature)), ...facts.at.tables.map(t => t.feature), ...facts.at.candidates.map(c => c.feature)]);
+  const known = new Set(facts.versions.map(v => v.version)), seen = new Set<string>();
+  if (!Array.isArray(draft?.agentic?.versions)) throw new Error('"agentic.versions" must be a list');
+  const versions = draft.agentic.versions.map((v: any) => {
+    const version = String(v?.version ?? '');
+    if (!known.has(version)) throw new Error(`agentic: version "${version}" is not in the facts (${[...known].join(', ')})`);
+    if (seen.has(version)) throw new Error(`agentic: version ${version} is listed twice`); seen.add(version);
+    return { version, status: both(v.status, `agentic ${version} "status"`, 900), next: steps(v.next, `agentic ${version}`, features) };
+  });
+  const missing = facts.versions.filter(v => v.ongoing && !seen.has(v.version)).map(v => v.version);
+  if (missing.length) throw new Error(`agentic: every version under way needs an entry; missing ${missing.join(', ')}`);
+  const s: Summary = { product, platform, written_at: new Date().toISOString(), by: text(by, 60) || 'Agent', fingerprint: fingerprint(facts), facts,
+    agentic: { headline: both(draft.agentic.headline, 'agentic "headline"', 600), versions },
+    at: { headline: both(draft?.at?.headline, 'at "headline"', 600), next: steps(draft?.at?.next, 'at', features) } };
+  writeJson(summaryFile(product, platform), s);
+  const t = readThread(product, platform);
+  if (t.asked) writeJson(threadFile(product, platform), { ...t, asked: null });
+  return s;
+}
+
+// ---- comments (anyone who can open the pages; user, 2026-12-07)
+const keyOf = (token: string) => createHash('sha256').update(token).digest('hex').slice(0, 20);
+const goodToken = (t: unknown): t is string => typeof t === 'string' && /^[\w-]{16,80}$/.test(t);
+/** Add a comment. `token`: the browser's own secret, kept (hashed) so only that browser, or this computer, can delete it. */
+export function addComment(product: string, platform: string, body: { by?: unknown; text?: unknown; token?: unknown; restore?: any }): Comment {
+  ok(product, platform);
+  const t = readThread(product, platform), words = String(body.text ?? '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 2000);
+  if (!words) throw new Error('The comment is empty.');
+  if (!goodToken(body.token)) throw new Error('This browser could not sign the comment; reload the page.');
+  if (t.comments.length >= 500) throw new Error('This thread is full (500 comments).');
+  // an undone delete puts the comment back as it was (same id and time), for the browser that wrote it
+  const r = body.restore, back = r && /^[\w-]{6,40}$/.test(String(r.id)) && !t.comments.some(c => c.id === r.id) && !Number.isNaN(Date.parse(r.at));
+  const c: Comment = { id: back ? String(r.id) : randomBytes(6).toString('hex'), at: back ? new Date(r.at).toISOString() : new Date().toISOString(), by: text(body.by, 60), text: words,
+    on: back && typeof r.on === 'string' ? r.on.slice(0, 40) : readSummary(product, platform)?.written_at ?? '', k: keyOf(body.token) };
+  writeJson(threadFile(product, platform), { ...t, comments: [...t.comments, c].sort((a, b) => a.at.localeCompare(b.at)) });
+  return c;
+}
+export function deleteComment(product: string, platform: string, id: string, token: unknown, local: boolean): Comment {
+  ok(product, platform);
+  const t = readThread(product, platform), c = t.comments.find(x => x.id === id);
+  if (!c) throw new Error('That comment is already gone.');
+  if (!local && !(goodToken(token) && c.k === keyOf(token))) throw new Error('Only the browser that wrote a comment, or the computer running the pages, can delete it.');
+  writeJson(threadFile(product, platform), { ...t, comments: t.comments.filter(x => x.id !== id) });
+  return c;
+}
+/** A reader asks for a new summary: kept until one is saved, and listed by `summary.ts due`. */
+export function askUpdate(product: string, platform: string, by: unknown) {
+  ok(product, platform);
+  const t = readThread(product, platform);
+  writeJson(threadFile(product, platform), { ...t, asked: { at: new Date().toISOString(), by: text(by, 60) } });
+}
+
+/** What the page shows for one product and platform: the summary, whether today's facts still match it, the thread. */
+export function summaryView(product: string, platform: string, products?: any[]) {
+  const facts = summaryFacts(product, platform, products); if (!facts) return null;
+  const s = readSummary(product, platform), t = readThread(product, platform), stale = !!s && s.fingerprint !== fingerprint(facts);
+  return { facts, summary: s ? { written_at: s.written_at, by: s.by, agentic: s.agentic, at: s.at } : null, stale, changes: stale ? changesSince(s!.facts, facts).slice(0, 40) : [],
+    asked: t.asked, comments: t.comments.map(({ k, ...c }) => c) };
+}
+/** Every product and platform with tables, for the Dashboard's data. */
+export function allSummaries(products: any[] = listBoards()) {
+  const out: Record<string, Record<string, NonNullable<ReturnType<typeof summaryView>>>> = {};
+  for (const pr of products) for (const pl of PLATFORMS) { const v = summaryView(pr.id, pl, products); if (v) (out[pr.id] ??= {})[pl] = v; }
+  return out;
+}
+/** Summaries to write: none yet, out of date, asked for by a reader, or commented on since it was written. */
+export function dueSummaries(products: any[] = listBoards()) {
+  return Object.entries(allSummaries(products)).flatMap(([product, byPlat]) => Object.entries(byPlat).map(([platform, v]) => {
+    const since = v.summary?.written_at ?? '', newComments = v.comments.filter(c => c.at > since).length;
+    const why = [!v.summary ? 'not written yet' : '', v.stale ? `out of date (${v.changes.length} ${v.changes.length === 1 ? 'change' : 'changes'})` : '', v.asked ? `asked by ${v.asked.by || 'a reader'} ${v.asked.at.slice(0, 10)}` : '', v.summary && newComments ? `${newComments} new ${newComments === 1 ? 'comment' : 'comments'}` : ''].filter(Boolean);
+    return { product, platform, why, ongoing: v.facts.versions.filter(x => x.ongoing).map(x => x.version) };
+  })).filter(x => x.why.length);
+}

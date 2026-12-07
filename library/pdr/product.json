@@ -204,11 +204,12 @@
           "url": "http://192.168.17.37:9090",
           "project": "pdra",
           "launch": "SFT"
-        }
+        },
+        "_setup": "From the AT coordinator's answers (2026-12-07): the checkout is rdqe-android-autotest-pdrm on main; SFT runs `python -m pytest -m \"not perf\" tests --ignore=tests/demo_video --ignore=tests/i2v_order` with --udid=auto (the first phone adb lists; the Jenkins agent PDRA uses an A54), so a new tests/<folder>/test_<folder>.py and src/pages/<feature>_page.py need no registration. The album is picked by its folder name: on the A54 R5CW31G76ST it is /sdcard/00PDRa_Testing_Material, on the Pixel 10 58221FDCR003BJ /sdcard/DCIM/00PDRa_Testing_Material; it is copied by hand (no script). The launch flow turns Display file name in library on except for skip_relaunch classes. pytest-dependency (0.6.x) is installed but not in requirements.txt; reset_app, relaunch_if_prev_failed, skip_relaunch and perf are registered in pytest.ini. The four converted features already have an older copy in the AT repo (commits b0817e7, b89b7bf) that this repo's code replaces."
       }
     ],
     "material": {
-      "_note": "The AT suite's test material (user, 2026-12-04): the album the AT phones carry, the source the team's tests use (named in the AT repo's src/core/file_names.py). Converted AT tests use only these files (at.ts check). Read from the OneDrive folder in the browser pane (names, sizes, and each video's length, frame rate and pixel size from the folder's file data, 2026-12-04); read it again when the team adds files.",
+      "_note": "The AT suite's test material (user, 2026-12-04): the album the AT phones carry, the source the team's tests use (named in the AT repo's src/core/file_names.py). Converted AT tests use only these files (at.ts check). Read from the OneDrive folder in the browser pane (names, sizes, and each video's length, frame rate and pixel size from the folder's file data, 2026-12-04); read it again when the team adds files. Files marked \"added\": 2026-12-07 are the 19 Video Enhance videos made by spec-agent-v2 (at/android/video-enhance/material/video-enhance-at-videos.zip, git-ignored) for the AT coordinator to copy into the album (user, 2026-12-07); read the album again once they are in.",
       "album": "00PDRa_Testing_Material",
       "owner": "AllenCW Chen (OneDrive)",
       "url": "https://cyberlinkcorp-my.sharepoint.com/:f:/g/personal/allencw_chen_cyberlink_com/IgBrSOUpeSifQo7nKvnCmrEGAfiEfzrLs7kihrC0GKH-LRY?e=bBsUSi",
@@ -485,6 +486,158 @@
         {
           "name": "wav.wav",
           "size": "10.4 MB"
+        },
+        {
+          "name": "ve-000396-1080p30.mp4",
+          "size": "983 KB",
+          "size_px": "1920x1080",
+          "seconds": 3.967,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-0030-1080p30.mp4",
+          "size": "7.28 MB",
+          "size_px": "1920x1080",
+          "seconds": 30.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-0030-720p30.mp4",
+          "size": "4.22 MB",
+          "size_px": "1280x720",
+          "seconds": 30.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-0130-1080p30.mp4",
+          "size": "21.76 MB",
+          "size_px": "1920x1080",
+          "seconds": 90.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-0130-1080p60.mp4",
+          "size": "29.32 MB",
+          "size_px": "1920x1080",
+          "seconds": 90.0,
+          "fps": 60.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-1230-1080p30.mp4",
+          "size": "181.16 MB",
+          "size_px": "1920x1080",
+          "seconds": 750.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-1230-1080p60.mp4",
+          "size": "244.31 MB",
+          "size_px": "1920x1080",
+          "seconds": 750.0,
+          "fps": 60.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps1-1080p.mp4",
+          "size": "495 KB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 1.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps120-1080p.mp4",
+          "size": "5.03 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 120.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps24-1080p.mp4",
+          "size": "2.25 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 24.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps29-1080p.mp4",
+          "size": "2.43 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 29.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps50-1080p.mp4",
+          "size": "3.08 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 50.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps59-1080p.mp4",
+          "size": "3.26 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 59.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-real-000320-720p30.mp4",
+          "size": "995 KB",
+          "size_px": "1280x720",
+          "seconds": 3.233,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res360p.mp4",
+          "size": "527 KB",
+          "size_px": "640x360",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res480p.mp4",
+          "size": "744 KB",
+          "size_px": "854x480",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res718p.mp4",
+          "size": "1.42 MB",
+          "size_px": "1280x718",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res722p.mp4",
+          "size": "1.38 MB",
+          "size_px": "1280x722",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res900p.mp4",
+          "size": "1.76 MB",
+          "size_px": "1600x900",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
         }
       ]
     }

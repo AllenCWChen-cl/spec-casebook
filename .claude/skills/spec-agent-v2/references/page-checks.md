@@ -132,6 +132,15 @@ wins; the few that must hold are not.
   another mark in its place.
 - **One spacing grid and type scale:** spacing in 4 px steps (`--sp-1` … `--sp-7`), sizes from `--fs-xs` (12 px,
   the smallest text) to `--fs-2xl`; figures that line up use tabular numbers (`.cb-num`).
+- **Sizes from the tokens only (user, 2026-12-04):** the scale existed but no page used it, and the pages had grown
+  to 18 text sizes on one page and corners of 2 to 18 px. A page writes no size of its own: text is `var(--fs-xs)`
+  12 · `--fs-sm` 13 · `--fs-md` 15 (body) · `--fs-lg` 18 · `--fs-xl` 24 · `--fs-2xl` 32 px; corners are `--r-sm`
+  3 px (marks, bars) · `--r-md` 6 px (controls, chips) · `--r-lg` 8 px (cards, panels) · `--r-pill` (badges; a
+  circle is `50%`); a transition lasts `var(--dur)` (160 ms; a looping animation keeps its own period). `em` and
+  `%` sizes follow their context and stay allowed, as does a field's `max(16px, 1em)` on a phone. A page whose look
+  has its own values sets the tokens once in its `:root` (the Dashboard's Signal look: 14 px text, 10 px controls,
+  and its own `--r-card` 18 px) and still uses them everywhere. A source that can be shown without the shared
+  stylesheet (the tab bar, the hover menu, the QR review page) writes the fallback: `var(--fs-sm, 13px)`.
 - **Text breaks well:** headings balance their lines and paragraphs avoid a last word alone (`text-wrap`); short
   facts use `.cb-meta`; a mark stays with its value.
 - **Colour:** tokens only, defined for light and dark (`color-scheme` follows, so scrollbars and native controls
@@ -146,7 +155,8 @@ wins; the few that must hold are not.
 
 `page-lint.ts` checks what can be checked from the source: the document head (doctype, `lang`, title, zoomable
 viewport), `alt`, `rel="noopener"`, clicks on non-controls, hidden focus, breakpoints off the scale and text under
-12 px (the last two counted in the baseline like typed separators). The rest is the rendered check above.
+12 px (the last two counted in the baseline like typed separators), and a text size, corner or transition time that
+is not a token (counted the same way; none existed when the rule began). The rest is the rendered check above.
 
 ## Usability and HTML standards (user, 2026-12-02)
 

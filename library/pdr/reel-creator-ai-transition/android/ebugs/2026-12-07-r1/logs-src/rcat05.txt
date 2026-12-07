@@ -1,0 +1,4 @@
+2026-12-07 09:26:35.392 11954 11954 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-07 09:26:45.804 11954 11954 D ImageToVideoRepository: applyEffect status: Applying 50
+2026-12-07 09:37:16.950 11954 11954 D ImageToVideoRepository: applyEffect status: Done null
+2026-12-07 09:37:17.123 11954 12354 E DownloadUriTask: java.lang.IllegalArgumentException: URI is not absolute

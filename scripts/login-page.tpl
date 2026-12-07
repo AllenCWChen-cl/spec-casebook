@@ -7,11 +7,11 @@
 <style>
 /*__SHARED_CSS__*/
 body { display: grid; place-items: center; min-height: 100dvh }
-form { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; width: min(340px, 100%); display: grid; gap: 10px }
-h1 { font: 700 1.3rem var(--display); margin: 0 }
-p { margin: 0; color: var(--muted); font-size: 0.9rem }
-input { font: 1rem var(--mono); color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100% }
-button { font: 600 0.95rem var(--body); color: var(--bg); background: var(--accent); border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer }
+form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px 24px; width: min(340px, 100%); display: grid; gap: 10px }
+h1 { font: 700 var(--fs-lg) var(--display); margin: 0 }
+p { margin: 0; color: var(--muted); font-size: var(--fs-md) }
+input { font: var(--fs-md) var(--mono); color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 10px; width: 100% }
+button { font: 600 var(--fs-md) var(--body); color: var(--bg); background: var(--accent); border: 0; border-radius: var(--r-md); padding: 8px 12px; cursor: pointer }
 #e { color: var(--fail) }
 </style>
 </head>

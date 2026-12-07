@@ -1,0 +1,23 @@
+{
+ "tr": "TR261204-0027",
+ "build": "2612041",
+ "trNote": "TR named by the user for this run (17.0.0 build 2612041); confirm its header before filing.",
+ "lede": "First full run of Reel Creator (Opus5.5 templates) on 17.0.0.2612041, Samsung SM-A5560, Stage. Generate fails on every tap from every entry (ISS-RCO-01), so 42 rows are Blocked. Seven defects and three open questions for PM (Q-19, Q-21, Q-11). ISS-RCO-09 is the same question as the unfiled Cinematic Reel Recommendation ISS-CRA-08: file one of them.",
+ "why": {
+  "ISS-RCO-01": "RD, Functional, S1: 12/12 Generate taps show 「An error has occurred」, no task, no charge; checkFeatureCredit JsonSyntaxException before every toast.",
+  "ISS-RCO-02": "PM (CMS), UI: the APK already says 「Reel Creator」 and holds no 「Cinematic Reel Creator」 string, so the Launcher tile and AI Magic card name comes from the CMS.",
+  "ISS-RCO-03": "RD, Functional: a description over two lines ends 「…」 with no 「More」 (Design changelog 1124).",
+  "ISS-RCO-04": "RD, UI: no panel, counter or Next at 0 picks; the Design's 0/20 frame draws them.",
+  "ISS-RCO-05": "RD, Functional, S2: no Recents / My Cloud, only the album dropdown; both specs ask for Recents + My Cloud.",
+  "ISS-RCO-06": "RD, Functional: stock sources on the Video and Photo tabs, against both specs (Q-10 open for 「All」).",
+  "ISS-RCO-07": "RD, UI: at 40/40 the ＋ cell disappears instead of fading with the full-limit toast.",
+  "ISS-RCO-08": "PM decision, Type UX (Q-19): the minimum is 10 files on every photos & videos template; the PM board says 1.",
+  "ISS-RCO-09": "PM decision, Type UX (Q-21): Reel Creator is a first-layer button on both photo toolbars; the toolbar sheet puts it under Effects.",
+  "ISS-RCO-10": "PM decision (Q-11): the unsupported-file conditions are TBD; no file on the phone gets the mask."
+ },
+ "related": {
+  "ISS-RCO-01": "Blocks TC-058 – TC-085 generation rows, TC-084 performance, TC-064/065/066/136 credits.",
+  "ISS-RCO-02": "KP-012 (shortcut tiles from the CMS). Editor entries already read 「Reel Creator」.",
+  "ISS-RCO-09": "DRA262611P0341 (Cancelled for its AI Remove part), DRA262608-0041 (Close), Cinematic Reel Recommendation ISS-CRA-08 (not filed)."
+ }
+}

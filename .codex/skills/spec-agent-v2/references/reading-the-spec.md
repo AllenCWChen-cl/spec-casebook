@@ -21,6 +21,7 @@ and a pointer here.
 | Step 9 | Trace every annotation, *Follow every link* | here |
 | Step 10 | Inventory every screen, control and arrow from Figma: accounts, quota, *Plan, call, save*, fingerprints, overlays, merge, review, board screenshots, *Board warnings*, *Everything is marked* | `figma-inventory.md` |
 | *Figma-only spec* | A Figma link and no PDF | here |
+| *Jira ticket as the spec* | A ticket link: its PM and Design links, its text and attachments | here |
 | *No Figma access* | PDF-only, *Another table read Figma*, *Catching up* | here |
 
 ## Steps
@@ -134,6 +135,8 @@ export.
   the **PM spec** (read on `figma-pm`, `figma-frames.json` `files.pm`); `Guideline:` is the **Design spec** (read on
   `figma-design`, `files.design`). Never ask which is which and never swap the servers.
 
+- **A Jira ticket link (user, 2026-12-04).** The ticket names the Figma links: *Jira ticket as the spec*, below.
+
 - **Read.** `whoami` on the right server, `get_metadata` on the page (to choose the boards: its sections, or regions
   `{ name, parent, box }` in absolute canvas points), then step 10's inventory read, which also returns every text.
   Save it as `extracted/figma-inventory-<group>.json` with `file` (the file key) and `page` added at the top, so
@@ -148,6 +151,41 @@ export.
   has a 40-pt margin) and recorded with `figma-check.ts --shot`.
 - **Arrows drawn as frames.** PM pages may draw arrows as frames named 「<from> --> <to>」 holding plain lines, which
   the extractor does not take: list them in `arrows.json` by hand from the frame names and the legend.
+
+## Jira ticket as the spec (user, 2026-12-04)
+
+When the user gives a Jira ticket (`cyberlinkcorp.atlassian.net/browse/<KEY>`, or several tickets of one feature),
+the ticket is the way in: the PM and Design links it carries are the spec, read as *Figma-only spec* says, and the
+ticket's own text is a spec file beside them. Never ask for the links the ticket already holds.
+
+1. **Read the ticket** on the `atlassian` MCP server, read-only: `getJiraIssue` with cloudId
+   `cyberlinkcorp.atlassian.net`, the key, and `fields: ["*all"]` (the default fields leave out the link fields).
+   No server, a sign-in error or 「isn't explicitly granted」: ask the user to sign in (README › Setup 5b) or to paste
+   the ticket's text and links, and go on from what they paste. Never comment on, edit or move a ticket unless the
+   user asks.
+2. **Take its links and text**: `node scripts/jira-ticket.ts <KEY>[,<KEY>…] --out <scratch dir>` copies the reply from
+   the transcript and prints the links by role. Roles come from the ticket's fields first (「Figma PM Spec」 → PM,
+   「Figma Design Final」 → Design; any field naming PM, Design / Guideline or MX that holds a Figma link), then from
+   `SPEC:` / `Guideline:` in the description (as above). A Figma link with no role (`other`) is asked about once,
+   never guessed. Several tickets that name the same PM and Design links are one feature: one spec file for all.
+3. **Attachments** (a text spec, sheets) are spec files too, and the agent downloads them itself (user, 2026-12-04).
+   The server lists them without their content. In order: the command line (`curl` on
+   `https://cyberlinkcorp.atlassian.net/rest/api/3/attachment/content/<id>` when a Jira API token is set up); else the
+   browser pane with the user's Jira sign-in: open the ticket and click the attachment's **Download**, or read
+   `/rest/api/3/attachment/content/<id>` from the signed-in ticket page and copy it from the transcript, never
+   retyped; else computer use on the user's browser. A 403 means not signed in there: ask the user to sign in in the
+   pane once, then go on. Only when all of these fail ask the user for the file. A missing attachment does not stop
+   the analysis: it is an Open question until it arrives, and the Figma boards are read meanwhile.
+4. **Spec set.** Give `new-draft.ts` the ticket file (`<KEY> Jira description.md`), the attachments and the Figma
+   snapshots (*Figma-only spec*), set `figma_only: true`, `figma: { pm, design, mx }` and `jira: [<KEY>…]` in
+   `spec-set.json`, and add each Figma file to `figma-frames.json` `files.<role>`. Then step 4 onwards as usual, PM
+   read on `figma-pm` and Design on `figma-design`.
+5. **What the ticket text is.** Its scope line (what this ticket covers) decides which rows the ticket's tag goes on;
+   its TBD list becomes Open questions; an API or server note is a fixture fact for `fixtures.md`, not a requirement.
+   Where the ticket text and a Figma board disagree, the source-priority rules of `analysis.md` pass 7 decide, the
+   ticket counting as PM with the ticket's `updated` date.
+
+A ticket with no PM or Design link at all is a request, not a spec: add it to `requests.md` and ask for the spec.
 
 ## No Figma access (PDF-only, user, 2026-10-30)
 

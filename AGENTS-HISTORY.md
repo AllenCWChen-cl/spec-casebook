@@ -172,6 +172,9 @@ belongs to no skill.
   every feature, runs, rechecks and verifies spend whatever in-app credits a row needs (generations, enhances, full
   videos, a new result to test on) with no separate go-ahead, and a row is never Blocked only to save credits. Check
   every path a bug names rather than stopping at one. Buying credits stays under *Test purchases in the app*.
+  **2026-12-07 (user, Reel Creator AI Transition R1, REQ-003):** 「this is a test account running a test build, you are
+  free to purchase credits on these devices and builds」, said when the A55 held 89 credits for a segment needing about
+  a dozen generations. The store sheet must still show a test purchase; a real payment method stops for the user.
 - **Chinese copy of every table (user, 2026-11-11).** Each table has a Traditional Chinese reading copy
   (`cases.zh-Hant.csv`) that the 中文 switch shows on Cases, Results, Progress and Coverage; it is natural Taiwan
   Chinese, never word by word, kept current row by row with `scripts/zh-copy.ts` after drafts and Saves; run results
@@ -283,6 +286,10 @@ belongs to no skill.
   Figma directly; do not ask for a PDF export (`reading-the-spec.md`, *Figma-only spec*).
 - **Kanban links (user, 2026-11-19).** In a Kanban item, `SPEC:` is the PM spec (`figma-pm`) and `Guideline:` the
   Design spec (`figma-design`) (`reading-the-spec.md`, *Figma-only spec*).
+- **Download files yourself (user, 2026-12-04).** When a file is needed, the agent downloads it itself: by the
+  command line, or by clicking the Download button (browser pane or computer use). Said after the PDRA-700 attachment
+  `reel-creator-pm-spec.md` was first reported as needing the user (the atlassian MCP server lists attachments
+  without content, and the browser pane got a 403 before the user signed in to Jira there).
 - **Build downloads (user, 2026-11-05).** The build under test from a TR's OneDrive folder is always downloaded
   without asking; say the file name and size in chat, then check the MD5 (`run-android.md`, `fixtures.md`).
 - **Phone fixtures (2026-10-27).** What a run needs on the phone or account is in
@@ -406,3 +413,20 @@ belongs to no skill.
   allowed, so "casebook" still resolves to this repo. Decided the same day: the earlier tool is written Spec Agent
   v1; records, recorded paths and phone folder names are renamed too; the old state folder and environment
   variables keep working through `scripts/lib/legacy-names.ts`.
+- **「What's next」 summaries (2026-12-07).** User: a new Dashboard tab left of Agentic runs with a detailed but easy
+  summary of what is to be completed next for each ongoing agentic version of a product (when one version has tests
+  completed and the next has cases created and ready to run, both are covered), a section on what is next for AT read
+  from the AT results, a way to keep it updated although only Claude or Codex can write it, and comments under it
+  from anyone with access to the website. Decided the same day: the tab is named 「What's next」; the server reads the
+  figures and an agent writes the sentences with `scripts/summary.ts` (facts → draft → save), the page marking a
+  summary whose facts moved on and taking 「Ask for an update」 requests; neither `claude` nor `codex` is installed as
+  a command on the pages computer, so the server starts no agent itself.
+  Later the same day: the refresh becomes a skill of its own (`whats-next`) run as the last step of every completed
+  run; a refresh button that starts a `claude` or `codex` session waits until one of them is installed as a command
+  on the pages computer. Versions past their GM are not summarised, nor is a version with no table or draft
+  (「PowerDirector 17.0.1 has no cases and doesn't have build yet」; a feature being prepared has at least a draft).
+  Every card on the tab can be folded for easy reading. After a Codex review the user passed on the same day:
+  steps before the status (now a disclosure), the owner badge beside the step title, the AT suite figures as
+  wrapping facts, comment drafts per product and platform, Back from 「2 tables」 returns to the summary, `save`
+  refuses a draft whose `written_from` fingerprint is not today's, and sentences give dates while the page counts
+  the days to GM itself.

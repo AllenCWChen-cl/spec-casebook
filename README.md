@@ -69,7 +69,7 @@ node scripts/status.ts
 ```
 
 `status.ts` lists every approved table and open draft. Then open the folder in Claude Code or Codex and say what you
-want, or type `/capabilities`. Phones, Figma and ECL each need a one-time setup, described in [Setup](#setup).
+want, or type `/capabilities`. Phones, Figma, Jira and ECL each need a one-time setup, described in [Setup](#setup).
 
 ## How it fits together
 
@@ -101,7 +101,7 @@ flowchart LR
 | **Run** | The table runs in phases and segments on the QA phone; every case is recorded with evidence, app logs and credit reads. | `runs/<date>-<phase>/` |
 | **eBugs** | Failed cases become eBug drafts, deduplicated against ECL, shown on a review page, filed only after your sign-off. | `ebugs/<date>/` |
 | **Coverage** | Figma boards with every control and arrow marked pressed, blocked, planned or excluded, with tap screenshots as proof. | Coverage page |
-| **AT** | A finished Android table becomes a checklist in the team's sheet format and pytest code. | `android/at/` |
+| **AT** | A finished Android table becomes a checklist in the team's sheet format and pytest code. | `at/android/<feature>/` |
 
 ## Key concepts
 
@@ -388,6 +388,44 @@ security add-generic-password -U -a "$USER" -s com.cyberlink.figma-retrieval -w
 The agent checks the account (`whoami`) before every read. Figma calls are rationed per seat, so reads go a whole
 board group per call and changes are found by fingerprint.
 
+### 5b. Atlassian Jira (for Kanban tickets)
+
+Optional. With it the agent reads a Kanban ticket (`https://cyberlinkcorp.atlassian.net/browse/PDRA-…`) itself: its
+summary, scope, status, the Figma links in its description and its attached spec. Without it, paste the ticket's text
+and links into chat.
+
+The server is `atlassian` (Atlassian's **v2** endpoint, `https://mcp.atlassian.com/v2/mcp`), defined in the repo's
+`.mcp.json`; sign in with your own Atlassian account, once per computer. It is used read-only: the agent never
+creates, edits, comments on or moves a ticket unless you ask in chat.
+
+**Claude Code.** Same as the Figma servers: in the desktop app, ask the agent to "sign in the Atlassian server" and
+it opens a Terminal tab running `claude` here.
+
+1. Remove the old claude.ai **Atlassian connector** (it uses the deprecated `/v1/mcp` endpoint, removed 2027-03-01):
+   claude.ai › Settings › Connectors › Atlassian › Disconnect. If your organization manages it, ask the admin.
+2. Start `claude` in a terminal in this folder (CLI path: Setup 5, step 2) and approve `atlassian` when asked.
+3. `/mcp` › `atlassian` › **Authenticate**, sign in, and allow access to the `cyberlinkcorp` site. Exit with `/exit`.
+4. Check it (same CLI path):
+
+   ```bash
+   claude -p "Call getAccessibleAtlassianResources on the atlassian MCP server and reply with the site URLs only." --allowedTools "mcp__atlassian__getAccessibleAtlassianResources" < /dev/null
+   ```
+
+   It must list `https://cyberlinkcorp.atlassian.net`.
+
+A desktop session already open when the server was approved doesn't see it; start a new one. An error saying the
+site 「isn't explicitly granted」 means step 3's site consent was skipped: sign in again and allow `cyberlinkcorp`.
+
+**Codex.**
+
+```bash
+codex mcp add atlassian --url https://mcp.atlassian.com/v2/mcp
+```
+
+```bash
+codex mcp login atlassian
+```
+
 ### 6. ECL (for eBugs and QA Reports)
 
 Store your personal ECL API token in `~/.ecl_token` (from <https://ecl.cyberlink.com/sso/mgm/tokenPage>; on Windows
@@ -405,7 +443,9 @@ of the repo.
 | You want to… | Say something like… |
 | --- | --- |
 | See what the repo can do | `/capabilities` |
-| Make a new table | "Make the test cases for AI Mini Drama from these spec files" (attach files or a Figma link) |
+| Make a new table | "Make the test cases for AI Mini Drama from these spec files" (attach files, a Figma link or a Jira ticket link) |
+| Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text and attachments are the spec) |
+| Read a Kanban ticket | "Look at PDRA-700" or paste its link (summary, scope, status, Figma links; read-only) |
 | Update for a new spec | "Here's the newest PM spec" (attach it) |
 | Reuse an approved table | Give the same spec files; the agent names the approved version and asks |
 | Add a check or a rule | "Add a check for …", "From now on …" (it goes in the request ledger) |
@@ -427,6 +467,9 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
 
 1. **Fingerprint** the files against the approved table.
 2. **Read the spec.**
+   - **Jira ticket** (a ticket link is enough): read on the `atlassian` server; `jira-ticket.ts` takes the PM and
+     Design links from its fields (「Figma PM Spec」, 「Figma Design Final」) or its `SPEC:` / `Guideline:` lines, and its
+     text and attachments become spec files beside the Figma reads.
    - **Figma** (a link is the spec; no PDF export needed): the Design file's screens, dialogs, controls and arrows are
      read one board group per call (`scripts/figma/inventory.js` → `inventory.ts`), cut into review sheets
      (`inventory-sheets.ts`), and fixed in `inventory-overrides.json`. `figma-check.ts` finds changed boards by
@@ -480,7 +523,7 @@ before the IF3 form is filled and saved once.
 The `at-conversion` skill (`scripts/at.ts`) turns a finished **Android** table into automated tests. You pick P1, P2,
 P3 or a mix; failed cases are always included. The output is a checklist in the team's sheet format (one sheet per
 feature, Step / Expected Result / Note) wired along the last run's segments, and pytest code in the AT repo's shape
-whose locators come from what the run recorded. Files go in `library/<product>/<feature>/android/at/`; nothing is
+whose locators come from what the run recorded. Files go in `at/android/<feature>/` at the repo root; nothing is
 copied into the AT repo until you say so. 「Mark as AT」 on the Dashboard (or `regression.ts`) then moves the table
 into the Regression (AT) list.
 
@@ -586,7 +629,7 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 ├── AGENTS-HISTORY.md         # Full wording and history of the team preferences (read on need)
 ├── CLAUDE.md                 # Points Claude Code at AGENTS.md
 ├── INVESTIGATE.md            # Ideas to investigate, not implemented
-├── .mcp.json                 # Figma MCP servers: figma-design (qa-dm), figma-pm (qa1)
+├── .mcp.json                 # MCP servers: figma-design (qa-dm), figma-pm (qa1), atlassian (your account)
 ├── .claude/skills/           # Skills for Claude Code (edit here)
 ├── .codex/skills/            # The same skills for Codex (synced copy)
 ├── scripts/                  # TypeScript tools; page templates (*.tpl); PAGES.md (how pages look)
@@ -594,6 +637,7 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 │   ├── figma/                # Figma plugin scripts run through use_figma
 │   └── test/                 # npm test
 ├── templates/                # Exported table template
+├── at/<platform>/<feature>/  # AT conversion of a table: selection, flow, checklist, pytest code (at-conversion)
 └── library/
     ├── knowledge/            # Facts true of every CyberLink product (KC-…)
     └── <product>/            # pdr = PowerDirector, phd = PhotoDirector
@@ -660,7 +704,6 @@ Using `library/pdr/ai-mini-drama/` (`<p>` is a platform folder: `ios/`, `android
 | `<p>/runs/` | Run plans and one folder per run (results, reports, observations, `design/` captures and verdicts) |
 | `<p>/ebugs/<date>/` | eBug drafts, review page, dedupe and filing records |
 | `<p>/design/plan.json` | Design check plan |
-| `<p>/at/` | AT conversion: selection, flow, checklist, pytest code (Android) |
 | `<p>/recipes/`, `<p>/comparisons/` | Saved device command sequences; comparisons with other tools |
 
 ## Features in this repository
@@ -702,13 +745,14 @@ current list.
 
 | Skill | Use |
 | --- | --- |
-| `spec-agent-v2` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs; MUI |
+| `spec-agent-v2` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs; MUI; reads Jira tickets |
 | `ebug-draft-generator` | eBug drafts from failed cases |
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance) |
 | `at-conversion` | A finished Android table → AT checklist in the team's sheet format and pytest code |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
+| `whats-next` | Refreshes the Dashboard's 「What's next」 summary after every completed run, Save, filing or AT conversion |
 | `capabilities` | `/capabilities`: what the repo can do, what each capability needs, and whether this computer is ready |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
@@ -755,6 +799,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `inventory.ts`, `inventory-sheets.ts`, `inventory-overrides.ts` | Merge the inventory, cut review sheets, merge review fixes |
 | `controls.ts <feature> <platform>` | `control-trace.json`: every control group and the rows that press it |
 | `figma-check.ts <feature>` | Which boards changed since the last read (one small call per file) |
+| `jira-ticket.ts <KEY>[,<KEY>…] [--out <dir>]` | A Jira ticket's spec links by role (PM, Design, MX), its text as a spec file and its attachments, copied from the `getJiraIssue` reply |
 | `figma-text.ts <feature>` | A changed board's words against the spec notes |
 | `figma-cut.ts` | Cuts a board out of larger Figma screenshots |
 | `board-lint.ts <feature>` | Coverage-page marks checked against each board's screenshot |
@@ -795,6 +840,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `pages.ts [--lan] [--passcode <code>] [--idle <min>]` | The Dashboard and every table's tabs on one address |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
+| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「What's next」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
 | `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral; copy them to `.codex/skills/` |

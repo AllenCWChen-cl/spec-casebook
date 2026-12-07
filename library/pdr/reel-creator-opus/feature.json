@@ -1,0 +1,9 @@
+{
+  "logs": {
+    "files": "[_/](logcat-live|cl_credit)\\.txt$",
+    "failure": "(reel|cinestory|creativereel|opus|template|applyEffect|upload).*(fail|error|exception)|status=fail|error=",
+    "toast": "Toast|toast for",
+    "credit": "CreditSystemManager|credit=|refund|returned",
+    "timing": "(reel|cinestory|creativereel|applyEffect|upload)"
+  }
+}

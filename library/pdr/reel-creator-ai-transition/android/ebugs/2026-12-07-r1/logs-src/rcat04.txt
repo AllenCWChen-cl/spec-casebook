@@ -1,0 +1,11 @@
+2026-12-07 09:26:14.517 11954 12072 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 09:26:14.751 11954 12078 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=89, …)
+2026-12-07 09:26:22.422 11954 12078 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 09:26:22.736 11954 12078 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=89, …)
+2026-12-07 09:26:22.945 11954 12078 D CreditSystemManager: creditSystemFeatureList: […]
+2026-12-07 09:26:24.240 11954 12071 E Upload to S3: start
+2026-12-07 09:26:24.452 11954 12071 E Upload to S3: finish
+2026-12-07 09:26:24.638 11954 12072 E Upload to S3: start
+2026-12-07 09:26:24.809 11954 12072 E Upload to S3: finish
+2026-12-07 09:26:35.392 11954 11954 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-07 09:26:45.804 11954 11954 D ImageToVideoRepository: applyEffect status: Applying 50

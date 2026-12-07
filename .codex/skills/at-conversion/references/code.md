@@ -15,9 +15,11 @@ src/flows/<name>_flow.py              only for a routine several tests share acr
 - The test file is the skeleton `at.ts code` wrote plus bodies. Never change a class name, a method name (number
   only: `test_005`, never `test_005_tap_x`), a dependency decorator or a docstring by hand: they are the checklist.
   To change one, change `flow.json`, render, and move the bodies.
-- `test_001` has a bare `@pytest.mark.dependency()`; every later method depends on the one before it in the same
-  class. So a failed or skipped step skips all later ones: **no `pytest.skip` inside a chain**; read the state and
-  assert against it.
+- `test_001` has a bare `@pytest.mark.dependency()`; every later method depends on the **last step before it that
+  acted**: a `Check …` step only reads the screen, so it is no link of the chain (user, 2026-12-07). A failed check
+  then skips nothing; a failed or skipped action skips every later step, since the walk cannot go on from the wrong
+  screen. So a `Check …` body never taps, types or navigates (do that in the step before it), and **no `pytest.skip`
+  inside a chain**; read the state and assert against it. `at.ts code` writes the decorators and `check` holds them.
 - Quoting: docstrings `"""…"""` with UI names in single quotes (the skeleton turns the sheet's double quotes into
   single ones); every other string in single quotes where it has no apostrophe.
 - **A page never imports another page**, only `BasePage` (not even inside a method). Cross-page work is done in the
@@ -42,6 +44,11 @@ Video')` (labels that carry a line break), `text_any_('Split')` (matches registe
   scope it (`xpath_('//*[@resource-id="…:id/list"]//*[@text="1080p"]')`) or pick by the recorded text or label.
 - An overlay's page source still holds the page under it: an "am I on X" check confirms the overlay's own element
   is gone, not only that X's element exists.
+- **A press the run made by position** (`tap X Y` that hit a `card_view` in a list) gives the element's id, not which
+  item it was. Pick the item by its own recorded text, else by geometry in Python (the tile below a title: compare
+  `rect`s), never an invented XPath axis: UiAutomator2's XPath engine crashes on `(…)/following::…`
+  (ClassCastException in FollowingAxis). An id recorded on another screen (a launcher tile's `tv_name`) is not the
+  locator of a look-alike element elsewhere (an AI Magic card's title): take the id the run saw on that screen.
 - `waitfor` / `expect` lines in `steps.md` show the element the run waited for or checked: use it for the wait and
   the assertion of that step.
 - Coordinates: none. A press recorded as 「coordinates only」 has no locator yet (SKILL.md, *Steps with no recorded
@@ -77,6 +84,11 @@ One step, one body: do the action, then assert the expected result, with a messa
   act on it, or start the class with `@pytest.mark.reset_app` (clears app data before the class; then the launch
   flow's onboarding runs again). `@pytest.mark.relaunch_if_prev_failed` relaunches before a step when the previous
   one failed; use it only on a step that starts from the Launcher.
+- **The AT phones are not the run phone.** They carry the album's files (a 4K first video: 「Converting for Better
+  Performance」 before the timeline) and may never have passed a first-use screen the run phone passed (an intro, an
+  advice sheet, a coach mark). Where the module's 「Needs on the phone」 asks the screen passed, the step that first
+  meets it closes it when it is up (`if is_exist(…): click(…)`, the texts from an AT screenshot or page source,
+  commented so); never where a step checks that the screen does not show.
 - **Never confirm a destructive system dialog** from a script (MediaStore 「Allow … to delete N files?」): detect it
   and fail the step.
 - **Test files come only from the AT material album** (user, 2026-12-04). The AT phones carry the team's album of
@@ -92,7 +104,10 @@ One step, one body: do the action, then assert the expected result, with a messa
   not walk. Only a case no album file can serve (a 12:30 60 fps video) names the file
   it needs, on its own line marked `# TODO: add <file> to the AT material`, and under 「Needs on the phone」. `check`
   refuses any other media file name not in the album (`# not test material` on a line for a name the app writes,
-  such as a saved file). Do not push files from the test. When the list may be stale (the team added files), read
+  such as a saved file). Do not push files from the test. A file is picked by name with `select_file_name`: the
+  launch flow (conftest `launch_app` › `onboarding_flow` › `enable_file_name`) turns 「Display file name in library」
+  on for every class except one marked `skip_relaunch`, so a class that picks by name never takes that marker and
+  the docstring does not list the switch as a phone need. When the list may be stale (the team added files), read
   the album's folder again in the browser pane and update `product.json`.
 - **Account and tier**: say in the module docstring what the class needs (signed in, Free or Pro, credits). Use what
   `LaunchFlow` offers in the checkout (`login`, `handle_subscribe`); do not type credentials in a test.

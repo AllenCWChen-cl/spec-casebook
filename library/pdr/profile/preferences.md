@@ -47,5 +47,6 @@ this file.
   packs in PowerDirector on the test account, with no separate go-ahead, as long as the Google Play sheet shows a test
   purchase (license tester, 「Test card, always approves」); a sheet showing a real payment method stops for the user
   (`fixtures.md`). Never types a password. Claude Code's auto mode allows it through `autoMode.allow` in
-  `.claude/settings.json` (the safety check refused the tap without it).
+  `.claude/settings.json` (the safety check refused the tap without it). **2026-12-07 (user):** this holds on every QA
+  phone (Sony, Samsung A53 and A55) with a test build: buy credit packs whenever rows need them, no go-ahead.
 - **MUI languages (user, 2026-11-24).** every feature is tested in the 26 languages of `library/pdr/product.json` › `mui` (tags ENU…UKR); there is no translation sheet, so the run judges each translation, files the doubts it has a better wording for (2026-11-30, above) and lists the rest on the eBug review page for the user to file or accept.

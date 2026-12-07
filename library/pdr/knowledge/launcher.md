@@ -19,11 +19,13 @@ file against them. The big-shortcut list follows 8/E F14 (…Video Enhance), not
 
 ## KP-012 Shortcut tiles come from the CMS
 - kind: fact · platform: both · use: analysis, run · tags: launcher, cms
-- source: exploration KB launcher-home.md (deep dive 2026-09-16, 16.7.5 build 188977, Developer Server, Pro+)
+- source: exploration KB launcher-home.md (deep dive 2026-09-16, 16.7.5 build 188977, Developer Server, Pro+); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 (tile names, inbox I-062, KP-184); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (KP-190) · verified: 17.0.0 build 2612041 (2026-12-04)
 
 Which tools the Launcher's small shortcuts show (and in what order) is set on the CMS (Design: 「Shortcut on CMS」), up to
 16 tiles over two pages. A tile list that differs from the Design is not a defect; reach a tool through AI Magic when
 it is not on the first page.
+The tile and AI Magic card names come from the CMS too: on 2612041 both still read 「Cinematic Reel Creator」 while the
+APK names the tool 「Reel Creator」 (KP-184). Without the CMS the app shows its own layout and tiles (KP-190).
 
 ## KP-013 Launcher View more destinations
 - kind: rule · platform: ios · use: analysis, run · tags: launcher, navigation · authority: observed
@@ -157,3 +159,21 @@ Launcher). Rows that start from a launch walk past these pages first.
 During a seasonal sale the Launcher's top bar shows a per-second countdown (「2D 08:04:49」), so the screen never
 settles and every design capture of the Launcher is saved 「unsettled」. Expect it while a sale runs; it is not a
 capture failure.
+
+## KP-184 Check a tool's name in the APK before calling a tile name an app bug
+- kind: howto · platform: android · use: run, ebug · tags: naming, cms, apk, launcher, ai-magic, mui
+- source: Reel Creator Opus Android run 2026-12-04-r1-full wrap-up, TC-001, TC-086 (inbox I-062) · verified: 17.0.0 build 2612041 (2026-12-04)
+
+`aapt2 dump resources` on the build's APK lists the app's own strings. On 2612041 menu_cine_story and
+main_title_page_4 read 「Reel Creator」 (ja 「AI シネマ動画」, zh-rTW 「AI 電影感運鏡」) and no string reads 「Cinematic Reel
+Creator」, so the Launcher tile and the AI Magic AI Creation card that still show it (zh-Hant 「AI電影感運鏡」, no space)
+take their name from the CMS (KP-012), not the app.
+
+## KP-190 Without the CMS the Launcher shows the app's built-in layout
+- kind: fact · platform: android · use: analysis, run, ebug · tags: launcher, cms, offline, naming, reel-creator
+- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (TC-001, TC-004, relaunch during a GW `SocketTimeoutException`) · verified: 17.0.0 build 2612041 (2026-12-04)
+
+When the CMS does not answer at launch, the Launcher comes up in another layout (banner 「Kling 4.0: Realistic Motion」,
+Recent Projects) whose tiles are the app's fallback list: Video Edit by Chat (NEW), Image to Video (HOT), Character
+Motion Swap (HOT), 「Reel Creator」 (NEW), AI Mini Drama (NEW), AI Storytelling, Text to Video (NEW), AI Video Enhance.
+Tools opened from it wait on a spinner (credit 「--」) until the network returns. Judge tile names on the CMS layout (KP-012).

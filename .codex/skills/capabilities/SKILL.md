@@ -31,7 +31,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 
 | Group | Capability | Skill / page | Script id |
 |---|---|---|---|
-| Tables and analysis | Turn a spec (PM / Design / MX PDF or Figma link) into a reviewed test-case table per platform; update it for a new spec; reuse an approved one | `spec-agent-v2` | `table` |
+| Tables and analysis | Turn a spec (PM / Design / MX PDF, Figma link or Jira ticket) into a reviewed test-case table per platform; update it for a new spec; reuse an approved one | `spec-agent-v2` | `table` |
 | Tables and analysis | Answer open questions, add a check or a standing rule, record a ruling | `spec-agent-v2` (request ledger) | `table` |
 | Tables and analysis | Add domain knowledge (terms, product rules, PM decisions, debug menus, quirks) | `domain-knowledge` | `knowledge` |
 | Tables and analysis | Compare the spec agent v2 with another tool's cases (on request only) | `spec-agent-v2` | `table` |
@@ -44,19 +44,22 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Design, Figma, AT and pages | Design check: does the app match the Design, screen by screen | `figma` (conformance) | `design` |
 | Design, Figma, AT and pages | Full Design Figma data (geometry, styling, text, variables, arrows) | `figma` (source) | `figma-data` |
 | Design, Figma, AT and pages | Convert a finished table to an AT checklist (team sheet format) and pytest code | `at-conversion` | `at` |
+| Design, Figma, AT and pages | Refresh the Dashboard's 「What's next」 summary (done by itself after every completed run) | `whats-next` | `whats-next` |
 | Design, Figma, AT and pages | Dashboard and pages: Cases, Progress, Results, Coverage, Design, AT, Settings | `node scripts/pages.ts` | `dashboard` |
 
 ## What each one needs
 
 **Spec → table** (`spec-agent-v2`)
-- Bring: the spec files (PM, Design, MX PDFs) or the Figma links (a Kanban item: `SPEC:` is PM, `Guideline:` Design);
-  the product and feature name; the platforms if not both (iOS + Android, or PC + Mac for desktop specs); for an MUI
-  section, the implemented languages and the translation sheet.
+- Bring: the spec files (PM, Design, MX PDFs), the Figma links (a Kanban item: `SPEC:` is PM, `Guideline:` Design) or
+  the Jira ticket link; the product and feature name; the platforms if not both (iOS + Android, or PC + Mac for
+  desktop specs); for an MUI section, the implemented languages and the translation sheet.
 - Access: Figma sign-ins on the two Figma MCP servers (Design account and PM account, the agent walks you through them
-  once); without them the analysis runs PDF-only and catches up later. Reading a new PDF set needs a Mac.
+  once); without them the analysis runs PDF-only and catches up later. A Jira ticket link is read on the `atlassian`
+  server (your own sign-in, README › Setup 5b), else paste its text. Reading a new PDF set needs a Mac.
 - Stays yours: reviewing the draft on the Cases page and pressing Save; answers to open questions.
 - Makes: `library/<product>/<feature>/<platform>/cases.csv` (the approved table) and its Chinese reading copy.
-- Say: "Make the Android and iOS test cases for <feature> from these spec files."
+- Say: "Make the Android and iOS test cases for <feature> from these spec files." or "Run spec agent v2 on
+  <Jira ticket link>" (the ticket's PM and Design links are used).
 
 **Run on a phone** (`spec-agent-v2`, run)
 - Bring: which table and platform; the build under test or its TR (the build is downloaded from the TR's folder
@@ -112,7 +115,14 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Stays yours: confirming the checklist (Confirm AT) and any export into the AT repo.
 - Say: "Convert the <feature> Android table to AT, P1."
 
+**What's next** (`whats-next`)
+- Bring: nothing. Access: none. It runs by itself at the end of every completed run and after a Save, a filing or an
+  AT conversion; the page's 「Ask for an update」 leaves a request the next session picks up.
+- Say: "Refresh the dashboard summary."
+
 **Pages** (`node scripts/pages.ts`)
+- The Dashboard opens on 「What's next」: per product and platform, an agent's summary of what is to be done next for
+  the versions under way and for AT, with comments from any reader.
 - The Dashboard lists every product, platform and table; each table has Cases, Progress, Results, Coverage and Design
   tabs, and its AT pages once converted. Refreshing eBug or AT figures needs the eCL token or AT credentials.
 - Say: "Open the dashboard."

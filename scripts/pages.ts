@@ -33,13 +33,15 @@ import { networkInterfaces } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { createGzip, gzipSync } from 'node:zlib';
 import { filedBugs, hasDraft, listBoards, newestPlan, openDrafts } from './lib/boards.ts';
+import { addComment, allSummaries, askUpdate, deleteComment } from './lib/summary.ts';
 import { trPending } from './lib/tr-info.ts';
 import { housekeeping } from './lib/housekeeping.ts';
-import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, readManifest, tableDir } from './lib/library.ts';
+import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, atDir, readManifest, tableDir } from './lib/library.ts';
 import { isLocal } from './lib/local.ts';
 import { readRegression, setRegression } from './lib/regression.ts';
 import { readRecords } from './lib/csv.ts';
-import { atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource } from './lib/at-results.ts';
+import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource, type AtResult, type AtTests } from './lib/at-results.ts';
+import { className } from './lib/at-convert.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
@@ -265,24 +267,24 @@ const platformSwitch = (r: Ref, path: string) => {
   return `<span class="cb-lang cb-pf" role="group" aria-label="Platform">${shown.map(p => { const other = p === r.platform ? '' : otherPlatform(r, path, p);
     return p === r.platform ? `<span aria-current="true">${platformName(p)}</span>` : other ? `<a href="${other}">${platformName(p)}</a>` : `<span class="no" title="${esc(`No ${platformName(p)} table`)}">${platformName(p)}</span>`; }).join('')}</span>`; };
 const barCss = `<style>
-.cb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 12px;background:#1d2733;color:#c9d3dd;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI","PingFang TC",sans-serif;border-bottom:1px solid #2f3b4a;box-sizing:border-box}
+.cb-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 12px;background:#1d2733;color:#c9d3dd;font:500 var(--fs-sm, 13px)/1.4 system-ui,-apple-system,"Segoe UI","PingFang TC",sans-serif;border-bottom:1px solid #2f3b4a;box-sizing:border-box}
 .cb-tabs b{font-weight:650;color:#fff}
 .cb-tabs .cb-home::before{content:"‹ "}
-.cb-tabs .cb-pf a,.cb-tabs .cb-pf span{font-size:12px;font-weight:600;line-height:1;padding:5px 10px;border-radius:0;color:#c9d3dd}
+.cb-tabs .cb-pf a,.cb-tabs .cb-pf span{font-size:var(--fs-xs, 12px);font-weight:600;line-height:1;padding:5px 10px;border-radius:0;color:#c9d3dd}
 .cb-tabs .cb-pf a:hover{background:#2c3a4a;color:#fff}
 .cb-tabs .cb-pf [aria-current]{background:#3d6fd9;color:#fff}
 .cb-tabs .cb-pf .no{opacity:.45;cursor:not-allowed}
 .cb-tabs .cb-sep{width:1px;height:18px;background:#3a4a5c;margin:0 6px}
-.cb-tabs a,.cb-tabs span.off{padding:4px 12px;border-radius:6px;color:#c9d3dd;text-decoration:none}
+.cb-tabs a,.cb-tabs span.off{padding:4px 12px;border-radius:var(--r-md, 6px);color:#c9d3dd;text-decoration:none}
 .cb-tabs a:hover{background:#2c3a4a;color:#fff}
 .cb-tabs a[aria-current="page"]{background:#3d6fd9;color:#fff}
 .cb-tabs span.off{opacity:.45;cursor:not-allowed}
 .cb-tabs a.cb-new{box-shadow:inset 0 0 0 2px #e0a526;color:#fff}
-.cb-tabs .cb-note{margin-left:auto;font-size:12px;opacity:.7}
-.cb-tabs .cb-lang{display:inline-flex;border:1px solid #3a4a5c;border-radius:6px;overflow:hidden;margin-left:8px}
-.cb-tabs .cb-lang button{font-family:inherit;font-size:12px;font-weight:600;line-height:1;border:0;background:transparent;color:#c9d3dd;padding:5px 10px;cursor:pointer}
+.cb-tabs .cb-note{margin-left:auto;font-size:var(--fs-xs, 12px);opacity:.7}
+.cb-tabs .cb-lang{display:inline-flex;border:1px solid #3a4a5c;border-radius:var(--r-md, 6px);overflow:hidden;margin-left:8px}
+.cb-tabs .cb-lang button{font-family:inherit;font-size:var(--fs-xs, 12px);font-weight:600;line-height:1;border:0;background:transparent;color:#c9d3dd;padding:5px 10px;cursor:pointer}
 .cb-tabs .cb-lang button[aria-pressed="true"]{background:#3d6fd9;color:#fff}
-.cb-tabs .cb-upd{font:inherit;font-size:12px;font-weight:600;border:0;border-radius:6px;background:#e0a526;color:#1d2733;padding:4px 10px;cursor:pointer;margin-left:8px}
+.cb-tabs .cb-upd{font:inherit;font-size:var(--fs-xs, 12px);font-weight:600;border:0;border-radius:var(--r-md, 6px);background:#e0a526;color:#1d2733;padding:4px 10px;cursor:pointer;margin-left:8px}
 .cb-tabs .cb-upd[hidden]{display:none}
 @media print{.cb-tabs{display:none}}
 </style>`;
@@ -290,8 +292,8 @@ const shareNote = () => lan ? tx('Shared on the network', '已在區域網路分
 // 「All features」 opens the Dashboard on this table's product and platform (user, 2026-12-01: from PDR iOS it went back
 // to the default PDR Android).
 // A converted table's agentic pages link to its AT pages (user, 2026-12-01: 「Agentic results」 on the AT pages led here with
-// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/conversion.json).
-const atLink = (r: Ref) => existsSync(join(tableDir(r.feature, r.platform), 'at', 'conversion.json'))
+// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/<platform>/<feature>/conversion.json).
+const atLink = (r: Ref) => existsSync(join(atDir(r.feature, r.platform), 'conversion.json'))
   ? `<span class="cb-sep"></span><a href="/${r.feature}/${r.platform}/at/" title="${esc('The AT pages of this table: checklist, coverage, AT results')}">${tx('AT checklist ↗', 'AT 清單 ↗')}</a>` : '';
 const tabBar = (r: Ref, current: string, version = '', gone = false) => {
   const links = Object.fromEntries(defs.filter(d => !problem(d, r)).map(d => [d.id, `${base(r)}/${d.path}/`]));
@@ -372,12 +374,12 @@ const check = (c: Child, data: boolean, fresh: boolean) => {
   checks.set(key, { stamp, job }); job.catch(() => checks.delete(key));
   return job;
 };
-const notAvailable = (c: Child, r: Ref) => `<!doctype html><meta charset="utf-8"><title>${esc(c.def.label)}</title><body style="margin:0;font:15px system-ui;background:#f4f5f7">${tabBar(r, c.def.id, '', true)}<p style="padding:24px;max-width:80ch">${esc(c.error ?? 'Not available.')}</p></body>`;
+const notAvailable = (c: Child, r: Ref) => `<!doctype html><meta charset="utf-8"><title>${esc(c.def.label)}</title><body style="margin:0;font:var(--fs-md, 15px) system-ui;background:#f4f5f7">${tabBar(r, c.def.id, '', true)}<p style="padding:24px;max-width:80ch">${esc(c.error ?? 'Not available.')}</p></body>`;
 // The navigation page. Its data is a few small files per table, read when it is asked for.
 // `local`: this computer may mark a table as in regression (AT) from the page (POST /regression)
 const refreshing = new Map<string, Promise<Awaited<ReturnType<typeof refreshBugs>>>>();
 const atRefreshing = new Map<string, Promise<Awaited<ReturnType<typeof refreshAt>>>>();
-const boardsData = (local = false) => { const products = listBoards(); return { products, local, refreshing: [...refreshing.keys()], atRefreshing: [...atRefreshing.keys()], trPending: trPending(), live: live().length, idleMinutes: IDLE_MS / 60_000 }; };
+const boardsData = (local = false) => { const products = listBoards(); return { products, summaries: allSummaries(products), local, refreshing: [...refreshing.keys()], atRefreshing: [...atRefreshing.keys()], trPending: trPending(), live: live().length, idleMinutes: IDLE_MS / 60_000 }; };
 const loginPage = (next: string, error = '') => withShared(readFileSync(script('login-page.tpl'), 'utf8')).replace('__NEXT__', () => esc(next)).replace('__HIDE__', error ? '' : ' hidden').replace('__ERROR__', () => esc(error));
 const boardsPage = (local: boolean) => withShared(readFileSync(script('boards-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(boardsData(local)).replace(/</g, '\\u003c'));
@@ -392,6 +394,22 @@ async function saveRegression(req: import('node:http').IncomingMessage, res: imp
     const state = 'state' in body ? (body.state === 'at' || body.state === 'na' ? body.state : null) : body.on ? 'at' : null;
     setRegression(String(body.feature), String(body.platform), state, { note: String(body.note ?? '').slice(0, 200) });
     json(200, boardsData(true));
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
+
+// The 「What's next」 tab (user, 2026-12-07): anyone who reached the page may comment under the summary, delete a
+// comment of their own browser (this computer: any) and ask for a new summary; the summary itself is written by an
+// agent with scripts/summary.ts (lib/summary.ts).
+async function summaryPost(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: 'comment' | 'ask') {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 12_000) break; }
+  try {
+    const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? ''), local = isLocal(req.socket.remoteAddress);
+    let extra = {};
+    if (what === 'ask') askUpdate(product, platform, body.by);
+    else if (body.delete) { const { k, ...gone } = deleteComment(product, platform, String(body.delete), body.token, local); extra = { deleted: gone }; }
+    else extra = { added: addComment(product, platform, body).id };
+    json(200, { ...boardsData(local), ...extra });
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
@@ -451,15 +469,25 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
 
 // The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
 // automated results (scripts/at-page.tpl). A page set of its own at /<feature>/<platform>/at/, apart from the agentic
-// Cases / Progress / Results / Coverage / Design; read from the table's at/ folder on every view, no process of its own.
+// Cases / Progress / Results / Coverage / Design; read from the table's at/<platform>/<feature>/ folder on every view, no process of its own.
 function atData(ref: Ref, local: boolean) {
-  const dir = join(tableDir(ref.feature, ref.platform), 'at'), j = (f: string) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return null; } };
+  const dir = atDir(ref.feature, ref.platform), j = (f: string) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return null; } };
   const m = readManifest(ref.feature, ref.platform), reading = atReading(ref.feature, ref.platform);
   const cases: Record<string, { section: string; priority: string; action: string }> = {};
   try { for (const r of readRecords(readFileSync(join(tableDir(ref.feature, ref.platform), 'cases.csv'), 'utf8'))) if (r.ID) cases[r.ID] = { section: r.Section, priority: r.Priority, action: r.Action.split('\n')[0].slice(0, 160) }; } catch {}
   return { feature: ref.feature, platform: ref.platform, title: m?.title ?? ref.feature.split('/')[1], table_version: m?.version ?? null, dir: `library/${ref.feature}/${ref.platform}/at`,
     flow: j('flow.json'), selection: j('selection.json'), conversion: j('conversion.json'), cases, at: readRegression(ref.feature)[ref.platform] ?? null,
-    job: atLinkOf(ref.feature, ref.platform) ?? null, result: reading?.result ?? null, result_error: reading?.error ?? null, local };
+    job: atLinkOf(ref.feature, ref.platform) ?? null, result: reading?.result ?? null, result_error: reading?.error ?? null,
+    tests: atTestsOf(j('flow.json'), reading?.tests, reading?.result), tests_error: reading?.tests_error ?? null, bugs: atBugFigures(reading?.bugs, reading?.result), local };
+}
+// The latest launch's tests on the checklist (user, 2026-12-04): Test_<section>::test_NNN is step NNN of the section
+// whose title gives that class name (lib/at-convert.ts className); a test of no section (code not made by the
+// at-conversion skill) keeps k = -1 and its own names. Read only for the launch the result counts.
+function atTestsOf(flow: { classes?: { title: string }[] } | null, t: AtTests | undefined, r: AtResult | null | undefined) {
+  if (!t || !r?.launch || t.launch !== r.launch.id) return null;
+  const cls = new Map((flow?.classes ?? []).map((c, k) => [className(c.title), k]));
+  return { launch: r.launch, items: t.items.map(x => { const k = cls.get(x.c) ?? -1, m = /^test_(\d+)$/.exec(x.n);
+    return { ...x, k, i: k >= 0 && m ? Number(m[1]) - 1 : -1 }; }), logs_capped: !!t.logs_capped };
 }
 const atPage = (ref: Ref, local: boolean) => withShared(readFileSync(script('at-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(atData(ref, local)).replace(/</g, '\\u003c'));
@@ -492,7 +520,7 @@ function sendText(req: import('node:http').IncomingMessage, res: import('node:ht
 }
 const html200 = (res: import('node:http').ServerResponse, status: number) => res.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
 const notFound = (req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: string) => sendText(req, res, 404, { 'content-type': 'text/html; charset=utf-8' },
-  `<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:15px system-ui;padding:24px"><p>${esc(what)}</p><p><a href="/">All features</a></p></body>`);
+  `<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:var(--fs-md, 15px) system-ui;padding:24px"><p>${esc(what)}</p><p><a href="/">All features</a></p></body>`);
 const BOARD = new RegExp(`^/([a-z0-9-]+/[a-z0-9-]+)/(${PLATFORM_RE})(?:/draft/([\\w.-]+))?(?:/([a-z]+)(/.*)?|/)?$`);
 // Other computers sign in with the passcode; everything but the sign-in itself waits behind it. Local requests skip it.
 async function signIn(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
@@ -523,6 +551,8 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (url === '/regression' && req.method === 'POST') { await saveRegression(req, res); return; }
   if (url === '/ebugs/refresh' && req.method === 'POST') { await refreshEbugs(req, res); return; }
   if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }
+  if (url === '/summary/comment' && req.method === 'POST') { await summaryPost(req, res, 'comment'); return; }
+  if (url === '/summary/ask' && req.method === 'POST') { await summaryPost(req, res, 'ask'); return; }
   if (url === '/at/source' && req.method === 'POST') { await saveAtSource(req, res); return; }
   if (url === '/at/refresh' && req.method === 'POST') { await refreshAtResults(req, res); return; }
   if (url === '/__stamp') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(stamps()); return; }
@@ -558,7 +588,8 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
     res.writeHead(302, { location: `${base({ ...ref, draft })}/${m[4] ?? 'cases'}${m[5] ?? '/'}` }); res.end(); return;
   }
   if (m[4] === 'at' && !ref.draft) {
-    if (!/^\/(|coverage\/|results\/)$/.test(m[5] ?? '')) { res.writeHead(302, { location: `${base(ref)}/at/` }); res.end(); return; }
+    // the AT results view keeps its filter and search in the query (?show=F&q=…)
+    if (!/^\/(|coverage\/|results\/)(\?[^#]*)?$/.test(m[5] ?? '')) { res.writeHead(302, { location: `${base(ref)}/at/` }); res.end(); return; }
     sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, atPage(ref, isLocal(req.socket.remoteAddress))); return;
   }
   const path = names[m[4]] ?? m[4];

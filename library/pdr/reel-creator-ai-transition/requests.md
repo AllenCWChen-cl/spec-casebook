@@ -1,0 +1,14 @@
+# Reel Creator — AI Transition templates — request ledger
+
+Every request that changes what this feature's tables must cover or how its runs are done, from the user, a
+colleague, a reviewer or RD. The spec analysis re-applies every **table** entry on each new or updated draft
+(skill: "Standing inputs"), and `check.ts` fails a draft whose `requirements.md` does not cite each open table entry
+for its platform. **run** entries are followed by the run rules; **analysis** entries change how the spec is read.
+Add new entries at the bottom with the next ID; never renumber. Mark an entry `superseded by REQ-…` in Status instead
+of deleting it.
+
+| ID | Date | From | Request | Kind | Platform | Status |
+|---|---|---|---|---|---|---|
+| REQ-001 | 2026-12-04 | user | Run spec agent v2 from Jira PDRA-700 / PDRA-701; the tickets' PM and Design links are the spec (PM https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=899-2, Design https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1423-37776, with the attached text spec reel-creator-pm-spec.md); two features, one per Kanban item (PDRA-700 is this one); iOS + Android. | analysis | both | open: spec set specs/2026-12-04 and Figma reads saved 2026-12-04; requirements and drafts 20261204-153133 (iOS, Android) written 2026-12-04, awaiting review |
+| REQ-002 | 2026-12-04 | user (product rule, library/pdr/profile/preferences.md › MUI languages, 2026-11-24) | MUI test in the 26 languages of library/pdr/product.json › mui; no translation sheet, the run judges each translation (mui.json "languages": "product"). | table | both | open: MUI section R-100, R-101 in draft 20261204-153133 |
+| REQ-003 | 2026-12-07 | user | Credits on the run phones (A53 R5CTB22S05Y, A55 R5CXA1FBTFJ) and the test builds are a test account's: the run may buy credit packs whenever rows need them, without asking (within the product rule: the Google Play sheet shows a test purchase). | run | android | open: R1 (2026-12-04-r1-full) from R1-c |

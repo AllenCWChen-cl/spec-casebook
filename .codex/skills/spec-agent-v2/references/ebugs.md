@@ -83,7 +83,9 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    `library/<product>/product.json`) (the
    tested OS only) and read each candidate with `ecl_query.py bug <code>`. **Per OS (user, 2026-10-28):** a match on
    the other OS is not a duplicate (new entry; its BugCode may go in the Note); a match on the same OS's TRs, open or
-   resolved, is left off the drafts and the review page entirely and recorded only in `dedupe.txt`; a **closed**
+   resolved, is left off the drafts and the review page entirely and recorded only in `dedupe.txt`, one line per
+   ticket written `<code>⇥<what the ticket covers>⇥<case IDs>` (tabs; a Q-id may lead the middle field), which is how
+   the Results page links those rows (user, 2026-12-07; candidates judged not duplicates go on `#` lines); a **closed**
    same-OS ticket whose bug is back stays a new entry naming the closed ticket as related. A **cancelled or declined**
    match is judged by why it ended, from the comments `dedupe` prints under it (user, 2026-11-27): wrongly filed →
    judge against the refiled ticket; a ruling → dropped unless a newer spec contradicts it; fixed / not reproducible →
@@ -105,7 +107,12 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    half-width window (user, 2026-10-28): check at 600 px with every section open before handing it over. Filing
    waits for the reviewer's Copy decisions, the account, the TRCode and the source tag. The page prefills Creator,
    TRCode, source tag and method from the newest filed batch (`node scripts/ebug-defaults.ts <feature> <platform>
-   --json --before <batch>`, read by `ebug-review.ts`), each marked 「from <batch> — confirm」 rather than left blank.
+   --json --before <batch>`, read by `ebug-review.ts`), each marked 「from <batch> — confirm」 rather than left blank;
+   a feature's first batch takes them from the newest filed batch of the same product and platform, naming that
+   feature (user, 2026-12-07).
+   **The TRCode box (user, 2026-12-07)** starts with the TR whose build the run tested (the TR the user named for the
+   run; `review.json` › `tr`, else the drafts' **Source:** line), never blank and never an earlier batch's TR; when a
+   batch has no such TR, say so on the page rather than leaving the box to the reviewer.
 5. On the decisions: "Same build" / "Same TR" means the previous batch's TR when the build matches — read the TR
    header first and stop if it names another build. Save the decisions verbatim as `ebugs/<date>/decisions.md`
    (with any split or rewrite note), rewrite the entries, regenerate bodies, format check to 0 errors, dedupe again

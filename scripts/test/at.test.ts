@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { actionLine, checkCode, checkFlow, checkTests, checklistSheet, className, knownIds, locatorOf, parseTests, renderChecklist, renderSkeleton, runActions, type Flow, type Selection } from '../lib/at-convert.ts';
+import { actionLine, checkCode, linkOf, checkFlow, checkTests, checklistSheet, className, knownIds, locatorOf, parseTests, renderChecklist, renderSkeleton, runActions, type Flow, type Selection } from '../lib/at-convert.ts';
 
 const sel: Selection = { feature: 'pdr/demo', platform: 'android', priorities: ['P1'], table_version: 3, order_from: 'r1-full', made: '2026-12-01', not_ready: [],
   cases: [{ id: 'TC-001', priority: 'P1', section: 'Entry', result: 'Pass', run: 'r1-full', ebugs: [] }, { id: 'TC-002', priority: 'P1', section: 'Entry', result: 'Fail', run: 'r1-full', ebugs: ['DRA262611P0001'] },
@@ -61,6 +61,20 @@ test('the skeleton matches the flow, and a changed test file is caught', () => {
   const r = checkTests(broken, flow);
   assert.ok(r.errors.some(e => e.includes('test_004_tabs')) && r.errors.some(e => e.includes('is not the checklist step')));
   assert.ok(r.warnings.some(w => w.includes('pytest.skip')));
+});
+
+test('a Check step is no link of the chain: the next step depends on the last step that acted', () => {
+  const steps = [{ action: 'Launch AP', expect: 'Enter launcher' }, { action: 'Tap "Try It Now"', expect: 'Enter "Add Media"' },
+    { action: 'Check the title', expect: 'Show "Add Media"' }, { action: 'Check the tab', expect: 'Show "Video"' }, { action: 'Tap "Next"', expect: 'Enter timeline' }];
+  assert.deepEqual(steps.map((_, i) => linkOf(steps, i)), [null, 0, 1, 1, 1]);
+  const f: Flow = { feature: 'video_enhance', classes: [{ title: 'Walk', steps }] }, py = renderSkeleton(f);
+  assert.match(py, /depends=\['Test_walk::test_002'\]\)\n    def test_005/);
+  assert.deepEqual(checkTests(py, f).errors, []);
+  assert.ok(checkTests(py.replace("depends=['Test_walk::test_002'])\n    def test_005", "depends=['Test_walk::test_004'])\n    def test_005"), f).errors.some(e => e.includes('test_005: depends on')));
+  // a case that failed on a Check step hides nothing; on an action step it does
+  const failed: Flow = { feature: 'video_enhance', classes: [{ title: 'Walk', steps: [{ action: 'Launch AP', expect: 'Enter launcher' },
+    { action: 'Check the box', expect: 'Not ticked', cases: ['TC-002'] }, { action: 'Tap "Next"', expect: 'Enter "Add Media"', cases: ['TC-001', 'TC-003'] }] }] };
+  assert.ok(!checkFlow(failed, sel).warnings.some(w => w.includes('followed by other cases')));
 });
 
 test('recorded actions give locators; activity.log fills in for runs without actions.jsonl', () => {

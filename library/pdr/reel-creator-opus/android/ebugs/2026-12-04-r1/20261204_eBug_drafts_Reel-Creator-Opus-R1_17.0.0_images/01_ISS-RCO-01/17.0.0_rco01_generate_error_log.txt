@@ -1,0 +1,10 @@
+Samsung SM-A5560 / Android 17, PowerDirector 17.0.0 (2612041), Stage server, logcat (CreditSystemManager, Toast); account data and keys removed.
+Generate at 19:08:14 on the Reel Creator preview page (Paper Play, 10 files, 「Generate ◆70」, balance 89):
+
+2026-12-04 19:08:15.272 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=89 …
+2026-12-04 19:08:15.486 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-04 19:08:15.775 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=89 …
+2026-12-04 19:08:16.007 D CreditSystemManager: creditSystemFeatureList: [… FeatureCreditInfo(featureID=CreativeReel, actionID=genvideo_60_sec_anthropic_claudeopus5.5, credit=70, minUnit=1), FeatureCreditInfo(featureID=CreativeReel, actionID=genvideo_120_sec_anthropic_claudeopus5.5, credit=90, minUnit=1) …]
+2026-12-04 19:08:16.042 I Toast   : show: caller = hsl.a:27   (on screen: 「An error has occurred」)
+
+Same sequence before every Generate tap of the run: 18:26:54, 18:26:57, 18:28:16, 18:28:58 (TC-055), 18:38:37, 18:40:35 (TC-057, after force-stop and relaunch), 18:49:16 (TC-088), 18:55:36 (TC-092), 18:59:55 (TC-095), 19:03:26 (TC-098). No task created, nothing charged (totalRemain=89 before and after).

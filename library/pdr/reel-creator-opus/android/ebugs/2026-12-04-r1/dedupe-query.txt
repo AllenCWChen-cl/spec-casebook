@@ -1,0 +1,65 @@
+
+4 of 10 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Reel-Creator-Opus-R1-01] PDR-A 17.0.0 - [AIAgent] Reel Creator: Generate always shows 「An error has occurred」 and starts no reel
+      feature='Reel Creator'  terms=['Reel Creator']  searched 110 candidate(s)
+      no likely duplicate
+
+[Reel-Creator-Opus-R1-02] PDR-A 17.0.0 - [AIAgent][UI] Launcher/AI Magic: Reel Creator shortcut and card still read 「Cinematic Reel Creator」
+      feature='Launcher/AI Magic'  terms=['Launcher/AI Magic']  searched 0 candidate(s)
+      no likely duplicate
+
+[Reel-Creator-Opus-R1-03] PDR-A 17.0.0 - [AIAgent] Reel Creator: Long template description is cut with 「…」 but has no 「More」
+      feature='Reel Creator'  terms=['Reel Creator']  searched 110 candidate(s)
+    ! 20%  closed    DRA262607-0155  PDR-A 16.5.5 - Cinematic Reel Creator: The "More", Shorts, IG Reels, and FB Reels button
+              shares label "more"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0155 --log`
+      40%  OPEN      DRA262612P0037  PDR-A 16.9.0 - [AIFound][Foldable][Tier3][Cover-Portrait] Cinematic Reel Creator: The ca
+      40%  OPEN      DRA262607-0190  PDR-A 16.5.5 - [JPN] Cinematic Reel Creator (Time Lapse): Template description is trunca
+      40%  OPEN      DRA262607-0189  PDR-A 16.5.5 - [JPN/ITA/RUS/THA] Cinematic Reel Creator (One-Take Shot): Template descri
+      40%  OPEN      DRA262607-0188  PDR-A 16.5.5 - [JPN/FRA/THA] Cinematic Reel Creator (Handheld Camera): Template descript
+
+[Reel-Creator-Opus-R1-04] PDR-A 17.0.0 - [AIAgent][UI] Reel Creator: Add Media has no panel or counter until a file is picked
+      feature='Reel Creator'  terms=['Reel Creator']  searched 110 candidate(s)
+    ! 29%  closed    DRA262611P0289  PDR-A 16.9.0 - [AIAgent] Cinematic Reel Creator: Add Media opened from a template has no
+              shares phrase "add media"
+              why Close: by design / spec  (2 comment(s))
+                ▸ by design / spec: a ruling: drop, unless today's spec contradicts it (then a card citing both)
+                2026-11-25 REMUS_CHIANG: PM spec. 更新 點”?”開啟Recommendation page https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=1190-5705&t=Q8czhuuE0Vi31kPs-0
+                2026-11-30 ETHAN_HSU: Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17 Evidence: {16.9.0.2611271_DRA262611P0289_02_add_media_header_question.png} {16.9.0.2611271_D…
+
+[Reel-Creator-Opus-R1-05] PDR-A 17.0.0 - [AIAgent] Reel Creator: Add Media has no Recents or My Cloud source, only an album dropdown
+      feature='Reel Creator'  terms=['Reel Creator']  searched 110 candidate(s)
+    ! 25%  closed    DRA262611P0289  PDR-A 16.9.0 - [AIAgent] Cinematic Reel Creator: Add Media opened from a template has no
+              shares phrase "add media"
+              why Close: by design / spec  (2 comment(s))
+                ▸ by design / spec: a ruling: drop, unless today's spec contradicts it (then a card citing both)
+                2026-11-25 REMUS_CHIANG: PM spec. 更新 點”?”開啟Recommendation page https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=1190-5705&t=Q8czhuuE0Vi31kPs-0
+                2026-11-30 ETHAN_HSU: Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17 Evidence: {16.9.0.2611271_DRA262611P0289_02_add_media_header_question.png} {16.9.0.2611271_D…
+
+[Reel-Creator-Opus-R1-06] PDR-A 17.0.0 - [AIAgent] Reel Creator: Add Media Video and Photo tabs show gettyimages | iStock and Premium
+      feature='Reel Creator'  terms=['Reel Creator']  searched 110 candidate(s)
+    ! 33%  closed    DRA262611P0289  PDR-A 16.9.0 - [AIAgent] Cinematic Reel Creator: Add Media opened from a template has no
+              shares phrase "add media"
+              why Close: by design / spec  (2 comment(s))
+                ▸ by design / spec: a ruling: drop, unless today's spec contradicts it (then a card citing both)
+                2026-11-25 REMUS_CHIANG: PM spec. 更新 點”?”開啟Recommendation page https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=1190-5705&t=Q8czhuuE0Vi31kPs-0
+                2026-11-30 ETHAN_HSU: Verified OK with build (v16.9.0.2611271) on Samsung Galaxy A55 (SM-A5560) / Android 17 Evidence: {16.9.0.2611271_DRA262611P0289_02_add_media_header_question.png} {16.9.0.2611271_D…
+
+[Reel-Creator-Opus-R1-07] PDR-A 17.0.0 - [AIAgent][UI] Reel Creator: Preview page hides the ＋ cell at the file limit instead of fading it
+      feature='Reel Creator'  terms=['Reel Creator']  searched 110 candidate(s)
+      no likely duplicate
+
+[Reel-Creator-Opus-R1-08] PDR-A 17.0.0 - [AIAgent][UX] Reel Creator: Photos & videos templates need 10 files, the PM spec says 1
+      feature='Reel Creator'  terms=['Reel Creator']  searched 110 candidate(s)
+      no likely duplicate
+
+[Reel-Creator-Opus-R1-09] PDR-A 17.0.0 - [AIAgent][UX] Timeline (Photo/PIP Photo): Reel Creator is on the first layer, not under Effects
+      feature='Timeline (Photo/PIP Photo)'  terms=['Timeline (Photo/PIP Photo)']  searched 0 candidate(s)
+      no likely duplicate
+
+[Reel-Creator-Opus-R1-10] PDR-A 17.0.0 - [AIAgent] Reel Creator: Unsupported-file conditions undefined; 4K and very short clips are accepted
+      feature='Reel Creator'  terms=['Reel Creator']  searched 110 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 17.0.0: 0 ticket(s) of 110 searched. Judge every entry against each one; the ranking above misses rewordings.

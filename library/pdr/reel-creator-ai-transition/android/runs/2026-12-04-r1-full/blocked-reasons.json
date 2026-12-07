@@ -1,0 +1,8 @@
+{
+ "TC-048": { "label": "No template with Aspect Ratio on Stage", "note": "No template on Stage offers an Aspect Ratio row (Cinematic, Transitions and Photos & Videos surveyed); CMS data, retest when one exists." },
+ "TC-131": { "label": "No template with Aspect Ratio on Stage", "note": "Needs the Aspect Ratio menu (TC-048)." },
+ "TC-053": { "label": "No template with Aspect Ratio on Stage", "note": "Needs 16:9 on a range template with Language." },
+ "TC-055": { "label": "No template with Aspect Ratio on Stage", "note": "Needs Traditional Chinese and 16:9; Language templates also hit the Generate gate (DRA262612P0080)." },
+ "TC-057": { "label": "No template with Aspect Ratio on Stage", "note": "Needs 16:9 on a 1-photo template." },
+ "TC-054": { "group": "upstream", "note": "Generate on Photos & Videos templates fails (TC-052, DRA262612P0080); Language exists only there." }
+}

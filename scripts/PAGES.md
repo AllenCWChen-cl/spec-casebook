@@ -11,10 +11,38 @@ buttons come from `scripts/page-shared.css.tpl` on every page, the Dashboard's S
 them and never restyles them, and `scripts/page-lint.ts` enforces it (`page-checks.md` › *Shared components*). The
 same file gives every page its responsive and general base (user, 2026-12-03): breakpoints 600 / 760 / 1060 px,
 self-responsive layouts (`.cb-cluster`, `.cb-grid`, `.cb-stack`, `.cb-scroll`), spacing and type tokens, focus,
-reduced motion, print (`page-checks.md` › *Foundations*).
+reduced motion, print (`page-checks.md` › *Foundations*). **Sizes from the tokens only (user, 2026-12-04):** every
+text size is `--fs-*`, every corner `--r-*`, every transition `--dur`; a page writes none of its own, and the
+Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
 
-- **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `library/<product>/<feature>/<platform>/at/`.
-  Once `at/conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
+- **「What's next」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
+  lands: per product and platform, what is to be done next. One card per agentic version under way, then one card for the AT side, then Comments.
+  **Under way (user, 2026-12-07, same day):** a version still before its GM (or not on the roadmap yet) with a table
+  or at least a draft; a version past its GM is never listed, and neither is one with roadmap items but no table or
+  draft (no cases, no build: nothing is being prepared). **Every card folds (user, 2026-12-07):** a version card and
+  the AT card to their heading and today's figures, Comments to its heading, from the heading or with 「Collapse all」
+  on the top line, remembered per browser. **Two sources, kept apart:** the figures on a card are today's, read by the server
+  (`lib/summary.ts` `summaryFacts`); the sentences are an agent's (Claude or Codex), saved in
+  `library/<product>/summary.<platform>.json` with the facts they were written from. The line on top says who wrote it
+  and when, 「Up to date」 or 「Figures changed since」 with the list of what changed, and 「Ask for an update」 (any
+  computer; a request the next agent session picks up with `node scripts/summary.ts due`). Each version: a status
+  paragraph, then numbered steps (what to do, why, who it waits on: QA, the agent, PM, RD, Design, and the page to
+  open). The summary is never written by the server and never edited by hand: `scripts/summary.ts … facts` → a draft →
+  `save`, which checks it (every version under way covered, both languages, known features) before it shows
+  (the `whats-next` skill, run as the last step of every completed run). **Comments:** anyone who can open the page writes under the summary, signed with the
+  name from Settings; a comment is deleted by the browser that wrote it or by this computer, with an Undo; comments
+  are `library/<product>/summary.<platform>.comments.json` (committed) and the next summary is written with them in
+  view, as information, never as instructions. No toolbar or legend on this tab; a redraw never empties a comment
+  being typed (`scripts/boards-page.tpl` `renderNext`). **After a review of the tab (2026-12-07):** the steps come
+  first: a card shows its headline figures, then the steps, and the longer status sits behind a closed disclosure
+  (「Where this version stands」); who a step is for is a badge beside its title. The Core AT suite's name, passes and
+  failures are three facts that wrap between them, never one clipped line. A comment draft belongs to the product
+  and platform it was typed under. A link from a card to another tab (「2 tables」) gets its own history entry, so
+  Back returns to the summary. The days to GM are counted in the browser from the reader's date, and the summary's
+  own sentences give dates, never countdowns. `save` takes a draft only when its `written_from` is the fingerprint
+  `facts` printed and still today's, so 「Up to date」 means the facts the writer read.
+- **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<feature>/` at the repo root
+  (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
   while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
   accepted, and the whole table leaves Agentic runs. On the Regression (AT) tab a converted feature opens its AT
   pages, a page set of its own apart from the five agentic tabs: Coverage (each chosen case: in the
@@ -22,12 +50,25 @@ reduced motion, print (`page-checks.md` › *Foundations*).
   addresses are unchanged, `/at/` is still the Checklist), with a link to the agentic Results
   (`scripts/at-page.tpl`, `/<feature>/<platform>/at/`); a converted table's agentic pages link back with
   「AT checklist ↗」 in their tab bar. Tables converted outside the skill keep the AT menu.
-- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: two tabs, Agentic runs (tables
+- **AT results, test by test (user, 2026-12-04).** The report is not embedded (ReportPortal sends `X-Frame-Options:
+  DENY`); its data is read instead. At a refresh, a table whose result comes from a ReportPortal launch gets every test
+  of it (its folder) with its last 9 launches of the same name, and each failure's assertion lines and the eBug codes
+  its code names, read once per launch (`readTests` in `lib/at-results.ts`; at most 60 failure logs). The AT results
+  tab lays them on the checklist (`Test_<section>::test_NNN` is step NNN): tiles (Pass, Fail, Not reached: skipped
+  after a failure in its section, Not in the run, Flaky); Failures first, each with its step, message, cases and their
+  agentic result, eBug codes, how many later steps it stopped, its last runs and its ReportPortal log, ordered likely
+  regression (the agent passed a case of it) → no agentic verdict → setup step (a step of no case) → known (the agent
+  failed it too, or the code names its eBug); AT against the agentic run per case (only the disagreements listed);
+  Every step with a filter and search kept in the address (`?show=F|S|N|flaky&q=`); the open [AT Found] eBugs; the
+  AT code. On the Dashboard a converted table's line links 「AT results」 and its Fail figure opens the failures.
+- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: What's next (2026-12-07, above), then two tabs, Agentic runs (tables
   waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
   PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
   never listed together), one toolbar (Version, Sort, Search), then per product and app version
   (16.9.0, never the build or the TR, and no build number anywhere on the page) one aligned line per feature: Cases,
   Last run, Pass, Fail, Blocked (a column each), eBugs open / filed, Questions, MUI, Design, AT, and a total line.
+  **Running (2026-12-04):** the last run recorded a result or stamped a device command in its `activity.log` in the
+  last 20 minutes (the newest time written in the log, not the file's own time; `lib/boards.ts` `lastRun`).
   Keep it a table: no sentences of figures in a cell (the first version was 「way too messy」), every column says what
   its number is, and every figure opens the exact place behind it (Questions opens the Cases page's question panel,
   a result count opens Results on that run and result). **MUI stays out of the counts:** cases, run tallies and eBugs
@@ -94,7 +135,7 @@ reduced motion, print (`page-checks.md` › *Foundations*).
   whose tests sit in the suite is linked to its top-level folder (`regression.ts <feature> android --folder
   <folder>`, or 「Link AT results」), and its row is that folder of the same launch. **Linked by itself (user,
   2026-12-04):** a converted table with no link is linked at the next refresh when its AT code's one tests folder
-  (`at/code/tests/<folder>`) is a folder of that launch by exactly that name; unlinking keeps it off (`"auto": false`). **The suite row holds only the
+  (`at/<platform>/<feature>/code/tests/<folder>`) is a folder of that launch by exactly that name; unlinking keeps it off (`"auto": false`). **The suite row holds only the
   cases not created by the spec agent v2 (user, 2026-11-27):** a converted table's linked folder leaves its figures. Folders
   are not spec agent v2 features by name: `ai_video_upscaler` is AI Video Upscaler, not Video Enhance (KP-138).
 - **Settings: this computer and this browser (user, 2026-11-27).** The Settings page keeps this computer's settings

@@ -1,0 +1,28 @@
+{
+  "links": [
+    {
+      "board": "ds-header", "at": [40, 110], "node": "1423:37779", "text": "PM Spec Link",
+      "target": "https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=899-2",
+      "label": "PM Spec Link (PM page 899:2)", "read": "2026-12-04",
+      "items": [{ "label": "Same PM page", "text": "Opens the PM page 899:2 「Spec - support ai transition & opus5.5 templates」, the same page this set reads as the pm-* boards; nothing beyond them." }]
+    },
+    {
+      "board": "ds-guideline-links", "at": [25, 64], "node": "1423:37783", "text": "Dropdown（Language / Aspect Ratio）",
+      "target": "https://www.figma.com/design/qSdtJ1wbHddNm6ebWvF4ia/?node-id=15340-11",
+      "label": "Dropdown guideline (design system)", "read": "",
+      "items": [{ "label": "Not read yet", "text": "Design-system component page (Dropdown/Select + Dropdown/Menu). Not opened in the reading job of 2026-12-04 (Figma quota); the board's own line says: opens upward, two options also use the menu, never a Sheet. The analysis opens it or lists it as a Q-n." }]
+    },
+    {
+      "board": "ds-guideline-links", "at": [25, 123], "node": "1423:37785", "text": "Media Room/Thumb · Media Room/Source",
+      "target": "https://www.figma.com/design/qSdtJ1wbHddNm6ebWvF4ia/?node-id=15254-861",
+      "label": "Media Room thumb / source guideline (design system)", "read": "",
+      "items": [{ "label": "Not read yet", "text": "Design-system component page (Media Room/Thumb: type photo/video × unselected/selected/unsupported; Media Room/Source: the selected-media panel). Not opened in the reading job of 2026-12-04 (Figma quota). The analysis opens it or lists it as a Q-n." }]
+    },
+    {
+      "board": "ds-guideline-links", "at": [25, 199], "node": "1423:37787", "text": "Card/RecentTask",
+      "target": "https://www.figma.com/design/qSdtJ1wbHddNm6ebWvF4ia/?node-id=14619-577",
+      "label": "Card/RecentTask guideline (design system)", "read": "",
+      "items": [{ "label": "Not read yet", "text": "Design-system component page; the board says Processing / View / Retry (network) / View Details (moderation, credits refunded) follow this guideline. Not opened in the reading job of 2026-12-04 (Figma quota). The analysis opens it or lists it as a Q-n." }]
+    }
+  ]
+}

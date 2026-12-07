@@ -1,0 +1,15 @@
+2026-12-07 11:17:24.521 21725  4425 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 11:17:25.016 21725 29337 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=390, …)
+2026-12-07 11:17:29.629 21725 29337 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 11:17:29.930 21725 29337 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=390, …)
+2026-12-07 11:17:30.153 21725 29337 D CreditSystemManager: creditSystemFeatureList: […]
+2026-12-07 11:17:38.357 21725 21725 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-07 11:20:51.854 21725 21725 D ImageToVideoRepository: applyEffect status: Error null
+2026-12-07 11:28:06.894 21725  4353 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=390, …)
+2026-12-07 11:28:27.136 21725 29337 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=390, …)
+2026-12-07 11:28:27.339 21725 29337 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 11:28:27.779 21725 29337 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=390, …)
+2026-12-07 11:28:28.009 21725 29337 D CreditSystemManager: creditSystemFeatureList: […]
+2026-12-07 11:28:35.850 21725 21725 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-07 11:31:45.157 21725 21725 D ImageToVideoRepository: applyEffect status: Done null
+2026-12-07 11:31:45.361 21725 22399 E DownloadUriTask: java.lang.IllegalArgumentException: URI is not absolute

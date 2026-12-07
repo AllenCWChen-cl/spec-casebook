@@ -17,7 +17,8 @@ file in their repo's shape, plus the feature's page object. Three things make it
   element it hit (`device-android.ts`); locators come from there, never from a guess (`references/code.md`).
 
 All commands are `node scripts/at.ts <product>/<feature> <command>`; files live in
-`library/<product>/<feature>/android/at/` (header of `scripts/at.ts`). Android only: the AT structure the team gave
+`at/android/<feature>/` at the repo root, apart from the library (header of `scripts/at.ts`; user, 2026-12-04); the
+`at/…` names below are inside that folder. Android only: the AT structure the team gave
 (2026-12-01) is the Android repo, and only the Android device script records elements. For an iOS table, say so and
 ask for the iOS AT structure first.
 
@@ -109,7 +110,7 @@ to the code in the same turn unless they asked for the checklist only.
    on this computer (ask for its folder once; never clone or pull it yourself), read its current `src/pages/` and
    `src/flows/` for the methods that exist today; else use the snapshot in `references/code.md`.
 3. `at.ts <feature> check [--at-repo <AT checkout>]` until it prints 「No errors」: the test file still equals the
-   checklist (classes, numbering, dependency chain, docstrings), pages import no other page, every `id_()` was seen
+   checklist (classes, numbering, dependency chain with `Check …` steps as no links, docstrings), pages import no other page, every `id_()` was seen
    in a run, every media file the code names is in the product's AT material album (`references/code.md`, *Test
    files*), the Python parses. Read every warning; an `id_()` no run saw is removed or confirmed on a phone.
 

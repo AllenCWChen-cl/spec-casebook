@@ -1,0 +1,764 @@
+﻿﻿編號,區塊,前置條件,操作步驟,預期結果,優先度,規格對應,備註,變更,變更原因
+TC-001,入口,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 自安裝這個 build 後，這支手機從未進入過 Reel Creator（第一次進入）
+3. Launcher 停在 Home","1. 在 Launcher 的捷徑格中找到捷徑「Reel Creator」（第一頁沒有時，把捷徑格滑到第二頁，KP-012）
+2. 點「Reel Creator」","步驟 1：捷徑名稱為「Reel Creator」（不再是「Cinematic Reel Creator」），帶有 Reel Creator 圖示和「NEW」標章
+步驟 2：Demo 頁開在 Reel Creator Home（主題列）之上，而不是只看到 Home",P1,"R-001, R-002",Demo 頁只在第一次進入出現（Design 26.11 v4），或每次進入都出現（PM 2026-10-30）：見 Q-1，需在手機上確認。單向狀態：排在其他所有列之前執行。,新增,新資料表
+TC-002,Demo 頁,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 剛做完 TC-001：第一次進入的 Demo 頁已開啟","1. 看 Demo 頁，並看完兩輪示範影片
+2. 點 Demo 頁左上角的 ✕","步驟 1：Demo 頁是蓋在 Reel Creator Home 上的面板，後方的 Home 變暗
+步驟 1：左上角有 ✕，標題為「What is Reel Creator?」，下方一行文字為「Pick a template, add your media, and AI turns it into a reel.」
+步驟 1：滿版示範影片自動開始播放，不用點就會循環播放
+步驟 1：沒有「Don't show again」勾選項
+步驟 1：不會出現「Each template tells you what to add」區塊或輸入標籤列（Design 26.11 沒有畫，Q-2）
+步驟 2：Demo 頁關閉，顯示 Reel Creator Home（主題列）",P1,"R-008, R-009, R-010, R-012, R-013",PM 2026-10-30 加了三列標籤，文案為建議稿（Q-2）：PM 回覆前以 Design 為準。,新增,新資料表
+TC-003,Demo 頁,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 重置（屬於本案例的一部分）：要再次出現第一次進入的 Demo 頁需要重新安裝，但 QA iPhone 不允許重裝：記為 Blocked，原因類型為 test-data（「PowerDirector cannot be reinstalled on the QA iPhone」）
+3. Launcher 停在 Home","1. 點「Reel Creator」
+2. 點 Demo 面板上方變暗的區域","步驟 1：開啟第一次進入的 Demo 頁
+步驟 2：Demo 頁關閉，顯示 Reel Creator Home（主題列）
+步驟 2：被點到的位置底下什麼都不會開啟（不會開出範本預覽）",P2,R-011,,新增,新資料表
+TC-004,Demo 頁,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. Reel Creator 在這支手機上已進入過（Demo 頁已看過）
+3. Launcher 停在 Home","1. 點「Reel Creator」
+2. 點 Reel Creator Home 上的 ‹
+3. 從 App 切換器關閉 PowerDirector，再重新開啟
+4. 點「Reel Creator」","步驟 1：直接開啟 Reel Creator Home（主題列），沒有 Demo 頁
+步驟 2：回到 Launcher
+步驟 4：同樣直接進入 Home，沒有 Demo 頁",P1,"R-002, R-021",Q-1：PM 規格是每次進入都顯示 Demo，Design 只在第一次顯示。這裡出現 Demo 時記為 Fail（問題），交給 PM 決定，不開 bug。,新增,新資料表
+TC-005,Home（主題列）,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. Reel Creator 在這支手機上已進入過（Demo 頁已看過）
+3. Reel Creator Home 已開啟","1. 看頂端列和 Home 的第一個畫面
+2. 把 Home 往下捲到最後一列主題","步驟 1：頂端列有 ‹、點數餘額標籤、「?」和 Recent Task（歷史紀錄）圖示
+步驟 1：沒有分頁標籤
+步驟 1：每個主題各佔一列：上方是主題名稱，下方是一排 9:16 的範本卡片
+步驟 1：每張卡片以範本的示範影片為封面，左上角沒有輸入標籤（沒有「1 Photo」/「2-10 Photos」標籤）
+步驟 1–2：任何主題列都沒有「See all」
+步驟 2：依序記錄每個主題名稱與每列的範本（主題名稱、順序和範本都來自 CMS，Q-4）",P1,"R-014, R-015, R-016, R-017, R-018",卡片輸入標籤：PM 2026-10-30 有畫，Design 26.11 v4 寫「卡片左上不放 input 標籤」（Q-3，需在手機上確認）。Design 範例主題：Cinematic Styles、Year-End Recap、Cool Transition。,新增,新資料表
+TC-006,Home（主題列）,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. Reel Creator 在這支手機上已進入過（Demo 頁已看過）
+3. Reel Creator Home 已開啟","1. 把第一列主題向左滑到最後一張卡片
+2. 再向右滑回第一張卡片
+3. 在最後一列主題做同樣的操作","步驟 1–3：該列一張一張橫向捲動，頁面不會上下捲動
+步驟 1–3：每張卡片都維持 9:16 的比例與封面
+步驟 1–3：其他列都不會動",P2,R-015,,新增,新資料表
+TC-007,Home（主題列）,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. Reel Creator 在這支手機上已進入過（Demo 頁已看過）
+3. Wi-Fi 與行動數據都已關閉
+4. PowerDirector 已從 App 切換器關閉","1. 開啟 PowerDirector
+2. 點「Reel Creator」
+3. 重新開啟 Wi-Fi，等 10 秒","步驟 2：記錄離線時 Home 顯示的內容（空白列、快取的卡片、提示訊息）：規格沒有設計載入或失敗狀態，還明講這種狀況算 bug（Q-5），所以只要不是可正常使用的主題列，就記為 Fail（問題），交給 PM
+步驟 3：記錄恢復連線後，主題列是否會自己載入內容",P2,R-019,這一列做完後要把 Wi-Fi 開回來。,新增,新資料表
+TC-008,Home（主題列）,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. Reel Creator 在這支手機上已進入過（Demo 頁已看過）
+3. Reel Creator Home 已開啟","1. 點頂端列的「?」
+2. 關閉開啟的畫面
+3. 點 Recent Task（歷史紀錄）圖示
+4. 點 ‹
+5. 點點數餘額標籤
+6. 點 ‹","步驟 1：開啟 Demo 頁（Q-6：沒有任何說明寫 Home 的「?」要去哪裡）
+步驟 3：開啟 Recent Task（Reel Creator）（Q-6）
+步驟 4：回到 Home
+步驟 5：開啟點數頁（My Credits）（Q-6）
+步驟 6：回到 Home，沒有任何變動",P2,R-022,圖上有畫但沒有任何說明的控制項（Q-6）：這幾列先照假設的結果驗證；去到其他地方就記為 Fail（問題）。,新增,新資料表
+TC-009,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. Reel Creator 在這支手機上已進入過（Demo 頁已看過）
+3. 這支手機還沒開過任何範本（第一次提示還沒看過）
+4. Reel Creator Home 已開啟","1. 點一張照片數量為範圍的範本卡片（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18），且該範本提供 Language 與 Aspect Ratio
+2. 不碰螢幕，看 5 秒","步驟 1：範本預覽以全螢幕開啟，並播放範本的示範影片
+步驟 1：影片上方出現提示「Swipe up and down to switch templates」和一隻手
+步驟 2：提示出現後約 3 秒自動淡出
+步驟 2：影片持續播放",P1,"R-020, R-023",單向狀態（每支手機只提示一次）：排在其他所有範本預覽列之前執行。,新增,新資料表
+TC-010,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. Reel Creator 在這支手機上已進入過（Demo 頁已看過）
+3. 重置（屬於本案例的一部分）：要再次出現第一次提示需要重新安裝，但 QA iPhone 不允許重裝：記為 Blocked，原因類型為 test-data（「PowerDirector cannot be reinstalled on the QA iPhone」）
+4. Reel Creator Home 已開啟（若跳出 Demo 頁，先點 ✕ 關閉）","1. 點一張照片數量為範圍的範本卡片（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18），且該範本提供 Language 與 Aspect Ratio
+2. 提示還在時，點提示下方的「Use」按鈕","步驟 2：只有提示關閉
+步驟 2：不會開啟 Add Media，影片也不會暫停",P2,R-024,,新增,新資料表
+TC-011,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. Reel Creator 在這支手機上已進入過（Demo 頁已看過）
+3. 重置（屬於本案例的一部分）：要再次出現第一次提示需要重新安裝，但 QA iPhone 不允許重裝：記為 Blocked，原因類型為 test-data（「PowerDirector cannot be reinstalled on the QA iPhone」）
+4. Reel Creator Home 已開啟（若跳出 Demo 頁，先點 ✕ 關閉）","1. 點某一列主題中的第一張卡片，該列含有照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18），且該範本提供 Language 與 Aspect Ratio
+2. 提示還在時，在影片上往上滑",步驟 2：提示消失，同一列主題的下一個範本顯示並開始播放,P2,"R-025, R-027",,新增,新資料表
+TC-012,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 第一次提示已看過（TC-009）
+3. Reel Creator Home 已開啟","1. 點一張範本卡片
+2. 點 ‹
+3. 從 App 切換器關閉 PowerDirector，再重新開啟
+4. 開啟 Reel Creator，點另一張範本卡片",步驟 1 和 4：範本預覽開啟，沒有提示,P2,R-023,,新增,新資料表
+TC-013,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. Reel Creator Home 已開啟
+4. 手機沒有開靜音，媒體音量已調高","1. 點一張照片數量為範圍的範本卡片（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18），且該範本提供 Language 與 Aspect Ratio，並看開頭第一秒
+2. 看整個預覽畫面","步驟 1：影片開始前先顯示靜態封面圖（不會有黑畫面或空白畫面）
+步驟 2：示範影片填滿螢幕並有聲音播放（預設開啟聲音）
+步驟 2：頂端列有 ‹、點數餘額標籤、「?」和 Recent Task 圖示
+步驟 2：底部由上到下有：範本名稱、一行說明、圖庫圖示加「2-10 Photos」、時鐘圖示加輸出長度「0:18」、音量圖示，以及藍色「Use」按鈕
+步驟 2：底部邊緣有一條細藍色時間軸，隨影片前進",P1,"R-026, R-031, R-032",按鈕文字以 Design 26.11 的「Use」為準，不採 PM（2026-10-30）的「Use Template」。標籤照 Design 寫成「2-10 Photos」（PM 為「2–10 photos」）。PM 的寫法見 Q-3。,新增,新資料表
+TC-014,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. Reel Creator Home 已開啟",點一張單張照片範本的卡片（標籤「1 Photo」；Design 範例「Micro Cinema」，0:08）,"資訊列顯示單張圖片圖示加「1 Photo」，以及輸出長度（Design 範例「0:08」）
+範本名稱和說明在資訊列上方，「Use」在旁邊",P1,"R-031, R-032",,新增,新資料表
+TC-015,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. 某一列主題的第一個範本的預覽已開啟","1. 往上滑
+2. 再往上滑，直到該列主題的最後一個範本
+3. 在最後一個範本上再往上滑一次
+4. 往下滑回第一個範本
+5. 在第一個範本上再往下滑一次","步驟 1–2：每滑一次，就依 Home 的順序顯示同一主題的下一個範本，並帶出它自己的名稱、說明、標籤和影片
+步驟 4：每往下滑一次，就顯示上一個範本
+步驟 3 和 5：記錄滑過頭時的狀況（停住、彈回、跳到其他主題）：規格只寫「same theme」（Q-7）",P2,R-027,對照 TC-005 讀到的主題列。,新增,新資料表
+TC-016,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽正在播放，且該範本提供 Language 與 Aspect Ratio","1. 點影片中間
+2. 再點一次","步驟 1：影片暫停，中間出現播放圖示
+步驟 2：播放圖示消失，影片從暫停處繼續播放",P2,R-028,,新增,新資料表
+TC-017,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽正在播放，且該範本提供 Language 與 Aspect Ratio
+4. 已開啟螢幕錄影","1. 按住藍色時間軸，拖到約四分之三處
+2. 手不放開，往回拖到約四分之一處
+3. 放開","步驟 1–2：拖曳時時間軸變粗
+步驟 1–2：每次拖曳過程中，影片畫面在多個時間點都會跟著手指前進或倒退，沒有明顯延遲
+步驟 3：時間軸恢復細線外觀，影片從放開的位置繼續播放",P2,R-029,證據：整段拖曳的螢幕錄影（analysis.md pass 4，During a gesture）。規格沒有寫允許的延遲：假設不應有明顯延遲（Q-7）。,新增,新資料表
+TC-018,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽正在有聲播放，且該範本提供 Language 與 Aspect Ratio","1. 點音量圖示
+2. 往上滑到下一個範本
+3. 再點一次音量圖示","步驟 1：聲音靜音，圖示變成靜音樣式（Q-6：圖示沒有任何說明）
+步驟 2：記錄下一個範本是靜音開始，還是有聲音
+步驟 3：聲音恢復",P3,R-030,,新增,新資料表
+TC-019,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. 備有一個說明超過兩行的範本，和一個說明兩行內就放得下的範本（CMS；Design 範例「Travel Diary」）","1. 開啟說明較長的範本的預覽
+2. 滑到說明較短的範本","步驟 1：說明顯示兩行，在第 2 行結尾截斷並接上「… More」
+步驟 2：說明完整顯示，沒有「More」",P2,R-033,Design changelog 1124。若 CMS 裡沒有說明超過兩行的範本，記為 Blocked（test-data）。,新增,新資料表
+TC-020,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 說明超過兩行的範本的預覽已開啟，且正在播放","1. 點「More」
+2. 點說明以外的影片區域
+3. 再點一次影片
+4. 點已展開的說明","步驟 1：顯示完整說明，並向上展開
+步驟 1：不會出現「Hide」
+步驟 1：「Use」和標籤／長度那一列維持原位
+步驟 1：影片持續播放
+步驟 2：影片暫停，說明維持展開
+步驟 3：影片繼續播放
+步驟 4：說明收回兩行，並接上「… More」",P2,"R-034, R-035",,新增,新資料表
+TC-021,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 說明超過兩行的範本的預覽已開啟，並已用「More」展開","1. 往上滑到下一個範本
+2. 往下滑回第一個範本",步驟 2：說明再次收回兩行，並接上「… More」,P3,R-036,,新增,新資料表
+TC-022,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽正在播放，且該範本提供 Language 與 Aspect Ratio","1. 點頂端列的「?」
+2. 看 Demo 頁
+3. 點 ✕","步驟 1：Demo 頁開在範本預覽之上
+步驟 2：版面與文字和第一次進入時的 Demo 頁相同（✕、「What is Reel Creator?」、那一行文字、循環播放的示範影片）
+步驟 3：Demo 頁關閉，回到同一個範本預覽",P2,R-037,Design 26.11：第一次進入之後，Demo 頁改放在範本預覽的「?」後面（Q-1）。,新增,新資料表
+TC-023,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽已開啟，影片已載入，且該範本提供 Language 與 Aspect Ratio","1. 關閉 Wi-Fi 與行動數據
+2. 點「?」
+3. 看示範影片 10 秒
+4. 點 Demo 面板外變暗的區域
+5. 重新開啟 Wi-Fi","步驟 2–3：Demo 頁顯示標題、那一行文字和示範影片，且影片在離線時也能播放（內容寫在 App 裡，不是來自 CMS）
+步驟 4：Demo 頁關閉，顯示範本預覽",P3,"R-009, R-037",,新增,新資料表
+TC-024,範本預覽,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 提示已看過
+3. 範本預覽是從 Home 開啟的",點 ‹,顯示 Reel Creator Home，停在同一列主題,P2,R-039,,新增,新資料表
+TC-025,Add Media · 1 張照片,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 單張照片範本（標籤「1 Photo」；Design 範例「Micro Cinema」，0:08）的預覽已開啟","1. 點「Use」
+2. 看 Add Media","步驟 1：開啟 Add Media
+步驟 2：類型列只有「Photo」（沒有「All」、沒有「Video」），也不會顯示影片縮圖
+步驟 2：來源只有「Recents」和「My Cloud」，沒有任何素材庫來源（gettyimages、iStock、GIPHY、pixabay）（Q-10）
+步驟 2：沒有「Next」，也沒有「Select … photos」面板",P1,"R-038, R-040, R-041, R-046",Design 26.11 註記：素材庫只在類型為「All」時才有，PM：素材庫關閉。Design 的手機畫面仍畫了素材庫分頁（Q-10）。,新增,新資料表
+TC-026,Add Media · 1 張照片,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 單張照片範本（標籤「1 Photo」；Design 範例「Micro Cinema」，0:08）的 Add Media 已開啟",點選一張照片,"馬上開啟預覽頁，該照片出現在「Your media」下，計數為「1/1」
+不會先出現順序編號、勾選再按 Next 的步驟或提示訊息",P1,R-046,,新增,新資料表
+TC-027,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽已開啟，且該範本提供 Language 與 Aspect Ratio","1. 點「Use」
+2. 看 Add Media","步驟 1：開啟 Add Media
+步驟 2：類型列只有「Photo」，不會顯示影片縮圖
+步驟 2：來源只有「Recents」和「My Cloud」，沒有任何素材庫來源（Q-10）
+步驟 2：底部面板顯示「Select 2–10 photos (0/10)」
+步驟 2：「Next」看起來是灰色（不能按）",P1,"R-038, R-040, R-041, R-047",數字是 2–10 範本的；換成其他範圍時，改用該範本自己的 {min} 與 {max}。,新增,新資料表
+TC-028,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的 Add Media 已開啟，且該範本提供 Language 與 Aspect Ratio，尚未選任何照片","1. 點選一張照片
+2. 點「Next」","步驟 1：該照片出現藍色外框和編號「01」（Q-8）
+步驟 1：面板顯示「Select 2–10 photos (1/10)」，並列出該照片和 ✕
+步驟 1：「Next」看起來仍是灰色（不能按）
+步驟 2：Add Media 上跳出提示訊息「At least 2 photos are required.」
+步驟 2：Add Media 維持開啟",P1,"R-042, R-047, R-048",Design 26.11：Next 看起來是灰色，但點了會跳出提示訊息，編號和 Media Room 一樣。PM 2026-10-30：Next 為灰色，勾選但不帶編號（Q-8、Q-9，需在手機上確認）。,新增,新資料表
+TC-029,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的 Add Media 已開啟，且該範本提供 Language 與 Aspect Ratio，已選一張照片","1. 點選第二張照片
+2. 再點選四張照片
+3. 點「Next」","步驟 1：編號為「02」，面板顯示「(2/10)」，「Next」變為可按（藍色）
+步驟 2：編號為「03」到「06」，面板顯示「(6/10)」並列出全部六張照片
+步驟 3：開啟預覽頁，「Your media」下有六張照片，計數為「6/10」",P1,"R-047, R-049",數字是 2–10 範本的；換成其他範圍時，改用該範本自己的 {min} 與 {max}。,新增,新資料表
+TC-030,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的 Add Media 已開啟，且該範本提供 Language 與 Aspect Ratio，已選三張照片（01–03）","1. 點格狀清單中編號「02」的照片
+2. 點底部面板中某張照片的 ✕","步驟 1：該照片取消選取，面板顯示「(2/10)」，剩下的編號依 Media Room 的規則重排（記錄「03」是否變成「02」）
+步驟 2：該照片從面板和格狀清單中移除，面板顯示「(1/10)」，「Next」又變回灰色（不能按）",P2,"R-042, R-051",,新增,新資料表
+TC-031,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的 Add Media 已開啟，且該範本提供 Language 與 Aspect Ratio，尚未選任何照片","1. 一直選到面板顯示「(10/10)」
+2. 點選第 11 張照片
+3. 快速再點兩張未選取的照片
+4. 等 5 秒","步驟 1：到 10/10 時「Next」可以按
+步驟 2：跳出提示訊息「Up to 10 photos for this template.」，該照片不會被選取（仍為 10/10）
+步驟 3：同一時間只會出現一則提示訊息，數量維持 10/10
+步驟 4：提示訊息已自動消失",P1,"R-045, R-050",數字是 2–10 範本的；換成其他範圍時，改用該範本自己的 {min} 與 {max}。Q-20：Design 要問 PM 哪些情況會用到這則提示訊息。,新增,新資料表
+TC-032,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的 Add Media 已開啟，且該範本提供 Language 與 Aspect Ratio，已選 10 張照片",點「Next」,開啟預覽頁，有這十張照片，計數為「10/10」,P2,"R-049, R-050",,新增,新資料表
+TC-033,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 另一個照片數量範圍不是 2–10 的範本，CMS 有的話才做（記錄它顯示的標籤）","1. 開啟它的範本預覽，點「Use」
+2. 選的照片數比它的下限少一張，然後點「Next」
+3. 選到它的上限，再多點一張照片","步驟 1：面板顯示「Select {min}–{max} photos (0/{max})」，數字為該範本自己的，且和它的標籤一致
+步驟 2：提示訊息為「At least {min} photos are required.」
+步驟 3：提示訊息為「Up to {max} photos for this template.」",P2,"R-045, R-047, R-048, R-050",範圍是 CMS 欄位（PM §4：1–1、2–10、照片 < 50）。若所有範圍型範本都是 2–10，記為 Blocked（test-data），並列出這些範本。,新增,新資料表
+TC-034,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿裡有特殊的照片：一張超大的照片（超過 8000 px）、一張全景照、一張 HEIC、一張 GIF、一張 WebP，以及一張帶透明背景的 PNG
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的 Add Media 已開啟，且該範本提供 Language 與 Aspect Ratio","1. 在 Recents 中找到每一張特殊照片
+2. 逐一點選","步驟 1：記錄哪些照片（若有）會顯示「Unsupported File Format」遮罩（條件待定，Q-11）
+步驟 2：有遮罩的照片不能選取，數量也不會變
+步驟 2：沒有遮罩的照片可以正常選取",P2,R-043,文字以 Design 的「Unsupported File Format」為準，不採 PM 的「Unsupported format」。只限影片的條件屬於 PDRA-701。,新增,新資料表
+TC-035,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 手機設定中，PowerDirector 的相片存取權限設為不允許（這一列做完後要還原）
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽已開啟，且該範本提供 Language 與 Aspect Ratio","1. 點「Use」
+2. 依照權限提示，允許存取","步驟 1：跳出 App 既有的相片權限流程（不會有新的 Reel Creator 畫面）
+步驟 2：Recents 顯示相片，且可以選取",P2,R-044,手機設定由執行過程自行更改並還原（AGENTS.md，Phone settings for fixtures）。,新增,新資料表
+TC-036,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的 Add Media 已開啟，已選兩張照片，且該範本提供 Language 與 Aspect Ratio","1. 點 ‹
+2. 再點一次「Use」","步驟 1：顯示同一個範本的範本預覽（Q-6）
+步驟 2：開啟 Add Media，並記錄那兩張照片是否仍為選取狀態",P2,R-052,,新增,新資料表
+TC-037,Add Media · 照片範圍,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的 Add Media 已開啟，且該範本提供 Language 與 Aspect Ratio","1. 點右上角的相機圖示
+2. 不拍照，直接關閉相機
+3. 點「Photo」旁的篩選（滑桿）按鈕
+4. 關閉篩選
+5. 點「Recents」▾
+6. 關閉相簿清單
+7. 點「My Cloud」","步驟 1–4：各自開啟既有的 Media Room 控制項（相機、篩選），關閉後回到 Add Media，且沒有選取任何照片（Q-6）
+步驟 5：開啟相簿清單
+步驟 7：My Cloud 只列出它的照片",P3,"R-041, R-053",My Cloud 可能需要連公司 Wi-Fi（KP-034，iOS）。,新增,新資料表
+TC-038,預覽頁,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁已開啟，已有六張照片（TC-029），且該範本提供 Language 與 Aspect Ratio",看整個預覽頁,"頂端列有 ‹、點數餘額標籤、「?」和 Recent Task 圖示
+其下是：範本圖片、範本名稱，以及帶圖示的「2-10 Photos」·「0:18」（是一張圖片卡，不是大的播放中影片，Q-16）
+「Your media」，右側有計數「6/10」
+第一格是 ＋ 格，接著是六張照片，每張都有 ✕，沒有順序編號
+沒有 Auto Arrange、拖曳把手或輸出長度控制項
+設定卡顯示「Language」「English」▾ 和「Aspect Ratio」「9:16」▾
+底部是「Generate」，帶點數圖示和價格（Design 為「XX」，Q-18）",P1,"R-054, R-055, R-057, R-065, R-068, R-069",照片範本上的 Language：Design 26.11 在範本有文字時才顯示，PM 說照片範本沒有文字（Q-16）。,新增,新資料表
+TC-039,預覽頁,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁已開啟，已有六張照片，且該範本提供 Language 與 Aspect Ratio","1. 點第二張照片
+2. 長按第二張照片，拖到第五張上","步驟 1：沒有任何反應（不會開啟檢視器，也不會選取）
+步驟 2：照片不會移動，順序維持不變",P2,R-057,,新增,新資料表
+TC-040,預覽頁,"1. PowerDirector 已用測試帳號登入，連 Stage 伺服器，App 語言為英文
+2. 相簿至少有 12 張照片（主題各不同）和幾部影片
+3. 照片數量為範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁已開啟，已有六張照片，且該範本提供 Language 與 Aspect Ratio","1. 點 ＋ 格
+2. 看 Add Media
+3. 再選兩張照片
+4. 點「Next」","步驟 1：開啟 Add Media
+步驟 2：那六張照片仍為選取狀態，面板顯示「(6/10)」（Q-12）
+步驟 4：預覽頁顯示八張照片，計數為「8/10」",P1,R-056,Design 26.11 為 ＋ 格，PM 2026-10-30 為右上角的切換圖示（Q-12，需在手機上確認）。PM：選擇器會保留已選的照片，Design 沒有提到。,新增,新資料表
+TC-041,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入六張相片",點其中一張相片的 ✕,"該相片被移除，計數顯示「5/10」
+「Generate」維持可按，也不會跳出提示訊息",P1,R-059,,新增,新資料表
+TC-042,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 相簿內至少有 12 張相片（不同主題）和幾部影片
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入兩張相片","1. 點其中一張相片的 ✕
+2. 點「Generate」
+3. 點 ＋ 格，再選一張相片並點「Next」","步驟 1：該相片被刪除，跳出提示「At least 2 photos are required.」，計數「1/10」變紅，「Generate」變成不能按
+步驟 2：不會生成任何東西，也不會扣點數
+步驟 3：計數顯示「2/10」並恢復正常顏色，「Generate」又可以按",P1,R-060,Design 26.11 的提示訊息加紅色計數，比 PM 在媒體下方顯示「Add N more」的做法新，以 Design 為準（Q-13，需在裝置上確認）。,新增,新資料表
+TC-043,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，只剩一張相片（TC-042 步驟 1 之後）",點最後一張相片的 ✕,"記錄該相片是否被刪除，以及畫面顯示什麼（提示訊息文字、計數、「Generate」）
+假設（PM，Q-14）：最後一張相片不會被刪除，並跳出提示訊息",P2,R-061,PM 提議的提示為「At least 1 photo is required.」；Design 沒有提到刪除最後一張的情況（Q-14）。,新增,新資料表
+TC-044,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 相簿內至少有 12 張相片（不同主題）和幾部影片
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入八張相片","1. 點 ＋ 加入相片直到 10 張，點「Next」
+2. 點 ＋ 格
+3. 點其中一張相片的 ✕
+4. 點 ＋ 格","步驟 1：計數顯示「10/10」，＋ 格看起來是停用的（變淡）
+步驟 2：跳出提示「Up to 10 photos for this template.」，Add Media 不會開啟
+步驟 3：計數顯示「9/10」，＋ 格恢復正常外觀
+步驟 4：開啟 Add Media",P2,R-063,,新增,新資料表
+TC-045,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 相簿內至少有 12 張相片（不同主題）和幾部影片
+3. 單張相片範本（標籤「1 Photo」；Design 範例「Micro Cinema」，0:08）的預覽頁，已放入一張相片（TC-026）","1. 查看預覽頁
+2. 點相片上的 ✕
+3. 點選另一張相片","步驟 1：「Your media」顯示「1/1」，有那張相片，沒有 ＋ 格
+步驟 1：設定卡片只有「Aspect Ratio」（範例沒有文字，所以沒有 Language）
+步驟 2：開啟 Add Media 重新選擇
+步驟 3：預覽頁顯示新的相片，計數「1/1」",P1,"R-055, R-062, R-065",,新增,新資料表
+TC-046,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入六張相片","1. 點 ‹
+2. 查看 Add Media","步驟 1：開啟 Add Media
+步驟 2：沒有任何相片被選取，面板顯示「(0/10)」（Design 26.11：返回後不保留選取內容，Q-15）",P2,R-064,PM 的做法是從切換圖示開啟選擇器時保留選取內容（Q-15，需在裝置上確認）。,新增,新資料表
+TC-047,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio","1. 點「Language」旁的「English」▾
+2. 滑動選單
+3. 點「Traditional Chinese」
+4. 再次開啟選單，點選單外的地方","步驟 1：選單從欄位向上展開（不是底部面板），目前的語言「English」有打勾
+步驟 2：語言超過六種時選單可以滑動（記錄語言清單，Q-17）
+步驟 3：選單關閉，欄位顯示「Traditional Chinese」
+步驟 4：選單關閉，欄位維持不變",P1,R-066,Design 的下拉選單比 PM 的底部面板新，以 Design 為準（Q-16）。,新增,新資料表
+TC-048,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio","1. 點「Aspect Ratio」旁的「9:16」▾
+2. 點「16:9」
+3. 再次開啟選單，點選單外的地方","步驟 1：向上展開一個小選單，只有「9:16」和「16:9」，目前的選項有打勾（不是面板，也不是分段切換）
+步驟 2：欄位顯示「16:9」
+步驟 3：選單關閉，欄位維持不變",P1,R-067,,新增,新資料表
+TC-049,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 若 CMS 有的話，一個沒有 Language 也沒有 Aspect Ratio 的相片範本",放入足夠的相片後開啟它的預覽頁,不會顯示設定卡片：「Your media」下面直接是「Generate」,P3,R-065,Design「沒有設定項」。若沒有這樣的範本：Blocked（test-data）。,新增,新資料表
+TC-050,預覽頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 若 CMS 有的話，一個長寬比固定（沒有 Aspect Ratio 列）的相片範本","1. 放入足夠的相片後開啟它的預覽頁，查看設定卡片
+2. 生成並開啟結果（若 TC-052 已做，沿用該筆訂單）","步驟 1：沒有「Aspect Ratio」列
+步驟 2：記錄結果的長寬比（範本預設值）",P3,"R-065, R-071",若沒有這樣的範本：Blocked（test-data）。,新增,新資料表
+TC-051,預覽頁,"1. PowerDirector 已登入，App 語言為繁體中文（列結束後要還原）
+2. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio",查看 Language 欄位,Language 欄位不用選就顯示繁體中文（用 App 語言清單中的寫法）,P2,R-070,,新增,新資料表
+TC-052,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 點數足夠生成一次，並已讀取餘額
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入六張相片
+4. Language「English」，Aspect Ratio「9:16」","1. 記下「Generate」上的價格
+2. 點「Generate」
+3. 等任務完成後，用「View」開啟","步驟 2：立刻開啟 Recent Task (Reel Creator)，出現新任務「Processing...」
+步驟 2：沒有提示訊息，沒有載入頁，也沒有「View later」、「Create another one」或「We'll let you know when it's ready!」
+步驟 2：餘額剛好少了步驟 1 的價格，而且只扣一次（Mine › Credits › Details 只有一筆扣款）
+步驟 3：結果是 9:16 的影片，長度與範本相同（0:18），文字和旁白（若有）為英文",P1,"R-058, R-071, R-072, R-073",組合 Language=English · Aspect Ratio=9:16。點數數字為準。,新增,新資料表
+TC-053,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 點數足夠生成一次，並已讀取餘額
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入六張相片
+4. Language「English」，Aspect Ratio「16:9」","1. 記下「Generate」上的價格
+2. 點「Generate」
+3. 等任務完成後，用「View」開啟","步驟 2：開啟 Recent Task 並出現新任務，餘額只少了一次價格
+步驟 3：結果是 16:9 的影片，長度與範本相同（0:18），文字和旁白（若有）為英文",P1,"R-071, R-073",組合 Language=English · Aspect Ratio=16:9。點數數字為準。,新增,新資料表
+TC-054,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 點數足夠生成一次，並已讀取餘額
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入六張相片
+4. Language「Traditional Chinese」，Aspect Ratio「9:16」","1. 記下「Generate」上的價格
+2. 點「Generate」
+3. 等任務完成後，用「View」開啟","步驟 2：開啟 Recent Task 並出現新任務，餘額只少了一次價格
+步驟 3：結果是 9:16 的影片，長度與範本相同（0:18），文字和旁白（若有）為繁體中文",P1,"R-071, R-073",組合 Language=Traditional Chinese · Aspect Ratio=9:16。點數數字為準。,新增,新資料表
+TC-055,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 點數足夠生成一次，並已讀取餘額
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入六張相片
+4. Language「Traditional Chinese」，Aspect Ratio「16:9」","1. 記下「Generate」上的價格
+2. 點「Generate」
+3. 等任務完成後，用「View」開啟","步驟 2：開啟 Recent Task 並出現新任務，餘額只少了一次價格
+步驟 3：結果是 16:9 的影片，長度與範本相同（0:18），文字和旁白（若有）為繁體中文",P2,"R-071, R-073",組合 Language=Traditional Chinese · Aspect Ratio=16:9。點數數字為準。,新增,新資料表
+TC-056,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 點數足夠生成一次，並已讀取餘額
+3. 單張相片範本（標籤「1 Photo」；Design 範例「Micro Cinema」，0:08）的預覽頁，已放入一張相片
+4. Aspect Ratio「9:16」","1. 記下「Generate」上的價格
+2. 點「Generate」
+3. 等任務完成後，用「View」開啟","步驟 2：開啟 Recent Task 並出現新任務「Processing...」，餘額只少了一次價格
+步驟 3：結果是 9:16 的影片，長度與範本相同（Design 範例 0:08），內容由那一張相片製作",P1,"R-071, R-072, R-073",1 Photo 範本，Aspect Ratio=9:16。,新增,新資料表
+TC-057,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 點數足夠生成一次，並已讀取餘額
+3. 單張相片範本（標籤「1 Photo」；Design 範例「Micro Cinema」，0:08）的預覽頁，已放入一張相片
+4. Aspect Ratio「16:9」","1. 記下「Generate」上的價格
+2. 點「Generate」
+3. 等任務完成後，用「View」開啟","步驟 2：開啟 Recent Task 並出現新任務「Processing...」，餘額只少了一次價格
+步驟 3：結果是 16:9 的影片，長度與範本相同（Design 範例 0:08），內容由那一張相片製作",P2,"R-071, R-072, R-073",1 Photo 範本，Aspect Ratio=16:9。,新增,新資料表
+TC-058,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 點數足夠生成一次
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入十張明顯不同的相片（記下每一張）
+4. 開啟螢幕錄影","1. 點「Generate」
+2. 用「View」開啟完成的任務
+3. 播放完整的結果","步驟 3：十張相片在結果中至少各出現一次（AI 會用到全部）
+步驟 3：記錄它們出現的順序（由 AI 決定）",P2,R-058,隱藏條款（pass 9）：透過結果錄影來觀察。,新增,新資料表
+TC-059,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 點數餘額低於範本價格（需要：低點數帳號；可在前面的列花掉點數，或使用點數很少的帳號）
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入六張相片",點「Generate」,"開啟點數頁（My Credits，有「Buy More」）
+過程中不會出現免費試用的提示
+不會建立任務，也不會扣點數",P1,"R-074, R-101",每日免費點數可能讓餘額變多（KP-041）：在操作前先讀取餘額。,新增,新資料表
+TC-060,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 因點數不足，從「Generate」開啟了點數頁（TC-059）
+3. 按「Generate」之前，已設定 Language「Traditional Chinese」與 Aspect Ratio「16:9」","1. 購買點數屬於商店購買：iOS 上先擱置（需要：purchase；測試購買只能在 Google Play 測試頁面進行，產品規則）
+2. 查看購買後的畫面","步驟 2：回到預覽頁，點數標籤顯示新的餘額
+步驟 2：六張相片、「Traditional Chinese」和「16:9」都保留",P1,R-075,iOS：Blocked（needs: purchase），除非使用者解除產品規則。,新增,新資料表
+TC-061,生成與點數,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 因點數不足，從「Generate」開啟了點數頁",不購買，在點數頁點 ‹,"回到預覽頁，相片和設定都保留（Q-6）
+沒有建立任何任務",P2,R-076,,新增,新資料表
+TC-062,Recent Task,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. TC-052 剛點過「Generate」","1. 查看 Recent Task
+2. 停在該頁面直到任務完成，每分鐘看一次卡片","步驟 1：標題顯示「Reel Creator」，有「Select」，以及提示「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」
+步驟 1：新卡片有縮圖、日期、範本名稱、長度「00:18」、「Processing...」和「N minutes left ...」
+步驟 2：卡片變成「Downloading...」，接著顯示「View」
+步驟 2：沒有任何一次等待超過 10 秒卻沒有動態指示",P1,"R-077, R-078, R-083",卡片名稱：Design 用範本名稱，PM 用「Template Name 01」；請記錄（KP-125，Android 的名稱帶有計數）。,新增,新資料表
+TC-063,Recent Task,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. Recent Task 中有一個任務「Processing...」","1. 點 PowerDirector 的 Home 分頁，開啟其他工具
+2. 1 分鐘後進入 AI Magic › My Artwork › 「Reel Creator」","步驟 2：Recent Task 顯示同一個任務，仍在處理中或已完成，沒有遺失
+步驟 2：沒有多出任務，也沒有第二次扣款",P1,R-080,,新增,新資料表
+TC-064,Recent Task,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. Recent Task 中有一個任務「Processing...」","1. 從 App 切換器關閉 PowerDirector
+2. 等 2 分鐘後再重新開啟
+3. 開啟 Recent Task (Reel Creator)",步驟 3：任務還在，並且繼續完成（在雲端生成）,P2,R-080,,新增,新資料表
+TC-065,Recent Task,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. Recent Task 中有一個任務「Processing...」","1. 關閉 Wi-Fi 與行動數據，並讓 Recent Task 維持開啟直到卡片改變（最久 5 分鐘）
+2. 開啟 Wi-Fi
+3. 點「Retry」
+4. 出現「View」時點它","步驟 1：卡片顯示「Retry」（網路錯誤）
+步驟 3：卡片回到處理中或下載中
+步驟 4：完整的結果開啟並可播放
+步驟 1–4：沒有第二次扣款",P2,R-081,Retry 與 View Details 依 Card/RecentTask 規範（未開啟，Q-22）。先前看過的卡片狀態：KP-056（iOS）、KP-061。,新增,新資料表
+TC-066,Recent Task,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 一張會被審核擋下的相片（需要：RD 提供的審核測試素材）
+3. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，放入那張相片和另一張
+4. 已讀取餘額","1. 點「Generate」，等卡片改變
+2. 點「View Details」
+3. 讀取餘額以及 Mine › Credits › Details","步驟 1：卡片顯示「View Details」
+步驟 2：開啟審核說明
+步驟 3：價格已退還（有一筆與扣款相符的退款紀錄，KP-007）",P2,R-082,等 RD 提供會被擋下的測試素材前先擱置：Blocked（test-data）。退款可能較晚入帳（KP-174）：提 bug 前再讀一次帳目。,新增,新資料表
+TC-067,Recent Task,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. Recent Task 中有一個已完成、顯示「View」的任務",點「View」,開啟結果頁，顯示該支 reel,P1,R-079,,新增,新資料表
+TC-068,Recent Task,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. Recent Task 中有兩個已完成的任務","1. 點「Select」
+2. 點其中一個任務
+3. 不刪除，離開選取模式（Cancel / ‹）
+4. 點右上角的首頁圖示","步驟 1：頁面進入選取模式（Q-6）
+步驟 2：該任務被標示為已選取
+步驟 3：兩個任務都還在
+步驟 4：記錄它會前往哪裡（假設：Reel Creator Home，Q-6）",P3,R-084,,新增,新資料表
+TC-069,完成通知,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 剛開始一個任務（TC-053）
+3. PowerDirector 在前景，停在 Launcher","1. 停在 Launcher 等任務完成
+2. 點通知上的「View」","步驟 1：跳出 App 內通知，有 Reel Creator 圖示和「Good news! Your Reel Creator task has been completed. Tap here to view your results.」、「Close」與「View」
+步驟 1：記錄通知是在伺服器完成時出現，還是下載完成後才出現（KP-061，Q-23）
+步驟 2：開啟該任務的結果頁",P1,"R-085, R-100",先前在編輯器看過的橫幅：KP-055。,新增,新資料表
+TC-070,完成通知,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 剛開始一個任務
+3. PowerDirector 在前景，停在 Launcher","1. 等完成通知出現
+2. 點「Close」","步驟 2：通知消失，仍停留在 Launcher
+步驟 2：該任務在 Recent Task 中顯示「View」",P2,R-086,,新增,新資料表
+TC-071,完成通知,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 已允許 PowerDirector 的通知
+3. 剛開始一個任務","1. 讓 PowerDirector 退到背景（回主畫面）
+2. 等推播通知
+3. 點該通知","步驟 2：收到 Reel Creator 任務的推播通知
+步驟 3：PowerDirector 開啟並進入該任務的結果頁",P1,R-087,,新增,新資料表
+TC-072,結果頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 已開啟 TC-052 的結果頁","1. 把結果看到最後
+2. 查看頁面","步驟 1：播放一支影片（已合併），9:16，長度 0:18
+步驟 2：「Share to」，有「Shorts」、「Youtube」、「TikTok」、「IG Reels」、「Instagram」
+步驟 2：「Quick actions」，有「Save」、「Full Edit」、「Add Text」、「Edit Music」
+步驟 2：右上角有意見回饋圖示",P1,"R-088, R-089, R-095",,新增,新資料表
+TC-073,結果頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 已開啟結果頁","1. 點「Save」
+2. 開啟手機的相簿","步驟 1：顯示儲存完成的確認
+步驟 2：相簿中有這支 reel，可播放，長度和長寬比相同",P1,R-090,,新增,新資料表
+TC-074,結果頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 已開啟結果頁",點「Full Edit」,開啟編輯器，這支 reel 在時間軸上,P2,R-091,,新增,新資料表
+TC-075,結果頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 已開啟結果頁","1. 點「Add Text」
+2. 回到結果頁
+3. 點「Edit Music」
+4. 回到結果頁","步驟 1：在這支 reel 上開啟文字（標題）工具
+步驟 3：在這支 reel 上開啟音樂工具
+步驟 2 與 4：回到結果頁，內容沒有變動",P2,R-092,,新增,新資料表
+TC-076,結果頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 已開啟結果頁","1. 點「Shorts」再返回
+2. 點「Youtube」再返回
+3. 點「TikTok」再返回
+4. 點「IG Reels」再返回
+5. 點「Instagram」再返回",步驟 1–5：每個都會帶著這支 reel 開啟該 App 的分享畫面（App 未安裝時則開啟商店頁面），在該處確認之前不會發佈任何內容,P2,R-093,不要發佈：每個 App 都要退出。,新增,新資料表
+TC-077,結果頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 1 Photo 任務（TC-056）的結果頁",查看頁面,版面與範圍範本的結果頁相同：一支影片、「Share to」、「Quick actions」和意見回饋圖示,P2,R-088,,新增,新資料表
+TC-078,結果頁,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 從 Recent Task 開啟的結果頁",點 ‹,顯示 Recent Task (Reel Creator)（Q-6）,P2,R-096,,新增,新資料表
+TC-079,Send Feedback,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 已開啟結果頁","1. 點右上角的意見回饋圖示
+2. 查看表單
+3. 不按「Submit」，直接關閉表單","步驟 1：「Send Feedback」開啟，停在「AI Issues」分頁（分頁有「General」、「AI Issues」、「Order Problems」）
+步驟 2：「AI Feature Name*」已填入「Reel Creator」
+步驟 2：「Attach Screenshots (Images)」下已附上結果畫面的截圖
+步驟 2：顯示「Contact Information*」、「What is the issue?*」和「What Prompt did you use?」，以及「Submit」
+步驟 3：回到結果頁",P2,"R-094, R-097",不要按「Submit」：它會把真實的意見回饋送給 CyberLink。,新增,新資料表
+TC-080,效能,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. Wi-Fi 穩定
+3. 點數足夠生成五次
+4. 照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18）的預覽頁，有 Language 與 Aspect Ratio，已放入六張相片","1. 用同樣的相片連續生成五次
+2. 每個任務都記下從「Generate」到上傳結束（log）的時間，以及從上傳結束到「View」的時間","步驟 2：五次的平均處理時間少於 5 分鐘（KP-140）
+步驟 2：每次的上傳與處理時間都有記錄",P2,R-098,KP-141：跑五次，以平均值判定。相片上傳沒有影片長度限制（KP-139）：只記錄。,新增,新資料表
+TC-081,效能,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. TC-052 與 TC-056 的任務已完成",比對每個範本在範本預覽、Add Media、預覽頁、Recent Task 和結果頁的名稱、標籤與長度,"每個畫面上的名稱都相同
+標籤的數量範圍和 Add Media 實際限制的一致
+標籤上的長度就是結果的長度（0:18、0:08）",P3,R-099,,新增,新資料表
+TC-082,入口 › AI Magic 分頁 › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 這支手機已進入過 Reel Creator（Demo 頁看過了）
+3. 提示已看過","1. 點「AI Magic」分頁
+2. 點「AI Creation」下的「Reel Creator」卡片
+3. 查看進入的畫面
+4. 點 ‹","步驟 2：卡片顯示「Reel Creator」（已改名），並直接開啟 Reel Creator Home（Demo 已看過）
+步驟 3：沒有帶入任何東西（沒有相片，也沒有選定範本）
+步驟 4：回到 AI Magic 分頁",P2,R-003,Design Entry Points：AI Creation 卡片「同 Launcher」。,新增,新資料表
+TC-083,入口 › AI Magic 分頁 › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 這支手機已進入過 Reel Creator（Demo 頁看過了）
+3. 透過「AI Magic」分頁 › 「AI Creation」下的「Reel Creator」卡片開啟 Reel Creator Home
+4. 相簿內至少有 12 張相片（不同主題）和幾部影片","1. 點「?」，用 ✕ 關閉 Demo
+2. 開啟照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18），有 Language 與 Aspect Ratio
+3. 點影片兩下、拖曳時間軸、點音量圖示兩下
+4. 點「Use」，選兩張相片，點「Next」
+5. 點 ＋，加入一張相片，點「Next」，點其中一張相片的 ✕
+6. 開啟 Language 與 Aspect Ratio 選單，各選一個值",步驟 1–6：每個控制項的反應都和 Launcher 入口相同（TC-013 – TC-048），沒有錯誤、當機、凍結或空白畫面,P2,R-003,Design Entry Points：AI Creation 卡片「同 Launcher」。UI 檢查清單：主要列的控制項（control-trace.json）。,新增,新資料表
+TC-084,入口 › AI Magic 分頁 › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 透過「AI Magic」分頁 › 「AI Creation」下的「Reel Creator」卡片進入預覽頁，已放入三張相片
+3. 點數足夠生成一次","1. 點「Generate」
+2. 等「View」出現後點它
+3. 一直點 ‹ 直到離開 Reel Creator","步驟 1：開啟 Recent Task 並出現該任務，價格只扣一次
+步驟 2：結果可播放
+步驟 3：回到 AI Magic 分頁
+步驟 3：這支 reel 也在 AI Magic › My Artwork › 「Reel Creator」中",P2,R-003,Design Entry Points：AI Creation 卡片「同 Launcher」。,新增,新資料表
+TC-085,入口 › My Artwork › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 至少有五個 Reel Creator 任務，其中一個已完成","1. 點「AI Magic」分頁 › 「My Artwork」
+2. 查看「Reel Creator」這一排
+3. 點這一排
+4. 點已完成任務的「View」
+5. 點 ‹ 兩次","步驟 2：最近任務區塊名稱為「Reel Creator」（不是 Cinematic Reel Creator），有縮圖，其餘任務以「+ N」卡片表示
+步驟 3：開啟 Recent Task (Reel Creator)
+步驟 4：開啟結果
+步驟 5：回到 My Artwork",P1,R-004,Design Entry Points：「Reel Creator 一排縮圖 → Recent Task」。,新增,新資料表
+TC-086,入口 › 編輯器 › Global Toolbar › AI Magic › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 這支手機已進入過 Reel Creator（Demo 頁看過了）
+3. 提示已看過","1. 在編輯器開啟一個專案，不選取任何東西
+2. 點 Global Toolbar 的「AI Magic」
+3. 點「Reel Creator」（面板上仍寫「Cinematic Reel Creator」）
+4. 查看進入的畫面
+5. 點 ‹","步驟 3：直接開啟 Reel Creator Home（Q-21）
+步驟 4：沒有從專案帶入任何東西
+步驟 5：回到編輯器，專案沒有變動（KP-112）",P2,R-005,Toolbar 表 2026/11 Auto Reframe，Global › AI Magic (7/E)，KP-107。只有面板這個入口（Q-21）。,新增,新資料表
+TC-087,入口 › 編輯器 › Global Toolbar › AI Magic › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言為英文
+2. 這支手機已進入過 Reel Creator（Demo 頁看過了）
+3. 透過在編輯器開啟專案且不選取任何東西 › Global Toolbar 的「AI Magic」 › 「Reel Creator」（面板上仍寫「Cinematic Reel Creator」）開啟 Reel Creator Home
+4. 相簿內至少有 12 張相片（不同主題）和幾部影片","1. 點「?」，用 ✕ 關閉 Demo
+2. 開啟照片數量範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18），有 Language 與 Aspect Ratio
+3. 點影片兩下、拖曳時間軸、點音量圖示兩下
+4. 點「Use」，選兩張相片，點「Next」
+5. 點 ＋，加入一張相片，點「Next」，點其中一張相片的 ✕
+6. 開啟 Language 與 Aspect Ratio 選單，各選一個值",步驟 1–6：每個控制項的反應都和 Launcher 入口相同（TC-013 – TC-048），沒有錯誤、當機、凍結或空白畫面,P2,R-005,Toolbar 表 2026/11 Auto Reframe，Global › AI Magic (7/E)，KP-107。只有面板這個入口（Q-21）。UI 檢查清單：主要列的控制項（control-trace.json）。,新增,新資料表
+TC-088,入口 › 編輯器 › Global Toolbar › AI Magic › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為英文
+2. 已透過在編輯器開啟專案（不選取任何素材） › Global Toolbar 的「AI Magic」 › 「Reel Creator」（選單上仍寫「Cinematic Reel Creator」）進入預覽頁，並放入三張相片
+3. 點數足夠產生一次","1. 點「Generate」
+2. 等「View」出現後點它
+3. 一直點 ‹ 直到離開 Reel Creator","步驟 1：開啟 Recent Task 並顯示該任務，且只扣一次點數
+步驟 2：播放結果
+步驟 3：回到編輯器，專案沒有變動（KP-112）
+步驟 3：該影片也出現在 AI Magic › My Artwork › 「Reel Creator」",P2,R-005,Toolbar 表 2026/11 Auto Reframe，Global › AI Magic（7/E），KP-107。僅出現在表上的入口（Q-21）。,新增,新資料表
+TC-089,入口 › 編輯器 › Photo Toolbar › Effects › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為英文
+2. 此手機之前已進入過 Reel Creator（Demo 頁看過了）
+3. 已看過提示","1. 開啟專案，選取主軌上的一張相片
+2. 點「Effects」
+3. 點「Reel Creator」（選單上仍寫「Cinematic Reel Creator」）
+4. 看進入後的畫面
+5. 點 ‹","步驟 3：直接開啟 Reel Creator Home（Q-21）
+步驟 4：選取的相片不會被帶進來
+步驟 5：回到編輯器，該相片仍維持選取且沒有變動",P2,R-006,Toolbar 表，Photo › Effects（7/E），KP-107。僅出現在表上的入口（Q-21）。,新增,新資料表
+TC-090,入口 › 編輯器 › Photo Toolbar › Effects › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為英文
+2. 此手機之前已進入過 Reel Creator（Demo 頁看過了）
+3. 已透過開啟專案並選取主軌上的一張相片 › 「Effects」 › 「Reel Creator」（選單上仍寫「Cinematic Reel Creator」）開啟 Reel Creator Home
+4. 相簿裡至少有 12 張相片（不同主題）和幾支影片","1. 點「?」，用 ✕ 關閉 Demo
+2. 開啟相片張數範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18），且該範本有 Language 與 Aspect Ratio 選項
+3. 點影片兩次、拖曳時間軸、點音量圖示兩次
+4. 點「Use」，選兩張相片，點「Next」
+5. 點 ＋，加入一張相片，點「Next」，點其中一張相片上的 ✕
+6. 開啟 Language 與 Aspect Ratio 選單，各選一個值",步驟 1–6：每個控制項的反應都和 Launcher 入口相同（TC-013 – TC-048），沒有錯誤、當機、卡住或空白畫面,P2,R-006,Toolbar 表，Photo › Effects（7/E），KP-107。僅出現在表上的入口（Q-21）。 UI 檢查清單：主要列的控制項（control-trace.json）。,新增,新資料表
+TC-091,入口 › 編輯器 › Photo Toolbar › Effects › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為英文
+2. 已透過開啟專案並選取主軌上的一張相片 › 「Effects」 › 「Reel Creator」（選單上仍寫「Cinematic Reel Creator」）進入預覽頁，並放入三張相片
+3. 點數足夠產生一次","1. 點「Generate」
+2. 等「View」出現後點它
+3. 一直點 ‹ 直到離開 Reel Creator","步驟 1：開啟 Recent Task 並顯示該任務，且只扣一次點數
+步驟 2：播放結果
+步驟 3：回到編輯器，該相片仍維持選取且沒有變動
+步驟 3：該影片也出現在 AI Magic › My Artwork › 「Reel Creator」",P2,R-006,Toolbar 表，Photo › Effects（7/E），KP-107。僅出現在表上的入口（Q-21）。,新增,新資料表
+TC-092,入口 › 編輯器 › PIP Photo Toolbar › Effects › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為英文
+2. 此手機之前已進入過 Reel Creator（Demo 頁看過了）
+3. 已看過提示","1. 開啟專案，選取一張疊加相片
+2. 點「Effects」
+3. 點「Reel Creator」（選單上仍寫「Cinematic Reel Creator」）
+4. 看進入後的畫面
+5. 點 ‹","步驟 3：直接開啟 Reel Creator Home（Q-21）
+步驟 4：選取的疊加相片不會被帶進來
+步驟 5：回到編輯器，該疊加相片仍維持選取且沒有變動",P2,R-007,Toolbar 表，PIP Photo › Effects（7/E），KP-107。僅出現在表上的入口（Q-21）。,新增,新資料表
+TC-093,入口 › 編輯器 › PIP Photo Toolbar › Effects › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為英文
+2. 此手機之前已進入過 Reel Creator（Demo 頁看過了）
+3. 已透過開啟專案並選取一張疊加相片 › 「Effects」 › 「Reel Creator」（選單上仍寫「Cinematic Reel Creator」）開啟 Reel Creator Home
+4. 相簿裡至少有 12 張相片（不同主題）和幾支影片","1. 點「?」，用 ✕ 關閉 Demo
+2. 開啟相片張數範圍的範本（標籤「2-10 Photos」；Design 範例「Doodle-Vibes」，0:18），且該範本有 Language 與 Aspect Ratio 選項
+3. 點影片兩次、拖曳時間軸、點音量圖示兩次
+4. 點「Use」，選兩張相片，點「Next」
+5. 點 ＋，加入一張相片，點「Next」，點其中一張相片上的 ✕
+6. 開啟 Language 與 Aspect Ratio 選單，各選一個值",步驟 1–6：每個控制項的反應都和 Launcher 入口相同（TC-013 – TC-048），沒有錯誤、當機、卡住或空白畫面,P2,R-007,Toolbar 表，PIP Photo › Effects（7/E），KP-107。僅出現在表上的入口（Q-21）。 UI 檢查清單：主要列的控制項（control-trace.json）。,新增,新資料表
+TC-094,入口 › 編輯器 › PIP Photo Toolbar › Effects › Reel Creator,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為英文
+2. 已透過開啟專案並選取一張疊加相片 › 「Effects」 › 「Reel Creator」（選單上仍寫「Cinematic Reel Creator」）進入預覽頁，並放入三張相片
+3. 點數足夠產生一次","1. 點「Generate」
+2. 等「View」出現後點它
+3. 一直點 ‹ 直到離開 Reel Creator","步驟 1：開啟 Recent Task 並顯示該任務，且只扣一次點數
+步驟 2：播放結果
+步驟 3：回到編輯器，該疊加相片仍維持選取且沒有變動
+步驟 3：該影片也出現在 AI Magic › My Artwork › 「Reel Creator」",P2,R-007,Toolbar 表，PIP Photo › Effects（7/E），KP-107。僅出現在表上的入口（Q-21）。,新增,新資料表
+TC-095,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為繁體中文（執行：launch --lang zh-Hant-TW）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示繁體中文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI CHT。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-096,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為簡體中文（執行：launch --lang zh-Hans-CN）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示簡體中文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI CHS。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-097,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為日文（執行：launch --lang ja-JP）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示日文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI JPN。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-098,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為西班牙文（執行：launch --lang es-ES）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示西班牙文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI ESP。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-099,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為韓文（執行：launch --lang ko-KR）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示韓文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI KOR。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-100,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為德文（執行：launch --lang de-DE）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示德文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI DEU。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-101,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為法文（執行：launch --lang fr-FR）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示法文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI FRA。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-102,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為義大利文（執行：launch --lang it-IT）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示義大利文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI ITA。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-103,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為俄文（執行：launch --lang ru-RU）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示俄文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI RUS。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-104,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為葡萄牙文（巴西）（執行：launch --lang pt-BR）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示葡萄牙文（巴西）：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI PTB。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-105,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為荷蘭文（執行：launch --lang nl-NL）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示荷蘭文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI NLD。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-106,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為印尼文（執行：launch --lang id-ID）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示印尼文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI IND。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-107,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為泰文（執行：launch --lang th-TH）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示泰文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI THA。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-108,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為馬來文（執行：launch --lang ms-MY）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示馬來文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI MAY。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-109,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為印地文（執行：launch --lang hi-IN）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示印地文：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI HIN。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-110,MUI 多國語系,"1. PowerDirector 以測試帳號登入，Stage 伺服器，App 語言設為西班牙文（墨西哥）（執行：launch --lang es-MX）
+2. Recent Task 裡已有完成、失敗和處理中的 Reel Creator 任務（不再產生新的）
+3. 語言區塊測完後把語言改回英文","1. 走過各列會到的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、卡片狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每個字串都顯示西班牙文（墨西哥）：沒有殘留英文、key 名稱或預留字串（範本名稱與說明是 CMS 文字：記錄它們的語言）
+2. 沒有字串被截斷、裁切、重疊，或把控制項擠出框外
+3. 檢查長字串：Add Media 面板「Select 2–10 photos (n/10)」、兩則提示訊息、Recent Task 通知與完成通知",P3,"R-100, R-101",MUI ESM。翻譯與截斷一起檢查（不需要 .ipa）。完成通知需要有任務完成才看得到：若沒有任務完成，就列在「Not added」下，不納入這次走查。,新增,新資料表
+TC-111,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為阿拉伯文（執行：launch --lang ar-SA）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以阿拉伯文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知
+4. 版面維持英文版的順序；每個標籤內的文字由右往左排列（KP-151）",P3,"R-100, R-101",MUI ARA。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-112,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為越南文（執行：launch --lang vi-VN）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以越南文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知",P3,"R-100, R-101",MUI VIT。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-113,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為波蘭文（執行：launch --lang pl-PL）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以波蘭文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知",P3,"R-100, R-101",MUI PLK。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-114,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為土耳其文（執行：launch --lang tr-TR）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以土耳其文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知",P3,"R-100, R-101",MUI TRK。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-115,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為波斯文（執行：launch --lang fa-IR）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以波斯文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知
+4. 版面維持英文版的順序；每個標籤內的文字由右往左排列（KP-151）",P3,"R-100, R-101",MUI FAR。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-116,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為希伯來文（執行：launch --lang he-IL）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以希伯來文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知
+4. 版面維持英文版的順序；每個標籤內的文字由右往左排列（KP-151）",P3,"R-100, R-101",MUI HEB。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-117,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為瑞典文（執行：launch --lang sv-SE）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以瑞典文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知",P3,"R-100, R-101",MUI SVE。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-118,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為丹麥文（執行：launch --lang da-DK）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以丹麥文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知",P3,"R-100, R-101",MUI DAN。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-119,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為挪威文（書面挪威語）（執行：launch --lang nb-NO）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以挪威文（書面挪威語）顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知",P3,"R-100, R-101",MUI NOR。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表
+TC-120,MUI 多國語系,"1. 以測試帳號登入 PowerDirector，連到 Stage 伺服器，App 語言設為烏克蘭文（執行：launch --lang uk-UA）
+2. Recent Task 裡已有已完成、失敗和處理中的 Reel Creator 任務（不要新增生成）
+3. 語言區塊測完後，把語言改回英文","1. 逐一走過各列會經過的畫面：Launcher 捷徑、AI Magic 卡片、My Artwork 列、Demo 頁、Home、範本預覽（提示、資訊列、「… More」）、Add Media（面板、提示訊息）、預覽頁（計數、提示訊息、Language 與 Aspect Ratio 選單、Generate）、點數頁、Recent Task（通知、任務卡狀態）、完成通知、結果頁、Send Feedback
+2. 讀取各畫面的文字，每個畫面截一張圖","1. 此功能的每一個字串都以烏克蘭文顯示：沒有殘留英文、key 名稱或預留位置（範本名稱與說明是 CMS 文字：記錄其語言）
+2. 沒有任何字串被截斷、被裁切、互相重疊，或把控制項擠出框外
+3. 檢查的長字串：Add Media 面板的「Select 2–10 photos (n/10)」、兩個提示訊息、Recent Task 通知和完成通知",P3,"R-100, R-101",MUI UKR。翻譯與截斷一併檢查（不需要 .ipa）。完成通知需要有任務跑完才會出現：若沒有任務完成，就列在「Not added」，不納入這次走查。,新增,新資料表

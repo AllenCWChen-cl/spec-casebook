@@ -76,26 +76,37 @@ function briefRuns(file: string): Map<string, Set<string>> {
 }
 /** Whether a brief makes this subagent the run's own: it names the folder under `feature`'s path, or only bare and
  *  under no other feature's path (or no feature is given). */
-function briefOwns(file: string, run: string, feature?: string): boolean {
-  const fs = briefRuns(file).get(run); if (!fs) return false;
+function briefOwns(file: string, run: string, feature?: string): boolean { return owns(briefRuns(file).get(run), feature); }
+/** Whether the features a run folder was named under (`''` = bare) make it this feature's: named under its path, or
+ *  only bare (or no feature is given). */
+function owns(fs: Set<string> | undefined, feature?: string): boolean {
+  if (!fs) return false;
   if (!feature) return true;
   return fs.has(feature) || (fs.has('') && fs.size === 1);
 }
 
 /** Messages of this machine's transcripts by run folder: a session (main transcript plus its subagents) counts for every
- *  run folder that any of its files names. Messages of a subagent whose brief names the run (under `feature`'s path when
+ *  run folder that any of its files names, under `feature`'s path when given or only bare (owns): a session that names
+ *  the folder only under another feature's path is that feature's run (2026-12-04, two runs both 2026-12-04-r1-full
+ *  at once: each page counted the other's session); a session naming it under several features' paths counts only
+ *  through its subagents. Messages of a subagent whose brief names the run (under `feature`'s path when
  *  given, briefOwns) carry `whole: true`: they count for it whatever the activity spans say. */
 export function localRunMessages(files: string[], runs: Set<string>, feature?: string): Map<string, (Msg & { whole?: boolean })[]> {
   const groups = new Map<string, string[]>();
   for (const f of files) { const k = f.includes('/subagents/') ? dirname(dirname(f)) : f.replace(/\.jsonl$/, ''); (groups.get(k) ?? groups.set(k, []).get(k)!).push(f); }
   const out = new Map<string, (Msg & { whole?: boolean })[]>();
   for (const fs of groups.values()) {
-    const named = new Set(fs.flatMap(f => [...transcriptRuns(f)]).filter(r => runs.has(r)));
-    if (!named.size) continue;
+    const by = new Map<string, Set<string>>();
+    for (const f of fs) for (const [r, feats] of transcriptRuns(f)) if (runs.has(r)) for (const x of feats) (by.get(r) ?? by.set(r, new Set()).get(r)!).add(x);
+    if (!by.size) continue;
     const msgs = transcriptMessages(fs);
-    for (const r of named) {
+    for (const [r, feats] of by) {
       const whole = new Set(fs.filter(f => f.includes('/subagents/') && briefOwns(f, r, feature)).flatMap(f => transcriptMessages([f]).map(m => m.id)));
-      (out.get(r) ?? out.set(r, []).get(r)!).push(...msgs.map(m => whole.has(m.id) ? { ...m, whole: true } : m));
+      // A session that names the folder under two or more features' paths (one that looked into both runs) cannot be
+      // told apart: only its subagents whose brief names this run count.
+      const all = owns(feats, feature) && [...feats].filter(Boolean).length <= 1;
+      const pick = all ? msgs : msgs.filter(m => whole.has(m.id));
+      if (pick.length) (out.get(r) ?? out.set(r, []).get(r)!).push(...pick.map(m => whole.has(m.id) ? { ...m, whole: true } : m));
     }
   }
   return out;

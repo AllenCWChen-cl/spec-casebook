@@ -13,6 +13,8 @@ and request names were moved out of the skill files into this file and `library/
 
 | Date | Rule | What showed it |
 |---|---|---|
+| 2026-12-07 | run: segments cut by what each row needs, not by Section | Reel Creator AI Transition Android R1: TC-050 (a fixed-ratio template, step 2 checks the generated result) sat in the Preview-page segment R1-b, while generations ran only in R1-c, so its step 2 had to wait a segment |
+| 2026-12-04 | Started from a Jira ticket: its PM and Design links, text and attachments are the spec (`jira-ticket.ts`, reading-the-spec › *Jira ticket as the spec*) | User, with PDRA-700 / PDRA-701 (Reel Creator templates): the ticket's 「Figma PM Spec」 and 「Figma Design Final」 fields carry the links the description leaves out |
 | 2026-10-22 | New rows go where they belong; rounds list changed rows in their stage segments | User, REQ-033 (rounds also REQ-034) |
 | 2026-10-22 | Every annotation traced; Hidden clauses and Variants grids (`check.ts`) | User, REQ-032 (clarifies REQ-031) |
 | 2026-10-27 | What this repo is for: thorough analysis, a run that does not drain tokens | User, REQ-036 |
@@ -139,3 +141,10 @@ and request names were moved out of the skill files into this file and `library/
 | 2026-11-24 | mui §4: Short Description examples | Written on `PDR-A 16.9.0 - [AIAgent][MUI] Video Enhance: …` |
 | 2026-10-21 | formats: `[Build: …; Req: …]` | First example cited REQ-021 |
 | 2026-10-22 | formats: a later row can sit between earlier ones | REQ-033 |
+| 2026-12-04 | run: tokens count per feature path, not bare run folder name | Reel Creator Opus and AI Transition both ran `2026-12-04-r1-full` at once; each Progress page counted the other run's session (154 and 95 messages) |
+| 2026-12-04 | run: one calibration, `library/usage-calibration.json`, for every feature; the per-feature copies removed | User. Both new Reel Creator features had no hand-made copy, so their 5-hour and weekly estimates were blank |
+| 2026-12-07 | ebugs: the review page's TRCode box starts with the TR of the build the run tested | User. The Reel Creator Opus R1 page (TR261204-0027 in `review.json`) came out with an empty box: with no earlier filed batch the page blanked it, and with one it showed the earlier batch's TR |
+| 2026-12-07 | ebugs: `dedupe.txt` lines written `<code>⇥<what>⇥<case IDs>`; a first batch's filing defaults come from the product's newest batch | User. Reel Creator AI Transition R1 wrote its 11 same-OS matches as sentences (`… (TC-001, TC-082) — DRA262612P0081`), which the Results page could not read, so every matched Fail row showed 「No eBug linked」 (`results-page.ts` now reads that form too). The same batch's review page showed Creator 「needed」 because the feature had never filed, although Reel Creator Opus had filed on the same TR by ETHAN_HSU that day (`ebug-defaults.ts` falls back to the product). |
+| 2026-12-07 | summary: the Dashboard's 「What's next」 tab is written by an agent from `summary.ts … facts` and saved with `save` | User asked for a first Dashboard tab saying what is to be completed next per ongoing version and for AT, kept current although only Claude or Codex can write it, with comments from any reader |
+| 2026-12-07 | summary: a draft names the facts fingerprint it was written from (`written_from`) and `save` refuses it once the facts moved on; sentences give dates, never day counts (a review of the tab found 「Up to date」 could be stamped on facts the writer never saw, and 「in 9 days」 going stale) | `whats-next/SKILL.md`, `scripts/lib/summary.ts` |
+| 2026-12-07 | run: the wrap-up's last step refreshes the Dashboard's summary with the `whats-next` skill; versions past GM and versions with no table or draft are left out | User: the summary should be refreshed by a skill each time an agentic run completes; a GM-passed version, and one with no cases and no build, do not belong in it |

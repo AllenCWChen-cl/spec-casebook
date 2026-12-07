@@ -61,6 +61,9 @@ export const productDir = (feature: string) => join(LIBRARY, productOf(feature))
 export const featureDir = (feature: string) => join(LIBRARY, feature);
 export const tableDir = (feature: string, platform: string) => join(LIBRARY, feature, platform);
 export const draftsDir = (feature: string, platform: string) => join(tableDir(feature, platform), 'drafts');
+/** A table's AT conversion (at-conversion skill, scripts/at.ts): at/<platform>/<feature>/ at the repo root, apart from
+ *  the library (user, 2026-12-04). The product is not in the path; at.ts refuses a folder another product's feature holds. */
+export const atDir = (feature: string, platform: string) => join(ROOT, 'at', platform, feature.split('/').slice(1).join('/'));
 
 export function sha256File(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex');

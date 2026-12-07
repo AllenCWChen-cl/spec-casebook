@@ -1,0 +1,17 @@
+{
+ "17.0.0_rcat01_one_clip_selected.jpg": [[0.02,0.78,0.40,0.83]],
+ "17.0.0_rcat01_six_clips_selected.jpg": [[0.02,0.78,0.42,0.83]],
+ "17.0.0_rcat02_fast_drag_frames.jpg": [[0.40,0.0,1.0,0.5],[0.0,0.5,0.133,1.0]],
+ "17.0.0_rcat03_black_frame_before_cover.jpg": [[0.95,0.0,1.0,0.5],[0.0,0.5,0.05,1.0]],
+ "17.0.0_rcat04_new_card_retry.jpg": [[0.70,0.255,0.98,0.31]],
+ "17.0.0_rcat05_countdown_stuck.jpg": [[0.30,0.265,0.98,0.31]],
+ "17.0.0_rcat06_processing_after_return.jpg": [[0.02,0.17,0.98,0.32]],
+ "17.0.0_rcat07_offline_processing.jpg": [[0.02,0.17,0.98,0.32]],
+ "17.0.0_rcat07_back_online_processing.jpg": [[0.02,0.17,0.98,0.32]],
+ "17.0.0_rcat08_share_to_targets.jpg": [[0.02,0.62,0.85,0.76]],
+ "17.0.0_rcat09_add_text_back_recent_task.jpg": [[0.02,0.06,0.60,0.11]],
+ "17.0.0_rcat09_edit_music_back_recent_task.jpg": [[0.02,0.06,0.60,0.11]],
+ "17.0.0_rcat10_no_screenshot_attached.jpg": [[0.02,0.57,0.60,0.75]],
+ "17.0.0_rcat11_view_details_card.jpg": [[0.02,0.17,0.98,0.32]],
+ "17.0.0_rcat11_try_different_content.jpg": [[0.13,0.38,0.87,0.61]]
+}

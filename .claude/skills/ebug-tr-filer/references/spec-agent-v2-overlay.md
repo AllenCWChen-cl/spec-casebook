@@ -56,8 +56,8 @@ Both eBug skills read this file before drafting or filing. Rule numbers are cite
    product (`product.json` › `<platform>.ecl_product`). A ticket on the other OS never makes a finding a
    duplicate: the finding is a new entry for this OS (the other OS's BugCode may go in its Note). A finding that
    matches an existing ticket on the same OS's TRs is **not listed** — no card on the review page, no Rechecks
-   section, no on-hold entry; it is kept only in the batch's `dedupe.txt` (finding, case IDs, matching BugCode) for
-   traceability. Exception: a same-OS ticket that is **closed** while the bug is back does not hide the finding; it
+   section, no on-hold entry; it is kept only in the batch's `dedupe.txt` for traceability, one line per ticket:
+   `<code>⇥<what the ticket covers>⇥<case IDs>` (tab-separated; the Results page links the rows from it). Exception: a same-OS ticket that is **closed** while the bug is back does not hide the finding; it
    stays a new card that names the closed ticket as related; so does any closed ticket from before the feature's newest
    update whose behaviour fails again, ruling or not (user, 2026-12-02). A cancelled, declined or closed match is judged by why
    it ended, from its comments, which `dedupe` prints (user, 2026-11-27; `references/dedupe.md` › *Ended tickets:

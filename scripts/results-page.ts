@@ -74,6 +74,13 @@ function ebugIndex() {
           const [code, what = '', tcs = ''] = l.split('\t'); codes = [];
           if (!info.has(code)) info.set(code, { title: what.trim(), tags: '' });
           for (const tc of tcs.match(/TC-\d+/g) ?? []) for (const run of runs) add(run, tc, code, 'known');
+        } else if (!l.startsWith('#') && /—\s*[A-Z]{3}\d{6}[P-]\d{4}(\s*\/\s*[A-Z]{3}\d{6}[P-]\d{4})*\s*$/.test(l)) {
+          // the prose form: "<what the ticket covers> (TC-001, TC-082) — <code>[ / <code>]"
+          const at = l.lastIndexOf('—'), what = l.slice(0, at).trim(); codes = [];
+          for (const code of l.slice(at).match(/[A-Z]{3}\d{6}[P-]\d{4}/g) ?? []) {
+            if (!info.has(code)) info.set(code, { title: what.replace(/\s*\([^)]*TC-\d+[^)]*\)\s*$/, ''), tags: '' });
+            for (const tc of what.match(/TC-\d+/g) ?? []) for (const run of runs) add(run, tc, code, 'known');
+          }
         } else if (/^\s+(TC-\d+)/.test(l)) for (const c of codes) for (const run of runs) add(run, l.trim().match(/^TC-\d+/)![0], c, 'known');
         else if (!/^\s/.test(l)) codes = [];
       }

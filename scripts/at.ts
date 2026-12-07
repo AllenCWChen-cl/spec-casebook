@@ -1,7 +1,7 @@
 // Convert a finished spec agent v2 table into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm):
 // the cases of the chosen priorities → a checklist in the AT outline format, ordered as one continuous flow → pytest
 // code whose locators come from what the agentic run recorded (at-conversion skill; user, 2026-12-01).
-// Everything is kept in library/<product>/<feature>/android/at/:
+// Everything is kept in at/android/<feature>/ at the repo root (atDir, lib/library.ts; user, 2026-12-04):
 //   selection.json   the priorities chosen, the cases they give with their newest result, and the ones no run walked
 //   material.md      per case: the row, what the run saw, and every action the run recorded with its locator (not committed)
 //   flow.json        written by the agent: classes → steps (action, expected result, the cases each step checks), left_out
@@ -23,7 +23,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
-import { ROOT, arg, readManifest, tableDir, writeJson } from './lib/library.ts';
+import { ROOT, arg, atDir, readManifest, tableDir, writeJson } from './lib/library.ts';
 import { PYTHON } from './lib/python.ts';
 import { productJson } from './lib/profile.ts';
 import ExcelJS from 'exceljs';
@@ -34,8 +34,11 @@ const [feature, cmd, target] = process.argv.slice(2).filter((a, i, all) => !a.st
 const has = (f: string) => process.argv.includes(f);
 const fail = (m: string): never => { console.error(m); process.exit(1); };
 if (!feature || !cmd) fail('Usage: node scripts/at.ts <product>/<feature> status | material --priority P1[,P2,P3] | checklist | code | check | export <AT checkout>');
-const TABLE = tableDir(feature, 'android'), AT = join(TABLE, 'at'), CODE = join(AT, 'code');
+const TABLE = tableDir(feature, 'android'), AT = atDir(feature, 'android'), CODE = join(AT, 'code');
 if (!existsSync(join(TABLE, 'cases.csv'))) fail(`${feature} has no approved Android table (${relative(ROOT, TABLE)}/cases.csv). The conversion is Android only.`);
+// at/<platform>/<feature>/ names no product: refuse a folder another product's feature of the same name already holds
+{ const owner = existsSync(join(AT, 'selection.json')) ? JSON.parse(readFileSync(join(AT, 'selection.json'), 'utf8')).feature : null;
+  if (owner && owner !== feature) fail(`${relative(ROOT, AT)}/ already holds the conversion of ${owner}; two products share the feature name ${feature.split('/').slice(1).join('/')}.`); }
 const rel = (p: string) => relative(ROOT, p);
 // the product's AT test material: the album the AT phones carry; converted tests pick their files only from it (user, 2026-12-04)
 const MATERIAL = ((productJson(feature.split('/')[0])?.at as any)?.material ?? null) as Material | null;

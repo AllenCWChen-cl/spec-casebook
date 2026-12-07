@@ -1,0 +1,41 @@
+{
+  "feature": "pdr/reel-creator-opus",
+  "folder": "2026-12-04",
+  "received_at": "2026-12-04T07:31:33.287Z",
+  "spec_set_sha256": "fc8cd71a8ce548cbfb3c22a7da7cb7c3e07108c8bc0ca48403b8e10b2c14229e",
+  "files": [
+    {
+      "name": "Reel Creator - PM Figma 899-2.md",
+      "sha256": "03c00783f41e026278b39de4eefd34081a36ea2039894ae42cf6d5d7d0ee2c8c",
+      "bytes": 16592
+    },
+    {
+      "name": "reel-creator-pm-spec.md",
+      "sha256": "b6247580ee3171b93c5fd5a9f62d7db82a5e7607d3765f02de38da2db87e9cc5",
+      "bytes": 11411
+    },
+    {
+      "name": "Reel Creator - Design Figma 1423-37776.md",
+      "sha256": "db8affeac8914820c1562bd50674a49dafe4f75e466894b9155723515ee475c0",
+      "bytes": 37971
+    },
+    {
+      "name": "PDRA-701 Jira description.md",
+      "sha256": "f59f3275101ae4de57c49fdda0bea44e60cbc9658f11af0f91323e09908d0e32",
+      "bytes": 2111
+    }
+  ],
+  "source_priority": [
+    "design",
+    "pm"
+  ],
+  "figma": {
+    "pm": "https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=899-2",
+    "design": "https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1423-37776"
+  },
+  "figma_only": true,
+  "jira": [
+    "PDRA-701"
+  ],
+  "note": "Figma-only spec set from Jira PDRA-701 (user, 2026-12-04, REQ-001). 'PDRA-701 Jira description.md' is the ticket read through the atlassian MCP server (getJiraIssue, fields *all); 'reel-creator-pm-spec.md' is the ticket's attachment (the full text PM spec, 2026-10-30), saved from Jira. The two 'Reel Creator - … Figma ….md' files are text snapshots of the Figma reads of 2026-12-04: PM page 899:2 through figma-pm (qa1) and Design section 1423:37776 through figma-design (qa-dm). The reads were made once and are shared with PDRA-700 (AI Transition templates), a separate feature for its own Kanban roadmap item; both sets hold the same extracted/ files."
+}

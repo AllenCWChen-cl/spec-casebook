@@ -18,7 +18,7 @@ start, with the knowledge brief below; where the profile differs from this file,
 | *Knowledge during a run* | The knowledge brief, parking new knowledge, the wrap-up subagent |
 | *Tap log and coverage proof* | `case <ID>`, `taps.jsonl`, the coverage page at a wrap-up |
 | *Phases, rounds and gates* | `phases.json`, merged phases, rounds, full run, needs, policy blocks, the gate |
-| *Segments and orchestration* | Segments are the context breaks · *Keep going without asking* · *Stall watchdog* · Resuming |
+| *Segments and orchestration* | Segments by what each row needs · Segments are the context breaks · *Keep going without asking* · *Stall watchdog* · Resuming |
 | *Fresh installs and setup tools* | Fresh-install cases, `app-setup.ts` |
 | *Design captures* | Automatic design captures during a segment |
 | *Live run plan, time and usage* | The pages server, Progress, why cases are Blocked, *Time and token summary*, what stays in the run folder |
@@ -51,6 +51,9 @@ about driving the app (debug menus, tier and server switches, log lines, quirks)
   <run dir> per the domain-knowledge skill" (skip it when `knowledge.ts <feature> inbox` shows nothing open and no
   observation names an entry). It corrects contradicted entries, stamps `verified` on entries the run used and found
   true, files the parked items, and replies in at most 10 lines; the phase report quotes them.
+- **The Dashboard's summary.** The very last step of a phase wrap-up, and of a run that ends any other way (stopped,
+  blocked, out of usage), is one fresh subagent briefed "Refresh the What's next summary of <product> <platform> per
+  the whats-next skill". It replies with the save line; the orchestrator passes it on and does not read the summary.
 
 ## Tap log and coverage proof
 
@@ -103,6 +106,11 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
 
 ## Segments and orchestration
 
+- **Segments by what each row needs (user, 2026-12-07).** Cut segments by the state each row's steps need, not by
+  Section: a row any of whose steps needs something only a later segment makes (a generated result, a finished task, a
+  purchase, a saved project) goes into that segment, right after the row that makes it, or the making row moves earlier.
+  Before `run-log init`, read every row's Precondition and Action against what the segments before it leave on the
+  phone; a row never waits for a later segment to finish its steps.
 - **Segments are the context breaks.** A segment is about 10–40 cases sharing one area and usually one journey. Finish
   it (every case recorded, including Blocked/Inconclusive), `pull-logs` and `log-slice` (run step 7), add the log
   causes to the results, then `run-log.ts <run dir> checkpoint "<state>"`. The state holds what the files don't: the
@@ -194,7 +202,7 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
   (`{ "<case>": { "group": "need:<n>" | "gate:<n>" | "upstream", "label": "…", "note": "…" } }`, fields optional) so no
   case sits in "other". `--lan` binds 0.0.0.0 (no auth: only when the user asks). Usage per phase, segment and round
   is shown as % of a 1× Pro user's limits: the main figure is "est. from token rate", calibrated in
-  `runs/usage-calibration.json` (the formula and fields are in the header of `plan-page.ts`; AGENTS.md *Plan usage*);
+  `library/usage-calibration.json`, one file for every feature and platform (no copies in a feature's `runs/`) (the formula and fields are in the header of `plan-page.ts`; AGENTS.md *Plan usage*);
   "Account total (shared)" stays a muted upper bound, since other users of the account are invisible here.
   **Same figures on every computer (user, 2026-11-03).** Transcripts and screenshots stay on the machine that ran the
   session, so the page keeps what it needs in the run folder: every build appends the messages of sessions that name
@@ -203,7 +211,9 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
   during the run and commit both files with the run; a computer that did not run it shows the same figures after a pull.
   A segment subagent whose brief names the run folder counts in full, also its reading before the first device
   command and a phase wrap-up after the last one, so every brief names the run folder; the orchestrator's own
-  messages count only inside the run's spans.
+  messages count only inside the run's spans. A session counts only for the feature whose path names the folder
+  (two features may run folders of the same name at once), and one that names it under several features' paths counts
+  only through its own segment subagents.
 - **Time and token summary (user, 2026-10-19).** device.ts, app-setup.ts and run-log.ts stamp every command into
   `<run dir>/activity.log`. `run-log.ts <run dir> time [--cases]` reports wall, test and idle time (gaps over 15 min)
   per segment and case. `token-usage.ts --since <run start> <transcript.jsonl …>` sums Claude tokens from every

@@ -1,0 +1,449 @@
+{
+  "product": "pdr",
+  "platform": "ios",
+  "written_at": "2026-12-07T06:52:40.273Z",
+  "by": "Claude",
+  "fingerprint": "4221acd6302f0811",
+  "facts": {
+    "product": "pdr",
+    "product_name": "PowerDirector",
+    "platform": "ios",
+    "today": "2026-12-07",
+    "versions": [
+      {
+        "version": "16.9.0",
+        "gm": "2027-03-31",
+        "stage": "later",
+        "ongoing": true,
+        "days_to_gm": 114,
+        "uncovered_items": [
+          "Mini Drama support Seedance 2.0, 2.5, mini",
+          "Title Room UI refinement (from new design guideline)",
+          "Make reset button style consistent",
+          "Refine Text animation duration adjustment UI",
+          "Resize the framework for the GDPR (dark/light mode) [Landscape]",
+          "Cannot apply Motion for video/photo at master track",
+          "Make Tasks in My Artwork Easier to Manage (batch delete)",
+          "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page",
+          "Filter/Effect Overlay(Decor)/ Background support my favorite",
+          "OK/Cancel button and category list are each on a separate line in the UI",
+          "Should auto sync. captions and video after adjusting video speed",
+          "Select the object on preview directly, even it’s covered by another object",
+          "Soundstripe unlock 15 songs for free user",
+          "when tap Undo/redo pop up toast",
+          "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動",
+          "(Beats Marker) Allow user to preview the audio in Beats Marker",
+          "Support AI Art/TTI produce page can add to timeline directly",
+          "Add Cutout Photo in Sticker"
+        ],
+        "tables": [
+          {
+            "feature": "pdr/ai-mini-drama",
+            "title": "AI Mini Drama",
+            "cases": 462,
+            "ran": 390,
+            "pass": 180,
+            "fail": 83,
+            "blocked": 127,
+            "not_run": 72,
+            "last_run": "2026-10-22",
+            "tested_on": "16.9.0",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 18,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 41,
+              "open": 41
+            },
+            "design_bugs": {
+              "filed": 18,
+              "open": 18
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": [
+              {
+                "n": 48,
+                "why": "Gate video failed 2026-10-22T21:36Z: Preflight drama = 「Shared Corner」 (orchestrator's choice instead of a new template drama: complete storyboard already at th"
+              },
+              {
+                "n": 20,
+                "why": "Not run by policy: needs full-generation (user 2026-10-21 (REQ-019): asked not to run this many full generations; template journeys stay Blocked)"
+              },
+              {
+                "n": 6,
+                "why": "Not run by policy: needs low-balance (the shared test account holds ~20,000 credits and Pink has no balance override)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "version": "17.0.0",
+        "gm": "2027-05-12",
+        "stage": "later",
+        "ongoing": true,
+        "days_to_gm": 156,
+        "uncovered_items": [
+          "[Mini Drama V2] support free trial (from characters -> storyboard for 3 times)",
+          "[TTS] Auto-split voiceovers & captions into editable timeline clips",
+          "Support Photo Enhancer in Timeline",
+          "Cinematic Reel Creator supports seedance 2.0 templates",
+          "Credit security enhancement",
+          "Ultra Subscription Plan [Portrait]",
+          "Ultra Subscription Plan [Landscape]",
+          "Template page support category",
+          "Storytelling template selection relayout for better understanding (to increase user retention)",
+          "Auto Captions UIUX Revamp",
+          "Expand caption translation & to all supported UI languages"
+        ],
+        "tables": [
+          {
+            "feature": "pdr/aigc-watermark",
+            "title": "AIGC Watermark",
+            "cases": 305,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 305,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 18,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "pdr/recent-task-model-info",
+            "title": "Recent Task Model Info",
+            "cases": 125,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 125,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 6,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "pdr/video-enhance",
+            "title": "Video Enhance",
+            "cases": 233,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 233,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 25,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": []
+          }
+        ]
+      },
+      {
+        "version": "17.1.0",
+        "gm": "2027-02-17",
+        "stage": "later",
+        "ongoing": true,
+        "days_to_gm": 72,
+        "uncovered_items": [],
+        "tables": [
+          {
+            "feature": "pdr/reel-creator-ai-transition",
+            "title": "Reel Creator — AI Transition templates",
+            "cases": 94,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 94,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 23,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "pdr/reel-creator-opus",
+            "title": "Reel Creator — Opus5.5 templates",
+            "cases": 98,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 98,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 28,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          }
+        ]
+      }
+    ],
+    "at": {
+      "tables": [],
+      "suite": null,
+      "candidates": []
+    }
+  },
+  "agentic": {
+    "headline": {
+      "en": "On iOS only AI Mini Drama has ever been run, and that was on 10-22. Five other tables (855 cases) are written and waiting for their first run on an iOS build.",
+      "zh": "iOS 目前只有 AI Mini Drama 跑過，而且是 10-22 的事。另外五個表格（855 個案例）已寫好，等待在 iOS build 上第一次執行。"
+    },
+    "versions": [
+      {
+        "version": "16.9.0",
+        "status": {
+          "en": "AI Mini Drama is the only iOS table with results: 390 of 462 cases, last run on 10-22. 72 cases never ran and 127 are blocked, 48 of them because one preparation step (generating the video for a drama) failed during that run and everything depending on it stopped. 59 eBugs are open and 18 PM questions are unanswered. The roadmap now dates iOS 16.9.0 at 2027-03-31 and lists many more items under it, none with a table.",
+          "zh": "AI Mini Drama 是 iOS 唯一有結果的表格：462 個案例中 390 個有結果，最近一次執行是 10-22。72 個案例從未執行，127 個受阻，其中 48 個是因為當次執行的一個準備步驟（為劇集生成影片）失敗，後續相依案例全部停擺。未結 eBug 59 張，PM 待答問題 18 個。路線圖目前把 iOS 16.9.0 的 GM 排在 2027-03-31，底下還列了許多沒有表格的項目。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Run AI Mini Drama again on a current iOS build: the 72 cases that never ran and the 48 blocked by the failed video step",
+              "zh": "在目前的 iOS build 上重跑 AI Mini Drama：72 個從未執行的案例，以及 48 個因影片步驟失敗而受阻的案例"
+            },
+            "why": {
+              "en": "The results date from 2026-10-22 and a quarter of the table has no real verdict. A fresh run also shows which of the 59 open eBugs are already fixed.",
+              "zh": "結果是 2026-10-22 的，而且四分之一的表格沒有實際判定。重新執行也能看出 59 張未結 eBug 中哪些已經修正。"
+            },
+            "who": "Agent",
+            "feature": "pdr/ai-mini-drama",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Answer the 18 open PM questions on AI Mini Drama",
+              "zh": "回答 AI Mini Drama 的 18 個 PM 待答問題"
+            },
+            "why": {
+              "en": "It is the largest set of open questions on a table that has actually run; their rows carry assumptions until answered.",
+              "zh": "這是已實際執行的表格中待答問題最多的一個；回答之前，相關案例只能依假設判定。"
+            },
+            "who": "PM",
+            "feature": "pdr/ai-mini-drama",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Run the design check and the MUI test on AI Mini Drama",
+              "zh": "對 AI Mini Drama 執行設計比對與 MUI 測試"
+            },
+            "why": {
+              "en": "A design plan exists with nothing captured on iOS, and languages are set with no MUI run. Android's design check found 34 of 36 screens differing.",
+              "zh": "設計比對計畫已建立，但 iOS 還沒擷取任何畫面；語言已設定，但沒有 MUI 執行。Android 的設計比對發現 36 個畫面中有 34 個不同。"
+            },
+            "who": "Agent",
+            "feature": "pdr/ai-mini-drama",
+            "link": "design"
+          }
+        ]
+      },
+      {
+        "version": "17.0.0",
+        "status": {
+          "en": "Three tables are written and none has run: AIGC Watermark (305 cases), Video Enhance (233) and Recent Task Model Info (125). All three have run on Android, where they found 173 failures between them, so the cases themselves are proven. They hold 49 open PM questions. The roadmap dates iOS 17.0.0 at 2027-05-12, which is later than 17.1.0 and looks out of order.",
+          "zh": "三個表格已寫好但都沒跑過：AIGC Watermark（305 個案例）、Video Enhance（233）、Recent Task Model Info（125）。這三個功能在 Android 都已執行，合計找出 173 個失敗，案例本身已驗證可用。三者共有 49 個 PM 待答問題。路線圖把 iOS 17.0.0 的 GM 排在 2027-05-12，比 17.1.0 還晚，順序看起來不對。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Confirm on the Kanban roadmap which iOS version these three features really ship in",
+              "zh": "在 Kanban 路線圖上確認這三個功能在 iOS 實際隨哪個版本上線"
+            },
+            "why": {
+              "en": "The order of work depends on it: the sheet currently puts iOS 17.0.0 in May 2027, after 17.1.0 and 17.2.0.",
+              "zh": "工作順序取決於此：表單目前把 iOS 17.0.0 排在 2027 年 5 月，在 17.1.0 與 17.2.0 之後。"
+            },
+            "who": "QA"
+          },
+          {
+            "do": {
+              "en": "Run the first full run of Recent Task Model Info on iOS",
+              "zh": "在 iOS 執行 Recent Task Model Info 的第一次完整執行"
+            },
+            "why": {
+              "en": "It is the smallest of the three (125 cases, 6 open questions), so it is the quickest way to learn what an iOS build of these features looks like.",
+              "zh": "它是三者中最小的（125 個案例、6 個待答問題），能最快了解這些功能在 iOS build 上的狀況。"
+            },
+            "who": "Agent",
+            "feature": "pdr/recent-task-model-info",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Then run Video Enhance and AIGC Watermark on iOS",
+              "zh": "接著在 iOS 執行 Video Enhance 與 AIGC Watermark"
+            },
+            "why": {
+              "en": "538 cases between them. Video Enhance failed 93 cases on Android, the most of any 16.9.0 table.",
+              "zh": "兩者合計 538 個案例。Video Enhance 在 Android 有 93 個失敗，是 16.9.0 所有表格中最多的。"
+            },
+            "who": "Agent",
+            "feature": "pdr/video-enhance",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Answer the open PM questions on Video Enhance (25) and AIGC Watermark (18)",
+              "zh": "回答 Video Enhance（25 個）與 AIGC Watermark（18 個）的 PM 待答問題"
+            },
+            "why": {
+              "en": "Many were settled on Android by the device or by a filed eBug; an answer here lets the iOS rows start with the right expectation.",
+              "zh": "其中不少在 Android 已由實機或已開立的 eBug 確定；在這裡回答，iOS 的案例就能從正確的預期開始。"
+            },
+            "who": "PM",
+            "feature": "pdr/video-enhance",
+            "link": "cases"
+          }
+        ]
+      },
+      {
+        "version": "17.1.0",
+        "status": {
+          "en": "GM is 2027-02-17. The two Reel Creator tables are written (AI Transition 94 cases, Opus5.5 98) and have not run. They carry 51 open PM questions, many of which the Android run on 17.0.0 has already settled on the device.",
+          "zh": "GM 為 2027-02-17。兩個 Reel Creator 表格已寫好（AI Transition 94 個案例、Opus5.5 98 個），尚未執行。兩者共有 51 個 PM 待答問題，其中許多在 Android 17.0.0 的執行中已由實機確定。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Wait for an iOS build that has the new Reel Creator, then run both tables",
+              "zh": "等有包含新版 Reel Creator 的 iOS build 後，再執行兩個表格"
+            },
+            "why": {
+              "en": "No rush: GM is on 2027-02-17, and Android showed generation failing on every Opus5.5 template, so an early iOS build may be blocked the same way.",
+              "zh": "不急：GM 在 2027-02-17；而且 Android 上 Opus5.5 每個範本的生成都失敗，太早的 iOS build 可能會卡在同一個地方。"
+            },
+            "who": "QA",
+            "feature": "pdr/reel-creator-ai-transition",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Carry the answers the Android run found over to the iOS tables' open questions",
+              "zh": "把 Android 執行中確定的答案帶到 iOS 表格的待答問題"
+            },
+            "why": {
+              "en": "It would close a large part of the 51 questions without asking PM again; only the ones about iOS itself would stay.",
+              "zh": "這樣不必再問 PM 就能結掉 51 個問題中的大部分，只留下與 iOS 本身有關的。"
+            },
+            "who": "Agent",
+            "feature": "pdr/reel-creator-opus",
+            "link": "cases"
+          }
+        ]
+      }
+    ]
+  },
+  "at": {
+    "headline": {
+      "en": "Nothing on iOS is converted to AT, and nothing can be yet: the conversion works for Android tables only, and no iOS table has a complete run to convert from.",
+      "zh": "iOS 目前沒有任何表格轉成 AT，現階段也還無法轉換：轉換功能只支援 Android 表格，而且 iOS 沒有任何表格有完整的執行結果可供轉換。"
+    },
+    "next": []
+  }
+}

@@ -105,6 +105,11 @@ belong. No comparison runs during an analysis or before a proposal.
    (`references/run.md`, "Keep going without asking"). Check the phone and `fixtures.md` first; a missing phone or fixture
    stops for the user.
 
+**Started from a Jira ticket (user, 2026-12-04).** A ticket link (or several of one feature) is enough to start: read
+it and take the PM and Design links it names, its text and its attachments as the spec set
+(`references/reading-the-spec.md`, *Jira ticket as the spec*; `node scripts/jira-ticket.ts`). Do not ask for links
+the ticket already holds; then go on as for Figma links (fingerprint, new table or update plan).
+
 - Feature ID: `<product>/<feature>`, both kebab-case (product ids: the folders under `library/`; a new product also
   needs `library/<product>/product.json` and usually a `profile/`, README › Adding a product). Reuse an existing ID from
   `node scripts/status.ts` when the feature is already in the library.
@@ -279,6 +284,7 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 | `references/ebugs.md` | Turning run failures into eBug drafts, the review page and filing |
 | `references/mui.md` | The MUI test: languages, translation sheet and tags, MUI rows, running them, MUI eBug tags |
 | `references/page-checks.md` | The formatting check every HTML page or artifact gets before hand-over |
+| the `whats-next` skill | Refreshing the Dashboard's 「What's next」 summary: at the end of every completed run, and after a Save, filed eBugs, a QR or an AT conversion |
 | `references/zh-copy.md` | The Traditional Chinese reading copy of a table and its Open questions |
 | `HISTORY.md` | Why a rule exists: the run, ticket or request that showed it. Not needed to do the work |
 
