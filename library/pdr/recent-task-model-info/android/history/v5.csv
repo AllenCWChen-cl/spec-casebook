@@ -1238,7 +1238,7 @@ TC-155,Entry › Completion banner › Text to Image,The Text to Image Recent ta
 4. Press system Back","Step 2: the Recent tasks show again with the tags unchanged
 Step 3: the 「Text to Image」 page shows again
 Step 4: AI Magic shows again",P2,"R-002, R-070, R-099",Entry completion banner of 「Text to Image」 › 「View」 › ‹: the row asserts the primary entry's behaviour (AI Magic › My Artwork); a difference is filed or raised at the phase wrap-up.
-TC-047,MUI,"1. The APK of the build under test in `~/.casebook/android/apks/<build>/` (the one installed for the run)
+TC-047,MUI,"1. The APK of the build under test in `~/.spec-agent-v2/android/apks/<build>/` (the one installed for the run)
 2. `mui.json` has no `android_prefixes` for this feature yet: the read takes the strings of three or more words this table quotes (the feature names and the notice)","1. Run `node scripts/mui-strings.ts pdr/recent-task-model-info --apk <build dir> --out <run dir>/mui`
 2. Read every string of `mui-strings.json` in each language against its English","1. Each of the 26 languages (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR) has its own text for every string read (「Image to Video」, 「Text to Video」, 「Text to Image」, 「Cinematic Reel Creator」, the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」): none shows the English default or another locale's text
 2. No string is left identical to English

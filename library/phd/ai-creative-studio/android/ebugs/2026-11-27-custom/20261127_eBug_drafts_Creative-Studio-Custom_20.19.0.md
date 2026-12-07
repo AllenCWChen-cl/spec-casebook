@@ -1,6 +1,6 @@
 # AI Creative Studio Custom (Android) — eBug drafts, report from the user, TR261124-0075, PhotoDirector 20.19.0 build 90201902
 
-**Source:** ad-hoc check `library/phd/ai-creative-studio/android/runs/2026-11-27-custom-image-lost/` (user report 2026-11-27), Google Pixel 8a / Android 16 through Appium / UiAutomator2 and adb, Test Server. Build 20.19.0.v202611241937 (R11, versionCode 90201902), the TR's own build. Not a casebook table run: no cases.csv rows (AI Creative Studio has no table or spec in this repo).
+**Source:** ad-hoc check `library/phd/ai-creative-studio/android/runs/2026-11-27-custom-image-lost/` (user report 2026-11-27), Google Pixel 8a / Android 16 through Appium / UiAutomator2 and adb, Test Server. Build 20.19.0.v202611241937 (R11, versionCode 90201902), the TR's own build. Not a spec agent v2 table run: no cases.csv rows (AI Creative Studio has no table or spec in this repo).
 
 **Status:** filed 2026-11-27 on TR261124-0075 — ISS-CS-01 → PHA262026P0178 (Filed by: WILLY_WU, API), without `[AIAgent]` (user: 「不要加上AIAgent」). Target TR261124-0075 (R11, the build on the phone). Creator WILLY_WU, API, from the newest PHD-A batch (2026-11-27 Reel Creator UX) — confirm. Functional, BugBelong RD: RD's own fix for PHA262026-0040 says Custom and Template images are stored separately, so Custom losing them is an RD defect, not a PM decision (overlay rule 5). Switch to `[AIAgent][UX]` / PM on the review page if you see it as a UX decision.
 

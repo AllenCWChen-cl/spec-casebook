@@ -2,15 +2,16 @@
 // version). The TR comes from the table's own files: run-state.md and run folder names under runs/, and the top-level
 // files of each ebugs/ batch; the newest TR code wins (codes are dated, TRyymmdd-nnnn). Its line comes from the IF3
 // REST query TR.SP.GetOldTRData with the filing token (ECL_TOKEN, else ~/.ecl_token; never logged), looked up in the
-// background and kept on this computer only (~/.casebook/tr-cache.json, never committed). The token reads every
+// background and kept on this computer only (~/.spec-agent-v2/tr-cache.json, never committed). The token reads every
 // ticket with no permission filter, so only the TR's own short fields are kept.
+import { STATE_HOME } from './legacy-names.ts';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { tableDir } from './library.ts';
 
 const TR = /\bTR(\d{6})-(\d{4})\b/gi;
-const CACHE = join(homedir(), '.casebook', 'tr-cache.json');
+const CACHE = join(STATE_HOME, 'tr-cache.json');
 const FRESH_MS = 6 * 3600_000, RETRY_MS = 10 * 60_000;
 const BASE = process.env.ECL_BASE ?? 'https://ecl.cyberlink.com';
 
@@ -43,7 +44,7 @@ export function tableTr(feature: string, platform: string): string {
 
 let cache: Record<string, Entry> | null = null;
 const load = () => cache ??= (() => { try { return JSON.parse(readFileSync(CACHE, 'utf8')); } catch { return {}; } })();
-const save = () => { try { mkdirSync(join(homedir(), '.casebook'), { recursive: true }); writeFileSync(CACHE, JSON.stringify(cache, null, 1), { mode: 0o600 }); } catch {} };
+const save = () => { try { mkdirSync(STATE_HOME, { recursive: true }); writeFileSync(CACHE, JSON.stringify(cache, null, 1), { mode: 0o600 }); } catch {} };
 
 function token(): string {
   const env = (process.env.ECL_TOKEN ?? '').trim();

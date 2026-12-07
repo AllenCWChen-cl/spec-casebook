@@ -35,8 +35,8 @@ test('passcode: made codes, sessions, tries and where sign-in may lead', () => {
   assert.ok(passcodeMatches(` ${code.toUpperCase()} `, code), 'spaces and capitals from copying do not matter');
   assert.ok(!passcodeMatches('wrong', code));
   const s = sessionOf(code);
-  assert.ok(hasSession(`a=1; casebook_session=${s}`, s));
-  assert.ok(!hasSession('casebook_session=nope', s) && !hasSession(undefined, s));
+  assert.ok(hasSession(`a=1; spec_agent_v2_session=${s}`, s));
+  assert.ok(!hasSession('spec_agent_v2_session=nope', s) && !hasSession(undefined, s));
   assert.equal(safeNext('/pdr/x/ios/cases/?a=1'), '/pdr/x/ios/cases/?a=1');
   for (const bad of ['//evil.example', 'http://evil.example', '/\\\\evil.example', null]) assert.equal(safeNext(bad), '/');
   const t = attempts(3, 1000);

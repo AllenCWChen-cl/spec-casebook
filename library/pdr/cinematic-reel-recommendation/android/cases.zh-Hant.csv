@@ -2280,7 +2280,7 @@ TC-099,入口 › 編輯器 › PIP Photo Toolbar › Effects › Cinematic Reel
 步驟 19：按系統返回鍵離開 template 頁，回到編輯器，子母畫面軌上的相片仍是選取狀態且沒有變動，時間軸上仍是原本那兩張相片，沒有新增、取代或刪除
 步驟 20：記下有沒有多出新專案（從 Launcher 進入時不會產生新專案，這裡也這樣假設，Q-9）
 步驟 21：My Artwork 的「Cinematic Reel Creator」區塊有這支影片",P1,R-041; REQ-010,"入口 UI 檢查（analysis.md pass 12；使用者 2026-11-26：「for each entry, it should only check the UI, so click everything once and make sure there's no errors for each button and options」）。只產生一次（使用者 2026-11-26 裁示「Yes, generate per entry」），產生途中離開的檢查也併在這列（Q-10）；只有離開導致任務取消時才再產生一次。檢查清單：主要入口案例 TC-080、TC-081、TC-082、TC-083 的離開方式。產生影片要好幾分鐘，光是上傳就可能要 8 分鐘（KP-100）：App 要保持在前景，需要的點數就照用（AGENTS.md › Credits）。KP-103：如果 My Artwork 的縮圖還顯示「Processing...」，先開一次任務列表。入口：編輯器 › 選取子母畫面軌相片 › PIP Photo Toolbar › 「Effects」 › 「Cinematic Reel Creator」（Q-9）。",新增,REQ-010（pass 12，UI 檢查）：從 編輯器 › 選取子母畫面軌相片 › PIP Photo Toolbar › 「Effects」 › 「Cinematic Reel Creator」檢查產生一次、影片存放位置和每個離開方式
-TC-076,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.casebook/android/apks/<build>/`（就是這次執行安裝的那個）
+TC-076,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.spec-agent-v2/android/apks/<build>/`（就是這次執行安裝的那個）
 2. `mui.json` 列出這個功能的字串資源（`android_prefixes`：cine_story_view_photo_tips, cine_story_photo_tips_description）","1. 執行 `node scripts/mui-strings.ts pdr/cinematic-reel-recommendation --apk <build dir> --out <run dir>/mui`
 2. 逐一語言把 `mui-strings.json` 裡的每個字串和它的英文對照著讀
 3. 在同一份 dump 裡找出面板標題和按鈕的資源（「Recommendation」、「Avoid」、「Got it」：共用資源，字太短，引號比對抓不到），也一起讀","1. 26 種語言（CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR）的標籤「View photo tips」和句子「For best results with the %1$s template, follow this advice:」都有自己的翻譯：沒有一個顯示英文預設（build 2611231 兩者都沒翻：晶片和句子仍是英文的話就是 DRA262611P0290（Q-2）：引用它，不要重開）

@@ -1,13 +1,13 @@
 // What the pages server knows about the library without opening a table: the navigation page's list (a few small
 // files per table, each read once per change), which run plan a table's Progress tab shows, and which drafts are still open.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { readRecords } from './csv.ts';
-import { LIBRARY, PLATFORMS, draftsDir, listFeatures, readManifest, tableDir } from './library.ts';
+import { LIBRARY, PLATFORMS, atDir, draftsDir, listFeatures, readManifest, tableDir } from './library.ts';
 import { parseQuestions, readAnswers, readSettled } from './questions.ts';
 import { bugStatus, isOpenStatus } from './ebug-status.ts';
 import { readRegression } from './regression.ts';
-import { atBugFigures, atReading, readAtSources, readSuites, suiteOf } from './at-results.ts';
+import { atBugFigures, atLink, atReading, readSuites, suiteOf } from './at-results.ts';
 import { tableTr, trInfo } from './tr-info.ts';
 import { roadmapChecked, roadmapConfig } from './roadmap.ts';
 
@@ -66,7 +66,22 @@ export function lastRun(feature: string, platform: string) {
   }
   if (!csv) return null;
   const at = statSync(csv).mtime;
-  return { id: csv.split('/').at(-2)!, at: at.toISOString(), live: Date.now() - at.getTime() < 20 * 60_000, ...tally };
+  // Running: a result recorded, or a device command stamped in activity.log, in the last 20 minutes. A long case can
+  // go 20 minutes without a new result while the phone is busy (2026-12-04: of two runs going at once, one showed
+  // Running and the other not). The newest time written in the log counts, not the file's own time: a page build
+  // appends evidence-file stamps to it, which would make a finished run look live whenever its page is opened.
+  const last = Math.max(at.getTime(), lastActivity(join(dirname(csv), 'activity.log')));
+  return { id: csv.split('/').at(-2)!, at: at.toISOString(), live: Date.now() - last < 20 * 60_000, ...tally };
+}
+
+/** The newest time stamped in a run's activity.log (its last 8 KB), 0 when none. */
+function lastActivity(file: string): number {
+  if (!existsSync(file)) return 0;
+  const size = statSync(file).size, fd = openSync(file, 'r');
+  try {
+    const buf = Buffer.alloc(Math.min(size, 8192)); readSync(fd, buf, 0, buf.length, size - buf.length);
+    return Math.max(0, ...buf.toString('utf8').split('\n').map(l => Date.parse(l.split(' ')[0]) || 0));
+  } finally { closeSync(fd); }
 }
 
 /** What waits on a person: questions nobody answered, answers and new-case notes the agent has not applied. */
@@ -268,7 +283,7 @@ export function latestTally(feature: string, platform: string): { pass: number; 
 /** A table's AT side (user, 2026-11-27): its Jenkins job (at.json), the latest build read from it and its [AT] eBugs
  *  (lib/at-results.ts, this computer's last refresh). */
 function atOf(feature: string, platform: string) {
-  const src = readAtSources(feature)[platform], r = atReading(feature, platform);
+  const src = atLink(feature, platform), r = atReading(feature, platform);
   const bugs = atBugFigures(r?.bugs, src ? r?.result : null);
   return { at_job: src ? { url: src.jenkins ?? '', kind: src.source ?? null, suite: src.folder ? src.suite ?? 'core' : null, folder: src.folder ?? null } : null, at_result: src ? r?.result ?? null : null, at_error: src ? r?.error ?? null : null, at_read: r?.at ?? 0, at_bugs: bugs, at_bugs_error: r?.bugs_error ?? null };
 }
@@ -285,14 +300,14 @@ export function listBoards() {
       title ||= m?.title ?? json(join(draftsDir(id, platform), drafts.at(-1) ?? '', 'spec.json'))?.title ?? '';
       const n = m ? caseCounts(id, platform) : null, plannedFor = planned(id, platform), ran = testedVersion(id, platform);
       return [{ platform, version: m?.version ?? null, cases: n?.cases ?? m?.cases ?? null, mui_cases: n?.mui ?? 0, ran_cases: m ? ranCases(id, platform) : 0, approved_at: m?.approved_at ?? null, drafts, plan: !!(plan.md && plan.draft), runs: runCount(id, platform), last: lastRun(id, platform), latest: m ? latestTally(id, platform) : null, waiting: waiting(id, platform, m ? undefined : drafts.at(-1)), app: plannedFor?.version || ran, ran, items: plannedFor?.items ?? [], tested: lastTested(id, platform), at: readRegression(id)[platform] ?? null, ...atOf(id, platform),
-        // a table the at-conversion skill has converted (at/conversion.json, scripts/at.ts): listed under Regression (AT)
+        // a table the at-conversion skill has converted (at/<platform>/<feature>/conversion.json, scripts/at.ts): listed under Regression (AT)
         // as waiting to be confirmed until its AT mark is set (user, 2026-12-01)
-        conversion: json(join(tableDir(id, platform), 'at', 'conversion.json')) ?? null,
+        conversion: json(join(atDir(id, platform), 'conversion.json')) ?? null,
         bugs: bugCounts(id, platform), mui: m ? muiStatus(id, platform) : null, design: designStatus(id, platform) }];
     } catch { return []; } }).filter(p => p.version || p.drafts.length);
     if (platforms.length) products.get(product)!.features.push({ id, title: title || id.split('/')[1], platforms });
   }
-  // The product's suite row holds only the cases the casebook did not create (user, 2026-11-27): the folders of the
+  // The product's suite row holds only the cases the spec agent v2 did not create (user, 2026-11-27): the folders of the
   // tables converted to AT and linked to it (at.json "folder") are their own rows, so they leave the suite's figures.
   for (const pr of products.values()) for (const su of pr.at_suites as any[]) {
     const r = su.result; if (!r?.folders) continue;
@@ -301,7 +316,9 @@ export function listBoards() {
     if (!linked.length) continue;
     const less = (k: 'total' | 'pass' | 'fail' | 'skip') => r[k] - linked.reduce((n: number, x: any) => n + x[k], 0);
     const total = less('total'), pass = less('pass'), fail = less('fail'), skip = less('skip');
-    su.result = { ...r, total, pass, fail, skip, blocked: Math.max(0, total - pass - fail - skip), excluded: linked.map((x: any) => ({ folder: x.folder, title: x.title, total: x.total })), launch_total: r.total };
+    su.result = { ...r, total, pass, fail, skip, blocked: Math.max(0, total - pass - fail - skip), excluded: linked.map((x: any) => ({ folder: x.folder, title: x.title, total: x.total })), launch_total: r.total,
+      // the whole launch as ReportPortal shows it (user, 2026-12-07: its 「Total」 is the figure people check against)
+      launch_all: { total: r.total, pass: r.pass, fail: r.fail, skip: r.skip, blocked: r.blocked ?? 0 } };
   }
   return [...products.values()].filter(p => p.features.length);
 }

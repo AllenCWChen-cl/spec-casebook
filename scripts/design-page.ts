@@ -1,5 +1,5 @@
 // Design page (figma skill, references/conformance.md): every Design screen with how the app compares to it, so the
-// design check reads like the other casebook pages. One card per screen, filtered by status and board; a card opens
+// design check reads like the other spec agent v2 pages. One card per screen, filtered by status and board; a card opens
 // the Figma screen and the app screenshot side by side with each difference boxed on both and listed with its verdict.
 // Usage: node scripts/design-page.ts <product>/<feature> <ios|android|pc|mac> [--out <file.html>]
 //        node scripts/design-page.ts <product>/<feature> <ios|android|pc|mac> --serve [port] [--lan]
@@ -115,7 +115,7 @@ function buildData(link: (abs: string) => string) {
 // calibration and weights, same tokens.jsonl ledger per run folder): per run folder with design work, the messages of
 // the sessions that name it inside the design check's active spans: design/activity.log (every design.ts command on
 // the run) and the first sight of its result files (compare, builder, reviewer, findings), plus, for a design pass on
-// its own (a run folder with no results.csv), the run's own activity (captures, taps). A casebook run's automatic
+// its own (a run folder with no results.csv), the run's own activity (captures, taps). A spec agent v2 run's automatic
 // captures cost no call of their own, so for such a run the Design tab also shows that run's own figure (the same as
 // Progress) as the run the captures rode on. A folder with neither (a bug recheck's stray captures) is left out.
 // Built on every request of /usage.json, which the page polls every 10 s.
@@ -139,7 +139,7 @@ function usageData() {
   const design: Group[] = [], rode: Group[] = [], meta: any[] = [];
   for (const d of dirs) {
     const dir = join(runsDir, d), dd = join(dir, 'design'), rows = rowsOf(d);
-    // a folder with neither a casebook run (results.csv) nor a design.ts command (design/activity.log) only holds
+    // a folder with neither a spec agent v2 run (results.csv) nor a design.ts command (design/activity.log) only holds
     // captures that rode on other work (a bug recheck): not design work, and its own activity is not the check's
     if (!rows && !existsSync(join(dd, 'activity.log'))) continue;
     const caps = existsSync(join(dd, 'captures.jsonl')) ? readFileSync(join(dd, 'captures.jsonl'), 'utf8').split('\n').filter(Boolean).flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } }) : [];
@@ -149,7 +149,7 @@ function usageData() {
     const msgs = ledger(d, [...ds.spans, ...(run?.spans ?? [])]);
     design.push({ key: d, spans: ds.spans, idle: ds.idle, msgs });
     if (run) rode.push({ key: d, spans: run.spans, idle: run.idle, msgs });
-    meta.push({ id: d, kind: rows ? 'casebook' : 'pass', phase: phaseOf(d), auto: caps.filter(c => c.auto && !(c.part > 1)).length, hand: caps.filter(c => !c.auto && !(c.part > 1)).length,
+    meta.push({ id: d, kind: rows ? 'spec-agent-v2' : 'pass', phase: phaseOf(d), auto: caps.filter(c => c.auto && !(c.part > 1)).length, hand: caps.filter(c => !c.auto && !(c.part > 1)).length,
       live: !!ds.last && Date.now() - ds.last < IDLE, runLive: !!run?.last && Date.now() - run.last < IDLE });
   }
   const ds = spanStats(design, snaps, readings, est), rs = spanStats(rode, snaps, readings, est);

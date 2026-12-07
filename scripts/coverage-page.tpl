@@ -17,111 +17,111 @@
 :root[data-theme="dark"] { --proof: #5cbf83; --ran: #5fc4bd; --notrun: #9196f5; --none: #f0675c; --na: #e08bd4; --canvas: #0b1112 }
 body { padding-block: 28px 56px }
 h1, h2 { font-family: var(--display); margin: 0; letter-spacing: -0.01em }
-h1 { font-size: 1.7rem; font-weight: 750 }
-h2 { font-size: 1.15rem; font-weight: 650; margin-bottom: 10px }
-.sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px }
+h1 { font-size: var(--fs-xl); font-weight: 750 }
+h2 { font-size: var(--fs-lg); font-weight: 650; margin-bottom: 10px }
+.sub { color: var(--muted); font-size: var(--fs-md); margin-top: 4px }
 .mono { font-family: var(--mono); font-size: 0.82em }
 .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0 }
-.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px }
-.stat .k { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em }
-.stat .v { font-family: var(--display); font-size: 1.8rem; font-weight: 750; font-variant-numeric: tabular-nums }
-.stat .v small { font-size: 0.95rem; color: var(--muted); font-weight: 500 }
-.bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--chip-bg); margin-top: 8px }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 14px }
+.stat .k { color: var(--muted); font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.04em }
+.stat .v { font-family: var(--display); font-size: var(--fs-2xl); font-weight: 750; font-variant-numeric: tabular-nums }
+.stat .v small { font-size: var(--fs-md); color: var(--muted); font-weight: 500 }
+.bar { display: flex; height: 6px; border-radius: var(--r-sm); overflow: hidden; background: var(--chip-bg); margin-top: 8px }
 .bar span { display: block }
-.stat .d { color: var(--muted); font-size: 0.82rem; margin-top: 6px }
-.verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin: 16px 0 0; max-width: 90ch }
+.stat .d { color: var(--muted); font-size: var(--fs-sm); margin-top: 6px }
+.verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-lg); padding: 10px 14px; margin: 16px 0 0; max-width: 90ch }
 .reasons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px }
 .reasons .chip b { font-variant-numeric: tabular-nums }
 .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center }
-.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
-  padding: 3px 10px; font-size: 0.85rem; cursor: pointer; user-select: none; color: var(--ink) }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); border-radius: var(--r-pill);
+  padding: 3px 10px; font-size: var(--fs-sm); cursor: pointer; user-select: none; color: var(--ink) }
 .chip[aria-pressed="false"] { opacity: 0.45 }
-.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 2px solid currentColor }
+.sw { width: 12px; height: 12px; border-radius: var(--r-sm); display: inline-block; border: 2px solid currentColor }
 .main { display: grid; grid-template-columns: 220px minmax(0, 1fr) 360px; gap: 14px; align-items: start }
-.boards { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px; display: grid; gap: 2px; max-height: 76vh; overflow: auto }
-.boards button { all: unset; cursor: pointer; padding: 7px 9px; border-radius: 7px; display: grid; gap: 4px }
+.boards { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 6px; display: grid; gap: 2px; max-height: 76vh; overflow: auto }
+.boards button { all: unset; cursor: pointer; padding: 7px 9px; border-radius: var(--r-md); display: grid; gap: 4px }
 .boards button:hover { background: var(--chip-bg) }
 .boards button[aria-current="true"] { background: var(--chip-bg); outline: 2px solid var(--accent) }
-.boards .n { font-weight: 600; font-size: 0.92rem }
-.boards .c { color: var(--muted); font-size: 0.78rem; font-variant-numeric: tabular-nums }
+.boards .n { font-weight: 600; font-size: var(--fs-md) }
+.boards .c { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums }
 .boards .brow { display: grid; gap: 3px }
 .boards .brow .bar { width: 100% }
-.boards .brow .none { font-style: italic; font-size: 0.72rem; line-height: 6px }
+.boards .brow .none { font-style: italic; font-size: var(--fs-xs); line-height: 6px }
 .boards button { min-width: 150px }
 .boards .n { display: flex; justify-content: space-between; align-items: baseline; gap: 6px }
 /* which spec a board comes from: outlined text tags, so they do not read as one of the coverage states */
-.spec { flex: none; font: 600 0.66rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; line-height: 1.5 }
+.spec { flex: none; font: 600 var(--fs-xs) var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0 4px; line-height: 1.5 }
 .side { display: grid; gap: 8px; align-content: start; min-width: 0 }
-.srcf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--muted) }
-.srcf .chip { padding: 2px 8px; font-size: 0.8rem }
+.srcf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--fs-sm); color: var(--muted) }
+.srcf .chip { padding: 2px 8px; font-size: var(--fs-sm) }
 .srcf .chip[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; border-style: dashed }
-.stage { position: relative; background: var(--canvas); border-radius: 10px; overflow: hidden; height: 76vh; border: 1px solid var(--line) }
+.stage { position: relative; background: var(--canvas); border-radius: var(--r-lg); overflow: hidden; height: 76vh; border: 1px solid var(--line) }
 .stage svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none }
 .stage svg.drag { cursor: grabbing !important }
 /* what a click would select (hit-tested with a margin, so thin lines and small boxes are easy to reach) */
-.tip { position: absolute; pointer-events: none; background: #000d; color: #fff; font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; max-width: 320px;
+.tip { position: absolute; pointer-events: none; background: #000d; color: #fff; font-size: var(--fs-sm); padding: 3px 8px; border-radius: var(--r-md); max-width: 320px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform: translate(12px, 14px) }
 .tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px }
-.tools button { font: 600 0.85rem var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 4px 10px; cursor: pointer }
-.noimg { position: absolute; left: 12px; bottom: 10px; color: #cfd8d9; font-size: 0.85rem; background: #0009; padding: 4px 8px; border-radius: 6px }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; max-height: 76vh; overflow: auto }
+.tools button { font: 600 var(--fs-sm) var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r-md); padding: 4px 10px; cursor: pointer }
+.noimg { position: absolute; left: 12px; bottom: 10px; color: #cfd8d9; font-size: var(--fs-sm); background: #0009; padding: 4px 8px; border-radius: var(--r-md) }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; max-height: 76vh; overflow: auto }
 .panel .empty { color: var(--muted) }
-.pill { display: inline-block; white-space: nowrap; border-radius: 999px; padding: 1px 9px; font-size: 0.78rem; font-weight: 600; color: #fff }
-.row { border-top: 1px solid var(--line); padding: 8px 0; font-size: 0.9rem }
-.row .id { font-family: var(--mono); font-size: 0.8rem; font-weight: 600 }
-.res { font-size: 0.75rem; font-weight: 600; margin-left: 6px }
+.pill { display: inline-block; white-space: nowrap; border-radius: var(--r-pill); padding: 1px 9px; font-size: var(--fs-xs); font-weight: 600; color: #fff }
+.row { border-top: 1px solid var(--line); padding: 8px 0; font-size: var(--fs-md) }
+.row .id { font-family: var(--mono); font-size: var(--fs-sm); font-weight: 600 }
+.res { font-size: var(--fs-xs); font-weight: 600; margin-left: 6px }
 .res.Pass { color: var(--proof) } .res.Fail { color: var(--fail) } .res.Blocked { color: var(--blocked) } .res.Inconclusive { color: var(--ran) } .res.Not.run { color: var(--notrun) }
 .proof { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 6px }
-.shot { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #000 }
+.shot { position: relative; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #000 }
 .shot img { width: 100%; display: block }
 .shot i { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 3px solid #ff3b30; box-shadow: 0 0 0 2px #fff8 }
-.shot figcaption { font-size: 0.68rem; color: var(--muted); padding: 3px 4px; background: var(--panel) }
-dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 8px 0; font-size: 0.88rem }
+.shot figcaption { font-size: var(--fs-xs); color: var(--muted); padding: 3px 4px; background: var(--panel) }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 8px 0; font-size: var(--fs-md) }
 dt { color: var(--muted) }
 a { color: var(--accent) }
 .gaps { margin-top: 26px }
 .gaps .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px }
-.gaps select, .gaps input { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 4px 8px }
-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 0.88rem }
+.gaps select, .gaps input { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r-md); padding: 4px 8px }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-md) }
 th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
-th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em }
+th { color: var(--muted); font-weight: 600; font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.03em }
 /* only rows that open something look clickable (not the empty-filter row, nor an unmatched tap with no control to show) */
 tbody tr.go { cursor: pointer } tbody tr.go:hover { background: var(--chip-bg) }
 @media (max-width: 1100px) { .main { grid-template-columns: 1fr } .boards { display: flex; overflow-x: auto; max-height: none } .stage { height: 62vh } .panel { max-height: none } }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap }
 .lead { margin: 6px 0 0; max-width: 80ch }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel) }
-.lang button { font: 600 0.85rem var(--body); border: 0; background: transparent; color: var(--muted); padding: 6px 12px; cursor: pointer }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--panel) }
+.lang button { font: 600 var(--fs-sm) var(--body); border: 0; background: transparent; color: var(--muted); padding: 6px 12px; cursor: pointer }
 .lang button[aria-pressed="true"] { background: var(--accent); color: #fff }
 .stat ul.d { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 2px }
 .muted { color: var(--muted) }
-.legend .hint { color: var(--muted); font-size: 0.82rem }
+.legend .hint { color: var(--muted); font-size: var(--fs-sm) }
 /* a key, not a toggle: plain text after a divider, so it does not look like the state chips */
-.legend .key { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted);
+.legend .key { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--muted);
   border-left: 1px solid var(--line); padding-left: 12px; margin-left: 4px }
-.gid { color: var(--muted); font-size: 0.78rem; margin-top: 14px }
+.gid { color: var(--muted); font-size: var(--fs-xs); margin-top: 14px }
 /* case view: where one case comes from (#case=TC-012) */
 .casef { display: flex; gap: 6px }
-.casef input { flex: 1; min-width: 0; font: inherit; font-size: 0.88rem; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: 5px 8px }
-.casebar { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 8px; background: #000c; color: #fff; font-size: 0.85rem; padding: 4px 6px 4px 10px; border-radius: 8px; max-width: calc(100% - 200px) }
+.casef input { flex: 1; min-width: 0; font: inherit; font-size: var(--fs-md); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r-md); padding: 5px 8px }
+.casebar { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 8px; background: #000c; color: #fff; font-size: var(--fs-sm); padding: 4px 6px 4px 10px; border-radius: var(--r-lg); max-width: calc(100% - 200px) }
 .casebar[hidden] { display: none }
 .casebar b { font-family: var(--mono); color: var(--hl) }
-.casebar button { font: 600 0.8rem var(--body); border: 0; background: #fff2; color: #fff; border-radius: 5px; padding: 2px 8px; cursor: pointer }
-.boards .cb { justify-self: start; font: 600 0.66rem var(--mono); color: #1a1a1a; background: var(--hl); border-radius: 4px; padding: 0 5px; line-height: 1.5 }
+.casebar button { font: 600 var(--fs-sm) var(--body); border: 0; background: #fff2; color: #fff; border-radius: var(--r-md); padding: 2px 8px; cursor: pointer }
+.boards .cb { justify-self: start; font: 600 var(--fs-xs) var(--mono); color: #1a1a1a; background: var(--hl); border-radius: var(--r-sm); padding: 0 5px; line-height: 1.5 }
 .boards .cb.src { background: transparent; color: var(--ink); border: 1px dashed var(--muted) }
-.req { border-top: 1px solid var(--line); padding: 8px 0; font-size: 0.88rem }
-.req .rid { font-family: var(--mono); font-size: 0.8rem; font-weight: 600; margin-right: 4px }
+.req { border-top: 1px solid var(--line); padding: 8px 0; font-size: var(--fs-md) }
+.req .rid { font-family: var(--mono); font-size: var(--fs-sm); font-weight: 600; margin-right: 4px }
 .srcs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px }
-.srcs button, .items button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 7px; padding: 2px 8px; font-size: 0.82rem }
+.srcs button, .items button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 2px 8px; font-size: var(--fs-sm) }
 .srcs button:hover, .items button:hover { background: var(--chip-bg) }
 .srcs .off { cursor: default; opacity: 0.7; border-style: dashed }
 .items { display: grid; gap: 4px; margin: 6px 0 }
-.items button { display: flex; border-radius: 6px }
-.items .b { color: var(--muted); margin-left: auto; font-size: 0.76rem; white-space: nowrap }
+.items button { display: flex; border-radius: var(--r-md) }
+.items .b { color: var(--muted); margin-left: auto; font-size: var(--fs-xs); white-space: nowrap }
 .row a.id { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--muted) }
-.row a.rv { font-size: 0.76rem; margin-left: 6px }
-.back { all: unset; cursor: pointer; color: var(--accent); font-size: 0.85rem; margin-bottom: 8px; display: inline-block }
+.row a.rv { font-size: var(--fs-xs); margin-left: 6px }
+.back { all: unset; cursor: pointer; color: var(--accent); font-size: var(--fs-sm); margin-bottom: 8px; display: inline-block }
 </style>
 </head>
 <body>
@@ -290,7 +290,7 @@ const I18N = {
   },
 };
 let L = 'en';
-try { L = window.CASEBOOK ? window.CASEBOOK.lang : new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : localStorage.getItem('coverage-lang') === 'zh' ? 'zh' : 'en'; } catch {}
+try { L = window.SPEC_AGENT_V2 ? window.SPEC_AGENT_V2.lang : new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : localStorage.getItem('coverage-lang') === 'zh' ? 'zh' : 'en'; } catch {}
 const t = k => I18N[L][k] ?? I18N.en[k];
 const ST = () => t('st');
 // the table's Chinese reading copy of a case field in 中文 mode (lib/zh.ts), else the English
@@ -301,14 +301,14 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const $ = id => document.getElementById(id);
 const show = new Set(['proof', 'ran', 'blocked', 'notrun', 'none', 'na']);
 let board = null, sel = null, vb = null, reasonFilter = '';
-// the other pages: scripts/pages.ts names them (window.CASEBOOK); a static coverage.html links to cases.html beside it
+// the other pages: scripts/pages.ts names them (window.SPEC_AGENT_V2); a static coverage.html links to cases.html beside it
 // Boards load in the background (user, 2026-11-06): served, a board shows its small copy at once and the full image, what
 // the marks are read on, replaces it the moment it has arrived; the boards either side follow, so stepping is instant
 const sharp = new Set();
-const boardSrc = b => !window.CASEBOOK || sharp.has(b.img) ? b.img : `${b.img}?thumb`;
-const sharpen = b => { if (!window.CASEBOOK || !b?.img || sharp.has(b.img)) return; const i = new Image();
+const boardSrc = b => !window.SPEC_AGENT_V2 || sharp.has(b.img) ? b.img : `${b.img}?thumb`;
+const sharpen = b => { if (!window.SPEC_AGENT_V2 || !b?.img || sharp.has(b.img)) return; const i = new Image();
   i.onload = () => { sharp.add(b.img); if (board === b) document.getElementById('bgimg')?.setAttribute('href', b.img); }; i.src = b.img; };
-const PAGES = window.CASEBOOK?.pages ?? (location.protocol === 'file:' ? { review: 'cases.html' } : {});
+const PAGES = window.SPEC_AGENT_V2?.pages ?? (location.protocol === 'file:' ? { review: 'cases.html' } : {});
 // case view (#case=TC-012): the case shown, and its requirements' boards, controls, arrows and named screens
 let kase = null, caseIt = null;
 const fmtDay = s => { const m = String(s).match(/(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[2]}/${+m[3]}` : s; };
@@ -542,7 +542,7 @@ function hoverMark(m, keep) {
 const kindName = k => t('kinds')[k] ?? k;
 const rowHtml = id => { const r = D.rows[id] || { result: 'Not run' };
   // the id opens the case view here; review → opens the row on the review page
-  return `<div class="row"><a class="id" href="#case=${encodeURIComponent(id)}">${esc(id)}</a>${PAGES.review ? `<a class="rv" href="${esc(PAGES.review)}#${encodeURIComponent(id)}">${t('reviewLink')}</a>` : ''}${PAGES.plan ? `<a class="rv" href="${esc(PAGES.plan)}#case=${encodeURIComponent(id)}">${t('planLink')}</a>` : ''}${PAGES.results ? `<a class="rv" href="${esc(PAGES.results)}#case=${encodeURIComponent(id)}">${t('resultsLink')}</a>` : ''}<span class="res ${esc(r.result)}">${esc(r.result === 'Not run' ? t('plannedRes') : r.result)}</span>${r.reason ? ` <span style="color:var(--blocked);font-size:.8rem">${esc(tr(r.reason))}</span>` : ''}${r.run ? ` <span class="mono" style="color:var(--muted)">${esc(r.run)}</span>` : ''}<div>${esc(ZT(r, 'action') || '')}</div>${r.actual ? `<div style="color:var(--muted);font-size:.82rem">${esc(r.actual)}</div>` : ''}</div>`; };
+  return `<div class="row"><a class="id" href="#case=${encodeURIComponent(id)}">${esc(id)}</a>${PAGES.review ? `<a class="rv" href="${esc(PAGES.review)}#${encodeURIComponent(id)}">${t('reviewLink')}</a>` : ''}${PAGES.plan ? `<a class="rv" href="${esc(PAGES.plan)}#case=${encodeURIComponent(id)}">${t('planLink')}</a>` : ''}${PAGES.results ? `<a class="rv" href="${esc(PAGES.results)}#case=${encodeURIComponent(id)}">${t('resultsLink')}</a>` : ''}<span class="res ${esc(r.result)}">${esc(r.result === 'Not run' ? t('plannedRes') : r.result)}</span>${r.reason ? ` <span style="color:var(--blocked);font-size:var(--fs-sm)">${esc(tr(r.reason))}</span>` : ''}${r.run ? ` <span class="mono" style="color:var(--muted)">${esc(r.run)}</span>` : ''}<div>${esc(ZT(r, 'action') || '')}</div>${r.actual ? `<div style="color:var(--muted);font-size:var(--fs-sm)">${esc(r.actual)}</div>` : ''}</div>`; };
 function select(kind, id) {
   sel = kind === 'g' ? { group: id } : kind === 'n' ? { note: id } : { arrow: id }; draw(); renderPanel(); caseBar();
 }
@@ -658,7 +658,7 @@ function casePanel() {
   const gBtn = g => `<button data-g="${esc(g.group)}"><span class="sw" style="color:${COLOR(g.status)};width:9px;height:9px"></span>${esc(g.label || g.name)} <span class="muted">${esc(kindName(g.kind))}</span><span class="b">${esc(BN(where(g)))}</span></button>`;
   const aBtn = a => `<button data-a="${esc(a.id)}"><span class="sw" style="color:${COLOR(a.status)};width:9px;height:9px"></span>${esc(a.edge)}<span class="b">${esc(BN(a.board))}</span></button>`;
   const scBtn = sc => `<button data-board="${D.boards.findIndex(b => b.name === sc.board)}">${esc(sc.name)}<span class="b">${esc(BN(sc.board))}</span></button>`;
-  $('panel').innerHTML = `<div class="k muted" style="font-size:.8rem;text-transform:uppercase;letter-spacing:.04em">${t('caseEyebrow')}${r.section ? ` · ${esc(ZT(r, 'section'))}` : ''}</div>
+  $('panel').innerHTML = `<div class="k muted" style="font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.04em">${t('caseEyebrow')}${r.section ? ` · ${esc(ZT(r, 'section'))}` : ''}</div>
     <h2>${esc(kase)} <span class="res ${esc(r.result)}">${esc(r.result === 'Not run' ? t('plannedRes') : r.result)}</span></h2>
     <dl><dt>${t('action')}</dt><dd>${esc(ZT(r, 'action'))}</dd><dt>${t('expected')}</dt><dd>${esc(ZT(r, 'expected'))}</dd></dl>
     <p style="display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0">${PAGES.review ? `<a href="${esc(PAGES.review)}#${encodeURIComponent(kase)}">${t('openReview')} →</a>` : ''}${PAGES.plan ? `<a href="${esc(PAGES.plan)}#case=${encodeURIComponent(kase)}">${t('openPlan')} →</a>` : ''}${PAGES.results ? `<a href="${esc(PAGES.results)}#case=${encodeURIComponent(kase)}">${t('openResults')} →</a>` : ''}</p>
@@ -748,10 +748,10 @@ function unmatchedList() {
 function render() { header(); strip(); legend(); unmatchedList(); specFilter(); boardsNav(); draw(); renderPanel(); gaps(); caseBar(); }
 for (const b of document.querySelectorAll('.lang button')) b.onclick = () => { L = b.dataset.lang; try { localStorage.setItem('coverage-lang', L); } catch {} render(); };
 // served by scripts/pages.ts: the tab bar holds the one language switch for every page
-if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { L = e.detail; render(); }); }
+if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { L = e.detail; render(); }); }
 // served by scripts/pages.ts: changed data is drawn in place on the same board, view, filters, case and selection (a
 // selected item or case that is gone is dropped)
-if (window.CASEBOOK) CASEBOOK.onData = d => {
+if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => {
   D = d; board = D.boards.find(b => b.name === board?.name) ?? D.boards.find(b => b.img) ?? D.boards[0];
   if (kase && !D.rows[kase]) kase = caseIt = null; else if (kase) caseIt = caseItems(kase);
   if (sel && !(sel.group ? D.groups.some(x => x.group === sel.group) : sel.note ? D.notes.some(x => x.id === sel.note) : D.arrows.some(x => x.id === sel.arrow))) sel = null;

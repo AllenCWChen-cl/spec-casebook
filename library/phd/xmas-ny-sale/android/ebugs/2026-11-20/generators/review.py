@@ -121,7 +121,7 @@ th:first-child,td:first-child{{width:90px}} button{{font:inherit;background:var(
 .zh{{border-left:3px solid var(--s4);background:var(--bg);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;font-size:14px;display:grid;gap:4px}} .zh .zt{{font-weight:700}} .zh .zs{{white-space:pre-line}} .zh .zl{{font-size:12px;color:var(--mut)}} .zhh{{font-weight:400;color:var(--mut);font-size:.85em;margin-left:6px}}
 @media (max-width:600px){{h1{{font-size:21px}} .card{{padding:12px}}}}
 </style></head><body><main>
-<div class="eyebrow">spec-casebook · PhotoDirector Android · Xmas &amp; NY Sale · round R1 (table v1)</div>
+<div class="eyebrow">spec-agent-v2 · PhotoDirector Android · Xmas &amp; NY Sale · round R1 (table v1)</div>
 <h1>Xmas &amp; NY Sale — {len(items)} eBug drafts for review</h1>
 <p>Decide file / hold, severity and owner per card, add context where the draft misses something, then press <b>Copy decisions</b> and paste the block back in chat. Nothing has been filed.<br><span class="zhh" style="margin:0">中文：每張卡片是將送出的 eBug 原文（英文），綠色框是中文說明，只給審核參考、不會送出。請對每張卡片決定送出或保留、嚴重度、歸屬與類型，必要時補充說明，最後按 Copy decisions 把結果貼回對話。目前沒有送出任何 eBug。</span></p>
 <dl class="facts"><div><dt>Version</dt><dd>20.19.0</dd></div><div><dt>Build No</dt><dd>90201901</dd></div><div><dt>Server</dt><dd>Test Server</dd></div>

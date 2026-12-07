@@ -1,0 +1,9 @@
+{
+  "logs": {
+    "files": "[_/](logcat-live|cl_credit)\\.txt$",
+    "failure": "(creativereel|creative_reel|reelcreator|reel_creator|aitransition|ai_transition|template).*(fail|error|exception)|status=fail|error=|Format error",
+    "toast": "Toast|toast for",
+    "credit": "CreditSystemManager|credit=|refund|returned",
+    "timing": "(creativereel|creative_reel|aitransition|ai_transition|reelcreator)"
+  }
+}

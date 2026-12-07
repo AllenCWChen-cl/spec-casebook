@@ -1,13 +1,13 @@
-// Conversion of a finished casebook table to automated tests (AT), Android (at-conversion skill, scripts/at.ts).
+// Conversion of a finished spec agent v2 table to automated tests (AT), Android (at-conversion skill, scripts/at.ts).
 // Everything here is pure text work so it can be tested without a phone or the AT repo:
 // - the flow (at/flow.json, written by the agent): classes of steps in the order one continuous walk does them, each
-//   step naming the casebook cases it checks;
+//   step naming the spec agent v2 cases it checks;
 // - the checklist rendered from it in the team's sheet format (at/checklist.xlsx, as the PDR-A SFT workbook: a title bar,
 //   Step / Expected Result / Note, one coloured row per entry, numbered steps, UI names in double quotes), and the same
 //   steps as the AT repo's outline (at/checklist.txt: a class title on a line with no indent, then one tab-indented line
 //   per step, 「action → expected result」, UI names in single quotes as the docstrings need them);
 // - the pytest skeleton in the AT repo's shape (one Test_<title> class per class, test_001… chained with
-//   pytest.mark.dependency, the step text as the docstring), and the checks that a filled-in test file still matches;
+//   pytest.mark.dependency (each step on the last step that acted: Check steps are no links), the step text as the docstring), and the checks that a filled-in test file still matches;
 // - what a run recorded per case (actions.jsonl, else the commands in activity.log) and the locator each press gives.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,6 +28,21 @@ export const camel = (name: string) => name.split('_').filter(Boolean).map(w => 
 /** A step as the outline and the test's docstring hold it: the sheet's double quotes become single quotes (a docstring ends at three double quotes). */
 export const stepLine = (s: Step) => (s.expect ? `${s.action.trim()} → ${s.expect.trim()}` : s.action.trim()).replace(/"/g, "'");
 const num = (i: number) => String(i + 1).padStart(3, '0');
+/** A 「Check …」 step only reads the screen (checklist.md: one Check row per thing shown), so it is no link of the
+ *  chain (user, 2026-12-07): the step after it depends on the last step that acted. A failed check then skips nothing;
+ *  a failed action still skips the rest, since the walk cannot go on from the wrong screen. */
+export const isCheckStep = (s: Step) => /^check\b/i.test(s.action.trim());
+/** The index of the step a step depends on: the nearest earlier step that is not a Check step (step 1 has none). */
+export function linkOf(steps: Step[], i: number): number | null {
+  if (!i) return null;
+  for (let j = i - 1; j > 0; j--) if (!isCheckStep(steps[j])) return j;
+  return 0;
+}
+/** The dependency decorator of step i, as the skeleton writes it and check expects it. */
+export const dependencyOf = (cls: string, steps: Step[], i: number) => {
+  const j = linkOf(steps, i);
+  return j === null ? '    @pytest.mark.dependency()' : `    @pytest.mark.dependency(depends=['${cls}::test_${num(j)}'])`;
+};
 
 /** The pages every test class gets, then the feature's own page object (src/pages/<feature>_page.py) unless flow.pages names others. */
 export const DEFAULT_PAGES: PageRef[] = [
@@ -83,14 +98,15 @@ export function checkFlow(flow: Flow, sel: Selection | null): { errors: string[]
       if (bare.length > 60 || (bare.match(/""/g)?.length ?? 0) > 3) warnings.push(`${at}: the expected result holds several checks or is long (「${(s.expect ?? '').slice(0, 70)}…」); give each check its own row`);
       if (s.cases?.length && !s.expect?.trim()) errors.push(`${at}: checks ${s.cases.join(', ')} but has no expected result`);
       // later steps that check another case are the ones a failure would hide (once per failed case)
+      // (a Check step is no link of the chain: a failure there hides nothing)
       if (failedAt && s.cases?.some(id => id !== failedAt)) { warned.add(failedAt); failedAt = ''; }
       for (const id of s.cases ?? []) {
         if (sel && !picked.has(id)) warnings.push(`${at}: ${id} is not among the chosen cases (${sel.priorities.join(', ')})`);
-        if (/^fail/i.test(picked.get(id)?.result ?? '')) failedAt = id;
+        if (/^fail/i.test(picked.get(id)?.result ?? '') && !isCheckStep(s)) failedAt = id;
         used.set(id, at);
       }
     });
-    if (warned.size) warnings.push(`${where}: ${warned.size} case(s) that failed in the run are followed by other cases' steps (${[...warned].slice(0, 6).join(', ')}${warned.size > 6 ? '…' : ''}); a failing step skips the rest of its section, so their failing checks must be the section's last steps (seen where they happen, asserted at the end)`);
+    if (warned.size) warnings.push(`${where}: ${warned.size} case(s) that failed in the run are followed by other cases' steps (${[...warned].slice(0, 6).join(', ')}${warned.size > 6 ? '…' : ''}); a failing action step skips the rest of its section, so make their failing check a 「Check …」 step of its own (no link of the chain), or the section's last step`);
   }
   // The run walked each segment as one continuous flow: its cases belong in one section (two or three when the walk
   // must restart), not one section per case with a fresh launch each.
@@ -119,7 +135,7 @@ const words = (slug: string) => slug.split('_').map(w => w.length <= 2 ? w.toUpp
 export const featureTitle = (flow: Flow) => flow.title?.trim() || words(flow.feature);
 /** The checklist as the team's sheet (PDR-A SFT workbook, read 2026-12-01): columns B number, C step, D expected result,
  *  E note. One sheet per feature, named after it; steps are numbered from 1 in every section; the Note of a step names
- *  the casebook cases it checks. */
+ *  the spec agent v2 cases it checks. */
 export function checklistSheet(flow: Flow, product = 'PowerDirector Android'): { name: string; rows: SheetRow[] } {
   const rows: SheetRow[] = [{ kind: 'title', cells: [`${product} ${featureTitle(flow)} Standard Functional Test`, '', '', ''] }, { kind: 'header', cells: ['Step', '', 'Expected Result', 'Note'] }];
   for (const c of flow.classes) {
@@ -140,7 +156,7 @@ export function renderSkeleton(flow: Flow): string {
     const cls = className(c.title);
     out.push('', `class ${cls}:`, '    @pytest.fixture(autouse=True)', '    def _setup(self, driver):', '        self.driver = driver',
       ...pages.map(p => `        self.${p.attr} = ${p.class}(driver)`));
-    c.steps.forEach((s, i) => out.push('', i ? `    @pytest.mark.dependency(depends=['${cls}::test_${num(i - 1)}'])` : '    @pytest.mark.dependency()',
+    c.steps.forEach((s, i) => out.push('', dependencyOf(cls, c.steps, i),
       `    def test_${num(i)}(self):`, `        """${stepLine(s)}"""`));
     out.push('');
   }
@@ -178,7 +194,7 @@ export function checkTests(py: string, flow: Flow): { errors: string[]; warnings
     c.steps.forEach((s, i) => {
       const t = g.tests[i]; if (!t) return; steps++;
       if (t.name !== `test_${num(i)}`) errors.push(`${cls}: method ${i + 1} is ${t.name}, expected test_${num(i)} (number only, no description)`);
-      const want = i ? `${cls}::test_${num(i - 1)}` : '';
+      const link = linkOf(c.steps, i), want = link === null ? '' : `${cls}::test_${num(link)}`;
       if (t.depends === null) errors.push(`${cls}::${t.name}: no @pytest.mark.dependency`);
       else if (t.depends !== want) errors.push(`${cls}::${t.name}: depends on 「${t.depends || '(nothing)'}」, expected 「${want || '(nothing: bare decorator)'}」`);
       if (t.doc !== stepLine(s)) errors.push(`${cls}::${t.name}: docstring 「${t.doc}」 is not the checklist step 「${stepLine(s)}」`);
@@ -251,6 +267,31 @@ export function knownIds(runDirs: string[]): Set<string> {
     }
   }
   return ids;
+}
+
+/** The product's AT test material: the album the AT phones carry (product.json › at.material). */
+export type Material = { album: string; url?: string; read?: string; files: { name: string; size?: string; size_px?: string; seconds?: number; fps?: number }[] };
+const MEDIA = /\.(mp4|mov|mkv|3gp|webm|avi|m4v|jpe?g|png|gif|bmp|webp|heic|heif|mp3|wav|m4a|aac|flac|ogg|ttf|otf)$/i;
+
+/** Media files the code names that are not in the AT material album. A line saying `# TODO: add <file> to the AT
+ *  material` (a case no album file can serve) or `# not test material` (a name the app writes, not one the test picks)
+ *  is let through; docstrings and comments are not read. */
+export function checkMaterial(files: { path: string; text: string }[], material: Material | null): { errors: string[]; warnings: string[] } {
+  const errors: string[] = [], warnings: string[] = [];
+  if (!material?.files?.length) return { errors, warnings: ['the product has no AT material list (product.json › at.material): the test files the code names are not checked'] };
+  const album = new Set(material.files.map(f => f.name));
+  for (const f of files) {
+    const lines = f.text.replace(/("""|''')[\s\S]*?\1/g, m => m.replace(/[^\n]/g, ' ')).split('\n');
+    lines.forEach((line, i) => {
+      if (/#\s*(TODO: add .* AT material|not test material)/i.test(line)) return;
+      const code = line.replace(/#(?=(?:[^'"]*['"][^'"]*['"])*[^'"]*$).*/, '');
+      for (const m of code.matchAll(/(['"])([^'"\n{}]+?)\1/g)) {
+        const name = m[2].split('/').at(-1)!;
+        if (MEDIA.test(name) && !album.has(name)) errors.push(`${f.path}:${i + 1}: '${name}' is not in the AT material album ${material.album}: use one of its files (material.md › Test material), or mark the line \`# TODO: add ${name} to the AT material\` when none can serve`);
+      }
+    });
+  }
+  return { errors, warnings };
 }
 
 /** Problems in the code folder's Python beyond the test file's shape: unseen resource-ids, pages importing pages, pixel taps. */

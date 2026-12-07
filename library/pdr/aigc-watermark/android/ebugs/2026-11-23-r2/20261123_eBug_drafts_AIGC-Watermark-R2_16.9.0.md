@@ -1,6 +1,6 @@
 # AIGC Watermark (Android) — eBug drafts, round R2 (table v2, rows changed), PDR-A 16.9.0 build 2611193
 
-**Source:** pdr-spec-casebook run `library/pdr/aigc-watermark/android/runs/2026-11-23-r2-changed/` — round R2 of draft `drafts/20261123-111806` (table v2, 39 changed rows, REQ-007 – REQ-009), 2026-11-23 11:30 → 15:14, on Samsung SM-A5360 (Galaxy A53 5G) / Android 15 (adb R5CTB22S05Y) through Appium / UiAutomator2, PowerDirector 16.9.0 build 2611193 (installed 2026-11-20; TR not identified), Stage server, account cltqauiap2@gmail.com (Free, Pro test subscription from 14:22). Tally: 29 Pass, 2 Fail, 8 Blocked.
+**Source:** pdr-spec-agent-v2 run `library/pdr/aigc-watermark/android/runs/2026-11-23-r2-changed/` — round R2 of draft `drafts/20261123-111806` (table v2, 39 changed rows, REQ-007 – REQ-009), 2026-11-23 11:30 → 15:14, on Samsung SM-A5360 (Galaxy A53 5G) / Android 15 (adb R5CTB22S05Y) through Appium / UiAutomator2, PowerDirector 16.9.0 build 2611193 (installed 2026-11-20; TR not identified), Stage server, account cltqauiap2@gmail.com (Free, Pro test subscription from 14:22). Tally: 29 Pass, 2 Fail, 8 Blocked.
 
 **Status:** nothing filed, uploaded or commented. Dedupe: Android pool only (per OS, user 2026-10-28).
 

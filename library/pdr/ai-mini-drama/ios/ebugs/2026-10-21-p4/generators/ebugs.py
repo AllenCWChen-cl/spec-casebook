@@ -8,14 +8,14 @@ comes from observations O-1…O-8. Continues the ISS-AMD sequence (P1 32-39, P23
 """
 import csv, json, os, re, shutil, subprocess, sys
 
-ROOT = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/ios"
+ROOT = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/ios"
 RUN = f"{ROOT}/runs/2026-10-21-p4-templates"
 OUT = f"{ROOT}/ebugs/2026-10-21-p4"
 NAME = "20261021_eBug_drafts_AI-Mini-Drama-P4_16.9.0"
 V, B = "16.9.0", "189729"
 TAG = "AIAgent"
 DEVICE = "Device: iPhone 17 Air / iOS 26.2.1"
-SPEC = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/specs/2026-10-19"
+SPEC = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/specs/2026-10-19"
 _SS = json.load(open(f"{SPEC}/spec-set.json"))
 _BOARDS = json.load(open(f"{SPEC}/extracted/boards.json"))
 _TITLE = {b["id"]: b["title"] for v in _BOARDS.values() for b in v}
@@ -125,7 +125,7 @@ def main():
     w = L.append
     w(f"# AI Mini Drama (iOS) — eBug drafts, phase P4 (Templates), PDR-I {V} build {B}")
     w("")
-    w(f"**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-21-p4-templates/` — the 41 P4 cases of the approved table `cases.csv` v1 (TC-234 roster + 20 card rows + 20 journey rows), run 2026-10-21 05:44 → 06:53 on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} ({B}), Developer Server, Pro+. Result: {tally.get('Pass', 0)} Pass, {tally.get('Fail', 0)} Fail, {tally.get('Blocked', 0)} Blocked, {tally.get('Not run', 0)} Not run. **「Generate」 was withheld on every template (user, 2026-10-20 19:0x):** the card rows checked everything up to it (roster position, cover, title, preview playback with sound / mute / pause, Make my version, the chat opening, every format option, Back / 「Leave this chat?」, History unchanged); the 20 journey rows are Not run 「Generate withheld (user, 2026-10-20)」. 0 credits spent. Observations O-1…O-8: `runs/2026-10-21-p4-templates/observations.md`.")
+    w(f"**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-21-p4-templates/` — the 41 P4 cases of the approved table `cases.csv` v1 (TC-234 roster + 20 card rows + 20 journey rows), run 2026-10-21 05:44 → 06:53 on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} ({B}), Developer Server, Pro+. Result: {tally.get('Pass', 0)} Pass, {tally.get('Fail', 0)} Fail, {tally.get('Blocked', 0)} Blocked, {tally.get('Not run', 0)} Not run. **「Generate」 was withheld on every template (user, 2026-10-20 19:0x):** the card rows checked everything up to it (roster position, cover, title, preview playback with sound / mute / pause, Make my version, the chat opening, every format option, Back / 「Leave this chat?」, History unchanged); the 20 journey rows are Not run 「Generate withheld (user, 2026-10-20)」. 0 credits spent. Observations O-1…O-8: `runs/2026-10-21-p4-templates/observations.md`.")
     w("")
     filed = f"{OUT}/filed_bugcodes.json"
     if os.path.exists(filed):

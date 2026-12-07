@@ -1,7 +1,7 @@
 # Update plan — pdr/video-enhance / ios: approved v5 → draft 20261112-170000
 
-REQ-016 (user, 2026-11-12): the 11/10 comparison counted all 271 spec agent cases as covered because a row checks
-the same rule. Re-read at scenario level against spec agent commit 8b411402 (the cases are now committed:
+REQ-016 (user, 2026-11-12): the 11/10 comparison counted all 271 spec agent v1 cases as covered because a row checks
+the same rule. Re-read at scenario level against spec agent v1 commit 8b411402 (the cases are now committed:
 `test-specs/features/video-enhance/review/run-references/20261110-android/cases/`), 119 cases on Android (107 partly, 12 not at all) and 118 on iOS (105, 13) matched only in part
 because no row ran their fixture, direction, exact boundary or price lengths. This draft adds those scenarios. The gap
 was in the analysis: `analysis.md` pass 4 now has *Scenarios, not only rules*. Rows are built by `build-draft.ts`
@@ -41,7 +41,7 @@ None: every requirement stands; only its rows change (requirements.md notes the 
   TC-268 covers what a run can see (2 days, close and reopen).
 - TC-VE2-078 (the task's own cloud processing record): server side, not visible to a tester (value check 2); TC-116
   observes it finishing in the background.
-- TC-VE2-175 (0.9 s priced at 1 credit): the casebook refuses a source under 1 s (R-015, TC-269 step 1, Q-13 open).
+- TC-VE2-175 (0.9 s priced at 1 credit): the spec agent v2 refuses a source under 1 s (R-015, TC-269 step 1, Q-13 open).
   Decide with PM which holds; no row changed.
 - Older-spec cases (4K / 8K rejected, Professional at entry, toast copy), iOS tier: today's board wins (REQ-011).
 

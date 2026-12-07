@@ -106,7 +106,7 @@ th:first-child,td:first-child{{width:90px}} button{{font:inherit;background:var(
 #lb{{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;z-index:9}} #lb.on{{display:flex}} #lb img{{max-width:100%;max-height:78vh}} #lb p{{color:#eee;margin:8px 0;text-align:center}} #lb nav{{display:flex;gap:10px}}
 @media (max-width:600px){{h1{{font-size:21px}} .card{{padding:12px}}}}
 </style></head><body><main>
-<div class="eyebrow">spec-casebook · PhotoDirector Android · AI Hair Color Custom · round R1</div>
+<div class="eyebrow">spec-agent-v2 · PhotoDirector Android · AI Hair Color Custom · round R1</div>
 <h1>AI Hair Color Custom — {len(items)} eBug drafts for review</h1>
 <p>Decide file / hold, severity and owner per card, add context where the draft misses something, then press <b>Copy decisions</b> and paste the block back in chat. Nothing has been filed.</p>
 <dl class="facts"><div><dt>Version</dt><dd>20.19.0</dd></div><div><dt>Build No</dt><dd>90201900</dd></div><div><dt>Server</dt><dd>Test Server</dd></div>

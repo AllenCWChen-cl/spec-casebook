@@ -528,14 +528,14 @@ TC-096,影片錯誤,影片重新產生中,"1. 播放舊版本
 TC-097,字幕,建立短劇時選了「No captions」,播放完成的影片,不會顯示字幕,P2,R-086,,未變更,
 TC-364,字幕,"1. 短劇是用「No captions」建立的
 2. Log stage timings 已開啟","1. 產生完整影片
-2. 完成後取出 log，查看這支影片的 tool 呼叫",影片沒有字幕，而且 log 中沒有這支影片的語音轉文字（STT）呼叫,P3,R-086,PM §13.13（10/6）：「user 選 No captions 時不跑STT」。TC-097 檢查影片本身；這一列檢查 STT 沒有執行。如果有字幕的影片在 log 裡也找不到標示 STT 的行，就記為 Blocked（observability），並請 RD 指出是哪一行。Spec agent 1012-PM-CAPTIONS-NO-STT（REQ-031）,未變更,
+2. 完成後取出 log，查看這支影片的 tool 呼叫",影片沒有字幕，而且 log 中沒有這支影片的語音轉文字（STT）呼叫,P3,R-086,PM §13.13（10/6）：「user 選 No captions 時不跑STT」。TC-097 檢查影片本身；這一列檢查 STT 沒有執行。如果有字幕的影片在 log 裡也找不到標示 STT 的行，就記為 Blocked（observability），並請 RD 指出是哪一行。Spec agent v1 1012-PM-CAPTIONS-NO-STT（REQ-031）,未變更,
 TC-098,字幕,字幕產生失敗,查看影片卡片，並點 Try again,"整支影片都沒有字幕
 顯示「Captions couldn't be added. Try again」
 點 Try again 後顯示「Adding captions…」",P3,R-087,需要故障注入,未變更,
 TC-365,字幕,"1. 只有部分段落的字幕失敗（「Captions couldn't be added. Try again」）
 2. Log stage timings 已開啟","1. 點 Try again
 2. 字幕出現後，取出 log，比較重試前後的 STT 呼叫","重試時只會把失敗的段落重新送去做 STT
-所有段落都成功後，字幕才會一次全部出現",P3,R-087,PM §13.13（10/6）：「只重跑失敗的段落，全部成功才把字幕一次放上去」。目前沒有任何故障開關能讓 STT 失敗（TC-298）→ 在 RD 提供測試條件之前記為 Blocked（observability）。Spec agent 1012-PM-CAPTION-RETRY-SEGMENTS（REQ-031）,未變更,
+所有段落都成功後，字幕才會一次全部出現",P3,R-087,PM §13.13（10/6）：「只重跑失敗的段落，全部成功才把字幕一次放上去」。目前沒有任何故障開關能讓 STT 失敗（TC-298）→ 在 RD 提供測試條件之前記為 Blocked（observability）。Spec agent v1 1012-PM-CAPTION-RETRY-SEGMENTS（REQ-031）,未變更,
 TC-099,字幕,建立短劇時有開啟字幕,播放完成的影片,對白會顯示字幕,P2,R-086,,未變更,
 TC-100,聊天行為,很長的對話，已往上捲動,"1. 往上捲到較早的訊息
 2. 等助理傳來新訊息
@@ -641,7 +641,7 @@ TC-131,Make your character,已開啟 Crop，照片已調整過,點 ✓,Create my
 TC-366,Make your character,"1. 已開啟 Make your character
 2. 準備一張參考照片，邊緣附近有一個容易辨認的物件","1. 加入這張照片，在 Crop 把邊緣的物件裁掉，點 ✓
 2. 點 Generate
-3. 之後拉出 log，開啟儲存的參考圖（ai-mini-drama-reference-photos）",用來產生角色的參考圖只包含裁切後的範圍：被裁掉的物件不在裡面,P2,R-265,PM 主流程備註「只送 crop 後的圖」（第一次閱讀時漏掉，2026-10-22 經畫面確認）。如果拉出的 log 裡沒有參考圖，記為 Blocked（無法觀察），並請 RD 提供上傳的圖片。Spec agent 1012-PM-CROP-UPLOAD（REQ-031）,未變更,
+3. 之後拉出 log，開啟儲存的參考圖（ai-mini-drama-reference-photos）",用來產生角色的參考圖只包含裁切後的範圍：被裁掉的物件不在裡面,P2,R-265,PM 主流程備註「只送 crop 後的圖」（第一次閱讀時漏掉，2026-10-22 經畫面確認）。如果拉出的 log 裡沒有參考圖，記為 Blocked（無法觀察），並請 RD 提供上傳的圖片。Spec agent v1 1012-PM-CROP-UPLOAD（REQ-031）,未變更,
 TC-132,Make your character,Create my character 表單已填寫完整且有效,點 Generate 並等待,載入中的畫面被正面 / 側面 / 背面三視圖取代，並出現「Save to library」,P1,R-117,"Figma 流程箭頭 2811-90147；回歸 DRI261895P0036（RDResolved，AIFound）：Create my character 一律失敗，顯示 ""Couldn't create image""，這裡也要順便複驗這張單",未變更,
 TC-133,Make your character,已顯示產生好的角色,點「Save to library」,角色會立刻套用到角色欄位，同時存進角色庫，縮圖左下角有「Mine」標籤,P1,"R-118, R-269",Figma 流程箭頭 2811-90591。PM 示意圖畫的是「My character」，以 Design 為準,未變更,
 TC-134,Make your character,已顯示產生好的角色,"1. 點 X
@@ -669,7 +669,7 @@ TC-142,影片,用範本做的戲，分鏡已完成,產生完整影片並等待,�
 TC-143,影片,聊天裡已有完成的影片,點影片上的播放,開啟場景影片播放器並開始播放,P1,R-128,Figma 流程箭頭 2820-115460,未變更,
 TC-375,影片,場景影片播放器正在播放,"1. 點正在播放的影片
 2. 點 ▶","播放暫停，畫面上出現播放按鈕
-點 ▶ 會繼續播放",P2,"R-275, R-462",Design ds-video 註解「點擊 Preview 暫停」。Spec agent 以規格中沒有為由，把 TR-VIDEO-TAP-PAUSE-001 作廢（0c7f7e2c）；但 Design 有寫這一點,未變更,
+點 ▶ 會繼續播放",P2,"R-275, R-462",Design ds-video 註解「點擊 Preview 暫停」。Spec agent v1 以規格中沒有為由，把 TR-VIDEO-TAP-PAUSE-001 作廢（0c7f7e2c）；但 Design 有寫這一點,未變更,
 TC-144,影片錯誤,場景影片正在重新產生,離開場景編輯畫面，回到聊天,原本的影片還在，卡片下方那一行寫著「Updating 1 scene... Your video will refresh when it's done.」,P2,"R-129, R-283",Figma 流程箭頭 4006-73627,未變更,
 TC-440,影片錯誤,"1. 影片至少有兩個場景
 2. 其中一個場景影片正在重新產生（同 TC-144）
@@ -870,14 +870,14 @@ TC-218,點數與上限,任何方案等級，已知剩餘的聊天次數（額度
 TC-367,點數與上限,"1. 方案等級 Pro（Pink › IAP › Status › Pro）
 2. 已知剩餘的聊天次數（額度有限）","1. 開啟一個範本
 2. 傳送一則打字訊息
-3. 點一個任務按鈕（例如 Generate）",這三個動作各自剛好用掉 Pro 每日聊天次數中的一次（額度 30）,P2,R-142,MX ① 版本 A。TC-218 對任何方案等級做同樣的檢查；每個方案等級各有一列（REQ-031）。Developer Server 的上限是 9999 時記為 Blocked（chat-count）。Spec agent MX-PRO-SEND-DEBIT-001（REQ-031）,未變更,
+3. 點一個任務按鈕（例如 Generate）",這三個動作各自剛好用掉 Pro 每日聊天次數中的一次（額度 30）,P2,R-142,MX ① 版本 A。TC-218 對任何方案等級做同樣的檢查；每個方案等級各有一列（REQ-031）。Developer Server 的上限是 9999 時記為 Blocked（chat-count）。Spec agent v1 MX-PRO-SEND-DEBIT-001（REQ-031）,未變更,
 TC-368,點數與上限,"1. 方案等級 Pro+（Pink › IAP › Status › Pro+）
 2. 已知剩餘的聊天次數（額度有限）","1. 開啟一個範本
 2. 傳送一則打字訊息
-3. 點一個任務按鈕（例如 Generate）",這三個動作各自剛好用掉 Pro+ 每日聊天次數中的一次（額度 100）,P2,R-142,MX ① 版本 A。TC-218 對任何方案等級做同樣的檢查；每個方案等級各有一列（REQ-031）。Developer Server 的上限是 9999 時記為 Blocked（chat-count）。Spec agent MX-PROPLUS-SEND-DEBIT-001（REQ-031）,未變更,
+3. 點一個任務按鈕（例如 Generate）",這三個動作各自剛好用掉 Pro+ 每日聊天次數中的一次（額度 100）,P2,R-142,MX ① 版本 A。TC-218 對任何方案等級做同樣的檢查；每個方案等級各有一列（REQ-031）。Developer Server 的上限是 9999 時記為 Blocked（chat-count）。Spec agent v1 MX-PROPLUS-SEND-DEBIT-001（REQ-031）,未變更,
 TC-369,點數與上限,"1. 方案等級 Free
 2. RD 已在 Firebase Remote Config 改了 Free 的每日聊天額度（例如改成 3）
-3. App 已重新開啟",一直傳送聊天直到跳出上限視窗，每次傳送都要計數,上限視窗在第 4 次傳送時跳出（額度 3），而不是規格預設的第 11 次,P3,R-266,MX ① 版本 A：額度是遠端設定的（Firebase）。規格沒寫變更何時生效，所以先重新開啟 App。需要 RD 去改 Remote Config，否則記為 Blocked（remote-config）。Spec agent FIXTURE-0924-S002-B016（REQ-031）,未變更,
+3. App 已重新開啟",一直傳送聊天直到跳出上限視窗，每次傳送都要計數,上限視窗在第 4 次傳送時跳出（額度 3），而不是規格預設的第 11 次,P3,R-266,MX ① 版本 A：額度是遠端設定的（Firebase）。規格沒寫變更何時生效，所以先重新開啟 App。需要 RD 去改 Remote Config，否則記為 Blocked（remote-config）。Spec agent v1 FIXTURE-0924-S002-B016（REQ-031）,未變更,
 TC-392,點數與上限,"1. 方案等級 Pro
 2. RD 已在 Remote Config 改了 Pro 的每日聊天額度（例如改成 3）
 3. App 已重新開啟",一直傳送聊天直到跳出上限視窗，每次傳送都要計數,上限視窗在第 4 次傳送時跳出（額度 3），而不是第 31 次,P3,R-266,,未變更,

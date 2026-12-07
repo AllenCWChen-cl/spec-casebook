@@ -6,7 +6,7 @@ off at S3 on 17F_QA_Wifi_5G in R3, 2026-11-24 evening). Recheck asked before fil
 ## Setup
 - Samsung SM-A5360 (R5CTB22S05Y), Android 15; PowerDirector 16.9.0 build 2611231; Stage (yellow bar, `[AID]Stage_Server`);
   cltqauiap2@gmail.com, Pro.
-- Clip ve-real-000320-720p30 (3.2 s 720p30, album casebook-ve-real), Standard mode, the 18 chip combinations of
+- Clip ve-real-000320-720p30 (3.2 s 720p30, album spec-agent-v2-ve-real), Standard mode, the 18 chip combinations of
   `recipes/combo-row/g1-rows.txt` (R3-g1 rows TC-219 – TC-237 standard set). Driver `loop.sh`: open the panel, set the chips,
   Enhance, wait for Recent task and for the task to finish, read the newest card's action, back to the Launcher. No View or Save.
 - Upload results from logcat (`uploads.py`: every 「Upload to S3: start」 with its finish or an exception such as

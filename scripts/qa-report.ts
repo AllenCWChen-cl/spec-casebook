@@ -216,7 +216,7 @@ function pack(d: Draft, draftPath: string) {
     ? `<figure><img src="${m.file}" alt="${esc(basename(m.file))}" loading="lazy"><figcaption>${esc(basename(m.file))}</figcaption></figure>`
     : `<p><a href="${m.file}">${esc(basename(m.file))}</a></p>`).join('')}</section>`).join('\n');
   writeFileSync(join(stage, 'index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${d.tr} evidence</title><style>body{font:15px system-ui;margin:16px;max-width:1100px}nav a{margin-right:10px}section{border-top:1px solid #ccc;padding:8px 0}
+<title>${d.tr} evidence</title><style>body{font:var(--fs-md, 15px) system-ui;margin:16px;max-width:1100px}nav a{margin-right:10px}section{border-top:1px solid #ccc;padding:8px 0}
 img{max-height:520px;max-width:100%;border:1px solid #ddd}figure{display:inline-block;margin:6px}pre{white-space:pre-wrap;background:#f4f4f4;padding:8px}
 .OK{color:#17803d}.Fail{color:#c62828}</style>
 <h1>${d.tr} · ${full(d)} · ${esc(d.env.device)}</h1><nav>${filed(d).map(r => `<a href="#${r.bug}">${r.bug}</a>`).join('')}</nav>\n${cards}`);

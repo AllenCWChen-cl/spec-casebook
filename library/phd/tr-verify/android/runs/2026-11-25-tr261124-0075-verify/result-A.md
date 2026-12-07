@@ -1,7 +1,7 @@
 # TR261124-0075 verify — segment A (no-cost UI) — PHD-A 20.19.0.v202611241937 (R11), 2026-11-25
 
 - Device: Samsung Galaxy S23 (SM-S9110, adb RFCW2198L7B), Android 16, 1080 × 2340. Every command targeted
-  RFCW2198L7B (`.serial` in the run dir + `CASEBOOK_SERIAL`); the Pixel 8a was not touched.
+  RFCW2198L7B (`.serial` in the run dir + `SPEC_AGENT_V2_SERIAL`); the Pixel 8a was not touched.
 - Build: versionName 20.19.0, versionCode 90201902, lastUpdateTime 2026-11-25 08:56:31 (`build`).
 - Server: Test Server (debug overlay 「NetworkManager Test Server」, `a_00_launcher.png`).
 - Tier / credits: Mine 「Upgrade to Premium!」 = Free, My Credits 1692 at start (09:56, `a_01_mine_start.png`) and at end

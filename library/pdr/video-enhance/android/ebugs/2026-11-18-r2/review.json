@@ -7,8 +7,8 @@
   "ISS-VEA-35": "Defect: after a right-handle trim the playhead sits at the selection end and play does nothing there (R-027).",
   "ISS-VEA-37": "Defect: with no videos on the phone and full access granted, Add Media shows the partial-access prompt instead of an empty state (PM A2 proposal 「No videos yet」).",
   "ISS-VEA-38": "Defect: with notifications off, the PM's 「Turn on notifications」 dialog never appears after the first upload; TC-119 / TC-120 / TC-211 wait behind it.",
-  "ISS-VEA-43": "PM decision, proposed Type UX: no import overlay on Android; the expected overlay is iOS UI the spec agent's user approved (no Design or PM frame).",
-  "ISS-VEA-44": "PM decision, proposed Type UX: Android's sort keys differ from the iOS list the spec agent's user approved (no Design or PM frame).",
+  "ISS-VEA-43": "PM decision, proposed Type UX: no import overlay on Android; the expected overlay is iOS UI the spec agent v1's user approved (no Design or PM frame).",
+  "ISS-VEA-44": "PM decision, proposed Type UX: Android's sort keys differ from the iOS list the spec agent v1's user approved (no Design or PM frame).",
   "ISS-VEA-45": "PM decision (text): the empty Recent task copy; Android 「No Generated Videos」 vs iOS 「No results found」 (no Design or PM frame)."
  },
  "related": {

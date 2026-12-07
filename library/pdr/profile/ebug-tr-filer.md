@@ -9,7 +9,7 @@ Read with `ebug-tr-filer` (`node scripts/profile.ts pdr ebug-tr-filer`).
   rule 7). `ecl_if3.py preflight --product "PowerDirector"` lists both.
 - **Prefix for the format check:** `--product PDR-I` on iOS, `PDR-A` on Android (`product.json` › `short_prefix`).
 - **The eBug template is the TR's own (user, 2026-11-27).** E.g. 「Generic v16.9」 (23176) on TR261125-0064. Never
-  「AIFound eBugs pool」 (23321) for a casebook batch unless the user names it: Video Enhance R4 went there by mistake
+  「AIFound eBugs pool」 (23321) for a spec agent v2 batch unless the user names it: Video Enhance R4 went there by mistake
   (DRA262611P0335 – P0337, cancelled and refiled as P0338 – P0340).
 - **Old ASP or IF3 (as of 2026-09-16; run `preflight` for today's answer):** the 「PowerDirector iOS 16.8」 template
   (23156) is on IF3 (TR260915-0007, bugs `DRI261890P0001`…); the AIFound pool (23323) is still old ASP, so it is

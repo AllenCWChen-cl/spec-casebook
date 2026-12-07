@@ -951,8 +951,8 @@
 2026-11-10T01:22:57.614Z lbl Batch
 2026-11-10T01:22:59.745Z id btnCollapse
 2026-11-10T01:23:03.206Z texts 
-2026-11-10T01:23:07.461Z scrollto Casebook
-2026-11-10T01:23:12.991Z shot r1b-casebook
+2026-11-10T01:23:07.461Z scrollto Spec Agent v2
+2026-11-10T01:23:12.991Z shot r1b-spec-agent-v2
 2026-11-10T01:23:13.620Z els photoItemImage
 2026-11-10T01:23:21.141Z drag 540 1600 540 600 500
 2026-11-10T01:23:23.057Z texts 
@@ -968,7 +968,7 @@
 2026-11-10T01:23:40.812Z texts 
 2026-11-10T01:23:42.017Z drag 540 1600 540 500 500
 2026-11-10T01:23:43.620Z texts 
-2026-11-10T01:23:44.031Z lbl Casebook
+2026-11-10T01:23:44.031Z lbl Spec Agent v2
 2026-11-10T01:23:46.559Z els photoItemImage
 2026-11-10T01:23:52.991Z drag 540 600 540 2000 300
 2026-11-10T01:23:53.659Z drag 540 600 540 2000 300
@@ -3427,7 +3427,7 @@
 2026-11-10T01:22:25.057Z file screenshots\tc032-undo.png
 2026-11-10T01:22:28.429Z file screenshots\tc032-p1.png
 2026-11-10T01:22:31.768Z file screenshots\tc032-p5.png
-2026-11-10T01:23:13.434Z file screenshots\r1b-casebook.png
+2026-11-10T01:23:13.434Z file screenshots\r1b-spec-agent-v2.png
 2026-11-10T01:24:02.042Z file screenshots\r1b-all-top.png
 2026-11-10T01:24:23.727Z file screenshots\tc041-toast.png
 2026-11-10T01:25:06.982Z file screenshots\tc047-p1.png

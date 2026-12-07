@@ -1,0 +1,102 @@
+
+8 of 11 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[Reel-Creator-AI-Transition-R1-01] PDR-A 17.0.0 - [AIAgent][UI] Reel Creator: Add Media panel reads 「N clips selected」, not 「Select … photos (n/max)」
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+      no likely duplicate
+
+[Reel-Creator-AI-Transition-R1-02] PDR-A 17.0.0 - [AIAgent][UX] Reel Creator: Template preview frame does not follow a fast timeline drag
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+      no likely duplicate
+
+[Reel-Creator-AI-Transition-R1-03] PDR-A 17.0.0 - [AIAgent][UI] Reel Creator: Template preview flashes a black page before the cover picture
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+      43%  OPEN      DRA262611P0424  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Add Text from the result page shows
+
+[Reel-Creator-AI-Transition-R1-04] PDR-A 17.0.0 - [AIAgent][UI] Reel Creator: New task card shows 「Retry」 for about 1 s before 「Processing…」
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+    ! 43%  OPEN      DRA262611P0416  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows the length on the d
+              shares phrase "card shows", phrase "task card"
+    ! 29%  OPEN      DRA262611P0418  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage note and task car
+              shares phrase "task card"
+    ! 14%  closed    DRA262607-0072  PDR-A 16.5.5 - Cinematic Reel Creator: Show "Retry" button after tapping "View later"
+              shares label "retry"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0072 --log`
+
+[Reel-Creator-AI-Transition-R1-05] PDR-A 17.0.0 - [AIAgent] Reel Creator: Task card stays at 「7 minutes left…」 and half progress for 9.5 min
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+    ! 25%  OPEN      DRA262611P0418  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage note and task car
+              shares phrase "task card"
+    ! 25%  OPEN      DRA262611P0416  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows the length on the d
+              shares phrase "task card"
+
+[Reel-Creator-AI-Transition-R1-06] PDR-A 17.0.0 - [AIAgent] Reel Creator: Leaving Recent Task during upload stops the task until Recent Task is reopened
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+    ! 25%  closed    DRA262607-0056  PDR-A 16.5.5 - Cinematic Reel Creator(Recent Task): Show "Tasks are stored on the cloud 
+              shares phrase "recent task"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0056 --log`
+    ! 25%  closed    DRA262607-0054  PDR-A 16.5.5 - [UI] Cinematic Reel Creator(Recent Task): Showing incorrect message and m
+              shares phrase "recent task"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0054 --log`
+
+[Reel-Creator-AI-Transition-R1-07] PDR-A 17.0.0 - [AIAgent] Reel Creator: Offline task card never shows 「Retry」 and stays 「Processing…」 after reconnecting
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+    ! 33%  OPEN      DRA262611P0416  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task card shows the length on the d
+              shares phrase "task card"
+    ! 22%  OPEN      DRA262611P0418  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Task list storage note and task car
+              shares phrase "task card"
+    ! 11%  closed    DRA262607-0072  PDR-A 16.5.5 - Cinematic Reel Creator: Show "Retry" button after tapping "View later"
+              shares label "retry"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0072 --log`
+
+[Reel-Creator-AI-Transition-R1-08] PDR-A 17.0.0 - [AIAgent][UI] Reel Creator: Result page 「Share to」 lacks 「IG Reels」 and 「Instagram」
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+    ! 33%  OPEN      DRA262611P0424  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Add Text from the result page shows
+              shares phrase "result page"
+    ! 33%  closed    DRA262607-0164  PDR-A 16.5.5 - Mixpanel(Cinematic Reel Creator): NO log "CinematicReelCreator_ResultPage
+              shares phrase "result page"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0164 --log`
+    ! 33%  closed    DRA262607-0155  PDR-A 16.5.5 - Cinematic Reel Creator: The "More", Shorts, IG Reels, and FB Reels button
+              shares label "share to"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0155 --log`
+    ! 17%  closed    DRA262607-0156  PDR-A 16.5.5 - Cinematic Reel Creator: The order of the SNS buttons in the "Share To" li
+              shares label "share to"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0156 --log`
+
+[Reel-Creator-AI-Transition-R1-09] PDR-A 17.0.0 - [AIAgent] Reel Creator: Back from 「Add Text」 / 「Edit Music」 goes to Recent Task, not the result page
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+    ! 60%  closed    DRA262607-0164  PDR-A 16.5.5 - Mixpanel(Cinematic Reel Creator): NO log "CinematicReelCreator_ResultPage
+              shares phrase "edit music", phrase "result page", phrase "text edit"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0164 --log`
+    ! 40%  OPEN      DRA262611P0424  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Add Text from the result page shows
+              shares phrase "result page"
+    ! 20%  closed    DRA262607-0056  PDR-A 16.5.5 - Cinematic Reel Creator(Recent Task): Show "Tasks are stored on the cloud 
+              shares phrase "recent task"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0056 --log`
+    ! 20%  closed    DRA262607-0054  PDR-A 16.5.5 - [UI] Cinematic Reel Creator(Recent Task): Showing incorrect message and m
+              shares phrase "recent task"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0054 --log`
+
+[Reel-Creator-AI-Transition-R1-10] PDR-A 17.0.0 - [AIAgent] Reel Creator: Send Feedback from the result page attaches no result screenshot
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+    ! 33%  OPEN      DRA262611P0424  PDR-A 16.9.0 - [AIAgent][UI] Cinematic Reel Creator: Add Text from the result page shows
+              shares phrase "result page"
+    ! 33%  closed    DRA262607-0164  PDR-A 16.5.5 - Mixpanel(Cinematic Reel Creator): NO log "CinematicReelCreator_ResultPage
+              shares phrase "result page"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0164 --log`
+
+[Reel-Creator-AI-Transition-R1-11] PDR-A 17.0.0 - [AIAgent] Reel Creator: Generation error shows 「Try Different Content」 for photos that generate fine
+      feature='Reel Creator'  terms=['Reel Creator']  searched 120 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 17.0.0: 10 ticket(s) of 120 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262612P0080  NewCreated   RD   2612041  PDR-A 17.0.0 - [AIAgent] Reel Creator: Generate always shows 「An error has occurred」 and starts no reel
+      DRA262612P0081  NewCreated   PM   2612041  PDR-A 17.0.0 - [AIAgent][UI] Launcher/AI Magic: Reel Creator shortcut and card still read 「Cinematic Reel Creator」
+      DRA262612P0082  NewCreated   RD   2612041  PDR-A 17.0.0 - [AIAgent] Reel Creator: Long template description is cut with 「…」 but has no 「More」
+      DRA262612P0083  NewCreated   RD   2612041  PDR-A 17.0.0 - [AIAgent][UI] Reel Creator: Add Media has no panel or counter until a file is picked
+      DRA262612P0084  NewCreated   PM   2612041  PDR-A 17.0.0 - [AIAgent] Reel Creator: Add Media has no Recents or My Cloud source, only an album dropdown
+      DRA262612P0085  NewCreated   PM   2612041  PDR-A 17.0.0 - [AIAgent] Reel Creator: Add Media Video and Photo tabs show gettyimages | iStock and Premium
+      DRA262612P0086  NewCreated   RD   2612041  PDR-A 17.0.0 - [AIAgent][UI] Reel Creator: Preview page hides the ＋ cell at the file limit instead of fading it
+      DRA262612P0087  NewCreated   PM   2612041  PDR-A 17.0.0 - [AIAgent][UX] Reel Creator: Photos & videos templates need 10 files, the PM spec says 1
+      DRA262612P0088  NewCreated   PM   2612041  PDR-A 17.0.0 - [AIAgent][UX] Timeline (Photo/PIP Photo): Reel Creator is on the first layer, not under Effects
+      DRA262612P0089  NewCreated   PM   2612041  PDR-A 17.0.0 - [AIAgent] Reel Creator: Unsupported-file conditions undefined; 4K and very short clips are accepted

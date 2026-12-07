@@ -233,7 +233,7 @@ def main():
     os.makedirs(f"{OUT}/logs", exist_ok=True)
     md = []
     md.append(f"# Cutout Reset / Undo / Redo (Android) — eBug drafts, run R1, PhotoDirector {V} build {B}\n")
-    md.append(f"**Source:** spec-casebook run `library/phd/cutout/android/runs/2026-11-10-r1/` — phase R1 of draft "
+    md.append(f"**Source:** spec-agent-v2 run `library/phd/cutout/android/runs/2026-11-10-r1/` — phase R1 of draft "
               f"`drafts/20261110-163734` (51 rows, not yet saved as the approved table), 2026-11-10 on Samsung Galaxy S23 "
               f"(SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Premium. **No TR for this build.** "
               f"Tally: {counts.get('Pass', 0)} Pass, {counts.get('Fail', 0)} Fail, {counts.get('Blocked', 0)} Blocked, "

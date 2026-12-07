@@ -1603,7 +1603,7 @@ TC-019,Data source,"1. PowerDirector signed in on the test account
 4. Tap 「Got it」
 5. Pull the app log","Step 5: the log shows the template data from the CMS with recommend_samples for each template
 Step 5: the items each sheet showed match that template's recommend_samples",P3,R-014,Hidden clause (pass 9). Park (needs: cms-log) if the log shows no CMS template data.,unchanged,
-TC-076,MUI,"1. The APK of the build under test in `~/.casebook/android/apks/<build>/` (the one installed for the run)
+TC-076,MUI,"1. The APK of the build under test in `~/.spec-agent-v2/android/apks/<build>/` (the one installed for the run)
 2. `mui.json` names the feature's string resources (`android_prefixes`: cine_story_view_photo_tips, cine_story_photo_tips_description)","1. Run `node scripts/mui-strings.ts pdr/cinematic-reel-recommendation --apk <build dir> --out <run dir>/mui`
 2. Read every string of `mui-strings.json` in each language against its English
 3. Find the resources of the sheet's headings and button (「Recommendation」, 「Avoid」, 「Got it」: shared resources, too short for the quote match) in the same dump and read them too","1. Each of the 26 languages (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR) has its own text for the chip 「View photo tips」 and the sentence 「For best results with the %1$s template, follow this advice:」: none shows the English default (build 2611231 has no translation of either: the chip and the sentence still in English is DRA262611P0290 (Q-2): cite it, do not file it again)

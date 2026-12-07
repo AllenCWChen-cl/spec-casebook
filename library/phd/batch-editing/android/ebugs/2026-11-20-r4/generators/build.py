@@ -146,7 +146,7 @@ def main():
     imgroot = f"{OUT}/{NAME}_images"
     shutil.rmtree(imgroot, ignore_errors=True)
     md = [f"# Batch Editing (Android) — eBug drafts, run R4 (table v9, full run), PhotoDirector {V} build {B}\n",
-          f"**Source:** spec-casebook run `library/phd/batch-editing/android/runs/2026-11-20-r4/` — phase R4 of draft "
+          f"**Source:** spec-agent-v2 run `library/phd/batch-editing/android/runs/2026-11-20-r4/` — phase R4 of draft "
           f"`drafts/20261118-101500` (approved table v9, all 177 rows), 2026-11-20 on Samsung Galaxy S23 (SM-S9110, "
           f"Android 16) through Appium / UiAutomator2, Test Server, Premium through the debug switch (Free for R4-g and TC-173). "
           f"Build 20.19.0.v202611181947, SR PHA261029-01, TR261118-0070. Tally: {tally.get('Pass', 0)} Pass, "

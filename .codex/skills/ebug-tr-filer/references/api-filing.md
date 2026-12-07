@@ -1,6 +1,6 @@
 # Filing over the IF3 REST API
 
-Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/casebook-overlay.md` first). Endpoint details are in `if3_api.md`.
+Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/spec-agent-v2-overlay.md` first). Endpoint details are in `if3_api.md`.
 
 ## The IF3 REST API — when it can replace the web form, and when it cannot
 
@@ -150,7 +150,7 @@ python3 scripts/ecl_if3.py create upload/bodies.json --dry-run \
 **`--template-id` is the TR's own template (2026-11-27).** Read it from the TR header (`ecl_query.py tr <TR>` prints
 `Product … · <TemplateName>`) and take that name's ID from `preflight --product …`; check it
 against the template of a bug already on the TR (`ecl_query.py bug <code>`). Never pick a shared pool (an
-AI-found or review pool; a product's pool names and IDs are in its profile) for a casebook batch: a batch filed
+AI-found or review pool; a product's pool names and IDs are in its profile) for a spec agent v2 batch: a batch filed
 into one by mistake is cancelled and refiled, ticket by ticket. `create` enforces
 it: it reads the TR and refuses, sending nothing, when the template's name or product differs from the TR's (printing
 the right ID) or the TR's build is not `--version.--build`. `--other-template "<reason>"` overrides only when the

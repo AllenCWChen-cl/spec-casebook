@@ -1,4 +1,4 @@
-# TR261130-0104 — ETHAN_HSU's 31 bugs: filed descriptions (from the casebook drafts)
+# TR261130-0104 — ETHAN_HSU's 31 bugs: filed descriptions (from the spec agent v2 drafts)
 
 ## DRA262610P0329
 

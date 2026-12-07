@@ -1,5 +1,5 @@
 // Makes the Video Enhance test videos the tables' Preconditions name (lengths, frame rates, resolutions, containers)
-// with ffmpeg, into ~/.casebook/video-enhance/videos/ (outside the repo: videos are never committed), then prints
+// with ffmpeg, into ~/.spec-agent-v2/video-enhance/videos/ (outside the repo: videos are never committed), then prints
 // each file's ffprobe length, size and fps. Push them to the phone with --push <adb serial>.
 //
 //   node library/pdr/video-enhance/fixtures/make-videos.ts [--only <name,…>] [--push <serial>]
@@ -36,7 +36,7 @@ const VIDEOS: V[] = [
   v('ve-0130-1080p30', 90 * 30, ...P1080, 30),
   v('ve-0130-1080p60', 90 * 60, ...P1080, 60),
   v('ve-0030-720p30', 900, ...P720, 30),
-  // REQ-016: the spec agent's exact-length scenarios (8:00 boundary, body drags, Timeline clip with a later start)
+  // REQ-016: the spec agent v1's exact-length scenarios (8:00 boundary, body drags, Timeline clip with a later start)
   v('ve-0759-1080p30', 479 * 30, ...P1080, 30),
   v('ve-075997-1080p30', 14399, ...P1080, 30),
   v('ve-080003-1080p30', 14401, ...P1080, 30),
@@ -92,7 +92,7 @@ const REAL: Real[] = [
   { name: 've-real-avi-480p', src: 'Format/Paribre.DAVC.avi', ext: 'avi' },
 ];
 
-const OUT = join(homedir(), '.casebook', 'video-enhance', 'videos');
+const OUT = join(homedir(), '.spec-agent-v2', 'video-enhance', 'videos');
 const args = process.argv.slice(2);
 const realDir = args.includes('--real') ? args[args.indexOf('--real') + 1] : null;
 if (realDir) for (const x of REAL) {
@@ -139,14 +139,14 @@ for (const x of VIDEOS) {
 if (serial) {
   const adb = (...a: string[]) => execFileSync('adb', ['-s', serial, ...a]).toString();
   // adb shell joins its arguments into one remote command line: paths with spaces are quoted for the phone's shell
-  adb('shell', 'mkdir', '-p', '/sdcard/Movies/casebook-ve', "'/sdcard/Movies/VE test'");
+  adb('shell', 'mkdir', '-p', '/sdcard/Movies/spec-agent-v2-ve', "'/sdcard/Movies/VE test'");
   for (const x of VIDEOS) {
     if (only && !only.has(x.name)) continue;
-    const dest = x.album ? `/sdcard/Movies/${x.album}/` : '/sdcard/Movies/casebook-ve/';
+    const dest = x.album ? `/sdcard/Movies/${x.album}/` : '/sdcard/Movies/spec-agent-v2-ve/';
     adb('push', fileOf(x), dest);
     const remote = `${dest}${x.name}.${x.ext ?? 'mp4'}`;
     if (x.old) adb('shell', 'touch', '-t', '202501011200', `'${remote}'`);
     adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.MEDIA_SCANNER_SCAN_FILE', '-d', `'file://${remote}'`);
   }
-  console.log(`pushed to ${serial}: /sdcard/Movies/casebook-ve/ and /sdcard/Movies/VE test/`);
+  console.log(`pushed to ${serial}: /sdcard/Movies/spec-agent-v2-ve/ and /sdcard/Movies/VE test/`);
 }

@@ -1,18 +1,18 @@
 # Update plan — pdr/video-enhance / ios: approved v3 → draft 20261111-170000
 
 REQ-011 (user, 2026-11-11): some eBugs followed the old Design board (DRA262611P0072). The only Design spec is page
-2974:19965, section 「AI Video Enhance_26.09_v2」 (REQ-010). The spec agent's main PDF (74bcea79) is a 2026-10-07 export
+2974:19965, section 「AI Video Enhance_26.09_v2」 (REQ-010). The spec agent v1's main PDF (74bcea79) is a 2026-10-07 export
 of an older state of that section, and 270 of its 271 cases cite it, so its cases never override today's board
 (REQ-008 narrowed). Rows are built by `build-draft.ts` in this folder from the approved `cases.csv`.
 
 ## Spec files
 - Unchanged: spec set 2026-11-03 (Design HceGLJVaxnKsv7gXSXzKWh page 2974:19965, PM mppB4GYkuVMVvHrdBeSAAU; Figma only).
-- No longer a source where today's board says otherwise: the spec agent's 2026-10-07 Design export.
+- No longer a source where today's board says otherwise: the spec agent v1's 2026-10-07 Design export.
 
 ## Requirement changes
 | Requirement | Change | Before | After |
 |---|---|---|---|
-| R-196 | changed | a 2K+ source is rejected before the panel (spec agent TC-VE2-097 / 098) | a 2K+ source (1440p, 4K, 8K) opens the panel with 「4K」, a playing Preview and its real fps / resolution (Design 「來源超過最高選項時取最高」) |
+| R-196 | changed | a 2K+ source is rejected before the panel (spec agent v1 TC-VE2-097 / 098) | a 2K+ source (1440p, 4K, 8K) opens the panel with 「4K」, a playing Preview and its real fps / resolution (Design 「來源超過最高選項時取最高」) |
 | R-044 | changed | 1081p up to below 2K → 4K; 1440p+ never reaches the panel | 1081p and above → 4K |
 | R-015 | changed | 2K+ follows the block | 2K+ opens the panel (R-196); PM E1's over-4K greying is older (Q-13) |
 | Q-13 | changed | 2K+ settled by the block | the Design settles 2K+; PM E1's ≤ 4K stays open for PM |
@@ -23,9 +23,9 @@ of an older state of that section, and 270 of its 271 cases cite it, so its case
   (Note only).
 - New (0), Removed (0). Unchanged: the other 152 rows.
 
-## For the reviewer: rules with only an old-export spec agent case behind them
+## For the reviewer: rules with only an old-export spec agent v1 case behind them
 Today's board neither states nor contradicts these; they stay as they are unless you Delete or edit their rows here.
-| Requirement | Rule | Spec agent case | Rows |
+| Requirement | Rule | Spec agent v1 case | Rows |
 |---|---|---|---|
 | R-087 | Keep Uploading leaves 「Enhance」 disabled | TC-VE2-234 | TC-112, TC-205 |
 | R-200 / R-201 | Pause on the Preview / Result player | TC-VE2-163, TC-VE2-168 | TC-037, TC-150 |

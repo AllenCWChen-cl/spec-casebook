@@ -20,7 +20,7 @@ outside), one row per run folder with design work, figured by the same code (`sc
 `spanStats`: the same price weights, `usage-calibration.json` estimate and the run folder's `tokens.jsonl` ledger). Design work is the messages of sessions naming the run folder
 inside the design check's active spans: `design/activity.log` (every `design.ts` command on the run writes a line) and
 the first sight of `compare` / `builder` / `reviewer` / `findings.json`; for a design pass on its own, also the run's
-own activity (captures, taps). A casebook run's automatic captures cost nothing of their own, so under such a run the
+own activity (captures, taps). A spec agent v2 run's automatic captures cost nothing of their own, so under such a run the
 panel shows that run's own figure (the same as Progress, not to be added). Served live, the page polls `usage.json`
 every 10 s and redraws only the panel. A review subagent starts with `design.ts … status <run dir>`, which marks the
 start of its span.

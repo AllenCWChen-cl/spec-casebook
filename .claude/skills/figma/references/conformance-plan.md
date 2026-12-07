@@ -8,7 +8,7 @@ boards · Android popups) · §1b Scope review (the Design tab's Plan view, `des
 
 ## 1. Plan (automatic)
 
-**The source read comes first (2026-11-04).** A Design board the casebook inventories
+**The source read comes first (2026-11-04).** A Design board the spec agent v2 inventories
 (`figma-inventory-*.json` on the Design file) with no merged board file, or one `merge` left incomplete, is a
 *source gap*: `status` names it and stops there (the next step is reading it, `source.md`), `check` warns, `plan`
 prints it and the Capture plan view lists it under the boards read with a warning. It clears when the board is read whole or
@@ -19,12 +19,12 @@ board's rows as a design pass before its read is whole: their captures match oth
 builds it on demand and takes `--skip <board or screen ids> --skip-reason "<why>"` for superseded boards (kept on
 every rebuild). For each Design screen of the source read, the route that reaches it:
 
-- **A casebook row** (when the feature has a table): the row pressing a control on the screen (`how: on`) or walking
+- **A spec agent v2 row** (when the feature has a table): the row pressing a control on the screen (`how: on`) or walking
   a flow arrow into it (`how: arrow`), with the best `fit` — `high` for an arrow or a control on at most 3 screens,
   `mid` up to 10, `low` for a shared control (back, a tab bar: the row only reaches the area) — then the best latest
   result, then journey order. `by_case` lists each row's screens.
 - **A row citing the frame** (`how: cited`, fit `high`): a row whose Notes or Spec Ref name the screen's node id
-  (「Design 5366:70814」). The analysis writes it for a frame the casebook inventory does not list (drawn after the
+  (「Design 5366:70814」). The analysis writes it for a frame the spec agent v2 inventory does not list (drawn after the
   inventory read, or a page the inventory knows only by a card inside it); a screen holding a smaller inventory
   screen inside it takes that screen's controls.
 - **A row quoting the screen's own text** (`how: quoted`, fit `high`), only for a screen no other way reaches at
@@ -34,7 +34,7 @@ every rebuild). For each Design screen of the source read, the route that reache
   screen of the flow (`how: figma`, `steps`: each screen and the control pressed on it; `fit: entry` for a first
   screen). A screen no arrow reaches takes the path of the nearest reached screen on its board (`fit: variant`: a
   failure, an empty list or a loading state drawn beside it), then the state its name says is brought about there.
-- With a casebook table, a screen only the Design's arrows reach is a **gap**: the table has no row for a screen the
+- With a spec agent v2 table, a screen only the Design's arrows reach is a **gap**: the table has no row for a screen the
   Design draws. Report it; the analysis fixes it in the reading step or pass that missed it (AGENTS.md *What the repo
   is for*), never the design check.
 - A screen with none of these is `no-route`: ask the user how it is reached.

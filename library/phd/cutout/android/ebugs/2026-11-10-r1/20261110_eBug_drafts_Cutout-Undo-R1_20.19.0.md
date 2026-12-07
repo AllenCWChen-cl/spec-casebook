@@ -1,6 +1,6 @@
 # Cutout Reset / Undo / Redo (Android) — eBug drafts, run R1, PhotoDirector 20.19.0 build 90201900
 
-**Source:** spec-casebook run `library/phd/cutout/android/runs/2026-11-10-r1/` — phase R1 of draft `drafts/20261110-163734` (51 rows, not yet saved as the approved table), 2026-11-10 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Premium. **No TR for this build.** Tally: 42 Pass, 9 Fail, 0 Blocked, 0 Not run.
+**Source:** spec-agent-v2 run `library/phd/cutout/android/runs/2026-11-10-r1/` — phase R1 of draft `drafts/20261110-163734` (51 rows, not yet saved as the approved table), 2026-11-10 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Premium. **No TR for this build.** Tally: 42 Pass, 9 Fail, 0 Blocked, 0 Not run.
 
 **Status:** nothing filed, uploaded or commented. No filed batch exists for this feature (`ebug-defaults.ts phd/cutout android`: none), so Creator, TRCode, source tag and method are left for the reviewer. Dedupe is read-only, Android pool only (dedupe per OS, user 2026-10-28): see `dedupe.txt`.
 

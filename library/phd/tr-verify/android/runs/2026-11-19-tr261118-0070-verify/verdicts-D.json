@@ -35,7 +35,7 @@
     "bug": "PHA262026P0118",
     "verdict": "HOLD",
     "observed": "No one-time 「My AI Artwork keeps only the 100% version」 dialog appeared on the TR build: not when the first Custom result of this segment showed (collapsed, 15:50:48), not on the first Intensity drag (100 → 53), not after reopening and collapsing the panel, not on the second Custom result or the Soft Black template result.",
-    "expectedNote": "Hold, not judged: this is not the first result of this install. dumpsys shows firstInstallTime 2026-11-18 09:43:36 and lastUpdateTime 2026-11-19 10:30:23 (the TR APK was an update with data kept), and the install's first results were generated on 2026-11-18 (casebook R2-d, 90201901, no dialog either). The first-result moment cannot be reproduced on the TR build without clearing app data, which is not allowed. 「Don't show again」 was never seen or tapped on this install.",
+    "expectedNote": "Hold, not judged: this is not the first result of this install. dumpsys shows firstInstallTime 2026-11-18 09:43:36 and lastUpdateTime 2026-11-19 10:30:23 (the TR APK was an update with data kept), and the install's first results were generated on 2026-11-18 (spec agent v2 R2-d, 90201901, no dialog either). The first-result moment cannot be reproduced on the TR build without clearing app data, which is not allowed. 「Don't show again」 was never seen or tapped on this install.",
     "shots": ["d_p0117_result_1.png", "d_p0118_intensity_drag.png", "d_p0115_custom_result_orange.png", "d_p0119_soft_black_result.png"],
     "sideEffects": "n/a",
     "other": "To settle: a fresh install (or a device without earlier AI Hair Color results) of the TR build, first Custom result → collapse → Intensity, per the PM comment (Figma 3287-93)."

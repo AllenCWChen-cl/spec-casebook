@@ -7,7 +7,7 @@ re-signed debuggable build hit on this account at ~10:14 (「Daily Free Chat Lim
 - Phone: Samsung Galaxy A53 SM-A5360 (adb R5CTB22S05Y), Android 15.
 - 11:02 `adb uninstall com.cyberlink.powerdirector.DRA140225_01` (the re-signed debuggable 2611041; data and sign-in
   cleared, user-approved), then `adb install` of
-  `~/.casebook/android/apks/com.cyberlink.powerdirector.DRA140225_01-2611041-original.apk`.
+  `~/.spec-agent-v2/android/apks/com.cyberlink.powerdirector.DRA140225_01-2611041-original.apk`.
 - APK MD5 `1ff6b186966b8b519cf8851a711cade5` = expected `1FF6B186966B8B519CF8851A711CADE5`.
 - dumpsys: versionName 16.8.0, versionCode 2611041, flags `[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP LARGE_HEAP ]`
   — **not DEBUGGABLE** (before the uninstall the flags included `DEBUGGABLE`).

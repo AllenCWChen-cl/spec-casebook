@@ -1,12 +1,12 @@
 # Update plan — phd/batch-editing / android: approved v4 → draft 20261111-173421
 
-Request: REQ-011 (spec agent comparison, 2026-11-11). Rows: 168 (new 7, modified 9, unchanged 152, removed 0). Built
+Request: REQ-011 (spec agent v1 comparison, 2026-11-11). Rows: 168 (new 7, modified 9, unchanged 152, removed 0). Built
 by `build-draft.ts` in this folder. Spec set unchanged (2026-11-09); the PM and Design Figma pages are now read as well
 (spec set 2026-11-09-figma, re-read 2026-11-11 with `figma-check.ts`: 5 boards changed, 33 unchanged after the re-read).
 
 ## Why
 Android was read from 「UI UX flow 2.pdf」, an older export of the PM Figma page (KF-005). The Figma page states rules
-the PDF lacks, which the iOS table and the spec agent already check. Of the spec agent's 103 cases, 12 contradicted
+the PDF lacks, which the iOS table and the spec agent v1 already check. Of the spec agent v1's 103 cases, 12 contradicted
 this table (「All」 one-shot with no disabled state) and 7 had no row (strip in Curve / HSL, linked size).
 
 ## Requirement changes

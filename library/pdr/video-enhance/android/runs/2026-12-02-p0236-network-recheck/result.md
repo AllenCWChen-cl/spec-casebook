@@ -7,7 +7,7 @@ Wi-Fi.
 ## Setup
 - Samsung SM-A5560 (Galaxy A55, R5CXA1FBTFJ), PowerDirector 16.9.0 build 2611301, Stage server (`[AID]Stage_Server`),
   app language 繁體中文.
-- Clip: album casebook-ve, the 00:03 720p 30 fps synthetic clip (ve-000300 / ve-000320, 0.43 – 0.47 MB; the real
+- Clip: album spec-agent-v2-ve, the 00:03 720p 30 fps synthetic clip (ve-000300 / ve-000320, 0.43 – 0.47 MB; the real
   1.02 MB `ve-real-000320-720p30` is not on this phone or computer). Standard, Natural, 30 fps, 720p (4 credits each).
 - Upload time from logcat: 「Upload to S3: start」 → 「Upload to S3: finish」 (each preceded by 「upload response code->200」).
   Logs and screenshots: `logs/`, `screenshots/` (git-ignored).

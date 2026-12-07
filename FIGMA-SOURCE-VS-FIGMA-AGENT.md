@@ -12,7 +12,7 @@ Compared 2026-11-03 on AI Mini Drama, the one feature both have read (the same 1
 
 **Follow-up (2026-11-03).** figma-source is now the source branch of the `figma` skill, and the Figma Agent's
 conformance job (frame → app state → capture → measure → two review passes → report) is its conformance branch
-(`.claude/skills/figma/references/conformance.md`), built on the casebook's own rows instead of a per-frame plan.
+(`.claude/skills/figma/references/conformance.md`), built on the spec agent v2's own rows instead of a per-frame plan.
 
 **The two reads are three weeks apart, and the Design file changed in between** (see *Design drift* below). So
 some differences come from the file changing, not from the readers.
@@ -34,11 +34,11 @@ some differences come from the file changing, not from the readers.
 ## 2. Figma Agent parts not in figma-source yet
 
 The Figma Agent's Figma step does several things figma-source does not. The *Worth porting?* column says whether
-each would help figma-source's job: full Design data for the casebook.
+each would help figma-source's job: full Design data for the spec agent v2.
 
 | Figma Agent feature | In figma-source? | Worth porting? |
 |---|---|---|
-| **Arrow review ledger**: direction, bends, arrowhead, a crop image for each arrow (90 crops), observed origin control, destination state, reviewer comment, user decisions (6 clarified 2026-10-13), and `annotation_pointer` for arrows that only point at a note | No. `arrows.json` has the path, start screen, start control and end screen, all computed. No crops, no review fields, no annotation-pointer class | **Done 2026-11-03**: `crop` writes `arrow-<id>.png` per arrow; `arrows.json` has `style` and `kind` (`flow` / `pointer`). It found 4 pointers: the Agent's 2 white ones and 2 cyan notes the Agent missed (one is "Animation ref: Wave, show skeleton loader" on main flow). The review fields belong in spec-casebook's coverage page |
+| **Arrow review ledger**: direction, bends, arrowhead, a crop image for each arrow (90 crops), observed origin control, destination state, reviewer comment, user decisions (6 clarified 2026-10-13), and `annotation_pointer` for arrows that only point at a note | No. `arrows.json` has the path, start screen, start control and end screen, all computed. No crops, no review fields, no annotation-pointer class | **Done 2026-11-03**: `crop` writes `arrow-<id>.png` per arrow; `arrows.json` has `style` and `kind` (`flow` / `pointer`). It found 4 pointers: the Agent's 2 white ones and 2 cyan notes the Agent missed (one is "Animation ref: Wave, show skeleton loader" on main flow). The review fields belong in spec-agent-v2's coverage page |
 | **Flat variable table** (`get_variable_defs`): name → value, including composite `Font(family, style, size, weight, lineHeight, letterSpacing)` for 30 text styles | Partly. `library.json` has names, keys, collection, type and remote flag. Values exist only as each node's resolved colour, and text style values only as per-node text runs | **Done 2026-11-03**: every `library.json` variable and style has `value`, or `values` with node counts (80 variables have two, e.g. dark and light), taken from the nodes, with no extra call. The blank entry is gone (component-property bindings had no id; `source.js` fixed for later reads) |
 | **Asset exports**: `get_design_context` returns downloadable SVG/PNG links for icons and images (47 links on the 2 boards where it returned code) | No. Image fills give a hash only, and vector paths (except arrows) are not read | Only if someone needs the icon files. The links expire, and the board screenshot already shows the pixels |
 | **Generated code** (React + Tailwind) for a frame | No. It returns structured data instead | No. figma-source's per-node data is a superset, and the Agent only got code on 2 of 10 boards |
@@ -47,9 +47,9 @@ each would help figma-source's job: full Design data for the casebook.
 | **Provenance and freshness**: sha256 + source transcript per response, and a refusal to save a return older than 30 min | No per-file sha256 or age check. `hashes.json` holds the board fingerprints | Small and useful: refuse a transcript return older than the plan it belongs to |
 | **Screenshot size policy**: response vs original within ±1 px, PNG exactly the response size, archive and reconcile retry attempts | `maxDimension` = longest side × scale, and `crops.json` records the size. No ±1 px check or retry archive | Worth adding the ±1 px check to `crop` |
 | **Phase timing** spans and a timing audit | `summary.json` has calls and bytes, no times | Low value here |
-| **Frame bbox → manifest skeleton → declaration pass → frame spec / source observation** (role guesses, groups, exclusion lists, `instances_not_descended_into`) | No | No. This feeds the PDR conformance pipeline, not the casebook. `out/<board>.json` and `.metadata.xml` already hold the inputs |
-| **Per-screen labels and texts** in `screens.json` | No. `screens.json` has id, name and box only | Easy to derive from `out/` if spec-casebook wants it |
-| **Plan table** (Figma node, app state, cumulative navigation, capture moment) | No | No. That is spec-casebook's table, not a Figma read |
+| **Frame bbox → manifest skeleton → declaration pass → frame spec / source observation** (role guesses, groups, exclusion lists, `instances_not_descended_into`) | No | No. This feeds the PDR conformance pipeline, not the spec agent v2. `out/<board>.json` and `.metadata.xml` already hold the inputs |
+| **Per-screen labels and texts** in `screens.json` | No. `screens.json` has id, name and box only | Easy to derive from `out/` if spec-agent-v2 wants it |
+| **Plan table** (Figma node, app state, cumulative navigation, capture moment) | No | No. That is spec-agent-v2's table, not a Figma read |
 
 Going the other way, figma-source does three things the Figma Agent has dropped or never did:
 
@@ -147,7 +147,7 @@ The rest come from the two rules choosing different frames:
 - figma-source's rule (300–450 pt wide, not nested) takes the inner `storyboard` frame (343 × 976) in those spots,
   plus a few frames the Agent left out (for example `4609:32138`).
 
-Neither rule is wrong, but spec-casebook should know which frame a "screen" is.
+Neither rule is wrong, but spec-agent-v2 should know which frame a "screen" is.
 
 ### Arrows
 

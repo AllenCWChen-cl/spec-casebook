@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { breakpoints, lintFile, separators, tinyText } from '../page-lint.ts';
+import { breakpoints, lintFile, ownDuration, ownRadius, ownType, separators, tinyText } from '../page-lint.ts';
 
 test('every page template passes', () => {
   execFileSync(process.execPath, [join(import.meta.dirname, '..', 'page-lint.ts')], { encoding: 'utf8' });
@@ -49,4 +49,13 @@ test('images, new tabs, clicks and focus', () => {
 test('breakpoints and text sizes are counted', () => {
   assert.equal(breakpoints('@media (max-width: 600px) {} @media (max-width: 720px) {} @media (min-width: 1061px) {}'), 1);
   assert.equal(tinyText('.a { font-size: 11px } .b { font: 600 10px/1 var(--body) } .c { font-size: 12px }'), 2);
+});
+
+test('sizes come from the shared tokens', () => {
+  assert.equal(ownType('.a { font-size: 0.85rem } .b { font: 600 13px/1 var(--body) }'), 2);
+  assert.equal(ownType('.a { font-size: var(--fs-sm) } .b { font: 600 var(--fs-xs, 12px)/1 var(--mono) } .c { font-size: 0.8em } input { font-size: max(16px, 1em) }'), 0);
+  assert.equal(ownRadius('.a { border-radius: 10px } .b { border-radius: 0 6px 6px 0 }'), 2);
+  assert.equal(ownRadius('.a { border-radius: var(--r-lg) } .b { border-radius: 50% } .c { border-radius: 0 var(--r-md, 6px) var(--r-md, 6px) 0 }'), 0);
+  assert.equal(ownDuration('.a { transition: opacity .2s } .b { transition-duration: 150ms }'), 2);
+  assert.equal(ownDuration('.a { transition: transform var(--dur) ease } .b { transition: none }'), 0);
 });

@@ -3,7 +3,7 @@
 new data and header text). Run after ebugs.py, drafts_to_bodies.py and check_ebug_format.py. Not published."""
 import base64, csv, json, os, re, subprocess, sys
 
-ROOT = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/ios"
+ROOT = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/ios"
 OUT = f"{ROOT}/ebugs/2026-10-21-p4"
 SHELL = f"{ROOT}/ebugs/2026-10-20-p23/20261020_eBug_review_AI-Mini-Drama-P23_16.9.0.html"
 RUN = f"{ROOT}/runs/2026-10-21-p4-templates"
@@ -52,7 +52,7 @@ data = {
  "fixes": [[f"{c} · {t}", f"FIXED — {title}: {saw}"] for c, t, title, saw in G.FIXED] +
           [[k, f"{d.upper()} — {q}"] for k, d, q in G.QUESTIONS],
 }
-REPO = "/Users/ethanhsu/Desktop/pdr-spec-casebook"
+REPO = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2"
 # Filing defaults from the newest batch filed before this one (reviewer rule 2026-10-21), and this batch's own filing.
 data["defaults"] = json.loads(subprocess.run(["node", f"{REPO}/scripts/ebug-defaults.ts", "pdr/ai-mini-drama", "ios", "--json", "--before",
                                               os.path.basename(OUT)], check=True, capture_output=True, text=True, cwd=REPO).stdout)

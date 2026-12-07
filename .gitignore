@@ -153,8 +153,11 @@ config/*
 
 # at-conversion (scripts/at.ts): the per-case and per-step briefs are generated from the runs each time; the selection,
 # flow, checklist and code are kept
-library/*/*/*/at/material.md
-library/*/*/*/at/steps.md
+at/*/*/material.md
+at/*/*/steps.md
 
 # combo-row recipe outputs (one per row, rewritten every run); a run moves the ones it keeps into its run folder (2026-12-02)
 library/**/recipes/**/*.out
+
+# AT test material made for a conversion (videos, zipped for the AT album): never committed (user, 2026-12-07)
+at/*/*/material/

@@ -192,7 +192,7 @@
 2026-11-05T04:43:52.673Z id button_mini_drama_credit_confirm
 2026-11-05T04:51:50.852Z id button_mini_drama_scroll_bottom
 2026-11-05T04:51:51.195Z texts 
-2026-11-05T04:51:56.955Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/ai-mini-drama/
+2026-11-05T04:51:56.955Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/ai-mini-drama/
 2026-11-05T04:52:02.788Z fingerdrag 540 700 540 1900
 2026-11-05T04:52:04.008Z els 
 2026-11-05T04:52:04.723Z fingerdrag 540 700 540 1900
@@ -202,10 +202,10 @@
 2026-11-05T04:52:08.080Z fingerdrag 540 700 540 1900
 2026-11-05T04:52:09.037Z els 
 2026-11-05T04:52:09.821Z els 
-2026-11-05T04:52:10.254Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/ai-mini-drama/
+2026-11-05T04:52:10.254Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/ai-mini-drama/
 2026-11-05T04:52:18.760Z fingerdrag 540 800 540 1400
 2026-11-05T04:52:19.733Z els 
-2026-11-05T04:52:20.498Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/ai-mini-drama/
+2026-11-05T04:52:20.498Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/ai-mini-drama/
 2026-11-05T04:53:52.531Z pull-logs recheck
 2026-11-05T04:55:37.655Z id button_mini_drama_scroll_bottom
 2026-11-05T04:55:39.047Z els 
@@ -307,7 +307,7 @@
 2026-11-05T06:09:16.751Z id button_mini_drama_credit_confirm
 2026-11-05T06:18:15.142Z id button_mini_drama_scroll_bottom
 2026-11-05T06:18:15.504Z texts 
-2026-11-05T06:18:15.937Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/ai-mini-drama/
+2026-11-05T06:18:15.937Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/ai-mini-drama/
 2026-11-05T06:18:21.596Z fingerdrag 540 700 540 1900
 2026-11-05T06:18:22.611Z texts 
 2026-11-05T06:18:23.313Z fingerdrag 540 700 540 1900
@@ -317,12 +317,12 @@
 2026-11-05T06:18:26.783Z fingerdrag 540 700 540 1900
 2026-11-05T06:18:27.762Z texts 
 2026-11-05T06:18:28.555Z texts 
-2026-11-05T06:18:29.032Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/ai-mini-drama/
+2026-11-05T06:18:29.032Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/ai-mini-drama/
 2026-11-05T06:18:37.077Z texts 
 2026-11-05T06:18:37.626Z els 
 2026-11-05T06:18:42.909Z fingerdrag 540 800 540 1400
 2026-11-05T06:18:43.900Z els 
-2026-11-05T06:18:44.681Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/ai-mini-drama/
+2026-11-05T06:18:44.681Z debug-export /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/ai-mini-drama/
 2026-11-05T06:20:23.039Z pull-logs try2
 2026-11-05T06:21:26.355Z id button_mini_drama_scroll_bottom
 2026-11-05T06:21:27.793Z els 

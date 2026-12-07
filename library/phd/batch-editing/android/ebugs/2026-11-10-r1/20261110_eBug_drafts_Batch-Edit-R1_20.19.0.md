@@ -1,6 +1,6 @@
 # Batch Edit (Android) — eBug drafts, run R1 (draft v2), PhotoDirector 20.19.0 build 90201900
 
-**Source:** spec-casebook run `library/phd/batch-editing/android/runs/2026-11-09-r1/` — phase R1 of draft `drafts/20261109-150747` (table v2 draft, 161 rows, not yet saved as the approved table), 2026-11-09 → 11-10 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Premium through the debug switch (R1-g Free). **No TR for this build.** Tally: 130 Pass, 20 Fail, 11 Blocked, 0 Not run.
+**Source:** spec-agent-v2 run `library/phd/batch-editing/android/runs/2026-11-09-r1/` — phase R1 of draft `drafts/20261109-150747` (table v2 draft, 161 rows, not yet saved as the approved table), 2026-11-09 → 11-10 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Premium through the debug switch (R1-g Free). **No TR for this build.** Tally: 130 Pass, 20 Fail, 11 Blocked, 0 Not run.
 
 **Status:** nothing filed, uploaded or commented. No filed batch exists for this feature (`ebug-defaults.ts batch-editing android`: none), so Creator, TRCode, source tag and method are left for the reviewer. Dedupe is read-only, Android pool only (dedupe per OS, user 2026-10-28): see `dedupe.txt`.
 

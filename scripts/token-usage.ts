@@ -5,9 +5,10 @@
 // context have their own transcripts: pass every transcript the run used.
 // Also a module: plan-page.ts imports transcriptMessages()/projectTranscripts(), which read each transcript
 // incrementally (only the bytes appended since the last call), so a 10 s poll stays cheap. What has been read is also
-// kept on disk (node_modules/.cache/casebook-transcripts/, one file per transcript), so a page server that starts or
+// kept on disk (node_modules/.cache/spec-agent-v2-transcripts/, one file per transcript), so a page server that starts or
 // restarts does not read every transcript again (a project's can pass 1 GB: about 6 s on the first Progress load).
 import { createHash } from 'node:crypto';
+import { adoptOldCache } from './lib/legacy-names.ts';
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -21,12 +22,12 @@ type Entry = { offset: number; mtime: number; rest: Buffer; msgs: Map<string, Ms
 const cache = new Map<string, Entry>();
 // The disk copy holds everything up to the last whole line; it is written a few seconds after a read moved on (a
 // copy lost to a restart only means those bytes are read again).
-const diskDir = join(import.meta.dirname, '..', 'node_modules', '.cache', 'casebook-transcripts');
+const diskDir = adoptOldCache(join(import.meta.dirname, '..', 'node_modules', '.cache', 'spec-agent-v2-transcripts'));
 const diskFile = (file: string) => join(diskDir, createHash('sha1').update(file).digest('hex').slice(0, 16) + '.json');
 function fromDisk(file: string): Entry | undefined {
   try {
     const o = JSON.parse(readFileSync(diskFile(file), 'utf8'));
-    if (o.file !== file) return undefined;
+    if (o.file !== file || o.v !== CACHE_V) return undefined;
     const msgs = new Map<string, Msg>((o.msgs as [string, string, string, number, number, number, number][]).map(([id, ts, model, input, cacheWrite, cacheRead, output]) =>
       [id, { id, t: Date.parse(ts), ts, model, input, cacheWrite, cacheRead, output }]));
     return { offset: o.offset, mtime: o.mtime, rest: Buffer.alloc(0), msgs, runs: new Set(o.runs) };
@@ -40,14 +41,19 @@ function flush() {
   for (const file of dirty) {
     const c = cache.get(file); if (!c) continue;
     const msgs = [...c.msgs.values()].map(m => [m.id, m.ts, m.model, m.input, m.cacheWrite, m.cacheRead, m.output]);
-    try { writeFileSync(diskFile(file), JSON.stringify({ file, offset: c.offset - c.rest.length, mtime: c.mtime, runs: [...c.runs], msgs })); } catch {}
+    try { writeFileSync(diskFile(file), JSON.stringify({ v: CACHE_V, file, offset: c.offset - c.rest.length, mtime: c.mtime, runs: [...c.runs], msgs })); } catch {}
   }
   dirty.clear();
 }
 const markDirty = (file: string) => { dirty.add(file); flushTimer ??= setTimeout(flush, 3000).unref(); };
 process.on('exit', () => { if (dirty.size) flush(); });
 // Run folder names (runs/<YYYY-MM-DD-name>/) a transcript mentions: plan-page.ts counts a session toward those runs.
-const RUN_RE = /\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g;
+// Each is kept as `<product>/<feature>|<run>` when named under a feature's path, `|<run>` when named bare: two
+// features can run folders of the same name at the same time (2026-12-04: both Reel Creator runs were
+// 2026-12-04-r1-full, and each page counted the other run's session), so run-ledger.ts matches the feature too.
+const RUN_RE = /(?:library\/([a-z0-9-]+\/[a-z0-9-]+)\/(?:ios|android|pc|mac)\/runs\/)?\b(20\d\d-\d\d-\d\d-[A-Za-z0-9][A-Za-z0-9_-]*)/g;
+// Disk cache format: bump when what is kept changes (2: runs carry their feature), so old copies are read again.
+const CACHE_V = 2;
 function readNew(file: string) {
   const st = statSync(file);
   let c = cache.get(file);
@@ -61,7 +67,7 @@ function readNew(file: string) {
     const all = Buffer.concat([c.rest, buf.subarray(0, got)]);
     const cut = all.lastIndexOf(0x0a) + 1;   // keep a half-written last line for next time
     const text = all.subarray(0, cut).toString('utf8');
-    for (const m of text.matchAll(RUN_RE)) c.runs.add(m[1]);
+    for (const m of text.matchAll(RUN_RE)) c.runs.add(`${m[1] ?? ''}|${m[2]}`);
     for (const line of text.split('\n')) {
       if (!line.includes('"usage"')) continue;
       let o: any; try { o = JSON.parse(line); } catch { continue; }
@@ -83,8 +89,13 @@ export function transcriptMessages(files: string[]): Msg[] {
   return [...byId.values()].sort((a, b) => a.t - b.t);
 }
 
-/** Run folder names (YYYY-MM-DD-…) the transcript mentions anywhere. */
-export function transcriptRuns(file: string): Set<string> { try { return readNew(file).runs; } catch { return new Set(); } }
+/** Run folder names (YYYY-MM-DD-…) the transcript mentions anywhere, each with the features whose path named it
+ *  ('' for a bare mention). */
+export function transcriptRuns(file: string): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  try { for (const k of readNew(file).runs) { const i = k.indexOf('|'); (out.get(k.slice(i + 1)) ?? out.set(k.slice(i + 1), new Set()).get(k.slice(i + 1))!).add(k.slice(0, i)); } } catch {}
+  return out;
+}
 
 /** Session transcripts and their subagent transcripts for a project folder (default: the one Claude Code uses for `root`). */
 export function projectTranscripts(root: string): string[] {

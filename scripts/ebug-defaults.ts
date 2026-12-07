@@ -8,6 +8,9 @@
 // "Same build" / "Same TR" in a user's decisions means this TR when the build matches.
 // --exclude skips one batch folder; --before <batch> only looks at batch folders that sort before it (what a batch's
 // own review page uses, so a page rebuilt after later batches were filed still shows the defaults it was filed from).
+// A feature with no filed batch of its own takes the newest filed batch of any feature of the same product and
+// platform (user, 2026-12-07: a first batch was left with no Creator while a sister feature had just filed on the same
+// TR); the output then names that feature (`feature`, `fallback: true`), and the page still asks to confirm.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LIBRARY, PLATFORMS } from './lib/library.ts';
@@ -29,14 +32,23 @@ if (!feature || !platform || !(PLATFORMS as readonly string[]).includes(platform
   process.exit(2);
 }
 
-const root = join(LIBRARY, feature, platform, 'ebugs');
-const batches = existsSync(root) ? readdirSync(root).filter(b => !b.startsWith('.') && b !== exclude && (!before || b < before)) : [];
-const filed = batches
-  .filter(b => existsSync(join(root, b, 'filed_bugcodes.json')))
-  .map(b => ({ batch: b, data: JSON.parse(readFileSync(join(root, b, 'filed_bugcodes.json'), 'utf8')) as Filed }))
-  .sort((a, b) => (a.data.meta?.filed_on ?? '').localeCompare(b.data.meta?.filed_on ?? '') || a.batch.localeCompare(b.batch));
+function filedIn(feat: string) {
+  const root = join(LIBRARY, feat, platform, 'ebugs');
+  const batches = existsSync(root) ? readdirSync(root).filter(b => !b.startsWith('.') && b !== exclude && (!before || b < before)) : [];
+  return batches
+    .filter(b => existsSync(join(root, b, 'filed_bugcodes.json')))
+    .map(b => ({ feature: feat, batch: b, data: JSON.parse(readFileSync(join(root, b, 'filed_bugcodes.json'), 'utf8')) as Filed }));
+}
+const newest = (list: ReturnType<typeof filedIn>) => list
+  .sort((a, b) => (a.data.meta?.filed_on ?? '').localeCompare(b.data.meta?.filed_on ?? '') || a.batch.localeCompare(b.batch)).at(-1);
 
-const last = filed.at(-1);
+let last = newest(filedIn(feature));
+const fallback = !last;
+if (!last) {
+  const product = feature.split('/')[0], dir = join(LIBRARY, product);
+  const others = existsSync(dir) ? readdirSync(dir).filter(f => `${product}/${f}` !== feature && existsSync(join(dir, f, platform, 'ebugs'))) : [];
+  last = newest(others.flatMap(f => filedIn(`${product}/${f}`)));
+}
 if (!last) {
   const none = { found: false, feature, platform, note: 'no filed batch yet — ask for Creator, TRCode, source tag and method' };
   console.log(json ? JSON.stringify(none) : none.note);
@@ -49,6 +61,8 @@ const tag = tags.sort((a, b) => tags.filter(t => t === b).length - tags.filter(t
 const method = (m.method ?? '').toLowerCase().startsWith('api') ? 'API' : m.method === 'browser-form' ? 'Browser form' : (m.method ?? '');
 const out = {
   found: true,
+  feature: last.feature,
+  fallback,
   from: last.batch,
   filed_on: m.filed_on ?? '',
   creator: m.creator ?? '',
@@ -65,7 +79,7 @@ const out = {
 
 if (json) console.log(JSON.stringify(out));
 else {
-  console.log(`Filing defaults for ${feature}/${platform} — from ${out.from} (filed ${out.filed_on}) — confirm before filing`);
+  console.log(`Filing defaults for ${feature}/${platform} — from ${fallback ? `${out.feature} ` : ''}${out.from} (filed ${out.filed_on}) — confirm before filing`);
   console.log(`  Creator     ${out.creator}`);
   console.log(`  TRCode      ${out.tr}  (filed for ${out.version} build ${out.build}; "Same TR" / "Same build" = this TR when the build matches)`);
   console.log(`  Source tag  [${out.tag}]`);

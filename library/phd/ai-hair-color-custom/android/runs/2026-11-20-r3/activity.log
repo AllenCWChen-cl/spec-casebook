@@ -190,7 +190,7 @@
 2026-11-20T02:19:01.666Z fingerdrag 540 800 540 1400
 2026-11-20T02:19:04.005Z shot r3b_albumlist6
 2026-11-20T02:19:11.492Z tap 418 504
-2026-11-20T02:19:13.830Z shot r3b_casebook_album
+2026-11-20T02:19:13.830Z shot r3b_spec_agent_v2_album
 2026-11-20T02:19:21.759Z tap 884 574
 2026-11-20T02:19:27.163Z texts 
 2026-11-20T02:19:27.569Z shot TC-009_dialog
@@ -199,7 +199,7 @@
 2026-11-20T02:19:31.533Z shot TC-009_after
 2026-11-20T02:19:39.296Z run-log set TC-009 Pass
 2026-11-20T02:19:39.453Z case TC-010
-2026-11-20T02:19:39.625Z lbl Casebook
+2026-11-20T02:19:39.625Z lbl Spec Agent v2
 2026-11-20T02:19:43.113Z fingerdrag 540 2000 540 600
 2026-11-20T02:19:45.555Z fingerdrag 540 2000 540 1100
 2026-11-20T02:19:47.923Z shot r3b_albumlist7
@@ -1342,7 +1342,7 @@
 2026-11-20T02:18:44.610Z file screenshots\r3b_albumlist4.png
 2026-11-20T02:18:54.883Z file screenshots\r3b_albumlist5.png
 2026-11-20T02:19:04.884Z file screenshots\r3b_albumlist6.png
-2026-11-20T02:19:14.696Z file screenshots\r3b_casebook_album.png
+2026-11-20T02:19:14.696Z file screenshots\r3b_spec_agent_v2_album.png
 2026-11-20T02:19:28.334Z file screenshots\TC-009_dialog.png
 2026-11-20T02:19:32.194Z file screenshots\TC-009_after.png
 2026-11-20T02:19:48.689Z file screenshots\r3b_albumlist7.png

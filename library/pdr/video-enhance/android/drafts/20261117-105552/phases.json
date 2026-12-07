@@ -291,7 +291,7 @@
     {
      "id": "R2-a",
      "name": "Entry points, Demo page and Add Media",
-     "note": "Free tier is enough: nothing is charged. Fresh install (R2-0 setup): the Demo page and the first-run bubble are back. TC-030 (first-run bubble) is judged at the first panel open of this install, whichever row opens the panel first: watch for it from TC-030 on. TC-001 / TC-002 / TC-010 – TC-014 need the Demo page not yet dismissed; TC-014 (ticks 「Don’t show again」) goes last among them. Test videos from make-videos.ts in Movies/casebook-ve and Movies/VE test. One-way state (user, 2026-11-11): TC-014 and TC-013 both turn the Demo page off (Don't show again saves on Try It Now and on ‹), so TC-014 runs after every Demo page row and TC-013 runs last behind a reset (pm clear + Google sign-in, logs pulled first).",
+     "note": "Free tier is enough: nothing is charged. Fresh install (R2-0 setup): the Demo page and the first-run bubble are back. TC-030 (first-run bubble) is judged at the first panel open of this install, whichever row opens the panel first: watch for it from TC-030 on. TC-001 / TC-002 / TC-010 – TC-014 need the Demo page not yet dismissed; TC-014 (ticks 「Don’t show again」) goes last among them. Test videos from make-videos.ts in Movies/spec-agent-v2-ve and Movies/VE test. One-way state (user, 2026-11-11): TC-014 and TC-013 both turn the Demo page off (Don't show again saves on Try It Now and on ‹), so TC-014 runs after every Demo page row and TC-013 runs last behind a reset (pm clear + Google sign-in, logs pulled first).",
      "cases": [
       "TC-001",
       "TC-002",
@@ -463,7 +463,7 @@
     {
      "id": "R2-e",
      "name": "Generating, cancel, background task and notifications",
-     "note": "Charged: each Enhance costs its CTA price; record the balance before and after and the Credit Details rows. TC-100 style offline cases use device-android.ts wifi. Real footage (user, 2026-11-10): TC-110's 01:30 1080p 30 fps source is ve-real-0130-1080p30 (Movies/casebook-ve-real), so its Result in R1-f shows a visible enhancement.",
+     "note": "Charged: each Enhance costs its CTA price; record the balance before and after and the Credit Details rows. TC-100 style offline cases use device-android.ts wifi. Real footage (user, 2026-11-10): TC-110's 01:30 1080p 30 fps source is ve-real-0130-1080p30 (Movies/spec-agent-v2-ve-real), so its Result in R1-f shows a visible enhancement.",
      "cases": [
       "TC-110",
       "TC-204",
@@ -520,7 +520,7 @@
     {
      "id": "R2-g1",
      "name": "Setting combinations 1–18",
-     "note": "One 3.2 s 720p 30 fps source for every row: ve-real-000320-720p30 (a cut of the team's real 1080p clip, Movies/casebook-ve-real; user, 2026-11-10), so 「Result」 over 「Original」 can be judged; each row prices, generates, saves and reads the saved file with ffprobe (adb pull into the run folder's exports/).",
+     "note": "One 3.2 s 720p 30 fps source for every row: ve-real-000320-720p30 (a cut of the team's real 1080p clip, Movies/spec-agent-v2-ve-real; user, 2026-11-10), so 「Result」 over 「Original」 can be judged; each row prices, generates, saves and reads the saved file with ffprobe (adb pull into the run folder's exports/).",
      "cases": [
       "TC-223",
       "TC-225",
@@ -545,7 +545,7 @@
     {
      "id": "R2-g2",
      "name": "Setting combinations 19–36",
-     "note": "One 3.2 s 720p 30 fps source for every row: ve-real-000320-720p30 (a cut of the team's real 1080p clip, Movies/casebook-ve-real; user, 2026-11-10), so 「Result」 over 「Original」 can be judged; each row prices, generates, saves and reads the saved file with ffprobe (adb pull into the run folder's exports/).",
+     "note": "One 3.2 s 720p 30 fps source for every row: ve-real-000320-720p30 (a cut of the team's real 1080p clip, Movies/spec-agent-v2-ve-real; user, 2026-11-10), so 「Result」 over 「Original」 can be judged; each row prices, generates, saves and reads the saved file with ffprobe (adb pull into the run folder's exports/).",
      "cases": [
       "TC-238",
       "TC-219",

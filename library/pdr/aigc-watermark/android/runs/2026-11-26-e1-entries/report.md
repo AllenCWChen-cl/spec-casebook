@@ -110,6 +110,6 @@ O-14 (AI Style Transfer back in the editor: TC-073 – TC-078 can run), the Musi
 Nothing new parked in E1-f beyond the observations; the inbox is processed separately (not done here).
 
 ## Local run media
-Moved to Trash `run-media-prune-20261126/pdr-spec-casebook/`: 1,695 files, 1.57 GiB (R1 full 1,347 MB, recheck-2611171
+Moved to Trash `run-media-prune-20261126/pdr-spec-agent-v2/`: 1,695 files, 1.57 GiB (R1 full 1,347 MB, recheck-2611171
 9 MB, MUI 86 MB, R4 166 MB). Kept: this run (E1) and R3 (the newest complete full run; its media were never on this
 computer). Small text, logs ≤ 1 MiB and Git-tracked files stay.

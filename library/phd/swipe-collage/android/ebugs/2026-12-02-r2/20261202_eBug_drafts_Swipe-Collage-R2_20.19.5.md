@@ -1,6 +1,6 @@
 # Swipe Collage (Android) — eBug drafts, run R2 (table v5), PhotoDirector 20.19.5 build 90201950
 
-**Source:** spec-casebook run `library/phd/swipe-collage/android/runs/2026-12-02-r2-pixel8a/` — phase R2 of draft `drafts/20261202-164000` (table v5, 187 rows), 2026-12-02 on Google Pixel 8a (Android 16) through Appium / UiAutomator2, Test Server; Premium through the debug switch for R2-a – R2-f, Free for R2-g and R2-h. Tally: 129 Pass, 47 Fail, 11 Blocked, 0 Not run.
+**Source:** spec-agent-v2 run `library/phd/swipe-collage/android/runs/2026-12-02-r2-pixel8a/` — phase R2 of draft `drafts/20261202-164000` (table v5, 187 rows), 2026-12-02 on Google Pixel 8a (Android 16) through Appium / UiAutomator2, Test Server; Premium through the debug switch for R2-a – R2-f, Free for R2-g and R2-h. Tally: 129 Pass, 47 Fail, 11 Blocked, 0 Not run.
 
 **Status:** nothing filed, uploaded or commented. No TR was named for this build (20.19.5); the review page offers the newest filed batch's account and TR to confirm. Dedupe: `dedupe.txt` (Android pool only, per OS); R1's tickets PHA262026P0071 – P0106 and the later P0147 – P0168 were read with their comments.
 

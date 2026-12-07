@@ -35,7 +35,7 @@
 - RD note: Add Media offered the convert-to-Full-HD dialog to every shortcut, Video Enhance included, for videos over
   4K → in Video Enhance's Add Media, videos over 4K are greyed out and a tap shows 「This video isn't supported. Try one
   up to 4K.」; other shortcuts keep the dialog. PM (GARY_HSIEH, 11-17) asks for the same behaviour.
-- Done: Video Enhance › Add Media › `casebook-ve-real`. `ve-real-8k30.mp4` (7680 × 4320 HEVC, 31 s) is greyed with an
+- Done: Video Enhance › Add Media › `spec-agent-v2-ve-real`. `ve-real-8k30.mp4` (7680 × 4320 HEVC, 31 s) is greyed with an
   「8K」 badge. A tap at 15:58:05 shows the toast (logcat `Adding toast message to root: This video isn't supported. Try
   one up to 4K.`), and the picker stays open with no panel. `ve-real-4k60.mp4` (6 s) opens the panel: 「60fps ·
   2160p」, Standard / Natural / 60fps, 「Charge 6 credits per second」. New Project › Add Media › the same 8K clip ›
@@ -169,7 +169,7 @@
 
 ## Housekeeping
 
-- APK cache: kept 2611301 and 2611251; moved `~/.casebook/android/apks/2611231` (1.2 GB) to the Trash.
+- APK cache: kept 2611301 and 2611251; moved `~/.spec-agent-v2/android/apks/2611231` (1.2 GB) to the Trash.
 - Logs pulled (`logs/verify-20261201-174256/`), logcat capture stopped, Wi-Fi on, browser pane tab closed.
 - The app on the phone is now the re-signed debuggable 2611301 with the Pro test subscription. Nothing filed, no
   comments, no QR, no commit.

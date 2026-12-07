@@ -1,5 +1,5 @@
 # ISS-CR-19 Micro Cinema charge 48
-# PhotoDirector Android 20.19.0 (90201901), Samsung SM-S9110 / Android 16, logcat of the app captured by the casebook run
+# PhotoDirector Android 20.19.0 (90201901), Samsung SM-S9110 / Android 16, logcat of the app captured by the spec agent v2 run
 # Lines about the job, its status, credits (balance shown only when it changes) and notifications; tokens and IDs dropped.
 
 ## Generate tapped 14:58:32 (2026-11-18 14:58:25–14:58:45)

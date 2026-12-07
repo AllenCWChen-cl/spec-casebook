@@ -483,7 +483,7 @@ def main():
     imgroot = f"{OUT}/{NAME}_images"
     shutil.rmtree(imgroot, ignore_errors=True)
     md = [f"# Swipe Collage (Android) — eBug drafts, run R2 (table v5), PhotoDirector {V} build {B}\n",
-          f"**Source:** spec-casebook run `library/phd/swipe-collage/android/runs/2026-12-02-r2-pixel8a/` — phase R2 of draft "
+          f"**Source:** spec-agent-v2 run `library/phd/swipe-collage/android/runs/2026-12-02-r2-pixel8a/` — phase R2 of draft "
           f"`drafts/20261202-164000` (table v5, 187 rows), 2026-12-02 on Google Pixel 8a (Android 16) through Appium / "
           f"UiAutomator2, Test Server; Premium through the debug switch for R2-a – R2-f, Free for R2-g and R2-h. Tally: "
           f"{tally.get('Pass', 0)} Pass, {tally.get('Fail', 0)} Fail, {tally.get('Blocked', 0)} Blocked, "

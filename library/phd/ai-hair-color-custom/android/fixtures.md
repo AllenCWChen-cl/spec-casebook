@@ -24,7 +24,7 @@ a new row that needs a new photo or account state adds it here in the same draft
 | `hc_tilted30_4x5.jpg` — face rolled 30° | TC-005, TC-006, TC-007, TC-087, TC-015 |
 | `hc_tilted45_4x5.jpg` — portrait rotated 45° (added in R1-b, 2026-11-13; sorts first in the album) | TC-005 retry |
 | `hc_smallface_4x5.jpg` — face about 1/15 of the width | TC-008 |
-| `casebook_s3_3_teacup_1x1_800x800.jpg` (Pictures/Casebook) — no face | TC-009 |
+| `spec_agent_v2_s3_3_teacup_1x1_800x800.jpg` (Pictures/Spec-Agent-v2) — no face | TC-009 |
 | `hc_closeup_4x5.jpg` — face fills the frame | TC-010 |
 | `hc_pano21x9_tilted.jpg` — 21:9 with a slanted face | TC-011, TC-012 |
 | `hc_pano21x9_noface.jpg` — 21:9 seascape | TC-013 |

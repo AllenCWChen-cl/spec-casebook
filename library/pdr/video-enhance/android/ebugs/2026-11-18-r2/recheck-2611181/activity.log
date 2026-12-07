@@ -25,10 +25,10 @@
 2026-11-19T01:18:34.682Z texts vea44-after-close
 2026-11-19T01:18:36.046Z id select_album_area
 2026-11-19T01:18:38.419Z texts s07-albums
-2026-11-19T01:18:42.168Z lbl casebook-ve
+2026-11-19T01:18:42.168Z lbl spec-agent-v2-ve
 2026-11-19T01:18:44.584Z texts 
 2026-11-19T01:18:48.000Z id select_album_area
-2026-11-19T01:18:50.400Z els casebook
+2026-11-19T01:18:50.400Z els spec agent v2
 2026-11-19T01:18:54.347Z tap 400 1515
 2026-11-19T01:18:56.623Z id sort_button
 2026-11-19T01:18:58.009Z id by_duration
@@ -226,7 +226,7 @@
 2026-11-19T02:43:38.100Z els Button
 2026-11-19T02:43:42.886Z tap 540 1967
 2026-11-19T02:43:47.182Z id select_album_area
-2026-11-19T02:43:49.581Z els casebook
+2026-11-19T02:43:49.581Z els spec agent v2
 2026-11-19T02:43:53.651Z tap 450 1726
 2026-11-19T02:43:56.918Z els duration_text
 2026-11-19T02:44:01.936Z tap 880 760

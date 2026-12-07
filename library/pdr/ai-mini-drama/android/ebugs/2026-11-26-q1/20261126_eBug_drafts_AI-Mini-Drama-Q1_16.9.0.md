@@ -1,12 +1,12 @@
 # AI Mini Drama (Android) — eBug drafts, question round Q1, PDR-A 16.9.0 build 2611231
 
-**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/android/runs/2026-11-26-q1-questions/` — question round Q1 (TC-580 for Q-18, TC-581 and TC-582 for Q-5), 2026-11-26 11:10 → 12:03 (UTC+8) on Samsung SM-A5360 (Galaxy A53 5G) / adb R5CTB22S05Y, build 16.9.0 (2611231), Stage server (yellow Launcher bar), Free account (cltqauiap2@gmail.com; Mine shows 「Free」), 29731 credits before, 29242 after (489: storyboard 39, preview video 150, rest of the video 300). Tally: 3 Fail (`question`).
+**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/android/runs/2026-11-26-q1-questions/` — question round Q1 (TC-580 for Q-18, TC-581 and TC-582 for Q-5), 2026-11-26 11:10 → 12:03 (UTC+8) on Samsung SM-A5360 (Galaxy A53 5G) / adb R5CTB22S05Y, build 16.9.0 (2611231), Stage server (yellow Launcher bar), Free account (cltqauiap2@gmail.com; Mine shows 「Free」), 29731 credits before, 29242 after (489: storyboard 39, preview video 150, rest of the video 300). Tally: 3 Fail (`question`).
 
 **Status:** filed 2026-11-26 on TR261123-0070 over the API: ISS-AMDA-71 → DRA262611P0323, ISS-AMDA-72 → DRA262611P0324. See `filed_bugcodes.md`. No existing ticket commented on.
 
 Filed by: ETHAN_HSU on 2026-11-26
 
-Rules: spec-casebook `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, the log excerpt where something failed, no video). Q-18 asks PM for an availability decision (a user-experience question: `[AIAgent][UX]`, BugBelong PM); Q-5 asks PM about chat text (`[AIAgent][UI]`, BugBelong PM).
+Rules: spec-agent-v2 `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, the log excerpt where something failed, no video). Q-18 asks PM for an availability decision (a user-experience question: `[AIAgent][UX]`, BugBelong PM); Q-5 asks PM about chat text (`[AIAgent][UI]`, BugBelong PM).
 
 **What is drafted:** 2 entries: ISS-AMDA-71 (Q-18), ISS-AMDA-72 (Q-5). O-1 (storyboard announced before it is requested) and O-4 (ready banner while the video still generates) repeat open same-OS tickets DRA262610P0174 and DRA262610P0379: left off, `dedupe.txt` only.
 

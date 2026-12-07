@@ -1,7 +1,7 @@
 # TR261124-0075 verify — segment F (P0029 via the Effects hint bubble) — PHD-A 20.19.0.v202611241937 (R11), 2026-11-25
 
 - Device: Samsung Galaxy S23 (SM-S9110, adb RFCW2198L7B), Android 16, 1080 × 2340. Every command targeted
-  RFCW2198L7B (`.serial` + `CASEBOOK_SERIAL`, `adb -s`); the Pixel 8a (42201JEKB02229) was not touched.
+  RFCW2198L7B (`.serial` + `SPEC_AGENT_V2_SERIAL`, `adb -s`); the Pixel 8a (42201JEKB02229) was not touched.
 - Build: versionName 20.19.0, versionCode 90201902, lastUpdateTime 2026-11-25 08:56:31 (`build`).
 - User input (2026-11-25): 「這支現在可以用Effect裡面的hint bubble來驗證」 (verify P0029 with the Effects tab's hint bubble).
   Earlier approvals still in use: pm clear for P0029 (Test server + Fake UUID back on), enlarged display for P0029.

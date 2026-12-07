@@ -1,0 +1,1158 @@
+{
+ "spec_folder": "specs/2026-12-04",
+ "skip": [],
+ "skip_reason": "",
+ "grouping": {
+  "x_tolerance": 120,
+  "y_gap": 140
+ },
+ "blocks": [
+  {
+   "id": "ds-add-media@66,132",
+   "board": "ds-add-media",
+   "x": 66,
+   "y": 132,
+   "low": false,
+   "text": "共用規則（三種 template 都適用） / ・來源 Recents ＋ My Cloud；類型列選在 All 時才出現 stock 來源 / ・已選縮圖序號沿用 Media Room 行為 / ・到上限後，放不下的縮圖 disable；點了跳 toast 說明原因，一次只跳一個（不會讓使用者選超過） / ・Next：達到最少數量後可點；未達最少數量時外觀為 disable，但仍可點，點了跳 toast / ・不支援的檔案：素材格 status = unsupported，不能選（⚠️ 條件 TBD：影片過短／過長、≥4K） / ・數量與長度上限都依 template（CMS） / ・影片時間一律兩位數分鐘（例 00:24 / 01:00 / 01:30），toast 的 {M} 也一樣",
+   "trace": "R-043, R-044, R-048, R-054, R-060, R-058, R-047, R-041, R-052, Q-10, Q-8, Q-9, Q-11"
+  },
+  {
+   "id": "ds-add-media@1257,132",
+   "board": "ds-add-media",
+   "x": 1257,
+   "y": 132,
+   "low": false,
+   "text": "⚠️ 待確認（Photos & Videos 上限） / 1. 限制的是「檔案總數（照片＋影片）」還是「影片數」？目前依 PM spec 用檔案總數 / 2. 「照片數到上限」toast 用在哪個情境？Photos & Videos template 是否也有照片張數上限 / 3. 單支影片就超過總長上限時，算「放不下 → disable」還是歸為 Unsupported？ / 4. toast 句尾統一加「for this template」（照片數 toast 已有），請 PM 確認文案",
+   "trace": "R-046, R-057, R-056, R-050, R-052, R-053, Q-20"
+  },
+  {
+   "id": "ds-add-media@1300,627",
+   "board": "ds-add-media",
+   "x": 1300,
+   "y": 627,
+   "low": false,
+   "text": "未達最少張數 · 點 Next / ・Next 外觀為 disable，但仍可點，點了跳 toast",
+   "trace": "R-060"
+  },
+  {
+   "id": "ds-add-media@1775,627",
+   "board": "ds-add-media",
+   "x": 1775,
+   "y": 627,
+   "low": false,
+   "text": "達到最少張數 / ・Next 可點進入下一步",
+   "trace": "R-061"
+  },
+  {
+   "id": "ds-add-media@2250,627",
+   "board": "ds-add-media",
+   "x": 2250,
+   "y": 627,
+   "low": false,
+   "text": "選滿 10 張 · 再點素材 / ・跳 toast：Up to {N} photos for this template.",
+   "trace": "held: photo-template rule, PDRA-700 (pdr/reel-creator-ai-transition)"
+  },
+  {
+   "id": "ds-add-media@3915,627",
+   "board": "ds-add-media",
+   "x": 3915,
+   "y": 627,
+   "low": false,
+   "text": "檔案數已滿 / ・未選的縮圖全部 disable（30% 透明度） / ・點 disable 的縮圖 → toast： / ・Next 可點",
+   "trace": "R-049, R-050"
+  },
+  {
+   "id": "ds-add-media@4390,627",
+   "board": "ds-add-media",
+   "x": 4390,
+   "y": 627,
+   "low": false,
+   "text": "影片時間不夠 / ・只有放不下的影片 disable，照片仍可選 / ・點 disable 的影片 → toast： / ・Next 可點",
+   "trace": "R-051, R-052"
+  },
+  {
+   "id": "ds-add-media@4865,627",
+   "board": "ds-add-media",
+   "x": 4865,
+   "y": 627,
+   "low": false,
+   "text": "兩個都撞到 / ・這次點的素材同時違反檔案數與影片總長 / ・toast 一次只跳一個，會自動消失",
+   "trace": "R-053, R-054"
+  },
+  {
+   "id": "ds-add-media@151,664",
+   "board": "ds-add-media",
+   "x": 151,
+   "y": 664,
+   "low": false,
+   "text": "・只開 Photo，沒有 Next / ・點任一張照片 → 直接進預覽頁",
+   "trace": "held: photo-template rule, PDRA-700 (pdr/reel-creator-ai-transition)"
+  },
+  {
+   "id": "ds-add-media@825,664",
+   "board": "ds-add-media",
+   "x": 825,
+   "y": 664,
+   "low": false,
+   "text": "・只開 Photo",
+   "trace": "held: photo-template rule, PDRA-700 (pdr/reel-creator-ai-transition)"
+  },
+  {
+   "id": "ds-add-media@2965,664",
+   "board": "ds-add-media",
+   "x": 2965,
+   "y": 664,
+   "low": false,
+   "text": "・類型列 All / Video / Photo / ・panel 標題「Select photos & videos」 / ・下方計數：{n}/{上限} files · Video {已選總長} / {上限}（兩位數分鐘，例 00:24 / 05:00） / ・含不支援的檔案示意",
+   "trace": "R-040, R-045, R-058, Q-25"
+  },
+  {
+   "id": "ds-add-media@3440,664",
+   "board": "ds-add-media",
+   "x": 3440,
+   "y": 664,
+   "low": false,
+   "text": "・panel 即時顯示檔案數與影片總長 / ・縮圖上的影片長度兩位數分鐘（tag 寬度固定） / ・示意上限：20 files、影片總長 01:00",
+   "trace": "R-045, R-041, R-047"
+  },
+  {
+   "id": "ds-add-media@2167,1184",
+   "board": "ds-add-media",
+   "x": 2167,
+   "y": 1184,
+   "low": false,
+   "text": "選到 10 張",
+   "trace": "label: arrow label of R-129 (select to 10)"
+  },
+  {
+   "id": "ds-add-media@1697,1188",
+   "board": "ds-add-media",
+   "x": 1697,
+   "y": 1188,
+   "low": false,
+   "text": "再選幾張",
+   "trace": "label: arrow label of R-128 (select more)"
+  },
+  {
+   "id": "ds-alt-exception@231,308",
+   "board": "ds-alt-exception",
+   "x": 231,
+   "y": 308,
+   "low": false,
+   "text": "預覽頁 · credits 不足 / ・點 Generate 時檢查 credits / ・不夠 → 跳 Credit 頁購買 / ・沒有免費試用",
+   "trace": "R-086"
+  },
+  {
+   "id": "ds-alt-exception@706,308",
+   "board": "ds-alt-exception",
+   "x": 706,
+   "y": 308,
+   "low": false,
+   "text": "Credit 頁 / ・購買成功 → 回預覽頁 / ・餘額更新，已選素材與設定保留",
+   "trace": "R-087"
+  },
+  {
+   "id": "ds-alt-exception@1656,308",
+   "board": "ds-alt-exception",
+   "x": 1656,
+   "y": 308,
+   "low": false,
+   "text": "生成中離開 / ・生成在雲端進行 / ・使用者可以離開 Reel Creator 做其他事",
+   "trace": "R-092"
+  },
+  {
+   "id": "ds-alt-exception@2131,308",
+   "board": "ds-alt-exception",
+   "x": 2131,
+   "y": 308,
+   "low": false,
+   "text": "完成通知 / ・App 在前景：In-app notify，icon 用 Reel Creator 功能 icon / ・點 View → 結果頁 / ・App 在背景：推播通知，點開 → 結果頁 / ・雲端保存 1 年",
+   "trace": "R-097, R-099, R-095"
+  },
+  {
+   "id": "ds-alt-exception@2606,345",
+   "board": "ds-alt-exception",
+   "x": 2606,
+   "y": 345,
+   "low": false,
+   "text": "・同主線結果頁",
+   "trace": "R-100"
+  },
+  {
+   "id": "ds-alt-exception@3556,345",
+   "board": "ds-alt-exception",
+   "x": 3556,
+   "y": 345,
+   "low": false,
+   "text": "・同主線結果頁 / ・右上回饋 icon → Send Feedback",
+   "trace": "R-100, R-106"
+  },
+  {
+   "id": "ds-alt-exception@4031,345",
+   "board": "ds-alt-exception",
+   "x": 4031,
+   "y": 345,
+   "low": false,
+   "text": "・AI Issues 分頁 / ・自動帶入 AI Feature Name = Reel Creator / ・自動附上成品截圖",
+   "trace": "R-109"
+  },
+  {
+   "id": "ds-alt-exception@2054,884",
+   "board": "ds-alt-exception",
+   "x": 2054,
+   "y": 884,
+   "low": false,
+   "text": "點 home",
+   "trace": "R-092"
+  },
+  {
+   "id": "ds-entry-points@231,362",
+   "board": "ds-entry-points",
+   "x": 231,
+   "y": 362,
+   "low": false,
+   "text": "功能捷徑格的 Reel Creator（NEW 角標） / → 第一次進入：Demo；之後：首頁（主題 shelf）",
+   "trace": "R-001, R-002"
+  },
+  {
+   "id": "ds-entry-points@706,362",
+   "board": "ds-entry-points",
+   "x": 706,
+   "y": 362,
+   "low": false,
+   "text": "AI Creation 的 Reel Creator 卡片 / → 同 Launcher",
+   "trace": "R-003"
+  },
+  {
+   "id": "ds-entry-points@1181,362",
+   "board": "ds-entry-points",
+   "x": 1181,
+   "y": 362,
+   "low": false,
+   "text": "Reel Creator 一排縮圖",
+   "trace": "R-004"
+  },
+  {
+   "id": "ds-guideline-links@25,25",
+   "board": "ds-guideline-links",
+   "x": 25,
+   "y": 25,
+   "low": false,
+   "text": "Guideline 連結 / Dropdown/Select + Dropdown/Menu；往上開、2 個選項也不用 Sheet / 素材格 Media Room/Thumb：type=photo/video × 未選/選中/不支援；已選面板 Media Room/Source（正式元件） / Processing / View / Retry（網路）/ View Details（moderation，退點）規則照指南",
+   "trace": "R-078, R-079, R-044, R-063, R-090, Q-22"
+  },
+  {
+   "id": "ds-header@40,151",
+   "board": "ds-header",
+   "x": 40,
+   "y": 151,
+   "low": false,
+   "text": "Changelog 1116 v3：主線一條；之後依頁面分區（Template Preview / Add Media / Preview），每區放三種 template 的畫面與狀態；Photos & Videos 示意 template 改名 Travel Diary；Template 預覽時間軸可拖曳 / 1117 v4：Photos & Videos 上限改用 PM 的阻擋模式；toast 時間改兩位數分鐘（01:00）；Send Feedback 移到 Alternative & Exception / 1124：Template Preview 說明超過兩行 → 「… More」，點 More 展開（不放 Hide）",
+   "trace": "R-029, R-033, R-109, R-032, R-047, R-052, R-053 (1116/1117/1124 dates settle pass 7)"
+  },
+  {
+   "id": "ds-main-flow@40,40",
+   "board": "ds-main-flow",
+   "x": 40,
+   "y": 40,
+   "low": false,
+   "text": "Main Flow · 2-10 Photos（主線） / Launcher → Demo（第一次）→ 首頁 shelf → 首次教學 → Template 預覽 → Use → Add Media → Next → 預覽頁 → Generate → Recent Task → View → 結果頁",
+   "trace": "R-002, R-020, R-023, R-038, R-061, R-084, R-091, R-100"
+  },
+  {
+   "id": "ds-main-flow@706,270",
+   "board": "ds-main-flow",
+   "x": 706,
+   "y": 270,
+   "low": false,
+   "text": "Demo page（第一次進入） / ・只在第一次進入功能時顯示 / ・之後收在 Template 預覽右上 ? / ・點 ✕ 或空白處關閉 → 首頁 / ・demo 影片在 app 內自動循環",
+   "trace": "R-002, R-037, R-010, R-011, R-009"
+  },
+  {
+   "id": "ds-main-flow@1181,270",
+   "board": "ds-main-flow",
+   "x": 1181,
+   "y": 270,
+   "low": false,
+   "text": "首頁 · 主題 shelf / ・不分 tab，每個主題一排 / ・卡片 9:16，左右滑動 / ・主題名稱、排序、template 由 CMS 設定 / ・v1 不做 See all / ・卡片左上不放 input 標籤",
+   "trace": "R-015, R-016, R-017, R-018"
+  },
+  {
+   "id": "ds-main-flow@1656,270",
+   "board": "ds-main-flow",
+   "x": 1656,
+   "y": 270,
+   "low": false,
+   "text": "Template 預覽 · 首次教學 / ・第一次點 template 時顯示（每台裝置一次） / ・顯示 3 秒後淡出 / ・點任一處只關提示，不觸發底下動作 / ・直接上下滑：提示消失並切換 template",
+   "trace": "R-023, R-024, R-025"
+  },
+  {
+   "id": "ds-main-flow@2131,270",
+   "board": "ds-main-flow",
+   "x": 2131,
+   "y": 270,
+   "low": false,
+   "text": "Template 預覽 / ・全螢幕播範例影片 / ・聲音預設開啟 / ・影片載入前用靜態封面擋著 / ・上下滑切換同主題 template / ・點畫面暫停（見狀態） / ・右上 ? → Demo",
+   "trace": "R-026, R-027, R-028, R-037"
+  },
+  {
+   "id": "ds-main-flow@3081,270",
+   "board": "ds-main-flow",
+   "x": 3081,
+   "y": 270,
+   "low": false,
+   "text": "預覽頁 · 2-10 Photos / ・Your media 第一格 ＋ 開 media picker / ・素材順序由 AI 決定，全部都會用到 / ・Language 只在 template 有文字時出現 / ・Aspect Ratio 依 template 可選或隱藏 / ・兩個都沒有時卡片整個拿掉 / ・返回 → Add Media，不保留已選 / ・⚠️ 價格 TBD（XX）",
+   "trace": "R-067, R-068, R-070, R-076, R-075, R-081"
+  },
+  {
+   "id": "ds-main-flow@4031,270",
+   "board": "ds-main-flow",
+   "x": 4031,
+   "y": 270,
+   "low": false,
+   "text": "Recent Task · 完成 / ・完成後卡片出現 View / ・失敗 / Retry / View Details 照 Guideline",
+   "trace": "R-090, R-091, R-093, R-094"
+  },
+  {
+   "id": "ds-main-flow@231,307",
+   "board": "ds-main-flow",
+   "x": 231,
+   "y": 307,
+   "low": false,
+   "text": "・點功能捷徑格的 Reel Creator（NEW 角標） / ・AI Magic 卡片進入相同，見 Entry Points",
+   "trace": "R-001, R-003"
+  },
+  {
+   "id": "ds-main-flow@2606,307",
+   "board": "ds-main-flow",
+   "x": 2606,
+   "y": 307,
+   "low": false,
+   "text": "・只開 Photo / ・張數區間依 template（CMS） / ・已選縮圖序號沿用 Media Room / ・達到最少張數後 Next 可點",
+   "trace": "R-044, R-061, R-047 (「只開 Photo」 and the photo range: PDRA-700)"
+  },
+  {
+   "id": "ds-main-flow@3556,307",
+   "board": "ds-main-flow",
+   "x": 3556,
+   "y": 307,
+   "low": false,
+   "text": "・Generate 後直接進這頁，不跳 toast / ・取代原本 loading 頁 / ・credits 不足見 Alternative & Exception",
+   "trace": "R-084, R-086"
+  },
+  {
+   "id": "ds-main-flow@4506,307",
+   "board": "ds-main-flow",
+   "x": 4506,
+   "y": 307,
+   "low": false,
+   "text": "・所有 template 相同 / ・右上回饋 icon → Send Feedback（見 Alternative & Exception）",
+   "trace": "R-100, R-101, R-106"
+  },
+  {
+   "id": "ds-main-flow@1568,831",
+   "board": "ds-main-flow",
+   "x": 1568,
+   "y": 831,
+   "low": false,
+   "text": "點 template",
+   "trace": "label: arrow label of R-120"
+  },
+  {
+   "id": "ds-main-flow@2047,831",
+   "board": "ds-main-flow",
+   "x": 2047,
+   "y": 831,
+   "low": false,
+   "text": "3 秒 / 點擊",
+   "trace": "label: arrow label of R-121"
+  },
+  {
+   "id": "ds-main-flow@1098,884",
+   "board": "ds-main-flow",
+   "x": 1098,
+   "y": 884,
+   "low": false,
+   "text": "✕ / 空白處",
+   "trace": "label: arrow label of R-119 (R-010, R-011)"
+  },
+  {
+   "id": "ds-node-index@25,25",
+   "board": "ds-node-index",
+   "x": 25,
+   "y": 25,
+   "low": false,
+   "text": "節點索引（點擊跳到區塊；MCP 請一次讀一個區塊） / Entry Points（3 張畫面）  ·  1423:37789 / Main Flow · 2-10 Photos（主線）（10 張畫面）  ·  1423:38244 / Template Preview（10 張畫面）  ·  1424:36606 / Add Media（10 張畫面）  ·  1425:37201 / Preview（8 張畫面）  ·  1427:42078 / Alternative & Exception（7 張畫面）  ·  1427:45278 / 命名：畫面＝頁 / 平台 / 狀態 / 主題；註解＝note · 狀態；箭頭＝flow · 動作：起點 → 終點",
+   "trace": "label: node index of the Design section (navigation, no rule)"
+  },
+  {
+   "id": "ds-preview@40,40",
+   "board": "ds-preview",
+   "x": 40,
+   "y": 40,
+   "low": false,
+   "text": "Preview（預覽頁） / 共用規則（三種 template 都適用） / ・template 縮圖 ＋ 名稱 ＋「類型 · 成片長度」 / ・Your media 第一格 ＋ → 開 media picker（1 Photo 沒有 ＋ 格） / ・素材順序由 AI 決定，所有素材都會用到 / ・設定卡（Language / Aspect Ratio）三種 template 都不一定有，依 template（CMS）設定 / ・Language：template 有文字才出現，預設跟隨 app 語系 / ・Aspect Ratio：可選才出現；不可選就隱藏，使用 template 預設比例 / ・兩個都沒有 → 整張卡拿掉（見「沒有設定項」） / ・返回 → Add Media，不保留已選素材 / ・⚠️ Generate 價格 TBD（XX） / ・影片時間借用 Media Import 的 tag 位置（showTag），不是 showDuration",
+   "trace": "R-066, R-067, R-068, R-070, R-076, R-082, R-075, R-081"
+  },
+  {
+   "id": "ds-preview@1792,636",
+   "board": "ds-preview",
+   "x": 1792,
+   "y": 636,
+   "low": false,
+   "text": "刪到低於最少張數（2-10 / Photos & Videos 共用） / ・可以刪，跳 toast：At least {N} photos are required. / ・計數變紅、Generate disable，補回後恢復",
+   "trace": "R-072"
+  },
+  {
+   "id": "ds-preview@2267,636",
+   "board": "ds-preview",
+   "x": 2267,
+   "y": 636,
+   "low": false,
+   "text": "達到上限（2-10 / Photos & Videos 共用） / ・＋ 格 disable（30% 透明度），刪掉任一個後恢復 / ・點 ＋ 跳 toast，文案同 Add Media 選滿再點",
+   "trace": "R-073"
+  },
+  {
+   "id": "ds-preview@3942,636",
+   "board": "ds-preview",
+   "x": 3942,
+   "y": 636,
+   "low": false,
+   "text": "Language 展開（共用） / ・Dropdown/Menu size L，往上開 / ・超過 6 列捲動，目前語系打勾 / ・⚠️ 語系清單 TBD",
+   "trace": "R-078, Q-17"
+  },
+  {
+   "id": "ds-preview@4417,636",
+   "board": "ds-preview",
+   "x": 4417,
+   "y": 636,
+   "low": false,
+   "text": "Aspect Ratio 展開（共用） / ・2 個選項也用浮出選單，不改用 Sheet",
+   "trace": "R-079"
+  },
+  {
+   "id": "ds-preview@4892,636",
+   "board": "ds-preview",
+   "x": 4892,
+   "y": 636,
+   "low": false,
+   "text": "沒有設定項（共用） / ・Language、Aspect Ratio 都不顯示時，設定卡片整個拿掉",
+   "trace": "R-076"
+  },
+  {
+   "id": "ds-preview@231,673",
+   "board": "ds-preview",
+   "x": 231,
+   "y": 673,
+   "low": false,
+   "text": "・Your media 1/1，沒有 ＋ 格 / ・按縮圖 ✕ → 回 Add Media 重選 / ・示意 template 沒有文字 → 只顯示 Aspect Ratio",
+   "trace": "R-076 (the 1 Photo preview itself: PDRA-700)"
+  },
+  {
+   "id": "ds-preview@1317,673",
+   "board": "ds-preview",
+   "x": 1317,
+   "y": 673,
+   "low": false,
+   "text": "・計數 n/10",
+   "trace": "R-067"
+  },
+  {
+   "id": "ds-preview@3467,673",
+   "board": "ds-preview",
+   "x": 3467,
+   "y": 673,
+   "low": false,
+   "text": "・計數 n/20，影片顯示長度",
+   "trace": "R-067"
+  },
+  {
+   "id": "ds-preview@3850,1130",
+   "board": "ds-preview",
+   "x": 3850,
+   "y": 1130,
+   "low": false,
+   "text": "點 Language",
+   "trace": "label: arrow label of R-132"
+  },
+  {
+   "id": "ds-preview@1714,1184",
+   "board": "ds-preview",
+   "x": 1714,
+   "y": 1184,
+   "low": false,
+   "text": "低於下限",
+   "trace": "label: arrow label of R-131"
+  },
+  {
+   "id": "ds-preview@1863,1624",
+   "board": "ds-preview",
+   "x": 1863,
+   "y": 1624,
+   "low": false,
+   "text": "從 ＋ 加到上限",
+   "trace": "label: arrow label of R-134"
+  },
+  {
+   "id": "ds-preview@4143,1624",
+   "board": "ds-preview",
+   "x": 4143,
+   "y": 1624,
+   "low": false,
+   "text": "點 Aspect Ratio",
+   "trace": "label: arrow label of R-133"
+  },
+  {
+   "id": "ds-routing-logic@635,135",
+   "board": "ds-routing-logic",
+   "x": 635,
+   "y": 135,
+   "low": false,
+   "text": "✕ / 點空白關閉",
+   "trace": "R-010, R-011"
+  },
+  {
+   "id": "ds-routing-logic@1856,135",
+   "board": "ds-routing-logic",
+   "x": 1856,
+   "y": 135,
+   "low": false,
+   "text": "點 1 張直接前進 / 未達下限 Next → toast / 到上限 → 縮圖 disable + toast",
+   "trace": "R-060, R-049, R-050, R-051, R-052 (1-photo auto advance: PDRA-700)"
+  },
+  {
+   "id": "ds-routing-logic@882,222",
+   "board": "ds-routing-logic",
+   "x": 882,
+   "y": 222,
+   "low": false,
+   "text": "首頁 · 主題 shelf / CMS 主題",
+   "trace": "R-016, R-020"
+  },
+  {
+   "id": "ds-routing-logic@1203,222",
+   "board": "ds-routing-logic",
+   "x": 1203,
+   "y": 222,
+   "low": false,
+   "text": "Template 預覽 / 第一次顯示上下滑教學；? → Demo",
+   "trace": "R-023, R-037"
+  },
+  {
+   "id": "ds-routing-logic@362,231",
+   "board": "ds-routing-logic",
+   "x": 362,
+   "y": 231,
+   "low": false,
+   "text": "第一次進入？",
+   "trace": "R-002"
+  },
+  {
+   "id": "ds-routing-logic@1542,231",
+   "board": "ds-routing-logic",
+   "x": 1542,
+   "y": 231,
+   "low": false,
+   "text": "Template 類型？",
+   "trace": "R-038"
+  },
+  {
+   "id": "ds-routing-logic@2074,496",
+   "board": "ds-routing-logic",
+   "x": 2074,
+   "y": 496,
+   "low": false,
+   "text": "三種 Add Media 都進同一個預覽頁",
+   "trace": "R-061"
+  },
+  {
+   "id": "ds-routing-logic@362,511",
+   "board": "ds-routing-logic",
+   "x": 362,
+   "y": 511,
+   "low": false,
+   "text": "生成成功？",
+   "trace": "R-090"
+  },
+  {
+   "id": "ds-routing-logic@1122,511",
+   "board": "ds-routing-logic",
+   "x": 1122,
+   "y": 511,
+   "low": false,
+   "text": "credits 足夠？",
+   "trace": "R-086"
+  },
+  {
+   "id": "ds-routing-logic@1462,511",
+   "board": "ds-routing-logic",
+   "x": 1462,
+   "y": 511,
+   "low": false,
+   "text": "達到 template 最少數量？",
+   "trace": "R-072"
+  },
+  {
+   "id": "ds-routing-logic@641,525",
+   "board": "ds-routing-logic",
+   "x": 641,
+   "y": 525,
+   "low": false,
+   "text": "雲端生成，可離開；完成通知",
+   "trace": "R-092, R-097"
+  },
+  {
+   "id": "ds-routing-logic@1141,682",
+   "board": "ds-routing-logic",
+   "x": 1141,
+   "y": 682,
+   "low": false,
+   "text": "Credit 頁 / 購買成功回預覽頁",
+   "trace": "R-086, R-087"
+  },
+  {
+   "id": "ds-routing-logic@347,691",
+   "board": "ds-routing-logic",
+   "x": 347,
+   "y": 691,
+   "low": false,
+   "text": "View → 結果頁",
+   "trace": "R-091"
+  },
+  {
+   "id": "ds-routing-logic@62,705",
+   "board": "ds-routing-logic",
+   "x": 62,
+   "y": 705,
+   "low": false,
+   "text": "網路錯誤 / moderation（退點）",
+   "trace": "R-093, R-094"
+  },
+  {
+   "id": "ds-routing-logic@1511,705",
+   "board": "ds-routing-logic",
+   "x": 1511,
+   "y": 705,
+   "low": false,
+   "text": "計數變紅 + toast",
+   "trace": "R-072"
+  },
+  {
+   "id": "ds-template-preview@56,150",
+   "board": "ds-template-preview",
+   "x": 56,
+   "y": 150,
+   "low": false,
+   "text": "狀態（以 2-10 Photos · Doodle-Vibes 為例）",
+   "trace": "label: board heading (states drawn on the 2-10 Photos Doodle-Vibes sample)"
+  },
+  {
+   "id": "ds-template-preview@2784,150",
+   "board": "ds-template-preview",
+   "x": 2784,
+   "y": 150,
+   "low": false,
+   "text": "三種 template 的 info",
+   "trace": "label: board heading (info rows of the three template kinds, R-032)"
+  },
+  {
+   "id": "ds-template-preview@231,367",
+   "board": "ds-template-preview",
+   "x": 231,
+   "y": 367,
+   "low": false,
+   "text": "首次教學 / ・第一次點 template 時顯示（每台裝置一次） / ・3 秒後淡出，或點任一處關閉 / ・點擊只關提示，不觸發底下動作",
+   "trace": "R-023, R-024"
+  },
+  {
+   "id": "ds-template-preview@1656,367",
+   "board": "ds-template-preview",
+   "x": 1656,
+   "y": 367,
+   "low": false,
+   "text": "拖曳時間軸 / ・使用者可以拖曳時間軸調整播放位置 / ・拖曳時時間軸變粗（參考 Auto Edit） / ・放開後恢復原本粗細",
+   "trace": "R-029"
+  },
+  {
+   "id": "ds-template-preview@2131,367",
+   "board": "ds-template-preview",
+   "x": 2131,
+   "y": 367,
+   "low": false,
+   "text": "Demo（點 ? 開啟） / ・同 Demo page 版型，疊在 Template 預覽上 / ・點 ✕ 或空白處關閉 → 回 Template 預覽",
+   "trace": "R-037"
+  },
+  {
+   "id": "ds-template-preview@4384,367",
+   "board": "ds-template-preview",
+   "x": 4384,
+   "y": 367,
+   "low": false,
+   "text": "說明超過兩行 · 收合 / ・說明最多顯示 2 行，超過就在第 2 行結尾截斷，接「… More」 / ・2 行以內不顯示 More / ・切換 template 時一律回到收合",
+   "trace": "R-033, R-036"
+  },
+  {
+   "id": "ds-template-preview@4859,367",
+   "board": "ds-template-preview",
+   "x": 4859,
+   "y": 367,
+   "low": false,
+   "text": "說明展開 / ・點 More → 完整展開，不放 Hide / ・文字往上長，Use 和類型 / 秒數列位置不變 / ・點展開後的說明 → 收回 2 行；點其他地方維持暫停 / 播放 / ・展開時影片繼續播放",
+   "trace": "R-034, R-035"
+  },
+  {
+   "id": "ds-template-preview@706,404",
+   "board": "ds-template-preview",
+   "x": 706,
+   "y": 404,
+   "low": false,
+   "text": "・全螢幕播範例影片，聲音預設開啟 / ・影片載入前用靜態封面擋著 / ・上下滑切換同主題 template / ・底部藍線是影片時間軸",
+   "trace": "R-026, R-027, R-029"
+  },
+  {
+   "id": "ds-template-preview@1181,404",
+   "board": "ds-template-preview",
+   "x": 1181,
+   "y": 404,
+   "low": false,
+   "text": "・點畫面暫停，中間顯示 play / ・再點一次繼續播放",
+   "trace": "R-028"
+  },
+  {
+   "id": "ds-template-preview@2959,404",
+   "board": "ds-template-preview",
+   "x": 2959,
+   "y": 404,
+   "low": false,
+   "text": "・round/ic_image「1 Photo」＋ 成片長度",
+   "trace": "R-032"
+  },
+  {
+   "id": "ds-template-preview@3434,404",
+   "board": "ds-template-preview",
+   "x": 3434,
+   "y": 404,
+   "low": false,
+   "text": "・round/ic_image_library「2-10 Photos」＋ 成片長度 / ・張數區間依 template（CMS）",
+   "trace": "held: photo-template rule, PDRA-700 (pdr/reel-creator-ai-transition)"
+  },
+  {
+   "id": "ds-template-preview@3909,404",
+   "board": "ds-template-preview",
+   "x": 3909,
+   "y": 404,
+   "low": false,
+   "text": "・round/ic_image_video「Photos & Videos」＋ 成片長度 / ・示意 template 名稱：Travel Diary",
+   "trace": "R-032"
+  },
+  {
+   "id": "ds-template-preview@622,870",
+   "board": "ds-template-preview",
+   "x": 622,
+   "y": 870,
+   "low": false,
+   "text": "3 秒 / 點擊",
+   "trace": "label: arrow label of R-154"
+  },
+  {
+   "id": "ds-template-preview@4783,870",
+   "board": "ds-template-preview",
+   "x": 4783,
+   "y": 870,
+   "low": false,
+   "text": "點 More",
+   "trace": "label: arrow label of R-158"
+  },
+  {
+   "id": "ds-template-preview@1333,1364",
+   "board": "ds-template-preview",
+   "x": 1333,
+   "y": 1364,
+   "low": false,
+   "text": "拖曳時間軸",
+   "trace": "label: arrow label of R-156"
+  },
+  {
+   "id": "pm-add-media@30,1131",
+   "board": "pm-add-media",
+   "x": 30,
+   "y": 1131,
+   "low": false,
+   "text": "Add Media · 照片類 template（到上限時點縮圖）",
+   "trace": "held: photo-template rule, PDRA-700 (pdr/reel-creator-ai-transition)"
+  },
+  {
+   "id": "pm-add-media@42,2037",
+   "board": "pm-add-media",
+   "x": 42,
+   "y": 2037,
+   "low": false,
+   "text": "張數區間依 template（例 2–10），未達下限 Next 置灰 / 到上限後再點縮圖 → 在 media picker 跳 toast 說明 / 1 photo template：選 1 張後自動進預覽頁（沒有 Next） / 已選縮圖只打勾，不顯示順序編號 / 沒有相簿權限：沿用現有 flow",
+   "trace": "R-060, R-044, R-059, Q-8, Q-9 (photo range and 1-photo rules: PDRA-700)"
+  },
+  {
+   "id": "pm-add-media@30,2467",
+   "board": "pm-add-media",
+   "x": 30,
+   "y": 2467,
+   "low": false,
+   "text": "Add Media · 照片 + 影片 template",
+   "trace": "R-040, R-045"
+  },
+  {
+   "id": "pm-add-media@42,3342",
+   "board": "pm-add-media",
+   "x": 42,
+   "y": 3342,
+   "low": false,
+   "text": "不可匯入的檔案蓋 mask，文案 Unsupported format / 上限依 template：檔案 < 50、影片總長 < 300s；panel 即時顯示數量與影片總長 / 置灰：檔案數滿 → 未選的全部置灰；只差影片時間 → 只有放不下的影片置灰 / toast 文案（點到被擋的縮圖時跳，一次只跳一個） / • 照片數到上限：Up to {N} photos for this template. / • 檔案數到上限：You can add up to {N} files. / • 影片時間不夠：Videos can be up to {M} min in total. / • 兩個都撞到：You’ve reached the limit of {N} files and {M} min of video. / 判斷：看這次點的素材會違反哪些上限；兩個都違反就顯示合併文案。{N}／{M} 依 template",
+   "trace": "R-058, R-047, R-045, R-049, R-051, R-050, R-052, R-053, R-054, Q-11, Q-20, Q-24"
+  },
+  {
+   "id": "pm-add-media@42,3932",
+   "board": "pm-add-media",
+   "x": 42,
+   "y": 3932,
+   "low": false,
+   "text": "最少 1 個素材 / 已選縮圖只打勾，不顯示順序編號 / TBD · Unsupported format 條件（可能：影片過短／過長、≥4K）",
+   "trace": "R-060, R-044, R-058, Q-19, Q-8, Q-11"
+  },
+  {
+   "id": "pm-demo@45,126",
+   "board": "pm-demo",
+   "x": 45,
+   "y": 126,
+   "low": false,
+   "text": "Demo page（每次進入，demo 影片 + 標籤說明）",
+   "trace": "R-002, R-013, Q-1, Q-2"
+  },
+  {
+   "id": "pm-demo@436,378",
+   "board": "pm-demo",
+   "x": 436,
+   "y": 378,
+   "low": false,
+   "text": "X / 空白區",
+   "trace": "R-010, R-011"
+  },
+  {
+   "id": "pm-demo@57,1032",
+   "board": "pm-demo",
+   "x": 57,
+   "y": 1032,
+   "low": false,
+   "text": "Demo 內文寫在 app 內（非 CMS）；不顯示 Don’t show again / Demo 影片在 app 內自動循環播放；下方說明三種 input 標籤 / 背景為 Reel Creator 首頁（主題 shelf） / 建議文案 · Demo 標籤說明三句",
+   "trace": "R-009, R-012, R-013, R-008, Q-2"
+  },
+  {
+   "id": "pm-entry@50,126",
+   "board": "pm-entry",
+   "x": 50,
+   "y": 126,
+   "low": false,
+   "text": "Launcher 入口（shortcut 改名 Reel Creator）",
+   "trace": "R-001"
+  },
+  {
+   "id": "pm-entry@50,1162",
+   "board": "pm-entry",
+   "x": 50,
+   "y": 1162,
+   "low": false,
+   "text": "AI Magic 入口（卡片改名 Reel Creator）",
+   "trace": "R-003"
+  },
+  {
+   "id": "pm-entry@50,2436",
+   "board": "pm-entry",
+   "x": 50,
+   "y": 2436,
+   "low": false,
+   "text": "My Artwork recent task 入口（改名 Reel Creator）",
+   "trace": "R-004"
+  },
+  {
+   "id": "pm-entry@62,3342",
+   "board": "pm-entry",
+   "x": 62,
+   "y": 3342,
+   "low": false,
+   "text": "→ 點擊後到 Recent Task（Reel Creator）",
+   "trace": "R-004"
+  },
+  {
+   "id": "pm-home-task@40,99",
+   "board": "pm-home-task",
+   "x": 40,
+   "y": 99,
+   "low": false,
+   "text": "← 預覽頁按 Generate 都到這裡 / Recent Task · Processing（取代 loading 頁）",
+   "trace": "R-084, R-089"
+  },
+  {
+   "id": "pm-home-task@431,406",
+   "board": "pm-home-task",
+   "x": 431,
+   "y": 406,
+   "low": false,
+   "text": "完成後點擊",
+   "trace": "R-091"
+  },
+  {
+   "id": "pm-home-task@40,1135",
+   "board": "pm-home-task",
+   "x": 40,
+   "y": 1135,
+   "low": false,
+   "text": "沒有 tab、v1 不做 See all；主題與排序由 CMS 設定 / Template 首頁 · 主題 shelf",
+   "trace": "R-015, R-016, R-017"
+  },
+  {
+   "id": "pm-home-task@431,1461",
+   "board": "pm-home-task",
+   "x": 431,
+   "y": 1461,
+   "low": false,
+   "text": "點 template",
+   "trace": "R-020"
+  },
+  {
+   "id": "pm-home-task@52,2037",
+   "board": "pm-home-task",
+   "x": 52,
+   "y": 2037,
+   "low": false,
+   "text": "主題 shelf 不做載入失敗狀態（發生即為 bug）",
+   "trace": "R-019, Q-5"
+  },
+  {
+   "id": "pm-notes@62,68",
+   "board": "pm-notes",
+   "x": 62,
+   "y": 68,
+   "low": false,
+   "text": "需設計師補正式元件（目前為暫用 local component） / Local components（設計師參考）",
+   "trace": "label: note to the designer about local components (no rule)"
+  },
+  {
+   "id": "pm-notes@50,711",
+   "board": "pm-notes",
+   "x": 50,
+   "y": 711,
+   "low": false,
+   "text": "Reel Creator（原 Cinematic Reel Creator）：不分 tab，首頁為主題 shelf（CMS）；template 依 input 分三種：1 張照片、多張照片、照片 + 影片 / 每張 template 卡片標 input（icon + 文字）；v1 不做 See all；點 template 進全螢幕預覽（上下滑切換，影片載入前顯示靜態封面） / Add Media 依 template 開 Photo 或 Photo + Video；保留 Recents + My Cloud，關閉 stock；已選只打勾不編號；1 photo template 選 1 張自動進預覽頁 / 流程：Demo → 主題 shelf → 全螢幕預覽 → Use Template → Add Media → 預覽頁 → Generate → Recent Task 顯示 Processing...（不跳 toast） / 移除原本的 loading 頁（AP 3 段 × 3s、View later、Create another one、We’ll let you know when it’s ready!） / 結果頁所有 template 一致：Save / Add Text / Edit Music / Full Edit / 分享 / Recent Task 沿用：Processing → Downloading；Retry / View Details（退點）；雲端保存 1 年；完成通知",
+   "trace": "R-015, R-018, R-017, R-020, R-026, R-027, R-040, R-043, R-044, R-084, R-100, R-090, R-093, R-094, R-097, Q-3, Q-8 (1-photo auto advance: PDRA-700)"
+  },
+  {
+   "id": "pm-preview-delete@40,25",
+   "board": "pm-preview-delete",
+   "x": 40,
+   "y": 25,
+   "low": false,
+   "text": "➡️ 預覽頁編輯",
+   "trace": "label: board heading 「預覽頁編輯」"
+  },
+  {
+   "id": "pm-preview-delete@20,420",
+   "board": "pm-preview-delete",
+   "x": 20,
+   "y": 420,
+   "low": false,
+   "text": "← 來自「預覽 · 照片類」按縮圖上的 X 刪除 / 照片類 · 刪除素材後",
+   "trace": "R-071"
+  },
+  {
+   "id": "pm-preview-delete@515,420",
+   "board": "pm-preview-delete",
+   "x": 515,
+   "y": 420,
+   "low": false,
+   "text": "← 來自預覽頁：刪到剩 1 個後再點 X / 照片 + 影片 · 剩 1 個素材（不能再刪）",
+   "trace": "R-072, Q-14"
+  },
+  {
+   "id": "pm-preview-delete@970,490",
+   "board": "pm-preview-delete",
+   "x": 970,
+   "y": 490,
+   "low": false,
+   "text": "預覽頁：上方大畫面播 template 範例影片；下方是已選素材 / 素材列可 X 刪除；至少保留 1 個，剩 1 個時點 X 跳 toast；點縮圖沒有動作；不能拖曳排序 / 換素材／新增素材：右上角 switch icon → media picker（所有 template 一致，沒有「+」） / 素材順序一律由 AI 決定（沒有 Auto Arrange）；AI 會用到使用者選的所有素材，不會捨棄 / Language（旁白配音 + 文字）：純照片 template 沒有；照片 + 影片 template 是否提供依 template 設定；預設跟隨 app UI 語系；點了開 bottom sheet / Aspect Ratio 9:16／16:9：是否可選、預設值依 template；成片長度依 template，使用者不能調整 / 低於 template 最少數量時 Generate 置灰，提示 Add N more；credits 不夠按 Generate → credit page",
+   "trace": "R-066, R-069, R-072, R-068, R-070, R-076, R-079, R-080, R-086, Q-12, Q-13, Q-14, Q-16"
+  },
+  {
+   "id": "pm-preview-delete@32,1322",
+   "board": "pm-preview-delete",
+   "x": 32,
+   "y": 1322,
+   "low": false,
+   "text": "switch icon → Add Media · 照片類 / 刪到剩 1 個後不能再刪：點 X 不刪除，跳 toast",
+   "trace": "held: photo-template rule, PDRA-700 (pdr/reel-creator-ai-transition)"
+  },
+  {
+   "id": "pm-preview-delete@527,1322",
+   "board": "pm-preview-delete",
+   "x": 527,
+   "y": 1322,
+   "low": false,
+   "text": "switch icon → Add Media · 照片 + 影片 / 所有選的素材都會用到 / 至少保留 1 個素材：剩 1 個時點 X 不刪除，跳 toast / 建議文案 · toast：照片類 At least 1 photo is required.／照片 + 影片 At least 1 photo or video is required.",
+   "trace": "R-068, R-070, R-072, Q-14"
+  },
+  {
+   "id": "pm-preview-language@20,38",
+   "board": "pm-preview-language",
+   "x": 20,
+   "y": 38,
+   "low": false,
+   "text": "左邊「預覽 · 照片 + 影片」的另一個 UI 版本：template 不提供 Language / 預覽 · 照片 + 影片 template（不提供 Language）",
+   "trace": "R-076, R-077, Q-16"
+  },
+  {
+   "id": "pm-preview-language@515,59",
+   "board": "pm-preview-language",
+   "x": 515,
+   "y": 59,
+   "low": false,
+   "text": "← 來自預覽頁點 Language；選完關閉 sheet 回預覽頁 / 預覽頁 · 選語系（只有照片 + 影片 template）",
+   "trace": "R-078, Q-16"
+  },
+  {
+   "id": "pm-preview-language@531,637",
+   "board": "pm-preview-language",
+   "x": 531,
+   "y": 637,
+   "low": false,
+   "text": "[phone] 繁體中文 / [phone] 日本語",
+   "trace": "ui: sample language names in the PM sheet mockup (list TBD, Q-17)"
+  },
+  {
+   "id": "pm-preview-language@32,992",
+   "board": "pm-preview-language",
+   "x": 32,
+   "y": 992,
+   "low": false,
+   "text": "template 不提供 Language：隱藏這一列，使用 template 預設語系",
+   "trace": "R-076, R-077"
+  },
+  {
+   "id": "pm-preview-language@527,992",
+   "board": "pm-preview-language",
+   "x": 527,
+   "y": 992,
+   "low": false,
+   "text": "選項為 app 支援的語系；目前語系打勾 / TBD · 語系清單（依 app 支援語系；圖上為示意）",
+   "trace": "R-078, Q-17"
+  },
+  {
+   "id": "pm-preview@25,1114",
+   "board": "pm-preview",
+   "x": 25,
+   "y": 1114,
+   "low": false,
+   "text": "→ Generate：Recent Task　→ X 刪除：下方「預覽頁編輯」 / 預覽 · 照片類 template",
+   "trace": "R-084, R-071"
+  },
+  {
+   "id": "pm-preview@37,2037",
+   "board": "pm-preview",
+   "x": 37,
+   "y": 2037,
+   "low": false,
+   "text": "上方大畫面播 template 範例影片 / 換素材：右上角 switch icon → media picker；點縮圖沒有動作 / credits 不夠按 Generate → 跳 credit page 購買 / Aspect Ratio 9:16／16:9：是否可選、預設值依 template（CMS）；不可選時隱藏 / 純照片 template 沒有 Language 選項 / TBD · 價格 / → Generate：Recent Task　→ 刪到 0 個：預覽頁編輯 / 預覽 · 照片 + 影片 template",
+   "trace": "R-066, R-068, R-069, R-086, R-076, R-079, R-081, Q-16, Q-18"
+  },
+  {
+   "id": "pm-preview@37,3342",
+   "board": "pm-preview",
+   "x": 37,
+   "y": 3342,
+   "low": false,
+   "text": "成片長度依 template 設定，使用者不能調整 / 順序由 AI 決定；所有選的素材都會用到，不會被捨棄 / Aspect Ratio 9:16／16:9：是否可選、預設值依 template（CMS）；不可選時隱藏 / 上方大畫面播 template 範例影片 / 換素材：右上角 switch icon → media picker；點縮圖沒有動作 / credits 不夠按 Generate → 跳 credit page 購買 / Language（旁白配音 + 文字）：只有照片 + 影片 template 可能有，是否提供依 template 設定；預設跟隨 app UI 語系 / TBD · 價格",
+   "trace": "R-080, R-070, R-076, R-079, R-066, R-068, R-086, R-078, R-082, R-083, R-081, Q-16, Q-18"
+  },
+  {
+   "id": "pm-template-preview@35,130",
+   "board": "pm-template-preview",
+   "x": 35,
+   "y": 130,
+   "low": false,
+   "text": "現有畫面 / 結果頁（不變）",
+   "trace": "R-100"
+  },
+  {
+   "id": "pm-template-preview@35,1024",
+   "board": "pm-template-preview",
+   "x": 35,
+   "y": 1024,
+   "low": false,
+   "text": "所有 template 的結果頁都是同一個概念： / 輸出為一支壓平的影片 / Template 預覽 · 照片類 template（1 張或多張）",
+   "trace": "R-100, R-031"
+  },
+  {
+   "id": "pm-template-preview@47,2037",
+   "board": "pm-template-preview",
+   "x": 47,
+   "y": 2037,
+   "low": false,
+   "text": "上下滑切換同主題 template；有聲音；說明文字一句（CMS） / input 標籤顯示在 Use Template 上方 / 影片載入前用靜態封面圖擋著",
+   "trace": "R-027, R-026, R-031, R-032, Q-3"
+  },
+  {
+   "id": "pm-template-preview@35,2467",
+   "board": "pm-template-preview",
+   "x": 35,
+   "y": 2467,
+   "low": false,
+   "text": "Template 預覽 · 照片 + 影片 template",
+   "trace": "R-031, R-032"
+  },
+  {
+   "id": "pm-template-preview@47,3342",
+   "board": "pm-template-preview",
+   "x": 47,
+   "y": 3342,
+   "low": false,
+   "text": "上下滑切換同主題 template；有聲音；說明文字一句（CMS） / input 標籤顯示在 Use Template 上方 / 影片載入前用靜態封面圖擋著",
+   "trace": "R-027, R-026, R-031, R-032"
+  },
+  {
+   "id": "ds-header@40,170",
+   "board": "ds-header",
+   "x": 40,
+   "y": 170,
+   "low": false,
+   "text": "[link https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=899-2] Opens the PM page 899:2 「Spec - support ai transition & opus5.5 templates」, the same page this set reads as the pm-* boards; nothing beyond them.",
+   "trace": "label: 「PM Spec Link」 opens PM page 899:2, read whole as the pm-* boards",
+   "link": "1423:37779"
+  },
+  {
+   "id": "ds-guideline-links@25,124",
+   "board": "ds-guideline-links",
+   "x": 25,
+   "y": 124,
+   "low": false,
+   "text": "[link https://www.figma.com/design/qSdtJ1wbHddNm6ebWvF4ia/?node-id=15340-11] Design-system component page (Dropdown/Select + Dropdown/Menu). Not opened in the reading job of 2026-12-04 (Figma quota); the board's own line says: opens upward, two options also use the menu, never a Sheet. The analysis opens it or lists it as a Q-n.",
+   "trace": "Q-22",
+   "link": "1423:37783"
+  },
+  {
+   "id": "ds-guideline-links@25,183",
+   "board": "ds-guideline-links",
+   "x": 25,
+   "y": 183,
+   "low": false,
+   "text": "[link https://www.figma.com/design/qSdtJ1wbHddNm6ebWvF4ia/?node-id=15254-861] Design-system component page (Media Room/Thumb: type photo/video × unselected/selected/unsupported; Media Room/Source: the selected-media panel). Not opened in the reading job of 2026-12-04 (Figma quota). The analysis opens it or lists it as a Q-n.",
+   "trace": "Q-22",
+   "link": "1423:37785"
+  },
+  {
+   "id": "ds-guideline-links@25,259",
+   "board": "ds-guideline-links",
+   "x": 25,
+   "y": 259,
+   "low": false,
+   "text": "[link https://www.figma.com/design/qSdtJ1wbHddNm6ebWvF4ia/?node-id=14619-577] Design-system component page; the board says Processing / View / Retry (network) / View Details (moderation, credits refunded) follow this guideline. Not opened in the reading job of 2026-12-04 (Figma quota). The analysis opens it or lists it as a Q-n.",
+   "trace": "Q-22",
+   "link": "1423:37787"
+  }
+ ]
+}

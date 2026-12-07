@@ -1,6 +1,6 @@
 # Filing through the ECL web form
 
-Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/casebook-overlay.md` first). The browser-form path: fields, the red-box frames and attachments. The headings *The form* and *IF3 attachments over the API* are cited by `ecl_if3.py`.
+Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/spec-agent-v2-overlay.md` first). The browser-form path: fields, the red-box frames and attachments. The headings *The form* and *IF3 attachments over the API* are cited by `ecl_if3.py`.
 
 ## The form
 
@@ -73,7 +73,7 @@ reach dev at anywhere from ~4 to ~11px. Verified 2026-09-29 on a filed sheet: 5 
 
 ## Attaching screenshots — the part that breaks
 
-**What every bug carries:** reviewer rule 3 in `references/casebook-overlay.md` (image always, log on
+**What every bug carries:** reviewer rule 3 in `references/spec-agent-v2-overlay.md` (image always, log on
 failures, no video unless asked).
 
 **What works (27/27 on 2026-09-17):** one captioned evidence sheet per ticket, staged alone in

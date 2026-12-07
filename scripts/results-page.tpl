@@ -14,39 +14,39 @@
    screenshots that show it. Same palette as the run plan. */
 body { padding-block: 28px 56px }
 .wrap { display: grid; gap: 20px }
-h1 { font: 750 1.9rem var(--display); margin: 0; letter-spacing: -0.01em; text-wrap: balance }
-.eyebrow { font: 600 0.72rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted) }
+h1 { font: 750 var(--fs-2xl) var(--display); margin: 0; letter-spacing: -0.01em; text-wrap: balance }
+.eyebrow { font: 600 var(--fs-xs)/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted) }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel) }
-.lang button { font: 600 0.85rem var(--body); border: 0; background: transparent; color: var(--ink); padding: 5px 14px; cursor: pointer }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-pill); overflow: hidden; background: var(--panel) }
+.lang button { font: 600 var(--fs-sm) var(--body); border: 0; background: transparent; color: var(--ink); padding: 5px 14px; cursor: pointer }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--panel) }
-.meta { color: var(--muted); font-size: 0.92rem }   /* a shared .cb-meta line */
+.meta { color: var(--muted); font-size: var(--fs-md) }   /* a shared .cb-meta line */
 .meta b { color: var(--ink); font-weight: 600 }
 /* the run: one dropdown however many runs there are (user, 2026-12-03: a card per run had grown to two rows) */
 .runrow { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center }
 .runpick { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; min-width: 0; max-width: 100% }
-#run { font-weight: 600; font-size: 0.95rem; padding: 7px 10px }
-.bar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--chip-bg) }
+#run { font-weight: 600; font-size: var(--fs-md); padding: 7px 10px }
+.bar { display: flex; height: 12px; border-radius: var(--r-sm); overflow: hidden; background: var(--chip-bg) }
 .bar span { display: block; height: 100% }
 .tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: grid; gap: 8px; border-bottom: 1px solid var(--line) }
 /* two rows: what results to show (chips, then the count and the list's look), then where to look (filters, search) */
 .trow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0 }
 .trow .end { margin-left: auto; display: inline-flex; gap: 14px; align-items: center }
-.chip { font: 600 0.82rem var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
-.chip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block }
+.chip { font: 600 var(--fs-sm) var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--r-pill); padding: 5px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
+.chip i { width: 9px; height: 9px; border-radius: var(--r-sm); display: inline-block }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink) }
-.chip .n { font: 0.78rem var(--mono); opacity: 0.8 }
-select, input[type="search"] { font: 0.88rem var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 0 }
+.chip .n { font: var(--fs-xs) var(--mono); opacity: 0.8 }
+select, input[type="search"] { font: var(--fs-md) var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px 8px; min-width: 0 }
 input[type="search"] { flex: 1 1 200px }
-label.only { font-size: 0.85rem; color: var(--muted); display: inline-flex; gap: 6px; align-items: center }
-.count { font: 0.82rem var(--mono); color: var(--muted) }
+label.only { font-size: var(--fs-sm); color: var(--muted); display: inline-flex; gap: 6px; align-items: center }
+.count { font: var(--fs-sm) var(--mono); color: var(--muted) }
 .list { display: grid; gap: 10px }
-.seg-h { font: 650 1rem var(--display); margin: 14px 0 0; color: var(--muted) }
-.case { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--notrun); border-radius: 6px; scroll-margin-top: 70px }
+.seg-h { font: 650 var(--fs-md) var(--display); margin: 14px 0 0; color: var(--muted) }
+.case { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--notrun); border-radius: var(--r-md); scroll-margin-top: 70px }
 .case > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 5.2rem 5.6rem minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; padding: 9px 16px }
 .case > summary::-webkit-details-marker { display: none }
 .case > summary:hover { background: var(--chip-bg) }
-.case .one { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.92rem }
+.case .one { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-md) }
 .case .facts { display: none; min-width: 0; gap: 4px 12px; flex-wrap: wrap; align-items: baseline }
 .case[open] .one, .case[open] > summary .bug, .case[open] > summary > .disp { display: none }
 .case[open] .facts { display: flex }
@@ -56,37 +56,37 @@ label.only { font-size: 0.85rem; color: var(--muted); display: inline-flex; gap:
 .case.Pass { border-left-color: var(--pass) } .case.Fail { border-left-color: var(--fail) } .case.Blocked { border-left-color: var(--blocked) } .case.Inconclusive { border-left-color: var(--inc) }
 .case.focus { box-shadow: 0 0 0 2px var(--accent) }
 .head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline }
-.cid { font: 600 0.95rem var(--mono) }
-.sec { color: var(--muted); font-size: 0.9rem }
-.res { font: 600 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 3px; background: var(--chip-bg); margin-left: auto }
+.cid { font: 600 var(--fs-md) var(--mono) }
+.sec { color: var(--muted); font-size: var(--fs-md) }
+.res { font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: var(--r-sm); background: var(--chip-bg); margin-left: auto }
 .res.Pass { color: var(--pass) } .res.Fail { color: var(--fail) } .res.Blocked { color: var(--blocked) } .res.Inconclusive { color: var(--inc) }
-.disp { font: 0.75rem var(--mono); color: var(--muted) }
-.xl { display: flex; gap: 10px; font-size: 0.82rem }
+.disp { font: var(--fs-xs) var(--mono); color: var(--muted) }
+.xl { display: flex; gap: 10px; font-size: var(--fs-sm) }
 .xl a { color: var(--accent); text-decoration: none } .xl a:hover { text-decoration: underline }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px }
-.grid h4 { margin: 0 0 2px; font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted) }
+.grid h4 { margin: 0 0 2px; font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted) }
 .grid p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
 .grid > div { padding: 10px 0 }
 /* The two parts a reader looks for stand out (user, 2026-11-25): the Problem, a plain statement on top of the card across
    its width, and What happened, the run's own record, in a tinted box of the result's colour. */
-.found { --tone: var(--muted); border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line)); border-left: 4px solid var(--tone); background: color-mix(in srgb, var(--tone) 7%, var(--panel)); border-radius: 6px; padding: 10px 12px !important }
+.found { --tone: var(--muted); border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--line)); border-left: 4px solid var(--tone); background: color-mix(in srgb, var(--tone) 7%, var(--panel)); border-radius: var(--r-md); padding: 10px 12px !important }
 .found.Fail { --tone: var(--fail) } .found.Blocked { --tone: var(--blocked) } .found.Pass { --tone: var(--pass) } .found.Inconclusive { --tone: var(--inc) }
-.found > h4, .problem > h4 { color: var(--tone); font-size: 0.74rem; font-weight: 700; margin-bottom: 6px }
-.problem { --tone: var(--fail); border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--line)); border-left: 4px solid var(--tone); background: color-mix(in srgb, var(--tone) 12%, var(--panel)); border-radius: 6px; padding: 10px 12px }
+.found > h4, .problem > h4 { color: var(--tone); font-size: var(--fs-xs); font-weight: 700; margin-bottom: 6px }
+.problem { --tone: var(--fail); border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--line)); border-left: 4px solid var(--tone); background: color-mix(in srgb, var(--tone) 12%, var(--panel)); border-radius: var(--r-md); padding: 10px 12px }
 .problem.Blocked { --tone: var(--blocked) }
 .problem > h4 { margin: 0 0 6px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; display: flex; gap: 6px; align-items: center }
 .problem > h4 svg { width: 14px; height: 14px }
-.problem .pt { font-weight: 650; font-size: 1.02rem }
+.problem .pt { font-weight: 650; font-size: var(--fs-md) }
 .problem p { margin: 0; font-weight: 600; overflow-wrap: anywhere }
-.problem .sub { margin-top: 4px; font-weight: 400; font-size: 0.86rem; color: var(--muted) }
-.why { margin-top: 6px; font-size: 0.88rem; color: var(--blocked) }
-.bug { font: 600 0.82em var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; color: inherit; text-decoration: none }
+.problem .sub { margin-top: 4px; font-weight: 400; font-size: var(--fs-sm); color: var(--muted) }
+.why { margin-top: 6px; font-size: var(--fs-md); color: var(--blocked) }
+.bug { font: 600 0.82em var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0 4px; color: inherit; text-decoration: none }
 a.bug:hover { border-color: var(--fail); color: var(--fail) }
 /* What happened, for a failed case (user, 2026-11-25): first the problems, one line per eBug the case belongs to (its
    title in full, the ticket, how it is linked), then what the run recorded, one line per step when it names steps */
 .prob, .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px }
 .prob li { overflow-wrap: anywhere }
-.prob .kd { font: 0.66rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap }
+.prob .kd { font: var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap }
 .prob .none { color: var(--muted) }
 .prob .bug { white-space: nowrap }
 /* a phone: the three parts of a case under each other */
@@ -122,9 +122,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // the run recorded (What happened, Blocked because) stays as recorded.
 // Served by scripts/pages.ts the tab bar holds the switch; a static results.html keeps its own.
 let L = 'en';
-if (window.CASEBOOK) L = window.CASEBOOK.lang; else try { if (localStorage.getItem('casebook-lang') === 'zh') L = 'zh'; } catch (e) {}
+if (window.SPEC_AGENT_V2) L = window.SPEC_AGENT_V2.lang; else try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const T = {
-  en: { eyebrow: 'Casebook results', title: f => `${f} · Results`, run: 'Run', build: 'Build', cases: 'cases', recorded: 'Recorded', all: 'All',
+  en: { eyebrow: 'Spec Agent v2 results', title: f => `${f} · Results`, run: 'Run', build: 'Build', cases: 'cases', recorded: 'Recorded', all: 'All',
     latest: 'Latest results', latestOpt: 'Latest results (each case at its newest)', runsGroup: n => `Runs, newest first (${n})`, latestMeta: 'Each case at its newest result', fromRuns: 'from', from: 'from', anyEv: 'Any evidence',
     allSeg: 'All segments', allDisp: 'All dispositions', search: 'Search ID, section, action, result or eBug', only: 'With screenshots only',
     compact: 'Compact list', attention: 'Needs attention', noBugF: 'Fail with no eBug', gone: n => `Screenshots for ${n} cases stay on the computer that ran the test, so they are not shown here.`, notHere: 'not on this computer',
@@ -151,7 +151,7 @@ const ATTN = ['Fail', 'Blocked', 'Inconclusive'], IMG = /\.(png|jpe?g|webp)$/i;
 const RES_ZH = { Pass: '通過', Fail: '失敗', Blocked: '受阻', Inconclusive: '無法判定', 'Not run': '未執行' };
 const resName = r => L === 'zh' ? RES_ZH[r] ?? r : r;
 const COLOR = r => `var(--${({ Pass: 'pass', Fail: 'fail', Blocked: 'blocked', Inconclusive: 'inc' })[r] ?? 'notrun'})`;
-const PAGES = window.CASEBOOK?.pages ?? {};
+const PAGES = window.SPEC_AGENT_V2?.pages ?? {};
 // served (not a results.html file): the list asks for small copies; the viewer always opens the original
 const THUMB = location.protocol === 'file:' ? '' : '?thumb';
 const fmt = s => s ? cbWhen(s) : '';
@@ -318,12 +318,12 @@ async function showCase() {
   run = r; res = 'all'; seg = disp = q = ev = ''; $('q').value = '';
   render(); document.getElementById(`c-${focus}`)?.scrollIntoView({ block: 'start' });
 }
-const setLang = l => { L = l; try { localStorage.setItem('casebook-lang', l); } catch (e) {} render(); };
+const setLang = l => { L = l; try { localStorage.setItem('spec-agent-v2-lang', l); } catch (e) {} render(); };
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
-if (window.CASEBOOK) { document.querySelector('.lang')?.remove(); addEventListener('casebook-lang', e => { L = e.detail; render(); }); }
+if (window.SPEC_AGENT_V2) { document.querySelector('.lang')?.remove(); addEventListener('spec-agent-v2-lang', e => { L = e.detail; render(); }); }
 addEventListener('hashchange', showCase);
 // served by scripts/pages.ts: new results are drawn in place, on the same run and filters
-if (window.CASEBOOK) CASEBOOK.onData = d => { if (run?.cases && !run.all) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; delete loaded.latest; run = ALL().find(r => r.id === run?.id) ?? FIRST(); if (run.all && !run.cases) { ensure(run).then(render); return; } run.cases ??= []; if (shots.length && $('lb').classList.contains('on')) shots = run?.cases.find(c => c.id === cap)?.shots ?? shots; render(); };
+if (window.SPEC_AGENT_V2) SPEC_AGENT_V2.onData = d => { if (run?.cases && !run.all) loaded[run.id] = run.cases; D = d; for (const r of D.runs) if (!r.cases && loaded[r.id]) r.cases = loaded[r.id]; delete loaded.latest; run = ALL().find(r => r.id === run?.id) ?? FIRST(); if (run.all && !run.cases) { ensure(run).then(render); return; } run.cases ??= []; if (shots.length && $('lb').classList.contains('on')) shots = run?.cases.find(c => c.id === cap)?.shots ?? shots; render(); };
 loadView().then(() => { render(); showCase(); });
 </script>
 </body>

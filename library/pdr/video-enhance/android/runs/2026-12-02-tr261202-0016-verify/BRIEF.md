@@ -1,8 +1,8 @@
 # Segment brief — TR261202-0016 verify (read this first in every segment)
 
 You run one segment of a bug-verify journey on a real Android phone for repo
-`/Users/ethanhsu/Desktop/pdr-spec-casebook`. Read `AGENTS.md` (team rules), `node scripts/profile.ts pdr` (PowerDirector
-rules), then `.claude/skills/spec-casebook/references/run-android.md` (how `scripts/device-android.ts` drives the
+`/Users/ethanhsu/Desktop/pdr-spec-agent-v2`. Read `AGENTS.md` (team rules), `node scripts/profile.ts pdr` (PowerDirector
+rules), then `.claude/skills/spec-agent-v2/references/run-android.md` (how `scripts/device-android.ts` drives the
 phone), then in this run folder: `verify-plan.md` (the journey and what each bug needs — your segment's rows),
 `bugs.md` (each bug's filed header and comments; `python3 .claude/skills/ebug-tr-filer/scripts/ecl_query.py bug <code>`
 prints the full description with Repro / Expect Result if you need it), `rd-notes.txt` (RD's newest fix note and

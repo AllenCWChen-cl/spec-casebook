@@ -1,0 +1,24 @@
+2026-12-07 10:19:12.453 21725 21861 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 10:19:12.877 21725 21756 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=124, …)
+2026-12-07 10:19:17.160 21725 21861 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=124, …)
+2026-12-07 10:19:17.350 21725 21861 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 10:19:17.767 21725 21861 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=124, …)
+2026-12-07 10:19:17.986 21725 21861 D CreditSystemManager: creditSystemFeatureList: […]
+2026-12-07 10:19:19.345 21725 21865 E Upload to S3: start
+2026-12-07 10:19:19.610 21725 21865 E Upload to S3: finish
+2026-12-07 10:19:19.758 21725 21865 E Upload to S3: start
+2026-12-07 10:19:19.996 21725 21865 E Upload to S3: finish
+2026-12-07 10:19:20.121 21725 21865 E Upload to S3: start
+2026-12-07 10:19:20.351 21725 21865 E Upload to S3: finish
+2026-12-07 10:19:20.583 21725 21865 E Upload to S3: start
+2026-12-07 10:19:20.785 21725 21865 E Upload to S3: finish
+2026-12-07 10:19:20.997 21725 21865 E Upload to S3: start
+2026-12-07 10:19:21.548 21725 21865 E Upload to S3: finish
+2026-12-07 10:19:21.751 21725 21865 E Upload to S3: start
+2026-12-07 10:19:22.195 21725 21865 E Upload to S3: finish
+2026-12-07 10:19:28.021 21725 21832 W System.err: java.net.UnknownHostException: Unable to resolve host "demo.myedit.online": No address associated with hostname
+2026-12-07 10:19:28.022 21725 21832 W System.err: Caused by: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)
+2026-12-07 10:19:28.026 21725 21832 E ImageToVideoServerAPI:  exception->java.net.UnknownHostException: Unable to resolve host "demo.myedit.online": No address associated with hostname
+2026-12-07 10:26:48.214 21725 21845 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=70, …)
+2026-12-07 10:26:50.328 21725 21832 D ImageToVideo: run: {"status":"Done","files":[{"mediaId":7,"name":"ai_transition_1_1_0.mp4","size":5078247,"url":"<signed URL removed>
+2026-12-07 10:26:50.479 21725 22399 E DownloadUriTask: java.lang.IllegalArgumentException: URI is not absolute

@@ -307,6 +307,6 @@ Source order: Design (page dated 261104) over PM, except where a PM rule is newe
 | Ledger entry | Requirements |
 |---|---|
 | REQ-009 | R-001, R-004 … every requirement (new feature from the PM and Design Figma) |
-| REQ-011 | R-003, R-028, R-060, R-067, R-068, R-069 (the spec agent comparison's partial cases; DR-05g re-read) |
+| REQ-011 | R-003, R-028, R-060, R-067, R-068, R-069 (the spec agent v1 comparison's partial cases; DR-05g re-read) |
 | REQ-013 | R-069 (hidden clause: folding the Curve / HSL panel keeps its values and selection; TC-126, TC-127) |
 | REQ-014 | R-009 (hidden clause: no batch with 0 photos; TC-128) |

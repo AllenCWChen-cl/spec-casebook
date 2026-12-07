@@ -1176,7 +1176,7 @@
 2026-11-20T07:08:43.093Z fingerdrag 600 800 600 1400 20
 2026-11-20T07:08:44.542Z shot r4c-albums3
 2026-11-20T07:08:50.169Z tap 600 585
-2026-11-20T07:08:52.450Z shot r4c-casebook
+2026-11-20T07:08:52.450Z shot r4c-spec-agent-v2
 2026-11-20T07:08:58.602Z do tap 194 686 ;; tap 540 686 ;; tap 885 686 ;; tap 194 1031 ;; expect (4/20) ;; lb
 2026-11-20T07:08:58.604Z tap 194 686
 2026-11-20T07:08:58.744Z tap 540 686
@@ -3452,7 +3452,7 @@
 2026-11-20T07:08:30.836Z file screenshots\r4c-albums.png
 2026-11-20T07:08:38.133Z file screenshots\r4c-albums2.png
 2026-11-20T07:08:44.926Z file screenshots\r4c-albums3.png
-2026-11-20T07:08:52.812Z file screenshots\r4c-casebook.png
+2026-11-20T07:08:52.812Z file screenshots\r4c-spec-agent-v2.png
 2026-11-20T07:09:04.910Z file screenshots\TC-048-room.png
 2026-11-20T07:09:16.410Z file screenshots\TC-048-custom.png
 2026-11-20T07:09:22.246Z file screenshots\TC-048-all.png

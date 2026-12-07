@@ -723,14 +723,14 @@ When done 「Your video has been updated.」 shows",P3,"R-085, R-281, R-361, R-3
 TC-097,Captions,Drama created with 「No captions」,Play the finished video,No captions are shown,P2,"R-086, R-309","REQ-022 lead #17, #19, #21, #48 (Android report 16.8.0)"
 TC-364,Captions,"1. Drama created with 「No captions」
 2. logcat capture running (device-android.ts logcat start)","1. Generate the full video
-2. When it finishes, pull the logs and read this video's tool calls","The video has no captions, and the log shows no speech-to-text (STT) call for it",P3,"R-086, R-086 (board-notes l.179: With ""No captions"" chosen, STT does not run and the video has no captions.)","PM §13.13 (10/6): 「user 選 No captions 時不跑STT」. TC-097 checks the video; this row checks STT did not run. If no log line marks STT on a captioned video either, record Blocked (observability) and ask RD which line does. Spec agent 1012-PM-CAPTIONS-NO-STT (REQ-031)"
+2. When it finishes, pull the logs and read this video's tool calls","The video has no captions, and the log shows no speech-to-text (STT) call for it",P3,"R-086, R-086 (board-notes l.179: With ""No captions"" chosen, STT does not run and the video has no captions.)","PM §13.13 (10/6): 「user 選 No captions 時不跑STT」. TC-097 checks the video; this row checks STT did not run. If no log line marks STT on a captioned video either, record Blocked (observability) and ask RD which line does. Spec agent v1 1012-PM-CAPTIONS-NO-STT (REQ-031)"
 TC-098,Captions,Caption generation failed,Read the video card and tap Try again,"Whole video has no captions
 「Captions couldn't be added. Try again」
 Try again shows 「Adding captions…」",P3,R-087,Needs fault injection
 TC-365,Captions,"1. Captions failed on some segments only (「Captions couldn't be added. Try again」)
 2. logcat capture running (device-android.ts logcat start)","1. Tap Try again
 2. When the captions appear, pull the logs and compare the STT calls before and after the retry","The retry sends only the segments that failed to STT again
-The captions appear all at once when every segment has succeeded",P3,"R-087, R-087 (board-notes l.179: retry reruns only the failed segments and the captions appear only when all succeed)",PM §13.13 (10/6): 「只重跑失敗的段落，全部成功才把字幕一次放上去」. No fault switch makes STT fail (TC-298) → Blocked (observability) until RD gives a fixture. Spec agent 1012-PM-CAPTION-RETRY-SEGMENTS (REQ-031)
+The captions appear all at once when every segment has succeeded",P3,"R-087, R-087 (board-notes l.179: retry reruns only the failed segments and the captions appear only when all succeed)",PM §13.13 (10/6): 「只重跑失敗的段落，全部成功才把字幕一次放上去」. No fault switch makes STT fail (TC-298) → Blocked (observability) until RD gives a fixture. Spec agent v1 1012-PM-CAPTION-RETRY-SEGMENTS (REQ-031)
 TC-099,Captions,Drama created with captions,Play the finished video,Captions are shown for the dialogue,P2,R-086,
 TC-433,Captions,"A finished video from any template (Seedance 2.0 Mini, captions on), opened from History (Recent task)",Play the video across scene changes (e.g. 00:31–00:37 in the reported drama),Each caption shows only while its line is spoken and disappears when the audio or scene moves on,P2,R-141,"DRA262610P0153 (Assigned, UI)"
 TC-467,Captions,"1. Drama from 「The New Guy's Secret」 (Make my version) with 「Yes, include captions」, English
@@ -882,7 +882,7 @@ TC-529,Make your character,"1. Create my character with the reference from TC-13
 TC-366,Make your character,"1. Make your character open
 2. A reference photo with an easily recognized object near one edge","1. Add the photo, crop the edge object away in Crop and tap ✓
 2. Tap Generate
-3. Afterwards pull the logs and open the stored reference image (ai-mini-drama-reference-photos)",The reference image used for the character shows only the cropped area: the cropped-away object is not in it,P2,R-265,"PM main flow note 「只送 crop 後的圖」 (missed by the first reading; confirmed by a render 2026-10-22). If the pulled logs hold no reference image, record Blocked (observability) and ask RD for the uploaded image. Spec agent 1012-PM-CROP-UPLOAD (REQ-031)"
+3. Afterwards pull the logs and open the stored reference image (ai-mini-drama-reference-photos)",The reference image used for the character shows only the cropped area: the cropped-away object is not in it,P2,R-265,"PM main flow note 「只送 crop 後的圖」 (missed by the first reading; confirmed by a render 2026-10-22). If the pulled logs hold no reference image, record Blocked (observability) and ask RD for the uploaded image. Spec agent v1 1012-PM-CROP-UPLOAD (REQ-031)"
 TC-132,Make your character,Valid Create my character form,Tap Generate and wait,The loading state is replaced by the front/side/back views with 「Save to library」,P1,R-117,"Figma flow arrow 2811-90147; iOS ticket DRI261895P0036 (RDResolved, AIFound), a lead on Android: Create my character always fails with ""Couldn't create image"" — also recheck this ticket here; DRA262610-0036 (NewCreated, AIFound, UX); the ◆4 charge showed as 「Text to Image −3」 and 「Text to Speech −1」; Design spec differs: the spec reading in TC-060 (R-050) books AI Mini Drama charges as Text to Image / Text to Speech rows — spec wins; record the labels — the ticket expects 「Credit Details name AI Mini Drama (ideally the step) for each charge」; the spec governs this row (REQ-043)"
 TC-408,Make your character,Create my character open,"1. Enter the description 「male lead, a quick-witted debtor on the run mistaken for a groom」
 2. Set Gender Female, Ethnicity White, Age 20
@@ -946,7 +946,7 @@ TC-444,Video,"1. A template drama whose characters were made with Generate all (
 2. Seedance 2.0 › Preview - 30 sec finished",Play every scene and look for actions that break real-world logic,The scenes look realistic and follow real-world logic,P3,R-141,"DRA262610P0170 (Propose Wont Fix, Quality)"
 TC-375,Video,Scene-video player playing,"1. Tap the playing video
 2. Tap ▶","Playback pauses and the play button shows over the frame
-▶ resumes playback",P2,"R-275, R-309, R-478","Design ds-video note 「點擊 Preview 暫停」. The spec agent retired TR-VIDEO-TAP-PAUSE-001 as not in the spec (0c7f7e2c); the Design states it; REQ-022 lead #17, #19, #21, #48 (Android report 16.8.0)"
+▶ resumes playback",P2,"R-275, R-309, R-478","Design ds-video note 「點擊 Preview 暫停」. The spec agent v1 retired TR-VIDEO-TAP-PAUSE-001 as not in the spec (0c7f7e2c); the Design states it; REQ-022 lead #17, #19, #21, #48 (Android report 16.8.0)"
 TC-481,Video,Finished drama,Open the video in the scene-video player and play it,The player shows a progress bar with elapsed and total time and can seek,P3,R-141,"DRA262610P0230 (NewCreated, AIFound, UX); Design draws only tap-to-pause (R-275) (PM ruling pending)"
 TC-144,Video errors,Scene video regenerating,Leave the scene editor and return to the chat,The existing video stays and the line under its card reads 「Updating 1 scene... Your video will refresh when it's done.」,P2,"R-129, R-283",Figma flow arrow 4006-73627
 TC-562,Video errors,"1. Video with at least two scenes
@@ -1079,10 +1079,10 @@ TC-218,Credits and limits,"Any tier, remaining chats known (finite allowance)","
 TC-368,Credits and limits,"1. Tier Pro (subscription of the test account: Pro)
 2. Remaining chats known (finite allowance)","1. Open a template
 2. Send one typed message
-3. Tap one task button (e.g. Generate)",Each of the three uses exactly one of the Pro daily chats (allowance 100),P2,R-142,MX ① version A. TC-218 runs the same check on any tier; each tier gets its own row (REQ-031). 9999 Developer Server limit → Blocked (chat-count). Spec agent MX-PROPLUS-SEND-DEBIT-001 (REQ-031)
+3. Tap one task button (e.g. Generate)",Each of the three uses exactly one of the Pro daily chats (allowance 100),P2,R-142,MX ① version A. TC-218 runs the same check on any tier; each tier gets its own row (REQ-031). 9999 Developer Server limit → Blocked (chat-count). Spec agent v1 MX-PROPLUS-SEND-DEBIT-001 (REQ-031)
 TC-369,Credits and limits,"1. Tier Free
 2. RD has changed the Firebase Remote Config daily chat allowance for Free (e.g. to 3)
-3. App relaunched","Send chats until the limit dialog appears, counting each send","The limit dialog appears on the 4th send (allowance 3), not at the spec default (11th)",P3,R-266,"MX ① version A: allowance is remote-configured (Firebase). The spec does not say when a change takes effect, so relaunch first. Needs RD to change Remote Config → Blocked (remote-config). Spec agent FIXTURE-0924-S002-B016 (REQ-031)"
+3. App relaunched","Send chats until the limit dialog appears, counting each send","The limit dialog appears on the 4th send (allowance 3), not at the spec default (11th)",P3,R-266,"MX ① version A: allowance is remote-configured (Firebase). The spec does not say when a change takes effect, so relaunch first. Needs RD to change Remote Config → Blocked (remote-config). Spec agent v1 FIXTURE-0924-S002-B016 (REQ-031)"
 TC-393,Credits and limits,"1. Tier Pro
 2. RD has changed the Remote Config daily chat allowance for Pro (e.g. to 3)
 3. App relaunched","Send chats until the limit dialog appears, counting each send","The limit dialog appears on the 4th send (allowance 3), not the 101st",P3,R-266,

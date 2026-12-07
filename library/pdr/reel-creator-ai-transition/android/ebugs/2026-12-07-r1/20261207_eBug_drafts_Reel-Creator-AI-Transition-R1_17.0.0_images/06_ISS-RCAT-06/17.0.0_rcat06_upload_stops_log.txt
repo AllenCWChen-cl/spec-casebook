@@ -1,0 +1,31 @@
+2026-12-07 10:03:20.040 11954 16235 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=232, …)
+2026-12-07 10:03:20.655 11954 16235 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 10:03:21.051 11954 12072 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=232, …)
+2026-12-07 10:03:26.465 11954 15813 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=232, …)
+2026-12-07 10:03:26.650 11954 15813 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 2 path $
+2026-12-07 10:03:26.978 11954 15813 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=232, …)
+2026-12-07 10:03:27.183 11954 15813 D CreditSystemManager: creditSystemFeatureList: […]
+2026-12-07 10:03:28.493 11954 15813 E Upload to S3: start
+2026-12-07 10:03:28.782 11954 15813 E Upload to S3: finish
+2026-12-07 10:03:28.923 11954 15813 E Upload to S3: start
+2026-12-07 10:03:29.098 11954 16235 E Upload to S3: finish
+2026-12-07 10:03:29.234 11954 15813 E Upload to S3: start
+2026-12-07 10:03:29.416 11954 16235 E Upload to S3: finish
+2026-12-07 10:03:29.590 11954 16235 E Upload to S3: start
+2026-12-07 10:03:29.798 11954 16235 E Upload to S3: finish
+2026-12-07 10:03:29.993 11954 15813 E Upload to S3: start
+2026-12-07 10:03:30.455 11954 15813 E Upload to S3: finish
+2026-12-07 10:04:37.994 11954 21025 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=178, …)
+2026-12-07 10:04:44.467 11954 11954 W ResourcesCompat: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f040137 a=-1}, theme={InheritanceMap=[id=0x7f13000bcom.cyberlink.powerdirector.DRA140225_01:style/AppTheme, id=0x7f13000acom.cyberlink.powerdirector.DRA140225_01:style/AppBaseTheme, id=0x7f1302bdcom.cyberlink.powerdirector.DRA140225_01:style/
+2026-12-07 10:05:03.411 11954 21207 E Upload to S3: start
+2026-12-07 10:05:03.616 11954 21207 E Upload to S3: finish
+2026-12-07 10:05:03.762 11954 21207 E Upload to S3: start
+2026-12-07 10:05:03.968 11954 21207 E Upload to S3: finish
+2026-12-07 10:05:04.345 11954 21207 E Upload to S3: start
+2026-12-07 10:05:04.590 11954 21207 E Upload to S3: finish
+2026-12-07 10:05:04.763 11954 21207 E Upload to S3: start
+2026-12-07 10:05:04.985 11954 21207 E Upload to S3: finish
+2026-12-07 10:05:05.148 11954 21025 E Upload to S3: start
+2026-12-07 10:05:05.410 11954 21025 E Upload to S3: finish
+2026-12-07 10:05:05.599 11954 21025 E Upload to S3: start
+2026-12-07 10:05:05.844 11954 21025 E Upload to S3: finish

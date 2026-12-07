@@ -824,15 +824,15 @@ TC-210,文字,"1. 以 PhotoDirector Premium 帳號登入
 2. 已開啟 Batch Edit Room，共 12 張照片（Launcher「Edit」›「Batch」），尚未做任何編輯
 3. 已開啟 Text / Text bubble 選單",按系統返回鍵,選單關閉，停留在 Batch Edit Room（若返回鍵直接離開了 room，請記錄下來）,P3,"R-170, R-248",規格沒寫返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-211,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）",照片 ① 上沒有任何文字，直接點「All」,「All」維持灰色（不能按），也沒有套用任何東西：照片 ② ③ ④ 保持原狀,P2,R-257,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-212,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）","1. 加入「Sky」預設（維持選取狀態）
 2. 點「All」","步驟 1：文字處於選取狀態時，「All」是灰色（不能按）
 步驟 2：跳出提示「Deselect to apply to all」，沒有套用任何東西",P1,"R-251, R-283",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-213,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
 4. 照片 ① 已加入「Sky」文字，移到左上四分之一處，仍處於選取狀態","1. 點照片上的空白處
 2. 點「All」
@@ -840,7 +840,7 @@ TC-213,文字,"1. 以 PhotoDirector Premium 帳號登入
 步驟 2：跳出提示「Applied to 3 photos」，「All」變回灰色（不能按）
 步驟 3：每張照片都出現相同的文字、相同的樣式，且在相同的相對位置（左上四分之一，以 100 px 格線判讀），大小依照片的短邊調整",P1,"R-250, R-252, R-253, R-255, R-284",Section 3 的替身照片：2:3、4:5、1:1、16:9（fixtures.md）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-214,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
 4. 照片 ① 已加入「Sky」文字，並已取消選取","1. 選取該文字
 2. 在「Font」選另一個字型
@@ -849,22 +849,22 @@ TC-214,文字,"1. 以 PhotoDirector Premium 帳號登入
 5. 取消選取，再點「All」
 6. 查看 ④",步驟 6：④ 上的文字字型、顏色與旋轉角度都相同，也是鏡像，內容也一樣,P2,R-253,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-215,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ④（16:9）開啟 Text Room","1. 加入「LIVE」預設，放大到接近照片的寬度，並放在右邊緣
 2. 取消選取，再點「All」
 3. 查看 ①（2:3）",步驟 3：文字完整落在 ① 內：依比例縮小並往內推，沒有任何部分超出照片,P2,R-254,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-216,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room
 4. 照片 ③ 已有自己的「Autumn」文字和 ☀️ 貼圖（先前在本 room 內加在 ③ 上）","1. 在 ① 加入「Sky」預設，並取消選取
 2. 點「All」
 3. 查看 ③","步驟 3：③ 上只剩 ① 的「Sky」文字
 步驟 3：它原本的「Autumn」文字和 ☀️ 貼圖都不見了（整組被取代）",P1,R-256,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-217,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）",1. 點 ⊕,跳出選單，有「Add Photo」、「Add Text」、「Add Text Bubble」、「Add Sticker」,P2,R-258,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-218,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）","1. 加入「Sky」預設
 2. ⊕ ›「Add Text Bubble」
 3. ⊕ ›「Add Sticker」› ☀️
@@ -877,7 +877,7 @@ TC-219,文字,"1. 以 PhotoDirector Premium 帳號登入
 2. 新增一個對話框，取消選取後點「All」","步驟 1：開啟 Text bubble room，和 Edit Room 的一樣
 步驟 2：跳出提示「Applied to 11 photos」，且每張照片都有這個對話框",P2,"R-248, R-252",裁定 REQ-028（Q-28 已回覆：Text bubble room 比照 Text Room 的規則）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,修改,R-248：Q-28 已回覆（REQ-028）
 TC-220,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
 4. 照片 ① 已加入「Sky」文字，並已取消選取","1. 選取該文字，點 ✎
 2. 輸入「Trip」
@@ -885,7 +885,7 @@ TC-220,文字,"1. 以 PhotoDirector Premium 帳號登入
 4. 取消選取後點「All」","步驟 3：鍵盤收起，文字顯示為「Trip」
 步驟 4：② ③ ④ 都顯示「Trip」",P2,"R-253, R-249",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-221,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
 4. 「Sky」文字已套用到全部","1. 點 ③，把它的文字往下拖
 2. 點 Undo
@@ -894,7 +894,7 @@ TC-221,文字,"1. 以 PhotoDirector Premium 帳號登入
 步驟 3：② ③ ④ 的文字都消失（整個套用到全部只算一步）
 步驟 4：② ③ ④ 的文字又出現",P1,"R-259, R-246",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-222,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
 4. 「Sky」文字已套用到全部","1. 看「All」的狀態
 2. 移動 ① 的文字並取消選取
@@ -902,7 +902,7 @@ TC-222,文字,"1. 以 PhotoDirector Premium 帳號登入
 步驟 2：「All」恢復正常（可以按）
 步驟 3：「All」再次變成灰色（回到已套用的狀態）",P2,"R-255, R-234",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-223,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
 4. 「Sky」文字已套用到全部","1. 點 ✓
 2. 切到 ②，點主畫面的 Undo
@@ -910,11 +910,11 @@ TC-223,文字,"1. 以 PhotoDirector Premium 帳號登入
 步驟 2：按一次 Undo，② 的文字就消失
 步驟 3：③ 仍有該文字",P1,"R-246, R-278",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-224,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，使用 Section 3 的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）",點 ✕,"直接回到 Batch Edit Room
 不會跳出 Discard Dialog",P2,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-225,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
 4. 「Sky」文字已套用到全部","1. 點 ✕
 2. 點「Keep Editing」
@@ -924,11 +924,11 @@ TC-225,文字,"1. 以 PhotoDirector Premium 帳號登入
 步驟 2：停留在 Text Room，每張照片都還有該文字
 步驟 4：回到 Batch Edit Room，所有照片都沒有該文字",P1,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-226,文字,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）
 4. 照片 ① 已新增「Sky」文字",按系統返回鍵,和點 ✕ 一樣：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」,P2,"R-170, R-247",規格沒寫系統返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-227,文字,"1. Free：About 除錯視窗中的「set to subscriber」為關閉（fixtures.md）
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Text Room（「Text」›「Text」）","1. 新增一個標示為付費的預設樣式，並取消選取
 2. 點「All」
 3. 點 ✓
@@ -940,26 +940,26 @@ TC-228,貼圖,"1. 以 PhotoDirector Premium 帳號登入
 右上角有「All」，為灰色（不能按）
 底部：✕、Undo、Redo、⊕、✓",P1,"R-245, R-261, R-287",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-229,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room",照片 ① 上沒有任何貼圖時，點「All」,「All」維持灰色（不能按），也不會套用任何東西,P2,"R-257, R-260",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-230,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room","1. 新增 ☀️（保持選取狀態）
 2. 點「All」","步驟 1：貼圖被選取時，「All」為灰色（不能按）
 步驟 2：跳出提示「Deselect to apply to all」，沒有套用任何東西",P2,"R-260, R-251",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-231,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room
 4. ① 的右下四分之一處已新增 ☀️，且已取消選取","1. 點「All」
 2. 依序點 ② ③ ④","步驟 1：跳出提示「Applied to 3 photos」，「All」變成灰色（不能按）
 步驟 2：每張照片的 ☀️ 都在相同的相對位置，大小依該照片的短邊等比縮放",P1,"R-260, R-255",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-232,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ④（16:9）開啟 Sticker Room","1. 新增「LOVE」，放大到幾乎和照片同寬並貼在右邊緣，然後取消選取
 2. 點「All」
 3. 看 ①（2:3）",步驟 3：貼圖完整落在 ① 範圍內：等比例縮小並往內推,P2,"R-260, R-254",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-233,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 照片 ① 已有「Sky」文字（Text Room，✓）
 4. 照片 ② 已有自己的 🎃 貼圖（Sticker Room，✓）
 5. 已在照片 ① 開啟 Sticker Room","1. 在 ① 新增 ⭐，並取消選取
@@ -967,27 +967,27 @@ TC-233,貼圖,"1. 以 PhotoDirector Premium 帳號登入
 3. 看 ②","步驟 3：② 只有 ① 的「Sky」文字和 ⭐
 步驟 3：它原本的 🎃 不見了（整個圖層會取代原本的整組內容）",P2,"R-260, R-252, R-256",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-234,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room
 4. ☀️ 已套用到全部","1. 點 ✓
 2. 看主畫面","Batch Edit Room 主畫面
 每張照片都顯示 ☀️",P2,"R-279, R-246",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-235,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room",點 ✕,"直接回到 Batch Edit Room
 不會跳出 Discard Dialog",P2,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-236,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room
 4. ☀️ 已套用到全部","1. 點 ✕
 2. 點「Discard」","步驟 1：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」
 步驟 2：回到 Batch Edit Room，所有照片都沒有貼圖",P1,R-247,PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-237,貼圖,"1. 以 PhotoDirector Premium 帳號登入
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room
 4. ① 已新增 ☀️",按系統返回鍵,和點 ✕ 一樣：跳出 Discard Dialog：「Discard changes?」、「Changes made in this tool will be lost.」、「Discard」、「Keep Editing」,P3,"R-170, R-247",規格沒寫系統返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-238,貼圖,"1. Free：About 除錯視窗中的「set to subscriber」為關閉（fixtures.md）
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room","1. 新增一個標示為付費的貼圖，並取消選取
 2. 點「All」
 3. 點 ✓
@@ -995,7 +995,7 @@ TC-238,貼圖,"1. Free：About 除錯視窗中的「set to subscriber」為關�
 步驟 3：開啟既有的 Premium IAP 頁面
 步驟 4：回到 Sticker Room，每張照片都有該貼圖",P1,"R-270, R-294",PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,
 TC-239,貼圖,"1. Free：About 除錯視窗中的「set to subscriber」為關閉（fixtures.md）
-2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Casebook」，依此順序選取），尚未做任何編輯
+2. 已開啟 Batch Edit Room，帶有第 3 節的替身照片 ① ② ③ ④（相簿「Spec Agent v2」，依此順序選取），尚未做任何編輯
 3. 已在照片 ① 開啟 Sticker Room","1. 新增一個付費貼圖
 2. 點 ✓
 3. 在 Premium IAP 頁面按系統返回鍵",步驟 3：回到 Sticker Room，貼圖還在（和關閉頁面的結果相同）,P3,"R-170, R-270",規格沒寫返回鍵的行為（Q-11）。PM-only：Design 尚無對應畫面（Design 12:2321，2026-11-18 讀取）。第 2 階段（27 1M，REQ-027）：需要 1/M 版本。,未變更,

@@ -1,6 +1,6 @@
 # AI Replace: Reference image UX (Android) — eBug drafts, run R1 (table v1), PhotoDirector 20.19.5 build 90201950
 
-**Source:** spec-casebook run `library/phd/ai-replace-ref-image-ux/android/runs/2026-12-03-r1/` — phase R1 of draft `drafts/20261111-164954` (table v1, 10 rows), 2026-12-03 on Google Pixel 8a (Android 16) through Appium / UiAutomator2, Test Server, Free tier. Tally: 5 Pass, 3 Fail, 2 Blocked, 0 Not run.
+**Source:** spec-agent-v2 run `library/phd/ai-replace-ref-image-ux/android/runs/2026-12-03-r1/` — phase R1 of draft `drafts/20261111-164954` (table v1, 10 rows), 2026-12-03 on Google Pixel 8a (Android 16) through Appium / UiAutomator2, Test Server, Free tier. Tally: 5 Pass, 3 Fail, 2 Blocked, 0 Not run.
 
 **Status:** nothing filed, uploaded or commented. No TR was named for this build (20.19.5); the review page offers the newest filed batch's account and TR to confirm. Dedupe: `dedupe.txt` (Android pool only, per OS).
 

@@ -3,7 +3,7 @@
 // The Dashboard (scripts/pages.ts, first page) lists marked features under 「Regression (AT)」 with their Jenkins results;
 // every other table is waiting for its conversion, or marked 「Not AT-capable」. The same can be done on the Dashboard
 // itself (this computer only). The mark is library/<product>/<feature>/regression.json (lib/regression.ts), the job
-// at.json beside it (lib/at-results.ts), both committed; credentials and readings stay in ~/.casebook/.
+// at.json beside it (lib/at-results.ts), both committed; credentials and readings stay in ~/.spec-agent-v2/.
 // Usage: node scripts/regression.ts                                   list every table and its state
 //        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac|both> [--since YYYY-MM-DD] [--note "<where the AT lives>"]
 //        node scripts/regression.ts <product>/<feature> <ios|android|pc|mac|both> --na [--note "<why it cannot be automated>"]
@@ -18,7 +18,7 @@
 import { existsSync } from 'node:fs';
 import { PLATFORMS, arg, listFeatures, tableDir } from './lib/library.ts';
 import { isAtMark, readRegression, setRegression } from './lib/regression.ts';
-import { atReading, readAtSources, readSuites, refreshAt, refreshSuites, setAtSource, suiteOf, type AtSource } from './lib/at-results.ts';
+import { atReading, atLink, readAtSources, readSuites, refreshAt, refreshSuites, setAtSource, suiteOf, type AtSource } from './lib/at-results.ts';
 
 const VALUED = ['--since', '--note', '--jenkins', '--source', '--rp-url', '--rp-project', '--rp-launch', '--ebugs', '--folder', '--suite'];
 const [feature, which] = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !VALUED.includes(all[i - 1]));
@@ -26,7 +26,7 @@ const tables = (f: string) => PLATFORMS.filter(p => existsSync(tableDir(f, p)));
 const has = (flag: string) => process.argv.includes(flag);
 const fail = (msg: string) => { console.error(msg); process.exit(1); };
 const describe = (f: string, p: string) => {
-  const r = readRegression(f)[p], src = readAtSources(f)[p], got = atReading(f, p)?.result;
+  const r = readRegression(f)[p], src = atLink(f, p), got = atReading(f, p)?.result;
   const mark = !r ? 'waiting for AT' : isAtMark(r) ? `in regression (AT) since ${r.since}` : `not AT-capable (since ${r.since})`;
   const job = src ? ` · ${src.folder ? `suite folder ${src.folder}` : `Jenkins ${src.jenkins}`}${got ? ` #${got.build}: ${got.pass} pass, ${got.fail} fail, ${got.blocked ?? '–'} blocked, ${got.skip} skipped` : ''}` : '';
   return `${f} ${p}: ${mark}${r?.note ? ` — ${r.note}` : ''}${job}`;

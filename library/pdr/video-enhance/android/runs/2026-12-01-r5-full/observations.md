@@ -96,7 +96,7 @@
   (03:51:44.5, 04:20:20.5, 04:52:42.7), so its own upload started ~60 s late; only the kept task got `apply effect` (the
   left one ends as the O-23 Error card). The leave dialog says 「Leaving this page will cancel the process」. Recent task
   opened 95 – 119 s after the second tap. Every upload of the 0.47 MB clip took 64 – 65 s (KF-013's 1-minute line).
-- **O-25 (R5-j).** Album `Movies/casebook-ve-entry` made on the phone for R5-j (adb copies of nine casebook-ve fixtures:
+- **O-25 (R5-j).** Album `Movies/spec-agent-v2-ve-entry` made on the phone for R5-j (adb copies of nine spec-agent-v2-ve fixtures:
   ve-fps24-1080p, ve-0030-1080p30, ve-0130-1080p60, ve-fps120-1080p, ve-0030-720p30, ve-000320-720p30, ve-0800-1080p30,
   ve-1230-1080p30, ve-0130-1080p30), so Add Media and the project picker show only the entry rows' sources in a fixed
   order. Left in place (R4 had the same album).

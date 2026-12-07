@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;650;750&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap">
 <style>
-/* Shared by every casebook page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
+/* Shared by every spec agent v2 page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
    one type scale, and the time and usage strip of Progress and Design. A page's own rules come after and may override. */
 :root {
   --bg: #f4f6f6; --panel: #ffffff; --ink: #172426; --muted: #5b6b6e; --line: #d8e0e1; --accent: #0f6e73; --chip-bg: #eef2f2;
@@ -44,7 +44,7 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); mar
 .ubox .ulive i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: cbpulse 1.6s ease-in-out infinite }
 @keyframes cbpulse { 50% { opacity: 0.25 } }
 @media (prefers-reduced-motion: reduce) { .ubox .ulive i { animation: none } }
-.ustrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px }
+.ustrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 10px }   /* five tiles on one row at page width */
 .ut { background: var(--chip-bg); border-radius: 6px; padding: 8px 12px 10px; display: grid; gap: 2px; align-content: start; min-width: 0 }
 .ut .ul { font-size: 0.82rem; color: var(--muted) }
 .ut .uv { font: 700 1.55rem/1.2 var(--display); font-variant-numeric: tabular-nums }
@@ -58,6 +58,115 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); mar
 .ubox .ufoot { display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center }
 .ubox details.how summary { cursor: pointer; font-size: 0.85rem; color: var(--muted) }
 .ubox .notes { color: var(--muted); font-size: 0.85rem; margin: 8px 0 0; display: grid; gap: 4px }
+/* ---- Shared components (user, 2026-12-03). One definition here for every page, never restyled by a page for itself
+   (scripts/page-lint.ts fails a page that redefines a .cb- class; rules: spec-agent-v2 references/page-checks.md ›
+   Shared components). Colours come from the page's own tokens, so each page keeps its look. */
+/* Links: no browser blue or visited purple anywhere; :where() keeps this weaker than any page rule */
+:where(a) { color: var(--link, var(--accent)) }
+:where(a):visited { color: var(--link, var(--accent)) }
+/* .cb-link: a quiet link inside a line of text or facts (the Kanban roadmap link): the line's own colour, a thin
+   underline, the ink colour on hover */
+.cb-link, .cb-link:visited { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent) }
+.cb-link:hover { color: var(--ink); text-decoration-color: currentColor }
+/* .cb-meta: one line of short facts (a count, a link, a time) in the size and colour of where it sits, on one
+   baseline. The · between items is drawn here, never typed: it sits in the space before each item and is clipped at
+   the start of a line, so a wrapped line never begins with a lone dot. Items are its direct children; an empty one
+   is hidden, and .cb-nodot drops the dot before an item that is not a fact of the line (a badge, a warning). */
+.cb-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin-left: -1.25em; clip-path: inset(-0.5em 0 -0.5em 1.25em); min-width: 0 }
+.cb-meta > * { position: relative; margin-left: 1.25em; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap }
+.cb-meta > *::before { content: "·"; position: absolute; left: -1.25em; width: 1.25em; text-align: center; color: var(--muted) }
+.cb-meta > .cb-nodot::before { content: none }
+.cb-meta > .cb-warn, .cb-warn { color: var(--warn, var(--blocked, #a86b12)); font-weight: 500 }
+/* .cb-iconbtn: a button that is only an icon (reload, close): 24px round, no border until hovered, always with an
+   aria-label and a title. On touch its target grows to 44px around it without moving the line it sits in. In a line
+   of text it takes no more height than the text (negative block margins), centred on it. .cb-busy spins its icon
+   while it works (stopped under reduced motion). */
+.cb-iconbtn { position: relative; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; flex: none; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; vertical-align: middle }
+.cb-iconbtn:hover { color: var(--ink); border-color: var(--line); background: color-mix(in srgb, var(--ink) 6%, transparent) }
+.cb-iconbtn:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px }
+.cb-iconbtn:disabled { cursor: progress } .cb-iconbtn svg { width: 14px; height: 14px }
+.cb-busy svg { animation: cbspin 0.9s linear infinite } @keyframes cbspin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .cb-busy svg { animation: none } }
+@media (pointer: coarse) { .cb-iconbtn::after { content: ""; position: absolute; inset: -10px } }
+.cb-meta > * > .cb-iconbtn { align-self: center; margin-block: -4px }
+.cb-meta > :empty { display: none }
+
+/* ---- Foundations (user, 2026-12-03): responsive design and the general HTML / CSS practices every page gets for
+   free (rules: spec-agent-v2 references/page-checks.md › Foundations). Written with :where() where a page may
+   reasonably differ, so any rule of the page wins; the few that must hold (16px fields on touch, reduced motion) are
+   not. */
+
+/* Breakpoints: three widths for every page, mobile first where a page is new. Media queries cannot read custom
+   properties, so they are written as numbers; scripts/page-lint.ts holds pages to them (old ones counted in its
+   baseline).  sm 600px: a phone · md 760px: a narrow window, tablet portrait, the app's side pane · lg 1060px: room
+   for a full table of figures.  @media (max-width: 600px) / (min-width: 601px), likewise 760 / 761 and 1060 / 1061. */
+:root {
+  color-scheme: light;
+  /* spacing on a 4px grid, and one type scale */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 18px; --fs-xl: 24px; --fs-2xl: 32px;
+  --tap: 44px;   /* the smallest touch target on a coarse pointer (24px with a mouse, WCAG 2.5.8) */
+}
+/* phones never enlarge text on their own; the scrollbar's room is kept so a page never shifts sideways when it
+   starts or stops scrolling; anchors land below a sticky bar */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; scroll-padding-top: 72px }
+/* the page's main column never grows past the screen: a grid or flex item would otherwise keep the width of its
+   widest content (a table inside a scrolling box still widened the Cases page to 492px on a 375px phone) */
+:where(main, .wrap, .page) > * { min-width: 0 }
+/* long words, ids and URLs wrap instead of pushing the page wider than the screen */
+:where(body) { overflow-wrap: break-word }
+:where(pre, code) { overflow-wrap: anywhere }
+:where(pre) { max-width: 100%; overflow-x: auto }
+/* media never wider than its box, and keeps its proportions */
+:where(img, video, canvas, picture) { max-width: 100%; height: auto }
+:where(img) { font-style: italic }   /* a missing image's alt text reads as a note, not as page text */
+/* headings break into even lines and paragraphs avoid a last word alone on its line */
+:where(h1, h2, h3, h4) { text-wrap: balance }
+:where(p, li, dd, figcaption, blockquote) { text-wrap: pretty }
+/* controls take the page's type, tap without the 300ms delay, and show a clear keyboard focus */
+:where(button, select, input, textarea) { font: inherit; color: inherit }
+/* a control never wider than its box: a <select> is as wide as its longest option (the Cases section filter pushed
+   the page to 468px on a phone) */
+:where(select, input, textarea) { max-width: 100% }
+:where(a, button, select, input, textarea, label, summary, [role="button"], [tabindex]) { touch-action: manipulation }
+:where(button, summary, [role="button"], select, label[for]) { cursor: pointer }
+:where(button:disabled, [aria-disabled="true"]) { cursor: not-allowed }
+:where(:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px }
+:where(:focus:not(:focus-visible)) { outline: none }
+/* a field on a phone is at least 16px, or iOS zooms the page when it is tapped (must hold: not :where) */
+@media (pointer: coarse) { input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea { font-size: max(16px, 1em) !important } }
+/* motion is a choice: everything still and instant when the reader asks for less motion (must hold) */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+}
+/* Windows high-contrast: borders the page draws only on hover show always, so controls keep their outline */
+@media (forced-colors: active) { .cb-iconbtn { border-color: ButtonText } .cb-meta > *::before { color: CanvasText } }
+/* print: what is on the page, without its controls, black on white */
+@media print {
+  .cb-tabs, .cb-noprint, button, select, .cb-iconbtn { display: none !important }
+  html, body { background: #fff !important; color: #000 !important }
+  :where(a[href^="http"])::after { content: " (" attr(href) ")"; font-size: 0.8em; overflow-wrap: anywhere }
+  :where(section, figure, tr, img, .card) { break-inside: avoid }
+}
+
+/* Layout pieces that are responsive by themselves, so a page needs no breakpoint of its own for them:
+   .cb-cluster  items in a row that wrap (toolbar, chips, buttons); gap --cb-gap
+   .cb-grid     cards in as many equal columns as fit, each at least --cb-min wide (one column on a phone)
+   .cb-stack    blocks one under another, --cb-gap apart
+   .cb-scroll   a wide table or image that scrolls inside its own box on a narrow screen instead of the page:
+                give it tabindex="0", role="region" and an aria-label so it scrolls by keyboard too
+   .cb-cq       a container the pieces inside measure with @container instead of the window */
+.cb-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-gap, var(--sp-2)) }
+.cb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--cb-min, 240px), 100%), 1fr)); gap: var(--cb-gap, var(--sp-3)) }
+.cb-stack { display: flex; flex-direction: column; gap: var(--cb-gap, var(--sp-3)) }
+.cb-cluster > *, .cb-grid > *, .cb-stack > * { min-width: 0 }   /* a flex or grid item may shrink below its content */
+.cb-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain }
+.cb-scroll:focus-visible { outline-offset: -2px }
+.cb-cq { container-type: inline-size }
+/* small helpers: read by screen readers only · figures that line up · kept on one line */
+.cb-vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
+.cb-num { font-variant-numeric: tabular-nums }
+.cb-nowrap { white-space: nowrap }
 
 /* Layout: a spreadsheet-like review sheet — header facts, filter bar, rows grouped by section, sticky action bar. */
 :root{
@@ -88,12 +197,28 @@ details.panel pre{margin:0;padding:0 14px 14px;white-space:pre-wrap;font:13px/1.
 input[type=search],select{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
 input[type=search]{flex:1 1 220px;min-width:0}
 .sep{width:1px;height:22px;background:var(--line)}
+.brk{flex-basis:100%;height:0}
 /* the sheet scrolls inside its own box, so the header row, ID and Decision stay in view both ways (user, 2026-11-06) */
 .tablewrap{overflow:auto;max-height:calc(100vh - 96px)}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1150px;background:var(--surface)}
-table.slim{min-width:760px}
-table.slim th:nth-child(2){width:24%}table.slim th:nth-child(3){width:32%}table.slim th:nth-child(4){width:34%}
-table.slim th:nth-child(n+5):nth-child(-n+7),table.slim tr[data-row]>td:nth-child(n+5):nth-child(-n+7){display:none}
+/* Priority sits beside the ID; Spec Ref and Notes are one full-width line under the row (the checkbox shows it), so the
+   three text columns keep their width (user, 2026-11-27: the old side columns squeezed Action and hid Notes) */
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;background:var(--surface)}
+th:nth-child(2){width:27%}th:nth-child(3){width:33%}th:nth-child(4){width:34%}
+table.slim tr.meta{display:none}
+table:not(.slim) tr[data-row]:not(.nometa)>td:not(.id):not(.dec){border-bottom:0}
+tr.meta td{padding:0 8px 8px}
+.mline{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;border-top:1px dashed var(--line);padding-top:6px}
+.mline>span{font:600 .68rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.mline .cv{font-size:13px;color:var(--muted);min-height:1.6em}
+.mline .cv.refs{font-family:var(--mono);font-size:12px;overflow-wrap:normal;word-break:keep-all}
+.mline textarea{font-size:13px}
+.idl{display:flex;align-items:center;gap:6px}
+.prio{display:inline-block;font:600 .68rem/1 var(--mono);padding:3px 6px;border-radius:4px;border:1px solid transparent;background:var(--bg);color:var(--muted)}
+/* neutral weight, not colour: red stays for failures */
+.prio.p1{background:var(--fg);color:var(--bg)} .prio.p2{background:transparent;color:var(--fg);border-color:var(--muted)} .prio.p3{background:transparent;color:var(--muted);border-color:var(--line)}
+.prio.none{border:1px dashed var(--line);background:transparent}
+select.prio{appearance:none;-webkit-appearance:none;cursor:pointer;padding:3px 6px;text-align:center}
+select.prio:hover,select.prio:focus-visible{border-color:currentColor;outline:none}
 td.id,th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
 td.dec,#decHead{position:sticky;right:0;background:var(--surface);z-index:1}
 th:first-child,#decHead{z-index:3}
@@ -112,7 +237,7 @@ textarea:hover{border-color:var(--line)} textarea:focus{border-color:var(--edit)
 .was{font-size:.76rem;color:var(--muted);text-decoration:line-through;padding:0 4px;white-space:pre-wrap}
 .badge{display:inline-block;font:600 .68rem var(--mono);padding:2px 6px;border-radius:4px;text-transform:uppercase;margin-top:4px}
 .b-new{background:var(--new-soft);color:var(--new)} .b-modified{background:var(--mod-soft);color:var(--mod)} .b-removed{background:var(--rem-soft);color:var(--rem)} .b-edited{background:var(--edit-soft);color:var(--edit)} .b-added{background:var(--new-soft);color:var(--new)}
-.reason{font-size:.74rem;color:var(--muted);margin-top:3px;max-width:14em}
+.reason{font-size:.74rem;color:var(--muted);margin-top:3px;max-width:14em;white-space:normal;overflow-wrap:anywhere}
 tr.deleted td:not(.dec){opacity:.45} tr.deleted textarea{text-decoration:line-through}
 td.dec{white-space:nowrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -155,6 +280,8 @@ body.l-zh .qitem .qtext:not(.zh),body.l-zh .qitem .qassume:not(.zh){font-size:11
 .qrow{display:inline-flex;gap:4px;align-items:center} .qrow a.qcase{font-family:var(--mono);color:var(--edit)} .qrow a.spec{margin-top:0}
 .qitem textarea{border:1px solid var(--line);background:var(--surface);min-height:3.2em;font-size:13.5px}
 .qmeta{font-size:.76rem;color:var(--muted)} .qres{font-size:.8rem;color:var(--new)}
+.qsettled{border-top:1px solid var(--line);padding-top:8px} .qsettled summary{cursor:pointer;font-weight:600;font-size:.86rem;color:var(--muted)}
+.qdone{padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem} .qdone:last-child{border-bottom:0} .qdone.hit{box-shadow:0 0 0 2px var(--edit)}
 .qfoot{display:flex;gap:10px;align-items:center;justify-content:flex-end}
 a.qmark{display:inline-block;margin-top:4px;font:600 .7rem var(--body);color:var(--mod);background:var(--mod-soft);border-radius:4px;padding:1px 6px;text-decoration:none}
 a.qmark.answered{color:var(--edit);background:var(--edit-soft)} a.qmark.done{color:var(--new);background:var(--new-soft)}
@@ -169,6 +296,26 @@ header .lang{justify-self:end;display:inline-flex;border:1px solid #ffffff55;bor
 header .lang button{border:0;background:transparent;color:#fff;font:600 12px var(--body);padding:5px 10px;cursor:pointer}
 header .lang button[aria-pressed="true"]{background:var(--edit)}
 </style>
+<script>(function () {
+  // keys saved under the repo's old name (lib/legacy-names.ts) are carried over once, so nobody loses their choices
+  try { for (var i = localStorage.length - 1; i >= 0; i--) { var o = localStorage.key(i); if (o && (o.indexOf('casebook-') === 0 || o.indexOf('casebook:') === 0)) { var n = 'spec-agent-v2' + o.slice(8); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(o)); } } } catch (e) {}
+  var K = 'spec-agent-v2-theme';
+  function apply() {
+    var t = ''; try { t = localStorage.getItem(K) || ''; } catch (e) {}
+    var r = document.documentElement;
+    if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t); else r.removeAttribute('data-theme');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      if (!m.hasAttribute('data-media')) m.setAttribute('data-media', m.getAttribute('media') || '');
+      var media = m.getAttribute('data-media');
+      m.setAttribute('media', !t || !media ? media : media.indexOf(t) >= 0 ? 'all' : 'not all');
+    });
+  }
+  apply(); window.cbTheme = apply;
+  addEventListener('storage', function (e) { if (e.key === K) apply(); });
+  // a page restored from the back-forward cache (Settings, then Back) or brought back to the front checks the choice again
+  addEventListener('pageshow', apply);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) apply(); });
+})();</script>
 </head>
 <body>
 <header>
@@ -181,7 +328,7 @@ header .lang button[aria-pressed="true"]{background:var(--edit)}
   <details class="panel" id="planBox" hidden><summary data-i="plan">Update plan</summary><div class="md" id="plan"></div></details>
   <details class="panel" id="reqBox" hidden><summary data-i="req">Requirements extracted from the spec</summary><div class="md" id="req"></div></details>
   <div class="panel bar" id="filters"></div>
-  <div class="panel tablewrap"><table id="tbl"><thead><tr><th data-i="ID">ID</th><th data-i="Precondition">Precondition</th><th data-i="Action">Action</th><th data-i="Expected Result">Expected Result</th><th data-i="Priority">Priority</th><th data-i="Spec Ref">Spec Ref</th><th data-i="Notes">Notes</th><th id="decHead" data-i="Decision">Decision</th></tr></thead><tbody></tbody></table></div>
+  <div class="panel tablewrap"><table id="tbl"><thead><tr><th data-i="ID">ID</th><th data-i="Precondition">Precondition</th><th data-i="Action">Action</th><th data-i="Expected Result">Expected Result</th><th id="decHead" data-i="Decision">Decision</th></tr></thead><tbody></tbody></table></div>
   <p class="note" id="foot"></p>
 </main>
 <footer>
@@ -194,7 +341,7 @@ header .lang button[aria-pressed="true"]{background:var(--edit)}
 </footer>
 <div id="toast" role="status"></div>
 <script>
-// Shared by the casebook pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
+// Shared by the spec agent v2 pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
 // Times: every page shows Taipei time and says so (user, 2026-11-06), whatever the viewer's or the data's zone. Input is
 // an ISO time or the pages' older `YYYY-MM-DD HH:mm UTC`.
 const cbDate = s => { if (!s) return null; const d = new Date(/ UTC$/.test(s) ? String(s).replace(' UTC', 'Z').replace(' ', 'T') : s); return isNaN(d) ? null : d; };
@@ -232,27 +379,92 @@ function cbUsageTiles(o, lang) {
   </div>`;
 }
 
+// Every dropdown opens on hover (user, 2026-12-02; the product and platform switches did since 2026-12-02). With a mouse,
+// resting the pointer on any <select> opens a list of its options under it (above it when there is no room below),
+// with its option groups as small headings, the chosen option marked and disabled ones dimmed; one click chooses
+// (the select's own input and change events fire, so the page reacts as to a native choice), and the list stays shut
+// until the pointer leaves that select. The select itself stays as it is for keyboard, touch and screen readers (the
+// list is aria-hidden and its buttons take no focus). A select opts out with data-nohover; multiple or size > 1 ones
+// are left alone. Selects drawn later (a redraw, a new row) need nothing: the page listens once, on the document.
+// Shared by every page (lib/page-shared.ts appends it after page-shared.js.tpl; ebug-review.ts inlines it). Its look
+// uses the page's own --panel, --line, --ink, --muted, --hover / --sel tokens, with neutral fallbacks.
+(function () {
+  if (window.cbHoverMenu) return; window.cbHoverMenu = true;
+  var fine = window.matchMedia ? matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+  var css = '.cb-hm{position:fixed;z-index:1000;padding:6px 0;margin:0;font:inherit;font-size:14px}'
+    + '.cb-hm.up{padding:0 0 6px}'
+    + '.cb-hm>div{overflow:auto;padding:4px;border:1px solid var(--line,#d0d0d0);border-radius:12px;background:var(--panel,Canvas);color:var(--ink,CanvasText);box-shadow:0 8px 24px rgba(0,0,0,.12)}'
+    + '.cb-hm button{display:block;width:100%;min-height:32px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;white-space:nowrap;cursor:pointer}'
+    + '.cb-hm button:hover{background:var(--hover,var(--chip-bg,rgba(127,127,127,.14)))}'
+    + '.cb-hm button[aria-current="true"]{font-weight:600;background:var(--sel,var(--chip-bg,rgba(127,127,127,.2)))}'
+    + '.cb-hm button:disabled{opacity:.45;cursor:default;background:none}'
+    + '.cb-hm .g{padding:8px 10px 2px;color:var(--muted,GrayText);font-size:12px;font-weight:500}'
+    + '.cb-hm .g:first-child{padding-top:4px}';
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  var menu = null, cur = null, shut = null, closeT = 0;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var usable = function (s) { return fine.matches && !s.disabled && !s.multiple && !(s.size > 1) && !s.hasAttribute('data-nohover'); };
+  function close() { clearTimeout(closeT); if (menu) menu.remove(); menu = null; cur = null; }
+  function open(sel) {
+    close(); if (!usable(sel) || shut === sel) return;
+    var opt = function (o) { return o.hidden ? '' : '<button type="button" tabindex="-1" data-i="' + o.index + '"' + (o.selected ? ' aria-current="true"' : '') + (o.disabled ? ' disabled' : '') + '>' + esc(o.textContent) + '</button>'; };
+    var html = '';
+    for (var i = 0; i < sel.children.length; i++) {
+      var c = sel.children[i];
+      if (c.tagName === 'OPTGROUP') { var inner = ''; for (var j = 0; j < c.children.length; j++) inner += opt(c.children[j]); if (inner) html += '<div class="g">' + esc(c.label) + '</div>' + inner; }
+      else if (c.tagName === 'OPTION') html += opt(c);
+    }
+    if (!html) return;
+    menu = document.createElement('div'); menu.className = 'cb-hm'; menu.setAttribute('aria-hidden', 'true');
+    menu.innerHTML = '<div>' + html + '</div>'; cur = sel; document.body.appendChild(menu);
+    var r = sel.getBoundingClientRect(), box = menu.firstChild, below = innerHeight - r.bottom - 12, above = r.top - 12;
+    menu.style.minWidth = r.width + 'px';
+    var up = below < Math.min(box.scrollHeight + 12, 240) && above > below;
+    box.style.maxHeight = Math.max(120, (up ? above : below) - 6) + 'px';
+    var w = menu.offsetWidth; menu.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+    if (up) { menu.classList.add('up'); menu.style.top = (r.top - menu.offsetHeight) + 'px'; } else menu.style.top = r.bottom + 'px';
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled) return;
+      var s = cur, o = s && s.options[+b.dataset.i]; close(); shut = s;
+      if (!s || !s.isConnected || !o || s.value === o.value && o.selected) return;
+      o.selected = true; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target, s = t.closest ? t.closest('select') : null;
+    if (s) { clearTimeout(closeT); if (cur !== s) open(s); return; }
+    if (menu && menu.contains(t)) { clearTimeout(closeT); return; }
+    shut = null; if (cur) { clearTimeout(closeT); closeT = setTimeout(close, 150); }
+  });
+  // the list is already open: a press on the select does not open the native one over it
+  document.addEventListener('mousedown', function (e) { var s = e.target.closest ? e.target.closest('select') : null; if (s && s === cur) e.preventDefault(); }, true);
+  // the keyboard takes over: the list goes, the native select works as usual
+  document.addEventListener('keydown', function (e) { if (cur) close(); if (e.key === 'Escape') shut = null; }, true);
+  addEventListener('scroll', function () { if (cur) close(); }, true);
+  addEventListener('resize', function () { if (cur) close(); });
+})();
+
 const D={"mode":"view","save":false,"feature":"phd/my-ai-artwork-category-list","platform":"android","title":"My AI Artwork: All categories","draft":"20261111-135316","based_on_version":null,"version":4,"approved_at":"2026-11-11T05:56:20.142Z","spec_files":[{"name":"my ai artwork category list.pdf","sha256":"20e181e098a945a6d632c8eb9de5fdea44d2c2575e97cfb7019087dd4dab9deb","bytes":1790660}],"rows":[{"ID":"TC-001","Section":"Entry and tab bar","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」","Action":"Open My AI Artwork (Launcher › AI Photos › My Artwork, top right)","Expected Result":"The page opens on 「Recent」, the first tab, shown selected (peach); the tab bar ends with a ☰ button at its far right","Priority":"P1","Spec Ref":"R-001, R-002","Notes":""},{"ID":"TC-002","Section":"Entry and tab bar","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab","Action":"1. Swipe the tab bar left until its last tab shows\n2. Tap the last tab","Expected Result":"While the tabs scroll, ☰ stays fixed at the right edge of the tab bar; after the tap the last tab is selected and ☰ is still at the far right","Priority":"P2","Spec Ref":"R-002","Notes":""},{"ID":"TC-003","Section":"Entry and tab bar","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab","Action":"Read the tab bar from the first tab to the last (swipe it left)","Expected Result":"「Recent」 is first and every other tab follows in alphabetical order (A → Z); tabs of features with no works are among them","Priority":"P2","Spec Ref":"R-003, R-004","Notes":"Write down the tab list: TC-007 compares the sheet with it"},{"ID":"TC-004","Section":"Entry and tab bar","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; a feature with no works (its tab holds nothing)","Action":"Tap that feature's tab in the tab bar","Expected Result":"The empty tab opens and shows 「Nothing yet.」 and 「Start to Create」; the tab is not greyed in the tab bar","Priority":"P2","Spec Ref":"R-004","Notes":"REQ-007: 「Create More」 shows only on a tab with works"},{"ID":"TC-005","Section":"Entry and tab bar","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; Recent holds photos and videos","Action":"1. Tap 「Video」\n2. Tap 「Photo」\n3. Tap 「Select」\n4. Tap 「Cancel」","Expected Result":"As before the change: 「Video」 shows only videos, 「Photo」 only photos; 「Select」 starts multi-select and 「Cancel」 ends it. Recent shows the list as before, with no list / grid switch","Priority":"P2","Spec Ref":"R-005, R-017","Notes":"Q-1 answered (REQ-003): 「as today」 = the current behaviour of the app"},{"ID":"TC-006","Section":"All categories sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab","Action":"Tap ☰ at the far right of the tab bar","Expected Result":"A sheet titled 「All categories」 with ✕ at its top right opens over the dimmed page; its first row is 「Recent」","Priority":"P1","Spec Ref":"R-010","Notes":""},{"ID":"TC-007","Section":"All categories sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open; the tab list from TC-003 written down","Action":"Read every row from top to bottom (scroll the list)","Expected Result":"The rows are the same tabs as the tab bar, with the same names, none missing and none extra, in the same order: 「Recent」 first, the others alphabetical (A → Z)","Priority":"P1","Spec Ref":"R-011, R-012","Notes":"Q-4 answered (REQ-003): order checked in the English UI only"},{"ID":"TC-008","Section":"All categories sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open","Action":"Scroll the list to the end","Expected Result":"The list scrolls to its last row, which is the last tab of the tab bar; every feature has a row","Priority":"P2","Spec Ref":"R-013","Notes":""},{"ID":"TC-009","Section":"All categories sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open; at least one feature with no works","Action":"Look at the rows of a feature with works and of one with no works","Expected Result":"Each row shows only the feature name, with no count of works; the row of the feature with no works has the same text colour as the others (not greyed)","Priority":"P2","Spec Ref":"R-014, R-015","Notes":""},{"ID":"TC-010","Section":"All categories sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open","Action":"Look at the 「Recent」 row and the rows below it","Expected Result":"Only 「Recent」 is highlighted in peach; no other row is highlighted","Priority":"P2","Spec Ref":"R-016","Notes":""},{"ID":"TC-011","Section":"All categories sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Art」 tab","Action":"Tap ☰","Expected Result":"In 「All categories」 the 「AI Art」 row is highlighted in peach; 「Recent」 and the other rows are not","Priority":"P2","Spec Ref":"R-016","Notes":""},{"ID":"TC-012","Section":"All categories sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open","Action":"1. Look over the sheet\n2. Close it with ✕\n3. Look over the page and its tabs","Expected Result":"There is no search field, no favourite (star) control and no Expiring list in the sheet or on the page, and no tab shows a count","Priority":"P3","Spec Ref":"R-014, R-017","Notes":""},{"ID":"TC-013","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open","Action":"Tap 「AI Creative Studio」","Expected Result":"The sheet closes and My AI Artwork switches to the 「AI Creative Studio」 tab: the tab is selected (peach underline) and in view in the tab bar, and its works are shown","Priority":"P1","Spec Ref":"R-020","Notes":""},{"ID":"TC-014","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open","Action":"Tap 「AI Art」","Expected Result":"The sheet closes on the 「AI Art」 tab, which shows the AI Art works, old ones included (no tab-bar swiping needed)","Priority":"P1","Spec Ref":"R-020, R-024","Notes":"The problem of QA ticket PHI262609-0006"},{"ID":"TC-015","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab","Action":"1. Tap the 「AI Art」 tab in the tab bar\n2. Note what it shows (works, filter, scroll position at the top)\n3. Tap the 「Recent」 tab\n4. Tap ☰\n5. Tap 「AI Art」","Expected Result":"Choosing 「AI Art」 in the sheet shows the same tab, works and filter state as tapping the tab did (「同今天」)","Priority":"P2","Spec Ref":"R-020","Notes":""},{"ID":"TC-016","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open; a feature with no works","Action":"Tap that feature's row","Expected Result":"The sheet closes and the page switches to that feature's empty tab, which shows 「Nothing yet.」 and 「Start to Create」","Priority":"P2","Spec Ref":"R-021, R-004","Notes":"REQ-007"},{"ID":"TC-017","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Art」 tab; ☰ tapped, 「All categories」 open","Action":"Tap 「AI Art」 (the highlighted row)","Expected Result":"The sheet closes and the page stays on the 「AI Art」 tab","Priority":"P3","Spec Ref":"R-022","Notes":""},{"ID":"TC-018","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Art」 tab; ☰ tapped, 「All categories」 open","Action":"Tap 「Recent」","Expected Result":"The sheet closes and the page is back on 「Recent」, selected in the tab bar","Priority":"P2","Spec Ref":"R-020","Notes":""},{"ID":"TC-019","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Creative Studio」 tab","Action":"1. Tap 「Select」\n2. Select two works\n3. Tap ☰\n4. Tap 「AI Art」\n5. Tap the 「AI Creative Studio」 tab","Expected Result":"Step 4: the sheet closes on the 「AI Art」 tab and the selection is cancelled (no work selected, multi-select ended: no 「Cancel」, no bottom action bar). Step 5: the two works are no longer selected","Priority":"P2","Spec Ref":"R-023","Notes":"Q-5 answered (REQ-003): multi-select ends"},{"ID":"TC-032","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Creative Studio」 tab","Action":"1. Tap 「Select」\n2. Select two works\n3. Tap the 「AI Art」 tab in the tab bar\n4. Tap the 「AI Creative Studio」 tab","Expected Result":"Step 3: the page switches to the 「AI Art」 tab and the selection is cancelled (no work selected, multi-select ended: no 「Cancel」, no bottom action bar). Step 4: the two works are no longer selected","Priority":"P2","Spec Ref":"R-025","Notes":"Figma draft section 「選取狀態」 (REQ-004)"},{"ID":"TC-020","Section":"Choosing a category","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open","Action":"Tap the last row of the list","Expected Result":"The sheet closes on that tab, which is selected and scrolled into view at the end of the tab bar","Priority":"P3","Spec Ref":"R-020","Notes":"Q-6 answered (REQ-003)"},{"ID":"TC-021","Section":"Closing the sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Art」 tab; ☰ tapped, 「All categories」 open","Action":"Tap ✕","Expected Result":"The sheet closes; the page is still on the 「AI Art」 tab, unchanged","Priority":"P2","Spec Ref":"R-030","Notes":"Q-3 answered (REQ-003)"},{"ID":"TC-022","Section":"Closing the sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Art」 tab; ☰ tapped, 「All categories」 open","Action":"Drag the sheet down by its grabber","Expected Result":"The sheet closes; the page is still on the 「AI Art」 tab","Priority":"P3","Spec Ref":"R-031","Notes":"Q-3 answered (REQ-003)"},{"ID":"TC-023","Section":"Closing the sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Art」 tab; ☰ tapped, 「All categories」 open","Action":"Tap the dimmed page above the sheet","Expected Result":"The sheet closes; the page is still on the 「AI Art」 tab","Priority":"P3","Spec Ref":"R-031","Notes":"Q-3 answered (REQ-003)"},{"ID":"TC-024","Section":"Closing the sheet","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Art」 tab; ☰ tapped, 「All categories」 open","Action":"Press system Back","Expected Result":"Only the sheet closes; My AI Artwork stays open on the 「AI Art」 tab (the page is not left)","Priority":"P2","Spec Ref":"R-032","Notes":"Q-3 answered (REQ-003)"},{"ID":"TC-025","Section":"No charge","Precondition":"Android phone, PhotoDirector signed in with a free (not subscribed) account; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on 「Recent」; credit balance noted","Action":"1. Tap ☰\n2. Tap 「AI Art」\n3. Tap ☰\n4. Tap ✕","Expected Result":"No upgrade or purchase prompt appears at any step; the credit balance is unchanged","Priority":"P2","Spec Ref":"R-040","Notes":""},{"ID":"TC-026","Section":"No charge","Precondition":"Android phone, PhotoDirector signed in with a VIP account; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on 「Recent」; credit balance noted","Action":"1. Tap ☰\n2. Tap 「AI Art」","Expected Result":"No upgrade or purchase prompt appears; the credit balance is unchanged","Priority":"P2","Spec Ref":"R-040","Notes":""},{"ID":"TC-027","Section":"Entry from a feature","Precondition":"Android phone, PhotoDirector signed in; a feature with a History button (a sheet of paper with a clock) and works saved under it","Action":"1. Open the feature\n2. Tap its History button\n3. Tap ☰","Expected Result":"My AI Artwork opens on that feature's tab; in 「All categories」 that feature's row is highlighted in peach","Priority":"P3","Spec Ref":"R-060","Notes":"KP-026 (team rule)"},{"ID":"TC-028","Section":"Tracking events","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; the analytics event log open","Action":"Tap ☰","Expected Result":"「Artwork_FeatureList_Appear」 is sent with from_tab = Recent","Priority":"P3","Spec Ref":"R-050","Notes":"Parked until an event log is available"},{"ID":"TC-029","Section":"Tracking events","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「AI Art」 tab; the analytics event log open","Action":"Tap ☰","Expected Result":"「Artwork_FeatureList_Appear」 is sent with from_tab = AI Art","Priority":"P3","Spec Ref":"R-050","Notes":"Parked until an event log is available"},{"ID":"TC-030","Section":"Tracking events","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; ☰ tapped, 「All categories」 open; the analytics event log open","Action":"Tap 「AI Art」","Expected Result":"「Artwork_Category_Select」 is sent with category = AI Art and source = sheet","Priority":"P3","Spec Ref":"R-051","Notes":"Parked until an event log is available"},{"ID":"TC-031","Section":"Tracking events","Precondition":"Android phone, PhotoDirector signed in; works saved under at least three features, among them 「AI Art」 and 「AI Creative Studio」; My AI Artwork (Launcher › AI Photos › My Artwork, top right) open on the 「Recent」 tab; the analytics event log open","Action":"Tap the 「AI Art」 tab in the tab bar","Expected Result":"「Artwork_Category_Select」 is sent with category = AI Art and source = tab","Priority":"P3","Spec Ref":"R-052","Notes":"Parked until an event log is available"}],"previous":{},"requirements":"# My AI Artwork: All categories — requirements (android)\nSpec: my ai artwork category list.pdf (spec set 2026-11-11; PM page 「My Artwork: Artwork category list add filter Demo + Spec」, 11/E, ledger 2026-10-28)\nRead from the PDF text layer and region renders; the PM Figma page (UX-Issues 「26 11E UIUX Revamp」, REQ-004) was compared on 2026-11-11: its spec section 14567:1713 is the PDF (same pixels), and its 「draft」 section 14452:6990 is read as board pm-draft. The Figma control inventory is still owed (figma-pending.json: use_figma refused, Full seat). No separate Design or MX file was supplied; the mockups are iPhone frames and their strings are used as the expected UI text.\n\n## Entry and tab bar\n- R-001 [PM:pm-entry-flow; PM:pm-recent] My AI Artwork opens on 「Recent」, the first tab, as today (「預設落在 Recent（第一個 tab）」).\n- R-002 [PM:pm-overview; PM:pm-recent; PM:pm-entry-flow] The tab bar has a ☰ button fixed at its far right (「tab 列最右邊固定 ☰」): it stays at the right edge while the tabs are scrolled and whichever tab is selected.\n- R-003 [PM:pm-recent] The tab bar itself is unchanged: 「Recent」 first, every other tab in alphabetical order.\n- R-004 [PM:pm-recent; Req: REQ-007] Tabs of features with no works are still shown in the tab bar, and such an empty tab shows 「Nothing yet.」 and 「Start to Create」; 「Create More」 shows only on a tab with works (the spec's 「有 Create More」 corrected by REQ-007).\n- R-005 [PM:pm-recent; PM:pm-overview] The Recent list, the 「Photo」 / 「Video」 filter and 「Select」 work as today (the 8/E Recent spec, 「26 8E Recent」), i.e. as the app behaves now (Q-1 answered, REQ-003); Recent gets no list / grid switch (not done, manager decision 10/27).\n\n## All categories sheet\n- R-010 [PM:pm-entry-flow; PM:pm-all-categories; PM:pm-overview] Tapping ☰ opens a sheet titled 「All categories」 (with ✕) over My AI Artwork.\n- R-011 [PM:pm-all-categories] The sheet's rows are exactly the tab bar's tabs (「項目跟 tab 列一模一樣」): the same tabs with the same names, none missing and none extra.\n- R-012 [PM:pm-all-categories] The rows are in the tab bar's order: 「Recent」 first, the others in alphabetical order.\n- R-013 [PM:pm-header; PM:pm-overview] The sheet lists every feature (today 「20 幾個 tab」, more than 20), so each one can be reached from it without scrolling the tab bar; the list scrolls down to the last feature.\n- R-014 [PM:pm-all-categories; PM:pm-overview; PM:pm-draft] Rows show the feature name only: no work count this version (the server API gives no count, RD 10/28), and no count on the tabs either.\n- R-015 [PM:pm-all-categories; PM:pm-overview] Rows of features with no works look like every other row (「沒作品的也不灰字」): not greyed.\n- R-016 [PM:pm-all-categories] The row of the current tab is highlighted in peach; the other rows are not.\n- R-017 [PM:pm-overview] Not in this version (manager decision 10/27): no Expiring list, no search, no favourites in My AI Artwork or the sheet.\n\n## Choosing a category\n- R-020 [PM:pm-entry-flow; PM:pm-all-categories; PM:pm-overview] Tapping a row closes the sheet and switches My AI Artwork to that tab, the same as tapping that tab today (「切到該分類的 tab（同 今天）」): the tab is selected in the tab bar and its works are shown; a tab chosen from the sheet is scrolled into view in the tab bar (Q-6 answered, REQ-003).\n- R-021 [PM:pm-all-categories] Tapping the row of a feature with no works also closes the sheet and switches to that feature's empty tab.\n- R-022 [PM:pm-all-categories] Tapping the current tab's row (「點任一列」) closes the sheet and stays on that tab.\n- R-023 [PM:pm-all-categories; PM:pm-draft] Tapping a row while works are selected in multi-select (「Select」) switches to that tab and cancels the selection (「多選中點 → 切過去並取消選取」): multi-select ends (Q-5 answered, REQ-003).\n- R-025 [PM:pm-draft] Switching to another tab in the tab bar while works are selected in multi-select also goes to that tab and cancels the selection (draft 「選取狀態」: 「倘若用戶多 select 時切換 tab/category, 會帶他到目的並取消選取」, 「多選的行為比照現行」).\n- R-024 [PM:pm-overview] The sheet takes the user straight to old works that are hard to find in the tab bar, e.g. 「AI Art」 (QA ticket PHI262609-0006).\n\n## Closing the sheet\n- R-030 [PM:pm-entry-flow; PM:pm-all-categories] The sheet's ✕ closes it without changing the tab (Q-3 answered, REQ-003).\n- R-031 [PM:pm-entry-flow] The sheet draws a grabber over a dimmed page: dragging it down or tapping the dimmed page closes the sheet without changing the tab (Q-3 answered, REQ-003).\n- R-032 [PM:pm-all-categories] Android system Back with the sheet open closes the sheet only and stays on My AI Artwork on the same tab (Q-3 answered, REQ-003).\n\n## No charge\n- R-040 [PM:pm-overview] The feature is pure UX and free (「純 UX，不收費」): opening the sheet and choosing a category asks for no upgrade and charges no credits, for a free and a paid user.\n- R-041 [PM:pm-overview] The feature ships on iOS and Android at the same time (「iOS + Android 同時」). — NOT TESTABLE: release scheduling; each platform has its own table.\n\n## Entry from a feature\n- R-060 [KB: KP-026; PM:pm-all-categories] Opening My AI Artwork from a feature's History button lands on that feature's tab, and the sheet then highlights that feature's row in peach.\n\n## Tracking events\n- R-050 [PM:pm-overview] Opening the sheet sends 「Artwork_FeatureList_Appear」 with from_tab = the tab it was opened from.\n- R-051 [PM:pm-overview] Choosing a category in the sheet sends 「Artwork_Category_Select」 with category = the chosen feature and source = sheet.\n- R-052 [PM:pm-overview] Tapping a tab in the tab bar sends 「Artwork_Category_Select」 with category = that feature and source = tab.\n\n## Flow arrows\n- R-070 [PM: flow arrow pm-entry-flow-a1  (PDF board pm-entry-flow, no Figma link)] My AI Artwork (Recent) ☰ → 「All categories」 sheet: tapping ☰ opens the sheet. Walked by: TC-006.\n- R-071 [PM: flow arrow pm-entry-flow-a2  (PDF board pm-entry-flow, no Figma link)] 「All categories」 「AI Creative Studio」 row → the 「AI Creative Studio」 tab: the sheet closes on that tab. Walked by: TC-013.\n\n## Open questions\n\n## Answered questions (2026-11-11, Cases page)\n- Q-1 — 同今天意思是照目前當下的狀態 → 「as today」 is the current behaviour of the app; the ledger and the 8/E Recent spec are not needed. REQ-003; R-003, R-004, R-005.\n- Q-2 — 先當 PDF 是完整的 → the PDF is taken as complete. The Figma link came later (REQ-004): its spec section is the same as the PDF; only the control inventory is still owed. REQ-003, REQ-004.\n- Q-3 — 預期都會關閉清單 → ✕, the grabber, the dimmed page and system Back each close the sheet, tab unchanged. REQ-003; R-030, R-031, R-032.\n- Q-4 — 只在英文檢查 → the alphabetical order is checked in the English UI only. REQ-003; R-003, R-012.\n- Q-5 — 結束多選 → choosing a category during multi-select ends multi-select. REQ-003; R-023.\n- Q-6 — 會 → the chosen tab is scrolled into view. REQ-003; R-020.\n- Q-7 — 不用檢查 → the header 「建議句」 is not an app string; no row. REQ-003.\n\n## Added 2026-11-11 — coverage passes and standing inputs\n### Job states\n| Job | Start / loading | Success | Failure | Retry | Leave and return | Longest wait | Done notice |\n|---|---|---|---|---|---|---|---|\n| Open the sheet and switch tabs | n/a (no server job: the list is the tab bar's tabs) | TC-006, TC-013 | n/a (spec silent) | n/a (no job) | n/a (spec silent) | n/a (no job) | n/a (no notice) |\n\n### Error classes\n| Job | Error classes |\n|---|---|\n| All jobs | n/a (the spec names no error classes or failure copy) |\n\n### Exit × stage\n| Stage | ✕ | Grabber drag down | Tap dimmed page | System Back |\n|---|---|---|---|---|\n| Sheet open | TC-021 | TC-022 | TC-023 | TC-024 |\n| Sheet open during multi-select | n/a (spec silent: only choosing a row is stated) | n/a (spec silent) | n/a (spec silent) | n/a (spec silent) |\n\n### System back\n- 「All categories」 sheet → closes the sheet only, same tab: TC-024\n- My AI Artwork page → n/a (existing page, Back not changed by 11/E)\n- Multi-select on a tab → n/a (existing state, not changed by 11/E)\n\n### Hidden clauses\n| Requirement | Hidden clause | Observed through | Rows |\n|---|---|---|---|\n| R-050 | Artwork_FeatureList_Appear sent with from_tab | the analytics event log | TC-028, TC-029 |\n| R-051 | Artwork_Category_Select sent with source = sheet | the analytics event log | TC-030 |\n| R-052 | Artwork_Category_Select sent with source = tab | the analytics event log | TC-031 |\n| R-040 | no credits charged | the credit balance before and after | TC-025, TC-026 |\n\n### Variants\n| Requirement | Variant | Rows |\n|---|---|---|\n| R-040 × account | free | TC-025 |\n| R-040 × account | paid (VIP) | TC-026 |\n| R-016 × opened from | Recent | TC-010 |\n| R-016 × opened from | a feature tab | TC-011 |\n| R-020 × row chosen | feature with works | TC-013, TC-014 |\n| R-020 × row chosen | Recent | TC-018 |\n| R-020 × row chosen | last row | TC-020 |\n| R-021 × row chosen | feature with no works | TC-016 |\n| R-023 × way of switching | a row of the sheet | TC-019 |\n| R-025 × way of switching | a tab of the tab bar | TC-032 |\n| R-050 × from_tab | Recent | TC-028 |\n| R-050 × from_tab | a feature tab | TC-029 |\n\n### Domain rules\n| Entry | Requirements |\n|---|---|\n| KP-012 Android has one paid mode: VIP = Pro = paid user | n/a (the spec states the feature is free for every user: R-040 checks a free and a VIP user) |\n| KP-014 AI Exposure is paid-only | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-015 Mine refreshes entitlement after buying Premium | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-016 A one-time free trial is consumed at once | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-017 Credit Detail lists every AI use with feature name and amounts | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-018 Credit Auto Pass keeps its own name in the Detail | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-019 A burst of Generate taps charges once | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-020 Blue credit button opens Buy Credit | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-021 Premium chat quota is higher, not unlimited | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-024 Finished AI images save to their feature tab | n/a (where works are saved is not changed by this spec; the rows only need works under several features) |\n| KP-025 AI Exposure results go to Recent and the AI Exposure tab | n/a (other feature: AI Exposure; its Artwork entry path is used in the Preconditions) |\n| KP-026 History button opens the feature's Artwork tab | R-060 |\n| KP-027 New features' works reach Recent | n/a (which works reach Recent is not changed by this spec) |\n| KP-028 Empty Artwork filter shows Nothing yet | n/a (the Photo / Video filter is unchanged, R-005; the spec states empty tabs show 「Create More」, R-004) |\n| KP-029 Long-task tiles and completion notifications | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-030 Saved output matches the last preview | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-032 Features opened from Edit Room get the edited image | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-033 Banners and deep links preselect the linked style | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-034 Discover tip bubble lifecycle | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-035 AI Replace: reference image or prompt enables Next | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-036 A custom prompt reaches the generator | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-037 AI Try-On: no face check on clothing or pets | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-038 AI Group Shot photo picking | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-039 Agent job finished in background shows on return | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-040 Crop tabs keep one consistent state | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-041 Undo, Redo and Reset | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-042 Restored state restores highlight and transform together | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-043 Video Editing template titles keep their look | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-044 Video Editing panels: X discards, V commits | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-045 Audio Range Select close target | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-046 Try-On / Hairstyle Back keeps the style | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-047 Masks survive returning from Artwork or Store | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-048 Arabic may keep Western digits | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-049 Localised strings keep their placeholders | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n| KP-050 RTL mirrors layout, not only text | n/a (other feature or flow: not part of My AI Artwork's tab bar or the All categories sheet) |\n\n### Request ledger coverage\n| Ledger entry | Requirements |\n|---|---|\n| REQ-001 | R-001 – R-052 (the whole table) |\n| REQ-003 | R-003, R-004, R-005, R-012, R-020, R-023, R-030, R-031, R-032 |\n| REQ-007 | R-004 (empty-tab button) |\n| REQ-004 | R-014, R-023, R-025 (Figma draft section) |\n| REQ-002 | n/a (platform scope: this Android table only, the iOS draft was removed) |\n","update_plan":"","zh":{"TC-001":{"ID":"TC-001","Section":"入口與分頁列","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」","Action":"開啟 My AI Artwork（Launcher › AI Photos › 右上角 My Artwork）","Expected Result":"頁面停在第一個分頁「Recent」（peach 色選取）；分頁列最右邊有 ☰ 按鈕","Priority":"P1","Spec Ref":"R-001, R-002","Notes":"","Change":"","Change Reason":""},"TC-002":{"ID":"TC-002","Section":"入口與分頁列","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁","Action":"1. 把分頁列往左滑到看見最後一個分頁\n2. 點最後一個分頁","Expected Result":"分頁滑動時 ☰ 固定在分頁列最右邊；點完後最後一個分頁被選取，☰ 仍在最右邊","Priority":"P2","Spec Ref":"R-002","Notes":"","Change":"","Change Reason":""},"TC-003":{"ID":"TC-003","Section":"入口與分頁列","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁","Action":"從第一個分頁讀到最後一個（往左滑分頁列）","Expected Result":"「Recent」排第一，其他分頁依英文字母順序（A → Z）；沒有作品的功能分頁也在其中","Priority":"P2","Spec Ref":"R-003, R-004","Notes":"把分頁清單記下來：TC-007 要拿清單來比對","Change":"","Change Reason":""},"TC-004":{"ID":"TC-004","Section":"入口與分頁列","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；有一個沒有作品的功能（分頁裡是空的）","Action":"在分頁列點那個功能的分頁","Expected Result":"空分頁開啟並顯示「Nothing yet.」和「Start to Create」；該分頁在分頁列上沒有反灰","Priority":"P2","Spec Ref":"R-004","Notes":"REQ-007：有作品的分頁才會顯示「Create More」","Change":"","Change Reason":""},"TC-005":{"ID":"TC-005","Section":"入口與分頁列","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；Recent 裡有照片也有影片","Action":"1. 點「Video」\n2. 點「Photo」\n3. 點「Select」\n4. 點「Cancel」","Expected Result":"和改版前一樣：「Video」只顯示影片、「Photo」只顯示照片；「Select」進入多選、「Cancel」結束多選。Recent 仍是原本的列表，沒有列表／格狀切換","Priority":"P2","Spec Ref":"R-005, R-017","Notes":"Q-1 已回答（REQ-003）：「同今天」= App 目前的行為","Change":"","Change Reason":""},"TC-006":{"ID":"TC-006","Section":"All categories 清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁","Action":"點分頁列最右邊的 ☰","Expected Result":"頁面變暗，上方蓋一個標題為「All categories」、右上角有 ✕ 的清單；第一列是「Recent」","Priority":"P1","Spec Ref":"R-010","Notes":"","Change":"","Change Reason":""},"TC-007":{"ID":"TC-007","Section":"All categories 清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟；已記下 TC-003 的分頁清單","Action":"從上到下讀每一列（捲動清單）","Expected Result":"清單內容和分頁列完全一樣：名稱相同、不多不少、順序相同——「Recent」第一，其他依英文字母順序（A → Z）","Priority":"P1","Spec Ref":"R-011, R-012","Notes":"Q-4 已回答（REQ-003）：只在英文介面檢查順序","Change":"","Change Reason":""},"TC-008":{"ID":"TC-008","Section":"All categories 清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟","Action":"把清單捲到最底","Expected Result":"清單能捲到最後一列，最後一列就是分頁列的最後一個分頁；每個功能都有一列","Priority":"P2","Spec Ref":"R-013","Notes":"","Change":"","Change Reason":""},"TC-009":{"ID":"TC-009","Section":"All categories 清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟；至少有一個沒有作品的功能","Action":"看一個有作品和一個沒有作品的功能列","Expected Result":"每列只顯示功能名稱，沒有作品數量；沒有作品的那列字色和其他列一樣（沒有反灰）","Priority":"P2","Spec Ref":"R-014, R-015","Notes":"","Change":"","Change Reason":""},"TC-010":{"ID":"TC-010","Section":"All categories 清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟","Action":"看「Recent」列和下面其他列","Expected Result":"只有「Recent」以 peach 色高亮，其他列都沒有","Priority":"P2","Spec Ref":"R-016","Notes":"","Change":"","Change Reason":""},"TC-011":{"ID":"TC-011","Section":"All categories 清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Art」分頁","Action":"點 ☰","Expected Result":"「All categories」中「AI Art」列以 peach 色高亮；「Recent」和其他列都沒有","Priority":"P2","Spec Ref":"R-016","Notes":"","Change":"","Change Reason":""},"TC-012":{"ID":"TC-012","Section":"All categories 清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟","Action":"1. 看一遍清單\n2. 點 ✕ 關閉\n3. 看一遍頁面和分頁","Expected Result":"清單和頁面都沒有搜尋欄、收藏（星號）或 Expiring 清單，分頁也沒有顯示數量","Priority":"P3","Spec Ref":"R-014, R-017","Notes":"","Change":"","Change Reason":""},"TC-013":{"ID":"TC-013","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟","Action":"點「AI Creative Studio」","Expected Result":"清單關閉，My AI Artwork 切到「AI Creative Studio」分頁：分頁列上該分頁被選取（peach 底線）且在畫面內，並顯示它的作品","Priority":"P1","Spec Ref":"R-020","Notes":"","Change":"","Change Reason":""},"TC-014":{"ID":"TC-014","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟","Action":"點「AI Art」","Expected Result":"清單關閉並停在「AI Art」分頁，顯示 AI Art 的作品（包含舊作品），不用滑分頁列","Priority":"P1","Spec Ref":"R-020, R-024","Notes":"QA 單 PHI262609-0006 的問題","Change":"","Change Reason":""},"TC-015":{"ID":"TC-015","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁","Action":"1. 在分頁列點「AI Art」分頁\n2. 記下顯示內容（作品、篩選、捲動在最上方）\n3. 點「Recent」分頁\n4. 點 ☰\n5. 點「AI Art」","Expected Result":"從清單選「AI Art」看到的分頁、作品和篩選狀態，和直接點分頁時一樣（「同今天」）","Priority":"P2","Spec Ref":"R-020","Notes":"","Change":"","Change Reason":""},"TC-016":{"ID":"TC-016","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟；有一個沒有作品的功能","Action":"點那個功能的列","Expected Result":"清單關閉，切到該功能的空分頁，顯示「Nothing yet.」和「Start to Create」","Priority":"P2","Spec Ref":"R-021, R-004","Notes":"REQ-007","Change":"","Change Reason":""},"TC-017":{"ID":"TC-017","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Art」分頁；已點 ☰，「All categories」已開啟","Action":"點「AI Art」（高亮的那列）","Expected Result":"清單關閉，頁面仍停在「AI Art」分頁","Priority":"P3","Spec Ref":"R-022","Notes":"","Change":"","Change Reason":""},"TC-018":{"ID":"TC-018","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Art」分頁；已點 ☰，「All categories」已開啟","Action":"點「Recent」","Expected Result":"清單關閉，回到「Recent」，分頁列上「Recent」被選取","Priority":"P2","Spec Ref":"R-020","Notes":"","Change":"","Change Reason":""},"TC-019":{"ID":"TC-019","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Creative Studio」分頁","Action":"1. 點「Select」\n2. 選兩個作品\n3. 點 ☰\n4. 點「AI Art」\n5. 點「AI Creative Studio」分頁","Expected Result":"步驟 4：清單關閉並停在「AI Art」分頁，選取被取消（沒有作品被選、多選結束：沒有「Cancel」、沒有底部操作列）。步驟 5：那兩個作品已不是選取狀態","Priority":"P2","Spec Ref":"R-023","Notes":"Q-5 已回答（REQ-003）：多選結束","Change":"","Change Reason":""},"TC-032":{"ID":"TC-032","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Creative Studio」分頁","Action":"1. 點「Select」\n2. 選兩個作品\n3. 在分頁列點「AI Art」分頁\n4. 點「AI Creative Studio」分頁","Expected Result":"步驟 3：頁面切到「AI Art」分頁，選取被取消（沒有作品被選、多選結束：沒有「Cancel」、沒有底部操作列）。步驟 4：那兩個作品已不是選取狀態","Priority":"P2","Spec Ref":"R-025","Notes":"Figma draft 區塊「選取狀態」（REQ-004）","Change":"","Change Reason":""},"TC-020":{"ID":"TC-020","Section":"選擇分類","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟","Action":"點清單最後一列","Expected Result":"清單關閉並停在該分頁；分頁列捲到最後，該分頁被選取且在畫面內","Priority":"P3","Spec Ref":"R-020","Notes":"Q-6 已回答（REQ-003）","Change":"","Change Reason":""},"TC-021":{"ID":"TC-021","Section":"關閉清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Art」分頁；已點 ☰，「All categories」已開啟","Action":"點 ✕","Expected Result":"清單關閉；頁面仍停在「AI Art」分頁，沒有變化","Priority":"P2","Spec Ref":"R-030","Notes":"Q-3 已回答（REQ-003）","Change":"","Change Reason":""},"TC-022":{"ID":"TC-022","Section":"關閉清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Art」分頁；已點 ☰，「All categories」已開啟","Action":"拖住清單上方的拉桿往下拉","Expected Result":"清單關閉；頁面仍停在「AI Art」分頁","Priority":"P3","Spec Ref":"R-031","Notes":"Q-3 已回答（REQ-003）","Change":"","Change Reason":""},"TC-023":{"ID":"TC-023","Section":"關閉清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Art」分頁；已點 ☰，「All categories」已開啟","Action":"點清單上方變暗的頁面","Expected Result":"清單關閉；頁面仍停在「AI Art」分頁","Priority":"P3","Spec Ref":"R-031","Notes":"Q-3 已回答（REQ-003）","Change":"","Change Reason":""},"TC-024":{"ID":"TC-024","Section":"關閉清單","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Art」分頁；已點 ☰，「All categories」已開啟","Action":"按系統返回鍵","Expected Result":"只有清單關閉；My AI Artwork 仍停在「AI Art」分頁（沒有離開頁面）","Priority":"P2","Spec Ref":"R-032","Notes":"Q-3 已回答（REQ-003）","Change":"","Change Reason":""},"TC-025":{"ID":"TC-025","Section":"不收費","Precondition":"Android 手機，PhotoDirector 已登入，使用免費（未訂閱）帳號；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 停在「Recent」；已記下 credit 餘額","Action":"1. 點 ☰\n2. 點「AI Art」\n3. 點 ☰\n4. 點 ✕","Expected Result":"每個步驟都沒有出現升級或購買提示；credit 餘額不變","Priority":"P2","Spec Ref":"R-040","Notes":"","Change":"","Change Reason":""},"TC-026":{"ID":"TC-026","Section":"不收費","Precondition":"Android 手機，PhotoDirector 已登入，使用 VIP 帳號；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 停在「Recent」；已記下 credit 餘額","Action":"1. 點 ☰\n2. 點「AI Art」","Expected Result":"沒有出現升級或購買提示；credit 餘額不變","Priority":"P2","Spec Ref":"R-040","Notes":"","Change":"","Change Reason":""},"TC-027":{"ID":"TC-027","Section":"從功能進入","Precondition":"Android 手機，PhotoDirector 已登入；有一個帶 History 按鈕（右下有時鐘的紙張圖示）且底下有作品的功能","Action":"1. 開啟該功能\n2. 點它的 History 按鈕\n3. 點 ☰","Expected Result":"My AI Artwork 開在該功能的分頁；「All categories」中該功能那列以 peach 色高亮","Priority":"P3","Spec Ref":"R-060","Notes":"KP-026（團隊規則）","Change":"","Change Reason":""},"TC-028":{"ID":"TC-028","Section":"埋點事件","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已開啟 analytics 事件紀錄","Action":"點 ☰","Expected Result":"送出「Artwork_FeatureList_Appear」，from_tab = Recent","Priority":"P3","Spec Ref":"R-050","Notes":"等有事件紀錄可看時再執行（先擱置）","Change":"","Change Reason":""},"TC-029":{"ID":"TC-029","Section":"埋點事件","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「AI Art」分頁；已開啟 analytics 事件紀錄","Action":"點 ☰","Expected Result":"送出「Artwork_FeatureList_Appear」，from_tab = AI Art","Priority":"P3","Spec Ref":"R-050","Notes":"等有事件紀錄可看時再執行（先擱置）","Change":"","Change Reason":""},"TC-030":{"ID":"TC-030","Section":"埋點事件","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已點 ☰，「All categories」已開啟；已開啟 analytics 事件紀錄","Action":"點「AI Art」","Expected Result":"送出「Artwork_Category_Select」，category = AI Art、source = sheet","Priority":"P3","Spec Ref":"R-051","Notes":"等有事件紀錄可看時再執行（先擱置）","Change":"","Change Reason":""},"TC-031":{"ID":"TC-031","Section":"埋點事件","Precondition":"Android 手機，PhotoDirector 已登入；至少三個功能底下有作品，其中包含「AI Art」和「AI Creative Studio」；My AI Artwork（Launcher › AI Photos › 右上角 My Artwork） 已開啟並停在「Recent」分頁；已開啟 analytics 事件紀錄","Action":"在分頁列點「AI Art」分頁","Expected Result":"送出「Artwork_Category_Select」，category = AI Art、source = tab","Priority":"P3","Spec Ref":"R-052","Notes":"等有事件紀錄可看時再執行（先擱置）","Change":"","Change Reason":""}}};
 const FIELDS=['Section','Precondition','Action','Expected Result','Priority','Spec Ref','Notes'];
 const EDIT=['Precondition','Action','Expected Result','Spec Ref','Notes'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const REVIEW=D.mode==='review';
-// the other pages: scripts/pages.ts names them (window.CASEBOOK); a static cases.html links to coverage.html beside it
-const PAGES=window.CASEBOOK?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
+// the other pages: scripts/pages.ts names them (window.SPEC_AGENT_V2); a static cases.html links to coverage.html beside it
+const PAGES=window.SPEC_AGENT_V2?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
 // an edit of the approved table gets a new id each time its server starts (pages.ts stops idle ones): edits are kept per
 // approved version, so they are still here after that
-const KEY='casebook:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
+const KEY='spec-agent-v2:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
 // English / 中文 (user, 2026-10-30): the page chrome in Traditional Chinese (Taiwan wording) and, when the table has a
 // Chinese reading copy (D.zh, review.ts), each row's Chinese text above its English fields. Rows stay English: edits,
-// Copy and Save use the English text. The choice follows pages.ts's tab bar (window.CASEBOOK.lang, 'casebook-lang'
-// event) or the page's own switch, kept in localStorage casebook-lang.
+// Copy and Save use the English text. The choice follows pages.ts's tab bar (window.SPEC_AGENT_V2.lang, 'spec-agent-v2-lang'
+// event) or the page's own switch, kept in localStorage spec-agent-v2-lang.
 const ZH=D.zh||{};
 const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號',Precondition:'前置條件',Action:'操作步驟','Expected Result':'預期結果',Priority:'優先度','Spec Ref':'規格對應',Notes:'備註',Decision:'決定',
-  copyCsv:'複製最終 CSV',copyDec:'複製審查決定',save:'儲存為核准版本',keep:'保留',delete:'刪除',add:'+ 新增案例',addTitle:'用自己的話描述新的案例；下一版草稿會把它們寫成正式的列',
-  search:'搜尋編號或文字',allSections:'所有區塊',allChanges:'所有變更',anyDecision:'所有決定',noMatch:'沒有符合篩選條件的案例。',
+  copyCsv:'複製最終 CSV',copyDec:'複製審查決定',save:'儲存為核准版本',savedBtn:v=>`已儲存為版本 ${v}`,savedTip:'已儲存；再修改後才能重新儲存。',keep:'保留',delete:'刪除',add:'+ 新增案例',addTitle:'用自己的話描述新的案例；下一版草稿會把它們寫成正式的列',
+  search:'搜尋編號或文字',allSections:'所有區塊',allChanges:'所有變更',anyPrio:'所有優先度',noPrio:'未設定',anyDecision:'所有決定',noMatch:'沒有符合篩選條件的案例。',
   new:'新增',modified:'修改',removed:'移除',unchanged:'未變更',kept:'保留',edited:'已修改',added:'已新增',deleted:'已刪除',
-  cases:'案例',approvedCases:'核准的測試案例',draft:'草稿',noApproved:'尚無核准版本',updates:v=>`核准版本 v${v}`,workCopy:'工作副本',cols:'優先度、規格對應、備註',version:(v,d)=>`版本 ${v} · 核准於 ${d}`,spec:'規格：',
+  cases:'案例',approvedCases:'核准的測試案例',draft:'草稿',noApproved:'尚無核准版本',updates:v=>`核准版本 v${v}`,workCopy:'工作副本',cols:'顯示規格對應與備註',prioTip:'優先度：P1 主流程、會擋住主流程或會花錢、花點數的項目；P2 次要功能與錯誤處理；P3 文案、外觀與少見的邊界情況',version:(v,d)=>`版本 ${v} · 核准於 ${d}`,spec:'規格：',
   foot:'修改與新案例說明會暫存在這個瀏覽器，直到儲存為止。儲存會寫入核准的 CSV、把前一版保留在 history/、重新產生 Excel 與 HTML，並把新案例說明交給 agent 寫進下一版草稿。中文是對照用的翻譯，表格內容以英文為準，請在英文欄位修改。',
   footView:'由 cases.csv 產生的唯讀檢視。',noZh:'這份表格還沒有中文翻譯（draft.zh-Hant.csv），只有介面是中文。',
   stale:'（英文已修改，中文尚未更新）',noteHead:'新案例說明',noteHelp:'用自己的話寫要測什麼，一個或多個案例都可以。儲存或複製審查決定後，agent 會把每個案例放到正確的區塊、補齊各欄，並提出下一版草稿。',
@@ -263,7 +475,7 @@ const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號
   noSave:'請透過 scripts/review.ts 開啟這個頁面才能儲存。',
   qTitle:'給團隊的問題',qOpen:'待回答',qAnswered:'已回答',qHint:'規格不清楚的地方，表格先依假設撰寫。知道答案的請填寫，其他的可以先跳過。',qName:'您的名字',qOpt:'選填',
   qRows:'相關案例：',qAssume:'目前表格的假設：',qPh:'如果您知道答案，請填在這裡',qStOpen:'待回答',qStDone:'已套用',qStWait:'已回答 · 等待 agent 處理',qSaveBtn:'儲存回答',qUnsaved:n=>`${n} 則未儲存`,qNoZh:'這題還沒有中文翻譯。'}};
-let L='en';try{L=window.CASEBOOK?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('casebook-lang')==='zh'?'zh':'en')}catch(e){}
+let L='en';try{L=window.SPEC_AGENT_V2?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('spec-agent-v2-lang')==='zh'?'zh':'en')}catch(e){}
 const T=(k,...a)=>{const v=L==='zh'?I18N.zh[k]:undefined;return typeof v==='function'?v(...a):v??null};
 const secZh=s=>{if(L!=='zh')return s;const r=rows.find(r=>r.cur.Section===s&&ZH[r.cur.ID]);return r?ZH[r.cur.ID].Section||s:s};
 function applyLang(){
@@ -271,16 +483,16 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=T(e.dataset.i)??e.dataset.en});
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
 }
-function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('casebook-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
-addEventListener('casebook-lang',e=>setLang(e.detail));
-if(!window.CASEBOOK){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
+function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
+addEventListener('spec-agent-v2-lang',e=>setLang(e.detail));
+if(!window.SPEC_AGENT_V2){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
 // state: each row keeps its original values, current values, and the decision (keep/delete)
 let rows=D.rows.map((r,i)=>({orig:{...r},cur:{...r},dec:r.Change==='removed'?'delete':'keep',added:false,i}));
 // new-case notes (user, 2026-10-28): + Add case opens a free-text box under the section header instead of a blank row;
 // Save and Copy decisions hand the text to the agent, which writes the rows (section, precondition, spec ref) in a new draft
 let notes=[];
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(REVIEW&&s&&s.rows){rows=s.rows;notes=s.notes||[];}}catch(e){}
-const F={q:'',section:'',change:'',state:''};
+const F={q:'',section:'',change:'',state:'',prio:''};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({rows,notes}))}catch(e){}};
 const liveNotes=()=>notes.filter(n=>n.text.trim());
 const edited=r=>!r.added&&FIELDS.some(f=>(r.cur[f]??'')!==(r.orig[f]??''));
@@ -308,31 +520,41 @@ function md(src){
 // applies them; they do not need the table to be saved, and typing one is kept in this browser until it is saved.
 const QKEY=KEY+':answers';let qEdits={};try{qEdits=JSON.parse(localStorage.getItem(QKEY)||'{}')}catch(e){}
 const qSaved=id=>(D.answers||{})[id];
-const qState=id=>{const a=qSaved(id);return !a?'open':a.status==='done'?'done':'answered'};
+// a question nobody answered but a filed eBug carries to its owner is 'filed' (user, 2026-11-25), not open
+const qBugs=id=>[...new Set([...((D.question_bugs||{})[id]||[]),...(((D.question_settled||{})[id]||{}).codes||[])])];
+// … and one a completed run determined (question-status.json) is 'determined'. Both are settled: they leave the
+// list of questions and sit in the closed 「Settled」 list under it, each with its ticket or how it was determined.
+const qSet=id=>(D.question_settled||{})[id];
+const qState=id=>{const a=qSaved(id);return !a?(qSet(id)&&qSet(id).state==='determined'?'determined':qBugs(id).length?'filed':'open'):a.status==='done'?'done':'answered'};
+const qSettled=id=>['filed','determined'].includes(qState(id));
 function qSplit(t){const i=t.search(/Assumption:/i);let q=i<0?t:t.slice(0,i),a=i<0?'':t.slice(i).replace(/^Assumption:\s*/i,'');
   // the requirement and row ids at the end are shown as row links instead
   a=a.replace(/\s*(?:\(?\bR-\d+[^.]*\)?\.?\s*)+$/,'').replace(/[.;]\s*$/,'');return [q.trim().replace(/[.;]\s*$/,''),a.trim()]}
 function questions(){
   const qs=D.questions||[];if(!qs.length)return;
-  const open=qs.filter(q=>qState(q.id)==='open').length,ans=qs.length-open;
+  const open=qs.filter(q=>qState(q.id)==='open').length,filed=qs.filter(q=>qSettled(q.id)).length,ans=qs.length-open-filed;
   $('#qBox').hidden=false;
-  const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${ans?` · ${ans} answered`:''})</span><span class="qhint">Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.</span>`;
+  const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${filed?` · 已處理 ${filed}`:''}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${filed?` · ${filed} settled`:''}${ans?` · ${ans} answered`:''})</span><span class="qhint">Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.</span>`;
   $('#qSum').innerHTML=`<span class="qsum">${qsumText}</span>`;
   const unsaved=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;
-  let by='';try{by=localStorage.getItem('casebook-q-by')||''}catch(e){}
+  let by='';try{by=localStorage.getItem('spec-agent-v2-q-by')||''}catch(e){}
   const QZ=D.questions_zh||{};
-  $('#qList').innerHTML=`<label class="qname">${T('qName')??'Your name'} <input id="qBy" value="${esc(by)}" placeholder="${T('qOpt')??'optional'}"></label>`+qs.map(q=>{
+  $('#qList').innerHTML=`<label class="qname">${T('qName')??'Your name'} <input id="qBy" value="${esc(by)}" placeholder="${T('qOpt')??'optional'}"></label>`+qs.filter(q=>!qSettled(q.id)).map(q=>{
     const [text,assume]=qSplit(q.text),a=qSaved(q.id),st=qState(q.id),v=qEdits[q.id]!==undefined?qEdits[q.id]:(a?a.answer:'');
     const z=L==='zh'?QZ[q.id]:'',zi=z?z.search(/假設[：:]/):-1,zq=z?(zi<0?z:z.slice(0,zi)).trim():'',za=zi<0?'':z.slice(zi).replace(/^假設[：:]\s*/,'').trim();
     const zhHtml=L!=='zh'?'':z?`<div class="qtext zh">${esc(zq)}</div>${za?`<div class="qassume zh"><b>${T('qAssume')}</b>${esc(za)}</div>`:''}`:`<div class="qassume">${T('qNoZh')}</div>`;
     const rowsHtml=q.rows.length?`<div class="qrows"><span>${(T('qRows')??'Rows:').trim()}</span>${q.rows.map(id=>{const r=find(id),pl=r&&!r.added?pageLinks(id):[];
       return `<span class="qrow"><a class="qcase" href="#${esc(id)}" data-case="${esc(id)}">${esc(id)}</a>${pl.join('')}</span>`}).join('')}</div>`:'';
-    return `<div class="qitem" id="q-${esc(q.id)}"><div class="qhead">${esc(q.id)} <span class="qstate ${st}">${st==='open'?T('qStOpen')??'Open':st==='done'?T('qStDone')??'Applied':T('qStWait')??'Answered · waiting for the agent'}</span></div>
+    return `<div class="qitem" id="q-${esc(q.id)}"><div class="qhead">${esc(q.id)} <span class="qstate ${st}">${st==='open'?T('qStOpen')??'Open':st==='done'?T('qStDone')??'Applied':T('qStWait')??'Answered · waiting for the agent'}</span>${qSet(q.id)?`<span class="qstate answered" title="${esc(qSet(q.id).note)}">${qSet(q.id).state==='filed'?'':qSet(q.id).state==='to-file'?(L==='zh'?'待開單給 PM':'To be filed to PM'):(L==='zh'?'執行未觸及':'Not reached by the run')} · ${esc(qSet(q.id).by)}</span>`:''}</div>
       ${zhHtml}<div class="qtext">${esc(text)}</div>${assume?`<div class="qassume"><b>For now the rows assume:</b> ${esc(assume)}</div>`:''}${rowsHtml}
       <textarea data-qa="${esc(q.id)}" placeholder="${T('qPh')??'Your answer, if you know it'}">${esc(v)}</textarea>
       ${a?`<div class="qmeta">Answered ${esc(a.at.slice(0,16).replace('T',' '))}${a.by?' by '+esc(a.by):''} (${esc(a.platform==='ios'?'iOS':'Android')} page)${a.question!==q.text?' · the question has changed since':''}</div>`:''}${a&&a.resolution?`<div class="qres">${esc(a.resolution)}</div>`:''}</div>`}).join('')+
+    (filed?`<details class="qsettled"><summary>${L==='zh'?`已處理（${filed}）：已開單或已由執行確認`:`Settled (${filed}): filed as an eBug, or determined by a run`}</summary>${qs.filter(q=>qSettled(q.id)).map(q=>{
+      const st=qState(q.id),z=L==='zh'?QZ[q.id]:'',[text]=qSplit(q.text);
+      const how=st==='filed'?`${L==='zh'?'已開單':'Filed as an eBug'} · ${qBugs(q.id).map(c=>`<a href="https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=${encodeURIComponent(c)}" target="_blank" rel="noopener noreferrer">${esc(c)}</a>`).join(', ')}`:`${L==='zh'?'已確認':'Determined'} · ${esc(qSet(q.id).by)}: ${esc(qSet(q.id).note)}`;
+      return `<div class="qdone" id="q-${esc(q.id)}"><b>${esc(q.id)}</b> <span>${esc(z||text)}</span><div class="qres">${how}</div></div>`}).join('')}</details>`:'')+
     `<div class="qfoot"><span class="note" id="qSt">${unsaved?unsaved+' unsaved':''}</span><button class="btn primary" id="qSave"${unsaved&&D.save?'':' disabled'}${D.save?'':' title="Answers can be saved only on the computer running the pages."'}>${T('qSaveBtn')??'Save answers'}</button></div>`;
-  $('#qBy').oninput=e=>{try{localStorage.setItem('casebook-q-by',e.target.value)}catch(x){}};
+  $('#qBy').oninput=e=>{try{localStorage.setItem('spec-agent-v2-q-by',e.target.value)}catch(x){}};
   $('#qList').querySelectorAll('textarea[data-qa]').forEach(t=>t.oninput=()=>{qEdits[t.dataset.qa]=t.value;try{localStorage.setItem(QKEY,JSON.stringify(qEdits))}catch(e){}
     const n=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;$('#qSt').textContent=n?n+' unsaved':'';$('#qSave').disabled=!n||!D.save});
   $('#qSave').onclick=async()=>{
@@ -342,8 +564,8 @@ function questions(){
       D.answers=j.answers;qEdits={};try{localStorage.removeItem(QKEY)}catch(e){}questions();body();toast('Answers saved. Tell the agent they are in; it updates the rows.')}
     catch(e){$('#qSt').textContent='Not saved: '+e.message}};
 }
-function openQuestion(id){const el=document.getElementById('q-'+id);if(!el)return;$('#qBox').open=true;
-  document.querySelectorAll('.qitem.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});el.querySelector('textarea')?.focus({preventScroll:true})}
+function openQuestion(id){const el=document.getElementById('q-'+id);if(!el)return;$('#qBox').open=true;if(el.closest('.qsettled'))el.closest('.qsettled').open=true;
+  document.querySelectorAll('.qitem.hit,.qdone.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});el.querySelector('textarea')?.focus({preventScroll:true})}
 function header(){
   const plat=D.platform==='ios'?'iOS':'Android';
   $('#h').textContent=`${D.title} · ${plat} · ${REVIEW?T('cases')??'Cases':T('approvedCases')??'Approved test cases'}`;
@@ -361,31 +583,48 @@ function header(){
 let wide=false;try{wide=!!localStorage.getItem('cases-wide')}catch(e){}
 function filters(){
   $('#tbl').classList.toggle('slim',!wide);
-  const cnt=(k,v)=>rows.filter(r=>k==='change'?(r.cur.Change||'')===v:state(r)===v).length;
+  const cnt=(k,v)=>rows.filter(r=>k==='change'?(r.cur.Change||'')===v:k==='prio'?(r.cur.Priority||'none')===v:state(r)===v).length;
+  // P1 / P2 / P3 (user, 2026-11-27); 「not set」 only when some row has none
+  const prios=['P1','P2','P3','none'].filter(v=>v!=='none'||cnt('prio','none'));
   const changes=['new','modified','removed','unchanged'].filter(v=>cnt('change',v));
   const states=['kept','edited','added','deleted'];
   let h=`<input type="search" id="q" placeholder="${esc(T('search')??'Search ID or text')}" value="${esc(F.q)}"><select id="sec"><option value="">${T('allSections')??'All sections'} (${rows.length})</option>${sections().map(s=>`<option value="${esc(s)}"${F.section===s?' selected':''}>${esc(secZh(s))}</option>`).join('')}</select>`;
+  // search and section on the first line, the chip groups below (the old trailing divider was stranded)
+  h+=`<span class="brk"></span>`+[['all',T('anyPrio')??'Any priority'],...prios.map(p=>[p,p==='none'?(T('noPrio')??'Not set'):p])].map(([v,l])=>`<button class="chip" data-k="prio" data-v="${v}" aria-pressed="${(F.prio||'all')===v}">${l}${v!=='all'?` <b>${cnt('prio',v)}</b>`:''}</button>`).join('');
   if(changes.length){h+=`<span class="sep"></span>`+[['',T('allChanges')??'All changes'],...changes.map(c=>[c,T(c)??c])].map(([v,l])=>`<button class="chip" data-k="change" data-v="${v}" aria-pressed="${F.change===v}">${l}${v?` <b>${cnt('change',v)}</b>`:''}</button>`).join('')}
   if(REVIEW)h+=`<span class="sep"></span>`+[['',T('anyDecision')??'Any decision'],...states.map(s=>[s,T(s)??s])].map(([v,l])=>`<button class="chip" data-k="state" data-v="${v}" aria-pressed="${F.state===v}">${l}${v?` <b>${cnt('state',v)}</b>`:''}</button>`).join('');
-  h+=`<label class="colsw"><input type="checkbox" id="cols"${wide?' checked':''}> ${T('cols')??'Priority, Spec Ref, Notes'}</label>`;
+  h+=`<label class="colsw"><input type="checkbox" id="cols"${wide?' checked':''}> ${T('cols')??'Show Spec Ref and Notes'}</label>`;
   $('#filters').innerHTML=h;
-  $('#cols').onchange=e=>{wide=e.target.checked;try{localStorage.setItem('cases-wide',wide?'1':'')}catch(x){}$('#tbl').classList.toggle('slim',!wide)};
+  $('#cols').onchange=e=>{wide=e.target.checked;try{localStorage.setItem('cases-wide',wide?'1':'')}catch(x){}$('#tbl').classList.toggle('slim',!wide);body()};
   $('#q').oninput=e=>{F.q=e.target.value;body()};
   $('#sec').onchange=e=>{F.section=e.target.value;body()};
-  $('#filters').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.v;filters();body()});
+  $('#filters').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.k==='prio'&&b.dataset.v==='all'?'':b.dataset.v;filters();body()});
 }
 function visible(r){
   const z=L==='zh'&&ZH[r.cur.ID]?' '+Object.values(ZH[r.cur.ID]).join(' '):'';
   const t=(r.cur.ID+' '+FIELDS.map(f=>r.cur[f]).join(' ')+z).toLowerCase();
-  return (!F.q||t.includes(F.q.toLowerCase()))&&(!F.section||(r.cur.Section||'(no section)')===F.section)&&(!F.change||(r.cur.Change||'')===F.change)&&(!F.state||state(r)===F.state);
+  return (!F.q||t.includes(F.q.toLowerCase()))&&(!F.section||(r.cur.Section||'(no section)')===F.section)&&(!F.change||(r.cur.Change||'')===F.change)&&(!F.state||state(r)===F.state)&&(!F.prio||(r.cur.Priority||'none')===F.prio);
 }
-function cell(r,f){
+function cell(r,f,bare){
   const prev=D.previous[r.cur.ID];
   const was=prev&&r.cur.Change==='modified'&&(prev[f]??'')!==(r.orig[f]??'')?`<div class="was">${esc(prev[f])}</div>`:'';
   const z=L==='zh'&&f!=='Spec Ref'?ZH[r.cur.ID]?.[f]:'';
   const zh=z?`<div class="zh${(r.cur[f]??'')!==(r.orig[f]??'')?' stale':''}" data-stale="${esc(T('stale'))}">${esc(z)}</div>`:'';
   // plain text until clicked (or Enter): one editor at a time, not 3,000 boxes on the page
-  return `<td>${zh}<div class="cv"${REVIEW?` tabindex="0" data-id="${esc(r.cur.ID)}" data-f="${f}"`:''}>${esc(r.cur[f])}</div>${was}</td>`;
+  const inner=`${zh}<div class="cv${f==='Spec Ref'?' refs':''}"${REVIEW?` tabindex="0" data-id="${esc(r.cur.ID)}" data-f="${f}"`:''}>${esc(r.cur[f])}</div>${was}`;
+  return bare?inner:`<td>${inner}</td>`;
+}
+// Spec Ref and Notes: one line under the row; in the read-only view an empty Notes is left out
+function metaRow(r){
+  const parts=[['Spec Ref',T('Spec Ref')??'Spec Ref'],['Notes',T('Notes')??'Notes']].filter(([f])=>REVIEW||(r.cur[f]??'').trim());
+  if(!parts.length)return '';
+  return `<tr class="meta${state(r)==='deleted'?' deleted':''}${r.cur.ID===focusId?' focus':''}" data-meta="${esc(r.cur.ID)}"><td colspan="3"><div class="mline">${parts.map(([f,l])=>`<span>${esc(l)}</span><div>${cell(r,f,true)}</div>`).join('')}</div></td></tr>`;
+}
+// P1 / P2 / P3 beside the ID: a pill to pick from while reviewing, a plain badge in the read-only view
+function prioBadge(r){
+  const p=r.cur.Priority||'',c=`prio ${p?p.toLowerCase():'none'}`,tip=T('prioTip')??'Priority: P1 main flow, blockers and anything that costs money or credits; P2 secondary features and error handling; P3 copy, cosmetic and rare edge cases';
+  return REVIEW?`<select class="${c}" data-id="${esc(r.cur.ID)}" data-f="Priority" aria-label="${esc(T('Priority')??'Priority')}" title="${esc(tip)}">${['','P1','P2','P3'].map(x=>`<option value="${x}"${p===x?' selected':''}>${x||'P?'}</option>`).join('')}</select>`
+    :p?`<span class="${c}" title="${esc(tip)}">${esc(p)}</span>`:'';
 }
 function idCell(r){
   const st=state(r),ch=r.cur.Change;
@@ -398,7 +637,7 @@ function idCell(r){
   const qm=(D.questions||[]).filter(q=>q.rows.includes(r.cur.ID)).map(q=>{const st=qState(q.id);
     return `<a class="qmark ${st}" href="#q-${esc(q.id)}" data-q="${esc(q.id)}" title="${esc(st==='open'?'This row assumes an answer to an open question: read it or answer it':st==='done'?'Answered and applied':'Answered, waiting for the agent')}">${esc(q.id)}${st==='open'?' ?':' ✓'}</a>`}).join(' ');
   const why=(L==='zh'&&ZH[r.cur.ID]?.['Change Reason'])||r.cur['Change Reason'];
-  return `${esc(r.cur.ID)}<div>${badges}</div>${qm?`<div>${qm}</div>`:''}${spec}${why?`<div class="reason">${esc(why)}</div>`:''}`;
+  return `<div class="idl">${esc(r.cur.ID)}${prioBadge(r)}</div><div>${badges}</div>${qm?`<div>${qm}</div>`:''}${spec}${why?`<div class="reason">${esc(why)}</div>`:''}`;
 }
 // the Cov / Prog / Res links of a case, on its row and under each question that names it
 function pageLinks(id){
@@ -407,7 +646,7 @@ function pageLinks(id){
     PAGES.results&&`<a class="spec" href="${esc(PAGES.results)}#case=${encodeURIComponent(id)}" aria-label="Results: what each run found, with screenshots" data-tip="Results: what each run found, with screenshots">Res</a>`].filter(Boolean);
 }
 const find=id=>rows.find(r=>r.cur.ID===id);
-function bindField(el){el.onchange=el.oninput=()=>{const r=find(el.dataset.id);r.cur[el.dataset.f]=el.value;persist();counts();const tr=el.closest('tr');tr.querySelector('td.id').innerHTML=idCell(r);};el.onblur=()=>filters()}
+function bindField(el){el.onchange=el.oninput=()=>{const r=find(el.dataset.id);r.cur[el.dataset.f]=el.value;persist();counts();const td=document.querySelector(`tr[data-row="${CSS.escape(el.dataset.id)}"]>td.id`);if(td){td.innerHTML=idCell(r);td.querySelectorAll('select.prio').forEach(bindField)}};el.onblur=()=>filters()}
 function editCell(d){
   const ta=document.createElement('textarea');ta.dataset.id=d.dataset.id;ta.dataset.f=d.dataset.f;ta.rows=2;ta.value=find(d.dataset.id).cur[d.dataset.f]??'';
   d.replaceWith(ta);bindField(ta);ta.focus();
@@ -418,32 +657,40 @@ function body(){
   for(const s of sections()){
     const rs=rows.filter(r=>(r.cur.Section||'(no section)')===s&&visible(r));
     if(!rs.length)continue;
-    h+=`<tr class="section"><td colspan="8">${esc(secZh(s))}${L==='zh'&&secZh(s)!==s?` <span class="note">${esc(s)}</span>`:''} <span class="note">(${rs.length})</span>${REVIEW?`<button class="add" data-sec="${esc(s)}" title="${esc(T('addTitle')??'Describe new cases in your own words; they become rows in the next draft')}">${T('add')??'+ Add case'}</button>`:''}</td></tr>`;
-    for(const n of notes.filter(n=>n.section===s))h+=`<tr class="newcase"><td colspan="8"><div class="nh"><b>${T('noteHead')??'New case notes'}</b><span>${T('noteHelp')??'Write what to test in your own words, one case or several. After Save or Copy decisions, the agent places each case in the right section, fills in the columns and proposes the next draft.'}</span><button class="add" data-del="${esc(n.id)}">${T('remove')??'Remove'}</button></div><textarea class="big" data-note="${esc(n.id)}" placeholder="${esc(T('notePh')??'e.g. Tap the credit pill while the outline is generating: a leave dialog should appear, and leaving keeps the chat')}">${esc(n.text)}</textarea></td></tr>`;
+    h+=`<tr class="section"><td colspan="5">${esc(secZh(s))}${L==='zh'&&secZh(s)!==s?` <span class="note">${esc(s)}</span>`:''} <span class="note">(${rs.length})</span>${REVIEW?`<button class="add" data-sec="${esc(s)}" title="${esc(T('addTitle')??'Describe new cases in your own words; they become rows in the next draft')}">${T('add')??'+ Add case'}</button>`:''}</td></tr>`;
+    for(const n of notes.filter(n=>n.section===s))h+=`<tr class="newcase"><td colspan="5"><div class="nh"><b>${T('noteHead')??'New case notes'}</b><span>${T('noteHelp')??'Write what to test in your own words, one case or several. After Save or Copy decisions, the agent places each case in the right section, fills in the columns and proposes the next draft.'}</span><button class="add" data-del="${esc(n.id)}">${T('remove')??'Remove'}</button></div><textarea class="big" data-note="${esc(n.id)}" placeholder="${esc(T('notePh')??'e.g. Tap the credit pill while the outline is generating: a leave dialog should appear, and leaving keeps the chat')}">${esc(n.text)}</textarea></td></tr>`;
     for(const r of rs){
       const st=state(r);
-      h+=`<tr data-row="${esc(r.cur.ID)}" class="${st==='deleted'?'deleted':''}${r.cur.ID===focusId?' focus':''}"><td class="id">${idCell(r)}</td>
+      // only drawn while shown: a hidden row under a rowspan pulls the next case's cells sideways
+      const meta=wide?metaRow(r):'',span=meta?' rowspan="2"':'';
+      h+=`<tr data-row="${esc(r.cur.ID)}" class="${st==='deleted'?'deleted':''}${r.cur.ID===focusId?' focus':''}${meta?'':' nometa'}"><td class="id"${span}>${idCell(r)}</td>
       ${cell(r,'Precondition')}${cell(r,'Action')}${cell(r,'Expected Result')}
-      <td><select data-id="${esc(r.cur.ID)}" data-f="Priority" ${REVIEW?'':'disabled'}>${['','P1','P2','P3'].map(p=>`<option${(r.cur.Priority||'')===p?' selected':''}>${p}</option>`).join('')}</select></td>
-      ${cell(r,'Spec Ref')}${cell(r,'Notes')}
-      ${REVIEW?`<td class="dec"><span class="seg"><button class="k" data-id="${esc(r.cur.ID)}" data-d="keep" aria-pressed="${r.dec==='keep'}">${T('keep')??'Keep'}</button><button class="d" data-id="${esc(r.cur.ID)}" data-d="delete" aria-pressed="${r.dec==='delete'}">${T('delete')??'Delete'}</button></span></td>`:''}</tr>`;
+      ${REVIEW?`<td class="dec"${span}><span class="seg"><button class="k" data-id="${esc(r.cur.ID)}" data-d="keep" aria-pressed="${r.dec==='keep'}">${T('keep')??'Keep'}</button><button class="d" data-id="${esc(r.cur.ID)}" data-d="delete" aria-pressed="${r.dec==='delete'}">${T('delete')??'Delete'}</button></span></td>`:''}</tr>${meta}`;
     }
   }
-  tb.innerHTML=h||`<tr><td colspan="8" class="note">${T('noMatch')??'No cases match these filters.'}</td></tr>`;
+  tb.innerHTML=h||`<tr><td colspan="5" class="note">${T('noMatch')??'No cases match these filters.'}</td></tr>`;
   tb.querySelectorAll('textarea[data-note]').forEach(el=>el.oninput=()=>{notes.find(n=>n.id===el.dataset.note).text=el.value;persist();counts()});
   tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const n=notes.find(n=>n.id===b.dataset.del);if(n.text.trim()&&!confirm(T('removeConfirm')??'Remove this note and its text?'))return;notes=notes.filter(x=>x!==n);persist();body();counts()});
-  tb.querySelectorAll('select').forEach(el=>{if(REVIEW)bindField(el)});
+  tb.querySelectorAll('select.prio').forEach(el=>bindField(el));
   tb.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{find(b.dataset.id).dec=b.dataset.d;persist();filters();body();counts()});
   // + Add case: focus the section's empty note, else open a new one
   tb.querySelectorAll('.add[data-sec]').forEach(b=>b.onclick=()=>{const sec=b.dataset.sec;let n=notes.find(n=>n.section===sec&&!n.text.trim());
     if(!n){n={id:'N'+Date.now().toString(36),section:sec,text:'',at:new Date().toISOString()};notes.push(n);persist();body();}
     setTimeout(()=>tb.querySelector(`textarea[data-note="${n.id}"]`)?.focus(),0)});
 }
+// After a Save (or on reopening a draft that is already the approved version) the button stays off until something
+// changes again, and says which version it saved (user, 2026-11-12).
+let savedSig=null,savedVer=D.saved_from_draft?D.version:null;
+const sig=()=>JSON.stringify([finalRows(),liveNotes()]);
 function saveState(){
   if(!REVIEW||!D.save)return;
+  const untouched=rows.every(r=>state(r)==='kept')&&!liveNotes().length;
   // a working copy of the approved table: nothing to save until something changed (a real draft can be approved as it is)
-  const none=/^edit-/.test(D.draft)&&rows.every(r=>state(r)==='kept')&&!liveNotes().length;
-  $('#save').disabled=none;$('#save').title=none?'Nothing has changed yet':'';
+  const none=/^edit-/.test(D.draft)&&untouched;
+  const saved=savedVer!=null&&(savedSig!=null?sig()===savedSig:untouched);
+  const b=$('#save');b.disabled=none||saved;
+  b.textContent=saved?(T('savedBtn',savedVer)??`Saved as version ${savedVer}`):(T('save')??'Save as approved table');
+  b.title=saved?(T('savedTip')??'Saved. Change something to save again.'):none?'Nothing has changed yet':'';
 }
 function counts(){
   saveState();
@@ -488,7 +735,7 @@ $('#save').onclick=async()=>{
   try{const res=await fetch('save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rows:finalRows(),decisions:decisions(),summary:decisionText(),notes:liveNotes()})});
     const j=await res.json();if(!res.ok)throw new Error(j.error||res.statusText);
     try{localStorage.removeItem(KEY)}catch(e){}
-    const nn=liveNotes().length;notes=[];body();counts();
+    const nn=liveNotes().length;notes=[];body();savedVer=j.version;savedSig=sig();counts();
     toast((T('saved',j.version,j.cases,j.csv)??`Saved as approved version ${j.version}: ${j.cases} cases. ${j.csv}`)+(nn?T('savedNotes',nn,j.notes_file)??` · ${nn} new-case note${nn>1?'s':''} saved to ${j.notes_file}: ask the agent to turn them into the next draft.`:''));
   }catch(e){toast((T('saveFail')??'Save failed: ')+e.message)}finally{$('#save').disabled=false;saveState()}
 };
@@ -496,7 +743,7 @@ $('#save').onclick=async()=>{
 let focusId='';
 function focusRow(){
   const id=decodeURIComponent(location.hash.slice(1));const r=rows.find(x=>x.cur.ID===id);if(!r)return;
-  focusId=id;if(!visible(r)){F.q='';F.section='';F.change='';F.state='';filters()}body();
+  focusId=id;if(!visible(r)){F.q='';F.section='';F.change='';F.state='';F.prio='';filters()}body();
   document.querySelector(`tr[data-row="${CSS.escape(id)}"]`)?.scrollIntoView({block:'center'});
 }
 addEventListener('hashchange',focusRow);
@@ -514,6 +761,8 @@ document.addEventListener('click',e=>{const m=e.target.closest?.('a.qmark');if(!
 document.addEventListener('click',e=>{const a=e.target.closest?.('a.qcase');if(!a)return;e.preventDefault();
   if(location.hash!=='#'+a.dataset.case)history.pushState(null,'','#'+encodeURIComponent(a.dataset.case));focusRow()});
 applyLang();header();questions();filters();body();counts();focusRow();if(/^#q-Q-\d+$/.test(location.hash))openQuestion(location.hash.slice(3));
+// #questions (the Dashboard's Questions figure): the panel opened and in view
+if(location.hash==='#questions'&&!$('#qBox').hidden){$('#qBox').open=true;$('#qBox').scrollIntoView({block:'start'})}
 </script>
 </body>
 </html>

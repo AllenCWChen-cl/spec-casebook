@@ -1,0 +1,416 @@
+{
+ "arrows": [
+  {
+   "arrow": "1427-46261",
+   "node": "1427-46261",
+   "edge": "ds-alt-exception: Reel Creator / iOS / Preview · credits 不 (automatic) → Reel Creator / iOS / Credit page / Dark",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1427-46898",
+   "node": "1427-46898",
+   "edge": "ds-alt-exception: Reel Creator / iOS / Recent Task · Proce · 「Reel Creator」 → Reel Creator / iOS / Launcher · 完成通知 / D",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1427-46902",
+   "node": "1427-46902",
+   "edge": "ds-alt-exception: Reel Creator / iOS / Launcher · 完成通知 / D · 「View」 → Reel Creator / iOS / Result（從通知進入）/ Dark",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-41326",
+   "node": "1423-41326",
+   "edge": "ds-alt-exception: Reel Creator / iOS / Result · 回饋入口 / Dar · Nav/Top/Feature → Reel Creator / iOS / Send Feedback / Dar",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-39355",
+   "node": "1423-39355",
+   "edge": "ds-main-flow: Reel Creator / iOS / Launcher / Dark · round/ic_cinematic_reel_creator → Reel Creator / iOS / Demo（第一次進入）/ Dark",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-39429",
+   "node": "1423-39429",
+   "edge": "ds-main-flow: Reel Creator / iOS / Demo（第一次進入）/ Dark · round/ic_xmark → Reel Creator / iOS / Home (theme shelf) ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-39491",
+   "node": "1423-39491",
+   "edge": "ds-main-flow: Reel Creator / iOS / Home (theme shelf)  (automatic) → Reel Creator / iOS / Template Preview · ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-39567",
+   "node": "1423-39567",
+   "edge": "ds-main-flow: Reel Creator / iOS / Template Preview ·  (automatic) → Reel Creator / iOS / Template Preview / ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-40476",
+   "node": "1423-40476",
+   "edge": "ds-main-flow: Reel Creator / iOS / Recent Task · Proce (automatic) → Reel Creator / iOS / Recent Task · Done ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-41318",
+   "node": "1423-41318",
+   "edge": "ds-main-flow: Reel Creator / iOS / Template Preview /  · 「Use」 → Reel Creator / iOS / Add Media · 2-10 Ph",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-41320",
+   "node": "1423-41320",
+   "edge": "ds-main-flow: Reel Creator / iOS / Add Media · 2-10 Ph · 「Next」 → Reel Creator / iOS / Preview · 2-10 Phot",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-41322",
+   "node": "1423-41322",
+   "edge": "ds-main-flow: Reel Creator / iOS / Preview · 2-10 Phot · 「Generate」 → Reel Creator / iOS / Recent Task · Proce",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-41324",
+   "node": "1423-41324",
+   "edge": "ds-main-flow: Reel Creator / iOS / Recent Task · Done  · 「View」 → Reel Creator / iOS / Result / Dark",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1425-39744",
+   "node": "1425-39744",
+   "edge": "ds-add-media: Reel Creator / iOS / Add Media · 2-10 Ph · Media Room/Thumb → Reel Creator / iOS / Add Media · 2-10 Ph",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1425-40419",
+   "node": "1425-40419",
+   "edge": "ds-add-media: Reel Creator / iOS / Add Media · 2-10 Ph (automatic) → Reel Creator / iOS / Add Media · 2-10 Ph",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1428-109639",
+   "node": "1428-109639",
+   "edge": "ds-add-media: Reel Creator / iOS / Add Media · 2-10 Ph (automatic) → Reel Creator / iOS / Add Media · 2-10 Ph",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1425-42536",
+   "node": "1425-42536",
+   "edge": "ds-add-media: Reel Creator / iOS / Add Media · Photos  · 「00:05」 → Reel Creator / iOS / Add Media · Photos ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1427-42653",
+   "node": "1427-42653",
+   "edge": "ds-preview: Reel Creator / iOS / Preview · 2-10 Phot · round/ic_xmark → Reel Creator / iOS / Preview · 2-10 Phot",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1427-43069",
+   "node": "1427-43069",
+   "edge": "ds-preview: Reel Creator / iOS / Preview · Photos &  · 「English」 → Reel Creator / iOS / Preview · Photos & ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1427-43073",
+   "node": "1427-43073",
+   "edge": "ds-preview: Reel Creator / iOS / Preview · Photos &  · 「9:16」 → Reel Creator / iOS / Preview · Photos & ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1427-46906",
+   "node": "1427-46906",
+   "edge": "ds-preview: Reel Creator / iOS / Preview · 2-10 Phot (automatic) → Reel Creator / iOS / Preview · 2-10 Phot",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38211",
+   "node": "1423-38211",
+   "edge": "ds-routing-logic: node / Launcher / AI Magic (automatic) → 1423:38162 node / 第一次進入？ 「第一次進入？」",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38212",
+   "node": "1423-38212",
+   "edge": "ds-routing-logic: ? → 1423:38164 node / Demo page 「Demo page」",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38214",
+   "node": "1423-38214",
+   "edge": "ds-routing-logic: ? → node / 首頁 · 主題 shelf",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38215",
+   "node": "1423-38215",
+   "edge": "ds-routing-logic: ? → node / 首頁 · 主題 shelf",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38217",
+   "node": "1423-38217",
+   "edge": "ds-routing-logic: node / 首頁 · 主題 shelf (automatic) → node / Template 預覽",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38218",
+   "node": "1423-38218",
+   "edge": "ds-routing-logic: node / Template 預覽 (automatic) → node / Template 類型？",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38220",
+   "node": "1423-38220",
+   "edge": "ds-routing-logic: node / Template 類型？ (automatic) → node / Add Media · 1 Photo",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38222",
+   "node": "1423-38222",
+   "edge": "ds-routing-logic: node / Template 類型？ (automatic) → node / Add Media · 2-10 Photos",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38224",
+   "node": "1423-38224",
+   "edge": "ds-routing-logic: node / Template 類型？ (automatic) → node / Add Media · Photos & Videos",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38226",
+   "node": "1423-38226",
+   "edge": "ds-routing-logic: node / Add Media · Photos & Videos (automatic) → node / 預覽頁",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38227",
+   "node": "1423-38227",
+   "edge": "ds-routing-logic: node / 預覽頁 (automatic) → node / 達到 template 最少數量？",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38229",
+   "node": "1423-38229",
+   "edge": "ds-routing-logic: node / 達到 template 最少數量？ (automatic) → node / Generate disable",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38231",
+   "node": "1423-38231",
+   "edge": "ds-routing-logic: node / 達到 template 最少數量？ (automatic) → 1423:38194 node / credits 足夠？ 「credits 足夠？」",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38233",
+   "node": "1423-38233",
+   "edge": "ds-routing-logic: ? → 1423:38196 node / Credit 頁 「Credit 頁」",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38235",
+   "node": "1423-38235",
+   "edge": "ds-routing-logic: ? → node / Recent Task · Processing",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38237",
+   "node": "1423-38237",
+   "edge": "ds-routing-logic: node / Recent Task · Processing (automatic) → 1423:38202 node / 生成成功？ 「生成成功？」",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38238",
+   "node": "1423-38238",
+   "edge": "ds-routing-logic: ? → 1423:38204 node / View → 結果頁 「View → 結果頁」",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38240",
+   "node": "1423-38240",
+   "edge": "ds-routing-logic: ? → node / Retry / View Details",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1423-38242",
+   "node": "1423-38242",
+   "edge": "ds-routing-logic: ? → 1423:38209 node / Recent Task 「Recent Task」",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1424-37026",
+   "node": "1424-37026",
+   "edge": "ds-template-preview: Reel Creator / iOS / Template Preview ·  (automatic) → Reel Creator / iOS / Template Preview · ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1424-37102",
+   "node": "1424-37102",
+   "edge": "ds-template-preview: Reel Creator / iOS / Template Preview ·  (automatic) → Reel Creator / iOS / Template Preview · ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1424-37106",
+   "node": "1424-37106",
+   "edge": "ds-template-preview: Reel Creator / iOS / Template Preview ·  (automatic) → Reel Creator / iOS / Template Preview · ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1424-37531",
+   "node": "1424-37531",
+   "edge": "ds-template-preview: Reel Creator / iOS / Template Preview ·  · 「?」 (beside the 「182」 pill) → note · Demo（點 ? 開啟）",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1553-270",
+   "node": "1553-270",
+   "edge": "ds-template-preview: Reel Creator / iOS / Template Preview ·  (automatic) → Reel Creator / iOS / Template Preview · ",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1008-3924",
+   "node": "1008-3924",
+   "edge": "pm-entry: Launcher_Home (automatic) → Reel Creator_Demo",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1008-3925",
+   "node": "1008-3925",
+   "edge": "pm-entry: AI Magic 「Reel Creator」 card (tail in the gap beside it) → Reel Creator_Demo",
+   "expected": "",
+   "source": "figma-inventory",
+   "flow": true
+  },
+  {
+   "arrow": "1008-3926",
+   "node": "1008-3926",
+   "edge": "pm-home-task: Demo ✕ / tap outside (tail in the gap) → Reel Creator_Home (theme shelf)",
+   "expected": "",
+   "source": "figma-inventory",
+   "flow": true
+  },
+  {
+   "arrow": "1008-3928",
+   "node": "1008-3928",
+   "edge": "pm-home-task: Home photo template card (tail in the gap) → Reel Creator_Template Preview (photos)",
+   "expected": "",
+   "source": "figma-inventory",
+   "flow": true
+  },
+  {
+   "arrow": "1008-3939",
+   "node": "1008-3939",
+   "edge": "pm-home-task: Recent Task finished task (tail in the gap) → Reel Creator_Result",
+   "expected": "",
+   "source": "figma-inventory",
+   "flow": true
+  },
+  {
+   "arrow": "1008-3930",
+   "node": "1008-3930",
+   "edge": "pm-home-task: Home photos & videos template card (tail in the gap) → Reel Creator_Template Preview (photos & videos)",
+   "expected": "",
+   "source": "figma-inventory",
+   "flow": true
+  },
+  {
+   "arrow": "1008-3931",
+   "node": "1008-3931",
+   "edge": "pm-template-preview: Reel Creator_Template Preview (photos) (automatic) → Add Media_Photos template",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1008-3932",
+   "node": "1008-3932",
+   "edge": "pm-template-preview: Reel Creator_Template Preview (photos &  (automatic) → Add Media_Photos & videos template",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1008-3933",
+   "node": "1008-3933",
+   "edge": "pm-add-media: Add Media_Photos template · thumb_media → Reel Creator_Preview (photos)",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1008-3934",
+   "node": "1008-3934",
+   "edge": "pm-add-media: Add Media_Photos & videos template · thumb_media → Reel Creator_Preview (photos & videos)",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1008-3935",
+   "node": "1008-3935",
+   "edge": "pm-preview: Reel Creator_Preview (photos) (automatic) → Add Media_Photos template",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1008-3937",
+   "node": "1008-3937",
+   "edge": "pm-preview: Reel Creator_Preview (photos & videos) (automatic) → Add Media_Photos & videos template",
+   "expected": "",
+   "source": "figma-inventory"
+  },
+  {
+   "arrow": "1049-3419",
+   "node": "1049-3419",
+   "edge": "pm-preview-language: Reel Creator_Preview (photos & videos) (automatic) → Reel Creator_Preview · Language sheet",
+   "expected": "",
+   "source": "figma-inventory"
+  }
+ ],
+ "count": 58
+}

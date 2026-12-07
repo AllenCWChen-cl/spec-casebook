@@ -1,10 +1,10 @@
 # Cinematic Reel Creator (Recommendation page) (Android) — eBug drafts, MUI run (table v5), PDR-A 16.9.0 build 2611251
 
-**Source:** pdr-spec-casebook run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-30-mui/` — MUI phase of draft `drafts/20261126-111221` (table v5, TC-076), 2026-11-30, APK read only (no phone, no credits): PowerDirector 16.9.0 build 2611251 (`~/.casebook/android/apks/2611251/`). TC-076 read the feature's 2 strings and 6 quoted shared strings × 26 languages (`mui-strings.ts`), plus the photo tips sheet's shared headings and button from the same `aapt2` dump. Tally: 1 Fail (TC-076).
+**Source:** pdr-spec-agent-v2 run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-30-mui/` — MUI phase of draft `drafts/20261126-111221` (table v5, TC-076), 2026-11-30, APK read only (no phone, no credits): PowerDirector 16.9.0 build 2611251 (`~/.spec-agent-v2/android/apks/2611251/`). TC-076 read the feature's 2 strings and 6 quoted shared strings × 26 languages (`mui-strings.ts`), plus the photo tips sheet's shared headings and button from the same `aapt2` dump. Tally: 1 Fail (TC-076).
 
 **Status:** nothing filed, uploaded or commented. No entry is drafted: both findings of TC-076 are already on Android tickets.
 
-Rules: spec-casebook `ebugs.md` step 1, `references/mui.md` §4 and the casebook overlay. There is no translation sheet (`mui.json` sheet null, REQ-002), so translations were judged by the run; doubtful ones are listed below for your call (File or Fine as is), not drafted.
+Rules: spec-agent-v2 `ebugs.md` step 1, `references/mui.md` §4 and the spec agent v2 overlay. There is no translation sheet (`mui.json` sheet null, REQ-002), so translations were judged by the run; doubtful ones are listed below for your call (File or Fine as is), not drafted.
 
 **What is drafted:** 0 entries. 2 findings cited (dedupe.txt), 6 translation doubts wait for your call.
 

@@ -2,9 +2,9 @@
   "feature": "pdr/video-enhance",
   "platform": "ios",
   "title": "Video Enhance",
-  "version": 12,
-  "approved_at": "2026-11-26T08:11:23.904Z",
-  "draft": "20261126-170000",
+  "version": 13,
+  "approved_at": "2026-12-03T09:27:57.784Z",
+  "draft": "edit-20261203-172757",
   "spec_folder": "specs/2026-11-03",
   "spec_files": [],
   "spec_set_sha256": "c1d60aed2d699df6196069d8a0db670b4ca14529f0d3efaa4923aec852188bfe",
@@ -114,6 +114,15 @@
       "approved_at": "2026-11-26T08:11:23.904Z",
       "spec_set_sha256": "c1d60aed2d699df6196069d8a0db670b4ca14529f0d3efaa4923aec852188bfe",
       "draft": "20261126-170000",
+      "cases": 259,
+      "csv": "history/v12.csv",
+      "requirements": "history/v12-requirements.md"
+    },
+    {
+      "version": 13,
+      "approved_at": "2026-12-03T09:27:57.784Z",
+      "spec_set_sha256": "c1d60aed2d699df6196069d8a0db670b4ca14529f0d3efaa4923aec852188bfe",
+      "draft": "edit-20261203-172757",
       "cases": 259,
       "csv": "cases.csv",
       "requirements": "requirements.md"

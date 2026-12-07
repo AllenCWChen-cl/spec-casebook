@@ -26,7 +26,8 @@
 // (figma-source.ts) kept as a choice the user can ask for (user, 2026-11-11).
 // Token (never written to the repo or a log): FIGMA_TOKEN, else the macOS keychain item
 // `com.cyberlink.figma-retrieval` (security add-generic-password -a "$USER" -s com.cyberlink.figma-retrieval -w),
-// else ~/.casebook/figma-token. Folder: specs/<set>/extracted/figma-source/design/rest/ (git-ignored, local only).
+// else ~/.spec-agent-v2/figma-token. Folder: specs/<set>/extracted/figma-source/design/rest/ (git-ignored, local only).
+import { STATE_HOME } from './lib/legacy-names.ts';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, appendFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
@@ -57,7 +58,7 @@ if (scope.file && scope.file !== fileKey) { console.error(`scope.json is for fil
 const rel = (p: string) => p.slice(ROOT.length + 1);
 const dash = (id: string) => id.replace(/[:;/]/g, '-');
 const r2 = (n: number) => Math.round(n * 100) / 100;
-const extrasDesc = 'casebook figma-rest design extras';
+const extrasDesc = 'spec agent v2 figma-rest design extras';
 let summary_extras: any = null;
 
 if (cmd === 'list') await list();
@@ -74,9 +75,9 @@ function token(): string {
   if (process.env.FIGMA_TOKEN) return process.env.FIGMA_TOKEN.trim();
   const k = spawnSync('security', ['find-generic-password', '-a', process.env.USER ?? '', '-s', 'com.cyberlink.figma-retrieval', '-w'], { encoding: 'utf8' });
   if (k.status === 0 && k.stdout.trim()) return k.stdout.trim();
-  const f = join(process.env.HOME ?? '', '.casebook', 'figma-token');
+  const f = join(STATE_HOME, 'figma-token');
   if (existsSync(f)) return readFileSync(f, 'utf8').trim();
-  console.error('No Figma token: set FIGMA_TOKEN, or add the keychain item com.cyberlink.figma-retrieval, or write ~/.casebook/figma-token (chmod 600)');
+  console.error('No Figma token: set FIGMA_TOKEN, or add the keychain item com.cyberlink.figma-retrieval, or write ~/.spec-agent-v2/figma-token (chmod 600)');
   process.exit(2);
 }
 // writes a reply to a file (never to the console) and logs the call
@@ -176,7 +177,7 @@ function publish() {
 
 // ---- images: board images for boards whose shared image is not current ---------------------------------------------
 // The shared image rule of figma-source.ts (one 1 px = 1 pt image per board in extracted/figma/, shots.json): current
-// when shots.json gives it this fingerprint, or the casebook keeps it and the board did not change since. Others are
+// when shots.json gives it this fingerprint, or the spec agent v2 keeps it and the board did not change since. Others are
 // rendered with ONE REST image call; an image Figma scaled down (very large boards) is left for get_screenshot (MCP).
 // Both are listed in figma-source/design/calls/todo.json, which `figma-source.ts crop design` uses (shrink, record, crop).
 async function images() {
@@ -187,7 +188,7 @@ async function images() {
   const changed = new Set<string>(existsSync(join(src, 'source.json')) ? read(join(src, 'source.json')).changed ?? [] : []);
   const slug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'board';
   const shared = (id: string) => Object.entries(shots).find(([, v]) => v.board === id && !v.box && !v.tiles);
-  // figma-source.ts coveringShot: a current image the casebook cut from a larger 1:1 render holding the whole board is
+  // figma-source.ts coveringShot: a current image the spec agent v2 cut from a larger 1:1 render holding the whole board is
   // used as it is. REST renders only the node, never what is drawn over it (arrows, notes on the page: REQ-078), so such
   // an image is never rendered again here (2026-11-12, video-enhance: two boards lost their notes and arrows)
   const pngW = (p: string) => readFileSync(p).readUInt32BE(16);
@@ -203,11 +204,11 @@ async function images() {
     const current = !!e && existsSync(file!) && (e[1].source_hash ? e[1].source_hash === b.hash : !!e[1].hash && cb[b.id]?.hash === e[1].hash && !changed.has(b.id));
     if (current) continue;
     const board = read(join(restOut, `${dash(b.id)}.json`)).board, max = Math.ceil(Math.max(...(board.render ?? board.box).slice(2)));
-    // a board this read found changed is newer than any casebook image of it (2026-11-12, batch-editing: 6 redrawn
+    // a board this read found changed is newer than any spec agent v2 image of it (2026-11-12, batch-editing: 6 redrawn
     // boards were about to be cropped from images taken before the redraw)
     if (!changed.has(b.id) && covering(board.box)) { covered.push(b.id); continue; }
-    // something is drawn over the board (the casebook's change check fingerprints it): a REST image would miss it, so the
-    // casebook re-captures it from its holder (figma-check.ts prints the get_screenshot and --shot commands)
+    // something is drawn over the board (the spec agent v2's change check fingerprints it): a REST image would miss it, so the
+    // spec agent v2 re-captures it from its holder (figma-check.ts prints the get_screenshot and --shot commands)
     if (cb[b.id]?.overlay) { drawnOver.push({ nodeId: b.id, holder: cb[b.id].holder || null, box: cb[b.id].box ?? null }); continue; }
     const free = (n: string) => !(shots[n] && (shots[n].board !== b.id || shots[n].box || shots[n].tiles)) && !taken.has(n);
     const name = e?.[0] ?? (free(`${slug(b.name)}.png`) ? `${slug(b.name)}.png` : `${slug(b.name)}-${dash(b.id)}.png`);
@@ -215,7 +216,7 @@ async function images() {
     want.push({ nodeId: b.id, maxDimension: max, fingerprint: b.hash, save_to: rel(join(shotDir, name)) });
   }
   const todoP = join(src, 'calls', 'todo.json');
-  const kept = (covered.length ? `; ${covered.length} board(s) cropped from the casebook's current image of what holds them (with what is drawn over them): ${covered.join(', ')}` : '') +
+  const kept = (covered.length ? `; ${covered.length} board(s) cropped from the spec agent v2's current image of what holds them (with what is drawn over them): ${covered.join(', ')}` : '') +
     (drawnOver.length ? `\n${drawnOver.length} board(s) have marks drawn over them and no current image, which a REST render would leave out: ` +
       `${drawnOver.map(d => d.nodeId).join(', ')}; run \`node scripts/figma-check.ts ${feature} ${set}\` and take the re-captures it prints` : '');
   if (!want.length) { console.log(`every board image is current: nothing to render${kept}`); writeJson(todoP, { server: 'figma-design', fileKey, scale: 1, route: 'rest', chunk_calls: [], covered_shots: covered, drawn_over: drawnOver, screenshots: [] }); return; }

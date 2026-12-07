@@ -7,7 +7,7 @@ The section's Video and Video · 編輯模式 boards (1794:3214, 1794:3217) are 
 task cards live and how edit mode looks, with cards drawn before the model tag existed.
 Model names come from the Android picker as seen on a Free account (KP-082); the rows quote the picker's name.
 
-Draft 20261126-100000 [Req: REQ-002]: the MUI section (spec-casebook references/mui.md). PowerDirector features are tested in the
+Draft 20261126-100000 [Req: REQ-002]: the MUI section (spec-agent-v2 references/mui.md). PowerDirector features are tested in the
 26 languages of `library/pdr/product.json` › `mui` besides English; there is no translation sheet, so the run judges
 the translations and doubtful ones go to the eBug review. Android reads the feature names and the notice from the build's APK (one row, no phone); the phone walks one row for each language for truncation and for the short shared labels the APK read cannot attribute yet.
 The MUI rows are their own phase, never part of a full run. New: R-080, R-081; 27 rows, TC-047 – TC-073.

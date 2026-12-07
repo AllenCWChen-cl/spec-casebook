@@ -13,4 +13,4 @@ wait 2
 tap 540 605
 wait 1
 type woman portrait
-# Enter (search) is sent with adb: adb -s $CASEBOOK_SERIAL shell input keyevent 66, then: do pick-pexels-portrait-2.steps
+# Enter (search) is sent with adb: adb -s $SPEC_AGENT_V2_SERIAL shell input keyevent 66, then: do pick-pexels-portrait-2.steps

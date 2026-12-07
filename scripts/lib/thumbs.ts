@@ -1,13 +1,14 @@
 // Small JPEG copies of run screenshots for the live pages (Results shows them 220 px high; the original PNGs are
 // 0.5–3 MB each). Made with macOS `sips` (as device.ts and coverage-page.ts already do) a few at a time, kept in
-// node_modules/.cache/casebook-thumbs/ (git-ignored) under the source's path, size and mtime, so a re-captured
+// node_modules/.cache/spec-agent-v2-thumbs/ (git-ignored) under the source's path, size and mtime, so a re-captured
 // screenshot gets a new copy. Where sips is missing or fails, thumbnail() gives null and the caller sends the original.
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { adoptOldCache } from './legacy-names.ts';
 import { existsSync, mkdirSync, statSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const THUMB_DIR = join(import.meta.dirname, '..', '..', 'node_modules', '.cache', 'casebook-thumbs');
+export const THUMB_DIR = adoptOldCache(join(import.meta.dirname, '..', '..', 'node_modules', '.cache', 'spec-agent-v2-thumbs'));
 const dir = THUMB_DIR;
 const MAX = 480;   // longest side in px: a 220 px high image on a 2× screen
 const running = new Map<string, Promise<string | null>>(), queue: (() => void)[] = [];

@@ -1,12 +1,13 @@
 // What device.ts (iOS, WebDriverAgent) and device-android.ts (UiAutomator2) share: settings, time stamps, the W3C
 // WebDriver client for the run's stored session, and the `do` recipe runner. Platform behaviour stays in each script.
+import './legacy-names.ts';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // device.ts exit code for a phone the agent cannot fix (locked, unplugged, untrusted certificate).
 export const BLOCKER = 75;
-// Settings come from CASEBOOK_<name>; the older PDR_<name> spellings still work.
-export const env = (k: string, old = k) => process.env[`CASEBOOK_${k}`] ?? process.env[`PDR_${old}`];
+// Settings come from SPEC_AGENT_V2_<name>; the older PDR_<name> spellings still work.
+export const env = (k: string, old = k) => process.env[`SPEC_AGENT_V2_${k}`] ?? process.env[`PDR_${old}`];
 export const stamp = () => { const d = new Date(), p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
 export const sleep = (sec: number) => new Promise(r => setTimeout(r, sec * 1000));
@@ -23,10 +24,10 @@ export function logActivity(runDir: string, cmd: string, args: string[]) {
 // element it pressed or found as the page source had it (resource-id, text, content-desc, class, frame; `of` / `index`
 // when several elements share the id; `label` = the first text inside an element that has none; `click` = the clickable
 // element around a tapped spot). activity.log keeps only the first 80 characters and no element. Recording never fails
-// a command; CASEBOOK_NO_ACTION_LOG=1 turns it off.
+// a command; SPEC_AGENT_V2_NO_ACTION_LOG=1 turns it off.
 export type ActionEl = { id?: string; text?: string; desc?: string; cls?: string; box?: number[]; of?: number; index?: number; label?: string; flags?: string; click?: ActionEl };
 export function logAction(runDir: string, cmd: string, args: string[], el?: ActionEl, note?: string) {
-  if (process.env.CASEBOOK_NO_ACTION_LOG) return;
+  if (process.env.SPEC_AGENT_V2_NO_ACTION_LOG) return;
   try {
     let kase = ''; try { kase = readFileSync(join(runDir, '.case'), 'utf8').trim(); } catch {}
     const trim = (e?: ActionEl): ActionEl | undefined => e && Object.fromEntries(Object.entries(e).filter(([, v]) => v !== '' && v !== undefined).map(([k, v]) => [k, k === 'click' ? trim(v as ActionEl) : v]));

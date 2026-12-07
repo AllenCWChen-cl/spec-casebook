@@ -1,0 +1,174 @@
+{
+  "Q-1": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "The Demo opens at the first entry only, per app data: first entry after each pm clear showed it (TC-001, TC-003, TC-126), later entries and a relaunch go straight to the Home (TC-004). Design version; the PM's every-entry Demo did not ship."
+  },
+  "Q-2": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "No label rows: the Demo has only ✕, 「What is Reel Creator?」, 「Pick a template, add your media, and AI turns it into a reel.」 and the video (TC-002); the Home cards carry no input label (TC-005). Design version."
+  },
+  "Q-3": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Design strings: 「Photos & Videos」 on the template preview and preview page, 「Use」 as the CTA, no label on the Home cards (TC-005, TC-013)."
+  },
+  "Q-4": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Stage CMS, 2612041: themes Trending, Year-End Recap, Cinematic, Transitions, Daily, Sport (TC-005); 20 photos & videos templates (Trending 6, Year-End Recap 5, Daily 6, Sport 3), every one 40 files / 05:00 with a 10-file minimum and ◆70; Cinematic and Transitions are photo templates (TC-039). No template with other limits exists, so TC-039 stays Blocked test-data."
+  },
+  "Q-5": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Offline the Home shows the cached shelf with card pictures and a playable preview; the credit pill reads 「--」 and only a relaunch restores it (TC-007 Pass, O-2)."
+  },
+  "Q-6": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Partly determined: 「?」 opens the Demo, the history icon opens Recent Task, the pill opens My Credits, the volume icon mutes and the mute carries over, the camera / sort / album controls are Media Room's, ‹ on Add Media returns to the template preview (TC-008, TC-017, TC-041, TC-042). Not reached: ‹ on the credit page (TC-066, balance above the price), Recent Task's 「Select」 and home icon, ‹ on the result page and Recent Task after Generate (Generate fails, ISS-RCO-01)."
+  },
+  "Q-7": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Past either end of a theme row the preview stays on that template (TC-014); the timeline drag shows the handle's frame with no visible lag (TC-016)."
+  },
+  "Q-8": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Picks are numbered as in Media Room, one sequence across photos and videos, renumbered on deselect (TC-026, TC-028); the numbers are single digits 「1」, not the Design's 「01」 (TC-025): left to the design check."
+  },
+  "Q-9": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Design: below the minimum 「Next」 looks dimmed but answers with the toast 「At least 10 files are required.」 and stays (TC-025, TC-029). At 0 picks there is no 「Next」 at all (ISS-RCO-04)."
+  },
+  "Q-10": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "codes": [],
+    "note": "Drafted to PM as ISS-RCO-06 (ebugs/2026-12-04-r1), not filed yet: waits for the reviewer. Stock sources 「gettyimages | iStock」 and 「Premium」 show on the Video and Photo tabs, not on 「All」 (TC-024): filed as a defect against both specs; whether stock belongs on 「All」 is for PM in the same ticket."
+  },
+  "Q-11": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "codes": [],
+    "note": "Drafted to PM as ISS-RCO-10 (ebugs/2026-12-04-r1), not filed yet: waits for the reviewer. No candidate gets the 「Unsupported File Format」 mask: 4K 30/60 fps, 1-s, 0.5-s clips, a 9000 × 6000 and a HEIC photo are accepted (TC-038)."
+  },
+  "Q-12": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "The ＋ cell opens Add Media with the selection kept, counter and video total included (TC-045)."
+  },
+  "Q-13": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Design behaviour: a delete below the minimum is allowed, toast 「At least 10 files are required.」, red counter, 「Generate」 disabled (TC-046, TC-047). The minimum itself is Q-19."
+  },
+  "Q-14": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Design: the last item can be deleted; only ＋ is left, 「0/40」 in red, the same toast, 「Generate」 disabled (TC-047)."
+  },
+  "Q-15": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Design: ‹ (and system Back) on the preview page returns to Add Media with nothing selected (TC-050, TC-133)."
+  },
+  "Q-16": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Design layout: a template card, Language on every photos & videos template as a floating dropdown menu (TC-051, TC-043 survey). No template offers Aspect Ratio on Stage (CMS data: TC-052 / TC-135 Blocked test-data)."
+  },
+  "Q-17": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "The Language menu lists 28 languages in their own wording with region, English (United States) first (TC-051); a zh-Hant app opens on 中文 (台灣) (TC-056). Narration and text in the result not reached (Generate fails)."
+  },
+  "Q-18": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "The price is ◆70 on every photos & videos template (1:00) whatever the mix (TC-043 survey, TC-057; the feature list has CreativeReel 60 s = 70, 120 s = 90), but no charge could be made: Generate fails (ISS-RCO-01)."
+  },
+  "Q-19": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "codes": [],
+    "note": "Drafted to PM as ISS-RCO-08 (ebugs/2026-12-04-r1), not filed yet: waits for the reviewer. The minimum is 10 files on every photos & videos template, toast 「At least 10 files are required.」 (TC-025, TC-029, TC-046, TC-047); the PM board says 1."
+  },
+  "Q-20": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "(1) the limit is the file total, photos + videos (TC-030); (2) no photo limit below 40, no toast up to 39 photos (TC-030); (3) a single video longer than the total shows faded with the video-total toast, no mask (TC-036); (4) the Design wording with two-digit minutes: 「You can add up to 40 files for this template.」, 「Videos can be up to 05:00 in total for this template.」, 「You've reached the limit of 40 files and 05:00 of video.」 (TC-031, TC-033, TC-037)."
+  },
+  "Q-21": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "codes": [],
+    "note": "Drafted to PM as ISS-RCO-09 (ebugs/2026-12-04-r1), not filed yet: waits for the reviewer. Determined part: the editor entries read 「Reel Creator」, open the new Home directly, bring nothing in, ‹ returns to the editor (TC-090 – TC-097). Filed part: on the Photo and PIP Photo toolbars it is a first-layer button, not under Effects (TC-093, TC-096). Same question as Cinematic Reel Recommendation ISS-CRA-08 (not filed)."
+  },
+  "Q-22": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "A Figma reading question, not a device one: the three Guideline pages are to be read before the design check, which has not run."
+  },
+  "Q-23": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "No reel could be generated (ISS-RCO-01), so the completion notice was never seen (TC-074 Blocked)."
+  },
+  "Q-24": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "The template's own maxima are reachable exactly: 40 files (TC-030) and exactly 05:00 of video (TC-033) are accepted."
+  },
+  "Q-25": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Design: the type row is 「All」, 「Video」, 「Photo」 with 「All」 selected on entry (TC-024, TC-027)."
+  },
+  "Q-26": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "Either kind alone is accepted at the minimum: 10 photos or 10 clips reach the preview with 「Generate」 enabled (TC-029). Generation itself not reached."
+  },
+  "Q-27": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "The total counts the clips' real lengths and shows whole seconds cut down (3 + 6 + 1 + 0.5 + 5 + 5 → 「Video 00:20」), while a clip's tag rounds up (0.5 s → 「00:01」) (TC-029, TC-038, O-4); a set adding up to exactly 05:00 fits (TC-033). The tag/total difference is O-4, for the reviewer."
+  },
+  "Q-28": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-04",
+    "note": "With the video total full and files below 40 the ＋ cell looks normal and opens Add Media; photos stay selectable, only the videos that do not fit are faded (TC-049)."
+  }
+}

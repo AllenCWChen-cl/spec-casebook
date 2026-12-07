@@ -1,4 +1,4 @@
-// Shared by the casebook pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
+// Shared by the spec agent v2 pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
 // Times: every page shows Taipei time and says so (user, 2026-11-06), whatever the viewer's or the data's zone. Input is
 // an ISO time or the pages' older `YYYY-MM-DD HH:mm UTC`.
 const cbDate = s => { if (!s) return null; const d = new Date(/ UTC$/.test(s) ? String(s).replace(' UTC', 'Z').replace(' ', 'T') : s); return isNaN(d) ? null : d; };
@@ -18,7 +18,7 @@ function cbUsageTiles(o, lang) {
   const zh = lang === 'zh', tx = (en, z) => zh ? z : en, m = o.seat && o.seat !== 1 ? o.seat : null;
   const pctA = v => v == null ? '—' : `${o.approx ? '≈' : ''}${Math.round(v)}%`;
   const est = (label, v, approx, title) => {
-    const none = v == null ? `<span class="uv unone" style="font-size:1rem">${o.noTokens ? tx('no token data yet', '尚無 token 資料') : '—'}</span>` : '';
+    const none = v == null ? `<span class="uv unone" style="font-size:var(--fs-md, 15px)">${o.noTokens ? tx('no token data yet', '尚無 token 資料') : '—'}</span>` : '';
     const share = v != null && m ? v / m : v;
     return `<div class="ut" title="${cbEsc(title)}"><span class="ul">${label}</span>${none || `<span class="uv est">${approx ? '~' : ''}${cbPct(v)}</span>`}`
       + (v != null ? `<span class="us">${tx('of 1× Pro', '（1× Pro）')}${m ? tx(` · ${cbPct(share)} of the ${m}× seat`, ` · ${m}× 席位的 ${cbPct(share)}`) : ''}</span><span class="um"><span style="width:${Math.min(100, share)}%"></span></span>` : '') + '</div>';

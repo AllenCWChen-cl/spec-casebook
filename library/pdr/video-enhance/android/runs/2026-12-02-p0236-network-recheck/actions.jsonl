@@ -3,7 +3,7 @@
 {"at":"2026-12-02T03:01:37.145Z","cmd":"tapif","args":["關閉"],"note":"not present, nothing tapped"}
 {"at":"2026-12-02T03:01:44.621Z","cmd":"lbl","args":["立即試試"],"el":{"id":"tv_try_it_now","text":"立即試試","cls":"TextView","box":[158,1970,764,152]}}
 {"at":"2026-12-02T03:01:53.889Z","cmd":"id","args":["select_album_area"],"el":{"id":"select_album_area","desc":"null","cls":"ViewGroup","box":[65,435,153,135]}}
-{"at":"2026-12-02T03:01:56.857Z","cmd":"lbl","args":["casebook-ve"],"el":{"id":"album_text","text":"casebook-ve","cls":"TextView","box":[281,1486,253,61]}}
+{"at":"2026-12-02T03:01:56.857Z","cmd":"lbl","args":["spec-agent-v2-ve"],"el":{"id":"album_text","text":"spec-agent-v2-ve","cls":"TextView","box":[281,1486,253,61]}}
 {"at":"2026-12-02T03:02:11.938Z","cmd":"tap","args":["880","1442"],"el":{"id":"source_image_view","cls":"ImageView","box":[722,1283,318,318],"of":11,"index":7,"click":{"cls":"ViewGroup","box":[710,1271,342,342],"label":"00:03"}}}
 {"at":"2026-12-02T03:02:25.252Z","case":"A55-24G-1","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1918,830,124]}}
 {"at":"2026-12-02T03:02:42.990Z","case":"A55-24G-1","cmd":"lbl","args":["創作另一個作品"],"el":{"id":"btn_edit_another","text":"創作另一個作品","cls":"TextView","box":[45,2033,990,138]}}

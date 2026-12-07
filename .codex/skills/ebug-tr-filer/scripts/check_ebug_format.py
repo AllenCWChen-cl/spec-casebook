@@ -34,7 +34,7 @@ it rests on another product's behaviour or on nothing, and PM decides. So a [UX]
 the same app ('Basis: In-product — <feature> (<document>)') is Functional or [UI], never [UX]; and
 an [AIAgent] (spec-driven) entry never carries [UX]. --allow-agent-ux lifts only that last rule.
 
-MUI entries (user, 2026-11-24; spec-casebook references/mui.md): pass --mui <library/<product>/<feature>/mui.json>.
+MUI entries (user, 2026-11-24; spec-agent-v2 references/mui.md): pass --mui <library/<product>/<feature>/mui.json>.
 An entry with a 'MUI: <translation|truncation> — <tags|all>' Note line is tagged [AIAgent][MUI] when the translation
 is missing in every implemented language, else [AIAgent][<LANG>][<LANG>]… with the tags mui.json gives (read from
 the translation sheet or asked of the user, never invented); a truncation bug names exactly one language.
@@ -506,7 +506,7 @@ def main():
     ap.add_argument("--allow-agent-ux", action="store_true",
                     help="permit [AIAgent][UX] (revert switch for the 2026-10-21 RD rule)")
     ap.add_argument("--mui", default=None,
-                    help="the feature's mui.json: language tags MUI entries may carry (spec-casebook references/mui.md)")
+                    help="the feature's mui.json: language tags MUI entries may carry (spec-agent-v2 references/mui.md)")
     ap.add_argument("--no-link-ok", default="", type=lambda v: {k for k in v.split(",") if k},
                     help="comma-separated keys the reviewer approved without a Spec Link (record it in decisions.md)")
     a = ap.parse_args()

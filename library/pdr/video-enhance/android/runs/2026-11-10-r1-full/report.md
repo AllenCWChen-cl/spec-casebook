@@ -92,7 +92,7 @@ All 15 are proposed for filing. The format check gives 0 errors and 0 warnings (
 | # | Rows | Question |
 |---|---|---|
 | PQ-1 | TC-152 and the 36 combination rows (TC-219 – TC-254) | The toast says 「Saved to Gallery」; R-122 (PM D3 [建議]) says 「Saved to your device」. Which copy ships? |
-| PQ-2 | The 36 combination rows (every Video Enhance debit) | The Credit Details row is named 「Video Enhancer」; R-203 (PM naming via the spec agent) says 「AI Video Enhance」. |
+| PQ-2 | The 36 combination rows (every Video Enhance debit) | The Credit Details row is named 「Video Enhancer」; R-203 (PM naming via the spec agent v1) says 「AI Video Enhance」. |
 | PQ-3 | TC-133 | The background notification uses the banner copy, not PM §9's 「Your video is ready. Tap to view.」. |
 | PQ-4 | TC-011 (recorded defect) | The Demo page description is AI Reframe's text, which is also in the Design frame (Q-1). PM or Design to give the copy, then file it to Doc. |
 | PQ-5 | TC-013 | 「Don't show again」 is saved when the page is left with ‹ (R-010 [建議] says only with Try It Now). |
@@ -189,7 +189,7 @@ The knowledge-inbox subagent filed the run's facts:
 
 ## Update 2026-11-11 (table v5)
 
-- **Old board (REQ-011):** DRA262611P0072 (2K+ block) followed the spec agent's 2026-10-07 export of the old 26.09_v2
+- **Old board (REQ-011):** DRA262611P0072 (2K+ block) followed the spec agent v1's 2026-10-07 export of the old 26.09_v2
   state and was Cancelled. Today's board takes 4K for larger sources, so TC-022 steps 1–3 now expect the panel: 1440p
   and 4K do, 8K does not (black Preview, 「0fps · 1080p」, fps chips disabled) — filed as DRA262611P0101.
 - **Rulings (REQ-012):** Android has no Pro+ and no 「You're all set」 dialog; TC-004, TC-093, TC-095 re-recorded Pass.

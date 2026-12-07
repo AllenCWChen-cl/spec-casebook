@@ -8,7 +8,7 @@ Built by `build-draft.ts` in this folder.
 - Unchanged: AI Mini Drama - Design Spec.pdf, PDRM MX.pdf, AI Mini Drama - PM spec.pdf · New or changed: none ·
   No longer supplied: none
 - New in the spec folder: `extracted/arrows.json` (88 Design flow arrows with Figma node IDs; one-time import of the
-  inventory the spec agent recorded, user approved).
+  inventory the spec agent v1 recorded, user approved).
 
 ## Requirement changes
 | Requirement | Change | Before | After |
@@ -51,7 +51,7 @@ Built by `build-draft.ts` in this folder.
 - Offline rows TC-032, TC-300, TC-301, TC-331 run with real Wi-Fi loss (REQ-020), phone on a USB cable.
 
 ## Not added (value check)
-- 18 spec agent exploratory characterizations (EXP-*): no expected result; their branches already exist as cases.
+- 18 spec agent v1 exploratory characterizations (EXP-*): no expected result; their branches already exist as cases.
 - 4 server-side checks a tester cannot see: caption retry reruns only failed segments; no STT when captions are off;
   only the cropped photo is uploaded; limits set through Remote Config.
 - 2 per-tier copies of the chat-debit check (TC-218 checks it once).

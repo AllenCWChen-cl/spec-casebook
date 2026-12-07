@@ -1,5 +1,5 @@
 # ISS-HCC-15 rejected generations, charge and refund
-# PhotoDirector Android 20.19.0 (90201900), Samsung SM-S9110 / Android 16, logcat of the app captured by the casebook run
+# PhotoDirector Android 20.19.0 (90201900), Samsung SM-S9110 / Android 16, logcat of the app captured by the spec agent v2 run
 # Lines about generations, failures and the credit balance (shown only when it changes); tokens and IDs dropped.
 
 ## O-9 (2026-11-13 10:38:40–10:41:02)

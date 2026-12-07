@@ -1,10 +1,10 @@
 # Cinematic Reel Recommendation — photo tips (Android) — eBug drafts, round R2 (table v2), PDR-A 16.9.0 build 2611201
 
-**Source:** pdr-spec-casebook run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-25-r2-full/` — round R2 of the approved v2 table (75 cases), 2026-11-25 14:42 → 16:23 (UTC+8) on Sony XQ-BT52 (Xperia 10 III) / Android 12, build 16.9.0 (2611201) from the Google Play internal test track, TR261123-0015, Stage server, account acda.test7 (Free). Tally: 56 Pass, 16 Fail (9 `question`, 7 `defect`), 3 Blocked. No credits used (2424 at start and end).
+**Source:** pdr-spec-agent-v2 run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-25-r2-full/` — round R2 of the approved v2 table (75 cases), 2026-11-25 14:42 → 16:23 (UTC+8) on Sony XQ-BT52 (Xperia 10 III) / Android 12, build 16.9.0 (2611201) from the Google Play internal test track, TR261123-0015, Stage server, account acda.test7 (Free). Tally: 56 Pass, 16 Fail (9 `question`, 7 `defect`), 3 Blocked. No credits used (2424 at start and end).
 
 **Status:** drafts only, nothing filed, no existing ticket commented on. Dedupe per OS: the missing Add Media 「?」 (TC-010 – TC-015, Blocked TC-016 / TC-021) is DRA262611P0289 and the English chip and sentence (every Language row) is DRA262611P0290, both filed on this OS from R1 and left off (dedupe.txt). The pool search for the five new entries is in dedupe.txt.
 
-Rules: spec-casebook `ebugs.md` step 1 and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line and an image on every entry, no video). None is failure-related (no failed generation, error, charge or refund; the sliced logs hold no failure line), so no log excerpt is attached. Text follows the text rule (AGENTS.md 2026-11-11): RD when the spec states the text and the app differs, PM when the spec's own text must change or no spec states it.
+Rules: spec-agent-v2 `ebugs.md` step 1 and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line and an image on every entry, no video). None is failure-related (no failed generation, error, charge or refund; the sliced logs hold no failure line), so no log excerpt is attached. Text follows the text rule (AGENTS.md 2026-11-11): RD when the spec states the text and the app differs, PM when the spec's own text must change or no spec states it.
 
 **What is drafted:** 5 entries (9 Fail rows of the full stop merged into one; 3 right-to-left languages into one).
 

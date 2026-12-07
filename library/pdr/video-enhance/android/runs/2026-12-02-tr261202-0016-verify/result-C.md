@@ -26,7 +26,7 @@
 | DRA262611P0377 | **FIXED** | In Arabic, Persian and Hebrew, the Recent task title and the cloud notice are left-aligned and the text still reads right to left. Video Enhance and Image to Video were checked. |
 
 ### DRA262611P0113 — FIXED
-- Steps: Video Enhance › Add Media › `casebook-ve-real` 15:01 360p countdown clip (the burned number = 15:00 − source
+- Steps: Video Enhance › Add Media › `spec-agent-v2-ve-real` 15:01 360p countdown clip (the burned number = 15:00 − source
   time) › panel. Dragged with `fingerdrag` (40 steps, about 3 s each) while `adb screenrecord` ran: the left handle
   forward, then back; the playhead knob forward; then the right handle back. Frames were sampled at 4 fps and 10 fps.
 - What happened: at every sampled frame the preview moved with the handle, and it never stayed at 00:00:

@@ -1,12 +1,12 @@
 # Cinematic Reel Recommendation — photo tips (Android) — eBug drafts, question round Q1, PDR-A 16.9.0 build 2611231
 
-**Source:** pdr-spec-casebook run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-26-q1-questions/` — question round Q1 (TC-077, TC-079, TC-078, the rows observing Q-3 and Q-4), 2026-11-26 10:40 → 10:50 (UTC+8) on Samsung SM-A5360 (Galaxy A53 5G) / adb R5CTB22S05Y, build 16.9.0 (2611231), Stage server, Pro account (credits 29801, none spent). Tally: 3 Fail (all `question`).
+**Source:** pdr-spec-agent-v2 run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-26-q1-questions/` — question round Q1 (TC-077, TC-079, TC-078, the rows observing Q-3 and Q-4), 2026-11-26 10:40 → 10:50 (UTC+8) on Samsung SM-A5360 (Galaxy A53 5G) / adb R5CTB22S05Y, build 16.9.0 (2611231), Stage server, Pro account (credits 29801, none spent). Tally: 3 Fail (all `question`).
 
 **Status:** filed 2026-11-26 on TR261123-0070 over the API: ISS-CRA-04 → DRA262611P0321. ISS-CRA-03 held (user ruling). See `filed_bugcodes.md`. No existing ticket commented on.
 
 Filed by: ETHAN_HSU on 2026-11-26
 
-Rules: spec-casebook `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, no video). Both entries are open questions filed to PM for a decision about how the sheet behaves, so both are `[AIAgent][UX]`, BugBelong PM (AGENTS.md 2026-11-11). Entry 2 is about pictures that never load, so it carries the offline log excerpt; entry 1 has no failure and no log.
+Rules: spec-agent-v2 `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, no video). Both entries are open questions filed to PM for a decision about how the sheet behaves, so both are `[AIAgent][UX]`, BugBelong PM (AGENTS.md 2026-11-11). Entry 2 is about pictures that never load, so it carries the offline log excerpt; entry 1 has no failure and no log.
 
 **What is drafted:** 2 entries (Q-3: TC-077; Q-4: TC-078 and TC-079 merged).
 

@@ -1,0 +1,336 @@
+{
+  "product": "phd",
+  "platform": "ios",
+  "written_at": "2026-12-07T06:52:41.705Z",
+  "by": "Claude",
+  "fingerprint": "d6349e7e0a6ad1ac",
+  "facts": {
+    "product": "phd",
+    "product_name": "PhotoDirector",
+    "platform": "ios",
+    "today": "2026-12-07",
+    "versions": [
+      {
+        "version": "none",
+        "gm": "",
+        "stage": "none",
+        "ongoing": true,
+        "uncovered_items": [],
+        "tables": [
+          {
+            "feature": "phd/ai-background",
+            "title": "AI Background",
+            "cases": 49,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 49,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 14,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "phd/batch-editing",
+            "title": "Batch Editing",
+            "cases": 125,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 125,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 2,
+            "questions_open": 11,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "phd/i2v-reuse",
+            "title": "Image to Video Reuse",
+            "cases": 47,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 47,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 16,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "phd/scrollable-collage",
+            "title": "Scrollable Collage",
+            "cases": 151,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 151,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 21,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "phd/ai-creative-studio-inspiration",
+            "title": "AI Creative Studio Inspiration",
+            "cases": 0,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 1,
+            "questions_open": 5,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "phd/swipe-collage-custom",
+            "title": "Swipe Collage Custom",
+            "cases": 0,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 1,
+            "questions_open": 11,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          }
+        ]
+      }
+    ],
+    "at": {
+      "tables": [],
+      "suite": null,
+      "candidates": []
+    }
+  },
+  "agentic": {
+    "headline": {
+      "en": "Nothing has been run on PhotoDirector iOS yet. Six tables exist but the roadmap has not placed them in a version, and two of them are still drafts waiting for review.",
+      "zh": "PhotoDirector iOS 目前還沒有任何執行紀錄。現有六個表格還沒被路線圖排進任何版本，其中兩個仍是等待審閱的草稿。"
+    },
+    "versions": [
+      {
+        "version": "none",
+        "status": {
+          "en": "Six tables are not placed in any iOS version and none has been run. Four are written (Scrollable Collage 151 cases, Batch Editing 125, AI Background 49, Image to Video Reuse 47); AI Creative Studio Inspiration and Swipe Collage Custom are still drafts waiting for review, and Batch Editing has two more drafts on top of its table. 78 PM questions are open across the six.",
+          "zh": "有六張表還沒被排進任何 iOS 版本，也都沒有執行過。四張已寫好（Scrollable Collage 151 個 case、Batch Editing 125 個、AI Background 49 個、Image to Video Reuse 47 個）；AI Creative Studio Inspiration 和 Swipe Collage Custom 還是草稿，等人審查；Batch Editing 除了現有的表之外還有兩份草稿。六張表合計有 78 個問題等 PM 回覆。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Say which iOS version each of the six tables belongs to.",
+              "zh": "請指定這六張表各屬於哪個 iOS 版本。"
+            },
+            "why": {
+              "en": "Until a table has a version the Dashboard cannot show it against a GM date, and nobody knows which build to run it on.",
+              "zh": "表沒有版本，Dashboard 就無法把它對到 GM 日期，也沒人知道該用哪個 build 執行。"
+            },
+            "who": "QA"
+          },
+          {
+            "do": {
+              "en": "Review and save the draft table of Swipe Collage Custom.",
+              "zh": "審查並儲存 Swipe Collage Custom 的草稿表。"
+            },
+            "why": {
+              "en": "The table has no approved cases yet, so nothing can be run until the draft is saved.",
+              "zh": "這張表還沒有任何核准的 case，草稿儲存之前無法執行。"
+            },
+            "who": "QA",
+            "feature": "phd/swipe-collage-custom",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Review and save the draft table of AI Creative Studio Inspiration.",
+              "zh": "審查並儲存 AI Creative Studio Inspiration 的草稿表。"
+            },
+            "why": {
+              "en": "It is also still a draft with no approved cases.",
+              "zh": "它同樣還是草稿，沒有核准的 case。"
+            },
+            "who": "QA",
+            "feature": "phd/ai-creative-studio-inspiration",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Review the two drafts waiting on Batch Editing and save them.",
+              "zh": "審查 Batch Editing 等待中的兩份草稿並儲存。"
+            },
+            "why": {
+              "en": "The run should start from the newest table, not from the 125 cases the drafts are about to change.",
+              "zh": "執行應該從最新的表開始，而不是草稿即將修改的那 125 個 case。"
+            },
+            "who": "QA",
+            "feature": "phd/batch-editing",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Run AI Background (49 cases) and Image to Video Reuse (47 cases) for the first time on the current iOS build.",
+              "zh": "在目前的 iOS build 上第一次執行 AI Background（49 個 case）與 Image to Video Reuse（47 個 case）。"
+            },
+            "why": {
+              "en": "They are the two smallest finished tables and have no drafts pending, so they are the quickest way to get the first iOS results; AI Background's design check is due and rides on the same run.",
+              "zh": "這是兩張最小、已完成且沒有待審草稿的表，最快能拿到第一批 iOS 結果；AI Background 的設計比對也待做，可以跟著同一次執行完成。"
+            },
+            "who": "Agent"
+          },
+          {
+            "do": {
+              "en": "Run Scrollable Collage (151 cases) for the first time, together with its design check.",
+              "zh": "第一次執行 Scrollable Collage（151 個 case），並一併做設計比對。"
+            },
+            "why": {
+              "en": "It is the largest iOS table and has no result at all.",
+              "zh": "這是最大的 iOS 表，目前完全沒有結果。"
+            },
+            "who": "Agent",
+            "feature": "phd/scrollable-collage",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Answer the open questions of these tables, starting with Scrollable Collage (21), Image to Video Reuse (16) and AI Background (14).",
+              "zh": "回覆這些表的待解問題，先從 Scrollable Collage（21 個）、Image to Video Reuse（16 個）、AI Background（14 個）開始。"
+            },
+            "why": {
+              "en": "These three are the tables that can be run first, and answers before the run keep their cases from being judged against assumptions.",
+              "zh": "這三張是可以最先執行的表，執行前拿到答案，相關 case 就不必依假設來判定。"
+            },
+            "who": "PM"
+          }
+        ]
+      }
+    ]
+  },
+  "at": {
+    "headline": {
+      "en": "PhotoDirector iOS has nothing on the AT side: no table has been converted, no AT suite result has been read, and no table has been run, so there is nothing ready to convert. Converting tables to AT is available for Android only for now.",
+      "zh": "PhotoDirector iOS 的 AT 目前是空的：沒有表轉成 AT、沒有讀過 AT suite 的結果，也沒有任何表執行過，所以沒有可以轉換的表。把表轉成 AT 目前只支援 Android。"
+    },
+    "next": []
+  }
+}

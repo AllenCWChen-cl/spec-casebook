@@ -150,7 +150,7 @@ Android (2026-10-27, REQ-042): built from the iOS analysis of the same spec set 
 - Q-11 Withdrawn 2026-10-21: the inspiration replace dialog is not in the current PM spec.
 - Q-12 Decided 2026-10-22 (user, REQ-028): the newer source wins. The Design "Exceed word limit" frame (1005_Update) is newer than PM §13.11 (10/2): the character description keeps text over 1,000, shows the red count and message, and disables Generate (TC-051, TC-354). The idea, scene and scene-video inputs keep §13.11 (no newer Design frame).
 - Q-13 Answered by the PM main flow: Full Video length = 15 s × scenes (R-251, TC-345).
-- Q-14 Closed 2026-10-22 (REQ-028): only the PM E4 frame exists — a failed Storyboard Preview offers 「Create video anyways」 (TC-355). The opposing rule came from an older PM this casebook never received.
+- Q-14 Closed 2026-10-22 (REQ-028): only the PM E4 frame exists — a failed Storyboard Preview offers 「Create video anyways」 (TC-355). The opposing rule came from an older PM this spec agent v2 never received.
 - Q-15 Decided 2026-10-22 (user): test the PM 10/16 three video models (Best / Standard / Fast = Seedance 2.5 / 2.0 / 2.0 Mini, 6 / 4 / 2 credits per second); the app will follow the PM. Default model still TBD.
 - Q-16 Decided 2026-10-22 (user): test the PM 10/16 charged character change in chat (Update characters card → "Here's your updated cast.").
 - Q-17 Decided 2026-10-22 (user): the PM 10/20 §13.2 ③ rule applies — new results come as a new message and earlier cards are not updated.
@@ -163,8 +163,8 @@ Android (2026-10-27, REQ-042): built from the iOS analysis of the same spec set 
 - Q-A24 (Credit System forms, REQ-103; Android 16.8.0.2611041, 2026-11-05) The video settings card quotes Full Video - 90 sec at ◆544 / ◆364 / ◆184 (Best / Standard / Fast), 4 credits above 90 s × 6 / 4 / 2, while Preview - 30 sec is exactly 30 × the rate (◆180 / ◆120 / ◆60); on 16.8.0.2610212 the Full quotes were exactly 90 × the rate. No form names a fixed 4-credit part of a full video. Is the +4 intended, and what is it for? Assumption: Full Video costs 90 × the per-second rate (◆540 / ◆360 / ◆180); rows record the quote and the charge (DRA262610P0416 tracks it). R-069; TC-080. **Answered 2026-11-06 (RD, relayed by the user; REQ-103):** 「4點應該是生reference audio的點數」 (the 4 credits are for generating the reference audio); no Credit System form names it yet. Full Video 90 sec = 90 × the rate + 4 (◆544 / ◆364 / ◆184); Rows follow RD's explanation (R-069, TC-080 changed). Preview 30 sec carries no such charge (RD's explanation, relayed by the user, 2026-11-06: 「30s的應該前面生角色場景的地方生過了，所以不用重生」): its reference audio was already generated at the character / scene step, so it is not generated again.
 - Q-A25 (TTS form 22833510933, REQ-103) The TTS form says its id is 「only used to generate character voice samples」, yet the Storyboard Preview narration is charged as Text to Speech too (Retry ◆1, R-256; the +1 of ◆37 on 16.8.0.2611041). Which action id and price does the preview narration use? Assumption: 1 credit per 1000 characters as the TTS form; rows record the preview charge's `action_id` in logcat. R-050, R-256; TC-060, TC-545.
 
-## Added 2026-10-19 — spec agent coverage rules
-Rules 1–10 are in the casebook skill (section "Coverage and verdict rules"). Rows for rules 4, 9 and 10 are not needed;
+## Added 2026-10-19 — spec agent v1 coverage rules
+Rules 1–10 are in the spec agent v2 skill (section "Coverage and verdict rules"). Rows for rules 4, 9 and 10 are not needed;
 they change how runs are judged, ordered and deduplicated.
 - R-104 [DS: flow arrow 2811-105834 https://www.figma.com/design/dZk5HLzZTdcZwWwvN9aZfZ/AI-Mini-Drama?node-id=2811-105834] Filter panel open with Gender, Ethnicity and Age changed → Tap 「Clear」 → Every filter returns to its default: no Gender or Ethnicity selected, Age 1–100, My characters only off.
 - R-105 [DS: flow arrow 2811-105838 https://www.figma.com/design/dZk5HLzZTdcZwWwvN9aZfZ/AI-Mini-Drama?node-id=2811-105838] Choose Character open for one cast slot with filters applied → Tap a different cast slot → The heading changes to 「Choose for {name}」 for that slot and the filters reset to default.
@@ -378,7 +378,7 @@ Every cell names the rows that check it, or n/a when the spec defines nothing fo
 | REQ-026 decisions Q-15 – Q-17 (2026-10-22) | R-253, R-254; rows TC-045, TC-046, TC-073, TC-079, TC-080 |
 | REQ-028 decisions Q-12, Q-14 (2026-10-22) | R-255, R-256; row TC-051 |
 | REQ-029 Figma 1016 frames; PM 10/21 governs older Design frames (2026-10-22) | R-259, R-260, R-261, R-262, R-263, R-264; row TC-114 |
-| REQ-031 Spec agent cases derived from the spec are added (manager, 2026-10-22) | R-265, R-266; rows TC-364, TC-365, TC-366, TC-367, TC-368, TC-369 |
+| REQ-031 Spec agent v1 cases derived from the spec are added (manager, 2026-10-22) | R-265, R-266; rows TC-364, TC-365, TC-366, TC-367, TC-368, TC-369 |
 | REQ-032 The analysis finds spec rules itself (2026-10-22) | R-267 – R-305 (annotation trace, passes 9 and 10) |
 | REQ-076 Design screens no row reached (figma source read, 2026-11-03) | R-482, R-483, R-484 |
 | REQ-103 Credit System 「Publish Feature List」 forms: prices and action ids (2026-11-06) | R-033, R-040, R-050, R-059, R-061, R-069, R-081, R-147, R-254, R-259, R-260, R-379, R-452, R-453, R-466, R-481; Q-A18 superseded, Q-A19 answered; Q-A24, Q-A25 |
@@ -400,7 +400,7 @@ PM-only rows carry 「PM-only: no Design frame yet (Design 2026-10-19)」 in Not
 - R-255 [DS:ds-characters 1005_Update "Exceed word limit"; Req: REQ-028] The character description keeps text over 1,000 characters with a red count (e.g. 「1120/1000」) and 「You've reached the 1,000-character limit.」 in the field and the expanded editor; Generate is disabled until the text is back under the limit.
 - R-256 [PM:pm-1002-update E4, pm-error-handling; Req: REQ-028] When the Storyboard Preview fails, its card shows 「Couldn't create the storyboard preview. Your credits have been refunded. Try again.」 with Retry ◆1, and a 「Create video anyways」 button sits below the card.
 
-## Added 2026-10-22 — Figma 1016 frames and the spec agent comparison
+## Added 2026-10-22 — Figma 1016 frames and the spec agent v1 comparison
 Three Design frames dated 1016 are in Figma but not in the Design PDF of this set (`specs/2026-10-21-2/extracted/figma-frames.json`,
 board-notes 「Design — Figma only」). They are older than PM Spec 20261021, so the PM governs where they differ (REQ-029).
 - R-257 [PM:pm-error-handling Video (4xxx), 10/13 update; Req: REQ-030] A scene video that fails with 4xxx shows 「Couldn't create video ⓘ」 with the refund text; ⓘ opens 「Couldn't generate this video」/「Your credits have been refunded. The description may not meet our terms of service, such as violence, NSFW content, or content involving minors. Edit the description to try again.」 with Got it.
@@ -445,15 +445,15 @@ Each job's failure by class (coverage pass 2, REQ-030): card copy, ⓘ, dialog a
 | Scene video | TC-362 | TC-363 | TC-095 |
 | Whole video | n/a (spec silent) | TC-094 | TC-095 |
 
-## Added 2026-10-22 (2) — spec agent cases derived from the spec (REQ-031)
-The spec agent cross-check (`spec-agent-gaps.json` in this draft) found six cases from the spec files that the table
+## Added 2026-10-22 (2) — spec agent v1 cases derived from the spec (REQ-031)
+The spec agent v1 cross-check (`spec-agent-v1-gaps.json` in this draft) found six cases from the spec files that the table
 did not have; the earlier comparison had left them out as low value. Per the manager (REQ-031) they are rows now.
 TC-364 and TC-365 check R-086 / R-087 through the app log, TC-367 and TC-368 give R-142 a row per tier.
 - R-265 [PM:pm-main-flow (Make your character, note beside the reference photo: 「只送 crop 後的圖」); Req: REQ-031] Only the cropped reference image is sent for character generation: what the Crop step cut away is not part of the image the character is generated from.
 - R-266 [MX ① Free chat times, PDRM MX.pdf version A (Firebase); Req: REQ-031] Each tier's daily chat allowance comes from Firebase Remote Config: when the configured allowance changes, the limit dialog appears on the send after the new allowance.
 
 ## Added 2026-10-22 (3) — annotation trace and passes 9 and 10 (REQ-032)
-The casebook's own analysis must find every rule in the spec files (REQ-032). Every annotation block of the current
+The spec agent v2's own analysis must find every rule in the spec files (REQ-032). Every annotation block of the current
 boards is traced (`annotation-trace.json`, 475 blocks); the blocks no requirement fully stated gave R-267 – R-305.
 R-048, R-089, R-103, R-165 and R-173 still held replaced rules and are changed above.
 - R-267 [DS:ds-characters; Req: REQ-032] In Choose Character a cast slot with no look yet shows the default placeholder image.

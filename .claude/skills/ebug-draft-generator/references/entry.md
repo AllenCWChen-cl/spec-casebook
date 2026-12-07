@@ -80,7 +80,7 @@ Only these lines, in this order:
      `spec-set.json`. Only when no URL exists: the PDF name and board ID.
    - Only the boards the argument rests on, never a blanket set: two sources that disagree → both; one disputed
      string → the board that defines it. Where Design and PM disagree, cite the one that wins
-     (spec-casebook `references/analysis.md` pass 7).
+     (spec-agent-v2 `references/analysis.md` pass 7).
    - The link points at the board that states the rule, not one that happens to match the app. Check the claim
      against the spec text before linking, with typographic apostrophes normalised.
    - If nothing exists, write 「Link needed」 in the QA note so the review page asks the reviewer for one.
@@ -108,7 +108,7 @@ everything in its folder.
   cited file exists in the folder, and every file in the folder is cited (an uncited file is a stale copy).
 - Files are named with the version they are attached under (`<version>_<slug>.jpg`), so nothing is renamed at
   filing time.
-- Every frame carries a red box around the wrong element before it reaches the review page (spec-casebook
+- Every frame carries a red box around the wrong element before it reaches the review page (spec-agent-v2
   `references/ebugs.md` step 2).
 - **After a re-check on a newer build**, the newer captures are the evidence: cite them first, prefix them with that
   build, and drop an older capture the new one replaces. Keep an older one only where the newer pass did not

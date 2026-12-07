@@ -1,7 +1,7 @@
 # Observations — design pass 「main flow」, Android, 16.8.0 (2611021) debuggable, 2026-11-04
 
-These came up while walking rows for design captures. They are not results recorded for the casebook. They are for the
-next casebook round on this build and for the domain-knowledge inbox. None was filed.
+These came up while walking rows for design captures. They are not results recorded for the spec agent v2. They are for the
+next spec agent v2 round on this build and for the domain-knowledge inbox. None was filed.
 
 - **O-1 Template chats never offer the storyboard card (TC-044 template branch, TC-236).** This happened in three
   template chats. In Dark, the follow-up turn failed only in logcat ("HTTP request to cc team gateway failed: Could

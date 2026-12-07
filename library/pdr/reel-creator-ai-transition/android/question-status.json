@@ -1,0 +1,156 @@
+{
+  "Q-1": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "The Demo opens at the first entry only, per app data: the first entry after each pm clear showed it (TC-001, TC-003, TC-122); later entries and relaunches go straight to the Home (TC-004), also from AI Magic and the editor entries (TC-082, TC-086, TC-089). Design version."
+  },
+  "Q-2": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "No label rows: the Demo has only ✕, 「What is Reel Creator?」, 「Pick a template, add your media, and AI turns it into a reel.」 and the video (TC-002); the Home cards carry no input label (TC-005). Design version."
+  },
+  "Q-3": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Design strings: 「Use」 as the CTA, no label on the Home cards, type labels 「1 Photo」 / 「3 Photos」 / 「6 Photos」 and 「Photos & Videos」 (TC-005, TC-013, TC-014). No 「{min}-{max} Photos」 label exists because no photo-range template exists on Stage (O-2); the Add Media panel wording differs from both (「N clips selected」, TC-028, filed as DRA262612P0090)."
+  },
+  "Q-4": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Stage CMS on 2612041: themes Trending, Year-End Recap, Cinematic, Transitions, Daily, Sport (TC-005). Photo templates are Cinematic (1 Photo, e.g. Micro Cinema ◆48) and Transitions with fixed counts (Selfie Shake 4, Outfit Recap 4, Snap & Sway 6, Travel Recap 3, Walking Shift 6, One Shot Flow 4); no 「2-10 Photos」 range template. The other themes are 「Photos & Videos」 (10–40 files), PDRA-701 (O-2)."
+  },
+  "Q-5": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Offline the Home shows the cached shelf with card pictures and no message; the credit pill reads 「--」 until a relaunch (TC-007 Pass)."
+  },
+  "Q-6": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "「?」 opens the Demo, the history icon opens Recent Task 「Reel Creator」, the pill opens the credit page (TC-008); the volume icon mutes, per template (TC-018, O-3); camera and filter are Media Room's (TC-037); ‹ on Add Media returns to the template preview (TC-036); ‹ on the credit page returns to the preview page with the photos kept (TC-061); ‹ on the result page returns to Recent Task (TC-078); 「Select」 enters selection mode (TC-068); the home icon opens the PowerDirector Launcher Home, not the Reel Creator Home (TC-068, recorded); ‹ on Recent Task after Generate returns to the preview page with the photos kept (TC-084, TC-088). The row expectations that assumed the Reel Creator Home change at the next draft."
+  },
+  "Q-7": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "codes": [
+      "DRA262612P0091"
+    ],
+    "note": "Past either end a swipe stays on that template (TC-015, determined). The drag lag (a fast drag holds one frame ~2.7 s until release, TC-017) is open with PM as DRA262612P0091 (ISS-RCAT-02, ebugs/2026-12-07-r1)."
+  },
+  "Q-8": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Picks are numbered as in Media Room (Design), single digits 「1」…「6」 rather than the Design's 「01」 (TC-028, TC-029); the number format is part of ISS-RCAT-01 (DRA262612P0090)."
+  },
+  "Q-9": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Design: below the minimum Next looks dimmed and a tap shows 「At least {N} … are required.」 (TC-028; 「At least 10 files are required.」 on Paper Play, TC-083)."
+  },
+  "Q-10": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "codes": [
+      "DRA262612P0084",
+      "DRA262612P0085"
+    ],
+    "note": "Add Media shows 「All ▾」 and gettyimages | iStock | Premium, no Recents / My Cloud, on photo templates too (TC-025, TC-027, TC-037): same screen and OS as DRA262612P0084 (no Recents / My Cloud) and DRA262612P0085 (stock tabs), filed from reel-creator-opus R1."
+  },
+  "Q-11": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "codes": [
+      "DRA262612P0089"
+    ],
+    "note": "No photo gets the 「Unsupported File Format」 mask: unusable photos look normal and are refused after the tap with 「Please choose another media file」 (resolution 8000*6000 ~ 300*300 px, aspect 1:2.5 ~ 2.5:1) (TC-034, O-5). The unsupported-file question is open with PM as DRA262612P0089 (same Add Media, same OS)."
+  },
+  "Q-12": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "The ＋ cell (Design) opens Add Media with the current photos still selected (TC-040)."
+  },
+  "Q-13": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Design: the delete is allowed, toast 「At least 6 photos are required.」, red counter, 「Generate」 disabled until a photo is added back (TC-042)."
+  },
+  "Q-14": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "The last photo of a range template can be deleted: only ＋ is left, 「0/6」 in red, the minimum toast, 「Generate」 disabled (TC-043), so the PM rule did not ship; on a 1-photo template ✕ on the photo opens Add Media to choose again (TC-045, Design). TC-043's expectation changes at the next draft."
+  },
+  "Q-15": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Design: ‹ on the preview page opens Add Media with nothing selected (TC-046)."
+  },
+  "Q-16": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Design layout: a template card, no playing area; 「Language」 only on the 「Photos & Videos」 templates, as a dropdown menu opening upward (TC-047, TC-083); photo templates have no settings card at all (TC-038, TC-045, TC-049): Design's 「兩個都沒有 → 整張卡拿掉」. No template on Stage offers 「Aspect Ratio」 (TC-048, TC-131 Blocked test-data). TC-038 / TC-045 expectations change at the next draft."
+  },
+  "Q-17": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "The Language menu lists languages in their own wording with region, 「English (United States)」 first and ticked, then 日本語 (日本), 中文 (台灣), 中文 (香港), 한국어 (대한민국), Deutsch… (TC-047, TC-083); what the language changes in a result was not reached (the 「Photos & Videos」 templates cannot generate, TC-052, TC-054)."
+  },
+  "Q-18": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "Prices shown on 「Generate」 and charged once: Micro Cinema ◆48, Snap & Sway ◆54, Travel Recap ◆90, 「Photos & Videos」 ◆70 (not chargeable: Generate fails, TC-052). Ledger: one −48 and six −54 in R1-c (TC-080), −90 per Travel Recap run in R1-d (TC-084, TC-088, TC-091, TC-094)."
+  },
+  "Q-19": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "codes": [
+      "DRA262612P0087"
+    ],
+    "note": "Out of this table (PDRA-701): the 「Photos & Videos」 templates need 10 files (toast 「At least 10 files are required.」, TC-083); open with PM as DRA262612P0087."
+  },
+  "Q-20": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "A photo template's maximum shows 「Up to 6 photos for this template.」 and the pick is refused, one toast at a time (TC-031)."
+  },
+  "Q-21": {
+    "state": "filed",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "codes": [
+      "DRA262612P0088"
+    ],
+    "note": "Determined part: every editor entry reads 「Reel Creator」, opens the Reel Creator Home directly, brings nothing in, and ‹ returns to the unchanged editor (TC-086 – TC-094). Filed part: on the Photo and PIP Photo toolbars Reel Creator is a first-layer button after 「Split」, not under 「Effects」 (TC-089, TC-092): open with PM as DRA262612P0088."
+  },
+  "Q-22": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "A Figma reading question, not a device one: the three Guideline pages are to be read before the design check, which has not run."
+  },
+  "Q-23": {
+    "state": "determined",
+    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "at": "2026-12-07",
+    "note": "The notice comes when the task is done on the server, before the reel is downloaded: the FCM push arrived before the app's own poll read done, and 「View」 was on the card when it showed (TC-069; again at about 10:58 and 11:13 in R1-d)."
+  }
+}

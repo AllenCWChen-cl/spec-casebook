@@ -15,7 +15,7 @@
   1. GDPR welcome 「歡迎使用 威力導演」 › 「開始使用」 accepted (`_00_01_first_launch.png`).
   2. Black Friday subscription interstitial (「黑色星期五 特賣 … 現省 62.5%」) › 「關閉」 (`_00_02_offer.png`). It shows again on every relaunch.
   3. After the first Chrome round-trip, the relaunch showed OpenIntroActivity 「AI 短劇 將你的創意與角色，化為精彩短劇 › 繼續」, which opened the AI 短劇 Demo page (「立即試試」, 「不要再顯示此訊息」 left **unticked**). Backed out without using it (`_00_08_intro_ai_drama.png`).
-- **Video Enhance entry:** Launcher 「影片畫質增強」 opens the Demo page 「AI 影片畫質增強」 (「不要再顯示此訊息」 left unticked, `_00_10_ve_demo.png`). 「立即試試」 opens 新增媒體 › 影片. All five casebook-ve videos show (01:30, 00:03 ×2, 12:30 ×2) (`_00_11_ve_add_media.png`). No tutorial or tooltip appeared. Backed out with nothing enhanced.
+- **Video Enhance entry:** Launcher 「影片畫質增強」 opens the Demo page 「AI 影片畫質增強」 (「不要再顯示此訊息」 left unticked, `_00_10_ve_demo.png`). 「立即試試」 opens 新增媒體 › 影片. All five spec-agent-v2-ve videos show (01:30, 00:03 ×2, 12:30 ×2) (`_00_11_ve_add_media.png`). No tutorial or tooltip appeared. Backed out with nothing enhanced.
 - **Other observations:**
   - The Video Enhance Demo page subtitle is English (「Make blurry, noisy or dark videos look sharp and clear.」) on a zh-TW phone. This is MUI, for that phase only.
   - The ☰ 「移除 AIGC 浮水印」 switch is **On** by default after the fresh install (「移除浮水印」 is Off).
@@ -152,7 +152,7 @@
 
 ### DRA262611P0232 — 「Turn on notifications」 after the first upload
 - **Verdict: FIXED**
-- **Steps:** notifications off › relaunch (`--lang en`) › Video Enhance › Try It Now › casebook-ve › ve-000300 › Enhance 3 › wait for the upload › Later. Then Create another one › Try It Now › ve-000320 › Enhance 4, with notifications still off.
+- **Steps:** notifications off › relaunch (`--lang en`) › Video Enhance › Try It Now › spec-agent-v2-ve › ve-000300 › Enhance 3 › wait for the upload › Later. Then Create another one › Try It Now › ve-000320 › Enhance 4, with notifications still off.
 - **What happened:**
   - First upload: 「Video uploading… 0% → 100%」. About 0.7 s after `Upload to S3: finish` (13:46:00.656), a dark dialog appeared over the panel: 「Turn on notifications」 / 「We'll let you know when it's done.」 / 「Turn On」 (blue) / 「Later」.
   - 「Later」 opened Recent task with the task 「Processing… 4 minutes left…」.
@@ -208,7 +208,7 @@
 - **Verdict: FIXED**
 - **Steps:**
   1. `permissions` status was full (S0).
-  2. `gallery … hide` of DCIM/Camera, DCIM/Screen recordings, Download/U_DOWNLOAD, the 4 loose Download videos, Movies/U_VIDEO, Movies/casebook-ve, and Movies/cyberlink/PowerDirector/Video Enhance. MediaStore went to 0 videos.
+  2. `gallery … hide` of DCIM/Camera, DCIM/Screen recordings, Download/U_DOWNLOAD, the 4 loose Download videos, Movies/U_VIDEO, Movies/spec-agent-v2-ve, and Movies/cyberlink/PowerDirector/Video Enhance. MediaStore went to 0 videos.
   3. Relaunch › Video Enhance › Try It Now › Add Media.
   4. `gallery … restore`.
   5. Add Media again.
@@ -227,7 +227,7 @@
 
 ### State left
 - The app is on the Launcher, English (per-app `en`), Stage, PDRA **Pro** (test subscription, yearly plan on the test card), **937 credits**.
-- Notifications **on**, gallery **restored** (29 videos), and nothing is held in `/sdcard/.casebook-hidden`.
+- Notifications **on**, gallery **restored** (29 videos), and nothing is held in `/sdcard/.spec-agent-v2-hidden`.
 - Recent has 2 tasks, and the Video Enhance folder holds the 2 saved results.
 - Logs: `logs/s3-20261130-135137/` (member tokens and S3 URLs inside, so do not excerpt those lines).
 

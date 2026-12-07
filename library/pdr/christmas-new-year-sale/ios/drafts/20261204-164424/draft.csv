@@ -1,0 +1,1353 @@
+﻿ID,Section,Precondition,Action,Expected Result,Priority,Spec Ref,Notes,Change,Change Reason
+TC-001,Campaign window,"1. Free account (not subscribed) signed in
+2. Developer server, test date 2026-12-10 23:59","1. Launch the app
+2. Open Mine
+3. Open the IAP page","No campaign interstitial
+The Launcher top banner, the Mine tab icon and the IAP page are the regular ones (no 「Christmas Special」, no Christmas tag)
+The New User Offer shows as usual",P1,"R-001, R-003, R-004","Year 2026 (Q-2 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-001
+TC-002,Campaign window,"1. Free account (not subscribed) signed in
+2. Developer server","1. With the test date at 2026-12-10 23:59, launch the app
+2. With the test date at 2026-12-11 00:00, close the app fully and launch it again","Step 1: no campaign interstitial
+Step 2: the Christmas interstitial 「Christmas Special」 shows
+Step 2: behind it the Launcher shows the Christmas top banner",P1,"R-001, R-012",,new,New iOS table (REQ-018) from Android TC-002
+TC-003,Campaign window,"1. Free account (not subscribed) signed in
+2. Developer server","1. With the test date at 2026-12-27 23:59, launch the app
+2. With the test date at 2026-12-28 00:00, close the app fully and launch it again","Step 1: the Christmas visuals show
+Step 2: the interstitial is now 「New Year Special」
+Step 2: the Launcher top banner reads 「Bring New Year moments to life」
+Step 2: no Christmas visual is left on Launcher, Mine or IAP",P1,R-002,,new,New iOS table (REQ-018) from Android TC-003
+TC-004,Campaign window,"1. Free account (not subscribed) signed in
+2. Developer server","1. With the test date at 2027-01-05 23:59, launch the app
+2. With the test date at 2027-01-06 00:00, close the app fully and launch it again
+3. Open Mine
+4. Open the IAP page","Step 1: the New Year visuals show
+Steps 2–4: no campaign interstitial
+Steps 2–4: the Launcher, Mine tab icon and IAP page are the regular ones
+Steps 2–4: the New User Offer is back",P1,"R-002, R-003, R-004",,new,New iOS table (REQ-018) from Android TC-004
+TC-005,Campaign window,"1. Free account (not subscribed) signed in
+2. Phone time zone UTC+8
+3. Developer server, test date 2026-12-11 00:05 in UTC+8 (still 12/10 in UTC)",Launch the app,"The Christmas campaign shows: the window follows the phone's local time, not UTC",P2,R-001,PM: 「User Local Time」.,new,New iOS table (REQ-018) from Android TC-005
+TC-006,Campaign window,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. An account that would normally see the New User Offer (new install)","1. Launch the app
+2. Open every subscription entry: interstitial, Launcher pill, Mine 「Claim Holiday Deal」",No New User Offer anywhere during the campaign,P1,R-004,"Blocked on the QA iPhone while PowerDirector may not be reinstalled there (AGENTS.md, 2026-10-29): run on another iPhone, or once the rule is lifted.",new,New iOS table (REQ-018) from Android TC-006
+TC-007,Campaign window,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. An account that would normally see the New User Offer (new install)","1. Launch the app
+2. Open every subscription entry: interstitial, Launcher pill, Mine 「Claim Holiday Deal」",No New User Offer anywhere during the campaign,P1,R-004,"Blocked on the QA iPhone while PowerDirector may not be reinstalled there (AGENTS.md, 2026-10-29): run on another iPhone, or once the rule is lifted.",new,New iOS table (REQ-018) from Android TC-007
+TC-008,Interstitial,"1. Fresh install (delete the app, then install the build under test)
+2. Christmas window: developer server, test date 2026-12-15","1. Launch the app
+2. Accept the GDPR screen (「Get Started」)",Right after GDPR the Christmas interstitial shows (before the Launcher),P1,R-010,"Blocked on the QA iPhone while PowerDirector may not be reinstalled there (AGENTS.md, 2026-10-29): run on another iPhone, or once the rule is lifted.",new,New iOS table (REQ-018) from Android TC-008
+TC-009,Interstitial,"1. The row above done (1st launch over)
+2. Christmas window: developer server, test date 2026-12-15","1. Close the app fully
+2. Launch it again (2nd launch)","The Open intro shows first
+After the intro the Christmas interstitial shows",P1,R-011,,new,New iOS table (REQ-018) from Android TC-009
+TC-010,Interstitial,"1. 2nd launch over
+2. test date moved to the next day inside the window (2026-12-16)","1. Close the app fully
+2. Launch it again (3rd launch)
+3. Close the app fully and launch it again the same day","Step 2: the Christmas interstitial shows directly, with no intro
+Step 3: no interstitial (once a day)
+Step 3: the Launcher shows",P1,R-012,Q-4 ruling (REQ-002): once a day.,new,New iOS table (REQ-018) from Android TC-010
+TC-011,Interstitial,"1. Free account on the previous app build, already past its first launches
+2. Christmas window: developer server, test date 2026-12-15
+3. Install the build under test over it (TestFlight update, app data kept)",Launch the app (1st launch after the update),"The Open intro shows first
+Then the Christmas interstitial",P1,R-013,,new,New iOS table (REQ-018) from Android TC-011
+TC-012,Interstitial,"1. The row above done
+2. test date moved to the next day inside the window","1. Close the app fully
+2. Launch it again","The Christmas interstitial shows directly, with no intro",P1,R-014,,new,New iOS table (REQ-018) from Android TC-012
+TC-013,Interstitial,"1. Free account (not subscribed) signed in
+2. Sandbox Apple Account on the US App Store
+3. Christmas window: developer server, test date 2026-12-15
+4. App language English",Launch the app and look at the interstitial,"Title art 「Christmas Special」 (never 「Sale」)
+「SAVE」 「<xx>」 「%」 is the largest element, xx computed from the App Store campaign prices (R-036)
+「vs. paying <monthly price>/mo × 12」 under it, the App Store campaign monthly price
+「<annual price>/year」, the App Store campaign annual price
+Yellow CTA 「Get 7-Day Free Trial」
+Trial terms, 「More subscription plan」, 「Terms of Service」 | 「Privacy Policy」 | 「Restore purchase」
+No struck-through price and no countdown",P1,"R-018, R-022","Design 2749:17877; PM 1104 Update. Q-3 ruling (REQ-002): prices from the price table, the % computed; the iOS campaign prices are not in the SKU table read (Q-20). The mockups' 57% / $6.79 / $34.99 are recorded, not asserted.",new,New iOS table (REQ-018) from Android TC-013
+TC-014,Interstitial,"1. Free account (not subscribed) signed in
+2. Sandbox Apple Account on the US App Store
+3. Christmas window: developer server, test date 2026-12-15",Read the trial terms under the CTA,"「7 days free, then <annual price>/year.」 followed by the App Store renewal and cancel wording (Q-22), with no Android store name
+The same annual price as the big price",P2,R-020,Q-6 ruling (REQ-002): one annual price. The spec text says 「Cancel in Google Play」 (Android); iOS wording: Q-22.,new,New iOS table (REQ-018) from Android TC-014
+TC-015,Interstitial,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Interstitial showing",Tap X,The interstitial closes and the Launcher shows,P1,"R-015, R-065",,new,New iOS table (REQ-018) from Android TC-015
+TC-016,Interstitial,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Interstitial showing",Swipe down on the interstitial,"Either the interstitial stays (it is not a dismissable sheet), or it closes to the Launcher as X does
+It never lands on a blank or half-closed screen",P2,R-025,iOS has no system Back (Android TC-016); R-025 for iOS.,new,New iOS table (REQ-018) from Android TC-016
+TC-151,Interstitial,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15","1. Close the app fully
+2. Launch the app
+3. test date moved to 2026-12-30 (New Year window); launch the app again","Step 2: no subscription interstitial
+Step 2: the Launcher shows directly
+Step 3: no subscription interstitial",P2,R-077,Q-5 ruling (REQ-002).,new,New iOS table (REQ-018) from Android TC-151
+TC-017,Interstitial,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Interstitial showing
+4. App log on (Launcher ⋯ › Write Log)",Tap 「Get 7-Day Free Trial」,"The App Store payment sheet opens for the annual plan with a 7-day free trial
+The sheet is for the iOS Christmas annual campaign product (Q-20) (product id in the app log) at the store's campaign price (price table, Q-20)",P1,"R-016, R-005, R-009",,new,New iOS table (REQ-018) from Android TC-017
+TC-018,Interstitial,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App Store payment sheet opened from the interstitial CTA","Close the App Store sheet (✕, or swipe it down)","The sheet closes with no purchase
+The interstitial is still there",P2,R-064,,new,New iOS table (REQ-018) from Android TC-018
+TC-019,Interstitial,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Interstitial showing",Tap 「More subscription plan」,The IAP page opens in its Christmas version,P1,"R-017, R-066",,new,New iOS table (REQ-018) from Android TC-019
+TC-020,Interstitial,"1. Free account (not subscribed) signed in
+2. Sandbox Apple Account on the US App Store
+3. New Year window: developer server, test date 2026-12-30
+4. App language English",Launch the app and look at the interstitial,"Title art 「New Year Special」 (never 「Sale」)
+「SAVE」 「<xx>」 「%」 is the largest element, xx computed from the App Store campaign prices (R-036)
+「vs. paying <monthly price>/mo × 12」 under it, the App Store campaign monthly price
+「<annual price>/year」, the App Store campaign annual price
+Yellow CTA 「Get 7-Day Free Trial」
+Trial terms, 「More subscription plan」, 「Terms of Service」 | 「Privacy Policy」 | 「Restore purchase」
+No struck-through price and no countdown",P1,"R-019, R-022","Design 2844:27481; PM 1104 Update. Q-3 ruling (REQ-002): prices from the price table, the % computed; the iOS campaign prices are not in the SKU table read (Q-20).",new,New iOS table (REQ-018) from Android TC-020
+TC-021,Interstitial,"1. Free account (not subscribed) signed in
+2. Sandbox Apple Account on the US App Store
+3. New Year window: developer server, test date 2026-12-30",Read the trial terms under the CTA,"「7 days free, then <annual price>/year.」 followed by the App Store renewal and cancel wording (Q-22), with no Android store name
+The same annual price as the big price",P2,R-020,Q-6 ruling (REQ-002): one annual price. The spec text says 「Cancel in Google Play」 (Android); iOS wording: Q-22.,new,New iOS table (REQ-018) from Android TC-021
+TC-022,Interstitial,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Interstitial showing",Tap X,The interstitial closes and the Launcher shows,P1,"R-015, R-071",,new,New iOS table (REQ-018) from Android TC-022
+TC-023,Interstitial,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Interstitial showing",Swipe down on the interstitial,"Either the interstitial stays (it is not a dismissable sheet), or it closes to the Launcher as X does
+It never lands on a blank or half-closed screen",P2,R-025,iOS has no system Back (Android TC-023); R-025 for iOS.,new,New iOS table (REQ-018) from Android TC-023
+TC-024,Interstitial,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Interstitial showing
+4. App log on (Launcher ⋯ › Write Log)",Tap 「Get 7-Day Free Trial」,"The App Store payment sheet opens for the annual plan with a 7-day free trial
+The sheet is for the iOS New Year annual campaign product (Q-20) (product id in the app log) at the store's campaign price (price table, Q-20)",P1,"R-016, R-005, R-009",,new,New iOS table (REQ-018) from Android TC-024
+TC-025,Interstitial,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App Store payment sheet opened from the interstitial CTA","Close the App Store sheet (✕, or swipe it down)","The sheet closes with no purchase
+The interstitial is still there",P2,R-064,,new,New iOS table (REQ-018) from Android TC-025
+TC-026,Interstitial,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Interstitial showing",Tap 「More subscription plan」,The IAP page opens in its New Year version,P1,"R-017, R-072",,new,New iOS table (REQ-018) from Android TC-026
+TC-027,Interstitial,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Interstitial showing","1. Tap 「Terms of Service」
+2. Go back
+3. Tap 「Privacy Policy」
+4. Go back","Step 1: the Terms of Service page opens
+Step 2: back on the interstitial
+Step 3: the Privacy Policy page opens
+Step 4: back on the interstitial",P3,R-021,,new,New iOS table (REQ-018) from Android TC-027
+TC-028,Interstitial,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Interstitial showing",Tap 「Restore purchase」,"The app checks the App Store for purchases
+With none it says so and stays Free",P3,R-021,,new,New iOS table (REQ-018) from Android TC-028
+TC-029,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language English (US) (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Christmas Special」
+「Save <xx>%」, xx computed from the store's annual and monthly prices
+「vs. <monthly price>/mo」 with the store's monthly price
+CTA 「Get 7-Day Free Trial」
+No text clipped, overlapped or in another language",P2,R-022,"多國文案 sheet, Christmas Special, ENG. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-029
+TC-030,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language 中文（台灣） (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「聖誕節 限定」
+「現省 <xx>%」, xx computed from the store's annual and monthly prices
+「相較於每月<monthly price>」 with the store's monthly price
+CTA 「７天免費試用」
+No text clipped, overlapped or in another language",P2,R-022,"多國文案 sheet, Christmas Special, CHT. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-030
+TC-031,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language 中文（简体） (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「圣诞节 限定」
+「现省<xx>%」, xx computed from the store's annual and monthly prices
+「相较于每月<monthly price>」 with the store's monthly price
+CTA 「7天免费试用」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, CHS. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-031
+TC-032,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Français (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Vente de Noël」
+「Économisez <xx>%」, xx computed from the store's annual and monthly prices
+「vs. <monthly price>/mo」 with the store's monthly price
+CTA 「Essai gratuit de 7 jours」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, FRA. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-032
+TC-033,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Deutsch (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Weihnachts- Special」
+「<xx>% sparen」, xx computed from the store's annual and monthly prices
+「vs.<monthly price> /Monat」 with the store's monthly price
+CTA 「7 Tage gratis testen」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, DEU. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-033
+TC-034,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language हिन्दी (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「क्रिसमस की विशेष पेशकश」
+「<xx>% बचत करें」, xx computed from the store's annual and monthly prices
+「<monthly price>/महीने की तुलना में」 with the store's monthly price
+CTA 「पाएँ 7-दिन का मुफ़्त परीक्षण」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Hindi. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-034
+TC-035,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Bahasa Indonesia (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Spesial Natal」
+「Hemat <xx>%」, xx computed from the store's annual and monthly prices
+「dibanding <monthly price>/bulan」 with the store's monthly price
+CTA 「Dapatkan Uji Coba Gratis 7 Hari」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, IND. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-035
+TC-036,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Italiano (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Natale Speciale」
+「Sconto <xx>%」, xx computed from the store's annual and monthly prices
+「rispetto a <monthly price>/mese」 with the store's monthly price
+CTA 「Prova Gratis per 7gg.」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, ITA. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-036
+TC-037,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language 日本語 (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「クリスマス セール」
+「<xx>% オフ」, xx computed from the store's annual and monthly prices
+「通常月額 <monthly price>」 with the store's monthly price
+CTA 「7 日間無料で試す」
+No text clipped, overlapped or in another language",P2,R-022,"多國文案 sheet, Christmas Special, JPN. All 27 languages ship (Q-16 ruling, REQ-002). Sheet text 「通常月額 ¥6.79」: the app shows the store price (Q-3 ruling).",new,New iOS table (REQ-018) from Android TC-037
+TC-038,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language 한국어 (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Christmas Special」
+「<xx>% 세일」, xx computed from the store's annual and monthly prices
+「정가 : 월 <monthly price>」 with the store's monthly price
+CTA 「7일 무료 체험 시작하기」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, KOR. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-038
+TC-039,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Español (España) (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Especial Navidad」
+「Ahorra un <xx> %」, xx computed from the store's annual and monthly prices
+「frente a <monthly price>/mes」 with the store's monthly price
+CTA 「Prueba 7 días gratis」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, ESP. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-039
+TC-040,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Bahasa Melayu (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Hari Natal Istimewa」
+「Jimat <xx>%」, xx computed from the store's annual and monthly prices
+「berbanding <monthly price>/bulan」 with the store's monthly price
+CTA 「Dapatkan Percubaan Percuma 7 Hari」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Malay. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-040
+TC-041,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Português (Brasil) (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Especial de Natal」
+「Economize <xx>%」, xx computed from the store's annual and monthly prices
+「em vez de <monthly price>/mês」 with the store's monthly price
+CTA 「Obtenha a avaliação gratuita de 7 dias」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, PTB. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-041
+TC-042,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Русский (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Рождественская акция」
+「Экономия <xx>%」, xx computed from the store's annual and monthly prices
+「вместо <monthly price>/мес.」 with the store's monthly price
+CTA 「Попробовать 7 дней бесплатно」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, RUS. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-042
+TC-043,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language ไทย (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「คริสต์มาส สุดพิเศษ」
+「ประหยัด <xx>%」, xx computed from the store's annual and monthly prices
+「เทียบกับ <monthly price>/เดือน」 with the store's monthly price
+CTA 「เชิญทดลองใช้ฟรี 7 วัน」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Thai. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-043
+TC-044,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Español (México) (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Especial de Navidad」
+「Ahorra <xx> %」, xx computed from the store's annual and monthly prices
+「frente a <monthly price>/mes」 with the store's monthly price
+CTA 「Prueba gratis por 7 días」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, ESP (MX). All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-044
+TC-045,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Tiếng Việt (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Ưu đãi Giáng sinh」
+「Tiết kiệm <xx>%」, xx computed from the store's annual and monthly prices
+「so với <monthly price>/tháng」 with the store's monthly price
+CTA 「Dùng thử miễn phí 7 ngày」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Viet. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-045
+TC-046,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Nederlands (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Kerst- aanbieding」
+「Bespaar <xx>%」, xx computed from the store's annual and monthly prices
+「in plaats van <monthly price>/maand」 with the store's monthly price
+CTA 「Probeer 7 dagen gratis」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Dutch. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-046
+TC-047,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Türkçe (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Noel'e Özel」
+「%<xx> Tasarruf」, xx computed from the store's annual and monthly prices
+「<monthly price>/ay yerine」 with the store's monthly price
+CTA 「7 günlük ücretsiz denemeyi başlat」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Turkish. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-047
+TC-048,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language العربية (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「عرض عيد الميلاد الخاص」
+「وفّر <xx>%」, xx computed from the store's annual and monthly prices
+「بدلاً من <monthly price>/شهر」 with the store's monthly price
+CTA 「بدء تجربة مجانية لمدة 7 أيام」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Arabic. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-048
+TC-049,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Polski (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Świąteczna promocja」
+「Zaoszczędź <xx>%」, xx computed from the store's annual and monthly prices
+「zamiast <monthly price>/mies.」 with the store's monthly price
+CTA 「Rozpocznij 7-dniowy bezpłatny okres próbny」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Polish. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-049
+TC-050,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language فارسی (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「کریسمس پیشنهاد ویژه」
+「تخفیف <xx>٪」, xx computed from the store's annual and monthly prices
+「در مقایسه با <monthly price>/ماه」 with the store's monthly price
+CTA 「شروع دوره آزمایشی رایگان ۷ روزه」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Persian. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-050
+TC-051,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language עברית (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「מבצע מיוחד לחג המולד」
+「חסכו <xx>%」, xx computed from the store's annual and monthly prices
+「לעומת <monthly price>/חודש」 with the store's monthly price
+CTA 「ניסיון חינם ל-7 ימים」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, Hebrew. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-051
+TC-052,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Svenska (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Julens erbjudande」
+「Spara <xx> %」, xx computed from the store's annual and monthly prices
+「jämfört med <monthly price>/mån」 with the store's monthly price
+CTA 「Prova gratis i 7 dagar」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, SVE. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-052
+TC-053,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Dansk (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Julens Særtilbud」
+「Spar <xx> %」, xx computed from the store's annual and monthly prices
+「mod <monthly price>/måned」 with the store's monthly price
+CTA 「Få 7-dages gratis prøveperiode」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, DAN. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-053
+TC-054,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Norsk bokmål (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Jule- tilbud」
+「Spar <xx> %」, xx computed from the store's annual and monthly prices
+「sammenlignet med <monthly price>/mnd」 with the store's monthly price
+CTA 「Prøv gratis i 7 dager」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, NOR. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-054
+TC-055,Interstitial languages,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language Українська (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Різдвяна пропозиція」
+「Заощадьте <xx>%」, xx computed from the store's annual and monthly prices
+「замість <monthly price>/міс.」 with the store's monthly price
+CTA 「Спробуйте 7 днів безкоштовно」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, Christmas Special, UKR. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-055
+TC-056,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language English (US) (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「New Year Special」
+「Save <xx>%」, xx computed from the store's annual and monthly prices
+「vs. <monthly price>/mo」 with the store's monthly price
+CTA 「Get 7-Day Free Trial」
+No text clipped, overlapped or in another language",P2,R-022,"多國文案 sheet, New Year Special, ENG. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-056
+TC-057,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language 中文（台灣） (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「新年 限定」
+「現省 <xx>%」, xx computed from the store's annual and monthly prices
+「相較於每月<monthly price>」 with the store's monthly price
+CTA 「７天免費試用」
+No text clipped, overlapped or in another language",P2,R-022,"多國文案 sheet, New Year Special, CHT. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-057
+TC-058,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language 中文（简体） (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「新年 限定」
+「现省<xx>%」, xx computed from the store's annual and monthly prices
+「相较于每月<monthly price>」 with the store's monthly price
+CTA 「7天免费试用」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, CHS. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-058
+TC-059,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Français (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Vente du Nouvel An」
+「Économisez <xx>%」, xx computed from the store's annual and monthly prices
+「vs. <monthly price>/mo」 with the store's monthly price
+CTA 「Essai gratuit de 7 jours」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, FRA. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-059
+TC-060,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Deutsch (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Neujahrs- Special」
+「<xx>% sparen」, xx computed from the store's annual and monthly prices
+「vs.<monthly price> /Monat」 with the store's monthly price
+CTA 「7 Tage gratis testen」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, DEU. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-060
+TC-061,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language हिन्दी (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「नए साल की विशेष पेशकश」
+「<xx>% बचत करें」, xx computed from the store's annual and monthly prices
+「<monthly price>/महीने की तुलना में」 with the store's monthly price
+CTA 「पाएँ 7-दिन का मुफ़्त परीक्षण」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Hindi. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-061
+TC-062,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Bahasa Indonesia (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Spesial Tahun Baru」
+「Hemat <xx>%」, xx computed from the store's annual and monthly prices
+「dibanding <monthly price>/bulan」 with the store's monthly price
+CTA 「Dapatkan Uji Coba Gratis 7 Hari」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, IND. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-062
+TC-063,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Italiano (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Capodanno Speciale」
+「Sconto <xx>%」, xx computed from the store's annual and monthly prices
+「rispetto a <monthly price>/mese」 with the store's monthly price
+CTA 「Prova Gratis per 7gg.」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, ITA. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-063
+TC-064,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language 日本語 (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「お正月 セール」
+「<xx>% オフ」, xx computed from the store's annual and monthly prices
+「通常月額 <monthly price>」 with the store's monthly price
+CTA 「7 日間無料で試す」
+No text clipped, overlapped or in another language",P2,R-022,"多國文案 sheet, New Year Special, JPN. All 27 languages ship (Q-16 ruling, REQ-002). Sheet text 「通常月額 ¥6.79」: the app shows the store price (Q-3 ruling).",new,New iOS table (REQ-018) from Android TC-064
+TC-065,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language 한국어 (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「New Year Special」
+「<xx>% 세일」, xx computed from the store's annual and monthly prices
+「정가 : 월 <monthly price>」 with the store's monthly price
+CTA 「7일 무료 체험 시작하기」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, KOR. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-065
+TC-066,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Español (España) (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Especial Año Nuevo」
+「Ahorra un <xx> %」, xx computed from the store's annual and monthly prices
+「frente a <monthly price>/mes」 with the store's monthly price
+CTA 「Prueba 7 días gratis」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, ESP. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-066
+TC-067,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Bahasa Melayu (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Tahun Baharu Istimewa」
+「Jimat <xx>%」, xx computed from the store's annual and monthly prices
+「berbanding <monthly price>/bulan」 with the store's monthly price
+CTA 「Dapatkan Percubaan Percuma 7 Hari」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Malay. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-067
+TC-068,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Português (Brasil) (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Especial de Ano Novo」
+「Economize <xx>%」, xx computed from the store's annual and monthly prices
+「em vez de <monthly price>/mês」 with the store's monthly price
+CTA 「Obtenha a avaliação gratuita de 7 dias」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, PTB. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-068
+TC-069,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Русский (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Новогодняя акция」
+「Экономия <xx>%」, xx computed from the store's annual and monthly prices
+「вместо <monthly price>/мес.」 with the store's monthly price
+CTA 「Попробовать 7 дней бесплатно」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, RUS. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-069
+TC-070,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language ไทย (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「ปีใหม่ สุดพิเศษ」
+「ประหยัด <xx>%」, xx computed from the store's annual and monthly prices
+「เทียบกับ <monthly price>/เดือน」 with the store's monthly price
+CTA 「เชิญทดลองใช้ฟรี 7 วัน」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Thai. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-070
+TC-071,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Español (México) (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Especial de Año Nuevo」
+「Ahorra <xx> %」, xx computed from the store's annual and monthly prices
+「frente a <monthly price>/mes」 with the store's monthly price
+CTA 「Prueba gratis por 7 días」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, ESP (MX). All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-071
+TC-072,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Tiếng Việt (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Ưu đãi Năm mới」
+「Tiết kiệm <xx>%」, xx computed from the store's annual and monthly prices
+「so với <monthly price>/tháng」 with the store's monthly price
+CTA 「Dùng thử miễn phí 7 ngày」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Viet. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-072
+TC-073,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Nederlands (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Nieuwjaars- aanbieding」
+「Bespaar <xx>%」, xx computed from the store's annual and monthly prices
+「in plaats van <monthly price>/maand」 with the store's monthly price
+CTA 「Probeer 7 dagen gratis」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Dutch. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-073
+TC-074,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Türkçe (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Yeni Yıla Özel」
+「%<xx> Tasarruf」, xx computed from the store's annual and monthly prices
+「<monthly price>/ay yerine」 with the store's monthly price
+CTA 「7 günlük ücretsiz denemeyi başlat」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Turkish. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-074
+TC-075,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language العربية (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「عرض رأس السنة الخاص」
+「وفّر <xx>%」, xx computed from the store's annual and monthly prices
+「بدلاً من <monthly price>/شهر」 with the store's monthly price
+CTA 「بدء تجربة مجانية لمدة 7 أيام」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Arabic. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-075
+TC-076,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Polski (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Noworoczna promocja」
+「Zaoszczędź <xx>%」, xx computed from the store's annual and monthly prices
+「zamiast <monthly price>/mies.」 with the store's monthly price
+CTA 「Rozpocznij 7-dniowy bezpłatny okres próbny」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Polish. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-076
+TC-077,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language فارسی (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「سال نو پیشنهاد ویژه」
+「تخفیف <xx>٪」, xx computed from the store's annual and monthly prices
+「در مقایسه با <monthly price>/ماه」 with the store's monthly price
+CTA 「شروع دوره آزمایشی رایگان ۷ روزه」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Persian. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-077
+TC-078,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language עברית (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「מבצע מיוחד לשנה החדשה」
+「חסכו <xx>%」, xx computed from the store's annual and monthly prices
+「לעומת <monthly price>/חודש」 with the store's monthly price
+CTA 「ניסיון חינם ל-7 ימים」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, Hebrew. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-078
+TC-079,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Svenska (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Nyårets erbjudande」
+「Spara <xx> %」, xx computed from the store's annual and monthly prices
+「jämfört med <monthly price>/mån」 with the store's monthly price
+CTA 「Prova gratis i 7 dagar」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, SVE. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-079
+TC-080,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Dansk (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Nytårets Særtilbud」
+「Spar <xx> %」, xx computed from the store's annual and monthly prices
+「mod <monthly price>/måned」 with the store's monthly price
+CTA 「Få 7-dages gratis prøveperiode」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, DAN. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-080
+TC-081,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Norsk bokmål (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Nyttårs- tilbud」
+「Spar <xx> %」, xx computed from the store's annual and monthly prices
+「sammenlignet med <monthly price>/mnd」 with the store's monthly price
+CTA 「Prøv gratis i 7 dager」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, NOR. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-081
+TC-082,Interstitial languages,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App language Українська (phone or app language setting)",Launch the app and look at the interstitial,"Title art reads 「Новорічна пропозиція」
+「Заощадьте <xx>%」, xx computed from the store's annual and monthly prices
+「замість <monthly price>/міс.」 with the store's monthly price
+CTA 「Спробуйте 7 днів безкоштовно」
+No text clipped, overlapped or in another language",P3,R-022,"多國文案 sheet, New Year Special, UKR. All 27 languages ship (Q-16 ruling, REQ-002).",new,New iOS table (REQ-018) from Android TC-082
+TC-083,Launcher,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Phone in dark mode",Close the interstitial and look at the Launcher top,"The Christmas top banner with the title 「Make Christmas magic with AI」 ›
+The banner reads well in dark mode (no white-on-white or black-on-black text)",P1,R-026,PM: 「請design確認可符合dark/light mode的設計」.,new,New iOS table (REQ-018) from Android TC-083
+TC-084,Launcher,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Phone in light mode",Close the interstitial and look at the Launcher top,"The Christmas top banner with the title 「Make Christmas magic with AI」 ›
+The banner reads well in light mode (no white-on-white or black-on-black text)",P1,R-026,PM: 「請design確認可符合dark/light mode的設計」.,new,New iOS table (REQ-018) from Android TC-084
+TC-085,Launcher,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Phone in dark mode",Close the interstitial and look at the Launcher top,"The New Year top banner with the title 「Bring New Year moments to life」 ›
+The banner reads well in dark mode (no white-on-white or black-on-black text)",P1,R-027,PM: 「請design確認可符合dark/light mode的設計」.,new,New iOS table (REQ-018) from Android TC-085
+TC-086,Launcher,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Phone in light mode",Close the interstitial and look at the Launcher top,"The New Year top banner with the title 「Bring New Year moments to life」 ›
+The banner reads well in light mode (no white-on-white or black-on-black text)",P1,R-027,PM: 「請design確認可符合dark/light mode的設計」.,new,New iOS table (REQ-018) from Android TC-086
+TC-087,Launcher,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Launcher showing","1. Look at the top pill
+2. Tap it","The pill reads 「Try Pro+ 7 days for free」 as the Design draws it, with the Santa-hat icon
+The Christmas IAP page opens",P1,"R-028, R-067","iOS: Q-21 (the Android ruling Q-8, 「Pro」 never 「Pro+」, is for Android only).",new,New iOS table (REQ-018) from Android TC-087
+TC-088,Launcher,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Launcher showing",Tap the top pill,The New Year IAP page opens,P1,R-073,,new,New iOS table (REQ-018) from Android TC-088
+TC-089,Launcher,"1. Free account (not subscribed) signed in
+2. Developer server, test date 2027-01-03 12:00","1. Look at the Launcher top pill
+2. Wait 10 seconds
+3. Open Mine and look at its top pill
+4. Open the IAP page from Mine
+5. Go back and open Mine › Credits","Step 1: a clock icon and a countdown 「2D 11:59:59」 or a little less (counting to 2027-01-05 23:59:59, Q-18)
+Step 2: the seconds count down
+Step 3: Mine's pill shows the same countdown
+Step 4: the same countdown under 「Get 7-Day Free Trial」
+Step 5: the same countdown above the CTAs",P2,"R-029, R-038, R-049","Q-9 / Q-11 rulings (REQ-003): the New Year campaign keeps its countdowns. The Design draws 「2D 23:56:18」, the PM 「6D 23:56:18」.",new,New iOS table (REQ-018) from Android TC-089
+TC-152,Launcher,"1. Free account (not subscribed) signed in
+2. Developer server, test date 2026-12-28 00:05","1. Launch the app and close the interstitial
+2. Look at the Launcher top pill","Step 2: a clock icon and a countdown 「8D 23:54:59」 or a little less (to 2027-01-05 23:59:59, Q-18)
+Step 2: if no countdown shows yet, record when it first appears (Q-18)",P3,R-029,The PM New Year rules say 「12/21 開始倒數 7天」 (Q-18).,new,New iOS table (REQ-018) from Android TC-152
+TC-090,Launcher,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15",Look at the Launcher top pill,The pill reads 「Try Pro+ 7 days for free」 with no countdown,P3,"R-028, R-029",Q-21.,new,New iOS table (REQ-018) from Android TC-090
+TC-091,Launcher,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15","1. Look at the Mine tab icon in the bottom bar on Home
+2. Tap Mine
+3. Tap Home","Step 1: the Christmas Mine icon (Santa hat), unselected state
+Step 2: the Christmas icon in its selected state, and Mine opens
+Step 3: back to the unselected icon",P2,"R-030, R-031",Design santa_claus_select / santa_claus_unselect.,new,New iOS table (REQ-018) from Android TC-091
+TC-092,Launcher,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30","1. Look at the Mine tab icon in the bottom bar on Home
+2. Tap Mine
+3. Tap Home","Step 1: the New Year Mine icon, unselected state
+Step 2: the New Year icon in its selected state, and Mine opens
+Step 3: back to the unselected icon",P2,"R-030, R-031",Design santa_claus_select / santa_claus_unselect.,new,New iOS table (REQ-018) from Android TC-092
+TC-093,Launcher,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Launcher showing",Tap Mine in the bottom bar,Mine opens with the Free card,P1,"R-031, R-068",,new,New iOS table (REQ-018) from Android TC-093
+TC-094,Launcher,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Launcher showing",Tap Mine in the bottom bar,Mine opens with the Free card,P2,R-074,,new,New iOS table (REQ-018) from Android TC-094
+TC-095,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15",Open Mine,"The Free card shows 「Free」 and 「20+ Benefits」
+A yellow 「Claim Holiday Deal」 button on the card
+The top pill 「Try Pro+ 7 days for free」",P1,"R-032, R-028",Q-21.,new,New iOS table (REQ-018) from Android TC-095
+TC-096,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Mine showing",Tap 「Claim Holiday Deal」,The Christmas IAP page opens,P1,"R-032, R-070",,new,New iOS table (REQ-018) from Android TC-096
+TC-097,Mine and IAP,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Mine showing",Tap 「Claim Holiday Deal」,The New Year IAP page opens,P1,R-076,,new,New iOS table (REQ-018) from Android TC-097
+TC-098,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Mine showing",Tap the top pill,The Christmas IAP page opens,P2,"R-033, R-069",,new,New iOS table (REQ-018) from Android TC-098
+TC-099,Mine and IAP,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Mine showing",Tap the top pill,The New Year IAP page opens,P2,R-075,,new,New iOS table (REQ-018) from Android TC-099
+TC-100,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. IAP page open from Mine",Look at the whole IAP page,"Top banner 「Christmas Special」, the same image in every language
+「PowerDirector Pro」 and 「No Watermark. Unlimited  Assets. No Ads. 50% Off Credit Pack.」
+Feature cards 「Auto Edit」, 「4K Output」, 「Remove Watermark」
+The annual card is selected
+Annual card: seasonal background (colours per appearance: TC-206 – TC-209), top-right tag 「Christmas Treat」 with a small decoration, 「Save <xx>%」 on its right half, 「<annual price>/Year」 and 「with 7-day free trial」
+Monthly card: the original price struck through and the discounted price
+「Receive 35 credits during free trial」 above the CTA
+No countdown on or under 「Get 7-Day Free Trial」
+No 「Offer」 wording anywhere on the page",P1,"R-034, R-035, R-037, R-038, R-039, R-040, R-007","Q-10 ruling (REQ-002): the PM 1104 version; the Design plan card draws Special Offer, 67% OFF and $31.99. Q-11 ruling (REQ-003): no countdown in the Christmas campaign.",new,New iOS table (REQ-018) from Android TC-100 (added or changed after Android v2)
+TC-101,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Sandbox Apple Account on the US App Store
+3. Christmas window: developer server, test date 2026-12-15
+4. IAP page open","1. Note the annual price A and the discounted monthly price M on the cards
+2. Read 「Save <xx>%」","A and M are the App Store campaign prices shown on the App Store sheet for the same plans
+xx = (M × 12 − A) ÷ (M × 12) × 100, rounded
+A fixed 「Save 57%」 (the mockups) that disagrees is wrong",P1,"R-036, R-005, R-006",Q-3 ruling (REQ-002): the % computed from the store prices. iOS prices: Q-20.,new,New iOS table (REQ-018) from Android TC-101
+TC-102,Mine and IAP,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. IAP page open from Mine",Look at the whole IAP page,"Top banner 「New Year Special」, the same image in every language
+「PowerDirector Pro」 and 「No Watermark. Unlimited  Assets. No Ads. 50% Off Credit Pack.」
+Feature cards 「Auto Edit」, 「4K Output」, 「Remove Watermark」
+The annual card is selected
+Annual card: seasonal background (colours per appearance: TC-206 – TC-209), top-right tag 「New Year Treat」 with a small decoration, 「Save <xx>%」 on its right half, 「<annual price>/Year」 and 「with 7-day free trial」
+Monthly card: the original price struck through and the discounted price
+「Receive 35 credits during free trial」 above the CTA
+Under 「Get 7-Day Free Trial」 a clock icon and a countdown 「<d>D hh:mm:ss」 (TC-089 checks its value)
+No 「Offer」 wording anywhere on the page",P1,"R-034, R-035, R-037, R-038, R-039, R-040, R-007","Q-10 ruling (REQ-002): the PM 1104 version; the Design plan card draws Special Offer, 67% OFF and $31.99. Q-11 ruling (REQ-003): the New Year campaign keeps the countdown the Design draws under the CTA (the PM 1104 note removing it is overruled).",new,New iOS table (REQ-018) from Android TC-102 (added or changed after Android v2)
+TC-206,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App Appearance 「Dark Mode」 (☰ › Preferences › Appearance; it overrides the phone setting)
+4. IAP page open from Mine",Look at the page colours,"Top banner 「Christmas Special」 art as in the other appearance
+Page background black
+Annual card: dark red background with a gold border
+Monthly card: black with a grey border, its texts white
+Texts and prices readable on their background, nothing left in the other appearance's colours",P2,"R-071, R-035",Design IAP_year dark (Christmas). REQ-012.,new,New iOS table (REQ-018) from Android TC-206 (added or changed after Android v2)
+TC-207,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App Appearance 「Light Mode」 (☰ › Preferences › Appearance; it overrides the phone setting)
+4. IAP page open from Mine",Look at the page colours,"Top banner 「Christmas Special」 art as in the other appearance
+Page background white
+Annual card: pale cream background with a yellow border, no dark art
+Monthly card: white with a grey border, its texts dark grey
+Texts and prices readable on their background, nothing left in the other appearance's colours",P1,"R-071, R-035",Design IAP_year light (Christmas). REQ-012.,new,New iOS table (REQ-018) from Android TC-207 (added or changed after Android v2)
+TC-208,Mine and IAP,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App Appearance 「Dark Mode」 (☰ › Preferences › Appearance; it overrides the phone setting)
+4. IAP page open from Mine",Look at the page colours,"Top banner 「New Year Special」 art as in the other appearance
+Page background black
+Annual card: dark navy background with a gold border
+Monthly card: black with a grey border, its texts white
+Texts and prices readable on their background, nothing left in the other appearance's colours",P2,"R-071, R-035",Design IAP_year dark (New Year). REQ-012.,new,New iOS table (REQ-018) from Android TC-208 (added or changed after Android v2)
+TC-209,Mine and IAP,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App Appearance 「Light Mode」 (☰ › Preferences › Appearance; it overrides the phone setting)
+4. IAP page open from Mine",Look at the page colours,"Top banner 「New Year Special」 art as in the other appearance
+Page background white
+Annual card: pale cream background with a yellow border, no dark art
+Monthly card: white with a grey border, its texts dark grey
+Texts and prices readable on their background, nothing left in the other appearance's colours",P1,"R-071, R-035",Design IAP_year light (New Year). REQ-012.,new,New iOS table (REQ-018) from Android TC-209 (added or changed after Android v2)
+TC-103,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Sandbox Apple Account on the US App Store
+3. New Year window: developer server, test date 2026-12-30
+4. IAP page open","1. Note the annual price A and the discounted monthly price M on the cards
+2. Read 「Save <xx>%」","A and M are the App Store campaign prices shown on the App Store sheet for the same plans
+xx = (M × 12 − A) ÷ (M × 12) × 100, rounded
+A fixed 「Save 57%」 (the mockups) that disagrees is wrong",P1,"R-036, R-005, R-006",Q-3 ruling (REQ-002): the % computed from the store prices. iOS prices: Q-20.,new,New iOS table (REQ-018) from Android TC-103
+TC-104,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. IAP page open, annual card selected
+4. App log on (Launcher ⋯ › Write Log)",Tap 「Get 7-Day Free Trial」,"The App Store payment sheet opens for the annual plan with a 7-day free trial
+the iOS Christmas annual campaign product (Q-20) (product id in the app log) at the store's price",P1,"R-041, R-009",,new,New iOS table (REQ-018) from Android TC-104
+TC-105,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. IAP page open
+4. App log on (Launcher ⋯ › Write Log)","1. Tap the monthly card
+2. Tap the CTA","Step 1: the monthly card is selected
+Step 2: the App Store payment sheet opens for the iOS Christmas monthly campaign product (Q-20) (product id in the app log) at the store's discounted price",P1,"R-041, R-006, R-009",,new,New iOS table (REQ-018) from Android TC-105
+TC-106,Mine and IAP,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. IAP page open
+4. App log on (Launcher ⋯ › Write Log)","1. Tap the monthly card
+2. Tap the CTA",The App Store payment sheet opens for the iOS New Year monthly campaign product (Q-20) (product id in the app log),P2,"R-041, R-006, R-009",,new,New iOS table (REQ-018) from Android TC-106
+TC-107,Mine and IAP,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. IAP page open
+4. App log on (Launcher ⋯ › Write Log)",Tap 「Get 7-Day Free Trial」,The App Store payment sheet opens for the iOS New Year annual campaign product (Q-20) (product id in the app log),P2,"R-041, R-005, R-009",,new,New iOS table (REQ-018) from Android TC-107
+TC-108,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. IAP page opened from Mine",Tap the back arrow ‹,Back on Mine,P2,R-042,,new,New iOS table (REQ-018) from Android TC-108
+TC-109,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. IAP page opened from the interstitial 「More subscription plan」",Swipe right from the left edge of the screen,"Back where the IAP page was opened from, as the back arrow does",P2,"R-061, R-042",iOS edge swipe in place of Android system Back (R-061).,new,New iOS table (REQ-018) from Android TC-109
+TC-110,Mine and IAP,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. IAP page open","1. Tap 「Terms of Service」
+2. Go back
+3. Tap 「Privacy Policy」
+4. Go back
+5. Tap 「Restore purchase」","Step 1: the Terms of Service page opens
+Step 3: the Privacy Policy page opens
+Step 5: the restore runs and, with no purchase, the account stays Free",P3,R-040,,new,New iOS table (REQ-018) from Android TC-110
+TC-111,Mine and IAP,"1. Free account (not subscribed) signed in
+2. The sandbox Apple Account's App Store country is India
+3. Christmas window: developer server, test date 2026-12-15",Open the IAP page from Mine,"The monthly card is selected when the page opens
+The campaign tag and prices still show",P2,R-007,Q-17 ruling (REQ-002) on iOS: the country of the sandbox Apple Account (Q-20: whether the iOS sale keeps this rule).,new,New iOS table (REQ-018) from Android TC-111
+TC-112,Mine and IAP,"1. Free account (not subscribed) signed in
+2. The sandbox Apple Account's App Store country is Indonesia
+3. Christmas window: developer server, test date 2026-12-15",Open the IAP page from Mine,"The monthly card is selected when the page opens
+The campaign tag and prices still show",P2,R-007,Q-17 ruling (REQ-002) on iOS: the country of the sandbox Apple Account (Q-20: whether the iOS sale keeps this rule).,new,New iOS table (REQ-018) from Android TC-112
+TC-113,Mine and IAP,"1. Free account (not subscribed) signed in
+2. The sandbox Apple Account's App Store country is Philippines
+3. Christmas window: developer server, test date 2026-12-15",Open the IAP page from Mine,"The monthly card is selected when the page opens
+The campaign tag and prices still show",P2,R-007,Q-17 ruling (REQ-002) on iOS: the country of the sandbox Apple Account (Q-20: whether the iOS sale keeps this rule).,new,New iOS table (REQ-018) from Android TC-113
+TC-114,Mine and IAP,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language 日本語, App Store country Japan (sandbox Apple Account)","1. Open Mine
+2. Open the VIP Benefits page","The JP layout: a Christmas banner 「Merry Christmas! Enjoy...」 with 「20+ VIP features, 1000+ templates, and 250 free credits every month.」
+Christmas decoration on the welcome banner",P2,R-043,PM frame 3226:37164 (JP).,new,New iOS table (REQ-018) from Android TC-114
+TC-115,Mine and IAP,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language English, App Store country US (sandbox Apple Account)","1. Open Mine
+2. Open the VIP Benefits page",The US layout: the VIP card with Christmas decoration,P2,R-043,PM frame 3271:3807 (US).,new,New iOS table (REQ-018) from Android TC-115
+TC-116,Mine and IAP,"1. Pro account (subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30","1. Open Mine
+2. Open the VIP Benefits page","The welcome banner carries New Year decoration, no Christmas decoration",P2,R-043,,new,New iOS table (REQ-018) from Android TC-116
+TC-117,Mine and IAP,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. VIP Benefits page open",Swipe right from the left edge of the screen,Back on Mine,P3,R-063,iOS edge swipe in place of Android system Back (R-063).,new,New iOS table (REQ-018) from Android TC-117
+TC-118,Mine and IAP,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App language 日本語","1. Open the IAP page
+2. Open Mine › Credits","Step 1: the IAP top banner 「Christmas Special」 is the same English image as in English
+Step 2: the credit page top banner 「Christmas Special」 is the same English image as in English",P3,"R-034, R-045",PM: 「不出多國」.,new,New iOS table (REQ-018) from Android TC-118
+TC-119,Mine and IAP,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15","1. Open Mine
+2. Tap the top pill 「Credit Special Offer」","Step 1: the top pill reads 「Credit Special Offer」 with a gift icon
+Step 2: the Christmas credit purchase page opens",P2,R-044,Q-12 ruling (REQ-002).,new,New iOS table (REQ-018) from Android TC-119
+TC-120,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. No Credit Auto Pass
+4. Credit purchase page open (Mine › Credits)",Look at the whole page,"Top banner 「Christmas Special」, the same image in every language
+The top card is the Auto Pass credit sale (Credit Auto Pass, 2000 credits a year)
+No 「1000+1000」 Special Offer pack and no 「Get 2000 credits for …」 (they need Auto Pass, TC-126 / TC-205)
+Packs 50, 100, 200, 500, 1000, 2000 credits, each with its original price struck through and the member price
+「Subscribe for 3000 free credits!」
+「Each credit for about $0.1」 and 「The expiration period for consumed credits is one year.」
+「Privacy Policy」 | 「Terms of Use」
+No countdown above the CTA",P1,"R-045, R-048, R-050, R-052, R-049","US mockup prices: $9.99→$4.99, $17.99→$8.99, $31.99→$15.99, $69.99→$34.99, $119.99→$59.99, $199.99→$99.99. No countdown in the Christmas campaign: Q-11 ruling (REQ-003). Without Auto Pass: Q-14 ruling (REQ-002), REQ-011.",new,New iOS table (REQ-018) from Android TC-120 (added or changed after Android v2)
+TC-121,Credit purchase page,"1. Pro account (subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. No Credit Auto Pass
+4. Credit purchase page open (Mine › Credits)",Look at the whole page,"Top banner 「New Year Special」, the same image in every language
+The top card is the Auto Pass credit sale (Credit Auto Pass, 2000 credits a year)
+No 「1000+1000」 Special Offer pack and no 「Get 2000 credits for …」 (they need Auto Pass, TC-126 / TC-205)
+Packs 50, 100, 200, 500, 1000, 2000 credits, each with its original price struck through and the member price
+「Subscribe for 3000 free credits!」
+「Each credit for about $0.1」 and 「The expiration period for consumed credits is one year.」
+「Privacy Policy」 | 「Terms of Use」
+Above the CTA a clock icon and a countdown 「<d>D hh:mm:ss」 (TC-089 checks its value)",P1,"R-045, R-048, R-050, R-052, R-049","US mockup prices: $9.99→$4.99, $17.99→$8.99, $31.99→$15.99, $69.99→$34.99, $119.99→$59.99, $199.99→$99.99. The New Year campaign keeps the countdown: Q-11 ruling (REQ-003). Without Auto Pass: Q-14 ruling (REQ-002), REQ-011.",new,New iOS table (REQ-018) from Android TC-121 (added or changed after Android v2)
+TC-210,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App Appearance 「Dark Mode」 (☰ › Preferences › Appearance; it overrides the phone setting)
+4. Credit purchase page open (Mine › Credits)",Look at the page colours,"Top banner 「Christmas Special」 art as in the other appearance
+Page background black, balance and texts white
+Pack tiles dark grey with dark price strips
+The top offer card keeps its green-blue gradient header, its body in the page colour
+Texts and prices readable on their background, nothing left in the other appearance's colours",P2,"R-072, R-045",Design credit page dark (Christmas). REQ-012.,new,New iOS table (REQ-018) from Android TC-210 (added or changed after Android v2)
+TC-211,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App Appearance 「Light Mode」 (☰ › Preferences › Appearance; it overrides the phone setting)
+4. Credit purchase page open (Mine › Credits)",Look at the page colours,"Top banner 「Christmas Special」 art as in the other appearance
+Page background white, balance and texts dark
+Pack tiles pale blue with grey price strips
+The top offer card keeps its green-blue gradient header, its body in the page colour
+Texts and prices readable on their background, nothing left in the other appearance's colours",P1,"R-072, R-045",Design credit page light (Christmas). REQ-012.,new,New iOS table (REQ-018) from Android TC-211 (added or changed after Android v2)
+TC-212,Credit purchase page,"1. Pro account (subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App Appearance 「Dark Mode」 (☰ › Preferences › Appearance; it overrides the phone setting)
+4. Credit purchase page open (Mine › Credits)",Look at the page colours,"Top banner 「New Year Special」 art as in the other appearance
+Page background black, balance and texts white
+Pack tiles dark grey with dark price strips
+The top offer card keeps its green-blue gradient header, its body in the page colour
+Texts and prices readable on their background, nothing left in the other appearance's colours",P2,"R-072, R-045",Design credit page dark (New Year). REQ-012.,new,New iOS table (REQ-018) from Android TC-212 (added or changed after Android v2)
+TC-213,Credit purchase page,"1. Pro account (subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. App Appearance 「Light Mode」 (☰ › Preferences › Appearance; it overrides the phone setting)
+4. Credit purchase page open (Mine › Credits)",Look at the page colours,"Top banner 「New Year Special」 art as in the other appearance
+Page background white, balance and texts dark
+Pack tiles pale blue with grey price strips
+The top offer card keeps its green-blue gradient header, its body in the page colour
+Texts and prices readable on their background, nothing left in the other appearance's colours",P1,"R-072, R-045",Design credit page light (New Year). REQ-012.,new,New iOS table (REQ-018) from Android TC-213 (added or changed after Android v2)
+TC-122,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit Auto Pass subscribed (the 2000-credit pack sale shows only then, R-048)
+4. Credit purchase page open
+5. App log on (Launcher ⋯ › Write Log)",Tap 「Get 2000 credits for $166.99」,"The App Store payment sheet opens for the iOS 2000-credit campaign product (Q-20) (product id in the app log), 2000 credits at the store's price",P1,"R-046, R-008, R-009, R-048",Run after the Auto Pass purchase row (TC-150).,new,New iOS table (REQ-018) from Android TC-122 (added or changed after Android v2)
+TC-123,Credit purchase page,"1. Pro account (subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Credit Auto Pass subscribed (the 2000-credit pack sale shows only then, R-048)
+4. Credit purchase page open
+5. App log on (Launcher ⋯ › Write Log)",Tap 「Get 2000 credits for $166.99」,The App Store payment sheet opens for the same iOS 2000-credit campaign product (Q-20) (product id in the app log),P2,"R-008, R-009, R-048",Run after the Auto Pass purchase row (TC-150).,new,New iOS table (REQ-018) from Android TC-123 (added or changed after Android v2)
+TC-124,Credit purchase page,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. App log on (Launcher ⋯ › Write Log)","1. Open Mine › Credits
+2. Look at the Special Offer pack
+3. Tap its CTA","Step 2: the pack shows only a white 「500」
+Step 2: the original price is struck through and the sale price is shown beside it (Q-13)
+Step 3: the App Store payment sheet opens for the iOS 500-credit campaign product (Q-20) (product id in the app log)",P1,"R-047, R-008, R-009",PM-only: no Design frame yet (Design 2026-11-20).,new,New iOS table (REQ-018) from Android TC-124
+TC-125,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. No Credit Auto Pass subscription",Open the credit purchase page,"The Auto Pass credit sale leads: 「Subscribe for 3000 free credits!」
+The balance line has no 「Auto Pass activated」",P1,R-048,Q-14 ruling (REQ-002).,new,New iOS table (REQ-018) from Android TC-125
+TC-126,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit Auto Pass subscribed",Open the credit purchase page,"The balance line reads 「Auto Pass activated」
+The 2000-credit pack sale shows: 「1000+1000」 「$166.99」 and 「Get 2000 credits for $166.99」",P1,R-048,Run after the Auto Pass purchase row. Q-14 ruling (REQ-002): with Auto Pass the page shows 「Auto Pass activated」.,new,New iOS table (REQ-018) from Android TC-126
+TC-205,Credit purchase page,"1. Pro account (subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Credit Auto Pass subscribed",Open the credit purchase page,"Top banner 「New Year Special」
+The balance line reads 「Auto Pass activated」
+The 2000-credit pack sale shows: 「1000+1000」 「$166.99」 and 「Get 2000 credits for $166.99」
+No Auto Pass sale card and no 「Subscribe for 3000 free credits!」",P1,"R-048, R-046, R-045","New Year counterpart of TC-126. Run after the Auto Pass purchase row. Q-14 ruling (REQ-002), REQ-011.",new,New iOS table (REQ-018) from Android TC-205 (added or changed after Android v2)
+TC-127,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. No Credit Auto Pass
+4. Credit purchase page open",Tap 「Subscribe for 3000 free credits!」,The App Store payment sheet opens for the Credit Auto Pass subscription,P2,R-051,,new,New iOS table (REQ-018) from Android TC-127
+TC-129,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Developer server, test date 2026-12-25 00:03",Open the credit purchase page,No clock icon and no countdown above the CTAs (the PM New Year rules had asked for one from 12/21),P2,R-049,Q-11 ruling (REQ-003): only the Christmas campaign drops the countdown; the Design draws 「2D 23:56:18」 here.,new,New iOS table (REQ-018) from Android TC-129
+TC-130,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit purchase page open from Mine","1. Tap the back arrow ‹
+2. Open the page again
+3. Swipe right from the left edge of the screen","Step 1: back on Mine
+Step 3: back on Mine, as the arrow does",P2,"R-052, R-061",iOS edge swipe in place of Android system Back (R-061).,new,New iOS table (REQ-018) from Android TC-130
+TC-131,Credit purchase page,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit purchase page open","1. Tap 「Privacy Policy」
+2. Go back
+3. Tap 「Terms of Use」","Step 1: the Privacy Policy page opens
+Step 3: the Terms of Use page opens",P3,R-052,,new,New iOS table (REQ-018) from Android TC-131
+TC-132,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The dialog 「More Credits Needed!」
+「You don’t have enough credits to use this feature. Get credits now!」
+CTA 「Grab Discount Now!」
+Christmas background and image",P1,R-053,Design I2V_Custom 2754:6631.,new,New iOS table (REQ-018) from Android TC-132
+TC-133,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. The dialog above open",Tap 「Grab Discount Now!」,The Christmas credit purchase page opens,P1,R-054,,new,New iOS table (REQ-018) from Android TC-133
+TC-134,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The dialog 「Upgrade to Pro」
+「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」
+CTA 「Grab Discount Now!」
+Christmas background and image",P1,R-055,,new,New iOS table (REQ-018) from Android TC-134
+TC-135,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. The dialog above open",Tap 「Grab Discount Now!」,The Christmas IAP page opens,P1,R-055,,new,New iOS table (REQ-018) from Android TC-135
+TC-136,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Credit balance below the price of Image to Video (Custom)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The dialog 「More Credits Needed!」
+「You don’t have enough credits to use this feature. Get credits now!」
+CTA 「Grab Discount Now!」
+New Year background and image",P1,"R-053, R-058",Q-15 ruling (REQ-002): the New Year theme as the Design draws it; the PM New Year frames still say 「CHRISTMAS SALE」.,new,New iOS table (REQ-018) from Android TC-136
+TC-137,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. The dialog above open",Tap 「Grab Discount Now!」,The New Year credit purchase page opens,P1,R-054,,new,New iOS table (REQ-018) from Android TC-137
+TC-138,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. Credit balance below the price of Image to Video (Custom)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The dialog 「Upgrade to Pro」
+「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」
+CTA 「Grab Discount Now!」
+New Year background and image",P1,"R-055, R-058",,new,New iOS table (REQ-018) from Android TC-138
+TC-139,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. New Year window: developer server, test date 2026-12-30
+3. The dialog above open",Tap 「Grab Discount Now!」,The New Year IAP page opens,P1,R-055,,new,New iOS table (REQ-018) from Android TC-139
+TC-140,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance above the price of Image to Video (Custom)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","No dialog
+The generation starts and the credits are charged once",P1,R-056,,new,New iOS table (REQ-018) from Android TC-140
+TC-141,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. The paid dialog open
+4. Balance noted",Tap ⓧ,"The dialog closes, back on Image to Video
+The balance is unchanged",P2,R-057,,new,New iOS table (REQ-018) from Android TC-141
+TC-153,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language 中文（台灣） (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in 中文（台灣）, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",CHT. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-153
+TC-154,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language 中文（简体） (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in 中文（简体）, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",CHS. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-154
+TC-155,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Français (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Français, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",FRA. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-155
+TC-156,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Deutsch (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Deutsch, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",DEU. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-156
+TC-157,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language हिन्दी (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in हिन्दी, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Hindi. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-157
+TC-158,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Bahasa Indonesia (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Bahasa Indonesia, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",IND. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-158
+TC-159,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Italiano (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Italiano, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",ITA. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-159
+TC-160,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language 日本語 (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in 日本語, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",JPN. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-160
+TC-161,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language 한국어 (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in 한국어, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",KOR. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-161
+TC-162,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Español (España) (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Español (España), saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",ESP. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-162
+TC-163,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Bahasa Melayu (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Bahasa Melayu, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Malay. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-163
+TC-164,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Português (Brasil) (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Português (Brasil), saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",PTB. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-164
+TC-165,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Русский (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Русский, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",RUS. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-165
+TC-166,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language ไทย (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in ไทย, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Thai. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-166
+TC-167,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Español (México) (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Español (México), saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",ESP (MX). Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-167
+TC-168,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Tiếng Việt (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Tiếng Việt, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Viet. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-168
+TC-169,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Nederlands (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Nederlands, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Dutch. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-169
+TC-170,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Türkçe (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Türkçe, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Turkish. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-170
+TC-171,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language العربية (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in العربية, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Texts aligned right to left
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Arabic. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-171
+TC-172,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Polski (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Polski, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Polish. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-172
+TC-173,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language فارسی (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in فارسی, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Texts aligned right to left
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Persian. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-173
+TC-174,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language עברית (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in עברית, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Texts aligned right to left
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",Hebrew. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-174
+TC-175,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Svenska (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Svenska, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",SVE. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-175
+TC-176,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Dansk (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Dansk, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",DAN. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-176
+TC-177,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Norsk bokmål (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Norsk bokmål, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",NOR. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-177
+TC-178,Not Enough Credit dialog,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Українська (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「Upgrade to Pro」 dialog: title, body and CTA in Українська, saying what the English 「Upgrade to Pro」 / 「You don’t have enough credits to use this feature. Upgrade to Pro to get free bonus credits every month.」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-055",UKR. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-134.,new,New iOS table (REQ-018) from Android TC-178
+TC-179,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language 中文（台灣） (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in 中文（台灣）, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",CHT. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-179
+TC-180,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language 中文（简体） (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in 中文（简体）, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",CHS. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-180
+TC-181,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Français (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Français, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",FRA. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-181
+TC-182,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Deutsch (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Deutsch, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",DEU. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-182
+TC-183,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language हिन्दी (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in हिन्दी, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Hindi. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-183
+TC-184,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Bahasa Indonesia (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Bahasa Indonesia, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",IND. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-184
+TC-185,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Italiano (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Italiano, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",ITA. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-185
+TC-186,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language 日本語 (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in 日本語, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",JPN. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-186
+TC-187,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language 한국어 (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in 한국어, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",KOR. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-187
+TC-188,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Español (España) (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Español (España), saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",ESP. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-188
+TC-189,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Bahasa Melayu (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Bahasa Melayu, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Malay. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-189
+TC-190,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Português (Brasil) (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Português (Brasil), saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",PTB. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-190
+TC-191,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Русский (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Русский, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",RUS. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-191
+TC-192,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language ไทย (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in ไทย, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Thai. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-192
+TC-193,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Español (México) (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Español (México), saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",ESP (MX). Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-193
+TC-194,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Tiếng Việt (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Tiếng Việt, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Viet. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-194
+TC-195,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Nederlands (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Nederlands, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Dutch. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-195
+TC-196,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Türkçe (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Türkçe, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Turkish. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-196
+TC-197,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language العربية (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in العربية, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Texts aligned right to left
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Arabic. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-197
+TC-198,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Polski (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Polski, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Polish. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-198
+TC-199,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language فارسی (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in فارسی, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Texts aligned right to left
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Persian. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-199
+TC-200,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language עברית (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in עברית, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Texts aligned right to left
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",Hebrew. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-200
+TC-201,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Svenska (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Svenska, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",SVE. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-201
+TC-202,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Dansk (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Dansk, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",DAN. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-202
+TC-203,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Norsk bokmål (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Norsk bokmål, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",NOR. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-203
+TC-204,Not Enough Credit dialog,"1. Pro account (subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. Credit balance below the price of Image to Video (Custom)
+4. App language Українська (phone or app language setting)","1. Open Image to Video › Custom
+2. Enter a prompt
+3. Tap 「Generate」","The 「More Credits Needed!」 dialog: title, body and CTA in Українська, saying what the English 「More Credits Needed!」 / 「You don’t have enough credits to use this feature. Get credits now!」 / 「Grab Discount Now!」 says
+No text clipped, overlapped or left in English
+Christmas background and image as in English (the art has no text)",P2,"R-070, R-053",UKR. Q-19: the spec has no translation of the dialog; the app's wording is recorded. English: TC-132.,new,New iOS table (REQ-018) from Android TC-204
+TC-143,Layout,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. A small iPhone (iPhone SE, 375×667 pt), or Display Zoom 「Larger Text」","1. Look at the interstitial
+2. Open the IAP page
+3. Open Mine › Credits","Steps 1–3: every element shows with nothing clipped or overlapped
+Steps 1–3: CTA, terms and links can be reached (scroll where the Design allows)",P2,R-023,"Design 「短裝置」 frames 2750:20070, 2750:20280 (drawn on a Pixel 2; the iOS counterpart is the smallest supported iPhone).",new,New iOS table (REQ-018) from Android TC-143
+TC-144,Layout,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. iPad in landscape",Look at the Launcher in landscape,"The Christmas top banner and pill over the landscape Launcher (My Projects, tool row), nothing cut off",P3,R-059,,new,New iOS table (REQ-018) from Android TC-144
+TC-145,Layout,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. iPad in landscape",Launch the app in landscape,"Left: the 「Save <xx>%」 art (xx from the store prices, as in portrait)
+Right: price, 「Get 7-Day Free Trial」, terms, 「More subscription plan」 and the links",P3,R-024,,new,New iOS table (REQ-018) from Android TC-145
+TC-146,Layout,"1. Free account (not subscribed) signed in
+2. Christmas window: developer server, test date 2026-12-15
+3. iPad in landscape",Open the IAP page in landscape,"Left: the 「Christmas Special」 art
+Right: the plans, 「Receive 35 credits during free trial」, the CTA and the links",P3,R-060,,new,New iOS table (REQ-018) from Android TC-146
+TC-147,Purchases,"1. Free account on a sandbox Apple Account (the App Store sheet shows 「Sandbox」; the user types its password, KP-064)
+2. Christmas window: developer server, test date 2026-12-15
+3. App log on (Launcher ⋯ › Write Log)
+4. Run after every Free row","1. On the interstitial tap 「Get 7-Day Free Trial」
+2. Subscribe in the App Store sheet (the user types the sandbox password)","The purchase completes on the iOS Christmas annual campaign product (Q-20) with a 7-day trial (product id in the app log)
+The app turns Pro: Mine shows the VIP card and the Free-user campaign entries are gone
+The interstitial does not show on the next launch",P1,"R-005, R-009, R-016",,new,New iOS table (REQ-018) from Android TC-147
+TC-148,Purchases,"1. Free account on a sandbox Apple Account
+2. Christmas window: developer server, test date 2026-12-15
+3. Balance noted
+4. App log on (Launcher ⋯ › Write Log)","1. Open Mine › Credits
+2. Buy the 500-credit Special Offer","the iOS 500-credit campaign product (Q-20) (product id in the app log)
+The balance grows by 500",P2,"R-047, R-008",,new,New iOS table (REQ-018) from Android TC-148
+TC-149,Purchases,"1. Pro account on a sandbox Apple Account
+2. Christmas window: developer server, test date 2026-12-15
+3. Balance noted
+4. App log on (Launcher ⋯ › Write Log)","1. Open Mine › Credits
+2. Tap 「Get 2000 credits for $166.99」 and buy","the iOS 2000-credit campaign product (Q-20) (product id in the app log)
+The balance grows by 2000 (1000 + 1000)",P2,"R-046, R-008",,new,New iOS table (REQ-018) from Android TC-149
+TC-150,Purchases,"1. Pro account on a sandbox Apple Account without Auto Pass
+2. Christmas window: developer server, test date 2026-12-15","1. Open Mine › Credits
+2. Tap 「Subscribe for 3000 free credits!」 and subscribe","The subscription completes
+The page now shows 「Auto Pass activated」 (the next row checks its offer)",P2,"R-048, R-051",,new,New iOS table (REQ-018) from Android TC-150

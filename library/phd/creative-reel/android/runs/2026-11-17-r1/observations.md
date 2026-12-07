@@ -62,14 +62,14 @@
   ticked every photo. Likely a photo-id / position mix-up (K03). (b) No 「+N」 on the third prompt thumbnail (TC-054)
   and no red under-/over-limit tray text after Import (TC-057 / TC-058). (c) Gallery deletions for TC-059 and
   TC-137 – TC-139 were done with `adb shell content delete` on the MediaStore rows of the disposable copies only
-  (`Pictures/Casebook-CR/disposable/d059|d137|d138|d139/`, 2 + 1 + 2 + 3 files; files gone), with PhotoDirector sent
+  (`Pictures/Spec-Agent-v2-CR/disposable/d059|d137|d138|d139/`, 2 + 1 + 2 + 3 files; files gone), with PhotoDirector sent
   Home and brought back with `activate` (no restart). Left on the phone: d059-3…6, d137-2…4, d138-3…4, d139-4.
   (d) Selfie Shake confirm page reads 「Generate | 48」 with 4 photos (first read of its price).
 - **O-6 addendum (TC-050, 2026-11-18 13:18–13:21).** The picker's content-check ids are not MediaStore ids (the man in
   the white jacket was 131 in R1-c and 714 now). The man is `DCIM/PhotoDirector/2026-11-13-20-19-38-018.jpg`; a copy
-  pushed to `Pictures/Casebook-CR/celeb/cr-celeb-1.jpg` failed CELEBRITY again (13:20:08). O-6's second photo (id 148,
+  pushed to `Pictures/Spec-Agent-v2-CR/celeb/cr-celeb-1.jpg` failed CELEBRITY again (13:20:08). O-6's second photo (id 148,
   flagged during TC-042's batch taps) could not be identified: the red-top woman tried as cr-celeb-2.jpg (copy of
-  `…-20-19-36-658.jpg`) passed the check. Both copies stay in `Pictures/Casebook-CR/celeb/` (first in All).
+  `…-20-19-36-658.jpg`) passed the check. Both copies stay in `Pictures/Spec-Agent-v2-CR/celeb/` (first in All).
 - **O-9 (R1-e, 2026-11-18 13:21–13:42).** (a) First 「Next」 from the single-color-fastcut picker with 7 photos showed a
   loading spinner (`loadingPanel`) for ≈ 2.5 min (13:21:40 → ≈ 13:24:10) before the confirm page opened; later Nexts
   took 1–9 s (46 s with 40 photos). No error in the log. (b) Generate prices: single-color-fastcut 70 with 1 and with
@@ -97,7 +97,7 @@ After the 1000-credit test purchase succeeded (log: `[purchase] success credits:
 - **Time estimate differs by section:** Cinestory and AI Transition cards show 「N minutes remaining…」 (14 → 12 → 9 min) and a progress bar; the Creative cards in R1-f showed only 「Almost Done」 (TC-085). The estimate was well above the real time (14 min shown, 6.4 min taken).
 - **Stale cards after the notification:** at ≈ 15:18 My AI Artwork, opened twice from the room's history icon, still showed both 15:0x jobs as 「Processing… / Almost Done」 although their notifications came at 15:04; the third opening (15:19:30) showed them finished. Again at 15:33 the 15:26 Selfie Shake read 「Almost Done」 after its 15:31 notification until reopened. Adds to O-11's stale pages.
 - **Activity re-creation loses the flow:** with Don’t keep activities ON, leaving the app on the confirm page and coming back re-created AICineStoryActivity on the room; opening the picker destroys it, so 「Next」 also lands on the room and the confirm page cannot be reached (TC-116). Switching the system theme (dark → light) while on a Preview likewise re-created the page on the room (TC-146). `settings put global always_finish_activities 1` alone did not apply on this S23 (no re-creation); the Developer options switch did.
-- **Picker rejects large people photos:** 3456 × 5184 … 4000 × 6000 JPEGs (1–2 MB) from DCIM/1_Fashion got the 「!」 mark (over the 4096 px long side, TC-047); 1600 px copies were accepted. Copies stay in `Pictures/Casebook-CR/selfie/` (s2-A…D, first in All); the 6000 px ss-A…D copies were deleted again (MediaStore row + file).
+- **Picker rejects large people photos:** 3456 × 5184 … 4000 × 6000 JPEGs (1–2 MB) from DCIM/1_Fashion got the 「!」 mark (over the 4096 px long side, TC-047); 1600 px copies were accepted. Copies stay in `Pictures/Spec-Agent-v2-CR/selfie/` (s2-A…D, first in All); the 6000 px ss-A…D copies were deleted again (MediaStore row + file).
 - **Import prompt thumbnails** for Selfie Shake's set followed the pick order (d137-4, d138-3, d138-4), not the reordered confirm order (TC-102).
 - **Saved to the phone (kept):** DCIM/PhotoDirector/Video/2026-11-18-15-20-49-868.mp4 (Micro Cinema), …-15-22-14-120.mp4 (Selfie Shake run 1), …-15-33-08-881.mp4 (Selfie Shake run 2). The screen recording `recordings/TC-127-play.mp4` came out empty (34 KB); playback was judged from the saved file.
 - System settings: theme read **dark** at 14:57 (`cmd uimode night` yes, ui_night_mode 2), light 15:29–15:30 for the TC-146 comparison, back to dark; Don’t keep activities read **0**, ON 15:10–15:18 (TC-116), OFF again (0).

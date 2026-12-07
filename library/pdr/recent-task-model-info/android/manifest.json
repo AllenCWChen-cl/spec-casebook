@@ -2,9 +2,9 @@
   "feature": "pdr/recent-task-model-info",
   "platform": "android",
   "title": "Recent Task Model Info",
-  "version": 6,
-  "approved_at": "2026-12-01T02:30:49.290Z",
-  "draft": "20261201-130000",
+  "version": 7,
+  "approved_at": "2026-12-03T09:27:56.773Z",
+  "draft": "edit-20261203-172756",
   "spec_folder": "specs/2026-11-23",
   "spec_files": [
     {
@@ -76,6 +76,15 @@
       "approved_at": "2026-12-01T02:30:49.290Z",
       "spec_set_sha256": "e6b0aa63305ee29e15b1d5dc73f06ead25089576876f7e6129d97c13c3de042f",
       "draft": "20261201-130000",
+      "cases": 155,
+      "csv": "history/v6.csv",
+      "requirements": "history/v6-requirements.md"
+    },
+    {
+      "version": 7,
+      "approved_at": "2026-12-03T09:27:56.773Z",
+      "spec_set_sha256": "e6b0aa63305ee29e15b1d5dc73f06ead25089576876f7e6129d97c13c3de042f",
+      "draft": "edit-20261203-172756",
       "cases": 155,
       "csv": "cases.csv",
       "requirements": "requirements.md"

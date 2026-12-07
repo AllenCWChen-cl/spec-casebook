@@ -10,7 +10,7 @@
 {"at":"2026-12-02T03:00:46.042Z","case":"base24-TC-223","cmd":"tapif","args":["Try It Now"],"el":{"id":"tv_try_it_now","text":"Try It Now","cls":"TextView","box":[158,2007,764,152]}}
 {"at":"2026-12-02T03:00:49.640Z","case":"base24-TC-223","cmd":"tapif","args":["Close"],"note":"not present, nothing tapped"}
 {"at":"2026-12-02T03:00:50.731Z","case":"base24-TC-223","cmd":"tap","args":["120","500"],"el":{"id":"album_text","text":"All","cls":"TextView","box":[76,468,51,61],"flags":"selected","click":{"id":"select_album_area","cls":"ViewGroup","box":[65,434,135,135],"flags":"selected","label":"All"}}}
-{"at":"2026-12-02T03:00:53.401Z","case":"base24-TC-223","cmd":"lbl","args":["casebook-ve-real"],"el":{"id":"album_text","text":"casebook-ve-real","cls":"TextView","box":[281,2118,339,61]}}
+{"at":"2026-12-02T03:00:53.401Z","case":"base24-TC-223","cmd":"lbl","args":["spec-agent-v2-ve-real"],"el":{"id":"album_text","text":"spec-agent-v2-ve-real","cls":"TextView","box":[281,2118,339,61]}}
 {"at":"2026-12-02T03:00:57.285Z","case":"base24-TC-223","cmd":"tap","args":["864","840"],"el":{"id":"source_image_view","cls":"ImageView","box":[722,598,318,318],"of":9,"index":2,"click":{"cls":"ViewGroup","box":[710,586,342,342],"label":"00:03"}}}
 {"at":"2026-12-02T03:01:03.324Z","case":"base24-TC-223","cmd":"fingerdrag","args":["540","1750","540","1250","10"]}
 {"at":"2026-12-02T03:01:05.239Z","case":"base24-TC-223","cmd":"id","args":["chip_style_natural"],"el":{"id":"chip_style_natural","text":"Natural","desc":"null","cls":"TextView","box":[68,1339,460,96]}}
@@ -84,7 +84,7 @@
 {"at":"2026-12-02T03:22:49.764Z","case":"clwifi-TC-223","cmd":"tapif","args":["Try It Now"],"note":"not present, nothing tapped"}
 {"at":"2026-12-02T03:22:57.429Z","case":"clwifi-TC-223","cmd":"lbl","args":["立即試試"],"el":{"id":"tv_try_it_now","text":"立即試試","cls":"TextView","box":[158,1970,764,152]}}
 {"at":"2026-12-02T03:23:05.149Z","case":"clwifi-TC-223","cmd":"id","args":["select_album_area"],"el":{"id":"select_album_area","desc":"null","cls":"ViewGroup","box":[65,435,320,135]}}
-{"at":"2026-12-02T03:23:08.034Z","case":"clwifi-TC-223","cmd":"lbl","args":["casebook-ve-real"],"el":{"id":"album_text","text":"casebook-ve-real","cls":"TextView","box":[281,1697,339,61]}}
+{"at":"2026-12-02T03:23:08.034Z","case":"clwifi-TC-223","cmd":"lbl","args":["spec-agent-v2-ve-real"],"el":{"id":"album_text","text":"spec-agent-v2-ve-real","cls":"TextView","box":[281,1697,339,61]}}
 {"at":"2026-12-02T03:23:17.345Z","case":"clwifi-TC-223","cmd":"tap","args":["199","755"],"el":{"id":"source_image_view","cls":"ImageView","box":[40,599,317,317],"click":{"cls":"ViewGroup","box":[28,587,341,341],"label":"00:03"}}}
 {"at":"2026-12-02T03:23:28.701Z","case":"clwifi-TC-223","cmd":"id","args":["layout_enhance"],"el":{"id":"layout_enhance","desc":"null","cls":"LinearLayout","box":[125,1918,830,124]}}
 {"at":"2026-12-02T03:23:36.013Z","case":"clwifi-TC-223","cmd":"waitfor","args":["處理中|分鐘|重試|檢視","--fail","解鎖|升級|點數不足","--timeout","600"],"el":{"id":"remaining_time","text":"剩下 4 分鐘","cls":"TextView","box":[838,693,163,50]}}

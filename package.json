@@ -1,5 +1,5 @@
 {
-  "name": "spec-casebook",
+  "name": "spec-agent-v2",
   "version": "0.1.0",
   "private": true,
   "description": "Turn product feature specs (PowerDirector and others) into reviewed, versioned test-case tables (one per platform).",

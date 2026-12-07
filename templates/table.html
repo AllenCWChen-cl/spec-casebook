@@ -18,25 +18,25 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --new:#5cc58e; --new-soft:#173a29; --mod:#e7a94a; --mod-soft:#3b2c12; --rem:#f07a70; --rem-soft:#3e1d1a; --edit:#93a6ff; --edit-soft:#232c55}}
 header{padding:28px 0 4px;display:grid;gap:8px}
-header h1{margin:0;font:750 1.9rem var(--display);letter-spacing:-.01em}
-header .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.92rem;color:var(--muted)}
-header .facts code{font-family:var(--mono);font-size:.8rem}
+header h1{margin:0;font:750 var(--fs-2xl) var(--display);letter-spacing:-.01em}
+header .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-md);color:var(--muted)}
+header .facts code{font-family:var(--mono);font-size:var(--fs-sm)}
 main{padding:16px 0 110px;display:grid;gap:14px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
 details.panel>summary{cursor:pointer;padding:10px 14px;font-weight:600}
-details.panel .md{padding:0 14px 14px;max-height:460px;overflow:auto;font-size:13px}
-.md h2,.md h3,.md h4{margin:12px 0 4px;font-size:.95rem}
+details.panel .md{padding:0 14px 14px;max-height:460px;overflow:auto;font-size:var(--fs-sm)}
+.md h2,.md h3,.md h4{margin:12px 0 4px;font-size:var(--fs-md)}
 .md ul{margin:4px 0;padding-left:18px}
 .md table{min-width:0;width:auto;border-collapse:collapse;margin:6px 0}
-.md td,.md th{border:1px solid var(--line);padding:4px 8px;position:static;text-transform:none;letter-spacing:0;font:13px var(--body);color:var(--fg)}
+.md td,.md th{border:1px solid var(--line);padding:4px 8px;position:static;text-transform:none;letter-spacing:0;font:var(--fs-sm) var(--body);color:var(--fg)}
 .md code{font-family:var(--mono);font-size:.85em}
-details.panel pre{margin:0;padding:0 14px 14px;white-space:pre-wrap;font:13px/1.55 var(--body);max-height:420px;overflow:auto}
+details.panel pre{margin:0;padding:0 14px 14px;white-space:pre-wrap;font:var(--fs-sm)/1.55 var(--body);max-height:420px;overflow:auto}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 10px;font:500 .82rem var(--body);cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r-pill);padding:4px 10px;font:500 var(--fs-sm) var(--body);cursor:pointer}
 .chip b{font-family:var(--mono);color:var(--muted);margin-left:3px}
 .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .chip[aria-pressed="true"] b{color:var(--bg)}
-input[type=search],select{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
+input[type=search],select{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--fg)}
 input[type=search]{flex:1 1 220px;min-width:0}
 .sep{width:1px;height:22px;background:var(--line)}
 .brk{flex-basis:100%;height:0}
@@ -50,12 +50,12 @@ table.slim tr.meta{display:none}
 table:not(.slim) tr[data-row]:not(.nometa)>td:not(.id):not(.dec){border-bottom:0}
 tr.meta td{padding:0 8px 8px}
 .mline{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;border-top:1px dashed var(--line);padding-top:6px}
-.mline>span{font:600 .68rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:5px}
-.mline .cv{font-size:13px;color:var(--muted);min-height:1.6em}
-.mline .cv.refs{font-family:var(--mono);font-size:12px;overflow-wrap:normal;word-break:keep-all}
-.mline textarea{font-size:13px}
+.mline>span{font:600 var(--fs-xs) var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.mline .cv{font-size:var(--fs-sm);color:var(--muted);min-height:1.6em}
+.mline .cv.refs{font-family:var(--mono);font-size:var(--fs-xs);overflow-wrap:normal;word-break:keep-all}
+.mline textarea{font-size:var(--fs-sm)}
 .idl{display:flex;align-items:center;gap:6px}
-.prio{display:inline-block;font:600 .68rem/1 var(--mono);padding:3px 6px;border-radius:4px;border:1px solid transparent;background:var(--bg);color:var(--muted)}
+.prio{display:inline-block;font:600 var(--fs-xs)/1 var(--mono);padding:3px 6px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--bg);color:var(--muted)}
 /* neutral weight, not colour: red stays for failures */
 .prio.p1{background:var(--fg);color:var(--bg)} .prio.p2{background:transparent;color:var(--fg);border-color:var(--muted)} .prio.p3{background:transparent;color:var(--muted);border-color:var(--line)}
 .prio.none{border:1px dashed var(--line);background:transparent}
@@ -64,78 +64,78 @@ select.prio:hover,select.prio:focus-visible{border-color:currentColor;outline:no
 td.id,th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
 td.dec,#decHead{position:sticky;right:0;background:var(--surface);z-index:1}
 th:first-child,#decHead{z-index:3}
-.cv{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45;padding:4px;border-radius:4px;min-height:1.9em;border:1px solid transparent}
+.cv{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-md);line-height:1.45;padding:4px;border-radius:var(--r-sm);min-height:1.9em;border:1px solid transparent}
 body:not(.view) .cv{cursor:text} body:not(.view) .cv:hover,.cv:focus-visible{border-color:var(--line);outline:none}
 tr.deleted .cv{text-decoration:line-through}
-#tip{position:fixed;z-index:20;max-width:300px;background:var(--fg);color:var(--bg);font:.82rem/1.35 var(--body);padding:4px 8px;border-radius:5px;pointer-events:none}
-.colsw{font-size:.84rem;color:var(--muted);display:inline-flex;gap:5px;align-items:center}
-th{position:sticky;top:0;background:var(--surface);z-index:2;text-align:left;font:600 .72rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:2px solid var(--line)}
+#tip{position:fixed;z-index:20;max-width:300px;background:var(--fg);color:var(--bg);font:var(--fs-sm)/1.35 var(--body);padding:4px 8px;border-radius:var(--r-md);pointer-events:none}
+.colsw{font-size:var(--fs-sm);color:var(--muted);display:inline-flex;gap:5px;align-items:center}
+th{position:sticky;top:0;background:var(--surface);z-index:2;text-align:left;font:600 var(--fs-xs) var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:2px solid var(--line)}
 td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
 tr.section td{background:var(--bg);font-weight:700;padding:10px 8px}
 tr.section td .add{margin-left:10px}
-td.id{font-family:var(--mono);font-size:.8rem;white-space:nowrap}
-textarea{width:100%;min-height:2.2em;resize:vertical;border:1px solid transparent;background:transparent;color:var(--fg);font:14px/1.45 var(--body);padding:4px;border-radius:4px;field-sizing:content}
+td.id{font-family:var(--mono);font-size:var(--fs-sm);white-space:nowrap}
+textarea{width:100%;min-height:2.2em;resize:vertical;border:1px solid transparent;background:transparent;color:var(--fg);font:var(--fs-md)/1.45 var(--body);padding:4px;border-radius:var(--r-sm);field-sizing:content}
 textarea:hover{border-color:var(--line)} textarea:focus{border-color:var(--edit);outline:none;background:var(--surface)}
-.was{font-size:.76rem;color:var(--muted);text-decoration:line-through;padding:0 4px;white-space:pre-wrap}
-.badge{display:inline-block;font:600 .68rem var(--mono);padding:2px 6px;border-radius:4px;text-transform:uppercase;margin-top:4px}
+.was{font-size:var(--fs-xs);color:var(--muted);text-decoration:line-through;padding:0 4px;white-space:pre-wrap}
+.badge{display:inline-block;font:600 var(--fs-xs) var(--mono);padding:2px 6px;border-radius:var(--r-sm);text-transform:uppercase;margin-top:4px}
 .b-new{background:var(--new-soft);color:var(--new)} .b-modified{background:var(--mod-soft);color:var(--mod)} .b-removed{background:var(--rem-soft);color:var(--rem)} .b-edited{background:var(--edit-soft);color:var(--edit)} .b-added{background:var(--new-soft);color:var(--new)}
-.reason{font-size:.74rem;color:var(--muted);margin-top:3px;max-width:14em;white-space:normal;overflow-wrap:anywhere}
+.reason{font-size:var(--fs-xs);color:var(--muted);margin-top:3px;max-width:14em;white-space:normal;overflow-wrap:anywhere}
 tr.deleted td:not(.dec){opacity:.45} tr.deleted textarea{text-decoration:line-through}
 td.dec{white-space:nowrap}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{border:0;background:var(--surface);color:var(--muted);font:600 .76rem var(--body);padding:4px 8px;cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--muted);font:600 var(--fs-xs) var(--body);padding:4px 8px;cursor:pointer}
 .seg button[aria-pressed="true"].k{background:var(--new);color:#fff} .seg button[aria-pressed="true"].d{background:var(--rem);color:#fff}
 button:focus-visible,.chip:focus-visible{outline:2px solid var(--edit);outline-offset:2px}
-.add{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:3px 8px;font:500 .78rem var(--body);cursor:pointer}
+.add{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:var(--r-md);padding:3px 8px;font:500 var(--fs-xs) var(--body);cursor:pointer}
 tr.newcase td{background:var(--new-soft);padding:10px 12px}
-tr.newcase textarea.big{min-height:9em;border:1px solid var(--new);background:var(--surface);font-size:14px;padding:8px 10px;field-sizing:content}
-tr.newcase .nh{display:flex;gap:10px;align-items:center;margin-bottom:6px;font-size:.84rem;color:var(--muted)}
+tr.newcase textarea.big{min-height:9em;border:1px solid var(--new);background:var(--surface);font-size:var(--fs-md);padding:8px 10px;field-sizing:content}
+tr.newcase .nh{display:flex;gap:10px;align-items:center;margin-bottom:6px;font-size:var(--fs-sm);color:var(--muted)}
 tr.newcase .nh b{color:var(--new)} tr.newcase .nh button{margin-left:auto}
 /* the table scrolls sideways: keep the note box within the window */
 tr.newcase td>*{position:sticky;left:12px;max-width:calc(100vw - 72px)}
 footer{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px var(--gutter);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;z-index:5}
-footer .counts{font-size:.84rem;color:var(--muted)} footer .counts b{color:var(--fg)}
-.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:6px;font:600 .86rem var(--body);cursor:pointer}
+footer .counts{font-size:var(--fs-sm);color:var(--muted)} footer .counts b{color:var(--fg)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;border-radius:var(--r-md);font:600 var(--fs-sm) var(--body);cursor:pointer}
 .btn.primary{background:var(--edit);color:#fff;border-color:var(--edit)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-#toast{position:fixed;right:20px;bottom:70px;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:6px;font-size:.86rem;max-width:520px;display:none;z-index:6}
-.note{font-size:.8rem;color:var(--muted)}
-a.spec{display:inline-block;margin-top:4px;font:600 .7rem var(--mono);color:var(--edit);text-decoration:none;border:1px solid var(--edit-soft);border-radius:4px;padding:1px 5px}
+#toast{position:fixed;right:20px;bottom:70px;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:var(--r-md);font-size:var(--fs-sm);max-width:520px;display:none;z-index:6}
+.note{font-size:var(--fs-sm);color:var(--muted)}
+a.spec{display:inline-block;margin-top:4px;font:600 var(--fs-xs) var(--mono);color:var(--edit);text-decoration:none;border:1px solid var(--edit-soft);border-radius:var(--r-sm);padding:1px 5px}
 a.spec:hover{background:var(--edit-soft)}
 .xl{display:flex;flex-wrap:wrap;gap:4px}
 /* Open questions (user, 2026-11-04): one plain panel above the table, and a marker on each row a question touches */
 /* the summary keeps the browser's own marker, like the other panels; the wrapping layout is on the span inside */
 details.qs>summary>.qsum{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;vertical-align:top}
-details.qs>summary .qhint{font-weight:400;font-size:.84rem;color:var(--muted)}
+details.qs>summary .qhint{font-weight:400;font-size:var(--fs-sm);color:var(--muted)}
 .qwrap{padding:0 14px 14px;display:grid;gap:10px}
-.qname{display:flex;gap:8px;align-items:center;font-size:.84rem;color:var(--muted)}
-.qname input{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
-.qitem{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.qname{display:flex;gap:8px;align-items:center;font-size:var(--fs-sm);color:var(--muted)}
+.qname input{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--fg)}
+.qitem{border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;display:grid;gap:6px}
 .qitem.hit{box-shadow:0 0 0 2px var(--edit)}
 .qhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:600}
-.qstate{font:600 .7rem var(--body);border-radius:999px;padding:2px 8px;background:var(--bg);color:var(--muted)}
+.qstate{font:600 var(--fs-xs) var(--body);border-radius:var(--r-pill);padding:2px 8px;background:var(--bg);color:var(--muted)}
 .qstate.answered{background:var(--mod-soft);color:var(--mod)} .qstate.done{background:var(--new-soft);color:var(--new)}
-.qtext{font-size:13px;white-space:pre-wrap}
-.qassume{font-size:13px;color:var(--muted)} .qassume b{color:var(--fg);font-weight:600}
-body.l-zh .qitem .qtext:not(.zh),body.l-zh .qitem .qassume:not(.zh){font-size:11.5px;color:var(--muted)} .qitem .zh.qassume{color:var(--fg)}
-.qrows{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.qtext{font-size:var(--fs-sm);white-space:pre-wrap}
+.qassume{font-size:var(--fs-sm);color:var(--muted)} .qassume b{color:var(--fg);font-weight:600}
+body.l-zh .qitem .qtext:not(.zh),body.l-zh .qitem .qassume:not(.zh){font-size:var(--fs-xs);color:var(--muted)} .qitem .zh.qassume{color:var(--fg)}
+.qrows{font-size:var(--fs-sm);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .qrow{display:inline-flex;gap:4px;align-items:center} .qrow a.qcase{font-family:var(--mono);color:var(--edit)} .qrow a.spec{margin-top:0}
-.qitem textarea{border:1px solid var(--line);background:var(--surface);min-height:3.2em;font-size:13.5px}
-.qmeta{font-size:.76rem;color:var(--muted)} .qres{font-size:.8rem;color:var(--new)}
-.qsettled{border-top:1px solid var(--line);padding-top:8px} .qsettled summary{cursor:pointer;font-weight:600;font-size:.86rem;color:var(--muted)}
-.qdone{padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem} .qdone:last-child{border-bottom:0} .qdone.hit{box-shadow:0 0 0 2px var(--edit)}
+.qitem textarea{border:1px solid var(--line);background:var(--surface);min-height:3.2em;font-size:var(--fs-sm)}
+.qmeta{font-size:var(--fs-xs);color:var(--muted)} .qres{font-size:var(--fs-sm);color:var(--new)}
+.qsettled{border-top:1px solid var(--line);padding-top:8px} .qsettled summary{cursor:pointer;font-weight:600;font-size:var(--fs-sm);color:var(--muted)}
+.qdone{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)} .qdone:last-child{border-bottom:0} .qdone.hit{box-shadow:0 0 0 2px var(--edit)}
 .qfoot{display:flex;gap:10px;align-items:center;justify-content:flex-end}
-a.qmark{display:inline-block;margin-top:4px;font:600 .7rem var(--body);color:var(--mod);background:var(--mod-soft);border-radius:4px;padding:1px 6px;text-decoration:none}
+a.qmark{display:inline-block;margin-top:4px;font:600 var(--fs-xs) var(--body);color:var(--mod);background:var(--mod-soft);border-radius:var(--r-sm);padding:1px 6px;text-decoration:none}
 a.qmark.answered{color:var(--edit);background:var(--edit-soft)} a.qmark.done{color:var(--new);background:var(--new-soft)}
 tr.focus td{background:var(--edit-soft)} tr.focus td.id{box-shadow:inset 3px 0 0 var(--edit)}
 /* 中文 mode: the Chinese reading copy above each English field; the English stays the editable source */
-.zh{white-space:pre-wrap;font-size:13.5px;line-height:1.5;padding:4px;margin-bottom:2px}
-.zh.stale{color:var(--muted)} .zh.stale::after{content:attr(data-stale);display:block;font-size:.72rem;color:var(--mod)}
-body.l-zh td textarea[data-f]{font-size:11.5px;color:var(--muted);min-height:1.6em}
-body.l-zh td textarea[data-f]:focus{font-size:13px;color:var(--fg)}
-body.l-zh td .cv{font-size:11.5px;color:var(--muted);min-height:1.6em}
-header .lang{justify-self:end;display:inline-flex;border:1px solid #ffffff55;border-radius:6px;overflow:hidden;margin-top:-34px}
-header .lang button{border:0;background:transparent;color:#fff;font:600 12px var(--body);padding:5px 10px;cursor:pointer}
+.zh{white-space:pre-wrap;font-size:var(--fs-sm);line-height:1.5;padding:4px;margin-bottom:2px}
+.zh.stale{color:var(--muted)} .zh.stale::after{content:attr(data-stale);display:block;font-size:var(--fs-xs);color:var(--mod)}
+body.l-zh td textarea[data-f]{font-size:var(--fs-xs);color:var(--muted);min-height:1.6em}
+body.l-zh td textarea[data-f]:focus{font-size:var(--fs-sm);color:var(--fg)}
+body.l-zh td .cv{font-size:var(--fs-xs);color:var(--muted);min-height:1.6em}
+header .lang{justify-self:end;display:inline-flex;border:1px solid #ffffff55;border-radius:var(--r-md);overflow:hidden;margin-top:-34px}
+header .lang button{border:0;background:transparent;color:#fff;font:600 var(--fs-xs) var(--body);padding:5px 10px;cursor:pointer}
 header .lang button[aria-pressed="true"]{background:var(--edit)}
 </style>
 </head>
@@ -170,15 +170,15 @@ const EDIT=['Precondition','Action','Expected Result','Spec Ref','Notes'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const REVIEW=D.mode==='review';
-// the other pages: scripts/pages.ts names them (window.CASEBOOK); a static cases.html links to coverage.html beside it
-const PAGES=window.CASEBOOK?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
+// the other pages: scripts/pages.ts names them (window.SPEC_AGENT_V2); a static cases.html links to coverage.html beside it
+const PAGES=window.SPEC_AGENT_V2?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
 // an edit of the approved table gets a new id each time its server starts (pages.ts stops idle ones): edits are kept per
 // approved version, so they are still here after that
-const KEY='casebook:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
+const KEY='spec-agent-v2:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
 // English / 中文 (user, 2026-10-30): the page chrome in Traditional Chinese (Taiwan wording) and, when the table has a
 // Chinese reading copy (D.zh, review.ts), each row's Chinese text above its English fields. Rows stay English: edits,
-// Copy and Save use the English text. The choice follows pages.ts's tab bar (window.CASEBOOK.lang, 'casebook-lang'
-// event) or the page's own switch, kept in localStorage casebook-lang.
+// Copy and Save use the English text. The choice follows pages.ts's tab bar (window.SPEC_AGENT_V2.lang, 'spec-agent-v2-lang'
+// event) or the page's own switch, kept in localStorage spec-agent-v2-lang.
 const ZH=D.zh||{};
 const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號',Precondition:'前置條件',Action:'操作步驟','Expected Result':'預期結果',Priority:'優先度','Spec Ref':'規格對應',Notes:'備註',Decision:'決定',
   copyCsv:'複製最終 CSV',copyDec:'複製審查決定',save:'儲存為核准版本',savedBtn:v=>`已儲存為版本 ${v}`,savedTip:'已儲存；再修改後才能重新儲存。',keep:'保留',delete:'刪除',add:'+ 新增案例',addTitle:'用自己的話描述新的案例；下一版草稿會把它們寫成正式的列',
@@ -195,7 +195,7 @@ const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號
   noSave:'請透過 scripts/review.ts 開啟這個頁面才能儲存。',
   qTitle:'給團隊的問題',qOpen:'待回答',qAnswered:'已回答',qHint:'規格不清楚的地方，表格先依假設撰寫。知道答案的請填寫，其他的可以先跳過。',qName:'您的名字',qOpt:'選填',
   qRows:'相關案例：',qAssume:'目前表格的假設：',qPh:'如果您知道答案，請填在這裡',qStOpen:'待回答',qStDone:'已套用',qStWait:'已回答 · 等待 agent 處理',qSaveBtn:'儲存回答',qUnsaved:n=>`${n} 則未儲存`,qNoZh:'這題還沒有中文翻譯。'}};
-let L='en';try{L=window.CASEBOOK?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('casebook-lang')==='zh'?'zh':'en')}catch(e){}
+let L='en';try{L=window.SPEC_AGENT_V2?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('spec-agent-v2-lang')==='zh'?'zh':'en')}catch(e){}
 const T=(k,...a)=>{const v=L==='zh'?I18N.zh[k]:undefined;return typeof v==='function'?v(...a):v??null};
 const secZh=s=>{if(L!=='zh')return s;const r=rows.find(r=>r.cur.Section===s&&ZH[r.cur.ID]);return r?ZH[r.cur.ID].Section||s:s};
 function applyLang(){
@@ -203,9 +203,9 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=T(e.dataset.i)??e.dataset.en});
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
 }
-function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('casebook-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
-addEventListener('casebook-lang',e=>setLang(e.detail));
-if(!window.CASEBOOK){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
+function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
+addEventListener('spec-agent-v2-lang',e=>setLang(e.detail));
+if(!window.SPEC_AGENT_V2){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
 // state: each row keeps its original values, current values, and the decision (keep/delete)
 let rows=D.rows.map((r,i)=>({orig:{...r},cur:{...r},dec:r.Change==='removed'?'delete':'keep',added:false,i}));
 // new-case notes (user, 2026-10-28): + Add case opens a free-text box under the section header instead of a blank row;
@@ -257,7 +257,7 @@ function questions(){
   const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${filed?` · 已處理 ${filed}`:''}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${filed?` · ${filed} settled`:''}${ans?` · ${ans} answered`:''})</span><span class="qhint">Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.</span>`;
   $('#qSum').innerHTML=`<span class="qsum">${qsumText}</span>`;
   const unsaved=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;
-  let by='';try{by=localStorage.getItem('casebook-q-by')||''}catch(e){}
+  let by='';try{by=localStorage.getItem('spec-agent-v2-q-by')||''}catch(e){}
   const QZ=D.questions_zh||{};
   $('#qList').innerHTML=`<label class="qname">${T('qName')??'Your name'} <input id="qBy" value="${esc(by)}" placeholder="${T('qOpt')??'optional'}"></label>`+qs.filter(q=>!qSettled(q.id)).map(q=>{
     const [text,assume]=qSplit(q.text),a=qSaved(q.id),st=qState(q.id),v=qEdits[q.id]!==undefined?qEdits[q.id]:(a?a.answer:'');
@@ -274,7 +274,7 @@ function questions(){
       const how=st==='filed'?`${L==='zh'?'已開單':'Filed as an eBug'} · ${qBugs(q.id).map(c=>`<a href="https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=${encodeURIComponent(c)}" target="_blank" rel="noopener noreferrer">${esc(c)}</a>`).join(', ')}`:`${L==='zh'?'已確認':'Determined'} · ${esc(qSet(q.id).by)}: ${esc(qSet(q.id).note)}`;
       return `<div class="qdone" id="q-${esc(q.id)}"><b>${esc(q.id)}</b> <span>${esc(z||text)}</span><div class="qres">${how}</div></div>`}).join('')}</details>`:'')+
     `<div class="qfoot"><span class="note" id="qSt">${unsaved?unsaved+' unsaved':''}</span><button class="btn primary" id="qSave"${unsaved&&D.save?'':' disabled'}${D.save?'':' title="Answers can be saved only on the computer running the pages."'}>${T('qSaveBtn')??'Save answers'}</button></div>`;
-  $('#qBy').oninput=e=>{try{localStorage.setItem('casebook-q-by',e.target.value)}catch(x){}};
+  $('#qBy').oninput=e=>{try{localStorage.setItem('spec-agent-v2-q-by',e.target.value)}catch(x){}};
   $('#qList').querySelectorAll('textarea[data-qa]').forEach(t=>t.oninput=()=>{qEdits[t.dataset.qa]=t.value;try{localStorage.setItem(QKEY,JSON.stringify(qEdits))}catch(e){}
     const n=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;$('#qSt').textContent=n?n+' unsaved':'';$('#qSave').disabled=!n||!D.save});
   $('#qSave').onclick=async()=>{

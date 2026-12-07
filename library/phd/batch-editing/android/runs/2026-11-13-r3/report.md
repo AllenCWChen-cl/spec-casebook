@@ -6,7 +6,7 @@ Plan `runs/RUN-PLAN-20261113-R3.md` · approved table v7 (170 rows, `drafts/2026
 - PhotoDirector for Android 20.19.0.v202611111946 (versionCode 90201900), SR PHA261029-01, TR261111-0042 — About read in R3-a (20.19.0, PHA261029-01) and again in R3-g · Google Play internal testing build · Test Server
 - Samsung Galaxy S23 (SM-S9110, RFCW2198L7B), Android 16, 1080 × 2340, USB, Stay awake · Appium / UiAutomator2 port 4724 (a second server on 4726 was running throughout; left alone)
 - Tier: Premium through About › debug 「Set to subscriber」 (KP-131), checked at every segment start (Mine 「Hello VIP!」, 1886 credits all run); R3-g switched to Free (「Upgrade to Premium!」) and back to Premium at its end. No other debug option changed; the dialog view shows no UUID / token.
-- Photos: Sample Photos and 00PHDa_Testing_Material albums (recipes `pick12-sample.steps`, `pick12-testing.steps`), Section 3 stand-ins ① – ④ in album 「Casebook」 (`pick4-casebook.steps`)
+- Photos: Sample Photos and 00PHDa_Testing_Material albums (recipes `pick12-sample.steps`, `pick12-testing.steps`), Section 3 stand-ins ① – ④ in album 「Spec Agent v2」 (`pick4-spec-agent-v2.steps`)
 
 ## Results — 170: 144 Pass · 16 Fail · 10 Blocked · 0 Not run (Fail = 7 defect, 9 question)
 | Segment | Area | Cases | Pass | Fail | Blocked |

@@ -2630,7 +2630,7 @@
 2026-12-01T13:58:11.369Z texts 
 2026-12-01T13:58:35.389Z run-log set TC-109 Fail
 2026-12-01T13:58:35.529Z case TC-110
-2026-12-01T13:58:35.669Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T13:58:35.669Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/recent-task-mo
 2026-12-01T13:58:35.670Z case TC-110
 2026-12-01T13:58:35.673Z tap 640 1590
 2026-12-01T13:58:36.542Z wait 2
@@ -2656,7 +2656,7 @@
 2026-12-01T13:59:15.249Z back 
 2026-12-01T13:59:20.072Z shot TC-110-b9
 2026-12-01T13:59:21.491Z texts 
-2026-12-01T13:59:26.361Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T13:59:26.361Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/recent-task-mo
 2026-12-01T13:59:26.363Z case TC-110
 2026-12-01T13:59:26.366Z tap 640 1590
 2026-12-01T13:59:27.185Z wait 2
@@ -2734,7 +2734,7 @@
 2026-12-01T14:02:48.794Z els btn_undo
 2026-12-01T14:02:58.550Z run-log set TC-113 Fail
 2026-12-01T14:02:58.687Z case TC-114
-2026-12-01T14:02:58.825Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T14:02:58.825Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/recent-task-mo
 2026-12-01T14:02:58.827Z case TC-114
 2026-12-01T14:02:58.829Z tap 640 1714
 2026-12-01T14:02:59.689Z wait 2
@@ -2760,7 +2760,7 @@
 2026-12-01T14:03:35.310Z back 
 2026-12-01T14:03:40.138Z shot TC-114-b9
 2026-12-01T14:03:41.608Z texts 
-2026-12-01T14:03:48.835Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T14:03:48.835Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/recent-task-mo
 2026-12-01T14:03:48.836Z case TC-114
 2026-12-01T14:03:48.840Z tap 640 1714
 2026-12-01T14:03:49.621Z wait 2
@@ -3395,7 +3395,7 @@
 2026-12-01T14:38:12.757Z els 
 2026-12-01T14:38:13.165Z shot TC-143-bt-done
 2026-12-01T14:38:13.956Z els 
-2026-12-01T14:38:18.177Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/recent-task-mo
+2026-12-01T14:38:18.177Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/recent-task-mo
 2026-12-01T14:38:18.179Z case TC-143
 2026-12-01T14:38:18.183Z id tv_close
 2026-12-01T14:38:18.300Z id tv_close

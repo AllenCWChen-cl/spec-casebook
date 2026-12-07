@@ -219,14 +219,14 @@ async function run(cmd: string, rest: string[]): Promise<string | void> {
 switch (cmd) {
   case 'start': {
     const udid = (rest[0] && !rest[0].startsWith('--') ? rest[0] : undefined) ?? (existsSync(UDID_FILE) ? readFileSync(UDID_FILE, 'utf8').trim() : undefined) ?? env('UDID');
-    if (!udid) throw new Error('Pass the device UDID (xcrun xctrace list devices) or set CASEBOOK_UDID.');
+    if (!udid) throw new Error('Pass the device UDID (xcrun xctrace list devices) or set SPEC_AGENT_V2_UDID.');
     const caps = { platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': udid, 'appium:noReset': true,
       'appium:newCommandTimeout': 7200, 'appium:wdaLaunchTimeout': 180000, 'appium:wdaConnectionTimeout': 180000,
       // WDA signing (the QA team's, as the AT_PDRi suite uses it); without it a rebuild fails with "requires a development team".
       'appium:xcodeOrgId': env('WDA_TEAM') ?? 'LR55RBG94F', 'appium:xcodeSigningId': 'Apple Development',
       'appium:updatedWDABundleId': env('WDA_BUNDLE') ?? 'com.cyberlinkqa1-4.WebDriverAgentRunner',
       'appium:showXcodeLog': true,
-      // CASEBOOK_WDA_PREINSTALLED=1 launches the WDA already on the phone through devicectl (no xcodebuild, never uninstalled),
+      // SPEC_AGENT_V2_WDA_PREINSTALLED=1 launches the WDA already on the phone through devicectl (no xcodebuild, never uninstalled),
       // but on iOS 26.2 with this WDA build it never listened on 8100 (10/27), so xcodebuild stays the default. Appium
       // uninstalls WDA after a failed xcodebuild launch; then `install-wda` and the user trusts the certificate again.
       ...(env('WDA_PREINSTALLED') === '1' ? { 'appium:usePreinstalledWDA': true } : {}) };

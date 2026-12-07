@@ -119,7 +119,7 @@
         "TC-082": "R2",
         "TC-084": "R2"
       },
-      "note": "Pixel 8a (adb 42201JEKB02229), CASEBOOK_SERIAL set; coordinates are this phone's pixels (1080 x 2400). Account with credits; read the credit chip before and after every generation (6 credits each, R-040).",
+      "note": "Pixel 8a (adb 42201JEKB02229), SPEC_AGENT_V2_SERIAL set; coordinates are this phone's pixels (1080 x 2400). Account with credits; read the credit chip before and after every generation (6 credits each, R-040).",
       "segments": [
         {
           "id": "R3-a",

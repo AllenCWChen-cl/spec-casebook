@@ -7,7 +7,7 @@ description: File verified QA findings as real CyberLink eBugs — via the ECL w
 
 1. **The product's own rules:** `node scripts/profile.ts <product>/<feature> ebug-tr-filer` (templates, pools, accounts
    and past filing decisions of that product's team). Where they differ from this skill, they win.
-2. **The shared eBug rules:** `references/casebook-overlay.md`, rules 1–8 (one action per step, Spec Link,
+2. **The shared eBug rules:** `references/spec-agent-v2-overlay.md`, rules 1–8 (one action per step, Spec Link,
    attachments and logs, filing account memory, no `[UX]` except a PM decision, no comments on existing tickets,
    dedupe per OS, MUI tags). Nothing that breaks one is filed.
 
@@ -15,7 +15,7 @@ description: File verified QA findings as real CyberLink eBugs — via the ECL w
   failed case ID(s) and their Spec Ref requirement(s).
 - **Files** stay in the feature folder: run evidence in `library/<product>/<feature>/<platform>/runs/<YYYY-MM-DD>/`; drafts,
   review page, upload frames and `filed_bugcodes.json` / `.md` in `library/<product>/<feature>/<platform>/ebugs/<YYYY-MM-DD>/`.
-- **Device control:** `scripts/device.ts` (spec-casebook `references/run.md`).
+- **Device control:** `scripts/device.ts` (spec-agent-v2 `references/run.md`).
 - **Python packages:** standard library only, except `make_filing_sheets.py` (Pillow; `pip install -r
   requirements.txt` in a venv, see the README).
 
@@ -43,7 +43,7 @@ posting sends a NewCreated email to Creator, PM(s) and PL(s) for every bug, and 
 
 ## Reviewer rules and the UX basis rule (2026-10-21) — apply to every batch
 
-Rules 1–7 in `references/casebook-overlay.md`; `check_ebug_format.py` enforces them and nothing that fails them is
+Rules 1–7 in `references/spec-agent-v2-overlay.md`; `check_ebug_format.py` enforces them and nothing that fails them is
 filed. Beyond them: `→` chains also break rule 1; a reviewer-approved missing link is passed as `--no-link-ok <key>`
 and recorded in `decisions.md`. The basis rule (what an expectation rests on decides tag and owner) is in `ebug-draft-generator/references/owner.md`; every
 `[UX]` card needs the reviewer's **UX check** before filing (*UX entries — make them impossible to miss*).
@@ -70,7 +70,7 @@ and recorded in `decisions.md`. The basis rule (what an expectation rests on dec
 
 **Never file a finding you have not re-exercised yourself on the build the TR names.** Reports go stale between
 builds (2026-09-09: a newer build had grown a rejection path no report mentioned). A finding that reproduces is a
-bug; a finding copied forward is a guess. Drive the phone with `scripts/device.ts` as in the casebook skill's
+bug; a finding copied forward is a guess. Drive the phone with `scripts/device.ts` as in the spec agent v2 skill's
 on-device run. Any credit claim comes from **Mine → Credits → Details** (`device.ts ledger`), matched by feature
 name *and* minute — the account is shared, so other devices burn credits too.
 
@@ -87,7 +87,7 @@ and must never be quietly folded into "not a bug".
 
 | File | Read it for |
 |---|---|
-| `references/casebook-overlay.md` | Always first: the shared eBug rules 1–8, also read by `ebug-draft-generator` |
+| `references/spec-agent-v2-overlay.md` | Always first: the shared eBug rules 1–8, also read by `ebug-draft-generator` |
 | `references/filing-run.md` | The run in full: *Order of work* (10 steps), *Spec links* (from Figma in the browser pane), *Traps* |
 | `references/short-description.md` | The Short Description: format, feature name, tags, correcting one after filing (shared with `ebug-draft-generator`) |
 | `references/review-page.md` | Building the review page: the draft file as source, layout, UX entries, the evidence strip |

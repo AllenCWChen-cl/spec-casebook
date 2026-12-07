@@ -1232,7 +1232,7 @@ TC-155,入口 › 完成通知橫幅 › Text to Image,TC-153 開啟的 Text to 
 4. 按系統返回鍵","步驟 2：再次顯示 Recent 任務，標籤不變
 步驟 3：再次顯示「Text to Image」頁
 步驟 4：再次顯示 AI Magic",P2,"R-002, R-070, R-099",入口「Text to Image」的完成通知橫幅 › 「View」 › ‹：此列以主要入口（AI Magic › My Artwork）的行為為準；若有差異，開 eBug 或在階段收尾時提出。,新增,第 12 輪 UI 檢查（REQ-004）：經由「Text to Image」的完成通知橫幅 › 「View」 › ‹每個離開方式和系統返回鍵各一次
-TC-047,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.casebook/android/apks/<build>/`（就是這次執行安裝的那個）
+TC-047,MUI 多國語系,"1. 受測 build 的 APK 放在 `~/.spec-agent-v2/android/apks/<build>/`（就是這次執行安裝的那個）
 2. `mui.json` 還沒有這個功能的 `android_prefixes`：這次只讀這張表引用到、三個字以上的字串（功能名稱和提示文字）","1. 執行 `node scripts/mui-strings.ts pdr/recent-task-model-info --apk <build dir> --out <run dir>/mui`
 2. 逐一語言把 `mui-strings.json` 裡的每個字串和它的英文對照著讀","1. 26 種語言（CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR）在讀到的每個字串（「Image to Video」、「Text to Video」、「Text to Image」、「Cinematic Reel Creator」、提示文字「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」）都有自己的翻譯：沒有一個顯示英文預設或其他地區的文字
 2. 沒有字串和英文一模一樣

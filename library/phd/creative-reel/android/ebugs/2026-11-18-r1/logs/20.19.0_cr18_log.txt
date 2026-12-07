@@ -1,5 +1,5 @@
 # ISS-CR-18 Creative charge 70
-# PhotoDirector Android 20.19.0 (90201901), Samsung SM-S9110 / Android 16, logcat of the app captured by the casebook run
+# PhotoDirector Android 20.19.0 (90201901), Samsung SM-S9110 / Android 16, logcat of the app captured by the spec agent v2 run
 # Lines about the job, its status, credits (balance shown only when it changes) and notifications; tokens and IDs dropped.
 
 ## Generate tapped 14:04:41 (2026-11-18 14:04:30–14:04:50)

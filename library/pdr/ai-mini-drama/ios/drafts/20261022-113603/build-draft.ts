@@ -1,7 +1,7 @@
 // Build draft 20261022-113603 on the same spec set (2026-10-21-2).
 // Base: approved v4 (history/v4.csv, 354 rows). v5 was saved from a stale review page of draft 20261021-162539 and
 // undid the 2026-10-22 answers (REQ-028); the user asked to rebuild from v4 (2026-10-22), so TC-051 returns to its v4
-// text and TC-354 / TC-355 come back. On top of v4, the changes from the 2026-10-22 spec agent comparison:
+// text and TC-354 / TC-355 come back. On top of v4, the changes from the 2026-10-22 spec agent v1 comparison:
 // - REQ-029: Design 1016 frames found only in Figma (not in the Design PDF). Leave dialogs follow PM 10/21; the
 //   Design adds the credit-pill exit and each exit's landing page; 「Free • {n} left」 replaces the older MX frame.
 // - The scene-video 4xxx / 5xxx rules of the PM error board, which the earlier analysis missed.
@@ -57,11 +57,11 @@ Object.assign(t114, {
   'Spec Ref': `R-099, ${R.freeLeft}`,
   Notes: 'Design 1016_support free trial (Figma 4847:34277), newer than the MX-board frame 「Free for your first 3 creations - {n} left.」; PM says nothing different (REQ-029). Needs an account with free tries → Blocked',
   Change: 'modified',
-  'Change Reason': 'Figma-only Design 1016 frame found by the 2026-10-22 spec agent comparison (REQ-029)',
+  'Change Reason': 'Figma-only Design 1016 frame found by the 2026-10-22 spec agent v1 comparison (REQ-029)',
 });
 
 let nextTc = Math.max(...v4.map(r => +r.ID.slice(3))) + 1;
-const CMP = 'Found by the 2026-10-22 spec agent comparison';
+const CMP = 'Found by the 2026-10-22 spec agent v1 comparison';
 const add = [
   { sec: 'Credits and limits', pre: 'Free storyboard tries used up (the shared test account)', act: 'Look at the 「Create storyboard」 card', exp: 'Only the price shows (e.g. ◆15): no strikethrough and no 「Free」', prio: 'P3', ref: R.freeUsed, notes: 'Design 1016_support free trial (Figma 4847:34277)', why: `${CMP} (REQ-029, Figma-only Design frame)`, needs: [] },
   { sec: 'Story outline', pre: 'Outline generating', act: 'Tap New chat, then 「Stay」; tap the credit pill, then 「Stay」', exp: 'Each tap shows 「Leave this chat?」/「Your story outline isn\'t ready yet, so this chat won\'t be saved.」 with Leave anyway / Stay; Stay closes it, the chat stays and the outline still arrives', prio: 'P2', ref: R.exitOutline, notes: 'Exits from Design 1016_Chat navigation; dialog copy from PM 10/21, which is newer (REQ-029). TC-025 – TC-028 cover Back and History', why: `${CMP} (REQ-029)`, needs: [] },
@@ -88,7 +88,7 @@ swap(/^(\| REQ-028 .*)$/m, `$1\n| REQ-029 Figma 1016 frames; PM 10/21 governs ol
 swap(/^(\| Scene video \(clip\) \|[^|]*\|[^|]*\|[^|]*)\|/m, `$1, ${ids.v4xx}, ${ids.v5xx} |`);
 out += `
 
-## Added 2026-10-22 — Figma 1016 frames and the spec agent comparison
+## Added 2026-10-22 — Figma 1016 frames and the spec agent v1 comparison
 Three Design frames dated 1016 are in Figma but not in the Design PDF of this set (\`specs/2026-10-21-2/extracted/figma-frames.json\`,
 board-notes 「Design — Figma only」). They are older than PM Spec 20261021, so the PM governs where they differ (REQ-029).
 ${newReq.join('\n')}
@@ -128,7 +128,7 @@ phases.draft = '20261022-113603';
 Object.assign(phases.needs, needs);
 phases.phases.push({
   id: 'P7', name: 'Figma 1016 frames and error classes (2026-10-22)',
-  note: 'Rows from the 2026-10-22 spec agent comparison; TC-114 keeps its phase.',
+  note: 'Rows from the 2026-10-22 spec agent v1 comparison; TC-114 keeps its phase.',
   segments: [
     { id: 'P7-a', name: 'Leave exits and free tries (no video)', cases: [ids.used, ids.oStay, ids.oCredit, ids.short, ids.saved] },
     { id: 'P7-b', name: 'Video: leave exits and 4xxx / 5xxx clips', cases: [ids.video, ids.v4xx, ids.v5xx] },

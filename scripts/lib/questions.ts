@@ -2,7 +2,7 @@
 // reviewers type under them on the Cases page. Answers live in library/<product>/<feature>/question-answers.json, one
 // file for both platforms (the Q-ids of a feature's two drafts mean the same question), keyed by Q-id, with the
 // question text kept so a changed question shows it. The agent applies each "open" answer and sets it "done" with a
-// one-line resolution (spec-casebook SKILL.md step 4, Question answers).
+// one-line resolution (spec-agent-v2 SKILL.md step 4, Question answers).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { featureDir, writeJson } from './library.ts';

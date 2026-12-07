@@ -246,7 +246,7 @@
 2026-11-17T09:06:22.344Z fingerdrag 540 700 540 1700
 2026-11-17T09:06:24.296Z shot r2b_albums_d
 2026-11-17T09:06:32.259Z tap 450 470
-2026-11-17T09:06:34.584Z shot r2b_casebook_album
+2026-11-17T09:06:34.584Z shot r2b_spec_agent_v2_album
 2026-11-17T09:06:43.144Z tap 884 568
 2026-11-17T09:06:48.461Z texts 
 2026-11-17T09:06:48.714Z shot TC-009_dialog
@@ -1351,7 +1351,7 @@
 2026-11-17T09:06:05.202Z file screenshots\r2b_albums_b.png
 2026-11-17T09:06:14.884Z file screenshots\r2b_albums_c.png
 2026-11-17T09:06:24.764Z file screenshots\r2b_albums_d.png
-2026-11-17T09:06:35.034Z file screenshots\r2b_casebook_album.png
+2026-11-17T09:06:35.034Z file screenshots\r2b_spec_agent_v2_album.png
 2026-11-17T09:06:49.127Z file screenshots\TC-009_dialog.png
 2026-11-17T09:07:30.584Z file logs\R2-b-20261117-170718
 2026-11-17T09:09:16.579Z file screenshots\r2c_picker.png

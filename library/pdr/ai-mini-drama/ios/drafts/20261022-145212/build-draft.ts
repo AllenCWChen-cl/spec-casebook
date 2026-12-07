@@ -1,5 +1,5 @@
 // Build draft 20261022-145212 on the same spec set (2026-10-21-2), from the approved v7 table.
-// The user (2026-10-22, REQ-032): the casebook's own analysis must find the spec rules the spec agent found, so this
+// The user (2026-10-22, REQ-032): the spec agent v2's own analysis must find the spec rules the spec agent v1 found, so this
 // draft runs the new analysis steps on the current spec and adds what they find:
 // - Reading the spec step 9, annotation trace: 475 blocks traced by six subagents (trace-parts/*.json, merged into
 //   annotation-trace.json); 66 blocks stated rules no requirement covered → R-267 – R-305 below.
@@ -154,7 +154,7 @@ const NEW: N[] = [
   { after: 'TC-018', sec: 'Idea input', pre: 'Empty chat, keyboard open', act: 'Type until the text passes the input box\'s maximum height', exp: 'The box grows with the text up to its maximum height; further text scrolls inside the box and covers no other control', prio: 'P3', ref: 'R-273' },
   { after: 'TC-018', sec: 'Idea input', pre: 'Chat with an outline, keyboard open', act: 'Type until the text passes the input box\'s maximum height', exp: 'The box grows with the text up to its maximum height; further text scrolls inside the box and covers no other control', prio: 'P3', ref: 'R-273' },
   { after: 'TC-100', sec: 'Chat behaviour', pre: 'Chat several screens long, at the bottom', act: 'Scroll up to earlier messages, then tap ↓', exp: '↓ shows at the bottom right while scrolled up; tapping it scrolls to the newest message and hides it', prio: 'P3', ref: 'R-274, R-088' },
-  { after: 'TC-143', sec: 'Video', pre: 'Scene-video player playing', act: 'Tap the playing video', exp: 'Playback pauses and the play button shows over the frame', prio: 'P2', ref: 'R-275', needs: ['video'], notes: 'Design ds-video note 「點擊 Preview 暫停」. The spec agent retired TR-VIDEO-TAP-PAUSE-001 as not in the spec (0c7f7e2c); the Design states it' },
+  { after: 'TC-143', sec: 'Video', pre: 'Scene-video player playing', act: 'Tap the playing video', exp: 'Playback pauses and the play button shows over the frame', prio: 'P2', ref: 'R-275', needs: ['video'], notes: 'Design ds-video note 「點擊 Preview 暫停」. The spec agent v1 retired TR-VIDEO-TAP-PAUSE-001 as not in the spec (0c7f7e2c); the Design states it' },
   { after: 'TC-091', sec: 'Video errors', pre: 'Video with failed scenes', act: 'Tap 「Edit」 in the chat\'s failure message', exp: 'The failure message is red text with 「Edit」; Edit opens Full Edit on the first failed scene', prio: 'P2', ref: 'R-278', needs: ['video'], notes: 'Needs a failed scene video (Pink › Inject failure status; record the switch)' },
   { after: 'TC-060', sec: 'Storyboard', pre: '「Create storyboard」 card shown; credit pill read', act: 'Tap Generate', exp: 'The card disappears and no user bubble is added; the reply appears with a skeleton; the credit pill drops by the price once the credits are charged', prio: 'P2', ref: 'R-279' },
   { after: 'TC-070', sec: 'Storyboard', pre: 'Scene image regenerating in scene detail (after TC-070)', act: 'Tap X, then 「Keep Generating」; tap X again, then 「Leave anyway」', exp: 'Each X shows 「Stop and lose your credits?」/「This is still generating. If you leave now, it\'ll stop and the credits you\'ve spent won\'t be refunded.」 with Leave anyway / Keep Generating; Keep Generating continues; Leave anyway stops it with no refund in Credit Details', prio: 'P2', ref: 'R-280', notes: 'PM 1002 frame marked 新增; the Job states grid had "no Stop" for this job' },
@@ -219,7 +219,7 @@ const VARIANTS: [string, string, string][] = [
 req += `
 
 ## Added 2026-10-22 (3) — annotation trace and passes 9 and 10 (REQ-032)
-The casebook's own analysis must find every rule in the spec files (REQ-032). Every annotation block of the current
+The spec agent v2's own analysis must find every rule in the spec files (REQ-032). Every annotation block of the current
 boards is traced (\`annotation-trace.json\`, 475 blocks); the blocks no requirement fully stated gave R-267 – R-305.
 R-048, R-089, R-103, R-165 and R-173 still held replaced rules and are changed above.
 ${newReqText}
@@ -359,13 +359,13 @@ writeFileSync(join(HERE, 'update-plan.md'), `# Update plan — pdr/ai-mini-drama
 ## Found by the analysis
 - Annotation trace: ${trace.blocks.length} blocks (${Object.entries(traceKinds).map(([k, v]) => `${k} ${v}`).join(', ')}); 66 blocks stated rules no
   requirement fully covered → R-267 – R-305 → new rows ${newIds.filter(id => !['TC-392', 'TC-393'].includes(id)).join(', ')} and the modified rows above.
-- The 6 cases the spec agent found on 10/22 are all found by the new steps: 「只送 crop 後的圖」 by the trace (pm-main-flow@4556,12304 → R-265);
+- The 6 cases the spec agent v1 found on 10/22 are all found by the new steps: 「只送 crop 後的圖」 by the trace (pm-main-flow@4556,12304 → R-265);
   STT not run (R-086) and the caption retry (R-087) by pass 9; the Remote Config allowance (R-142, R-266) by pass 9; Pro and Pro+ chat use by
   pass 10 (R-142).
 - Pass 9 hidden clauses: R-050 (charge breakdown, TC-060), R-063 (TTS log, TC-074), R-084 / R-285 (6xxx after 3 h, TC-379), offline rows now
   name the log and Credit Details (TC-032, TC-300).
 - Pass 10 variants: R-266 per tier (TC-392 Pro, TC-393 Pro+; TC-369 is Free).
-- Notable: the Design note 「點擊 Preview 暫停」 (TC-375) is the spec basis of TR-VIDEO-TAP-PAUSE-001, which the spec agent retired on 10/22 as
+- Notable: the Design note 「點擊 Preview 暫停」 (TC-375) is the spec basis of TR-VIDEO-TAP-PAUSE-001, which the spec agent v1 retired on 10/22 as
   not in the spec; it should be restored and re-sourced to Design ds-video.
 
 ## Not added (value check)
@@ -373,8 +373,8 @@ writeFileSync(join(HERE, 'update-plan.md'), `# Update plan — pdr/ai-mini-drama
   does not contradict the Design frame.
 - The signed-out Send Feedback branch (no e-mail, R-303): the test account is signed in; noted on TC-336.
 
-## Spec agent cross-check
-Spec agent ${'0c7f7e2c'} (426 iOS cases) against comparisons/20261022d_casebook-vs-spec-agent.mapping.json: 0 gaps. The backstop found nothing
+## Spec agent v1 cross-check
+Spec agent v1 ${'0c7f7e2c'} (426 iOS cases) against comparisons/20261022d_spec-agent-v2-vs-spec-agent-v1.mapping.json: 0 gaps. The backstop found nothing
 the analysis missed. One case goes the other way: TR-VIDEO-TAP-PAUSE-001 (see above).
 
 ## Run setup (phases.json)

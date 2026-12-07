@@ -1,6 +1,6 @@
 # Free trial (new one-time trial mechanism), AI Video Try-On (Android) — eBug drafts, PhotoDirector 20.19.0 build 90201902
 
-**Source:** ad-hoc check `library/phd/tr-verify/android/runs/2026-11-23-free-trial-credit/` (Kanban item 「New mechanism for one-time free trial」, user request 2026-11-23), Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Free, 0 credits. Not a casebook table run: no cases.csv rows; the run's `notes.md` holds the per-feature results (11 Pass, 3 with no free trial shown, 1 blocked = this entry).
+**Source:** ad-hoc check `library/phd/tr-verify/android/runs/2026-11-23-free-trial-credit/` (Kanban item 「New mechanism for one-time free trial」, user request 2026-11-23), Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Free, 0 credits. Not a spec agent v2 table run: no cases.csv rows; the run's `notes.md` holds the per-feature results (11 Pass, 3 with no free trial shown, 1 blocked = this entry).
 
 **Filed by:** WILLY_WU on 2026-11-23 (IF3 API, TR261123-0041, Build 202611231214): entry 1 ISS-FT-01 = [PHA262026P0158](https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/PHA262026P0158). Nothing commented.
 

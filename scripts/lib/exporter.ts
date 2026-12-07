@@ -15,7 +15,7 @@ export async function exportTable(feature: string, platform: string, htmlOnly = 
   if (!m) throw new Error(`No approved table for ${feature} / ${platform}`);
   const rows = readTable(join(dir, 'cases.csv'));
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'spec-casebook';
+  wb.creator = 'spec-agent-v2';
   const ws = wb.addWorksheet('Cases', { views: [{ state: 'frozen', ySplit: 1 }] });
   ws.columns = COLUMNS.map(c => ({ header: c, key: c, width: WIDTHS[c] ?? 20 }));
   rows.forEach(r => ws.addRow(r));

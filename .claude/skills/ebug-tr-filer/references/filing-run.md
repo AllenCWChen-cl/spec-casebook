@@ -1,6 +1,6 @@
 # The filing run: order of work, spec links, traps
 
-Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/casebook-overlay.md` first). `SKILL.md` keeps the
+Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/spec-agent-v2-overlay.md` first). `SKILL.md` keeps the
 hard preconditions and a one-line list of these steps; this file is each step in full.
 
 ## Order of work

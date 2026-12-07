@@ -6,7 +6,7 @@ PNAT="foliage, ground and wall texture visibly re-detailed beyond the Standard t
 while read -r id st fp rs md <&3; do
   [ -n "$rs" ] || continue
   # R4-g2: stop before a row once the Play test subscription has lapsed (logcat updateSubscribingStatus: false since the chain started)
-  RR=${RUN:-x}; case $RR in /*) ;; *) RR=/Users/ethanhsu/Desktop/pdr-spec-casebook/$RR;; esac
+  RR=${RUN:-x}; case $RR in /*) ;; *) RR=/Users/ethanhsu/Desktop/pdr-spec-agent-v2/$RR;; esac
   LF=$(ls -t $RR/logs/.live/logcat-*.txt 2>/dev/null | head -1)
   if [ -n "$LF" ] && [ -n "$T0" ] && awk -v t="$T0" '$0>=t' "$LF" | grep -q "updateSubscribingStatus: false"; then echo "TIER-LAPSED before $id $(date +%T)"; exit 3; fi
   L=$NAT; [ "$st" = sharp ] && L=$SH; if [ "$md" = professional ]; then L=$PNAT; [ "$st" = sharp ] && L=$PSH; fi; [ "$rs" = 4k ] && L="$L (4K compared at 720p)"

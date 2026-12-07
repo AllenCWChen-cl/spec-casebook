@@ -110,3 +110,10 @@ Free.
 
 The 「AI Art」 group thumbnail showed the 「Try with example」 source photo, not the result (Baby Face); the group's
 list and result page showed the result. Judge results inside the group, not by its thumbnail.
+
+## KP-186 My Artwork with no creations
+- kind: fact · platform: android · use: run · tags: my-artwork, empty-state
+- source: Reel Creator Opus Android run 2026-12-04-r1-full TC-089 (inbox I-061) · verified: 17.0.0 build 2612041 (2026-12-04)
+
+When the account has no creations My Artwork shows 「No creations yet」 and no category rows at all, so a tool's row
+can only be checked after one of its tasks exists.

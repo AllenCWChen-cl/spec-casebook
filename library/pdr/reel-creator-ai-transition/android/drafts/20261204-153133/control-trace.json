@@ -1,0 +1,3393 @@
+{
+ "spec_folder": "specs/2026-12-04",
+ "platform": "android",
+ "inventory": "specs/2026-12-04/extracted/inventory.json",
+ "entries": [
+  {
+   "group": "C-135c14",
+   "kind": "item",
+   "board": "ds-add-media",
+   "boards": [
+    "ds-add-media"
+   ],
+   "name": "Media Room/Thumb",
+   "label": "choice of 15",
+   "set": true,
+   "instances": 63,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 1 Photo",
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-ca74c0",
+    "K-f8209d",
+    "K-467bca",
+    "K-c574b8",
+    "K-f52098",
+    "K-437bc5",
+    "K-d174cb",
+    "K-0120ab",
+    "K-3f7bbf",
+    "K-d4770e",
+    "K-f61e5b",
+    "K-b48333",
+    "K-c976fd",
+    "K-f91e60",
+    "K-bf8344"
+   ],
+   "app": [],
+   "press": "TC-026, TC-028",
+   "how": "arrow"
+  },
+  {
+   "group": "K-2f9b48",
+   "kind": "button",
+   "board": "ds-add-media",
+   "boards": [
+    "ds-add-media",
+    "ds-preview"
+   ],
+   "name": "round/ic_image_video",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Reel Creator / iOS / Add Media · Photos ",
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-421d97",
+    "K-fa2001"
+   ],
+   "app": [],
+   "press": "n/a: photos & videos template only (PDRA-701, pdr/reel-creator-opus); a photo template shows Photo only (R-045)"
+  },
+  {
+   "group": "K-fbb3b9",
+   "kind": "button",
+   "board": "ds-add-media",
+   "boards": [
+    "ds-add-media"
+   ],
+   "name": "round/ic_video",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-8d77e3"
+   ],
+   "app": [],
+   "press": "n/a: photos & videos template only (PDRA-701, pdr/reel-creator-opus); a photo template shows Photo only (R-045)"
+  },
+  {
+   "group": "K-f8b74b",
+   "kind": "item",
+   "board": "ds-add-media",
+   "boards": [
+    "ds-add-media"
+   ],
+   "name": "thumb",
+   "label": "00:05",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-871b2c",
+    "K-be9442"
+   ],
+   "app": [],
+   "press": "n/a: photos & videos template only (PDRA-701, pdr/reel-creator-opus); a photo template shows Photo only (R-045)"
+  },
+  {
+   "group": "K-5ee32e",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "Action Button_M",
+   "label": "Submit",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Send Feedback / Dar"
+   ],
+   "controls": [
+    "K-4f44ea"
+   ],
+   "app": [],
+   "press": "n/a: Submit sends a real report from the shared Send Feedback form; TC-079 checks the form and closes it without Submit"
+  },
+  {
+   "group": "K-5a5244",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "add_feedback",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Send Feedback / Dar"
+   ],
+   "controls": [
+    "K-c2cde4"
+   ],
+   "app": [],
+   "press": "n/a: attachment control of the shared app-wide Send Feedback form, not this feature"
+  },
+  {
+   "group": "K-e21458",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "btn",
+   "label": "Select",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Recent Task · Proce",
+    "Reel Creator / iOS / Recent Task · Done "
+   ],
+   "controls": [
+    "K-656f6b",
+    "K-99cd99"
+   ],
+   "app": [],
+   "press": "TC-068",
+   "how": "label"
+  },
+  {
+   "group": "K-f9fb11",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "btn",
+   "label": "New Project",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-83a2e6",
+    "K-0ff592",
+    "K-5a16cd"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher 「New Project」"
+  },
+  {
+   "group": "K-5537f5",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-template-preview"
+   ],
+   "name": "btn_play",
+   "label": "",
+   "set": false,
+   "instances": 4,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark",
+    "Reel Creator / iOS / Template Preview · "
+   ],
+   "controls": [
+    "K-924303",
+    "K-01530b",
+    "K-a13839"
+   ],
+   "app": [],
+   "press": "TC-072"
+  },
+  {
+   "group": "K-d82345",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-preview"
+   ],
+   "name": "Button/Action",
+   "label": "Generate",
+   "set": false,
+   "instances": 10,
+   "screens": [
+    "Reel Creator / iOS / Preview · credits 不",
+    "Reel Creator / iOS / Preview · 2-10 Phot",
+    "Reel Creator / iOS / Preview · 1 Photo /",
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-df3a5e",
+    "K-7b6d17",
+    "K-033ad7"
+   ],
+   "app": [],
+   "press": "TC-052",
+   "how": "arrow"
+  },
+  {
+   "group": "K-af90c3",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "Button/Credit/Action",
+   "label": "Buy More",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Credit page / Dark"
+   ],
+   "controls": [
+    "K-6171e9"
+   ],
+   "app": [],
+   "press": "TC-060"
+  },
+  {
+   "group": "K-c48f77",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "Button/Credit/Action",
+   "label": "Claim",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Credit page / Dark"
+   ],
+   "controls": [
+    "K-a2d022"
+   ],
+   "app": [],
+   "press": "n/a: other feature: daily credit claim on the shared credit page"
+  },
+  {
+   "group": "K-e351cc",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "Button/Link",
+   "label": "Close",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D"
+   ],
+   "controls": [
+    "K-6646dd"
+   ],
+   "app": [],
+   "press": "TC-070",
+   "how": "label"
+  },
+  {
+   "group": "K-7fd573",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "Button/ViewMore",
+   "label": "View more",
+   "set": false,
+   "instances": 7,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark",
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-b96319",
+    "K-a46537",
+    "K-d7da1d",
+    "K-50d70a",
+    "K-365164",
+    "K-2b4f14",
+    "K-712f37"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher 「View more」 of AI Smart Tools"
+  },
+  {
+   "group": "C-18d8ac",
+   "kind": "item",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "Card/Poster/SmartTools",
+   "label": "choice of 3: 「USA Winner」 「Team ARG」 「USA Cam」",
+   "set": true,
+   "instances": 9,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-41f01c",
+    "K-61fb9b",
+    "K-6d6fbb",
+    "K-a99436",
+    "K-23f57d",
+    "K-e7cabd",
+    "K-6e5ede",
+    "K-cd7718",
+    "K-e5cd28"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher AI Smart Tools cards"
+  },
+  {
+   "group": "K-7a7e0d",
+   "kind": "item",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "Card/Thumbnail",
+   "label": "Processing...",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator / iOS / Recent Task · Proce"
+   ],
+   "controls": [
+    "K-e1da08",
+    "K-87e37e"
+   ],
+   "app": [],
+   "press": "n/a: status card while processing, no tap drawn or noted; TC-062 watches it and TC-067 opens the finished one"
+  },
+  {
+   "group": "K-fe2056",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-preview"
+   ],
+   "name": "Dropdown/Select",
+   "label": "English",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Reel Creator / iOS / Preview · credits 不",
+    "Reel Creator / iOS / Preview · 2-10 Phot",
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-d1ca3e",
+    "K-b7ccbe",
+    "K-b897e5",
+    "K-0260bd"
+   ],
+   "app": [],
+   "press": "TC-047",
+   "how": "arrow"
+  },
+  {
+   "group": "K-0f63bc",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-preview"
+   ],
+   "name": "Dropdown/Select",
+   "label": "9:16",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Reel Creator / iOS / Preview · credits 不",
+    "Reel Creator / iOS / Preview · 2-10 Phot",
+    "Reel Creator / iOS / Preview · 1 Photo /",
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-f56b79",
+    "K-b993c3",
+    "K-b4b531"
+   ],
+   "app": [],
+   "press": "TC-048",
+   "how": "arrow"
+  },
+  {
+   "group": "K-11e6f5",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "ic_credit",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Credit page / Dark"
+   ],
+   "controls": [
+    "K-fdc31c"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (credit page)"
+  },
+  {
+   "group": "K-c90bd3",
+   "kind": "input",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "Input_outline_default",
+   "label": "What’s your e-mail address?",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Send Feedback / Dar"
+   ],
+   "controls": [
+    "K-2a850e"
+   ],
+   "app": [],
+   "press": "n/a: field of the shared Send Feedback form; TC-079 looks at it without typing and closes the form",
+   "dismiss": ""
+  },
+  {
+   "group": "C-cc04d1",
+   "kind": "input",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "Input_outline_default",
+   "label": "choice of 3: 「Reel Creator」 「Describe your issue, then walk us throug」 「e.g., Paste the exact prompt or text you」",
+   "set": true,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Send Feedback / Dar"
+   ],
+   "controls": [
+    "K-9e90c7",
+    "K-249077",
+    "K-9ab715"
+   ],
+   "app": [],
+   "press": "n/a: fields of the shared Send Feedback form; TC-079 reads the prefilled AI Feature Name 「Reel Creator」 without typing",
+   "dismiss": ""
+  },
+  {
+   "group": "K-b8a30c",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "Nav/Bottom",
+   "label": "Home",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark",
+    "Reel Creator / iOS / AI Magic / Dark",
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-c6d13a",
+    "K-0b5c91",
+    "K-21e208"
+   ],
+   "app": [],
+   "press": "TC-063",
+   "how": "label"
+  },
+  {
+   "group": "C-c3047d",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "Nav/Part/LauncherIcon",
+   "label": "choice of 5: 「Home」 「AI Magic」 「Template」 「Project」 …",
+   "set": true,
+   "instances": 21,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark",
+    "Reel Creator / iOS / AI Magic / Dark",
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-b2f8eb",
+    "K-51cb6d",
+    "K-97683d",
+    "K-43450a",
+    "K-397731",
+    "K-c41c0b",
+    "K-93adbe",
+    "K-2f775f",
+    "K-1e6bda",
+    "K-e83667",
+    "K-96e40e",
+    "K-895e21",
+    "K-e8b63b",
+    "K-b4a0d8",
+    "K-bd5ed8"
+   ],
+   "app": [],
+   "press": "TC-001",
+   "how": "label"
+  },
+  {
+   "group": "K-2a7d5f",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-preview",
+    "ds-template-preview"
+   ],
+   "name": "Nav/Top/Feature",
+   "label": "0",
+   "set": false,
+   "instances": 24,
+   "screens": [
+    "Reel Creator / iOS / Preview · credits 不",
+    "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+    "Reel Creator / iOS / Home (theme shelf) ",
+    "Reel Creator / iOS / Template Preview · ",
+    "Reel Creator / iOS / Template Preview / ",
+    "Reel Creator / iOS / Preview · 2-10 Phot"
+   ],
+   "controls": [
+    "K-5eda72",
+    "K-ead72f",
+    "K-222d99",
+    "K-8d0e85"
+   ],
+   "app": [],
+   "press": "TC-008",
+   "how": "arrow"
+  },
+  {
+   "group": "K-c32078",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "Nav/Top/Feature",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-dac5dc",
+    "K-8fd9a9"
+   ],
+   "app": [],
+   "press": "TC-078, TC-079",
+   "how": "arrow"
+  },
+  {
+   "group": "K-530f26",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "Nav/Top/Launcher",
+   "label": "Try Pro+ 7 days for free",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-0cb276",
+    "K-2c264c",
+    "K-1c2b67"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher Pro+ trial banner"
+  },
+  {
+   "group": "K-f801b3",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "Nav/Top/Result",
+   "label": "Details",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Credit page / Dark"
+   ],
+   "controls": [
+    "K-413fd4"
+   ],
+   "app": [],
+   "press": "TC-066",
+   "how": "label"
+  },
+  {
+   "group": "K-612e41",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "Nav/Top/TextButton",
+   "label": "View",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Recent Task · Done "
+   ],
+   "controls": [
+    "K-eb9c46",
+    "K-357e55"
+   ],
+   "app": [],
+   "press": "TC-067, TC-069",
+   "how": "arrow"
+  },
+  {
+   "group": "K-e3fc41",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-preview"
+   ],
+   "name": "round/ic_add",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Reel Creator / iOS / Preview · credits 不",
+    "Reel Creator / iOS / Preview · 2-10 Phot",
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-06a207",
+    "K-7e2750",
+    "K-289ece"
+   ],
+   "app": [],
+   "press": "TC-040"
+  },
+  {
+   "group": "K-956419",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_ai_enhancement",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-3ba41a",
+    "K-92e601",
+    "K-a46e5f"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-8c7df2",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_auto_edit",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-4ac82a",
+    "K-0e06c1",
+    "K-b3da66"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-d85154",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_chevron_right",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-add67b",
+    "K-aca951",
+    "K-91c68c"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher row chevron"
+  },
+  {
+   "group": "K-599069",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_cinematic_reel_creator",
+   "label": "",
+   "set": false,
+   "instances": 4,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-f3b677",
+    "K-c296a8",
+    "K-6ed18b",
+    "K-31116e"
+   ],
+   "app": [],
+   "press": "TC-001",
+   "how": "arrow"
+  },
+  {
+   "group": "K-2f3d2a",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-preview"
+   ],
+   "name": "round/ic_clock",
+   "label": "",
+   "set": false,
+   "instances": 10,
+   "screens": [
+    "Reel Creator / iOS / Preview · credits 不",
+    "Reel Creator / iOS / Preview · 2-10 Phot",
+    "Reel Creator / iOS / Preview · 1 Photo /",
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-3bf536",
+    "K-a8bd1c",
+    "K-01ad87",
+    "K-e3efef",
+    "K-536137"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (template length)"
+  },
+  {
+   "group": "K-9f7e15",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "round/ic_download",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-242022",
+    "K-b8180c"
+   ],
+   "app": [],
+   "press": "TC-073"
+  },
+  {
+   "group": "K-640831",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "round/ic_edit_video",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-7b86f9",
+    "K-fc7555"
+   ],
+   "app": [],
+   "press": "TC-074"
+  },
+  {
+   "group": "K-5d3aca",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "round/ic_ig",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-2179f1",
+    "K-e5fc87"
+   ],
+   "app": [],
+   "press": "TC-076"
+  },
+  {
+   "group": "K-a665b7",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "round/ic_ig_reels",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-1407ee",
+    "K-acd47b"
+   ],
+   "app": [],
+   "press": "TC-076"
+  },
+  {
+   "group": "K-76da73",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-preview"
+   ],
+   "name": "round/ic_image_library",
+   "label": "",
+   "set": false,
+   "instances": 5,
+   "screens": [
+    "Reel Creator / iOS / Preview · credits 不",
+    "Reel Creator / iOS / Preview · 2-10 Phot"
+   ],
+   "controls": [
+    "K-01de3d",
+    "K-86713f",
+    "K-2db398"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (photo count)"
+  },
+  {
+   "group": "K-5956b4",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_image2video",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-53e5a2",
+    "K-0f7a92",
+    "K-f15d13"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-3ef428",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "round/ic_info",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Credit page / Dark"
+   ],
+   "controls": [
+    "K-5de8c0"
+   ],
+   "app": [],
+   "press": "n/a: other feature: credit page info"
+  },
+  {
+   "group": "K-b0525b",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_motion_swap",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-02b2bf",
+    "K-c4ae3d",
+    "K-5ebe2e"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-8575fa",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "round/ic_music",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-995c62",
+    "K-ba15bb"
+   ],
+   "app": [],
+   "press": "TC-075"
+  },
+  {
+   "group": "K-306c40",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_speech_2_text",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-f3ea2e",
+    "K-6f1e4b",
+    "K-1fff3b"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-2935bb",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "round/ic_text",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-4af2ee",
+    "K-fa60c6"
+   ],
+   "app": [],
+   "press": "TC-075"
+  },
+  {
+   "group": "K-50a455",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_text2video",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-d5c8cf",
+    "K-831a87",
+    "K-5a7053"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-0e8448",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "round/ic_tiktok",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-e88ac9",
+    "K-63c0b6"
+   ],
+   "app": [],
+   "press": "TC-076"
+  },
+  {
+   "group": "K-df714a",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_video enhancer",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-aeceb8",
+    "K-fa6fc3",
+    "K-f1fde2"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-7d0ec8",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-entry-points"
+   ],
+   "name": "round/ic_video_edit_by_chat",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Launcher · 完成通知 / D",
+    "Reel Creator / iOS / Launcher / Dark"
+   ],
+   "controls": [
+    "K-7411b3",
+    "K-885d72",
+    "K-72b7c1"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "C-0597f3",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow",
+    "ds-add-media",
+    "ds-preview"
+   ],
+   "name": "round/ic_xmark",
+   "label": "choice of 27",
+   "set": true,
+   "instances": 86,
+   "screens": [
+    "Reel Creator / iOS / Preview · credits 不",
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Preview · 2-10 Phot",
+    "Reel Creator / iOS / Add Media · Photos ",
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-ef9c60",
+    "K-7bd9a5",
+    "K-acbba0",
+    "K-48d4ab",
+    "K-11672b",
+    "K-eb9c5a",
+    "K-005663",
+    "K-df7574",
+    "K-10deb5",
+    "K-4723af",
+    "K-16fb6e",
+    "K-98d73d",
+    "K-fbbd4d",
+    "K-d954b1",
+    "K-4b23b5",
+    "K-2c65fb",
+    "K-318ec2",
+    "K-8857a3",
+    "K-54ab8e",
+    "K-de301f",
+    "K-c32940",
+    "K-260f51",
+    "K-a08963",
+    "K-58ab94",
+    "K-da3019",
+    "K-bf293a",
+    "K-2a0f57"
+   ],
+   "app": [],
+   "press": "TC-030, TC-041",
+   "how": "arrow"
+  },
+  {
+   "group": "K-2c90cd",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-preview"
+   ],
+   "name": "round/ic_xmark",
+   "label": "",
+   "set": false,
+   "instances": 7,
+   "screens": [
+    "Reel Creator / iOS / Send Feedback / Dar",
+    "Reel Creator / iOS / Preview · 1 Photo /",
+    "Reel Creator / iOS / Preview · 2-10 Phot",
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-8bf31d",
+    "K-9c895c",
+    "K-a7896e"
+   ],
+   "app": [],
+   "press": "TC-079"
+  },
+  {
+   "group": "K-b16b25",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "round/ic_youtube_stroke",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Result（從通知進入）/ Dark",
+    "Reel Creator / iOS / Result · 回饋入口 / Dar",
+    "Reel Creator / iOS / Result / Dark"
+   ],
+   "controls": [
+    "K-d0d330",
+    "K-0de0b0"
+   ],
+   "app": [],
+   "press": "TC-076"
+  },
+  {
+   "group": "K-59ef52",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception",
+    "ds-main-flow"
+   ],
+   "name": "Top_Navigation_menu",
+   "label": "Reel Creator",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator / iOS / Recent Task · Proce"
+   ],
+   "controls": [
+    "K-f4776d",
+    "K-1315a7"
+   ],
+   "app": [],
+   "press": "TC-008",
+   "how": "arrow"
+  },
+  {
+   "group": "K-fd6caf",
+   "kind": "button",
+   "board": "ds-alt-exception",
+   "boards": [
+    "ds-alt-exception"
+   ],
+   "name": "Top_Navigation_menu",
+   "label": "Send Feedback",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Send Feedback / Dar"
+   ],
+   "controls": [
+    "K-1f4a30"
+   ],
+   "app": [],
+   "press": "TC-079",
+   "how": "label"
+  },
+  {
+   "group": "K-13d1bf",
+   "kind": "button",
+   "board": "ds-entry-points",
+   "boards": [
+    "ds-entry-points"
+   ],
+   "name": "Button/Credit/Balance",
+   "label": "182",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator / iOS / AI Magic / Dark",
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-9ecbd9"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher credit balance"
+  },
+  {
+   "group": "K-a2f718",
+   "kind": "item",
+   "board": "ds-entry-points",
+   "boards": [
+    "ds-entry-points"
+   ],
+   "name": "Card/Artwork",
+   "label": "+ 4",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-ce8cc9"
+   ],
+   "app": [],
+   "press": "TC-085"
+  },
+  {
+   "group": "K-9719b5",
+   "kind": "item",
+   "board": "ds-entry-points",
+   "boards": [
+    "ds-entry-points"
+   ],
+   "name": "Card/Artwork",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-0dcb82",
+    "K-92d30f",
+    "K-92d0d1"
+   ],
+   "app": [],
+   "press": "TC-085"
+  },
+  {
+   "group": "C-314e74",
+   "kind": "item",
+   "board": "ds-entry-points",
+   "boards": [
+    "ds-entry-points"
+   ],
+   "name": "Card/RecentMedia",
+   "label": "choice of 3",
+   "set": true,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-608b02",
+    "K-2d2c07",
+    "K-07e47a"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher recent media"
+  },
+  {
+   "group": "K-2b710b",
+   "kind": "button",
+   "board": "ds-entry-points",
+   "boards": [
+    "ds-entry-points"
+   ],
+   "name": "Main Tab_Fixed_unselect_L",
+   "label": "My Artwork",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator / iOS / AI Magic / Dark",
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-053aca",
+    "K-479995"
+   ],
+   "app": [],
+   "press": "TC-085",
+   "how": "label"
+  },
+  {
+   "group": "K-223d0f",
+   "kind": "button",
+   "board": "ds-entry-points",
+   "boards": [
+    "ds-entry-points"
+   ],
+   "name": "Main Tab_Flexible_select_L",
+   "label": "AI Magic",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator / iOS / AI Magic / Dark",
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-9396f4",
+    "K-d2300d"
+   ],
+   "app": [],
+   "press": "TC-082",
+   "how": "label"
+  },
+  {
+   "group": "C-1d4bf3",
+   "kind": "button",
+   "board": "ds-entry-points",
+   "boards": [
+    "ds-entry-points"
+   ],
+   "name": "Nav/Bottom/Item",
+   "label": "choice of 2: 「Home」 「AI Magic」",
+   "set": true,
+   "instances": 4,
+   "screens": [
+    "Reel Creator / iOS / AI Magic / Dark",
+    "Reel Creator / iOS / My Artwork / Dark"
+   ],
+   "controls": [
+    "K-9ad98a",
+    "K-b2314a"
+   ],
+   "app": [],
+   "press": "TC-063, TC-082",
+   "how": "label"
+  },
+  {
+   "group": "K-afdb56",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-template-preview"
+   ],
+   "name": "Button/Pill",
+   "label": "Use",
+   "set": false,
+   "instances": 12,
+   "screens": [
+    "Reel Creator / iOS / Template Preview · ",
+    "Reel Creator / iOS / Template Preview / ",
+    "Reel Creator / iOS / Demo（點 ? 開啟）/ Dark"
+   ],
+   "controls": [
+    "K-374c8d",
+    "K-e3528e"
+   ],
+   "app": [],
+   "press": "TC-025, TC-027",
+   "how": "arrow"
+  },
+  {
+   "group": "K-a13020",
+   "kind": "item",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow"
+   ],
+   "name": "Card/Thumbnail",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Recent Task · Done "
+   ],
+   "controls": [
+    "K-9fbb6d"
+   ],
+   "app": [],
+   "press": "TC-067"
+  },
+  {
+   "group": "C-6fe01b",
+   "kind": "item",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-add-media"
+   ],
+   "name": "Media Room/Thumb",
+   "label": "choice of 8: 「01」 「02」 「03」 「04」 …",
+   "set": true,
+   "instances": 93,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-509b40",
+    "K-d520b2",
+    "K-bb06bf",
+    "K-9d9112",
+    "K-14c91b",
+    "K-b4b73b",
+    "K-2c20e7",
+    "K-31065f",
+    "K-9113dd",
+    "K-e7f48d",
+    "K-dd7dcc",
+    "K-eb666b",
+    "K-3e2189",
+    "K-92c7b9",
+    "K-bd02a5",
+    "K-a5bb34",
+    "K-97c7c1",
+    "K-a8bb39",
+    "K-8bc7ae",
+    "K-b40296",
+    "K-9cbb26",
+    "K-08cf2e",
+    "K-17b399",
+    "K-0bcf33",
+    "K-33fb11",
+    "K-1cb3a1"
+   ],
+   "app": [],
+   "press": "TC-029"
+  },
+  {
+   "group": "K-7811a1",
+   "kind": "item",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow"
+   ],
+   "name": "Media Room/Thumb",
+   "label": "",
+   "set": false,
+   "instances": 9,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 2-10 Ph"
+   ],
+   "controls": [
+    "K-b9f369",
+    "K-762163",
+    "K-873310",
+    "K-022b83",
+    "K-27fad1",
+    "K-871f3f",
+    "K-072b8b",
+    "K-32fae3",
+    "K-821f38"
+   ],
+   "app": [],
+   "press": "TC-030"
+  },
+  {
+   "group": "K-32ec84",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-add-media"
+   ],
+   "name": "Nav/Top/Media",
+   "label": "Add Media",
+   "set": false,
+   "instances": 11,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Add Media · 1 Photo",
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-ead414",
+    "K-557254"
+   ],
+   "app": [],
+   "press": "TC-036",
+   "how": "label"
+  },
+  {
+   "group": "K-9522f6",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-add-media"
+   ],
+   "name": "Nav/Top/TextButton",
+   "label": "Next",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-694739",
+    "K-11d736",
+    "K-10d735"
+   ],
+   "app": [],
+   "press": "TC-029",
+   "how": "arrow"
+  },
+  {
+   "group": "K-22113c",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-add-media"
+   ],
+   "name": "round/ic_chevron_down",
+   "label": "",
+   "set": false,
+   "instances": 11,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Add Media · 1 Photo",
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-6455ac",
+    "K-f55434"
+   ],
+   "app": [],
+   "press": "TC-037"
+  },
+  {
+   "group": "K-c59fef",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow"
+   ],
+   "name": "round/ic_chevron_left",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Recent Task · Done "
+   ],
+   "controls": [
+    "K-413cd9"
+   ],
+   "app": [],
+   "press": "TC-008"
+  },
+  {
+   "group": "K-af4ef8",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-template-preview"
+   ],
+   "name": "round/ic_clock",
+   "label": "",
+   "set": false,
+   "instances": 12,
+   "screens": [
+    "Reel Creator / iOS / Template Preview · ",
+    "Reel Creator / iOS / Template Preview / ",
+    "Reel Creator / iOS / Demo（點 ? 開啟）/ Dark"
+   ],
+   "controls": [
+    "K-607b7f",
+    "K-b5d387",
+    "K-41e044",
+    "K-bf5ff4"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (template length)"
+  },
+  {
+   "group": "K-c8db3a",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow"
+   ],
+   "name": "round/ic_home",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Recent Task · Done "
+   ],
+   "controls": [
+    "K-30e41e"
+   ],
+   "app": [],
+   "press": "TC-068"
+  },
+  {
+   "group": "K-f1b40b",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-add-media",
+    "ds-preview"
+   ],
+   "name": "round/ic_image",
+   "label": "",
+   "set": false,
+   "instances": 12,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Add Media · 1 Photo",
+    "Reel Creator / iOS / Add Media · Photos ",
+    "Reel Creator / iOS / Preview · 1 Photo /"
+   ],
+   "controls": [
+    "K-e68652",
+    "K-6089ea",
+    "K-42d2c9",
+    "K-35fd9d"
+   ],
+   "app": [],
+   "press": "n/a: the single 「Photo」 type label of a photo template (R-045), nothing to switch"
+  },
+  {
+   "group": "K-f9430f",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-template-preview"
+   ],
+   "name": "round/ic_image_library",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "Reel Creator / iOS / Template Preview · ",
+    "Reel Creator / iOS / Template Preview / ",
+    "Reel Creator / iOS / Demo（點 ? 開啟）/ Dark"
+   ],
+   "controls": [
+    "K-d3fdc7",
+    "K-baa9f2"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (photo count)"
+  },
+  {
+   "group": "K-02e8ac",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-add-media"
+   ],
+   "name": "round/ic_slider",
+   "label": "",
+   "set": false,
+   "instances": 11,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Add Media · 1 Photo",
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-f431fb",
+    "K-2032c5"
+   ],
+   "app": [],
+   "press": "TC-037"
+  },
+  {
+   "group": "K-4ec638",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-template-preview"
+   ],
+   "name": "round/ic_volume",
+   "label": "",
+   "set": false,
+   "instances": 12,
+   "screens": [
+    "Reel Creator / iOS / Template Preview · ",
+    "Reel Creator / iOS / Template Preview / ",
+    "Reel Creator / iOS / Demo（點 ? 開啟）/ Dark"
+   ],
+   "controls": [
+    "K-bc74d4",
+    "K-32908e",
+    "K-31908c"
+   ],
+   "app": [],
+   "press": "TC-018"
+  },
+  {
+   "group": "K-aca29a",
+   "kind": "button",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-template-preview"
+   ],
+   "name": "round/ic_xmark",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator / iOS / Demo（第一次進入）/ Dark",
+    "Reel Creator / iOS / Demo（點 ? 開啟）/ Dark"
+   ],
+   "controls": [
+    "K-6ee3f6",
+    "K-f8e1f2"
+   ],
+   "app": [],
+   "press": "TC-002",
+   "how": "arrow"
+  },
+  {
+   "group": "C-012a60",
+   "kind": "item",
+   "board": "ds-main-flow",
+   "boards": [
+    "ds-main-flow",
+    "ds-add-media"
+   ],
+   "name": "thumb",
+   "label": "choice of 8",
+   "set": true,
+   "instances": 21,
+   "screens": [
+    "Reel Creator / iOS / Add Media · 2-10 Ph",
+    "Reel Creator / iOS / Add Media · Photos "
+   ],
+   "controls": [
+    "K-918508",
+    "K-d5d673",
+    "K-6a1107",
+    "K-fca347",
+    "K-ae9442",
+    "K-3cce1f",
+    "K-ac3c31",
+    "K-4f7ebb"
+   ],
+   "app": [],
+   "press": "TC-030"
+  },
+  {
+   "group": "K-5d3955",
+   "kind": "button",
+   "board": "ds-preview",
+   "boards": [
+    "ds-preview"
+   ],
+   "name": "Dropdown/Menu",
+   "label": "9:16",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-ff3ccb"
+   ],
+   "app": [],
+   "press": "TC-048"
+  },
+  {
+   "group": "K-d68bb9",
+   "kind": "button",
+   "board": "ds-preview",
+   "boards": [
+    "ds-preview"
+   ],
+   "name": "round/ic_check",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator / iOS / Preview · Photos & "
+   ],
+   "controls": [
+    "K-20d6c8",
+    "K-10d471"
+   ],
+   "app": [],
+   "press": "TC-047"
+  },
+  {
+   "group": "K-941cd9",
+   "kind": "button",
+   "board": "ds-template-preview",
+   "boards": [
+    "ds-template-preview"
+   ],
+   "name": "round/ic_image",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator / iOS / Template Preview · "
+   ],
+   "controls": [
+    "K-845901"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (photo label)"
+  },
+  {
+   "group": "K-d20415",
+   "kind": "button",
+   "board": "ds-template-preview",
+   "boards": [
+    "ds-template-preview"
+   ],
+   "name": "round/ic_image_video",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator / iOS / Template Preview · "
+   ],
+   "controls": [
+    "K-e2ca9b"
+   ],
+   "app": [],
+   "press": "n/a: photos & videos template only (PDRA-701, pdr/reel-creator-opus); a photo template shows Photo only (R-045)"
+  },
+  {
+   "group": "K-5b8399",
+   "kind": "button",
+   "board": "pm-add-media",
+   "boards": [
+    "pm-add-media"
+   ],
+   "name": "btn_video-capture",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media_Photos & videos template",
+    "Add Media_Photos template"
+   ],
+   "controls": [
+    "K-b5c9a3"
+   ],
+   "app": [],
+   "press": "TC-037"
+  },
+  {
+   "group": "K-a7ca8b",
+   "kind": "button",
+   "board": "pm-add-media",
+   "boards": [
+    "pm-add-media"
+   ],
+   "name": "round/ic_chevron_down",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media_Photos & videos template",
+    "Add Media_Photos template"
+   ],
+   "controls": [
+    "K-f3b4f5"
+   ],
+   "app": [],
+   "press": "TC-037"
+  },
+  {
+   "group": "K-bc408b",
+   "kind": "button",
+   "board": "pm-add-media",
+   "boards": [
+    "pm-add-media"
+   ],
+   "name": "round/ic_full screen",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media_Photos & videos template",
+    "Add Media_Photos template"
+   ],
+   "controls": [
+    "K-8b0c6a"
+   ],
+   "app": [],
+   "press": "n/a: PM-only older drawing (2026-10-30); the Design v4 Add Media draws no full-screen button (Q-6)"
+  },
+  {
+   "group": "K-d30c56",
+   "kind": "button",
+   "board": "pm-add-media",
+   "boards": [
+    "pm-add-media"
+   ],
+   "name": "round/ic_image",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media_Photos & videos template",
+    "Add Media_Photos template"
+   ],
+   "controls": [
+    "K-eed997",
+    "K-54230d"
+   ],
+   "app": [],
+   "press": "n/a: the single 「Photo」 type label of a photo template (R-045), nothing to switch"
+  },
+  {
+   "group": "K-35b396",
+   "kind": "button",
+   "board": "pm-add-media",
+   "boards": [
+    "pm-add-media"
+   ],
+   "name": "round/ic_project_9-16",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media_Photos & videos template",
+    "Add Media_Photos template"
+   ],
+   "controls": [
+    "K-faa4bc"
+   ],
+   "app": [],
+   "press": "n/a: PM-only older drawing (2026-10-30); the Design v4 Add Media draws no aspect icon (Q-6)"
+  },
+  {
+   "group": "K-2c5af7",
+   "kind": "button",
+   "board": "pm-add-media",
+   "boards": [
+    "pm-add-media"
+   ],
+   "name": "round/ic_slider",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Add Media_Photos & videos template",
+    "Add Media_Photos template"
+   ],
+   "controls": [
+    "K-670ffc"
+   ],
+   "app": [],
+   "press": "TC-037"
+  },
+  {
+   "group": "K-f359fa",
+   "kind": "button",
+   "board": "pm-add-media",
+   "boards": [
+    "pm-add-media"
+   ],
+   "name": "round/ic_video",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Add Media_Photos & videos template"
+   ],
+   "controls": [
+    "K-0283ce"
+   ],
+   "app": [],
+   "press": "n/a: photos & videos template only (PDRA-701, pdr/reel-creator-opus); a photo template shows Photo only (R-045)"
+  },
+  {
+   "group": "C-d70525",
+   "kind": "item",
+   "board": "pm-add-media",
+   "boards": [
+    "pm-add-media"
+   ],
+   "name": "thumb_media",
+   "label": "choice of 3: 「00:05」 「00:19」 「Unsupported format」",
+   "set": true,
+   "instances": 28,
+   "screens": [
+    "Add Media_Photos & videos template",
+    "Add Media_Photos template"
+   ],
+   "controls": [
+    "K-abe3bb",
+    "K-8aeddd",
+    "K-a6e3b3",
+    "K-d68f94",
+    "K-38300c",
+    "K-990e57",
+    "K-d38d50",
+    "K-793c2e",
+    "K-c21815",
+    "K-d78d57",
+    "K-6eeae2",
+    "K-aae5f8",
+    "K-da8d5b",
+    "K-79eaf3",
+    "K-d98f98",
+    "K-fde374",
+    "K-b1e603",
+    "K-72eae8",
+    "K-b5e60a"
+   ],
+   "app": [],
+   "press": "TC-026",
+   "how": "arrow"
+  },
+  {
+   "group": "K-303cf0",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-home-task",
+    "pm-template-preview"
+   ],
+   "name": "ic_history_n",
+   "label": "",
+   "set": false,
+   "instances": 4,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Home (theme shelf)",
+    "Reel Creator_Template Preview (photos)",
+    "Reel Creator_Template Preview (photos & "
+   ],
+   "controls": [
+    "K-bb53b3",
+    "K-aa0229",
+    "K-be4a2f"
+   ],
+   "app": [],
+   "press": "TC-008"
+  },
+  {
+   "group": "K-3e19e7",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-home-task",
+    "pm-template-preview",
+    "pm-add-media",
+    "pm-preview",
+    "pm-preview-language",
+    "pm-preview-delete"
+   ],
+   "name": "round/ic_chevron_left",
+   "label": "",
+   "set": false,
+   "instances": 13,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Recent Task",
+    "Reel Creator_Home (theme shelf)",
+    "Reel Creator_Template Preview (photos)",
+    "Reel Creator_Template Preview (photos & ",
+    "Add Media_Photos & videos template"
+   ],
+   "controls": [
+    "K-10875e",
+    "K-9253b4",
+    "K-fda960",
+    "K-d65a1c",
+    "K-5c1129",
+    "K-ea499d",
+    "K-70f289"
+   ],
+   "app": [],
+   "press": "TC-004, TC-024"
+  },
+  {
+   "group": "C-c71dba",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-home-task"
+   ],
+   "name": "round/ic_image",
+   "label": "choice of 4",
+   "set": true,
+   "instances": 4,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Home (theme shelf)"
+   ],
+   "controls": [
+    "K-7699ed",
+    "K-c8b165",
+    "K-b22960",
+    "K-43bfb3"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (card label)"
+  },
+  {
+   "group": "K-531e23",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-home-task"
+   ],
+   "name": "round/ic_image",
+   "label": "",
+   "set": false,
+   "instances": 3,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Home (theme shelf)"
+   ],
+   "controls": [
+    "K-6133c9",
+    "K-ac5a97",
+    "K-02b128"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (card label)"
+  },
+  {
+   "group": "K-c15acd",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-home-task",
+    "pm-template-preview"
+   ],
+   "name": "round/ic_image_library",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Home (theme shelf)",
+    "Reel Creator_Template Preview (photos)"
+   ],
+   "controls": [
+    "K-37dfe2",
+    "K-6ee610",
+    "K-b98dc5",
+    "K-2b4c5a",
+    "K-00230b",
+    "K-9693c2"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (card label)"
+  },
+  {
+   "group": "C-cc234c",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-home-task"
+   ],
+   "name": "round/ic_image_library",
+   "label": "choice of 4",
+   "set": true,
+   "instances": 4,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Home (theme shelf)"
+   ],
+   "controls": [
+    "K-bd900a",
+    "K-efed97",
+    "K-816aaa",
+    "K-812a92"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (card label)"
+  },
+  {
+   "group": "K-922fd6",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-home-task",
+    "pm-template-preview"
+   ],
+   "name": "round/ic_image_video",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Home (theme shelf)",
+    "Reel Creator_Template Preview (photos & "
+   ],
+   "controls": [
+    "K-c9f25c",
+    "K-9020a8",
+    "K-9120a9",
+    "K-ca6f05",
+    "K-84327c",
+    "K-dc4e98"
+   ],
+   "app": [],
+   "press": "n/a: photos & videos template only (PDRA-701, pdr/reel-creator-opus); a photo template shows Photo only (R-045)"
+  },
+  {
+   "group": "K-aba739",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-home-task",
+    "pm-template-preview"
+   ],
+   "name": "round/ic_question",
+   "label": "",
+   "set": false,
+   "instances": 4,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Home (theme shelf)",
+    "Reel Creator_Template Preview (photos)",
+    "Reel Creator_Template Preview (photos & "
+   ],
+   "controls": [
+    "K-1b2744",
+    "K-ff149f",
+    "K-3251f8"
+   ],
+   "app": [],
+   "press": "TC-008, TC-022"
+  },
+  {
+   "group": "K-0cbf01",
+   "kind": "button",
+   "board": "pm-demo",
+   "boards": [
+    "pm-demo",
+    "pm-template-preview"
+   ],
+   "name": "round/ic_xmark",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator_Demo",
+    "Reel Creator_Result"
+   ],
+   "controls": [
+    "K-5c58b2",
+    "K-b8892a"
+   ],
+   "app": [],
+   "press": "TC-002"
+  },
+  {
+   "group": "C-78c973",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "AI Smart Tools",
+   "label": "choice of 3: 「USA Winner」 「Team ARG」 「USA Cam」",
+   "set": true,
+   "instances": 3,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-992bc8",
+    "K-3f3aef",
+    "K-a9ce52"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher AI Smart Tools"
+  },
+  {
+   "group": "K-a1d3c9",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "btn",
+   "label": "New Project",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-a18d0d"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher 「New Project」"
+  },
+  {
+   "group": "K-652e7b",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry",
+    "pm-demo",
+    "pm-home-task",
+    "pm-template-preview",
+    "pm-preview",
+    "pm-preview-language",
+    "pm-preview-delete"
+   ],
+   "name": "btn_credit",
+   "label": "182",
+   "set": false,
+   "instances": 12,
+   "screens": [
+    "Launcher_AI Magic",
+    "Launcher_My Artwork",
+    "Reel Creator_Demo",
+    "Reel Creator_Home (theme shelf)",
+    "Reel Creator_Template Preview (photos)",
+    "Reel Creator_Template Preview (photos & "
+   ],
+   "controls": [
+    "K-2acdda",
+    "K-c8500a",
+    "K-01d8ae",
+    "K-597234",
+    "K-9cebab",
+    "K-6416ae",
+    "K-cffa8c"
+   ],
+   "app": [],
+   "press": "TC-008"
+  },
+  {
+   "group": "K-3a566a",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "Button/ViewMore",
+   "label": "View more",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-440cff",
+    "K-430f3c"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher 「View more」"
+  },
+  {
+   "group": "C-73a181",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "ic_credit",
+   "label": "choice of 6",
+   "set": true,
+   "instances": 6,
+   "screens": [
+    "Launcher_AI Magic"
+   ],
+   "controls": [
+    "K-1571f3",
+    "K-154758",
+    "K-6f73e2",
+    "K-b55ca8",
+    "K-df6c44",
+    "K-c55a83"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (credit price on AI Magic cards)"
+  },
+  {
+   "group": "C-633c21",
+   "kind": "item",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "Launcher_icon",
+   "label": "choice of 6: 「Home」 「AI Magic」 「Project」 「Pro+」 …",
+   "set": true,
+   "instances": 13,
+   "screens": [
+    "Launcher_AI Magic",
+    "Launcher_My Artwork",
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-7ddc62",
+    "K-7572ec",
+    "K-265b09",
+    "K-7167cd",
+    "K-fac297",
+    "K-e6202e",
+    "K-6d196c",
+    "K-d9b8a6",
+    "K-17c701"
+   ],
+   "app": [],
+   "press": "TC-001",
+   "how": "label"
+  },
+  {
+   "group": "K-76cc46",
+   "kind": "item",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "launcher_paid",
+   "label": "Try Pro+ 7 days for free",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-c1e352"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher Pro+ trial banner"
+  },
+  {
+   "group": "K-8770f4",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "Main Tab_Fixed_unselect_L",
+   "label": "My Artwork",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Launcher_AI Magic",
+    "Launcher_My Artwork"
+   ],
+   "controls": [
+    "K-14db09",
+    "K-35326e"
+   ],
+   "app": [],
+   "press": "TC-085",
+   "how": "label"
+  },
+  {
+   "group": "K-d2abc4",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "Main Tab_Flexible_select_L",
+   "label": "AI Magic",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Launcher_AI Magic",
+    "Launcher_My Artwork"
+   ],
+   "controls": [
+    "K-3f1f76",
+    "K-838dbc"
+   ],
+   "app": [],
+   "press": "TC-082",
+   "how": "label"
+  },
+  {
+   "group": "K-a7bf5b",
+   "kind": "item",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "My Artwork cards",
+   "label": "processing...",
+   "set": false,
+   "instances": 10,
+   "screens": [
+    "Launcher_My Artwork"
+   ],
+   "controls": [
+    "K-9810d9",
+    "K-a6df6d",
+    "K-0191ce",
+    "K-27c19f",
+    "K-0b91dd",
+    "K-21c196",
+    "K-188fb3",
+    "K-14c3c0",
+    "K-188d75",
+    "K-14c5fe"
+   ],
+   "app": [],
+   "press": "TC-085"
+  },
+  {
+   "group": "K-6206d9",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_ai_enhancement",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-ec86fd"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-05b377",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_auto_edit",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-8412e6"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-2561ef",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_chevron_down",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Launcher_My Artwork"
+   ],
+   "controls": [
+    "K-ac2274",
+    "K-2733e8"
+   ],
+   "app": [],
+   "press": "n/a: other feature: My Artwork list menu (shared page)"
+  },
+  {
+   "group": "K-6d02d2",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_chevron_right",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-73ef34"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher row chevron"
+  },
+  {
+   "group": "K-3fd014",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_cinematic_reel_creator",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-b71027"
+   ],
+   "app": [],
+   "press": "TC-001"
+  },
+  {
+   "group": "K-402764",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_image2video",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-d75c93"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-103af0",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_menu",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-8eebc3"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher menu"
+  },
+  {
+   "group": "K-92f319",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_motion_swap",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-594434"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-f9d189",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_notification_unread",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-ca655b"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher notifications"
+  },
+  {
+   "group": "K-68e687",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_speech_2_text",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-588265"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-752060",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_text2video",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-5e781a"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-0b8fba",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_video enhancer",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-2098e4"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-d50dd6",
+   "kind": "button",
+   "board": "pm-entry",
+   "boards": [
+    "pm-entry"
+   ],
+   "name": "round/ic_video_edit_by_chat",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Launcher_Home"
+   ],
+   "controls": [
+    "K-4d7857"
+   ],
+   "app": [],
+   "press": "n/a: other feature: Launcher tool shortcut"
+  },
+  {
+   "group": "K-171037",
+   "kind": "button",
+   "board": "pm-home-task",
+   "boards": [
+    "pm-home-task"
+   ],
+   "name": "btn",
+   "label": "Retry",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Recent Task"
+   ],
+   "controls": [
+    "K-8f9b34"
+   ],
+   "app": [],
+   "press": "TC-065",
+   "how": "label"
+  },
+  {
+   "group": "K-7ad81b",
+   "kind": "button",
+   "board": "pm-home-task",
+   "boards": [
+    "pm-home-task"
+   ],
+   "name": "btn",
+   "label": "View Details",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Recent Task"
+   ],
+   "controls": [
+    "K-4321ea"
+   ],
+   "app": [],
+   "press": "TC-066",
+   "how": "label"
+  },
+  {
+   "group": "K-c12e69",
+   "kind": "button",
+   "board": "pm-home-task",
+   "boards": [
+    "pm-home-task"
+   ],
+   "name": "btn",
+   "label": "Select",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Recent Task"
+   ],
+   "controls": [
+    "K-5fe8a4"
+   ],
+   "app": [],
+   "press": "TC-068",
+   "how": "label"
+  },
+  {
+   "group": "K-6146e9",
+   "kind": "item",
+   "board": "pm-home-task",
+   "boards": [
+    "pm-home-task"
+   ],
+   "name": "Project card",
+   "label": "Downloading...",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator_Recent Task"
+   ],
+   "controls": [
+    "K-d6766a",
+    "K-de8d4a"
+   ],
+   "app": [],
+   "press": "n/a: status card while downloading, no tap drawn or noted; TC-062 watches it"
+  },
+  {
+   "group": "K-89a904",
+   "kind": "button",
+   "board": "pm-home-task",
+   "boards": [
+    "pm-home-task"
+   ],
+   "name": "round/ic_ai_video_anime",
+   "label": "",
+   "set": false,
+   "instances": 2,
+   "screens": [
+    "Reel Creator_Recent Task"
+   ],
+   "controls": [
+    "K-ae1e74",
+    "K-3116f4"
+   ],
+   "app": [],
+   "press": "n/a: decorative info icon, not tappable (task card icon)"
+  },
+  {
+   "group": "K-c0da83",
+   "kind": "button",
+   "board": "pm-home-task",
+   "boards": [
+    "pm-home-task"
+   ],
+   "name": "round/ic_home",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Recent Task"
+   ],
+   "controls": [
+    "K-26b22f"
+   ],
+   "app": [],
+   "press": "TC-068"
+  },
+  {
+   "group": "C-0a549a",
+   "kind": "item",
+   "board": "pm-home-task",
+   "boards": [
+    "pm-home-task"
+   ],
+   "name": "thumbnail_card",
+   "label": "choice of 2: 「Processing...」 「Downloading...」",
+   "set": true,
+   "instances": 2,
+   "screens": [
+    "Reel Creator_Recent Task"
+   ],
+   "controls": [
+    "K-b0d79c",
+    "K-c3f80a"
+   ],
+   "app": [],
+   "press": "n/a: status cards while processing or downloading, no tap drawn or noted; TC-062 watches them"
+  },
+  {
+   "group": "K-0382c4",
+   "kind": "button",
+   "board": "pm-preview",
+   "boards": [
+    "pm-preview",
+    "pm-preview-language",
+    "pm-preview-delete"
+   ],
+   "name": "Action Button_M",
+   "label": "Generate",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Reel Creator_Preview (photos & videos)",
+    "Reel Creator_Preview (photos)",
+    "Reel Creator_Preview · Language sheet",
+    "Reel Creator_Preview (photos & videos) ·",
+    "Reel Creator_Preview (photos) · after de"
+   ],
+   "controls": [
+    "K-148247",
+    "K-0a8237",
+    "K-93ca54",
+    "K-85ca3e",
+    "K-008033",
+    "K-0f59cf"
+   ],
+   "app": [],
+   "press": "TC-052",
+   "how": "label"
+  },
+  {
+   "group": "K-3a7e53",
+   "kind": "button",
+   "board": "pm-preview",
+   "boards": [
+    "pm-preview",
+    "pm-preview-language",
+    "pm-preview-delete"
+   ],
+   "name": "round/ic_rotate_left_right",
+   "label": "",
+   "set": false,
+   "instances": 6,
+   "screens": [
+    "Reel Creator_Preview (photos & videos)",
+    "Reel Creator_Preview (photos)",
+    "Reel Creator_Preview · Language sheet",
+    "Reel Creator_Preview (photos & videos) ·",
+    "Reel Creator_Preview (photos) · after de"
+   ],
+   "controls": [
+    "K-c47914",
+    "K-81f2dc",
+    "K-4bb890"
+   ],
+   "app": [],
+   "press": "n/a: PM-only switch icon (2026-10-30), replaced by the ＋ cell in Design v4 (Q-12); TC-040 presses ＋"
+  },
+  {
+   "group": "C-5fc878",
+   "kind": "button",
+   "board": "pm-preview",
+   "boards": [
+    "pm-preview",
+    "pm-preview-language",
+    "pm-preview-delete"
+   ],
+   "name": "round/ic_xmark",
+   "label": "choice of 11",
+   "set": true,
+   "instances": 20,
+   "screens": [
+    "Reel Creator_Preview (photos & videos)",
+    "Reel Creator_Preview (photos)",
+    "Reel Creator_Preview · Language sheet",
+    "Reel Creator_Preview (photos & videos) ·",
+    "Reel Creator_Preview (photos) · after de"
+   ],
+   "controls": [
+    "K-954731",
+    "K-3c42b6",
+    "K-af2462",
+    "K-8f0ec7",
+    "K-1afe6b",
+    "K-ac9678",
+    "K-09e9d5",
+    "K-d4ae3e",
+    "K-d84fd8",
+    "K-1582d9",
+    "K-f60b92"
+   ],
+   "app": [],
+   "press": "TC-041"
+  },
+  {
+   "group": "K-bd806e",
+   "kind": "toggle",
+   "board": "pm-preview",
+   "boards": [
+    "pm-preview",
+    "pm-preview-language"
+   ],
+   "name": "Switch/Segment/Neutral",
+   "label": "9:16",
+   "set": false,
+   "instances": 4,
+   "screens": [
+    "Reel Creator_Preview (photos & videos)",
+    "Reel Creator_Preview (photos)",
+    "Reel Creator_Preview · Language sheet",
+    "Reel Creator_Preview (photos & videos) ·"
+   ],
+   "controls": [
+    "K-416cca",
+    "K-436ccd",
+    "K-dffd0a",
+    "K-e1fd0d"
+   ],
+   "app": [],
+   "press": "n/a: PM-only segmented switch (2026-10-30); Design v4 draws the dropdown pressed by TC-048"
+  },
+  {
+   "group": "K-f3cc2a",
+   "kind": "button",
+   "board": "pm-preview-language",
+   "boards": [
+    "pm-preview-language"
+   ],
+   "name": "round/ic_check",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Preview · Language sheet"
+   ],
+   "controls": [
+    "K-28e477"
+   ],
+   "app": [],
+   "press": "TC-047"
+  },
+  {
+   "group": "K-7f655b",
+   "kind": "button",
+   "board": "pm-template-preview",
+   "boards": [
+    "pm-template-preview"
+   ],
+   "name": "btn_tiktok_n",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Result"
+   ],
+   "controls": [
+    "K-57dab5"
+   ],
+   "app": [],
+   "press": "TC-076"
+  },
+  {
+   "group": "K-e7fafb",
+   "kind": "button",
+   "board": "pm-template-preview",
+   "boards": [
+    "pm-template-preview"
+   ],
+   "name": "round/ic_download",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Result"
+   ],
+   "controls": [
+    "K-825c6f"
+   ],
+   "app": [],
+   "press": "TC-073"
+  },
+  {
+   "group": "K-08932e",
+   "kind": "button",
+   "board": "pm-template-preview",
+   "boards": [
+    "pm-template-preview"
+   ],
+   "name": "round/ic_play",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Result"
+   ],
+   "controls": [
+    "K-f7cea6"
+   ],
+   "app": [],
+   "press": "TC-072"
+  },
+  {
+   "group": "K-94bcb1",
+   "kind": "button",
+   "board": "pm-template-preview",
+   "boards": [
+    "pm-template-preview"
+   ],
+   "name": "round/ic_sticker",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Result"
+   ],
+   "controls": [
+    "K-163d0d"
+   ],
+   "app": [],
+   "press": "n/a: PM-only sticker button on the older result drawing; Design v4 draws Add Text and Edit Music only (TC-075)"
+  },
+  {
+   "group": "K-46b1dd",
+   "kind": "button",
+   "board": "pm-template-preview",
+   "boards": [
+    "pm-template-preview"
+   ],
+   "name": "round/ic_text",
+   "label": "",
+   "set": false,
+   "instances": 1,
+   "screens": [
+    "Reel Creator_Result"
+   ],
+   "controls": [
+    "K-1a3f40"
+   ],
+   "app": [],
+   "press": "TC-075"
+  },
+  {
+   "group": "K-817642",
+   "kind": "button",
+   "board": "pm-template-preview",
+   "boards": [
+    "pm-template-preview",
+    "pm-preview",
+    "pm-preview-language",
+    "pm-preview-delete"
+   ],
+   "name": "round/ic_volume",
+   "label": "",
+   "set": false,
+   "instances": 8,
+   "screens": [
+    "Reel Creator_Template Preview (photos)",
+    "Reel Creator_Template Preview (photos & ",
+    "Reel Creator_Preview (photos & videos)",
+    "Reel Creator_Preview (photos)",
+    "Reel Creator_Preview · Language sheet",
+    "Reel Creator_Preview (photos & videos) ·"
+   ],
+   "controls": [
+    "K-cdc2ac",
+    "K-d365e8",
+    "K-a18e30",
+    "K-c501db"
+   ],
+   "app": [],
+   "press": "TC-018"
+  }
+ ]
+}

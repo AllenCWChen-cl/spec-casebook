@@ -138,7 +138,7 @@
 2026-11-18T01:41:17.948Z lbl Try It Now
 2026-11-18T01:41:22.566Z id select_album_area
 2026-11-18T01:41:25.167Z texts TC-030-albums
-2026-11-18T01:41:29.407Z lbl casebook-ve
+2026-11-18T01:41:29.407Z lbl spec-agent-v2-ve
 2026-11-18T01:41:32.120Z els duration_text
 2026-11-18T01:41:32.571Z shot TC-030-grid
 2026-11-18T01:41:45.906Z drag 540 2100 540 700 300
@@ -202,18 +202,18 @@
 2026-11-18T01:45:00.200Z scrollto Camera
 2026-11-18T01:45:04.255Z back 
 2026-11-18T01:45:04.478Z id select_album_area
-2026-11-18T01:45:06.658Z scrollto casebook-ve
-2026-11-18T01:45:07.189Z lbl casebook-ve
+2026-11-18T01:45:06.658Z scrollto spec-agent-v2-ve
+2026-11-18T01:45:07.189Z lbl spec-agent-v2-ve
 2026-11-18T01:45:10.639Z els duration_text
 2026-11-18T01:45:11.059Z tap 198 700
 2026-11-18T01:45:11.611Z waitfor Selected Length|isn't supported|Converting --timeout 40
 2026-11-18T01:45:12.872Z els 
-2026-11-18T01:45:13.125Z shot TC-255-casebook_ve_
+2026-11-18T01:45:13.125Z shot TC-255-spec-agent-v2_ve_
 2026-11-18T01:45:13.776Z expect Selected Length
 2026-11-18T01:45:14.050Z id iv_back
 2026-11-18T01:45:17.214Z expect Add Media
 2026-11-18T01:45:17.649Z id select_album_area
-2026-11-18T01:45:19.188Z scrollto casebook-ve-real
+2026-11-18T01:45:19.188Z scrollto spec-agent-v2-ve-real
 2026-11-18T01:45:23.167Z back 
 2026-11-18T01:45:23.393Z id select_album_area
 2026-11-18T01:45:26.204Z scrollto DCIM
@@ -388,7 +388,7 @@
 2026-11-18T01:44:05.698Z file screenshots/TC-255-albums.png
 2026-11-18T01:44:13.193Z file screenshots/TC-255-albums2.txt
 2026-11-18T01:44:13.639Z file screenshots/TC-255-albums2.png
-2026-11-18T01:45:13.631Z file screenshots/TC-255-casebook_ve_.png
+2026-11-18T01:45:13.631Z file screenshots/TC-255-spec-agent-v2_ve_.png
 2026-11-18T01:46:05.175Z file screenshots/TC-255-SpecAgentVE_20261113_.png
 2026-11-18T01:46:16.950Z file screenshots/TC-255-Travel_04_Content__P_17____Vivian_.png
 2026-11-18T01:46:27.290Z file screenshots/TC-255-VE_test_.png
@@ -438,7 +438,7 @@
 2026-11-18T01:49:33.366Z tap 198 700
 2026-11-18T01:49:33.873Z waitfor Selected Length|isn't supported|Converting --timeout 40
 2026-11-18T01:49:35.148Z els 
-2026-11-18T01:49:35.389Z shot TC-255-casebook_ve_
+2026-11-18T01:49:35.389Z shot TC-255-spec-agent-v2_ve_
 2026-11-18T01:49:36.042Z expect Selected Length
 2026-11-18T01:49:36.302Z id iv_back
 2026-11-18T01:49:39.467Z expect Add Media
@@ -454,12 +454,12 @@
 2026-11-18T01:49:47.553Z tap 198 700
 2026-11-18T01:49:48.010Z waitfor Selected Length|isn't supported|Converting --timeout 40
 2026-11-18T01:49:49.364Z els 
-2026-11-18T01:49:49.618Z shot TC-255-casebook_ve_real_
+2026-11-18T01:49:49.618Z shot TC-255-spec-agent-v2_ve_real_
 2026-11-18T01:49:50.286Z expect Selected Length
 2026-11-18T01:49:50.572Z id iv_back
 2026-11-18T01:49:54.146Z expect Add Media
 2026-11-18T01:49:54.523Z id select_album_area
-2026-11-18T01:49:50.146Z file screenshots/TC-255-casebook_ve_real_.png
+2026-11-18T01:49:50.146Z file screenshots/TC-255-spec-agent-v2_ve_real_.png
 2026-11-18T01:49:56.008Z drag 540 700 540 2000 250
 2026-11-18T01:49:56.636Z drag 540 700 540 2000 250
 2026-11-18T01:49:57.260Z drag 540 700 540 2000 250
@@ -1306,7 +1306,7 @@
 2026-11-18T02:28:00.462Z file screenshots/addmedia.png
 2026-11-18T02:28:04.018Z id select_album_area
 2026-11-18T02:28:06.089Z texts 
-2026-11-18T02:28:09.497Z lbl casebook-ve
+2026-11-18T02:28:09.497Z lbl spec-agent-v2-ve
 2026-11-18T02:28:12.174Z shot album-ve
 2026-11-18T02:28:12.753Z file screenshots/album-ve.png
 2026-11-18T02:28:31.399Z id sort_button
@@ -4672,7 +4672,7 @@
 2026-11-18T05:21:10.240Z els 
 2026-11-18T05:21:13.937Z id select_album_area
 2026-11-18T05:21:16.506Z texts 
-2026-11-18T05:21:20.677Z lbl casebook-ve-real
+2026-11-18T05:21:20.677Z lbl spec-agent-v2-ve-real
 2026-11-18T05:21:23.332Z shot e-real-album
 2026-11-18T05:21:24.428Z els duration_text
 2026-11-18T05:21:24.258Z file screenshots/e-real-album.png
@@ -5309,7 +5309,7 @@
 2026-11-18T09:38:12.369Z els 
 2026-11-18T09:38:16.342Z id album_text
 2026-11-18T09:38:18.734Z texts 
-2026-11-18T09:38:22.486Z lbl casebook-ve
+2026-11-18T09:38:22.486Z lbl spec-agent-v2-ve
 2026-11-18T09:38:24.883Z shot f-addmedia
 2026-11-18T09:38:25.810Z file screenshots/f-addmedia.png
 2026-11-18T09:38:31.933Z id album_text
@@ -5753,7 +5753,7 @@
 2026-11-18T14:07:08.487Z shot r2g1-addmedia
 2026-11-18T14:07:16.651Z tap 120 500
 2026-11-18T14:07:19.249Z texts 
-2026-11-18T14:07:23.193Z lbl casebook-ve-real
+2026-11-18T14:07:23.193Z lbl spec-agent-v2-ve-real
 2026-11-18T14:07:26.861Z shot r2g1-album
 2026-11-18T14:07:34.333Z case TC-223
 2026-11-18T14:07:34.462Z tap 864 840
@@ -5864,7 +5864,7 @@
 2026-11-18T14:15:23.373Z texts 
 2026-11-18T14:15:23.625Z els tv_
 2026-11-18T14:15:23.908Z shot TC-225-panel
-2026-11-18T14:15:24.848Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:15:24.848Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:15:24.850Z case TC-225
 2026-11-18T14:15:24.854Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:15:25.815Z id chip_style_natural
@@ -5941,7 +5941,7 @@
 2026-11-18T14:21:25.214Z texts 
 2026-11-18T14:21:25.497Z els tv_
 2026-11-18T14:21:25.786Z shot TC-224-panel
-2026-11-18T14:21:26.753Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:21:26.753Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:21:26.754Z case TC-224
 2026-11-18T14:21:26.759Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:21:27.751Z id chip_style_natural
@@ -6016,7 +6016,7 @@
 2026-11-18T14:27:31.822Z texts 
 2026-11-18T14:27:32.070Z els tv_
 2026-11-18T14:27:32.347Z shot TC-226-panel
-2026-11-18T14:27:33.281Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:27:33.281Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:27:33.283Z case TC-226
 2026-11-18T14:27:33.287Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:27:34.218Z id chip_style_natural
@@ -6086,7 +6086,7 @@
 2026-11-18T14:32:17.027Z texts 
 2026-11-18T14:32:17.271Z els tv_
 2026-11-18T14:32:17.548Z shot TC-221 natural 60 1080p-panel
-2026-11-18T14:32:18.497Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:32:18.497Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:32:18.499Z case TC-221
 2026-11-18T14:32:18.503Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:32:19.465Z id natural
@@ -6117,7 +6117,7 @@
 2026-11-18T14:35:34.708Z texts 
 2026-11-18T14:35:34.959Z els tv_
 2026-11-18T14:35:35.232Z shot TC-221-panel
-2026-11-18T14:35:36.178Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:35:36.178Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:35:36.180Z case TC-221
 2026-11-18T14:35:36.185Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:35:37.150Z id chip_style_natural
@@ -6188,7 +6188,7 @@
 2026-11-18T14:40:13.131Z texts 
 2026-11-18T14:40:13.404Z els tv_
 2026-11-18T14:40:13.686Z shot TC-227-panel
-2026-11-18T14:40:14.626Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:40:14.626Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:40:14.628Z case TC-227
 2026-11-18T14:40:14.632Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:40:15.607Z id chip_style_natural
@@ -6260,7 +6260,7 @@
 2026-11-18T14:45:05.345Z texts 
 2026-11-18T14:45:05.589Z els tv_
 2026-11-18T14:45:05.857Z shot TC-228-panel
-2026-11-18T14:45:06.758Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:45:06.758Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:45:06.759Z case TC-228
 2026-11-18T14:45:06.763Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:45:07.723Z id chip_style_natural
@@ -6329,7 +6329,7 @@
 2026-11-18T14:49:11.517Z texts 
 2026-11-18T14:49:11.763Z els tv_
 2026-11-18T14:49:12.045Z shot TC-222-panel
-2026-11-18T14:49:12.980Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:49:12.980Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:49:12.982Z case TC-222
 2026-11-18T14:49:12.986Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:49:13.923Z id chip_style_natural
@@ -6400,7 +6400,7 @@
 2026-11-18T14:53:48.764Z texts 
 2026-11-18T14:53:49.008Z els tv_
 2026-11-18T14:53:49.283Z shot TC-229-panel
-2026-11-18T14:53:50.220Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:53:50.220Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:53:50.221Z case TC-229
 2026-11-18T14:53:50.225Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:53:51.178Z id chip_style_natural
@@ -6470,7 +6470,7 @@
 2026-11-18T14:58:13.164Z texts 
 2026-11-18T14:58:13.448Z els tv_
 2026-11-18T14:58:13.711Z shot TC-230-panel
-2026-11-18T14:58:14.622Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T14:58:14.622Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T14:58:14.623Z case TC-230
 2026-11-18T14:58:14.628Z fingerdrag 540 1750 540 1250 10
 2026-11-18T14:58:15.576Z id chip_style_sharp
@@ -6537,7 +6537,7 @@
 2026-11-18T15:01:47.504Z texts 
 2026-11-18T15:01:47.770Z els tv_
 2026-11-18T15:01:48.071Z shot TC-220-panel
-2026-11-18T15:01:49.029Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:01:49.029Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:01:49.031Z case TC-220
 2026-11-18T15:01:49.035Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:01:50.038Z id chip_style_sharp
@@ -6606,7 +6606,7 @@
 2026-11-18T15:05:53.883Z texts 
 2026-11-18T15:05:54.127Z els tv_
 2026-11-18T15:05:54.410Z shot TC-231-panel
-2026-11-18T15:05:55.338Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:05:55.338Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:05:55.340Z case TC-231
 2026-11-18T15:05:55.344Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:05:56.321Z id chip_style_sharp
@@ -6675,7 +6675,7 @@
 2026-11-18T15:10:00.758Z texts 
 2026-11-18T15:10:01.039Z els tv_
 2026-11-18T15:10:01.293Z shot TC-232-panel
-2026-11-18T15:10:02.228Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:10:02.228Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:10:02.230Z case TC-232
 2026-11-18T15:10:02.234Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:10:03.267Z id chip_style_sharp
@@ -6743,7 +6743,7 @@
 2026-11-18T15:13:51.280Z texts 
 2026-11-18T15:13:51.522Z els tv_
 2026-11-18T15:13:51.788Z shot TC-233-panel
-2026-11-18T15:13:52.719Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:13:52.719Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:13:52.721Z case TC-233
 2026-11-18T15:13:52.725Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:13:53.667Z id chip_style_sharp
@@ -6814,7 +6814,7 @@
 2026-11-18T15:18:26.343Z texts 
 2026-11-18T15:18:26.587Z els tv_
 2026-11-18T15:18:26.857Z shot TC-234-panel
-2026-11-18T15:18:27.785Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:18:27.785Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:18:27.787Z case TC-234
 2026-11-18T15:18:27.791Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:18:28.759Z id chip_style_sharp
@@ -6884,7 +6884,7 @@
 2026-11-18T15:22:50.584Z texts 
 2026-11-18T15:22:50.832Z els tv_
 2026-11-18T15:22:51.123Z shot TC-235-panel
-2026-11-18T15:22:52.055Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:22:52.055Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:22:52.056Z case TC-235
 2026-11-18T15:22:52.060Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:22:53.035Z id chip_style_sharp
@@ -6952,7 +6952,7 @@
 2026-11-18T15:26:42.638Z texts 
 2026-11-18T15:26:42.886Z els tv_
 2026-11-18T15:26:43.161Z shot TC-236-panel
-2026-11-18T15:26:44.109Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:26:44.109Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:26:44.112Z case TC-236
 2026-11-18T15:26:44.117Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:26:45.088Z id chip_style_sharp
@@ -7022,7 +7022,7 @@
 2026-11-18T15:31:04.926Z texts 
 2026-11-18T15:31:05.181Z els tv_
 2026-11-18T15:31:05.460Z shot TC-237-panel
-2026-11-18T15:31:06.390Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:31:06.390Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:31:06.392Z case TC-237
 2026-11-18T15:31:06.396Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:31:07.339Z id chip_style_sharp
@@ -7103,7 +7103,7 @@
 2026-11-18T15:40:44.975Z texts 
 2026-11-18T15:40:45.231Z els tv_
 2026-11-18T15:40:45.499Z shot TC-238-panel
-2026-11-18T15:40:46.441Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:40:46.441Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:40:46.443Z case TC-238
 2026-11-18T15:40:46.447Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:40:47.421Z id chip_mode_professional
@@ -7183,7 +7183,7 @@
 2026-11-18T15:47:35.852Z texts 
 2026-11-18T15:47:36.104Z els tv_
 2026-11-18T15:47:36.363Z shot TC-219-panel
-2026-11-18T15:47:37.300Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:47:37.300Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:47:37.302Z case TC-219
 2026-11-18T15:47:37.306Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:47:38.288Z id chip_mode_professional
@@ -7263,7 +7263,7 @@
 2026-11-18T15:53:59.747Z texts 
 2026-11-18T15:53:59.996Z els tv_
 2026-11-18T15:54:00.292Z shot TC-239-panel
-2026-11-18T15:54:01.244Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T15:54:01.244Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T15:54:01.246Z case TC-239
 2026-11-18T15:54:01.250Z fingerdrag 540 1750 540 1250 10
 2026-11-18T15:54:02.205Z id chip_mode_professional
@@ -7358,7 +7358,7 @@
 2026-11-18T16:04:19.367Z texts 
 2026-11-18T16:04:19.644Z els tv_
 2026-11-18T16:04:19.915Z shot TC-240-panel
-2026-11-18T16:04:20.863Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T16:04:20.863Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T16:04:20.864Z case TC-240
 2026-11-18T16:04:20.868Z fingerdrag 540 1750 540 1250 10
 2026-11-18T16:04:21.802Z id chip_mode_professional
@@ -7438,7 +7438,7 @@
 2026-11-18T16:10:44.508Z texts 
 2026-11-18T16:10:44.753Z els tv_
 2026-11-18T16:10:45.022Z shot TC-241-panel
-2026-11-18T16:10:45.962Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T16:10:45.962Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T16:10:45.964Z case TC-241
 2026-11-18T16:10:45.968Z fingerdrag 540 1750 540 1250 10
 2026-11-18T16:10:46.905Z id chip_mode_professional
@@ -7520,7 +7520,7 @@
 2026-11-18T16:17:41.909Z texts 
 2026-11-18T16:17:42.153Z els tv_
 2026-11-18T16:17:42.425Z shot TC-242-panel
-2026-11-18T16:17:43.364Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T16:17:43.364Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T16:17:43.365Z case TC-242
 2026-11-18T16:17:43.370Z fingerdrag 540 1750 540 1250 10
 2026-11-18T16:17:44.323Z id chip_mode_professional
@@ -7618,7 +7618,7 @@
 2026-11-18T16:28:47.160Z texts 
 2026-11-18T16:28:47.415Z els tv_
 2026-11-18T16:28:47.681Z shot TC-243-panel
-2026-11-18T16:28:48.614Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T16:28:48.614Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T16:28:48.616Z case TC-243
 2026-11-18T16:28:48.620Z fingerdrag 540 1750 540 1250 10
 2026-11-18T16:28:49.629Z id chip_mode_professional
@@ -7698,7 +7698,7 @@
 2026-11-18T16:35:14.204Z texts 
 2026-11-18T16:35:14.451Z els tv_
 2026-11-18T16:35:14.726Z shot TC-244-panel
-2026-11-18T16:35:15.649Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T16:35:15.649Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T16:35:15.651Z case TC-244
 2026-11-18T16:35:15.655Z fingerdrag 540 1750 540 1250 10
 2026-11-18T16:35:16.596Z id chip_mode_professional
@@ -7780,7 +7780,7 @@
 2026-11-18T16:42:13.863Z texts 
 2026-11-18T16:42:14.143Z els tv_
 2026-11-18T16:42:14.383Z shot TC-245-panel
-2026-11-18T16:42:15.324Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T16:42:15.324Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T16:42:15.325Z case TC-245
 2026-11-18T16:42:15.329Z fingerdrag 540 1750 540 1250 10
 2026-11-18T16:42:16.351Z id chip_mode_professional
@@ -7880,7 +7880,7 @@
 2026-11-18T16:53:47.970Z texts 
 2026-11-18T16:53:48.215Z els tv_
 2026-11-18T16:53:48.458Z shot TC-246-panel
-2026-11-18T16:53:49.394Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T16:53:49.394Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T16:53:49.396Z case TC-246
 2026-11-18T16:53:49.400Z fingerdrag 540 1750 540 1250 10
 2026-11-18T16:53:50.350Z id chip_mode_professional
@@ -7960,7 +7960,7 @@
 2026-11-18T17:00:12.375Z texts 
 2026-11-18T17:00:12.621Z els tv_
 2026-11-18T17:00:12.885Z shot TC-247-panel
-2026-11-18T17:00:13.830Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T17:00:13.830Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T17:00:13.832Z case TC-247
 2026-11-18T17:00:13.836Z fingerdrag 540 1750 540 1250 10
 2026-11-18T17:00:14.824Z id chip_mode_professional
@@ -8041,7 +8041,7 @@
 2026-11-18T17:06:52.929Z texts 
 2026-11-18T17:06:53.180Z els tv_
 2026-11-18T17:06:53.414Z shot TC-248-panel
-2026-11-18T17:06:54.349Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T17:06:54.349Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T17:06:54.351Z case TC-248
 2026-11-18T17:06:54.355Z fingerdrag 540 1750 540 1250 10
 2026-11-18T17:06:55.295Z id chip_mode_professional
@@ -8137,7 +8137,7 @@
 2026-11-18T17:17:25.331Z texts 
 2026-11-18T17:17:25.574Z els tv_
 2026-11-18T17:17:25.847Z shot TC-249-panel
-2026-11-18T17:17:26.774Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T17:17:26.774Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T17:17:26.776Z case TC-249
 2026-11-18T17:17:26.780Z fingerdrag 540 1750 540 1250 10
 2026-11-18T17:17:27.727Z id chip_mode_professional
@@ -8219,7 +8219,7 @@
 2026-11-18T17:24:19.828Z texts 
 2026-11-18T17:24:20.071Z els tv_
 2026-11-18T17:24:20.326Z shot TC-250-panel
-2026-11-18T17:24:21.272Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T17:24:21.272Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T17:24:21.274Z case TC-250
 2026-11-18T17:24:21.277Z fingerdrag 540 1750 540 1250 10
 2026-11-18T17:24:22.252Z id chip_mode_professional
@@ -8302,7 +8302,7 @@
 2026-11-18T17:31:29.492Z texts 
 2026-11-18T17:31:29.730Z els tv_
 2026-11-18T17:31:30.000Z shot TC-251-panel
-2026-11-18T17:31:30.931Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T17:31:30.931Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T17:31:30.932Z case TC-251
 2026-11-18T17:31:30.936Z fingerdrag 540 1750 540 1250 10
 2026-11-18T17:31:31.896Z id chip_mode_professional
@@ -8402,7 +8402,7 @@
 2026-11-18T17:43:11.570Z texts 
 2026-11-18T17:43:11.821Z els tv_
 2026-11-18T17:43:12.082Z shot TC-252-panel
-2026-11-18T17:43:13.033Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T17:43:13.033Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T17:43:13.035Z case TC-252
 2026-11-18T17:43:13.039Z fingerdrag 540 1750 540 1250 10
 2026-11-18T17:43:14.018Z id chip_mode_professional
@@ -8484,7 +8484,7 @@
 2026-11-18T17:50:06.729Z texts 
 2026-11-18T17:50:06.987Z els tv_
 2026-11-18T17:50:07.243Z shot TC-253-panel
-2026-11-18T17:50:08.161Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T17:50:08.161Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T17:50:08.163Z case TC-253
 2026-11-18T17:50:08.167Z fingerdrag 540 1750 540 1250 10
 2026-11-18T17:50:09.122Z id chip_mode_professional
@@ -8566,7 +8566,7 @@
 2026-11-18T17:57:04.415Z texts 
 2026-11-18T17:57:04.667Z els tv_
 2026-11-18T17:57:04.918Z shot TC-254-panel
-2026-11-18T17:57:05.852Z do /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/reci
+2026-11-18T17:57:05.852Z do /Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/reci
 2026-11-18T17:57:05.854Z case TC-254
 2026-11-18T17:57:05.858Z fingerdrag 540 1750 540 1250 10
 2026-11-18T17:57:06.769Z id chip_mode_professional
@@ -8790,7 +8790,7 @@
 2026-11-18T18:16:07.683Z texts 
 2026-11-18T18:16:13.586Z tap 220 500
 2026-11-18T18:16:16.125Z texts 
-2026-11-18T18:16:19.251Z lbl casebook-ve
+2026-11-18T18:16:19.251Z lbl spec-agent-v2-ve
 2026-11-18T18:16:21.913Z els 
 2026-11-18T18:16:25.494Z tap 220 500
 2026-11-18T18:16:28.032Z els 
@@ -9397,7 +9397,7 @@
 2026-11-18T20:37:43.538Z tapif Allow
 2026-11-18T20:37:46.020Z texts 
 2026-11-18T20:37:50.622Z id select_album_area
-2026-11-18T20:37:53.645Z lbl casebook-ve-real
+2026-11-18T20:37:53.645Z lbl spec-agent-v2-ve-real
 2026-11-18T20:37:57.215Z els 
 2026-11-18T20:38:04.638Z case TC-118
 2026-11-18T20:38:04.770Z tap 860 760

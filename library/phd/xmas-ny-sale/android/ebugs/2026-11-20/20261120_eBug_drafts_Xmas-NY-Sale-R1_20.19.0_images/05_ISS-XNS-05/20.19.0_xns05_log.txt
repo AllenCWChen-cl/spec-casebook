@@ -1,5 +1,5 @@
 # ISS-XNS-05 Launches during the NY Sale (campaign list, Lottie theme error, launcher campaign query)
-# PhotoDirector Android 20.19.0 (90201901), Samsung SM-A5560 / Android 15, logcat of the app captured by the casebook run
+# PhotoDirector Android 20.19.0 (90201901), Samsung SM-A5560 / Android 15, logcat of the app captured by the spec agent v2 run
 # Times are PHONE time: the run moved the phone clock into the sale period. Campaign, Launcher icon, credit purchase and
 # server-query lines only; repeated lines kept once; tokens, purchase tokens and IDs dropped.
 

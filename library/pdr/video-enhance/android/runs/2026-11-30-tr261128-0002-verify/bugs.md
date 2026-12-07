@@ -1,4 +1,4 @@
-# TR261128-0002 — ETHAN_HSU's bugs: filed descriptions (from the casebook drafts)
+# TR261128-0002 — ETHAN_HSU's bugs: filed descriptions (from the spec agent v2 drafts)
 
 
 ## DRA262610P0325
@@ -273,7 +273,7 @@ Batch: `library/pdr/video-enhance/android/ebugs/2026-11-10-r1`
 
 **Report step:** TC-263, TC-259, O-8, O-5  ·  **Reproduce:** 3/3  ·  **Verified on:** 16.9.0.2611091
 
-> **QA note — not pasted into eBug.** R-053 (Design ds-ai-video-enhance Mode 長度上限: shortened to 2:30 or less, tapping Professional switches), R-056 (PM 9/29: the selection is rounded up before the comparison) and R-199 (user requirement 2026-10-21 via spec agent TC-VE2-276: the Preview total is rounded up, 150.01 s reads 「02:31」). The panel truncates every length while the price and the limit round up: ve-023001 (150.033 s) reads 「02:30」 in Selected Length and 「00:01/02:30」 in the Preview but is priced 「Enhance 302」 (151 s × 2). On ve-1230 every handle position that reads 「02:30」 is 150.x s (Enhance 302) and Professional answers with its 2:30 toast; only 「02:29」 (Enhance 300) switches. So the user is told the clip is too long while the panel shows exactly the limit. Step 1–2 of TC-263 (02:31 refused) passed. O-5b: 05:42 → 686, 02:00 → 242 (always one second over the shown length when the fraction is not zero).
+> **QA note — not pasted into eBug.** R-053 (Design ds-ai-video-enhance Mode 長度上限: shortened to 2:30 or less, tapping Professional switches), R-056 (PM 9/29: the selection is rounded up before the comparison) and R-199 (user requirement 2026-10-21 via spec agent v1 TC-VE2-276: the Preview total is rounded up, 150.01 s reads 「02:31」). The panel truncates every length while the price and the limit round up: ve-023001 (150.033 s) reads 「02:30」 in Selected Length and 「00:01/02:30」 in the Preview but is priced 「Enhance 302」 (151 s × 2). On ve-1230 every handle position that reads 「02:30」 is 150.x s (Enhance 302) and Professional answers with its 2:30 toast; only 「02:29」 (Enhance 300) switches. So the user is told the clip is too long while the panel shows exactly the limit. Step 1–2 of TC-263 (02:31 refused) passed. O-5b: 05:42 → 686, 02:00 → 242 (always one second over the shown length when the fraction is not zero).
 
 **Short Description:**
 

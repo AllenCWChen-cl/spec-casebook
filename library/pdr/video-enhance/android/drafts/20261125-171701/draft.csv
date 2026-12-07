@@ -11,7 +11,7 @@ TC-003,Entry points,"1. Signed in with a Pro account (no tier switch on Android)
 2. A project open in the editor with one video clip of 2:30 or less on the timeline
 3. 「Don't show again」 on the Demo page not saved yet (run before TC-014)","1. Tap the clip on the timeline
 2. Tap 「AI Video Enhance」 in the clip toolbar (inside its 「Enhance」 group when the toolbar groups the tools)","The AI Video Enhance panel opens directly with that clip in the Preview
-No Demo page and no Add Media appear, although the Demo has not been turned off",P1,"R-003, R-130","PM calls the tool 「Enhance」 (pm-timeline); the Design draws 「AI Video Enhance」 directly in the toolbar, the R1 build groups it under 「Enhance」 (the spec agent's path, TC-VE2-003): either way passes, the grouping is recorded. Demo not yet off: spec agent TC-VE2-009 [Req: REQ-016]. Whether the trim applies to a Timeline clip is Q-10.",unchanged,
+No Demo page and no Add Media appear, although the Demo has not been turned off",P1,"R-003, R-130","PM calls the tool 「Enhance」 (pm-timeline); the Design draws 「AI Video Enhance」 directly in the toolbar, the R1 build groups it under 「Enhance」 (the spec agent v1's path, TC-VE2-003): either way passes, the grouping is recorded. Demo not yet off: spec agent v1 TC-VE2-009 [Req: REQ-016]. Whether the trim applies to a Timeline clip is Q-10.",unchanged,
 TC-004,Entry points,A project open in the editor with a video clip selected,Look at the 「AI Video Enhance」 tool in the clip toolbar,"The tool carries the 「Pro」 badge, the same badge 「Fix Shake」 carries (Android has no 「Pro+」)",P3,R-005,The Design draws 「Pro+」 (Timeline_default) for iOS; Android sells only Free and Pro [Req: REQ-012; KP-006]. Badges show only on a Free account.,unchanged,
 TC-010,Demo page,"1. Demo page open from the Launcher (TC-001)
 2. 「Don’t show again」 not ticked",Tap 「Try It Now」,"Before the tap the Demo page shows ‹, 「AI Video Enhance」, a sample video, a description, 「Don’t show again」 and 「Try It Now」
@@ -41,12 +41,12 @@ TC-315,Add Media,"1. Signed in with a Pro account (no tier switch on Android)
 4. A screen recording running (the import may last under a second)","1. Tap that video's thumbnail
 2. Watch the screen until the panel opens","Before the panel opens, an import overlay shows the progress as a percentage (the number itself is not asserted)
 The overlay has a 「Cancel」 control
-The panel then opens with that video in the Preview",P3,R-205,"Observed UI the spec agent's user approved on 2026-10-12 (spec agent TC-VE2-331, VE-1012-S001-B001 / B002, seen on iOS); neither the Design nor the PM draws an import step [Req: REQ-020]. Only that 「Cancel」 is there: what it does is not specified. On Android a local pick may open the panel with no import step: judge from the recording. A difference is a PM question: the rule has no Design or PM basis (filed to PM, AGENTS.md 2026-11-11).",unchanged,
+The panel then opens with that video in the Preview",P3,R-205,"Observed UI the spec agent v1's user approved on 2026-10-12 (spec agent v1 TC-VE2-331, VE-1012-S001-B001 / B002, seen on iOS); neither the Design nor the PM draws an import step [Req: REQ-020]. Only that 「Cancel」 is there: what it does is not specified. On Android a local pick may open the panel with no import step: judge from the recording. A difference is a PM question: the rule has no Design or PM basis (filed to PM, AGENTS.md 2026-11-11).",unchanged,
 TC-316,Add Media,"1. Signed in with a Pro account (no tier switch on Android)
 2. Add Media open from the feature","1. Tap the sort control
 2. Close the sort panel without choosing anything","Step 1: the sort panel offers 「Default」, 「Date」, 「Duration」 and 「Modified Date」
 Step 1: it offers both orders, 「Ascending」 and 「Descending」
-Step 2: the panel closes and the videos keep their order",P3,R-206,"Observed UI the spec agent's user approved on 2026-10-12 (spec agent TC-VE2-332, VE-1012-S001-B003, seen on iOS); the Design draws Add Media without a sort control [Req: REQ-020]. A difference is a PM question: the rule has no Design or PM basis (filed to PM, AGENTS.md 2026-11-11).",unchanged,
+Step 2: the panel closes and the videos keep their order",P3,R-206,"Observed UI the spec agent v1's user approved on 2026-10-12 (spec agent v1 TC-VE2-332, VE-1012-S001-B003, seen on iOS); the Design draws Add Media without a sort control [Req: REQ-020]. A difference is a PM question: the rule has no Design or PM basis (filed to PM, AGENTS.md 2026-11-11).",unchanged,
 TC-255,Add Media,"1. Signed in with a Pro account (no tier switch on Android)
 2. The Demo page showing
 3. Videos in All / Recents and in at least one named album or folder
@@ -54,25 +54,25 @@ TC-255,Add Media,"1. Signed in with a Pro account (no tier switch on Android)
 2. Note every video source the picker offers: the album / folder chooser and each tab of the provider tab row (swipe the tab row to reveal hidden tabs)
 3. Open each source in turn and tap a supported video in it, going back to Add Media after each panel opens","Step 1 opens Add Media
 Step 2: every local album or folder and every stock library tab is listed (record them)
-Step 3: each source lists videos and each tapped video opens the panel with that video in the Preview",P3,"R-202, R-008, R-012",Not from the spec: the colleague's build via the spec agent's TC-VE2-153 [Req: REQ-008] (the Design's Add Media draws one 「Video」 tab with Recents). A source that cannot import its video is a defect.,unchanged,
+Step 3: each source lists videos and each tapped video opens the panel with that video in the Preview",P3,"R-202, R-008, R-012",Not from the spec: the colleague's build via the spec agent v1's TC-VE2-153 [Req: REQ-008] (the Design's Add Media draws one 「Video」 tab with Recents). A source that cannot import its video is a defect.,unchanged,
 TC-256,Add Media,"1. Signed in with a Pro account (no tier switch on Android)
 2. Add Media open from the feature
 3. Network on","1. Swipe the provider tab row left until 「Pexels」 shows
 2. Tap 「Pexels」
 3. Tap a Pexels video","Step 2 lists Pexels videos
-Step 3 fetches the video if needed and opens the panel with that video in the Preview",P3,"R-202, R-012","Not from the spec: the colleague's build via the spec agent's TC-VE2-155 [Req: REQ-008] (the Design's Add Media draws one 「Video」 tab with Recents). Swipe the tab row itself, not the grid.",unchanged,
+Step 3 fetches the video if needed and opens the panel with that video in the Preview",P3,"R-202, R-012","Not from the spec: the colleague's build via the spec agent v1's TC-VE2-155 [Req: REQ-008] (the Design's Add Media draws one 「Video」 tab with Recents). Swipe the tab row itself, not the grid.",unchanged,
 TC-257,Add Media,"1. Signed in with a Pro account (no tier switch on Android)
 2. Add Media open from the feature
 3. Network on","1. Swipe the provider tab row left until 「Pixabay」 shows
 2. Tap 「Pixabay」
 3. Tap a Pixabay video","Step 2 lists Pixabay videos
-Step 3 fetches the video if needed and opens the panel with that video in the Preview",P3,"R-202, R-012","Not from the spec: the colleague's build via the spec agent's TC-VE2-156 [Req: REQ-008] (the Design's Add Media draws one 「Video」 tab with Recents). Swipe the tab row itself, not the grid.",unchanged,
+Step 3 fetches the video if needed and opens the panel with that video in the Preview",P3,"R-202, R-012","Not from the spec: the colleague's build via the spec agent v1's TC-VE2-156 [Req: REQ-008] (the Design's Add Media draws one 「Video」 tab with Recents). Swipe the tab row itself, not the grid.",unchanged,
 TC-258,Add Media,"1. Signed in with a Pro account (no tier switch on Android)
 2. A video that is only in a named album (e.g. 「VE test」), not among the first Recents
 3. Add Media open from the feature","1. Open the album / folder chooser
 2. Tap the named album
 3. Tap the video","Step 2 lists the album's videos
-Step 3 opens the panel with that video in the Preview",P3,"R-202, R-012",Not from the spec: spec agent TC-VE2-225 [Req: REQ-008].,unchanged,
+Step 3 opens the panel with that video in the Preview",P3,"R-202, R-012",Not from the spec: spec agent v1 TC-VE2-225 [Req: REQ-008].,unchanged,
 TC-021,Add Media,Add Media open from the Demo page,Tap ‹ on Add Media,"The page Add Media was opened from (the Demo page, or the Launcher after 「Don’t show again」) is shown again",P3,R-014,Q-9: the spec draws ‹ but no arrow; the previous page is the assumption.,unchanged,
 TC-022,Add Media,"1. Add Media open
 2. The album holds a 1440p (2560 × 1440), a 4K (3840 × 2160) and an 8K (7680 × 4320) video, one under 1 s and one that is not MP4 / MOV","1. Tap the 1440p video
@@ -80,7 +80,7 @@ TC-022,Add Media,"1. Add Media open
 3. Tap the 8K video
 4. Tap the video under 1 s
 5. Tap the video that is not MP4 / MOV","Steps 1–3: each opens the panel like any other source: 「4K」 is selected (a source above the highest option takes the highest), the Preview shows the video and plays it, and the badge at its lower right shows the source's own fps and resolution (e.g. 「30fps · 1440p」, 「30fps · 2160p」, 「30fps · 4320p」)
-Steps 4–5: each is greyed, the tap shows 「This video isn't supported. Try one up to 4K.」 and no panel opens",P2,"R-196, R-044, R-015","Steps 1–3: Design ds-ai-video-enhance 預設值規則 「Resolution 依來源（選不低於來源解析度的最小選項；來源超過最高選項時取最高）」, lookup 1081p → 4K [Req: REQ-011]; the spec agent's 2K+ block (TC-VE2-097 / 098) follows the 2026-10-07 export of the old board and is dropped. PM E1 [待確認] (≤ 4K, over 4K greyed) is older than the Design (Q-13), so a difference on the 8K step is still filed. Steps 4–5: PM E1 / A2 [建議] and [待確認] (Q-13), a difference is a PM question. Needs the five fixtures (fixtures.md).",unchanged,
+Steps 4–5: each is greyed, the tap shows 「This video isn't supported. Try one up to 4K.」 and no panel opens",P2,"R-196, R-044, R-015","Steps 1–3: Design ds-ai-video-enhance 預設值規則 「Resolution 依來源（選不低於來源解析度的最小選項；來源超過最高選項時取最高）」, lookup 1081p → 4K [Req: REQ-011]; the spec agent v1's 2K+ block (TC-VE2-097 / 098) follows the 2026-10-07 export of the old board and is dropped. PM E1 [待確認] (≤ 4K, over 4K greyed) is older than the Design (Q-13), so a difference on the 8K step is still filed. Steps 4–5: PM E1 / A2 [建議] and [待確認] (Q-13), a difference is a PM question. Needs the five fixtures (fixtures.md).",unchanged,
 TC-023,Add Media,No video in the album (all videos hidden or a test device with photos only),Open Add Media from the feature,Add Media shows the empty state 「No videos yet」,P3,R-016,PM A2 [建議]; needs an album with no videos (parked: test-data).,unchanged,
 TC-030,Panel layout and first-run bubble,"1. Signed in with a Pro account (no tier switch on Android)
 2. The panel was never opened on this install
@@ -102,7 +102,7 @@ The Preview with 「60fps · 1080p」 at its lower right, 「00:00/12:30」, pla
 「Resolution」 720p / 1080p / 4K (no 2K)
 CTA 「Enhance ◆ <credits>」 with 「Charge X credits per second」 under it",P1,"R-020, R-021, R-045, R-070, R-192",,unchanged,
 TC-259,Panel layout and first-run bubble,"1. Signed in with a Pro account (no tier switch on Android)
-2. A 02:30.01 (150.01 s, length checked with ffprobe) video in the album (made for the test)",Open the panel with the video and read the Preview time,"The Preview time reads 「00:00/02:31」 (the total rounded up), not 「00:00/02:30」",P3,R-199,Not from the spec: user requirement 2026-10-21 via the spec agent's TC-VE2-276 [Req: REQ-008]. Same fixture as TC-262 and TC-264.,unchanged,
+2. A 02:30.01 (150.01 s, length checked with ffprobe) video in the album (made for the test)",Open the panel with the video and read the Preview time,"The Preview time reads 「00:00/02:31」 (the total rounded up), not 「00:00/02:30」",P3,R-199,Not from the spec: user requirement 2026-10-21 via the spec agent v1's TC-VE2-276 [Req: REQ-008]. Same fixture as TC-262 and TC-264.,unchanged,
 TC-035,Panel layout and first-run bubble,Panel open,Tap ⓘ next to 「Mode」,A bubble shows 「Standard: Great quality · up to 8 min」 and 「Professional: Maximum detail · up to 2:30」,P3,R-025,"PM 1002 「Great quality, quick results」 and PM 9/29 「Standard: up to 8 minutes…」 are older.",unchanged,
 TC-036,Panel layout and first-run bubble,Panel open,Tap ⓘ next to 「Enhancement style」,"A bubble shows 「Natural: Lighter enhancement with fewer artifacts, for a more realistic look」 and 「Sharp: Moderate enhancement for a sharp, clear image」",P3,R-026,,unchanged,
 TC-037,Panel layout and first-run bubble,"1. Panel open with the 12:30 video
@@ -113,7 +113,7 @@ TC-037,Panel layout and first-run bubble,"1. Panel open with the 12:30 video
 5. Close the full-screen preview","Step 1 plays from the playhead's position, which is inside the selection (02:00 or later), and the time advances from there
 Step 2 pauses it and the time and the frame stay the same through step 3
 Step 4 shows it full screen
-Step 5 returns to the panel with the same video, the selection 02:00–04:00 (「02:00」), 「Professional」, 「Sharp」, 「60fps」, 「4K」 and the noted CTA price",P3,"R-027, R-200","Pause: spec agent TC-VE2-163 (generic player rule, not in the Design) [Req: REQ-008]. A trimmed, non-default panel (spec agent TC-VE2-162, TC-VE2-170) [Req: REQ-016]. Play starts from the playhead (REQ-044); a start from a chosen point: TC-349.",modified,REQ-044: R-027 now says play starts from the playhead's position (Q-21 answered)
+Step 5 returns to the panel with the same video, the selection 02:00–04:00 (「02:00」), 「Professional」, 「Sharp」, 「60fps」, 「4K」 and the noted CTA price",P3,"R-027, R-200","Pause: spec agent v1 TC-VE2-163 (generic player rule, not in the Design) [Req: REQ-008]. A trimmed, non-default panel (spec agent v1 TC-VE2-162, TC-VE2-170) [Req: REQ-016]. Play starts from the playhead (REQ-044); a start from a chosen point: TC-349.",modified,REQ-044: R-027 now says play starts from the playhead's position (Q-21 answered)
 TC-038,Panel layout and first-run bubble,"Panel open from Add Media, nothing running",Tap ‹ in the panel's top bar,Add Media is shown again,P2,R-028,,unchanged,
 TC-040,Trim and selected length,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 12:30 1080p 30 fps video in the album",Pick the video in Add Media,"The selection starts at 00:00 and 「Selected Length」 reads 「08:00」 (mm:ss)
@@ -147,7 +147,7 @@ Step 8: 00:00–08:00 with 「Selected Length」 「08:00」 and 「Enhance ◆ 
 Steps 9–10: the whole video is selected: the frame at the right handle is the video's last (burned-in 07:59.99)
 Steps 9–10: 「Selected Length」 shows 479.99 s as the app rounds it (record it)
 Steps 11–12: the selection is 00:00–08:00, not the whole video: the frame at the right handle reads 08:00.00, not the last frame
-Steps 11–12: 「Selected Length」 「08:00」",P2,"R-030, R-050, R-060","The 8:00 default at whole and fractional lengths (spec agent TC-VE2-099 – TC-VE2-102, TC-VE2-251, TC-VE2-252) [Req: REQ-016]. Prices are Standard / Natural / 30fps at the source's default resolution (1 s video 720p = 1/s, the others 1080p = 2/s). Needs the six fixture videos. Steps 9–12: one hundredth either side of 8:00 at 100 fps (spec agent TC-VE2-435, TC-VE2-437) [Req: REQ-020]; their price is not asserted (a 100 fps source defaults to 「120fps」).",unchanged,
+Steps 11–12: 「Selected Length」 「08:00」",P2,"R-030, R-050, R-060","The 8:00 default at whole and fractional lengths (spec agent v1 TC-VE2-099 – TC-VE2-102, TC-VE2-251, TC-VE2-252) [Req: REQ-016]. Prices are Standard / Natural / 30fps at the source's default resolution (1 s video 720p = 1/s, the others 1080p = 2/s). Needs the six fixture videos. Steps 9–12: one hundredth either side of 8:00 at 100 fps (spec agent v1 TC-VE2-435, TC-VE2-437) [Req: REQ-020]; their price is not asserted (a 100 fps source defaults to 「120fps」).",unchanged,
 TC-042,Trim and selected length,"Panel open with the 12:30 video, selection 00:00–08:00","1. Start a screen recording
 2. Drag the right handle left to about 06:00 over 2–3 seconds
 3. Stop the recording","Step 2: at every sampled moment of the drag the Preview shows the frame at the right handle (its burned-in time matches the handle's time, no visible lag)
@@ -164,7 +164,7 @@ TC-043,Trim and selected length,"Panel open with the 12:30 video in Standard, th
 2. Drag the middle of the selection to the left until its start is about 02:00","Step 1: both handles move by the same amount and stop with the end at 12:30 (start 04:30)
 Step 1: 「Selected Length」 stays 「08:00」 and the Preview shows the frame at the new start (burned-in 04:30)
 Step 2: both handles move back by the same amount (about 02:00–10:00)
-Step 2: 「Selected Length」 stays 「08:00」 and the Preview shows the frame at the new start",P2,R-032,"Both directions with the full 8:00 selection (spec agent TC-VE2-232, TC-VE2-233) [Req: REQ-016].",unchanged,
+Step 2: 「Selected Length」 stays 「08:00」 and the Preview shows the frame at the new start",P2,R-032,"Both directions with the full 8:00 selection (spec agent v1 TC-VE2-232, TC-VE2-233) [Req: REQ-016].",unchanged,
 TC-271,Trim and selected length,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 05:24 (324 s) 1080p 30 fps video with its time burned in (ve-0524-1080p30) in the album
 3. Panel open with it in Standard","1. Trim the selection to 01:00–01:30 (「00:30」)
@@ -178,7 +178,7 @@ TC-271,Trim and selected length,"1. Signed in with a Pro account (no tier switch
 9. Drag the middle to the left until its start is about 00:30","After every drag both handles have moved by the same amount
 After every drag 「Selected Length」 is unchanged: 「00:30」 in steps 2–3, 「01:30」 in steps 5–6, 「03:00」 in steps 8–9
 After every drag the Preview shows the frame at the new start (its burned-in time equals the start)
-Step 8: the end stops at 05:24 (start 02:24)",P3,R-032,"Spec agent TC-VE2-104 – TC-VE2-109 (30 s, 90 s and 180 s selections dragged both ways on a 324 s source) [Req: REQ-016]. Needs ve-0524-1080p30.",unchanged,
+Step 8: the end stops at 05:24 (start 02:24)",P3,R-032,"Spec agent v1 TC-VE2-104 – TC-VE2-109 (30 s, 90 s and 180 s selections dragged both ways on a 324 s source) [Req: REQ-016]. Needs ve-0524-1080p30.",unchanged,
 TC-215,Trim and selected length,"1. Panel open with the 12:30 video, selection 00:00–08:00
 2. Note the CTA price","1. Look at the strip
 2. Start a screen recording
@@ -237,7 +237,7 @@ TC-044,Trim and selected length,"Panel open with the 12:30 video in Standard, se
 4. Stop the recording","Step 2: at every sampled moment the Preview shows the frame at the right handle (its burned-in time follows toward 08:00, no visible lag)
 Step 2: 「Selected Length」 grows with the handle
 Step 2: the handle stops at 8:00 (「Selected Length」 「08:00」) with a light haptic and the bubble 「Up to 8 minutes in Standard mode」
-Step 3: the handle stays at 8:00 and 「Selected Length」 never reads 「08:01」",P2,"R-033, R-050","PM-only: no Design frame yet (PM 9/29 UI). The right handle dragged later (spec agent TC-VE2-023, TC-VE2-113); TC-042 drags it earlier [Req: REQ-016]. Evidence: screen recording of the whole drag (run-android.md, *Judging a drag*); the fixture burns its time into every frame. Allowed delay: Q-27 (assumed: no visible lag).",unchanged,
+Step 3: the handle stays at 8:00 and 「Selected Length」 never reads 「08:01」",P2,"R-033, R-050","PM-only: no Design frame yet (PM 9/29 UI). The right handle dragged later (spec agent v1 TC-VE2-023, TC-VE2-113); TC-042 drags it earlier [Req: REQ-016]. Evidence: screen recording of the whole drag (run-android.md, *Judging a drag*); the fixture burns its time into every frame. Allowed delay: Q-27 (assumed: no visible lag).",unchanged,
 TC-216,Trim and selected length,"1. Panel open with the 12:30 video in Standard
 2. The selection moved and trimmed to 06:30–12:30 (「06:00」)","1. Start a screen recording
 2. Drag the left handle as far left as it goes over 2–3 seconds
@@ -251,7 +251,7 @@ TC-272,Trim and selected length,"1. Signed in with a Pro account (no tier switch
 3. Stop the recording","Step 2: at every sampled moment the Preview shows the frame at the left handle (no visible lag)
 Step 2: 「Selected Length」 grows with the drag and ends at 「02:00」 (end − start)
 Step 2: the right handle stays at 03:30
-Step 2: no limit bubble shows (still under 8:00)",P3,"R-031, R-033","The left handle lengthening a selection under the cap (spec agent TC-VE2-157); TC-216 only checks the stop at 8:00 [Req: REQ-016]. Evidence: screen recording of the whole drag (run-android.md, *Judging a drag*); the fixture burns its time into every frame. Allowed delay: Q-27 (assumed: no visible lag).",unchanged,
+Step 2: no limit bubble shows (still under 8:00)",P3,"R-031, R-033","The left handle lengthening a selection under the cap (spec agent v1 TC-VE2-157); TC-216 only checks the stop at 8:00 [Req: REQ-016]. Evidence: screen recording of the whole drag (run-android.md, *Judging a drag*); the fixture burns its time into every frame. Allowed delay: Q-27 (assumed: no visible lag).",unchanged,
 TC-045,Trim and selected length,"1. Signed in with a Pro account (no tier switch on Android)
 2. An 08:00 (480 s) and a 12:30 (750 s) video in the album","1. Open the panel with the 08:00 video (Standard)
 2. Drag the right handle left until 「Selected Length」 reads 「02:00」
@@ -270,7 +270,7 @@ Step 5: the 08:00 strip fills the width again
 Steps 6–7: the 12:30 strip scrolls sideways with 8:00 filling one width
 Steps 9–10: the strip is re-laid to 2:30 per width and its end (the 12:30 frame) can be reached
 Step 11: back to 8:00 per width with no trim made
-In every step the thumbnails stay in time order and the selection keeps its start, end and length (00:00–02:00 once set)",P3,"R-034, R-051","Q-24: follows the spec agent's reading of PM 9/29 ⑥ (TC-VE2-026, TC-VE2-265, TC-VE2-267) pending PM [Req: REQ-008]; a different layout is a PM question until PM confirms. PM-only: no Design frame yet.",unchanged,
+In every step the thumbnails stay in time order and the selection keeps its start, end and length (00:00–02:00 once set)",P3,"R-034, R-051","Q-24: follows the spec agent v1's reading of PM 9/29 ⑥ (TC-VE2-026, TC-VE2-265, TC-VE2-267) pending PM [Req: REQ-008]; a different layout is a PM question until PM confirms. PM-only: no Design frame yet.",unchanged,
 TC-277,Trim and selected length,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 00:30 (ve-0030-1080p30) and a 02:30.00 (ve-023000-1080p30) video in the album","1. Open the panel with the 00:30 video (Standard)
 2. Scroll the strip sideways
@@ -283,7 +283,7 @@ TC-277,Trim and selected length,"1. Signed in with a Pro account (no tier switch
 Steps 3–4: still one width, no sideways scroll
 Steps 5–6: one width, no sideways scroll
 Steps 7–8: still one width (exactly at the 2:30 limit), no sideways scroll
-The thumbnails stay in time order and the selection is the whole video throughout",P3,"R-034, R-051",Sources within both caps (spec agent TC-VE2-026) [Req: REQ-016]. Q-24 as in TC-045.,unchanged,
+The thumbnails stay in time order and the selection is the whole video throughout",P3,"R-034, R-051",Sources within both caps (spec agent v1 TC-VE2-026) [Req: REQ-016]. Q-24 as in TC-045.,unchanged,
 TC-264,Trim and selected length,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 02:30.01 (150.01 s) and an 08:01 (481 s) video in the album (made for the test)","1. Open the panel with the 02:30.01 video (Standard)
 2. Drag the right handle left until 「Selected Length」 reads 「02:00」
@@ -301,7 +301,7 @@ Step 5: the whole video fits one width again
 Steps 6–7: the 08:01 strip scrolls sideways with 8:00 per width
 Steps 9–10: re-laid to 2:30 per width and its end (the 08:01 frame) can be reached
 Step 11: back to 8:00 per width
-The thumbnails stay in time order and the selection keeps 00:00–02:00 through each Mode switch",P3,"R-034, R-051","The Mode limits + 1 s (spec agent TC-VE2-264, TC-VE2-266) [Req: REQ-008]. Q-24 as in TC-045. Needs the two fixture videos.",unchanged,
+The thumbnails stay in time order and the selection keeps 00:00–02:00 through each Mode switch",P3,"R-034, R-051","The Mode limits + 1 s (spec agent v1 TC-VE2-264, TC-VE2-266) [Req: REQ-008]. Q-24 as in TC-045. Needs the two fixture videos.",unchanged,
 TC-046,Trim and selected length,Panel open with a 01:30 video,Drag the right handle toward the left handle as far as it goes,The selection cannot get shorter than 1 s,P3,R-035,PM B1 [建議] (proposal).,unchanged,
 TC-217,Trim and selected length,Panel open with a 01:30 video,Drag the left handle toward the right handle as far as it goes,"The selection cannot get shorter than 1 s
 The right handle stays where it was",P3,R-035,Twin of TC-046 for the left handle. PM B1 [建議] (proposal).,unchanged,
@@ -322,14 +322,14 @@ Step 2: the Preview label reads 「24fps · 1080p」
 Step 3: 「30fps」 is selected
 Step 3: the Preview label reads 「29fps · 1080p」
 Step 4: 「30fps」 is selected
-Step 4: the Preview label reads 「30fps · 1080p」",P1,"R-043, R-021","1 fps is the lowest value of R-043's 1–30 band (analysis.md pass 4, ranges: both outer ends) [Req: REQ-015]; 29 fps is just under its upper edge (spec agent TC-VE2-079, TC-VE2-081) [Req: REQ-016]. The Spec Agent saw no fps selected and every fps chip disabled for a 1 fps source.",unchanged,
+Step 4: the Preview label reads 「30fps · 1080p」",P1,"R-043, R-021","1 fps is the lowest value of R-043's 1–30 band (analysis.md pass 4, ranges: both outer ends) [Req: REQ-015]; 29 fps is just under its upper edge (spec agent v1 TC-VE2-079, TC-VE2-081) [Req: REQ-016]. The Spec Agent v1 saw no fps selected and every fps chip disabled for a 1 fps source.",unchanged,
 TC-053,Default settings,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 50 fps, a 59 fps (ve-fps59-1080p) and a 60 fps 1080p video in the album","1. Open the panel with the 50 fps video
 2. Go back and open it with the 59 fps video
 3. Go back and open it with the 60 fps video","All three select 「60fps」
 Step 1: the Preview label reads 「50fps · 1080p」
 Step 2: the Preview label reads 「59fps · 1080p」
-Step 3: the Preview label reads 「60fps · 1080p」",P1,R-043,59 fps is just under the 60 fps edge (spec agent TC-VE2-084) [Req: REQ-016].,unchanged,
+Step 3: the Preview label reads 「60fps · 1080p」",P1,R-043,59 fps is just under the 60 fps edge (spec agent v1 TC-VE2-084) [Req: REQ-016].,unchanged,
 TC-054,Default settings,"1. Signed in with a Pro account (no tier switch on Android)
 2. 119 fps (ve-fps119-1080p), 120 fps, 144 fps (ve-fps144-1080p) and 240 fps (slow-motion) 1080p videos in the album","1. Open the panel with the 119 fps video
 2. Go back and open it with the 120 fps video
@@ -338,7 +338,7 @@ TC-054,Default settings,"1. Signed in with a Pro account (no tier switch on Andr
 Step 1: the Preview label reads 「119fps · 1080p」
 Step 2: the Preview label reads 「120fps · 1080p」
 Step 3: the Preview label reads 「144fps · 1080p」
-Step 4: the Preview label reads 「240fps · 1080p」",P2,R-043,119 and 144 fps either side of the 120 fps edge (spec agent TC-VE2-087 – TC-VE2-090) [Req: REQ-016].,unchanged,
+Step 4: the Preview label reads 「240fps · 1080p」",P2,R-043,119 and 144 fps either side of the 120 fps edge (spec agent v1 TC-VE2-087 – TC-VE2-090) [Req: REQ-016].,unchanged,
 TC-055,Default settings,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 31 fps and a 61 fps video in the album (made for the test)","1. Open the panel with the 31 fps video
 2. Go back and open it with the 61 fps video","31 fps selects 「60fps」 and 61 fps selects 「120fps」 (smallest option not below the source)
@@ -352,13 +352,13 @@ TC-056,Default settings,"1. Signed in with a Pro account (no tier switch on Andr
 Step 1: the Preview label reads 「30fps · 360p」
 Step 2: the Preview label reads 「30fps · 480p」
 Step 3: the Preview label reads 「30fps · 718p」
-Step 4: the Preview label reads 「30fps · 720p」",P1,R-044,"360p and just under 720p (spec agent TC-VE2-091 – TC-VE2-093; their 719p cannot be encoded, the fixture is 718p) [Req: REQ-016].",unchanged,
+Step 4: the Preview label reads 「30fps · 720p」",P1,R-044,"360p and just under 720p (spec agent v1 TC-VE2-091 – TC-VE2-093; their 719p cannot be encoded, the fixture is 718p) [Req: REQ-016].",unchanged,
 TC-057,Default settings,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 722p (ve-res722p, 1280 × 722, just over 720p), a 900p (e.g. 1600×900) and a 1080p video in the album","1. Open the panel with the 722p video
 2. Go back and open it with the 900p video
 3. Go back and open it with the 1080p video","All three select 「1080p」
 Step 1: the Preview label reads 「30fps · 722p」
-Step 3: the Preview label reads 「30fps · 1080p」",P1,R-044,"PM B3 「nearest, tie lower」 would give 900p → 720p (a downgrade); the Design rule (not below the source) wins. Just over 720p: spec agent TC-VE2-094 (their 721p cannot be encoded, the fixture is 722p) [Req: REQ-016].",unchanged,
+Step 3: the Preview label reads 「30fps · 1080p」",P1,R-044,"PM B3 「nearest, tie lower」 would give 900p → 720p (a downgrade); the Design rule (not below the source) wins. Just over 720p: spec agent v1 TC-VE2-094 (their 721p cannot be encoded, the fixture is 722p) [Req: REQ-016].",unchanged,
 TC-058,Default settings,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 1081p (e.g. 1920 × 1081, made for the test) and a 1200p (1920 × 1200) video in the album","1. Open the panel with the 1081p video
 2. Go back and open it with the 1200p video","Both open the panel with 「4K」 selected (a source from 1081p up to below 2K defaults to 4K)
@@ -380,7 +380,7 @@ TC-063,Settings chips,"1. Panel open with the 00:30 1080p video (ve-0030-1080p30
 5. Tap 「4K」","Step 1: the tapped chip is selected and 「1080p」 unselected
 Step 1: the CTA price and 「Charge X credits per second」 change to that resolution's rate
 Steps 3–5: the tapped Resolution chip is selected and the other two are not (exactly one selected at a time)
-Steps 3–5: 「Charge X credits per second」 changes to that resolution's Professional rate at 30fps (as in TC-296 – TC-298)",P2,"R-046, R-065","Professional, each Resolution in turn (spec agent TC-VE2-334) [Req: REQ-020].",unchanged,
+Steps 3–5: 「Charge X credits per second」 changes to that resolution's Professional rate at 30fps (as in TC-296 – TC-298)",P2,"R-046, R-065","Professional, each Resolution in turn (spec agent v1 TC-VE2-334) [Req: REQ-020].",unchanged,
 TC-064,Settings chips,Panel open in a Mode where an fps or Resolution chip is drawn disabled,Tap the disabled chip,Nothing changes: the selection stays where it was and no toast appears,P3,R-047,Q-6: which combinations are disabled is pending (BytePlus); PM B5 says a tap shows a toast. Not run when no chip is disabled on the build (record that).,unchanged,
 TC-070,Mode length limit,"1. Panel open with the 12:30 video, selection about 02:00 in Standard
 2. Note the CTA price","1. Tap 「Professional」
@@ -388,7 +388,7 @@ TC-070,Mode length limit,"1. Panel open with the 12:30 video, selection about 02
 The selection and 「Selected Length」 stay the same and only the CTA price changes",P1,"R-051, R-046",,unchanged,
 TC-071,Mode length limit,"Panel open with the 12:30 video in Standard, selection 00:30–05:30 (「05:00」)",Tap 「Professional」,"Before the tap 「Professional」 looks normal (not disabled)
 The tap shows the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 for about 3 s
-Mode stays 「Standard」 and the selection is neither shortened nor moved: it still starts at 00:30, ends at 05:30 and reads 「05:00」",P1,R-052,"Design 「Mode 長度上限」 frames. PM 9/29 ③ toast 「Professional mode supports up to 2m 30s…」 (quoted by the spec agent's TC-VE2-228, TC-VE2-230, TC-VE2-268) and draft B1-1 ② auto-shortening lose to the Design.",unchanged,
+Mode stays 「Standard」 and the selection is neither shortened nor moved: it still starts at 00:30, ends at 05:30 and reads 「05:00」",P1,R-052,"Design 「Mode 長度上限」 frames. PM 9/29 ③ toast 「Professional mode supports up to 2m 30s…」 (quoted by the spec agent v1's TC-VE2-228, TC-VE2-230, TC-VE2-268) and draft B1-1 ② auto-shortening lose to the Design.",unchanged,
 TC-073,Mode length limit,"TC-071 done (Standard, 05:00 selected)","1. Drag the right handle until 「Selected Length」 reads 「02:20」
 2. Tap 「Professional」","The Mode switches to 「Professional」 with no toast
 The selection stays 02:20",P1,R-053,,unchanged,
@@ -415,11 +415,11 @@ Step 6: end − start is exactly 8:00.00
 Step 8: the left handle stops at 04:59 with the bubble 「Up to 2m 30s in Professional mode」 and 「02:30」
 Step 9: end − start is exactly 2:30.00 (never 2:30.0x)
 Step 11: the right handle stops at 07:30 with the same bubble and 「02:30」
-Step 12: end − start is exactly 2:30.00",P2,"R-033, R-050, R-054","No fractional overrun at the four caps, starting 1 s under each (spec agent TC-VE2-256 – TC-VE2-259) [Req: REQ-016]. The playhead may land a frame off a handle: read the frame at the handle itself.",unchanged,
+Step 12: end − start is exactly 2:30.00",P2,"R-033, R-050, R-054","No fractional overrun at the four caps, starting 1 s under each (spec agent v1 TC-VE2-256 – TC-VE2-259) [Req: REQ-016]. The playhead may land a frame off a handle: read the frame at the handle itself.",unchanged,
 TC-075,Mode length limit,"Panel open with the 12:30 video, Professional selected, selection 00:30–03:00 (「02:30」)","1. Tap 「Standard」
 2. Drag the right handle to the right as far as it goes","Step 1: the Mode is 「Standard」 and the selection is still 00:30–03:00 (start, end and 「02:30」 unchanged)
 Step 2: the selection lengthens past 2:30 and stops at 08:30 (「08:00」)
-Step 2: 「Selected Length」 never reads 「08:01」",P2,R-055,"Start and end, not only the length, and the Standard cap after the switch (spec agent TC-VE2-244) [Req: REQ-016].",unchanged,
+Step 2: 「Selected Length」 never reads 「08:01」",P2,R-055,"Start and end, not only the length, and the Standard cap after the switch (spec agent v1 TC-VE2-244) [Req: REQ-016].",unchanged,
 TC-076,Mode length limit,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 2:30.4 long video in the album (made for the test)","1. Open the panel with it (the whole video is selected in Standard)
 2. Tap 「Professional」",The toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 appears and the Mode stays Standard (2:30.4 counts as 151 s),P3,R-056,,unchanged,
@@ -427,7 +427,7 @@ TC-263,Mode length limit,"Panel open with the 12:30 video in Standard, selection
 2. Tap 「Professional」
 3. Drag the right handle left until 「Selected Length」 reads 「02:30」
 4. Tap 「Professional」","Step 2: the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 shows for about 3 s, the Mode stays 「Standard」 and the selection keeps 00:00–02:31
-Step 4: the Mode switches to 「Professional」 with no toast and the selection stays 00:00–02:30",P2,"R-052, R-053, R-050","The 151 s / 150 s boundary (spec agent TC-VE2-227, TC-VE2-228) [Req: REQ-008]; their toast copy is PM 9/29's, the Design copy is newer.",unchanged,
+Step 4: the Mode switches to 「Professional」 with no toast and the selection stays 00:00–02:30",P2,"R-052, R-053, R-050","The 151 s / 150 s boundary (spec agent v1 TC-VE2-227, TC-VE2-228) [Req: REQ-008]; their toast copy is PM 9/29's, the Design copy is newer.",unchanged,
 TC-274,Mode length limit,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p video in Standard / Natural / 30fps","1. Tap 「720p」
 2. Trim the selection to 00:30–02:50 (「02:20」)
@@ -451,7 +451,7 @@ Step 8: 「Enhance ◆ 150」
 Step 9: 「Professional」 with no toast, 00:30–03:00, 「Enhance ◆ 300」
 Step 10: 00:30–03:00, 「Enhance ◆ 150」
 Step 11: 「Enhance ◆ 151」
-Step 12: the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 for about 3 s, the Mode stays 「Standard」, the selection keeps 00:30–03:01 and 「Enhance ◆ 151」",P1,"R-052, R-053, R-055, R-063, R-065, R-061","Mode switches both ways at 140, 149, 150 and 151 s with a start after 00:00, and the price each way (spec agent TC-VE2-226, TC-VE2-228, TC-VE2-260 – TC-VE2-263); step 1 taps 「720p」, which no other row taps (TC-VE2-034) [Req: REQ-016]. ECL rates: Standard 720p 30fps 1/s, Professional 2/s.",unchanged,
+Step 12: the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 for about 3 s, the Mode stays 「Standard」, the selection keeps 00:30–03:01 and 「Enhance ◆ 151」",P1,"R-052, R-053, R-055, R-063, R-065, R-061","Mode switches both ways at 140, 149, 150 and 151 s with a start after 00:00, and the price each way (spec agent v1 TC-VE2-226, TC-VE2-228, TC-VE2-260 – TC-VE2-263); step 1 taps 「720p」, which no other row taps (TC-VE2-034) [Req: REQ-016]. ECL rates: Standard 720p 30fps 1/s, Professional 2/s.",unchanged,
 TC-275,Mode length limit,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 video in Standard (time burned into every frame)","1. Trim the selection to start at 00:30 and nudge the right handle until the frame at it reads 02:59.99 (149.99 s selected)
 2. Tap 「Professional」
@@ -460,26 +460,26 @@ TC-275,Mode length limit,"1. Signed in with a Pro account (no tier switch on And
 5. Tap 「Professional」","Step 2: 「Professional」 with no toast
 Step 2: the frames at the handles still read 00:30 and 02:59.99
 Step 5: the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 shows and the Mode stays 「Standard」
-Step 5: the frames at the handles still read 00:30 and 03:00.01",P3,"R-052, R-053","Fractional boundaries with a later start (spec agent TC-VE2-253, TC-VE2-254); TC-261 / TC-262 use whole videos from 00:00 [Req: REQ-016]. A handle that cannot be set to the hundredth is recorded with the nearest frame reached.",unchanged,
+Step 5: the frames at the handles still read 00:30 and 03:00.01",P3,"R-052, R-053","Fractional boundaries with a later start (spec agent v1 TC-VE2-253, TC-VE2-254); TC-261 / TC-262 use whole videos from 00:00 [Req: REQ-016]. A handle that cannot be set to the hundredth is recorded with the nearest frame reached.",unchanged,
 TC-260,Mode length limit,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 00:01 (1 s) and a 00:30 video in the album (720p 30 fps)","1. Open the panel with the 00:01 video
 2. Tap 「Professional」
 3. Go back and open the panel with the 00:30 video
 4. Tap 「Professional」","Steps 1 and 3: the panel opens in 「Standard」 with the whole video selected (「00:01」, 「00:30」)
-Steps 2 and 4: the Mode switches to 「Professional」 with no toast and the selection unchanged",P3,"R-197, R-040, R-030, R-051","The spec agent's TC-VE2-245 / TC-VE2-246 expect the panel to open in Professional (PM 9/29 ①); the newer Design 預設值規則 opens every entry in Standard (R-040), so the boundary is checked on the switch [Req: REQ-008].",unchanged,
+Steps 2 and 4: the Mode switches to 「Professional」 with no toast and the selection unchanged",P3,"R-197, R-040, R-030, R-051","The spec agent v1's TC-VE2-245 / TC-VE2-246 expect the panel to open in Professional (PM 9/29 ①); the newer Design 預設值規則 opens every entry in Standard (R-040), so the boundary is checked on the switch [Req: REQ-008].",unchanged,
 TC-261,Mode length limit,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 02:29.99 (149.99 s) and a 02:30 (150 s) video in the album (made for the test)","1. Open the panel with the 02:29.99 video
 2. Tap 「Professional」
 3. Go back and open the panel with the 02:30 video
 4. Tap 「Professional」","Steps 1 and 3: the panel opens in 「Standard」 with the whole video selected
-Steps 2 and 4: the Mode switches to 「Professional」 with no toast and the selection unchanged (149.99 s rounds up to 150 s, within 2:30)",P2,"R-197, R-040, R-051, R-056",The spec agent's TC-VE2-247 / TC-VE2-248 expect the panel to open in Professional (PM 9/29 ①); the newer Design opens every entry in Standard (R-040) [Req: REQ-008].,unchanged,
+Steps 2 and 4: the Mode switches to 「Professional」 with no toast and the selection unchanged (149.99 s rounds up to 150 s, within 2:30)",P2,"R-197, R-040, R-051, R-056",The spec agent v1's TC-VE2-247 / TC-VE2-248 expect the panel to open in Professional (PM 9/29 ①); the newer Design opens every entry in Standard (R-040) [Req: REQ-008].,unchanged,
 TC-262,Mode length limit,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 02:30.01 (150.01 s) and a 12:30 (750 s) video in the album","1. Open the panel with the 02:30.01 video
 2. Tap 「Professional」
 3. Go back and open the panel with the 12:30 video
 4. Tap 「Professional」","Step 1: the panel opens in 「Standard」 with the whole video selected
 Step 3: in 「Standard」 with 00:00–08:00 selected
-Steps 2 and 4: the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 shows, the Mode stays 「Standard」 and the selection is unchanged (150.01 s counts as 151 s)",P2,"R-197, R-040, R-052, R-056",The spec agent's TC-VE2-249 / TC-VE2-250 expect the panel to open in Professional with 2:30 selected (PM 9/29 ①); the newer Design opens every entry in Standard (R-040) and the Design toast is newer [Req: REQ-008].,unchanged,
+Steps 2 and 4: the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 shows, the Mode stays 「Standard」 and the selection is unchanged (150.01 s counts as 151 s)",P2,"R-197, R-040, R-052, R-056",The spec agent v1's TC-VE2-249 / TC-VE2-250 expect the panel to open in Professional with 2:30 selected (PM 9/29 ①); the newer Design opens every entry in Standard (R-040) and the Design toast is newer [Req: REQ-008].,unchanged,
 TC-080,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. A 00:03.96 long 1080p 30 fps video in the album","Open the panel with it (whole video, Standard, Natural, 30fps, 1080p)",The CTA reads 「Enhance ◆ 8」 (3.96 s rounds up to 4 s × 2 credits) and 「Charge 2 credits per second」,P1,"R-060, R-063",Credit numbers are binding (formats.md): another price is a defect.,unchanged,
 TC-269,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
@@ -492,10 +492,10 @@ Step 2, the CTA reads (seconds rounded up × 1):
 2.99 s 「Enhance ◆ 3」
 3 s 「Enhance ◆ 3」
 3.99 s 「Enhance ◆ 4」
-179.01 s, 179.99 s and 180 s 「Enhance ◆ 180」",P2,"R-060, R-063, R-015",Rounding boundaries of the spec agent's TC-VE2-175 – TC-VE2-184 [Req: REQ-008] (ECL rate 1 for Standard / Natural / 30fps / 720p). Their 0.9 s case prices 1 credit 「subject to a separately confirmed minimum rule」: our minimum is R-015 / R-035 (no selection under 1 s). Credit numbers are binding. Needs the nine fixture videos.,unchanged,
+179.01 s, 179.99 s and 180 s 「Enhance ◆ 180」",P2,"R-060, R-063, R-015",Rounding boundaries of the spec agent v1's TC-VE2-175 – TC-VE2-184 [Req: REQ-008] (ECL rate 1 for Standard / Natural / 30fps / 720p). Their 0.9 s case prices 1 credit 「subject to a separately confirmed minimum rule」: our minimum is R-015 / R-035 (no selection under 1 s). Credit numbers are binding. Needs the nine fixture videos.,unchanged,
 TC-083,Credit price,"Panel open with the 00:03.96 1080p 30 fps video in Standard (「Enhance ◆ 8」, 「Charge 2 credits per second」)","1. Tap 「Professional」
 2. Tap 「Standard」","Step 1: the CTA reads 「Enhance ◆ 16」 and the line 「Charge 4 credits per second」 (4 s × 4, Professional 1080p 30fps)
-Step 2: back to 「Enhance ◆ 8」 and 「Charge 2 credits per second」",P2,"R-065, R-064, R-063","ECL rate table (form 22061491221; spec agent TC-VE2-115, TC-VE2-133) [Req: REQ-008]; credit numbers are binding.",unchanged,
+Step 2: back to 「Enhance ◆ 8」 and 「Charge 2 credits per second」",P2,"R-065, R-064, R-063","ECL rate table (form 22061491221; spec agent v1 TC-VE2-115, TC-VE2-133) [Req: REQ-008]; credit numbers are binding.",unchanged,
 TC-087,Credit price,Panel open with the 00:03.96 1080p 30 fps video in Standard (「Enhance ◆ 8」),"1. Tap 「60fps」
 2. Tap 「120fps」
 3. Tap 「4K」
@@ -510,7 +510,7 @@ Step 5: 「Enhance ◆ 12」 (3/s)
 Step 6: 「Enhance ◆ 48」 (Professional 4K 30fps, 12/s)
 Step 7: 「Enhance ◆ 96」 (24/s)
 Step 8: 「Enhance ◆ 192」 (48/s)
-After each tap 「Charge X credits per second」 shows that rate",P2,"R-065, R-063, R-064",ECL rate table (form 22061491221; spec agent TC-VE2-117 – TC-VE2-149) [Req: REQ-008]: the output fps chip prices the task (Q-3 answered). Credit numbers are binding. A chip drawn disabled (Q-6): record it and skip that step.,unchanged,
+After each tap 「Charge X credits per second」 shows that rate",P2,"R-065, R-063, R-064",ECL rate table (form 22061491221; spec agent v1 TC-VE2-117 – TC-VE2-149) [Req: REQ-008]: the output fps chip prices the task (Q-3 answered). Credit numbers are binding. A chip drawn disabled (Q-6): record it and skip that step.,unchanged,
 TC-278,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「30fps」
 2. Tap 「720p」
@@ -521,7 +521,7 @@ TC-278,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 30」 (30 s × 1)
 Step 4: 「Enhance ◆ 90」 (90 s × 1)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 480」 (480 s × 1)
-Step 6: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 30fps · 720p (generated in TC-223) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-114 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 30fps · 720p (generated in TC-223) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-114 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-279,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「30fps」
 2. Tap 「1080p」
@@ -532,7 +532,7 @@ TC-279,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 60」 (30 s × 2)
 Step 4: 「Enhance ◆ 180」 (90 s × 2)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 960」 (480 s × 2)
-Step 6: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 30fps · 1080p (generated in TC-225) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-115 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 30fps · 1080p (generated in TC-225) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-115 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-280,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「30fps」
 2. Tap 「4K」
@@ -543,7 +543,7 @@ TC-280,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 90」 (30 s × 3)
 Step 4: 「Enhance ◆ 270」 (90 s × 3)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 1440」 (480 s × 3)
-Step 6: back to 「Enhance ◆ 90」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 30fps · 4K (generated in TC-224) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-116 [Req: REQ-016]. Rate 3 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 90」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 30fps · 4K (generated in TC-224) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-116 [Req: REQ-016]. Rate 3 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-281,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「60fps」
 2. Tap 「720p」
@@ -554,7 +554,7 @@ TC-281,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 30」 (30 s × 1)
 Step 4: 「Enhance ◆ 90」 (90 s × 1)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 480」 (480 s × 1)
-Step 6: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 60fps · 720p (generated in TC-226) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-117 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 60fps · 720p (generated in TC-226) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-117 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-282,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「60fps」
 2. Tap 「1080p」
@@ -565,7 +565,7 @@ TC-282,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 60」 (30 s × 2)
 Step 4: 「Enhance ◆ 180」 (90 s × 2)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 960」 (480 s × 2)
-Step 6: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 60fps · 1080p (generated in TC-221) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-118 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 60fps · 1080p (generated in TC-221) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-118 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-283,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「60fps」
 2. Tap 「4K」
@@ -576,7 +576,7 @@ TC-283,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 180」 (30 s × 6)
 Step 4: 「Enhance ◆ 540」 (90 s × 6)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 2880」 (480 s × 6)
-Step 6: back to 「Enhance ◆ 180」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 60fps · 4K (generated in TC-227) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-119 [Req: REQ-016]. Rate 6 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 180」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 60fps · 4K (generated in TC-227) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-119 [Req: REQ-016]. Rate 6 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-284,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「120fps」
 2. Tap 「720p」
@@ -587,7 +587,7 @@ TC-284,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 30」 (30 s × 1)
 Step 4: 「Enhance ◆ 90」 (90 s × 1)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 480」 (480 s × 1)
-Step 6: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 120fps · 720p (generated in TC-228) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-120 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 120fps · 720p (generated in TC-228) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-120 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-285,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「120fps」
 2. Tap 「1080p」
@@ -598,7 +598,7 @@ TC-285,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 60」 (30 s × 2)
 Step 4: 「Enhance ◆ 180」 (90 s × 2)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 960」 (480 s × 2)
-Step 6: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 120fps · 1080p (generated in TC-222) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-121 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 120fps · 1080p (generated in TC-222) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-121 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-286,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「120fps」
 2. Tap 「4K」
@@ -609,7 +609,7 @@ TC-286,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 3: 「Enhance ◆ 240」 (30 s × 8)
 Step 4: 「Enhance ◆ 720」 (90 s × 8)
 Step 5: 「Selected Length」 「08:00」 and 「Enhance ◆ 3840」 (480 s × 8)
-Step 6: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 120fps · 4K (generated in TC-229) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-122 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 6: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Natural · 120fps · 4K (generated in TC-229) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-122 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-287,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「30fps」
@@ -621,7 +621,7 @@ TC-287,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 30」 (30 s × 1)
 Step 5: 「Enhance ◆ 90」 (90 s × 1)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 480」 (480 s × 1)
-Step 7: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 30fps · 720p (generated in TC-230) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-123 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 30fps · 720p (generated in TC-230) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-123 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-288,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「30fps」
@@ -633,7 +633,7 @@ TC-288,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 60」 (30 s × 2)
 Step 5: 「Enhance ◆ 180」 (90 s × 2)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 960」 (480 s × 2)
-Step 7: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 30fps · 1080p (generated in TC-220) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-124 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 30fps · 1080p (generated in TC-220) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-124 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-289,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「30fps」
@@ -645,7 +645,7 @@ TC-289,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 90」 (30 s × 3)
 Step 5: 「Enhance ◆ 270」 (90 s × 3)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 1440」 (480 s × 3)
-Step 7: back to 「Enhance ◆ 90」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 30fps · 4K (generated in TC-231) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-125 [Req: REQ-016]. Rate 3 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 90」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 30fps · 4K (generated in TC-231) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-125 [Req: REQ-016]. Rate 3 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-290,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「60fps」
@@ -657,7 +657,7 @@ TC-290,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 30」 (30 s × 1)
 Step 5: 「Enhance ◆ 90」 (90 s × 1)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 480」 (480 s × 1)
-Step 7: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 60fps · 720p (generated in TC-232) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-126 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 60fps · 720p (generated in TC-232) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-126 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-291,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「60fps」
@@ -669,7 +669,7 @@ TC-291,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 60」 (30 s × 2)
 Step 5: 「Enhance ◆ 180」 (90 s × 2)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 960」 (480 s × 2)
-Step 7: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 60fps · 1080p (generated in TC-233) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-127 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 60fps · 1080p (generated in TC-233) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-127 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-292,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「60fps」
@@ -681,7 +681,7 @@ TC-292,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 180」 (30 s × 6)
 Step 5: 「Enhance ◆ 540」 (90 s × 6)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 2880」 (480 s × 6)
-Step 7: back to 「Enhance ◆ 180」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 60fps · 4K (generated in TC-234) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-128 [Req: REQ-016]. Rate 6 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 180」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 60fps · 4K (generated in TC-234) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-128 [Req: REQ-016]. Rate 6 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-293,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「120fps」
@@ -693,7 +693,7 @@ TC-293,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 30」 (30 s × 1)
 Step 5: 「Enhance ◆ 90」 (90 s × 1)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 480」 (480 s × 1)
-Step 7: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 120fps · 720p (generated in TC-235) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-129 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 30」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 120fps · 720p (generated in TC-235) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-129 [Req: REQ-016]. Rate 1 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-294,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「120fps」
@@ -705,7 +705,7 @@ TC-294,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 60」 (30 s × 2)
 Step 5: 「Enhance ◆ 180」 (90 s × 2)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 960」 (480 s × 2)
-Step 7: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 120fps · 1080p (generated in TC-236) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-130 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 120fps · 1080p (generated in TC-236) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-130 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-295,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Tap 「Sharp」
 2. Tap 「120fps」
@@ -717,7 +717,7 @@ TC-295,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 Step 4: 「Enhance ◆ 240」 (30 s × 8)
 Step 5: 「Enhance ◆ 720」 (90 s × 8)
 Step 6: 「Selected Length」 「08:00」 and 「Enhance ◆ 3840」 (480 s × 8)
-Step 7: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 120fps · 4K (generated in TC-237) at 30 s, 90 s and the Standard limit; spec agent TC-VE2-131 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Standard · Sharp · 120fps · 4K (generated in TC-237) at 30 s, 90 s and the Standard limit; spec agent v1 TC-VE2-131 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-296,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -729,7 +729,7 @@ TC-296,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 60」 (30 s × 2)
 Step 5: 「Enhance ◆ 180」 (90 s × 2)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 300」 (150 s × 2)
-Step 7: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 30fps · 720p (generated in TC-238) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-132 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 30fps · 720p (generated in TC-238) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-132 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-297,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -741,7 +741,7 @@ TC-297,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 120」 (30 s × 4)
 Step 5: 「Enhance ◆ 360」 (90 s × 4)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 600」 (150 s × 4)
-Step 7: back to 「Enhance ◆ 120」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 30fps · 1080p (generated in TC-219) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-133 [Req: REQ-016]. Rate 4 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 120」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 30fps · 1080p (generated in TC-219) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-133 [Req: REQ-016]. Rate 4 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-298,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -753,7 +753,7 @@ TC-298,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 360」 (30 s × 12)
 Step 5: 「Enhance ◆ 1080」 (90 s × 12)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 1800」 (150 s × 12)
-Step 7: back to 「Enhance ◆ 360」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 30fps · 4K (generated in TC-239) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-134 [Req: REQ-016]. Rate 12 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 360」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 30fps · 4K (generated in TC-239) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-134 [Req: REQ-016]. Rate 12 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-299,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -765,7 +765,7 @@ TC-299,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 120」 (30 s × 4)
 Step 5: 「Enhance ◆ 360」 (90 s × 4)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 600」 (150 s × 4)
-Step 7: back to 「Enhance ◆ 120」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 60fps · 720p (generated in TC-240) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-135 [Req: REQ-016]. Rate 4 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 120」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 60fps · 720p (generated in TC-240) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-135 [Req: REQ-016]. Rate 4 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-300,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -777,7 +777,7 @@ TC-300,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 240」 (30 s × 8)
 Step 5: 「Enhance ◆ 720」 (90 s × 8)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 1200」 (150 s × 8)
-Step 7: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 60fps · 1080p (generated in TC-241) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-136 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 60fps · 1080p (generated in TC-241) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-136 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-301,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -789,7 +789,7 @@ TC-301,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 720」 (30 s × 24)
 Step 5: 「Enhance ◆ 2160」 (90 s × 24)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 3600」 (150 s × 24)
-Step 7: back to 「Enhance ◆ 720」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 60fps · 4K (generated in TC-242) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-137 [Req: REQ-016]. Rate 24 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 720」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 60fps · 4K (generated in TC-242) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-137 [Req: REQ-016]. Rate 24 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-302,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -801,7 +801,7 @@ TC-302,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 240」 (30 s × 8)
 Step 5: 「Enhance ◆ 720」 (90 s × 8)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 1200」 (150 s × 8)
-Step 7: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 120fps · 720p (generated in TC-243) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-138 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 120fps · 720p (generated in TC-243) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-138 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-303,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -813,7 +813,7 @@ TC-303,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 480」 (30 s × 16)
 Step 5: 「Enhance ◆ 1440」 (90 s × 16)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 2400」 (150 s × 16)
-Step 7: back to 「Enhance ◆ 480」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 120fps · 1080p (generated in TC-244) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-139 [Req: REQ-016]. Rate 16 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 480」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 120fps · 1080p (generated in TC-244) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-139 [Req: REQ-016]. Rate 16 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-304,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -825,7 +825,7 @@ TC-304,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 4: 「Enhance ◆ 1440」 (30 s × 48)
 Step 5: 「Enhance ◆ 4320」 (90 s × 48)
 Step 6: 「Selected Length」 「02:30」 and 「Enhance ◆ 7200」 (150 s × 48)
-Step 7: back to 「Enhance ◆ 1440」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 120fps · 4K (generated in TC-245) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-140 [Req: REQ-016]. Rate 48 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 7: back to 「Enhance ◆ 1440」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Natural · 120fps · 4K (generated in TC-245) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-140 [Req: REQ-016]. Rate 48 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-305,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -838,7 +838,7 @@ TC-305,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 60」 (30 s × 2)
 Step 6: 「Enhance ◆ 180」 (90 s × 2)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 300」 (150 s × 2)
-Step 8: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 30fps · 720p (generated in TC-246) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-141 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 60」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 30fps · 720p (generated in TC-246) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-141 [Req: REQ-016]. Rate 2 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-306,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -851,7 +851,7 @@ TC-306,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 120」 (30 s × 4)
 Step 6: 「Enhance ◆ 360」 (90 s × 4)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 600」 (150 s × 4)
-Step 8: back to 「Enhance ◆ 120」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 30fps · 1080p (generated in TC-247) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-142 [Req: REQ-016]. Rate 4 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 120」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 30fps · 1080p (generated in TC-247) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-142 [Req: REQ-016]. Rate 4 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-307,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -864,7 +864,7 @@ TC-307,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 360」 (30 s × 12)
 Step 6: 「Enhance ◆ 1080」 (90 s × 12)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 1800」 (150 s × 12)
-Step 8: back to 「Enhance ◆ 360」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 30fps · 4K (generated in TC-248) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-143 [Req: REQ-016]. Rate 12 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 360」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 30fps · 4K (generated in TC-248) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-143 [Req: REQ-016]. Rate 12 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-308,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -877,7 +877,7 @@ TC-308,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 120」 (30 s × 4)
 Step 6: 「Enhance ◆ 360」 (90 s × 4)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 600」 (150 s × 4)
-Step 8: back to 「Enhance ◆ 120」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 60fps · 720p (generated in TC-249) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-144 [Req: REQ-016]. Rate 4 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 120」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 60fps · 720p (generated in TC-249) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-144 [Req: REQ-016]. Rate 4 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-309,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -890,7 +890,7 @@ TC-309,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 240」 (30 s × 8)
 Step 6: 「Enhance ◆ 720」 (90 s × 8)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 1200」 (150 s × 8)
-Step 8: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 60fps · 1080p (generated in TC-250) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-145 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 60fps · 1080p (generated in TC-250) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-145 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-310,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -903,7 +903,7 @@ TC-310,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 720」 (30 s × 24)
 Step 6: 「Enhance ◆ 2160」 (90 s × 24)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 3600」 (150 s × 24)
-Step 8: back to 「Enhance ◆ 720」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 60fps · 4K (generated in TC-251) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-146 [Req: REQ-016]. Rate 24 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 720」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 60fps · 4K (generated in TC-251) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-146 [Req: REQ-016]. Rate 24 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-311,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -916,7 +916,7 @@ TC-311,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 240」 (30 s × 8)
 Step 6: 「Enhance ◆ 720」 (90 s × 8)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 1200」 (150 s × 8)
-Step 8: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 120fps · 720p (generated in TC-252) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-147 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 240」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 120fps · 720p (generated in TC-252) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-147 [Req: REQ-016]. Rate 8 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-312,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -929,7 +929,7 @@ TC-312,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 480」 (30 s × 16)
 Step 6: 「Enhance ◆ 1440」 (90 s × 16)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 2400」 (150 s × 16)
-Step 8: back to 「Enhance ◆ 480」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 120fps · 1080p (generated in TC-253) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-148 [Req: REQ-016]. Rate 16 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 480」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 120fps · 1080p (generated in TC-253) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-148 [Req: REQ-016]. Rate 16 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-313,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 2. Panel open with the 12:30 1080p 30 fps video in Standard / Natural / 30fps / 1080p, the default selection 00:00–08:00","1. Drag the right handle left until 「Selected Length」 reads 「00:30」
 2. Tap 「Professional」
@@ -942,14 +942,14 @@ TC-313,Credit price,"1. Signed in with a Pro account (no tier switch on Android)
 After step 5: 「Enhance ◆ 1440」 (30 s × 48)
 Step 6: 「Enhance ◆ 4320」 (90 s × 48)
 Step 7: 「Selected Length」 「02:30」 and 「Enhance ◆ 7200」 (150 s × 48)
-Step 8: back to 「Enhance ◆ 1440」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 120fps · 4K (generated in TC-254) at 30 s, 90 s and the Professional limit; spec agent TC-VE2-149 [Req: REQ-016]. Rate 48 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
+Step 8: back to 「Enhance ◆ 1440」 with the four chips and the rate line unchanged",P2,"R-060, R-063, R-065","Price list of combination Professional · Sharp · 120fps · 4K (generated in TC-254) at 30 s, 90 s and the Professional limit; spec agent v1 TC-VE2-149 [Req: REQ-016]. Rate 48 credits/s from the ECL rate table (form 22061491221). No Enhance is tapped: no credits.",unchanged,
 TC-090,Eligibility and purchase,"1. Signed in with a Free account (Android has no tier switch: the tier comes from the account)
 2. Panel open with a video","1. Look at the CTA
 2. Tap it","Step 1: the CTA is an unlock action for Pro with no price (e.g. 「Unlock Pro to Enhance」), not 「Unlock Pro+ to Enhance」, with 「Charge X credits per second」 under it
-Step 2 opens the single 「PowerDirector Pro」 IAP page (no Pro / Pro+ tabs)",P1,"R-070, R-071","Android tier from the colleague feedback of 2026-10-07 (spec agent TC-VE2-040, TC-VE2-041) [Req: REQ-008], newer than the Design and PM 9/24, which say Pro+ (now the iOS rule). Exact Android wording: Q-25, recorded, not asserted.",unchanged,
+Step 2 opens the single 「PowerDirector Pro」 IAP page (no Pro / Pro+ tabs)",P1,"R-070, R-071","Android tier from the colleague feedback of 2026-10-07 (spec agent v1 TC-VE2-040, TC-VE2-041) [Req: REQ-008], newer than the Design and PM 9/24, which say Pro+ (now the iOS rule). Exact Android wording: Q-25, recorded, not asserted.",unchanged,
 TC-091,Eligibility and purchase,"1. Signed in with a Pro account (no tier switch on Android) with enough credits
 2. Panel open with a video",Look at the CTA,"Pro is enough on Android: the CTA is the enabled 「Enhance ◆ <credits>」 with its price and 「Charge X credits per second」
-No unlock action and no IAP page",P1,R-070,Spec agent TC-VE2-241 (colleague feedback 2026-10-07 items 8–9) [Req: REQ-008]. The iOS table keeps Pro+ only; Android has no Pro+ (REQ-012). Nothing is generated.,unchanged,
+No unlock action and no IAP page",P1,R-070,Spec agent v1 TC-VE2-241 (colleague feedback 2026-10-07 items 8–9) [Req: REQ-008]. The iOS table keeps Pro+ only; Android has no Pro+ (REQ-012). Nothing is generated.,unchanged,
 TC-093,Eligibility and purchase,IAP page open from the panel (TC-090),"1. Tap 「Monthly」
 2. Tap 「Yearly」","A single 「PowerDirector Pro」 page with no Pro / Pro+ tabs: a yearly and a monthly plan, 「Continue」 and the footer 「Terms of Service」 「Privacy Policy」 「Restore Purchase」
 Each plan tap selects that plan",P3,R-072,"The Design's IAP_US frame (Pro / Pro+ tabs, 「Tap to compare」) is the iOS page; Android sells only Free and Pro [Req: REQ-012; KP-006]. Plan tags, discounts and prices are store data: never assert them (KP-042). Q-7 (trial line) not asserted.",unchanged,
@@ -964,7 +964,7 @@ TC-095,Eligibility and purchase,"1. Signed in with a Free account (Android has n
 3. Pay with 「Test card, always approves」 and tap 「Subscribe」 on the Google Play sheet
 4. If a Google Play offer shows, tap 「Not now」","Step 3: the Google Play sheet shows 「PowerDirector Yearly Subscription」, 「Starting today」 and 「Test card, always approves」
 After step 4 the IAP page closes and the panel is back (no 「You're all set」 dialog on Android, not Home or the Pro page)
-The balance is updated in the credit pill, the selection and 「Sharp」 are kept, the CTA reads 「Enhance ◆ <credits>」 and nothing is sent until the CTA is tapped",P1,"R-074, R-075","Needs the user's go-ahead (Google Play test card, no charge; fixtures.md). The Yearly plan and the offer step (spec agent TC-VE2-042) [Req: REQ-016]. 「You're all set」 / 「Your purchase was successful.」 (Design arrows 3293-13678 / 13679) is the iOS dialog [Req: REQ-012]; 「no auto-send」 is PM C2 [建議].",unchanged,
+The balance is updated in the credit pill, the selection and 「Sharp」 are kept, the CTA reads 「Enhance ◆ <credits>」 and nothing is sent until the CTA is tapped",P1,"R-074, R-075","Needs the user's go-ahead (Google Play test card, no charge; fixtures.md). The Yearly plan and the offer step (spec agent v1 TC-VE2-042) [Req: REQ-016]. 「You're all set」 / 「Your purchase was successful.」 (Design arrows 3293-13678 / 13679) is the iOS dialog [Req: REQ-012]; 「no auto-send」 is PM C2 [建議].",unchanged,
 TC-096,Eligibility and purchase,"1. Signed in with a Pro account (no tier switch on Android)
 2. Credit balance below the CTA price (e.g. 0)
 3. Panel open
@@ -973,7 +973,7 @@ No upload dialog appears, Recent task gets no card and the balance is unchanged"
 TC-320,Eligibility and purchase,"1. Credit page open from the panel (TC-096), nothing bought or claimed
 2. The panel's selection and settings noted",Tap ‹ on the Credit page,"The panel is back with the same video, selection and settings
 The balance is unchanged
-No upload starts and Recent task gets no card",P2,R-073,Parked with TC-096 (needs low-balance). PM C2 [建議] (spec agent TC-VE2-285) [Req: REQ-021]. TC-098 closes the page after a claim.,unchanged,
+No upload starts and Recent task gets no card",P2,R-073,Parked with TC-096 (needs low-balance). PM C2 [建議] (spec agent v1 TC-VE2-285) [Req: REQ-021]. TC-098 closes the page after a claim.,unchanged,
 TC-097,Eligibility and purchase,"1. TC-096 setup: Credit page open from the panel, the balance noted
 2. The signed-in Google account is a license tester of PowerDirector on Google Play, so the purchase sheet offers 「Test card, always approves」 (no charge)
 3. The user's go-ahead for this purchase","1. Tap 「Buy More」
@@ -983,7 +983,7 @@ TC-097,Eligibility and purchase,"1. TC-096 setup: Credit page open from the pane
 5. Open My Credits","Step 3: the sheet shows 「500 Credits」, 「NT$1190」 and 「Test card, always approves」
 After step 4 the app returns to the panel with the same video, start, end, 「Selected Length」, Mode, style, fps and resolution
 The credit pill shows the noted balance + 500
-Step 5: My Credits shows the noted balance + 500",P2,R-077,"Needs the user's go-ahead (Google Play test card, no charge; fixtures.md) [Req: REQ-015]. The 500-credit pack, the 100-credit offer and the exact balance (spec agent TC-VE2-044, TC-VE2-045, TC-VE2-272) [Req: REQ-016]. The Spec Agent bought the same pack this way and the app returned to My Credits, not the panel.",unchanged,
+Step 5: My Credits shows the noted balance + 500",P2,R-077,"Needs the user's go-ahead (Google Play test card, no charge; fixtures.md) [Req: REQ-015]. The 500-credit pack, the 100-credit offer and the exact balance (spec agent v1 TC-VE2-044, TC-VE2-045, TC-VE2-272) [Req: REQ-016]. The Spec Agent v1 bought the same pack this way and the app returned to My Credits, not the panel.",unchanged,
 TC-098,Eligibility and purchase,"1. Credit page open from the panel (TC-096)
 2. The daily credits not claimed in the last 24 h","1. Tap 「Claim」
 2. Tap ‹ on the Credit page","Step 1 adds the daily credits
@@ -1001,13 +1001,13 @@ TC-111,Generating and cancel,Processing dialog showing (TC-110),Tap 「Cancel」
 TC-112,Generating and cancel,Leave dialog showing (TC-111),"1. Look at the 「Enhance」 CTA behind the dialogs
 2. Tap 「Keep Uploading」","Step 1: the CTA behind the dialogs is greyed (disabled)
 Step 2: the leave dialog closes, the processing dialog continues from where it was and the upload finishes (TC-114)
-Step 2: the CTA stays disabled until then and no second task can start",P2,R-087,Disabled CTA: colleague feedback item 11 via the spec agent's TC-VE2-234 [Req: REQ-008].,unchanged,
+Step 2: the CTA stays disabled until then and no second task can start",P2,R-087,Disabled CTA: colleague feedback item 11 via the spec agent v1's TC-VE2-234 [Req: REQ-008].,unchanged,
 TC-113,Generating and cancel,"1. A new task: the leave dialog showing after 「Cancel」 on the processing dialog
 2. Balance before 「Enhance」 noted","1. Tap 「Leave」
 2. Open the credit history (「Details」 on the Credit page)","Step 1: the panel is back with the selection and settings and its 「Enhance ◆ <credits>」 CTA enabled again
 Step 1: the process stops (no completed result for it appears in Recent task)
 Step 1: the balance is the noted balance minus the price (credits not restored, as the dialog says)
-Step 2: one 「AI Video Enhance」 debit of the price for this task and no refund entry for it",P1,"R-086, R-088","Q-2: PM §8 says a cancel before the upload reaches the server charges nothing and creates no task; the Design (newer, outranks) wins. Check on device and decide with the user before filing a charge either way. The ledger check: spec agent TC-VE2-055 [Req: REQ-016].",unchanged,
+Step 2: one 「AI Video Enhance」 debit of the price for this task and no refund entry for it",P1,"R-086, R-088","Q-2: PM §8 says a cancel before the upload reaches the server charges nothing and creates no task; the Design (newer, outranks) wins. Check on device and decide with the user before filing a charge either way. The ledger check: spec agent v1 TC-VE2-055 [Req: REQ-016].",unchanged,
 TC-114,Generating and cancel,"1. Processing dialog showing (TC-110)
 2. Balance before 「Enhance」 noted",Wait until the upload finishes,"Recent task opens with a processing card (thumbnail, date, name, 「processing...」, 「<n> minutes left...」, progress bar)
 The balance is the noted balance minus the CTA price
@@ -1048,14 +1048,14 @@ TC-140,Recent task,Panel open,Tap the Recent task icon at the top right of the p
 TC-141,Recent task,"Recent task open from the panel, a task processing","1. Tap ‹ on Recent task
 2. Once no task is processing, open Recent task from the panel again (only completed cards)
 3. Tap ‹","Step 1: the panel is shown again
-Step 3: the panel is shown again",P2,R-114,Also with only completed cards (spec agent TC-VE2-238) [Req: REQ-016].,unchanged,
+Step 3: the panel is shown again",P2,R-114,Also with only completed cards (spec agent v1 TC-VE2-238) [Req: REQ-016].,unchanged,
 TC-317,Recent task,"1. Signed in with an account that has never run AI Video Enhance (e.g. a Free account that never had a paid tier)
 2. Never delete tasks to empty the list
 3. Panel open with any video",Tap the Recent task icon in the panel's top bar,"Recent task opens with no task card
-It shows 「No results found」",P3,"R-207, R-113","Observed UI the spec agent's user approved on 2026-10-12 (spec agent TC-VE2-333, VE-1012-S001-B004, seen on iOS); the Design draws no empty Recent task [Req: REQ-020]. Needs an account with no Video Enhance task (fixtures). A difference is a PM question: the rule has no Design or PM basis (filed to PM, AGENTS.md 2026-11-11).",unchanged,
+It shows 「No results found」",P3,"R-207, R-113","Observed UI the spec agent v1's user approved on 2026-10-12 (spec agent v1 TC-VE2-333, VE-1012-S001-B004, seen on iOS); the Design draws no empty Recent task [Req: REQ-020]. Needs an account with no Video Enhance task (fixtures). A difference is a PM question: the rule has no Design or PM basis (filed to PM, AGENTS.md 2026-11-11).",unchanged,
 TC-142,Recent task,Recent task open with a task still processing,"1. Tap ⌂ on Recent task
 2. Open AI Video Enhance again and its Recent task","Step 1: the Launcher opens
-Step 2: the task is still processing or has completed (not cancelled)",P2,R-115,With a task processing (spec agent TC-VE2-067) [Req: REQ-016].,unchanged,
+Step 2: the task is still processing or has completed (not cancelled)",P2,R-115,With a task processing (spec agent v1 TC-VE2-067) [Req: REQ-016].,unchanged,
 TC-143,Recent task,Recent task open with a processing card,"1. Wait on Recent task until the task completes
 2. Tap 「View」 on its card
 3. Tap ‹ on the Result
@@ -1068,20 +1068,20 @@ TC-265,Recent task,"1. Signed in with a Pro account (no tier switch on Android) 
 3. A screen recording or stopwatch with timestamps","1. Open the panel with the 00:01 video (whole video selected, defaults kept)
 2. Tap 「Enhance ◆ <credits>」
 3. Start timing when the task's card in Recent task first shows its remaining time
-4. Stay on Recent task and stop timing when the card turns completed with 「View」",The time from step 3 to the end of the last step is 1.5 – 2.5 s (1.5 – 2.5 × the 1 s selection),P3,"R-204, R-111","Not from the spec: company performance standard adopted by user instruction, spec agent TC-VE2-221 [Req: REQ-008]. One full generation.",unchanged,
+4. Stay on Recent task and stop timing when the card turns completed with 「View」",The time from step 3 to the end of the last step is 1.5 – 2.5 s (1.5 – 2.5 × the 1 s selection),P3,"R-204, R-111","Not from the spec: company performance standard adopted by user instruction, spec agent v1 TC-VE2-221 [Req: REQ-008]. One full generation.",unchanged,
 TC-266,Recent task,"1. Signed in with a Pro account (no tier switch on Android) with enough credits
 2. A 00:03.2 720p 30 fps video in the album
 3. A screen recording or stopwatch with timestamps","1. Open the panel with the 00:03.2 video (whole video selected, defaults kept)
 2. Tap 「Enhance ◆ <credits>」
 3. Start timing when the task's card in Recent task first shows its remaining time
 4. Tap ⌂ to go to the Launcher
-5. Stop timing when the completion banner 「Good news! Your AI Video Enhance task has been completed. Tap here to view your results.」 appears",The time from step 3 to the end of the last step is 4.8 – 8 s (1.5 – 2.5 × the 3.2 s selection),P3,"R-204, R-111","Not from the spec: company performance standard adopted by user instruction, spec agent TC-VE2-222 [Req: REQ-008]. One full generation.",unchanged,
+5. Stop timing when the completion banner 「Good news! Your AI Video Enhance task has been completed. Tap here to view your results.」 appears",The time from step 3 to the end of the last step is 4.8 – 8 s (1.5 – 2.5 × the 3.2 s selection),P3,"R-204, R-111","Not from the spec: company performance standard adopted by user instruction, spec agent v1 TC-VE2-222 [Req: REQ-008]. One full generation.",unchanged,
 TC-267,Recent task,"1. Signed in with a Pro account (no tier switch on Android) with enough credits
 2. A 00:30 720p 30 fps video in the album
 3. A screen recording or stopwatch with timestamps","1. Open the panel with the 00:30 video (whole video selected, defaults kept)
 2. Tap 「Enhance ◆ <credits>」
 3. Start timing when the task's card in Recent task first shows its remaining time
-4. Stop timing at whichever is seen first: the card turning completed or a completion banner or notification",The time from step 3 to the end of the last step is 45 – 75 s (1.5 – 2.5 × the 30 s selection),P3,"R-204, R-111","Not from the spec: company performance standard adopted by user instruction, spec agent TC-VE2-223 [Req: REQ-008]. One full generation.",unchanged,
+4. Stop timing at whichever is seen first: the card turning completed or a completion banner or notification",The time from step 3 to the end of the last step is 45 – 75 s (1.5 – 2.5 × the 30 s selection),P3,"R-204, R-111","Not from the spec: company performance standard adopted by user instruction, spec agent v1 TC-VE2-223 [Req: REQ-008]. One full generation.",unchanged,
 TC-144,Recent task,Recent task open with a completed task,Tap 「Manage」,"A page to manage the stored tasks opens (select, download or delete them)",P3,R-116,Q-8: the spec does not say what Manage opens; record what it does.,unchanged,
 TC-268,Recent task,"1. A completed Video Enhance task in Recent task that finished at least 2 days ago (the longest wait the run allows)
 2. Note its date and name","1. Close PowerDirector from Recents (swipe it away)
@@ -1089,7 +1089,7 @@ TC-268,Recent task,"1. A completed Video Enhance task in Recent task that finish
 3. Read the notice
 4. Tap 「View」 on the noted task's card","Step 2 lists the noted task as completed with its date and name
 Step 3 reads 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」
-Step 4 opens its Result and the video plays",P3,"R-198, R-110","Spec agent TC-VE2-077 [Req: REQ-008]. The one-year limit itself (R-117) is confirmed with RD, not in a run; record the task's age when run.",unchanged,
+Step 4 opens its Result and the video plays",P3,"R-198, R-110","Spec agent v1 TC-VE2-077 [Req: REQ-008]. The one-year limit itself (R-117) is confirmed with RD, not in a run; record the task's age when run.",unchanged,
 TC-150,Result,A completed task's Result open (TC-143),"1. Tap play
 2. Tap the same button again (pause)
 3. Wait 3 s
@@ -1098,12 +1098,12 @@ TC-150,Result,A completed task's Result open (TC-143),"1. Tap play
 Step 1 plays the result
 Step 2 pauses it and the time and the frame stay the same through step 3
 Step 4: the time and the frame follow the slider later
-Step 5: the time and the frame follow it back earlier",P1,"R-120, R-201","PM 「Edit More」 is older (D3 [衝突]: 「Enhance More」). Pause: spec agent TC-VE2-168 (generic player rule, not in the Design) [Req: REQ-008].",unchanged,
+Step 5: the time and the frame follow it back earlier",P1,"R-120, R-201","PM 「Edit More」 is older (D3 [衝突]: 「Enhance More」). Pause: spec agent v1 TC-VE2-168 (generic player rule, not in the Design) [Req: REQ-008].",unchanged,
 TC-151,Result,Result open,"1. Tap 「Original」
 2. Drag the slider to 00:02 and pause
 3. Tap 「Result」
 4. Drag the slider to 00:02 and pause","「Original」 shows the source video, 「Result」 the enhanced one
-The two frames at 00:02 differ visibly (the Result sharper or cleaner)",P2,R-121,Same-moment frames (spec agent TC-VE2-166) [Req: REQ-016].,unchanged,
+The two frames at 00:02 differ visibly (the Result sharper or cleaner)",P2,R-121,Same-moment frames (spec agent v1 TC-VE2-166) [Req: REQ-016].,unchanged,
 TC-152,Result,"Result of the TC-110 task open (01:30 1080p 30 fps source; Standard, Natural, 30fps, 1080p)","1. Tap 「Save Result」
 2. Read the saved file's resolution and frame rate (the gallery's Details, or the file pulled with adb and read with ffprobe on the computer)
 3. Open a new project in PowerDirector and its media picker on 「All」
@@ -1111,7 +1111,7 @@ TC-152,Result,"Result of the TC-110 task open (01:30 1080p 30 fps source; Standa
 5. Play the timeline","The toast 「Saved to your device」 appears within 10 s
 The enhanced video is a new file in the phone gallery (Google Photos / Files › Movies or DCIM), 01:30 long, 1920 × 1080 and 30 fps (the values chosen on the panel), and the source video is still there unchanged
 The media picker lists it under 「All」
-It is added to the timeline and plays there",P1,"R-122, R-194",Toast copy is PM D3 [建議]. Steps 3–5: colleague feedback item 14 via the spec agent's TC-VE2-236 [Req: REQ-008]. The default values of a 1080p source; every combination of the four settings is generated in the Setting combinations rows (REQ-008).,unchanged,
+It is added to the timeline and plays there",P1,"R-122, R-194",Toast copy is PM D3 [建議]. Steps 3–5: colleague feedback item 14 via the spec agent v1's TC-VE2-236 [Req: REQ-008]. The default values of a 1080p source; every combination of the four settings is generated in the Setting combinations rows (REQ-008).,unchanged,
 TC-153,Result,Result of a task started from Add Media open,Tap 「Add to Timeline」,"A new project opens with the enhanced video on its timeline
 No existing project is changed and the source video in the album is unchanged",P1,"R-123, R-126",,unchanged,
 TC-314,Result,"1. Signed in with a Pro account (no tier switch on Android)
@@ -1121,7 +1121,7 @@ TC-314,Result,"1. Signed in with a Pro account (no tier switch on Android)
 3. Wait until the task completes and tap 「View」
 4. Tap 「Add to Timeline」
 5. Go back to the project list and open the saved project","Step 4: a new project opens with the enhanced video on its timeline
-Step 5: the saved project still holds its original clip at the same position and length (not the enhanced one)",P2,"R-123, R-126",A project that already uses the source (spec agent TC-VE2-065) [Req: REQ-016]. Q-11 (the Timeline entry's replace) does not apply: this task starts from Add Media. One full generation.,unchanged,
+Step 5: the saved project still holds its original clip at the same position and length (not the enhanced one)",P2,"R-123, R-126",A project that already uses the source (spec agent v1 TC-VE2-065) [Req: REQ-016]. Q-11 (the Timeline entry's replace) does not apply: this task starts from Add Media. One full generation.,unchanged,
 TC-154,Result,Result open,Tap 「Enhance More」,Add Media opens for the next video,P2,R-124,,unchanged,
 TC-155,Result,Result open from a Recent task card,Tap ‹ on the Result page,Recent task is shown again,P3,R-125,Q-9: no arrow; the previous page is the assumption.,unchanged,
 TC-223,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 4 credits
@@ -1146,7 +1146,7 @@ The task completes and its Result plays
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_720p_30fps); spec agent TC-VE2-185 (generate) and TC-VE2-114 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_720p_30fps); spec agent v1 TC-VE2-185 (generate) and TC-VE2-114 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits.",unchanged,
 TC-225,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 8 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1169,7 +1169,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_1080p_30fps); spec agent TC-VE2-186 (generate) and TC-VE2-115 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent TC-VE2-186 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_1080p_30fps); spec agent v1 TC-VE2-186 (generate) and TC-VE2-115 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent v1 TC-VE2-186 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-224,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 12 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1192,7 +1192,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 12 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 3 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_4k_30fps); spec agent TC-VE2-187 (generate) and TC-VE2-116 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 12 credits. Processing time: spec agent TC-VE2-187 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 12 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=30fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 3 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_4k_30fps); spec agent v1 TC-VE2-187 (generate) and TC-VE2-116 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 12 credits. Processing time: spec agent v1 TC-VE2-187 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-226,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 4 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1215,7 +1215,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_720p_60fps); spec agent TC-VE2-188 (generate) and TC-VE2-117 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent TC-VE2-188 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_720p_60fps); spec agent v1 TC-VE2-188 (generate) and TC-VE2-117 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent v1 TC-VE2-188 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-221,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 8 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1239,7 +1239,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_1080p_60fps); spec agent TC-VE2-189 (generate) and TC-VE2-118 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent TC-VE2-189 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_1080p_60fps); spec agent v1 TC-VE2-189 (generate) and TC-VE2-118 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent v1 TC-VE2-189 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-227,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 24 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1263,7 +1263,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 24 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 6 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_4k_60fps); spec agent TC-VE2-190 (generate) and TC-VE2-119 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 24 credits. Processing time: spec agent TC-VE2-190 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 24 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=60fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 6 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_4k_60fps); spec agent v1 TC-VE2-190 (generate) and TC-VE2-119 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 24 credits. Processing time: spec agent v1 TC-VE2-190 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-228,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 4 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1286,7 +1286,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_720p_120fps); spec agent TC-VE2-191 (generate) and TC-VE2-120 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent TC-VE2-191 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_720p_120fps); spec agent v1 TC-VE2-191 (generate) and TC-VE2-120 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent v1 TC-VE2-191 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-222,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 8 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1310,7 +1310,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_1080p_120fps); spec agent TC-VE2-192 (generate) and TC-VE2-121 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent TC-VE2-192 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_1080p_120fps); spec agent v1 TC-VE2-192 (generate) and TC-VE2-121 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent v1 TC-VE2-192 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-229,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 32 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1334,7 +1334,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_4k_120fps); spec agent TC-VE2-193 (generate) and TC-VE2-122 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits. Processing time: spec agent TC-VE2-193 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Natural · fps=120fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_natural_4k_120fps); spec agent v1 TC-VE2-193 (generate) and TC-VE2-122 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits. Processing time: spec agent v1 TC-VE2-193 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-230,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 4 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1357,7 +1357,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_720p_30fps); spec agent TC-VE2-194 (generate) and TC-VE2-123 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent TC-VE2-194 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_720p_30fps); spec agent v1 TC-VE2-194 (generate) and TC-VE2-123 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent v1 TC-VE2-194 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-220,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 8 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1381,7 +1381,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_1080p_30fps); spec agent TC-VE2-195 (generate) and TC-VE2-124 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent TC-VE2-195 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_1080p_30fps); spec agent v1 TC-VE2-195 (generate) and TC-VE2-124 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent v1 TC-VE2-195 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-231,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 12 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1405,7 +1405,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 12 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 3 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_4k_30fps); spec agent TC-VE2-196 (generate) and TC-VE2-125 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 12 credits. Processing time: spec agent TC-VE2-196 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 12 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=30fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 3 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_4k_30fps); spec agent v1 TC-VE2-196 (generate) and TC-VE2-125 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 12 credits. Processing time: spec agent v1 TC-VE2-196 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-232,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 4 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1429,7 +1429,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_720p_60fps); spec agent TC-VE2-197 (generate) and TC-VE2-126 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent TC-VE2-197 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_720p_60fps); spec agent v1 TC-VE2-197 (generate) and TC-VE2-126 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent v1 TC-VE2-197 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-233,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 8 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1454,7 +1454,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_1080p_60fps); spec agent TC-VE2-198 (generate) and TC-VE2-127 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent TC-VE2-198 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_1080p_60fps); spec agent v1 TC-VE2-198 (generate) and TC-VE2-127 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent v1 TC-VE2-198 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-234,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 24 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1479,7 +1479,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 24 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 6 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_4k_60fps); spec agent TC-VE2-199 (generate) and TC-VE2-128 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 24 credits. Processing time: spec agent TC-VE2-199 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 24 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=60fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 6 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_4k_60fps); spec agent v1 TC-VE2-199 (generate) and TC-VE2-128 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 24 credits. Processing time: spec agent v1 TC-VE2-199 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-235,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 4 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1503,7 +1503,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_720p_120fps); spec agent TC-VE2-200 (generate) and TC-VE2-129 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent TC-VE2-200 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 4 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 1 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_720p_120fps); spec agent v1 TC-VE2-200 (generate) and TC-VE2-129 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 4 credits. Processing time: spec agent v1 TC-VE2-200 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-236,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 8 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1528,7 +1528,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_1080p_120fps); spec agent TC-VE2-201 (generate) and TC-VE2-130 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent TC-VE2-201 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_1080p_120fps); spec agent v1 TC-VE2-201 (generate) and TC-VE2-130 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent v1 TC-VE2-201 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-237,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 32 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1553,7 +1553,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks enhanced over 「Original」 (「Great quality」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_4k_120fps); spec agent TC-VE2-202 (generate) and TC-VE2-131 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits. Processing time: spec agent TC-VE2-202 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Standard · Enhancement style=Sharp · fps=120fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_std_hd_4k_120fps); spec agent v1 TC-VE2-202 (generate) and TC-VE2-131 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits. Processing time: spec agent v1 TC-VE2-202 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-238,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 8 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1576,7 +1576,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_720p_30fps); spec agent TC-VE2-203 (generate) and TC-VE2-132 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent TC-VE2-203 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_720p_30fps); spec agent v1 TC-VE2-203 (generate) and TC-VE2-132 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits. Processing time: spec agent v1 TC-VE2-203 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-219,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 16 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1600,7 +1600,7 @@ The task completes in 4.8 – 8 s from the card's first remaining time (1.5 – 
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 4 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_1080p_30fps); spec agent TC-VE2-204 (generate) and TC-VE2-133 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 16 credits. Processing time: spec agent TC-VE2-204 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203, R-204","Combination Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 4 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_1080p_30fps); spec agent v1 TC-VE2-204 (generate) and TC-VE2-133 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 16 credits. Processing time: spec agent v1 TC-VE2-204 (company performance standard, not in the spec) [Req: REQ-016].",unchanged,
 TC-239,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 48 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1624,7 +1624,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 48 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 12 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_4k_30fps); spec agent TC-VE2-205 (generate) and TC-VE2-134 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 48 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 48 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=30fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 12 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_4k_30fps); spec agent v1 TC-VE2-205 (generate) and TC-VE2-134 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 48 credits.",unchanged,
 TC-240,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 16 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1648,7 +1648,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 4 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_720p_60fps); spec agent TC-VE2-206 (generate) and TC-VE2-135 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 16 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 4 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_720p_60fps); spec agent v1 TC-VE2-206 (generate) and TC-VE2-135 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 16 credits.",unchanged,
 TC-241,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 32 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1673,7 +1673,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_1080p_60fps); spec agent TC-VE2-207 (generate) and TC-VE2-136 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_1080p_60fps); spec agent v1 TC-VE2-207 (generate) and TC-VE2-136 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits.",unchanged,
 TC-242,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 96 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1698,7 +1698,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 96 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 24 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_4k_60fps); spec agent TC-VE2-208 (generate) and TC-VE2-137 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 96 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 96 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=60fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 24 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_4k_60fps); spec agent v1 TC-VE2-208 (generate) and TC-VE2-137 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 96 credits.",unchanged,
 TC-243,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 32 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1722,7 +1722,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_720p_120fps); spec agent TC-VE2-209 (generate) and TC-VE2-138 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_720p_120fps); spec agent v1 TC-VE2-209 (generate) and TC-VE2-138 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits.",unchanged,
 TC-244,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 64 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1747,7 +1747,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 64 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 16 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_1080p_120fps); spec agent TC-VE2-210 (generate) and TC-VE2-139 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 64 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 64 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 16 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_1080p_120fps); spec agent v1 TC-VE2-210 (generate) and TC-VE2-139 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 64 credits.",unchanged,
 TC-245,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 192 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1772,7 +1772,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and with a lighter, realistic enhancement (「Lighter enhancement with fewer artifacts, for a more realistic look」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 192 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 48 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_4k_120fps); spec agent TC-VE2-211 (generate) and TC-VE2-140 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 192 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 192 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Natural · fps=120fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 48 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_natural_4k_120fps); spec agent v1 TC-VE2-211 (generate) and TC-VE2-140 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 192 credits.",unchanged,
 TC-246,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 8 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1796,7 +1796,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_720p_30fps); spec agent TC-VE2-212 (generate) and TC-VE2-141 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 8 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 2 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_720p_30fps); spec agent v1 TC-VE2-212 (generate) and TC-VE2-141 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 8 credits.",unchanged,
 TC-247,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 16 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1821,7 +1821,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 4 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_1080p_30fps); spec agent TC-VE2-213 (generate) and TC-VE2-142 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 16 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 4 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_1080p_30fps); spec agent v1 TC-VE2-213 (generate) and TC-VE2-142 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 16 credits.",unchanged,
 TC-248,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 48 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1846,7 +1846,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 30 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 48 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 12 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_4k_30fps); spec agent TC-VE2-214 (generate) and TC-VE2-143 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 48 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 48 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=30fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 12 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_4k_30fps); spec agent v1 TC-VE2-214 (generate) and TC-VE2-143 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 48 credits.",unchanged,
 TC-249,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 16 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1871,7 +1871,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 4 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_720p_60fps); spec agent TC-VE2-215 (generate) and TC-VE2-144 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 16 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 16 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 4 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_720p_60fps); spec agent v1 TC-VE2-215 (generate) and TC-VE2-144 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 16 credits.",unchanged,
 TC-250,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 32 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1897,7 +1897,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_1080p_60fps); spec agent TC-VE2-216 (generate) and TC-VE2-145 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_1080p_60fps); spec agent v1 TC-VE2-216 (generate) and TC-VE2-145 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits.",unchanged,
 TC-251,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 96 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1923,7 +1923,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 60 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 96 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 24 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_4k_60fps); spec agent TC-VE2-217 (generate) and TC-VE2-146 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 96 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 96 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=60fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 24 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_4k_60fps); spec agent v1 TC-VE2-217 (generate) and TC-VE2-146 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 96 credits.",unchanged,
 TC-252,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 32 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1948,7 +1948,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1280 × 720 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_720p_120fps); spec agent TC-VE2-218 (generate) and TC-VE2-147 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 32 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=720p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 8 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_720p_120fps); spec agent v1 TC-VE2-218 (generate) and TC-VE2-147 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 32 credits.",unchanged,
 TC-253,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 64 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -1974,7 +1974,7 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 1920 × 1080 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 64 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 16 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_1080p_120fps); spec agent TC-VE2-219 (generate) and TC-VE2-148 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 64 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 64 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=1080p (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 16 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_1080p_120fps); spec agent v1 TC-VE2-219 (generate) and TC-VE2-148 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 64 credits.",unchanged,
 TC-254,Setting combinations,"1. Signed in with a Pro account (no tier switch on Android) with at least 192 credits
 2. A 00:03.2 (3.2 s) 720p 30 fps landscape video in the album (made for the test, the same file for every combination row)
 3. Note the balance and the newest entry of the credit history","1. Open the panel with the 3.2 s video (whole video selected)
@@ -2000,21 +2000,21 @@ The task completes and its Result plays
 「Result」 looks more detailed than a Standard result (「Maximum detail」) and sharper and clearer (「Moderate enhancement for a sharp, clear image」)
 「Save Result」 shows 「Saved to your device」
 The saved video is 3.2 s long, 3840 × 2160 and 120 fps
-The credit history's newest entry is one debit 「AI Video Enhance」 of 192 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 48 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_4k_120fps); spec agent TC-VE2-220 (generate) and TC-VE2-149 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 192 credits.",unchanged,
+The credit history's newest entry is one debit 「AI Video Enhance」 of 192 credits",P1,"R-194, R-195, R-060, R-063, R-065, R-062, R-061, R-089, R-122, R-203","Combination Mode=Professional · Enhancement style=Sharp · fps=120fps · Resolution=4K (`### Combinations`, analysis pass 10) [Req: REQ-008]. Rate 48 credits/s from the ECL rate table (form 22061491221, action genvideo_1_sec_byteplus_pro_hd_4k_120fps); spec agent v1 TC-VE2-220 (generate) and TC-VE2-149 (price display). Credit numbers are binding. A chip drawn disabled for this combination (Q-6) is recorded Blocked --as question. One full generation of 192 credits.",unchanged,
 TC-160,Timeline entry,"1. Signed in with a Pro account (no tier switch on Android)
 2. A project with a 05:00 clip
 3. Panel opened on it from the clip toolbar","1. Tap 「Professional」
 2. Drag the right handle left until 「Selected Length」 reads 「02:20」
 3. Tap 「Professional」","Step 1: 「Professional」 looks normal
 Step 1: the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 shows for about 3 s, the Mode stays Standard and the selection stays 05:00
-Step 3 switches to 「Professional」 with no toast and the selection stays 02:20",P2,"R-057, R-052, R-053",Q-10: draft B1-1 ⑦ disables the chip with 「Professional mode supports clips up to 2m 30s. Split the clip to use it.」; check on device and decide with the user. The spec agent's TC-VE2-269 quotes PM 9/29's toast; the Design copy is newer.,unchanged,
+Step 3 switches to 「Professional」 with no toast and the selection stays 02:20",P2,"R-057, R-052, R-053",Q-10: draft B1-1 ⑦ disables the chip with 「Professional mode supports clips up to 2m 30s. Split the clip to use it.」; check on device and decide with the user. The spec agent v1's TC-VE2-269 quotes PM 9/29's toast; the Design copy is newer.,unchanged,
 TC-276,Timeline entry,"1. Signed in with a Pro account (no tier switch on Android)
 2. A project with a 06:00 clip (ve-0600-1080p30)
 3. Panel opened on it from the clip toolbar","1. Trim the selection to 00:30–05:30 (「05:00」)
 2. Tap 「Professional」
 3. Drag the right handle left to 02:50 (「02:20」)
 4. Tap 「Professional」","Step 2: the toast 「Professional supports clips up to 2:30. Shorten your selection to switch.」 for about 3 s, the Mode stays 「Standard」 and the selection keeps 00:30–05:30
-Step 4: 「Professional」 with no toast and the selection keeps 00:30–02:50",P3,"R-057, R-052, R-053",A Timeline clip whose selection starts after 00:00 (spec agent TC-VE2-269) [Req: REQ-016]. Q-10 as in TC-160. Needs ve-0600-1080p30.,unchanged,
+Step 4: 「Professional」 with no toast and the selection keeps 00:30–02:50",P3,"R-057, R-052, R-053",A Timeline clip whose selection starts after 00:00 (spec agent v1 TC-VE2-269) [Req: REQ-016]. Q-10 as in TC-160. Needs ve-0600-1080p30.,unchanged,
 TC-161,Timeline entry,"1. Signed in with a Pro account (no tier switch on Android)
 2. A project with a 10:00 clip","1. Tap the clip
 2. Tap 「AI Video Enhance」 in the clip toolbar","The panel does not open
@@ -2025,20 +2025,20 @@ TC-162,Timeline entry,"1. Signed in with a Pro account (no tier switch on Androi
 2. Stay in the editor until the task completes","The upload dialog and the Recent task flow are those of the main flow
 When the task completes the clip on the timeline is replaced by the result (same position) and 「Applied Video Enhance」 is shown
 The transitions at both ends of the clip are still there
-The clip's sound and the music track play as before",P2,"R-131, R-130","PM-only: no Design frame yet (pm-timeline 397:1888; form of the notice TBD, D4 proposes a 3 s toast 「Video Enhance applied」). Q-11: the Design note says results never replace the original clip. Transitions and audio kept: PM D4 [建議] 「位置、轉場、音訊保留」 (spec agent TC-VE2-298) [Req: REQ-021].",unchanged,
+The clip's sound and the music track play as before",P2,"R-131, R-130","PM-only: no Design frame yet (pm-timeline 397:1888; form of the notice TBD, D4 proposes a 3 s toast 「Video Enhance applied」). Q-11: the Design note says results never replace the original clip. Transitions and audio kept: PM D4 [建議] 「位置、轉場、音訊保留」 (spec agent v1 TC-VE2-298) [Req: REQ-021].",unchanged,
 TC-163,Timeline entry,"Panel opened from the clip toolbar, nothing running",Tap ‹ in the panel's top bar,The editor is back with the project and the clip unchanged,P2,R-133,,unchanged,
 TC-164,Timeline entry,A Timeline task processing (TC-162 setup),"1. Delete the clip from the timeline
 2. Wait until the task completes","Nothing is pasted into the project
 The result is in Recent task",P3,R-132,PM D4 [建議] (Gap 10).,unchanged,
 TC-318,Timeline entry,A Timeline task processing (TC-162 setup),"1. Trim 5 s off the end of the clip on the timeline
 2. Wait until the task completes","Nothing is pasted into the project: the trimmed clip stays as it is
-The result is in Recent task",P3,R-132,Twin of TC-164 for a modified clip (spec agent TC-VE2-300) [Req: REQ-021]. PM D4 [建議] (proposal): a difference is a PM question. PM-only: no Design frame yet (Q-11). Spends one 00:30 task.,unchanged,
+The result is in Recent task",P3,R-132,Twin of TC-164 for a modified clip (spec agent v1 TC-VE2-300) [Req: REQ-021]. PM D4 [建議] (proposal): a difference is a PM question. PM-only: no Design frame yet (Q-11). Spends one 00:30 task.,unchanged,
 TC-319,Timeline entry,A Timeline task processing (TC-162 setup),"1. Leave the editor to the Launcher (the project closes)
 2. Wait until the task completes
 3. Open the project again","Step 3: nothing was pasted into the project: the original clip is still there
-The result is in Recent task",P3,R-132,Twin of TC-164 for a closed project (spec agent TC-VE2-301) [Req: REQ-021]. PM D4 [建議] (proposal): a difference is a PM question. PM-only: no Design frame yet (Q-11). Spends one 00:30 task.,unchanged,
+The result is in Recent task",P3,R-132,Twin of TC-164 for a closed project (spec agent v1 TC-VE2-301) [Req: REQ-021]. PM D4 [建議] (proposal): a difference is a PM question. PM-only: no Design frame yet (Q-11). Spends one 00:30 task.,unchanged,
 TC-165,Timeline entry,Result of a task started from the Timeline open,Tap 「Add to Timeline」,The original project opens (no new project is made),P3,R-134,PM D4 [建議]; conflicts with the Design 「Add to Timeline → 開新 timeline」 (Q-11).,unchanged,
-TC-170,Failure and refund,A Video Enhance task that failed on the server,Open Recent task,The failed task's card shows an 「Error」 thumbnail and 「View Details」 (no Retry),P1,R-140,"Parked: needs a failure fixture (no fault switch for Video Enhance is known; ask RD). One way the spec agent uses (TC-VE2-173, [Req: REQ-008]): one task on a video that content moderation refuses (an NSFW test album), a single attempt.",unchanged,
+TC-170,Failure and refund,A Video Enhance task that failed on the server,Open Recent task,The failed task's card shows an 「Error」 thumbnail and 「View Details」 (no Retry),P1,R-140,"Parked: needs a failure fixture (no fault switch for Video Enhance is known; ask RD). One way the spec agent v1 uses (TC-VE2-173, [Req: REQ-008]): one task on a video that content moderation refuses (an NSFW test album), a single attempt.",unchanged,
 TC-171,Failure and refund,A failed card in Recent task (TC-170),"1. Tap 「View Details」
 2. Tap 「OK」","Step 1 shows 「An Error Has Occurred」 / 「Credits have been refunded.」 / 「The server may be busy. Please try again later or use a different video.」 with 「OK」
 Step 2 closes it and Recent task stays",P1,"R-141, R-191",Parked with TC-170. Walks the Design arrow 3393-18071 (Recent 「View Details」 → the dialog).,unchanged,
@@ -2064,7 +2064,7 @@ TC-210,System back,The 「An Error Has Occurred」 dialog showing,Press system B
 TC-211,System back,The 「Turn on notifications」 dialog showing (TC-118 setup),Press system Back,The dialog closes like 「Later」,P3,"R-095, R-190",Q-20 (assumption). PM-only screen.,unchanged,
 TC-212,System back,Full-screen preview open from the panel,Press system Back,The full-screen preview closes and the panel is back unchanged,P3,"R-027, R-190",,unchanged,
 TC-213,System back,"Panel opened from the clip toolbar, nothing running",Press system Back,The editor is back with the project unchanged (same as ‹),P2,"R-133, R-190",,unchanged,
-TC-321,MUI,"1. The APK of the build under test in `~/.casebook/android/apks/<build>/` (the one installed for the run)
+TC-321,MUI,"1. The APK of the build under test in `~/.spec-agent-v2/android/apks/<build>/` (the one installed for the run)
 2. `mui.json` names the feature's string prefixes (`android_prefixes`)","1. Run `node scripts/mui-strings.ts pdr/video-enhance --apk <build dir> --out <run dir>/mui`
 2. Read every string of `mui-strings.json` in each language against its English","1. Each of the 26 languages (CHT, CHS, JPN, ESP, KOR, DEU, FRA, ITA, RUS, PTB, NLD, IND, THA, MAY, HIN, ESM, ARA, VIT, PLK, TRK, FAR, HEB, SVE, DAN, NOR, UKR) has its own text for every string of the feature: none shows the English default or another locale's text
 2. No string is left identical to English, except names and units (「fps」, 「1080p」, product names)

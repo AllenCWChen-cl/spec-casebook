@@ -98,8 +98,24 @@ Sign-In API on the original-signed APK.
 
 ## KP-164 Add Media has a Getty 「Premium」 tab on 2611301
 - kind: fact · platform: android · use: analysis, run · tags: add-media, stock, getty, iap
-- source: Video Enhance Android run 2026-12-01-r5-full O-2, TC-255 (scope: seen in Video Enhance's Add Media, the app's shared picker) · verified: 16.9.0 build 2611301 (2026-12-01)
+- source: Video Enhance Android run 2026-12-01-r5-full O-2, TC-255 (scope: seen in Video Enhance's Add Media, the app's shared picker); Reel Creator Opus Android run 2026-12-04-r1-full R1-b TC-024 (Reel Creator's Add Media Video and Photo tabs, inbox I-059); Reel Creator AI Transition Android run 2026-12-04-r1-full O-4 (R1-b, TC-051, zh-Hant tabs) · verified: 17.0.0 build 2612041 (2026-12-07)
 
 Add Media's provider tabs gained a separate 「Premium」 tab (`pickerGettyPro`) after gettyimages | iStock; 2611251 had
-none. Its clips open the 「Get Getty Images Premium Stock Media」 offer (Yearly NT$1,350.00, Monthly NT$160.00; store
+none. The tabs follow the app language: in zh-Hant a 「Pro」 badge over gettyimages, then iStock and 「Pexels」 (2612041). Its clips open the 「Get Getty Images Premium Stock Media」 offer (Yearly NT$1,350.00, Monthly NT$160.00; store
 prices, never asserted).
+
+## KP-187 Swipes on the Samsung SM-A5560 must be long
+- kind: quirk · platform: android · use: run · tags: device, samsung, swipe, gestures
+- source: user, chat 2026-12-04 (Reel Creator Opus R1-a, inbox I-058) · verified: 17.0.0 build 2612041 (2026-12-04)
+
+Short swipes do not move the screen. Switch templates vertically with about y=1900 → 400 mid-screen and swipe a theme
+row sideways with about x=950 → 100 on the row (`fingerdrag` or a long drag); screenshot after each swipe to confirm it
+moved.
+
+## KP-188 Counting toasts in the Samsung's logcat
+- kind: howto · platform: android · use: run · tags: device, samsung, logs, toast
+- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-030 (inbox I-059) · verified: 17.0.0 build 2612041 (2026-12-04)
+
+On the SM-A5560 the system logs every toast as `I Toast   : show: caller = …` followed by a `show: contextDispId …`
+line, without the toast's text: count the `show: caller` lines in a case's log slice to prove a toast did or did not
+show, and read its words on screen.

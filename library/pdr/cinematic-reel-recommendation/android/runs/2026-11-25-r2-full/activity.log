@@ -398,7 +398,7 @@
 2026-11-25T06:56:39.093Z id btn_cine_story_photo_tips_got_it
 2026-11-25T06:57:48.539Z texts 
 2026-11-25T06:57:49.193Z case TC-023
-2026-11-25T06:57:49.329Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T06:57:49.329Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T06:57:49.330Z els tv_
 2026-11-25T06:57:49.686Z shot TC-023-card1
 2026-11-25T06:57:50.841Z drag 800 1000 250 1000
@@ -432,7 +432,7 @@
 2026-11-25T06:58:36.348Z do tap 669 1184 ;; wait 4
 2026-11-25T06:58:36.350Z tap 669 1184
 2026-11-25T06:58:36.579Z wait 4
-2026-11-25T06:58:40.808Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T06:58:40.808Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T06:58:40.810Z els tv_
 2026-11-25T06:58:41.246Z shot TC-024-card1
 2026-11-25T06:58:43.627Z drag 800 1000 250 1000
@@ -455,7 +455,7 @@
 2026-11-25T06:58:57.450Z wait 1
 2026-11-25T06:58:58.495Z els tv_
 2026-11-25T06:58:58.738Z shot TC-024-card6
-2026-11-25T06:59:00.688Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T06:59:00.688Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T06:59:00.690Z case TC-017
 2026-11-25T06:59:00.692Z drag 250 1000 800 1000
 2026-11-25T06:59:01.424Z drag 250 1000 800 1000
@@ -540,7 +540,7 @@
 2026-11-25T06:59:54.794Z els tv_title
 2026-11-25T06:59:54.971Z shot TC-017-closed6
 2026-11-25T07:00:36.037Z case TC-024
-2026-11-25T07:00:36.172Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:00:36.172Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:00:36.174Z case TC-017
 2026-11-25T07:00:36.176Z drag 250 1000 800 1000
 2026-11-25T07:00:36.892Z drag 250 1000 800 1000
@@ -642,7 +642,7 @@
 2026-11-25T07:02:16.945Z do tap 669 1184 ;; wait 4
 2026-11-25T07:02:16.946Z tap 669 1184
 2026-11-25T07:02:17.075Z wait 4
-2026-11-25T07:02:21.327Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:02:21.327Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:02:21.328Z els tv_
 2026-11-25T07:02:21.633Z shot TC-025-card1
 2026-11-25T07:02:23.334Z drag 800 1000 250 1000
@@ -665,7 +665,7 @@
 2026-11-25T07:02:36.947Z wait 1
 2026-11-25T07:02:37.988Z els tv_
 2026-11-25T07:02:38.459Z shot TC-025-card6
-2026-11-25T07:02:40.379Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:02:40.379Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:02:40.381Z case TC-026
 2026-11-25T07:02:40.384Z drag 250 1000 800 1000
 2026-11-25T07:02:41.103Z drag 250 1000 800 1000
@@ -767,7 +767,7 @@
 2026-11-25T07:04:20.895Z do tap 669 1184 ;; wait 4
 2026-11-25T07:04:20.897Z tap 669 1184
 2026-11-25T07:04:21.027Z wait 4
-2026-11-25T07:04:25.252Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:04:25.252Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:04:25.254Z els tv_
 2026-11-25T07:04:25.569Z shot TC-027-card1
 2026-11-25T07:04:26.908Z drag 800 1000 250 1000
@@ -790,7 +790,7 @@
 2026-11-25T07:04:40.063Z wait 1
 2026-11-25T07:04:41.088Z els tv_
 2026-11-25T07:04:41.260Z shot TC-027-card6
-2026-11-25T07:04:43.214Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:04:43.214Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:04:43.215Z case TC-018
 2026-11-25T07:04:43.218Z drag 250 1000 800 1000
 2026-11-25T07:04:43.930Z drag 250 1000 800 1000
@@ -892,7 +892,7 @@
 2026-11-25T07:06:15.439Z do tap 669 1184 ;; wait 4
 2026-11-25T07:06:15.440Z tap 669 1184
 2026-11-25T07:06:15.546Z wait 4
-2026-11-25T07:06:19.763Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:06:19.763Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:06:19.765Z els tv_
 2026-11-25T07:06:19.906Z shot TC-028-card1
 2026-11-25T07:06:22.552Z drag 800 1000 250 1000
@@ -915,7 +915,7 @@
 2026-11-25T07:06:39.508Z wait 1
 2026-11-25T07:06:40.527Z els tv_
 2026-11-25T07:06:40.688Z shot TC-028-card6
-2026-11-25T07:06:43.423Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:06:43.423Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:06:43.424Z case TC-029
 2026-11-25T07:06:43.427Z drag 250 1000 800 1000
 2026-11-25T07:06:44.162Z drag 250 1000 800 1000
@@ -1017,7 +1017,7 @@
 2026-11-25T07:08:19.315Z do tap 669 1184 ;; wait 4
 2026-11-25T07:08:19.317Z tap 669 1184
 2026-11-25T07:08:19.417Z wait 4
-2026-11-25T07:08:23.636Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:08:23.636Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:08:23.638Z els tv_
 2026-11-25T07:08:23.922Z shot TC-030-card1
 2026-11-25T07:08:26.040Z drag 800 1000 250 1000
@@ -1040,7 +1040,7 @@
 2026-11-25T07:08:45.791Z wait 1
 2026-11-25T07:08:46.811Z els tv_
 2026-11-25T07:08:47.406Z shot TC-030-card6
-2026-11-25T07:08:49.409Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:08:49.409Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:08:49.411Z case TC-031
 2026-11-25T07:08:49.414Z drag 250 1000 800 1000
 2026-11-25T07:08:50.177Z drag 250 1000 800 1000
@@ -1142,7 +1142,7 @@
 2026-11-25T07:10:29.281Z do tap 669 1184 ;; wait 4
 2026-11-25T07:10:29.282Z tap 669 1184
 2026-11-25T07:10:29.404Z wait 4
-2026-11-25T07:10:33.628Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:10:33.628Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:10:33.630Z els tv_
 2026-11-25T07:10:33.878Z shot TC-032-card1
 2026-11-25T07:10:36.200Z drag 800 1000 250 1000
@@ -1165,7 +1165,7 @@
 2026-11-25T07:10:52.081Z wait 1
 2026-11-25T07:10:53.112Z els tv_
 2026-11-25T07:10:53.419Z shot TC-032-card6
-2026-11-25T07:10:55.652Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:10:55.652Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:10:55.654Z case TC-033
 2026-11-25T07:10:55.657Z drag 250 1000 800 1000
 2026-11-25T07:10:56.408Z drag 250 1000 800 1000
@@ -1228,7 +1228,7 @@
 2026-11-25T07:11:45.733Z wait 2
 2026-11-25T07:11:47.961Z texts 
 2026-11-25T07:11:50.888Z case TC-032
-2026-11-25T07:11:51.026Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:11:51.026Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:11:51.029Z case TC-033
 2026-11-25T07:11:51.032Z drag 250 1000 800 1000
 2026-11-25T07:11:51.740Z drag 250 1000 800 1000
@@ -1323,7 +1323,7 @@
 2026-11-25T07:13:03.761Z do drag 800 1000 250 1000 ;; wait 1
 2026-11-25T07:13:03.763Z drag 800 1000 250 1000
 2026-11-25T07:13:04.480Z wait 1
-2026-11-25T07:13:05.711Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:13:05.711Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:13:05.713Z case TC-033
 2026-11-25T07:13:05.716Z drag 250 1000 800 1000
 2026-11-25T07:13:06.434Z drag 250 1000 800 1000
@@ -1437,7 +1437,7 @@
 2026-11-25T07:16:44.860Z do tap 669 1184 ;; wait 4
 2026-11-25T07:16:44.861Z tap 669 1184
 2026-11-25T07:16:45.036Z wait 4
-2026-11-25T07:16:49.279Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:16:49.279Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:16:49.281Z els tv_
 2026-11-25T07:16:49.464Z shot TC-034-card1
 2026-11-25T07:16:51.441Z drag 800 1000 250 1000
@@ -1461,7 +1461,7 @@
 2026-11-25T07:17:09.395Z els tv_
 2026-11-25T07:17:09.583Z shot TC-034-card6
 2026-11-25T07:17:12.158Z els tv_title
-2026-11-25T07:17:12.739Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:17:12.739Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:17:12.741Z case TC-035
 2026-11-25T07:17:12.744Z drag 250 1000 800 1000
 2026-11-25T07:17:13.564Z drag 250 1000 800 1000
@@ -1563,7 +1563,7 @@
 2026-11-25T07:18:51.867Z do tap 669 1184 ;; wait 4
 2026-11-25T07:18:51.868Z tap 669 1184
 2026-11-25T07:18:51.995Z wait 4
-2026-11-25T07:18:56.229Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:18:56.229Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:18:56.231Z els tv_
 2026-11-25T07:18:56.508Z shot TC-036-card1
 2026-11-25T07:18:58.094Z drag 800 1000 250 1000
@@ -1587,7 +1587,7 @@
 2026-11-25T07:19:13.606Z els tv_
 2026-11-25T07:19:13.751Z shot TC-036-card6
 2026-11-25T07:19:15.835Z els tv_title
-2026-11-25T07:19:16.150Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:19:16.150Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:19:16.152Z case TC-037
 2026-11-25T07:19:16.155Z drag 250 1000 800 1000
 2026-11-25T07:19:16.860Z drag 250 1000 800 1000
@@ -1690,7 +1690,7 @@
 2026-11-25T07:20:42.556Z wait 1
 2026-11-25T07:20:43.588Z drag 800 1000 250 1000
 2026-11-25T07:20:44.279Z wait 1
-2026-11-25T07:20:45.496Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:20:45.496Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:20:45.498Z case TC-037
 2026-11-25T07:20:45.501Z drag 250 1000 800 1000
 2026-11-25T07:20:46.235Z drag 250 1000 800 1000
@@ -1792,7 +1792,7 @@
 2026-11-25T07:22:28.406Z do tap 669 1184 ;; wait 4
 2026-11-25T07:22:28.408Z tap 669 1184
 2026-11-25T07:22:28.557Z wait 4
-2026-11-25T07:22:32.784Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:22:32.784Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:22:32.786Z els tv_
 2026-11-25T07:22:32.944Z shot TC-038-card1
 2026-11-25T07:22:35.365Z drag 800 1000 250 1000
@@ -1816,7 +1816,7 @@
 2026-11-25T07:22:54.773Z els tv_
 2026-11-25T07:22:54.943Z shot TC-038-card6
 2026-11-25T07:22:57.570Z els tv_title
-2026-11-25T07:22:57.869Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:22:57.869Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:22:57.871Z case TC-039
 2026-11-25T07:22:57.873Z drag 250 1000 800 1000
 2026-11-25T07:22:58.734Z drag 250 1000 800 1000
@@ -1927,7 +1927,7 @@
 2026-11-25T07:25:40.564Z do tap 669 1184 ;; wait 4
 2026-11-25T07:25:40.566Z tap 669 1184
 2026-11-25T07:25:40.760Z wait 4
-2026-11-25T07:25:44.985Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:25:44.985Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:25:44.988Z els tv_
 2026-11-25T07:25:45.459Z shot TC-040-card1
 2026-11-25T07:25:48.710Z drag 800 1000 250 1000
@@ -1951,7 +1951,7 @@
 2026-11-25T07:26:06.076Z els tv_
 2026-11-25T07:26:06.265Z shot TC-040-card6
 2026-11-25T07:26:08.733Z els tv_title
-2026-11-25T07:26:09.307Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:26:09.307Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:26:09.308Z case TC-041
 2026-11-25T07:26:09.311Z drag 250 1000 800 1000
 2026-11-25T07:26:10.019Z drag 250 1000 800 1000
@@ -2053,7 +2053,7 @@
 2026-11-25T07:27:52.192Z do tap 669 1184 ;; wait 4
 2026-11-25T07:27:52.193Z tap 669 1184
 2026-11-25T07:27:52.335Z wait 4
-2026-11-25T07:27:56.578Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:27:56.578Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:27:56.580Z els tv_
 2026-11-25T07:27:56.876Z shot TC-042-card1
 2026-11-25T07:28:00.015Z drag 800 1000 250 1000
@@ -2077,7 +2077,7 @@
 2026-11-25T07:28:18.511Z els tv_
 2026-11-25T07:28:18.964Z shot TC-042-card6
 2026-11-25T07:28:22.368Z els tv_title
-2026-11-25T07:28:22.794Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:28:22.794Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:28:22.796Z case TC-043
 2026-11-25T07:28:22.799Z drag 250 1000 800 1000
 2026-11-25T07:28:23.660Z drag 250 1000 800 1000
@@ -2167,7 +2167,7 @@
 2026-11-25T07:29:39.399Z els tv_title
 2026-11-25T07:29:40.027Z case TC-042
 2026-11-25T07:29:40.161Z els tv_title
-2026-11-25T07:29:40.435Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:29:40.435Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:29:40.436Z case TC-043
 2026-11-25T07:29:40.439Z drag 250 1000 800 1000
 2026-11-25T07:29:41.144Z drag 250 1000 800 1000
@@ -2269,7 +2269,7 @@
 2026-11-25T07:31:14.930Z do tap 669 1184 ;; wait 4
 2026-11-25T07:31:14.931Z tap 669 1184
 2026-11-25T07:31:15.112Z wait 4
-2026-11-25T07:31:19.330Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:31:19.330Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:31:19.332Z els tv_
 2026-11-25T07:31:19.688Z shot TC-044-card1
 2026-11-25T07:31:23.095Z drag 800 1000 250 1000
@@ -2293,7 +2293,7 @@
 2026-11-25T07:31:41.657Z els tv_
 2026-11-25T07:31:42.058Z shot TC-044-card6
 2026-11-25T07:31:44.912Z els tv_title
-2026-11-25T07:31:45.364Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:31:45.364Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:31:45.366Z case TC-045
 2026-11-25T07:31:45.369Z drag 250 1000 800 1000
 2026-11-25T07:31:46.068Z drag 250 1000 800 1000
@@ -2501,7 +2501,7 @@
 2026-11-25T07:35:07.521Z do tap 669 1184 ;; wait 4
 2026-11-25T07:35:07.522Z tap 669 1184
 2026-11-25T07:35:07.662Z wait 4
-2026-11-25T07:35:11.880Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:35:11.880Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:35:11.882Z els tv_
 2026-11-25T07:35:12.121Z shot TC-046-card1
 2026-11-25T07:35:14.692Z drag 800 1000 250 1000
@@ -2661,7 +2661,7 @@
 2026-11-25T07:37:45.113Z do tap 669 1184 ;; wait 4
 2026-11-25T07:37:45.115Z tap 669 1184
 2026-11-25T07:37:45.250Z wait 4
-2026-11-25T07:37:49.468Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:37:49.468Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:37:49.470Z els tv_
 2026-11-25T07:37:49.813Z shot TC-048-card1
 2026-11-25T07:37:51.574Z drag 800 1000 250 1000
@@ -2831,7 +2831,7 @@
 2026-11-25T07:41:54.688Z do tap 669 1184 ;; wait 4
 2026-11-25T07:41:54.689Z tap 669 1184
 2026-11-25T07:41:55.036Z wait 4
-2026-11-25T07:41:59.263Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:41:59.263Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:41:59.265Z els tv_
 2026-11-25T07:41:59.419Z shot TC-050-card1
 2026-11-25T07:42:01.558Z drag 800 1000 250 1000
@@ -3055,7 +3055,7 @@
 2026-11-25T07:45:51.429Z do tap 669 1184 ;; wait 4
 2026-11-25T07:45:51.430Z tap 669 1184
 2026-11-25T07:45:51.594Z wait 4
-2026-11-25T07:45:55.840Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:45:55.840Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:45:55.842Z els tv_
 2026-11-25T07:45:56.201Z shot TC-052-card1
 2026-11-25T07:45:59.774Z drag 800 1000 250 1000
@@ -3216,7 +3216,7 @@
 2026-11-25T07:48:24.586Z do tap 669 1184 ;; wait 4
 2026-11-25T07:48:24.587Z tap 669 1184
 2026-11-25T07:48:24.754Z wait 4
-2026-11-25T07:48:29.012Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:48:29.012Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:48:29.014Z els tv_
 2026-11-25T07:48:29.280Z shot TC-054-card1
 2026-11-25T07:48:31.869Z drag 800 1000 250 1000
@@ -3459,7 +3459,7 @@
 2026-11-25T07:52:02.636Z do tap 669 1184 ;; wait 4
 2026-11-25T07:52:02.637Z tap 669 1184
 2026-11-25T07:52:02.798Z wait 4
-2026-11-25T07:52:07.016Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:52:07.016Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:52:07.017Z els tv_
 2026-11-25T07:52:07.250Z shot TC-056-card1
 2026-11-25T07:52:08.936Z drag 800 1000 250 1000
@@ -3758,7 +3758,7 @@
 2026-11-25T07:56:10.645Z do tap 669 1184 ;; wait 4
 2026-11-25T07:56:10.646Z tap 669 1184
 2026-11-25T07:56:10.746Z wait 4
-2026-11-25T07:56:15.009Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:56:15.009Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:56:15.011Z els tv_
 2026-11-25T07:56:15.198Z shot TC-058-card1
 2026-11-25T07:56:17.237Z drag 800 1000 250 1000
@@ -3941,7 +3941,7 @@
 2026-11-25T07:59:08.242Z do tap 669 1184 ;; wait 4
 2026-11-25T07:59:08.244Z tap 669 1184
 2026-11-25T07:59:08.367Z wait 4
-2026-11-25T07:59:12.614Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T07:59:12.614Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T07:59:12.615Z els tv_
 2026-11-25T07:59:12.886Z shot TC-060-card1
 2026-11-25T07:59:15.520Z drag 800 1000 250 1000
@@ -4126,7 +4126,7 @@
 2026-11-25T08:04:08.673Z do tap 669 1184 ;; wait 4
 2026-11-25T08:04:08.674Z tap 669 1184
 2026-11-25T08:04:08.881Z wait 4
-2026-11-25T08:04:13.112Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T08:04:13.112Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T08:04:13.114Z els tv_
 2026-11-25T08:04:13.391Z shot TC-062-card1
 2026-11-25T08:04:16.527Z drag 800 1000 250 1000
@@ -5009,7 +5009,7 @@
 2026-11-25T08:07:40.041Z do tap 669 1184 ;; wait 4
 2026-11-25T08:07:40.043Z tap 669 1184
 2026-11-25T08:07:40.266Z wait 4
-2026-11-25T08:07:44.530Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T08:07:44.530Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T08:07:44.532Z els tv_
 2026-11-25T08:07:44.820Z shot TC-064-card1
 2026-11-25T08:07:46.848Z drag 800 1000 250 1000
@@ -5210,7 +5210,7 @@
 2026-11-25T08:09:58.135Z do tap 669 1184 ;; wait 4
 2026-11-25T08:09:58.136Z tap 669 1184
 2026-11-25T08:09:58.321Z wait 4
-2026-11-25T08:10:02.556Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T08:10:02.556Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T08:10:02.558Z els tv_
 2026-11-25T08:10:03.074Z shot TC-066-card1
 2026-11-25T08:10:05.352Z drag 800 1000 250 1000
@@ -5415,7 +5415,7 @@
 2026-11-25T08:12:24.880Z wait 4
 2026-11-25T08:12:27.951Z run-log set TC-066 Pass
 2026-11-25T08:12:28.081Z run-log set TC-067 Pass
-2026-11-25T08:12:29.134Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T08:12:29.134Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T08:12:29.136Z els tv_
 2026-11-25T08:12:29.507Z shot TC-068-card1
 2026-11-25T08:12:31.840Z drag 800 1000 250 1000
@@ -5616,7 +5616,7 @@
 2026-11-25T08:14:48.873Z do tap 669 1184 ;; wait 4
 2026-11-25T08:14:48.875Z tap 669 1184
 2026-11-25T08:14:48.994Z wait 4
-2026-11-25T08:14:53.285Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T08:14:53.285Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T08:14:53.287Z els tv_
 2026-11-25T08:14:53.508Z shot TC-070-card1
 2026-11-25T08:14:55.906Z drag 800 1000 250 1000
@@ -5830,7 +5830,7 @@
 2026-11-25T08:17:13.887Z do tap 669 1184 ;; wait 4
 2026-11-25T08:17:13.888Z tap 669 1184
 2026-11-25T08:17:14.011Z wait 4
-2026-11-25T08:17:18.242Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T08:17:18.242Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T08:17:18.244Z els tv_
 2026-11-25T08:17:18.396Z shot TC-072-card1
 2026-11-25T08:17:20.113Z drag 800 1000 250 1000
@@ -5875,7 +5875,7 @@
 2026-11-25T08:17:54.002Z do tap 669 1184 ;; wait 4
 2026-11-25T08:17:54.004Z tap 669 1184
 2026-11-25T08:17:54.119Z wait 4
-2026-11-25T08:17:58.328Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T08:17:58.328Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T08:17:58.330Z els tv_
 2026-11-25T08:17:58.662Z shot TC-074-card1
 2026-11-25T08:18:00.959Z drag 800 1000 250 1000
@@ -6079,7 +6079,7 @@
 2026-11-25T08:20:32.449Z wait 4
 2026-11-25T08:20:36.682Z els tv_title
 2026-11-25T08:20:37.120Z case TC-072
-2026-11-25T08:20:37.259Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook/library/pdr/cinematic-reel
+2026-11-25T08:20:37.259Z do /Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2/library/pdr/cinematic-reel
 2026-11-25T08:20:37.261Z els tv_
 2026-11-25T08:20:37.555Z shot TC-072-card1
 2026-11-25T08:20:40.741Z drag 800 1000 250 1000

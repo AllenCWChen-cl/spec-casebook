@@ -1,6 +1,6 @@
 # AI Hair Color Custom (Android) — eBug drafts, round R3 (table v4), PhotoDirector 20.19.0 build 90201901
 
-**Source:** spec-casebook run `library/phd/ai-hair-color-custom/android/runs/2026-11-20-r3/` — round R3 of draft `drafts/20261118-120459` (table v4, 87 cases), 2026-11-20 10:06 → 11:30 on Google Pixel 8a / Android 16 through Appium / UiAutomator2, Test Server, Free (Premium only for R3-e via the debug 「Set to subscriber」 switch, KP-131). Credits: 2000 test-card pack bought for the run (REQ-011), 2000 → 1874. Tally: 13 Blocked, 18 Fail, 56 Pass.
+**Source:** spec-agent-v2 run `library/phd/ai-hair-color-custom/android/runs/2026-11-20-r3/` — round R3 of draft `drafts/20261118-120459` (table v4, 87 cases), 2026-11-20 10:06 → 11:30 on Google Pixel 8a / Android 16 through Appium / UiAutomator2, Test Server, Free (Premium only for R3-e via the debug 「Set to subscriber」 switch, KP-131). Credits: 2000 test-card pack bought for the run (REQ-011), 2000 → 1874. Tally: 13 Blocked, 18 Fail, 56 Pass.
 
 **Filed by:** WILLY_WU on 2026-11-20 (IF3 API, TR261111-0042, Build 202611181947): entry 4 ISS-HCC-34 = [PHA262026P0151](https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/PHA262026P0151); entries 1, 2, 3, 5, 6 held (decisions.md). Nothing commented.
 

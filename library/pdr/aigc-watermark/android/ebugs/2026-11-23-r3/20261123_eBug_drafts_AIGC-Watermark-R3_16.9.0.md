@@ -1,6 +1,6 @@
 # AIGC Watermark (Android) — eBug drafts, round R3 (table v3, full run), PDR-A 16.9.0 build 2611193
 
-**Source:** pdr-spec-casebook run `library/pdr/aigc-watermark/android/runs/2026-11-23-r3-full/` — round R3 of draft `drafts/20261123-152127` (table v3, 127 rows), 2026-11-23 15:44 → 20:14, on Samsung SM-A5360 (Galaxy A53 5G) / Android 15 (adb R5CTB22S05Y) through Appium / UiAutomator2, PowerDirector 16.9.0 build 2611193 (installed 2026-11-20; TR not identified), Stage server, account cltqauiap2@gmail.com (Pro by Play test subscription, Free 17:58–19:00). Tally: 77 Pass, 19 Fail, 31 Blocked.
+**Source:** pdr-spec-agent-v2 run `library/pdr/aigc-watermark/android/runs/2026-11-23-r3-full/` — round R3 of draft `drafts/20261123-152127` (table v3, 127 rows), 2026-11-23 15:44 → 20:14, on Samsung SM-A5360 (Galaxy A53 5G) / Android 15 (adb R5CTB22S05Y) through Appium / UiAutomator2, PowerDirector 16.9.0 build 2611193 (installed 2026-11-20; TR not identified), Stage server, account cltqauiap2@gmail.com (Pro by Play test subscription, Free 17:58–19:00). Tally: 77 Pass, 19 Fail, 31 Blocked.
 
 **Status:** nothing filed, uploaded or commented. **Recheck 2026-11-24 (09:30–09:48, stable network, run `runs/2026-11-24-recheck-awa18/`): ISS-AWA-18 does not reproduce (0/3) and is withdrawn; nothing in this batch is to be filed.** Dedupe: Android pool only (per OS, user 2026-10-28).
 

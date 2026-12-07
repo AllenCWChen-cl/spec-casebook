@@ -486,15 +486,15 @@
 2026-11-13T08:19:21.546Z lbl Sample Photos
 2026-11-13T08:19:23.115Z shot r3b-sample
 2026-11-13T08:19:30.911Z tap 300 284
-2026-11-13T08:19:31.231Z scrollto Casebook
-2026-11-13T08:19:35.627Z lbl Casebook
-2026-11-13T08:19:36.054Z shot r3b-casebook
+2026-11-13T08:19:31.231Z scrollto Spec Agent v2
+2026-11-13T08:19:35.627Z lbl Spec Agent v2
+2026-11-13T08:19:36.054Z shot r3b-spec-agent-v2
 2026-11-13T08:19:45.577Z lbl Stock
 2026-11-13T08:19:46.000Z shot r3b-albums2
 2026-11-13T08:19:55.817Z tap 240 284
 2026-11-13T08:19:56.098Z shot r3b-p2
-2026-11-13T08:20:02.536Z scrollto Casebook
-2026-11-13T08:20:07.787Z lbl Casebook
+2026-11-13T08:20:02.536Z scrollto Spec Agent v2
+2026-11-13T08:20:07.787Z lbl Spec Agent v2
 2026-11-13T08:20:08.285Z lbl Batch
 2026-11-13T08:20:08.712Z shot r3b-cb
 2026-11-13T08:20:18.823Z scrollto Sample Photos
@@ -1164,8 +1164,8 @@
 2026-11-13T11:12:39.461Z els 
 2026-11-13T11:12:43.396Z shot r3c-albums3
 2026-11-13T11:12:49.098Z tap 450 817
-2026-11-13T11:12:49.424Z shot r3c-casebook
-2026-11-13T11:12:55.240Z shot r3c-casebook2
+2026-11-13T11:12:49.424Z shot r3c-spec-agent-v2
+2026-11-13T11:12:55.240Z shot r3c-spec-agent-v2-2
 2026-11-13T11:13:04.577Z do tap 194 686 ;; tap 540 686 ;; tap 885 686 ;; tap 194 1031 ;; expect (4/20) ;; lb
 2026-11-13T11:13:04.579Z tap 194 686
 2026-11-13T11:13:04.681Z tap 540 686
@@ -3365,7 +3365,7 @@
 2026-11-13T08:19:02.922Z file screenshots\r3b-picker.png
 2026-11-13T08:19:15.789Z file screenshots\r3b-albums.png
 2026-11-13T08:19:23.831Z file screenshots\r3b-sample.png
-2026-11-13T08:19:36.462Z file screenshots\r3b-casebook.png
+2026-11-13T08:19:36.462Z file screenshots\r3b-spec-agent-v2.png
 2026-11-13T08:19:46.756Z file screenshots\r3b-albums2.png
 2026-11-13T08:19:56.527Z file screenshots\r3b-p2.png
 2026-11-13T08:20:09.123Z file screenshots\r3b-cb.png
@@ -3464,8 +3464,8 @@
 2026-11-13T11:12:20.060Z file screenshots\r3c-albums.png
 2026-11-13T11:12:27.443Z file screenshots\r3c-albums2.png
 2026-11-13T11:12:43.795Z file screenshots\r3c-albums3.png
-2026-11-13T11:12:49.804Z file screenshots\r3c-casebook.png
-2026-11-13T11:12:55.697Z file screenshots\r3c-casebook2.png
+2026-11-13T11:12:49.804Z file screenshots\r3c-spec-agent-v2.png
+2026-11-13T11:12:55.697Z file screenshots\r3c-spec-agent-v2-2.png
 2026-11-13T11:13:15.377Z file screenshots\tc048-room.png
 2026-11-13T11:13:21.771Z file screenshots\tc048-custom.png
 2026-11-13T11:13:30.962Z file screenshots\tc048-dragged.png

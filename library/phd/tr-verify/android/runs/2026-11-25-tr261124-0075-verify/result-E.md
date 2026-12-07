@@ -1,7 +1,7 @@
 # TR261124-0075 verify — segment E (P0029 on a cleared install; 0243 addendum) — PHD-A 20.19.0.v202611241937 (R11), 2026-11-25
 
 - Device: Samsung Galaxy S23 (SM-S9110, adb RFCW2198L7B), Android 16, 1080 × 2340. Every command targeted
-  RFCW2198L7B (`.serial` + `CASEBOOK_SERIAL`, `adb -s`); the other phone on USB was not touched.
+  RFCW2198L7B (`.serial` + `SPEC_AGENT_V2_SERIAL`, `adb -s`); the other phone on USB was not touched.
 - Build: versionName 20.19.0, versionCode 90201902, lastUpdateTime 2026-11-25 08:56:31 (`build`).
 - User approval (2026-11-25): 「P0029可以清APP資料 只要記得開test server跟fake uuid就好」; later 「沒關係 那就放大來測吧」
   (P0029 may be tested with the display enlarged).

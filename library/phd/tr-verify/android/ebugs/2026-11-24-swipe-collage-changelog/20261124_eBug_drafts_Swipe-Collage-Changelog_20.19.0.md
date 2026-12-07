@@ -1,6 +1,6 @@
 # Swipe Collage (Android) — eBug drafts, TR261123-0071 change-log check, PhotoDirector 20.19.0 build 90201902
 
-**Source:** ad-hoc check `library/phd/tr-verify/android/runs/2026-11-24-tr261123-0071-changelog/` (segment C, `result-C.md` › *Other observations*, `checks-C.json`), RD's TR261123-0071 change log for Swipe Collage, 2026-11-24 on Google Pixel 8a (42201JEKB02229) / Android 16 through Appium / UiAutomator2, not signed in, Free. Build 20.19.0.v202611232103 (R8, versionCode 90201902), the TR's own build. Not a casebook table run: no cases.csv rows; the spec is `library/phd/swipe-collage/android/requirements.md`.
+**Source:** ad-hoc check `library/phd/tr-verify/android/runs/2026-11-24-tr261123-0071-changelog/` (segment C, `result-C.md` › *Other observations*, `checks-C.json`), RD's TR261123-0071 change log for Swipe Collage, 2026-11-24 on Google Pixel 8a (42201JEKB02229) / Android 16 through Appium / UiAutomator2, not signed in, Free. Build 20.19.0.v202611232103 (R8, versionCode 90201902), the TR's own build. Not a spec agent v2 table run: no cases.csv rows; the spec is `library/phd/swipe-collage/android/requirements.md`.
 
 **Status:** nothing filed, uploaded or commented. Target TR261123-0071 (the TR of the tested build; `ebug-defaults.ts` names TR261123-0041 from the last batch, which is an older build). Creator WILLY_WU, [AIAgent], API — confirm.
 

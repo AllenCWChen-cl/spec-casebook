@@ -14,8 +14,8 @@ looks arbitrary or someone proposes dropping one. Add a line here, not in the in
 | 2026-11-11 | Text differs from the spec: RD or PM | User; past PowerDirector calls are in `library/pdr/profile/ebug-draft-generator.md` |
 | 2026-11-26 | Translation problems go to PC-Doc | User moved three PM drafts of the Cinematic Reel R2 batch to PC-Doc |
 | 2026-11-27 | A PM decision proposes a solution | User; `Proposal: Back from My Artwork returns to the Menu it was opened from (PM to confirm).` |
-| 2026-12-01 | Skill rewritten for the casebook, split into references | The body was the exploration suite's process (report ▲ rows, a knowledge-base ID column, a top-level `ebugs/` folder, `[AIFound]`) under an overlay that overrode it |
+| 2026-12-01 | Skill rewritten for the spec agent v2, split into references | The body was the exploration suite's process (report ▲ rows, a knowledge-base ID column, a top-level `ebugs/` folder, `[AIFound]`) under an overlay that overrode it |
 | — | Reconciliation is mandatory | A 16.7.0 batch dropped two findings from both the entries and the Not raised table, unnoticed for two days |
 | — | `Device:` is the phone, never the host | A 16.7.0 batch stamped 24 iOS bugs with the Mac that drove the phone |
 | — | S1 bar | A 24-entry batch with wrong billing, missing buttons and absent controls held no S1 |
-| 2026-12-01 | `verify_ebug_drafts.py` skips the sheet-index checks when there is no `Figma/_index/` folder | Every casebook batch failed with 「unknown sheet」 lines the skill said to ignore, hiding real failures; a missing images folder was a traceback |
+| 2026-12-01 | `verify_ebug_drafts.py` skips the sheet-index checks when there is no `Figma/_index/` folder | Every spec agent v2 batch failed with 「unknown sheet」 lines the skill said to ignore, hiding real failures; a missing images folder was a traceback |

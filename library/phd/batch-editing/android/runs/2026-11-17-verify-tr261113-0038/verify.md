@@ -16,7 +16,7 @@ from `cases.csv`).
   first as Free; then 「Set to subscriber」 on, OK, relaunch: Mine 「Hello VIP!」 (`s04-debug-premium`,
   `s05-mine-premium`) for every other row. Ends on the Launcher as Premium (`s90-mine-end`, `s91-launcher-end`).
 - Photos: 12-photo batches from the top of the All grid (photo 1 = 960 × 640, natively 3:2, so Crop rows used Square
-  instead of 3:2); Section 3 stand-ins ①–④ from the Casebook album.
+  instead of 3:2); Section 3 stand-ins ①–④ from the Spec Agent v2 album.
 
 ## Verdicts
 
@@ -70,7 +70,7 @@ from `cases.csv`).
 `logcat -b crash` (`logs/crash-buffer.txt`; excerpt `logs/crash-excerpt-bca.txt`, scanned: no tokens):
 `java.lang.IllegalArgumentException: Cannot coerce value to an empty range: maximum … is less than minimum …` at
 `CropRotateImageView.g` ← `crop.a.g` ← `BatchCropRoomFragment.n0 / b0` ← `BatchCropRoomFragment$showPhoto$1`.
-1. 10:06:20 — row TC-049 (precondition): Batch with ① ② ③ ④ (Casebook, in that order), Next, tap 「Crop & Rotate」
+1. 10:06:20 — row TC-049 (precondition): Batch with ① ② ③ ④ (Spec Agent v2, in that order), Next, tap 「Crop & Rotate」
    (room opens on ① 1706 × 2559) → crash, max 104.21999999999991 < min 104.21999999999997 (`waitfor-timeout-20261117-100631`).
 2. 10:07:05 — same steps after relaunch → same crash, system 「Clear cache for PhotoDirector?」 (`s30-room4` just
    before the tap, `crash2-dialog`).

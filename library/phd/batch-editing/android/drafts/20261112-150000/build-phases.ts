@@ -13,7 +13,7 @@ const draft = HERE.replace(/[\\/]$/, '').split(/[\\/]/).pop();
 
 const phases = [
   { id: 'R3', name: 'Round 3: full run of table v7 on the TR261111-0042 build (S23)', round: true,
-    note: 'Premium unless the segment says Free (Settings › About backdoor, fixtures.md). Section 3 rows use the four stand-in photos in the 「Casebook」 album. AI Enhance charges no credits (R-004): read the balance before and after anyway. 「All」 states are read from the screenshot and the element\'s enabled flag.',
+    note: 'Premium unless the segment says Free (Settings › About backdoor, fixtures.md). Section 3 rows use the four stand-in photos in the 「Spec Agent v2」 album. AI Enhance charges no credits (R-004): read the balance before and after anyway. 「All」 states are read from the screenshot and the element\'s enabled flag.',
     segments: [
       { id: 'R3-a', name: 'Photo Picker and entry', note: 'First: build check (About shows 20.19.0 and SR PHA261029-01). Launcher 「Edit」 and 「AI Enhance」 pickers, Single / Batch, tray, 20-photo cap, entries, deeplink, picker Back.',
         cases: ['TC-001', 'TC-002', 'TC-003', 'TC-004', 'TC-005', 'TC-006', 'TC-007', 'TC-008', 'TC-009', 'TC-150', 'TC-151', 'TC-010', 'TC-011', 'TC-012', 'TC-013', 'TC-014', 'TC-015', 'TC-016', 'TC-017', 'TC-137',

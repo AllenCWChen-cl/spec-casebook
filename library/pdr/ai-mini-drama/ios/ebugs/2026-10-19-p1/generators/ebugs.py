@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the AI Mini Drama iOS eBug draft batch for phase P1 (Core) of the 2026-10-19 casebook run.
+"""Build the AI Mini Drama iOS eBug draft batch for phase P1 (Core) of the 2026-10-19 spec agent v2 run.
 
 Writes library/pdr/ai-mini-drama/ios/ebugs/2026-10-19-p1/20261019_eBug_drafts_AI-Mini-Drama-P1_16.9.0.md
 plus the sibling _images/ folder (one NN_ISS-ID folder per entry, JPEGs named 16.9.0_<slug>.jpg).
@@ -8,7 +8,7 @@ the recheck table, not drafted again. Only defects with no ticket become entries
 """
 import csv, json, os, shutil, subprocess, sys
 
-ROOT = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/ios"
+ROOT = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/ios"
 RUN = f"{ROOT}/runs/2026-10-19-p1-core"
 OUT = f"{ROOT}/ebugs/2026-10-19-p1"
 NAME = "20261019_eBug_drafts_AI-Mini-Drama-P1_16.9.0"
@@ -19,7 +19,7 @@ FILED = {"ISS-AMD-37": "DRI261897P0006", "ISS-AMD-32": "DRI261897P0007", "ISS-AM
 DEVICE = "Device: iPhone 17 Air / iOS 26.2.1"
 PM = "AI Mini Drama - PM spec.pdf"
 DS = "AI Mini Drama - Design Spec.pdf"
-SPEC = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/specs/2026-10-19"
+SPEC = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/specs/2026-10-19"
 _SS = json.load(open(f"{SPEC}/spec-set.json"))
 _BOARDS = json.load(open(f"{SPEC}/extracted/boards.json"))
 _TITLE = {b["id"]: b["title"] for v in _BOARDS.values() for b in v}
@@ -210,7 +210,7 @@ def main():
     w = L.append
     w(f"# AI Mini Drama (iOS) — eBug drafts, phase P1 Core, PDR-I {V} build {B}")
     w("")
-    w(f"**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-19-p1-core/` — the 159 P1 cases of the approved table `cases.csv` v1, run 2026-10-19 → 2026-10-20 on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} ({B}), Developer Server. Result: {tally.get('Pass', 0)} Pass, {tally.get('Fail', 0)} Fail, {tally.get('Blocked', 0)} Blocked, 0 Not run. Off-case observations: `runs/2026-10-19-p1-core/observations.md`.")
+    w(f"**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-19-p1-core/` — the 159 P1 cases of the approved table `cases.csv` v1, run 2026-10-19 → 2026-10-20 on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} ({B}), Developer Server. Result: {tally.get('Pass', 0)} Pass, {tally.get('Fail', 0)} Fail, {tally.get('Blocked', 0)} Blocked, 0 Not run. Off-case observations: `runs/2026-10-19-p1-core/observations.md`.")
     w("")
     w("**Filed by:** ETHAN_HSU on 2026-10-20 via the IF3 API on TR261019-0014 (all 8 entries, the user's decisions in `decisions.md`; BugCodes on each entry and in `filed_bugcodes.md`).")
     w("")

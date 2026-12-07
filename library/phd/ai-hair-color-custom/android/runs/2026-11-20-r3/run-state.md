@@ -5,7 +5,7 @@ Started: 2026-11-20T02:06:02.768Z
 
 ## Environment
 (build, server, device, tier, credit balance, Pink toggles, Log stage timings, Write Log)
-- R3-a start 2026-11-20 10:08: Google Pixel 8a (adb 42201JEKB02229, CASEBOOK_SERIAL set; the S23 RFCW2198L7B also attached, not driven), Android 16, 1080 × 2400.
+- R3-a start 2026-11-20 10:08: Google Pixel 8a (adb 42201JEKB02229, SPEC_AGENT_V2_SERIAL set; the S23 RFCW2198L7B also attached, not driven), Android 16, 1080 × 2400.
 - Build: com.cyberlink.photodirector versionName 20.19.0 / versionCode 90201901 (firstInstallTime 2026-11-18 14:53:09, lastUpdateTime 2026-11-19 10:58:06, sideloaded).
 - Server: Test Server (Launcher debug line 「NetworkManager Test Server」).
 - Tier: Free (Mine 「Upgrade to Premium!」).

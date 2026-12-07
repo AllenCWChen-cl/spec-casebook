@@ -1,4 +1,4 @@
-// Holds every page to the shared components (user, 2026-12-03; spec-casebook references/page-checks.md › Shared
+// Holds every page to the shared components (user, 2026-12-03; spec-agent-v2 references/page-checks.md › Shared
 // components): links, lines of facts and icon buttons look the same on every page because they come from one place,
 // scripts/page-shared.css.tpl, and are never redrawn by a page for itself. It reads the page templates and builders:
 //   1. a page may place a shared .cb- class (margin, order, flex, alignment) but never restyle it;
@@ -9,8 +9,10 @@
 //      but a button or link is clicked (no onclick on a div, span, li, td or tr), and focus is never hidden without
 //      another mark in its place;
 //   6. breakpoints from the shared scale only (600 / 760 / 1060 px, or 601 / 761 / 1061 for min-width) and no text
-//      smaller than 12px (page-checks.md › Foundations).
-// Rules 3 and 6 count what existed on 2026-12-03 in page-lint-baseline.json: a file may only lower its counts.
+//      smaller than 12px (page-checks.md › Foundations);
+//   7. sizes from the shared tokens only (user, 2026-12-04): text in --fs-*, corners in --r-*, a transition's time
+//      --dur; never a px, rem or second of the page's own (em and % follow their context and are allowed).
+// Rules 3, 6 and 7 count what existed on 2026-12-03 in page-lint-baseline.json: a file may only lower its counts.
 // Usage: node scripts/page-lint.ts [--update]   (--update writes the lowered counts back to the baseline;
 //        --init records today's counts, only when the baseline is first made)
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -37,11 +39,22 @@ const SCALE = new Set([600, 760, 1060, 601, 761, 1061]);
 export const breakpoints = (src: string) => [...src.matchAll(/@media[^{]*?\((?:max|min)-width:\s*(\d+)px\)/g)].filter(m => !SCALE.has(+m[1])).length;
 /** text under 12px (px sizes only; a rule written as `font-size: 11px` or in a `font:` shorthand) */
 export const tinyText = (src: string) => [...src.matchAll(/font(?:-size)?:\s*(?:[a-z0-9 ]*?\s)?(\d+(?:\.\d+)?)px/g)].filter(m => +m[1] < 12).length;
+/** a var() with its fallback, and the 16px floor of a field on a phone, are not sizes of the page's own */
+const noTokens = (src: string) => src.replace(/var\([^()]*\)/g, 'V').replace(/max\(16px,\s*1em\)/g, 'V');
+/** a text size of the page's own: `font-size: 0.85rem`, or the size in a `font:` shorthand */
+export const ownType = (src: string) => (noTokens(src).match(/font-size:\s*\d*\.?\d+(?:px|rem)\b|font:\s*(?:(?:italic|normal|bold|\d{3})\s+)*\d*\.?\d+(?:px|rem)\b/g) ?? []).length;
+/** a corner of the page's own: `border-radius: 10px` (0 and 50% are not sizes) */
+export const ownRadius = (src: string) => [...noTokens(src).matchAll(/border-radius:\s*([^;}"'`<\n]+)/g)].filter(m => /[1-9]\d*(?:\.\d+)?px|\d*\.\d*[1-9]px/.test(m[1])).length;
+/** a transition timed by the page: `transition: opacity .2s` */
+export const ownDuration = (src: string) => [...noTokens(src).matchAll(/transition(?:-duration)?:\s*([^;}"'`<\n]+)/g)].filter(m => /\d(?:ms|s)\b/.test(m[1]) && !/0\.01ms/.test(m[1])).length;
 /** the counted rules, by name in the baseline */
 export const COUNTED: Record<string, { count: (src: string) => number; fix: string }> = {
   separators: { count: separators, fix: 'separators typed between elements: use a .cb-meta line (page-checks.md › Shared components)' },
   breakpoints: { count: breakpoints, fix: 'breakpoints off the shared scale: use 600 / 760 / 1060 px (page-checks.md › Foundations)' },
   tinyText: { count: tinyText, fix: 'text sizes under 12px: use --fs-xs (12px) or larger (page-checks.md › Foundations)' },
+  ownType: { count: ownType, fix: 'text sizes of its own: use var(--fs-xs) … var(--fs-2xl) (page-checks.md › Foundations)' },
+  ownRadius: { count: ownRadius, fix: 'corner radii of its own: use var(--r-sm), --r-md, --r-lg or --r-pill (page-checks.md › Foundations)' },
+  ownDuration: { count: ownDuration, fix: 'transitions timed by the page: use var(--dur) (page-checks.md › Foundations)' },
 };
 
 export function lintFile(name: string, raw: string): string[] {
@@ -91,7 +104,7 @@ if (import.meta.main) {
       if (n < was) { out[k][f] = n; console.log(`${f}: ${k} ${was} → ${n}${update ? ' (baseline lowered)' : ' (run with --update to lower the baseline)'}`); }
     }
   }
-  if (update || init) writeFileSync(BASE, JSON.stringify({ _note: 'What existed per page file when each rule began (scripts/page-lint.ts): a file may only lower its counts. separators: typed · between elements (use .cb-meta); breakpoints: off the 600 / 760 / 1060 scale; tinyText: text under 12px.',
+  if (update || init) writeFileSync(BASE, JSON.stringify({ _note: 'What existed per page file when each rule began (scripts/page-lint.ts): a file may only lower its counts. separators: typed · between elements (use .cb-meta); breakpoints: off the 600 / 760 / 1060 scale; tinyText: text under 12px; ownType, ownRadius, ownDuration: a text size, corner or transition time not from the --fs-, --r- and --dur tokens.',
     ...Object.fromEntries(Object.entries(out).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).filter(([, n]) => n))])) }, null, 1) + '\n');
   for (const e of errs) console.error(e);
   console.log(errs.length ? `page-lint: ${errs.length} problem(s)` : 'page-lint: ok');

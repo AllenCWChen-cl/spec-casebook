@@ -31,7 +31,7 @@ on-screen bounds (they match the page source's) and the layout file's own attrib
 `@string/…`), for every window. It is the rdqe-spec-contract-agent's viewdump (copied with the user's approval into
 `assets/viewdump/`), attached with `cmd activity attach-agent`, which needs a debuggable app: `prepare` re-signs the
 installed release build debuggable (only `android:debuggable` added, the dex unchanged; their shared QA key from
-`~/.casebook/android/`, not committed) and installs it, which takes an uninstall the first time (the app's data,
+`~/.spec-agent-v2/android/`, not committed) and installs it, which takes an uninstall the first time (the app's data,
 sign-in included, is cleared: only with `--yes-uninstall` once agreed); `restore` puts the original back. Commands:
 `build` (javac, d8, NDK clang; local), `prepare`, `dump <out.json>` (+ the screenshot of the same moment), `restore`.
 Needs the Android SDK build-tools, a platform 31+, an NDK and JDK 17+. The product profile says which app and phone it was tried on. A debuggable build is

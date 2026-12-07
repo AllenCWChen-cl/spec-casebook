@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;650;750&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap">
 <style>
-/* Shared by every casebook page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
+/* Shared by every spec agent v2 page (scripts/lib/page-shared.ts puts it at the top of each page's <style>): one palette and
    one type scale, and the time and usage strip of Progress and Design. A page's own rules come after and may override. */
 :root {
   --bg: #f4f6f6; --panel: #ffffff; --ink: #172426; --muted: #5b6b6e; --line: #d8e0e1; --accent: #0f6e73; --chip-bg: #eef2f2;
@@ -44,7 +44,7 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); mar
 .ubox .ulive i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: cbpulse 1.6s ease-in-out infinite }
 @keyframes cbpulse { 50% { opacity: 0.25 } }
 @media (prefers-reduced-motion: reduce) { .ubox .ulive i { animation: none } }
-.ustrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px }
+.ustrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 10px }   /* five tiles on one row at page width */
 .ut { background: var(--chip-bg); border-radius: 6px; padding: 8px 12px 10px; display: grid; gap: 2px; align-content: start; min-width: 0 }
 .ut .ul { font-size: 0.82rem; color: var(--muted) }
 .ut .uv { font: 700 1.55rem/1.2 var(--display); font-variant-numeric: tabular-nums }
@@ -58,6 +58,115 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); mar
 .ubox .ufoot { display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: center }
 .ubox details.how summary { cursor: pointer; font-size: 0.85rem; color: var(--muted) }
 .ubox .notes { color: var(--muted); font-size: 0.85rem; margin: 8px 0 0; display: grid; gap: 4px }
+/* ---- Shared components (user, 2026-12-03). One definition here for every page, never restyled by a page for itself
+   (scripts/page-lint.ts fails a page that redefines a .cb- class; rules: spec-agent-v2 references/page-checks.md ›
+   Shared components). Colours come from the page's own tokens, so each page keeps its look. */
+/* Links: no browser blue or visited purple anywhere; :where() keeps this weaker than any page rule */
+:where(a) { color: var(--link, var(--accent)) }
+:where(a):visited { color: var(--link, var(--accent)) }
+/* .cb-link: a quiet link inside a line of text or facts (the Kanban roadmap link): the line's own colour, a thin
+   underline, the ink colour on hover */
+.cb-link, .cb-link:visited { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent) }
+.cb-link:hover { color: var(--ink); text-decoration-color: currentColor }
+/* .cb-meta: one line of short facts (a count, a link, a time) in the size and colour of where it sits, on one
+   baseline. The · between items is drawn here, never typed: it sits in the space before each item and is clipped at
+   the start of a line, so a wrapped line never begins with a lone dot. Items are its direct children; an empty one
+   is hidden, and .cb-nodot drops the dot before an item that is not a fact of the line (a badge, a warning). */
+.cb-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin-left: -1.25em; clip-path: inset(-0.5em 0 -0.5em 1.25em); min-width: 0 }
+.cb-meta > * { position: relative; margin-left: 1.25em; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap }
+.cb-meta > *::before { content: "·"; position: absolute; left: -1.25em; width: 1.25em; text-align: center; color: var(--muted) }
+.cb-meta > .cb-nodot::before { content: none }
+.cb-meta > .cb-warn, .cb-warn { color: var(--warn, var(--blocked, #a86b12)); font-weight: 500 }
+/* .cb-iconbtn: a button that is only an icon (reload, close): 24px round, no border until hovered, always with an
+   aria-label and a title. On touch its target grows to 44px around it without moving the line it sits in. In a line
+   of text it takes no more height than the text (negative block margins), centred on it. .cb-busy spins its icon
+   while it works (stopped under reduced motion). */
+.cb-iconbtn { position: relative; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; flex: none; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; vertical-align: middle }
+.cb-iconbtn:hover { color: var(--ink); border-color: var(--line); background: color-mix(in srgb, var(--ink) 6%, transparent) }
+.cb-iconbtn:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px }
+.cb-iconbtn:disabled { cursor: progress } .cb-iconbtn svg { width: 14px; height: 14px }
+.cb-busy svg { animation: cbspin 0.9s linear infinite } @keyframes cbspin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { .cb-busy svg { animation: none } }
+@media (pointer: coarse) { .cb-iconbtn::after { content: ""; position: absolute; inset: -10px } }
+.cb-meta > * > .cb-iconbtn { align-self: center; margin-block: -4px }
+.cb-meta > :empty { display: none }
+
+/* ---- Foundations (user, 2026-12-03): responsive design and the general HTML / CSS practices every page gets for
+   free (rules: spec-agent-v2 references/page-checks.md › Foundations). Written with :where() where a page may
+   reasonably differ, so any rule of the page wins; the few that must hold (16px fields on touch, reduced motion) are
+   not. */
+
+/* Breakpoints: three widths for every page, mobile first where a page is new. Media queries cannot read custom
+   properties, so they are written as numbers; scripts/page-lint.ts holds pages to them (old ones counted in its
+   baseline).  sm 600px: a phone · md 760px: a narrow window, tablet portrait, the app's side pane · lg 1060px: room
+   for a full table of figures.  @media (max-width: 600px) / (min-width: 601px), likewise 760 / 761 and 1060 / 1061. */
+:root {
+  color-scheme: light;
+  /* spacing on a 4px grid, and one type scale */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 18px; --fs-xl: 24px; --fs-2xl: 32px;
+  --tap: 44px;   /* the smallest touch target on a coarse pointer (24px with a mouse, WCAG 2.5.8) */
+}
+/* phones never enlarge text on their own; the scrollbar's room is kept so a page never shifts sideways when it
+   starts or stops scrolling; anchors land below a sticky bar */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; scroll-padding-top: 72px }
+/* the page's main column never grows past the screen: a grid or flex item would otherwise keep the width of its
+   widest content (a table inside a scrolling box still widened the Cases page to 492px on a 375px phone) */
+:where(main, .wrap, .page) > * { min-width: 0 }
+/* long words, ids and URLs wrap instead of pushing the page wider than the screen */
+:where(body) { overflow-wrap: break-word }
+:where(pre, code) { overflow-wrap: anywhere }
+:where(pre) { max-width: 100%; overflow-x: auto }
+/* media never wider than its box, and keeps its proportions */
+:where(img, video, canvas, picture) { max-width: 100%; height: auto }
+:where(img) { font-style: italic }   /* a missing image's alt text reads as a note, not as page text */
+/* headings break into even lines and paragraphs avoid a last word alone on its line */
+:where(h1, h2, h3, h4) { text-wrap: balance }
+:where(p, li, dd, figcaption, blockquote) { text-wrap: pretty }
+/* controls take the page's type, tap without the 300ms delay, and show a clear keyboard focus */
+:where(button, select, input, textarea) { font: inherit; color: inherit }
+/* a control never wider than its box: a <select> is as wide as its longest option (the Cases section filter pushed
+   the page to 468px on a phone) */
+:where(select, input, textarea) { max-width: 100% }
+:where(a, button, select, input, textarea, label, summary, [role="button"], [tabindex]) { touch-action: manipulation }
+:where(button, summary, [role="button"], select, label[for]) { cursor: pointer }
+:where(button:disabled, [aria-disabled="true"]) { cursor: not-allowed }
+:where(:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px }
+:where(:focus:not(:focus-visible)) { outline: none }
+/* a field on a phone is at least 16px, or iOS zooms the page when it is tapped (must hold: not :where) */
+@media (pointer: coarse) { input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea { font-size: max(16px, 1em) !important } }
+/* motion is a choice: everything still and instant when the reader asks for less motion (must hold) */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+}
+/* Windows high-contrast: borders the page draws only on hover show always, so controls keep their outline */
+@media (forced-colors: active) { .cb-iconbtn { border-color: ButtonText } .cb-meta > *::before { color: CanvasText } }
+/* print: what is on the page, without its controls, black on white */
+@media print {
+  .cb-tabs, .cb-noprint, button, select, .cb-iconbtn { display: none !important }
+  html, body { background: #fff !important; color: #000 !important }
+  :where(a[href^="http"])::after { content: " (" attr(href) ")"; font-size: 0.8em; overflow-wrap: anywhere }
+  :where(section, figure, tr, img, .card) { break-inside: avoid }
+}
+
+/* Layout pieces that are responsive by themselves, so a page needs no breakpoint of its own for them:
+   .cb-cluster  items in a row that wrap (toolbar, chips, buttons); gap --cb-gap
+   .cb-grid     cards in as many equal columns as fit, each at least --cb-min wide (one column on a phone)
+   .cb-stack    blocks one under another, --cb-gap apart
+   .cb-scroll   a wide table or image that scrolls inside its own box on a narrow screen instead of the page:
+                give it tabindex="0", role="region" and an aria-label so it scrolls by keyboard too
+   .cb-cq       a container the pieces inside measure with @container instead of the window */
+.cb-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-gap, var(--sp-2)) }
+.cb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--cb-min, 240px), 100%), 1fr)); gap: var(--cb-gap, var(--sp-3)) }
+.cb-stack { display: flex; flex-direction: column; gap: var(--cb-gap, var(--sp-3)) }
+.cb-cluster > *, .cb-grid > *, .cb-stack > * { min-width: 0 }   /* a flex or grid item may shrink below its content */
+.cb-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain }
+.cb-scroll:focus-visible { outline-offset: -2px }
+.cb-cq { container-type: inline-size }
+/* small helpers: read by screen readers only · figures that line up · kept on one line */
+.cb-vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
+.cb-num { font-variant-numeric: tabular-nums }
+.cb-nowrap { white-space: nowrap }
 
 /* Layout: a spreadsheet-like review sheet — header facts, filter bar, rows grouped by section, sticky action bar. */
 :root{
@@ -88,12 +197,28 @@ details.panel pre{margin:0;padding:0 14px 14px;white-space:pre-wrap;font:13px/1.
 input[type=search],select{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
 input[type=search]{flex:1 1 220px;min-width:0}
 .sep{width:1px;height:22px;background:var(--line)}
+.brk{flex-basis:100%;height:0}
 /* the sheet scrolls inside its own box, so the header row, ID and Decision stay in view both ways (user, 2026-11-06) */
 .tablewrap{overflow:auto;max-height:calc(100vh - 96px)}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1150px;background:var(--surface)}
-table.slim{min-width:760px}
-table.slim th:nth-child(2){width:24%}table.slim th:nth-child(3){width:32%}table.slim th:nth-child(4){width:34%}
-table.slim th:nth-child(n+5):nth-child(-n+7),table.slim tr[data-row]>td:nth-child(n+5):nth-child(-n+7){display:none}
+/* Priority sits beside the ID; Spec Ref and Notes are one full-width line under the row (the checkbox shows it), so the
+   three text columns keep their width (user, 2026-11-27: the old side columns squeezed Action and hid Notes) */
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;background:var(--surface)}
+th:nth-child(2){width:27%}th:nth-child(3){width:33%}th:nth-child(4){width:34%}
+table.slim tr.meta{display:none}
+table:not(.slim) tr[data-row]:not(.nometa)>td:not(.id):not(.dec){border-bottom:0}
+tr.meta td{padding:0 8px 8px}
+.mline{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;border-top:1px dashed var(--line);padding-top:6px}
+.mline>span{font:600 .68rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.mline .cv{font-size:13px;color:var(--muted);min-height:1.6em}
+.mline .cv.refs{font-family:var(--mono);font-size:12px;overflow-wrap:normal;word-break:keep-all}
+.mline textarea{font-size:13px}
+.idl{display:flex;align-items:center;gap:6px}
+.prio{display:inline-block;font:600 .68rem/1 var(--mono);padding:3px 6px;border-radius:4px;border:1px solid transparent;background:var(--bg);color:var(--muted)}
+/* neutral weight, not colour: red stays for failures */
+.prio.p1{background:var(--fg);color:var(--bg)} .prio.p2{background:transparent;color:var(--fg);border-color:var(--muted)} .prio.p3{background:transparent;color:var(--muted);border-color:var(--line)}
+.prio.none{border:1px dashed var(--line);background:transparent}
+select.prio{appearance:none;-webkit-appearance:none;cursor:pointer;padding:3px 6px;text-align:center}
+select.prio:hover,select.prio:focus-visible{border-color:currentColor;outline:none}
 td.id,th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
 td.dec,#decHead{position:sticky;right:0;background:var(--surface);z-index:1}
 th:first-child,#decHead{z-index:3}
@@ -112,7 +237,7 @@ textarea:hover{border-color:var(--line)} textarea:focus{border-color:var(--edit)
 .was{font-size:.76rem;color:var(--muted);text-decoration:line-through;padding:0 4px;white-space:pre-wrap}
 .badge{display:inline-block;font:600 .68rem var(--mono);padding:2px 6px;border-radius:4px;text-transform:uppercase;margin-top:4px}
 .b-new{background:var(--new-soft);color:var(--new)} .b-modified{background:var(--mod-soft);color:var(--mod)} .b-removed{background:var(--rem-soft);color:var(--rem)} .b-edited{background:var(--edit-soft);color:var(--edit)} .b-added{background:var(--new-soft);color:var(--new)}
-.reason{font-size:.74rem;color:var(--muted);margin-top:3px;max-width:14em}
+.reason{font-size:.74rem;color:var(--muted);margin-top:3px;max-width:14em;white-space:normal;overflow-wrap:anywhere}
 tr.deleted td:not(.dec){opacity:.45} tr.deleted textarea{text-decoration:line-through}
 td.dec{white-space:nowrap}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -155,6 +280,8 @@ body.l-zh .qitem .qtext:not(.zh),body.l-zh .qitem .qassume:not(.zh){font-size:11
 .qrow{display:inline-flex;gap:4px;align-items:center} .qrow a.qcase{font-family:var(--mono);color:var(--edit)} .qrow a.spec{margin-top:0}
 .qitem textarea{border:1px solid var(--line);background:var(--surface);min-height:3.2em;font-size:13.5px}
 .qmeta{font-size:.76rem;color:var(--muted)} .qres{font-size:.8rem;color:var(--new)}
+.qsettled{border-top:1px solid var(--line);padding-top:8px} .qsettled summary{cursor:pointer;font-weight:600;font-size:.86rem;color:var(--muted)}
+.qdone{padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem} .qdone:last-child{border-bottom:0} .qdone.hit{box-shadow:0 0 0 2px var(--edit)}
 .qfoot{display:flex;gap:10px;align-items:center;justify-content:flex-end}
 a.qmark{display:inline-block;margin-top:4px;font:600 .7rem var(--body);color:var(--mod);background:var(--mod-soft);border-radius:4px;padding:1px 6px;text-decoration:none}
 a.qmark.answered{color:var(--edit);background:var(--edit-soft)} a.qmark.done{color:var(--new);background:var(--new-soft)}
@@ -169,6 +296,26 @@ header .lang{justify-self:end;display:inline-flex;border:1px solid #ffffff55;bor
 header .lang button{border:0;background:transparent;color:#fff;font:600 12px var(--body);padding:5px 10px;cursor:pointer}
 header .lang button[aria-pressed="true"]{background:var(--edit)}
 </style>
+<script>(function () {
+  // keys saved under the repo's old name (lib/legacy-names.ts) are carried over once, so nobody loses their choices
+  try { for (var i = localStorage.length - 1; i >= 0; i--) { var o = localStorage.key(i); if (o && (o.indexOf('casebook-') === 0 || o.indexOf('casebook:') === 0)) { var n = 'spec-agent-v2' + o.slice(8); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(o)); } } } catch (e) {}
+  var K = 'spec-agent-v2-theme';
+  function apply() {
+    var t = ''; try { t = localStorage.getItem(K) || ''; } catch (e) {}
+    var r = document.documentElement;
+    if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t); else r.removeAttribute('data-theme');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      if (!m.hasAttribute('data-media')) m.setAttribute('data-media', m.getAttribute('media') || '');
+      var media = m.getAttribute('data-media');
+      m.setAttribute('media', !t || !media ? media : media.indexOf(t) >= 0 ? 'all' : 'not all');
+    });
+  }
+  apply(); window.cbTheme = apply;
+  addEventListener('storage', function (e) { if (e.key === K) apply(); });
+  // a page restored from the back-forward cache (Settings, then Back) or brought back to the front checks the choice again
+  addEventListener('pageshow', apply);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) apply(); });
+})();</script>
 </head>
 <body>
 <header>
@@ -181,7 +328,7 @@ header .lang button[aria-pressed="true"]{background:var(--edit)}
   <details class="panel" id="planBox" hidden><summary data-i="plan">Update plan</summary><div class="md" id="plan"></div></details>
   <details class="panel" id="reqBox" hidden><summary data-i="req">Requirements extracted from the spec</summary><div class="md" id="req"></div></details>
   <div class="panel bar" id="filters"></div>
-  <div class="panel tablewrap"><table id="tbl"><thead><tr><th data-i="ID">ID</th><th data-i="Precondition">Precondition</th><th data-i="Action">Action</th><th data-i="Expected Result">Expected Result</th><th data-i="Priority">Priority</th><th data-i="Spec Ref">Spec Ref</th><th data-i="Notes">Notes</th><th id="decHead" data-i="Decision">Decision</th></tr></thead><tbody></tbody></table></div>
+  <div class="panel tablewrap"><table id="tbl"><thead><tr><th data-i="ID">ID</th><th data-i="Precondition">Precondition</th><th data-i="Action">Action</th><th data-i="Expected Result">Expected Result</th><th id="decHead" data-i="Decision">Decision</th></tr></thead><tbody></tbody></table></div>
   <p class="note" id="foot"></p>
 </main>
 <footer>
@@ -194,7 +341,7 @@ header .lang button[aria-pressed="true"]{background:var(--edit)}
 </footer>
 <div id="toast" role="status"></div>
 <script>
-// Shared by the casebook pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
+// Shared by the spec agent v2 pages (scripts/lib/page-shared.ts puts it at the top of each page's script).
 // Times: every page shows Taipei time and says so (user, 2026-11-06), whatever the viewer's or the data's zone. Input is
 // an ISO time or the pages' older `YYYY-MM-DD HH:mm UTC`.
 const cbDate = s => { if (!s) return null; const d = new Date(/ UTC$/.test(s) ? String(s).replace(' UTC', 'Z').replace(' ', 'T') : s); return isNaN(d) ? null : d; };
@@ -232,27 +379,92 @@ function cbUsageTiles(o, lang) {
   </div>`;
 }
 
+// Every dropdown opens on hover (user, 2026-12-02; the product and platform switches did since 2026-12-02). With a mouse,
+// resting the pointer on any <select> opens a list of its options under it (above it when there is no room below),
+// with its option groups as small headings, the chosen option marked and disabled ones dimmed; one click chooses
+// (the select's own input and change events fire, so the page reacts as to a native choice), and the list stays shut
+// until the pointer leaves that select. The select itself stays as it is for keyboard, touch and screen readers (the
+// list is aria-hidden and its buttons take no focus). A select opts out with data-nohover; multiple or size > 1 ones
+// are left alone. Selects drawn later (a redraw, a new row) need nothing: the page listens once, on the document.
+// Shared by every page (lib/page-shared.ts appends it after page-shared.js.tpl; ebug-review.ts inlines it). Its look
+// uses the page's own --panel, --line, --ink, --muted, --hover / --sel tokens, with neutral fallbacks.
+(function () {
+  if (window.cbHoverMenu) return; window.cbHoverMenu = true;
+  var fine = window.matchMedia ? matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+  var css = '.cb-hm{position:fixed;z-index:1000;padding:6px 0;margin:0;font:inherit;font-size:14px}'
+    + '.cb-hm.up{padding:0 0 6px}'
+    + '.cb-hm>div{overflow:auto;padding:4px;border:1px solid var(--line,#d0d0d0);border-radius:12px;background:var(--panel,Canvas);color:var(--ink,CanvasText);box-shadow:0 8px 24px rgba(0,0,0,.12)}'
+    + '.cb-hm button{display:block;width:100%;min-height:32px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;white-space:nowrap;cursor:pointer}'
+    + '.cb-hm button:hover{background:var(--hover,var(--chip-bg,rgba(127,127,127,.14)))}'
+    + '.cb-hm button[aria-current="true"]{font-weight:600;background:var(--sel,var(--chip-bg,rgba(127,127,127,.2)))}'
+    + '.cb-hm button:disabled{opacity:.45;cursor:default;background:none}'
+    + '.cb-hm .g{padding:8px 10px 2px;color:var(--muted,GrayText);font-size:12px;font-weight:500}'
+    + '.cb-hm .g:first-child{padding-top:4px}';
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+  var menu = null, cur = null, shut = null, closeT = 0;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var usable = function (s) { return fine.matches && !s.disabled && !s.multiple && !(s.size > 1) && !s.hasAttribute('data-nohover'); };
+  function close() { clearTimeout(closeT); if (menu) menu.remove(); menu = null; cur = null; }
+  function open(sel) {
+    close(); if (!usable(sel) || shut === sel) return;
+    var opt = function (o) { return o.hidden ? '' : '<button type="button" tabindex="-1" data-i="' + o.index + '"' + (o.selected ? ' aria-current="true"' : '') + (o.disabled ? ' disabled' : '') + '>' + esc(o.textContent) + '</button>'; };
+    var html = '';
+    for (var i = 0; i < sel.children.length; i++) {
+      var c = sel.children[i];
+      if (c.tagName === 'OPTGROUP') { var inner = ''; for (var j = 0; j < c.children.length; j++) inner += opt(c.children[j]); if (inner) html += '<div class="g">' + esc(c.label) + '</div>' + inner; }
+      else if (c.tagName === 'OPTION') html += opt(c);
+    }
+    if (!html) return;
+    menu = document.createElement('div'); menu.className = 'cb-hm'; menu.setAttribute('aria-hidden', 'true');
+    menu.innerHTML = '<div>' + html + '</div>'; cur = sel; document.body.appendChild(menu);
+    var r = sel.getBoundingClientRect(), box = menu.firstChild, below = innerHeight - r.bottom - 12, above = r.top - 12;
+    menu.style.minWidth = r.width + 'px';
+    var up = below < Math.min(box.scrollHeight + 12, 240) && above > below;
+    box.style.maxHeight = Math.max(120, (up ? above : below) - 6) + 'px';
+    var w = menu.offsetWidth; menu.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+    if (up) { menu.classList.add('up'); menu.style.top = (r.top - menu.offsetHeight) + 'px'; } else menu.style.top = r.bottom + 'px';
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled) return;
+      var s = cur, o = s && s.options[+b.dataset.i]; close(); shut = s;
+      if (!s || !s.isConnected || !o || s.value === o.value && o.selected) return;
+      o.selected = true; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  }
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target, s = t.closest ? t.closest('select') : null;
+    if (s) { clearTimeout(closeT); if (cur !== s) open(s); return; }
+    if (menu && menu.contains(t)) { clearTimeout(closeT); return; }
+    shut = null; if (cur) { clearTimeout(closeT); closeT = setTimeout(close, 150); }
+  });
+  // the list is already open: a press on the select does not open the native one over it
+  document.addEventListener('mousedown', function (e) { var s = e.target.closest ? e.target.closest('select') : null; if (s && s === cur) e.preventDefault(); }, true);
+  // the keyboard takes over: the list goes, the native select works as usual
+  document.addEventListener('keydown', function (e) { if (cur) close(); if (e.key === 'Escape') shut = null; }, true);
+  addEventListener('scroll', function () { if (cur) close(); }, true);
+  addEventListener('resize', function () { if (cur) close(); });
+})();
+
 const D={"mode":"view","save":false,"feature":"phd/i2v-bgm-info-tooltip","platform":"android","title":"Image to Video: Background Sound info icon","draft":"20261111-164953","based_on_version":null,"version":1,"approved_at":"2026-11-12T01:14:37.396Z","spec_files":[{"name":"I2V BGM info icon - PM Figma 14451-2196.md","sha256":"7bb7d2a3ecba2a5ff8c507aa0bce0c997b78fbae998dd5dfc24b1a6deb5b72b9","bytes":2142}],"rows":[{"ID":"TC-001","Section":"Info icon and tooltip","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Generate Background Sound」 offers 「Off」 and 「On」 (CL designers / Vidu, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open","Action":"Look at the 「Generate Background Sound」 line of the panel","Expected Result":"An info icon (ⓘ) sits right after 「Generate Background Sound」; 「Duration」, 「Video Quality」, 「Generate Background Sound」 (Off / On), ✕ and ✓ are all still there","Priority":"P2","Spec Ref":"R-001, R-003","Notes":""},{"ID":"TC-002","Section":"Info icon and tooltip","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Generate Background Sound」 offers 「Off」 and 「On」 (CL designers / Vidu, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open","Action":"Tap the info icon next to 「Generate Background Sound」","Expected Result":"A tooltip reading exactly 「Sound support varies by template.」 appears just above the icon, pointing at it; no setting changes","Priority":"P1","Spec Ref":"R-002, R-003","Notes":""},{"ID":"TC-003","Section":"Info icon and tooltip","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Generate Background Sound」 offers 「Off」 and 「On」 (CL designers / Vidu, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open; the tooltip 「Sound support varies by template.」 shown (info icon tapped)","Action":"1. Tap an empty part of the panel outside the tooltip\n2. Tap the info icon again\n3. Tap the info icon once more","Expected Result":"Step 1 closes the tooltip and leaves every setting as it was; step 2 opens it again and step 3 closes it (record what each tap does: Q-1)","Priority":"P3","Spec Ref":"R-004","Notes":"Q-1: how the tooltip closes is not drawn"},{"ID":"TC-004","Section":"Info icon and tooltip","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Generate Background Sound」 offers 「Off」 and 「On」 (CL designers / Vidu, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open; the tooltip 「Sound support varies by template.」 shown (info icon tapped)","Action":"Press Android system Back once","Expected Result":"The tooltip closes and the settings panel stays open with its settings unchanged (record if Back closes the panel instead: Q-1)","Priority":"P3","Spec Ref":"R-004","Notes":"Q-1"},{"ID":"TC-005","Section":"Info icon and tooltip","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Off」 is disabled (Kling, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open","Action":"1. Look at the 「Generate Background Sound」 line\n2. Tap the info icon","Expected Result":"The info icon is shown after 「Generate Background Sound」 here too, and tapping it shows 「Sound support varies by template.」 above the icon","Priority":"P2","Spec Ref":"R-001, R-002, R-003","Notes":""},{"ID":"TC-006","Section":"Background Sound by template","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; AI Videos › 「Image to Video」 › 「Templates」 open","Action":"1. Choose a template whose 「Off」 can be chosen (Q-4)\n2. Add a photo\n3. Open the settings panel","Expected Result":"「Generate Background Sound」 is set to 「Off」 when the panel first opens for this template","Priority":"P2","Spec Ref":"R-010","Notes":"Q-2: 25'6/E rule, checked as Android's current behaviour"},{"ID":"TC-007","Section":"Background Sound by template","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; two different templates whose 「Off」 can be chosen in AI Videos › 「Image to Video」 › 「Templates」","Action":"1. Open the first template's settings panel\n2. Set 「Generate Background Sound」 to 「On」\n3. Tap ✓\n4. Go back and choose the second template\n5. Add a photo\n6. Open its settings panel","Expected Result":"The second template's panel shows its own setting (「Off」), not the 「On」 chosen on the first template","Priority":"P2","Spec Ref":"R-012","Notes":"Q-2"},{"ID":"TC-008","Section":"Background Sound by template","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Generate Background Sound」 offers 「Off」 and 「On」 (CL designers / Vidu, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open; sound on for the phone","Action":"1. Set 「Generate Background Sound」 to 「On」\n2. Tap ✓\n3. Tap 「Generate」 and wait for the video\n4. Play the result with sound","Expected Result":"The generated video plays with background music","Priority":"P2","Spec Ref":"R-011","Notes":"Uses one template generation. Q-2"},{"ID":"TC-009","Section":"Background Sound by template","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Generate Background Sound」 offers 「Off」 and 「On」 (CL designers / Vidu, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open; sound on for the phone","Action":"1. Leave 「Generate Background Sound」 at 「Off」 and tap ✓\n2. Tap 「Generate」 and wait for the video\n3. Play the result with sound","Expected Result":"The generated video has no added background music","Priority":"P3","Spec Ref":"R-010, R-011","Notes":"Uses one template generation; run on the same template and photo as TC-008 to compare. Q-2"},{"ID":"TC-010","Section":"Background Sound by template","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Off」 is disabled (Kling, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open","Action":"Look at 「Generate Background Sound」","Expected Result":"「On」 is selected and 「Off」 is drawn disabled","Priority":"P2","Spec Ref":"R-013","Notes":"Q-2"},{"ID":"TC-011","Section":"Background Sound by template","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; a template whose 「Off」 is disabled (Kling, Q-4) chosen from AI Videos › 「Image to Video」 › 「Templates」, a photo added and its settings panel open","Action":"Tap the disabled 「Off」 under 「Generate Background Sound」","Expected Result":"A toast reads exactly 「To achieve the best results, this template's settings are limited.」 and 「On」 stays selected","Priority":"P2","Spec Ref":"R-014, R-013","Notes":"Q-2"},{"ID":"TC-012","Section":"Background Sound by template","Precondition":"Android phone, PhotoDirector (build under test) signed in, enough credits for Image to Video; AI Videos › 「Image to Video」 open on the 「Custom」 tab","Action":"Look through the Custom settings (scroll to the bottom)","Expected Result":"There is no 「Generate Background Sound」 option and no 「Sound support varies by template.」 info icon on Custom (a 「Generate Sound by AI」 setting, if the model has one, is not part of this check)","Priority":"P3","Spec Ref":"R-015","Notes":"Q-3"}],"previous":{},"requirements":"# Image to Video: Background Sound info icon — requirements (android)\nSpec: I2V BGM info icon - PM Figma 14451-2196.md (spec set 2026-11-11, Figma only: PM file UX-Issues, page 「26 11E UIUX Revamp」, block 「Image to Video: add info icon (why BGM setting cannot be changed)」, section 14451:2197; context block from section 14627:1319 「11/E 改為 TBD 項目」)\nRead from the Figma text layer (get_metadata) and the section screenshots; the control inventory is owed (figma-pending.json: use_figma refused, Full seat). No Design or MX file was supplied; the mockups are iPhone frames and their strings are the expected UI text.\n\n## Info icon and tooltip\n- R-001 [PM:pm-i2v-info] In an Image to Video template's settings panel, 「Generate Background Sound」 has an info icon (ⓘ) right after the label; the panel keeps 「Duration」, 「Video Quality」 and 「Generate Background Sound」 with ✕ and ✓ as today.\n- R-002 [PM:pm-i2v-info] Tapping the info icon shows a tooltip reading exactly 「Sound support varies by template.」, drawn just above the icon and pointing at it.\n- R-003 [PM:pm-i2v-info; PM:pm-i2v-template-config] The info icon and its tooltip are shown on every template's panel, both where the user can switch Background Sound (templates by CL designers / Vidu) and where it is locked (Kling templates): the icon explains why the setting cannot always be changed (heading: 「why BGM setting cannot be changed」).\n- R-004 [PM:pm-i2v-info] The tooltip closes again without changing any setting, and the panel stays usable after it (how it closes is Q-1).\n\n## Background Sound by template (25'6/E rule the icon explains)\n- R-010 [PM:pm-i2v-template-config] Templates by CL designers / Vidu: 「Generate Background Sound」 defaults to 「Off」.\n- R-011 [PM:pm-i2v-template-config] Templates by CL designers / Vidu: only when the user chooses 「On」 is background music (BGM from the CMS) added to the generated video; with 「Off」 the video gets no added BGM.\n- R-012 [PM:pm-i2v-template-config] Background Sound is not carried from one template to another (「不連動，by 各 template 設定」): each template opens with its own setting, not the value chosen on the template used before.\n- R-013 [PM:pm-i2v-template-config] Kling templates: 「Generate Background Sound」 defaults to 「On」 and 「Off」 cannot be chosen (drawn disabled).\n- R-014 [PM:pm-i2v-template-config] Kling templates: tapping a disabled option in the panel shows the toast 「To achieve the best results, this template's settings are limited.」 and the setting stays as it was.\n- R-015 [PM:pm-i2v-template-config] Custom does not support music generation (「Custom 不需支援音樂生成」): the Custom settings show no 「Generate Background Sound」 option and so no info icon.\n- R-016 [PM:pm-i2v-template-config] 【Requirement - for iOS】 the iOS toast logic is to follow Android (TBD). — NOT TESTABLE: iOS only, and moved to TBD; this Android table checks the Android toast (R-014) it refers to.\n\n## Flow arrows\nNone drawn on these boards (arrows.json is empty).\n\n## Open questions\n- Q-1 The spec draws the tooltip open but not how it closes (tap outside, tap the icon again, a timeout, Android system Back). Assumption: a tap anywhere outside the tooltip closes it and system Back closes the tooltip first; the rows record what each way does. R-004; TC-003, TC-004.\n- Q-2 The template-config rules (R-010 – R-015) sit in the section 「11/E 改為 TBD 項目」 as the 25'6/E spec the iOS change should copy (「比照 Android 目前處理」). Assumption: they describe Android's current behaviour, so the Android rows check them as they are; a difference is asked about, not filed, until PM confirms. R-010 – R-015; TC-006 – TC-011.\n- Q-3 Custom has its own sound setting today (「Generate Sound by AI」 on models that support it). The spec only says Custom needs no music generation. Assumption: Custom shows no 「Generate Background Sound」 and no new info icon; 「Generate Sound by AI」 is unchanged and not part of this table. R-015; TC-012.\n- Q-4 A template's type (CL designers, Vidu or Kling) is not shown in the app. Assumption: a template whose 「Off」 can be chosen stands for CL designers / Vidu, and a template whose 「Off」 is disabled stands for Kling; RD names one of each if both are needed. R-003, R-010, R-013; TC-001, TC-005.\n\n## Added 2026-11-11 — coverage passes and standing inputs\n### System back\n- I2V template settings panel with the tooltip open: TC-004 (Q-1: the tooltip closes first, the panel stays).\n- I2V template settings panel: n/a (unchanged by this spec; the panel's ✕ / ✓ and system Back behave as today).\n- Kling toast: n/a (a toast takes no input).\n\n### Hidden clauses\nPass 9: each clause the screen does not show, how a tester observes it and the rows.\n\n| Requirement | Hidden clause | Observed through | Rows |\n|---|---|---|---|\n| R-011 | BGM is fetched from the CMS only when 「On」 is chosen | Playing the generated video with sound on: background music with On, none added with Off | TC-008, TC-009 |\n\n### Variants\nPass 10: one line per variant.\n\n| Requirement | Variant | Rows |\n|---|---|---|\n| R-003 | Template where Background Sound can be switched (CL designers / Vidu) | TC-001, TC-002 |\n| R-003 | Kling template (Off disabled) | TC-005 |\n| R-011 | Background Sound On | TC-008 |\n| R-011 | Background Sound Off | TC-009 |\n\n### Domain rules\nEvery applicable spec / team rule of knowledge.md.\n\n| Entry | Requirements |\n|---|---|\n| KP-012 Android has one paid mode: VIP = Pro = paid user | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-014 AI Exposure is paid-only | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-015 Mine refreshes entitlement after buying Premium | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-016 A one-time free trial is consumed at once | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-017 Credit Detail lists every AI use with feature name and amounts | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-018 Credit Auto Pass keeps its own name in the Detail | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-019 A burst of Generate taps charges once | n/a (Generate is unchanged by this spec; TC-008 / TC-009 generate once each) |\n| KP-020 Blue credit button opens Buy Credit | n/a (the credit button on the I2V page is unchanged by this spec) |\n| KP-021 Premium chat quota is higher, not unlimited | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-024 Finished AI images save to their feature tab | n/a (videos, and where results are saved is unchanged) |\n| KP-025 AI Exposure results go to Recent and the AI Exposure tab | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-026 History button opens the feature's Artwork tab | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-027 New features' works reach Recent | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-028 Empty Artwork filter shows Nothing yet | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-029 Long-task tiles and completion notifications | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-030 Saved output matches the last preview | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-032 Features opened from Edit Room get the edited image | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-033 Banners and deep links preselect the linked style | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-034 Discover tip bubble lifecycle | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-035 AI Replace: reference image or prompt enables Next | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-036 A custom prompt reaches the generator | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-037 AI Try-On: no face check on clothing or pets | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-038 AI Group Shot photo picking | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-039 Agent job finished in background shows on return | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-040 Crop tabs keep one consistent state | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-041 Undo, Redo and Reset | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-042 Restored state restores highlight and transform together | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-043 Video Editing template titles keep their look | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-044 Video Editing panels: X discards, V commits | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-045 Audio Range Select close target | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-046 Try-On / Hairstyle Back keeps the style | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-047 Masks survive returning from Artwork or Store | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-048 Arabic may keep Western digits | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-049 Localised strings keep their placeholders | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n| KP-050 RTL mirrors layout, not only text | n/a (other feature or flow: not part of the Image to Video template settings panel or its Background Sound setting) |\n\n### Request ledger coverage\nEvery open table entry of requests.md for android.\n\n| Ledger entry | Requirements |\n|---|---|\n| REQ-001 | R-001 – R-016 (the whole table) |\n| REQ-002 | n/a (platform scope: this Android table only) |\n","update_plan":"","zh":{"TC-001":{"ID":"TC-001","Section":"資訊圖示與提示","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Generate Background Sound」提供「Off」和「On」的範本（CL designers / Vidu，Q-4），已加入一張照片並開啟其設定面板","Action":"查看面板上「Generate Background Sound」那一行","Expected Result":"「Generate Background Sound」後面緊接著有一個資訊圖示（ⓘ）；「Duration」、「Video Quality」、「Generate Background Sound」（Off / On）、✕ 和 ✓ 都還在","Priority":"P2","Spec Ref":"R-001, R-003","Notes":"","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-002":{"ID":"TC-002","Section":"資訊圖示與提示","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Generate Background Sound」提供「Off」和「On」的範本（CL designers / Vidu，Q-4），已加入一張照片並開啟其設定面板","Action":"點「Generate Background Sound」旁的資訊圖示","Expected Result":"圖示正上方出現指向它的提示，文字剛好是「Sound support varies by template.」；任何設定都沒有變動","Priority":"P1","Spec Ref":"R-002, R-003","Notes":"","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-003":{"ID":"TC-003","Section":"資訊圖示與提示","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Generate Background Sound」提供「Off」和「On」的範本（CL designers / Vidu，Q-4），已加入一張照片並開啟其設定面板；已點資訊圖示，畫面上顯示「Sound support varies by template.」提示","Action":"1. 點面板上提示以外的空白處\n2. 再點一次資訊圖示\n3. 再點一次資訊圖示","Expected Result":"第 1 步提示關閉，所有設定維持原樣；第 2 步提示再次開啟，第 3 步提示關閉（記錄每次點擊的反應：Q-1）","Priority":"P3","Spec Ref":"R-004","Notes":"Q-1：提示怎麼關閉，設計稿沒有畫","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-004":{"ID":"TC-004","Section":"資訊圖示與提示","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Generate Background Sound」提供「Off」和「On」的範本（CL designers / Vidu，Q-4），已加入一張照片並開啟其設定面板；已點資訊圖示，畫面上顯示「Sound support varies by template.」提示","Action":"按一次 Android 系統的返回鍵","Expected Result":"提示關閉，設定面板仍開著，設定都沒有變（若返回鍵是直接關掉面板，請記錄：Q-1）","Priority":"P3","Spec Ref":"R-004","Notes":"Q-1","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-005":{"ID":"TC-005","Section":"資訊圖示與提示","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Off」不能選的範本（Kling，Q-4），已加入一張照片並開啟其設定面板","Action":"1. 查看「Generate Background Sound」那一行\n2. 點資訊圖示","Expected Result":"這個範本的「Generate Background Sound」後面同樣有資訊圖示，點下去後圖示上方會顯示「Sound support varies by template.」","Priority":"P2","Spec Ref":"R-001, R-002, R-003","Notes":"","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-006":{"ID":"TC-006","Section":"各範本的背景音效","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；已開啟 AI Videos › 「Image to Video」 › 「Templates」","Action":"1. 選一個「Off」可以選的範本（Q-4）\n2. 加入一張照片\n3. 開啟設定面板","Expected Result":"這個範本的面板第一次開啟時，「Generate Background Sound」預設為「Off」","Priority":"P2","Spec Ref":"R-010","Notes":"Q-2：25'6/E 規則，以 Android 目前的行為為準來檢查","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-007":{"ID":"TC-007","Section":"各範本的背景音效","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；AI Videos › 「Image to Video」 › 「Templates」裡有兩個「Off」可以選的不同範本","Action":"1. 開啟第一個範本的設定面板\n2. 把「Generate Background Sound」設成「On」\n3. 點 ✓\n4. 返回並選第二個範本\n5. 加入一張照片\n6. 開啟它的設定面板","Expected Result":"第二個範本的面板顯示它自己的設定（「Off」），不會沿用第一個範本選的「On」","Priority":"P2","Spec Ref":"R-012","Notes":"Q-2","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-008":{"ID":"TC-008","Section":"各範本的背景音效","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Generate Background Sound」提供「Off」和「On」的範本（CL designers / Vidu，Q-4），已加入一張照片並開啟其設定面板；手機音量已開","Action":"1. 把「Generate Background Sound」設成「On」\n2. 點 ✓\n3. 點「Generate」，等影片產生完成\n4. 開聲音播放結果","Expected Result":"產生的影片播放時有背景音樂","Priority":"P2","Spec Ref":"R-011","Notes":"會用掉一次範本產生。Q-2","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-009":{"ID":"TC-009","Section":"各範本的背景音效","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Generate Background Sound」提供「Off」和「On」的範本（CL designers / Vidu，Q-4），已加入一張照片並開啟其設定面板；手機音量已開","Action":"1. 「Generate Background Sound」維持「Off」，點 ✓\n2. 點「Generate」，等影片產生完成\n3. 開聲音播放結果","Expected Result":"產生的影片沒有額外加入的背景音樂","Priority":"P3","Spec Ref":"R-010, R-011","Notes":"會用掉一次範本產生；用和 TC-008 相同的範本與照片來比較。Q-2","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-010":{"ID":"TC-010","Section":"各範本的背景音效","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Off」不能選的範本（Kling，Q-4），已加入一張照片並開啟其設定面板","Action":"查看「Generate Background Sound」","Expected Result":"「On」為選取狀態，「Off」顯示為灰色（不能按）","Priority":"P2","Spec Ref":"R-013","Notes":"Q-2","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-011":{"ID":"TC-011","Section":"各範本的背景音效","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；從 AI Videos › 「Image to Video」 › 「Templates」選一個「Off」不能選的範本（Kling，Q-4），已加入一張照片並開啟其設定面板","Action":"點「Generate Background Sound」下灰色的「Off」","Expected Result":"跳出 toast，文字剛好是「To achieve the best results, this template's settings are limited.」，「On」維持選取","Priority":"P2","Spec Ref":"R-014, R-013","Notes":"Q-2","Change":"新增","Change Reason":"新表格（REQ-001）"},"TC-012":{"ID":"TC-012","Section":"各範本的背景音效","Precondition":"Android 手機，已登入 PhotoDirector（受測版本），Image to Video 的點數足夠；已開啟 AI Videos › 「Image to Video」的「Custom」分頁","Action":"查看 Custom 的各項設定（捲到最底）","Expected Result":"Custom 裡沒有「Generate Background Sound」選項，也沒有「Sound support varies by template.」資訊圖示（若模型有「Generate Sound by AI」設定，不在這項檢查範圍內）","Priority":"P3","Spec Ref":"R-015","Notes":"Q-3","Change":"新增","Change Reason":"新表格（REQ-001）"}}};
 const FIELDS=['Section','Precondition','Action','Expected Result','Priority','Spec Ref','Notes'];
 const EDIT=['Precondition','Action','Expected Result','Spec Ref','Notes'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const REVIEW=D.mode==='review';
-// the other pages: scripts/pages.ts names them (window.CASEBOOK); a static cases.html links to coverage.html beside it
-const PAGES=window.CASEBOOK?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
+// the other pages: scripts/pages.ts names them (window.SPEC_AGENT_V2); a static cases.html links to coverage.html beside it
+const PAGES=window.SPEC_AGENT_V2?.pages??(location.protocol==='file:'?{coverage:'coverage.html'}:{});
 // an edit of the approved table gets a new id each time its server starts (pages.ts stops idle ones): edits are kept per
 // approved version, so they are still here after that
-const KEY='casebook:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
+const KEY='spec-agent-v2:'+D.feature+':'+D.platform+':'+(/^edit-/.test(D.draft)?'edit-v'+D.version:D.draft);
 // English / 中文 (user, 2026-10-30): the page chrome in Traditional Chinese (Taiwan wording) and, when the table has a
 // Chinese reading copy (D.zh, review.ts), each row's Chinese text above its English fields. Rows stay English: edits,
-// Copy and Save use the English text. The choice follows pages.ts's tab bar (window.CASEBOOK.lang, 'casebook-lang'
-// event) or the page's own switch, kept in localStorage casebook-lang.
+// Copy and Save use the English text. The choice follows pages.ts's tab bar (window.SPEC_AGENT_V2.lang, 'spec-agent-v2-lang'
+// event) or the page's own switch, kept in localStorage spec-agent-v2-lang.
 const ZH=D.zh||{};
 const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號',Precondition:'前置條件',Action:'操作步驟','Expected Result':'預期結果',Priority:'優先度','Spec Ref':'規格對應',Notes:'備註',Decision:'決定',
-  copyCsv:'複製最終 CSV',copyDec:'複製審查決定',save:'儲存為核准版本',keep:'保留',delete:'刪除',add:'+ 新增案例',addTitle:'用自己的話描述新的案例；下一版草稿會把它們寫成正式的列',
-  search:'搜尋編號或文字',allSections:'所有區塊',allChanges:'所有變更',anyDecision:'所有決定',noMatch:'沒有符合篩選條件的案例。',
+  copyCsv:'複製最終 CSV',copyDec:'複製審查決定',save:'儲存為核准版本',savedBtn:v=>`已儲存為版本 ${v}`,savedTip:'已儲存；再修改後才能重新儲存。',keep:'保留',delete:'刪除',add:'+ 新增案例',addTitle:'用自己的話描述新的案例；下一版草稿會把它們寫成正式的列',
+  search:'搜尋編號或文字',allSections:'所有區塊',allChanges:'所有變更',anyPrio:'所有優先度',noPrio:'未設定',anyDecision:'所有決定',noMatch:'沒有符合篩選條件的案例。',
   new:'新增',modified:'修改',removed:'移除',unchanged:'未變更',kept:'保留',edited:'已修改',added:'已新增',deleted:'已刪除',
-  cases:'案例',approvedCases:'核准的測試案例',draft:'草稿',noApproved:'尚無核准版本',updates:v=>`核准版本 v${v}`,workCopy:'工作副本',cols:'優先度、規格對應、備註',version:(v,d)=>`版本 ${v} · 核准於 ${d}`,spec:'規格：',
+  cases:'案例',approvedCases:'核准的測試案例',draft:'草稿',noApproved:'尚無核准版本',updates:v=>`核准版本 v${v}`,workCopy:'工作副本',cols:'顯示規格對應與備註',prioTip:'優先度：P1 主流程、會擋住主流程或會花錢、花點數的項目；P2 次要功能與錯誤處理；P3 文案、外觀與少見的邊界情況',version:(v,d)=>`版本 ${v} · 核准於 ${d}`,spec:'規格：',
   foot:'修改與新案例說明會暫存在這個瀏覽器，直到儲存為止。儲存會寫入核准的 CSV、把前一版保留在 history/、重新產生 Excel 與 HTML，並把新案例說明交給 agent 寫進下一版草稿。中文是對照用的翻譯，表格內容以英文為準，請在英文欄位修改。',
   footView:'由 cases.csv 產生的唯讀檢視。',noZh:'這份表格還沒有中文翻譯（draft.zh-Hant.csv），只有介面是中文。',
   stale:'（英文已修改，中文尚未更新）',noteHead:'新案例說明',noteHelp:'用自己的話寫要測什麼，一個或多個案例都可以。儲存或複製審查決定後，agent 會把每個案例放到正確的區塊、補齊各欄，並提出下一版草稿。',
@@ -263,7 +475,7 @@ const I18N={zh:{plan:'更新計畫',req:'從規格整理出的需求',ID:'編號
   noSave:'請透過 scripts/review.ts 開啟這個頁面才能儲存。',
   qTitle:'給團隊的問題',qOpen:'待回答',qAnswered:'已回答',qHint:'規格不清楚的地方，表格先依假設撰寫。知道答案的請填寫，其他的可以先跳過。',qName:'您的名字',qOpt:'選填',
   qRows:'相關案例：',qAssume:'目前表格的假設：',qPh:'如果您知道答案，請填在這裡',qStOpen:'待回答',qStDone:'已套用',qStWait:'已回答 · 等待 agent 處理',qSaveBtn:'儲存回答',qUnsaved:n=>`${n} 則未儲存`,qNoZh:'這題還沒有中文翻譯。'}};
-let L='en';try{L=window.CASEBOOK?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('casebook-lang')==='zh'?'zh':'en')}catch(e){}
+let L='en';try{L=window.SPEC_AGENT_V2?.lang??(new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('spec-agent-v2-lang')==='zh'?'zh':'en')}catch(e){}
 const T=(k,...a)=>{const v=L==='zh'?I18N.zh[k]:undefined;return typeof v==='function'?v(...a):v??null};
 const secZh=s=>{if(L!=='zh')return s;const r=rows.find(r=>r.cur.Section===s&&ZH[r.cur.ID]);return r?ZH[r.cur.ID].Section||s:s};
 function applyLang(){
@@ -271,16 +483,16 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=T(e.dataset.i)??e.dataset.en});
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
 }
-function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('casebook-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
-addEventListener('casebook-lang',e=>setLang(e.detail));
-if(!window.CASEBOOK){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
+function setLang(v){if(v===L)return;L=v;try{localStorage.setItem('spec-agent-v2-lang',v)}catch(e){}applyLang();header();filters();body();counts()}
+addEventListener('spec-agent-v2-lang',e=>setLang(e.detail));
+if(!window.SPEC_AGENT_V2){$('#lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l))}
 // state: each row keeps its original values, current values, and the decision (keep/delete)
 let rows=D.rows.map((r,i)=>({orig:{...r},cur:{...r},dec:r.Change==='removed'?'delete':'keep',added:false,i}));
 // new-case notes (user, 2026-10-28): + Add case opens a free-text box under the section header instead of a blank row;
 // Save and Copy decisions hand the text to the agent, which writes the rows (section, precondition, spec ref) in a new draft
 let notes=[];
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(REVIEW&&s&&s.rows){rows=s.rows;notes=s.notes||[];}}catch(e){}
-const F={q:'',section:'',change:'',state:''};
+const F={q:'',section:'',change:'',state:'',prio:''};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({rows,notes}))}catch(e){}};
 const liveNotes=()=>notes.filter(n=>n.text.trim());
 const edited=r=>!r.added&&FIELDS.some(f=>(r.cur[f]??'')!==(r.orig[f]??''));
@@ -308,31 +520,41 @@ function md(src){
 // applies them; they do not need the table to be saved, and typing one is kept in this browser until it is saved.
 const QKEY=KEY+':answers';let qEdits={};try{qEdits=JSON.parse(localStorage.getItem(QKEY)||'{}')}catch(e){}
 const qSaved=id=>(D.answers||{})[id];
-const qState=id=>{const a=qSaved(id);return !a?'open':a.status==='done'?'done':'answered'};
+// a question nobody answered but a filed eBug carries to its owner is 'filed' (user, 2026-11-25), not open
+const qBugs=id=>[...new Set([...((D.question_bugs||{})[id]||[]),...(((D.question_settled||{})[id]||{}).codes||[])])];
+// … and one a completed run determined (question-status.json) is 'determined'. Both are settled: they leave the
+// list of questions and sit in the closed 「Settled」 list under it, each with its ticket or how it was determined.
+const qSet=id=>(D.question_settled||{})[id];
+const qState=id=>{const a=qSaved(id);return !a?(qSet(id)&&qSet(id).state==='determined'?'determined':qBugs(id).length?'filed':'open'):a.status==='done'?'done':'answered'};
+const qSettled=id=>['filed','determined'].includes(qState(id));
 function qSplit(t){const i=t.search(/Assumption:/i);let q=i<0?t:t.slice(0,i),a=i<0?'':t.slice(i).replace(/^Assumption:\s*/i,'');
   // the requirement and row ids at the end are shown as row links instead
   a=a.replace(/\s*(?:\(?\bR-\d+[^.]*\)?\.?\s*)+$/,'').replace(/[.;]\s*$/,'');return [q.trim().replace(/[.;]\s*$/,''),a.trim()]}
 function questions(){
   const qs=D.questions||[];if(!qs.length)return;
-  const open=qs.filter(q=>qState(q.id)==='open').length,ans=qs.length-open;
+  const open=qs.filter(q=>qState(q.id)==='open').length,filed=qs.filter(q=>qSettled(q.id)).length,ans=qs.length-open-filed;
   $('#qBox').hidden=false;
-  const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${ans?` · ${ans} answered`:''})</span><span class="qhint">Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.</span>`;
+  const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${filed?` · 已處理 ${filed}`:''}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${filed?` · ${filed} settled`:''}${ans?` · ${ans} answered`:''})</span><span class="qhint">Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.</span>`;
   $('#qSum').innerHTML=`<span class="qsum">${qsumText}</span>`;
   const unsaved=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;
-  let by='';try{by=localStorage.getItem('casebook-q-by')||''}catch(e){}
+  let by='';try{by=localStorage.getItem('spec-agent-v2-q-by')||''}catch(e){}
   const QZ=D.questions_zh||{};
-  $('#qList').innerHTML=`<label class="qname">${T('qName')??'Your name'} <input id="qBy" value="${esc(by)}" placeholder="${T('qOpt')??'optional'}"></label>`+qs.map(q=>{
+  $('#qList').innerHTML=`<label class="qname">${T('qName')??'Your name'} <input id="qBy" value="${esc(by)}" placeholder="${T('qOpt')??'optional'}"></label>`+qs.filter(q=>!qSettled(q.id)).map(q=>{
     const [text,assume]=qSplit(q.text),a=qSaved(q.id),st=qState(q.id),v=qEdits[q.id]!==undefined?qEdits[q.id]:(a?a.answer:'');
     const z=L==='zh'?QZ[q.id]:'',zi=z?z.search(/假設[：:]/):-1,zq=z?(zi<0?z:z.slice(0,zi)).trim():'',za=zi<0?'':z.slice(zi).replace(/^假設[：:]\s*/,'').trim();
     const zhHtml=L!=='zh'?'':z?`<div class="qtext zh">${esc(zq)}</div>${za?`<div class="qassume zh"><b>${T('qAssume')}</b>${esc(za)}</div>`:''}`:`<div class="qassume">${T('qNoZh')}</div>`;
     const rowsHtml=q.rows.length?`<div class="qrows"><span>${(T('qRows')??'Rows:').trim()}</span>${q.rows.map(id=>{const r=find(id),pl=r&&!r.added?pageLinks(id):[];
       return `<span class="qrow"><a class="qcase" href="#${esc(id)}" data-case="${esc(id)}">${esc(id)}</a>${pl.join('')}</span>`}).join('')}</div>`:'';
-    return `<div class="qitem" id="q-${esc(q.id)}"><div class="qhead">${esc(q.id)} <span class="qstate ${st}">${st==='open'?T('qStOpen')??'Open':st==='done'?T('qStDone')??'Applied':T('qStWait')??'Answered · waiting for the agent'}</span></div>
+    return `<div class="qitem" id="q-${esc(q.id)}"><div class="qhead">${esc(q.id)} <span class="qstate ${st}">${st==='open'?T('qStOpen')??'Open':st==='done'?T('qStDone')??'Applied':T('qStWait')??'Answered · waiting for the agent'}</span>${qSet(q.id)?`<span class="qstate answered" title="${esc(qSet(q.id).note)}">${qSet(q.id).state==='filed'?'':qSet(q.id).state==='to-file'?(L==='zh'?'待開單給 PM':'To be filed to PM'):(L==='zh'?'執行未觸及':'Not reached by the run')} · ${esc(qSet(q.id).by)}</span>`:''}</div>
       ${zhHtml}<div class="qtext">${esc(text)}</div>${assume?`<div class="qassume"><b>For now the rows assume:</b> ${esc(assume)}</div>`:''}${rowsHtml}
       <textarea data-qa="${esc(q.id)}" placeholder="${T('qPh')??'Your answer, if you know it'}">${esc(v)}</textarea>
       ${a?`<div class="qmeta">Answered ${esc(a.at.slice(0,16).replace('T',' '))}${a.by?' by '+esc(a.by):''} (${esc(a.platform==='ios'?'iOS':'Android')} page)${a.question!==q.text?' · the question has changed since':''}</div>`:''}${a&&a.resolution?`<div class="qres">${esc(a.resolution)}</div>`:''}</div>`}).join('')+
+    (filed?`<details class="qsettled"><summary>${L==='zh'?`已處理（${filed}）：已開單或已由執行確認`:`Settled (${filed}): filed as an eBug, or determined by a run`}</summary>${qs.filter(q=>qSettled(q.id)).map(q=>{
+      const st=qState(q.id),z=L==='zh'?QZ[q.id]:'',[text]=qSplit(q.text);
+      const how=st==='filed'?`${L==='zh'?'已開單':'Filed as an eBug'} · ${qBugs(q.id).map(c=>`<a href="https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=${encodeURIComponent(c)}" target="_blank" rel="noopener noreferrer">${esc(c)}</a>`).join(', ')}`:`${L==='zh'?'已確認':'Determined'} · ${esc(qSet(q.id).by)}: ${esc(qSet(q.id).note)}`;
+      return `<div class="qdone" id="q-${esc(q.id)}"><b>${esc(q.id)}</b> <span>${esc(z||text)}</span><div class="qres">${how}</div></div>`}).join('')}</details>`:'')+
     `<div class="qfoot"><span class="note" id="qSt">${unsaved?unsaved+' unsaved':''}</span><button class="btn primary" id="qSave"${unsaved&&D.save?'':' disabled'}${D.save?'':' title="Answers can be saved only on the computer running the pages."'}>${T('qSaveBtn')??'Save answers'}</button></div>`;
-  $('#qBy').oninput=e=>{try{localStorage.setItem('casebook-q-by',e.target.value)}catch(x){}};
+  $('#qBy').oninput=e=>{try{localStorage.setItem('spec-agent-v2-q-by',e.target.value)}catch(x){}};
   $('#qList').querySelectorAll('textarea[data-qa]').forEach(t=>t.oninput=()=>{qEdits[t.dataset.qa]=t.value;try{localStorage.setItem(QKEY,JSON.stringify(qEdits))}catch(e){}
     const n=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;$('#qSt').textContent=n?n+' unsaved':'';$('#qSave').disabled=!n||!D.save});
   $('#qSave').onclick=async()=>{
@@ -342,8 +564,8 @@ function questions(){
       D.answers=j.answers;qEdits={};try{localStorage.removeItem(QKEY)}catch(e){}questions();body();toast('Answers saved. Tell the agent they are in; it updates the rows.')}
     catch(e){$('#qSt').textContent='Not saved: '+e.message}};
 }
-function openQuestion(id){const el=document.getElementById('q-'+id);if(!el)return;$('#qBox').open=true;
-  document.querySelectorAll('.qitem.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});el.querySelector('textarea')?.focus({preventScroll:true})}
+function openQuestion(id){const el=document.getElementById('q-'+id);if(!el)return;$('#qBox').open=true;if(el.closest('.qsettled'))el.closest('.qsettled').open=true;
+  document.querySelectorAll('.qitem.hit,.qdone.hit').forEach(x=>x.classList.remove('hit'));el.classList.add('hit');el.scrollIntoView({block:'center'});el.querySelector('textarea')?.focus({preventScroll:true})}
 function header(){
   const plat=D.platform==='ios'?'iOS':'Android';
   $('#h').textContent=`${D.title} · ${plat} · ${REVIEW?T('cases')??'Cases':T('approvedCases')??'Approved test cases'}`;
@@ -361,31 +583,48 @@ function header(){
 let wide=false;try{wide=!!localStorage.getItem('cases-wide')}catch(e){}
 function filters(){
   $('#tbl').classList.toggle('slim',!wide);
-  const cnt=(k,v)=>rows.filter(r=>k==='change'?(r.cur.Change||'')===v:state(r)===v).length;
+  const cnt=(k,v)=>rows.filter(r=>k==='change'?(r.cur.Change||'')===v:k==='prio'?(r.cur.Priority||'none')===v:state(r)===v).length;
+  // P1 / P2 / P3 (user, 2026-11-27); 「not set」 only when some row has none
+  const prios=['P1','P2','P3','none'].filter(v=>v!=='none'||cnt('prio','none'));
   const changes=['new','modified','removed','unchanged'].filter(v=>cnt('change',v));
   const states=['kept','edited','added','deleted'];
   let h=`<input type="search" id="q" placeholder="${esc(T('search')??'Search ID or text')}" value="${esc(F.q)}"><select id="sec"><option value="">${T('allSections')??'All sections'} (${rows.length})</option>${sections().map(s=>`<option value="${esc(s)}"${F.section===s?' selected':''}>${esc(secZh(s))}</option>`).join('')}</select>`;
+  // search and section on the first line, the chip groups below (the old trailing divider was stranded)
+  h+=`<span class="brk"></span>`+[['all',T('anyPrio')??'Any priority'],...prios.map(p=>[p,p==='none'?(T('noPrio')??'Not set'):p])].map(([v,l])=>`<button class="chip" data-k="prio" data-v="${v}" aria-pressed="${(F.prio||'all')===v}">${l}${v!=='all'?` <b>${cnt('prio',v)}</b>`:''}</button>`).join('');
   if(changes.length){h+=`<span class="sep"></span>`+[['',T('allChanges')??'All changes'],...changes.map(c=>[c,T(c)??c])].map(([v,l])=>`<button class="chip" data-k="change" data-v="${v}" aria-pressed="${F.change===v}">${l}${v?` <b>${cnt('change',v)}</b>`:''}</button>`).join('')}
   if(REVIEW)h+=`<span class="sep"></span>`+[['',T('anyDecision')??'Any decision'],...states.map(s=>[s,T(s)??s])].map(([v,l])=>`<button class="chip" data-k="state" data-v="${v}" aria-pressed="${F.state===v}">${l}${v?` <b>${cnt('state',v)}</b>`:''}</button>`).join('');
-  h+=`<label class="colsw"><input type="checkbox" id="cols"${wide?' checked':''}> ${T('cols')??'Priority, Spec Ref, Notes'}</label>`;
+  h+=`<label class="colsw"><input type="checkbox" id="cols"${wide?' checked':''}> ${T('cols')??'Show Spec Ref and Notes'}</label>`;
   $('#filters').innerHTML=h;
-  $('#cols').onchange=e=>{wide=e.target.checked;try{localStorage.setItem('cases-wide',wide?'1':'')}catch(x){}$('#tbl').classList.toggle('slim',!wide)};
+  $('#cols').onchange=e=>{wide=e.target.checked;try{localStorage.setItem('cases-wide',wide?'1':'')}catch(x){}$('#tbl').classList.toggle('slim',!wide);body()};
   $('#q').oninput=e=>{F.q=e.target.value;body()};
   $('#sec').onchange=e=>{F.section=e.target.value;body()};
-  $('#filters').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.v;filters();body()});
+  $('#filters').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.k==='prio'&&b.dataset.v==='all'?'':b.dataset.v;filters();body()});
 }
 function visible(r){
   const z=L==='zh'&&ZH[r.cur.ID]?' '+Object.values(ZH[r.cur.ID]).join(' '):'';
   const t=(r.cur.ID+' '+FIELDS.map(f=>r.cur[f]).join(' ')+z).toLowerCase();
-  return (!F.q||t.includes(F.q.toLowerCase()))&&(!F.section||(r.cur.Section||'(no section)')===F.section)&&(!F.change||(r.cur.Change||'')===F.change)&&(!F.state||state(r)===F.state);
+  return (!F.q||t.includes(F.q.toLowerCase()))&&(!F.section||(r.cur.Section||'(no section)')===F.section)&&(!F.change||(r.cur.Change||'')===F.change)&&(!F.state||state(r)===F.state)&&(!F.prio||(r.cur.Priority||'none')===F.prio);
 }
-function cell(r,f){
+function cell(r,f,bare){
   const prev=D.previous[r.cur.ID];
   const was=prev&&r.cur.Change==='modified'&&(prev[f]??'')!==(r.orig[f]??'')?`<div class="was">${esc(prev[f])}</div>`:'';
   const z=L==='zh'&&f!=='Spec Ref'?ZH[r.cur.ID]?.[f]:'';
   const zh=z?`<div class="zh${(r.cur[f]??'')!==(r.orig[f]??'')?' stale':''}" data-stale="${esc(T('stale'))}">${esc(z)}</div>`:'';
   // plain text until clicked (or Enter): one editor at a time, not 3,000 boxes on the page
-  return `<td>${zh}<div class="cv"${REVIEW?` tabindex="0" data-id="${esc(r.cur.ID)}" data-f="${f}"`:''}>${esc(r.cur[f])}</div>${was}</td>`;
+  const inner=`${zh}<div class="cv${f==='Spec Ref'?' refs':''}"${REVIEW?` tabindex="0" data-id="${esc(r.cur.ID)}" data-f="${f}"`:''}>${esc(r.cur[f])}</div>${was}`;
+  return bare?inner:`<td>${inner}</td>`;
+}
+// Spec Ref and Notes: one line under the row; in the read-only view an empty Notes is left out
+function metaRow(r){
+  const parts=[['Spec Ref',T('Spec Ref')??'Spec Ref'],['Notes',T('Notes')??'Notes']].filter(([f])=>REVIEW||(r.cur[f]??'').trim());
+  if(!parts.length)return '';
+  return `<tr class="meta${state(r)==='deleted'?' deleted':''}${r.cur.ID===focusId?' focus':''}" data-meta="${esc(r.cur.ID)}"><td colspan="3"><div class="mline">${parts.map(([f,l])=>`<span>${esc(l)}</span><div>${cell(r,f,true)}</div>`).join('')}</div></td></tr>`;
+}
+// P1 / P2 / P3 beside the ID: a pill to pick from while reviewing, a plain badge in the read-only view
+function prioBadge(r){
+  const p=r.cur.Priority||'',c=`prio ${p?p.toLowerCase():'none'}`,tip=T('prioTip')??'Priority: P1 main flow, blockers and anything that costs money or credits; P2 secondary features and error handling; P3 copy, cosmetic and rare edge cases';
+  return REVIEW?`<select class="${c}" data-id="${esc(r.cur.ID)}" data-f="Priority" aria-label="${esc(T('Priority')??'Priority')}" title="${esc(tip)}">${['','P1','P2','P3'].map(x=>`<option value="${x}"${p===x?' selected':''}>${x||'P?'}</option>`).join('')}</select>`
+    :p?`<span class="${c}" title="${esc(tip)}">${esc(p)}</span>`:'';
 }
 function idCell(r){
   const st=state(r),ch=r.cur.Change;
@@ -398,7 +637,7 @@ function idCell(r){
   const qm=(D.questions||[]).filter(q=>q.rows.includes(r.cur.ID)).map(q=>{const st=qState(q.id);
     return `<a class="qmark ${st}" href="#q-${esc(q.id)}" data-q="${esc(q.id)}" title="${esc(st==='open'?'This row assumes an answer to an open question: read it or answer it':st==='done'?'Answered and applied':'Answered, waiting for the agent')}">${esc(q.id)}${st==='open'?' ?':' ✓'}</a>`}).join(' ');
   const why=(L==='zh'&&ZH[r.cur.ID]?.['Change Reason'])||r.cur['Change Reason'];
-  return `${esc(r.cur.ID)}<div>${badges}</div>${qm?`<div>${qm}</div>`:''}${spec}${why?`<div class="reason">${esc(why)}</div>`:''}`;
+  return `<div class="idl">${esc(r.cur.ID)}${prioBadge(r)}</div><div>${badges}</div>${qm?`<div>${qm}</div>`:''}${spec}${why?`<div class="reason">${esc(why)}</div>`:''}`;
 }
 // the Cov / Prog / Res links of a case, on its row and under each question that names it
 function pageLinks(id){
@@ -407,7 +646,7 @@ function pageLinks(id){
     PAGES.results&&`<a class="spec" href="${esc(PAGES.results)}#case=${encodeURIComponent(id)}" aria-label="Results: what each run found, with screenshots" data-tip="Results: what each run found, with screenshots">Res</a>`].filter(Boolean);
 }
 const find=id=>rows.find(r=>r.cur.ID===id);
-function bindField(el){el.onchange=el.oninput=()=>{const r=find(el.dataset.id);r.cur[el.dataset.f]=el.value;persist();counts();const tr=el.closest('tr');tr.querySelector('td.id').innerHTML=idCell(r);};el.onblur=()=>filters()}
+function bindField(el){el.onchange=el.oninput=()=>{const r=find(el.dataset.id);r.cur[el.dataset.f]=el.value;persist();counts();const td=document.querySelector(`tr[data-row="${CSS.escape(el.dataset.id)}"]>td.id`);if(td){td.innerHTML=idCell(r);td.querySelectorAll('select.prio').forEach(bindField)}};el.onblur=()=>filters()}
 function editCell(d){
   const ta=document.createElement('textarea');ta.dataset.id=d.dataset.id;ta.dataset.f=d.dataset.f;ta.rows=2;ta.value=find(d.dataset.id).cur[d.dataset.f]??'';
   d.replaceWith(ta);bindField(ta);ta.focus();
@@ -418,32 +657,40 @@ function body(){
   for(const s of sections()){
     const rs=rows.filter(r=>(r.cur.Section||'(no section)')===s&&visible(r));
     if(!rs.length)continue;
-    h+=`<tr class="section"><td colspan="8">${esc(secZh(s))}${L==='zh'&&secZh(s)!==s?` <span class="note">${esc(s)}</span>`:''} <span class="note">(${rs.length})</span>${REVIEW?`<button class="add" data-sec="${esc(s)}" title="${esc(T('addTitle')??'Describe new cases in your own words; they become rows in the next draft')}">${T('add')??'+ Add case'}</button>`:''}</td></tr>`;
-    for(const n of notes.filter(n=>n.section===s))h+=`<tr class="newcase"><td colspan="8"><div class="nh"><b>${T('noteHead')??'New case notes'}</b><span>${T('noteHelp')??'Write what to test in your own words, one case or several. After Save or Copy decisions, the agent places each case in the right section, fills in the columns and proposes the next draft.'}</span><button class="add" data-del="${esc(n.id)}">${T('remove')??'Remove'}</button></div><textarea class="big" data-note="${esc(n.id)}" placeholder="${esc(T('notePh')??'e.g. Tap the credit pill while the outline is generating: a leave dialog should appear, and leaving keeps the chat')}">${esc(n.text)}</textarea></td></tr>`;
+    h+=`<tr class="section"><td colspan="5">${esc(secZh(s))}${L==='zh'&&secZh(s)!==s?` <span class="note">${esc(s)}</span>`:''} <span class="note">(${rs.length})</span>${REVIEW?`<button class="add" data-sec="${esc(s)}" title="${esc(T('addTitle')??'Describe new cases in your own words; they become rows in the next draft')}">${T('add')??'+ Add case'}</button>`:''}</td></tr>`;
+    for(const n of notes.filter(n=>n.section===s))h+=`<tr class="newcase"><td colspan="5"><div class="nh"><b>${T('noteHead')??'New case notes'}</b><span>${T('noteHelp')??'Write what to test in your own words, one case or several. After Save or Copy decisions, the agent places each case in the right section, fills in the columns and proposes the next draft.'}</span><button class="add" data-del="${esc(n.id)}">${T('remove')??'Remove'}</button></div><textarea class="big" data-note="${esc(n.id)}" placeholder="${esc(T('notePh')??'e.g. Tap the credit pill while the outline is generating: a leave dialog should appear, and leaving keeps the chat')}">${esc(n.text)}</textarea></td></tr>`;
     for(const r of rs){
       const st=state(r);
-      h+=`<tr data-row="${esc(r.cur.ID)}" class="${st==='deleted'?'deleted':''}${r.cur.ID===focusId?' focus':''}"><td class="id">${idCell(r)}</td>
+      // only drawn while shown: a hidden row under a rowspan pulls the next case's cells sideways
+      const meta=wide?metaRow(r):'',span=meta?' rowspan="2"':'';
+      h+=`<tr data-row="${esc(r.cur.ID)}" class="${st==='deleted'?'deleted':''}${r.cur.ID===focusId?' focus':''}${meta?'':' nometa'}"><td class="id"${span}>${idCell(r)}</td>
       ${cell(r,'Precondition')}${cell(r,'Action')}${cell(r,'Expected Result')}
-      <td><select data-id="${esc(r.cur.ID)}" data-f="Priority" ${REVIEW?'':'disabled'}>${['','P1','P2','P3'].map(p=>`<option${(r.cur.Priority||'')===p?' selected':''}>${p}</option>`).join('')}</select></td>
-      ${cell(r,'Spec Ref')}${cell(r,'Notes')}
-      ${REVIEW?`<td class="dec"><span class="seg"><button class="k" data-id="${esc(r.cur.ID)}" data-d="keep" aria-pressed="${r.dec==='keep'}">${T('keep')??'Keep'}</button><button class="d" data-id="${esc(r.cur.ID)}" data-d="delete" aria-pressed="${r.dec==='delete'}">${T('delete')??'Delete'}</button></span></td>`:''}</tr>`;
+      ${REVIEW?`<td class="dec"${span}><span class="seg"><button class="k" data-id="${esc(r.cur.ID)}" data-d="keep" aria-pressed="${r.dec==='keep'}">${T('keep')??'Keep'}</button><button class="d" data-id="${esc(r.cur.ID)}" data-d="delete" aria-pressed="${r.dec==='delete'}">${T('delete')??'Delete'}</button></span></td>`:''}</tr>${meta}`;
     }
   }
-  tb.innerHTML=h||`<tr><td colspan="8" class="note">${T('noMatch')??'No cases match these filters.'}</td></tr>`;
+  tb.innerHTML=h||`<tr><td colspan="5" class="note">${T('noMatch')??'No cases match these filters.'}</td></tr>`;
   tb.querySelectorAll('textarea[data-note]').forEach(el=>el.oninput=()=>{notes.find(n=>n.id===el.dataset.note).text=el.value;persist();counts()});
   tb.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const n=notes.find(n=>n.id===b.dataset.del);if(n.text.trim()&&!confirm(T('removeConfirm')??'Remove this note and its text?'))return;notes=notes.filter(x=>x!==n);persist();body();counts()});
-  tb.querySelectorAll('select').forEach(el=>{if(REVIEW)bindField(el)});
+  tb.querySelectorAll('select.prio').forEach(el=>bindField(el));
   tb.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{find(b.dataset.id).dec=b.dataset.d;persist();filters();body();counts()});
   // + Add case: focus the section's empty note, else open a new one
   tb.querySelectorAll('.add[data-sec]').forEach(b=>b.onclick=()=>{const sec=b.dataset.sec;let n=notes.find(n=>n.section===sec&&!n.text.trim());
     if(!n){n={id:'N'+Date.now().toString(36),section:sec,text:'',at:new Date().toISOString()};notes.push(n);persist();body();}
     setTimeout(()=>tb.querySelector(`textarea[data-note="${n.id}"]`)?.focus(),0)});
 }
+// After a Save (or on reopening a draft that is already the approved version) the button stays off until something
+// changes again, and says which version it saved (user, 2026-11-12).
+let savedSig=null,savedVer=D.saved_from_draft?D.version:null;
+const sig=()=>JSON.stringify([finalRows(),liveNotes()]);
 function saveState(){
   if(!REVIEW||!D.save)return;
+  const untouched=rows.every(r=>state(r)==='kept')&&!liveNotes().length;
   // a working copy of the approved table: nothing to save until something changed (a real draft can be approved as it is)
-  const none=/^edit-/.test(D.draft)&&rows.every(r=>state(r)==='kept')&&!liveNotes().length;
-  $('#save').disabled=none;$('#save').title=none?'Nothing has changed yet':'';
+  const none=/^edit-/.test(D.draft)&&untouched;
+  const saved=savedVer!=null&&(savedSig!=null?sig()===savedSig:untouched);
+  const b=$('#save');b.disabled=none||saved;
+  b.textContent=saved?(T('savedBtn',savedVer)??`Saved as version ${savedVer}`):(T('save')??'Save as approved table');
+  b.title=saved?(T('savedTip')??'Saved. Change something to save again.'):none?'Nothing has changed yet':'';
 }
 function counts(){
   saveState();
@@ -488,7 +735,7 @@ $('#save').onclick=async()=>{
   try{const res=await fetch('save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rows:finalRows(),decisions:decisions(),summary:decisionText(),notes:liveNotes()})});
     const j=await res.json();if(!res.ok)throw new Error(j.error||res.statusText);
     try{localStorage.removeItem(KEY)}catch(e){}
-    const nn=liveNotes().length;notes=[];body();counts();
+    const nn=liveNotes().length;notes=[];body();savedVer=j.version;savedSig=sig();counts();
     toast((T('saved',j.version,j.cases,j.csv)??`Saved as approved version ${j.version}: ${j.cases} cases. ${j.csv}`)+(nn?T('savedNotes',nn,j.notes_file)??` · ${nn} new-case note${nn>1?'s':''} saved to ${j.notes_file}: ask the agent to turn them into the next draft.`:''));
   }catch(e){toast((T('saveFail')??'Save failed: ')+e.message)}finally{$('#save').disabled=false;saveState()}
 };
@@ -496,7 +743,7 @@ $('#save').onclick=async()=>{
 let focusId='';
 function focusRow(){
   const id=decodeURIComponent(location.hash.slice(1));const r=rows.find(x=>x.cur.ID===id);if(!r)return;
-  focusId=id;if(!visible(r)){F.q='';F.section='';F.change='';F.state='';filters()}body();
+  focusId=id;if(!visible(r)){F.q='';F.section='';F.change='';F.state='';F.prio='';filters()}body();
   document.querySelector(`tr[data-row="${CSS.escape(id)}"]`)?.scrollIntoView({block:'center'});
 }
 addEventListener('hashchange',focusRow);
@@ -514,6 +761,8 @@ document.addEventListener('click',e=>{const m=e.target.closest?.('a.qmark');if(!
 document.addEventListener('click',e=>{const a=e.target.closest?.('a.qcase');if(!a)return;e.preventDefault();
   if(location.hash!=='#'+a.dataset.case)history.pushState(null,'','#'+encodeURIComponent(a.dataset.case));focusRow()});
 applyLang();header();questions();filters();body();counts();focusRow();if(/^#q-Q-\d+$/.test(location.hash))openQuestion(location.hash.slice(3));
+// #questions (the Dashboard's Questions figure): the panel opened and in view
+if(location.hash==='#questions'&&!$('#qBox').hidden){$('#qBox').open=true;$('#qBox').scrollIntoView({block:'start'})}
 </script>
 </body>
 </html>

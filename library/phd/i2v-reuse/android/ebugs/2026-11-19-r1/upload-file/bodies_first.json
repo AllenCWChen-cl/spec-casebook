@@ -17,7 +17,7 @@
    "20.19.0_ir01_start_end_room_no_toast.jpg",
    "20.19.0_ir01_log.txt"
   ],
-  "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-casebook\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/01_ISS-IR-01",
+  "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-agent-v2\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/01_ISS-IR-01",
   "qa_note": "R-025 / R-026 (PM Spec - UI, From Save & Share Reuse D1-04 / D1-04b: entering the reused Custom page shows the toast 「Settings applied」). Reuse fills the room correctly (model, Start/End, prompt, empty photo; TC-010 / TC-013 / TC-012 Pass), but no toast: screenshots at ~0.6 s and ~2.6 s, a 9 s recording at 2 fps (TC-010), an 8 s recording (TC-015) and waitfor 「Settings applied」 7 s (TC-010, TC-013) found none. Seen on video A (Kling 2.6) and video C (Kling 3.0, Start/End). Blocks TC-016 (toast over a panel) and TC-046. The PM drew the toast only; no Design frame for it (PM-only).",
   "ux": false,
   "basis": "",

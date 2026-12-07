@@ -22,7 +22,7 @@
     "_note": "Languages tested for every PowerDirector feature, with their eBug tags (user, 2026-11-24). code = launch --lang value; android = the APK resource qualifier (mui-strings.ts). A feature's mui.json says \"languages\": \"product\" to use this list.",
     "base": "en-US",
     "sheet": null,
-    "sheet_note": "No translation sheet (user, 2026-11-24): the run judges each translation itself and lists doubtful ones on the eBug review page (spec-casebook references/mui.md).",
+    "sheet_note": "No translation sheet (user, 2026-11-24): the run judges each translation itself and lists doubtful ones on the eBug review page (spec-agent-v2 references/mui.md).",
     "rtl": [
       "ARA",
       "FAR",
@@ -204,9 +204,443 @@
           "url": "http://192.168.17.37:9090",
           "project": "pdra",
           "launch": "SFT"
-        }
+        },
+        "_setup": "From the AT coordinator's answers (2026-12-07): the checkout is rdqe-android-autotest-pdrm on main; SFT runs `python -m pytest -m \"not perf\" tests --ignore=tests/demo_video --ignore=tests/i2v_order` with --udid=auto (the first phone adb lists; the Jenkins agent PDRA uses an A54), so a new tests/<folder>/test_<folder>.py and src/pages/<feature>_page.py need no registration. The album is picked by its folder name: on the A54 R5CW31G76ST it is /sdcard/00PDRa_Testing_Material, on the Pixel 10 58221FDCR003BJ /sdcard/DCIM/00PDRa_Testing_Material; it is copied by hand (no script). The launch flow turns Display file name in library on except for skip_relaunch classes. pytest-dependency (0.6.x) is installed but not in requirements.txt; reset_app, relaunch_if_prev_failed, skip_relaunch and perf are registered in pytest.ini. The four converted features already have an older copy in the AT repo (commits b0817e7, b89b7bf) that this repo's code replaces."
       }
-    ]
+    ],
+    "material": {
+      "_note": "The AT suite's test material (user, 2026-12-04): the album the AT phones carry, the source the team's tests use (named in the AT repo's src/core/file_names.py). Converted AT tests use only these files (at.ts check). Read from the OneDrive folder in the browser pane (names, sizes, and each video's length, frame rate and pixel size from the folder's file data, 2026-12-04); read it again when the team adds files. Files marked \"added\": 2026-12-07 are the 19 Video Enhance videos made by spec-agent-v2 (at/android/video-enhance/material/video-enhance-at-videos.zip, git-ignored) for the AT coordinator to copy into the album (user, 2026-12-07); read the album again once they are in.",
+      "album": "00PDRa_Testing_Material",
+      "owner": "AllenCW Chen (OneDrive)",
+      "url": "https://cyberlinkcorp-my.sharepoint.com/:f:/g/personal/allencw_chen_cyberlink_com/IgBrSOUpeSifQo7nKvnCmrEGAfiEfzrLs7kihrC0GKH-LRY?e=bBsUSi",
+      "read": "2026-12-04",
+      "files": [
+        {
+          "name": "[FRA] Y2Mate.is - Introduce yourself in French  Super Easy French 62-qC-OVm2jkE8-720p-1660043584994.mp4",
+          "size": "49.1 MB",
+          "size_px": "1280x720",
+          "seconds": 218.964,
+          "fps": 25
+        },
+        {
+          "name": "16_9_1.jpg",
+          "size": "489 KB",
+          "size_px": "1920x1080"
+        },
+        {
+          "name": "16_9.jpg",
+          "size": "489 KB",
+          "size_px": "1920x1080"
+        },
+        {
+          "name": "1706856000410.jpg",
+          "size": "2.70 MB",
+          "size_px": "4096x2160"
+        },
+        {
+          "name": "20min.mp4",
+          "size": "786 MB",
+          "size_px": "1280x720",
+          "seconds": 1199.599,
+          "fps": 30
+        },
+        {
+          "name": "3gp.3gp",
+          "size": "179 MB",
+          "size_px": "640x360",
+          "seconds": 1910.186,
+          "fps": 29.978
+        },
+        {
+          "name": "4k.mp4",
+          "size": "154 MB",
+          "size_px": "3840x2160",
+          "seconds": 20.117,
+          "fps": 60
+        },
+        {
+          "name": "4k3sec.mp4",
+          "size": "23.8 MB",
+          "size_px": "3840x2160",
+          "seconds": 3.029,
+          "fps": 60
+        },
+        {
+          "name": "9_16_1.jpg",
+          "size": "272 KB",
+          "size_px": "1080x1920"
+        },
+        {
+          "name": "9_16.jpg",
+          "size": "272 KB",
+          "size_px": "1080x1920"
+        },
+        {
+          "name": "900-2_900-6390-PD2_preview.mp4",
+          "size": "43.2 MB",
+          "size_px": "1280x720",
+          "seconds": 88.249,
+          "fps": 29.97
+        },
+        {
+          "name": "AAC 6ch 44.1 KHz.mp4",
+          "size": "5.85 MB",
+          "size_px": "1280x720",
+          "seconds": 8.532,
+          "fps": 24
+        },
+        {
+          "name": "aac.aac",
+          "size": "3.61 MB"
+        },
+        {
+          "name": "bmp.bmp",
+          "size": "1.50 MB"
+        },
+        {
+          "name": "celebrity.JPG",
+          "size": "98.1 KB",
+          "size_px": "607x607"
+        },
+        {
+          "name": "CHT_1.mp4",
+          "size": "0.98 MB",
+          "size_px": "360x640",
+          "seconds": 13.781,
+          "fps": 30
+        },
+        {
+          "name": "CHT+ENG_2.mp4",
+          "size": "4.05 MB",
+          "size_px": "720x1280",
+          "seconds": 28.416,
+          "fps": 23.945
+        },
+        {
+          "name": "CHT+ENG.mp4",
+          "size": "2.52 MB",
+          "size_px": "360x640",
+          "seconds": 35.264,
+          "fps": 29.97
+        },
+        {
+          "name": "cnspk1_0.wav",
+          "size": "212 KB"
+        },
+        {
+          "name": "eng_10min.mp4",
+          "size": "36.8 MB",
+          "size_px": "640x360",
+          "seconds": 685.592,
+          "fps": 29.97
+        },
+        {
+          "name": "enspk1_0.wav",
+          "size": "219 KB"
+        },
+        {
+          "name": "esspk1_0.wav",
+          "size": "178 KB"
+        },
+        {
+          "name": "gif.gif",
+          "size": "1.68 MB"
+        },
+        {
+          "name": "hdr.jpg",
+          "size": "374 KB",
+          "size_px": "2200x1650"
+        },
+        {
+          "name": "jpg.jpg",
+          "size": "467 KB",
+          "size_px": "1536x2048"
+        },
+        {
+          "name": "low_resolution.JPG",
+          "size": "25.2 KB",
+          "size_px": "447x447"
+        },
+        {
+          "name": "m4a.m4a",
+          "size": "4.63 MB"
+        },
+        {
+          "name": "mkv.mkv",
+          "size": "294 MB"
+        },
+        {
+          "name": "mp3.mp3",
+          "size": "2.55 MB"
+        },
+        {
+          "name": "mp4.mp4",
+          "size": "80.0 MB",
+          "size_px": "1280x720",
+          "seconds": 139.712,
+          "fps": 23.976
+        },
+        {
+          "name": "photo_16_9.jpg",
+          "size": "831 KB",
+          "size_px": "3652x2054"
+        },
+        {
+          "name": "photo_9_16.jpg",
+          "size": "1.52 MB",
+          "size_px": "2236x3976"
+        },
+        {
+          "name": "photo.jpg",
+          "size": "208 KB",
+          "size_px": "1920x1080"
+        },
+        {
+          "name": "png.png",
+          "size": "4.18 MB",
+          "size_px": "2500x2248"
+        },
+        {
+          "name": "Project_01-20-2024-01-20T19_57_29.webp",
+          "size": "59.6 KB",
+          "size_px": "326x408"
+        },
+        {
+          "name": "Project_02-02(3)_Full HD 1080p_HIGH_FR60.mp4",
+          "size": "18.1 MB",
+          "size_px": "1920x1080",
+          "seconds": 5.397,
+          "fps": 60
+        },
+        {
+          "name": "Raleway-Regular.ttf",
+          "size": "160 KB"
+        },
+        {
+          "name": "sample_Audio Denoise.mp3",
+          "size": "491 KB"
+        },
+        {
+          "name": "slow_motion.mp4",
+          "size": "43.4 MB",
+          "size_px": "768x432",
+          "seconds": 118.75,
+          "fps": 28.099
+        },
+        {
+          "name": "speech_noise_1.mp4",
+          "size": "272 KB",
+          "size_px": "640x360",
+          "seconds": 9.873,
+          "fps": 24.002
+        },
+        {
+          "name": "speech_noise_2.mp4",
+          "size": "316 KB",
+          "size_px": "640x360",
+          "seconds": 11.278,
+          "fps": 24.028
+        },
+        {
+          "name": "stt_chs.mp4",
+          "size": "122 KB",
+          "size_px": "1080x1920",
+          "seconds": 4.544,
+          "fps": 60
+        },
+        {
+          "name": "stt_eng.mp4",
+          "size": "125 KB",
+          "size_px": "1080x1920",
+          "seconds": 4.693,
+          "fps": 60
+        },
+        {
+          "name": "stt_esp.mp4",
+          "size": "104 KB",
+          "size_px": "1080x1920",
+          "seconds": 3.84,
+          "fps": 60
+        },
+        {
+          "name": "video_16_9.mp4",
+          "size": "20.6 MB",
+          "size_px": "3840x2160",
+          "seconds": 7.666,
+          "fps": 24
+        },
+        {
+          "name": "video_9_16.mp4",
+          "size": "23.2 MB",
+          "size_px": "1080x1920",
+          "seconds": 10.017,
+          "fps": 59.994
+        },
+        {
+          "name": "video.mp4",
+          "size": "30.2 MB",
+          "size_px": "1920x1080",
+          "seconds": 21.141,
+          "fps": 30
+        },
+        {
+          "name": "wav.wav",
+          "size": "10.4 MB"
+        },
+        {
+          "name": "ve-000396-1080p30.mp4",
+          "size": "983 KB",
+          "size_px": "1920x1080",
+          "seconds": 3.967,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-0030-1080p30.mp4",
+          "size": "7.28 MB",
+          "size_px": "1920x1080",
+          "seconds": 30.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-0030-720p30.mp4",
+          "size": "4.22 MB",
+          "size_px": "1280x720",
+          "seconds": 30.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-0130-1080p30.mp4",
+          "size": "21.76 MB",
+          "size_px": "1920x1080",
+          "seconds": 90.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-0130-1080p60.mp4",
+          "size": "29.32 MB",
+          "size_px": "1920x1080",
+          "seconds": 90.0,
+          "fps": 60.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-1230-1080p30.mp4",
+          "size": "181.16 MB",
+          "size_px": "1920x1080",
+          "seconds": 750.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-1230-1080p60.mp4",
+          "size": "244.31 MB",
+          "size_px": "1920x1080",
+          "seconds": 750.0,
+          "fps": 60.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps1-1080p.mp4",
+          "size": "495 KB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 1.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps120-1080p.mp4",
+          "size": "5.03 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 120.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps24-1080p.mp4",
+          "size": "2.25 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 24.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps29-1080p.mp4",
+          "size": "2.43 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 29.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps50-1080p.mp4",
+          "size": "3.08 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 50.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-fps59-1080p.mp4",
+          "size": "3.26 MB",
+          "size_px": "1920x1080",
+          "seconds": 10.0,
+          "fps": 59.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-real-000320-720p30.mp4",
+          "size": "995 KB",
+          "size_px": "1280x720",
+          "seconds": 3.233,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res360p.mp4",
+          "size": "527 KB",
+          "size_px": "640x360",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res480p.mp4",
+          "size": "744 KB",
+          "size_px": "854x480",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res718p.mp4",
+          "size": "1.42 MB",
+          "size_px": "1280x718",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res722p.mp4",
+          "size": "1.38 MB",
+          "size_px": "1280x722",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        },
+        {
+          "name": "ve-res900p.mp4",
+          "size": "1.76 MB",
+          "size_px": "1600x900",
+          "seconds": 10.0,
+          "fps": 30.0,
+          "added": "2026-12-07"
+        }
+      ]
+    }
   },
   "roadmap": {
     "_note": "The Kanban roadmap tab this product's releases and items are read from (user, 2026-12-02): scripts/roadmap.ts and the pages server read its CSV export (no sign-in). stop = labels that end the last release's items.",

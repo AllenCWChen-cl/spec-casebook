@@ -1,10 +1,10 @@
 # Recent Task Model Info (Android) — eBug drafts, round R2 (table v6), PDR-A 16.9.0 build 2611301
 
-**Source:** pdr-spec-casebook run `library/pdr/recent-task-model-info/android/runs/2026-12-01-r2-full/` — round R2 of the approved v6 table (128 rows, MUI aside), 2026-12-01 20:20 → 22:57 (UTC+8) on Samsung SM-A5560 / adb R5CXA1FBTFJ, build 16.9.0 (2611301, adb install), Stage server, account qaapp.pdra@gmail.com (Pro test subscription). Tally: 85 Pass, 30 Fail (12 `defect`, 18 `question`), 13 Blocked. Credits 129 + 2000 test pack → 917.
+**Source:** pdr-spec-agent-v2 run `library/pdr/recent-task-model-info/android/runs/2026-12-01-r2-full/` — round R2 of the approved v6 table (128 rows, MUI aside), 2026-12-01 20:20 → 22:57 (UTC+8) on Samsung SM-A5560 / adb R5CXA1FBTFJ, build 16.9.0 (2611301, adb install), Stage server, account qaapp.pdra@gmail.com (Pro test subscription). Tally: 85 Pass, 30 Fail (12 `defect`, 18 `question`), 13 Blocked. Credits 129 + 2000 test pack → 917.
 
 **Status:** drafts only, nothing filed. Filing waits for the reviewer's decisions, the account and the TR (build 2611301: TR261130-0104 names 「16.9.0.2611301 (Deluxe)」, to confirm).
 
-Rules: spec-casebook `ebugs.md` step 1 and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, no video). The entry is not failure-related (no failed generation, error, charge or refund; the sliced logs hold only the KP-067 `checkFeatureCredit` noise), so no log excerpt is attached. Only new findings are drafted: every failure that matches a filed ticket is cited below.
+Rules: spec-agent-v2 `ebugs.md` step 1 and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, no video). The entry is not failure-related (no failed generation, error, charge or refund; the sliced logs hold only the KP-067 `checkFeatureCredit` noise), so no log excerpt is attached. Only new findings are drafted: every failure that matches a filed ticket is cited below.
 
 **What is drafted:** 1 entry, RD, Functional.
 

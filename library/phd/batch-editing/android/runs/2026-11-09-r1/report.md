@@ -9,7 +9,7 @@ servers left as they were). Nothing filed, uploaded, commented or committed.
 - Samsung Galaxy S23 (SM-S9110, RFCW2198L7B), Android 16, USB · Appium / UiAutomator2 on port 4724 (Windows)
 - Premium through the About backdoor 「Set to subscriber」 (KP-131); R1-g ran Free and switched back (「Hello VIP!」)
 - Credits 2000 throughout (batch AI Enhance charges nothing); no Pink / fault switches on PhotoDirector Android
-- Section 3 stand-ins ① – ④ in album 「Casebook」; segments 2026-11-10 09:00 – 15:17 CST
+- Section 3 stand-ins ① – ④ in album 「Spec Agent v2」; segments 2026-11-10 09:00 – 15:17 CST
 
 ## Results — 161: 130 Pass · 20 Fail · 11 Blocked · 0 Not run
 Fail = 11 defect, 9 question · Blocked = 9 observability, 1 test-data (rd-info), 1 defect (TC-155, upstream of

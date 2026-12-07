@@ -6,7 +6,7 @@ RD (YUTUNG_LEE, 2026-12-01 13:37): the same clip uploaded in 0.39 – 0.47 s on 
 ## Setup
 - Samsung SM-A5360 (R5CTB22S05Y), Android 15; PowerDirector 16.9.0 build 2611301; cltqauiap2@gmail.com, Pro
   (Play test Pro had lapsed, KP-068; re-bought 11:08 on the test sheet, `screenshots/play-sheet.png`).
-- Clip ve-real-000320-720p30 (3 s 720p, ~1 MB, album casebook-ve-real), Standard / Natural / 30fps / 720p (TC-223),
+- Clip ve-real-000320-720p30 (3 s 720p, ~1 MB, album spec-agent-v2-ve-real), Standard / Natural / 30fps / 720p (TC-223),
   `loop.sh` as in the 2026-11-25 upload recheck; times from logcat 「Upload to S3: start」 → 「Upload to S3: finish」
   (`uploads.py`; logs git-ignored in `logs/`).
 
@@ -23,7 +23,7 @@ RD (YUTUNG_LEE, 2026-12-01 13:37): the same clip uploaded in 0.39 – 0.47 s on 
 - With the 2026-11-25 recheck (24 uploads, 65 – 67 s on 17F-QAAPP-2.4G and 17F_QA_Wifi_5G), the A53 has now shown the
   same 65 s on three networks, CL-WiFi included, where RD's Pixel 9a took 0.4 s.
 - Second device: Samsung SM-A5560 (R5CXA1FBTFJ), Android 17, same build 2611301, qaapp.pdra@gmail.com (Pro), same clip
-  (pushed to its casebook-ve-real album) and settings. 17F_QA_Wifi_5G is not saved on it (needs the user to join it);
+  (pushed to its spec-agent-v2-ve-real album) and settings. 17F_QA_Wifi_5G is not saved on it (needs the user to join it);
   on 17F-QAAPP-2.4G (2437 MHz, RSSI −43) it uploaded in **1.6 s, 2.5 s, 1.7 s** (11:23:32, 11:24:05, 11:24:36), where
   the A53 takes 65 s on that same network.
 - A55 on 17F_QA_Wifi_5G (5805 MHz, RSSI −57; joined by the user), 11:42 – 12:02: ping 8.8.8.8 swung between 0% and 50%

@@ -1,0 +1,28 @@
+# Dedupe — Reel Creator AI Transition Android R1 (17.0.0.2612041), 2026-12-07
+# Pool: PowerDirector Mobile for Android. `ecl_query.py dedupe upload/bodies.json` (full output: dedupe-query.txt; 120
+# candidates, every entry searched the same 120) plus `ecl_query.py bugs --text "Reel Creator"` (all non-closed tickets
+# read). Open in the pool on 17.0.0: the 10 Reel Creator Opus tickets DRA262612P0080 – P0089 (same screens, same build).
+#
+# Same-OS open matches — left off the drafts and the review page (overlay rule 7):
+Generate on 「Photos & Videos」 templates shows 「An error has occurred」 (TC-052, TC-054 Blocked) — DRA262612P0080
+Launcher tile / AI Magic card still 「Cinematic Reel Creator」 (TC-001, TC-082) — DRA262612P0081
+Long description cut with 「…」, no 「More」 (TC-019; TC-020, TC-021, TC-125 Blocked) — DRA262612P0082
+No panel / counter / Next at 0 picks (TC-027, TC-033 0-pick part) — DRA262612P0083
+Q-10 No Recents / My Cloud, album dropdown only (TC-025, TC-027, TC-037) — DRA262612P0084
+Q-10 Stock tabs gettyimages | iStock and Premium on photo templates (TC-025, TC-027) — DRA262612P0085
+＋ cell removed at the maximum instead of faded (TC-044) — DRA262612P0086
+Q-19 Photos & Videos templates need 10 files (TC-083 observation) — DRA262612P0087
+Q-21 Reel Creator first-layer on Photo / PIP Photo toolbars, not under Effects (TC-089, TC-092) — DRA262612P0088
+Q-11 No 「Unsupported File Format」 mask; conditions undefined (TC-034) — DRA262612P0089
+No 「Shorts」 in 「Share to」 (TC-072, TC-076 Shorts part) — DRA262611P0422
+#
+# Ranked candidates read and judged not duplicates:
+ISS-RCAT-04 / 05 / 07 — DRA262611P0416 (card length on the date line), DRA262611P0418 (list 16 pt lower): layout, not card states. DRA262607-0072 closed (16.5.5 old 「View later」 flow).
+ISS-RCAT-06 — DRA262611P0359 (PM: Back while generating returns to the preview, task keeps running): the opposite case; ours stops the upload. DRA262607-0054 / 0056 closed (old notice text).
+ISS-RCAT-08 — DRA262611P0422 covers Shorts only; DRA262607-0155 / 0156 closed on 16.5.5 (old Share To list, before the redesign).
+ISS-RCAT-09 / 10 — DRA262611P0424 (Add Text shows a black preview), DRA262607-0164 closed (Mixpanel log): other defects.
+ISS-RCAT-01, 02, 03, 11 — no match.
+#
+# Re-run before filing, 2026-12-07 (after the decisions; `ecl_query.py dedupe upload_filing/bodies.json`, 120 candidates,
+# plus open-only searches for "AI Transition", "Snap & Sway", "Recent Task", "Send Feedback"): same candidates, open on
+# 17.0.0 still only DRA262612P0080 – P0089; no new same-OS match. All 11 entries filed.

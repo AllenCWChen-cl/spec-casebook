@@ -1,0 +1,44 @@
+{
+  "feature": "pdr/reel-creator-ai-transition",
+  "platform": "android",
+  "title": "Reel Creator — AI Transition templates",
+  "version": 1,
+  "approved_at": "2026-12-04T08:23:57.621Z",
+  "draft": "20261204-153133",
+  "spec_folder": "specs/2026-12-04",
+  "spec_files": [
+    {
+      "name": "Reel Creator - PM Figma 899-2.md",
+      "sha256": "03c00783f41e026278b39de4eefd34081a36ea2039894ae42cf6d5d7d0ee2c8c",
+      "bytes": 16592
+    },
+    {
+      "name": "PDRA-700 Jira description.md",
+      "sha256": "7521635b176f46a7962e5b91f8170579fad287045942bddb7495af73ed9825dc",
+      "bytes": 2068
+    },
+    {
+      "name": "reel-creator-pm-spec.md",
+      "sha256": "b6247580ee3171b93c5fd5a9f62d7db82a5e7607d3765f02de38da2db87e9cc5",
+      "bytes": 11411
+    },
+    {
+      "name": "Reel Creator - Design Figma 1423-37776.md",
+      "sha256": "db8affeac8914820c1562bd50674a49dafe4f75e466894b9155723515ee475c0",
+      "bytes": 37971
+    }
+  ],
+  "spec_set_sha256": "149a942bc5e5ee4c39d93dc634dee1ccb5184eec060afdacfa23638ebd69e7e6",
+  "cases": 135,
+  "history": [
+    {
+      "version": 1,
+      "approved_at": "2026-12-04T08:23:57.621Z",
+      "spec_set_sha256": "149a942bc5e5ee4c39d93dc634dee1ccb5184eec060afdacfa23638ebd69e7e6",
+      "draft": "20261204-153133",
+      "cases": 135,
+      "csv": "cases.csv",
+      "requirements": "requirements.md"
+    }
+  ]
+}

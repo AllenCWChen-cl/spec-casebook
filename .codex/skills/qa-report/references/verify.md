@@ -76,7 +76,7 @@ pool (another tester may have filed it), and is filed only if the user asks.
 ## Expected = today's spec
 
 A bug's Expect Result is what the spec said when it was filed. Before verifying, check it against what the repo
-holds now. First bring the repo up to date: the Figma change check of spec-casebook step 0 (one small call per
+holds now. First bring the repo up to date: the Figma change check of spec-agent-v2 step 0 (one small call per
 Figma file, `figma-check.ts`). A changed board that touches a bug's flow is read before its verdict; the full
 analysis pass can follow later. Beyond that, no Figma or PDF call is needed when the repo already has it:
 

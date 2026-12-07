@@ -2,9 +2,9 @@
   "feature": "phd/batch-editing-phase2",
   "platform": "android",
   "title": "Batch Editing Phase 2",
-  "version": 1,
-  "approved_at": "2026-12-02T08:39:47.095Z",
-  "draft": "20261202-162746",
+  "version": 2,
+  "approved_at": "2026-12-03T09:27:58.222Z",
+  "draft": "edit-20261203-172758",
   "spec_folder": "specs/2026-12-02",
   "spec_files": [
     {
@@ -21,6 +21,15 @@
       "approved_at": "2026-12-02T08:39:47.095Z",
       "spec_set_sha256": "9afaaedea24f40fd98a55932c1357fa346472362a4a9500963721eb13e76ae36",
       "draft": "20261202-162746",
+      "cases": 100,
+      "csv": "history/v1.csv",
+      "requirements": "history/v1-requirements.md"
+    },
+    {
+      "version": 2,
+      "approved_at": "2026-12-03T09:27:58.222Z",
+      "spec_set_sha256": "9afaaedea24f40fd98a55932c1357fa346472362a4a9500963721eb13e76ae36",
+      "draft": "edit-20261203-172758",
       "cases": 100,
       "csv": "cases.csv",
       "requirements": "requirements.md"

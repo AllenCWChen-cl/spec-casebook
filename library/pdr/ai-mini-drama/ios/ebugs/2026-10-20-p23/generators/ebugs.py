@@ -9,14 +9,14 @@ Nothing is filed.
 """
 import csv, json, os, re, shutil, subprocess, sys
 
-ROOT = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/ios"
+ROOT = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/ios"
 RUN = f"{ROOT}/runs/2026-10-20-p23-regression-flows"
 OUT = f"{ROOT}/ebugs/2026-10-20-p23"
 NAME = "20261020_eBug_drafts_AI-Mini-Drama-P23_16.9.0"
 V, B = "16.9.0", "189729"
 TAG = "AIAgent"
 DEVICE = "Device: iPhone 17 Air / iOS 26.2.1"
-SPEC = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/specs/2026-10-19"
+SPEC = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/specs/2026-10-19"
 _SS = json.load(open(f"{SPEC}/spec-set.json"))
 _BOARDS = json.load(open(f"{SPEC}/extracted/boards.json"))
 _TITLE = {b["id"]: b["title"] for v in _BOARDS.values() for b in v}
@@ -303,7 +303,7 @@ def main():
     p2, p3 = by_phase["P2"], by_phase["P3"]
     w(f"# AI Mini Drama (iOS) — eBug drafts, phase P23 (P2 Regression + P3 Flows), PDR-I {V} build {B}")
     w("")
-    w(f"**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-20-p23-regression-flows/` — the 91 P23 cases of the approved table `cases.csv` v1 (P2 Regression 40 + P3 Flow arrows, text and colleague directions 51), run 2026-10-20 15:35 → 2026-10-21 05:30 on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} ({B}), Developer Server, Pro+. Result: {tally['Pass']} Pass, {tally['Fail']} Fail, {tally['Blocked']} Blocked, 0 Not run — P2 {p2.get('Pass', 0)}/{p2.get('Fail', 0)}/{p2.get('Blocked', 0)}, P3 {p3.get('Pass', 0)}/{p3.get('Fail', 0)}/{p3.get('Blocked', 0)} (Pass/Fail/Blocked). Off-case observations O-1…O-15: `runs/2026-10-20-p23-regression-flows/observations.md`.")
+    w(f"**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-20-p23-regression-flows/` — the 91 P23 cases of the approved table `cases.csv` v1 (P2 Regression 40 + P3 Flow arrows, text and colleague directions 51), run 2026-10-20 15:35 → 2026-10-21 05:30 on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} ({B}), Developer Server, Pro+. Result: {tally['Pass']} Pass, {tally['Fail']} Fail, {tally['Blocked']} Blocked, 0 Not run — P2 {p2.get('Pass', 0)}/{p2.get('Fail', 0)}/{p2.get('Blocked', 0)}, P3 {p3.get('Pass', 0)}/{p3.get('Fail', 0)}/{p3.get('Blocked', 0)} (Pass/Fail/Blocked). Off-case observations O-1…O-15: `runs/2026-10-20-p23-regression-flows/observations.md`.")
     w("")
     filed = f"{OUT}/filed_bugcodes.json"
     if os.path.exists(filed):

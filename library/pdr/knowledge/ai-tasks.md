@@ -238,11 +238,12 @@ minutes later: retry once before filing; an unchanged balance is not a missing r
 
 ## KP-121 Generation times on Stage
 - kind: fact · platform: android · use: run · tags: ai-task, timing, image-to-video, text-to-video, cinematic-reel
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-17 (inbox I-024, I-027, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-16; Cinematic Reel Recommendation Android run 2026-11-26-e1-entries (inbox I-006); Cinematic Reel Recommendation Android design pass 2026-11-30, SM-A5360 (inbox I-038); AIGC Watermark Android run 2026-12-01-r5-full O-14, O-18, O-21 · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-17 (inbox I-024, I-027, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-16; Cinematic Reel Recommendation Android run 2026-11-26-e1-entries (inbox I-006); Cinematic Reel Recommendation Android design pass 2026-11-30, SM-A5360 (inbox I-038); AIGC Watermark Android run 2026-12-01-r5-full O-14, O-18, O-21; Reel Creator AI Transition Android run 2026-12-04-r1-full R1-d TC-088, TC-091 (inbox I-063) · verified: 17.0.0 build 2612041 (2026-12-07)
 
 Image to Video Vidu Q2 45–75 s, Kling O3 about 1.5 min; Text to Video Wan 2.7 95–105 s (once 5 min); twenty I2V / T2V
 generations all finished within about 10 min. A Cinematic Reel Micro Cinema reel (48 credits) takes 5–7 min, once about 12 min (2026-11-30). While a card reads
 「Processing…」 its 「View」 does nothing. On 2611301 (17F-QAAPP-2.4G): reels 4–6 min, Text to Video Kling O3 ~1.5 min, Video Edit by Chat PixVerse V6 ~2 min.
+On 2612041 a Transitions Travel Recap reel (◆90) takes about 3.5–5 min.
 
 ## KP-122 AI Art and Text to Image result pages (2611251)
 - kind: fact · platform: android · use: analysis, run, ebug · tags: ai-art, text-to-image, results, full-editor
@@ -275,11 +276,11 @@ import page (「Import 1 Image」).
 
 ## KP-125 Cinematic Reel Creator tasks
 - kind: fact · platform: android · use: analysis, run · tags: cinematic-reel, task-list, naming, navigation
-- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full (entries, inbox I-061) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Tasks are named by template and a counter (「Micro Cinema 01」, 「02」…), not by date. Generate switches to the task
-list; system Back on 「Analyzing & Generating」 returns to the preview while the task runs on. From any editor entry it
-opens the template carousel as from the Launcher and never brings in the selected photo (expected, KP-171).
+list; system Back on 「Analyzing & Generating」 returns to the preview while the task runs on. On 16.9 any editor entry
+opens the template carousel as from the Launcher (17.0.0: the Reel Creator Home, KP-185) and never brings in the selected photo (expected, KP-171).
 
 ## KP-126 Talking Avatar's entries and voice check
 - kind: fact · platform: android · use: analysis, run · tags: talking-avatar, entry-point, audio, fixtures

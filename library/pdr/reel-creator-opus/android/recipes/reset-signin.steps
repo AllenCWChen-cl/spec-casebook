@@ -1,0 +1,33 @@
+# After `pm clear`: first launch in English, the consent and offer pages, then Google sign-in through Chrome with the
+# phone's account (never a password), ending signed in on the Pro (Mine) tab.
+# Before it (not a device.ts command): pull-logs, then
+#   adb -s <serial> shell pm clear com.cyberlink.powerdirector.DRA140225_01
+#   (testserver.config stays in /sdcard/cyberlink/PDR/: check it is there; the per-app language is cleared, so the
+#   first line sets it again).
+# Starts: app data just cleared. Ends: Pro tab showing the account e-mail (read it and the credits; logcat
+# `bindMemberSuccess: 0`). If it ends on 「Account Not Found」 or 「No Internet Connection」 (KP-093; seen 2026-12-04 with
+# `UnknownHostException credit-stage` right after Wi-Fi came back), run the `?` retry lines by hand: Switch Account ›
+# Tap to Retry › Google again.
+# Written 2026-12-04 on 17.0.0 (2612041), Samsung SM-A5560 (Pro Play account: 「Use credits to enjoy AI features」).
+launch --lang en-US
+wait 8
+lbl Get Started
+wait 4
+?id com.android.permissioncontroller:id/permission_allow_button
+wait 4
+?tapif Create with AI
+?tapif Close
+wait 2
+id tv_premium
+wait 3
+lbl User Sign in
+wait 5
+# Google button of the sign-in web page (no id or label in the page source)
+tap 414 1375
+wait 8
+activate
+wait 6
+?tapif Continue
+?tapif Got it
+wait 3
+expect-not User Sign in

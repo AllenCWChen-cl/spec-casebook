@@ -1,0 +1,90 @@
+# Entry-point UI pass (TC-087 / TC-091 / TC-094 / TC-097 pattern). Starts on the Reel Creator Home reached from the entry
+# under test (Demo and hint already seen). $1 = case ID (screenshot prefix).
+# ? › Demo › ✕; Paper Play preview: tap twice (pause / play), drag the timeline, volume twice; Use; Video and Photo tabs;
+# two photos + one 5-s clip › Next (toast 「At least 10 files are required.」, the 10-file minimum); seven more photos ›
+# Next › preview page; ＋ › one clip › Next (11/40); ✕ on the first photo (10/40); Language › 日本語 (日本), then back to
+# English (United States). Ends on the preview page: Paper Play, 9 photos + 1 clip, 10/40, Language English, 「Generate ◆70」.
+# No template offers Aspect Ratio (R1-c survey), so the recipe has no Aspect Ratio step. Grid cells have no ids: coordinates.
+# Written 2026-12-04 on 17.0.0 (2612041), Samsung SM-A5560, gallery fixtures of fixtures.md (newest first, Date sort).
+id iv_tutorial
+wait 3
+expect What is Reel Creator?
+shot $1-demo
+id iv_close
+wait 2
+expect Trending
+tap 214 650
+wait 4
+expect Paper Play
+tap 540 1000
+wait 1
+shot $1-pause
+tap 540 1000
+wait 1
+fingerdrag 100 2164 700 2164 8
+wait 1
+shot $1-seek
+id iv_volume
+wait 1
+id iv_volume
+wait 1
+id tv_use
+wait 4
+expect Select photos & videos
+id video_switch
+wait 2
+id photo_switch
+wait 2
+tap 200 760
+tap 540 760
+id video_switch
+wait 2
+fingerdrag 540 1500 540 800
+wait 2
+tap 540 1160
+wait 1
+expect 3/40 files
+lbl Next
+wait 1
+shot $1-next3
+id photo_switch
+wait 2
+tap 880 760
+tap 200 1100
+tap 540 1100
+tap 880 1100
+tap 200 1440
+tap 540 1440
+tap 880 1440
+wait 1
+expect 10/40 files
+lbl Next
+wait 4
+expect Your media
+id reelCreatorPreviewAddCell
+wait 3
+id video_switch
+wait 2
+fingerdrag 540 1500 540 800
+wait 2
+tap 880 1500
+wait 1
+expect 11/40 files
+lbl Next
+wait 4
+expect 11/40
+shot $1-11
+tap 395 842
+wait 2
+expect 10/40
+id reelCreatorDropdownSelectBox
+wait 2
+tap 600 1350
+wait 2
+expect 日本語 (日本)
+shot $1-lang
+id reelCreatorDropdownSelectBox
+wait 2
+lbl English (United States)
+wait 2
+expect English (United States)

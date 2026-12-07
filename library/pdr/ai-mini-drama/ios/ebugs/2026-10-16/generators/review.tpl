@@ -100,7 +100,7 @@ th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">pdr-spec-casebook · PowerDirector Mobile for iOS · eBug filing review</div>
+    <div class="eyebrow">pdr-spec-agent-v2 · PowerDirector Mobile for iOS · eBug filing review</div>
     <h1>AI Mini Drama — 31 findings from the 118-case run</h1>
     <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one, set file or hold, severity, owner and type, and add any context. Then use Copy decisions and paste the result back. Nothing has been filed.</p>
     <dl class="facts">
@@ -123,7 +123,7 @@ th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color
       </label>
       <label for="tag">Source tag
         <input type="text" id="tag" class="pending" value="AIAgent">
-        <small>Placeholder. [AIFound] is reserved for the exploration suite, and the spec agent already files as [AIAgent]. Pick the casebook's tag.</small>
+        <small>Placeholder. [AIFound] is reserved for the exploration suite, and the spec agent v1 already files as [AIAgent]. Pick the spec agent v2's tag.</small>
       </label>
       <label for="tr">TRCode
         <input type="text" id="tr" class="pending" value="TR261014-0058">

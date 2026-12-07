@@ -2,9 +2,9 @@
   "feature": "pdr/cinematic-reel-recommendation",
   "platform": "android",
   "title": "Cinematic Reel Creator — Photo Tips (Recommendation page)",
-  "version": 5,
-  "approved_at": "2026-11-26T07:49:36.087Z",
-  "draft": "20261126-111221",
+  "version": 6,
+  "approved_at": "2026-12-03T09:27:56.313Z",
+  "draft": "edit-20261203-172756",
   "spec_folder": "specs/2026-11-25",
   "spec_files": [
     {
@@ -137,6 +137,15 @@
       "approved_at": "2026-11-26T07:49:36.087Z",
       "spec_set_sha256": "310323e824f8797bff89df6cb9e18dda23dc7bbd876ba9973767560acaa29507",
       "draft": "20261126-111221",
+      "cases": 99,
+      "csv": "history/v5.csv",
+      "requirements": "history/v5-requirements.md"
+    },
+    {
+      "version": 6,
+      "approved_at": "2026-12-03T09:27:56.313Z",
+      "spec_set_sha256": "310323e824f8797bff89df6cb9e18dda23dc7bbd876ba9973767560acaa29507",
+      "draft": "edit-20261203-172756",
       "cases": 99,
       "csv": "cases.csv",
       "requirements": "requirements.md"

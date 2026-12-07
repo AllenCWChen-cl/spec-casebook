@@ -73,7 +73,7 @@
 ## Phone and settings changes
 
 - PowerDirector uninstalled and the TR APK installed (setup); `pm clear` once for TC-013 (logs pulled first), then Get Started, every permission allowed, Google sign-in (bindMemberSuccess 0).
-- Every video folder hidden for TC-023 and restored with identical MediaStore counts (1,189); the system recreated `/sdcard/Movies/.thumbnails` meanwhile, moved aside to `/sdcard/.casebook-recreated/Movies-20261124` so the restore could run (`phone-settings.ts restore` refuses when a folder reappears: script gap, not fixed).
+- Every video folder hidden for TC-023 and restored with identical MediaStore counts (1,189); the system recreated `/sdcard/Movies/.thumbnails` meanwhile, moved aside to `/sdcard/.spec-agent-v2-recreated/Movies-20261124` so the restore could run (`phone-settings.ts restore` refuses when a folder reappears: script gap, not fixed).
 - Notifications off 20:21 – 20:31 for TC-118 … TC-120 / TC-211, back on and read back.
 - Wi-Fi off/on for TC-100 (19:56), online again after.
 - Google Drive consent granted for the test account (TC-255).
@@ -98,7 +98,7 @@ None on the device. 9 rows stay Blocked (above). No usage-limit pause.
 
 ## Local run media
 
-Per AGENTS.md *Local run media: newest run only* (R3 is now the newest complete full run): 2,765 files, 1,730.8 MiB moved to the Trash under `run-media-prune-20261125/pdr-spec-casebook/` with the folder layout kept — R2 (`2026-11-18-r2-full`) 2,008 files, 1,414.7 MiB (PNG 782.5, MP4 460.4, other files over 1 MiB 171.9) and the MUI run (`2026-11-24-mui`) 757 files, 316.0 MiB (PNG 258.5, other over 1 MiB 57.5). R1, the P0076 check and the two design runs had no untracked media left. Git-tracked files, small text and logs up to 1 MiB stay. The user empties the Trash.
+Per AGENTS.md *Local run media: newest run only* (R3 is now the newest complete full run): 2,765 files, 1,730.8 MiB moved to the Trash under `run-media-prune-20261125/pdr-spec-agent-v2/` with the folder layout kept — R2 (`2026-11-18-r2-full`) 2,008 files, 1,414.7 MiB (PNG 782.5, MP4 460.4, other files over 1 MiB 171.9) and the MUI run (`2026-11-24-mui`) 757 files, 316.0 MiB (PNG 258.5, other over 1 MiB 57.5). R1, the P0076 check and the two design runs had no untracked media left. Git-tracked files, small text and logs up to 1 MiB stay. The user empties the Trash.
 
 ## Knowledge
 

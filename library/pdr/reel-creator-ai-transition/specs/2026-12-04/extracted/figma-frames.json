@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-04",
+  "how": "Figma-only spec set from Jira PDRA-700 / PDRA-701 (user, 2026-12-04, REQ-001); both tickets name the same PM and Design links. PM file 「CineStory」 page 899:2 「Spec - support ai transition & opus5.5 templates」 (figma-pm, qa1): loose layers with no sections, read as nine column regions (pm-notes, pm-entry, pm-demo, pm-home-task, pm-template-preview, pm-add-media, pm-preview, pm-preview-language, pm-preview-delete) in groups pm-a…pm-f; every top-level node of the page lies in one region (checked against get_metadata). Two local component symbols (903:2849 media slot, 903:2859 add slot) sit in pm-notes. The PM arrows are vectors named 「<from> --> <to>」 and were read by the extractor. Design file 「Reel Creator」 section 1423:37776 「Reel Creator_26.11（交付板 v4）」 on page 1249:3697 「2026.11_Reel Creator」 (figma-design, qa-dm): the only section on that page, ten frames read as boards ds-* in groups d-overview, d-routing, d-main, d-template, d-media, d-preview, d-alt; nothing on the section was skipped and no other feature's frames are on it. Not read: the Design file's other pages (Cover, 2026.06_Cinematic Reel Creator (CineStory) = the older feature pdr/cinematic-reel-recommendation reads, Components, Competitor, Draft). Board names were given at the first read (ds-* / pm-*), before any control trace. Board screenshots: one get_screenshot of the PM page 899:2 at 1:1 (origin 0,-1040) and one of the Design section at 1:1 (40-pt margin), cut per board with figma-cut.ts to each board's overlay box. Links followed: the Design board's 「PM Spec Link」 is page 899:2 itself; the three 「Guideline 連結」 links open design-system component pages (file qSdtJ1wbHddNm6ebWvF4ia) and were not opened yet (links.json, owed to the analysis). The PM text spec's 「主題 shelf 參考設計」 link (m0AHKf3UhHVYlf8kcXPoU0 node 7245:8672) was read by one get_metadata on figma-pm (theme-shelf-reference.md); its 「原 CineStory spec」 link (page 0:1) was not opened: it is the previous feature's spec that page 899:2 revises (pdr/cinematic-reel-recommendation searched it by text on 2026-11-23); the analysis decides whether anything there still applies.",
+  "pm_checked_at": "2026-12-04",
+  "files": {
+    "pm": {
+      "fileKey": "ITGFcSoXzw6dAXYBY3GMGR",
+      "page": "899:2",
+      "url": "https://www.figma.com/design/ITGFcSoXzw6dAXYBY3GMGR/CineStory?node-id=899-2",
+      "account": "qa1@cyberlink.com (Dev seat, PM Workspace)"
+    },
+    "design": {
+      "fileKey": "w2cTi3WTU9vGDE3laY1H1t",
+      "page": "1249:3697",
+      "url": "https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1423-37776",
+      "account": "qa-dm@cyberlink.com (Dev seat, CyberLink DC)"
+    }
+  },
+  "frames": [
+    {
+      "label": "1021 update (Launcher entry: shortcut renamed Reel Creator)",
+      "node": "907:9608",
+      "in_pdf": false,
+      "read": "pm-entry"
+    },
+    {
+      "label": "Changelog 1116 v3",
+      "node": "1423:37777",
+      "in_pdf": false,
+      "read": "ds-header"
+    },
+    {
+      "label": "1117 v4 (Photos & Videos limits use the PM blocking model; toast time mm:ss; Send Feedback moved)",
+      "node": "1423:37777",
+      "in_pdf": false,
+      "read": "ds-header"
+    },
+    {
+      "label": "1124 (Template Preview description over two lines → 「… More」)",
+      "node": "1423:37777",
+      "in_pdf": false,
+      "read": "ds-header"
+    }
+  ]
+}

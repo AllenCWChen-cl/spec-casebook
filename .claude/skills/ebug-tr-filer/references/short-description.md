@@ -13,7 +13,7 @@ Every part is mandatory except `[<type>]`, which is dropped for a plain function
 |---|---|
 | `<PREFIX>` | The product's prefix for the tested platform: `library/<product>/product.json` › `<platform>.short_prefix` (`node scripts/profile.ts <product> --list` prints it). A product without one: ask the user, then add it there. **Never omit.** |
 | `<VERSION>` | The version actually tested, e.g. `16.9.0`. Not the build number. |
-| `<source>` | Where the finding came from. Casebook runs and design checks: `[AIAgent]`. Other sources the team uses (`[EDF]`, `[AIFound]`, `[MXFound]`) only when the user names one for the batch. |
+| `<source>` | Where the finding came from. Spec Agent v2 runs and design checks: `[AIAgent]`. Other sources the team uses (`[EDF]`, `[AIFound]`, `[MXFound]`) only when the user names one for the batch. |
 | `<type>` | `[UI]` visible string, layout or appearance · `[UX]` only on a problem filed to PM for a decision on user experience (overlay rule 5) · `[MUI]` or language tags (`[JPN][DEU]`) for an MUI finding (overlay rule 8). Omit for functional. |
 | `<Feature>` | The app's own on-screen feature name, verbatim, followed by a colon. |
 | `<symptom>` | One specific line: the symptom, not the fix. |

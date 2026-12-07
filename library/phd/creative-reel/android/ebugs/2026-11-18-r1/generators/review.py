@@ -105,7 +105,7 @@ th:first-child,td:first-child{{width:90px}} button{{font:inherit;background:var(
 #lb{{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;z-index:9}} #lb.on{{display:flex}} #lb img{{max-width:100%;max-height:78vh}} #lb p{{color:#eee;margin:8px 0;text-align:center}} #lb nav{{display:flex;gap:10px}}
 @media (max-width:600px){{h1{{font-size:21px}} .card{{padding:12px}}}}
 </style></head><body><main>
-<div class="eyebrow">spec-casebook · PhotoDirector Android · Reel Creator (Creative Reel) · round R1 (table v4)</div>
+<div class="eyebrow">spec-agent-v2 · PhotoDirector Android · Reel Creator (Creative Reel) · round R1 (table v4)</div>
 <h1>Reel Creator — {len(items)} eBug drafts for review</h1>
 <p>Decide file / hold, severity and owner per card, add context where the draft misses something, then press <b>Copy decisions</b> and paste the block back in chat. Nothing has been filed.</p>
 <dl class="facts"><div><dt>Version</dt><dd>20.19.0</dd></div><div><dt>Build No</dt><dd>90201901</dd></div><div><dt>Server</dt><dd>Test Server</dd></div>
@@ -123,7 +123,7 @@ th:first-child,td:first-child{{width:90px}} button{{font:inherit;background:var(
 <section class="panel"><h2>Reproduced but deliberately not filed</h2><p>No same-OS duplicate among the 29 drafts (read-only dedupe over the Android pool, 2026-11-18, dedupe.txt). The two Reel Creator tickets already on this TR (PHA262026P0129 mask under Use Template, PHA262026P0130 crash on Import) are different defects. Entries F-5, F-6, F-7, F-14, F-18 and F-20 ask PM for a decision.</p><table><tr><th>Item</th><th>What was seen</th><th>Why not raised</th></tr>{notr}</table></section>
 <section class="panel"><h2>Gaps you should know about</h2><ul>
 <li>Creative rows ran on the Test Server stand-ins 「single-color-fastcut」 / 「cinematic-grade」: 「Top 5 of My Year」 is not on the server (F-6). Price findings on these templates go to PM (F-18, Q-9); only Micro Cinema's 40 is drawn (F-19).</li>
-<li>TC-072 / TC-073 (out-of-credits paywall, R1-h) are not run yet: the S23 was used outside the run during R1-h. The three app crashes at 17:28–17:37 happened then, not in a casebook row, and are not drafted.</li>
+<li>TC-072 / TC-073 (out-of-credits paywall, R1-h) are not run yet: the S23 was used outside the run during R1-h. The three app crashes at 17:28–17:37 happened then, not in a spec agent v2 row, and are not drafted.</li>
 <li>16 Blocked: 8 deeplink rows (no URLs, Q-15) and 8 rows behind F-16 (no Text Language bar).</li>
 <li>Images have red boxes only where the point is a region of a full screen (F-2, F-3, F-4, F-7, F-16); the rest are plain screenshots.</li>
 <li>verify_ebug_drafts.py could not run (hangs on Windows looking for its index); check_ebug_format.py --allow-agent-ux passed with 0 errors, 9 warnings (4 × S4, 2 Short Descriptions over 120, 3 Repro Steps not starting with Launch the APP).</li></ul></section>

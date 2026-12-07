@@ -1,8 +1,9 @@
-// This computer's casebook settings (user, 2026-11-17): what belongs to the person and account working here, not to a
-// table, so it stays outside the repo in ~/.casebook/settings.json (CASEBOOK_SETTINGS overrides the path, for tests).
+// This computer's spec agent v2 settings (user, 2026-11-17): what belongs to the person and account working here, not to a
+// table, so it stays outside the repo in ~/.spec-agent-v2/settings.json (SPEC_AGENT_V2_SETTINGS overrides the path, for tests).
 // Today it holds the Claude account's seat size in Pro units (Pro 1, the 1.25× Team account, a 6.25× Team seat), with
 // the time each value was set, so a usage reading taken at any time gets the seat that was in force then.
 // Set on the Settings page of the pages server (scripts/pages.ts › /settings/) or with `node scripts/settings.ts seat N`.
+import { STATE_HOME } from './legacy-names.ts';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -11,7 +12,7 @@ import { PLATFORMS } from './library.ts';
 export type SeatEntry = { at: string; seat: number; note?: string };
 export type Settings = { seats: SeatEntry[] };
 
-export const settingsFile = () => process.env.CASEBOOK_SETTINGS || join(homedir(), '.casebook', 'settings.json');
+export const settingsFile = () => process.env.SPEC_AGENT_V2_SETTINGS || join(STATE_HOME, 'settings.json');
 
 export function readSettings(): Settings {
   const f = settingsFile();

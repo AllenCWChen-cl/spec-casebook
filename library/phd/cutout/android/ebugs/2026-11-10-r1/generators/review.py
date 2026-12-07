@@ -107,7 +107,7 @@ button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 </style></head><body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">spec-casebook · PhotoDirector Mobile for Android · eBug filing review</div>
+  <div class="eyebrow">spec-agent-v2 · PhotoDirector Mobile for Android · eBug filing review</div>
   <h1>Cutout Reset / Undo / Redo Android — run R1 on 20.19.0: <span id="ncards"></span> findings from <span id="ncases"></span> cases</h1>
   <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one set file or hold, severity, owner and type, and add any context, then Copy decisions and paste the result back. <b>Nothing has been filed, uploaded or commented. There is no TR for this build</b>, and no earlier Cutout batch to take the filing account from, so those fields stay open until a TR exists.</p>
   <dl class="facts">

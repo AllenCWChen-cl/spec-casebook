@@ -1,6 +1,6 @@
 # Reel Creator / Creative Reel (Android) — eBug drafts, UX findings from the user, TR261124-0075, PhotoDirector 20.19.0 build 90201902
 
-**Source:** ad-hoc check `library/phd/creative-reel/android/runs/2026-11-27-dup-generate/` (two UX reports from the user, 2026-11-27), Google Pixel 8a / Android 16 through Appium / UiAutomator2 and adb, Test Server, 1300 credits before the run. Build 20.19.0.v202611241937 (R11, versionCode 90201902), the TR's own build. Not a casebook table run: no cases.csv rows.
+**Source:** ad-hoc check `library/phd/creative-reel/android/runs/2026-11-27-dup-generate/` (two UX reports from the user, 2026-11-27), Google Pixel 8a / Android 16 through Appium / UiAutomator2 and adb, Test Server, 1300 credits before the run. Build 20.19.0.v202611241937 (R11, versionCode 90201902), the TR's own build. Not a spec agent v2 table run: no cases.csv rows.
 
 **Status:** filed 2026-11-27 on TR261124-0075 — ISS-CR-30 → PHA262026P0175, ISS-CR-31 → PHA262026P0176 (Filed by: WILLY_WU, API). Target TR261124-0075 (user, 2026-11-27). Creator WILLY_WU, API, from the newest PHD-A batch (2026-11-25 ai-removal-reset) — confirm. Both entries `[AIAgent][UX]`, BugBelong PM (user: 「這兩支都要加上[AIAgent]」, 「第一支是UX」, 「第二支也是UX」; overlay rule 5).
 

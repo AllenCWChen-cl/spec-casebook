@@ -7,12 +7,12 @@ The section's Video and Video · 編輯模式 boards (1794:3214, 1794:3217) are 
 task cards live and how edit mode looks, with cards drawn before the model tag existed.
 Model names come from the Android picker as seen on a Free account (KP-117); the rows quote the picker's name.
 
-Draft 20261126-100000 [Req: REQ-002]: the MUI section (spec-casebook references/mui.md). PowerDirector features are tested in the
+Draft 20261126-100000 [Req: REQ-002]: the MUI section (spec-agent-v2 references/mui.md). PowerDirector features are tested in the
 26 languages of `library/pdr/product.json` › `mui` besides English; there is no translation sheet, so the run judges
 the translations and doubtful ones go to the eBug review. Android reads the feature names and the notice from the build's APK (one row, no phone); the phone walks one row for each language for truncation and for the short shared labels the APK read cannot attribute yet.
 The MUI rows are their own phase, never part of a full run. New: R-080, R-081; 27 rows, TC-047 – TC-073.
 
-Draft 20261126-111212 [Req: REQ-004]: every entry point (spec-casebook analysis.md pass 12, user 2026-11-26). The Design draws one way to
+Draft 20261126-111212 [Req: REQ-004]: every entry point (spec-agent-v2 analysis.md pass 12, user 2026-11-26). The Design draws one way to
 the Recent tasks (AI Magic › My Artwork, the primary entry, R-001), which keeps the full table. Every other way there gets
 its own Section `Entry › …` with a UI pass: the landing and what it lists, the tags against each task's own model, every control once, one generation where the entry starts one, every exit and system Back once; combinations, model variants, limits, failures and MUI stay with the primary entry.
 Where the spec is silent on an entry the rows assert the primary behaviour with no question; only the real unknowns are

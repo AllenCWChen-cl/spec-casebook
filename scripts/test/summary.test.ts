@@ -1,0 +1,34 @@
+// The Dashboard's 「What's next」 summaries (lib/summary.ts): when a saved summary counts as out of date, and what the
+// page lists as changed since.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { changesSince, fingerprint, type Facts, type TableFacts } from '../lib/summary.ts';
+
+const table = (over: Partial<TableFacts> = {}): TableFacts => ({ feature: 'x/one', title: 'One', cases: 10, ran: 4, pass: 3, fail: 1, blocked: 0, not_run: 6, last_run: '2026-12-01', tested_on: '1.2.0', running: false,
+  drafts: 0, questions_open: 2, answers_to_apply: 0, notes_open: 0, bugs: { open: 1, filed: 1 }, design_bugs: { open: 0, filed: 0 }, mui_bugs: { open: 0, filed: 0 }, mui: 'none', design: 'none', at: 'waiting', blocked_why: [], ...over });
+const facts = (t: TableFacts[], over: Partial<Facts> = {}): Facts => ({ product: 'x', product_name: 'X', platform: 'android', today: '2026-12-07',
+  versions: [{ version: '1.2.0', gm: '2026-12-16', stage: 'next', ongoing: true, days_to_gm: 9, uncovered_items: [], tables: t }], at: { tables: [], suite: null, candidates: [] }, ...over });
+
+test('the calendar alone does not make a summary out of date', () => {
+  const a = facts([table()]), b = facts([table()], { today: '2026-12-08' }); b.versions[0].days_to_gm = 8;
+  assert.equal(fingerprint(a), fingerprint(b));
+});
+
+test('a new result does, and the change is named with its figures', () => {
+  const a = facts([table()]), b = facts([table({ ran: 10, pass: 8, fail: 2, not_run: 0, bugs: { open: 2, filed: 2 } })]);
+  assert.notEqual(fingerprint(a), fingerprint(b));
+  const lines = changesSince(a, b).map(c => c.en);
+  assert.deepEqual(lines, ['One: run 4 → 10, pass 3 → 8, fail 1 → 2, open eBugs 1/1 → 2/2']);
+  assert.ok(changesSince(a, b)[0].zh.includes('已執行 4 → 10'));
+});
+
+test('tables that arrive, leave for AT, and new AT builds are listed', () => {
+  const at = { feature: 'x/one', title: 'One', version: '1.2.0', state: 'in-at' as const, linked: true, error: '', build: 5, build_on: '2026-12-06', tests: 40, pass: 30, fail: 2, skip: 8, bugs_open: 0, checklist: null, agentic_fail: 1, failures: [] };
+  const a = facts([table()]), b = facts([table({ feature: 'x/two', title: 'Two' })], { at: { tables: [at], suite: null, candidates: [] } });
+  const lines = changesSince(a, b).map(c => c.en);
+  assert.ok(lines.includes('Two: new table under 1.2.0'));
+  assert.ok(lines.includes('One: no longer under Agentic runs'));
+  assert.ok(lines.includes('AT · One: now on the AT side'));
+  const c = facts([table({ feature: 'x/two', title: 'Two' })], { at: { tables: [{ ...at, build: 6, pass: 38, fail: 0, skip: 2 }], suite: null, candidates: [] } });
+  assert.deepEqual(changesSince(b, c).map(x => x.en), ['AT · One: new build #6, pass 30 → 38, fail 2 → 0, skipped 8 → 2']);
+});

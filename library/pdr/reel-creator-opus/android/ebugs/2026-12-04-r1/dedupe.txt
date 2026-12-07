@@ -1,0 +1,13 @@
+# Dedupe — Reel Creator Opus Android R1 (17.0.0.2612041), 2026-12-04
+# Pool: PowerDirector Mobile for Android. `ecl_query.py dedupe upload/bodies.json` (full output: dedupe-query.txt),
+# plus manual searches: 「Reel Creator」 / 「Reel」 (110 tickets, all Cinematic Reel Creator, newest 2612022),
+# 「An error has occurred」, 「17.0.0」 (0), 「My Cloud」 (0), 「gettyimages」, 「Media Picker」.
+# Open in the pool on 17.0.0: 0. No same-OS duplicate: every entry stays a card.
+ISS-RCO-01 (TC-055/057/088/092/095/098) — no match (no 17.0.0 ticket; 「An error has occurred」 hits are other tools, 13.x–16.2).
+ISS-RCO-02 (TC-001/086) — no match (DRA262607-0161 「AI Magic: no entry for Cinematic Reel Creator」 is about a missing card, 16.5.5).
+ISS-RCO-03 (TC-018) — no match (DRA262607-0155 is Share To 「More」; DRA262607-0184…0190 are JPN truncation of the old tool).
+ISS-RCO-04/05/06 (TC-024, TC-042) — no match (DRA262611P0289 Close is the old tool's Add Media 「?」).
+ISS-RCO-07 (TC-048) — no match.
+ISS-RCO-08 (10-file minimum) — no match.
+ISS-RCO-09 (toolbar placement) — related, not a duplicate: DRA262611P0341 Cancelled (placement + iOS-only AI Remove; cancelled for the AI Remove part), DRA262608-0041 Close (added the first-layer entry, no place named). Same question drafted as Cinematic Reel Recommendation ISS-CRA-08 (2026-12-01-r4, not filed).
+ISS-RCO-10 (unsupported files) — no match.

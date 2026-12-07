@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the eBug filing review page for the AI Mini Drama casebook batch (self-contained HTML)."""
+"""Build the eBug filing review page for the AI Mini Drama spec agent v2 batch (self-contained HTML)."""
 import base64, csv, html, json, os, subprocess, tempfile
 
-ROOT = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/ios"
+ROOT = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/ios"
 EB = f"{ROOT}/ebugs/2026-10-19-p1"
 RUN = f"{ROOT}/runs/2026-10-19-p1-core"
 OUT = f"{EB}/20261019_eBug_review_AI-Mini-Drama-P1_16.9.0.html"

@@ -6,7 +6,7 @@ Plan `runs/RUN-PLAN-20261120-R4.md` · approved table v9 (177 rows, `drafts/2026
 - PhotoDirector for Android 20.19.0.v202611181947 (versionCode 90201901), SR PHA261029-01, TR261118-0070 (R5) — About read in R4-a · Test Server
 - Samsung Galaxy S23 (SM-S9110, RFCW2198L7B), Android 16, 1080 × 2340, USB, Stay awake · Appium / UiAutomator2 port 4724, one server
 - Tier: Premium through About › debug 「Set to subscriber」 (KP-131), checked at every segment start (Mine 「Hello VIP!」, credits 21 all run, no charge); TC-173 and R4-g ran as Free, Premium restored after each. Nothing bought.
-- Photos: Sample Photos and 00PHDa_Testing_Material (recipes `pick12-sample`, `pick12-testing`), Section 3 stand-ins ① – ④ in 「Casebook」 (`pick4-casebook`, `crop-reopen`)
+- Photos: Sample Photos and 00PHDa_Testing_Material (recipes `pick12-sample`, `pick12-testing`), Section 3 stand-ins ① – ④ in 「Spec Agent v2」 (`pick4-spec-agent-v2`, `crop-reopen`)
 - Figma change check 2026-11-20 before the run: unchanged (Design 9 boards, PM 25).
 
 ## Release notes (REQ-022): what this build shows
@@ -79,4 +79,4 @@ Claude tokens (`tokens.jsonl`, 803 messages: segment subagents and the orchestra
 Plan usage: est. from token rate ≈ 142 % of a 1× Pro 5-hour window (≈ 113 % of the 1.25× Team seat), weekly ≈ 24 % of 1× Pro (≈ 19 % of the seat). Account total (shared usage card, seat 1.25): 5-hour 15 % → 94 % by R4-f end (reset before R4-g), weekly 38 % → 51 %.
 
 ## Local run media
-Per AGENTS.md *Local run media: newest run only*: 1,046 files, 1,050.9 MB of the older runs' media moved to the Recycle Bin as `run-media-prune-20261120/pdr-spec-casebook/…` (R1 434.2 MB, R3 555.8 MB, the 11-17 verify 61.0 MB; R2 had none): screenshots and logcat files over 1 MiB. Git-tracked files, `ebugs/`, `specs/` and small text stayed. Emptying the Recycle Bin is the user's.
+Per AGENTS.md *Local run media: newest run only*: 1,046 files, 1,050.9 MB of the older runs' media moved to the Recycle Bin as `run-media-prune-20261120/pdr-spec-agent-v2/…` (R1 434.2 MB, R3 555.8 MB, the 11-17 verify 61.0 MB; R2 had none): screenshots and logcat files over 1 MiB. Git-tracked files, `ebugs/`, `specs/` and small text stayed. Emptying the Recycle Bin is the user's.

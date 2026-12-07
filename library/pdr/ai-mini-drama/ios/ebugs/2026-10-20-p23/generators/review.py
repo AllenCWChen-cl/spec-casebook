@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the eBug filing review page for the AI Mini Drama P23 casebook batch (self-contained HTML, not published)."""
+"""Build the eBug filing review page for the AI Mini Drama P23 spec agent v2 batch (self-contained HTML, not published)."""
 import base64, csv, json, os, re, subprocess, tempfile
 
-ROOT = "/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-mini-drama/ios"
+ROOT = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/ai-mini-drama/ios"
 EB = f"{ROOT}/ebugs/2026-10-20-p23"
 RUN = f"{ROOT}/runs/2026-10-20-p23-regression-flows"
 MD = f"{EB}/20261020_eBug_drafts_AI-Mini-Drama-P23_16.9.0.md"
@@ -74,7 +74,7 @@ exec(compile(_src, "ebugs.py", "exec"), _ns)
 rechecks = [[c, t, f"{s}", f"{w} → {a}"] for c, t, s, w, a in _ns["RECHECK"]]
 fixes = [[f"{c} · {t}", f"FIXED — {s}: {w}"] for c, t, s, w in _ns["FIXED"]] + \
         [[k, f"{d.upper()} — {q}"] for k, d, q in _ns["QUESTIONS"]]
-REPO = "/Users/ethanhsu/Desktop/pdr-spec-casebook"
+REPO = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2"
 # Filing defaults from the newest batch filed before this one (reviewer rule 2026-10-21), and this batch's own filing.
 DEFAULTS = json.loads(subprocess.run(["node", f"{REPO}/scripts/ebug-defaults.ts", "pdr/ai-mini-drama", "ios", "--json", "--before",
                                       os.path.basename(EB)], check=True, capture_output=True, text=True, cwd=REPO).stdout)
@@ -100,7 +100,7 @@ REPL = [
   "Then use Copy decisions and paste the result back. " + (f"Filed {FILED['meta']['filed_on']} by {FILED['meta']['creator']} on {FILED['meta']['tr']} after the user's decisions (decisions.md); F-6 was split into ISS-AMD-45 and ISS-AMD-49." if FILED else "Nothing has been filed.")),
  ("<small>The 10/16 batch was filed on TR261014-0058 (build 189631). Give the TR for 16.9.0.189729.</small>",
   "<small>The P1 batch was filed on TR261019-0014 (16.9.0.189729, the same build). Confirm it, or give another TR.</small>"),
- ("<small>[AIAgent], as decided for the 10/16 casebook batch.</small>", "<small>[AIAgent], as for the 10/16 and P1 casebook batches.</small>"),
+ ("<small>[AIAgent], as decided for the 10/16 spec agent v2 batch.</small>", "<small>[AIAgent], as for the 10/16 and P1 spec agent v2 batches.</small>"),
  ("This batch proposes one S1 (video never completes) and S3 for the rest.",
   "Decided: two S2 (credits kept after failed generations; the filter's blank empty state) and S3 for the rest; no S1 — the video failure is already DRI261897P0006 (S1)."),
  ("<h2 id=\"nf\">Still reproducing on 189729 (already in eBug)</h2>", "<h2 id=\"nf\">Still reproducing on 189729 (already in eBug)</h2>"),
@@ -117,7 +117,7 @@ for a, b in REPL:
     if a not in tpl:
         raise SystemExit(f"template text not found: {a[:60]}")
     tpl = tpl.replace(a, b)
-if re.search(r"\bP1\b(?! batch| tickets| casebook)", re.sub(r"P1 (batch|tickets|casebook)", "", tpl.split("<script")[0])):
+if re.search(r"\bP1\b(?! batch| tickets| spec agent v2)", re.sub(r"P1 (batch|tickets|spec agent v2)", "", tpl.split("<script")[0])):
     print("note: template still mentions P1 somewhere outside the replaced strings")
 page = tpl.replace("/*__DATA__*/null", json.dumps(DATA, ensure_ascii=False).replace("</", "<\\/"))
 open(OUT, "w", encoding="utf-8").write(page)

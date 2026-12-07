@@ -1,10 +1,10 @@
 # AI Video Enhance (Android) — eBug drafts, round R1 batch 3 (table v5), PDR-A 16.9.0 build 2611091
 
-**Source:** pdr-spec-casebook run `library/pdr/video-enhance/android/runs/2026-11-10-r1-full/` — TC-022 step 3, recorded in R1-a (2026-11-10 17:19) and re-judged on 2026-11-11 against table v5 (REQ-011: today's 26.09_v2 board takes 4K for a source above it; the 2K+ block, DRA262611P0072, followed the old board and was Cancelled). Samsung SM-A5360 (Galaxy A53 5G) / Android 15, TR261109-0041, Stage server, account cltqauiap2@gmail.com. Tally now: 85 Pass, 67 Fail, 16 Blocked.
+**Source:** pdr-spec-agent-v2 run `library/pdr/video-enhance/android/runs/2026-11-10-r1-full/` — TC-022 step 3, recorded in R1-a (2026-11-10 17:19) and re-judged on 2026-11-11 against table v5 (REQ-011: today's 26.09_v2 board takes 4K for a source above it; the 2K+ block, DRA262611P0072, followed the old board and was Cancelled). Samsung SM-A5360 (Galaxy A53 5G) / Android 15, TR261109-0041, Stage server, account cltqauiap2@gmail.com. Tally now: 85 Pass, 67 Fail, 16 Blocked.
 
 **Status:** nothing filed, uploaded or commented. Batches 1 and 2 are filed (DRA262611P0071 – P0085, P0086 – P0100); nothing here repeats them. Dedupe is read-only, Android pool only (per OS).
 
-Rules: spec-casebook `ebugs.md` step 1 (2026-11-11), overlay rules 1–5, Design source = page 2974:19965 section 「AI Video Enhance_26.09_v2」 only (REQ-010), Spec Link URL on its own line. Severity proposed as 2, as for batches 1 and 2.
+Rules: spec-agent-v2 `ebugs.md` step 1 (2026-11-11), overlay rules 1–5, Design source = page 2974:19965 section 「AI Video Enhance_26.09_v2」 only (REQ-010), Spec Link URL on its own line. Severity proposed as 2, as for batches 1 and 2.
 
 **What is drafted:** 1 entry, a defect (owner RD: the Design states the rule and the app differs).
 

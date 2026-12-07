@@ -1,12 +1,12 @@
 # Cinematic Reel Recommendation — photo tips (Android) — eBug drafts, entry round E1, PDR-A 16.9.0 build 2611251
 
-**Source:** pdr-spec-casebook run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-26-e1-entries/` — entry round E1 (TC-080 – TC-099: the Launcher entry and the UI pass of the AI Magic tab, Editor Global Toolbar, Photo Toolbar and PIP Photo Toolbar entries), 2026-11-26 16:16 → 17:30 (UTC+8) on Sony XQ-BT52 (Xperia 10 III) / adb HQ61563393, Android 12, build 16.9.0 (2611251, Google Play internal track), Stage server, Pro account (credits 2362 → 2074: six Micro Cinema reels × 48). Tally: 12 Pass, 8 Fail (all `question`).
+**Source:** pdr-spec-agent-v2 run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-26-e1-entries/` — entry round E1 (TC-080 – TC-099: the Launcher entry and the UI pass of the AI Magic tab, Editor Global Toolbar, Photo Toolbar and PIP Photo Toolbar entries), 2026-11-26 16:16 → 17:30 (UTC+8) on Sony XQ-BT52 (Xperia 10 III) / adb HQ61563393, Android 12, build 16.9.0 (2611251, Google Play internal track), Stage server, Pro account (credits 2362 → 2074: six Micro Cinema reels × 48). Tally: 12 Pass, 8 Fail (all `question`).
 
 **Status:** filed 2026-11-27 on TR261125-0064 over the API: ISS-CRA-06 → DRA262611P0359. Not filed (same-OS duplicates of the AIGC Watermark E1 batch): ISS-CRA-05 = DRA262611P0341. See `filed_bugcodes.md`. No existing ticket commented on. OS Language still to set on the web form.
 
 Filed by: ETHAN_HSU on 2026-11-27
 
-Rules: spec-casebook `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, no video). Both entries are open questions filed to PM for a decision on how the app should behave, so both are `[AIAgent][UX]`, BugBelong PM (AGENTS.md 2026-11-11). Entry 2 carries a short log excerpt showing the task runs on after system Back; entry 1 has no failure and no log.
+Rules: spec-agent-v2 `ebugs.md` step 1 (「Open questions are filed to PM」, 「No question is left open by a completed run」) and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line, an image on every entry, no video). Both entries are open questions filed to PM for a decision on how the app should behave, so both are `[AIAgent][UX]`, BugBelong PM (AGENTS.md 2026-11-11). Entry 2 carries a short log excerpt showing the task runs on after system Back; entry 1 has no failure and no log.
 
 **What is drafted:** 2 entries (Q-8 and Q-9 merged: TC-092, TC-096; Q-10: TC-082, TC-083, TC-087, TC-091, TC-095, TC-099).
 

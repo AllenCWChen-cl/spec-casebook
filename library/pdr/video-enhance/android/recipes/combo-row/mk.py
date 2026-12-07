@@ -32,7 +32,7 @@ ledtxt=None; balx=bal
 if not ledrow or not bal.isdigit():
     import glob as _g
     _R=os.environ.get('RUN','library/pdr/video-enhance/android/runs/2026-11-18-r2-full')
-    if not _R.startswith('/'): _R='/Users/ethanhsu/Desktop/pdr-spec-casebook/'+_R
+    if not _R.startswith('/'): _R='/Users/ethanhsu/Desktop/pdr-spec-agent-v2/'+_R
     _lf=sorted(_g.glob(f'{_R}/logs/.live/logcat-*.txt'))[-1]
     _ls=[l for l in open(_lf,errors='replace') if l[:19]>=TD+' '+tap]
     _h=[l for l in _ls if 'getCreditHistory' in l]
@@ -51,9 +51,9 @@ print(f"ve-real-000320-720p30, panel 「{src}」, 00:03, pill {credit}. Chips: �
 # --- timing (every row that states 4.8 – 8 s) and, for Professional (R2-g2), detail vs the Standard twin. mode = sys.argv[7]
 mode=sys.argv[7] if len(sys.argv)>7 else 'standard'
 import csv,glob
-C='/Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/video-enhance/android/cases.csv'
+C='/Users/ethanhsu/Desktop/pdr-spec-agent-v2/library/pdr/video-enhance/android/cases.csv'
 R=os.environ.get('RUN','library/pdr/video-enhance/android/runs/2026-11-18-r2-full')
-if not R.startswith('/'): R='/Users/ethanhsu/Desktop/pdr-spec-casebook/'+R
+if not R.startswith('/'): R='/Users/ethanhsu/Desktop/pdr-spec-agent-v2/'+R
 cs={r['\ufeffID'] if '\ufeffID' in r else r['ID']:r for r in csv.DictReader(open(C))}
 timed='4.8' in cs[ID]['Expected Result']
 lf=sorted(glob.glob(f'{R}/logs/.live/logcat-*.txt'))[-1]

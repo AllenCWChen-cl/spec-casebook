@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { actionLine, checkCode, checkFlow, checkTests, checklistSheet, className, knownIds, locatorOf, parseTests, renderChecklist, renderSkeleton, runActions, type Flow, type Selection } from '../lib/at-convert.ts';
+import { actionLine, checkCode, linkOf, checkFlow, checkTests, checklistSheet, className, knownIds, locatorOf, parseTests, renderChecklist, renderSkeleton, runActions, type Flow, type Selection } from '../lib/at-convert.ts';
 
 const sel: Selection = { feature: 'pdr/demo', platform: 'android', priorities: ['P1'], table_version: 3, order_from: 'r1-full', made: '2026-12-01', not_ready: [],
   cases: [{ id: 'TC-001', priority: 'P1', section: 'Entry', result: 'Pass', run: 'r1-full', ebugs: [] }, { id: 'TC-002', priority: 'P1', section: 'Entry', result: 'Fail', run: 'r1-full', ebugs: ['DRA262611P0001'] },
@@ -63,6 +63,20 @@ test('the skeleton matches the flow, and a changed test file is caught', () => {
   assert.ok(r.warnings.some(w => w.includes('pytest.skip')));
 });
 
+test('a Check step is no link of the chain: the next step depends on the last step that acted', () => {
+  const steps = [{ action: 'Launch AP', expect: 'Enter launcher' }, { action: 'Tap "Try It Now"', expect: 'Enter "Add Media"' },
+    { action: 'Check the title', expect: 'Show "Add Media"' }, { action: 'Check the tab', expect: 'Show "Video"' }, { action: 'Tap "Next"', expect: 'Enter timeline' }];
+  assert.deepEqual(steps.map((_, i) => linkOf(steps, i)), [null, 0, 1, 1, 1]);
+  const f: Flow = { feature: 'video_enhance', classes: [{ title: 'Walk', steps }] }, py = renderSkeleton(f);
+  assert.match(py, /depends=\['Test_walk::test_002'\]\)\n    def test_005/);
+  assert.deepEqual(checkTests(py, f).errors, []);
+  assert.ok(checkTests(py.replace("depends=['Test_walk::test_002'])\n    def test_005", "depends=['Test_walk::test_004'])\n    def test_005"), f).errors.some(e => e.includes('test_005: depends on')));
+  // a case that failed on a Check step hides nothing; on an action step it does
+  const failed: Flow = { feature: 'video_enhance', classes: [{ title: 'Walk', steps: [{ action: 'Launch AP', expect: 'Enter launcher' },
+    { action: 'Check the box', expect: 'Not ticked', cases: ['TC-002'] }, { action: 'Tap "Next"', expect: 'Enter "Add Media"', cases: ['TC-001', 'TC-003'] }] }] };
+  assert.ok(!checkFlow(failed, sel).warnings.some(w => w.includes('followed by other cases')));
+});
+
 test('recorded actions give locators; activity.log fills in for runs without actions.jsonl', () => {
   assert.equal(locatorOf({ id: 'tv_title', text: 'AI Video Enhance' }), "id_('tv_title')");
   assert.equal(locatorOf({ desc: 'Back' }), "aid_('Back')");
@@ -82,4 +96,15 @@ test('recorded actions give locators; activity.log fills in for runs without act
   const c = checkCode([{ path: 'code/src/pages/x_page.py', text: "from src.pages.base_page import BasePage\nfrom src.pages.home_page import HomePage\nA = id_('sort_button')\nB = id_('made_up')\n" }], known);
   assert.ok(c.errors.some(e => e.includes('imports another page (home_page)')));
   assert.deepEqual(c.warnings.filter(w => w.includes('not seen')).length, 1);
+});
+
+test('checkMaterial: media names outside the AT album are refused, TODO lines and docstrings let through', async () => {
+  const { checkMaterial } = await import('../lib/at-convert.ts');
+  const album = { album: 'ALBUM', files: [{ name: 'photo.jpg' }, { name: 'video_9_16.mp4' }] };
+  const text = ['"""Uses own.mp4 in a docstring."""', "A = 'photo.jpg'", "B = 've-1230.mp4'", "C = 'x-60fps.mp4'  # TODO: add x-60fps.mp4 to the AT material",
+    "D = f'[AID]TimeLinePhoto_{photo_jpg}'", "E = '/sdcard/DCIM/video_9_16.mp4'", "# 'old.mp4' in a comment", "F = 'Saved.mp4'  # not test material"].join('\n');
+  const r = checkMaterial([{ path: 't.py', text }], album);
+  assert.deepEqual(r.errors.map(e => e.split(':')[1]), ['3']);
+  assert.match(r.errors[0], /'ve-1230\.mp4' is not in the AT material album ALBUM/);
+  assert.match(checkMaterial([], null).warnings[0], /no AT material list/);
 });

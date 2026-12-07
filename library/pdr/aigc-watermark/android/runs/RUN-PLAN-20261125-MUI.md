@@ -3,16 +3,16 @@
 Table: approved v4 (`library/pdr/aigc-watermark/android/cases.csv`, 154 rows), phase `MUI` of
 `drafts/20261125-160000/phases.json` (REQ-011 / REQ-012; run asked by the user 2026-11-25: "run the MUI cases on AIGC
 cases", REQ-016). Run folder: `runs/2026-11-25-mui/`. MUI is its own phase, never part of a full run
-(`.claude/skills/spec-casebook/references/mui.md`). Nothing is filed: filing waits for the user.
+(`.claude/skills/spec-agent-v2/references/mui.md`). Nothing is filed: filing waits for the user.
 
-Rules: `.claude/skills/spec-casebook/SKILL.md`, `references/run.md`, `references/run-android.md`, `references/mui.md`;
+Rules: `.claude/skills/spec-agent-v2/SKILL.md`, `references/run.md`, `references/run-android.md`, `references/mui.md`;
 AGENTS.md team preferences; `../fixtures.md`. Orchestrator: the chat the user started the run in; every segment is a
 subagent; no questions between segments.
 
 ## Setup
 - Phone: Sony XQ-BT52, adb serial HQ61563393 (pinned in the run folder's `.serial`), Android 12. Stage server expected
   (yellow bar); check at the first phone segment.
-- Build: installed 16.9.0 (2611201). APK for TC-130: `~/.casebook/android/apks/2611201/` (zip
+- Build: installed 16.9.0 (2611201). APK for TC-130: `~/.spec-agent-v2/android/apks/2611201/` (zip
   `CL_Deluxe.16.9.0.2611201_DRA261109-01_R6.zip`; unpack into that folder if no `.apk` is there yet).
 - Account: the phone's Google account by its button (acda.test7 on the Sony, fixtures.md); Free or Pro both fine;
   at least 6 credits. Never type a password; Play test subscription only on a test-card sheet.

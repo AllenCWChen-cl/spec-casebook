@@ -17,7 +17,7 @@
       "20.19.0_ir01_start_end_room_no_toast.jpg",
       "20.19.0_ir01_log.txt"
     ],
-    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-casebook\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/01_ISS-IR-01",
+    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-agent-v2\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/01_ISS-IR-01",
     "qa_note": "R-025 / R-026 (PM Spec - UI, From Save & Share Reuse D1-04 / D1-04b: entering the reused Custom page shows the toast 「Settings applied」). Reuse fills the room correctly (model, Start/End, prompt, empty photo; TC-010 / TC-013 / TC-012 Pass), but no toast: screenshots at ~0.6 s and ~2.6 s, a 9 s recording at 2 fps (TC-010), an 8 s recording (TC-015) and waitfor 「Settings applied」 7 s (TC-010, TC-013) found none. Seen on video A (Kling 2.6) and video C (Kling 3.0, Start/End). Blocks TC-016 (toast over a panel) and TC-046. The PM drew the toast only; no Design frame for it (PM-only).",
     "ux": false,
     "basis": "",
@@ -39,7 +39,7 @@
       "20.19.0_ir02_ai_videos_entry_sheet.jpg",
       "20.19.0_ir02_reuse_no_sheet.jpg"
     ],
-    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-casebook\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/02_ISS-IR-02",
+    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-agent-v2\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/02_ISS-IR-02",
     "qa_note": "R-026 (PM Spec - UI D1-04b: when Image to Video would show its Android explanation sheet, it shows first as today, then the toast). 「Don't show again」 was never tapped: entering Image to Video from AI Videos (14:14) and from a fresh My AI Artwork 「Create More」 (TC-028) still shows the 「Image To Video」 intro (Try now / Don't show again) and the 「Steps」 page, but 「Reuse」 opens the Custom page directly, every time (R1-a, R1-b, R1-c). TC-046 (Back on that sheet) is Blocked behind it.",
     "ux": false,
     "basis": "",
@@ -61,7 +61,7 @@
       "20.19.0_ir03_back_arrow_to_artwork.jpg",
       "20.19.0_ir03_system_back_to_artwork.jpg"
     ],
-    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-casebook\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/03_ISS-IR-03",
+    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-agent-v2\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/03_ISS-IR-03",
     "qa_note": "R-033 (PM Spec - UI From Save & Share Reuse D1-05: ‹ Back in the reused room returns to the Save & Share page) and R-058 / R-064 (system Back acts as ‹). Both ‹ (top_back_btn) and system Back land on My AI Artwork › Image to Video (the list), never on the video's Save & Share page. First seen as O-3 (R1-a), then TC-020 / TC-043 (R1-b).",
     "ux": false,
     "basis": "",
@@ -83,7 +83,7 @@
       "20.19.0_ir07_reuse_room.jpg",
       "20.19.0_ir07_log.txt"
     ],
-    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-casebook\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/07_ISS-IR-07",
+    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-agent-v2\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/07_ISS-IR-07",
     "qa_note": "R-051 (PM 【Tracking Event】 D4-05: new event ImageToVideo_Reuse_Click with parameter model). Observed in the app's logcat Mixpanel lines (Q-8: a log pull): each 「Reuse」 tap logs 「logEvent name=Artwork_Reuse_Click」 (the form used for events without parameters; events with parameters print JSON) and 「[setCurFrom] from = artwork_reuse」. Three taps, 14:29:36, 14:32:52, 14:36:21. Generate after Reuse sends ImageToVideo_Result_Generate with from = artwork_reuse (TC-038 / TC-039 Pass) and Create more from = Artwork (TC-040 Pass).",
     "ux": false,
     "basis": "",
@@ -105,7 +105,7 @@
       "20.19.0_ir09_rotated_frames.jpg",
       "20.19.0_ir09_rotated_frames_again.jpg"
     ],
-    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-casebook\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/09_ISS-IR-09",
+    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-agent-v2\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/09_ISS-IR-09",
     "qa_note": "Observation O-2 (TC-010, again TC-015). The 9 s screen recording of 「Reuse」 shows the Custom room drawn rotated 90° (landscape layout) for one or two frames before it settles portrait (frames 3–4 of the grid). Phone in portrait, auto-rotate unchanged.",
     "ux": false,
     "basis": "",
@@ -127,7 +127,7 @@
       "20.19.0_ir10_prompt_all_selected.jpg",
       "20.19.0_ir10_prompt_all_selected_2.jpg"
     ],
-    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-casebook\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/10_ISS-IR-10",
+    "images_dir": "C:\\Users\\willy_wu\\Desktop\\Agent\\spec-agent-v2\\library\\phd\\i2v-reuse\\android\\ebugs\\2026-11-19-r1\\20261119_eBug_drafts_I2V-Reuse-R1_20.19.0_images/10_ISS-IR-10",
     "qa_note": "Observation O-5 (TC-045, TC-032). The first tap into the prompt box of a room opened by Reuse highlights the whole reused prompt; a Backspace or a typed letter then replaces all of it. The spec says nothing about the selection; R-022 brings the prompt back for editing. Filed to PM to decide (UX decision rule 2026-11-11).",
     "ux": true,
     "basis": "None — neither the PM spec nor the Design states how the first tap treats the reused prompt; PM to decide",

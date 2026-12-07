@@ -1,6 +1,6 @@
 # AI Mini Drama (iOS) — eBug drafts, PDR-I 16.9.0 build 189631
 
-**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-16/` — all 118 cases of the draft table `drafts/20261016-164729/draft.csv` executed on iPhone 17 Air / iOS 26.2.1 through Appium/WebDriverAgent, TestFlight build 16.9.0 (189631), Developer Server. Results after the 2026-10-19 Design-first re-judgement: 65 Pass, 31 Fail, 22 Blocked, 0 Not run. Off-case observations: `runs/2026-10-16/observations.md`.
+**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-16/` — all 118 cases of the draft table `drafts/20261016-164729/draft.csv` executed on iPhone 17 Air / iOS 26.2.1 through Appium/WebDriverAgent, TestFlight build 16.9.0 (189631), Developer Server. Results after the 2026-10-19 Design-first re-judgement: 65 Pass, 31 Fail, 22 Blocked, 0 Not run. Off-case observations: `runs/2026-10-16/observations.md`.
 
 **Reviewer decisions (2026-10-19):** Account Ethan_Hsu · Method API · Source tag `[AIAgent]` · TRCode TR261014-0058. Severity and owner on each heading are the reviewer's. **Spec priority:** the Design spec outranks the PM spec; where they differ, Design is the expected result.
 

@@ -1,8 +1,8 @@
 # Segment brief — TR261130-0104 verify (read this first in every segment)
 
 You run one segment of a bug-verify journey on a real Android phone for repo
-`/Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-casebook`. Read `AGENTS.md` (team rules), then
-`.claude/skills/spec-casebook/references/run-android.md` (how `scripts/device-android.ts` drives the phone), then in
+`/Users/ethanhsuqa2/Desktop/AI Agent/pdr-spec-agent-v2`. Read `AGENTS.md` (team rules), then
+`.claude/skills/spec-agent-v2/references/run-android.md` (how `scripts/device-android.ts` drives the phone), then in
 this run folder: `verify-plan.md` (the journey and what each bug needs), `bugs.md` (each bug's filed description),
 `rd-resolve.txt` (RD's newest fix note per bug: test what its Solution says and check its impact area),
 `spec-check.md`, and `result.md` (what earlier segments found; append to it, never rewrite others' sections).

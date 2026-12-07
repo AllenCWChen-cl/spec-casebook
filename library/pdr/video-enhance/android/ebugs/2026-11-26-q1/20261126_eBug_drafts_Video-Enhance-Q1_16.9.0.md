@@ -1,12 +1,12 @@
 # AI Video Enhance (Android) — eBug drafts, question round Q1 (Q-28, Q-14), PDR-A 16.9.0 build 2611231
 
-**Source:** pdr-spec-casebook run `library/pdr/video-enhance/android/runs/2026-11-26-q1-questions/` — phase Q1 (draft 20261125-190000, segment Q1-a), 2026-11-26 12:06 → 12:21 on Samsung SM-A5360 (Galaxy A53 5G) / Android 15, build 16.9.0.2611231 (the R3 build, TR261123-0070), Stage server, account cltqauiap2@gmail.com (Pro test subscription bought on the Play test sheet at 12:12).
+**Source:** pdr-spec-agent-v2 run `library/pdr/video-enhance/android/runs/2026-11-26-q1-questions/` — phase Q1 (draft 20261125-190000, segment Q1-a), 2026-11-26 12:06 → 12:21 on Samsung SM-A5360 (Galaxy A53 5G) / Android 15, build 16.9.0.2611231 (the R3 build, TR261123-0070), Stage server, account cltqauiap2@gmail.com (Pro test subscription bought on the Play test sheet at 12:12).
 
 **Status:** filed 2026-11-26 on TR261123-0070 over the API: ISS-VEA-58 → DRA262611P0325, ISS-VEA-59 → DRA262611P0326. See `filed_bugcodes.md`. No existing ticket commented on.
 
 Filed by: ETHAN_HSU on 2026-11-26
 
-Rules: casebook overlay (one action per Repro step, a Spec Link on its own line, an image on every entry, no video); Design links only from 「AI Video Enhance_26.09_v2」 (REQ-010).
+Rules: spec agent v2 overlay (one action per Repro step, a Spec Link on its own line, an image on every entry, no video); Design links only from 「AI Video Enhance_26.09_v2」 (REQ-010).
 
 **What is drafted:** 2 entries, both PM. Deduped against the whole Android pool on 2026-11-26 (`dedupe.txt`).
 

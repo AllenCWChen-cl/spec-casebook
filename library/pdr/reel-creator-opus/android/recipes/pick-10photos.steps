@@ -1,0 +1,17 @@
+# From an empty Add Media 「Select photos & videos」 (list at the top, nothing selected): pick the first ten photos on the
+# Photo tab. Ends on Add Media with 「10/40 files · Video 00:00 / 05:00」 (the 10-file minimum, photos only). Used to
+# reach a template's preview page quickly (settings card survey). Grid cells have no ids: coordinates.
+# Written 2026-12-04 on 17.0.0 (2612041), Samsung SM-A5560.
+id photo_switch
+wait 2
+tap 200 760
+tap 540 760
+tap 880 760
+tap 200 1100
+tap 540 1100
+tap 880 1100
+tap 200 1440
+tap 540 1440
+tap 880 1440
+tap 200 1700
+expect 10/40 files

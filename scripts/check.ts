@@ -20,6 +20,7 @@ import { lintRegressions, skillDiffs } from './lib/skills.ts';
 import { KB_ID, applicable, knowledgeHash, loadKnowledge } from './lib/knowledge.ts';
 
 const [feature, platform] = process.argv.slice(2);
+if (!feature || !platform) { console.error('Usage: node scripts/check.ts <product>/<feature> <ios|android|pc|mac> [--draft <id>]'); process.exit(2); }
 assertIds(feature, platform);
 const draft = arg('draft');
 const dir = draft ? join(draftsDir(feature, platform), draft) : tableDir(feature, platform);

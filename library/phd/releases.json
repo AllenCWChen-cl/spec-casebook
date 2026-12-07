@@ -571,11 +571,6 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "GAI features add alpha detection & reminder dialog"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
      "title": "AI Agent: I2V dialog refinement for video duration"
     },
     {
@@ -938,17 +933,7 @@
     {
      "priority": "1",
      "category": "GAI",
-     "title": "AI Expand: Upgrade to Qwen & move into Crop Rotate"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
      "title": "AI Replace: custom prompt upgrade to GPT image 2"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Headshot V3 (GPT Image 2.5 Sunburst)"
     },
     {
      "priority": "1",
@@ -982,16 +967,6 @@
     },
     {
      "priority": "1",
-     "category": "UX",
-     "title": "Refine Prompt input dialog size and behavior"
-    },
-    {
-     "priority": "1",
-     "category": "Video",
-     "title": "【Release】Support Video Editing (add text/music/stickers) in CineStory, I2V, AI Edit Agent, Motion Swap"
-    },
-    {
-     "priority": "1",
      "category": "RD",
      "title": "Change to support iOS above 17"
     },
@@ -1003,17 +978,17 @@
     {
      "priority": "2",
      "category": "UX",
+     "title": "AI Edit Agent: support image tag"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
      "title": "Portrait: Move AI Glow Up into Beautify"
     },
     {
      "priority": "2",
      "category": "UX",
-     "title": "Photopicker optimization: remember user's last opend photo"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Artwork: update timeout messages for Cinematic Reel Creator and other video features"
+     "title": "Artwork: update timeout messages for video features"
     },
     {
      "priority": "2",
@@ -1028,17 +1003,17 @@
     {
      "priority": "2",
      "category": "UX",
+     "title": "Launcher: support different ratio in trending banner"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
      "title": "Task Center Wording Refinement"
     },
     {
      "priority": "2",
      "category": "UX",
      "title": "AI Hairstyle: add category"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Launcher: support different ratio in trending banner"
     },
     {
      "priority": "2",
@@ -1069,23 +1044,23 @@
    "items": [
     {
      "priority": "1",
-     "category": "Photo",
-     "title": "Adjustment: supports subject detection"
+     "category": "UX",
+     "title": "Refine Prompt input dialog size and behavior"
+    },
+    {
+     "priority": "1",
+     "category": "Video",
+     "title": "【Release】Support Video Editing (add text/music/stickers) in CineStory, I2V, AI Edit Agent, Motion Swap"
     },
     {
      "priority": "1",
      "category": "GAI",
-     "title": "Adjustment: AI Exposure"
+     "title": "AI Expand: Upgrade to Qwen & move into Crop Rotate"
     },
     {
      "priority": "1",
      "category": "GAI",
-     "title": "Image to Video: Add inspiration"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "Image to Video: supports start/end frame in Custom"
+     "title": "AI Headshot V3 (GPT Image 2.5 Sunburst)"
     },
     {
      "priority": "1",
@@ -1113,9 +1088,14 @@
      "title": "Image to Video: Move generate button into model list & add a Quick-return button"
     },
     {
-     "priority": "1",
+     "priority": "2",
      "category": "UX",
-     "title": "AI Edit Agent: support image tag"
+     "title": "CMS Config Opening Intro Video & Feature Banner"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Photopicker optimization: remember user's last opend photo"
     },
     {
      "priority": "2",
@@ -1247,16 +1227,6 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "CMS Config Opening Intro Video & Feature Banner"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "My Artwork: Add report button in all GAI results (for google review)"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
      "title": "My Artwork: add category list"
     },
     {
@@ -1272,12 +1242,44 @@
     {
      "priority": "2",
      "category": "UX",
-     "title": "App Verification: Add dialog for users with no UUID detected"
+     "title": "Swipe Collage: support Adjustment & Filter in canvas"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "20.20.0",
+   "gm": "2027-05-26",
+   "items": [
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "AI Removal: Add Passerby segmentation"
     },
     {
-     "priority": "2",
-     "category": "UX",
-     "title": "Swipe Collage: support Adjustment & Filter in canvas"
+     "priority": "1",
+     "category": "Photo",
+     "title": "Makeup: Engine upgrade & content refinement"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Adjustment: supports subject detection"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Adjustment: AI Exposure"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image to Video: Add inspiration"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "Image to Video: supports start/end frame in Custom"
     }
    ]
   }

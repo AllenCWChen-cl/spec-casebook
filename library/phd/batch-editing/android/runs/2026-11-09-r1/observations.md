@@ -76,7 +76,7 @@
   move: `recipes/pick12.steps` assumed All tiles 8–11 were the stand-in originals, which held until the first save at
   14:59; after it, 12 saved copies were picked instead (TC-127 – TC-148 ran on saved copies, photo 1 a tape sheet,
   1077 x 1076 after Square). `recipes/crop1-square.steps` now expects only 「Square」 selected. Pick from the
-  「Casebook」 album, or re-read the grid, before reusing pick12. A `screencap` to /sdcard/s.png (TC-124 evidence) was
+  「Spec Agent v2」 album, or re-read the grid, before reusing pick12. A `screencap` to /sdcard/s.png (TC-124 evidence) was
   picked up by the media scanner and showed in the batch as photo 5; the file was removed afterwards. Saves this
   segment: DCIM/PhotoDirector 649 → 753 files (104 new: four 20-photo and two 12-photo sets).
 - O-19 (R1-g, TC-135, PM question) As Free, a batch save shows the IAP flyer (1st save) and a full-screen interstitial

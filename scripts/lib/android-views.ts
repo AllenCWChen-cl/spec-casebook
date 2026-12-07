@@ -8,13 +8,14 @@
 //                    solid fill (box, colour, corner radius), with the display's density and font scale. A view that
 //                    is GONE or INVISIBLE, or whose alpha (with its ancestors') is under 0.01, is left out with its
 //                    subtree.
+import { STATE_HOME } from './legacy-names.ts';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-export const VIEWDUMP_HOME = join(homedir(), '.casebook', 'android');
+export const VIEWDUMP_HOME = join(STATE_HOME, 'android');
 export const VIEWDUMP_OUT = join(VIEWDUMP_HOME, 'viewdump');
 export const VIEWDUMP_SRC = join(import.meta.dirname, '..', '..', '.claude', 'skills', 'figma', 'assets', 'viewdump');
 const sha256 = (b: Buffer) => createHash('sha256').update(b).digest('hex');
@@ -50,7 +51,7 @@ export function viewdumpProblem(a: Adb) {
  *  options (`secure=clear`, `secure=restore:<hash>.<hash>`; see secureShot). */
 export async function dumpViews(a: Adb, timeoutMs = 30_000, args = ''): Promise<any> {
   const b = viewdumpBuild(); if ('problem' in b) throw new Error(b.problem);
-  const dir = 'code_cache/viewdump', abs = `/data/data/${a.pkg}/${dir}`, tmp = '/data/local/tmp/casebook-viewdump';
+  const dir = 'code_cache/viewdump', abs = `/data/data/${a.pkg}/${dir}`, tmp = '/data/local/tmp/spec-agent-v2-viewdump';
   sh(a, `mkdir -p ${tmp}`); runAs(a, `mkdir -p ${dir}`);
   const names = { so: `libviewdump-${b.build.outputs['libviewdump.so'].slice(0, 12)}.so`, dex: `viewdumper-${b.build.outputs['viewdumper.dex'].slice(0, 12)}.dex` };
   const present = new Set(runAs(a, `ls ${dir}`).out.split(/\s+/));

@@ -1,0 +1,16 @@
+# From the Launcher Home (English, Stage): open Reel Creator, the first Trending template (Paper Play, Photos &
+# Videos 1:00) and its Add Media, nothing selected. Ends on Add Media 「Select photos & videos」 with All selected and no
+# bottom panel (the panel and counter appear only with the first pick, R1-b TC-024).
+# The launch intro (AI Mini Drama looper) may cover the Launcher after `launch`: the first line closes it.
+# Written 2026-12-04 on 17.0.0 (2612041), Samsung SM-A5560. Media access must already be granted (TC-040 covers the prompt).
+?id cancel_button
+wait 2
+lbl Cinematic Reel Creator
+wait 5
+# first Trending card (image_template_card has no text)
+tap 214 650
+wait 4
+expect Paper Play
+id tv_use
+wait 4
+expect Select photos & videos

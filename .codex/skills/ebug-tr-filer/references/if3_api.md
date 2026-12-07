@@ -270,7 +270,7 @@ HTTP 200**: read the body. `{"status":"success"}` returns no comment ID (read it
 old ASP bug · **`Send Event fail.…` = the comment was saved, only the mail failed: never resend** (it would post
 twice), read back first. One comment per call; edits and deletes are web-only.
 
-⚠ **Casebook: blocked.** The standing *No comments on existing eBugs* rule (overlay rule 6) holds, so
+⚠ **Spec Agent v2: blocked.** The standing *No comments on existing eBugs* rule (overlay rule 6) holds, so
 `ecl_if3.py comment` refuses unless `ALLOW_ECL_COMMENT=1`, which only the user lifting that rule allows.
 
 ## Handling the credentials

@@ -1,6 +1,6 @@
 # AI Mini Drama (Android) — eBug drafts, phase A4 (table v3), PDR-A 16.8.0 build 2610212
 
-**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/android/runs/2026-10-28-a4-full/` — phase A4 of draft `drafts/20261028-164930` (table v3, 486 cases), 2026-10-28 17:38 → 10-29 06:12 on Sony Xperia 10 III (XQ-BT52) / Android 12 through Appium / UiAutomator2, TR261021-0082, Stage server, account 「ethan.hsu.cl」 (Free). Tally: 214 Pass, 129 Blocked, 143 Fail.
+**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/android/runs/2026-10-28-a4-full/` — phase A4 of draft `drafts/20261028-164930` (table v3, 486 cases), 2026-10-28 17:38 → 10-29 06:12 on Sony Xperia 10 III (XQ-BT52) / Android 12 through Appium / UiAutomator2, TR261021-0082, Stage server, account 「ethan.hsu.cl」 (Free). Tally: 214 Pass, 129 Blocked, 143 Fail.
 
 **Final (2026-10-29):** all 486 cases recorded (A4-j ran 08:51–09:34 on three fresh installs). A4-j added two Fail rows, TC-303 and TC-304 (no 「Get notified」 pre-prompt on the first video), both the same Android defect as TC-081 → DRA262610P0362 (dedupe.txt only); no new entry.
 

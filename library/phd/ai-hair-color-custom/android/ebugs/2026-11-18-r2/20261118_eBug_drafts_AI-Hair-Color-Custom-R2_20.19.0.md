@@ -1,6 +1,6 @@
 # AI Hair Color Custom (Android) — eBug drafts, round R2 (table v3), PhotoDirector 20.19.0 build 90201901
 
-**Source:** spec-casebook run `library/phd/ai-hair-color-custom/android/runs/2026-11-17-r2/` — round R2 of draft `drafts/20261117-151025` (table v3, 87 cases), 2026-11-17 16:50 → 2026-11-18 10:35 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Free (Premium only for R2-e and TC-071 via the debug 「Set to subscriber」 switch). Tally: 17 Blocked, 26 Fail, 44 Pass.
+**Source:** spec-agent-v2 run `library/phd/ai-hair-color-custom/android/runs/2026-11-17-r2/` — round R2 of draft `drafts/20261117-151025` (table v3, 87 cases), 2026-11-17 16:50 → 2026-11-18 10:35 on Samsung Galaxy S23 (SM-S9110) / Android 16 through Appium / UiAutomator2, Test Server, Free (Premium only for R2-e and TC-071 via the debug 「Set to subscriber」 switch). Tally: 17 Blocked, 26 Fail, 44 Pass.
 
 **Status:** nothing filed, uploaded or commented. Build 20.19.0 / versionCode 90201901 (R1 and the TR261111-0042 batch were 90201900): filing needs the TR whose header names 90201901, or the user's word that TR261111-0042 covers it. ECL product 「PhotoDirector Mobile for Android」. Creator WILLY_WU, [AIAgent], API prefilled from the R1 batch (filed 2026-11-13).
 
@@ -49,7 +49,7 @@ Note:
 Device: Samsung Galaxy S23 (SM-S9110) / Android 16
 Spec Link: AI Hair Color Design Figma (Hair, 261005_AI_hair_color page), 2-before_importing_photo frame (photo guide) -
 https://www.figma.com/design/2VOqiPxBCISkob7wbM9hXD/Hair?node-id=617-10539
-Related: Q-20 (is a hat item expected under Avoid?) is open on the casebook side
+Related: Q-20 (is a hat item expected under Avoid?) is open on the spec agent v2 side
 <Claude Reviewed>
 ```
 
@@ -151,7 +151,7 @@ https://www.figma.com/design/2VOqiPxBCISkob7wbM9hXD/Hair?node-id=788-1354
 
 **Report step:** TC-024, TC-029  ·  **Reproduce:** 2/2  ·  **Verified on:** 20.19.0.90201901
 
-> **QA note — not pasted into eBug.** Q-18, filed to PM for a decision (2026-11-11 rule). Design 4-hair_color_case2-1_toast 929:1901 keeps the 「Highlight Color」 row on screen greyed out for Solid; the PM page D6-04 (panel_two_tone) says it does not appear. 90201901 removes the row (title and swatches gone, the Base row moves down); switching back to a two-colour style brings it back with the colour kept (TC-029). The casebook assumed the Design (Design-first rule) but cannot tell which source is newer.
+> **QA note — not pasted into eBug.** Q-18, filed to PM for a decision (2026-11-11 rule). Design 4-hair_color_case2-1_toast 929:1901 keeps the 「Highlight Color」 row on screen greyed out for Solid; the PM page D6-04 (panel_two_tone) says it does not appear. 90201901 removes the row (title and swatches gone, the Base row moves down); switching back to a two-colour style brings it back with the colour kept (TC-029). The spec agent v2 assumed the Design (Design-first rule) but cannot tell which source is newer.
 
 **Short Description:**
 
@@ -236,7 +236,7 @@ Spec Link: AI Hair Color Custom PM Figma (26 11E AI Hair Color Custom), panel_tw
 https://www.figma.com/design/vhIp15PMJcwOcWJ6E9Q4JE/AI-Hair?node-id=3327-1077
 Spec Link: AI Hair Color Design Figma (Hair, 261005_AI_hair_color page), 4-hair_color_case2-1 frame (toast) -
 https://www.figma.com/design/2VOqiPxBCISkob7wbM9hXD/Hair?node-id=892-1796
-Related: REQ-003 / REQ-007 (casebook rulings), Q-19; R1 draft ISS-HCC-05 (held)
+Related: REQ-003 / REQ-007 (spec agent v2 rulings), Q-19; R1 draft ISS-HCC-05 (held)
 <Claude Reviewed>
 ```
 
@@ -382,7 +382,7 @@ Note:
 Device: Samsung Galaxy S23 (SM-S9110) / Android 16
 Spec Link: AI Hair Color Custom PM Figma (26 11E AI Hair Color Custom), collapsed_applied (NEW) frame, Spec - UI (D6-08) -
 https://www.figma.com/design/vhIp15PMJcwOcWJ6E9Q4JE/AI-Hair?node-id=3330-512
-Related: REQ-004 (casebook ruling); R1 draft ISS-HCC-09 (held)
+Related: REQ-004 (spec agent v2 ruling); R1 draft ISS-HCC-09 (held)
 <Claude Reviewed>
 ```
 

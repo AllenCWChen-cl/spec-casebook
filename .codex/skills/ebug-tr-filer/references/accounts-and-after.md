@@ -1,6 +1,6 @@
 # Who is filing, and after filing
 
-Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/casebook-overlay.md` first). 
+Part of the `ebug-tr-filer` skill (read `SKILL.md` and `references/spec-agent-v2-overlay.md` first). 
 
 ## Who is filing — verify the account before, and record it after (2026-09-16)
 

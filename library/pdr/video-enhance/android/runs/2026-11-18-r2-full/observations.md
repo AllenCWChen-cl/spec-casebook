@@ -5,7 +5,7 @@
   year」: the list is local to the install, the cloud tasks are not listed again. Evidence screenshots/TC-317.png. Whether
   a reinstall should bring the cloud tasks back is a PM question (not filed in a run).
 - **O-2 (closest TC-255, R2-a 09:57).** A local video picked through the Google Photos tab (system 「Select a video」 picker,
-  casebook-ve, 00:10 720p 30 fps file) opens the panel with the badge 「0fps · 722p」 and the fps chips disabled, while
+  spec-agent-v2-ve, 00:10 720p 30 fps file) opens the panel with the badge 「0fps · 722p」 and the fps chips disabled, while
   the same kind of file from the album chooser reads 「30fps · 722p」 (KF-008 lists stock and Timeline sources; Google
   Photos picks join them). Evidence screenshots/TC-255-photos-pick.png.
 - **O-3 (closest TC-095, R2-i 10:24–10:25).** After the Pro test purchase from the Video Enhance panel, the first return to
@@ -43,7 +43,7 @@
   page text ~0.3 s after one release (TC-273 step 2, first try) but present on the recorded retry and on every
   right-handle push; it shows at the cap and stays a while, then goes. Not a finding.
 - **O-12 (closest TC-097, R2-d 12:45).** After the 500-credit test purchase the follow-up offer read 「Want to get 50
-  Credits, too?」 「Get credits for advanced AI features」 with 「NT$170.00」 and 「Not now」 (the row and the Spec Agent
+  Credits, too?」 「Get credits for advanced AI features」 with 「NT$170.00」 and 「Not now」 (the row and the Spec Agent v1
   name a 100-credit offer); 「Not now」 then showed a 「Check Backup Protection」 dialog over My Credits (「Make sure
   your device backup is enabled to keep your credits safe…」, 「Don't show again」 unticked, 「Back up now」, 「Later」;
   「Later」 tapped). Neither is in the Video Enhance spec; recorded for the analysis.

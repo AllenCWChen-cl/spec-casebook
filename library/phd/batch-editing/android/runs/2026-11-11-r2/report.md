@@ -6,7 +6,7 @@ Plan `runs/RUN-PLAN-20261111-R2.md` · approved table v5 (168 rows; this round r
 - PhotoDirector for Android 20.19.0 (90201900), same build as R1 · Test Server
 - Samsung Galaxy A53 5G (SM-A5360, R5CTB22S05Y), Android 15, USB · Appium / UiAutomator2 port 4724
 - Premium through About › debug 「Set to subscriber」 (KP-131): Free at R2-a start, switched once; 「Hello VIP!」 checked again at R2-b start; no other debug option changed
-- Photos: R2-a 12 gallery photos plus stand-ins ① – ④ (album 「Casebook」, regenerated on this phone 2026-11-11); R2-b the top 12 tiles of 「All」
+- Photos: R2-a 12 gallery photos plus stand-ins ① – ④ (album 「Spec Agent v2」, regenerated on this phone 2026-11-11); R2-b the top 12 tiles of 「All」
 
 ## Results — 16: 4 Pass · 12 Fail · 0 Blocked · 0 Not run (Fail = 10 defect, 2 question)
 | Segment | Area | Cases | Pass | Fail |

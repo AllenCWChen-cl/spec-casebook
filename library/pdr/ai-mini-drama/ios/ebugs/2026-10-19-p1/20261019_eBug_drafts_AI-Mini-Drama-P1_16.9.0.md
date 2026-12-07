@@ -1,6 +1,6 @@
 # AI Mini Drama (iOS) — eBug drafts, phase P1 Core, PDR-I 16.9.0 build 189729
 
-**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-19-p1-core/` — the 159 P1 cases of the approved table `cases.csv` v1, run 2026-10-19 → 2026-10-20 on iPhone 17 Air / iOS 26.2.1 through Appium/WebDriverAgent, TestFlight build 16.9.0 (189729), Developer Server. Result: 84 Pass, 43 Fail, 32 Blocked, 0 Not run. Off-case observations: `runs/2026-10-19-p1-core/observations.md`.
+**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-19-p1-core/` — the 159 P1 cases of the approved table `cases.csv` v1, run 2026-10-19 → 2026-10-20 on iPhone 17 Air / iOS 26.2.1 through Appium/WebDriverAgent, TestFlight build 16.9.0 (189729), Developer Server. Result: 84 Pass, 43 Fail, 32 Blocked, 0 Not run. Off-case observations: `runs/2026-10-19-p1-core/observations.md`.
 
 **Filed by:** ETHAN_HSU on 2026-10-20 via the IF3 API on TR261019-0014 (all 8 entries, the user's decisions in `decisions.md`; BugCodes on each entry and in `filed_bugcodes.md`).
 

@@ -4,7 +4,7 @@ new data and header text). Run after ebugs.py, drafts_to_bodies.py, check_ebug_f
 the page is a self-contained file in this folder (the orchestrator publishes it)."""
 import base64, csv, io, json, os, re, subprocess, sys
 
-REPO = "/Users/ethanhsu/Desktop/pdr-spec-casebook"
+REPO = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2"
 ROOT = f"{REPO}/library/pdr/ai-mini-drama/ios"
 OUT = f"{ROOT}/ebugs/2026-10-27-p9"
 SHELL = f"{ROOT}/ebugs/2026-10-21-p4/20261021_eBug_review_AI-Mini-Drama-P4_16.9.0.html"
@@ -144,7 +144,7 @@ R = [
   '<p class="cal"><b>Calibration:</b> since 2026-10-01 the PowerDirector Mobile for iOS pool is 61% Sev 2 and 37% Sev 3; Sev 1 is 1.6%. Proposed: S1 only for the storage upload that blocks every video (F-22, on hold as DRI261897P0006); S2 for money and lost work (character and storyboard refunds F-4 / F-14, charges with no offer F-6, messages lost on reopen F-13); S3 for the rest. Owner RD throughout (no [UX], RD 2026-10-21).</p>'),
  ("<dd>189729 (TestFlight)</dd>", "<dd>189872 (TestFlight)</dd>"),
  ('<dd class="need" id="f-tr">TR261019-0014? confirm</dd>', f'<dd class="need" id="f-tr">{G.TR}? confirm</dd>'),
- ("<small>[AIAgent], as for the 10/16 and P1 casebook batches.</small>", "<small>[AIAgent], as for every casebook batch.</small>"),
+ ("<small>[AIAgent], as for the 10/16 and P1 spec agent v2 batches.</small>", "<small>[AIAgent], as for every spec agent v2 batch.</small>"),
  ("<small>The P1 batch was filed on TR261019-0014 (16.9.0.189729, the same build). Confirm it, or give another TR.</small>",
   f"<small>{G.TR} is the TR for 16.9.0.189872 (this run). The previous batch (2026-10-21-p4) used TR261019-0014, which is build 189729 — not this build.</small>"),
  ("Still reproducing on 189729 (already in eBug) — none in P4", "Rechecks — still reproducing on 189872 (already in eBug, information only)"),

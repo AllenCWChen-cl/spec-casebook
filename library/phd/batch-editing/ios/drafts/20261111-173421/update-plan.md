@@ -1,6 +1,6 @@
 # Update plan — phd/batch-editing / ios: approved v1 → draft 20261111-173421
 
-Request: REQ-011 (spec agent comparison, 2026-11-11). Rows: 125 (new 2, modified 4, unchanged 119, removed 0). Built
+Request: REQ-011 (spec agent v1 comparison, 2026-11-11). Rows: 125 (new 2, modified 4, unchanged 119, removed 0). Built
 by `build-draft.ts` in this folder. Same spec set (2026-11-09-figma), re-read 2026-11-11 with `figma-check.ts`: five
 boards changed (pm-flow-1, pm-ui-4, the dark Design entry / adjust / enhance boards); `figma-text.ts` finds one rule
 change, DR-05g, and a note that the shortcut icon is still to be designed (already Q-3).

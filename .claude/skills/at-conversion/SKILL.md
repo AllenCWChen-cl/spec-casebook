@@ -1,9 +1,9 @@
 ---
 name: at-conversion
-description: Convert a finished agentic casebook run into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm, Appium + pytest) — the table's cases of the priorities the user picks (P1, P2, P3 or a combination) become a checklist in the team's sheet format (one action and one check per row), wired into continuous flows along the last completed run with repeated checks merged and a generation tapped only once, and the checklist becomes pytest code (test file + page object) whose locators come from what the run recorded on the phone (actions.jsonl). Use when the user asks to convert a table, test cases or a run plan to AT, to make an AT checklist, to write the AT code or script for a feature, or to "automate" a casebook table. Android only for now. Not for running the AT suite or reading its Jenkins results (Dashboard, regression.ts).
+description: Convert a finished agentic spec agent v2 run into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm, Appium + pytest) — the table's cases of the priorities the user picks (P1, P2, P3 or a combination) become a checklist in the team's sheet format (one action and one check per row), wired into continuous flows along the last completed run with repeated checks merged and a generation tapped only once, and the checklist becomes pytest code (test file + page object) whose locators come from what the run recorded on the phone (actions.jsonl). Use when the user asks to convert a table, test cases or a run plan to AT, to make an AT checklist, to write the AT code or script for a feature, or to "automate" a spec agent v2 table. Android only for now. Not for running the AT suite or reading its Jenkins results (Dashboard, regression.ts).
 ---
 
-# Casebook table → AT checklist → AT code
+# Spec Agent v2 table → AT checklist → AT code
 
 A table that an agentic run has finished is the input. The output is what the AT team's own tools produce by hand
 today: a checklist (a sheet in their workbook's format, plus the same steps as their plain-text outline) and a pytest
@@ -17,7 +17,8 @@ file in their repo's shape, plus the feature's page object. Three things make it
   element it hit (`device-android.ts`); locators come from there, never from a guess (`references/code.md`).
 
 All commands are `node scripts/at.ts <product>/<feature> <command>`; files live in
-`library/<product>/<feature>/android/at/` (header of `scripts/at.ts`). Android only: the AT structure the team gave
+`at/android/<feature>/` at the repo root, apart from the library (header of `scripts/at.ts`; user, 2026-12-04); the
+`at/…` names below are inside that folder. Android only: the AT structure the team gave
 (2026-12-01) is the Android repo, and only the Android device script records elements. For an iOS table, say so and
 ask for the iOS AT structure first.
 
@@ -104,12 +105,14 @@ to the code in the same turn unless they asked for the checklist only.
    (`tests/<feature>/test_<feature>.py`), the start of the page object with every recorded resource-id
    (`src/pages/<feature>_page.py`), and `steps.md` (generated, not committed): per step, its cases' recorded actions.
    An existing test file is kept; `--force` resets it to the skeleton.
-2. Fill the page object and every test body from `steps.md`, following `references/code.md`. When the AT checkout is
+2. Fill the page object and every test body from `steps.md`, following `references/code.md`. Media come only from
+   the AT material album listed at the end of `steps.md`, never the run's own fixture files. When the AT checkout is
    on this computer (ask for its folder once; never clone or pull it yourself), read its current `src/pages/` and
    `src/flows/` for the methods that exist today; else use the snapshot in `references/code.md`.
 3. `at.ts <feature> check [--at-repo <AT checkout>]` until it prints 「No errors」: the test file still equals the
-   checklist (classes, numbering, dependency chain, docstrings), pages import no other page, every `id_()` was seen
-   in a run, the Python parses. Read every warning; an `id_()` no run saw is removed or confirmed on a phone.
+   checklist (classes, numbering, dependency chain with `Check …` steps as no links, docstrings), pages import no other page, every `id_()` was seen
+   in a run, every media file the code names is in the product's AT material album (`references/code.md`, *Test
+   files*), the Python parses. Read every warning; an `id_()` no run saw is removed or confirmed on a phone.
 
 **Steps with no recorded element.** A run made before 2026-12-01 has only `activity.log`: `id` presses still give
 their resource-id, `lbl` gives a text, `tap X Y` gives nothing. **Look in the runs' saved page sources first**
@@ -151,4 +154,4 @@ package dropped), `text`, `desc`, `cls`, `box`, `flags`, `of` / `index` when sev
 (the first text inside an element that has none), `click` (the clickable element around a tapped spot).
 `waitfor` / `expect` record the element they found, which is the element an assertion should read. A `tap X Y` reads
 the page source first to name the element, so runs should prefer `id` and `lbl`, and must call `case <ID>` at every
-row (they already do for design captures). `CASEBOOK_NO_ACTION_LOG=1` turns the recording off.
+row (they already do for design captures). `SPEC_AGENT_V2_NO_ACTION_LOG=1` turns the recording off.

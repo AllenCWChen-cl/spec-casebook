@@ -10,4 +10,4 @@ if :; then
   T="$T$EX"
 fi
 P=""; for s in panel chips 1s full up task done res play orig compare toast ledger; do P="$P screenshots/$ID-$s.png"; done
-cd /Users/ethanhsu/Desktop/pdr-spec-casebook && node scripts/run-log.ts ${RUN:-library/pdr/video-enhance/android/runs/2026-11-18-r2-full} set $ID Fail "$PRE $T" --as $DISP $P | tail -1
+cd /Users/ethanhsu/Desktop/pdr-spec-agent-v2 && node scripts/run-log.ts ${RUN:-library/pdr/video-enhance/android/runs/2026-11-18-r2-full} set $ID Fail "$PRE $T" --as $DISP $P | tail -1

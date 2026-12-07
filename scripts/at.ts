@@ -1,7 +1,7 @@
-// Convert a finished casebook table into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm):
+// Convert a finished spec agent v2 table into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm):
 // the cases of the chosen priorities → a checklist in the AT outline format, ordered as one continuous flow → pytest
 // code whose locators come from what the agentic run recorded (at-conversion skill; user, 2026-12-01).
-// Everything is kept in library/<product>/<feature>/android/at/:
+// Everything is kept in at/android/<feature>/ at the repo root (atDir, lib/library.ts; user, 2026-12-04):
 //   selection.json   the priorities chosen, the cases they give with their newest result, and the ones no run walked
 //   material.md      per case: the row, what the run saw, and every action the run recorded with its locator (not committed)
 //   flow.json        written by the agent: classes → steps (action, expected result, the cases each step checks), left_out
@@ -23,20 +23,25 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
-import { ROOT, arg, readManifest, tableDir, writeJson } from './lib/library.ts';
+import { ROOT, arg, atDir, readManifest, tableDir, writeJson } from './lib/library.ts';
 import { PYTHON } from './lib/python.ts';
 import { productJson } from './lib/profile.ts';
 import ExcelJS from 'exceljs';
-import { actionLine, checkCode, checkFlow, checkTests, checklistSheet, className, conversionOf, featurePage, knownIds, locatorOf, renderChecklist, renderSkeleton, runActions, stepLine,
-  type Action, type Flow, type Picked, type Selection } from './lib/at-convert.ts';
+import { actionLine, checkCode, checkFlow, checkMaterial, checkTests, checklistSheet, className, conversionOf, featurePage, knownIds, locatorOf, renderChecklist, renderSkeleton, runActions, stepLine,
+  type Action, type Flow, type Material, type Picked, type Selection } from './lib/at-convert.ts';
 
 const [feature, cmd, target] = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !['--priority', '--at-repo', '--failed'].includes(all[i - 1]));
 const has = (f: string) => process.argv.includes(f);
 const fail = (m: string): never => { console.error(m); process.exit(1); };
 if (!feature || !cmd) fail('Usage: node scripts/at.ts <product>/<feature> status | material --priority P1[,P2,P3] | checklist | code | check | export <AT checkout>');
-const TABLE = tableDir(feature, 'android'), AT = join(TABLE, 'at'), CODE = join(AT, 'code');
+const TABLE = tableDir(feature, 'android'), AT = atDir(feature, 'android'), CODE = join(AT, 'code');
 if (!existsSync(join(TABLE, 'cases.csv'))) fail(`${feature} has no approved Android table (${relative(ROOT, TABLE)}/cases.csv). The conversion is Android only.`);
+// at/<platform>/<feature>/ names no product: refuse a folder another product's feature of the same name already holds
+{ const owner = existsSync(join(AT, 'selection.json')) ? JSON.parse(readFileSync(join(AT, 'selection.json'), 'utf8')).feature : null;
+  if (owner && owner !== feature) fail(`${relative(ROOT, AT)}/ already holds the conversion of ${owner}; two products share the feature name ${feature.split('/').slice(1).join('/')}.`); }
 const rel = (p: string) => relative(ROOT, p);
+// the product's AT test material: the album the AT phones carry; converted tests pick their files only from it (user, 2026-12-04)
+const MATERIAL = ((productJson(feature.split('/')[0])?.at as any)?.material ?? null) as Material | null;
 const readJson = <T,>(p: string): T | null => existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
 
 // ---- the table and its runs ----
@@ -130,6 +135,7 @@ switch (cmd) {
       out.push('');
     }
     if (not_ready.length) out.push('## Not in the checklist (not walked by a run, or failed and left out)', '', ...not_ready.map(n => `- ${n.case}: ${n.why}`), '');
+    out.push(...materialSection());
     writeFileSync(join(AT, 'material.md'), out.join('\n'));
     console.log(`${want.join(' + ')}: ${cases.length} cases to convert (${cases.filter(c => c.result === 'Fail').length} failed in the run), ${not_ready.length} not ready → ${rel(join(AT, 'selection.json'))}`);
     console.log(`Material → ${rel(join(AT, 'material.md'))} · presses with a locator ${elems}, without ${coords}`);
@@ -175,13 +181,14 @@ switch (cmd) {
         out.push('');
       });
     }
+    out.push(...materialSection());
     writeFileSync(join(AT, 'steps.md'), out.join('\n')); console.log(`Step brief → ${rel(join(AT, 'steps.md'))}`);
     if (!existsSync(page) && !(f.pages && !f.pages.some(p => p.module === fp.module))) {
       const plan = planOf(sel.order_from), used = new Set<string>();
       const constName = (id: string) => { let n = id.replace(/[^A-Za-z0-9]+/g, '_').replace(/([a-z0-9])([A-Z])/g, '$1_$2').toUpperCase(); while (used.has(n)) n += '_'; used.add(n); return n; };
       writeFileSync(page, ['from src.pages.base_page import BasePage', 'from src.core.locator_type import *', '', '', `class ${fp.class}(BasePage):`, '    """',
-        `    Page object for ${feature.split('/')[1]} (casebook table v${sel.table_version}).`, '', '    Note:',
-        `        Locators are the resource-ids recorded in the casebook run ${sel.order_from}`, `        (${[plan.build && `PowerDirector ${plan.build}`, plan.phone].filter(Boolean).join(', ') || 'build and phone: see the run plan'}).`,
+        `    Page object for ${feature.split('/')[1]} (spec agent v2 table v${sel.table_version}).`, '', '    Note:',
+        `        Locators are the resource-ids recorded in the spec agent v2 run ${sel.order_from}`, `        (${[plan.build && `PowerDirector ${plan.build}`, plan.phone].filter(Boolean).join(', ') || 'build and phone: see the run plan'}).`,
         '        Remove the ones no method uses; add none that a run or a phone did not show.', '    """', '',
         ...(locs.size ? [...locs].map(([id, v]) => `    ${constName(id)} = ${v.loc}  # ${v.note}`) : ['    # No resource-id was recorded for the chosen cases: read them on a phone before adding locators.']), ''].join('\n'));
       console.log(`Page object start → ${rel(page)} (${locs.size} recorded locators)`);
@@ -201,6 +208,7 @@ switch (cmd) {
     console.log(`  ${t.steps - t.empty} of ${t.steps} steps have a body${t.empty ? ` (${t.empty} still empty)` : ''}`);
     const files = pyFiles().map(p => ({ path: rel(p), text: readFileSync(p, 'utf8') }));
     const c = checkCode(files, knownIds(allRuns.map(r => join(runsDir, r)))); console.log('code/'); report(c); errors += c.errors.length;
+    const m = checkMaterial(files, MATERIAL); report(m); errors += m.errors.length;
     const todo = files.reduce((n, x) => n + (x.text.match(/# TODO/g)?.length ?? 0), 0); if (todo) console.log(`  ${todo} TODO line(s) in the code: list them in the hand-over`);
     for (const p of pyFiles()) { try { execFileSync(PYTHON, ['-I', '-c', 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1])', p], { stdio: ['ignore', 'pipe', 'pipe'] }); }
       catch (e: any) { console.log(`  ERROR: ${rel(p)} is not valid Python: ${String(e?.stderr ?? e).trim().split('\n').slice(-3).join(' ')}`); errors++; } }
@@ -239,6 +247,19 @@ async function writeSheet(f: Flow) {
     else ws.mergeCells(i + 1, 2, i + 1, r.kind === 'header' ? 3 : 4);   // title and section span the step columns, 「Step」 its two
   });
   await wb.xlsx.writeFile(join(AT, 'checklist.xlsx'));
+}
+// the album's files by kind, for material.md and steps.md: the run's own fixture files are replaced by these in the code
+function materialSection(): string[] {
+  if (!MATERIAL?.files?.length) return ['## Test material', '', 'The product has no AT material list (product.json › at.material): ask the user for the AT phones\' album before naming a file.', ''];
+  const kinds: [string, RegExp][] = [['Video', /\.(mp4|mov|mkv|3gp|webm|avi|m4v)$/i], ['Photo', /\.(jpe?g|png|gif|bmp|webp|heic|heif)$/i], ['Audio', /\.(mp3|wav|m4a|aac|flac|ogg)$/i], ['Other', /./]];
+  const out = ['## Test material', '', `The tests pick every file from the AT phones' album **${MATERIAL.album}**${MATERIAL.url ? ` (${MATERIAL.url}` : ''}${MATERIAL.read ? `, list read ${MATERIAL.read})` : MATERIAL.url ? ')' : ''},`,
+    'through the AT repo\'s names in src/core/file_names.py where it has one. The spec agent v2\'s own fixture files are not on the AT phones: use the',
+    'album file that serves the case; when none can, name the file it needs with `# TODO: add <file> to the AT material` (`check` refuses any other).', ''];
+  const left = [...MATERIAL.files];
+  for (const [kind, re] of kinds) { const these = left.filter(f => re.test(f.name)); if (!these.length) continue; these.forEach(f => left.splice(left.indexOf(f), 1));
+    out.push(`- ${kind}: ${these.map(f => { const p = [f.seconds != null && `${f.seconds >= 60 ? `${Math.floor(f.seconds / 60)}:${(f.seconds % 60).toFixed(1).padStart(4, '0')}` : `${f.seconds} s`}`, f.fps && `${f.fps} fps`, f.size_px, f.size].filter(Boolean);
+      return `\`${f.name}\`${p.length ? ` (${p.join(', ')})` : ''}`; }).join(', ')}`); }
+  return [...out, ''];
 }
 function pyFiles(): string[] {
   const walk = (d: string): string[] => existsSync(d) ? readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? (n === '__pycache__' ? [] : walk(p)) : p.endsWith('.py') ? [p] : []; }) : [];

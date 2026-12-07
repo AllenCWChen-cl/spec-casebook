@@ -2,11 +2,12 @@
 // `start` / `restart`; it starts a server only when none exists, so a run never piles up servers:
 //   1. a server that answers /status (patiently: a busy one can take seconds) is reused;
 //   2. a port that is already listening is never given a second server: wait for it, else stop with the holder's pid;
-//   3. a lock file (~/.casebook/appium-<port>.lock) lets only one caller start it when two segments start at once;
+//   3. a lock file (~/.spec-agent-v2/appium-<port>.lock) lets only one caller start it when two segments start at once;
 //   4. the server is spawned detached (on Windows through cmd, since `appium` is appium.cmd there), with its pid in
-//      ~/.casebook/appium-<port>.pid and its log in the given file.
+//      ~/.spec-agent-v2/appium-<port>.pid and its log in the given file.
 // Never start Appium by hand in a run: a hand-started server dies with the agent shell that started it, or binds the
 // same port on another address (0.0.0.0 beside 127.0.0.1) and runs next to the first one.
+import { STATE_HOME } from './legacy-names.ts';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawn } from 'node:child_process';
 import { connect } from 'node:net';
@@ -15,7 +16,7 @@ import { join } from 'node:path';
 import { sleep } from './device-common.ts';
 
 const WIN = process.platform === 'win32';
-const STATE = join(homedir(), '.casebook');
+const STATE = STATE_HOME;
 
 export type AppiumProc = { pid: number; port: string; command: string };
 

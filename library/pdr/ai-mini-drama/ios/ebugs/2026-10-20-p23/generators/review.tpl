@@ -103,7 +103,7 @@ a.chip.filed{color:var(--ok);text-decoration:none;border-color:currentColor}
 
 <div class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">pdr-spec-casebook · PowerDirector Mobile for iOS · eBug filing review</div>
+    <div class="eyebrow">pdr-spec-agent-v2 · PowerDirector Mobile for iOS · eBug filing review</div>
     <h1>AI Mini Drama — phase P1 (Core): 5 new findings from 159 cases</h1>
     <p class="lede">These cards are the eBug entries exactly as they would be filed. For each one, set file or hold, severity, owner and type, and add any context. Then use Copy decisions and paste the result back. Nothing has been filed. Most P1 failures repeat tickets already in eBug; those are in the Rechecks table of the draft markdown (to comment or reopen), not here.</p>
     <dl class="facts">
@@ -126,7 +126,7 @@ a.chip.filed{color:var(--ok);text-decoration:none;border-color:currentColor}
       </label>
       <label for="tag">Source tag
         <input type="text" id="tag" class="pending" value="AIAgent">
-        <small>[AIAgent], as decided for the 10/16 casebook batch.</small>
+        <small>[AIAgent], as decided for the 10/16 spec agent v2 batch.</small>
       </label>
       <label for="tr">TRCode
         <input type="text" id="tr" class="pending" value="">

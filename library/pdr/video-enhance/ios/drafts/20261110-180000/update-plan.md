@@ -1,17 +1,17 @@
 # Update plan — pdr/video-enhance / ios: approved v2 → draft 20261110-180000
 
-REQ-008 (user, 2026-11-10): cover all 271 spec agent cases (TC-VE2-*, snapshot `spec-agent/android.json`, YAMLs read
+REQ-008 (user, 2026-11-10): cover all 271 spec agent v1 cases (TC-VE2-*, snapshot `spec-agent-v1/android.json`, YAMLs read
 2026-11-10), Android first, then iOS. This draft brings the iOS table to the coverage of the approved Android v4
 (168 rows, built from `android/drafts/20261110-160000/`) under the same row IDs (SKILL.md step 0: the second platform
 starts from the first platform's rows, adjusted for platform differences). The Android-only System back rows
 TC-200 – TC-213 are not brought over. Rows are built by `build-draft.ts` in this folder from the approved
 `ios/cases.csv`: for every row Android v4 modified, the fields that changed between Android v3 and v4 are taken over
 and rewritten for iOS controls; every Android v4 new row is taken the same way. Fresh mapping against these rows:
-`comparisons/20261110b_casebook-vs-spec-agent.mapping.json` (271 of 271 `cov`).
+`comparisons/20261110b_spec-agent-v2-vs-spec-agent-v1.mapping.json` (271 of 271 `cov`).
 
 ## Spec files
 - Unchanged: spec set 2026-11-03 (Design HceGLJVaxnKsv7gXSXzKWh, PM mppB4GYkuVMVvHrdBeSAAU; Figma only, no PDF).
-- New source: the spec agent's Video Enhance cases [Req: REQ-008] — ECL rate table form 22061491221 (their fixtures:
+- New source: the spec agent v1's Video Enhance cases [Req: REQ-008] — ECL rate table form 22061491221 (their fixtures:
   the Android rate source), colleague feedback 2026-10-07 (tier per platform: Pro on Android, Pro+ on iOS), user
   requirements 2026-10-16 (2K+ import block; TC-VE2-097 / 098 reviewed for PDRi) and 2026-10-21 (total duration
   rounding; TC-VE2-276 reviewed for PDRi, ticket DRI261897P0040), the company performance standard.
@@ -19,20 +19,20 @@ and rewritten for iOS controls; every Android v4 new row is taken the same way. 
 
 ## Platform decisions (iOS against Android v4)
 1. **Tier: iOS keeps Pro+.** Android v4's decision 3 (Pro unlocks; TC-090, TC-091, TC-094, TC-095 modified) is Android
-   only. The spec agent's own cases give iOS Pro+: TC-VE2-040 「Pro on Android and Pro+ on iOS」, TC-VE2-041 「Android
+   only. The spec agent v1's own cases give iOS Pro+: TC-VE2-040 「Pro on Android and Pro+ on iOS」, TC-VE2-041 「Android
    Pro; iOS Pro+」, TC-VE2-241 「Android Pro or iOS Pro+ exposes the enabled Enhance」 and 「iOS Pro eligibility is not
    inferred from Android Pro」. So TC-090, TC-091, TC-094, TC-095 stay as approved (「Unlock Pro+ to Enhance」, IAP on the
-   Pro+ tab, App Store Pro+ purchase); R-070 only gains the spec agent as a source; R-071 and R-179 are unchanged. Q-25
+   Pro+ tab, App Store Pro+ purchase); R-070 only gains the spec agent v1 as a source; R-071 and R-179 are unchanged. Q-25
    (Android unlock wording) is not an iOS question and is not used on iOS.
-2. **Pricing: the ECL table's prices are stated, with Q-26.** The spec agent's rates (form 22061491221, actions
+2. **Pricing: the ECL table's prices are stated, with Q-26.** The spec agent v1's rates (form 22061491221, actions
    genvideo_1_sec_byteplus_…) are the fixture of its Android case set; every pricing case marks 「Platform-specific ECL
    rate source」 and TC-VE2-047 / TC-VE2-115 say 「Use the Android or iOS ECL source for the tested platform … Do not use
-   the other platform source as authority」. Neither the YAMLs nor the snapshots (`spec-agent/android.json`,
-   `spec-agent/ios.json`) state any iOS rate. Decision: the iOS rows state the same 36 rates and prices as Android
+   the other platform source as authority」. Neither the YAMLs nor the snapshots (`spec-agent-v1/android.json`,
+   `spec-agent-v1/ios.json`) state any iOS rate. Decision: the iOS rows state the same 36 rates and prices as Android
    (R-063 unchanged in numbers), and Q-26 asks for the iOS ECL rate table; each row whose Notes say 「Credit numbers are
    binding」 (TC-083, TC-087, TC-269 and the 36 combination rows) adds that a different number shown is checked against
    the iOS ECL table before it is filed. The rule that the output fps chip prices the task (Q-3) holds on iOS.
-3. **Media picker: 「Recents」.** The saved result is found under 「Recents」 in PowerDirector's iOS media picker (spec agent
+3. **Media picker: 「Recents」.** The saved result is found under 「Recents」 in PowerDirector's iOS media picker (spec agent v1
    TC-VE2-236: 「All on Android; Recents on iOS」): TC-152 steps 3 and its Expected Result; TC-255 takes Recents and named
    albums. Pexels and Pixabay are PowerDirector's in-app stock sources, so TC-256 and TC-257 apply as on Android.
 4. **iOS controls.** Every 「Signed in with a Pro+ account (no tier switch on Android)」 becomes the iOS Pink tier switch
@@ -41,8 +41,8 @@ and rewritten for iOS controls; every Android v4 new row is taken the same way. 
    from the App Switcher and reopens it from the Home screen. No new row needs a fresh install (PowerDirector is never
    uninstalled on the QA iPhone).
 5. **2K+ block, strip scale, older-spec rewrites, not-from-spec rows, retention, the five closed partial covers:** as on
-   Android (the 2K+ block and the rounding rule are the two spec agent rule sets reviewed for PDRi). TC-259 names the
-   spec agent's iOS ticket DRI261897P0040 for information only.
+   Android (the 2K+ block and the rounding rule are the two spec agent v1 rule sets reviewed for PDRi). TC-259 names the
+   spec agent v1's iOS ticket DRI261897P0040 for information only.
 
 ## Requirement changes
 | Requirement | Change | Before | After |
@@ -54,7 +54,7 @@ and rewritten for iOS controls; every Android v4 new row is taken the same way. 
 | R-062 | source added | PM §6.1 | + ECL: natural and hd carry the same rates |
 | R-063 | changed | only 1080p Standard 30 fps = 2/s (Q-4) | the full ECL table (36 rates); on iOS pending the iOS ECL rates (Q-26) |
 | R-065 | changed | the source fps prices the task (Q-3) | the output fps chip prices it (Standard 720p / 1080p: same rate at every fps) |
-| R-070 | source added | Design + PM 9/24: Pro+ only | + spec agent TC-VE2-040 / 041 / 241: Pro+ on iOS (Android's Pro rule not taken) |
+| R-070 | source added | Design + PM 9/24: Pro+ only | + spec agent v1 TC-VE2-040 / 041 / 241: Pro+ on iOS (Android's Pro rule not taken) |
 | R-087 | changed | Keep Uploading continues the upload | + the CTA behind the dialogs stays disabled (TC-VE2-234) |
 | R-088 | changed | Leave returns to the panel | + with 「Enhance」 enabled again (TC-VE2-235) |
 | R-122 | changed | Save Result saves to the phone | + as a new item in Photos, listed under 「Recents」 in the media picker and usable on a timeline (TC-VE2-236) |
@@ -109,7 +109,7 @@ full grid is `requirements.md` › `### Combinations`.
 - Pass 10 variants and combinations: R-034, R-197, R-202, R-204 lines; `### Combinations` 36 of 36.
 
 ## Not added (value check)
-- As Android v4: the spec agent's price checks at 30 s, 90 s and the Mode cap (TC-VE2-114 – TC-VE2-149) are merged into
+- As Android v4: the spec agent v1's price checks at 30 s, 90 s and the Mode cap (TC-VE2-114 – TC-VE2-149) are merged into
   the combination rows' 1 s and 3.2 s price checks and TC-042, TC-080, TC-214.
 
 ## PM-only rows
@@ -117,5 +117,5 @@ full grid is `requirements.md` › `### Combinations`.
 
 ## Questions for PM
 - Q-23 2K+ rejection message and the exact threshold.
-- Q-24 strip scale: confirm PM 9/29 ⑥ as the spec agent reads it.
+- Q-24 strip scale: confirm PM 9/29 ⑥ as the spec agent v1 reads it.
 - Q-26 the iOS ECL rate table (the price shown must match the iOS ECL rates).

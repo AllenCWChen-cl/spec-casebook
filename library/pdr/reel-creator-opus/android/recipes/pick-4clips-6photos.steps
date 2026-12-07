@@ -1,0 +1,21 @@
+# From an empty Add Media 「Select photos & videos」 (any type tab, list at the top, nothing selected): pick four plain
+# 5-s clips (rc-vid-5s-*, not the 4K ones) on the Video tab and six photos on the Photo tab. Ends on Add Media with
+# 「10/40 files · Video 00:20 / 05:00」 (the preview page's usual 10-file set). Coordinates: the grid has no ids per cell.
+# Written 2026-12-04 on 17.0.0 (2612041), Samsung SM-A5560, gallery fixtures of fixtures.md (newest first, Date sort).
+id video_switch
+wait 2
+fingerdrag 540 1500 540 800
+wait 2
+tap 540 1160
+tap 880 1160
+tap 200 1500
+tap 540 1500
+id photo_switch
+wait 2
+tap 200 760
+tap 540 760
+tap 880 760
+tap 200 1100
+tap 540 1100
+tap 880 1100
+expect 10/40 files · Video 00:20

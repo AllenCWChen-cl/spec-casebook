@@ -1,0 +1,664 @@
+AI Video Enhance from shortcut
+	Launch AP → Enter launcher
+	Tap shortcut 'Video Enhance' → Enter Demo page
+	Check the title → Show 'AI Video Enhance'
+	Check back button → Back button is shown
+	Check the sample video → Sample video is shown
+	Check the 'Don't show again' box → Check box is not selected
+	Tap 'Try It Now' → Enter 'Add Media' room
+	Check the tabs → Only 'Video' tab is shown
+	Tap the 12:30 1080p 60fps video → Enter AI Video Enhance room
+	Check 'Next' button → No 'Next' button
+	Check the preview time → Show '00:00/12:30'
+	Check the title → Title is 'AI Video Enhance'
+	Check back button → Back button is shown
+	Check credit button → Show the balance
+	Check recent task button → Recent task button is shown
+	Check the source label → Show '60fps · 1080p'
+	Check play button → Play button is shown
+	Check full screen button → Full screen button is shown
+	Check 'Selected Length' → Show '08:00'
+	Check the trim bar → Trim bar is shown
+	Check 'Mode' → Show 'Standard' and 'Professional'
+	Check 'Enhancement style' → Show 'Natural' and 'Sharp'
+	Check 'fps' → Show '30fps', '60fps' and '120fps'
+	Check 'Resolution' → Show '720p', '1080p' and '4K'
+	Check '2K' → No '2K' option
+	Check the CTA → 'Enhance' button is enabled
+	Check the price → Show '960'
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check unlock button → No 'Unlock Pro to Enhance'
+	Tap back button → Back to 'Add Media' room
+	Tap the 12:30 1080p 30fps video → Enter AI Video Enhance room
+	Check the preview time → Show '00:00/12:30'
+	Check 'Selected Length' → Show '08:00'
+	Check 'Mode' → 'Standard' is selected
+	Trim the selection to 00:30-05:30 → 'Selected Length' shows '05:00'
+	Check 'Professional' → Button is enabled
+	Tap 'Professional' → Pop up toast shows 'Professional supports clips up to 2:30. Shorten your selection to switch.'
+	Check 'Mode' → 'Standard' is selected
+	Check 'Selected Length' → Show '05:00'
+	Drag right trim handle to '02:20' → 'Selected Length' shows '02:20'
+	Tap '720p' → '720p' is selected
+	Check '1080p' → '1080p' is not selected
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '140'
+	Tap 'Professional' → No toast
+	Check 'Mode' → 'Professional' is selected
+	Check 'Selected Length' → Show '02:20'
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '280'
+	Tap 'Standard' → 'Standard' is selected
+	Check 'Selected Length' → Show '02:20'
+	Check the price → Show '140'
+	Drag right trim handle to '02:29' → 'Selected Length' shows '02:29'
+	Check the price → Show '149'
+	Tap 'Professional' → No toast
+	Check 'Mode' → 'Professional' is selected
+	Check 'Selected Length' → Show '02:29'
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '298'
+	Tap 'Standard' → 'Standard' is selected
+	Check 'Selected Length' → Show '02:29'
+	Check the price → Show '149'
+	Drag right trim handle to '02:30' → 'Selected Length' shows '02:30'
+	Check the price → Show '150'
+	Tap 'Professional' → No toast
+	Check 'Mode' → 'Professional' is selected
+	Check 'Selected Length' → Show '02:30'
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '300'
+	Tap 'Standard' → 'Standard' is selected
+	Check 'Selected Length' → Show '02:30'
+	Check the price → Show '150'
+	Drag right trim handle to '02:31' → 'Selected Length' shows '02:31'
+	Check the price → Show '151'
+	Tap 'Professional' → Pop up toast shows 'Professional supports clips up to 2:30. Shorten your selection to switch.'
+	Check 'Mode' → 'Standard' is selected
+	Check 'Selected Length' → Show '02:31'
+	Check the price → Show '151'
+	Tap back button → Back to 'Add Media' room
+	Tap the 01:30 1080p 60fps video → Enter AI Video Enhance room
+	Check the source label → Show '60fps · 1080p'
+	Check 'fps' → '60fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check 'Mode' → 'Standard' is selected
+	Check 'Enhancement style' → 'Natural' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 50 fps video → Enter AI Video Enhance room
+	Check the source label → Show '50fps · 1080p'
+	Check 'fps' → '60fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 59 fps video → Enter AI Video Enhance room
+	Check the source label → Show '59fps · 1080p'
+	Check 'fps' → '60fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 60 fps video → Enter AI Video Enhance room
+	Check the source label → Show '60fps · 1080p'
+	Check 'fps' → '60fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 360p video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 360p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '720p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 480p video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 480p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '720p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 718p video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 718p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '720p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 720p video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 720p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '720p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 722p video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 722p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 900p video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 900p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 30 fps 1080p video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 24 fps video → Enter AI Video Enhance room
+	Check the source label → Show '24fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 29 fps video → Enter AI Video Enhance room
+	Check the source label → Show '29fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Tap back button → Back to 'Add Media' room
+	Tap the 00:03.96 1080p 30fps video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the price → Show '8'
+	Check the charge line → Show 'Charge 2 credits per second'
+	Tap back button → Back to 'Add Media' room
+	Tap the 1 fps video → Enter AI Video Enhance room
+	Check the source label → Show '1fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check the fps buttons → Buttons are enabled
+AI Video Enhance generate and result from shortcut
+	Launch AP → Enter launcher
+	Tap shortcut 'Video Enhance' → Enter Demo page
+	Tap 'Try It Now' → Enter 'Add Media' room
+	Tap the 3.2 s 720p 30fps video → Enter AI Video Enhance room
+	Tap '1080p' → '1080p' is selected
+	Check the price → Show '8'
+	Tap 'Enhance' → Show 'Video uploading...'
+	Check the hint → Show 'Please keep the app open'
+	Check the progress → Show the percentage
+	Check 'Cancel' → Button is shown
+	Tap 'Cancel' → Pop up 'Sure You Want to Leave?' dialog
+	Check the message → Show 'Your video is still uploading. Leaving this page will cancel the process, and the credits will not be restored.'
+	Check the buttons → Show 'Leave' and 'Keep Uploading'
+	Tap 'Keep Uploading' → Close the dialog
+	Watch the progress until the upload finishes → Enter recent task room
+	Check the first task → Show 'Processing…'
+	Check the time left → Show the minutes left
+	Check the task date → Task date is shown
+	Check the task name → Task name is shown
+	Check the task progress bar → Task progress bar is shown
+	Check cancel button → No cancel button on the task
+	Tap back button → Back to launcher
+	Wait for the task to complete → Pop up notification 'Good news! Your AI Video Enhance task has been completed. Tap here to view your results.'
+	Check the notification buttons → Show 'Close' and 'View'
+	Tap 'View' on the notification → Enter result page
+	Check the video → Video is playing
+	Check back button → Back button is shown
+	Check 'Result' → 'Result' is selected
+	Check 'Original' → Button is shown
+	Check 'Save Result' → Button is shown
+	Check 'Add to Timeline' → Button is shown
+	Check 'Enhance More' → Button is shown
+	Tap play button → Preview the video
+	Tap pause button → Video is paused
+	Drag the slider later → Time moves later
+	Drag the slider earlier → Time moves earlier
+	Tap 'Original' → 'Original' is selected
+	Tap 'Result' → 'Result' is selected
+	Tap 'Save Result' → Save a new video to the gallery
+	Check the saved video size → Size is 1920 x 1080
+	Check the saved video length → Length is 3.2 s
+	Check the saved video frame rate → Frame rate is 30 fps
+	Tap 'Enhance More' → Enter 'Add Media' room
+	Tap the 3.2 s 720p 30fps video → Enter AI Video Enhance room
+	Check credit button → Balance is 8 less
+	Tap recent task button → Enter recent task room
+	Check the first task → Show 'View' button on the task
+	Check the task thumbnail → Task thumbnail is shown
+	Check the task date → Task date is shown
+	Check the task name → Task name is shown
+	Tap 'View' → Enter result page
+	Tap back button → Back to recent task room
+	Tap the task thumbnail → Enter the same result page
+	Tap back button → Back to recent task room
+	Tap back button → Back to AI Video Enhance room
+	Check the price → Show '4'
+	Tap 'Enhance' → Show 'Video uploading...'
+	Tap 'Cancel' → Pop up 'Sure You Want to Leave?' dialog
+	Tap 'Leave' → Back to AI Video Enhance room
+	Check the CTA → 'Enhance' button is enabled
+	Check credit button → Balance is 4 less
+	Tap recent task button → Enter recent task room
+	Check the first task → No 'Processing…' task
+	Tap back button → Back to AI Video Enhance room
+	Tap credit button → Enter credit info room
+	Tap 'Details' → Show a debit of 4
+	Check the debit of the completed task → Show a debit of 8
+	Check the refund → No refund entry
+	Tap back button → Back to credit info room
+	Tap back button → Back to AI Video Enhance room
+	Tap recent task button → Enter recent task room
+	Tap 'View' → Enter result page
+	Tap 'Add to Timeline' → Enter timeline
+	Check the main track → Only the enhanced video is on the timeline
+	Tap home button → Back to launcher
+	Tap 'New Project' → Enter timeline Add Media page
+	Switch to album 'All' → Show the saved video
+	Select the saved video → Video is selected
+	Tap 'Next' → Import the video into timeline
+	Tap play button → Preview the video
+	Check the upload progress → Percentage changed within 10 s
+	Check the save toast → Toast showed 'Saved to your device'
+	Check the entry name → Showed 'AI Video Enhance'
+AI Video Enhance setting combinations from shortcut
+	Launch AP → Enter launcher
+	Tap shortcut 'Video Enhance' → Enter Demo page
+	Tap 'Try It Now' → Enter 'Add Media' room
+	Tap the 3.2 s 720p 30fps video → Enter AI Video Enhance room
+	Check the selected chips → Selected: 'Standard / Natural / 30fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Drag right trim handle to the left end → Price shows '1'
+	Drag right trim handle to the right end → Price shows '4'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 30fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 30fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 3 credits per second'
+	Check the price → Show '12'
+	Tap '60fps' → '60fps' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 60fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 6 credits per second'
+	Check the price → Show '24'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 60fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 60fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Tap '120fps' → '120fps' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 120fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 120fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Standard / Natural / 120fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap 'Sharp' → 'Sharp' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 120fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 120fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 120fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Tap '60fps' → '60fps' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 60fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 60fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 60fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 6 credits per second'
+	Check the price → Show '24'
+	Tap '30fps' → '30fps' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 30fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 3 credits per second'
+	Check the price → Show '12'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 30fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Standard / Sharp / 30fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 1 credit per second'
+	Check the price → Show '4'
+	Tap 'Professional' → 'Professional' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 30fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 30fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 4 credits per second'
+	Check the price → Show '16'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 30fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 12 credits per second'
+	Check the price → Show '48'
+	Tap '60fps' → '60fps' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 60fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 24 credits per second'
+	Check the price → Show '96'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 60fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 60fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 4 credits per second'
+	Check the price → Show '16'
+	Tap '120fps' → '120fps' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 120fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 120fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 16 credits per second'
+	Check the price → Show '64'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Professional / Sharp / 120fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 48 credits per second'
+	Check the price → Show '192'
+	Tap 'Natural' → 'Natural' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 120fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 48 credits per second'
+	Check the price → Show '192'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 120fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 16 credits per second'
+	Check the price → Show '64'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 120fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap '60fps' → '60fps' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 60fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 4 credits per second'
+	Check the price → Show '16'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 60fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 8 credits per second'
+	Check the price → Show '32'
+	Tap '4K' → '4K' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 60fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 24 credits per second'
+	Check the price → Show '96'
+	Tap '30fps' → '30fps' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 30fps / 4K'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 12 credits per second'
+	Check the price → Show '48'
+	Tap '1080p' → '1080p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 30fps / 1080p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 4 credits per second'
+	Check the price → Show '16'
+	Tap '720p' → '720p' is selected
+	Check the selected chips → Selected: 'Professional / Natural / 30fps / 720p'
+	Check every chip → None is disabled
+	Check the charge line → Show 'Charge 2 credits per second'
+	Check the price → Show '8'
+AI Video Enhance as a Free user from shortcut
+	Launch AP → Enter launcher
+	Tap shortcut 'Video Enhance' → Enter Demo page
+	Tap 'Try It Now' → Enter 'Add Media' room
+	Tap the 1080p 30fps video → Enter AI Video Enhance room
+	Check the CTA → Show 'Unlock Pro to Enhance'
+	Check the price → No price
+	Check the charge line → Show 'Charge 2 credits per second'
+	Tap 'Unlock Pro to Enhance' → Enter 'PowerDirector Pro' page
+	Check the tabs → No 'Pro+' tab
+AI Video Enhance from launcher AI Magic
+	Launch AP → Enter launcher
+	Switch to AI Magic → There is an entry for AI Video Enhance
+	Tap 'AI Video Enhance' → Enter Demo page
+	Check back button → Back button is shown
+	Check the title → Show 'AI Video Enhance'
+	Check the sample video → Sample video is playing
+	Check the description → Description is shown
+	Check the 'Don't show again' box → Check box is not selected
+	Check 'Try It Now' → Button is shown
+	Tap back button → Back to AI Magic, not the launcher
+	Tap 'AI Video Enhance' → Enter Demo page
+	Tap 'Try It Now' → Enter 'Add Media' room
+	Check the tabs → Only 'Video' tab is shown
+	Tap back button → Leave 'Add Media' room
+	Go back to Demo page → Demo page is shown (tap 'AI Video Enhance' if AI Magic is shown)
+	Tap 'Try It Now' → Enter 'Add Media' room
+	Tap the 24 fps 1080p video → Enter AI Video Enhance room
+	Check the source label → Show '24fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:10'
+	Check 'Selected Length' → Show '00:10'
+	Check the price → Show '20'
+	Tap back button → Back to 'Add Media' room
+	Tap the 00:30 1080p 30fps video → Enter AI Video Enhance room
+	Check 'Next' button → No 'Next' button
+	Check the source label → Show '30fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:30'
+	Check 'Selected Length' → Show '00:30'
+	Check the price → Show '60'
+	Tap back button → Back to 'Add Media' room
+	Tap the 01:30 1080p 60fps video → Enter AI Video Enhance room
+	Check the source label → Show '60fps · 1080p'
+	Check 'fps' → '60fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/01:30'
+	Check 'Selected Length' → Show '01:30'
+	Check the price → Show '180'
+	Tap back button → Back to 'Add Media' room
+	Tap the 120 fps 1080p video → Enter AI Video Enhance room
+	Check the source label → Show '120fps · 1080p'
+	Check 'fps' → '120fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:10'
+	Check 'Selected Length' → Show '00:10'
+	Check the price → Show '20'
+	Tap back button → Back to 'Add Media' room
+	Tap the 00:30 720p 30fps video → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 720p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '720p' is selected
+	Check the preview time → Show '00:00/00:30'
+	Tap back button → Back to 'Add Media' room
+	Tap the 3.2 s 720p 30fps video → Enter AI Video Enhance room
+	Check the price → Show '4'
+	Check the CTA → 'Enhance' button is enabled
+	Check 'Selected Length' of the 00:30 720p video → Showed '00:30'
+	Check the price of the 00:30 720p video → Showed '30'
+	Check where back button on 'Add Media' went → Went back to Demo page
+AI Video Enhance from timeline
+	Launch AP → Enter launcher
+	Tap 'New Project' → Enter timeline Add Media page
+	Select the five test videos → Videos are selected
+	Select the 3.2 s 720p 30fps video → Video is selected
+	Tap 'Next' → Enter timeline
+	Tap the 24 fps 1080p clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '24fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:10'
+	Check 'Selected Length' → Show '00:10'
+	Check the price → Show '20'
+	Tap back button → Back to timeline
+	Tap the 00:30 1080p 30fps clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:30'
+	Check 'Selected Length' → Show '00:30'
+	Check the price → Show '60'
+	Tap back button → Back to timeline
+	Tap the 01:30 1080p 60fps clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '60fps · 1080p'
+	Check 'fps' → '60fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/01:30'
+	Check 'Selected Length' → Show '01:30'
+	Check the price → Show '180'
+	Tap back button → Back to timeline
+	Tap the 120 fps 1080p clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '120fps · 1080p'
+	Check 'fps' → '120fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:10'
+	Check 'Selected Length' → Show '00:10'
+	Check the price → Show '20'
+	Tap back button → Back to timeline
+	Tap the 00:30 720p 30fps clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 720p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '720p' is selected
+	Check the preview time → Show '00:00/00:30'
+	Tap back button → Back to timeline
+	Tap the 3.2 s clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the price → Show '4'
+	Check the CTA → 'Enhance' button is enabled
+	Check 'Selected Length' of the 00:30 720p video → Showed '00:30'
+	Check the price of the 00:30 720p video → Showed '30'
+AI Video Enhance from timeline PIP video
+	Launch AP → Enter launcher
+	Tap 'New Project' → Enter timeline Add Media page
+	Select the 00:30 1080p 30fps video → Video is selected
+	Tap 'Next' → Enter timeline
+	Tap 'Overlay' → Show overlay tools
+	Tap 'Video' → Enter Add Media page
+	Select the 01:30 1080p 30fps video → Import the video as an overlay
+	Tap the 01:30 1080p 30fps overlay clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/01:30'
+	Check 'Selected Length' → Show '01:30'
+	Check the price → Show '180'
+	Tap back button → Back to timeline
+	Tap the 01:30 1080p 30fps overlay clip → Clip is selected
+	Tap delete button → Overlay clip is removed
+	Tap 'Overlay' → Show overlay tools
+	Tap 'Video' → Enter Add Media page
+	Select the 24 fps 1080p video → Import the video as an overlay
+	Tap the 24 fps 1080p overlay clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '24fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:10'
+	Check 'Selected Length' → Show '00:10'
+	Check the price → Show '20'
+	Tap back button → Back to timeline
+	Tap the 24 fps 1080p overlay clip → Clip is selected
+	Tap delete button → Overlay clip is removed
+	Tap 'Overlay' → Show overlay tools
+	Tap 'Video' → Enter Add Media page
+	Select the 00:30 1080p 30fps video → Import the video as an overlay
+	Tap the 00:30 1080p 30fps overlay clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 1080p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:30'
+	Check 'Selected Length' → Show '00:30'
+	Check the price → Show '60'
+	Tap back button → Back to timeline
+	Tap the 00:30 1080p 30fps overlay clip → Clip is selected
+	Tap delete button → Overlay clip is removed
+	Tap 'Overlay' → Show overlay tools
+	Tap 'Video' → Enter Add Media page
+	Select the 01:30 1080p 60fps video → Import the video as an overlay
+	Tap the 01:30 1080p 60fps overlay clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '60fps · 1080p'
+	Check 'fps' → '60fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/01:30'
+	Check 'Selected Length' → Show '01:30'
+	Check the price → Show '180'
+	Tap back button → Back to timeline
+	Tap the 01:30 1080p 60fps overlay clip → Clip is selected
+	Tap delete button → Overlay clip is removed
+	Tap 'Overlay' → Show overlay tools
+	Tap 'Video' → Enter Add Media page
+	Select the 120 fps 1080p video → Import the video as an overlay
+	Tap the 120 fps 1080p overlay clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '120fps · 1080p'
+	Check 'fps' → '120fps' is selected
+	Check 'Resolution' → '1080p' is selected
+	Check the preview time → Show '00:00/00:10'
+	Check 'Selected Length' → Show '00:10'
+	Check the price → Show '20'
+	Tap back button → Back to timeline
+	Tap the 120 fps 1080p overlay clip → Clip is selected
+	Tap delete button → Overlay clip is removed
+	Tap 'Overlay' → Show overlay tools
+	Tap 'Video' → Enter Add Media page
+	Select the 00:30 720p 30fps video → Import the video as an overlay
+	Tap the 00:30 720p 30fps overlay clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the source label → Show '30fps · 720p'
+	Check 'fps' → '30fps' is selected
+	Check 'Resolution' → '720p' is selected
+	Check the preview time → Show '00:00/00:30'
+	Tap back button → Back to timeline
+	Tap the 00:30 720p 30fps overlay clip → Clip is selected
+	Tap delete button → Overlay clip is removed
+	Tap 'Overlay' → Show overlay tools
+	Tap 'Video' → Enter Add Media page
+	Select the 3.2 s 720p 30fps video → Import the video as an overlay
+	Tap the 3.2 s overlay clip → Clip is selected
+	Tap 'Enhance' → Show 'AI Video Enhance' tool
+	Tap 'AI Video Enhance' → Enter AI Video Enhance room
+	Check the price → Show '4'
+	Check the CTA → 'Enhance' button is enabled
+	Check 'Selected Length' of the 00:30 720p video → Showed '00:30'
+	Check the price of the 00:30 720p video → Showed '30'

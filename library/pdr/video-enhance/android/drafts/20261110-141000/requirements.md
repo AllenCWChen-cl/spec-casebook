@@ -349,7 +349,7 @@ None: no Testing Request build is named for this feature yet.
 | Entry | Requirements |
 |---|---|
 | KP-007 A failed generation refunds its credits | R-142 |
-| KP-066 Android text is held to the Android equivalent of the iOS font | n/a (a design-check rule for font weights against the Design; no casebook row checks a font weight, `figma` conformance applies it) |
+| KP-066 Android text is held to the Android equivalent of the iOS font | n/a (a design-check rule for font weights against the Design; no spec agent v2 row checks a font weight, `figma` conformance applies it) |
 
 ### Request ledger coverage
 | Ledger entry | Requirements |

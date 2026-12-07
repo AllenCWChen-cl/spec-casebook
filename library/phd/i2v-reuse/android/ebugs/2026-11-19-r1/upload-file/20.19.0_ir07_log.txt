@@ -1,5 +1,5 @@
 # ISS-IR-07 Mixpanel lines at Reuse and Generate
-# PhotoDirector Android 20.19.0 (90201901) v202611181947, Google Pixel 8a / Android 16, logcat of the app captured by the casebook run
+# PhotoDirector Android 20.19.0 (90201901) v202611181947, Google Pixel 8a / Android 16, logcat of the app captured by the spec agent v2 run
 # Mixpanel, credit and job lines only (balance shown only when it changes); tokens and IDs dropped.
 
 ## TC-023 Reuse and Generate (2026-11-19 14:29:30–14:30:16)

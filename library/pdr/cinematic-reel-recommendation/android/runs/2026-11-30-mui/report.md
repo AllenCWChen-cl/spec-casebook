@@ -1,5 +1,5 @@
 # Cinematic Reel Creator (Recommendation page) Android — MUI phase report (table v5, TC-076)
-- Build 16.9.0 (2611251), read from the APK in `~/.casebook/android/apks/2611251/` (no phone, no account, no credits).
+- Build 16.9.0 (2611251), read from the APK in `~/.spec-agent-v2/android/apks/2611251/` (no phone, no account, no credits).
   Table v5, draft 20261126-111221, phase MUI (REQ-017). 2026-11-30. Nothing filed, commented or committed.
 
 ## Final tally

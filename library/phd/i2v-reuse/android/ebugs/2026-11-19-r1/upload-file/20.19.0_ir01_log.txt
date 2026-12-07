@@ -1,5 +1,5 @@
 # ISS-IR-01 Reuse tap and the room opening (no toast line)
-# PhotoDirector Android 20.19.0 (90201901) v202611181947, Google Pixel 8a / Android 16, logcat of the app captured by the casebook run
+# PhotoDirector Android 20.19.0 (90201901) v202611181947, Google Pixel 8a / Android 16, logcat of the app captured by the spec agent v2 run
 # Mixpanel, credit and job lines only (balance shown only when it changes); tokens and IDs dropped.
 
 ## TC-010 Reuse on video A (2026-11-19 14:05:30–14:06:30)

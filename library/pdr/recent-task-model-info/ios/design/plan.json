@@ -55,7 +55,7 @@
     "1789:3717",
     "1789:3720"
   ],
-  "casebook": true,
+  "spec_agent_v2": true,
   "counts": {
     "screens": 16,
     "routed": 16,

@@ -33,7 +33,7 @@ dark, Don't keep activities on → off; both restored.
 pm clear 15:46 (2026-11-18) kept the Test Server UUID with 650 (O-3, KP-136). While paused, the S23 was used by someone
 else (O-13, 2026-11-18 15:54 → 19:11 and later): debug dialog changed, new credit UUIDs, purchases and AI Transition / AI
 Background jobs, and three PhotoDirector crashes at 17:28:38, 17:31:49, 17:37:07 (IllegalStateException … RecyclerView
-is computing a layout, logs/R1-h-blocked-20261118-191445/). These came from that use, not a casebook row: not drafted.
+is computing a layout, logs/R1-h-blocked-20261118-191445/). These came from that use, not a spec agent v2 row: not drafted.
 (PHA262026P0130 「crashes after tapping [Import]」 was filed on this TR at 17:50 — the crashes may be its reproduction;
 not checked.) On 2026-11-19 the user spent the credits, reset them to 0 and set the app back to Free (UUID b3a561f0).
 - TC-072 Pass: Free, 0 credits, single-color-fastcut 7 photos, 「Generate | 70」 → PhotoDirector Premium paywall; closed

@@ -1,12 +1,12 @@
 # Cinematic Reel Recommendation — photo tips (Android) — eBug drafts, round R1 (table v1), PDR-A 16.9.0 build 2611201
 
-**Source:** pdr-spec-casebook run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-24-r1-full/` — round R1 of the approved v1 table (21 cases), 2026-11-24 11:03 → 11:50 (UTC+8) on Sony XQ-BT52 (Xperia 10 III) / Android 12, build 16.9.0 (2611201) from the Google Play internal test track, TR261123-0015, Stage server, account acda.test7 (Free). Tally: 12 Pass, 6 Fail (all `question`), 3 Blocked. No credits used (2424 at start and end).
+**Source:** pdr-spec-agent-v2 run `library/pdr/cinematic-reel-recommendation/android/runs/2026-11-24-r1-full/` — round R1 of the approved v1 table (21 cases), 2026-11-24 11:03 → 11:50 (UTC+8) on Sony XQ-BT52 (Xperia 10 III) / Android 12, build 16.9.0 (2611201) from the Google Play internal test track, TR261123-0015, Stage server, account acda.test7 (Free). Tally: 12 Pass, 6 Fail (all `question`), 3 Blocked. No credits used (2424 at start and end).
 
 **Filed by:** ETHAN_HSU on 2026-11-24 (IF3 API, TR261123-0015, attachments uploaded, read back): ISS-CRA-01 DRA262611P0289, ISS-CRA-02 DRA262611P0290. `filed_bugcodes.md`.
 
 **Status:** filed 2026-11-24 (see Filed by); no existing ticket commented on. Dedupe against PowerDirector Mobile for Android over the whole pool (「Cinematic Reel」 75, 「photo tips」 0, 「Recommendation」 53, 「CineStory」 3 tickets read): no same-OS match (dedupe.txt).
 
-Rules: spec-casebook `ebugs.md` step 1 and the casebook overlay (one action per Repro step, a Spec Link with its URL on its own line and an image on every entry, no video). Both entries are open questions filed to PM for a decision (AGENTS.md 2026-11-11): entry 1 a user-experience problem (`[AIAgent][UX]`, BugBelong PM), entry 2 text the spec does not give (`[AIAgent][UI]`, BugBelong PM). Neither is failure-related (no failed generation, error, charge or refund; the sliced logs hold no failure line), so no log excerpt is attached. Severity proposed as 2, as for the earlier R1 batches.
+Rules: spec-agent-v2 `ebugs.md` step 1 and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line and an image on every entry, no video). Both entries are open questions filed to PM for a decision (AGENTS.md 2026-11-11): entry 1 a user-experience problem (`[AIAgent][UX]`, BugBelong PM), entry 2 text the spec does not give (`[AIAgent][UI]`, BugBelong PM). Neither is failure-related (no failed generation, error, charge or refund; the sliced logs hold no failure line), so no log excerpt is attached. Severity proposed as 2, as for the earlier R1 batches.
 
 **What is drafted:** 2 entries (TC-010 – TC-015 merged into one; O-3 with Q-2).
 

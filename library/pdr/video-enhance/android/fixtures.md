@@ -21,8 +21,8 @@ what has to be on the phone or the account instead, because it can't be committe
   Free account that never had a paid tier is enough). Never delete tasks to empty the list.
 
 ## Videos in the gallery
-Made by `node library/pdr/video-enhance/fixtures/make-videos.ts` into `~/.casebook/video-enhance/videos/` (never
-committed) and pushed with `--push <serial>` to `Movies/casebook-ve/` (and `Movies/VE test/` for TC-258). Every
+Made by `node library/pdr/video-enhance/fixtures/make-videos.ts` into `~/.spec-agent-v2/video-enhance/videos/` (never
+committed) and pushed with `--push <serial>` to `Movies/spec-agent-v2-ve/` (and `Movies/VE test/` for TC-258). Every
 length, frame rate and resolution a Precondition names has a file; lengths are whole frames at the file's fps, so quote
 the ffprobe length the script prints. Two stand-ins: 「1081p」 is 1920 × 1082 (4:2:0 H.264 needs an even height) and
 「not MP4 / MOV」 is an MKV. 07:59.99 / 08:00.01 (TC-270) are 100 fps files so the length can be a hundredth off 8:00. The 8K file is HEVC. TC-256 / TC-257 use Pexels and Pixabay (network on).
@@ -38,7 +38,7 @@ the ffprobe length the script prints. Two stand-ins: 「1081p」 is 1920 × 1082
 
 ## Real footage (user, 2026-11-10)
 `make-videos.ts --real "<the team's v16.7.4 Test clip folder>"` cuts and copies the team's test clips into
-`~/.casebook/video-enhance/videos/real/`, pushed to `Movies/casebook-ve-real/`: a 3.2 s 720p 30 fps cut
+`~/.spec-agent-v2/video-enhance/videos/real/`, pushed to `Movies/spec-agent-v2-ve-real/`: a 3.2 s 720p 30 fps cut
 (`ve-real-000320-720p30`, R1-g's source) and a 01:30 1080p 30 fps cut (`ve-real-0130-1080p30`, TC-110) of real
 1080p footage, a 15:00 360p clip, a GoPro 1080p 50 fps clip, a portrait 1080 × 1920 clip, real 1440 × 2560, 4K 60 and
 8K 30 (Samsung HEVC) sources for the 2K+ block, and a 480p AVI (not MP4 / MOV). Use them wherever a row judges how the

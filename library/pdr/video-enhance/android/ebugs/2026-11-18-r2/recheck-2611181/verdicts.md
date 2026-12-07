@@ -28,7 +28,7 @@ evidence copies are the `16.9.0.2611181_*.jpg` files in this folder.
 
 ## ISS-VEA-35 — Play does nothing when the playhead sits at the selection end — CONFIRMED
 
-- 09:20 Add Media › album casebook-ve › the 12:30 1080p 30 fps tile (panel badge 「30fps · 1080p」) › panel opens at
+- 09:20 Add Media › album spec-agent-v2-ve › the 12:30 1080p 30 fps tile (panel badge 「30fps · 1080p」) › panel opens at
   Selected Length 「08:00」.
 - Right trim handle dragged left until Selected Length read 「01:45」, then nudged right to 「02:00」 (selection 00:00–02:00,
   Preview 「02:00/12:30」). Dragging the **left** handle right as the draft's step 5 says collapsed the selection to
@@ -55,7 +55,7 @@ evidence copies are the `16.9.0.2611181_*.jpg` files in this folder.
 
 - 09:21 `phone-settings.ts gallery status`: 887 videos; READ_MEDIA_VIDEO granted (full access, plus
   READ_MEDIA_VISUAL_USER_SELECTED). 09:21:36–09:21:48 hid every folder with videos (Movies/cyberlink,
-  Movies/SpecAgentVE-20261113, Movies/casebook-ve, DCIM, 00PDRa_Testing_Material, Movies/casebook-ve-real,
+  Movies/SpecAgentVE-20261113, Movies/spec-agent-v2-ve, DCIM, 00PDRa_Testing_Material, Movies/spec-agent-v2-ve-real,
   Download/Quick Share, Movies/VE test, Movies/VEParity-1230 / -0130 / -0130-60) → MediaStore 0.
 - Relaunched, Launcher › Video Enhance › 「Try It Now」 (09:22:08): Add Media, album 「All」, no tiles, text
   「To select photos and videos, add more media from the gallery or allow access to all media.」
@@ -83,7 +83,7 @@ evidence copies are the `16.9.0.2611181_*.jpg` files in this folder.
 - **Notifications off.** 10:43:00 `phone-settings.ts notifications … off`: POST_NOTIFICATIONS revoked
   (USER_SET|USER_FIXED), app-op ignore, channel importance NONE.
 - **Path.** Video Enhance › 「Try It Now」 › File access 「Next」 › music Allow › photos/videos 「Allow all」 › album
-  casebook-ve-real › ve-real-000320-720p30 (panel: 「30fps · 720p」, Selected Length 「00:03」, Standard / Natural /
+  spec-agent-v2-ve-real › ve-real-000320-720p30 (panel: 「30fps · 720p」, Selected Length 「00:03」, Standard / Natural /
   30fps / 720p, 「Enhance 4」, 「Charge 1 credits per second」) (`16.9.0.2611181_vea38_panel_notifications_off.jpg`).
 - **Task 1.** 10:46:29 「Enhance」, then the overlay 「Video uploading...」 / 「Please keep the app open」 / 「Cancel」.
   The upload ran 10:46:34 → 10:47:39 (upload 200, apply effect 200), and Recent task opened at 10:47:39.9 with a
@@ -135,7 +135,7 @@ evidence copies are the `16.9.0.2611181_*.jpg` files in this folder.
 
 ## ISS-VEA-43 — No import overlay / percentage / Cancel for a large file — CONFIRMED
 
-- 09:19:24 recording started; tapped the 12:30 1080p 60 fps tile (casebook-ve sorted by File size, largest first;
+- 09:19:24 recording started; tapped the 12:30 1080p 60 fps tile (spec-agent-v2-ve sorted by File size, largest first;
   panel badge 「60fps · 1080p」 confirms ve-1230-1080p60, 256 MB). Frames at 5 fps: tap highlight at 0.4 s, the panel
   has slid in by 0.8 s; no overlay, percentage or 「Cancel」 in any frame; Selected Length 「08:00」 found 5 s after the
   command (that includes the waitfor poll) (`recordings/16.9.0.2611181_vea43-pick-1230p60.mp4`,
@@ -183,7 +183,7 @@ percentage reaches 100% within ~6 s of the tap and then sits at 100% for about a
 
 **Run (11:34–11:36).** Stage (yellow Launcher bar, `[AID]Stage_Server`), cltqauiap2 on Pro, notifications on, Wi-Fi
 network 17F_QA_Wifi_5G (5 GHz, RSSI −58 dBm, link 195 Mbps). Launcher › Video Enhance › 「Try It Now」 › album
-casebook-ve-real › ve-real-000320-720p30: panel 「30fps · 720p」, Selected Length 「00:03」, Standard / Natural / 30fps /
+spec-agent-v2-ve-real › ve-real-000320-720p30: panel 「30fps · 720p」, Selected Length 「00:03」, Standard / Natural / 30fps /
 720p, 「Enhance 4」, 「Charge 1 credits per second」. 11:35:00 「Enhance」; the dialog was read with `texts` every ~2 s
 and left alone (no Cancel, no Home). Only the one task was run: the upload was over 60 s again, so no second task.
 

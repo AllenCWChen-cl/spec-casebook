@@ -1,6 +1,6 @@
 # C2PA Content Credentials (Android) — eBug drafts, S23 signing check, PhotoDirector 20.19.5 build 90201950
 
-**Source:** ad-hoc check `C:\Users\willy_wu\Desktop\CLC2PA\S23_verify_20261203\` (README_結果.md, verify_results.csv, features_log.tsv), 2026-12-03, Samsung Galaxy S23 (SM-S9110) / Android 16 over adb, subscription on, every AI feature listed in My AI Artwork run once in its credit-consuming mode. Build 20.19.5.v202612022136 (versionCode 90201950). Verifier: clc2pa-cli from kit 1.0.1127, cross-checked with c2patool. Not a casebook table run: no cases.csv (C2PA has no table in this repo; the spec is the deck CLC2PA_Verification.pptx).
+**Source:** ad-hoc check `C:\Users\willy_wu\Desktop\CLC2PA\S23_verify_20261203\` (README_結果.md, verify_results.csv, features_log.tsv), 2026-12-03, Samsung Galaxy S23 (SM-S9110) / Android 16 over adb, subscription on, every AI feature listed in My AI Artwork run once in its credit-consuming mode. Build 20.19.5.v202612022136 (versionCode 90201950). Verifier: clc2pa-cli from kit 1.0.1127, cross-checked with c2patool. Not a spec agent v2 table run: no cases.csv (C2PA has no table in this repo; the spec is the deck CLC2PA_Verification.pptx).
 
 **Status:** filed 2026-12-03 on TR261202-0071 — ISS-C2PA-01…06 → PHA26V202P0001…0006 (Filed by: WILLY_WU, API); ISS-C2PA-07 held. No Spec Link on any entry by decision (user, 2026-12-03: 「不用spec link」); the spec deck has no URL. Dedupe: no duplicates in eCL (see dedupe.txt).
 

@@ -12,6 +12,7 @@
 // OS that is not scheduled yet: its items are left out, never added to the release above it (PDRM put ~30 iOS items
 // under Android 17.2 that way). An item with its own OS (「iOS/Android」, 「Android」) goes only to a release of an OS it
 // names. A version listed again with no items under it (PDRM iOS 「17.1」 placeholders on later dates) keeps its GM date.
+import { STATE_HOME } from './legacy-names.ts';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -22,7 +23,7 @@ export type RoadmapConfig = { sheet_id: string; tab: string; gid: string; stop?:
 export type Item = { priority?: string; category: string; title: string };
 export type Release = { platform: string; version: string; gm: string; items: Item[] };
 
-const STATE = join(homedir(), '.casebook'), CHECKED = join(STATE, 'roadmap-checked.json');
+const STATE = STATE_HOME, CHECKED = join(STATE, 'roadmap-checked.json');
 const json = (f: string) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
 
 export function roadmapConfig(product: string): RoadmapConfig | null {

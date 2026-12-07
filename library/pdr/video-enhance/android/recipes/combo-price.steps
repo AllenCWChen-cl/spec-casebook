@@ -1,6 +1,6 @@
 # Setting combinations (TC-219 – TC-254): set the row's chips, read the rate line, then drag the right handle to the
 # left handle (1 s) and back to the end (3.2 s), reading the CTA price each time. Charges nothing: Enhance is not tapped.
-# Starts: AI Video Enhance panel just opened with ve-real-000320-720p30 (Add Media album casebook-ve-real, third tile),
+# Starts: AI Video Enhance panel just opened with ve-real-000320-720p30 (Add Media album spec-agent-v2-ve-real, third tile),
 # panel at the top (trim strip visible), Mode Standard, whole video selected.
 # Ends: panel at the top, whole video selected, the row's chips selected; then tap Enhance (`id layout_enhance`).
 # Args: $1 = case ID, $2 = style chip id (chip_style_natural|sharp), $3 = fps chip id (chip_fps_30|60|120),

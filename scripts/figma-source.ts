@@ -3,9 +3,9 @@
 // component instance (figma skill, references/source.md). The reads run scripts/figma/source.js; the board images are one full-size
 // get_screenshot per board, cropped here per screen.
 // Usage: node scripts/figma-source.ts <product>/<feature> [<spec-set folder>] <command> <role> [ids…] [options]
-//   init <Design Figma link>       records the link (files.design) when the casebook has not, starting a spec set
+//   init <Design Figma link>       records the link (files.design) when the spec agent v2 has not, starting a spec set
 //   role = design: only the Design Figma file (figma-frames.json `files.design`, read through figma-design) is read
-//          this way (user, 2026-10-30); PM and MX files keep the spec-casebook inventory reads
+//          this way (user, 2026-10-30); PM and MX files keep the spec-agent-v2 inventory reads
 //   calls list <role> [ids]        writes calls/list.js: the page's sections and top-level nodes (ids default: the page)
 //   calls plan <role> <ids…> [--per 4] [--budget 36000]
 //                                  writes calls/plan-N.js: one plan call per `--per` boards (a page or section id is
@@ -47,8 +47,8 @@ const usage = 'Usage: node scripts/figma-source.ts <product>/<feature> init <Des
 if (!feature) { console.error(usage); process.exit(2); }
 assertIds(feature, 'ios');
 const specs = join(featureDir(feature), 'specs');
-// init <Design Figma link> (user, 2026-11-03): the figma skill on its own, for a feature the casebook has not read yet.
-// It records the link where the casebook keeps it (the newest spec set's extracted/figma-frames.json › files.design),
+// init <Design Figma link> (user, 2026-11-03): the figma skill on its own, for a feature the spec agent v2 has not read yet.
+// It records the link where the spec agent v2 keeps it (the newest spec set's extracted/figma-frames.json › files.design),
 // starting a spec set with no files when the feature has none, so both skills share one place per feature.
 if (argv[1] === 'init') {
   const url = argv[2] ?? '', m = url.match(/figma\.com\/(?:design|file)\/([A-Za-z0-9]+)(?:\/branch\/([A-Za-z0-9]+))?/), node = url.match(/[?&]node-id=([0-9]+[-:][0-9]+)/)?.[1];
@@ -100,7 +100,7 @@ const keepEarlier = (name: string) => existsSync(join(respDir, `${name}.json`)) 
 const writeCall = (name: string, mode: string, targets: unknown, budget = 0) => {
   mkdirSync(callsDir, { recursive: true });
   writeFileSync(join(callsDir, `${name}.js`), code(mode, targets, budget));
-  return { call: rel(join(callsDir, `${name}.js`)), save_to: rel(join(respDir, `${name}.json`)), description: `casebook figma-source ${role} ${name}` };
+  return { call: rel(join(callsDir, `${name}.js`)), save_to: rel(join(respDir, `${name}.json`)), description: `spec agent v2 figma-source ${role} ${name}` };
 };
 
 // ---- responses ----------------------------------------------------------------------------------------------------------
@@ -158,10 +158,10 @@ const chunkResponses = () => responses('chunk-').flatMap(({ f, r }) => r.mode ==
 
 // ---- shared board images (user, 2026-11-03) ---------------------------------------------------------------------------
 // One full-size image per board, committed in extracted/figma/ and listed in shots.json: the same folder and file the
-// casebook's coverage page and figma-check.ts use, so a board captured by either is never captured again by the other,
+// spec agent v2's coverage page and figma-check.ts use, so a board captured by either is never captured again by the other,
 // and a computer that pulls the repo crops every screen with no Figma call. An image is current for a board when
-// shots.json gives it this read's fingerprint (`source_hash`), or, for one the casebook captured, when its `hash` is the
-// board's hash in figma-hashes.json (the casebook re-captures it when that changes).
+// shots.json gives it this read's fingerprint (`source_hash`), or, for one the spec agent v2 captured, when its `hash` is the
+// board's hash in figma-hashes.json (the spec agent v2 re-captures it when that changes).
 const shotDir = join(ex, 'figma'), shotsPath = join(shotDir, 'shots.json');
 const shots: Record<string, any> = existsSync(shotsPath) ? read(shotsPath) : {};
 const cbHashes = existsSync(join(ex, 'figma-hashes.json')) ? read(join(ex, 'figma-hashes.json')).boards ?? {} : {};
@@ -172,11 +172,11 @@ const slug = (name: string) => name.toLowerCase().normalize('NFKD').replace(/[^a
 // a name no other board's image has: shots.json, or another board named the same in this run (light and dark copies of a
 // frame share their name; 2026-11-05 two boards were given one file)
 const shotName = (id: string, name: string, taken = new Set<string>()) => sharedShot(id)?.[0] ??
-  // an image the casebook cut from a larger render (`box`, `tiles`) is never this board's to overwrite: it holds what is
+  // an image the spec agent v2 cut from a larger render (`box`, `tiles`) is never this board's to overwrite: it holds what is
   // drawn over the board, which a node render leaves out (2026-11-12, video-enhance: two such images were replaced)
   (n => shots[n] && (shots[n].board !== id || shots[n].box || shots[n].tiles) || taken.has(n) ? `${slug(name)}-${dash(id)}.png` : n)(`${slug(name)}.png`);
 const pngSize = (p: string) => { const hd = readFileSync(p).subarray(16, 24); return [hd.readUInt32BE(0), hd.readUInt32BE(4)]; };
-// a shared image the casebook cut from a larger 1:1 render (a page region, a section) that holds the whole board and is
+// a shared image the spec agent v2 cut from a larger 1:1 render (a page region, a section) that holds the whole board and is
 // current (its hash is the region's latest in figma-hashes.json): the board is cropped from it, no screenshot is taken
 // (2026-11-05: a Design page of loose frames, already captured whole at 1:1, asked for 92 new screenshots)
 const coveringShot = (b: any) => { const [x, y, w, h] = b.box;
@@ -215,7 +215,7 @@ if (cmd === 'calls' && sub === 'list') {
     if (!noInstances(b)) calls.push(writeCall(`hidden-${dash(id)}_0`, 'hidden', [id, 0]));
     const [w, h] = (b.render ?? b.box).slice(2);
     const max = Math.ceil(Math.max(w, h) * scale);
-    // a board this read saw before under another fingerprint has changed since: the casebook's image (fingerprinted by
+    // a board this read saw before under another fingerprint has changed since: the spec agent v2's image (fingerprinted by
     // its own, possibly older check) is only trusted when it was taken at this fingerprint (`source_hash`)
     const changed = !!hashes[id] && hashes[id].hash !== b.hash, e = sharedShot(id)?.[1];
     if (scale === 1 && shotCurrent(id, b.hash) && (!changed || e?.source_hash === b.hash)) { reused.push(id); continue; }
@@ -267,7 +267,7 @@ function save() {
     if (e.isDirectory()) scan(p); else if (e.name.endsWith('.jsonl')) { const t = statSync(p).mtimeMs; if (Date.now() - t < 2 * 86400000) files.push({ p, t }); } } };
   for (const r of roots) if (existsSync(r)) scan(r);
   files.sort((a, b) => b.t - a.t);
-  const desc = new Map(want.map(n => [`casebook figma-source ${role} ${n}`, n])), found = new Map<string, string>();
+  const desc = new Map(want.map(n => [`spec agent v2 figma-source ${role} ${n}`, n])), found = new Map<string, string>();
   const written = new Map(want.map(n => [n, existsSync(join(callsDir, `${n}.js`)) ? statSync(join(callsDir, `${n}.js`)).mtimeMs : 0]));
   const stale = new Set<string>(), cut = new Map<string, string>();
   const fresh = (n: string, at?: string) => { const ok = !at || Date.parse(at) >= written.get(n)! - 60_000; if (!ok) stale.add(n); return ok; };
@@ -301,7 +301,7 @@ function save() {
   for (const n of want) {
     const t = found.get(n);
     if (!t && cut.has(n)) { console.log(`${n}: the return was ${cut.get(n)}; not saved. The missing part is on no disk, so run a smaller call (source.md › When a call fails), not the same one again`); continue; }
-    if (!t) { console.log(stale.has(n) ? `stale: ${n} (only returns older than calls/${n}.js were found: run the call again)` : `not found: ${n} (no use_figma call with description "casebook figma-source ${role} ${n}" in the last two days' transcripts)`); continue; }
+    if (!t) { console.log(stale.has(n) ? `stale: ${n} (only returns older than calls/${n}.js were found: run the call again)` : `not found: ${n} (no use_figma call with description "spec agent v2 figma-source ${role} ${n}" in the last two days' transcripts)`); continue; }
     if (!parseResult(t)) { console.log(`${n}: the return holds no figma-source result (an error?); not saved:\n${t.slice(0, 300)}`); continue; }
     writeFileSync(join(respDir, `${n}.json`), t);
     console.log(`saved ${rel(join(respDir, `${n}.json`))} (${t.length} bytes)`);
@@ -485,17 +485,17 @@ function merge() {
   if (existsSync(srcJson)) writeJson(srcJson, { route: 'mcp', read_at: newestRead, boards: summary.boards.length, calls: summary.calls });
   console.log(`${summary.boards.length} board(s) merged (${summary.boards.reduce((s: number, b: any) => s + b.nodes, 0)} nodes, ${screens.length} screens, ${arrows.length} arrows) from ${summary.calls.plan} plan and ${summary.calls.chunk} chunk call(s); out: ${rel(outDir)}`);
   for (const i of summary.incomplete) console.log(`INCOMPLETE ${i.board} ${i.name}: ${i.missing.length ? `missing ${i.missing.join(', ')}` : ''}${i.changed_since_plan.length ? ` changed since the plan (${i.changed_since_plan.join(', ')}): plan this board again` : ''}`);
-  // a Design board the casebook inventories but no plan covers was never read (REQ-080): name it, so a design check
+  // a Design board the spec agent v2 inventories but no plan covers was never read (REQ-080): name it, so a design check
   // never starts without it (design.ts stops on it too)
   if (role === 'design') {
     // a region board ("<parent>/<name>" with a box) is read when every planned board whose centre lies in it merged
-    // (2026-11-05: a page of loose frames the casebook cut into regions)
+    // (2026-11-05: a page of loose frames the spec agent v2 cut into regions)
     const inBox = (r: number[], x: number[]) => { const cx = x[0] + x[2] / 2, cy = x[1] + x[3] / 2; return cx >= r[0] && cx <= r[0] + r[2] && cy >= r[1] && cy <= r[1] + r[3]; };
     const inside = (r: number[]) => [...boards.values()].filter(x => x.box && inBox(r, x.box));
     const regionRead = (row: any[]) => String(row[0]).includes('/') && row.length >= 6 && (k => k.length > 0 && k.every(x => !summary.incomplete.some((i: any) => i.board === x.id)))(inside(row.slice(2, 6)));
     const unread = readdirSync(ex).filter(f => /^figma-inventory-.*\.json$/.test(f)).map(f => read(join(ex, f))).filter(d => d.file === file.fileKey)
       .flatMap(d => (d.boards ?? []).filter((b: any[]) => !boards.has(b[0]) && !regionRead(b)).map((b: any[]) => `${b[0]} ${b[1]}`));
-    for (const b of new Set(unread)) console.log(`NOT READ ${b}: the casebook inventories this Design board; plan it (calls plan design ${b.split(' ')[0]}), run its calls, merge again`);
+    for (const b of new Set(unread)) console.log(`NOT READ ${b}: the spec agent v2 inventories this Design board; plan it (calls plan design ${b.split(' ')[0]}), run its calls, merge again`);
     if (unread.length && !summary.incomplete.length) process.exit(11);
   }
   if (summary.incomplete.length) process.exit(10);

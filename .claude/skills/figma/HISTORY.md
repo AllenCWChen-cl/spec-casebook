@@ -43,7 +43,7 @@ this file, so it may name products, features, tickets and requests.
 | 2026-11-05 | Fewer calls: batch chunks, no hidden call without instances, covered shots | phd/scrollable-collage: a page of loose frames and labels asked for 302 calls |
 | 2026-11-11 | REST + one `use_figma` call is the default route | User. The 11 AI Mini Drama boards: 2 REST + 1 `use_figma` against 196 `use_figma` + 11 `get_screenshot`; all 11 fingerprints equal, `screens.json`, `arrows.json` and the design check's `compare.json` identical (`library/pdr/ai-mini-drama/comparisons/2026-11-11_figma-rest-prototype.md`, local) |
 | 2026-11-11 | A return cut by the host is refused on save | Ported from rdqe-spec-contract-agent (`lib/figma-returns.ts` cutByHost) |
-| 2026-11-12 | A changed board is rendered again even when the casebook keeps an image | batch-editing: the image predated the redraw |
+| 2026-11-12 | A changed board is rendered again even when the spec agent v2 keeps an image | batch-editing: the image predated the redraw |
 | 2026-11-12 | No render ever takes the name of an image with marks drawn over it | video-enhance: two boards lost their notes and arrows |
 | 2026-11-12 | Vectors whose join REST leaves out are sent by id | Walk positions drifted where the plugin and REST count hidden layers inside instances differently |
 | 2026-11-12 | A board Figma renders smaller goes to `get_screenshot` | AI Mini Drama `main flow`, 9909 pt, came back 8388 px |

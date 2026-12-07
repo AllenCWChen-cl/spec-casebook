@@ -12,7 +12,7 @@ import csv, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import logx
 
-REPO = "/Users/ethanhsu/Desktop/pdr-spec-casebook"
+REPO = "/Users/ethanhsu/Desktop/pdr-spec-agent-v2"
 ROOT = f"{REPO}/library/pdr/ai-mini-drama/ios"
 RUN = f"{ROOT}/runs/2026-10-22-p9-full"
 OUT = f"{ROOT}/ebugs/2026-10-27-p9"
@@ -554,7 +554,7 @@ def main():
     w = L.append
     w(f"# AI Mini Drama (iOS) — eBug drafts, run P9 (full table), PDR-I {V} build {B}")
     w("")
-    w(f"**Source:** pdr-spec-casebook run `library/pdr/ai-mini-drama/ios/runs/2026-10-22-p9-full/` — the {len(rows)} cases of draft `drafts/20261022-145212/draft.csv` (requirements.md there), run 2026-10-22 15:33 → 2026-10-23 10:00 on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} ({B}), {TR}, Developer Server, Pro+. Result: {tally.get('Pass', 0)} Pass, {tally.get('Fail', 0)} Fail, {tally.get('Blocked', 0)} Blocked. Off-case observations O-1…O-41: `runs/2026-10-22-p9-full/observations.md`. RD Note of {TR}: `runs/2026-10-22-p9-full/rd-note-TR261022-0031.txt`, mapped in `build-notes.md`. Spec set `specs/2026-10-21-2` (PM Spec 20261021, Design Spec + Figma 1016 frames).")
+    w(f"**Source:** pdr-spec-agent-v2 run `library/pdr/ai-mini-drama/ios/runs/2026-10-22-p9-full/` — the {len(rows)} cases of draft `drafts/20261022-145212/draft.csv` (requirements.md there), run 2026-10-22 15:33 → 2026-10-23 10:00 on {DEVICE[8:]} through Appium/WebDriverAgent, TestFlight build {V} ({B}), {TR}, Developer Server, Pro+. Result: {tally.get('Pass', 0)} Pass, {tally.get('Fail', 0)} Fail, {tally.get('Blocked', 0)} Blocked. Off-case observations O-1…O-41: `runs/2026-10-22-p9-full/observations.md`. RD Note of {TR}: `runs/2026-10-22-p9-full/rd-note-TR261022-0031.txt`, mapped in `build-notes.md`. Spec set `specs/2026-10-21-2` (PM Spec 20261021, Design Spec + Figma 1016 frames).")
     w("")
     filed = f"{OUT}/filed_bugcodes.json"
     if os.path.exists(filed):

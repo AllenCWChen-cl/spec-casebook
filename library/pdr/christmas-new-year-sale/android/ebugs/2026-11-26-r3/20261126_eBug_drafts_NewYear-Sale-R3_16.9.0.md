@@ -1,6 +1,6 @@
 # Christmas & New Year Sales (Android) — eBug drafts, round R3 (low-balance Not Enough Credit rows), PDR-A 16.9.0 build 2611251
 
-**Source:** pdr-spec-casebook run `library/pdr/christmas-new-year-sale/android/runs/2026-11-26-r3-lowbalance/` — round R3 of draft `drafts/20261120-165128` (table v2; the 10 low-balance Not Enough Credit rows, REQ-007, R3-a re-run REQ-008), 2026-11-26, on Samsung Galaxy A51 SM-A516B / Android 13 through Appium / UiAutomator2, build 16.9.0.2611251 updated on the phone by the user, Stage server, the campaign driven by the phone's system date (KF-003), acda.test9 signed in (Pro in R3-b; Free, balance 7, in the R3-a re-run), Image to Video Custom (Kling 4.0, 5 s) 70 credits. Tally: 9 Pass, 1 Fail, 0 Blocked.
+**Source:** pdr-spec-agent-v2 run `library/pdr/christmas-new-year-sale/android/runs/2026-11-26-r3-lowbalance/` — round R3 of draft `drafts/20261120-165128` (table v2; the 10 low-balance Not Enough Credit rows, REQ-007, R3-a re-run REQ-008), 2026-11-26, on Samsung Galaxy A51 SM-A516B / Android 13 through Appium / UiAutomator2, build 16.9.0.2611251 updated on the phone by the user, Stage server, the campaign driven by the phone's system date (KF-003), acda.test9 signed in (Pro in R3-b; Free, balance 7, in the R3-a re-run), Image to Video Custom (Kling 4.0, 5 s) 70 credits. Tally: 9 Pass, 1 Fail, 0 Blocked.
 
 **Status:** nothing filed, uploaded or commented. Fourth batch of this feature (R1, R1r, R2 filed: P0254–P0275, P0299–P0313). Dedupe: per OS, read-only (`dedupe.txt`).
 
