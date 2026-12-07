@@ -1,0 +1,233 @@
+2026-12-07T08:03:01.753Z status 
+2026-12-07T08:03:06.545Z restart R5CXA1FBTFJ
+2026-12-07T08:03:14.794Z build 
+2026-12-07T08:03:15.266Z logcat start
+2026-12-07T08:03:15.593Z launch --lang en-US
+2026-12-07T08:03:16.989Z shot start-launcher
+2026-12-07T08:03:23.970Z home 
+2026-12-07T08:03:24.217Z launch --lang en-US
+2026-12-07T08:03:25.609Z do wait 6 ;; ?id cancel_button ;; wait 2 ;; shot start-launcher
+2026-12-07T08:03:25.610Z wait 6
+2026-12-07T08:03:31.705Z id cancel_button
+2026-12-07T08:03:32.262Z wait 2
+2026-12-07T08:03:34.308Z shot start-launcher
+2026-12-07T08:03:39.152Z do lbl Mine ;; wait 3 ;; shot start-mine ;; texts
+2026-12-07T08:03:39.154Z lbl Mine
+2026-12-07T08:03:39.909Z wait 3
+2026-12-07T08:03:42.960Z shot start-mine
+2026-12-07T08:03:43.480Z texts 
+2026-12-07T08:03:53.185Z do lbl Home ;; wait 2 ;; lbl Mine ;; wait 3 ;; texts
+2026-12-07T08:03:53.186Z lbl Home
+2026-12-07T08:03:53.805Z wait 2
+2026-12-07T08:03:55.851Z lbl Mine
+2026-12-07T08:03:56.651Z wait 3
+2026-12-07T08:03:59.693Z texts 
+2026-12-07T08:04:05.888Z case TC-057
+2026-12-07T08:04:06.018Z do lbl Home ;; wait 2
+2026-12-07T08:04:06.019Z lbl Home
+2026-12-07T08:04:06.733Z wait 2
+2026-12-07T08:04:08.933Z do library/pdr/reel-creator-opus/android/recipes/open-add-media.steps
+2026-12-07T08:04:08.934Z id cancel_button
+2026-12-07T08:04:09.491Z wait 2
+2026-12-07T08:04:11.548Z lbl Cinematic Reel Creator
+2026-12-07T08:04:12.161Z wait 5
+2026-12-07T08:04:17.205Z tap 214 650
+2026-12-07T08:04:17.375Z wait 4
+2026-12-07T08:04:21.394Z expect Paper Play
+2026-12-07T08:04:21.634Z id tv_use
+2026-12-07T08:04:21.938Z wait 4
+2026-12-07T08:04:25.985Z expect Select photos & videos
+2026-12-07T08:04:26.588Z do library/pdr/reel-creator-opus/android/recipes/pick-4clips-6photos.steps
+2026-12-07T08:04:26.590Z id video_switch
+2026-12-07T08:04:27.024Z wait 2
+2026-12-07T08:04:29.070Z fingerdrag 540 1500 540 800
+2026-12-07T08:04:30.088Z wait 2
+2026-12-07T08:04:32.138Z tap 540 1160
+2026-12-07T08:04:33.029Z tap 880 1160
+2026-12-07T08:04:33.692Z tap 200 1500
+2026-12-07T08:04:34.294Z tap 540 1500
+2026-12-07T08:04:34.947Z id photo_switch
+2026-12-07T08:04:35.337Z wait 2
+2026-12-07T08:04:37.391Z tap 200 760
+2026-12-07T08:04:38.184Z tap 540 760
+2026-12-07T08:04:38.860Z tap 880 760
+2026-12-07T08:04:39.443Z tap 200 1100
+2026-12-07T08:04:40.058Z tap 540 1100
+2026-12-07T08:04:40.752Z tap 880 1100
+2026-12-07T08:04:41.409Z expect 10/40 files · Video 00:20
+2026-12-07T08:04:43.059Z shot TC-057-addmedia
+2026-12-07T08:04:50.638Z do lbl Next ;; wait 4 ;; shot TC-057-preview ;; els
+2026-12-07T08:04:50.640Z lbl Next
+2026-12-07T08:04:51.324Z wait 4
+2026-12-07T08:04:55.345Z shot TC-057-preview
+2026-12-07T08:04:55.944Z els 
+2026-12-07T08:05:01.113Z do id iv_back ;; wait 3 ;; id video_switch ;; wait 3 ;; shot TC-057-videotab
+2026-12-07T08:05:01.114Z id iv_back
+2026-12-07T08:05:01.442Z wait 3
+2026-12-07T08:05:04.477Z id video_switch
+2026-12-07T08:05:04.946Z wait 3
+2026-12-07T08:05:07.987Z shot TC-057-videotab
+2026-12-07T08:05:12.542Z do fingerdrag 540 1900 540 700 ;; wait 2 ;; shot TC-057-videotab2
+2026-12-07T08:05:12.543Z fingerdrag 540 1900 540 700
+2026-12-07T08:05:13.621Z wait 2
+2026-12-07T08:05:15.718Z shot TC-057-videotab2
+2026-12-07T08:05:21.733Z do tap 200 1390 ;; tap 540 1390 ;; tap 880 1390 ;; tap 540 1730 ;; id photo_switch 
+2026-12-07T08:05:21.735Z tap 200 1390
+2026-12-07T08:05:22.554Z tap 540 1390
+2026-12-07T08:05:23.162Z tap 880 1390
+2026-12-07T08:05:23.781Z tap 540 1730
+2026-12-07T08:05:24.364Z id photo_switch
+2026-12-07T08:05:24.707Z wait 2
+2026-12-07T08:05:26.744Z tap 200 760
+2026-12-07T08:05:27.439Z tap 540 760
+2026-12-07T08:05:27.985Z tap 880 760
+2026-12-07T08:05:28.603Z tap 200 1100
+2026-12-07T08:05:29.232Z tap 540 1100
+2026-12-07T08:05:29.819Z tap 880 1100
+2026-12-07T08:05:30.459Z expect 10/40 files · Video 00:20
+2026-12-07T08:05:30.966Z lbl Next
+2026-12-07T08:05:31.471Z wait 4
+2026-12-07T08:05:35.496Z shot TC-057-preview
+2026-12-07T08:05:36.108Z texts 
+2026-12-07T08:05:40.304Z id reelCreatorPreviewGenerateButton
+2026-12-07T08:05:41.014Z shot TC-057-after-generate-1
+2026-12-07T08:05:41.848Z do wait 3 ;; shot TC-057-after-generate-2 ;; texts
+2026-12-07T08:05:41.849Z wait 3
+2026-12-07T08:05:44.932Z shot TC-057-after-generate-2
+2026-12-07T08:05:45.542Z texts 
+2026-12-07T08:05:58.220Z id reelCreatorPreviewGenerateButton
+2026-12-07T08:06:21.609Z run-log gate generate fail
+2026-12-07T08:06:21.763Z case TC-073
+2026-12-07T08:06:21.893Z do id iv_history ;; wait 4 ;; shot TC-073-recent-task ;; els
+2026-12-07T08:06:21.895Z id iv_history
+2026-12-07T08:06:22.317Z wait 4
+2026-12-07T08:06:26.362Z shot TC-073-recent-task
+2026-12-07T08:06:27.003Z els 
+2026-12-07T08:06:34.841Z els 
+2026-12-07T08:06:35.252Z do lbl Select ;; wait 2 ;; shot TC-073-select-mode ;; els
+2026-12-07T08:06:35.253Z lbl Select
+2026-12-07T08:06:35.766Z wait 2
+2026-12-07T08:06:37.817Z shot TC-073-select-mode
+2026-12-07T08:06:38.434Z els 
+2026-12-07T08:06:42.862Z do tap 540 570 ;; wait 1 ;; shot TC-073-one-selected ;; els task_check_box ;; els b
+2026-12-07T08:06:42.864Z tap 540 570
+2026-12-07T08:06:43.223Z wait 1
+2026-12-07T08:06:44.260Z shot TC-073-one-selected
+2026-12-07T08:06:44.874Z els task_check_box
+2026-12-07T08:06:45.273Z els btn_delete
+2026-12-07T08:06:45.678Z id btnCancelMultiselect
+2026-12-07T08:06:46.116Z wait 2
+2026-12-07T08:06:48.162Z shot TC-073-after-cancel
+2026-12-07T08:06:48.779Z texts 
+2026-12-07T08:06:52.300Z do id btnHome ;; wait 4 ;; shot TC-073-after-home ;; texts
+2026-12-07T08:06:52.303Z id btnHome
+2026-12-07T08:06:52.743Z wait 4
+2026-12-07T08:06:56.766Z shot TC-073-after-home
+2026-12-07T08:06:57.919Z texts 
+2026-12-07T08:07:09.912Z run-log set TC-073 Pass
+2026-12-07T08:07:10.041Z case TC-072
+2026-12-07T08:07:10.171Z do lbl Cinematic Reel Creator ;; wait 5 ;; shot TC-072-rc-home ;; id iv_history ;; 
+2026-12-07T08:07:10.173Z lbl Cinematic Reel Creator
+2026-12-07T08:07:10.824Z wait 5
+2026-12-07T08:07:15.863Z shot TC-072-rc-home
+2026-12-07T08:07:17.128Z id iv_history
+2026-12-07T08:07:17.380Z wait 4
+2026-12-07T08:07:21.429Z expect Travel Recap 05
+2026-12-07T08:07:21.800Z tap 916 670
+2026-12-07T08:07:22.250Z wait 6
+2026-12-07T08:07:28.289Z shot TC-072-result
+2026-12-07T08:07:29.070Z els 
+2026-12-07T08:07:35.765Z run-log set TC-072 Pass
+2026-12-07T08:07:35.896Z case TC-082
+2026-12-07T08:07:36.026Z do id iv_back ;; wait 3 ;; shot TC-082-after-back ;; texts
+2026-12-07T08:07:36.027Z id iv_back
+2026-12-07T08:07:36.456Z wait 3
+2026-12-07T08:07:39.513Z shot TC-082-after-back
+2026-12-07T08:07:40.144Z texts 
+2026-12-07T08:07:40.513Z do id btnBack ;; wait 3 ;; shot TC-082-recent-task-back ;; texts
+2026-12-07T08:07:40.514Z id btnBack
+2026-12-07T08:07:40.974Z wait 3
+2026-12-07T08:07:44.010Z shot TC-082-recent-task-back
+2026-12-07T08:07:45.321Z texts 
+2026-12-07T08:08:11.985Z run-log set TC-082 Pass
+2026-12-07T08:08:12.135Z shot rc-home
+2026-12-07T08:08:18.651Z do fingerdrag 540 1900 540 500 ;; wait 2 ;; shot rc-home-2 ;; texts
+2026-12-07T08:08:18.653Z fingerdrag 540 1900 540 500
+2026-12-07T08:08:19.715Z wait 2
+2026-12-07T08:08:21.806Z shot rc-home-2
+2026-12-07T08:08:23.118Z texts 
+2026-12-07T08:08:29.232Z case TC-066
+2026-12-07T08:08:29.363Z do tap 214 1680 ;; wait 4 ;; texts ;; id tv_use ;; wait 4 ;; shot O1-transition-add
+2026-12-07T08:08:29.364Z tap 214 1680
+2026-12-07T08:08:29.573Z wait 4
+2026-12-07T08:08:33.598Z texts 
+2026-12-07T08:08:33.778Z id tv_use
+2026-12-07T08:08:34.092Z wait 4
+2026-12-07T08:08:38.143Z shot O1-transition-addmedia
+2026-12-07T08:08:38.699Z texts 
+2026-12-07T08:08:44.295Z do id iv_back ;; wait 3 ;; texts ;; fingerdrag 540 1900 540 400 ;; wait 3 ;; texts 
+2026-12-07T08:08:44.296Z id iv_back
+2026-12-07T08:08:49.701Z do id top_toolbar_back ;; wait 3 ;; texts ;; fingerdrag 540 1900 540 400 ;; wait 3 
+2026-12-07T08:08:49.702Z id top_toolbar_back
+2026-12-07T08:08:50.146Z wait 3
+2026-12-07T08:08:53.165Z texts 
+2026-12-07T08:08:53.347Z fingerdrag 540 1900 540 400
+2026-12-07T08:08:54.410Z wait 3
+2026-12-07T08:08:57.431Z texts 
+2026-12-07T08:08:57.592Z fingerdrag 540 1900 540 400
+2026-12-07T08:08:58.446Z wait 3
+2026-12-07T08:09:01.463Z texts 
+2026-12-07T08:09:01.649Z fingerdrag 540 1900 540 400
+2026-12-07T08:09:02.616Z wait 3
+2026-12-07T08:09:05.637Z texts 
+2026-12-07T08:09:10.727Z do id tv_use ;; wait 4 ;; tap 200 760 ;; tap 540 760 ;; tap 880 760 ;; wait 1 ;; sh
+2026-12-07T08:09:10.728Z id tv_use
+2026-12-07T08:09:11.035Z wait 4
+2026-12-07T08:09:15.072Z tap 200 760
+2026-12-07T08:09:15.853Z tap 540 760
+2026-12-07T08:09:16.515Z tap 880 760
+2026-12-07T08:09:17.200Z wait 1
+2026-12-07T08:09:18.229Z shot O1-travel-recap-picked
+2026-12-07T08:09:18.762Z texts 
+2026-12-07T08:09:22.574Z do lbl Next ;; wait 5 ;; shot O1-travel-recap-preview ;; els
+2026-12-07T08:09:22.576Z lbl Next
+2026-12-07T08:09:22.937Z wait 5
+2026-12-07T08:09:27.958Z shot O1-travel-recap-preview
+2026-12-07T08:09:28.485Z els 
+2026-12-07T08:09:33.257Z do id reelCreatorPreviewGenerateButton ;; wait 4 ;; shot O1-travel-recap-after-gene
+2026-12-07T08:09:33.258Z id reelCreatorPreviewGenerateButton
+2026-12-07T08:09:33.878Z wait 4
+2026-12-07T08:09:37.896Z shot O1-travel-recap-after-generate
+2026-12-07T08:09:39.141Z els 
+2026-12-07T08:09:44.433Z do id btnCancel ;; wait 4 ;; shot O1-after-iap-back ;; els
+2026-12-07T08:09:44.435Z id btnCancel
+2026-12-07T08:09:44.857Z wait 4
+2026-12-07T08:09:48.881Z shot O1-after-iap-back
+2026-12-07T08:09:49.443Z els 
+2026-12-07T08:10:25.691Z do id iv_back ;; wait 2 ;; id top_toolbar_back ;; wait 2 ;; back ;; wait 2 ;; back 
+2026-12-07T08:10:25.693Z id iv_back
+2026-12-07T08:10:26.019Z wait 2
+2026-12-07T08:10:28.066Z id top_toolbar_back
+2026-12-07T08:10:28.499Z wait 2
+2026-12-07T08:10:30.520Z back 
+2026-12-07T08:10:30.717Z wait 2
+2026-12-07T08:10:32.749Z back 
+2026-12-07T08:10:32.824Z wait 3
+2026-12-07T08:10:35.868Z texts 
+2026-12-07T08:10:36.481Z do lbl Mine ;; wait 3 ;; shot end-mine ;; texts ;; lbl Home ;; wait 2 ;; shot end-l
+2026-12-07T08:10:36.483Z lbl Mine
+2026-12-07T08:10:37.389Z wait 3
+2026-12-07T08:10:40.426Z shot end-mine
+2026-12-07T08:10:40.957Z texts 
+2026-12-07T08:10:41.306Z lbl Home
+2026-12-07T08:10:41.872Z wait 2
+2026-12-07T08:10:43.916Z shot end-launcher
+2026-12-07T08:11:11.937Z pull-logs RQ-a
+2026-12-07T08:11:44.576Z run-log set TC-057 Fail
+2026-12-07T08:11:44.696Z run-log set TC-067 Blocked
+2026-12-07T08:11:44.812Z run-log set TC-137 Blocked
+2026-12-07T08:11:44.927Z run-log set TC-074 Blocked
+2026-12-07T08:11:45.045Z run-log set TC-064 Blocked
+2026-12-07T08:11:45.160Z run-log set TC-066 Blocked
+2026-12-07T08:11:45.274Z run-log set TC-136 Blocked
+2026-12-07T08:12:33.356Z logcat stop

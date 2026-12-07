@@ -142,10 +142,10 @@
     "note": "Determined part: every editor entry reads 「Reel Creator」, opens the Reel Creator Home directly, brings nothing in, and ‹ returns to the unchanged editor (TC-086 – TC-094). Filed part: on the Photo and PIP Photo toolbars Reel Creator is a first-layer button after 「Split」, not under 「Effects」 (TC-089, TC-092): open with PM as DRA262612P0088."
   },
   "Q-22": {
-    "state": "not-reached",
-    "by": "R1 (2026-12-04-r1-full, 17.0.0.2612041)",
+    "state": "determined",
+    "by": "Figma read (figma-design, 2026-12-07)",
     "at": "2026-12-07",
-    "note": "A Figma reading question, not a device one: the three Guideline pages are to be read before the design check, which has not run."
+    "note": "The three Guideline pages were read whole through figma-design: Dropdown 15340:11, Media Room 15254:861, Card/RecentTask 14619:577 (specs/2026-12-04/extracted/guideline-pages-call-1.json, -call-2.json, guideline-pages-notes.md), one read shared with pdr/reel-creator-opus. Nothing contradicts R-066, R-067, R-042, R-043, R-078, R-081, R-082 or TC-047, TC-048, TC-028, TC-034, TC-062, TC-065, TC-066. The Thumb page draws the order number (Design side of Q-8) and a new photo unsupported state (the state TC-034 looks for). The pages add look rules for the design check (menu widths 160 / 200 pt, max height 264 pt, long labels wrap, blue frame while open; failed card with ⚠ 「Error」, moderation card blurred with a crossed-out eye, progress bar, no model line; no length on photo thumbnails). Left for the next draft, not open: placing those rules, updating links.json and TC-065’s 「(not opened, Q-22)」 note. Q-11 is not answered by these pages."
   },
   "Q-23": {
     "state": "determined",

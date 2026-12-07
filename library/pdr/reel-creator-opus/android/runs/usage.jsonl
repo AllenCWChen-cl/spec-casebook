@@ -4,3 +4,5 @@
 {"at":"2026-12-04T10:30:44.403Z","fiveHourPct":41,"fiveHourResetsAt":"2026-12-04T11:00:00.779Z","weeklyPct":89,"weeklyResetsAt":"2026-12-05T15:00:00.779Z","proMultiplier":6.25,"note":"R1-c end / R1-d start"}
 {"at":"2026-12-04T10:43:46.938Z","fiveHourPct":43,"fiveHourResetsAt":"2026-12-04T11:00:00.169Z","weeklyPct":89,"weeklyResetsAt":"2026-12-05T15:00:00.169Z","proMultiplier":6.25,"note":"R1-d end / R1-e start"}
 {"at":"2026-12-04T11:05:19.412Z","fiveHourPct":1,"fiveHourResetsAt":"2026-12-04T16:00:00.646Z","weeklyPct":90,"weeklyResetsAt":"2026-12-05T15:00:00.646Z","proMultiplier":6.25,"note":"R1-e end / R1-f start"}
+{"at":"2026-12-07T08:01:55.356Z","fiveHourPct":28,"fiveHourResetsAt":"2026-12-07T11:10:00.112Z","weeklyPct":10,"weeklyResetsAt":"2026-12-12T15:00:00.112Z","proMultiplier":6.25,"note":"question recheck start"}
+{"at":"2026-12-07T08:13:02.920Z","fiveHourPct":null,"fiveHourResetsAt":null,"weeklyPct":null,"weeklyResetsAt":null,"proMultiplier":6.25,"note":"question recheck end (approximate: not re-read)"}

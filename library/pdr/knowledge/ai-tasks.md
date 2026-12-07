@@ -391,3 +391,11 @@ the selected clip (max 10 s); results go to the task list, My Artwork and the ga
 The app polls the story's status every 0.5 s; the server answered HTTP 429 `TooManyRequests` and the app logged
 `StoryTellingRepository: executeMyCreationWorkflow: polling failed`, though FCM said the story was almost ready. The card
 offers only 「View Details」 › 「Need Help?」 and Delete, and the 25 credits were never returned (a candidate eBug).
+
+## KP-191 Reel Creator's home icon leaves for the Launcher
+- kind: fact · platform: android · use: analysis, run · tags: reel-creator, recent-task, navigation, home · authority: observed
+- source: Reel Creator Opus Android run 2026-12-07-recheck-questions O-2 (beside TC-073); Reel Creator AI Transition Android run 2026-12-04-r1-full TC-068 (same result) · verified: 17.0.0 build 2612041 (2026-12-07)
+
+The home icon on Reel Creator's Recent Task page opens the PowerDirector Launcher Home, not the Reel Creator Home, and
+the files picked on the preview page are dropped (as the other tools' task lists do, KP-115). The result page has a
+second home icon (`iv_home`), not yet tapped.

@@ -1,0 +1,13 @@
+{
+  "phases": [
+    {
+      "id": "RQ",
+      "name": "Recheck: open questions Q-6, Q-18, Q-23 (17.0.0 2612041, Samsung SM-A5560)",
+      "round": true,
+      "origin": { "TC-057": "R1", "TC-067": "R1", "TC-137": "R1", "TC-074": "R1", "TC-072": "R1", "TC-082": "R1", "TC-073": "R1", "TC-064": "R1", "TC-066": "R1", "TC-136": "R1" },
+      "segments": [
+        { "id": "RQ-a", "name": "Generate gate, Recent Task, completion notice, result page, too few credits", "cases": ["TC-057", "TC-067", "TC-137", "TC-074", "TC-072", "TC-082", "TC-073", "TC-064", "TC-066", "TC-136"] }
+      ]
+    }
+  ]
+}

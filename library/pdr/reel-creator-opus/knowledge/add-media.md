@@ -38,10 +38,12 @@ The preview page reads 「Generate ◆70」 on every template; the credit featur
 
 ## KF-006 Add Media's grid moves after each tab switch and pick
 - kind: quirk · platform: android · use: run · tags: add-media, scroll, automation
-- source: Reel Creator Opus Android run 2026-12-04-r1-full O-5 · verified: 17.0.0 build 2612041 (2026-12-04)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full O-5; run 2026-12-07-recheck-questions O-3 (inbox I-067) · verified: 17.0.0 build 2612041 (2026-12-07)
 
 The Video and Photo type tabs open scrolled to the top on every switch, and the bottom panel scrolls to its last item
-after each pick: re-read the grid before the next tap rather than reuse positions.
+after each pick: re-read the grid before the next tap rather than reuse positions. The gallery also gains files
+between runs (2026-12-07: three new 00:06 clips head the Video tab), so `recipes/pick-4clips-6photos.steps` picked
+the wrong clips: re-read its positions before reuse.
 
 ## KF-007 The preview page's ✕ is hit only at its lower left
 - kind: quirk · platform: android · use: run · tags: preview, delete, tap-target, automation

@@ -37,6 +37,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Tables and analysis | Compare the spec agent v2 with another tool's cases (on request only) | `spec-agent-v2` | `table` |
 | Runs on a phone | Run a table on an Android phone, phase by phase, with logs, credits and screenshots per case | `spec-agent-v2` (run) | `run-android` |
 | Runs on a phone | Run a table on the QA iPhone | `spec-agent-v2` (run) | `run-ios` |
+| Runs on a phone | Recheck the open questions a run left not reached (only their rows; a Figma reading question is read in Figma) | `spec-agent-v2` (run) | `run-android` / `run-ios` |
 | Runs on a phone | MUI phase: translations and truncation per language | `spec-agent-v2` (MUI) | `mui` |
 | Bugs, verifies and reports | Draft eBugs from a run's failures and show them on a review page | `ebug-draft-generator` | `ebugs` |
 | Bugs, verifies and reports | Dedupe, format-check and file the reviewed eBugs on a TR | `ebug-tr-filer` | `ebugs` |
@@ -71,7 +72,9 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   seat size (Settings page) is asked once for usage estimates.
 - Stays yours: sign-ins that need a password, anything the run marks BLOCKER.
 - Makes: a run folder with `results.csv`, screenshots, logs and a report; the Progress and Results pages.
-- Say: "Run the <feature> Android table on the phone."
+- Say: "Run the <feature> Android table on the phone." To recheck only what a run left open: "Do a run to check the
+  open questions for <feature>." (the rows of the not-reached questions; the step that blocked them is tried first,
+  and a question still blocked stays not reached with what was narrowed).
 
 **MUI phase** (`spec-agent-v2`, MUI)
 - Bring: the languages implemented and the translation sheet (else the run lists doubtful translations for you).

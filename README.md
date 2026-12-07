@@ -452,6 +452,7 @@ of the repo.
 | Answer open questions | "Q-12: use the newer one" (answers become ledger entries and row changes) |
 | Run a table | "Run the AI Mini Drama Android table on the phone, phase by phase" |
 | Continue a run | "Continue the run" (resumes from the last checkpoint) |
+| Recheck the open questions | "Do a run to check the open questions for …" (only the rows of the questions a run left not reached) |
 | Draft and file eBugs | "Draft the eBugs for P23", then sign off on the review page and "file them" |
 | Verify bugs and write a QR | `/qa-report <TR>` |
 | Convert a table to AT | "Convert Video Enhance Android to AT, P1" |
@@ -502,6 +503,10 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
   design captures.
 - Everything stays in the run's folder: `results.csv`, `run-state.md`, `observations.md`, `report.md`, screenshots,
   logs and ledger reads. Only the newest run keeps its media on disk; older runs' media goes to the Trash.
+- **Rechecking open questions.** A question a run left *not reached* (`question-status.json`) can be rechecked on
+  its own: a small run folder with only the rows that observe it, the blocking step tried first (its gate), then each
+  question marked determined, to be filed or still not reached with what was narrowed. A question about a Figma page
+  that was never read is settled by reading that page, not on the phone.
 
 ### Filing eBugs
 
@@ -708,28 +713,32 @@ Using `library/pdr/ai-mini-drama/` (`<p>` is a platform folder: `ios/`, `android
 
 ## Features in this repository
 
-As of 2026-12-03 (case counts of the approved tables). `node scripts/status.ts` and the Dashboard always show the
+As of 2026-12-07 (case counts of the approved tables). `node scripts/status.ts` and the Dashboard always show the
 current list.
 
 **PowerDirector (`pdr`)**
 
 | Feature | iOS | Android |
 | --- | --- | --- |
-| `ai-mini-drama` | v19 · 462 | v14 · 532 |
-| `aigc-watermark` | v8 · 331 | v9 · 360 |
-| `christmas-new-year-sale` | | v3 · 203 |
-| `cinematic-reel-recommendation` | v4 · 68 | v5 · 99 |
-| `recent-task-model-info` | v6 · 151 | v6 · 155 |
-| `video-enhance` | v12 · 259 | v16 · 273 |
+| `ai-mini-drama` | v20 · 462 | v15 · 532 |
+| `aigc-watermark` | v8 · 331 | v10 · 360 |
+| `christmas-new-year-sale` | v1 · 211 | v3 · 203 |
+| `cinematic-reel-recommendation` | v4 · 68 | v6 · 99 |
+| `recent-task-model-info` | v6 · 151 | v7 · 155 |
+| `reel-creator-ai-transition` | v1 · 120 | v1 · 135 |
+| `reel-creator-opus` | v1 · 124 | v1 · 139 |
+| `video-enhance` | v13 · 259 | v17 · 273 |
 
 **PhotoDirector (`phd`)**
 
 | Feature | iOS | Android |
 | --- | --- | --- |
 | `ai-background` | v5 · 49 | v5 · 59 |
+| `ai-creative-studio-inspiration` | | v1 · 26 |
 | `ai-hair-color-custom` | | v5 · 87 |
-| `ai-replace-ref-image-ux` | | v1 · 10 |
-| `batch-editing` | v3 · 125 | v10 · 177 |
+| `ai-replace-ref-image-ux` | | v2 · 10 |
+| `batch-editing` | v3 · 125 | v15 · 176 |
+| `batch-editing-phase2` | | v2 · 100 |
 | `creative-reel` | | v4 · 150 |
 | `cutout` | | v2 · 51 |
 | `feature-room-no-title` | | v1 · 11 |
@@ -738,7 +747,8 @@ current list.
 | `i2v-reuse` | v2 · 47 | v3 · 50 |
 | `my-ai-artwork-category-list` | | v4 · 32 |
 | `scrollable-collage` | v3 · 151 | v3 · 164 |
-| `swipe-collage` | | v5 · 187 |
+| `swipe-collage` | | v6 · 194 |
+| `swipe-collage-custom` | | v3 · 79 |
 | `xmas-ny-sale` | | v1 · 61 |
 
 ## Skills
