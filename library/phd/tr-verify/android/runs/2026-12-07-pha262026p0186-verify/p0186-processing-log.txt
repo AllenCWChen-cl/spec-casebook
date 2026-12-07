@@ -1,0 +1,141 @@
+2026-12-07 14:30:47.030  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1387 ms, w=1706, h=2560
+2026-12-07 14:31:05.915  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1213 ms, w=1706, h=2560
+2026-12-07 14:31:14.902  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1170 ms, w=1706, h=2560
+2026-12-07 14:31:23.703  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1148 ms, w=1706, h=2560
+2026-12-07 14:31:32.620  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1164 ms, w=1706, h=2560
+2026-12-07 14:31:41.274  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1218 ms, w=1706, h=2560
+2026-12-07 14:31:50.692  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1164 ms, w=1706, h=2560
+2026-12-07 14:32:00.199  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1178 ms, w=1706, h=2560
+2026-12-07 14:32:08.892  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1159 ms, w=1706, h=2560
+2026-12-07 14:32:17.691  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1163 ms, w=1706, h=2560
+2026-12-07 14:32:26.798  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1160 ms, w=1706, h=2560
+2026-12-07 14:32:36.171  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1155 ms, w=1706, h=2560
+2026-12-07 14:32:45.199  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1211 ms, w=1706, h=2560
+2026-12-07 14:32:56.184  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1172 ms, w=1706, h=2560
+2026-12-07 14:33:05.911  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1147 ms, w=1706, h=2560
+2026-12-07 14:33:16.361  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1136 ms, w=1706, h=2560
+2026-12-07 14:33:25.507  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1202 ms, w=1706, h=2560
+2026-12-07 14:33:35.019  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1189 ms, w=1706, h=2560
+2026-12-07 14:33:43.859  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1188 ms, w=1706, h=2560
+2026-12-07 14:33:52.526  4852  5879 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1180 ms, w=1706, h=2560
+2026-12-07 14:35:30.894  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 7300 ms, w = 1279, h = 1920
+2026-12-07 14:35:47.984  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 8589 ms, w = 1279, h = 1920
+2026-12-07 14:36:06.942  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11339 ms, w = 1279, h = 1920
+2026-12-07 14:36:25.722  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11286 ms, w = 1279, h = 1920
+2026-12-07 14:36:44.380  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11357 ms, w = 1279, h = 1920
+2026-12-07 14:37:03.262  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11464 ms, w = 1279, h = 1920
+2026-12-07 14:37:22.642  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11412 ms, w = 1279, h = 1920
+2026-12-07 14:37:41.334  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11497 ms, w = 1279, h = 1920
+2026-12-07 14:38:00.000  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11460 ms, w = 1279, h = 1920
+2026-12-07 14:38:18.769  7237  7892 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11958 ms, w = 1279, h = 1920
+2026-12-07 14:39:38.781  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 7604 ms, w = 1279, h = 1920
+2026-12-07 14:39:59.698  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 9500 ms, w = 1279, h = 1920
+2026-12-07 14:40:25.354  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11522 ms, w = 1279, h = 1920
+2026-12-07 14:40:46.464  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11493 ms, w = 1279, h = 1920
+2026-12-07 14:41:07.133  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11495 ms, w = 1279, h = 1920
+2026-12-07 14:41:28.187  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 12379 ms, w = 1279, h = 1920
+2026-12-07 14:41:49.589  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 12480 ms, w = 1279, h = 1920
+2026-12-07 14:42:10.638  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:42:10.639  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:42:10.639  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 12948 ms, w = 1279, h = 1920
+2026-12-07 14:42:30.960  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:42:30.960  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:42:30.960  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 12751 ms, w = 1279, h = 1920
+2026-12-07 14:42:52.454  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:42:52.455  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:42:52.455  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 13609 ms, w = 1279, h = 1920
+2026-12-07 14:43:14.045  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:43:14.045  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:43:14.045  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 12935 ms, w = 1279, h = 1920
+2026-12-07 14:43:35.038  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:43:35.038  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:43:35.038  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 12750 ms, w = 1279, h = 1920
+2026-12-07 14:44:04.398  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:44:04.398  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:44:04.398  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 4140 ms, w = 1279, h = 1920
+2026-12-07 14:44:13.921  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:44:13.921  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:44:13.921  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 2254 ms, w = 1279, h = 1920
+2026-12-07 14:44:23.877  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:44:23.877  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:44:23.877  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 3119 ms, w = 1279, h = 1920
+2026-12-07 14:44:35.396  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:44:35.397  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:44:35.397  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 4266 ms, w = 1279, h = 1920
+2026-12-07 14:44:44.769  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:44:44.769  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:44:44.769  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 2088 ms, w = 1279, h = 1920
+2026-12-07 14:44:55.929  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:44:55.929  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:44:55.929  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 3043 ms, w = 1279, h = 1920
+2026-12-07 14:45:08.168  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:45:08.168  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:45:08.169  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 4306 ms, w = 1279, h = 1920
+2026-12-07 14:45:19.896  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:45:19.897  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:45:19.897  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 2080 ms, w = 1279, h = 1920
+2026-12-07 14:45:30.518  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:45:30.518  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:45:30.518  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 3323 ms, w = 1279, h = 1920
+2026-12-07 14:45:41.801  9584 10119 D NativeDump: doApplyImageDenoise() cancel 
+2026-12-07 14:45:41.801  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : Canceled
+2026-12-07 14:45:41.801  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:false 4269 ms, w = 1279, h = 1920
+2026-12-07 14:46:08.172  9584 10119 D ClairAIDetectHelper: getImageDenoiseBuffer : isSuccess:true 11441 ms, w = 1279, h = 1920
+2026-12-07 14:47:21.752 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1501 ms, w=1706, h=2560
+2026-12-07 14:47:29.982 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:47:29.982 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:47:29.982 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 887 ms, w=1706, h=2560
+2026-12-07 14:47:38.927 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:47:38.927 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:47:38.927 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 980 ms, w=1706, h=2560
+2026-12-07 14:47:47.680 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:47:47.680 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:47:47.680 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 456 ms, w=1706, h=2560
+2026-12-07 14:47:56.143 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:47:56.143 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:47:56.143 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 621 ms, w=1706, h=2560
+2026-12-07 14:48:04.213 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:48:04.213 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:48:04.214 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 808 ms, w=1706, h=2560
+2026-12-07 14:48:13.826 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:48:13.826 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:48:13.826 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 1094 ms, w=1706, h=2560
+2026-12-07 14:48:21.521 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:48:21.521 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:48:21.521 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 462 ms, w=1706, h=2560
+2026-12-07 14:48:30.137 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:48:30.137 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:48:30.137 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 619 ms, w=1706, h=2560
+2026-12-07 14:48:39.427 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:48:39.427 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:48:39.427 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 806 ms, w=1706, h=2560
+2026-12-07 14:48:48.981 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:48:48.981 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:48:48.982 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 979 ms, w=1706, h=2560
+2026-12-07 14:48:58.653 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:48:58.653 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:48:58.653 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 453 ms, w=1706, h=2560
+2026-12-07 14:49:08.542 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:49:08.542 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:49:08.542 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 627 ms, w=1706, h=2560
+2026-12-07 14:49:17.537 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:49:17.537 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:49:17.537 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 820 ms, w=1706, h=2560
+2026-12-07 14:49:26.085 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1178 ms, w=1706, h=2560
+2026-12-07 14:49:34.236 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:49:34.236 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:49:34.236 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 462 ms, w=1706, h=2560
+2026-12-07 14:49:42.097 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:49:42.097 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:49:42.097 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 629 ms, w=1706, h=2560
+2026-12-07 14:49:50.073 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:49:50.073 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:49:50.073 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 806 ms, w=1706, h=2560
+2026-12-07 14:49:58.437 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:49:58.437 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:49:58.437 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 985 ms, w=1706, h=2560
+2026-12-07 14:50:06.496 12701 13267 D NativeDump: doApplyImageDeblur() cancel 
+2026-12-07 14:50:06.496 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : Canceled
+2026-12-07 14:50:06.496 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:false 449 ms, w=1706, h=2560
+2026-12-07 14:50:23.768 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1403 ms, w=1706, h=2560
+2026-12-07 14:50:32.672 12701 13267 D ClairAIDetectHelper: getImageDeblurBuffer : isSuccess:true 1184 ms, w=1706, h=2560

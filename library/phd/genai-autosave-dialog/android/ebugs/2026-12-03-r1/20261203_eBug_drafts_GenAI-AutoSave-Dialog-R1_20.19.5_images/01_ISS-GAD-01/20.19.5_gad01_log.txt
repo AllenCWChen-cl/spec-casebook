@@ -1,0 +1,5 @@
+12-03 15:16:07.232 24587 24893 I [PHD-A][Mixpanel]: GenAI_Feature_Generate:{"subscription_plan":"paid","feature":"ai_headshot","is_customize":"FALSE","from":"AIPhoto","style":"Style_4017_Female-Office-Slate_ChatGPT","category":"female","free_quantity":"false"}
+12-03 15:20:41.260 24587 24587 E ArtworkAiHeadshotV3ViewModel: Status check loop error: Job was cancelled
+12-03 15:41:04.344 29871 30162 I [PHD-A][Mixpanel]: GenAI_Feature_Generate:{"subscription_plan":"paid","feature":"ai_try_on","is_customize":"FALSE","from":"AIPhoto","style":"Style_20603_Female-Studded-Onyx_OutfitGemini","category":"female","free_quantity":"fal
+12-03 15:41:54.305 29871 29871 E ArtworkAiTryOnViewModel: Status check loop error: Job was cancelled
+12-03 15:42:29.874 29871 29871 E ArtworkAiTryOnViewModel: Status check loop error: Job was cancelled

@@ -1,0 +1,49 @@
+=== Saved Automatically
+
+0 bug(s)
+=== auto-save
+
+0 bug(s)
+=== autosave
+
+0 bug(s)
+=== My AI Artwork for 1 year
+
+0 bug(s)
+=== Headshot
+PHA262026-0436    Close           2    RD         202609241  WILLY_WU        PHD-A 20.17.0 - [AIFound]My_AI_Artwork: The image generated in AI Headshot is not list in [Recent] tab
+PHA262026-0406    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - [Quality]AI_Headshot: Head in generated headshot image is truncated with specific source photo
+PHA262026-0405    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - [Quality]AI_Headshot: Source photo's background appears in generated image
+PHA262026-0400    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - [AIFound]AI_Headshot: The photo is not brought from Edit Room after entering AI Headshot in Edit Room
+PHA262026-0391    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - AI_Headshot: The text color is set to black in demo page
+PHA262026-0302    Close           2    RD         202606111  WILLY_WU        PHD-A 20.14.0 - [IND]AI_Headshot: The text in [Credit] button is truncated
+PHA262026-0238    Close           2    RD         202604151  WILLY_WU        PHD-A 20.13.0 - [ARA]AI_Headshot: The position of the credit icon in the [Purchase] button is too low
+PHA262026-0237    Close           2    PC-Doc     202604151  WILLY_WU        PHD-A 20.13.0 - [ARA][VIT]AI_Headshot: The style page is not translated
+PHA262026-0194    Close           2    RD         202603301  WILLY_WU        PHD-A 20.12.0 - [ATFound][SideEffect]My_AI_Artwork-AI_Headshot: The preview does not show the selected image after tapping an image
+PHA262026-0085    Close           2    RD         202602041  WILLY_WU        PHD-A 20.10.0 - [ATFound][SideEffect]My_AI_Artwork-AI_Headshot: There are loading cursors on every preview
+PHA252025-0775    Close           2    RD         202512161  WILLY_WU        PHD-A 20.8.7 - [JPN]AI_Headshot: The [Continue] button of Credit mode is truncated
+PHA252025-0774    Close           2    RD         202512161  WILLY_WU        PHD-A 20.8.7 - [Android 12][JPN]AI_Headshot: The [Credit] button is truncated
+PHA252025-0581    Close           2    RD         202508210  WILLY_WU        PHD-A 20.5.0 - AIHeadshot: The select circles are on the top left of the styles instead of top right
+PHA252025-0564    Close           2    RD         202508210  WILLY_WU        PHD-A 20.5.0 - My_AI_Artwork: The photo used in AI Headshot is showing in Photo Picker after generating a pack in AI Headshot and tapping the [Create More] button of AI Expand
+PHA252025-0453    Close           3    RD         202507111  WILLY_WU        PHD-A 20.4.0 - [Light mode][UX]AIHeadshot: The shadow on the bottom of the style list and pack list is not changed to Light mode
+PHA252025-0334    Close           2    RD         202506051  WILLY_WU        PHD-A 20.2.0 - AIHeadshot/AIOutfit/AI_Anime_Video: The payment fails and shows a revalidate message after selecting a slow card
+PHA252025-0333    Close           2    RD         202506051  WILLY_WU        PHD-A 20.2.0 - AIHeadshot/AIOutfit/AI_Anime_Video: The loading cursor does not appear, and buttons remain tappable after selecting a slow card as payment option
+PHA252025-0289    Close           1    RD         202505142  WILLY_WU        PHD-A 20.1.0 - Launcher: The APP crashes after tapping the [AI Headshot] button in Trendy area
+PHA252025-0253    Close           2    PM         202504281  WILLY_WU        PHD-A 20.1.0 - AIHeadshot: The styles in Other are not the same with the list
+PHA252025-0251    Close           2    RD         202504281  WILLY_WU        PHD-A 20.1.0 - Edit Room: The save dialog pops up with the image of AI Headshot after applying random feature and tapping the [Artistic Avatar] button
+PHA252025-0241    Close           2    RD         202504240  WILLY_WU        PHD-A 20.1.0 - [UX]AIHeadshot: Some of the style names are too long
+PHA252025-0192    Close           2    RD         202504011  ALBERT_CHANG    PHD-A 20.0.0 - [UX]AI_Headshot: Description of intro page is not displayed completely (user need to scroll page manually to see all description)
+PHA242024-1416    NewCreated      2    RD         202412232  WILLY_WU        PHD-A 19.10.0 - AIHeadshot: The style of demo page is not changed to new style
+PHA242024-1396    Close           2    RD         202412132  WILLY_WU        PHD-A 19.10.0 - [Android 9]AIHeadshot: The corner of the "Most Popular" icon is not round
+PHA242024-1381    Close           2    RD         202412091  WILLY_WU        PHD-A 19.10.0 - [ESP/ITA/PTB/RUS]AIHeadshot: The credit prize is truncated
+=== Try-On
+PHA262026-0390    Close           2    RD         202609021  WILLY_WU        PHD-A 20.17.0 - [AIFound][UX]AI_Try_On: 'Create More' resets the entire AI Try-On session - source photo cleared, category reset to All, default style re-selected - forcing a full re-setup for every dress
+PHA262026-0233    Close           2    RD         202604102  WILLY_WU        PHD-A 20.13.0 - AI_Try_On: The template photo is not brought to AI Try-On after tapping the [Use This Template] button in Discover page
+PHA262026-0108    Close           2    RD         202602131  WILLY_WU        PHD-A 20.11.0 - AI_Try_On: The styles are not showing when first time entering AI Try-On from Edit Room
+
+3 bug(s)
+=== Try On
+PHA262026-0127    Close           2    RD         202602261  WILLY_WU        PHD-A 20.11.0 - [CHS/FRA]Edit Room: The wording of the AI Try On hint bubble is not changed to new one
+PHA262026-0025    Assigned        2    RD         202601091  WILLY_WU        PHD-A 20.10.0 - [UX]Edit Room: The hint bubble of AI Try On is flashing after entering another feature
+
+2 bug(s)

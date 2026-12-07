@@ -1,0 +1,35 @@
+11:50:37	cutout1: cold Launcher +5s	pid=29453	NativePSS_MB=103	NativeSwap_MB=0	NativeAlloc_MB=130	TotalPSS_MB=368	Graphics_MB=79	leakLinesCum=0	GL_mtrack_MB=40
+11:50:56	cutout1: editor open	pid=29453	NativePSS_MB=168	NativeSwap_MB=0	NativeAlloc_MB=203	TotalPSS_MB=459	Graphics_MB=105	leakLinesCum=0	GL_mtrack_MB=46
+11:51:26	cutout1: after use 1	pid=29453	NativePSS_MB=284	NativeSwap_MB=0	NativeAlloc_MB=342	TotalPSS_MB=705	Graphics_MB=195	leakLinesCum=1	GL_mtrack_MB=135
+11:53:04	cutout1: after use 5	pid=29453	NativePSS_MB=338	NativeSwap_MB=0	NativeAlloc_MB=402	TotalPSS_MB=1204	Graphics_MB=567	leakLinesCum=5	GL_mtrack_MB=508
+11:54:26	cutout1: after use 10	pid=29453	NativePSS_MB=371	NativeSwap_MB=0	NativeAlloc_MB=445	TotalPSS_MB=1804	Graphics_MB=1050	leakLinesCum=10	GL_mtrack_MB=991
+11:54:49	cutout1: Launcher after leaving +10s	pid=29453	NativePSS_MB=299	NativeSwap_MB=0	NativeAlloc_MB=358	TotalPSS_MB=1677	Graphics_MB=984	leakLinesCum=10	GL_mtrack_MB=945
+11:54:56	cutout1: after trim RUNNING_CRITICAL	pid=29453	NativePSS_MB=281	NativeSwap_MB=0	NativeAlloc_MB=334	TotalPSS_MB=1639	Graphics_MB=984	leakLinesCum=10	GL_mtrack_MB=945
+11:55:13	bodyreshape: cold Launcher +5s	pid=30870	NativePSS_MB=106	NativeSwap_MB=0	NativeAlloc_MB=133	TotalPSS_MB=366	Graphics_MB=83	leakLinesCum=10	GL_mtrack_MB=44
+11:55:21	bodyreshape: editor open	pid=30870	NativePSS_MB=172	NativeSwap_MB=0	NativeAlloc_MB=208	TotalPSS_MB=465	Graphics_MB=107	leakLinesCum=10	GL_mtrack_MB=55
+11:55:52	bodyreshape: after use 1	pid=30870	NativePSS_MB=264	NativeSwap_MB=0	NativeAlloc_MB=305	TotalPSS_MB=531	Graphics_MB=89	leakLinesCum=11	GL_mtrack_MB=30
+11:56:58	bodyreshape: after use 5	pid=30870	NativePSS_MB=447	NativeSwap_MB=0	NativeAlloc_MB=499	TotalPSS_MB=709	Graphics_MB=81	leakLinesCum=15	GL_mtrack_MB=21
+11:58:13	bodyreshape: after use 10	pid=30870	NativePSS_MB=424	NativeSwap_MB=0	NativeAlloc_MB=476	TotalPSS_MB=686	Graphics_MB=80	leakLinesCum=20	GL_mtrack_MB=21
+11:58:30	bodyreshape: Launcher after leaving +10s	pid=30870	NativePSS_MB=383	NativeSwap_MB=0	NativeAlloc_MB=422	TotalPSS_MB=693	Graphics_MB=92	leakLinesCum=20	GL_mtrack_MB=53
+11:58:37	bodyreshape: after trim RUNNING_CRITICAL	pid=30870	NativePSS_MB=374	NativeSwap_MB=0	NativeAlloc_MB=352	TotalPSS_MB=668	Graphics_MB=92	leakLinesCum=20	GL_mtrack_MB=52
+12:02:11	peoplebg: cold Launcher +5s	pid=444	NativePSS_MB=106	NativeSwap_MB=0	NativeAlloc_MB=136	TotalPSS_MB=376	Graphics_MB=91	leakLinesCum=20	GL_mtrack_MB=51
+12:02:19	peoplebg: editor open	pid=444	NativePSS_MB=169	NativeSwap_MB=0	NativeAlloc_MB=203	TotalPSS_MB=464	Graphics_MB=109	leakLinesCum=20	GL_mtrack_MB=50
+12:02:51	peoplebg: after use 1	pid=444	NativePSS_MB=255	NativeSwap_MB=0	NativeAlloc_MB=307	TotalPSS_MB=573	Graphics_MB=118	leakLinesCum=20	GL_mtrack_MB=59
+12:03:52	peoplebg: after use 5	pid=444	NativePSS_MB=405	NativeSwap_MB=0	NativeAlloc_MB=481	TotalPSS_MB=787	Graphics_MB=148	leakLinesCum=20	GL_mtrack_MB=88
+12:05:20	peoplebg: after use 10	pid=444	NativePSS_MB=570	NativeSwap_MB=0	NativeAlloc_MB=669	TotalPSS_MB=974	Graphics_MB=178	leakLinesCum=20	GL_mtrack_MB=119
+12:05:37	peoplebg: Launcher after leaving +10s	pid=444	NativePSS_MB=533	NativeSwap_MB=0	NativeAlloc_MB=618	TotalPSS_MB=866	Graphics_MB=99	leakLinesCum=20	GL_mtrack_MB=59
+12:05:44	peoplebg: after trim RUNNING_CRITICAL	pid=444	NativePSS_MB=534	NativeSwap_MB=0	NativeAlloc_MB=611	TotalPSS_MB=851	Graphics_MB=99	leakLinesCum=20	GL_mtrack_MB=59
+12:06:00	lightleak: cold Launcher +5s	pid=2347	NativePSS_MB=159	NativeSwap_MB=0	NativeAlloc_MB=191	TotalPSS_MB=444	Graphics_MB=95	leakLinesCum=20	GL_mtrack_MB=55
+12:06:07	lightleak: editor open	pid=2347	NativePSS_MB=173	NativeSwap_MB=0	NativeAlloc_MB=207	TotalPSS_MB=495	Graphics_MB=126	leakLinesCum=20	GL_mtrack_MB=66
+12:06:46	lightleak: after use 1	pid=2347	NativePSS_MB=214	NativeSwap_MB=0	NativeAlloc_MB=258	TotalPSS_MB=511	Graphics_MB=112	leakLinesCum=20	GL_mtrack_MB=52
+12:07:32	lightleak: after use 5	pid=2347	NativePSS_MB=257	NativeSwap_MB=0	NativeAlloc_MB=295	TotalPSS_MB=533	Graphics_MB=110	leakLinesCum=20	GL_mtrack_MB=51
+12:08:30	lightleak: after use 10	pid=2347	NativePSS_MB=279	NativeSwap_MB=0	NativeAlloc_MB=321	TotalPSS_MB=571	Graphics_MB=116	leakLinesCum=20	GL_mtrack_MB=57
+12:08:47	lightleak: Launcher after leaving +10s	pid=2347	NativePSS_MB=198	NativeSwap_MB=0	NativeAlloc_MB=233	TotalPSS_MB=514	Graphics_MB=118	leakLinesCum=20	GL_mtrack_MB=79
+12:08:55	lightleak: after trim RUNNING_CRITICAL	pid=2347	NativePSS_MB=184	NativeSwap_MB=0	NativeAlloc_MB=217	TotalPSS_MB=514	Graphics_MB=118	leakLinesCum=20	GL_mtrack_MB=79
+12:09:13	cutout2: cold Launcher +5s	pid=4441	NativePSS_MB=157	NativeSwap_MB=0	NativeAlloc_MB=189	TotalPSS_MB=473	Graphics_MB=121	leakLinesCum=20	GL_mtrack_MB=53
+12:09:21	cutout2: editor open	pid=4441	NativePSS_MB=176	NativeSwap_MB=0	NativeAlloc_MB=213	TotalPSS_MB=509	Graphics_MB=116	leakLinesCum=20	GL_mtrack_MB=63
+12:09:36	cutout2: after use 1	pid=4441	NativePSS_MB=286	NativeSwap_MB=0	NativeAlloc_MB=343	TotalPSS_MB=717	Graphics_MB=205	leakLinesCum=21	GL_mtrack_MB=146
+12:10:26	cutout2: after use 5	pid=4441	NativePSS_MB=342	NativeSwap_MB=0	NativeAlloc_MB=408	TotalPSS_MB=1215	Graphics_MB=576	leakLinesCum=25	GL_mtrack_MB=517
+12:11:34	cutout2: after use 10	pid=4441	NativePSS_MB=381	NativeSwap_MB=0	NativeAlloc_MB=457	TotalPSS_MB=1811	Graphics_MB=1051	leakLinesCum=30	GL_mtrack_MB=991
+12:11:52	cutout2: Launcher after leaving +10s	pid=4441	NativePSS_MB=303	NativeSwap_MB=0	NativeAlloc_MB=362	TotalPSS_MB=1705	Graphics_MB=1013	leakLinesCum=30	GL_mtrack_MB=945
+12:11:59	cutout2: after trim RUNNING_CRITICAL	pid=4441	NativePSS_MB=289	NativeSwap_MB=0	NativeAlloc_MB=338	TotalPSS_MB=1671	Graphics_MB=1013	leakLinesCum=30	GL_mtrack_MB=945

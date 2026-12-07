@@ -11,3 +11,4 @@ of deleting it.
 |---|---|---|---|---|---|---|
 | REQ-001 | 2026-11-11 | user | Analyse the PM Figma page 「26 11E UIUX Revamp」 (UX-Issues, https://www.figma.com/design/NacadNfWFAGglU880DupER/UX-Issues?node-id=14451-2196) and generate test cases, one feature per requirement block, except 「Dialog when detect no UUID」 (「請分析這個figma裡面的功能並把他們生成test case, 請幫我拆成不同feature, 除了Dialog when detect no UUID不用」). This feature is the block 「Gen AI auto-save dialog」 (section 14451:2197 heading 14628:1320). The My AI Artwork blocks stay with `phd/my-ai-artwork-category-list`; the 「11/E 改為 TBD 項目」 blocks are not tabled (user confirmed the split). | table | android | open |
 | REQ-002 | 2026-11-11 | user | Android table only (「只要Android」). | table | android | open |
+| REQ-003 | 2026-12-03 | user | Run the table on the S23 (「在S23上執行 Gen AI auto save的test case」): round R1 on 20.19.5 (90201950), run plan `android/runs/RUN-PLAN-20261203-R1.md`. | run | android | open |

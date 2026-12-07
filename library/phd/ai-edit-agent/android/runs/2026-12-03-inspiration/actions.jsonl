@@ -1,0 +1,24 @@
+{"at":"2026-12-03T09:02:23.902Z","cmd":"launch","args":[]}
+{"at":"2026-12-03T09:02:42.967Z","cmd":"lbl","args":["AI Edit Agent"],"el":{"id":"itemText","text":"AI Edit Agent","cls":"TextView","box":[289,1126,251,101]}}
+{"at":"2026-12-03T09:02:52.150Z","cmd":"id","args":["close_btn"],"el":{"id":"close_btn","cls":"ImageView","box":[860,594,96,98]}}
+{"at":"2026-12-03T09:03:04.662Z","cmd":"lbl","args":["Import a photo"],"el":{"id":"tv_chip","text":"Import a photo. I’ll suggest edits!","cls":"TextView","box":[68,591,655,61]}}
+{"at":"2026-12-03T09:03:14.155Z","cmd":"tap","args":["395","621"],"el":{"id":"tv_chip","text":"Import a photo. I’ll suggest edits!","cls":"TextView","box":[68,591,655,61],"of":4,"index":0,"click":{"id":"bubble","cls":"CardView","box":[34,568,723,107],"of":5,"index":1,"label":"Import a photo. I’ll suggest edits!"}}}
+{"at":"2026-12-03T09:03:28.392Z","cmd":"tap","args":["180","550"],"el":{"id":"photoItemImage","desc":"PhotoDirector","cls":"ImageView","box":[26,399,339,339],"of":18,"index":0,"click":{"cls":"FrameLayout","box":[23,396,345,345],"label":"PhotoDirector"}}}
+{"at":"2026-12-03T09:03:40.868Z","cmd":"tap","args":["969","1838"],"el":{"id":"pickedApplyBtn","text":"Next","cls":"TextView","box":[872,1797,194,79]}}
+{"at":"2026-12-03T09:03:53.185Z","cmd":"tap","args":["943","705"],"el":{"id":"close_btn","cls":"ImageView","box":[888,649,113,113]}}
+{"at":"2026-12-03T09:04:14.367Z","cmd":"id","args":["cancel_btn"],"el":{"id":"cancel_btn","cls":"ImageView","box":[233,1715,51,51]}}
+{"at":"2026-12-03T09:04:16.840Z","cmd":"tap","args":["395","621"],"el":{"id":"tv_chip","text":"Import a photo. I’ll suggest edits!","cls":"TextView","box":[68,591,655,61],"of":4,"index":0,"click":{"id":"bubble","cls":"CardView","box":[34,568,723,107],"of":5,"index":1,"label":"Import a photo. I’ll suggest edits!"}}}
+{"at":"2026-12-03T09:04:21.449Z","cmd":"tap","args":["545","1300"],"el":{"id":"photoItemImage","desc":"PhotoDirector","cls":"ImageView","box":[371,1089,338,338],"of":18,"index":7,"click":{"cls":"FrameLayout","box":[368,1086,344,345],"label":"PhotoDirector"}}}
+{"at":"2026-12-03T09:04:25.224Z","cmd":"lbl","args":["Next"],"el":{"id":"pickedApplyBtn","text":"Next","cls":"TextView","box":[872,1797,194,79]}}
+{"at":"2026-12-03T09:04:41.361Z","cmd":"id","args":["top_back_btn"],"el":{"id":"top_back_btn","cls":"ImageView","box":[34,111,101,101]}}
+{"at":"2026-12-03T09:04:49.181Z","cmd":"lbl","args":["Edit"],"el":{"id":"launcherMainFunctionIconText1","text":"Edit","cls":"TextView","box":[302,783,88,68]}}
+{"at":"2026-12-03T09:04:53.702Z","cmd":"tap","args":["545","1300"],"el":{"id":"photoItemImage","desc":"PhotoDirector","cls":"ImageView","box":[371,1207,338,338],"of":15,"index":7,"click":{"cls":"FrameLayout","box":[368,1204,344,345],"label":"PhotoDirector"}}}
+{"at":"2026-12-03T09:05:05.397Z","cmd":"lbl","args":["AI Edit Agent"],"el":{"id":"toolbar_tool_name","text":"AI Edit Agent","cls":"TextView","box":[3,1979,174,96]}}
+{"at":"2026-12-03T09:05:20.702Z","cmd":"tap","args":["360","621"],"el":{"id":"tv_chip","text":"Need inspiration? I’ve got you!","cls":"TextView","box":[68,591,597,61],"of":4,"index":0,"click":{"id":"bubble","cls":"CardView","box":[34,568,665,107],"of":5,"index":1,"label":"Need inspiration? I’ve got you!"}}}
+{"at":"2026-12-03T09:06:20.078Z","cmd":"id","args":["top_back_btn"],"el":{"id":"top_back_btn","cls":"ImageView","box":[34,111,101,101]}}
+{"at":"2026-12-03T09:06:30.625Z","cmd":"terminate","args":[]}
+{"at":"2026-12-03T09:06:33.399Z","cmd":"launch","args":[]}
+{"at":"2026-12-03T09:06:41.974Z","cmd":"lbl","args":["AI Edit Agent"],"el":{"id":"itemText","text":"AI Edit Agent","cls":"TextView","box":[289,1126,251,101]}}
+{"at":"2026-12-03T09:06:51.376Z","cmd":"tap","args":["395","621"],"el":{"id":"tv_chip","text":"Import a photo. I’ll suggest edits!","cls":"TextView","box":[68,591,655,61],"of":4,"index":0,"click":{"id":"bubble","cls":"CardView","box":[34,568,723,107],"of":5,"index":1,"label":"Import a photo. I’ll suggest edits!"}}}
+{"at":"2026-12-03T09:06:57.302Z","cmd":"tap","args":["545","1300"],"el":{"id":"photoItemImage","desc":"PhotoDirector","cls":"ImageView","box":[371,1089,338,338],"of":18,"index":7,"click":{"cls":"FrameLayout","box":[368,1086,344,345],"label":"PhotoDirector"}}}
+{"at":"2026-12-03T09:07:01.184Z","cmd":"lbl","args":["Next"],"el":{"id":"pickedApplyBtn","text":"Next","cls":"TextView","box":[872,1797,194,79]}}

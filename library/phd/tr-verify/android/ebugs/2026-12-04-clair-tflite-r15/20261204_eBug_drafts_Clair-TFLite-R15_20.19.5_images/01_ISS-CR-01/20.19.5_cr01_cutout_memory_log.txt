@@ -1,0 +1,83 @@
+PhotoDirector Android 20.19.5 (TR261204-0014), Samsung S23 SM-S9110, Free tier. Cutout x10 (pick a background, X), each in a fresh process.
+# dumpsys meminfo (KB)
+[11:50:37 cutout1 cold Launcher +5s]   Native Heap   105798   105756       12       14   108436   145480   134085    11394
+[11:50:37 cutout1 cold Launcher +5s]     GL mtrack    41572    41572        0        0    41572                           
+[11:50:37 cutout1 cold Launcher +5s]          Native Heap:   105756                         108436
+[11:50:37 cutout1 cold Launcher +5s]             Graphics:    81860                          81860
+[11:50:37 cutout1 cold Launcher +5s]            TOTAL PSS:   377125            TOTAL RSS:   547480       TOTAL SWAP PSS:      118
+[11:50:56 cutout1 editor open]   Native Heap   172106   172064       12       14   174736   215496   207958     7537
+[11:50:56 cutout1 editor open]     GL mtrack    47728    47728        0        0    47728                           
+[11:50:56 cutout1 editor open]          Native Heap:   172064                         174736
+[11:50:56 cutout1 editor open]             Graphics:   108452                         108452
+[11:50:56 cutout1 editor open]            TOTAL PSS:   470540            TOTAL RSS:   644768       TOTAL SWAP PSS:       67
+[11:51:26 cutout1 after use 1]   Native Heap   291106   291064       12       14   293724   355748   350227     5520
+[11:51:26 cutout1 after use 1]     GL mtrack   139096   139096        0        0   139096                           
+[11:51:26 cutout1 after use 1]          Native Heap:   291064                         293724
+[11:51:26 cutout1 after use 1]             Graphics:   199820                         199820
+[11:51:26 cutout1 after use 1]            TOTAL PSS:   722223            TOTAL RSS:   897280       TOTAL SWAP PSS:       67
+[11:53:04 cutout1 after use 5]   Native Heap   346234   346192       12       14   348848   418992   412328     6663
+[11:53:04 cutout1 after use 5]     GL mtrack   520764   520764        0        0   520764                           
+[11:53:04 cutout1 after use 5]          Native Heap:   346192                         348848
+[11:53:04 cutout1 after use 5]             Graphics:   581488                         581488
+[11:53:04 cutout1 after use 5]            TOTAL PSS:  1233413            TOTAL RSS:  1409032       TOTAL SWAP PSS:       67
+[11:54:26 cutout1 after use 10]   Native Heap   380430   380388       12       14   383044   463980   456586     7393
+[11:54:26 cutout1 after use 10]     GL mtrack  1015188  1015188        0        0  1015188                           
+[11:54:26 cutout1 after use 10]          Native Heap:   380388                         383044
+[11:54:26 cutout1 after use 10]             Graphics:  1075912                        1075912
+[11:54:26 cutout1 after use 10]            TOTAL PSS:  1847968            TOTAL RSS:  2023020       TOTAL SWAP PSS:       67
+[11:54:49 cutout1 Launcher after leaving +10s]   Native Heap   306566   306524       12       14   309180   380336   366971    13364
+[11:54:49 cutout1 Launcher after leaving +10s]     GL mtrack   968332   968332        0        0   968332                           
+[11:54:49 cutout1 Launcher after leaving +10s]          Native Heap:   306524                         309180
+[11:54:49 cutout1 Launcher after leaving +10s]             Graphics:  1008620                        1008620
+[11:54:49 cutout1 Launcher after leaving +10s]            TOTAL PSS:  1717888            TOTAL RSS:  1892964       TOTAL SWAP PSS:       67
+[11:54:56 cutout1 after trim RUNNING_CRITICAL]   Native Heap   288186   288144       12       14   290800   359152   342476    16675
+[11:54:56 cutout1 after trim RUNNING_CRITICAL]     GL mtrack   968332   968332        0        0   968332                           
+[11:54:56 cutout1 after trim RUNNING_CRITICAL]          Native Heap:   288144                         290800
+[11:54:56 cutout1 after trim RUNNING_CRITICAL]             Graphics:  1008620                        1008620
+[11:54:56 cutout1 after trim RUNNING_CRITICAL]            TOTAL PSS:  1678867            TOTAL RSS:  1854128       TOTAL SWAP PSS:       67
+[12:09:13 cutout2 cold Launcher +5s]   Native Heap   161582   161540       12       14   164208   204780   193994    10785
+[12:09:13 cutout2 cold Launcher +5s]     GL mtrack    54532    54532        0        0    54532                           
+[12:09:13 cutout2 cold Launcher +5s]          Native Heap:   161540                         164208
+[12:09:13 cutout2 cold Launcher +5s]             Graphics:   123940                         123940
+[12:09:13 cutout2 cold Launcher +5s]            TOTAL PSS:   484907            TOTAL RSS:   657348       TOTAL SWAP PSS:      118
+[12:09:21 cutout2 editor open]   Native Heap   180686   180644       12       14   183312   226268   218725     7542
+[12:09:21 cutout2 editor open]     GL mtrack    65160    65160        0        0    65160                           
+[12:09:21 cutout2 editor open]          Native Heap:   180644                         183312
+[12:09:21 cutout2 editor open]             Graphics:   119072                         119072
+[12:09:21 cutout2 editor open]            TOTAL PSS:   521852            TOTAL RSS:   698108       TOTAL SWAP PSS:       67
+[12:09:36 cutout2 after use 1]   Native Heap   293678   293636       12       14   296304   358396   351908     6487
+[12:09:36 cutout2 after use 1]     GL mtrack   149528   149528        0        0   149528                           
+[12:09:36 cutout2 after use 1]          Native Heap:   293636                         296304
+[12:09:36 cutout2 after use 1]             Graphics:   210252                         210252
+[12:09:36 cutout2 after use 1]            TOTAL PSS:   735005            TOTAL RSS:   912112       TOTAL SWAP PSS:       67
+[12:10:26 cutout2 after use 5]   Native Heap   350742   350700       12       14   353364   425748   418375     7372
+[12:10:26 cutout2 after use 5]     GL mtrack   529712   529712        0        0   529712                           
+[12:10:26 cutout2 after use 5]          Native Heap:   350700                         353364
+[12:10:26 cutout2 after use 5]             Graphics:   590436                         590436
+[12:10:26 cutout2 after use 5]            TOTAL PSS:  1244432            TOTAL RSS:  1420752       TOTAL SWAP PSS:       67
+[12:11:34 cutout2 after use 10]   Native Heap   390586   390544       12       14   393208   475700   468306     7393
+[12:11:34 cutout2 after use 10]     GL mtrack  1015532  1015532        0        0  1015532                           
+[12:11:34 cutout2 after use 10]          Native Heap:   390544                         393208
+[12:11:34 cutout2 after use 10]             Graphics:  1076256                        1076256
+[12:11:34 cutout2 after use 10]            TOTAL PSS:  1855122            TOTAL RSS:  2029936       TOTAL SWAP PSS:       67
+[12:11:52 cutout2 Launcher after leaving +10s]   Native Heap   311186   311144       12       14   313808   384448   370921    13526
+[12:11:52 cutout2 Launcher after leaving +10s]     GL mtrack   968156   968156        0        0   968156                           
+[12:11:52 cutout2 Launcher after leaving +10s]          Native Heap:   311144                         313808
+[12:11:52 cutout2 Launcher after leaving +10s]             Graphics:  1037564                        1037564
+[12:11:52 cutout2 Launcher after leaving +10s]            TOTAL PSS:  1746478            TOTAL RSS:  1921540       TOTAL SWAP PSS:       67
+[12:11:59 cutout2 after trim RUNNING_CRITICAL]   Native Heap   296038   295996       12       14   298660   367988   346117    21870
+[12:11:59 cutout2 after trim RUNNING_CRITICAL]     GL mtrack   968156   968156        0        0   968156                           
+[12:11:59 cutout2 after trim RUNNING_CRITICAL]          Native Heap:   295996                         298660
+[12:11:59 cutout2 after trim RUNNING_CRITICAL]             Graphics:  1037564                        1037564
+[12:11:59 cutout2 after trim RUNNING_CRITICAL]            TOTAL PSS:  1711419            TOTAL RSS:  1886572       TOTAL SWAP PSS:       67
+# logcat
+2026-12-04 11:51:03.283 29453 29453 D GPUImageViewer: info imageWidth: 1066 imageHeight: 1600
+2026-12-04 11:51:03.334 29453 29461 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x5e6e
+2026-12-04 11:51:35.283 29453 29461 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x430a
+2026-12-04 11:52:07.556 29453 29461 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x4096
+2026-12-04 11:52:26.356 29453 29461 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x322a
+2026-12-04 11:52:45.065 29453 29461 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x3fda
+... (10 leak lines in process 29453, 10 in process 4441: 1 per Cutout)
+2026-12-04 12:09:25.340  4441  4463 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x3e6e
+2026-12-04 12:09:38.369  4441  4463 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x5982
+2026-12-04 12:09:51.028  4441  4463 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x640e

@@ -1,0 +1,20 @@
+round 1 pid=21498 start thermal=0 AP=41.0 SKIN=34.2
+  r1 run 1: 7384 ms thermal=0 AP=37.9 SKIN=34.2
+  r1 run 2: 9487 ms thermal=0 AP=56.9 SKIN=35.5
+  r1 run 3: 11370 ms thermal=0 AP=56.2 SKIN=36.4
+  r1 run 4: 11505 ms thermal=0 AP=52.9 SKIN=37.1
+  r1 run 5: 11560 ms thermal=0 AP=54.9 SKIN=37.3
+round 2 pid=22475 start thermal=0 AP=46.2 SKIN=37.5
+  r2 run 1: 7643 ms thermal=0 AP=50.2 SKIN=37.6
+  r2 run 2: 10068 ms thermal=0 AP=56.5 SKIN=37.9
+  r2 run 3: 10135 ms thermal=0 AP=57.8 SKIN=38.3
+  r2 run 4: 12798 ms thermal=0 AP=55.0 SKIN=38.6
+  r2 run 5: 14257 ms thermal=0 AP=52.8 SKIN=38.7
+round 3 pid=23665 start thermal=0 AP=43.3 SKIN=38.4
+  r3 run 1: 7665 ms thermal=0 AP=56.8 SKIN=38.5
+  r3 run 2: 12992 ms thermal=0 AP=51.4 SKIN=38.8
+  r3 run 3: 16132 ms thermal=0 AP=49.5 SKIN=38.7
+  r3 run 4: 15814 ms thermal=0 AP=48.9 SKIN=38.5
+  r3 run 5: 15361 ms thermal=0 AP=49.2 SKIN=38.4
+
+[exited with code 0]

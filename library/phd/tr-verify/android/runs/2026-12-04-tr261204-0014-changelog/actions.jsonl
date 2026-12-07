@@ -1,0 +1,39 @@
+{"at":"2026-12-04T02:05:56.660Z","cmd":"launch","args":[]}
+{"at":"2026-12-04T02:06:08.751Z","cmd":"tap","args":["929","713"],"el":{"id":"close_btn","cls":"ImageView","box":[898,682,63,63]}}
+{"at":"2026-12-04T02:06:10.862Z","cmd":"tap","args":["973","189"],"el":{"id":"btnSetting","desc":"PhotoDirector","cls":"ImageView","box":[933,147,84,84]}}
+{"at":"2026-12-04T02:06:17.377Z","cmd":"lbl","args":["About"],"el":{"id":"message","text":"About","cls":"TextView","box":[84,1494,120,61]}}
+{"at":"2026-12-04T02:06:36.547Z","cmd":"back","args":[]}
+{"at":"2026-12-04T02:06:37.757Z","cmd":"back","args":[]}
+{"at":"2026-12-04T02:06:39.675Z","cmd":"scrollto","args":["Swipe Collage"],"el":{"id":"itemText","text":"Swipe Collage","cls":"TextView","box":[540,1345,251,95],"of":8,"index":6}}
+{"at":"2026-12-04T02:06:40.365Z","cmd":"lbl","args":["Swipe Collage"],"el":{"id":"itemText","text":"Swipe Collage","cls":"TextView","box":[540,1345,251,95]}}
+{"at":"2026-12-04T02:06:53.089Z","cmd":"lbl","args":["3 photos · 1 page"],"el":{"id":"template_info_text","text":"3 photos · 1 page","cls":"TextView","box":[32,1261,497,68]}}
+{"at":"2026-12-04T02:06:56.502Z","cmd":"lbl","args":["Use Template"],"el":{"id":"use_template_btn","text":"Use Template","cls":"TextView","box":[63,2119,954,116]}}
+{"at":"2026-12-04T02:07:05.637Z","cmd":"id","args":["add_layer_btn"],"el":{"id":"add_layer_btn","desc":"Add Layer","cls":"ImageView","box":[470,2005,137,137]}}
+{"at":"2026-12-04T02:07:09.148Z","cmd":"lbl","args":["Frame"],"el":{"id":"add_layer_label","text":"Frame","cls":"TextView","box":[698,1877,82,39]}}
+{"at":"2026-12-04T02:07:32.908Z","cmd":"lbl","args":["Retry"],"el":{"id":"message","text":"No connection available. Check your connection and then click [Retry] so you don’t miss out on the cool new features.","cls":"TextView","box":[162,1113,756,126]}}
+{"at":"2026-12-04T02:11:06.993Z","cmd":"launch","args":[]}
+{"at":"2026-12-04T02:11:18.218Z","cmd":"lbl","args":["Swipe Collage"],"el":{"id":"top_banner_feature_name","text":"Swipe Collages","cls":"TextView","box":[42,612,364,71]}}
+{"at":"2026-12-04T02:11:24.028Z","cmd":"lbl","args":["3 photos · 1 page"],"el":{"id":"template_info_text","text":"3 photos · 1 page","cls":"TextView","box":[32,1261,497,68]}}
+{"at":"2026-12-04T02:11:27.667Z","cmd":"lbl","args":["Use Template"],"el":{"id":"use_template_btn","text":"Use Template","cls":"TextView","box":[63,2119,954,116]}}
+{"at":"2026-12-04T02:11:33.742Z","cmd":"id","args":["add_layer_btn"],"el":{"id":"add_layer_btn","desc":"Add Layer","cls":"ImageView","box":[470,2005,137,137]}}
+{"at":"2026-12-04T02:11:36.776Z","cmd":"lbl","args":["Frame"],"el":{"id":"add_layer_label","text":"Frame","cls":"TextView","box":[698,1877,82,39]}}
+{"at":"2026-12-04T02:11:52.749Z","cmd":"drag","args":["540","2050","540","1300"]}
+{"at":"2026-12-04T02:11:56.953Z","cmd":"drag","args":["540","2050","540","1300"]}
+{"at":"2026-12-04T02:12:17.356Z","cmd":"id","args":["add_layer_btn"],"el":{"id":"add_layer_btn","desc":"Add Layer","cls":"ImageView","box":[470,2121,137,32]}}
+{"at":"2026-12-04T02:12:34.107Z","cmd":"tap","args":["135","2220"],"el":{"id":"main_toolbar_item_label","text":"Background","cls":"TextView","box":[55,2214,139,36],"of":4,"index":0,"click":{"id":"closeBtn","cls":"ImageView","box":[0,2169,270,105],"of":2,"index":0}}}
+{"at":"2026-12-04T02:12:37.780Z","cmd":"id","args":["add_layer_btn"],"el":{"id":"add_layer_btn","desc":"Add Layer","cls":"ImageView","box":[470,2005,137,137]}}
+{"at":"2026-12-04T02:12:41.294Z","cmd":"lbl","args":["Frame"],"el":{"id":"add_layer_label","text":"Frame","cls":"TextView","box":[698,1877,82,39]}}
+{"at":"2026-12-04T02:12:46.533Z","cmd":"drag","args":["540","2050","540","1300"]}
+{"at":"2026-12-04T02:12:50.699Z","cmd":"drag","args":["540","2050","540","1300"]}
+{"at":"2026-12-04T02:13:11.759Z","cmd":"tap","args":["135","2220"],"el":{"id":"closeBtn","cls":"ImageView","box":[0,2169,270,105],"of":2,"index":0}}
+{"at":"2026-12-04T02:13:14.619Z","cmd":"tap","args":["380","1000"],"el":{"id":"swipe_collage_canvas_view","cls":"TextureView","box":[0,239,1080,1914]}}
+{"at":"2026-12-04T02:13:42.411Z","cmd":"tap","args":["81","2215"],"el":{"id":"closeBtn","cls":"ImageView","box":[34,2158,95,116]}}
+{"at":"2026-12-04T02:13:50.113Z","cmd":"back","args":[]}
+{"at":"2026-12-04T02:13:53.230Z","cmd":"lbl","args":["10 photos · 1 page"],"el":{"id":"template_info_text","text":"10 photos · 1 page","cls":"TextView","box":[551,1261,497,68]}}
+{"at":"2026-12-04T02:13:56.655Z","cmd":"lbl","args":["Use Template"],"el":{"id":"use_template_btn","text":"Use Template","cls":"TextView","box":[63,2119,954,34]}}
+{"at":"2026-12-04T02:14:09.851Z","cmd":"tap","args":["450","420"],"el":{"id":"swipe_collage_canvas_view","cls":"TextureView","box":[0,239,1080,1914]}}
+{"at":"2026-12-04T02:14:20.315Z","cmd":"lbl","args":["Unlock"],"el":{"id":"toolbar_item_label","text":"Unlock","cls":"TextView","box":[716,2099,80,36]}}
+{"at":"2026-12-04T02:14:43.914Z","cmd":"tap","args":["81","2215"],"el":{"id":"closeBtn","cls":"ImageView","box":[34,2158,95,116]}}
+{"at":"2026-12-04T02:14:50.323Z","cmd":"lbl","args":["Discard"],"el":{"id":"title","text":"Discard changes?","cls":"TextView","box":[162,1087,756,61]}}
+{"at":"2026-12-04T02:14:53.191Z","cmd":"back","args":[]}
+{"at":"2026-12-04T02:14:53.547Z","cmd":"back","args":[]}

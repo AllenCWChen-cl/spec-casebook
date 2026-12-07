@@ -1,0 +1,4 @@
+Dedupe 2026-12-04, PhotoDirector Mobile for Android only (overlay rule 7).
+ecl_query.py dedupe on the 2 Short Descriptions (dedupe-raw.txt): Cutout 31, Edit_Room 124 candidates; open on 20.19.5: PHA262026P0186 only.
+ecl_query.py bugs --text Cutout / memory / Memory / GPU / Body Reshape / Body_Reshape / Overlay / People Background / leak since 2026-06-01: no matching ticket.
+  Related, not duplicates: PHA262026P0186 (open, NeedCodeReview: native memory of Deblur and Filter; its resolve note lists PeopleBackground, BodyReshape and CutoutEditPanel as impact area, but the ticket is about Deblur and Filter; named in both entries' Note). PHA242024-0545 / -0540 (closed, Body Reshape UI on 19.3.0), PHA242024-0528 (closed, Background Art text): unrelated.

@@ -1,0 +1,142 @@
+14:30:12	deblur: cold Launcher	pid=4852	NativePSS=151	NativeAlloc=185	JavaPSS=52	DalvikAlloc=36	Graphics=123	GL=70	TotalPSS=441	Bitmap=73/9	Acts=2	leakCum=0
+14:30:28	deblur: editor open	pid=4852	NativePSS=168	NativeAlloc=203	JavaPSS=55	DalvikAlloc=66	Graphics=123	GL=59	TotalPSS=482	Bitmap=344/54	Acts=3	leakCum=0
+14:30:53	deblur: after run 1	pid=4852	NativePSS=445	NativeAlloc=523	JavaPSS=51	DalvikAlloc=60	Graphics=258	GL=81	TotalPSS=913	Bitmap=371/127	Acts=2	leakCum=0
+14:31:09	deblur: after run 2	pid=4852	NativePSS=273	NativeAlloc=331	JavaPSS=48	DalvikAlloc=59	Graphics=262	GL=81	TotalPSS=725	Bitmap=263/102	Acts=2	leakCum=0
+14:31:18	deblur: after run 3	pid=4852	NativePSS=504	NativeAlloc=592	JavaPSS=50	DalvikAlloc=61	Graphics=240	GL=81	TotalPSS=935	Bitmap=289/177	Acts=2	leakCum=0
+14:31:27	deblur: after run 4	pid=4852	NativePSS=563	NativeAlloc=661	JavaPSS=51	DalvikAlloc=61	Graphics=260	GL=81	TotalPSS=1033	Bitmap=316/217	Acts=2	leakCum=0
+14:31:35	deblur: after run 5	pid=4852	NativePSS=549	NativeAlloc=643	JavaPSS=51	DalvikAlloc=61	Graphics=248	GL=81	TotalPSS=990	Bitmap=315/210	Acts=2	leakCum=0
+14:31:44	deblur: after run 6	pid=4852	NativePSS=255	NativeAlloc=306	JavaPSS=48	DalvikAlloc=60	Graphics=261	GL=81	TotalPSS=723	Bitmap=277/118	Acts=2	leakCum=0
+14:31:54	deblur: after run 7	pid=4852	NativePSS=506	NativeAlloc=593	JavaPSS=50	DalvikAlloc=61	Graphics=261	GL=81	TotalPSS=976	Bitmap=289/177	Acts=2	leakCum=0
+14:32:03	deblur: after run 8	pid=4852	NativePSS=272	NativeAlloc=326	JavaPSS=48	DalvikAlloc=59	Graphics=261	GL=81	TotalPSS=724	Bitmap=279/135	Acts=2	leakCum=0
+14:32:12	deblur: after run 9	pid=4852	NativePSS=271	NativeAlloc=325	JavaPSS=48	DalvikAlloc=59	Graphics=247	GL=81	TotalPSS=732	Bitmap=279/135	Acts=2	leakCum=0
+14:32:21	deblur: after run 10	pid=4852	NativePSS=530	NativeAlloc=619	JavaPSS=50	DalvikAlloc=61	Graphics=240	GL=81	TotalPSS=987	Bitmap=289/177	Acts=2	leakCum=0
+14:32:30	deblur: after run 11	pid=4852	NativePSS=543	NativeAlloc=636	JavaPSS=51	DalvikAlloc=61	Graphics=248	GL=81	TotalPSS=993	Bitmap=316/217	Acts=2	leakCum=0
+14:32:39	deblur: after run 12	pid=4852	NativePSS=255	NativeAlloc=304	JavaPSS=48	DalvikAlloc=59	Graphics=248	GL=81	TotalPSS=700	Bitmap=277/118	Acts=2	leakCum=0
+14:32:48	deblur: after run 13	pid=4852	NativePSS=494	NativeAlloc=579	JavaPSS=48	DalvikAlloc=60	Graphics=253	GL=74	TotalPSS=962	Bitmap=281/152	Acts=2	leakCum=0
+14:33:00	deblur: after run 14	pid=4852	NativePSS=526	NativeAlloc=614	JavaPSS=50	DalvikAlloc=61	Graphics=241	GL=81	TotalPSS=967	Bitmap=289/177	Acts=2	leakCum=0
+14:33:10	deblur: after run 15	pid=4852	NativePSS=272	NativeAlloc=325	JavaPSS=48	DalvikAlloc=60	Graphics=261	GL=81	TotalPSS=748	Bitmap=279/135	Acts=2	leakCum=0
+14:33:19	deblur: after run 16	pid=4852	NativePSS=272	NativeAlloc=325	JavaPSS=48	DalvikAlloc=60	Graphics=249	GL=81	TotalPSS=719	Bitmap=277/135	Acts=2	leakCum=0
+14:33:28	deblur: after run 17	pid=4852	NativePSS=272	NativeAlloc=324	JavaPSS=48	DalvikAlloc=60	Graphics=241	GL=81	TotalPSS=727	Bitmap=279/135	Acts=2	leakCum=0
+14:33:38	deblur: after run 18	pid=4852	NativePSS=526	NativeAlloc=614	JavaPSS=50	DalvikAlloc=61	Graphics=254	GL=81	TotalPSS=981	Bitmap=289/177	Acts=2	leakCum=0
+14:33:47	deblur: after run 19	pid=4852	NativePSS=550	NativeAlloc=642	JavaPSS=51	DalvikAlloc=61	Graphics=261	GL=81	TotalPSS=1029	Bitmap=315/210	Acts=2	leakCum=0
+14:33:55	deblur: after run 20	pid=4852	NativePSS=255	NativeAlloc=304	JavaPSS=48	DalvikAlloc=60	Graphics=261	GL=81	TotalPSS=732	Bitmap=277/118	Acts=2	leakCum=0
+14:34:20	deblur: Launcher after leaving	pid=4852	NativePSS=214	NativeAlloc=254	JavaPSS=65	DalvikAlloc=72	Graphics=125	GL=70	TotalPSS=538	Bitmap=347/63	Acts=3	leakCum=0
+14:34:31	deblur: Launcher +10s	pid=4852	NativePSS=201	NativeAlloc=241	JavaPSS=54	DalvikAlloc=68	Graphics=125	GL=70	TotalPSS=514	Bitmap=336/63	Acts=3	leakCum=0
+14:34:38	deblur: after trim RUNNING_CRITICAL	pid=4852	NativePSS=202	NativeAlloc=241	JavaPSS=50	DalvikAlloc=56	Graphics=125	GL=70	TotalPSS=511	Bitmap=336/63	Acts=3	leakCum=0
+14:34:59	denoise: cold Launcher	pid=7237	NativePSS=138	NativeAlloc=171	JavaPSS=46	DalvikAlloc=35	Graphics=79	GL=39	TotalPSS=373	Bitmap=72/8	Acts=2	leakCum=0
+14:35:12	denoise: editor open	pid=7237	NativePSS=164	NativeAlloc=198	JavaPSS=53	DalvikAlloc=55	Graphics=106	GL=59	TotalPSS=438	Bitmap=349/53	Acts=3	leakCum=0
+14:35:35	denoise: after run 1	pid=7237	NativePSS=492	NativeAlloc=559	JavaPSS=46	DalvikAlloc=48	Graphics=214	GL=81	TotalPSS=895	Bitmap=371/97	Acts=2	leakCum=0
+14:35:51	denoise: after run 2	pid=7237	NativePSS=506	NativeAlloc=575	JavaPSS=44	DalvikAlloc=48	Graphics=198	GL=81	TotalPSS=880	Bitmap=281/107	Acts=2	leakCum=0
+14:36:10	denoise: after run 3	pid=7237	NativePSS=518	NativeAlloc=586	JavaPSS=46	DalvikAlloc=49	Graphics=189	GL=81	TotalPSS=884	Bitmap=289/134	Acts=2	leakCum=0
+14:36:29	denoise: after run 4	pid=7237	NativePSS=490	NativeAlloc=555	JavaPSS=44	DalvikAlloc=48	Graphics=196	GL=81	TotalPSS=861	Bitmap=281/107	Acts=2	leakCum=0
+14:36:47	denoise: after run 5	pid=7237	NativePSS=532	NativeAlloc=600	JavaPSS=46	DalvikAlloc=49	Graphics=196	GL=81	TotalPSS=905	Bitmap=287/125	Acts=2	leakCum=0
+14:37:06	denoise: after run 6	pid=7237	NativePSS=558	NativeAlloc=627	JavaPSS=48	DalvikAlloc=49	Graphics=197	GL=81	TotalPSS=935	Bitmap=316/153	Acts=2	leakCum=0
+14:37:25	denoise: after run 7	pid=7237	NativePSS=491	NativeAlloc=554	JavaPSS=44	DalvikAlloc=48	Graphics=197	GL=81	TotalPSS=864	Bitmap=281/107	Acts=2	leakCum=0
+14:37:44	denoise: after run 8	pid=7237	NativePSS=518	NativeAlloc=583	JavaPSS=46	DalvikAlloc=49	Graphics=197	GL=81	TotalPSS=893	Bitmap=291/134	Acts=2	leakCum=0
+14:38:03	denoise: after run 9	pid=7237	NativePSS=505	NativeAlloc=569	JavaPSS=44	DalvikAlloc=48	Graphics=197	GL=81	TotalPSS=883	Bitmap=281/107	Acts=2	leakCum=0
+14:38:22	denoise: after run 10	pid=7237	NativePSS=529	NativeAlloc=595	JavaPSS=47	DalvikAlloc=49	Graphics=190	GL=81	TotalPSS=891	Bitmap=290/134	Acts=2	leakCum=0
+14:38:36	denoise: Launcher after leaving	pid=7237	NativePSS=234	NativeAlloc=271	JavaPSS=59	DalvikAlloc=60	Graphics=98	GL=39	TotalPSS=516	Bitmap=375/66	Acts=3	leakCum=0
+14:38:47	denoise: Launcher +10s	pid=7237	NativePSS=194	NativeAlloc=229	JavaPSS=50	DalvikAlloc=56	Graphics=93	GL=39	TotalPSS=460	Bitmap=341/47	Acts=3	leakCum=0
+14:38:54	denoise: after trim RUNNING_CRITICAL	pid=7237	NativePSS=194	NativeAlloc=230	JavaPSS=46	DalvikAlloc=56	Graphics=93	GL=39	TotalPSS=457	Bitmap=336/47	Acts=3	leakCum=0
+14:39:15	dn-cancel: cold Launcher	pid=9584	NativePSS=150	NativeAlloc=187	JavaPSS=50	DalvikAlloc=35	Graphics=94	GL=39	TotalPSS=405	Bitmap=73/12	Acts=2	leakCum=0
+14:39:29	dn-cancel: editor open	pid=9584	NativePSS=167	NativeAlloc=203	JavaPSS=52	DalvikAlloc=55	Graphics=107	GL=52	TotalPSS=443	Bitmap=348/56	Acts=3	leakCum=0
+14:39:43	dn-cancel: after cancel 1	pid=9584	NativePSS=522	NativeAlloc=592	JavaPSS=48	DalvikAlloc=54	Graphics=210	GL=75	TotalPSS=919	Bitmap=384/121	Acts=3	leakCum=0
+14:40:09	dn-cancel: after 1 full run (reset)	pid=9584	NativePSS=533	NativeAlloc=603	JavaPSS=49	DalvikAlloc=55	Graphics=200	GL=81	TotalPSS=909	Bitmap=404/146	Acts=3	leakCum=0
+14:40:31	dn-cancel: after cancel 1 [ alphaBlendingValue  100  ]	pid=9584	NativePSS=498	NativeAlloc=564	JavaPSS=44	DalvikAlloc=47	Graphics=189	GL=74	TotalPSS=857	Bitmap=282/117	Acts=2	leakCum=0
+14:40:51	dn-cancel: after cancel 2 [ alphaBlendingValue  100  ]	pid=9584	NativePSS=493	NativeAlloc=559	JavaPSS=44	DalvikAlloc=47	Graphics=197	GL=81	TotalPSS=862	Bitmap=281/110	Acts=2	leakCum=0
+14:41:11	dn-cancel: after cancel 3 [ alphaBlendingValue  100  ]	pid=9584	NativePSS=520	NativeAlloc=586	JavaPSS=47	DalvikAlloc=48	Graphics=189	GL=81	TotalPSS=885	Bitmap=289/137	Acts=2	leakCum=0
+14:41:32	dn-cancel: after cancel 4 [ alphaBlendingValue  100  ]	pid=9584	NativePSS=499	NativeAlloc=563	JavaPSS=44	DalvikAlloc=47	Graphics=196	GL=81	TotalPSS=867	Bitmap=282/117	Acts=2	leakCum=0
+14:41:53	dn-cancel: after cancel 5 [ alphaBlendingValue  100  ]	pid=9584	NativePSS=497	NativeAlloc=561	JavaPSS=44	DalvikAlloc=47	Graphics=196	GL=81	TotalPSS=865	Bitmap=281/110	Acts=2	leakCum=0
+14:42:14	dn-cancel: after cancel 6 [ alphaBlendingValue  0  ]	pid=9584	NativePSS=488	NativeAlloc=562	JavaPSS=44	DalvikAlloc=46	Graphics=160	GL=74	TotalPSS=801	Bitmap=277/92	Acts=2	leakCum=0
+14:42:34	dn-cancel: after cancel 7 [ alphaBlendingValue  0  ]	pid=9584	NativePSS=478	NativeAlloc=551	JavaPSS=43	DalvikAlloc=46	Graphics=161	GL=74	TotalPSS=799	Bitmap=275/82	Acts=2	leakCum=0
+14:42:56	dn-cancel: after cancel 8 [ alphaBlendingValue  0  ]	pid=9584	NativePSS=478	NativeAlloc=551	JavaPSS=43	DalvikAlloc=46	Graphics=161	GL=74	TotalPSS=800	Bitmap=275/82	Acts=2	leakCum=0
+14:43:17	dn-cancel: after cancel 9 [ alphaBlendingValue  0  ]	pid=9584	NativePSS=477	NativeAlloc=551	JavaPSS=44	DalvikAlloc=46	Graphics=161	GL=74	TotalPSS=799	Bitmap=276/89	Acts=2	leakCum=0
+14:43:38	dn-cancel: after cancel 10 [ alphaBlendingValue  0  ]	pid=9584	NativePSS=477	NativeAlloc=551	JavaPSS=43	DalvikAlloc=46	Graphics=161	GL=74	TotalPSS=805	Bitmap=275/82	Acts=2	leakCum=0
+14:44:08	dn-cancel: early cancel 11 at ~4s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=502	NativeAlloc=582	JavaPSS=46	DalvikAlloc=47	Graphics=160	GL=74	TotalPSS=832	Bitmap=283/109	Acts=2	leakCum=0
+14:44:17	dn-cancel: early cancel 12 at ~2s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=517	NativeAlloc=599	JavaPSS=47	DalvikAlloc=47	Graphics=167	GL=74	TotalPSS=854	Bitmap=308/119	Acts=2	leakCum=0
+14:44:27	dn-cancel: early cancel 13 at ~3s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=516	NativeAlloc=598	JavaPSS=47	DalvikAlloc=46	Graphics=168	GL=74	TotalPSS=855	Bitmap=309/119	Acts=2	leakCum=0
+14:44:39	dn-cancel: early cancel 14 at ~4s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=519	NativeAlloc=600	JavaPSS=46	DalvikAlloc=45	Graphics=167	GL=74	TotalPSS=856	Bitmap=309/119	Acts=2	leakCum=0
+14:44:48	dn-cancel: early cancel 15 at ~2s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=517	NativeAlloc=600	JavaPSS=46	DalvikAlloc=45	Graphics=168	GL=74	TotalPSS=854	Bitmap=309/119	Acts=2	leakCum=0
+14:45:00	dn-cancel: early cancel 16 at ~3s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=516	NativeAlloc=598	JavaPSS=46	DalvikAlloc=45	Graphics=168	GL=74	TotalPSS=854	Bitmap=309/119	Acts=2	leakCum=0
+14:45:12	dn-cancel: early cancel 17 at ~4s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=519	NativeAlloc=600	JavaPSS=46	DalvikAlloc=45	Graphics=168	GL=74	TotalPSS=857	Bitmap=309/119	Acts=2	leakCum=0
+14:45:23	dn-cancel: early cancel 18 at ~2s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=517	NativeAlloc=599	JavaPSS=47	DalvikAlloc=46	Graphics=168	GL=74	TotalPSS=857	Bitmap=309/119	Acts=2	leakCum=0
+14:45:34	dn-cancel: early cancel 19 at ~3s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=515	NativeAlloc=597	JavaPSS=46	DalvikAlloc=46	Graphics=168	GL=74	TotalPSS=853	Bitmap=309/119	Acts=2	leakCum=0
+14:45:45	dn-cancel: early cancel 20 at ~4s [ alphaBlendingValue  0  ]	pid=9584	NativePSS=518	NativeAlloc=599	JavaPSS=46	DalvikAlloc=45	Graphics=168	GL=74	TotalPSS=856	Bitmap=309/119	Acts=2	leakCum=0
+14:46:13	dn-cancel: full run after 20 cancels	pid=9584	NativePSS=532	NativeAlloc=598	JavaPSS=46	DalvikAlloc=46	Graphics=198	GL=81	TotalPSS=927	Bitmap=313/138	Acts=2	leakCum=0
+14:46:35	dn-cancel: Launcher +10s	pid=9584	NativePSS=261	NativeAlloc=306	JavaPSS=64	DalvikAlloc=60	Graphics=105	GL=39	TotalPSS=569	Bitmap=352/77	Acts=3	leakCum=0
+14:46:42	dn-cancel: after trim RUNNING_CRITICAL	pid=9584	NativePSS=219	NativeAlloc=258	JavaPSS=47	DalvikAlloc=55	Graphics=105	GL=39	TotalPSS=510	Bitmap=345/60	Acts=3	leakCum=0
+14:47:04	db-cancel: cold Launcher	pid=12701	NativePSS=149	NativeAlloc=183	JavaPSS=47	DalvikAlloc=35	Graphics=123	GL=70	TotalPSS=433	Bitmap=73/9	Acts=2	leakCum=0
+14:47:18	db-cancel: editor open	pid=12701	NativePSS=166	NativeAlloc=201	JavaPSS=52	DalvikAlloc=55	Graphics=111	GL=59	TotalPSS=448	Bitmap=346/54	Acts=3	leakCum=0
+14:47:25	db-cancel: cancel 1 at ~0.5s [ alphaBlendingValue  100  ]	pid=12701	NativePSS=242	NativeAlloc=292	JavaPSS=46	DalvikAlloc=53	Graphics=279	GL=81	TotalPSS=715	Bitmap=367/93	Acts=3	leakCum=0
+14:47:34	db-cancel: cancel 2 at ~0.7s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=458	NativeAlloc=581	JavaPSS=49	DalvikAlloc=55	Graphics=234	GL=74	TotalPSS=869	Bitmap=396/152	Acts=3	leakCum=0
+14:47:43	db-cancel: cancel 3 at ~0.9s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=488	NativeAlloc=616	JavaPSS=48	DalvikAlloc=55	Graphics=224	GL=74	TotalPSS=877	Bitmap=418/169	Acts=3	leakCum=0
+14:47:51	db-cancel: cancel 4 at ~0.3s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=466	NativeAlloc=589	JavaPSS=48	DalvikAlloc=48	Graphics=214	GL=74	TotalPSS=846	Bitmap=414/159	Acts=2	leakCum=0
+14:48:00	db-cancel: cancel 5 at ~0.5s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=458	NativeAlloc=581	JavaPSS=47	DalvikAlloc=48	Graphics=213	GL=74	TotalPSS=834	Bitmap=308/144	Acts=2	leakCum=0
+14:48:08	db-cancel: cancel 6 at ~0.7s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=458	NativeAlloc=580	JavaPSS=46	DalvikAlloc=48	Graphics=214	GL=74	TotalPSS=834	Bitmap=307/144	Acts=2	leakCum=0
+14:48:17	db-cancel: cancel 7 at ~0.9s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=453	NativeAlloc=573	JavaPSS=46	DalvikAlloc=48	Graphics=213	GL=74	TotalPSS=827	Bitmap=306/144	Acts=2	leakCum=0
+14:48:26	db-cancel: cancel 8 at ~0.3s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=453	NativeAlloc=574	JavaPSS=46	DalvikAlloc=48	Graphics=213	GL=74	TotalPSS=827	Bitmap=307/144	Acts=2	leakCum=0
+14:48:34	db-cancel: cancel 9 at ~0.5s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=456	NativeAlloc=576	JavaPSS=46	DalvikAlloc=48	Graphics=214	GL=74	TotalPSS=830	Bitmap=307/144	Acts=2	leakCum=0
+14:48:44	db-cancel: cancel 10 at ~0.7s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=453	NativeAlloc=573	JavaPSS=46	DalvikAlloc=48	Graphics=214	GL=74	TotalPSS=833	Bitmap=306/144	Acts=2	leakCum=0
+14:48:53	db-cancel: cancel 11 at ~0.9s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=459	NativeAlloc=579	JavaPSS=46	DalvikAlloc=48	Graphics=214	GL=74	TotalPSS=846	Bitmap=306/144	Acts=2	leakCum=0
+14:49:03	db-cancel: cancel 12 at ~0.3s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=453	NativeAlloc=572	JavaPSS=47	DalvikAlloc=48	Graphics=213	GL=74	TotalPSS=848	Bitmap=308/144	Acts=2	leakCum=0
+14:49:13	db-cancel: cancel 13 at ~0.5s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=455	NativeAlloc=575	JavaPSS=46	DalvikAlloc=48	Graphics=213	GL=74	TotalPSS=850	Bitmap=307/144	Acts=2	leakCum=0
+14:49:21	db-cancel: cancel 14 at ~0.7s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=455	NativeAlloc=575	JavaPSS=46	DalvikAlloc=48	Graphics=214	GL=74	TotalPSS=849	Bitmap=307/144	Acts=2	leakCum=0
+14:49:29	db-cancel: cancel 15 at ~0.9s [ alphaBlendingValue  100  ]	pid=12701	NativePSS=503	NativeAlloc=588	JavaPSS=44	DalvikAlloc=47	Graphics=249	GL=81	TotalPSS=947	Bitmap=279/135	Acts=2	leakCum=0
+14:49:38	db-cancel: cancel 16 at ~0.3s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=446	NativeAlloc=564	JavaPSS=46	DalvikAlloc=47	Graphics=214	GL=74	TotalPSS=839	Bitmap=286/143	Acts=2	leakCum=0
+14:49:45	db-cancel: cancel 17 at ~0.5s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=406	NativeAlloc=518	JavaPSS=43	DalvikAlloc=46	Graphics=214	GL=74	TotalPSS=798	Bitmap=275/102	Acts=2	leakCum=0
+14:49:54	db-cancel: cancel 18 at ~0.7s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=432	NativeAlloc=547	JavaPSS=46	DalvikAlloc=48	Graphics=214	GL=74	TotalPSS=826	Bitmap=282/127	Acts=2	leakCum=0
+14:50:02	db-cancel: cancel 19 at ~0.9s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=458	NativeAlloc=577	JavaPSS=47	DalvikAlloc=48	Graphics=222	GL=81	TotalPSS=863	Bitmap=309/144	Acts=2	leakCum=0
+14:50:10	db-cancel: cancel 20 at ~0.3s [ alphaBlendingValue  0  ]	pid=12701	NativePSS=452	NativeAlloc=571	JavaPSS=46	DalvikAlloc=48	Graphics=214	GL=74	TotalPSS=847	Bitmap=310/144	Acts=2	leakCum=0
+14:50:36	db-cancel: full run after cancels	pid=12701	NativePSS=270	NativeAlloc=322	JavaPSS=43	DalvikAlloc=46	Graphics=248	GL=81	TotalPSS=729	Bitmap=265/118	Acts=2	leakCum=0
+14:50:57	db-cancel: Launcher +10s	pid=12701	NativePSS=287	NativeAlloc=342	JavaPSS=62	DalvikAlloc=60	Graphics=132	GL=70	TotalPSS=617	Bitmap=352/96	Acts=3	leakCum=0
+14:51:04	db-cancel: after trim RUNNING_CRITICAL	pid=12701	NativePSS=245	NativeAlloc=295	JavaPSS=48	DalvikAlloc=56	Graphics=132	GL=70	TotalPSS=561	Bitmap=345/80	Acts=3	leakCum=0
+14:51:30	filter: cold Launcher	pid=14863	NativePSS=149	NativeAlloc=183	JavaPSS=50	DalvikAlloc=35	Graphics=91	GL=39	TotalPSS=397	Bitmap=73/8	Acts=2	leakCum=0
+14:51:43	filter: editor open	pid=14863	NativePSS=168	NativeAlloc=203	JavaPSS=52	DalvikAlloc=55	Graphics=110	GL=59	TotalPSS=442	Bitmap=367/53	Acts=3	leakCum=0
+14:51:53	filter: after use 1	pid=14863	NativePSS=265	NativeAlloc=311	JavaPSS=55	DalvikAlloc=64	Graphics=325	GL=71	TotalPSS=782	Bitmap=463/82	Acts=3	leakCum=0
+14:52:25	filter: after use 5	pid=14863	NativePSS=345	NativeAlloc=403	JavaPSS=76	DalvikAlloc=71	Graphics=348	GL=71	TotalPSS=906	Bitmap=620/150	Acts=2	leakCum=0
+14:53:05	filter: after use 10	pid=14863	NativePSS=363	NativeAlloc=423	JavaPSS=82	DalvikAlloc=74	Graphics=346	GL=71	TotalPSS=927	Bitmap=542/162	Acts=2	leakCum=0
+14:53:30	filter: Launcher +10s	pid=14863	NativePSS=252	NativeAlloc=290	JavaPSS=75	DalvikAlloc=67	Graphics=101	GL=39	TotalPSS=556	Bitmap=455/50	Acts=3	leakCum=0
+14:53:36	filter: after trim	pid=14863	NativePSS=216	NativeAlloc=251	JavaPSS=50	DalvikAlloc=61	Graphics=101	GL=39	TotalPSS=495	Bitmap=396/30	Acts=3	leakCum=0
+14:53:54	impact: cold Launcher	pid=15847	NativePSS=152	NativeAlloc=187	JavaPSS=47	DalvikAlloc=35	Graphics=94	GL=39	TotalPSS=401	Bitmap=73/12	Acts=2	leakCum=0
+14:54:05	impact: editor open	pid=15847	NativePSS=170	NativeAlloc=204	JavaPSS=51	DalvikAlloc=53	Graphics=126	GL=59	TotalPSS=470	Bitmap=340/56	Acts=3	leakCum=0
+14:54:49	impact: before Body Reshape	pid=15847	NativePSS=236	NativeAlloc=279	JavaPSS=83	DalvikAlloc=59	Graphics=67	GL=26	TotalPSS=489	Bitmap=371/97	Acts=4	leakCum=0
+14:55:16	impact: Body Reshape use 1 [ bodyReshapeIntensitySlider2  204.0   applyBtn    ]	pid=15847	NativePSS=370	NativeAlloc=420	JavaPSS=48	DalvikAlloc=56	Graphics=79	GL=59	TotalPSS=618	Bitmap=327/148	Acts=3	leakCum=1
+14:55:32	impact: Body Reshape use 2 [ bodyReshapeIntensitySlider2  204.0   applyBtn    ]	pid=15847	NativePSS=446	NativeAlloc=501	JavaPSS=49	DalvikAlloc=57	Graphics=79	GL=59	TotalPSS=697	Bitmap=377/220	Acts=3	leakCum=2
+14:55:47	impact: Body Reshape use 3 [ bodyReshapeIntensitySlider2  204.0   applyBtn    ]	pid=15847	NativePSS=454	NativeAlloc=508	JavaPSS=50	DalvikAlloc=58	Graphics=79	GL=59	TotalPSS=705	Bitmap=392/213	Acts=3	leakCum=3
+14:56:01	impact: Body Reshape use 4 [ bodyReshapeIntensitySlider2  204.0   applyBtn    ]	pid=15847	NativePSS=461	NativeAlloc=515	JavaPSS=50	DalvikAlloc=59	Graphics=79	GL=59	TotalPSS=713	Bitmap=410/213	Acts=3	leakCum=4
+14:56:16	impact: Body Reshape use 5 [ bodyReshapeIntensitySlider2  204.0   applyBtn    ]	pid=15847	NativePSS=488	NativeAlloc=544	JavaPSS=50	DalvikAlloc=60	Graphics=80	GL=59	TotalPSS=742	Bitmap=438/233	Acts=3	leakCum=5
+14:56:37	impact: before Overlay	pid=15847	NativePSS=364	NativeAlloc=410	JavaPSS=49	DalvikAlloc=59	Graphics=79	GL=59	TotalPSS=616	Bitmap=368/121	Acts=3	leakCum=5
+14:57:39	impact: Overlay before	pid=15847	NativePSS=413	NativeAlloc=468	JavaPSS=56	DalvikAlloc=65	Graphics=236	GL=71	TotalPSS=849	Bitmap=424/148	Acts=3	leakCum=5
+14:57:44	impact: Overlay Light Leak use 1	pid=15847	NativePSS=390	NativeAlloc=441	JavaPSS=49	DalvikAlloc=63	Graphics=246	GL=77	TotalPSS=831	Bitmap=424/137	Acts=3	leakCum=5
+14:57:56	impact: Overlay Light Leak use 2	pid=15847	NativePSS=405	NativeAlloc=457	JavaPSS=53	DalvikAlloc=65	Graphics=247	GL=77	TotalPSS=850	Bitmap=446/157	Acts=3	leakCum=5
+14:58:09	impact: Overlay Light Leak use 3	pid=15847	NativePSS=419	NativeAlloc=472	JavaPSS=54	DalvikAlloc=65	Graphics=253	GL=77	TotalPSS=872	Bitmap=473/164	Acts=3	leakCum=5
+14:58:22	impact: Overlay Light Leak use 4	pid=15847	NativePSS=419	NativeAlloc=472	JavaPSS=53	DalvikAlloc=65	Graphics=254	GL=77	TotalPSS=872	Bitmap=485/164	Acts=3	leakCum=5
+14:58:34	impact: Overlay Light Leak use 5	pid=15847	NativePSS=419	NativeAlloc=472	JavaPSS=53	DalvikAlloc=65	Graphics=254	GL=77	TotalPSS=872	Bitmap=486/164	Acts=3	leakCum=5
+14:58:54	impact: before Live	pid=15847	NativePSS=395	NativeAlloc=443	JavaPSS=51	DalvikAlloc=61	Graphics=96	GL=60	TotalPSS=662	Bitmap=437/142	Acts=3	leakCum=5
+14:59:11	impact: Live room open	pid=15847	NativePSS=461	NativeAlloc=551	JavaPSS=85	DalvikAlloc=78	Graphics=141	GL=87	TotalPSS=811	Bitmap=547/214	Acts=3	leakCum=5
+14:59:30	impact: Live Light Rays cycle 1	pid=15847	NativePSS=459	NativeAlloc=549	JavaPSS=97	DalvikAlloc=79	Graphics=174	GL=87	TotalPSS=855	Bitmap=575/214	Acts=3	leakCum=5
+14:59:40	impact: Live Light Rays cycle 2	pid=15847	NativePSS=459	NativeAlloc=549	JavaPSS=80	DalvikAlloc=78	Graphics=174	GL=87	TotalPSS=838	Bitmap=575/214	Acts=3	leakCum=5
+14:59:49	impact: Live Light Rays cycle 3	pid=15847	NativePSS=459	NativeAlloc=549	JavaPSS=78	DalvikAlloc=79	Graphics=174	GL=87	TotalPSS=836	Bitmap=575/214	Acts=3	leakCum=5
+14:59:58	impact: Live Light Rays cycle 4	pid=15847	NativePSS=458	NativeAlloc=547	JavaPSS=78	DalvikAlloc=79	Graphics=174	GL=87	TotalPSS=834	Bitmap=575/214	Acts=3	leakCum=5
+15:00:07	impact: Live Light Rays cycle 5	pid=15847	NativePSS=458	NativeAlloc=547	JavaPSS=78	DalvikAlloc=79	Graphics=174	GL=87	TotalPSS=835	Bitmap=575/214	Acts=3	leakCum=5
+15:00:29	impact: before Cutout	pid=15847	NativePSS=455	NativeAlloc=536	JavaPSS=91	DalvikAlloc=79	Graphics=69	GL=59	TotalPSS=737	Bitmap=539/208	Acts=3	leakCum=5
+15:01:03	impact: Cutout use 1 INVALID (Cutout not opened; taps landed elsewhere)	pid=15847	NativePSS=514	NativeAlloc=607	JavaPSS=99	DalvikAlloc=112	Graphics=275	GL=80	TotalPSS=1043	Bitmap=567/248	Acts=3	leakCum=6
+15:01:39	impact: Cutout use 2 INVALID (Cutout not opened; taps landed elsewhere)	pid=15847	NativePSS=553	NativeAlloc=633	JavaPSS=133	DalvikAlloc=101	Graphics=281	GL=80	TotalPSS=1122	Bitmap=601/265	Acts=3	leakCum=6
+15:02:15	impact: Cutout use 3 INVALID (Cutout not opened; taps landed elsewhere)	pid=15847	NativePSS=524	NativeAlloc=599	JavaPSS=122	DalvikAlloc=102	Graphics=289	GL=80	TotalPSS=1091	Bitmap=468/226	Acts=3	leakCum=6
+15:02:44	impact: before Cutout	pid=15847	NativePSS=614	NativeAlloc=691	JavaPSS=52	DalvikAlloc=64	Graphics=80	GL=59	TotalPSS=868	Bitmap=487/292	Acts=3	leakCum=6
+15:03:11	impact: Cutout use 1	pid=15847	NativePSS=732	NativeAlloc=845	JavaPSS=73	DalvikAlloc=73	Graphics=262	GL=80	TotalPSS=1213	Bitmap=568/367	Acts=3	leakCum=7
+15:03:48	impact: Cutout use 2 INVALID (color picker open, not a Cutout use)	pid=15847	NativePSS=690	NativeAlloc=794	JavaPSS=56	DalvikAlloc=73	Graphics=262	GL=80	TotalPSS=1154	Bitmap=552/330	Acts=3	leakCum=7
+15:04:25	impact: Cutout use 3 INVALID (color picker open, not a Cutout use)	pid=15847	NativePSS=690	NativeAlloc=793	JavaPSS=56	DalvikAlloc=73	Graphics=262	GL=80	TotalPSS=1153	Bitmap=552/330	Acts=3	leakCum=7
+15:04:49	impact: before People Background	pid=15847	NativePSS=679	NativeAlloc=771	JavaPSS=56	DalvikAlloc=73	Graphics=169	GL=59	TotalPSS=1042	Bitmap=559/332	Acts=3	leakCum=7
+15:05:33	impact: before People Background	pid=15847	NativePSS=635	NativeAlloc=719	JavaPSS=57	DalvikAlloc=73	Graphics=159	GL=59	TotalPSS=989	Bitmap=546/302	Acts=3	leakCum=7
+15:05:49	impact: People Background open 1	pid=15847	NativePSS=739	NativeAlloc=845	JavaPSS=97	DalvikAlloc=75	Graphics=250	GL=83	TotalPSS=1228	Bitmap=619/387	Acts=3	leakCum=7
+15:06:14	impact: People Background open 2	pid=15847	NativePSS=772	NativeAlloc=884	JavaPSS=101	DalvikAlloc=77	Graphics=261	GL=83	TotalPSS=1277	Bitmap=656/418	Acts=3	leakCum=7
+15:06:37	impact: People Background open 3	pid=15847	NativePSS=807	NativeAlloc=925	JavaPSS=104	DalvikAlloc=80	Graphics=270	GL=83	TotalPSS=1325	Bitmap=697/450	Acts=3	leakCum=7
+15:07:05	impact: Launcher +10s	pid=15847	NativePSS=740	NativeAlloc=843	JavaPSS=80	DalvikAlloc=83	Graphics=195	GL=39	TotalPSS=1180	Bitmap=764/379	Acts=3	leakCum=7
+15:07:11	impact: after trim	pid=15847	NativePSS=673	NativeAlloc=769	JavaPSS=63	DalvikAlloc=82	Graphics=195	GL=39	TotalPSS=1096	Bitmap=738/347	Acts=3	leakCum=7
+15:07:59	baseline: cold Launcher	pid=18439	NativePSS=146	NativeAlloc=189	JavaPSS=58	DalvikAlloc=47	Graphics=109	GL=67	TotalPSS=437	Bitmap=83/10	Acts=2	leakCum=0
+15:08:13	baseline: editor open	pid=18439	NativePSS=176	NativeAlloc=220	JavaPSS=67	DalvikAlloc=67	Graphics=110	GL=59	TotalPSS=484	Bitmap=371/56	Acts=3	leakCum=0
+15:08:31	baseline: Launcher +10s (editor opened, no tool)	pid=18439	NativePSS=163	NativeAlloc=205	JavaPSS=68	DalvikAlloc=73	Graphics=127	GL=67	TotalPSS=492	Bitmap=418/31	Acts=4	leakCum=0
+15:08:37	baseline: after trim	pid=18439	NativePSS=157	NativeAlloc=198	JavaPSS=53	DalvikAlloc=65	Graphics=123	GL=67	TotalPSS=465	Bitmap=417/31	Acts=3	leakCum=0
+15:08:59	deblur x1: cold Launcher	pid=19225	NativePSS=102	NativeAlloc=141	JavaPSS=58	DalvikAlloc=45	Graphics=79	GL=39	TotalPSS=364	Bitmap=73/8	Acts=1	leakCum=0
+15:09:31	deblur x1: after run 1 INVALID (Free tier: Upgrade to Premium opened the subscription page, dismissed with Back; no Deblur ran)	pid=19225	NativePSS=246	NativeAlloc=307	JavaPSS=60	DalvikAlloc=70	Graphics=233	GL=74	TotalPSS=689	Bitmap=497/93	Acts=3	leakCum=0

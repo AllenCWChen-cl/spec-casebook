@@ -1,0 +1,48 @@
+PhotoDirector Android 20.19.5 (TR261204-0014), Samsung S23, Free tier. Body Reshape x10 (Width, drag slider up, X), fresh process.
+# dumpsys meminfo (KB)
+[11:55:13 bodyreshape cold Launcher +5s]   Native Heap   109078   109036       12       14   111708   150184   136809    13374
+[11:55:13 bodyreshape cold Launcher +5s]     GL mtrack    45156    45156        0        0    45156                           
+[11:55:13 bodyreshape cold Launcher +5s]          Native Heap:   109036                         111708
+[11:55:13 bodyreshape cold Launcher +5s]             Graphics:    85444                          85444
+[11:55:13 bodyreshape cold Launcher +5s]            TOTAL PSS:   374869            TOTAL RSS:   544836       TOTAL SWAP PSS:      118
+[11:55:21 bodyreshape editor open]   Native Heap   176698   176656       12       14   179328   220604   213095     7508
+[11:55:21 bodyreshape editor open]     GL mtrack    56360    56360        0        0    56360                           
+[11:55:21 bodyreshape editor open]          Native Heap:   176656                         179328
+[11:55:21 bodyreshape editor open]             Graphics:   110272                         110272
+[11:55:21 bodyreshape editor open]            TOTAL PSS:   476826            TOTAL RSS:   650640       TOTAL SWAP PSS:       67
+[11:55:52 bodyreshape after use 1]   Native Heap   270674   270632       12       14   273304   320228   312845     7382
+[11:55:52 bodyreshape after use 1]     GL mtrack    30808    30808        0        0    30808                           
+[11:55:52 bodyreshape after use 1]          Native Heap:   270632                         273304
+[11:55:52 bodyreshape after use 1]             Graphics:    91532                          91532
+[11:55:52 bodyreshape after use 1]            TOTAL PSS:   544661            TOTAL RSS:   719500       TOTAL SWAP PSS:       67
+[11:56:58 bodyreshape after use 5]   Native Heap   458454   458412       12       14   461072   519552   511849     7702
+[11:56:58 bodyreshape after use 5]     GL mtrack    22368    22368        0        0    22368                           
+[11:56:58 bodyreshape after use 5]          Native Heap:   458412                         461072
+[11:56:58 bodyreshape after use 5]             Graphics:    83092                          83092
+[11:56:58 bodyreshape after use 5]            TOTAL PSS:   726502            TOTAL RSS:   901456       TOTAL SWAP PSS:       67
+[11:58:13 bodyreshape after use 10]   Native Heap   434390   434348       12       14   437008   497788   488227     9560
+[11:58:13 bodyreshape after use 10]     GL mtrack    21972    21972        0        0    21972                           
+[11:58:13 bodyreshape after use 10]          Native Heap:   434348                         437008
+[11:58:13 bodyreshape after use 10]             Graphics:    82696                          82696
+[11:58:13 bodyreshape after use 10]            TOTAL PSS:   703271            TOTAL RSS:   878864       TOTAL SWAP PSS:       67
+[11:58:30 bodyreshape Launcher after leaving +10s]   Native Heap   393106   393064       12       14   395724   447688   432840    14847
+[11:58:30 bodyreshape Launcher after leaving +10s]     GL mtrack    54296    54296        0        0    54296                           
+[11:58:30 bodyreshape Launcher after leaving +10s]          Native Heap:   393064                         395724
+[11:58:30 bodyreshape Launcher after leaving +10s]             Graphics:    94584                          94584
+[11:58:30 bodyreshape Launcher after leaving +10s]            TOTAL PSS:   710462            TOTAL RSS:   886012       TOTAL SWAP PSS:       67
+[11:58:37 bodyreshape after trim RUNNING_CRITICAL]   Native Heap   383822   383780       12       14   386440   437600   360493    77106
+[11:58:37 bodyreshape after trim RUNNING_CRITICAL]     GL mtrack    54260    54260        0        0    54260                           
+[11:58:37 bodyreshape after trim RUNNING_CRITICAL]          Native Heap:   383780                         386440
+[11:58:37 bodyreshape after trim RUNNING_CRITICAL]             Graphics:    94548                          94548
+[11:58:37 bodyreshape after trim RUNNING_CRITICAL]            TOTAL PSS:   684776            TOTAL RSS:   860472       TOTAL SWAP PSS:       67
+# logcat
+2026-12-04 11:55:25.444 30870 30870 D SkinBasePanel: initEffect
+2026-12-04 11:55:59.468 30870 30870 D SkinBasePanel: initEffect
+2026-12-04 11:55:25.444 30870 30942 D NativeDump: MuseObject: Muse module loaded
+2026-12-04 11:55:45.340 30870 30877 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x67c2
+2026-12-04 11:56:08.437 30870 30877 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x650e
+2026-12-04 11:56:23.104 30870 30877 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x676a
+2026-12-04 11:56:38.132 30870 30877 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x64c2
+2026-12-04 11:56:52.708 30870 30877 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x5ab2
+2026-12-04 11:57:08.550 30870 30877 D [Common]: CImageBuffer Memory Leak Detected !!! m_bitmap = 0x588a
+... (10 leak lines in process 30870: 1 per use)

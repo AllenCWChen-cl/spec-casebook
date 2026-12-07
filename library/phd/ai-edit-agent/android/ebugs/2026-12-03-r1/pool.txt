@@ -1,0 +1,25 @@
+== Edit Agent
+PHA262026P0045    Close           3    RD         202610282  ALBERT_CHANG    PHD-A 20.18.0 - [UX]AI_edit_agent: UI always focus on photo tab of AI edit agent category even the latest generated result is video after tapping [artwork] button of AI edit agent
+PHA262026P0043    Assigned        2    RD         202610282  ALBERT_CHANG    PHD-A 20.18.0 - AI_edit_agent: AI edit agent still ask use to use which one imported image as source even prompt have image tag
+PHA262026P0030    Close           2    RD         202610222  ALBERT_CHANG    PHD-A 20.18.0 - AI_edit_Agent: No [edit] and [delete] buttons in photo picker's full view page entered from AI edit agent
+
+3 bug(s)
+== Suggest me what to edit
+
+0 bug(s)
+== Inspiration
+PHA262026P0049    Close           2    RD         202610291  ALBERT_CHANG    PHD-A 20.18.0 - AI_edit_agent: No "light bulb" inspiration button when 4 images have imported
+PHA262026P0037    NewCreated      2    RD         202610222  ALBERT_CHANG    PHD-A 20.18.0 - [UX]Image_to_video-custom: New user will not know to scroll UI page to see inspiration and more settings
+PHA262610-0001    Close           2    RD         261002171  ALBERT_CHANG    PHD-i 20.17.0 - [MUI]AI_agent: Language of Suggestions and inspirations are always ENU
+PHA262026-0452    Close           2    RD         202610011  ALBERT_CHANG    PHD-A 20.17.0- [UX]AI_Agent: Inspiration panel is covered by keyboard
+PHA262026-0415    Close           2    RD         202609211  WILLY_WU        PHD-A 20.17.0 - AI_Agent: Some of the thumbnails of the inspirations are not showing
+PHA262026-0398    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - Image_to_Video: The "Use Another Inspiration" dialog pops up after switching model and selecting another inspiration
+PHA262026-0397    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - Image_to_Video: The prompt of the first inspiration in Kling O3 is violating our Terms
+PHA262026-0396    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - Image_to_Video: The prompt of the first inspiration in Pixverse V6 is over 2000 words and is violating our Terms
+PHA262026-0393    Close           2    RD         202609041  WILLY_WU        PHD-A 20.17.0 - Image_to_Video: The Inspiration title is overlapping with the prompt area
+PHA242024-0472    NewCreated      2    RD         202404251  WILLY_WU        PHD-A 19.2.0 - Text_to_Image: The [Generate] button is gray out after selecting the first inspiration with blond elf
+
+10 bug(s)
+== suggest edits
+
+0 bug(s)

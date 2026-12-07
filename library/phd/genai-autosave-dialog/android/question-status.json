@@ -1,0 +1,28 @@
+{
+  "Q-1": {
+    "state": "determined",
+    "by": "R1 (2026-12-03-r1, 20.19.5)",
+    "at": "2026-12-03",
+    "note": "「OK」 closes the dialog and the action goes on: AI Art Home → the Launcher's AI Photos tab (TC-003 note, TC-009 setup, TC-010 step 1 shown; Recents kill instead of OK there), AI Glow Up Back → the Edit Room's Face tools that host AI Glow Up (Auto, AI Glow Up, Reshape, Smooth, Retouch, Makeup) even when it was opened from Launcher AI Photos (TC-008). TC-002 (Blocked upstream: Headshot has no Home) can record these landings at the next draft."
+  },
+  "Q-2": {
+    "state": "determined",
+    "by": "R1 (2026-12-03-r1, 20.19.5)",
+    "at": "2026-12-03",
+    "note": "Both prompts show the new title and text with one 「OK」 and no show-once limit, after the shared dialog had shown: AI Background (Wi-Fi off while generating, error -9) TC-012 Pass; AI Exposure DOWNLOAD_FAILED (Wi-Fi off during the download) TC-011 Pass. The AI Exposure close reminder also uses the new text with OK / Cancel / Don't show again (TC-013 Pass)."
+  },
+  "Q-3": {
+    "state": "filed",
+    "by": "R1 (2026-12-03-r1, 20.19.5)",
+    "at": "2026-12-03",
+    "drafted": "ISS-GAD-01 filed as PHA26V202P0007 on TR261202-0071 (2026-12-03, [AIAgent][UX], BugBelong PM, Sev 3)",
+    "note": "AI Headshot and AI Try-On have no result page with Home on 20.19.5 (Generate opens My AI Artwork with a Processing card; the finished card opens only the gallery viewer), so RD's trigger never fires and every exit after a finished generation shows no dialog (TC-001, TC-004 Fail question; TC-002 Blocked upstream). The other triggers match RD's table: AI Art Home after finishing (TC-003, TC-009, TC-010), AI Glow Up Back after images / no leaving while generating (TC-007, TC-008). Proposal to PM: show the dialog once on the first exit after a finished generation. Rows TC-001 / TC-004 follow the ruling at the next draft.",
+    "ebug": "PHA26V202P0007"
+  },
+  "Q-4": {
+    "state": "determined",
+    "by": "R1 (2026-12-03-r1, 20.19.5)",
+    "at": "2026-12-03",
+    "note": "Image Fusion is not in Android 20.19.5: no entry on Launcher Home, AI Photos (scrolled to the end), AI Videos, inside AI Creative Studio, or among My AI Artwork's 22 categories. TC-005 / TC-006 are n/a on this build (recorded Blocked question, as the assumption says); mark them n/a or drop them at the next draft."
+  }
+}

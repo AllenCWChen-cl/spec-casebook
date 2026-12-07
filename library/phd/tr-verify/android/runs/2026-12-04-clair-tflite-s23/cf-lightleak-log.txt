@@ -1,0 +1,39 @@
+PhotoDirector Android 20.19.5 (TR261204-0014), Samsung S23, Free tier. Overlay Effect > Light Leak x10 (pick 1st item, X), fresh process.
+# dumpsys meminfo (KB)
+[12:06:00 lightleak cold Launcher +5s]   Native Heap   163594   163548       16       14   166228   207936   196194    11741
+[12:06:00 lightleak cold Launcher +5s]     GL mtrack    56996    56996        0        0    56996                           
+[12:06:00 lightleak cold Launcher +5s]          Native Heap:   163548                         166228
+[12:06:00 lightleak cold Launcher +5s]             Graphics:    97284                          97284
+[12:06:00 lightleak cold Launcher +5s]            TOTAL PSS:   455045            TOTAL RSS:   624688       TOTAL SWAP PSS:      118
+[12:06:07 lightleak editor open]   Native Heap   177154   177112       12       14   179784   223072   212965    10106
+[12:06:07 lightleak editor open]     GL mtrack    68336    68336        0        0    68336                           
+[12:06:07 lightleak editor open]          Native Heap:   177112                         179784
+[12:06:07 lightleak editor open]             Graphics:   129060                         129060
+[12:06:07 lightleak editor open]            TOTAL PSS:   507879            TOTAL RSS:   681396       TOTAL SWAP PSS:       67
+[12:06:46 lightleak after use 1]   Native Heap   220138   220092       16       14   222764   270092   264787     5304
+[12:06:46 lightleak after use 1]     GL mtrack    54016    54016        0        0    54016                           
+[12:06:46 lightleak after use 1]          Native Heap:   220092                         222764
+[12:06:46 lightleak after use 1]             Graphics:   114740                         114740
+[12:06:46 lightleak after use 1]            TOTAL PSS:   523701            TOTAL RSS:   697920       TOTAL SWAP PSS:       67
+[12:07:32 lightleak after use 5]   Native Heap   263774   263728       16       14   266392   314288   302826    11461
+[12:07:32 lightleak after use 5]     GL mtrack    52688    52688        0        0    52688                           
+[12:07:32 lightleak after use 5]          Native Heap:   263728                         266392
+[12:07:32 lightleak after use 5]             Graphics:   113412                         113412
+[12:07:32 lightleak after use 5]            TOTAL PSS:   546214            TOTAL RSS:   720612       TOTAL SWAP PSS:       67
+[12:08:30 lightleak after use 10]   Native Heap   286494   286448       16       14   289112   336984   329696     7287
+[12:08:30 lightleak after use 10]     GL mtrack    58532    58532        0        0    58532                           
+[12:08:30 lightleak after use 10]          Native Heap:   286448                         289112
+[12:08:30 lightleak after use 10]             Graphics:   119256                         119256
+[12:08:30 lightleak after use 10]            TOTAL PSS:   585605            TOTAL RSS:   760296       TOTAL SWAP PSS:       67
+[12:08:47 lightleak Launcher after leaving +10s]   Native Heap   203762   203716       16       14   206376   248488   238804     9683
+[12:08:47 lightleak Launcher after leaving +10s]     GL mtrack    81400    81400        0        0    81400                           
+[12:08:47 lightleak Launcher after leaving +10s]          Native Heap:   203716                         206376
+[12:08:47 lightleak Launcher after leaving +10s]             Graphics:   121688                         121688
+[12:08:47 lightleak Launcher after leaving +10s]            TOTAL PSS:   526841            TOTAL RSS:   702424       TOTAL SWAP PSS:       67
+[12:08:55 lightleak after trim RUNNING_CRITICAL]   Native Heap   188898   188852       16       14   191512   231700   222648     9051
+[12:08:55 lightleak after trim RUNNING_CRITICAL]     GL mtrack    81400    81400        0        0    81400                           
+[12:08:55 lightleak after trim RUNNING_CRITICAL]          Native Heap:   188852                         191512
+[12:08:55 lightleak after trim RUNNING_CRITICAL]             Graphics:   121688                         121688
+[12:08:55 lightleak after trim RUNNING_CRITICAL]            TOTAL PSS:   526579            TOTAL RSS:   702424       TOTAL SWAP PSS:       67
+# logcat
+(0 CImageBuffer leak lines in process 2347)
