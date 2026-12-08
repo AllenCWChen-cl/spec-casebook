@@ -1,0 +1,33 @@
+# Reel Creator Android, design check 2026-12-07 (17.0.0 build 2612041): dedupe, Android pool only (per OS, user 2026-10-28), 2026-12-07
+# `ecl_query.py dedupe upload/bodies.json --product "PowerDirector Mobile for Android"` (131 Reel Creator candidates, open
+# and closed; dedupe-query.txt) plus the whole Reel Creator pool read by Short Description. The 21 open 17.0.0 tickets
+# DRA262612P0080 – DRA262612P0100 (TR261204-0027, header 17.0.0.2612041, filed 2026-12-07) were read against every entry.
+# Same OS, open: left off the drafts and the review page (overlay, *Dedupe per OS*)
+DRA262612P0083	Open, same OS, 17.0.0: 「Add Media has no panel or counter until a file is picked」; findings 6, 26 (was ISS-RC-03 before the dedupe) left off
+DRA262612P0090	Open, same OS, 17.0.0: 「Add Media panel reads 『N clips selected』」; finding 13 (was ISS-RC-04) left off
+DRA262612P0081	Open, same OS, 17.0.0 (owner PM, comment 「CMS issue」): Launcher / AI Magic name 「Cinematic Reel Creator」; finding 143 (was ISS-RC-20) left off
+DRA262611P0422	Assigned, same OS, 16.9.0: 「Share to」 has no Shorts button; finding 148 left off
+DRA262612P0093	Open, same OS, 17.0.0: Retry shows for about 1 s; finding 168's builder note (Retry while uploading) not raised
+# Related, not duplicates: cited on the entry
+DRA262612P0090	ISS-RC-02 (title shows the prompt; tray has no prompt line): scored 71%; another defect on the same screen, cited as Related
+DRA262612P0089	ISS-RC-11 (no 「Unsupported File Format」 label): PM ticket on which files are unsupported; this entry is the missing label, cited as Related
+DRA262607-0097	ISS-RC-20 (quick action tiles 65 pt, not 72 pt): NAB 2026-07-25 on 16.5.5 with no reason in its log, against the older Design (Cinematic Reel Creator file); today's Design still draws 72 pt, so a card for the reviewer, cited as Related
+DRA262611P0410	ISS-RC-28 (demo video size): older Design's tutorial margins, the video was too wide there; cited as Related
+DRA262611P0413	ISS-RC-14 (「Generate」 off centre): that ticket is the button's width (327 pt); another defect
+DRA262611P0416, DRA262611P0418	ISS-RC-17 (task card): Cinematic Reel task card length line and offset; other defects
+# Read and unrelated (shared words only): DRA262612P0085 (gettyimages on the Video / Photo tabs; ISS-RC-03, -08),
+#   DRA262612P0099 (Send Feedback attaches no screenshot; ISS-RC-22 – -26), DRA262612P0094 / P0098 (task card progress,
+#   Back from Add Text; ISS-RC-17), DRA262611P0289 (closed by spec, 「?」 opens Recommendation; ISS-RC-03),
+#   DRA262607-0168 / DRA262607-0159 (Mixpanel), DRA262611P0341 / P0342 / DRA262609P0076 / DRA262607-0180 (opening intro).
+# Other open 17.0.0 tickets (P0080 Generate error, P0082, P0084, P0086, P0087, P0088, P0091, P0092, P0095, P0096,
+#   P0097 Share to lacks IG Reels and Instagram, P0100): no entry covers their subject.
+# iOS tickets were not counted as duplicates (per OS). Nothing commented on (rule 6). Nothing filed or uploaded.
+# Pre-filing recheck, 2026-12-07 (user: 「發Bug之前再確認一次這些問題有沒有發過」): `ecl_query.py dedupe` again (dedupe-prefile.txt;
+#   pool unchanged: TR261204-0027 still holds DRA262612P0080 – P0100, nothing newer) plus phrase searches on the Android
+#   pool (Send Feedback, Attach Screenshots, My Credits, credit pill, NEW badge, English (United States), quick action,
+#   Unsupported File Format, selection number, toast, Add Media). No new duplicate except:
+DRA262611P0410	ISS-RC-28 candidate duplicate: same OS, open (Assigned, Verify Fail 2026-12-02), the same sheet's video width; it expects 32 pt margins (311 pt wide) as today's Design does. The app now draws it 283 pt wide (too narrow, where P0410 found it too wide). Held for the user's decision.
+# Read and not duplicates: DRA252508-0089 (closed 15.7.0, Send Feedback consent line spacing, not the missing 「us」),
+#   DRA242411-0204 (closed 14.6.1, Send Feedback 「UI is not the newest」), DRA262612P0008 (foldable field width),
+#   DRA262611P0019 (AI Mini Drama system toast, closed; another feature), DRA262607-0097 (NAB 2026-07-25, status log has
+#   no reason; ISS-RC-20 stays as the user decided, cited as Related).
