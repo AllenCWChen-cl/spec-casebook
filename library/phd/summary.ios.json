@@ -1,9 +1,9 @@
 {
   "product": "phd",
   "platform": "ios",
-  "written_at": "2026-12-08T03:10:38.563Z",
+  "written_at": "2026-12-08T09:58:06.960Z",
   "by": "Claude",
-  "fingerprint": "9dce5f832d90ab87",
+  "fingerprint": "0a83a91b0f18443d",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
@@ -12,12 +12,12 @@
     "versions": [
       {
         "version": "20.16.6",
-        "gm": "2026-12-10",
+        "gm": "2026-12-11",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 2,
+        "days_to_gm": 3,
         "uncovered_items": [
-          "Remove Face Reshape & Body Reshape",
+          "Refine Face Reshape & Body Tuner for Apple Review",
           "My Artwork: Add report button in all GAI results",
           "Add image celebrity check & NSFW check before generation",
           "Remove AI Group Shot & AI Video Try-on",
@@ -242,27 +242,39 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "20.16.6 goes GM on 12-10 with no table: its two removals, the My Artwork report button, the celebrity and NSFW check and AIGC Metadata need a check on the 20.16.6 build before then. Six other iOS tables are not placed in any version and none has been run.",
-      "zh": "20.16.6 於 12-10 GM，但沒有任何表：兩項移除、My Artwork 檢舉按鈕、名人與 NSFW 檢查、AIGC Metadata 都要在 GM 前於 20.16.6 的 build 上檢查。另外六張 iOS 表尚未排進任何版本，也都還沒執行過。"
+      "en": "20.16.6 goes GM on 12-11 with no table: the removal of AI Group Shot and AI Video Try-on, the Face Reshape and Body Tuner changes for Apple Review, the My Artwork report button, the celebrity and NSFW check and AIGC Metadata all need a check on the 20.16.6 build before then. Six other iOS tables are not placed in any version and none has been run.",
+      "zh": "20.16.6 於 12-11 GM，但沒有任何表：AI Group Shot 與 AI Video Try-on 的移除、為 Apple 審查調整的 Face Reshape 與 Body Tuner、My Artwork 檢舉按鈕、名人與 NSFW 檢查、AIGC Metadata，都要在 GM 前於 20.16.6 的 build 上檢查。另外六張 iOS 表尚未排進任何版本，也都還沒執行過。"
     },
     "versions": [
       {
         "version": "20.16.6",
         "status": {
-          "en": "GM is on 12-10 and no table covers this version. Its five roadmap items are two removals (Face Reshape & Body Reshape; AI Group Shot & AI Video Try-on), a report button on every Gen AI result in My Artwork, a celebrity and NSFW check on images before generation, and AIGC metadata. None of them has a spec in the repo or a check on a 20.16.6 build yet.",
-          "zh": "GM 在 12-10，這個版本目前沒有任何表。路線圖上的五個項目是：兩項移除（Face Reshape & Body Reshape；AI Group Shot & AI Video Try-on）、My Artwork 所有 Gen AI 結果加上檢舉按鈕、生成前的圖片名人與 NSFW 檢查，以及 AIGC Metadata。這五項在 repo 裡都還沒有 spec，也還沒在 20.16.6 的 build 上檢查過。"
+          "en": "GM is on 12-11 and no table covers this version. Its five roadmap items are the removal of AI Group Shot and AI Video Try-on, a refinement of Face Reshape and Body Tuner for Apple Review (the roadmap first listed this one as a removal of Face Reshape and Body Reshape), a report button on every Gen AI result in My Artwork, a celebrity and NSFW check on images before generation, and AIGC metadata. None of them has a spec in the repo or a check on a 20.16.6 build yet.",
+          "zh": "GM 在 12-11，這個版本目前沒有任何表。路線圖上的五個項目是：移除 AI Group Shot 與 AI Video Try-on、為 Apple 審查調整 Face Reshape 與 Body Tuner（路線圖原本把這項寫成移除 Face Reshape 與 Body Reshape）、My Artwork 所有 Gen AI 結果加上檢舉按鈕、生成前的圖片名人與 NSFW 檢查，以及 AIGC Metadata。這五項在 repo 裡都還沒有 spec，也還沒在 20.16.6 的 build 上檢查過。"
         },
         "next": [
           {
             "do": {
-              "en": "Install the 20.16.6 build on the QA iPhone and check that Face Reshape, Body Reshape, AI Group Shot and AI Video Try-on are gone from every place they used to open from.",
-              "zh": "在 QA iPhone 上裝好 20.16.6 的 build，確認 Face Reshape、Body Reshape、AI Group Shot、AI Video Try-on 已從原本所有的入口移除。"
+              "en": "On the 20.16.6 build on the QA iPhone, check that AI Group Shot and AI Video Try-on are gone from every place they used to open from.",
+              "zh": "在 QA iPhone 的 20.16.6 build 上，確認 AI Group Shot 與 AI Video Try-on 已從原本所有的入口移除。"
             },
             "why": {
-              "en": "Removals are quick to check and must be confirmed before the GM on 12-10; a leftover entry would open a feature that no longer exists.",
-              "zh": "移除項目檢查起來很快，必須在 12-10 GM 前確認；若有入口沒拿掉，會開到已不存在的功能。"
+              "en": "A removal is quick to check and must be confirmed before the GM on 12-11; a leftover entry would open a feature that no longer exists.",
+              "zh": "移除項目檢查起來很快，必須在 12-11 GM 前確認；若有入口沒拿掉，會開到已不存在的功能。"
             },
             "who": "QA",
+            "when": "now"
+          },
+          {
+            "do": {
+              "en": "Ask PM what changes in Face Reshape and Body Tuner for Apple Review in 20.16.6, and what the two features must still do.",
+              "zh": "向 PM 確認 20.16.6 為了 Apple 審查，Face Reshape 與 Body Tuner 改了哪些地方，以及這兩個功能仍應保留哪些行為。"
+            },
+            "why": {
+              "en": "The roadmap item changed from removing Face Reshape and Body Reshape to refining Face Reshape and Body Tuner, and no spec says what the refinement is; without it the two features cannot be judged before the GM on 12-11.",
+              "zh": "路線圖上這一項從「移除 Face Reshape 與 Body Reshape」改成「調整 Face Reshape 與 Body Tuner」，但沒有 spec 說明調整內容；不知道內容，就無法在 12-11 GM 前判斷這兩個功能是否正確。"
+            },
+            "who": "PM",
             "when": "now"
           },
           {
@@ -271,8 +283,8 @@
               "zh": "把 My Artwork 檢舉按鈕、生成前名人與 NSFW 檢查、AIGC Metadata 的 PM spec 交給 agent。"
             },
             "why": {
-              "en": "With no spec there is nothing to check these three against; with the GM on 12-10 they can get a short check list rather than a full table.",
-              "zh": "沒有 spec 就沒有判斷依據；GM 在 12-10，這三項來得及做的是簡短的檢查清單，而不是完整的表。"
+              "en": "With no spec there is nothing to check these three against; with the GM on 12-11 they can get a short check list rather than a full table.",
+              "zh": "沒有 spec 就沒有判斷依據；GM 在 12-11，這三項來得及做的是簡短的檢查清單，而不是完整的表。"
             },
             "who": "QA",
             "when": "now"
@@ -408,8 +420,8 @@
   },
   "at": {
     "headline": {
-      "en": "PhotoDirector iOS has nothing on the AT side: no table has been converted, no AT suite result has been read, and no table has been run, so there is nothing ready to convert. Converting tables to AT is available for Android only for now.",
-      "zh": "PhotoDirector iOS 的 AT 目前是空的：沒有表轉成 AT、沒有讀過 AT suite 的結果，也沒有任何表執行過，所以沒有可以轉換的表。把表轉成 AT 目前只支援 Android。"
+      "en": "PhotoDirector iOS has nothing on the AT side: no table has been converted and no AT suite result has been read. A conversion starts from a table's finished run, and no iOS table has been run yet, so nothing is ready to convert.",
+      "zh": "PhotoDirector iOS 的 AT 目前是空的：沒有表轉成 AT，也沒有讀過 AT suite 的結果。轉換要以一張表完整執行過的結果為基礎，而 iOS 的表都還沒執行過，所以目前沒有可以轉換的表。"
     },
     "next": []
   }

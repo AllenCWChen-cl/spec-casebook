@@ -1,9 +1,9 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-08T03:10:37.854Z",
+  "written_at": "2026-12-08T09:58:07.829Z",
   "by": "Claude",
-  "fingerprint": "550e44c0ba6ebdb6",
+  "fingerprint": "919162368f17e0ff",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
@@ -32,9 +32,8 @@
         "ongoing": true,
         "days_to_gm": 36,
         "uncovered_items": [
-          "Batch Editing Phase 2: support Text, Filter, Backgound, Stickers",
-          "Swipe Collage: support Custom & Cutout when adding image",
           "AI Edit Agent (Edit by Chat) Phase 3: guide users to native feature room",
+          "Swipe Collage: support Custom & Cutout when adding image",
           "Foldable Phone Support: Phase 1 (Google Play Requirement)",
           "Artwork: proccessing tasks should be shown in Recent category",
           "Swipe Collage: support animated thumbnails",
@@ -279,10 +278,24 @@
       {
         "version": "20.20.0",
         "status": {
-          "en": "GM is on 01-13. Three tables are written and none has been run: Batch Editing Phase 2 (100 cases), Swipe Collage Custom (79) and AI Creative Studio Inspiration (26), with 23 open PM questions between them. The roadmap lists nine items without a table, but two of them are Batch Editing Phase 2 and Swipe Collage Custom under titles that were reworded on the roadmap, so seven items really have no table.",
-          "zh": "GM 在 01-13。三張表已寫好但都還沒執行：Batch Editing Phase 2（100 個 case）、Swipe Collage Custom（79 個）、AI Creative Studio Inspiration（26 個），合計有 23 個問題等 PM 回覆。Roadmap 顯示九個項目沒有表，但其中兩項其實就是 Batch Editing Phase 2 和 Swipe Collage Custom，只是 roadmap 上的標題改寫過；真正沒有表的是七項。"
+          "en": "GM is on 01-13. Three tables are written and none has been run: Batch Editing Phase 2 (100 cases), Swipe Collage Custom (79) and AI Creative Studio Inspiration (26), with 23 open PM questions between them. The roadmap now lists eight items without a table; one of them is Swipe Collage Custom under a title that was reworded on the roadmap, so seven really have no table. The roadmap has also moved 「Batch Editing Phase 2: support Text, Filter, Backgound, Stickers」 out of 20.20.0 to 20.22.0 (GM on 04-07), leaving only 「Batch editing UX Refinement」 here, while the Batch Editing Phase 2 table is still listed under 20.20.0.",
+          "zh": "GM 在 01-13。三張表已寫好但都還沒執行：Batch Editing Phase 2（100 個 case）、Swipe Collage Custom（79 個）、AI Creative Studio Inspiration（26 個），合計有 23 個問題等 PM 回覆。Roadmap 目前顯示八個項目沒有表，其中一項其實就是 Swipe Collage Custom，只是 roadmap 上的標題改寫過；真正沒有表的是七項。另外，roadmap 已把「Batch Editing Phase 2: support Text, Filter, Backgound, Stickers」從 20.20.0 移到 20.22.0（04-07 GM），20.20.0 只剩「Batch editing UX Refinement」，但 Batch Editing Phase 2 這張表仍掛在 20.20.0 底下。"
         },
         "next": [
+          {
+            "do": {
+              "en": "Confirm with PM which version Batch Editing Phase 2 (text, filter, background, stickers) ships in: 20.20.0 or 20.22.0.",
+              "zh": "向 PM 確認 Batch Editing Phase 2（文字、濾鏡、背景、貼圖）要在哪個版本推出：20.20.0 還是 20.22.0。"
+            },
+            "why": {
+              "en": "The roadmap moved that item to 20.22.0 (GM on 04-07) and kept only 「Batch editing UX Refinement」 in 20.20.0. If Phase 2 really moved, most of the table's 100 cases have no 20.20.0 build to run on and the table belongs under 20.22.0.",
+              "zh": "Roadmap 把這一項移到 20.22.0（04-07 GM），20.20.0 只留下「Batch editing UX Refinement」。如果 Phase 2 真的延後，這張表 100 個 case 中大部分在 20.20.0 的 build 上無法執行，表也應該改掛到 20.22.0。"
+            },
+            "who": "PM",
+            "when": "now",
+            "feature": "phd/batch-editing-phase2",
+            "link": "cases"
+          },
           {
             "do": {
               "en": "Answer the 12 open questions of Swipe Collage Custom.",
@@ -299,28 +312,17 @@
           },
           {
             "do": {
-              "en": "Answer the 6 open questions of Batch Editing Phase 2 and the 5 of AI Creative Studio Inspiration.",
-              "zh": "回覆 Batch Editing Phase 2 的 6 個與 AI Creative Studio Inspiration 的 5 個待解問題。"
+              "en": "Link Swipe Collage Custom to its roadmap item under the item's current title (「Swipe Collage: support Custom & Cutout when adding image」).",
+              "zh": "把 Swipe Collage Custom 依 roadmap 目前的標題（「Swipe Collage: support Custom & Cutout when adding image」）重新對應到它的項目。"
             },
             "why": {
-              "en": "Answers given before the first run of these tables save a second run of the same cases; the run needs a 20.20.0 build and time before the GM on 01-13.",
-              "zh": "在這兩張表第一次執行前拿到答案，就不必為同一批 case 再跑一次；執行要等 20.20.0 的 build，並且要在 01-13 GM 前留出時間。"
-            },
-            "who": "PM",
-            "when": "plan",
-            "by": "2026-12-23"
-          },
-          {
-            "do": {
-              "en": "Link Batch Editing Phase 2 and Swipe Collage Custom to their roadmap items under the items' current titles (「Batch Editing Phase 2: support Text, Filter, Backgound, Stickers」 and 「Swipe Collage: support Custom & Cutout when adding image」).",
-              "zh": "把 Batch Editing Phase 2 和 Swipe Collage Custom 依 roadmap 目前的標題重新對應到各自的項目（「Batch Editing Phase 2: support Text, Filter, Backgound, Stickers」與「Swipe Collage: support Custom & Cutout when adding image」）。"
-            },
-            "why": {
-              "en": "The roadmap titles were reworded after the tables were linked, so the Dashboard counts both items as having no table.",
-              "zh": "表對應完之後 roadmap 的標題改過，所以 Dashboard 把這兩項算成沒有表。"
+              "en": "The table is linked under an older wording of the title, so the Dashboard counts the item as having no table.",
+              "zh": "這張表對應的是舊的標題寫法，所以 Dashboard 把這一項算成沒有表。"
             },
             "who": "Agent",
-            "when": "now"
+            "when": "now",
+            "feature": "phd/swipe-collage-custom",
+            "link": "coverage"
           },
           {
             "do": {
@@ -333,6 +335,19 @@
             },
             "who": "QA",
             "when": "now"
+          },
+          {
+            "do": {
+              "en": "Answer the 6 open questions of Batch Editing Phase 2 and the 5 of AI Creative Studio Inspiration.",
+              "zh": "回覆 Batch Editing Phase 2 的 6 個與 AI Creative Studio Inspiration 的 5 個待解問題。"
+            },
+            "why": {
+              "en": "Answers given before the first run of these tables save a second run of the same cases; the run needs a 20.20.0 build and time before the GM on 01-13.",
+              "zh": "在這兩張表第一次執行前拿到答案，就不必為同一批 case 再跑一次；執行要等 20.20.0 的 build，並且要在 01-13 GM 前留出時間。"
+            },
+            "who": "PM",
+            "when": "plan",
+            "by": "2026-12-23"
           },
           {
             "do": {

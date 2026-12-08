@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-08T03:19:48.467Z",
+  "written_at": "2026-12-08T09:59:42.781Z",
   "by": "Claude",
-  "fingerprint": "f41f051c757273e2",
+  "fingerprint": "1885017deeac140d",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -41,15 +41,19 @@
               "open": 7
             },
             "design_bugs": {
-              "filed": 4,
-              "open": 4
+              "filed": 25,
+              "open": 25
             },
             "mui_bugs": {
               "filed": 0,
               "open": 0
             },
             "mui": "due",
-            "design": "none",
+            "design": {
+              "screens": 34,
+              "differs": 28,
+              "unreviewed": 0
+            },
             "at": "waiting",
             "blocked_why": [
               {
@@ -77,7 +81,7 @@
             "not_run": 0,
             "last_run": "2026-12-04",
             "tested_on": "17.0.0",
-            "running": true,
+            "running": false,
             "drafts": 0,
             "questions_open": 3,
             "answers_to_apply": 0,
@@ -87,15 +91,19 @@
               "open": 7
             },
             "design_bugs": {
-              "filed": 3,
-              "open": 3
+              "filed": 28,
+              "open": 28
             },
             "mui_bugs": {
               "filed": 0,
               "open": 0
             },
             "mui": "due",
-            "design": "none",
+            "design": {
+              "screens": 29,
+              "differs": 24,
+              "unreviewed": 0
+            },
             "at": "waiting",
             "blocked_why": [
               {
@@ -409,22 +417,32 @@
           "cases": 108,
           "fail": 29,
           "blocked": 10
+        },
+        {
+          "feature": "pdr/reel-creator-opus",
+          "title": "Reel Creator — Opus5.5 templates",
+          "version": "17.0.0",
+          "cases": 112,
+          "fail": 18,
+          "blocked": 39
         }
       ]
     }
   },
-  "comments_read": [],
+  "comments_read": [
+    "e53f7394ff4f"
+  ],
   "agentic": {
     "headline": {
-      "en": "17.0.0 goes GM on 2026-12-16: both Reel Creator tables are fully run, but Generate still fails on every Opus5.5 template (rechecked on 12-07, same build), so 39 of its cases and its last 3 open questions wait on one RD fix. One 17.0.0 roadmap item, Report AI Issue on the generation result pages, has no table yet.",
-      "zh": "17.0.0 於 2026-12-16 GM：兩個 Reel Creator 表格都已跑完，但 Opus5.5 每個範本的 Generate 仍然失敗（12-07 在同一個 build 上複查過），有 39 個案例和最後 3 個待確認問題都卡在同一個 RD 修正上。17.0.0 還有一個路線圖項目（生成結果頁的 Report AI Issue）沒有表格。"
+      "en": "17.0.0 goes GM on 2026-12-16: both Reel Creator tables are fully run and their design check was done on 12-07, with its Design eBugs filed. Generate still fails on every Opus5.5 template (rechecked on 12-07, same build), so 39 of its cases and its last 3 open questions wait on one RD fix. The MUI test has not run on either table, and one 17.0.0 roadmap item, Report AI Issue on the generation result pages, has no table yet.",
+      "zh": "17.0.0 於 2026-12-16 GM：兩個 Reel Creator 表格都已跑完，設計比對也在 12-07 完成，設計 eBug 已開立。Opus5.5 每個範本的 Generate 仍然失敗（12-07 在同一個 build 上複查過），有 39 個案例和最後 3 個待確認問題都卡在同一個 RD 修正上。兩個表格都還沒做 MUI 測試，17.0.0 還有一個路線圖項目（生成結果頁的 Report AI Issue）沒有表格。"
     },
     "versions": [
       {
         "version": "17.0.0",
         "status": {
-          "en": "Both tables for this version have a result on every case (220 of 220) and their eBugs are filed: 14 functional and 7 Design bugs, all still open. The biggest gap is Reel Creator Opus5.5: a recheck on 12-07, on the same build 17.0.0 (2612041), found Generate still ending in 「An error has occurred」 with nothing charged (eBug DRA262612P0080, Assigned), so nothing after generation (the task card, the result page, credits, the completion notice) can be checked; 24 of its 39 blocked cases name this directly, and its 3 open questions need a reel that finishes generating, not a PM answer. Reel Creator AI Transition has no open question left; its 10 blocked cases come from the Stage server, which has no template with a 「More」 description or an Aspect Ratio choice. Neither table has had its MUI test or design check yet.",
-          "zh": "此版本的兩個表格每個案例都有結果（220／220），eBug 也已開立：14 張功能、7 張設計 bug，全部未結。最大的缺口在 Reel Creator Opus5.5：12-07 在同一個 build 17.0.0（2612041）上複查，Generate 仍然出現「An error has occurred」且沒有扣點（eBug DRA262612P0080，Assigned），所以生成之後的流程（任務卡、結果頁、點數、完成通知）都無法驗證；39 個受阻案例中有 24 個直接寫明這個原因，剩下的 3 個待確認問題也要等到有一支 Reel 能生成完成才能確認，不需要 PM 回答。Reel Creator AI Transition 已沒有待確認問題；它的 10 個受阻案例是因為 Stage 伺服器沒有帶「More」說明或可選長寬比的範本。兩個表格都還沒做 MUI 測試與設計比對。"
+          "en": "Both tables for this version have a result on every case (220 of 220), and all their eBugs are still open: 7 functional and 25 Design on Reel Creator AI Transition, 7 functional and 28 Design on Opus5.5. The Design eBugs come mostly from the design check of 12-07 on build 17.0.0 (2612041), which compared the screens with the Reel Creator Design and found differences on 28 of 34 screens for AI Transition and 24 of 29 for Opus5.5; the two features share most screens, so a difference on a shared screen is counted under both tables. The biggest gap is Opus5.5: a recheck on 12-07, on the same build, found Generate still ending in 「An error has occurred」 with nothing charged (eBug DRA262612P0080), so nothing after generation (the task card, the result page, credits, the completion notice) can be checked; its 3 open questions need a reel that finishes generating, not a PM answer. AI Transition ",
+          "zh": "此版本的兩個表格每個案例都有結果（220／220），eBug 全部未結：Reel Creator AI Transition 有 7 張功能、25 張設計 eBug，Opus5.5 有 7 張功能、28 張設計 eBug。設計 eBug 大多來自 12-07 在 build 17.0.0（2612041）上做的設計比對：把畫面與 Reel Creator 的 Design 逐一對照，AI Transition 的 34 個畫面中有 28 個不同，Opus5.5 的 29 個畫面中有 24 個不同；兩個功能共用大部分畫面，所以共用畫面上的差異會同時算在兩個表格。最大的缺口在 Opus5.5：12-07 在同一個 build 上複查，Generate 仍然出現「An error has occurred」且沒有扣點（eBug DRA262612P0080），所以生成之後的流程（任務卡、結果頁、點數、完成通知）都無法驗證；剩下的 3 個待確認問題要等到有一支 Reel 能生成完成才能確認，不需要 PM 回答。AI Transition 已沒有待確認問題；它的 10 個受阻案例中，5 個需要長寬比選項，但 Stage 伺服器沒有任何範本提供；3 個卡在長說明沒有「More」（已開 eBug）；1 個卡在同一個 Generate 失敗；1 個需要一張會被內容審核拒絕的照片，RD 尚未提供。兩個表格都還沒做 MUI 測試。"
         },
         "next": [
           {
@@ -443,12 +461,12 @@
           },
           {
             "do": {
-              "en": "Add a template with a long description and one with an Aspect Ratio choice to the Stage server",
-              "zh": "在 Stage 伺服器加入一個長說明的範本，以及一個可選長寬比的範本"
+              "en": "Add a template with an Aspect Ratio choice to the Stage server for Reel Creator AI Transition",
+              "zh": "在 Stage 伺服器為 Reel Creator AI Transition 加入一個可選長寬比的範本"
             },
             "why": {
-              "en": "Without them the 「More」 and Aspect Ratio cases of both Reel Creator tables stay blocked (10 in AI Transition, at least 3 in Opus5.5).",
-              "zh": "沒有這些範本，兩個 Reel Creator 表格的「More」與長寬比案例都只能維持受阻（AI Transition 10 個、Opus5.5 至少 3 個）。"
+              "en": "No template on Stage shows an Aspect Ratio row, so 5 cases of AI Transition stay blocked and the design check could not capture the Aspect Ratio menu either.",
+              "zh": "Stage 上沒有任何範本顯示長寬比選項，AI Transition 有 5 個案例因此受阻，設計比對也擷取不到長寬比選單。"
             },
             "who": "PM",
             "when": "now",
@@ -483,36 +501,6 @@
           },
           {
             "do": {
-              "en": "Re-run the 39 blocked cases of Reel Creator Opus5.5 on the first build where Generate works",
-              "zh": "拿到 Generate 可用的第一個 build 後，重跑 Reel Creator Opus5.5 的 39 個受阻案例"
-            },
-            "why": {
-              "en": "Waits on the generation fix. They cover the task card, the result page, credit charging and the completion notice, and the same re-run settles the 3 open questions: where Back leads after Generate, what a generation is charged, and when the completion notice arrives. The run first restores the test account's Pro subscription, which lapsed on 12-07, by itself.",
-              "zh": "要等生成問題修正。這些案例涵蓋任務卡、結果頁、扣點與完成通知；同一次重跑也能確定剩下的 3 個問題：Generate 之後返回會到哪裡、一次生成扣多少點、完成通知何時送達。重跑前，Agent 會自行恢復測試帳號在 12-07 失效的 Pro 訂閱。"
-            },
-            "who": "Agent",
-            "when": "plan",
-            "by": "2026-12-15",
-            "feature": "pdr/reel-creator-opus",
-            "link": "progress"
-          },
-          {
-            "do": {
-              "en": "Verify the fixes for the 29 failed cases of Reel Creator AI Transition as RD resolves its 11 eBugs",
-              "zh": "RD 陸續解決 Reel Creator AI Transition 的 11 張 eBug 後，驗證 29 個失敗案例的修正"
-            },
-            "why": {
-              "en": "Waits on RD's fixes. Most failures are in the task card and the result page (a task that stops when you leave Recent Task, no Retry after going offline, Back leading to the wrong page).",
-              "zh": "要等 RD 修正。失敗多集中在任務卡與結果頁（離開 Recent Task 任務就停、離線後沒有 Retry、返回鍵回到錯誤頁面）。"
-            },
-            "who": "QA",
-            "when": "plan",
-            "by": "2026-12-16",
-            "feature": "pdr/reel-creator-ai-transition",
-            "link": "results"
-          },
-          {
-            "do": {
               "en": "Run the MUI test on both Reel Creator tables",
               "zh": "對兩個 Reel Creator 表格執行 MUI 測試"
             },
@@ -528,16 +516,46 @@
           },
           {
             "do": {
-              "en": "Run the design check on both Reel Creator tables",
-              "zh": "對兩個 Reel Creator 表格執行設計比對"
+              "en": "Re-run the 39 blocked cases of Reel Creator Opus5.5 on the first build where Generate works",
+              "zh": "拿到 Generate 可用的第一個 build 後，重跑 Reel Creator Opus5.5 的 39 個受阻案例"
             },
             "why": {
-              "en": "No screen has been compared with the Design yet, and the Guideline pages' look rules are checked here. The Opus5.5 screens after Generate can only be captured once generation is fixed.",
-              "zh": "目前沒有任何畫面與 Design 比對過，Guideline 頁面的外觀規則也在這裡檢查。Opus5.5 在 Generate 之後的畫面要等生成修正後才能擷取。"
+              "en": "Waits on the generation fix. They cover the task card, the result page, credit charging and the completion notice, and the same re-run settles the 3 open questions: where Back leads after Generate, what a generation is charged, and when the completion notice arrives. The run first restores the test account's Pro subscription, which lapsed on 12-07, by itself.",
+              "zh": "要等生成問題修正。這些案例涵蓋任務卡、結果頁、扣點與完成通知；同一次重跑也能確定剩下的 3 個問題：Generate 之後返回會到哪裡、一次生成扣多少點、完成通知何時送達。重跑前，Agent 會自行恢復測試帳號在 12-07 失效的 Pro 訂閱。"
             },
             "who": "Agent",
             "when": "plan",
             "by": "2026-12-15",
+            "feature": "pdr/reel-creator-opus",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Re-run the 29 failed cases of Reel Creator AI Transition on the next 17.0.0 build that carries RD's fixes",
+              "zh": "拿到含 RD 修正的下一個 17.0.0 build 後，重跑 Reel Creator AI Transition 的 29 個失敗案例"
+            },
+            "why": {
+              "en": "Waits on RD's fixes and a new build. Most failures are in the task card and the result page (a task that stops when you leave Recent Task, no Retry after going offline, Back leading to the wrong page).",
+              "zh": "要等 RD 修正與新的 build。失敗多集中在任務卡與結果頁（離開 Recent Task 任務就停、離線後沒有 Retry、返回鍵回到錯誤頁面）。"
+            },
+            "who": "Agent",
+            "when": "plan",
+            "by": "2026-12-16",
+            "feature": "pdr/reel-creator-ai-transition",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Repeat the design check of both Reel Creator tables on the build that carries the Design fixes",
+              "zh": "拿到含設計修正的 build 後，為兩個 Reel Creator 表格重做設計比對"
+            },
+            "why": {
+              "en": "Waits on RD's fixes and a new build. The 12-07 check is complete and reviewed, and its eBugs are filed; a recheck shows which of the differences are gone. The Opus5.5 screens after Generate can be captured with one of its own templates only once generation is fixed.",
+              "zh": "要等 RD 修正與新的 build。12-07 的比對已完成並審閱，eBug 也已開立；重新比對可以看出哪些差異已消失。Opus5.5 在 Generate 之後的畫面，要等生成修正後才能用它自己的範本擷取。"
+            },
+            "who": "Agent",
+            "when": "plan",
+            "by": "2026-12-16",
             "feature": "pdr/reel-creator-opus",
             "link": "design"
           }
@@ -547,8 +565,8 @@
   },
   "at": {
     "headline": {
-      "en": "SFT build #799 (launch SFT #335) ran 7,610 tests on 12-04: 3,720 passed, 352 failed and 3,538 were skipped. The four converted tables are 1,944 of those tests and only 129 of them passed: 23 failed and 1,792 were skipped because an earlier step in the same flow failed. Almost every failure is a setup problem on the AT phone (test videos missing from the album, a screen that did not open, the wrong account), not a product bug. Reel Creator AI Transition can be converted next; Opus5.5 waits until Generate works.",
-      "zh": "12-04 的 SFT build #799（launch SFT #335）共執行 7,610 個測試：3,720 個通過、352 個失敗、3,538 個略過。其中 1,944 個屬於四個已轉成 AT 的表格，只通過 129 個：23 個失敗，另有 1,792 個因同一流程中前面的步驟失敗而被略過。幾乎所有失敗都是 AT 手機的環境問題（相簿缺測試影片、畫面沒開啟、帳號不對），不是產品 bug。Reel Creator AI Transition 可以接著轉換；Opus5.5 要等 Generate 可用之後。"
+      "en": "SFT build #799 (launch SFT #335) ran 7,610 tests on 12-04: 3,720 passed, 352 failed and 3,538 were skipped. The four converted tables are 1,944 of those tests and only 129 of them passed: 23 failed and 1,792 were skipped because an earlier step in the same flow failed. Almost every failure is a setup problem on the AT phone (test videos missing from the album, a screen that did not open, the wrong account), not a product bug. Both Reel Creator tables are now fully run and listed for conversion: AI Transition can be converted now; Opus5.5 is better left until Generate works, because nothing aft",
+      "zh": "12-04 的 SFT build #799（launch SFT #335）共執行 7,610 個測試：3,720 個通過、352 個失敗、3,538 個略過。其中 1,944 個屬於四個已轉成 AT 的表格，只通過 129 個：23 個失敗，另有 1,792 個因同一流程中前面的步驟失敗而被略過。幾乎所有失敗都是 AT 手機的環境問題（相簿缺測試影片、畫面沒開啟、帳號不對），不是產品 bug。兩個 Reel Creator 表格現在都已跑完並列為可轉換：AI Transition 可以馬上轉；Opus5.5 建議等 Generate 可用之後再轉，因為 Generate 之後的操作都沒有錄到。"
     },
     "next": [
       {

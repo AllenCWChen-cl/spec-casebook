@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-08T03:12:22.761Z",
+  "written_at": "2026-12-08T09:59:41.907Z",
   "by": "Claude",
-  "fingerprint": "8d8537a193743ece",
+  "fingerprint": "58293752ac7fdd9b",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -68,104 +68,26 @@
         ]
       },
       {
-        "version": "17.1.0",
-        "gm": "2027-02-17",
-        "stage": "later",
-        "ongoing": true,
-        "days_to_gm": 71,
-        "uncovered_items": [],
-        "tables": [
-          {
-            "feature": "pdr/reel-creator-ai-transition",
-            "title": "Reel Creator — AI Transition templates",
-            "cases": 94,
-            "ran": 0,
-            "pass": 0,
-            "fail": 0,
-            "blocked": 0,
-            "not_run": 94,
-            "last_run": "",
-            "tested_on": "",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 23,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "due",
-            "design": "none",
-            "at": "waiting",
-            "blocked_why": []
-          },
-          {
-            "feature": "pdr/reel-creator-opus",
-            "title": "Reel Creator — Opus5.5 templates",
-            "cases": 98,
-            "ran": 0,
-            "pass": 0,
-            "fail": 0,
-            "blocked": 0,
-            "not_run": 98,
-            "last_run": "",
-            "tested_on": "",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 28,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "due",
-            "design": "none",
-            "at": "waiting",
-            "blocked_why": []
-          }
-        ]
-      },
-      {
         "version": "16.9.0",
         "gm": "2027-03-31",
         "stage": "later",
         "ongoing": true,
         "days_to_gm": 113,
         "uncovered_items": [
-          "Mini Drama support Seedance 2.0, 2.5, mini",
+          "Stylized Text (花字) with new templates",
+          "Text to SFX (11Labs)",
+          "統一功能面板設計",
           "Title Room UI refinement (from new design guideline)",
           "Make reset button style consistent",
           "Refine Text animation duration adjustment UI",
           "Resize the framework for the GDPR (dark/light mode) [Landscape]",
-          "Cannot apply Motion for video/photo at master track",
-          "Make Tasks in My Artwork Easier to Manage (batch delete)",
-          "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page",
           "Filter/Effect Overlay(Decor)/ Background support my favorite",
           "OK/Cancel button and category list are each on a separate line in the UI",
-          "Should auto sync. captions and video after adjusting video speed",
-          "Select the object on preview directly, even it’s covered by another object",
+          "Make Tasks in My Artwork Easier to Manage (batch delete)",
+          "Cannot apply Motion for video/photo at master track",
+          "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page",
           "Soundstripe unlock 15 songs for free user",
-          "when tap Undo/redo pop up toast",
           "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動",
-          "(Beats Marker) Allow user to preview the audio in Beats Marker",
           "Support AI Art/TTI produce page can add to timeline directly",
           "Add Cutout Photo in Sticker"
         ],
@@ -215,6 +137,72 @@
                 "why": "Not run by policy: needs low-balance (the shared test account holds ~20,000 credits and Pink has no balance override)"
               }
             ]
+          },
+          {
+            "feature": "pdr/reel-creator-ai-transition",
+            "title": "Reel Creator — AI Transition templates",
+            "cases": 94,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 94,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 23,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "pdr/reel-creator-opus",
+            "title": "Reel Creator — Opus5.5 templates",
+            "cases": 98,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 98,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 28,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "due",
+            "at": "waiting",
+            "blocked_why": []
           }
         ]
       },
@@ -225,13 +213,15 @@
         "ongoing": true,
         "days_to_gm": 155,
         "uncovered_items": [
-          "[Mini Drama V2] support free trial (from characters -> storyboard for 3 times)",
-          "[TTS] Auto-split voiceovers & captions into editable timeline clips",
-          "Support Photo Enhancer in Timeline",
+          "Story to video",
+          "AI Assistant (Entry in Timeline, assistant base)",
           "Cinematic Reel Creator supports seedance 2.0 templates",
+          "Auto Reframe",
           "Credit security enhancement",
           "Ultra Subscription Plan [Portrait]",
           "Ultra Subscription Plan [Landscape]",
+          "Should auto sync. captions and video after adjusting video speed",
+          "Select the object on preview directly, even it’s covered by another object",
           "Template page support category",
           "Storytelling template selection relayout for better understanding (to increase user retention)",
           "Auto Captions UIUX Revamp",
@@ -349,15 +339,15 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "The next iOS GM is 16.8.6 on 12-10. Its AIGC (C2PA) item matches the metadata-only run prepared on the AIGC Watermark table, which waits for PM to name the build; the Getty Images fix has nothing prepared. 16.8.7 follows on 12-15 with the Christmas & New Year Sales table not yet run, because its iOS test build is not ready. On iOS only AI Mini Drama has ever run, on 10-22; six other tables (1,067 cases) wait for their first run.",
-      "zh": "下一個 iOS GM 是 12-10 的 16.8.6。其 AIGC（C2PA）項目與 AIGC Watermark 表格已備妥的「僅 metadata」執行相符，正等 PM 指定 build；Getty Images 修正則尚未準備任何測試。接著是 12-15 的 16.8.7，其 Christmas & New Year Sales 表格因 iOS 測試 build 尚未就緒而還沒執行。iOS 目前只有 AI Mini Drama 跑過（10-22），另外六個表格（1,067 個案例）等待第一次執行。"
+      "en": "The next iOS GM is 16.8.6 on 12-10. Its AIGC (C2PA) item matches the metadata-only run prepared on the AIGC Watermark table, which waits for PM to name the build; the Getty Images fix has nothing prepared. 16.8.7 follows on 12-15 with the Christmas & New Year Sales table not yet run, because its iOS test build is not ready. The roadmap read on 12-08 moved both Reel Creator tables to 16.9.0 (GM 2027-03-31). On iOS only AI Mini Drama has ever run, on 10-22; six other tables (1,067 cases) wait for their first run.",
+      "zh": "下一個 iOS GM 是 12-10 的 16.8.6。其 AIGC（C2PA）項目與 AIGC Watermark 表格已備妥的「僅 metadata」執行相符，正等 PM 指定 build；Getty Images 修正則尚未準備任何測試。接著是 12-15 的 16.8.7，其 Christmas & New Year Sales 表格因 iOS 測試 build 尚未就緒而還沒執行。12-08 讀取的路線圖把兩個 Reel Creator 表格移到 16.9.0（GM 2027-03-31）。iOS 目前只有 AI Mini Drama 跑過（10-22），另外六個表格（1,067 個案例）等待第一次執行。"
     },
     "versions": [
       {
         "version": "16.8.6",
         "status": {
-          "en": "The next iOS GM is on 12-10. Its item AIGC (C2PA) for GenAI features is what the AIGC Watermark table's new metadata-only run checks: the C2PA Content Credentials on saved and exported files, without the visible watermark. That run is prepared but filed under 17.0.0, and it waits for a build. The Getty Images fix has no table and no draft.",
-          "zh": "下一個 iOS GM 在 12-10。其項目「GenAI 功能的 AIGC（C2PA）」正是 AIGC Watermark 表格新的「僅 metadata」執行所檢查的內容：儲存與匯出檔案上的 C2PA Content Credentials，不含可見浮水印。該執行已備妥，但目前歸在 17.0.0，並在等待 build。Getty Images 修正沒有表格也沒有草稿。"
+          "en": "The next iOS GM is on 12-10. Its item AIGC (C2PA) for GenAI features is what the AIGC Watermark table's metadata-only run checks: the C2PA Content Credentials on saved and exported files, without the visible watermark. That run is prepared but filed under 17.0.0, and it waits for a build. The Getty Images fix has no table and no draft.",
+          "zh": "下一個 iOS GM 在 12-10。其項目「GenAI 功能的 AIGC（C2PA）」正是 AIGC Watermark 表格「僅 metadata」執行所檢查的內容：儲存與匯出檔案上的 C2PA Content Credentials，不含可見浮水印。該執行已備妥，但目前歸在 17.0.0，並在等待 build。Getty Images 修正沒有表格也沒有草稿。"
         },
         "next": [
           {
@@ -468,49 +458,10 @@
         ]
       },
       {
-        "version": "17.1.0",
-        "status": {
-          "en": "GM is on 2027-02-17. The two Reel Creator tables are written (AI Transition 94 cases, Opus5.5 98) and have not run on iOS. They carry 51 open PM questions.",
-          "zh": "GM 為 2027-02-17。兩個 Reel Creator 表格已寫好（AI Transition 94 個案例、Opus5.5 98 個），尚未在 iOS 上執行。兩者共有 51 個 PM 待答問題。"
-        },
-        "next": [
-          {
-            "do": {
-              "en": "Answer the open PM questions on Reel Creator Opus5.5 (28) and AI Transition (23)",
-              "zh": "回答 Reel Creator Opus5.5（28 個）與 AI Transition（23 個）的 PM 待答問題"
-            },
-            "why": {
-              "en": "Their rows can only be judged on assumptions until then; the answers are needed before the run, two weeks ahead of GM.",
-              "zh": "在此之前，相關案例只能依假設判定；答案須在執行前、也就是 GM 前兩週提供。"
-            },
-            "who": "PM",
-            "when": "plan",
-            "by": "2027-02-03",
-            "feature": "pdr/reel-creator-opus",
-            "link": "cases"
-          },
-          {
-            "do": {
-              "en": "Run both Reel Creator tables once an iOS build has the new templates",
-              "zh": "等 iOS build 有新範本後，執行兩個 Reel Creator 表格"
-            },
-            "why": {
-              "en": "Waits on an iOS build with the templates; none of the 192 cases has a result.",
-              "zh": "要等含新範本的 iOS build；192 個案例都還沒有結果。"
-            },
-            "who": "Agent",
-            "when": "plan",
-            "by": "2027-02-17",
-            "feature": "pdr/reel-creator-ai-transition",
-            "link": "progress"
-          }
-        ]
-      },
-      {
         "version": "16.9.0",
         "status": {
-          "en": "AI Mini Drama is the only iOS table with results: 390 of 462 cases, last run on 10-22. 72 cases never ran and 127 are blocked, 48 of them because one preparation step (generating the video for a drama) failed during that run and everything depending on it stopped. 59 eBugs are open and 18 PM questions are unanswered. GM is on 2027-03-31, and 18 roadmap items of this version have no table.",
-          "zh": "AI Mini Drama 是 iOS 唯一有結果的表格：462 個案例中 390 個有結果，最近一次執行是 10-22。72 個案例從未執行，127 個受阻，其中 48 個是因為當次執行的一個準備步驟（為劇集生成影片）失敗，後續相依案例全部停擺。未結 eBug 59 張，PM 待答問題 18 個。GM 在 2027-03-31，此版本有 18 個路線圖項目沒有表格。"
+          "en": "GM is on 2027-03-31. Three tables now sit in this version. AI Mini Drama is the only iOS table with results: 390 of 462 cases, last run on 10-22; 72 cases never ran and 127 are blocked, 48 of them because one preparation step (generating the video for a drama) failed during that run and everything depending on it stopped. It has 59 open eBugs and 18 unanswered PM questions. The two Reel Creator tables (AI Transition 94 cases, Opus5.5 98) were moved here by the roadmap read on 12-08; they are written, have not run on iOS and carry 51 open PM questions. 16 roadmap items of this version have no table.",
+          "zh": "GM 在 2027-03-31。此版本現在有三個表格。AI Mini Drama 是 iOS 唯一有結果的表格：462 個案例中 390 個有結果，最近一次執行是 10-22；72 個案例從未執行，127 個受阻，其中 48 個是因為當次執行的一個準備步驟（為劇集生成影片）失敗，後續相依案例全部停擺。它有 59 張未結 eBug 與 18 個 PM 待答問題。兩個 Reel Creator 表格（AI Transition 94 個案例、Opus5.5 98 個）在 12-08 讀取路線圖後移到這個版本；表格已寫好，尚未在 iOS 上執行，共有 51 個 PM 待答問題。此版本另有 16 個路線圖項目沒有表格。"
         },
         "next": [
           {
@@ -530,6 +481,21 @@
           },
           {
             "do": {
+              "en": "Answer the open PM questions on Reel Creator Opus5.5 (28) and AI Transition (23)",
+              "zh": "回答 Reel Creator Opus5.5（28 個）與 AI Transition（23 個）的 PM 待答問題"
+            },
+            "why": {
+              "en": "Their rows can only be judged on assumptions until then; the answers are needed before the first iOS run of the two tables.",
+              "zh": "在此之前，相關案例只能依假設判定；答案須在這兩個表格第一次於 iOS 執行前提供。"
+            },
+            "who": "PM",
+            "when": "plan",
+            "by": "2027-03-03",
+            "feature": "pdr/reel-creator-opus",
+            "link": "cases"
+          },
+          {
+            "do": {
               "en": "Run AI Mini Drama again on a current iOS build: the 72 cases that never ran and the 48 blocked by the failed video step",
               "zh": "在目前的 iOS build 上重跑 AI Mini Drama：72 個從未執行的案例，以及 48 個因影片步驟失敗而受阻的案例"
             },
@@ -541,6 +507,21 @@
             "when": "plan",
             "by": "2027-03-17",
             "feature": "pdr/ai-mini-drama",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Run both Reel Creator tables once an iOS build has the new templates",
+              "zh": "等 iOS build 有新範本後，執行兩個 Reel Creator 表格"
+            },
+            "why": {
+              "en": "Waits on an iOS build with the templates; none of the 192 cases has a result.",
+              "zh": "要等含新範本的 iOS build；192 個案例都還沒有結果。"
+            },
+            "who": "Agent",
+            "when": "plan",
+            "by": "2027-03-17",
+            "feature": "pdr/reel-creator-ai-transition",
             "link": "progress"
           },
           {
@@ -557,28 +538,31 @@
             "by": "2027-03-31",
             "feature": "pdr/ai-mini-drama",
             "link": "design"
+          },
+          {
+            "do": {
+              "en": "Run the design check and the MUI test on the two Reel Creator tables",
+              "zh": "對兩個 Reel Creator 表格執行設計比對與 MUI 測試"
+            },
+            "why": {
+              "en": "Both are due and neither has started on iOS; they need the same iOS build with the new templates and must be done before GM.",
+              "zh": "兩項都該做，但 iOS 上都還沒開始；同樣需要含新範本的 iOS build，且須在 GM 前完成。"
+            },
+            "who": "Agent",
+            "when": "plan",
+            "by": "2027-03-31",
+            "feature": "pdr/reel-creator-opus",
+            "link": "design"
           }
         ]
       },
       {
         "version": "17.0.0",
         "status": {
-          "en": "Three tables are written and none has run on iOS: AIGC Watermark (306 cases), Video Enhance (233) and Recent Task Model Info (125). AIGC Watermark has a metadata-only run prepared (the visible watermark does not ship yet) and a PM ruling applied: exports from the editor must keep the C2PA metadata. The three hold 49 open PM questions. The roadmap dates iOS 17.0.0 at 2027-05-12, later than 17.1.0 and 16.9.0, which looks out of order.",
-          "zh": "三個表格已寫好，但都沒在 iOS 上執行過：AIGC Watermark（306 個案例）、Video Enhance（233）、Recent Task Model Info（125）。AIGC Watermark 已備妥「僅 metadata」執行（可見浮水印尚未上線），並套用了 PM 的裁定：從編輯器匯出的檔案也必須保留 C2PA metadata。三者共有 49 個 PM 待答問題。路線圖把 iOS 17.0.0 的 GM 排在 2027-05-12，比 17.1.0 和 16.9.0 還晚，順序看起來不對。"
+          "en": "GM is on 2027-05-12. Three tables are written and none has run on iOS: AIGC Watermark (306 cases), Video Enhance (233) and Recent Task Model Info (125). AIGC Watermark has a metadata-only run prepared (the visible watermark does not ship yet) and a PM ruling applied: exports from the editor must keep the C2PA metadata. The three hold 49 open PM questions, and 13 roadmap items of this version have no table.",
+          "zh": "GM 在 2027-05-12。三個表格已寫好，但都沒在 iOS 上執行過：AIGC Watermark（306 個案例）、Video Enhance（233）、Recent Task Model Info（125）。AIGC Watermark 已備妥「僅 metadata」執行（可見浮水印尚未上線），並套用了 PM 的裁定：從編輯器匯出的檔案也必須保留 C2PA metadata。三者共有 49 個 PM 待答問題，此版本另有 13 個路線圖項目沒有表格。"
         },
         "next": [
-          {
-            "do": {
-              "en": "Confirm on the Kanban roadmap which iOS version these three features really ship in",
-              "zh": "在 Kanban 路線圖上確認這三個功能在 iOS 實際隨哪個版本上線"
-            },
-            "why": {
-              "en": "The order of work and every date below depend on it: the sheet puts iOS 17.0.0 in May 2027, after 17.1.0 and 16.9.0.",
-              "zh": "工作順序與以下所有日期都取決於此：表單把 iOS 17.0.0 排在 2027 年 5 月，在 17.1.0 與 16.9.0 之後。"
-            },
-            "who": "QA",
-            "when": "now"
-          },
           {
             "do": {
               "en": "Answer the open PM questions on Video Enhance (25), AIGC Watermark (18) and Recent Task Model Info (6)",
@@ -615,8 +599,8 @@
               "zh": "接著在 iOS 執行 Video Enhance"
             },
             "why": {
-              "en": "233 cases, none with a result on iOS yet. AIGC Watermark runs on its own metadata-only plan (see 16.8.6).",
-              "zh": "233 個案例，在 iOS 上都還沒有結果。AIGC Watermark 則依自己的「僅 metadata」計畫執行（見 16.8.6）。"
+              "en": "233 cases, none with a result on iOS yet; waits on a build with the feature. AIGC Watermark runs on its own metadata-only plan (see 16.8.6).",
+              "zh": "233 個案例，在 iOS 上都還沒有結果；要等含此功能的 build。AIGC Watermark 則依自己的「僅 metadata」計畫執行（見 16.8.6）。"
             },
             "who": "Agent",
             "when": "plan",
@@ -630,8 +614,8 @@
   },
   "at": {
     "headline": {
-      "en": "Nothing on iOS is converted to AT, and nothing can be yet: the conversion works for Android tables only, and no iOS table has a complete run to convert from.",
-      "zh": "iOS 目前沒有任何表格轉成 AT，現階段也還無法轉換：轉換功能只支援 Android 表格，而且 iOS 沒有任何表格有完整的執行結果可供轉換。"
+      "en": "Nothing on iOS is converted to AT, and nothing can be yet: no iOS AT repo has been given for PowerDirector, and no iOS table has a complete run to convert from.",
+      "zh": "iOS 目前沒有任何表格轉成 AT，現階段也還無法轉換：PowerDirector 尚未提供 iOS 的 AT repo，而且 iOS 沒有任何表格有完整的執行結果可供轉換。"
     },
     "next": []
   }
