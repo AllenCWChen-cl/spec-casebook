@@ -53,14 +53,16 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 **Spec → table** (`spec-agent-v2`)
 - Bring: the spec files (PM, Design, MX PDFs), the Figma links (a Kanban item: `SPEC:` is PM, `Guideline:` Design) or
   the Jira ticket link; the product and feature name; the platforms if not both (iOS + Android, or PC + Mac for
-  desktop specs); for an MUI section, the implemented languages and the translation sheet.
+  desktop specs); for an MUI section, the implemented languages and the translation sheet. Each platform is its own
+  feature: an update, ticket or ruling given for one platform changes only that platform's table.
 - Access: Figma sign-ins on the two Figma MCP servers (Design account and PM account, the agent walks you through them
   once); without them the analysis runs PDF-only and catches up later. A Jira ticket link is read on the `atlassian`
   server (your own sign-in, README › Setup 5b), else paste its text. Reading a new PDF set needs a Mac.
 - Stays yours: reviewing the draft on the Cases page and pressing Save; answers to open questions.
 - Makes: `library/<product>/<feature>/<platform>/cases.csv` (the approved table) and its Chinese reading copy.
 - Say: "Make the Android and iOS test cases for <feature> from these spec files." or "Run spec agent v2 on
-  <Jira ticket link>" (the ticket's PM and Design links are used).
+  <Jira ticket link>" (the ticket's PM and Design links, text, attachments and comments are used, for the platform
+  of the ticket's project).
 
 **Run on a phone** (`spec-agent-v2`, run)
 - Bring: which table and platform; the build under test or its TR (the build is downloaded from the TR's folder

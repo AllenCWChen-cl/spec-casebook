@@ -108,7 +108,7 @@ flowchart LR
 | Term | Meaning |
 | --- | --- |
 | **Feature ID** | `<product>/<feature>`, both kebab-case (`pdr/ai-mini-drama` = PowerDirector's AI Mini Drama). Every script takes the full ID. |
-| **Platform** | `ios`, `android`, `pc` or `mac`. Each feature × platform has its own table, reviewed separately. iOS + Android (and PC + Mac) are made as a pair by default and read the same spec state. |
+| **Platform** | `ios`, `android`, `pc` or `mac`. Each feature × platform has its own table, reviewed separately, and is its own feature (2026-12-08): a spec, Jira ticket, comment, ruling or answer for one platform changes only that platform's table. A new feature with no platform named gets both tables of its pair (iOS + Android, or PC + Mac); the second may start from the first's rows, and after that they go their own ways. |
 | **Spec set** | The files received together, kept in `specs/<date>/` with names, sizes and SHA-256 in `spec-set.json`. |
 | **Board** | One titled frame group in the spec (Main flow, Error Handling, a dated update board), listed in `boards.json`. |
 | **Requirement** | One testable statement from the spec, `R-001`, with its source tag (`[PM:<board>]`, `[DS:<board>]`, `[MX:<board>]`, an arrow, a ledger entry, a build note). |
@@ -444,7 +444,7 @@ of the repo.
 | --- | --- |
 | See what the repo can do | `/capabilities` |
 | Make a new table | "Make the test cases for AI Mini Drama from these spec files" (attach files, a Figma link or a Jira ticket link) |
-| Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text and attachments are the spec) |
+| Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text, attachments and comments are the spec, for its project's platform only) |
 | Read a Kanban ticket | "Look at PDRA-700" or paste its link (summary, scope, status, Figma links; read-only) |
 | Update for a new spec | "Here's the newest PM spec" (attach it) |
 | Reuse an approved table | Give the same spec files; the agent names the approved version and asks |
@@ -470,7 +470,9 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
 2. **Read the spec.**
    - **Jira ticket** (a ticket link is enough): read on the `atlassian` server; `jira-ticket.ts` takes the PM and
      Design links from its fields (「Figma PM Spec」, 「Figma Design Final」) or its `SPEC:` / `Guideline:` lines, and its
-     text and attachments become spec files beside the Figma reads.
+     text, attachments and comments become spec files beside the Figma reads. Comments hold PM and RD rulings and are
+     read again on every update (2026-12-07). A ticket is for its project's platform (the product's profile maps each
+     key, e.g. `PDRIOS-…` = iOS) and changes only that table (2026-12-08).
    - **Figma** (a link is the spec; no PDF export needed): the Design file's screens, dialogs, controls and arrows are
      read one board group per call (`scripts/figma/inventory.js` → `inventory.ts`), cut into review sheets
      (`inventory-sheets.ts`), and fixed in `inventory-overrides.json`. `figma-check.ts` finds changed boards by
@@ -583,8 +585,10 @@ second start just prints the running server's address.
 **The Dashboard** (the first page):
 
 - Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Two tabs: **Agentic runs** (tested by the agent, waiting for AT conversion) and **Regression (AT)** (converted, with
-  their Jenkins results).
+- Three tabs: **What's next** (an agent's summary, per product and platform, of what is to be done next for the
+  versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
+  agent, waiting for AT conversion) and **Regression (AT)** (converted, with their Jenkins results). Each product and
+  platform is its own: no versions, results or answers are taken from another platform.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
   `node scripts/roadmap.ts all fetch` (`--dry-run` to preview).
@@ -809,7 +813,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `inventory.ts`, `inventory-sheets.ts`, `inventory-overrides.ts` | Merge the inventory, cut review sheets, merge review fixes |
 | `controls.ts <feature> <platform>` | `control-trace.json`: every control group and the rows that press it |
 | `figma-check.ts <feature>` | Which boards changed since the last read (one small call per file) |
-| `jira-ticket.ts <KEY>[,<KEY>…] [--out <dir>]` | A Jira ticket's spec links by role (PM, Design, MX), its text as a spec file and its attachments, copied from the `getJiraIssue` reply |
+| `jira-ticket.ts <KEY>[,<KEY>…] [--out <dir>]` | A Jira ticket's spec links by role (PM, Design, MX), its text and every comment (oldest first) as a spec file, and its attachments, copied from the `getJiraIssue` reply |
 | `figma-text.ts <feature>` | A changed board's words against the spec notes |
 | `figma-cut.ts` | Cuts a board out of larger Figma screenshots |
 | `board-lint.ts <feature>` | Coverage-page marks checked against each board's screenshot |

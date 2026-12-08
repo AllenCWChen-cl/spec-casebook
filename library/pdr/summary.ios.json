@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-07T09:02:04.568Z",
+  "written_at": "2026-12-08T00:55:23.594Z",
   "by": "Claude",
-  "fingerprint": "022f3b73856df219",
+  "fingerprint": "8d8537a193743ece",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "ios",
-    "today": "2026-12-07",
+    "today": "2026-12-08",
     "versions": [
       {
         "version": "16.8.6",
         "gm": "2026-12-10",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 3,
+        "days_to_gm": 2,
         "uncovered_items": [
           "Fix GettyImage issue",
           "Add AIGC (C2PA) for GenAI features"
@@ -27,7 +27,7 @@
         "gm": "2026-12-15",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 8,
+        "days_to_gm": 7,
         "uncovered_items": [
           "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
         ],
@@ -72,7 +72,7 @@
         "gm": "2027-02-17",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 72,
+        "days_to_gm": 71,
         "uncovered_items": [],
         "tables": [
           {
@@ -148,7 +148,7 @@
         "gm": "2027-03-31",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 114,
+        "days_to_gm": 113,
         "uncovered_items": [
           "Mini Drama support Seedance 2.0, 2.5, mini",
           "Title Room UI refinement (from new design guideline)",
@@ -223,7 +223,7 @@
         "gm": "2027-05-12",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 156,
+        "days_to_gm": 155,
         "uncovered_items": [
           "[Mini Drama V2] support free trial (from characters -> storyboard for 3 times)",
           "[TTS] Auto-split voiceovers & captions into editable timeline clips",
@@ -241,12 +241,12 @@
           {
             "feature": "pdr/aigc-watermark",
             "title": "AIGC Watermark",
-            "cases": 305,
+            "cases": 306,
             "ran": 0,
             "pass": 0,
             "fail": 0,
             "blocked": 0,
-            "not_run": 305,
+            "not_run": 306,
             "last_run": "",
             "tested_on": "",
             "running": false,
@@ -349,27 +349,42 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "The next iOS GM is 16.8.6 on 12-10, and nothing is prepared for it: its two items (the Getty Images fix and AIGC C2PA) have no table. 16.8.7 follows on 12-15 with the Christmas & New Year Sales table not yet run. On iOS only AI Mini Drama has ever run, on 10-22; six other tables (1,066 cases) wait for their first run.",
-      "zh": "下一個 iOS GM 是 12-10 的 16.8.6，目前尚未準備任何測試：兩個項目（Getty Images 修正、AIGC C2PA）都沒有表格。接著是 12-15 的 16.8.7，其 Christmas & New Year Sales 表格尚未執行。iOS 目前只有 AI Mini Drama 跑過（10-22），另外六個表格（1,066 個案例）等待第一次執行。"
+      "en": "The next iOS GM is 16.8.6 on 12-10. Its AIGC (C2PA) item matches the metadata-only run prepared on the AIGC Watermark table, which waits for its build; the Getty Images fix has nothing prepared. 16.8.7 follows on 12-15 with the Christmas & New Year Sales table not yet run. On iOS only AI Mini Drama has ever run, on 10-22; six other tables (1,067 cases) wait for their first run.",
+      "zh": "下一個 iOS GM 是 12-10 的 16.8.6。其 AIGC（C2PA）項目與 AIGC Watermark 表格已備妥的「僅 metadata」執行相符，正等待 build；Getty Images 修正則尚未準備任何測試。接著是 12-15 的 16.8.7，其 Christmas & New Year Sales 表格尚未執行。iOS 目前只有 AI Mini Drama 跑過（10-22），另外六個表格（1,067 個案例）等待第一次執行。"
     },
     "versions": [
       {
         "version": "16.8.6",
         "status": {
-          "en": "The next iOS GM is on 12-10. Its two roadmap items, the Getty Images fix and AIGC (C2PA) for GenAI features, have no table and no draft, so nothing is prepared for them yet.",
-          "zh": "下一個 iOS GM 在 12-10。兩個路線圖項目（Getty Images 修正、GenAI 功能的 AIGC（C2PA））都沒有表格或草稿，目前尚未準備任何測試。"
+          "en": "The next iOS GM is on 12-10. Its item AIGC (C2PA) for GenAI features is what the AIGC Watermark table's new metadata-only run checks: the C2PA Content Credentials on saved and exported files, without the visible watermark. That run is prepared but filed under 17.0.0, and it waits for a build. The Getty Images fix has no table and no draft.",
+          "zh": "下一個 iOS GM 在 12-10。其項目「GenAI 功能的 AIGC（C2PA）」正是 AIGC Watermark 表格新的「僅 metadata」執行所檢查的內容：儲存與匯出檔案上的 C2PA Content Credentials，不含可見浮水印。該執行已備妥，但目前歸在 17.0.0，並在等待 build。Getty Images 修正沒有表格也沒有草稿。"
         },
         "next": [
           {
             "do": {
-              "en": "Ask PM for the spec of AIGC (C2PA) for GenAI features on iOS, then draft its table",
-              "zh": "向 PM 索取 iOS 上 GenAI 功能 AIGC（C2PA）的規格，再起草表格"
+              "en": "Confirm with PM whether the metadata-only AIGC Watermark run is for 16.8.6 or 17.0.0, and get the build's TR",
+              "zh": "向 PM 確認 AIGC Watermark 的「僅 metadata」執行是給 16.8.6 還是 17.0.0，並取得該 build 的 TR"
             },
             "why": {
-              "en": "GM is on 12-10 and there are no cases for it yet.",
-              "zh": "GM 在 12-10，目前還沒有任何案例。"
+              "en": "The roadmap puts AIGC (C2PA) in 16.8.6 with GM on 12-10, while the ticket's parent is 17.0.0; the run is ready to start once the build is named.",
+              "zh": "路線圖把 AIGC（C2PA）排在 GM 12-10 的 16.8.6，但 Jira 單的上層是 17.0.0；只要指定 build，執行即可開始。"
             },
-            "who": "QA"
+            "who": "PM",
+            "feature": "pdr/aigc-watermark",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Run the metadata-only AIGC Watermark plan on that build",
+              "zh": "在該 build 上執行 AIGC Watermark 的「僅 metadata」計畫"
+            },
+            "why": {
+              "en": "About 210 cases check the C2PA metadata and the entry screens; the visible-watermark cases are left out because that part does not ship yet.",
+              "zh": "約 210 個案例檢查 C2PA metadata 與各入口畫面；可見浮水印的案例因該部分尚未上線而排除。"
+            },
+            "who": "Agent",
+            "feature": "pdr/aigc-watermark",
+            "link": "progress"
           },
           {
             "do": {
@@ -518,8 +533,8 @@
       {
         "version": "17.0.0",
         "status": {
-          "en": "Three tables are written and none has run on iOS: AIGC Watermark (305 cases), Video Enhance (233) and Recent Task Model Info (125). They hold 49 open PM questions. The roadmap dates iOS 17.0.0 at 2027-05-12, later than 17.1.0 and 16.9.0, which looks out of order.",
-          "zh": "三個表格已寫好，但都沒在 iOS 上執行過：AIGC Watermark（305 個案例）、Video Enhance（233）、Recent Task Model Info（125）。三者共有 49 個 PM 待答問題。路線圖把 iOS 17.0.0 的 GM 排在 2027-05-12，比 17.1.0 和 16.9.0 還晚，順序看起來不對。"
+          "en": "Three tables are written and none has run on iOS: AIGC Watermark (306 cases), Video Enhance (233) and Recent Task Model Info (125). AIGC Watermark now has a metadata-only run prepared (the visible watermark does not ship yet) and a PM ruling applied: exports from the editor must keep the C2PA metadata. The three hold 49 open PM questions. The roadmap dates iOS 17.0.0 at 2027-05-12, later than 17.1.0 and 16.9.0, which looks out of order.",
+          "zh": "三個表格已寫好，但都沒在 iOS 上執行過：AIGC Watermark（306 個案例）、Video Enhance（233）、Recent Task Model Info（125）。AIGC Watermark 已備妥「僅 metadata」執行（可見浮水印尚未上線），並套用了 PM 的裁定：從編輯器匯出的檔案也必須保留 C2PA metadata。三者共有 49 個 PM 待答問題。路線圖把 iOS 17.0.0 的 GM 排在 2027-05-12，比 17.1.0 和 16.9.0 還晚，順序看起來不對。"
         },
         "next": [
           {
@@ -548,12 +563,12 @@
           },
           {
             "do": {
-              "en": "Then run Video Enhance and AIGC Watermark on iOS",
-              "zh": "接著在 iOS 執行 Video Enhance 與 AIGC Watermark"
+              "en": "Then run Video Enhance on iOS",
+              "zh": "接著在 iOS 執行 Video Enhance"
             },
             "why": {
-              "en": "538 cases between them, none with a result on iOS yet.",
-              "zh": "兩者合計 538 個案例，在 iOS 上都還沒有結果。"
+              "en": "233 cases, none with a result on iOS yet. AIGC Watermark runs on its own metadata-only plan (see 16.8.6).",
+              "zh": "233 個案例，在 iOS 上都還沒有結果。AIGC Watermark 則依自己的「僅 metadata」計畫執行（見 16.8.6）。"
             },
             "who": "Agent",
             "feature": "pdr/video-enhance",
