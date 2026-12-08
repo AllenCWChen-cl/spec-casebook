@@ -108,3 +108,66 @@ test('checkMaterial: media names outside the AT album are refused, TODO lines an
   assert.match(r.errors[0], /'ve-1230\.mp4' is not in the AT material album ALBUM/);
   assert.match(checkMaterial([], null).warnings[0], /no AT material list/);
 });
+
+// ---- the recorder framework (iOS) and per-platform frameworks (2026-12-08) ----
+import { checkRecorderCode, checkRecorderTests, frameworkOf, iosLocatorOf, parseRecorderTest, recorderFile, recorderLabels, renderRecorderTest } from '../lib/at-convert.ts';
+
+test('the AT framework comes from product.json, else from the platform', () => {
+  assert.equal(frameworkOf(null, 'android'), 'pom-chain');
+  assert.equal(frameworkOf({}, 'ios'), 'recorder');
+  assert.equal(frameworkOf({ at: { ios: [{ framework: 'pom-chain' }] } }, 'ios'), 'pom-chain');
+  assert.equal(frameworkOf({ at: { android: [{ id: 'core' }] } }, 'android'), 'pom-chain');
+});
+
+test('recorder: a section is one test file of [Action] / [Verify] blocks, and a changed file is caught', () => {
+  assert.equal(recorderFile(flow, 0), 'test_video_enhance_01_ai_video_enhance_from_launcher.py');
+  assert.equal(recorderFile({ ...flow, feature: 'ai_video_enhance' }, 0), 'test_ai_video_enhance_01_from_launcher.py');   // the feature's own words are not said twice
+  assert.deepEqual(recorderLabels(flow.classes[0].steps).map(l => l.label), ['[Action] Launch AP', '[Verify] Enter launcher', "[Action] Tap shortcut 'AI Video Enhance'", "[Verify] Demo page title is 'AI Video Enhance'",
+    "[Action] Tap 'Try It Now'", "[Verify] Enter 'Add Media'", "[Verify] Check the 'Don't show again' box → Only the 'Video' tab is shown"]);
+  const file = recorderFile(flow, 0), py = renderRecorderTest(flow, 0);
+  assert.match(py, /^@pytest\.mark\.name\('video_enhance_01_ai_video_enhance_from_launcher'\)\ndef test_video_enhance_01_ai_video_enhance_from_launcher\(actions: DriverActions\):/m);
+  assert.match(py, /Cases: TC-001, TC-003, TC-002/); assert.match(py, /\n    assert True\n$/);
+  assert.equal(parseRecorderTest(py).length, 7);
+  const empty = checkRecorderTests(new Map([[file, py]]), flow);
+  assert.deepEqual([empty.errors, empty.steps, empty.empty], [[], 4, 4]);
+  // one step written: its two blocks have code; a [Verify] block with code but no assert is refused
+  const one = py.replace("    with step(\"[Action] Launch AP\"):\n        pytest.fail('step not written')", "    with step(\"[Action] Launch AP\"):\n        actions.launch_app('x')")
+    .replace("    with step(\"[Verify] Enter launcher\"):\n        pytest.fail('step not written')", "    with step(\"[Verify] Enter launcher\"):\n        actions.verify_visible(AppiumBy.ACCESSIBILITY_ID, 'btnSettings')");
+  const r1 = checkRecorderTests(new Map([[file, one]]), flow);
+  assert.equal(r1.empty, 3); assert.match(r1.errors.join('\n'), /Enter launcher」 has no assert/);
+  const ok = checkRecorderTests(new Map([[file, one.replace('        actions.verify_visible(', '        assert actions.verify_visible(')]]), flow);
+  assert.deepEqual(ok.errors, []);
+  // a label changed by hand, a second test function, a driver parameter, a file of no section, a missing file
+  const bad = checkRecorderTests(new Map([[file, py.replace("[Action] Tap 'Try It Now'", "[Action] Tap 'Try now'").replace('(actions: DriverActions)', '(driver, actions: DriverActions)') + '\ndef test_other(actions):\n    pass\n'], ['test_extra.py', py]]), flow).errors.join('\n');
+  assert.match(bad, /step block 5 is 「\[Action\] Tap 'Try now'」/); assert.match(bad, /never driver/); assert.match(bad, /one test function per file/); assert.match(bad, /test_extra\.py is not a section/);
+  assert.match(checkRecorderTests(new Map(), flow).errors.join('\n'), /is missing/);
+  // warnings: a long sleep and a gesture at fixed points
+  const w = checkRecorderTests(new Map([[file, py.replace("pytest.fail('step not written')", 'time.sleep(8); actions.tap_by_coordinates(10, 20)')]]), flow).warnings.join('\n');
+  assert.match(w, /time\.sleep of 5 s or more/); assert.match(w, /fixed screen points/);
+});
+
+test('recorder: iOS locators prefer the accessibility id, and an id nothing has shown is warned about', () => {
+  assert.equal(iosLocatorOf({ type: 'Button', name: 'btnNext', label: 'Next' }), "AppiumBy.ACCESSIBILITY_ID, 'btnNext'");
+  assert.match(iosLocatorOf({ type: 'Button', name: 'Generate', label: 'Generate' })!, /^AppiumBy\.ACCESSIBILITY_ID, 'Generate'  # the id is the visible text/);
+  assert.match(iosLocatorOf({ type: 'StaticText', name: '0x1234', label: 'It\'s "new"' })!, /^AppiumBy\.XPATH, '\/\/XCUIElementTypeStaticText\[@label="It\\'s \\\\"new\\\\""\]'/);
+  assert.equal(iosLocatorOf({ type: 'Other', name: '', label: '' }), null);
+  assert.equal(iosLocatorOf({ type: 'Image', name: '/var/containers/Bundle/x.png', label: '' }), null);   // a file path is no id
+  assert.match(iosLocatorOf({ type: 'Cell', name: 'photoCell-6', label: '' })!, /'photoCell-6'  # an indexed id/);
+  assert.equal(actionLine({ cmd: 'id', args: ['btnAlbum'] }, true), "id btnAlbum  ⇒ AppiumBy.ACCESSIBILITY_ID, 'btnAlbum'");
+  const files = [{ path: 't.py', text: "actions.tap_by_locator(AppiumBy.ACCESSIBILITY_ID, 'btnNext')\nactions.verify_visible(AppiumBy.ACCESSIBILITY_ID, \"guessedId\")\nactions.tap_by_locator(AppiumBy.XPATH, '//x')" }];
+  const c = checkRecorderCode(files, new Set(['btnNext']));
+  assert.equal(c.warnings.length, 1); assert.match(c.warnings[0], /'guessedId'/);
+});
+
+test('an iOS run: taps.jsonl gives each logged press its element, and page sources give known ids', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'at-ios-'));
+  writeFileSync(join(dir, 'activity.log'), ['2026-12-08T01:00:00.000Z case TC-001', '2026-12-08T01:00:01.000Z lbl Try now', '2026-12-08T01:00:05.000Z tap 100 200', '2026-12-08T01:00:09.000Z waitfor Generate', '2026-12-08T01:00:12.000Z tap 5 5', ''].join('\n'));
+  writeFileSync(join(dir, 'taps.jsonl'), [{ t: '2026-12-08T01:00:01.900Z', cmd: 'lbl', case: 'TC-001', el: { type: 'Button', name: 'tryNowButton', label: 'Try now', value: '' } },
+    { t: '2026-12-08T01:00:05.800Z', cmd: 'tap', case: 'TC-001', x: 100, y: 200, el: { type: 'Cell', name: 'PhDM_example_1', label: '', value: '' } }, { t: '2026-12-08T01:00:12.500Z', cmd: 'tap', case: 'TC-001', x: 5, y: 5 }].map(x => JSON.stringify(x)).join('\n') + '\n');
+  writeFileSync(join(dir, 'screen.xml'), '<XCUIElementTypeApplication name="App"><XCUIElementTypeButton type="XCUIElementTypeButton" name="btnAlbum" label="Albums"/></XCUIElementTypeApplication>');
+  const list = runActions(dir).byCase.get('TC-001')!;
+  assert.deepEqual(list.map(a => [a.cmd, a.el?.name ?? null]), [['lbl', 'tryNowButton'], ['tap', 'PhDM_example_1'], ['waitfor', null], ['tap', null]]);
+  assert.match(actionLine(list[0], true), /⇒ AppiumBy\.ACCESSIBILITY_ID, 'tryNowButton'  \[XCUIElementTypeButton label 'Try now'\]/);
+  assert.match(actionLine(list[3], true), /coordinates only/);
+  const ids = knownIds([dir]); for (const id of ['tryNowButton', 'PhDM_example_1', 'btnAlbum']) assert.ok(ids.has(id), id);
+});

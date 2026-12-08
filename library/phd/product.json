@@ -1,6 +1,8 @@
 {
   "name": "PhotoDirector",
   "ios": {
+    "bundle_id": "com.cyberlink.photodirector",
+    "testflight_name": "PhotoDirector: AI Photo Editor",
     "ecl_product": "PhotoDirector Mobile for iOS"
   },
   "android": {
@@ -9,6 +11,41 @@
     "short_prefix": "PHD-A",
     "qr_template_id": 14830,
     "qr_style": "phd-a"
+  },
+  "at": {
+    "_note": "The product's AT suites, per platform (user, 2026-12-08). iOS: the recorder suite, read from the repo the user passed on (DebbyChen-cl/iosRecorder_v2 at d63f1e8, cloned 2026-12-08): pytest + Appium XCUITest tests recorded on a live iPhone and exported one flat test function per file; the at-conversion skill writes PhotoDirector iOS tests in that shape (references/code-ios.md, library/phd/profile/at-conversion.ios.md). The digest of its tests and locators is library/phd/profile/at/ios/ (scripts/at-reference.ts). Android: no AT structure given yet.",
+    "ios": [
+      {
+        "id": "recorder",
+        "name": "iOS Recorder suite",
+        "framework": "recorder",
+        "repo": "https://github.com/DebbyChen-cl/iosRecorder_v2",
+        "tests": "pytest/tests",
+        "sequence": {
+          "digits": 5,
+          "last": 228,
+          "_note": "File names are test_<5-digit sequence>_<case name>[_<YYYYMMDD_HHMMSS>][_<Need… reason>].py; 00228 was the last one at d63f1e8. at.ts export numbers new files from the checkout it is given, not from this figure."
+        },
+        "phone": {
+          "model": "iPhone 15 Pro Max",
+          "points": "430x932",
+          "_note": "The suite's capabilities name one phone (pytest/config.py); container_w / container_h in its tests are this phone's points."
+        },
+        "results": {
+          "_note": "The suite reports to ReportPortal (pytest-reportportal; server, project and launch in the repo's pytest/pytest.ini, launch 「iOS Recorder Tests」). Not read by the Dashboard: no job, project or token was given for it (ask the suite's owner before linking results)."
+        },
+        "material": {
+          "album": "_AT",
+          "samples": [
+            "Sample Photos › PhDM_example_1 … PhDM_example_10"
+          ],
+          "note": "Photos are picked in the app's picker by accessibility id, not by file name: open the album list with btnAlbum, pick the album inside albumCollectionView, then the photo inside photoCollectionView. The in-app 「Sample Photos」 album (PhDM_example_<N>) is on every phone; the phone album 「_AT」 (164 of the suite's tests use it, by position: photoCell-<N>) holds the team's own photos, and its contents were not given (ask the suite's owner before a test depends on a particular photo there)."
+        },
+        "build": {
+          "_note": "The suite installs the build under test from TestFlight (pytest/installbuild.py: version and build number from the Jenkins build string, app 「PhotoDirector: AI Photo Editor」)."
+        }
+      }
+    ]
   },
   "roadmap": {
     "_note": "The Kanban roadmap tab this product's releases and items are read from (user, 2026-12-02): scripts/roadmap.ts and the pages server read its CSV export (no sign-in). stop = labels that end the last release's items.",

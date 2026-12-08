@@ -2,6 +2,8 @@
 //   library/<product>/product.json            app ids, eCL product names, ticket prefixes, QR form settings, MUI languages
 //   library/<product>/profile/preferences.md  the product's standing rules (its part of the team preferences)
 //   library/<product>/profile/<skill>.md      that product's rules for one skill; they win over the skill's own text
+//   library/<product>/profile/<skill>.<platform>.md   the same, for one platform only (at-conversion.ios.md)
+//   library/<product>/profile/at/<platform>/  the product's AT reference on a platform (scripts/at-reference.ts), not a profile text
 // The skills stay product-neutral (scripts/skill-lint.ts); `node scripts/profile.ts` prints what applies.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,6 +47,7 @@ export function profileFiles(product: string, skill?: string): string[] {
   const dir = profileDir(product);
   if (!existsSync(dir)) return [];
   const all = readdirSync(dir).filter(f => f.endsWith('.md')).sort();
-  const want = skill ? all.filter(f => f === 'preferences.md' || f === `${skill}.md`) : all;
+  // a skill's rules may be split by platform: <skill>.md for every platform, <skill>.<platform>.md for one (user, 2026-12-08)
+  const want = skill ? all.filter(f => f === 'preferences.md' || f === `${skill}.md` || (f.startsWith(`${skill}.`) && f.split('.').length === 3)) : all;
   return [...want.filter(f => f === 'preferences.md'), ...want.filter(f => f !== 'preferences.md')].map(f => join(dir, f));
 }

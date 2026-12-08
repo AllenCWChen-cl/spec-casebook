@@ -1,4 +1,10 @@
-// Conversion of a finished spec agent v2 table to automated tests (AT), Android (at-conversion skill, scripts/at.ts).
+// Conversion of a finished spec agent v2 table to automated tests (AT) (at-conversion skill, scripts/at.ts). Two AT
+// frameworks are written, named per product and platform in product.json › at.<platform>[].framework (frameworkOf):
+//   pom-chain  Page Object + chained test classes (the Android AT repo): one Test_<title> class per section, test_NNN
+//              methods chained with pytest.mark.dependency, a page object per feature
+//   recorder   the iOS recorder suite: one flat test function per section in its own file, `with step("[Action] …")` /
+//              `with step("[Verify] …")` blocks calling the suite's DriverActions helpers, no page object
+// The flow, the checklist and the selection are the same for both; the skeleton, the locators and the checks differ.
 // Everything here is pure text work so it can be tested without a phone or the AT repo:
 // - the flow (at/flow.json, written by the agent): classes of steps in the order one continuous walk does them, each
 //   step naming the spec agent v2 cases it checks;
@@ -21,6 +27,14 @@ export type Picked = { id: string; priority: string; section: string; result: st
 export type Selection = { feature: string; platform: string; priorities: string[]; table_version: number | null; order_from: string; failed?: string; made: string;
   cases: Picked[]; not_ready: { case: string; why: string }[] };
 export type Action = { at?: string; case?: string; cmd: string; args: string[]; el?: any; note?: string };
+
+export type Framework = 'pom-chain' | 'recorder';
+/** The AT framework a product's tests on a platform are written in: product.json › at.<platform>[0].framework, else the
+ *  platform's usual one (ios: the recorder suite; every other platform: Page Object + chained classes). */
+export function frameworkOf(product: any, platform: string): Framework {
+  const suites = product?.at?.[platform], f = (Array.isArray(suites) ? suites[0] : suites)?.framework;
+  return f === 'recorder' || f === 'pom-chain' ? f : platform === 'ios' ? 'recorder' : 'pom-chain';
+}
 
 export const snake = (t: string) => t.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 export const className = (title: string) => `Test_${snake(title)}`;
@@ -224,6 +238,18 @@ export function runActions(runDir: string): { source: 'actions.jsonl' | 'activit
       if (kase && !seen.has(kase)) add({ at: m[1], case: kase, cmd: m[2], args: m[3] ? [m[3]] : [] });
     }
   }
+  // iOS (device.ts): the element each press hit is in taps.jsonl (type, name, label, value), by time. Give it to the
+  // command of the same name that activity.log has just before it.
+  const tf = join(runDir, 'taps.jsonl');
+  if (existsSync(tf)) {
+    const taps = readFileSync(tf, 'utf8').split('\n').flatMap(l => { try { const j = JSON.parse(l); return j?.el && j.t ? [j] : []; } catch { return []; } });
+    const used = new Set<number>();
+    for (const list of byCase.values()) for (const a of list) {
+      if (a.el || !a.at) continue; const t = Date.parse(a.at);
+      const k = taps.findIndex((p, i) => !used.has(i) && p.cmd === a.cmd && Date.parse(p.t) >= t - 500 && Date.parse(p.t) - t < 30000);
+      if (k >= 0) { used.add(k); const e = taps[k].el; a.el = { ios: true, cls: `XCUIElementType${e.type}`, type: e.type, name: e.name, label: e.label, value: e.value }; }
+    }
+  }
   return { source: existsSync(jf) ? 'actions.jsonl' : existsSync(af) ? 'activity.log' : 'none', byCase };
 }
 
@@ -231,16 +257,31 @@ const q = (t: string) => `'${t.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 /** The AT locator a recorded element gives: resource-id first, then content-desc, then text; null when it has none. */
 export function locatorOf(el: any): string | null {
   if (!el) return null;
+  if (el.ios) return iosLocatorOf(el);
   const many = el.of > 1 ? `  # ${el.of} on screen, this is index ${el.index}${el.label || el.text ? `: pick it by its text ${q(el.text || el.label)}` : ''}` : '';
   if (el.id) return `id_(${q(el.id)})${many}`;
   if (el.desc) return `aid_(${q(el.desc)})`;
   if (el.text) return `text_(${q(el.text)})`;
   return el.click ? locatorOf(el.click) : null;
 }
+const dq = (t: string) => `"${t.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
+/** The recorder suite's locator for an iOS element: its accessibility id (the `name` attribute, unless it is a raw
+ *  0x… handle or a /file path, which change between installs: the recorder's selector rule), else an
+ *  element-specific XPath on its label; null when it has neither. An id ending in -<digits> is positional. */
+export function iosLocatorOf(el: { type?: string; name?: string; label?: string }): string | null {
+  const name = el.name && !/^(0x|\/)/i.test(el.name) ? el.name : '';
+  if (name) return `AppiumBy.ACCESSIBILITY_ID, ${q(name)}${name === el.label ? '  # the id is the visible text: it changes with the language' : /-\d+$/.test(name) ? '  # an indexed id: the position may shift, pick the item by what it is where it has another id' : ''}`;
+  if (el.label) return `AppiumBy.XPATH, ${q(`//XCUIElementType${el.type ?? 'Any'}[@label=${dq(el.label)}]`)}  # no accessibility id: found by its label`;
+  return null;
+}
 const PRESS = new Set(['tap', 'hold', 'burst', 'id', 'lbl', 'tapif', 'clear', 'setval']);
 /** One line per recorded action for the agent: the command, then what it hit and the locator to use. */
-export function actionLine(a: Action): string {
+export function actionLine(a: Action, ios = false): string {
   const cmd = `${a.cmd} ${a.args.join(' ')}`.trim(), el = a.el;
+  if (ios && !el) {
+    if (a.cmd === 'id' || ((a.cmd === 'clear' || a.cmd === 'setval') && a.args[0])) return `${cmd}  ⇒ AppiumBy.ACCESSIBILITY_ID, ${q(a.args.join(' ').split(' ')[0])}`;
+    if (a.cmd === 'lbl' || a.cmd === 'tapif' || a.cmd === 'scrollto') return `${cmd}  ⇒ name or label ${a.cmd === 'scrollto' ? 'is' : 'contains'} ${q(a.args.join(' '))} (element not recorded: take its accessibility id from the AT reference or a page source)`;
+  }
   if (el) {
     const what = [el.cls, el.text ? q(el.text) : el.label ? `label ${q(el.label)}` : '', el.flags].filter(Boolean).join(' ');
     return `${cmd}  ⇒ ${locatorOf(el) ?? '(no id, text or content-desc)'}${what ? `  [${what}]` : ''}${el.click && el.id ? `  inside clickable ${locatorOf(el.click)}` : ''}`;
@@ -259,10 +300,14 @@ export function knownIds(runDirs: string[]): Set<string> {
     const { byCase } = runActions(dir);
     for (const list of byCase.values()) for (const a of list) {
       for (const e of [a.el, a.el?.click]) if (e?.id) ids.add(short(e.id));
+      if (a.el?.ios && a.el.name) ids.add(a.el.name);
       if (['id', 'clear', 'setval'].includes(a.cmd) && a.args[0]) ids.add(short(a.args.join(' ').split(' ')[0]));
     }
     for (const f of walk(dir)) {
-      if (f.endsWith('.xml')) for (const m of readFileSync(f, 'utf8').matchAll(/resource-id="[\w.]+:id\/([\w.]+)"/g)) ids.add(m[1]);
+      if (f.endsWith('.xml')) { const xml = readFileSync(f, 'utf8');
+        for (const m of xml.matchAll(/resource-id="[\w.]+:id\/([\w.]+)"/g)) ids.add(m[1]);
+        // an iOS page source: every element's accessibility id (its name attribute)
+        if (xml.includes('<XCUIElementType')) for (const m of xml.matchAll(/<XCUIElementType\w+[^>]*?\sname="([^"]+)"/g)) ids.add(m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')); }
       else if (f.endsWith('results.csv')) for (const r of readRecords(readFileSync(f, 'utf8'))) for (const m of `${r.Actual ?? ''} ${r.Evidence ?? ''}`.matchAll(/\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+|[a-z]+(?:[A-Z][a-z0-9]+)+)\b/g)) ids.add(m[1]);
     }
   }
@@ -306,4 +351,87 @@ export function checkCode(files: { path: string; text: string }[], known: Set<st
   }
   for (const [id, where] of unseen) warnings.push(`id_('${id}') in ${[...new Set(where)].join(', ')} was not seen in any run record: confirm it on a phone (page source) before relying on it`);
   return { errors, warnings };
+}
+
+// ---- the recorder framework (iOS): one flat test function per section, in its own file ------------------------------
+// The recorder suite's rules (its pytest guide, read 2026-12-08): pytest/tests/test_<name>.py holds exactly one
+// `def test_<name>(actions: DriverActions)` with `@pytest.mark.name('<name>')`; every logical step is a
+// `with step("[Action] …")` or `with step("[Verify] …")` block; every [Verify] block has an explicit assert; a case is
+// self-contained (no shared case-flow helper, no page object). A checklist section is one such case.
+/** A section's case name: <feature>_<NN>_<its title in snake case, without the feature's own words in front>. */
+export function recorderName(flow: Flow, i: number): string {
+  const t = snake(flow.classes[i].title), rest = t.startsWith(`${flow.feature}_`) ? t.slice(flow.feature.length + 1) : t;
+  return `${flow.feature}_${String(i + 1).padStart(2, '0')}_${rest}`.replace(/_+$/, '');
+}
+export const recorderFile = (flow: Flow, i: number) => `test_${recorderName(flow, i)}.py`;
+const label = (t: string) => t.trim().replace(/"/g, "'");
+/** The step blocks a section's steps give, in order: an action row is `[Action] <action>` then, when it has an expected
+ *  result, `[Verify] <expected>`; a 「Check …」 row only reads the screen, so it is one `[Verify] <row>` block. */
+export function recorderLabels(steps: Step[]): { label: string; step: number }[] {
+  const out: { label: string; step: number }[] = [];
+  steps.forEach((s, i) => {
+    if (isCheckStep(s)) { out.push({ label: `[Verify] ${stepLine(s)}`, step: i }); return; }
+    out.push({ label: `[Action] ${label(s.action)}`, step: i });
+    if (s.expect?.trim()) out.push({ label: `[Verify] ${label(s.expect)}`, step: i });
+  });
+  return out;
+}
+export const NOT_WRITTEN = "pytest.fail('step not written')";
+/** One section as an empty recorder test: the fixed imports, the marker, the function and one block per step. */
+export function renderRecorderTest(flow: Flow, i: number): string {
+  const c = flow.classes[i], name = recorderName(flow, i), cases = [...new Set(c.steps.flatMap(s => s.cases ?? []))];
+  return ['import pytest', 'from appium.webdriver.common.appiumby import AppiumBy', 'from reportportal_client import step', '', 'from driver.driver_actions import DriverActions', '', '',
+    `@pytest.mark.name('${name}')`, `def test_${name}(actions: DriverActions):`, `    """${c.title.trim().replace(/"/g, "'")}`, '',
+    ...(cases.length ? [`    Cases: ${cases.join(', ')}`] : []), '    """',
+    ...recorderLabels(c.steps).flatMap(l => [`    with step("${l.label.replace(/\\/g, '\\\\')}"):`, `        ${NOT_WRITTEN}`]), '    assert True', ''].join('\n');   // the recorder's generator ends every test so
+}
+/** The top-level step blocks of a recorder test: label, and whether the block has code and an assert. */
+export function parseRecorderTest(py: string): { label: string; body: boolean; asserts: boolean }[] {
+  const lines = py.split('\n'), out: { label: string; body: boolean; asserts: boolean }[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^    with step\(\s*(["'])(.*)\1\s*\):\s*$/.exec(lines[i]); if (!m) continue;
+    let body = false, asserts = false;
+    for (let k = i + 1; k < lines.length && (!lines[k].trim() || /^ {5,}/.test(lines[k])); k++) {
+      const t = lines[k].trim(); if (!t || t.startsWith('#') || t === NOT_WRITTEN) continue;
+      body = true; if (/^assert\b/.test(t) || /\bpytest\.fail\(/.test(t)) asserts = true;
+    }
+    out.push({ label: m[2].replace(/\\(['"\\])/g, '$1'), body, asserts });
+  }
+  return out;
+}
+/** Whether the recorder test files still are the flow: one file per section, the marker and signature, the same step
+ *  blocks in the same order, an assert in every [Verify] block. Also counts the checklist steps that have code. */
+export function checkRecorderTests(files: Map<string, string>, flow: Flow): { errors: string[]; warnings: string[]; empty: number; steps: number } {
+  const errors: string[] = [], warnings: string[] = []; let empty = 0, steps = 0;
+  const want = new Set(flow.classes.map((_, i) => recorderFile(flow, i)));
+  flow.classes.forEach((c, i) => {
+    const file = recorderFile(flow, i), name = recorderName(flow, i), py = files.get(file); steps += c.steps.length;
+    if (py === undefined) { errors.push(`${file} (「${c.title}」) is missing`); empty += c.steps.length; return; }
+    if (!new RegExp(`^@pytest\\.mark\\.name\\((['"])${name}\\1\\)\\s*$`, 'm').test(py)) errors.push(`${file}: no @pytest.mark.name('${name}') on the test`);
+    if (!py.includes(`\ndef test_${name}(actions: DriverActions):`)) errors.push(`${file}: the test must be \`def test_${name}(actions: DriverActions):\` (the only fixture is actions; never driver)`);
+    if ((py.match(/^def test_\w+\(/gm) ?? []).length !== 1) errors.push(`${file}: one test function per file (a section is one self-contained case)`);
+    const got = parseRecorderTest(py), exp = recorderLabels(c.steps);
+    if (got.length !== exp.length) errors.push(`${file}: ${got.length} top-level step blocks for the ${exp.length} the checklist gives`);
+    const filled = new Map<number, boolean>();
+    exp.forEach((e, k) => {
+      const g = got[k]; if (!g) { filled.set(e.step, false); return; }
+      if (g.label !== e.label) errors.push(`${file}: step block ${k + 1} is 「${g.label}」, the checklist gives 「${e.label}」`);
+      if (g.body && e.label.startsWith('[Verify]') && !g.asserts) errors.push(`${file}: 「${e.label}」 has no assert (every [Verify] block asserts its helper's result)`);
+      filled.set(e.step, (filled.get(e.step) ?? true) && g.body);
+    });
+    empty += c.steps.filter((_, k) => !filled.get(k)).length;
+    if ([...py.matchAll(/\btime\.sleep\(\s*(\d+(?:\.\d+)?)/g)].some(m => +m[1] >= 5)) warnings.push(`${file}: time.sleep of 5 s or more: wait for the element instead (wait_until_not_show / wait_for_invisible / verify_visible with a timeout)`);
+    if (/\bactions\.(tap_by_coordinates|drag_coordinates|long_press_drag_coordinates)\(/.test(py)) warnings.push(`${file}: a gesture at fixed screen points; it breaks on another phone, use the *_within_element form with percent offsets`);
+    if (/^\s*(?:from|import)\s+(?!pytest\b|appium\b|reportportal_client\b|driver\.driver_actions\b|tests\b)/m.test(py.replace(/^\s*"""[\s\S]*?"""/m, ''))) warnings.push(`${file}: an import beyond the suite's fixed block (pytest, AppiumBy, step, DriverActions, tests.testdata): a case keeps to DriverActions`);
+  });
+  for (const f of files.keys()) if (!want.has(f)) errors.push(`${f} is not a section of the checklist`);
+  return { errors, warnings, empty, steps };
+}
+/** Accessibility ids and names the recorder tests use that neither a run nor the product's AT reference has shown. */
+export function checkRecorderCode(files: { path: string; text: string }[], known: Set<string>): { errors: string[]; warnings: string[] } {
+  const unseen = new Map<string, string[]>();
+  for (const f of files) for (const m of f.text.matchAll(/AppiumBy\.(?:ACCESSIBILITY_ID|NAME|ID)\s*,\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) {
+    const v = (m[1] ?? m[2]).replace(/\\(.)/g, '$1'); if (!known.has(v)) unseen.set(v, [...(unseen.get(v) ?? []), f.path]);
+  }
+  return { errors: [], warnings: [...unseen].map(([v, where]) => `accessibility id '${v}' in ${[...new Set(where)].join(', ')} was seen in no run record and is not in the AT reference: confirm it on a phone (page source) before relying on it`) };
 }

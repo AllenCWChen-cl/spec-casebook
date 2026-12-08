@@ -1,0 +1,52 @@
+{
+  "_note": "Feature → the AT tests that are its reference, where the words of the feature's name do not find them (kept by hand; at-reference.ts never overwrites it). \"words\": extra search words; \"tests\": file names (their start is enough), tried first; \"not\": parts of file names that are another feature's tests (a look-alike).",
+  "i2v-reuse": {
+    "words": [
+      "image_to_video",
+      "image to video"
+    ]
+  },
+  "i2v-bgm-info-tooltip": {
+    "words": [
+      "image_to_video",
+      "image to video"
+    ]
+  },
+  "ai-edit-agent": {
+    "words": [
+      "aiagent",
+      "ai edit agent"
+    ]
+  },
+  "ai-background": {
+    "words": [
+      "aibackground"
+    ]
+  },
+  "ai-hair-color-custom": {
+    "words": [
+      "hairstyle",
+      "aihairstyle"
+    ]
+  },
+  "my-ai-artwork-category-list": {
+    "words": [
+      "artwork",
+      "navArtworkButton"
+    ]
+  },
+  "creative-reel": {
+    "words": [
+      "reel"
+    ],
+    "not": [
+      "creative_studio"
+    ]
+  },
+  "xmas-ny-sale": {
+    "words": [
+      "btnIAP",
+      "Buy_Now"
+    ]
+  }
+}

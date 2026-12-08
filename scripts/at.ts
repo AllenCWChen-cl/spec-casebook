@@ -1,7 +1,7 @@
-// Convert a finished spec agent v2 table into automated tests (AT) for the Android AT repo (rdqe-android-autotest-pdrm):
+// Convert a finished spec agent v2 table into automated tests (AT) for the product's AT repo on that platform:
 // the cases of the chosen priorities → a checklist in the AT outline format, ordered as one continuous flow → pytest
 // code whose locators come from what the agentic run recorded (at-conversion skill; user, 2026-12-01).
-// Everything is kept in at/android/<feature>/ at the repo root (atDir, lib/library.ts; user, 2026-12-04):
+// Everything is kept in at/<platform>/<feature>/ at the repo root (atDir, lib/library.ts; user, 2026-12-04):
 //   selection.json   the priorities chosen, the cases they give with their newest result, and the ones no run walked
 //   material.md      per case: the row, what the run saw, and every action the run recorded with its locator (not committed)
 //   flow.json        written by the agent: classes → steps (action, expected result, the cases each step checks), left_out
@@ -10,7 +10,11 @@
 //   conversion.json  the conversion in figures, written by `checklist` and `check`: the pages read it (the Dashboard lists
 //                    the table under Regression (AT), waiting to be confirmed, from the moment it exists)
 //   steps.md         per checklist step: its cases' recorded actions, the brief for writing the code (not committed)
-//   code/            tests/<feature>/test_<feature>.py and src/pages/<feature>_page.py, laid out as in the AT repo
+//   code/            laid out as in the AT repo. pom-chain (Android): tests/<feature>/test_<feature>.py and
+//                    src/pages/<feature>_page.py. recorder (iOS): pytest/tests/test_<feature>_<NN>_<section>.py, one flat
+//                    test per checklist section, no page object
+// Every command takes --platform android|ios (default android): each platform's table is converted on its own, into
+// the AT framework product.json › at.<platform>[].framework names (lib/at-convert.ts frameworkOf; user, 2026-12-08).
 // Usage: node scripts/at.ts <product>/<feature> status
 //        node scripts/at.ts <product>/<feature> material --priority P1[,P2,P3] [--failed include|leave-out] [--anyway]
 //            --failed: cases that failed in the run are always included (user, 2026-12-03); leave-out only when the user asks
@@ -18,30 +22,42 @@
 //        node scripts/at.ts <product>/<feature> code [--force]     write the skeleton, the page object's start and steps.md
 //        node scripts/at.ts <product>/<feature> check [--at-repo <AT checkout>]
 //        node scripts/at.ts <product>/<feature> export <AT checkout> [--overwrite]
-// Android only: the AT structure given is the Android one, and only device-android.ts records actions.jsonl.
+//            recorder: the files get the suite's next five-digit sequence numbers (test_00229_…); never replaces a file
+// What a run recorded: Android actions.jsonl (device-android.ts); iOS taps.jsonl + activity.log (device.ts).
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
-import { ROOT, arg, atDir, readManifest, tableDir, writeJson } from './lib/library.ts';
+import { LIBRARY, ROOT, arg, atDir, platformName, readManifest, tableDir, writeJson } from './lib/library.ts';
 import { PYTHON } from './lib/python.ts';
 import { productJson } from './lib/profile.ts';
 import ExcelJS from 'exceljs';
-import { actionLine, checkCode, checkFlow, checkMaterial, checkTests, checklistSheet, className, conversionOf, featurePage, knownIds, locatorOf, renderChecklist, renderSkeleton, runActions, stepLine,
+import { actionLine, checkCode, checkFlow, checkMaterial, checkRecorderCode, checkRecorderTests, checkTests, checklistSheet, className, conversionOf, featurePage, frameworkOf, knownIds, locatorOf, recorderFile, recorderLabels, recorderName,
+  renderChecklist, renderRecorderTest, renderSkeleton, runActions, stepLine,
   type Action, type Flow, type Material, type Picked, type Selection } from './lib/at-convert.ts';
 
-const [feature, cmd, target] = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !['--priority', '--at-repo', '--failed'].includes(all[i - 1]));
+const [feature, cmd, target] = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !['--priority', '--at-repo', '--failed', '--platform'].includes(all[i - 1]));
 const has = (f: string) => process.argv.includes(f);
 const fail = (m: string): never => { console.error(m); process.exit(1); };
 if (!feature || !cmd) fail('Usage: node scripts/at.ts <product>/<feature> status | material --priority P1[,P2,P3] | checklist | code | check | export <AT checkout>');
-const TABLE = tableDir(feature, 'android'), AT = atDir(feature, 'android'), CODE = join(AT, 'code');
-if (!existsSync(join(TABLE, 'cases.csv'))) fail(`${feature} has no approved Android table (${relative(ROOT, TABLE)}/cases.csv). The conversion is Android only.`);
+const PLATFORM = arg('platform') ?? 'android';
+if (!['android', 'ios'].includes(PLATFORM)) fail('--platform android | ios (the platforms an AT framework is known for)');
+const PRODUCT = productJson(feature.split('/')[0]), FRAMEWORK = frameworkOf(PRODUCT, PLATFORM), IOS = PLATFORM === 'ios', PNAME = platformName(PLATFORM), P = IOS ? ' --platform ios' : '';
+const TABLE = tableDir(feature, PLATFORM), AT = atDir(feature, PLATFORM), CODE = join(AT, 'code');
+if (!existsSync(join(TABLE, 'cases.csv'))) fail(`${feature} has no approved ${PNAME} table (${relative(ROOT, TABLE)}/cases.csv). Each platform's table is converted on its own: --platform android | ios.`);
+// the product's AT reference on this platform: what its existing tests already use (scripts/at-reference.ts)
+const REFERENCE = join(LIBRARY, feature.split('/')[0], 'profile', 'at', PLATFORM, 'suite.json');
 // at/<platform>/<feature>/ names no product: refuse a folder another product's feature of the same name already holds
 { const owner = existsSync(join(AT, 'selection.json')) ? JSON.parse(readFileSync(join(AT, 'selection.json'), 'utf8')).feature : null;
   if (owner && owner !== feature) fail(`${relative(ROOT, AT)}/ already holds the conversion of ${owner}; two products share the feature name ${feature.split('/').slice(1).join('/')}.`); }
 const rel = (p: string) => relative(ROOT, p);
 // the product's AT test material: the album the AT phones carry; converted tests pick their files only from it (user, 2026-12-04)
-const MATERIAL = ((productJson(feature.split('/')[0])?.at as any)?.material ?? null) as Material | null;
+// a platform's own album (at.<platform>[0].material) comes first; the product-wide at.material is the Android phones'
+const SUITE0 = ((a: any) => Array.isArray(a) ? a[0] : a)((PRODUCT?.at as any)?.[PLATFORM]);
+// a product with no AT suite named on this platform has no AT shape to write in: never borrow the other platform's or
+// another product's (at-conversion SKILL.md › Platforms). status still reads the table.
+if (!SUITE0 && cmd !== 'status') fail(`${PRODUCT?.name ?? feature.split('/')[0]} has no AT suite on ${PNAME} (product.json › at.${PLATFORM}): ask the user for the AT repo or a sample test and checklist first, then name it there and in the product's profile.`);
+const MATERIAL = (SUITE0?.material ?? (IOS ? null : (PRODUCT?.at as any)?.material) ?? null) as Material | null;
 const readJson = <T,>(p: string): T | null => existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
 
 // ---- the table and its runs ----
@@ -66,7 +82,7 @@ const planOf = (run: string) => { const f = existsSync(runsDir) ? readdirSync(ru
 const byPriority = (p: string) => rows.filter(r => r.Priority === p);
 const state = (id: string) => latest.get(id)?.rec.Result.split(/[\s:(]/)[0] ?? 'Not run';
 
-function selection(): Selection { return readJson<Selection>(join(AT, 'selection.json')) ?? fail(`No selection yet: node scripts/at.ts ${feature} material --priority P1[,P2,P3]`); }
+function selection(): Selection { return readJson<Selection>(join(AT, 'selection.json')) ?? fail(`No selection yet: node scripts/at.ts ${feature} material --priority P1[,P2,P3]${P}`); }
 function flow(): Flow { return readJson<Flow>(join(AT, 'flow.json')) ?? fail(`No ${rel(join(AT, 'flow.json'))} yet: write it from material.md (at-conversion skill, references/checklist.md)`); }
 const report = (r: { errors: string[]; warnings: string[] }) => { for (const w of r.warnings) console.log(`  warning: ${w}`); for (const e of r.errors) console.log(`  ERROR: ${e}`); };
 const actionsCache = new Map<string, ReturnType<typeof runActions>>();
@@ -74,27 +90,31 @@ const actionsOf = (run: string) => actionsCache.get(run) ?? actionsCache.set(run
 /** A case's recorded actions: from the run its newest result came from, else the newest run that recorded any for it. */
 function recorded(id: string): { run: string; source: string; list: Action[] } {
   for (const run of [latest.get(id)?.run, ...[...runs].reverse()].filter(Boolean) as string[]) {
-    const a = actionsOf(run), list = a.byCase.get(id); if (list?.length) return { run, source: list.some(x => x.el) ? 'actions.jsonl' : 'activity.log', list };
+    const a = actionsOf(run), list = a.byCase.get(id); if (list?.length) return { run, source: list.some(x => x.el?.ios) ? 'taps.jsonl + activity.log' : list.some(x => x.el) ? 'actions.jsonl' : 'activity.log', list };
   }
   return { run: '', source: 'none', list: [] };
 }
 
 switch (cmd) {
   case 'status': {
-    const m = readManifest(feature, 'android');
-    console.log(`${feature} android: table v${m?.version ?? '?'}, ${rows.length} cases (MUI rows left out), ${runs.length} run folders, flow order from ${orderRun || '(no run)'}`);
-    if (!runs.length || !latest.size) { console.log('No run has results: the table is not ready for the conversion (run it first).'); break; }
+    const m = readManifest(feature, PLATFORM);
+    if (!SUITE0) console.log(`No AT suite is named for this product on ${PNAME} (product.json › at.${PLATFORM}): the table cannot be converted until the user gives its AT repo.`);
+    console.log(`${feature} ${PLATFORM} (AT framework: ${SUITE0 ? FRAMEWORK : 'none named'}): table v${m?.version ?? '?'}, ${rows.length} cases (MUI rows left out), ${runs.length} run folders, flow order from ${orderRun || '(no run)'}`);
+    const refLine = existsSync(REFERENCE) ? `  AT reference: node scripts/at-reference.ts ${feature} ${PLATFORM}   (the existing tests that walk this feature, and their locators)` : `  No AT reference for this product on ${PNAME} (scripts/at-reference.ts harvest <AT checkout>): locators come from the runs only.`;
+    if (!runs.length || !latest.size) { console.log('No run has results: the table is not ready for the conversion (run it first).'); console.log(refLine); break; }
     const notRun = results(orderRun).filter(r => !ran(r)).length;
     console.log(notRun ? `  ${orderRun} still has ${notRun} rows 「Not run」: the run is not finished.` : `  ${orderRun}: every row has a result.`);
     for (const p of ['P1', 'P2', 'P3']) { const c = byPriority(p), n = (re: RegExp) => c.filter(r => re.test(state(r.ID))).length;
       console.log(`  ${p}: ${c.length} cases · Pass ${n(/^pass/i)} · Fail ${n(/^fail/i)} · Blocked ${n(/^block/i)} · no result ${n(/^not/i)}`); }
     const other = rows.filter(r => !['P1', 'P2', 'P3'].includes(r.Priority)).length; if (other) console.log(`  other priorities: ${other} cases`);
-    const withEls = runs.filter(r => existsSync(join(runsDir, r, 'actions.jsonl')));
-    console.log(withEls.length ? `  Elements recorded (actions.jsonl) in: ${withEls.join(', ')}` : '  No run has actions.jsonl (recorded since 2026-12-01): only the commands in activity.log are known, so `id` presses give locators, `lbl` gives a text and `tap X Y` gives nothing; those steps need the element looked up on a phone.');
+    const withEls = runs.filter(r => existsSync(join(runsDir, r, IOS ? 'taps.jsonl' : 'actions.jsonl')));
+    if (IOS) console.log(withEls.length ? `  Elements recorded (taps.jsonl) in: ${withEls.join(', ')}` : '  No run has taps.jsonl: only the commands in activity.log are known, so `id` presses give accessibility ids, `lbl` gives a text and `tap X Y` gives nothing; take those from the AT reference or a page source.');
+    else console.log(withEls.length ? `  Elements recorded (actions.jsonl) in: ${withEls.join(', ')}` : '  No run has actions.jsonl (recorded since 2026-12-01): only the commands in activity.log are known, so `id` presses give locators, `lbl` gives a text and `tap X Y` gives nothing; those steps need the element looked up on a phone.');
     const sel = readJson<Selection>(join(AT, 'selection.json'));
     console.log(sel ? `  Selection: ${sel.priorities.join(', ')} → ${sel.cases.length} cases (${sel.not_ready.length} not walked), made ${sel.made}` : '  No selection yet (material --priority …).');
     for (const f of ['flow.json', 'checklist.txt']) console.log(`  ${f}: ${existsSync(join(AT, f)) ? 'present' : 'not yet'}`);
     console.log(`  code/: ${existsSync(CODE) ? pyFiles().map(f => relative(CODE, f)).join(', ') || 'empty' : 'not yet'}`);
+    console.log(refLine);
     break;
   }
   case 'material': {
@@ -113,13 +133,14 @@ switch (cmd) {
       if (!/^(pass|fail)/i.test(res)) { not_ready.push({ case: r.ID, why: `${res.split(/[:(]/)[0].trim()} in ${l.run}: the run did not walk it, so nothing is recorded` }); continue; }
       cases.push({ id: r.ID, priority: r.Priority, section: r.Section, result: res.split(/[\s:(]/)[0], run: l.run, segment: results(orderRun).find(x => x.ID === r.ID)?.Segment || undefined, ebugs: bugsIn(`${l.rec.Actual} ${l.rec.Disposition} ${l.rec.Evidence}`) });
     }
-    const sel: Selection = { feature, platform: 'android', priorities: want, table_version: readManifest(feature, 'android')?.version ?? null, order_from: orderRun, failed, made: new Date().toISOString().slice(0, 10), cases, not_ready };
+    const sel: Selection = { feature, platform: PLATFORM, priorities: want, table_version: readManifest(feature, PLATFORM)?.version ?? null, order_from: orderRun, failed, made: new Date().toISOString().slice(0, 10), cases, not_ready };
     mkdirSync(AT, { recursive: true }); writeJson(join(AT, 'selection.json'), sel);
     const byId = new Map(rows.map(r => [r.ID, r])); let elems = 0, coords = 0;
-    const out = [`# AT material: ${feature} android, ${want.join(' + ')} (table v${sel.table_version}, order of ${orderRun})`, '',
+    const out = [`# AT material: ${feature} ${PLATFORM}, ${want.join(' + ')} (table v${sel.table_version}, order of ${orderRun})`, '',
       'Generated by `scripts/at.ts material`; do not edit. Cases are in the order the run walked them, under the segment that',
       'walked them: a segment is one continuous flow and becomes one section of the checklist. Each case lists what the run',
-      'recorded on the phone: `⇒` is the locator the press gives (resource-ids as the page source had them).', ''];
+      `recorded on the phone: \`⇒\` is the locator the press gives (${IOS ? 'accessibility ids as the page source had them' : 'resource-ids as the page source had them'}).`,
+      ...(existsSync(REFERENCE) ? [`The product's existing AT tests that walk this feature, with the locators they use: \`node scripts/at-reference.ts ${feature} ${PLATFORM}\`.`] : []), ''];
     // grouped by the run's segments: each segment was one continuous walk, and becomes one section of the checklist
     let segment: string | undefined = '';
     for (const c of cases) {
@@ -131,7 +152,7 @@ switch (cmd) {
       for (const k of ['Precondition', 'Action', 'Expected Result']) if (r[k]) out.push(`**${k}**`, r[k]);
       if (l.rec.Actual) out.push('**Seen in the run**', l.rec.Actual.length > 900 ? `${l.rec.Actual.slice(0, 900)}…` : l.rec.Actual);
       out.push(`**Recorded actions** (${rec.source === 'none' ? 'none recorded for this case' : `${rec.source}, ${rec.run}`})`);
-      for (const a of rec.list) { out.push(`- ${actionLine(a)}`); if (locatorOf(a.el) || a.cmd === 'id') elems++; else if (['tap', 'hold', 'burst', 'lbl', 'tapif'].includes(a.cmd)) coords++; }
+      for (const a of rec.list) { out.push(`- ${actionLine(a, IOS)}`); if (locatorOf(a.el) || a.cmd === 'id') elems++; else if (['tap', 'hold', 'burst', 'lbl', 'tapif'].includes(a.cmd)) coords++; }
       out.push('');
     }
     if (not_ready.length) out.push('## Not in the checklist (not walked by a run, or failed and left out)', '', ...not_ready.map(n => `- ${n.case}: ${n.why}`), '');
@@ -139,7 +160,7 @@ switch (cmd) {
     writeFileSync(join(AT, 'material.md'), out.join('\n'));
     console.log(`${want.join(' + ')}: ${cases.length} cases to convert (${cases.filter(c => c.result === 'Fail').length} failed in the run), ${not_ready.length} not ready → ${rel(join(AT, 'selection.json'))}`);
     console.log(`Material → ${rel(join(AT, 'material.md'))} · presses with a locator ${elems}, without ${coords}`);
-    if (coords) console.log('Presses without a locator came from `tap X Y` / `lbl` in a run made before actions.jsonl: their steps get a TODO in the code until the element is read on a phone.');
+    if (coords) console.log(`Presses without a locator came from \`tap X Y\` / \`lbl\` with no element recorded (${IOS ? 'no taps.jsonl for them' : 'a run made before actions.jsonl'}): their steps get a TODO in the code until the element is read on a phone${IOS ? ' or found in the AT reference' : ''}.`);
     break;
   }
   case 'checklist': {
@@ -155,12 +176,13 @@ switch (cmd) {
   case 'code': {
     const f = flow(), sel = selection(), r = checkFlow(f, sel); report(r);
     if (r.errors.length) fail('flow.json has errors: run checklist first.');
+    if (FRAMEWORK === 'recorder') { recorderCode(f); break; }
     const test = join(CODE, 'tests', f.feature, `test_${f.feature}.py`), fp = featurePage(f), page = join(CODE, 'src', 'pages', `${fp.module}.py`);
     mkdirSync(dirname(test), { recursive: true }); mkdirSync(dirname(page), { recursive: true });
     if (existsSync(test) && !has('--force')) console.log(`Kept ${rel(test)} (it exists; --force rewrites it as an empty skeleton). \`check\` says where it no longer matches the checklist.`);
     else { writeFileSync(test, renderSkeleton(f)); console.log(`Skeleton → ${rel(test)}`); }
     // steps.md: each step with its cases' recorded actions; the page object's first locators come from the same record
-    const out = [`# AT steps: ${feature} android`, '', 'Generated by `scripts/at.ts code`; do not edit. One block per checklist step: the cases it checks and what the run', 'recorded for them. Write each test body and the page object from this (at-conversion skill, references/code.md).', ''];
+    const out = [`# AT steps: ${feature} ${PLATFORM}`, '', 'Generated by `scripts/at.ts code`; do not edit. One block per checklist step: the cases it checks and what the run', 'recorded for them. Write each test body and the page object from this (at-conversion skill, references/code-android.md).', ''];
     const locs = new Map<string, { loc: string; note: string }>(); const byId = new Map(rows.map(x => [x.ID, x]));
     for (const c of f.classes) {
       out.push(`## ${className(c.title)}`, '');
@@ -202,13 +224,24 @@ switch (cmd) {
     if (!existsSync(cl) || readFileSync(cl, 'utf8') !== renderChecklist(f)) { console.log('  ERROR: checklist.txt is not what flow.json gives: change flow.json and run `checklist` again (never edit checklist.txt by hand)'); errors++; }
     const xl = join(AT, 'checklist.xlsx');
     if (!existsSync(xl) || statSync(xl).mtimeMs < statSync(join(AT, 'flow.json')).mtimeMs) { console.log('  ERROR: checklist.xlsx is missing or older than flow.json: run `checklist` again'); errors++; }
-    const test = join(CODE, 'tests', f.feature, `test_${f.feature}.py`);
-    if (!existsSync(test)) { console.log(`No code yet (${rel(test)}): run \`code\`.`); process.exit(errors ? 1 : 0); }
-    const t = checkTests(readFileSync(test, 'utf8'), f); console.log(rel(test)); report(t); errors += t.errors.length;
+    const known = knownIds(allRuns.map(r => join(runsDir, r)));
+    let t: ReturnType<typeof checkTests>;
+    if (FRAMEWORK === 'recorder') {
+      const dir = join(CODE, 'pytest', 'tests'), map = new Map<string, string>(existsSync(dir) ? readdirSync(dir).filter(n => n.endsWith('.py') && n !== '__init__.py').map(n => [n, readFileSync(join(dir, n), 'utf8')] as [string, string]) : []);
+      if (!map.size) { console.log(`No code yet (${rel(dir)}/): run \`code\`.`); process.exit(errors ? 1 : 0); }
+      t = checkRecorderTests(map, f); console.log(`${rel(dir)}/`); report(t); errors += t.errors.length;
+      // a locator the product's existing AT tests use has run on the AT phone: it counts as seen
+      for (const x of readJson<{ tests: { steps: { calls: { by?: string; v?: string }[] }[] }[] }>(REFERENCE)?.tests ?? []) for (const st of x.steps) for (const c of st.calls) if (c.v && ['aid', 'name', 'id'].includes(c.by ?? '')) known.add(c.v);
+    } else {
+      const test = join(CODE, 'tests', f.feature, `test_${f.feature}.py`);
+      if (!existsSync(test)) { console.log(`No code yet (${rel(test)}): run \`code\`.`); process.exit(errors ? 1 : 0); }
+      t = checkTests(readFileSync(test, 'utf8'), f); console.log(rel(test)); report(t); errors += t.errors.length;
+    }
     console.log(`  ${t.steps - t.empty} of ${t.steps} steps have a body${t.empty ? ` (${t.empty} still empty)` : ''}`);
     const files = pyFiles().map(p => ({ path: rel(p), text: readFileSync(p, 'utf8') }));
-    const c = checkCode(files, knownIds(allRuns.map(r => join(runsDir, r)))); console.log('code/'); report(c); errors += c.errors.length;
-    const m = checkMaterial(files, MATERIAL); report(m); errors += m.errors.length;
+    const c = FRAMEWORK === 'recorder' ? checkRecorderCode(files, known) : checkCode(files, known); console.log('code/'); report(c); errors += c.errors.length;
+    // recorder tests pick photos in the app's picker by accessibility id, not by file name: there is no file list to hold them to
+    const m = FRAMEWORK === 'recorder' ? { errors: [], warnings: [] } : checkMaterial(files, MATERIAL); report(m); errors += m.errors.length;
     const todo = files.reduce((n, x) => n + (x.text.match(/# TODO/g)?.length ?? 0), 0); if (todo) console.log(`  ${todo} TODO line(s) in the code: list them in the hand-over`);
     for (const p of pyFiles()) { try { execFileSync(PYTHON, ['-I', '-c', 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read(), sys.argv[1])', p], { stdio: ['ignore', 'pipe', 'pipe'] }); }
       catch (e: any) { console.log(`  ERROR: ${rel(p)} is not valid Python: ${String(e?.stderr ?? e).trim().split('\n').slice(-3).join(' ')}`); errors++; } }
@@ -219,6 +252,7 @@ switch (cmd) {
     console.log(errors ? `${errors} error(s).` : 'No errors.'); process.exit(errors ? 1 : 0);
   }
   case 'export': {
+    if (FRAMEWORK === 'recorder') { recorderExport(); break; }
     if (!target || !existsSync(join(target, 'src', 'pages', 'base_page.py'))) fail('export <AT checkout>: the folder of the AT repo (it holds src/pages/base_page.py and tests/).');
     const clash = pyFiles().filter(p => { const to = join(target, relative(CODE, p)); return existsSync(to) && readFileSync(to, 'utf8') !== readFileSync(p, 'utf8'); });
     if (clash.length && !has('--overwrite')) fail(`Already in the AT checkout with other content (nothing copied):\n${clash.map(p => `  ${relative(CODE, p)}`).join('\n')}\nMerge by hand, or pass --overwrite when the user said to replace them.`);
@@ -232,7 +266,7 @@ switch (cmd) {
 // bold row per section with its steps grouped under it.
 async function writeSheet(f: Flow) {
   // the sheet's title names the product as its product.json does (library/<product>/product.json › name)
-  const sheet = checklistSheet(f, `${productJson(feature.split('/')[0])?.name ?? feature.split('/')[0]} Android`), wb = new ExcelJS.Workbook(), ws = wb.addWorksheet(sheet.name, { properties: { outlineProperties: { summaryBelow: false, summaryRight: false } } });
+  const sheet = checklistSheet(f, `${PRODUCT?.name ?? feature.split('/')[0]} ${PNAME}`), wb = new ExcelJS.Workbook(), ws = wb.addWorksheet(sheet.name, { properties: { outlineProperties: { summaryBelow: false, summaryRight: false } } });
   ws.columns = [{ width: 1.5 }, { width: 4.5 }, { width: 46 }, { width: 62 }, { width: 14 }];
   const fill = (argb: string) => ({ type: 'pattern' as const, pattern: 'solid' as const, fgColor: { argb } });
   const line = { style: 'thin' as const, color: { argb: 'FF000000' } }, box = { top: line, bottom: line, left: line, right: line };
@@ -250,6 +284,13 @@ async function writeSheet(f: Flow) {
 }
 // the album's files by kind, for material.md and steps.md: the run's own fixture files are replaced by these in the code
 function materialSection(): string[] {
+  if (FRAMEWORK === 'recorder') {
+    // the recorder tests pick photos in the app's picker by accessibility id, not by file name: the product says which
+    // album and sample photos the AT phone has (product.json › at.<platform>[].material)
+    const m = SUITE0?.material as { album?: string; samples?: string[]; note?: string } | undefined;
+    return ['## Test material', '', ...(m ? [m.album ? `- Album on the AT phone: **${m.album}**` : '', m.samples?.length ? `- In-app samples: ${m.samples.map(x => `\`${x}\``).join(', ')}` : '', m.note ? `- ${m.note}` : ''].filter(Boolean)
+      : [`The product names no AT test material for ${PNAME} (product.json › at.${PLATFORM}[].material): ask the user which album the AT phone carries before picking a photo.`]), ''];
+  }
   if (!MATERIAL?.files?.length) return ['## Test material', '', 'The product has no AT material list (product.json › at.material): ask the user for the AT phones\' album before naming a file.', ''];
   const kinds: [string, RegExp][] = [['Video', /\.(mp4|mov|mkv|3gp|webm|avi|m4v)$/i], ['Photo', /\.(jpe?g|png|gif|bmp|webp|heic|heif)$/i], ['Audio', /\.(mp3|wav|m4a|aac|flac|ogg)$/i], ['Other', /./]];
   const out = ['## Test material', '', `The tests pick every file from the AT phones' album **${MATERIAL.album}**${MATERIAL.url ? ` (${MATERIAL.url}` : ''}${MATERIAL.read ? `, list read ${MATERIAL.read})` : MATERIAL.url ? ')' : ''},`,
@@ -264,4 +305,49 @@ function materialSection(): string[] {
 function pyFiles(): string[] {
   const walk = (d: string): string[] => existsSync(d) ? readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? (n === '__pycache__' ? [] : walk(p)) : p.endsWith('.py') ? [p] : []; }) : [];
   return walk(CODE);
+}
+
+// ---- recorder framework (iOS): one flat test per checklist section, in pytest/tests/ as the recorder suite lays it out ----
+function recorderCode(f: Flow) {
+  const dir = join(CODE, 'pytest', 'tests'); mkdirSync(dir, { recursive: true });
+  f.classes.forEach((_, i) => { const p = join(dir, recorderFile(f, i));
+    if (existsSync(p) && !has('--force')) console.log(`Kept ${rel(p)} (it exists; --force rewrites it as an empty skeleton). \`check\` says where it no longer matches the checklist.`);
+    else { writeFileSync(p, renderRecorderTest(f, i)); console.log(`Skeleton → ${rel(p)}`); } });
+  const byId = new Map(rows.map(x => [x.ID, x]));
+  const out = [`# AT steps: ${feature} ${PLATFORM}`, '', 'Generated by `scripts/at.ts code`; do not edit. One block per checklist step: the step blocks it becomes in the test, the', 'cases it checks and what the run recorded for them. Write each block from this (at-conversion skill, references/code-ios.md).',
+    ...(existsSync(REFERENCE) ? [`The existing AT tests that walk this feature, with their locators: \`node scripts/at-reference.ts ${feature} ${PLATFORM}\`.`] : []), ''];
+  f.classes.forEach((c, i) => {
+    out.push(`## ${recorderFile(f, i)} — ${c.title}`, '');
+    c.steps.forEach((s, k) => {
+      out.push(`### ${k + 1}. ${stepLine(s)}`, `blocks: ${recorderLabels([s]).map(l => `\`${l.label}\``).join(' then ')}`);
+      if (!s.cases?.length) out.push('(a linking step: no case of its own)');
+      for (const id of s.cases ?? []) {
+        const rec = recorded(id), l = latest.get(id);
+        out.push(`${id} · ${state(id)}${l ? ` in ${l.run}` : ''} · recorded: ${rec.source}${rec.run ? ` (${rec.run})` : ''}`);
+        if (byId.get(id)?.['Expected Result']) out.push(`  expected (table): ${byId.get(id)!['Expected Result'].replace(/\n/g, ' / ')}`);
+        for (const a of rec.list) out.push(`  - ${actionLine(a, true)}`);
+      }
+      out.push('');
+    });
+  });
+  out.push(...materialSection());
+  writeFileSync(join(AT, 'steps.md'), out.join('\n')); console.log(`Step brief → ${rel(join(AT, 'steps.md'))}`);
+}
+/** Copy the section tests into the recorder checkout's pytest/tests/, each under the suite's next five-digit sequence
+ *  number (test_00229_<name>.py, the function and marker renamed with it). A file the checkout already has is never
+ *  replaced, except this conversion's own earlier export on --overwrite. Nothing is committed there. */
+function recorderExport() {
+  const to = target ? join(target, 'pytest', 'tests') : '';
+  if (!to || !existsSync(join(target, 'pytest', 'driver', 'driver_actions.py'))) fail('export <AT checkout>: the folder of the recorder AT repo (it holds pytest/driver/driver_actions.py and pytest/tests/).');
+  const f = flow(), from = join(CODE, 'pytest', 'tests'), there = readdirSync(to);
+  let next = Math.max(0, ...there.map(n => +(/^(?:defeature_)?test_(\d{5})_/.exec(n)?.[1] ?? 0))) + 1;
+  const plan = f.classes.map((_, i) => { const name = recorderName(f, i), src = join(from, recorderFile(f, i));
+    if (!existsSync(src)) fail(`${rel(src)} is missing: run \`code\` and \`check\` first.`);
+    const old = there.find(n => new RegExp(`^test_\\d{5}_${name}\\.py$`).test(n)), numbered = old ? old.slice(5, -3) : `${String(next++).padStart(5, '0')}_${name}`;
+    const text = readFileSync(src, 'utf8').replace(`@pytest.mark.name('${name}')`, `@pytest.mark.name('${numbered}')`).replace(`def test_${name}(`, `def test_${numbered}(`);
+    return { file: `test_${numbered}.py`, text, same: !!old && readFileSync(join(to, old), 'utf8') === text, clash: !!old }; });
+  const clash = plan.filter(x => x.clash && !x.same);
+  if (clash.length && !has('--overwrite')) fail(`An earlier export of this conversion is in the AT checkout with other content (nothing copied):\n${clash.map(x => `  pytest/tests/${x.file}`).join('\n')}\nPass --overwrite when the user said to replace them.`);
+  for (const x of plan) { if (x.same) { console.log(`unchanged pytest/tests/${x.file}`); continue; } writeFileSync(join(to, x.file), x.text); console.log(`copied pytest/tests/${x.file}`); }
+  console.log('Nothing is committed or pushed in the AT checkout: that is its owner\'s step. A case known to fail gets its reason in the file name there (…_NeedRDLocator.py) and a refresh of known_issue.json: the suite owner\'s call.');
 }

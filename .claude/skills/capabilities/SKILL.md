@@ -113,12 +113,13 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Bring: the note, document or explanation. Access: none. Originals stay on this computer; only summaries are committed.
 - Say: "Remember that …" or "Take in these notes."
 
-**AT conversion** (`at-conversion`, Android)
-- Bring: the priorities to convert (P1, P2, P3 or a mix) and whether failed cases are included; the team's checklist
-  sample if the format reference is missing.
+**AT conversion** (`at-conversion`; Android, and iOS where the product has an iOS AT repo)
+- Bring: the platform and the priorities to convert (P1, P2, P3 or a mix); the team's checklist sample if the
+  platform's format reference has none; for a product or platform new to AT, the AT repo's checkout (it is read
+  into the product's AT reference: `scripts/at-reference.ts`).
 - Access: none to convert; Jenkins / ReportPortal credentials only to read AT results on the Dashboard.
 - Stays yours: confirming the checklist (Confirm AT) and any export into the AT repo.
-- Say: "Convert the <feature> Android table to AT, P1."
+- Say: "Convert the <feature> Android table to AT, P1." or "Convert the <feature> iOS table to AT, P1."
 
 **To do** (`whats-next`)
 - Bring: nothing. Access: none. It runs by itself at the end of every completed run and after a Save, a filing or an

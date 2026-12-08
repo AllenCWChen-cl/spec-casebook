@@ -527,10 +527,14 @@ before the IF3 form is filled and saved once.
 
 ### Converting a table to AT
 
-The `at-conversion` skill (`scripts/at.ts`) turns a finished **Android** table into automated tests. You pick P1, P2,
-P3 or a mix; failed cases are always included. The output is a checklist in the team's sheet format (one sheet per
-feature, Step / Expected Result / Note) wired along the last run's segments, and pytest code in the AT repo's shape
-whose locators come from what the run recorded. Files go in `at/android/<feature>/` at the repo root; nothing is
+The `at-conversion` skill (`scripts/at.ts`, `--platform android|ios`) turns a finished table into automated tests in
+the shape of that product's AT repo on that platform: Android (Page Object + chained test classes) and iOS (the
+recorder suite: one flat test per checklist section) each have their own references, and each feature is written
+against its own slice of the product's AT reference (`scripts/at-reference.ts`, read from the team's AT repo into
+`library/<product>/profile/at/<platform>/`). You pick P1, P2, P3 or a mix; failed cases are always included. The
+output is a checklist in the team's sheet format (one sheet per feature, Step / Expected Result / Note) wired along
+the last run's segments, and pytest code in the AT repo's shape whose locators come from what the run recorded and
+from the existing AT tests of the feature. Files go in `at/<platform>/<feature>/` at the repo root; nothing is
 copied into the AT repo until you say so. 「Mark as AT」 on the Dashboard (or `regression.ts`) then moves the table
 into the Regression (AT) list.
 
@@ -651,7 +655,8 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
     ├── knowledge/            # Facts true of every CyberLink product (KC-…)
     └── <product>/            # pdr = PowerDirector, phd = PhotoDirector
         ├── product.json      # App ids per platform, ECL names, ticket prefixes, QR template, languages, roadmap sheet
-        ├── profile/          # The product's own rules (preferences.md, <skill>.md)
+        ├── profile/          # The product's own rules (preferences.md, <skill>.md, <skill>.<platform>.md;
+        │                     #   at/<platform>/ = its AT reference, scripts/at-reference.ts)
         ├── releases.json     # GM dates and roadmap items (from Kanban, never hand-edited)
         ├── knowledge/        # Facts true of every feature of the product (KP-…)
         └── <feature>/        # One folder per feature (below)
@@ -764,7 +769,7 @@ current list.
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance) |
-| `at-conversion` | A finished Android table → AT checklist in the team's sheet format and pytest code |
+| `at-conversion` | A finished table (Android, or iOS where the product has an iOS AT repo) → AT checklist in the team's sheet format and pytest code in that repo's shape |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every completed run, Save, filing or AT conversion |
 | `capabilities` | `/capabilities`: what the repo can do, what each capability needs, and whether this computer is ready |
@@ -844,7 +849,8 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `ebug-defaults.ts <feature> <platform>` | Filing defaults from the newest filed batch |
 | `ebug-review.ts <batch dir>` | Builds a batch's eBug review page |
 | `qa-report.ts check \| text \| upload …` | A QR's text, review page and per-bug evidence upload |
-| `at.ts` | AT conversion: selection, checklist, pytest code |
+| `at.ts` | AT conversion: selection, checklist, pytest code (`--platform android\|ios`) |
+| `at-reference.ts` | A product's AT reference on a platform: reads the team's AT repo into a digest of steps and locators, and prints a feature's slice |
 | `regression.ts [<feature> <platform\|both>]` | Marks a table as AT (Regression) and links its Jenkins job |
 
 **Pages and repo upkeep**

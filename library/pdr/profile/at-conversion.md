@@ -1,10 +1,11 @@
 # PowerDirector: tables to AT
 
-Read with `at-conversion` (`node scripts/profile.ts pdr at-conversion`). Android only: the AT team's structure is
-the Android repo.
+Read with `at-conversion` (`node scripts/profile.ts pdr at-conversion`). Android only: the AT structure the team
+gave is the Android repo (framework `pom-chain`). No iOS AT repo was given for PowerDirector: an iOS table is not
+converted until one is (ask the user; do not write it in the Android shape or in another product's).
 
 - **AT repo:** `rdqe-android-autotest-pdrm` (Appium + pytest, Page Object + Flow); the snapshot of how its tests are
-  written is `at-conversion/references/code.md`.
+  written is `at-conversion/references/code-android.md`; the checklist format is `references/checklist-android.md`.
 - **The team's workbook (user, 2026-12-01):** the checklist is a sheet in 「PDR-A SFT.xlsx」 (AllenCW Chen's
   OneDrive; the user gave the link on 2026-12-01, read in the browser pane): one sheet per feature, named after it
   (「Image to Video」, 「AI Art」, 「AI Video Upscaler」…).

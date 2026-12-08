@@ -199,6 +199,7 @@
       {
         "id": "core",
         "name": "Core AT suite",
+        "framework": "pom-chain",
         "jenkins": "http://192.168.17.37:8080/job/PDR_Android_SFT",
         "reportportal": {
           "url": "http://192.168.17.37:9090",

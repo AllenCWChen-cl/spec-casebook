@@ -1,70 +1,16 @@
-# The AT checklist: format and flow rules
+# The AT checklist: flow rules
 
-## Format (the team's sheet, from the user 2026-12-01)
+The checklist is the same thing on every platform: sections of numbered steps, one action and one expected result
+per row, rendered from `at/flow.json`. What differs per platform is the **format the team reads it in** and what a
+section becomes in the code:
 
-The checklist is a sheet in the AT team's workbook (its name and where it is kept: the product's profile,
-`library/<product>/profile/at-conversion.md`; the user gave the link on 2026-12-01, read in the browser pane): one
-sheet per feature, named after it (「Image to Video」, 「AI Art」, 「AI Video
-Upscaler」…). `at.ts checklist` writes the feature's sheet as `at/checklist.xlsx` in the same layout:
+| Platform | Format | A section becomes |
+|---|---|---|
+| Android | `checklist-android.md` (the team's sheet and the AT repo's outline) | one chained test class (`code-android.md`) |
+| iOS | `checklist-ios.md` (the sheet, and the recorder's ordered step list) | one flat test function in its own file (`code-ios.md`) |
 
-| Row | Column B | Column C | Column D | Column E |
-|---|---|---|---|---|
-| 1, white on black | `<Product> Android <Feature> Standard Functional Test` (across B–D; the product's name as its workbook writes it: the profile) | | | |
-| 2, grey | `Step` (across B–C) | | `Expected Result` | `Note` |
-| section, pink and bold | `<Feature> from <entry>` (across B–D), e.g. `Image to Video from shortcut` | | | empty (the workbook's 「Image」 link is no longer used: user, 2026-12-01) |
-| step | the step's number, from 1 in every section | the action | the expected result | empty in the team's sheets; ours names the spec agent v2 cases (`TC-001`) |
-
-Column A is a narrow black bar; each section's steps are grouped (outline) under its row. Wording as the team writes
-it:
-
-- The first step of every section is `Launch AP` → `Enter launcher`.
-- **UI names in double quotes**: `Tap "Try it Now"`, `Show "Create Now" button`, `Title is "Settings"`. Elements
-  without a visible name are described: `Tap back button`, `Tap credit button`, `Tap recent task button`,
-  `Tap home button`.
-- **Each step is its own row (user, 2026-12-01): one action and one short expected result.** Actions: `Tap`,
-  `Select`, `Switch to`, `Input`, `Set … as`, `Drag … to`, `Wait for …`, `Check …`. Expected results a script can
-  check: `Enter Demo page`, `Back to launcher`, `Pop up confirm dialog`, `"10s" is selected`,
-  `Button changes to "Cancel"`, `Show "08:00"`. A row never lists several checks: what a screen must show is one
-  `Check …` row per thing (`Check the title` → `Show "AI Video Enhance"`, `Check "Selected Length"` →
-  `Show "08:00"`, `Check the price` → `Show "960"`), each naming its spec agent v2 case in Note. Only values of one
-  control may share a row (`Check "fps"` → `Show "30fps", "60fps" and "120fps"`). `checklist` warns on an expected
-  result that is long or names more than three things outside one quoted message.
-- No image column or link: nothing is put in Note on a section row.
-- The main section walks the whole feature from its first entry in one long chain (107 steps in 「Image to Video from
-  shortcut」); every other entry gets a short section of its own (`… from launcher AI Magic`, `… from timeline AI
-  Magic`).
-
-The sheet is copied into the team's workbook by a person; the agent never edits the shared workbook.
-
-`at.ts checklist` also writes `at/checklist.txt`, the same steps as the plain-text outline the AT repo's
-`test-case-transition` skill reads, with single quotes (a docstring cannot hold `"` safely):
-
-```
-AI Video Enhance from launcher
-	Launch AP → Enter launcher
-	Tap shortcut 'Video Enhance' → Demo page title is 'AI Video Enhance'
-	Tap 'Try It Now' → Enter 'Add Media' with only the 'Video' tab
-AI Video Enhance from timeline
-	Launch AP → Enter launcher
-	Tap 'New Project' button → Enter media picker
-	Select a video → Video selected
-	Tap 'Next' button → Enter timeline
-	Tap the clip on the timeline → Clip toolbar shows 'Split'
-```
-
-- A line with **no indent** is a class title: a plain phrase saying the feature and where the walk starts
-  (「<Feature> from <entry>」). It becomes `Test_<title in snake_case>`, so titles must differ.
-- Each **tab-indented** line below it is one step, which becomes one test method `test_NNN` whose docstring is the
-  line, word for word: `<action> → <expected result>`.
-- One line per step. In `flow.json` UI names are written in **double quotes** as in the sheet, never 「」 or single
-  quotes; the outline and the docstrings get single quotes by themselves (`'Try It Now'`). No 「Step N:」 prefix, no
-  numbering, no case IDs in the text. English.
-- The action is one user action in the imperative (`Tap`, `Select`, `Input keyword 'FIFA'`, `Drag the slider to 50`,
-  `Scroll timeline`, `Wait for the task to finish`). The expected result is what a script can check on the screen
-  after it: a title, an element shown or gone, a value, a selected or enabled state, a count that changed.
-
-If the team's sheet changes, replace this section with what the new sample shows, dated, and change
-`checklistSheet` (`scripts/lib/at-convert.ts`) and `writeSheet` (`scripts/at.ts`) to match.
+Read the platform's format file before writing `flow.json`; a product's own sheet, title row and wording are in its
+profile. The rules below hold for both.
 
 ## `flow.json`
 
@@ -87,14 +33,16 @@ The checklist is rendered from `at/flow.json`, which also keeps the trace from e
 
 - `title` (optional): the feature's name on the sheet and in its title row (`"AI Art"`); left out, it is made from
   `feature` (`video_enhance` → `Video Enhance`).
-- `feature`: the snake name of the AT test folder and file (`tests/video_enhance/test_video_enhance.py`). When the
-  AT repo already has a folder for the feature, use its name; a look-alike is not the same feature
-  (a folder named after a similar tool is that other tool's; known look-alikes are in the product's profile and
-  knowledge).
+- `feature`: the snake name the test files carry (Android: the AT test folder and file,
+  `tests/video_enhance/test_video_enhance.py`; iOS: the start of every section's file,
+  `test_video_enhance_01_from_launcher.py`). When the AT repo already has a folder for the feature, use its name; a
+  look-alike is not the same feature (a folder named after a similar tool is that other tool's; known look-alikes
+  are in the product's profile and knowledge).
 - `cases`: the spec agent v2 IDs the step's expected result checks. A step without `cases` is a linking step (launch,
   navigation, setup, cleanup). One step may check several cases; a case may be checked by several steps.
-- `pages` (optional): `[{ "module": "ai_magic_page", "class": "AiMagicPage", "attr": "ai_magic" }]`, the page objects
-  beside the four default ones. Left out, the feature's own `<feature>_page.py` is assumed.
+- `pages` (optional, Android only): `[{ "module": "ai_magic_page", "class": "AiMagicPage", "attr": "ai_magic" }]`, the page
+  objects beside the four default ones. Left out, the feature's own `<feature>_page.py` is assumed. The iOS recorder
+  suite has no page objects.
 - `partial`: cases that have steps but not for everything their row expects, each saying what is not checked. A
   check the case shares with another case and that is made there (a merged row, the one generation's results when
   they are the same for this case) is checked, not missing; such a case is not partial.
@@ -138,10 +86,10 @@ walk. So:
    no script makes it on any case (*What is left out*). Only a case with something different to check after the tap
    (another saved resolution or frame rate, another debit amount, another screen or outcome) goes in `partial`, its
    `why` naming exactly what differs from the one generation, not a blanket "what follows the tap".
-2. **Every class starts with `Launch AP → Enter launcher`** (the AT fixture relaunches the app for each class). A
-   class that works in the editor uses the AT repo's fixed four steps, word for word:
-   `Launch AP → Enter launcher`, `Tap "New Project" button → Enter media picker`, `Select a video → Video selected`,
-   `Tap "Next" button → Enter timeline`.
+2. **Every section starts with `Launch AP → Enter launcher`.** On Android the AT fixture relaunches the app for
+   each class, and a class that works in the editor uses the AT repo's fixed opening steps word for word
+   (`checklist-android.md`). On iOS the test itself launches the app and recovers the Launcher, and its **last step
+   returns to the Launcher** so the next test starts there (`checklist-ios.md`).
 3. **A row's Precondition becomes steps or the class's start**, not a comment: what an earlier step can produce is
    an earlier step; what must already be on the phone or account (a file, a tier, a credit balance) is said in the
    class title (「… as a Free user」) and in the test module's docstring.
@@ -149,16 +97,19 @@ walk. So:
    line goes with the action that produces it (`Tap "Try It Now"` → `Enter "Add Media" room`); every further line is a
    `Check …` step right after it. Never join expected lines with 「and」. Add linking steps so that every step starts
    on the screen the previous step ended on, including going back. In the code, a `Check` step that judges something
-   seen at an earlier tap (a toast, a saved file) reads what that step kept on the test class.
+   seen at an earlier tap (a toast, a saved file) reads what that step kept (Android: on the test class; iOS: in a
+   local variable of the function).
 5. **Each case is checked once**, where the walk first reaches its screen in its state.
 6. **One-way state last.** A step that leaves a state the UI cannot undo (「Don't show again」) comes after every
-   step that needs the old state, or in a class that resets the app (`reset_app`, `references/code.md`).
-7. **Failed cases, when included**, keep the spec's expected result. A failing step skips the rest of its section,
+   step that needs the old state, or (Android) in a class that resets the app (`reset_app`, `code-android.md`).
+7. **Failed cases, when included**, keep the spec's expected result. A failing step skips the rest of its section
+   (Android: every later step of the chain; iOS: the function ends at its first failed assert),
    so the failing check itself is a row at the section's end (`Check the save toast` → `Toast showed "Saved to your
    device"`): the walk sees the thing where it happens and the last rows judge it. `checklist` names the failed cases
    that other cases' steps follow, to be checked against this.
-8. **Section length follows the team's sheets**: one long section per entry is normal (theirs pass 100 steps);
-   `checklist` warns past 500.
+8. **Section length follows the team's sheets**: on Android one long section per entry is normal (theirs pass 100
+   steps); on iOS a section is one function that stops at its first failure, so keep it to a run segment
+   (`checklist-ios.md` › *Sections*). `checklist` warns past 500.
 
 ## What is left out, and how
 
