@@ -89,10 +89,13 @@ import { appElements, figmaScreen, keyboardInSource, type Box } from './lib/desi
 import type { ViewFill, ViewText, Views } from './lib/android-views.ts';
 import { capturedScreens, darkFill, darkShot } from './lib/design-watch.ts';
 import { planFresh, buildPlan, gapLine, kept, planPath, summary } from './lib/design-plan.ts';
+import { designSource } from './lib/design-home.ts';
 import { ROOT, arg, assertIds, featureDir, twinPlatform, readTable, tableDir, writeJson, writeJsonRows } from './lib/library.ts';
 
 const [feature, platform, cmd, target] = process.argv.slice(2);
 assertIds(feature, platform);
+// a feature whose Design file a design home checks for it (user, 2026-12-08, lib/design-home.ts) has no check of its own
+{ const src = designSource(feature, platform); if (src.home) { console.error(`${feature}'s design check is kept in the design home ${src.feature} (its feature.json › design_for): run design.ts ${src.feature} ${platform} ${process.argv.slice(4).join(' ')}`.trim()); process.exit(2); } }
 const table = tableDir(feature, platform), runsDir = join(table, 'runs');
 const shown = (p: string) => p.startsWith(ROOT) ? p.slice(ROOT.length + 1) : p;
 const read = (p: string): any => JSON.parse(readFileSync(p, 'utf8'));

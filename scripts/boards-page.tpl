@@ -173,6 +173,24 @@ h2 .fold:hover, h3 .fold:hover { background: var(--hover) }
 .rbar i, .legend i { display: block; height: 100% } .rbar .p, .legend .p { background: var(--accent) } .rbar .f, .legend .f { background: var(--fail) } .rbar .b, .legend .b { background: var(--amber) } .rbar .s, .legend .s { background: var(--skip) }
 /* a gauge in the four result colours (AT: every test is passed, failed, blocked or skipped), the same as the columns */
 .gauge.stack { display: flex } .gauge.stack i { border-radius: 0; flex: none } .gauge.stack .f { background: var(--fail) } .gauge.stack .b { background: var(--amber) } .gauge.stack .s { background: var(--skip) }
+/* The whole launch (user, 2026-12-08): on Regression (AT), a band across the page above the Core AT suite, the head of
+   the Results page in this page's look: its name and facts, a full-width bar in the result colours, then each figure
+   as a labelled chip (Tests, Pass, Fail, Blocked, Skipped) and the share of the converted tables. Replaces the
+   「Whole launch」 row that sat inside the suite's card (2026-12-07). */
+.launch-band { margin: 32px 0 0 }
+.launch-band .lb-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px }
+.launch-band h2 { font-size: var(--fs-lg); letter-spacing: -0.02em }
+.launch-band .lb-bar { display: flex; height: 12px; margin: 12px 0 0; border-radius: var(--r-sm); overflow: hidden; background: var(--track) }
+.launch-band .lb-bar i { display: block; height: 100%; flex: none } .lb-bar .p { background: var(--accent) } .lb-bar .f { background: var(--fail) } .lb-bar .b { background: var(--amber) } .lb-bar .s { background: var(--skip) }
+.launch-band .lb-figs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 0 }
+.lb-figs .lb-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--panel); color: var(--muted); font-size: var(--fs-sm); white-space: nowrap }
+.lb-figs .lb-chip b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums }
+.lb-figs .lb-chip i { width: 8px; height: 8px; border-radius: var(--r-pill); flex: none } .lb-chip .p { background: var(--accent) } .lb-chip .f { background: var(--fail) } .lb-chip .b { background: var(--amber) } .lb-chip .s { background: var(--skip) }
+.lb-figs .lb-chip.pp { background: var(--accent-bg); border-color: transparent } .lb-figs .lb-chip.pp b { color: var(--accent-ink) }
+.lb-figs .lb-chip.pf { background: var(--fail-bg); border-color: transparent } .lb-figs .lb-chip.pf b { color: var(--fail) }
+.lb-figs .lb-chip.pb { background: var(--amber-bg); border-color: transparent } .lb-figs .lb-chip.pb b { color: var(--amber) }
+.lb-figs .lb-chip.ps { background: var(--skip-bg); border-color: transparent } .lb-figs .lb-chip.ps b { color: var(--skip) }
+.launch-band .lb-share { margin-top: 8px }
 .fx b.sk { color: var(--skip) } .fx b.ok { color: var(--accent-ink) }
 .legend { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 12px; --warn: var(--amber); margin: 8px 0 0; color: var(--muted); font-size: var(--fs-xs) }
 /* the note under the toolbar is a shared .cb-meta line (count · Kanban roadmap ↗ ↻ · read time); page-shared.css.tpl */
@@ -376,15 +394,24 @@ const bugsCell = B => { if (!B) return dash; const open = (B.list ?? []).filter(
 // the features; the folders of converted spec agent v2 tables are their own lines and leave its figures (lib/boards.ts)
 // (product.json › at; lib/at-results.ts). Its figures are the SFT job's latest build, nothing else (user, 2026-12-03:
 // no BFT or other jobs), in a section of its own above the versions: it belongs to no version.
-// The complete picture above the suite's own row (user, 2026-12-07): the whole launch as ReportPortal's 「Total」 has it,
-// converted tables and the suite's other tests together. Only when folders were taken out of the suite's row; with
-// none, that row is already the whole launch.
-function launchRow(x) {
-  const r = x.result, a = r?.launch_all; if (!a || r.note) return '';
-  const conv = r.excluded ?? [], nConv = conv.reduce((n, e) => n + e.total, 0);
-  const fig = (v, cls) => `<span${cls && v ? ` class="${cls}"` : ''}>${num(v)}</span>`;
-  const sub = `<small class="cb-meta"><span class="cb-nodot">${tx(`${num(nConv)} in the ${conv.length} converted ${conv.length === 1 ? 'table' : 'tables'}`, `${conv.length} 個已轉換表格 ${num(nConv)} 個`)}</span><span>${tx(`${num(r.total)} other tests of the suite`, `套件其他測試 ${num(r.total)} 個`)}</span></small>`;
-  return `<div class="feat tot launch"><div class="name"><b>${tx('Whole launch', '整個 launch')}${r.launch?.name ? ` · ${cbEsc(r.launch.name)}` : ''}</b>${sub}${resultBar(a, a.total, 'skipped', '略過')}</div>${line([fig(a.total), fig(a.pass, 'pp'), fig(a.fail, 'x pf'), fig(a.blocked, 'pb'), fig(a.skip, 'ps'), dash, reportLink(r)])}</div>`;
+// The whole launch (user, 2026-12-07; a band across the page since 2026-12-08): what ReportPortal's 「Total」 has,
+// converted tables and the suite's legacy tests together, above the Core AT suite's section like the head of the Results
+// page. Only when folders were taken out of the suite's row; with none, that row is already the whole launch.
+function launchBand(x) {
+  const r = x.result, a = r?.launch_all; if (!a || r.note || !a.total) return '';
+  const conv = r.excluded ?? [], nConv = conv.reduce((n, e) => n + e.total, 0), total = a.total;
+  const w = n => `${Math.max(0, n ?? 0) / total * 100}%`, pct = Math.round((a.pass ?? 0) / total * 100);
+  const label = tx(`${num(a.pass)} passed, ${num(a.fail)} failed, ${num(a.blocked ?? 0)} blocked, ${num(a.skip ?? 0)} skipped of ${num(total)} tests (${pct}% passed)`, `${num(total)} 個測試：${num(a.pass)} 通過、${num(a.fail)} 失敗、${num(a.blocked ?? 0)} 受阻、${num(a.skip ?? 0)} 略過（通過 ${pct}%）`);
+  const when = cbWhen(r.when).slice(0, 5);
+  const facts = [cbEsc(x.job.split('/').filter(Boolean).at(-1) ?? x.name),
+    `<a class="cb-link" href="${cbEsc(r.build_url)}" target="_blank" rel="noopener">Jenkins #${r.build}${r.status && r.status !== 'SUCCESS' ? ` · ${cbEsc(r.status.toLowerCase())}` : ''}</a>`,
+    r.version ? `${tx('on', '版本')} ${cbEsc(r.version)}` : '', when ? `${tx('ran', '執行於')} ${cbEsc(when)}` : '',
+    r.report ? `<a class="cb-link" href="${cbEsc(r.report)}" target="_blank" rel="noopener">${tx('Report', '報告')} ↗</a>` : ''].filter(Boolean);
+  const chip = (k, en, zh, v) => `<span class="lb-chip${k && v ? ` p${k}` : ''}">${k ? `<i class="${k === 'p' ? 'p' : k}" aria-hidden="true"></i>` : ''}${tx(en, zh)} <b>${num(v ?? 0)}</b></span>`;
+  const share = conv.length ? metaLine('', [`<span title="${cbEsc(tx('Counted on their tables\' lines under their versions:\n', '計入各版本下各自表格的列：\n') + conv.map(e => `tests/${e.folder} → ${e.title} (${e.total})`).join('\n'))}">${tx(`${num(nConv)} in ${conv.length} converted ${conv.length === 1 ? 'table' : 'tables'}`, `${conv.length} 個已轉換表格 ${num(nConv)} 個`)}</span>`, tx(`${num(r.total)} legacy tests`, `舊有測試 ${num(r.total)} 個`)], 'p', 'meta lb-share') : '';
+  return `<section class="launch-band" aria-label="${cbEsc(tx('Whole launch', '整個 launch'))}"><div class="lb-head"><h2>${tx('Whole launch', '整個 launch')}${r.launch?.name ? ` · ${cbEsc(r.launch.name)}` : ''}</h2>${metaLine('', facts, 'span', 'meta')}</div>`
+    + `<div class="lb-bar" role="img" aria-label="${cbEsc(label)}" title="${cbEsc(label)}"><i class="p" style="width:${w(a.pass)}"></i><i class="f" style="width:${w(a.fail)}"></i><i class="b" style="width:${w(a.blocked)}"></i><i class="s" style="width:${w(a.skip)}"></i></div>`
+    + `<div class="lb-figs">${chip('', 'Tests', '測試', total)}${chip('p', 'Pass', '通過', a.pass)}${chip('f', 'Fail', '失敗', a.fail)}${chip('b', 'Blocked', '受阻', a.blocked)}${chip('s', 'Skipped', '略過', a.skip)}<span class="meta">${tx(`${pct}% passed`, `通過 ${pct}%`)}</span></div>${share}</section>`;
 }
 function suiteRow(x) {
   const r = x.result, when = r ? cbWhen(r.when).slice(0, 5) : '';
@@ -467,8 +494,8 @@ function tableLine(f, p, s) {
   // an MUI run that filed nothing is 0 (it had a value and found none), never 「–」 (user, 2026-11-27)
   const muiNone = m?.run ? `<a href="${root}/results/?run=${encodeURIComponent(m.run)}" title="${cbEsc(tx(`MUI run ${m.run}: no MUI eBug filed`, `MUI 執行 ${m.run}：未開任何 MUI eBug`))}">0<span class="dim"> / 0</span></a>` : '';
   const mui = bugPair(B.mui, `${root}/results/?bugs=1${m?.run ? `&run=${encodeURIComponent(m.run)}` : ''}`, tx('MUI eBugs', 'MUI eBug')) || muiNone || dash;
-  // Design bugs always open the table's Design tab (user, 2026-12-02), where each design item shows the eBug it became
-  const design = bugPair(B.ui, `${root}/design/`, tx('Design ([UI]) eBugs', '設計（[UI]）eBug')) || dash;
+  // Design bugs always open the table's Design tab (user, 2026-12-02) with its eBug list unfolded (?bugs=1, 2026-12-08), where each design item shows the eBug it became
+  const design = bugPair(B.ui, `${root}/design/?bugs=1`, tx('Design ([UI]) eBugs', '設計（[UI]）eBug')) || dash;
   // Cases: the approved table's rows (its MUI section is counted under MUI, not here)
   const cases = p.version ? `<a href="${root}/cases/" title="${cbEsc(tx(`${num(p.cases)} test cases in the approved table (v${p.version})${p.mui_cases ? `, plus ${p.mui_cases} MUI rows counted under MUI` : ''}`, `已核准表格（v${p.version}）有 ${num(p.cases)} 個測試案例${p.mui_cases ? `，另有 ${p.mui_cases} 列 MUI 計入 MUI 欄` : ''}`))}">${num(p.cases)}</a>` : dash;
   const at = !p.version ? dash : atMenu(f, p);
@@ -511,10 +538,10 @@ const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, items,
   // column): .tbl takes role table and its lines rows, cells and headers (tableRoles); a folded version keeps a header
   // row that only screen readers see, so its one line is still read with its column names
   const tbl = rows => `<div class="tbl" aria-label="${cbEsc(title)}">${rows}</div>`, hdRow = cls => `<div class="feat hd${cls}"><div class="name">${tx('Feature', '功能')}</div>${headLine()}</div>`;
-  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(x => launchRow(x) + suiteRow(x)).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
+  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(x => suiteRow(x)).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
   const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : featHref(root, s)}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(p.latest, p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
   const none = !list.length && !items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
-  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => launchRow(x) + suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
+  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
 function tableRoles(root) {
   for (const t of root.querySelectorAll('.tbl')) { t.setAttribute('role', 'table');
     for (const r of t.querySelectorAll(':scope > .feat')) { const hd = r.classList.contains('hd'); r.setAttribute('role', 'row');
@@ -797,13 +824,13 @@ function render() {
   // per version: how many of its cases have been run on a device, of the cases created (user, 2026-11-26): the approved
   // tables' rows without MUI, and those of them with a Pass, Fail or Blocked result from any run (lib/boards.ts ranCases). Every table of the version counts, whatever the tab or the search shows.
   NEWEST = platted.map(x => x.p.ran).filter(Boolean).sort((a, b) => verKey(a).localeCompare(verKey(b))).at(-1) ?? '';
-  // the suite's line leaves out its converted folders, so the suite and the tables add up to the whole launch
-  // The Core suite's section counts its whole launch, the 「Total」 ReportPortal shows (user, 2026-12-07); its line below
-  // leaves out the converted folders, which are lines under their versions.
-  const atGauge = (v, suites = []) => { const core = suites.filter(x => x.result && !x.result.note).map(x => x.result.launch_all ?? x.result);
+  // the suite's line leaves out its converted folders, so the suite and the tables add up to the whole launch.
+  // The Core suite's section counts only the suite's own tests (user, 2026-12-08), the same figures as its line: the
+  // whole launch is the band above it (launchBand), and the converted folders are lines under their versions.
+  const atGauge = (v, suites = []) => { const core = suites.filter(x => x.result && !x.result.note).map(x => x.result);
     const all = core.length ? core : tabbed.filter(x => vOf(x) === v && x.p.at_result).map(x => x.p.at_result), sumK = k => all.reduce((n, r) => n + (r[k] ?? 0), 0);
     const total = sumK('total'), conv = suites.flatMap(x => x.result?.excluded ?? []);
-    return total ? stackGauge({ total, pass: sumK('pass'), fail: sumK('fail'), blocked: sumK('blocked'), skip: sumK('skip') }, conv.length ? tx(`The whole launch: ${num(conv.reduce((n, e) => n + e.total, 0))} of these tests belong to the ${conv.length} converted tables listed under their versions.`, `整個 launch：其中 ${num(conv.reduce((n, e) => n + e.total, 0))} 個測試屬於列在各版本下的 ${conv.length} 個已轉換表格。`) : '') : ''; };
+    return total ? stackGauge({ total, pass: sumK('pass'), fail: sumK('fail'), blocked: sumK('blocked'), skip: sumK('skip') }, conv.length ? tx(`The suite's own tests: the ${conv.length} converted tables (${num(conv.reduce((n, e) => n + e.total, 0))} tests) are counted under their versions; the whole launch is the band above.`, `套件本身的測試：${conv.length} 個已轉換表格（${num(conv.reduce((n, e) => n + e.total, 0))} 個測試）計入各自版本；整個 launch 見上方長條。`) : '') : ''; };
   const casesHtml = v => { if (VIEW.tab === 'at') return atGauge(v); const all = platted.filter(x => vOf(x) === v && x.p.version), total = all.reduce((n, x) => n + (x.p.cases ?? 0), 0);
     const ran = all.reduce((n, x) => n + (x.p.ran_cases ?? 0), 0);
     return total ? `<span class="right" title="${cbEsc(tx(`${num(ran)} of the ${num(total)} cases created in this version's tables have a result from a run on a device (${Math.round(ran / total * 100)}%)`, `此版本的表格共建立 ${num(total)} 個案例，其中 ${num(ran)} 個已在裝置上執行並有結果（${Math.round(ran / total * 100)}%）`))}"><span class="gauge"><i style="width:${ran / total * 100}%"></i></span><span class="mono"><b>${num(ran)}</b>/${num(total)}</span><span class="meta">${tx('cases run', '案例已執行')}</span></span>` : ''; };
@@ -828,7 +855,8 @@ function render() {
   // the Core AT suite (SFT), above every version and whatever version is chosen; a search hides it unless it matches
   const coreSuites = SUITES.filter(x => !q || x.name.toLowerCase().includes(q)), coreKey = `${VIEW.prod}/${VIEW.plat}/core`;
   if (coreSuites.length) groups.unshift({ key: coreKey, core: true, title: coreSuites.map(x => x.name).join(', '), list: [], items: [], suites: coreSuites, gm: '', gauge: atGauge('', coreSuites), stage: 'core', folded: FOLD[coreKey] ?? false });
-  $('list').innerHTML = groups.map(g => groupHtml(g, s)).join('');
+  // the whole launch, a band across the page above the Core AT suite (user, 2026-12-08)
+  $('list').innerHTML = (VIEW.tab === 'at' ? coreSuites.map(launchBand).join('') : '') + groups.map(g => groupHtml(g, s)).join('');
   tableRoles($('list'));
   // what the view now shows, said on the page and to screen readers when a search or filter changes it (role status)
   const nShown = groups.reduce((n, g) => n + g.list.length + (g.suites?.length ?? 0), 0), nGroups = groups.filter(g => !g.core).length;

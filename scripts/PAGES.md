@@ -59,8 +59,12 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   **AT figures (user, 2026-12-07):** the AT card leads with the suite's whole launch, the 「Total」 ReportPortal shows
   (7,610, not the 5,666 left once the converted tables' folders are taken out), with a bar beside its heading as the
   version cards have; the converted tables' share is the second line. On Regression (AT) the Core AT suite's
-  heading counts the whole launch too, and a 「Whole launch」 row above the suite's own row gives its complete figures
-  (how many of them are in converted tables, how many are the suite's other tests); the suite's row stays the tests no table was converted into. Pass, Fail,
+  heading counts only the suite's own tests, its line's figures (user, 2026-12-08; it counted the whole launch from
+  2026-12-07), and the whole launch's complete figures (how many of them are in converted
+  tables, how many are the suite's legacy tests) are a band across the page above the Core AT suite (user,
+  2026-12-08; it was a 「Whole launch」 row in the suite's card): like the head of the Results page, its name and facts
+  (job, Jenkins build, version, ran, Report), a full-width 12px bar in the result colours, then a labelled chip per
+  figure (`launchBand`); the suite's row stays the tests no table was converted into. Pass, Fail,
   Blocked and Skipped each have a colour (green, rose, apricot, indigo `--skip`): the figures above 0 in the
   table, the bar under a name and the heading's gauge (`stackGauge`) all use the same four.
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<feature>/` at the repo root
@@ -92,7 +96,13 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   (16.9.0, never the build or the TR, and no build number anywhere on the page) one aligned line per feature: Cases,
   Last run, Pass, Fail, Blocked (a column each), eBugs open / filed, Questions, MUI, Design, AT, and a total line.
   **Running (2026-12-04):** the last run recorded a result or stamped a device command in its `activity.log` in the
-  last 20 minutes (the newest time written in the log, not the file's own time; `lib/boards.ts` `lastRun`).
+  last 20 minutes (the newest time written in the log, not the file's own time; `lib/boards.ts` `lastRun`). The latest
+  run and its time are its newest `Recorded At` too, never results.csv's file time (user, 2026-12-08: a git pull sets
+  every file's time, which made finished runs Running on the computer that pulled). Only a
+  line that starts with an ISO time counts (2026-12-08: a note's continuation line 「40 files · Video 00:20」 parsed as
+  the year 2040 and kept a finished run Running), and never a time later than now.
+  **Design from a design home (2026-12-08):** a feature a design home serves (`lib/design-home.ts`) shows the home's
+  design check in its Design column, Design bugs and Design tab, kept to its own and the shared screens.
   Keep it a table: no sentences of figures in a cell (the first version was 「way too messy」), every column says what
   its number is, and every figure opens the exact place behind it (Questions opens the Cases page's question panel,
   a result count opens Results on that run and result). **MUI stays out of the counts:** cases, run tallies and eBugs
@@ -236,6 +246,12 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Progress, and the five usage tiles sit on one row (user, 2026-12-02: the box had grown to 1.5 screens).
 - **Page layout (user, 2026-11-06).** Every tab has the same page width and side gutter (`--gutter` in
   `scripts/page-shared.css.tpl`); Results shows each case in full by default, with Compact list as the option.
+- **Usage in a 6.25× seat (user, 2026-12-08).** Every usage strip and table (Progress, Design) gives its estimates and
+  account figures as % of a 6.25× Team seat, the big number; the 1× Pro figure is the small text under it
+  (`CB_SEAT` in `scripts/page-shared.js.tpl`; the calibration and `usage.jsonl` stay in 1× Pro units).
+- **Design tab eBug list (user, 2026-12-08).** One 「[UI] eBugs」 list above the screens: those filed from the design
+  check (the screens they came from as plain text, no links) and those filed from spec agent v2 runs; the Dashboard's
+  Design bugs figure opens it unfolded (`design/?bugs=1`); open sections stay open across a redraw or reload.
 - **Settings › Rules and knowledge (user, 2026-12-08).** `/settings/rules/` (`rules-page.tpl`, `lib/rules.ts`), linked
   from the Settings page and its top bar: what the agent is told and what it knows, read from the repo on every view
   and never changed there. Two views. **Rules:** 「Every session」 (`AGENTS.md`), 「By kind of work」

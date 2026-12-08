@@ -98,6 +98,38 @@ icon-only button without an `aria-label`, or a typed `·` separator: between ele
 2026-12-03 are counted in `scripts/page-lint-baseline.json`: a file may only lower its count (`--update` records it),
 so an old page is moved onto `.cb-meta` when it is next changed.
 
+## Lists of items (user, 2026-12-08)
+
+A list of records (eBugs, findings, cases, tasks: each a code, a status, a title and where it came from) is laid out
+so it can be scanned, not read. The 「[UI] eBugs」 list on the Design tab was a run of one-line bullets with the code,
+the status and a long title run together; these rules come from published guidance and apply to every such list:
+
+- **One row per item, two blocks.** The item's text on the left, its status in a block of its own at the right
+  (GOV.UK task list); on a phone (≤ 600 px) the status moves above the text. Rows are split by a hairline, not
+  bullets; no nesting inside a row (Carbon structured list).
+- **Headline first, then one supporting line.** The headline says what the item is about in its own words (the
+  problem, not the code), weight 600; under it one muted, smaller line with the identifier (code, in the mono face)
+  and where it came from. At most three lines per item (Material list items: headline plus supporting text).
+- **Front-load and cut repeats.** The words that tell items apart come first (NN/g: readers scan the first words);
+  a prefix most items share (the feature's name in every eBug title) and a part shared by several links (「Add Media ·
+  Photos & Videos: 0/20, 10/20」) are said once, not on every item or link.
+- **Status as a tag.** Its text is an adjective or state in sentence case (「Bug need review」), the same colour for
+  the same status wherever it appears, never a link or button, and never colour alone (the word is always there).
+  Unfinished items take the tint; finished ones are plain text, so what still needs work stands out (GOV.UK tag).
+- **Groups under short headings with counts** (「From this design check · 25」), a one-sentence hint under a heading
+  only when the reader needs it; the most urgent group first, open items before closed within a group.
+- **No links on each item to every place it came from.** Where each of those places already lists the item, a row
+  names them as plain text (「Add Media · Photos & Videos, 5 states」) (user, 2026-12-08).
+- **Bold sparingly.** Only the headline; at most about a third of the text is emphasised (NN/g).
+- **A list or a table.** A list when each item is mostly read (a sentence of text); a table when items are compared
+  column by column (figures, several attributes) (Carbon).
+
+Sources: [GOV.UK Design System, Tag](https://design-system.service.gov.uk/components/tag/) and
+[Task list](https://design-system.service.gov.uk/components/task-list/);
+[Material 3 ListItem](https://developer.android.com/reference/kotlin/androidx/compose/material3/ListItem.composable)
+(one-, two- and three-line items); [NN/g, formatting long-form content](https://www.nngroup.com/articles/formatting-long-form-content/);
+[Carbon, structured list](https://carbondesignsystem.com/components/structured-list/usage/).
+
 ## Foundations: responsive design and general practice (user, 2026-12-03)
 
 Every page also gets a base from `scripts/page-shared.css.tpl` (*Foundations*), so these hold without each page
@@ -157,6 +189,13 @@ wins; the few that must hold are not.
 viewport), `alt`, `rel="noopener"`, clicks on non-controls, hidden focus, breakpoints off the scale and text under
 12 px (the last two counted in the baseline like typed separators), and a text size, corner or transition time that
 is not a token (counted the same way; none existed when the rule began). The rest is the rendered check above.
+
+## Open sections survive a redraw (user, 2026-12-08)
+
+A section the reader opened (a `<details>`, a folded list) stays open when the page redraws itself (a live update)
+and when it is reloaded, and one they closed stays closed: each gets a stable key (`data-k`) and its state is kept
+for the tab (sessionStorage, per table) and put back whenever it is drawn again (Design tab: `OPENS` / `keepOpen` in
+`scripts/design-page.tpl`). A URL that asks to open a section (`?bugs=1`) does so once and then leaves the address.
 
 ## Usability and HTML standards (user, 2026-12-02)
 

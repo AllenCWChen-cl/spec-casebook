@@ -37,6 +37,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   --as-screen`) or skipped with a reason (`conformance.md` › *What counts as a screen*).
 - **Design captures ride on runs (2026-11-04).** `device.ts … case <ID>` arms automatic design captures; a design
   pass walks only what runs left (`screens --left`) (`conformance.md` §2).
+- **One Design file, several features (2026-12-08).** A Design Figma that several features share is checked once in a
+  design home (`feature.json` › `design_for`, a screen-name pattern per feature, the rest shared); each feature's
+  Dashboard row and Design tab show its screens; never a design check in a folder no table reaches (`figma/SKILL.md` ›
+  *One Design file, several features*).
 - **Design check: only this feature's part, and decisions with a reason (2026-11-04, REQ-082).** Other features'
   controls on a shared screen are traced `n/a: other feature: …`; every Design-tab item takes Bug / OK / N/A with a
   reason (`conformance.md` §2, §3, §5).

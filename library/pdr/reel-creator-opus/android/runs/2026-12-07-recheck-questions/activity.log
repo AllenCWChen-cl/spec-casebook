@@ -231,3 +231,36 @@
 2026-12-07T08:11:45.160Z run-log set TC-066 Blocked
 2026-12-07T08:11:45.274Z run-log set TC-136 Blocked
 2026-12-07T08:12:33.356Z logcat stop
+2026-12-07T08:03:35.402Z file screenshots/start-launcher.png
+2026-12-07T08:03:43.478Z file screenshots/start-mine.png
+2026-12-07T08:04:42.513Z file screenshots/do-fail-20261207-160441.png
+2026-12-07T08:04:43.671Z file screenshots/TC-057-addmedia.png
+2026-12-07T08:05:08.574Z file screenshots/TC-057-videotab.png
+2026-12-07T08:05:16.199Z file screenshots/TC-057-videotab2.png
+2026-12-07T08:05:36.107Z file screenshots/TC-057-preview.png
+2026-12-07T08:05:41.694Z file screenshots/TC-057-after-generate-1.png
+2026-12-07T08:05:45.541Z file screenshots/TC-057-after-generate-2.png
+2026-12-07T08:06:00.570Z file screenshots/TC-057-toast-a.png
+2026-12-07T08:06:01.202Z file screenshots/TC-057-toast-b.png
+2026-12-07T08:06:01.815Z file screenshots/TC-057-toast-c.png
+2026-12-07T08:06:27.001Z file screenshots/TC-073-recent-task.png
+2026-12-07T08:06:38.434Z file screenshots/TC-073-select-mode.png
+2026-12-07T08:06:44.872Z file screenshots/TC-073-one-selected.png
+2026-12-07T08:06:48.779Z file screenshots/TC-073-after-cancel.png
+2026-12-07T08:06:57.917Z file screenshots/TC-073-after-home.png
+2026-12-07T08:07:17.126Z file screenshots/TC-072-rc-home.png
+2026-12-07T08:07:29.068Z file screenshots/TC-072-result.png
+2026-12-07T08:07:40.143Z file screenshots/TC-082-after-back.png
+2026-12-07T08:07:45.320Z file screenshots/TC-082-recent-task-back.png
+2026-12-07T08:08:13.502Z file screenshots/rc-home.png
+2026-12-07T08:08:23.116Z file screenshots/rc-home-2.png
+2026-12-07T08:08:38.699Z file screenshots/O1-transition-addmedia.png
+2026-12-07T08:08:45.214Z file screenshots/do-fail-20261207-160844.png
+2026-12-07T08:09:18.761Z file screenshots/O1-travel-recap-picked.png
+2026-12-07T08:09:28.485Z file screenshots/O1-travel-recap-preview.png
+2026-12-07T08:09:39.139Z file screenshots/O1-travel-recap-after-generate.png
+2026-12-07T08:09:49.441Z file screenshots/O1-after-iap-back.png
+2026-12-07T08:10:40.956Z file screenshots/end-mine.png
+2026-12-07T08:10:44.920Z file screenshots/end-launcher.png
+2026-12-07T08:11:45.511Z file logs/RQ-a-20261207-161111
+2026-12-07T08:12:33.359Z file logs/.live

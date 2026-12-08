@@ -29,6 +29,10 @@
 // file, the button copies the block for the chat instead.
 // It opens by default until a run has captures. Boards are listed in app-flow order (the earliest row reaching each),
 // or by screen count, by screens needing a look, or as Figma lists them.
+// A Design file two features share (user, 2026-12-08; lib/design-home.ts): a feature with no design plan of its own
+// that a design home serves shows the home's plan and runs, kept to its own screens and the shared ones; its Saves go
+// to the home, so a shared screen is decided once for both. The [UI] eBugs filed from its own runs stay its own
+// (run_ui from its table, user 2026-12-08), listed beside the home's design items.
 // --serve (default port 4493) rebuilds on every request; scripts/pages.ts serves it as /design/. POST apply/scope and
 // apply/decide take the block as text and run design.ts with it, from this computer only.
 import { spawnSync } from 'node:child_process';
@@ -40,15 +44,18 @@ import { readRecords } from './lib/csv.ts';
 import { isLocal } from './lib/local.ts';
 import { thumbnail } from './lib/thumbs.ts';
 import { designEbugs, uiFromRuns } from './lib/design-ebugs.ts';
-import { ROOT, arg, assertIds, featureDir, readManifest, readTable, tableDir } from './lib/library.ts';
+import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
 import { activityPoints, localRunMessages, syncTokens } from './lib/run-ledger.ts';
 import { IDLE, W, activity, inAny, estimator, readCalibration, readSnaps, spanStats, weeklyRatio, weight, type Group } from './lib/usage-estimate.ts';
 import { addMsg, projectTranscripts, zero, type Msg } from './token-usage.ts';
 import { withShared } from './lib/page-shared.ts';
+import { designSource } from './lib/design-home.ts';
+import { bugStatus, isOpenStatus } from './lib/ebug-status.ts';
 
 const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
-const table = tableDir(feature, platform), fdir = featureDir(feature), runsDir = join(table, 'runs');
+// where the design check is: this feature's own table, or the design home that serves it
+const src = designSource(feature, platform), ownTable = tableDir(feature, platform), table = src.table, fdir = src.fdir, runsDir = join(table, 'runs');
 const si = process.argv.indexOf('--serve'), serve = si >= 0, lan = process.argv.includes('--lan');
 const title = readManifest(feature, platform)?.title ?? feature;
 const read = (p: string): any => JSON.parse(readFileSync(p, 'utf8'));
@@ -56,7 +63,7 @@ const pngWidth = (p: string) => { const b = Buffer.alloc(24), fd = openSync(p, '
 
 function buildData(link: (abs: string) => string) {
   const planFile = join(table, 'design', 'plan.json');
-  if (!existsSync(planFile)) return { feature, title, platform, missing: true, run_ui: uiFromRuns(table, new Set()) };
+  if (!existsSync(planFile)) return { feature, title, platform, missing: true, run_ui: uiFromRuns(ownTable, new Set()) };
   const plan = read(planFile);
   const out = join(fdir, 'specs', plan.spec_set, 'extracted', 'figma-source', 'design', 'out');
   // the newest measure per screen over every run folder
@@ -73,7 +80,7 @@ function buildData(link: (abs: string) => string) {
   // the eBugs filed from the design check, on the items they came from (user, 2026-12-02; lib/design-ebugs.ts)
   const filedFrom = designEbugs(table);
   const casesFile = join(table, 'cases.csv'), pos = new Map<string, number>(existsSync(casesFile) ? readTable(casesFile).map((r, i) => [r.ID, i]) : []);
-  const screens = plan.screens.map((s: any) => {
+  const screens = plan.screens.filter((s: any) => src.keep(String(s.name ?? ''))).map((s: any) => {
     const crop = join(out, 'crops', s.board.replace(/[:;]/g, '-'), `${s.id.replace(/[:;]/g, '-')}.png`);
     let figma: any = null;
     if (existsSync(crop)) figma = { src: link(crop) };
@@ -103,11 +110,27 @@ function buildData(link: (abs: string) => string) {
       settled: !!m?.settled, win: m?.win ?? null, k: m?.k ?? null, fit: m?.fit ?? null, out: m?.out ?? [], hidden: m?.hidden ?? [], ocr: m?.ocr ?? null, font_width: m?.font_width ?? null, views: m?.views ?? null,
       w: s.abs[2], h: s.abs[3], items };
   });
+  // every eBug filed from the design check on the screens shown, with its status and the screens it came from (user,
+  // 2026-12-08: listed with the run-filed ones, so the Dashboard's Design bugs figure finds every eBug it counts here)
+  const filedStatus = new Map<string, string>();
+  for (const b of existsSync(join(table, 'ebugs')) ? readdirSync(join(table, 'ebugs')) : []) {
+    const fj = join(table, 'ebugs', b, 'filed_bugcodes.json'); if (!existsSync(fj)) continue;
+    const j = read(fj); for (const x of [...(j?.bugs ?? []), ...(j?.meta?.later_filings ?? [])]) if (x?.bugcode) filedStatus.set(String(x.bugcode), String(x.status ?? ''));
+  }
+  const shown = new Map<string, string>(screens.map((x: any) => [x.id, x.name])), designUi = new Map<string, any>();
+  for (const [k, list] of filedFrom) { const id = k.split(' ')[0]; if (!shown.has(id)) continue;
+    for (const b of list) { if (b.kind !== 'filed') continue;
+      const e = designUi.get(b.code) ?? designUi.set(b.code, { code: b.code, title: b.title, tags: b.tags, screens: [] }).get(b.code);
+      if (!e.title && b.title) { e.title = b.title; e.tags = b.tags; }
+      if (!e.screens.some((x: any) => x.id === id)) e.screens.push({ id, name: shown.get(id) }); } }
+  const design_ui = [...designUi.values()].map(e => { const status = bugStatus(e.code)?.status ?? filedStatus.get(e.code) ?? ''; return { ...e, status, open: isOpenStatus(status) }; })
+    .sort((a, b) => Number(b.open) - Number(a.open) || a.code.localeCompare(b.code));
   const sc = join(fdir, 'specs', plan.spec_set, 'extracted', 'figma-source', 'design', 'scope.json');
   const boards = existsSync(sc) ? (read(sc).read ?? []).map((b: any) => ({ id: b.id, name: b.name, read_at: b.read_at })) : [];
-  return { feature, title, platform, built_at: new Date().toISOString(), spec_set: plan.spec_set, file: plan.file?.key ?? plan.file?.fileKey ?? '',
+  return { feature, title, platform, home: src.home ? src.feature : null, built_at: new Date().toISOString(), spec_set: plan.spec_set, file: plan.file?.key ?? plan.file?.fileKey ?? '',
     review: plan.scope_review ? { at: plan.scope_review.at, fresh: screens.filter((x: any) => !plan.scope_review.ids?.includes(x.id)).map((x: any) => x.id) } : null,
-    run_ui: uiFromRuns(table, new Set([...filedFrom.values()].flat().filter(b => b.kind === 'filed').map(b => b.code))),
+    run_ui: uiFromRuns(ownTable, new Set([...filedFrom.values()].flat().filter(b => b.kind === 'filed').map(b => b.code))),
+    design_ui,
     skip: plan.skip ?? [], reasons: plan.skip_reasons ?? {}, included: plan.scope_included ?? [], boards, gaps: plan.source_gaps ?? { unread: [], incomplete: [] }, screens };
 }
 
@@ -185,9 +208,10 @@ if (serve) {
         if (!local) { json(403, { error: 'Save works only on the computer running the page.' }); return; }
         const chunks: Buffer[] = [];
         req.on('data', c => chunks.push(c)).on('end', () => {
-          const block = Buffer.concat(chunks).toString('utf8');
+          // a block sent from a feature a design home serves is the home's (its header names the feature shown)
+          const block = Buffer.concat(chunks).toString('utf8').replace(/^(DESIGN (?:SCOPE|DECISIONS)) \S+/, (_, h) => `${h} ${src.feature}`);
           if (!block.startsWith(ap[1] === 'scope' ? 'DESIGN SCOPE ' : 'DESIGN DECISIONS ')) { json(400, { error: 'Not a design block.' }); return; }
-          const r = spawnSync(process.execPath, [join(import.meta.dirname, 'design.ts'), feature, platform, ap[1]], { input: block, encoding: 'utf8', cwd: ROOT });
+          const r = spawnSync(process.execPath, [join(import.meta.dirname, 'design.ts'), src.feature, platform, ap[1]], { input: block, encoding: 'utf8', cwd: ROOT });
           console.log(`apply ${ap[1]}: ${(r.stdout + r.stderr).trim()}`);
           json(r.status === 0 ? 200 : 500, r.status === 0 ? { out: r.stdout, warnings: r.stderr } : { error: (r.stderr || r.stdout).trim() });
         });

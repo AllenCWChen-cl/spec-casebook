@@ -193,7 +193,8 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
   read from the result text, the wrap-up adds the case to the run folder's `blocked-reasons.json`
   (`{ "<case>": { "group": "need:<n>" | "gate:<n>" | "upstream", "label": "…", "note": "…" } }`, fields optional) so no
   case sits in "other". `--lan` binds 0.0.0.0 (no auth: only when the user asks). Usage per phase, segment and round
-  is shown as % of a 1× Pro user's limits: the main figure is "est. from token rate", calibrated in
+  is shown as % of a 6.25× Team seat, with the same figure in % of a 1× Pro user's limits as the small text under it
+  (user, 2026-12-08; `CB_SEAT` in `scripts/page-shared.js.tpl`): the main figure is "est. from token rate", calibrated in
   `library/usage-calibration.json`, one file for every feature and platform (no copies in a feature's `runs/`) (the formula and fields are in the header of `plan-page.ts`; `preferences/runs.md` *Plan usage*);
   "Account total (shared)" stays a muted upper bound, since other users of the account are invisible here.
   **Same figures on every computer (user, 2026-11-03).** Transcripts and screenshots stay on the machine that ran the

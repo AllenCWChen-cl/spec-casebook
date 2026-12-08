@@ -8,7 +8,8 @@
 // Time and usage per phase and segment: wall / test / idle (gaps over 15 min) from each run folder's activity points
 // (same as `run-log.ts time`); Claude tokens from each run folder's tokens.jsonl, which every build tops up from this
 // machine's transcripts (sessions naming the run folder, inside its active spans; lib/run-ledger.ts);
-// plan usage in % of a 1× Pro user's limits. Primary figure: "est. from token rate" = the row's weighted tokens (API
+// plan usage in % of a 1× Pro user's limits (the pages show it as % of a 6.25× Team seat, the 1× figure small: user
+// 2026-12-08, CB_SEAT in page-shared.js.tpl). Primary figure: "est. from token rate" = the row's weighted tokens (API
 // price ratios: input 1, cache write 1.25, cache read 0.1, output 5) × a rate calibrated in
 // library/usage-calibration.json, one file for every feature and platform ({ basis: phase id, fiveHourPct, seat, source, weekPerFiveHour, basisWeightedTokens? }):
 // basisWeightedTokens carries the basis phase's weighted tokens when it ran on another platform (Android borrows iOS P1). rate = fiveHourPct ×

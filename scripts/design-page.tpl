@@ -87,10 +87,24 @@ dialog::backdrop { background: rgba(10, 16, 18, 0.6) }
 @keyframes pick { from { background: color-mix(in srgb, var(--accent) 30%, transparent) } to { background: transparent } }
 .ring { fill: none; pointer-events: none }
 .it .plain { font-size: var(--fs-md); line-height: 1.45 }
-/* [UI] eBugs from spec agent v2 runs (user, 2026-12-02) */
-.runui { margin: 8px 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); padding: 8px 12px; font-size: var(--fs-md) }
-.runui > summary { cursor: pointer; font-weight: 600 } .runui ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px }
-.runui .code { font-family: var(--mono); font-weight: 600 } .runui .op { color: var(--differs) } .runui .cl { color: var(--muted) }
+/* The [UI] eBug list (user, 2026-12-02; layout 2026-12-08 after GOV.UK's task list and tag, Material's list items and
+   NN/g's scanning rules, page-checks.md › Lists): one row per eBug, its problem first as the headline, one muted
+   supporting line (eBug code · where it came from), its status as a tag in its own block at the right; rows split by
+   hairlines, groups under short headings with their counts. */
+.runui { margin: 8px 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); padding: 8px 16px; font-size: var(--fs-md) }
+.runui > summary { cursor: pointer; font-weight: 600; min-height: 24px; display: list-item }
+.runui h3 { margin: 16px 0 0; font-size: var(--fs-sm); font-weight: 600 } .runui h3 + .more { margin: 2px 0 0 }
+.runui ul { list-style: none; margin: 8px 0 0; padding: 0 }
+.runui li { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line) }
+.runui li > .bt { flex: 1; min-width: 0 }
+.runui .bh { font-weight: 600; line-height: 1.4; overflow-wrap: anywhere }
+.runui .bs { margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); white-space: normal }
+.runui .bs > * { white-space: normal; min-width: 0 } .runui .bs .wh { display: inline }
+.runui .code { font-family: var(--mono); font-weight: 600 }
+.runui .tag { flex: none; margin-top: 1px; padding: 2px 8px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 600; white-space: nowrap }
+.runui .tag.op { color: var(--differs); background: color-mix(in srgb, var(--differs) 14%, transparent) }
+.runui .tag.cl { color: var(--muted); padding-inline: 0 }
+@media (max-width: 600px) { .runui li { flex-direction: column; gap: 4px } .runui .tag { order: -1 } }
 /* the eBug an item became (user, 2026-12-02) */
 .it .ebl { display: flex; flex-wrap: wrap; gap: 2px 12px } .it .ebl a { font-family: var(--mono); font-weight: 600 }
 .it .note b { font-weight: 600 }
@@ -223,7 +237,7 @@ details.blist > summary { cursor: pointer; color: var(--muted); margin-top: 4px 
   <div class="meta" id="meta"></div>
   <div class="bar" id="bar"></div>
   <section class="ubox usage" id="usage" aria-labelledby="usage-h" hidden></section>
-  <details class="runui" id="runui" hidden></details>
+  <details class="runui" id="runui" data-k="runui" hidden></details>
   <div id="planv" hidden>
     <section class="scope" id="scope"></section>
     <div class="tools two">
@@ -268,12 +282,12 @@ const T = {
   en: { eyebrow: 'Spec Agent v2 design check', title: f => `${f} · Design`, all: 'All', captured: 'Captured',
     rsorts: { status: 'Order: by state', board: 'Order: by board', flow: 'Order: app flow', look: 'Order: most to look at', recent: 'Order: latest capture', figma: 'Order: as in Figma' },allBoards: 'All boards', sorts: { flow: 'Order: app flow', count: 'Order: most screens', look: 'Order: most to look at', figma: 'Order: as in Figma' }, search: 'Search screen, board or case',
     shown: (n, m) => `${n} of ${m}`, none: 'No screen matches these filters.', noPlan: 'No design plan yet: run node scripts/design.ts <feature> <platform> plan (figma skill, references/conformance.md).',
-    meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, figma: 'Figma', app: 'App', appSame: 'App · same area', same: n => `Same problem on ${n} screens: one eBug, and a decision here applies to all. Also on`, noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
+    meta: (n, c, s) => `${n} Design screens · ${c} captured · spec set ${s}`, home: h => `Design check shared with other features, kept in ${h}: this feature's screens and the shared ones`, figma: 'Figma', app: 'App', appSame: 'App · same area', same: n => `Same problem on ${n} screens: one eBug, and a decision here applies to all. Also on`, noApp: 'No capture on this computer', noFig: 'No Figma image on this computer',
     reached: 'Reached by', fit: { high: 'direct', mid: 'likely', low: 'approximate' }, also: 'also', pre: 'Precondition', action: 'Action', via: 'via',
     run: 'Run', open: 'Open in Figma', cases: 'Cases', cov: 'Coverage', res: 'Results', info: n => `${n} info items (sample text, app text not in Figma)`,
     showInfo: 'Show', hideInfo: 'Hide', nothing: 'No differences measured.', notCaptured: 'Not captured yet: reach it as shown and capture it (device.ts … design <id>).', close: 'Close',
     fitNote: (t, b) => `Fit offset: top ${t} pt, bottom ${b} pt`, allKinds: 'All differences', copy: n => `Copy decisions (${n})`, copied: 'Copied',
-    bug: 'Bug', ok: 'OK', na: 'N/A', ebug: 'eBug', filedAs: 'Filed as', runUi: (n, o) => `[UI] eBugs filed from spec agent v2 runs · ${n} (${o} open)`, runUiT: 'Filed from failed cases, not from this design check; each opens on eCL, its cases on Results.', openW: 'open', knownAs: 'Already filed as', knownT: 'Left off this batch: an existing ticket already covers it', ebugsN: n => `${n} eBug${n > 1 ? 's' : ''}`, you: 'your call', recheck: r => `Recheck of ${r}`, build: 'Build', fullCheck: 'Full check (words and positions too)', stdCheck: 'Standard check (no words, no positions)', boxes: 'Boxes',
+    bug: 'Bug', ok: 'OK', na: 'N/A', ebug: 'eBug', filedAs: 'Filed as', runUi: (n, o) => `[UI] eBugs · ${n} (${o} open)`, uiDesign: n => `From this design check · ${n}`, uiDesignT: 'Filed from the differences on the screens below; a code opens the eBug on eCL, and each screen shows its own eBugs.', onScreens: (n, b) => `${b}, ${n} states`, onScreensN: n => `On ${n} screens`, uiRuns: n => `From spec agent v2 runs · ${n}`, runUiT: 'Filed from failed cases, not from this design check; each opens on eCL, its cases on Results.', openW: 'open', knownAs: 'Already filed as', knownT: 'Left off this batch: an existing ticket already covers it', ebugsN: n => `${n} eBug${n > 1 ? 's' : ''}`, you: 'your call', recheck: r => `Recheck of ${r}`, build: 'Build', fullCheck: 'Full check (words and positions too)', stdCheck: 'Standard check (no words, no positions)', boxes: 'Boxes',
     doubt: (m, n) => `Only ${m} of ${n} Figma texts were found: this capture may be another state.`, part: n => `part ${n}`, zoom: 'Click to see it full size', dwhy: 'Why it is not a problem (required)', dwhyOpt: 'Note (optional)',
     needDecWhy: n => `${n} bug(s) moved to OK or N/A need a reason first.`, colSet: 'Set to', colDrawn: 'On screen', colDrawnT: 'The colour as drawn on the image, sampled from the pixels', colDiff: (a, b) => `Difference ΔE ${a} as set${b != null ? `, ${b} on screen` : ''}`, srcApp: 'app data', srcAppT: "Read from the app's own view data (exact), not from the screenshot",
     revNote: 'Review:', howMeasured: 'How it was measured', secondRev: 'Second review:',
@@ -315,12 +329,12 @@ const T = {
   zh: { eyebrow: '測試表設計比對', title: f => `${f} · 設計比對`, all: '全部', captured: '已擷取',
     rsorts: { status: '排序：依狀態', board: '排序：依畫板', flow: '排序：App 流程', look: '排序：待確認最多', recent: '排序：最新擷取', figma: '排序：依 Figma' },allBoards: '全部畫板', sorts: { flow: '排序：App 流程', count: '排序：畫面最多', look: '排序：待確認最多', figma: '排序：依 Figma' }, search: '搜尋畫面、畫板或案例',
     shown: (n, m) => `${n} / ${m}`, none: '沒有符合篩選條件的畫面。', noPlan: '還沒有設計比對計畫：執行 node scripts/design.ts <feature> <platform> plan（figma 技能，references/conformance.md）。',
-    meta: (n, c, s) => `${n} 個 Design 畫面 · 已擷取 ${c} · 規格 ${s}`, figma: 'Figma', app: 'App', appSame: 'App · 同一區域', same: n => `同一問題出現在 ${n} 個畫面：只開一張 eBug，這裡的決定會套用到全部。另見`, noApp: '這台電腦沒有擷取圖', noFig: '這台電腦沒有 Figma 圖',
+    meta: (n, c, s) => `${n} 個 Design 畫面 · 已擷取 ${c} · 規格 ${s}`, home: h => `與其他功能共用的設計比對，存放在 ${h}：只列本功能的畫面與共用畫面`, figma: 'Figma', app: 'App', appSame: 'App · 同一區域', same: n => `同一問題出現在 ${n} 個畫面：只開一張 eBug，這裡的決定會套用到全部。另見`, noApp: '這台電腦沒有擷取圖', noFig: '這台電腦沒有 Figma 圖',
     reached: '到達方式', fit: { high: '直接', mid: '可能', low: '不精確' }, also: '另有', pre: '前置條件', action: '操作', via: '經由',
     run: '執行', open: '在 Figma 開啟', cases: '案例', cov: '覆蓋率', res: '結果', info: n => `${n} 個資訊項目（範例文字、Figma 沒有的 App 文字）`,
     showInfo: '顯示', hideInfo: '隱藏', nothing: '沒有量到差異。', notCaptured: '尚未擷取：依右側方式到達後擷取（device.ts … design <id>）。', close: '關閉',
     fitNote: (t, b) => `對齊位移：上 ${t} pt，下 ${b} pt`, allKinds: '全部差異', copy: n => `複製決定（${n}）`, copied: '已複製',
-    bug: '問題', ok: '一致', na: '無法判定', ebug: '開 eBug', filedAs: '已開 eBug', runUi: (n, o) => `由 spec agent v2 執行開立的 [UI] eBug · ${n}（${o} 個未結）`, runUiT: '由失敗案例開立，而非此設計檢查；eBug 連到 eCL，案例連到結果頁。', openW: '未結', knownAs: '已有 eBug', knownT: '此批未再開：既有的 eBug 已涵蓋', ebugsN: n => `${n} 個 eBug`, you: '你的決定', recheck: r => `複驗 ${r}`, build: '版本', fullCheck: '完整檢查（含文案與位置）', stdCheck: '標準檢查（不含文案與位置）', boxes: '框線',
+    bug: '問題', ok: '一致', na: '無法判定', ebug: '開 eBug', filedAs: '已開 eBug', runUi: (n, o) => `[UI] eBug · ${n}（${o} 個未結）`, uiDesign: n => `由此設計檢查開立 · ${n}`, uiDesignT: '由下方畫面的差異開立；點編號在 eCL 開啟 eBug，每個畫面會列出它自己的 eBug。', onScreens: (n, b) => `${b}，${n} 個狀態`, onScreensN: n => `${n} 個畫面`, uiRuns: n => `由 spec agent v2 執行開立 · ${n}`, runUiT: '由失敗案例開立，而非此設計檢查；eBug 連到 eCL，案例連到結果頁。', openW: '未結', knownAs: '已有 eBug', knownT: '此批未再開：既有的 eBug 已涵蓋', ebugsN: n => `${n} 個 eBug`, you: '你的決定', recheck: r => `複驗 ${r}`, build: '版本', fullCheck: '完整檢查（含文案與位置）', stdCheck: '標準檢查（不含文案與位置）', boxes: '框線',
     doubt: (m, n) => `只找到 ${m} / ${n} 個 Figma 文字：這張擷取圖可能是別的狀態。`, part: n => `第 ${n} 段`, zoom: '點一下看原尺寸', dwhy: '為什麼不是問題（必填）', dwhyOpt: '備註（選填）',
     needDecWhy: n => `有 ${n} 個改成「一致」或「無法判定」的問題需要先填原因。`, colSet: '設定值', colDrawn: '畫面上', colDrawnT: '圖上實際畫出的顏色，取自像素', colDiff: (a, b) => `差異 ΔE：設定值 ${a}${b != null ? `，畫面上 ${b}` : ''}`, srcApp: 'App 資料', srcAppT: '數值取自 App 本身的版面資料（精確值），不是從截圖量的',
     revNote: '審查說明：', howMeasured: '量測細節', secondRev: '第二位審查：',
@@ -423,6 +437,20 @@ function fig(f, lazy = true, r = 0) {
 // the user's scope choices: screen or board id → { x: excluded, why }, kept in this browser until copied to the chat
 const VKEY = `design-view:${D.feature}:${D.platform}`, SKEY = `design-scope:${D.feature}`;
 let view = 'plan'; try { view = localStorage.getItem(VKEY) || (D.screens?.some(s => s.run) ? 'results' : 'plan'); } catch (e) {}
+// opened from the Dashboard's Design bugs figure (?bugs=1, user 2026-12-08): the findings, with the eBug list unfolded
+const BUGS = new URLSearchParams(location.search).has('bugs');
+// Open sections kept (user, 2026-12-08: a redraw or a reload closed what was opened): every <details> with a data-k
+// keeps its open or closed state for this tab (sessionStorage, per table), saved on each toggle and put back whenever
+// one is drawn again (the live update, opening a screen, F5). A visit from the Dashboard's Design bugs figure (?bugs=1)
+// opens the eBug list once, then the parameter leaves the address so a reload keeps what the reader chose since.
+const OKEY = `design-open:${D.feature}:${D.platform}`;
+let OPENS = {}; try { OPENS = JSON.parse(sessionStorage.getItem(OKEY) || '{}'); } catch (e) {}
+const saveOpens = () => { try { sessionStorage.setItem(OKEY, JSON.stringify(OPENS)); } catch (e) {} };
+if (BUGS) { OPENS.runui = true; saveOpens(); const u = new URL(location.href); u.searchParams.delete('bugs'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+document.addEventListener('toggle', e => { const k = e.target?.dataset?.k; if (k && e.target.tagName === 'DETAILS' && OPENS[k] !== e.target.open) { OPENS[k] = e.target.open; saveOpens(); } }, true);
+const keepOpen = root => { for (const d of root.matches?.('details[data-k]') ? [root] : root.querySelectorAll?.('details[data-k]') ?? []) if (d.dataset.k in OPENS && d.open !== OPENS[d.dataset.k]) d.open = OPENS[d.dataset.k]; };
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) keepOpen(n); }).observe(document.body, { childList: true, subtree: true });
+if (BUGS && D.screens?.some(s => s.run)) view = 'results';
 let SC = {}; try { SC = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) {}
 const saveSc = () => { try { localStorage.setItem(SKEY, JSON.stringify(SC)); } catch (e) {} };
 let pst = '', pboard = '', pq = '', psort = 'flow';
@@ -482,8 +510,8 @@ function boardList() {
     return `<li${k ? ` title="${esc(t(k))}"` : ''}>${link(bs[0], bs[0].name)}${bs.slice(1).map((b, i) => ` <span class="more">·</span> ${link(b, String(i + 2))}`).join('')} ${k ? `<span class="gapnote">⚠ ${esc(t(k + 'S'))}</span>` : `<span class="more">· ${esc(t('nScreens')(n))}</span>`}</li>`; };
   const gs = [...groups.values()], bad = gs.filter(bs => gapOf(bs[0])), ok = gs.filter(bs => !gapOf(bs[0]));
   const withS = ok.filter(bs => bs.some(per)), noS = ok.filter(bs => !bs.some(per));
-  return `${bad.length ? `<ul>${bad.map(li).join('')}</ul>` : ''}<details class="blist"><summary>${esc(t('showBoards')(withS.length, noS.length))}</summary>
-    <ul>${withS.map(li).join('')}</ul>${noS.length ? `<details class="blist"><summary>${esc(t('noScreenBoards')(noS.reduce((a, bs) => a + bs.length, 0)))}</summary><ul>${noS.map(bs => `<li>${bs.map((b, i) => link(b, i ? String(i + 1) : b.name)).join(' <span class="more">·</span> ')}</li>`).join('')}</ul></details>` : ''}</details>`;
+  return `${bad.length ? `<ul>${bad.map(li).join('')}</ul>` : ''}<details class="blist" data-k="blist"><summary>${esc(t('showBoards')(withS.length, noS.length))}</summary>
+    <ul>${withS.map(li).join('')}</ul>${noS.length ? `<details class="blist" data-k="blist-none"><summary>${esc(t('noScreenBoards')(noS.reduce((a, bs) => a + bs.length, 0)))}</summary><ul>${noS.map(bs => `<li>${bs.map((b, i) => link(b, i ? String(i + 1) : b.name)).join(' <span class="more">·</span> ')}</li>`).join('')}</ul></details>` : ''}</details>`;
 }
 function planView() {
   const S = D.screens, inc = S.filter(s => !exOf(s) && s.status !== 'no-route'), ex = S.filter(s => exOf(s));
@@ -562,17 +590,18 @@ const num = n => n.toLocaleString('en-US');
 const tokTitle = u => tx(`${u.messages} msgs · input ${num(u.input)} · cache write ${num(u.cacheWrite)} · cache read ${num(u.cacheRead)} · output ${num(u.output)}`,
   `${u.messages} 則訊息 · 輸入 ${num(u.input)} · 快取寫入 ${num(u.cacheWrite)} · 快取讀取 ${num(u.cacheRead)} · 輸出 ${num(u.output)}`);
 const fmtP = v => v < 9.95 ? `${v.toFixed(1)}%` : `${Math.round(v)}%`;
-const pct = (v, approx, none) => v == null ? `<span class="none">${none}</span>` : `${approx ? '≈' : ''}${Math.round(v)}%`;
+const pct = (v, approx, none) => v == null ? `<span class="none">${none}</span>` : `${approx ? '≈' : ''}${cbPct(v)}`;
 const utc = s => esc(cbWhen(s));
 const seatLabel = s => !s ? '' : (s.seats?.length ? s.seats.map(m => m === 1 ? 'Pro 1×' : `${m}× Pro`).join(' + ') : tx('seat unknown', '席位不明')) + (s.readings ? '' : `, ${tx('no readings', '無讀數')}`);
-const seatEq = (v, s) => { const m = s?.seats?.length === 1 && s.seats[0] !== 1 ? s.seats[0] : null; return m && v != null ? `<span class="eq">${tx(`= ${fmtP(v / m)} of ${m}× seat`, `= ${m}× 席位的 ${fmtP(v / m)}`)}</span>` : ''; };
+// the 1× Pro figure under a 6.25× seat share (page-shared.js.tpl CB_SEAT, user 2026-12-08)
+const seatEq = v => v != null ? `<span class="eq">${tx(`${fmtP(v)} of 1× Pro`, `1× Pro 的 ${fmtP(v)}`)}</span>` : '';
 function renderUsage() {
   const U = D.usage, el = $('usage');
   if (!U) { el.hidden = true; return; }
   el.hidden = false;
   const runs = U.runs, ps = runs.filter(r => r.design), live = runs.some(r => r.live || (r.run && r.runLive)), C = U.calibration;
-  const estCells = (s, eq = true) => `<td class="n est">${s.est5 == null ? `<span class="none">${s.noTokens ? tx('no token data yet', '尚無 token 資料') : tx('no calibration', '未校準')}</span>` : fmtP(s.est5) + (eq ? seatEq(s.est5, s) : '')}</td><td class="n est">${s.estW == null ? '<span class="none">—</span>' : '~' + fmtP(s.estW) + (eq ? seatEq(s.estW, s) : '')}</td>`;
-  const acctCells = (h5, wk, approx) => `<td class="n acct">${pct(h5, approx, '—')}</td><td class="n acct">${pct(wk, approx, '—')}</td>`;
+  const estCells = (s, eq = true) => `<td class="n est">${s.est5 == null ? `<span class="none">${s.noTokens ? tx('no token data yet', '尚無 token 資料') : tx('no calibration', '未校準')}</span>` : fmtP(s.est5 / CB_SEAT) + (eq ? seatEq(s.est5) : '')}</td><td class="n est">${s.estW == null ? '<span class="none">—</span>' : '~' + fmtP(s.estW / CB_SEAT) + (eq ? seatEq(s.estW) : '')}</td>`;
+  const acctCells = (h5, wk, approx) => `<td class="n acct">${pct(h5 == null ? h5 : h5 / CB_SEAT, approx, '—')}${h5 != null ? seatEq(h5) : ''}</td><td class="n acct">${pct(wk == null ? wk : wk / CB_SEAT, approx, '—')}${wk != null ? seatEq(wk) : ''}</td>`;
   const gaps = n => tx(`${n} gap${n > 1 ? 's' : ''}`, `${n} 段閒置`);
   const row = (label, seat, s, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${esc(seat.split(', ')[0])}${seat.includes(', ') ? `<span class="eq">${esc(seat.split(', ').slice(1).join(', '))}</span>` : ''}</td><td class="n">${hm(s.wall)}</td><td class="n">${hm(s.test)}</td><td class="n">${hm(s.idle)}${s.gaps ? `<span class="eq">${gaps(s.gaps)}</span>` : ''}</td><td class="n" title="${esc(tokTitle(s.tokens))}">${tok(tokAll(s.tokens))}${s.wt != null ? `<span class="eq">${tx('wtd', '加權')} ${tok(s.wt)}</span>` : ''}</td>`;
   const full = (label, s, cls = '', eq = true) => row(label, cls === 'sub' ? '' : seatLabel(s), s, cls) + estCells(s, eq) + acctCells(s.fiveHour, s.weekly, s.approx) + '</tr>';
@@ -593,13 +622,13 @@ function renderUsage() {
   const outside = U.outside5 || U.outsideW ? `<tr><td>${tx('Outside the design check', '設計比對以外')}</td><td></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n est">—</td><td class="n est">—</td>${acctCells(U.outside5, U.outsideW, U.approx)}</tr>` : '';
   const total = ps.length > 1 ? row(tx('Design check total', '設計比對合計'), '', { ...z, wt: sum('wt') }, 'tot round') + estCells(ps.every(p => p.design.noTokens) ? { est5: null, estW: null, noTokens: true } : { est5: sum('est5'), estW: sum('estW') }) + acctCells(sum('fiveHour'), sum('weekly'), ps.some(p => p.design.approx)) + '</tr>' : '';
   const acctTitle = tx("Snapshot increments during the design check's active time, including other users of the account", '設計比對期間帳號用量快照的增加量，包含帳號的其他使用者');
-  const head = `<thead><tr><th>${tx('Run', '執行')}</th><th>${tx('Seat', '席位')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${tx('Weighted tokens × the calibrated rate, % of 1× Pro', '加權 token × 校準後的比率（1× Pro 的 %）')}">${tx('Est. 5-hour', '估計 5 小時')}</th><th class="n" title="${tx('5-hour estimate × the weekly ÷ 5-hour ratio, % of 1× Pro', '5 小時估計 × 每週 ÷ 5 小時比（1× Pro 的 %）')}">${tx('Est. weekly', '估計每週')}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour', '帳號 5 小時')}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly', '帳號每週')}</th></tr></thead>`;
+  const head = `<thead><tr><th>${tx('Run', '執行')}</th><th>${tx('Seat', '席位')}</th><th class="n">${tx('Wall', '總時長')}</th><th class="n">${tx('Test', '測試')}</th><th class="n" title="${tx('Gaps over 15 minutes', '超過 15 分鐘的間隔')}">${tx('Idle', '閒置')}</th><th class="n">${tx('Tokens', 'Token')}</th><th class="n" title="${tx('Weighted tokens × the calibrated rate, % of a 6.25× seat (small: % of 1× Pro)', '加權 token × 校準後的比率，6.25× 席位的 %（小字：1× Pro 的 %）')}">${tx('Est. 5-hour (6.25×)', '估計 5 小時（6.25×）')}</th><th class="n" title="${tx('5-hour estimate × the weekly ÷ 5-hour ratio, % of a 6.25× seat (small: % of 1× Pro)', '5 小時估計 × 每週 ÷ 5 小時比，6.25× 席位的 %（小字：1× Pro 的 %）')}">${tx('Est. weekly (6.25×)', '估計每週（6.25×）')}</th><th class="n acct" title="${acctTitle}">${tx('Acct 5-hour (6.25×)', '帳號 5 小時（6.25×）')}</th><th class="n acct" title="${acctTitle}">${tx('Acct weekly (6.25×)', '帳號每週（6.25×）')}</th></tr></thead>`;
   const rateStr = C && C.rate != null ? (C.rate * 1e6).toFixed(2) : '?', w = U.weights;
   const notes = [
     tx(`<span><b>Same figures as Progress.</b> A design row is the Claude messages of the sessions that name the run folder, inside the design check's active time: <code>design/activity.log</code> (every design.ts command on the run) and its result files; a design pass on its own also counts its captures and taps. Tokens come from the run folder's <code>tokens.jsonl</code> like Progress. Automatic captures in a spec agent v2 run cost no call of their own; that run's own row under it is the Progress figure and is not added to the total.</span>`,
       `<span><b>與「進度」頁相同的算法。</b>設計比對列 = 提到該執行資料夾的工作階段中、落在設計比對作業時間內的 Claude 訊息：<code>design/activity.log</code>（每個在該執行上的 design.ts 指令）與結果檔；設計比對專跑另含擷取與點擊。token 與「進度」頁一樣取自該資料夾的 <code>tokens.jsonl</code>。測試表執行中的自動擷取不另外花費呼叫；其下方的執行列即「進度」頁的數字，不計入合計。</span>`),
-    C ? tx(`<span><b>Est. from token rate.</b> ${esc(C.source || C.basis)} = ${C.fiveHourPct * (C.seat || 1)}% of a 1× Pro 5-hour window for ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens: ${rateStr}% per million weighted tokens (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}); weekly × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}. "= N% of an N× seat" divides by the seat size the row ran on.</span>`,
-      `<span><b>依 token 率估計。</b>${esc(C.source || C.basis)} = ${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token 用掉 1× Pro 5 小時額度的 ${C.fiveHourPct * (C.seat || 1)}%：每百萬加權 token ${rateStr}%（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）；每週 × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}。「= N× 席位的 N%」是再除以該列所用帳號的席位大小。</span>`)
+    C ? tx(`<span><b>Est. from token rate.</b> ${esc(C.source || C.basis)} = ${C.fiveHourPct * (C.seat || 1)}% of a 1× Pro 5-hour window for ${esc(C.basis)}'s ${tok(C.basisWt)} weighted tokens: ${rateStr}% per million weighted tokens (weights: input ${w.input}, cache write ${w.cacheWrite}, cache read ${w.cacheRead}, output ${w.output}); weekly × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}. The big figures are that share of a 6.25× Team seat; the small one under each is the same in 1× Pro.</span>`,
+      `<span><b>依 token 率估計。</b>${esc(C.source || C.basis)} = ${esc(C.basis)} 的 ${tok(C.basisWt)} 加權 token 用掉 1× Pro 5 小時額度的 ${C.fiveHourPct * (C.seat || 1)}%：每百萬加權 token ${rateStr}%（權重：輸入 ${w.input}、快取寫入 ${w.cacheWrite}、快取讀取 ${w.cacheRead}、輸出 ${w.output}）；每週 × ${C.weekRatio != null ? C.weekRatio.toFixed(3) : '?'}。大數字是 6.25× Team 席位的比例，下方小字是同一數字以 1× Pro 計。</span>`)
       : tx('<span><b>No calibration</b> (<code>library/usage-calibration.json</code>): tokens only.</span>', '<span><b>尚未校準</b>（<code>library/usage-calibration.json</code>）：只顯示 token。</span>'),
     tx(`<span><b>Account total (shared) is muted on purpose:</b> the account's snapshot increments (<code>runs/usage.jsonl</code>, ${U.snapshots} readings) during the active time, split between rows by weighted tokens; other users of the account are in it too.</span>`,
       `<span><b>帳號合計（共用）刻意淡化顯示：</b>作業期間帳號用量快照（<code>runs/usage.jsonl</code>，${U.snapshots} 筆讀數）的增加量，依加權 token 分給各列；帳號其他使用者的用量也在其中。</span>`),
@@ -612,10 +641,8 @@ function renderUsage() {
   const when = ps.length ? `${ps.map(p => p.id).join(' + ')} · ${cbSpan(ps[0].design.from, ps.at(-1).design.to, L)}${seatsOf.length ? ` · ${seatsOf.map(m => `${m}× Pro`).join(' + ')}` : ''}` : '';   // each run's captures are in its row
   el.innerHTML = `<div class="uh"><h2 id="usage-h">${tx('Time and plan usage · design check', '時間與方案用量 · 設計比對')}</h2>${live ? `<span class="ulive"><i></i>${tx('live', '即時')}</span>` : ''}<span class="uw">${esc(when)}</span></div>${strip}`
     + (shown.length > 1 || shown.some(r => r.run) ? `<div class="tbl"><table>${head}<tbody>${body + outside + total}</tbody></table></div>` : '') + rode
-    + `<details class="how"${usageHow ? ' open' : ''}><summary>${tx('How these figures are computed', '這些數字怎麼算')}</summary><div class="notes">${notes.join('')}</div></details>`;
-  el.querySelector('details.how').ontoggle = e => { usageHow = e.target.open; };
+    + `<details class="how" data-k="usage-how"><summary>${tx('How these figures are computed', '這些數字怎麼算')}</summary><div class="notes">${notes.join('')}</div></details>`;
 }
-let usageHow = false;
 if (D.live) setInterval(async () => { if (document.hidden) return; try { const r = await fetch('usage.json', { cache: 'no-store' }); if (r.ok) { D.usage = await r.json(); (window.SPEC_AGENT_V2?.quiet ?? (f => f()))(renderUsage); } } catch (e) {} }, 10000);
 function render() {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === L)));
@@ -629,7 +656,7 @@ function render() {
   if (view === 'plan') planView();
   const n = s => D.screens.filter(x => x.status === s).length;
   const items = D.screens.flatMap(s => s.items.map(i => effV(s, i)));
-  $('meta').textContent = `${t('meta')(D.screens.length, D.screens.filter(s => s.run).length, D.spec_set)} · ${t('tally')(items.filter(v => v === 'bug').length, items.filter(v => v === 'question' || v === 'unreviewed').length)}`;
+  $('meta').textContent = `${D.home ? t('home')(D.home) + ' · ' : ''}${t('meta')(D.screens.length, D.screens.filter(s => s.run).length, D.spec_set)} · ${t('tally')(items.filter(v => v === 'bug').length, items.filter(v => v === 'question' || v === 'unreviewed').length)}`;
   $('bar').innerHTML = ST.map(s => n(s) ? `<span style="width:${100 * n(s) / D.screens.length}%;background:${COL(s)}" title="${esc(STN[L][s])} ${n(s)}"></span>` : '').join('');
   // every status chip always shown (greyed out at 0), like the Plan view, so the bar does not shift
   // Captured: every screen run on the phone, whatever its result, beside Not captured (user, 2026-11-05)
@@ -701,13 +728,38 @@ const linked = (s, it) => it.problem_key ? [[s, it], ...D.screens.flatMap(x => x
 const sameRow = (s, it) => { const o = linked(s, it).slice(1); if (!o.length) return '';
   const scr = [...new Map(o.filter(([x]) => x.id !== s.id).map(([x]) => [x.id, x])).values()]; if (!scr.length) return '';
   return `<div class="same">${esc(t('same')(scr.length + 1))} ${scr.map(x => `<a href="#screen=${encodeURIComponent(x.id)}">${esc(`${x.name} ${x.id}`)}</a>`).join(', ')}</div>`; };
-// [UI] eBugs filed from spec agent v2 runs, not from the design check (user, 2026-12-02): listed once above the screens,
-// folded, each with its eBug, status and the cases it was filed from (opening Results on that case)
+// Every [UI] eBug of the table (user, 2026-12-02; both kinds since 2026-12-08): the ones filed from this design check,
+// each with the screens it came from (opening them here), and the ones filed from spec agent v2 runs' failed cases (opening
+// Results on that case). One list above the screens, folded, unfolded when the Dashboard's Design bugs figure opened
+// the page (?bugs=1).
+// a status as a tag: eCL's word in sentence case (「BugNeedReview」 → 「Bug need review」); an open one tinted, a closed
+// one plain, so what still needs work stands out (GOV.UK tag)
+const statusTag = b => { const w = (b.status || (b.open ? t('openW') : '')).replace(/([a-z])([A-Z])/g, '$1 $2'); const txt = w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : '';
+  return txt ? `<span class="tag ${b.open ? 'op' : 'cl'}">${esc(txt)}</span>` : ''; };
+// where a design eBug came from, as plain text (user, 2026-12-08: no links or thumbnails, each screen shows its own
+// eBugs): the board's screens it is on, the part of their names they share said once (「Add Media · Photos & Videos,
+// 5 states」)
+const FIGMA_SEP = ' \u00b7 ';   // the delimiter inside the Design's own frame names, not a separator this page draws
+const stateOf = x => { const n = x.name.split(/\s*\/\s*/); return n.length > 2 ? n.slice(2, -1).join(' / ') || n.at(-2) : x.name; };
+function screensLine(all) {
+  const list = all.filter((x, i) => all.findIndex(y => stateOf(y) === stateOf(x)) === i), names = list.map(x => stateOf(x).split(FIGMA_SEP));
+  let k = 0; while (list.length > 1 && names.every(n => n.length > k + 1 && n[k] === names[0][k])) k++;
+  return list.length === 1 ? esc(stateOf(list[0])) : k ? esc(t('onScreens')(list.length, names[0].slice(0, k).join(FIGMA_SEP))) : esc(t('onScreensN')(list.length));
+}
 function runUi(show) {
-  const l = D.run_ui ?? [], el = $('runui'); el.hidden = !show || !l.length; if (el.hidden) return;
-  const open = l.filter(b => b.open).length, keep = el.open;
-  el.innerHTML = `<summary>${esc(t('runUi')(l.length, open))}</summary><p class="more">${esc(t('runUiT'))}</p><ul>${l.map(b => `<li><a class="code" href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a> <span class="${b.open ? 'op' : 'cl'}">${esc(b.status || (b.open ? t('openW') : ''))}</span> ${esc(b.title)}${b.cases.length ? ` <span class="more">${b.cases.map(c => PAGES.results ? `<a href="${PAGES.results}#case=${esc(c)}">${esc(c)}</a>` : esc(c)).join(', ')}</span>` : ''}</li>`).join('')}</ul>`;
-  el.open = keep;
+  const runs = D.run_ui ?? [], des = D.design_ui ?? [], all = [...des, ...runs], el = $('runui'); el.hidden = !show || !all.length; if (el.hidden) return;
+  const open = all.filter(b => b.open).length, keep = el.dataset.drawn ? el.open : !!OPENS.runui;
+  // the words every title starts with (「Reel Creator: 」) are the page's own subject: left off each headline
+  // (the subject most titles start with, when at least two thirds of them do)
+  const pres = all.map(b => b.title.match(/^[^:]{1,40}: /)?.[0] ?? ''), n = new Map(); for (const x of pres) if (x) n.set(x, (n.get(x) ?? 0) + 1);
+  const [pre = '', np = 0] = [...n].sort((a, b) => b[1] - a[1])[0] ?? [], cut = np * 3 >= all.length * 2 ? pre : '';
+  const head = b => esc(cut && b.title.startsWith(cut) ? b.title.slice(cut.length) : b.title) || esc(b.code);
+  const code = b => `<a class="code" href="${ECL(b.code)}" target="_blank" rel="noopener noreferrer">${esc(b.code)}</a>`;
+  const row = (b, where, below = '') => `<li><div class="bt"><div class="bh">${head(b)}</div><div class="bs cb-meta"><span>${code(b)}</span>${where ? `<span><span class="wh">${where}</span></span>` : ''}</div>${below}</div>${statusTag(b)}</li>`;
+  const desHtml = des.length ? `<h3>${esc(t('uiDesign')(des.length))}</h3><p class="more">${esc(t('uiDesignT'))}</p><ul>${des.map(b => row(b, screensLine(b.screens))).join('')}</ul>` : '';
+  const runHtml = runs.length ? `<h3>${esc(t('uiRuns')(runs.length))}</h3><p class="more">${esc(t('runUiT'))}</p><ul>${runs.map(b => row(b, b.cases.map(c => PAGES.results ? `<a href="${PAGES.results}#case=${esc(c)}">${esc(c)}</a>` : esc(c)).join(', '))).join('')}</ul>` : '';
+  el.innerHTML = `<summary>${esc(t('runUi')(all.length, open))}</summary>${desHtml}${runHtml}`;
+  el.open = keep; el.dataset.drawn = '1';
 }
 // the eBug an item became, or the existing ticket that already covers it (user, 2026-12-02), linked to eCL
 const ECL = code => `https://ecl.cyberlink.com/Ebug/eBugHandle/HandleMainEbug.asp?BugCode=${encodeURIComponent(code)}`;
@@ -873,7 +925,7 @@ function detail(id) {
     ${s.arrival && !s.arrival.ok ? `<div class="warn">${esc(t('doubt')(s.arrival.matched, s.arrival.of))}</div>` : ''}
     ${s.recheck ? `<div class="rc"><b>${esc(t('recheck')(s.recheck.run))}</b>${s.recheck.items.map(i => `<div><b class="${i.now}">${esc(t('now')[i.now])}</b> ${esc(KN[L][i.id.split(':')[0]] ?? i.id)} <span class="more">${esc(lang(i, 'note'))}</span></div>`).join('')}</div>` : ''}
     ${s.gap ? `<div class="warn">${esc(t('gap'))}</div>` : ''}
-    <div class="items">${s.run && !main.length ? `<p class="more">${esc(t('nothing'))}</p>` : ''}${groupsOf(shown).map(([v, list]) => `<details class="grp" data-v="${esc(v)}"${folded.has(v) ? '' : ' open'}><summary style="color:${VC(v)}">${esc(VN[L][v] ?? v)} · ${list.length}</summary>${list.map(([it, n]) => `<div class="it" data-n="${n}" style="border-left-color:${VC(it.verdict)};--vc:${VC(it.verdict)}">
+    <div class="items">${s.run && !main.length ? `<p class="more">${esc(t('nothing'))}</p>` : ''}${groupsOf(shown).map(([v, list]) => `<details class="grp" data-k="grp:${esc(v)}" data-v="${esc(v)}"${folded.has(v) ? '' : ' open'}><summary style="color:${VC(v)}">${esc(VN[L][v] ?? v)} · ${list.length}</summary>${list.map(([it, n]) => `<div class="it" data-n="${n}" style="border-left-color:${VC(it.verdict)};--vc:${VC(it.verdict)}">
       <div class="h"><span class="num" style="background:${VC(it.verdict)}">${n + 1}</span><span class="k">${esc(KN[L][it.kind] ?? it.kind)}</span>
       ${it.severity && it.verdict === 'bug' ? `<span class="more">${esc(SEV[L][it.severity] ?? it.severity)}</span>` : ''}<span class="v" style="color:${VC(it.verdict)}">${esc(VN[L][it.verdict] ?? it.verdict)}</span></div>
       ${plain(it, s.h) ? `<div class="plain">${esc(plain(it, s.h))}</div>` : ''}
@@ -884,7 +936,7 @@ function detail(id) {
       ${it.decided ? `<div class="note">${esc(decidedL(it.decided))}</div>` : ''}
       ${sameRow(s, it)}
       ${s.run ? decRow(s, it) : ''}
-      <details class="how"><summary>${esc(t('howMeasured'))}</summary>
+      <details class="how" data-k="how:${esc(s.id)}:${esc(it.id)}"><summary>${esc(t('howMeasured'))}</summary>
       ${it.src === 'app' ? `<div class="more">${esc(t('srcAppT'))}</div>` : ''}
       ${it.kind === 'colour' && (it.figma?.drawn || it.app?.drawn) ? (it.delta?.dE != null ? `<div class="more">${esc(t('colDiff')(it.delta.dE, it.delta.dE_drawn))}</div>` : '')
       : `${it.figma ? `<div>${esc(t('figma'))} ${txt(it.figma)}</div>` : ''}${it.app && (it.app.text || it.app.color) ? `<div>${esc(t('app'))} ${txt(it.app)}</div>` : ''}
@@ -897,7 +949,7 @@ function detail(id) {
       ${r.precondition ? `<div class="more"><b>${esc(t('pre'))}</b> ${esc(r.precondition)}</div>` : ''}<div class="more"><b>${esc(t('action'))}</b> ${esc(r.action)}</div>
       ${s.alternatives.length ? `<div class="more">${esc(t('also'))}: ${s.alternatives.map(esc).join(', ')}</div>` : ''}
       </div>` : s.why ? `<p class="more">${esc(s.why)}</p>` : ''}
-    ${measured ? `<details class="how sn"><summary>${esc(t('screenNotes'))}</summary>${measured}</details>` : ''}
+    ${measured ? `<details class="how sn" data-k="sn:${esc(s.id)}"><summary>${esc(t('screenNotes'))}</summary>${measured}</details>` : ''}
   </div></div>
   <div class="df"><button type="button" class="chip" id="pv"${navIds.length > 1 ? '' : ' disabled'}>← ${esc(t('prev'))}</button><span class="more">${navIds.includes(id) ? esc(t('posn')(navIds.indexOf(id) + 1, navIds.length)) : ''}</span><button type="button" class="chip" id="nx"${navIds.length > 1 ? '' : ' disabled'}>${esc(t('next'))} →</button>${s.run ? '<button type="button" class="chip" id="dsave"></button>' : ''}</div>`;
   $('pv').onclick = () => go(-1); $('nx').onclick = () => go(1);

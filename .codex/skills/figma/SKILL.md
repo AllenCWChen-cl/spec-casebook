@@ -67,6 +67,22 @@ Commit what each step writes (the tables above and in each reference say what).
   analysis (`preferences/analysis.md` *What the repo is for*); the design check never writes rows. Never edit `cases.csv`,
   `requirements.md` or the inventory from here.
 
+## One Design file, several features
+
+Two features can be drawn in one Design Figma (a shared shell, each feature's own screens). The check is matched to
+its features, never put in a folder no table reaches (user, 2026-12-08; `scripts/lib/design-home.ts`):
+
+- **Before a check on its own**, `figma-source.ts … init` looks for features whose spec sets already name the Design
+  file (`figma-frames.json` › `files.design.fileKey`). One feature → run the check on that feature. Several → the check
+  runs once in a **design home**: a feature folder with no table whose `feature.json` › `design_for` maps each served
+  feature to a regex on the screen names only it has (`init … --home` writes the map with empty patterns). A screen
+  no pattern matches is shared by all. Set the patterns from the features' own rows (which kinds of screens each
+  table tests), show the user the split, and only then review the plan's scope.
+- **Each feature sees its part.** The Dashboard's Design column and Design bugs, and each feature's Design tab, read
+  the home kept to the feature's screens and the shared ones; a decision saved on either tab goes to the home, so a
+  shared screen is decided once. `design.ts` on a served feature stops and names the home: every design command runs
+  on the home. A feature with its own `<platform>/design/plan.json` keeps its own check.
+
 ## Domain knowledge
 
 The feature's domain knowledge (CyberLink, product and feature entries, kept by the **domain-knowledge** skill) is

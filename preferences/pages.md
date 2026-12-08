@@ -21,6 +21,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **Sizes from the shared tokens (2026-12-04).** Text sizes, corner radii and transition times on a page are the
   `--fs-*`, `--r-*` and `--dur` tokens of `scripts/page-shared.css.tpl`, never a px or rem of the page's own;
   `scripts/page-lint.ts` enforces it (`page-checks.md` › *Foundations*).
+- **Lists of items (2026-12-08).** A list of records (eBugs, findings, tasks) is one row per item: headline first, one
+  muted supporting line (code · where from), the status as a tag at the right, shared prefixes said once
+  (`page-checks.md` › *Lists of items*).
 - **Every dropdown opens on hover (2026-12-02).** Native `<select>`s with the shared `scripts/hover-menu.js.tpl`,
   never a list of a page's own (`scripts/PAGES.md`, `page-checks.md`).
 - **Usability and HTML standards (2026-12-02).** Nielsen's heuristics, the WHATWG HTML standard, WCAG 2.2 AA and

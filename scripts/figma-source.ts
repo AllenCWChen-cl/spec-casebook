@@ -39,9 +39,10 @@ import { PYTHON } from './lib/python.ts';
 import { basename, join } from 'node:path';
 import { arg, assertIds, featureDir, ROOT, writeJson } from './lib/library.ts';
 import { listSpecSets } from './lib/specs.ts';
+import { sharedDesign } from './lib/design-home.ts';
 import { cutByHost } from './lib/figma-returns.ts';
 
-const argv = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--all'].includes(all[i - 1])));
+const argv = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--all', '--home'].includes(all[i - 1])));
 const [feature] = argv;
 const usage = 'Usage: node scripts/figma-source.ts <product>/<feature> init <Design Figma link> | [<set>] calls list|plan|chunks <role> [ids…] | save <role> [names…] | merge <role> | crop <role>';
 if (!feature) { console.error(usage); process.exit(2); }
@@ -53,6 +54,22 @@ const specs = join(featureDir(feature), 'specs');
 if (argv[1] === 'init') {
   const url = argv[2] ?? '', m = url.match(/figma\.com\/(?:design|file)\/([A-Za-z0-9]+)(?:\/branch\/([A-Za-z0-9]+))?/), node = url.match(/[?&]node-id=([0-9]+[-:][0-9]+)/)?.[1];
   if (!m || !node) { console.error('init <Design Figma link with ?node-id= of the page or section to read>'); process.exit(2); }
+  // One Design file, one design check, matched to its features (user, 2026-12-08, lib/design-home.ts): a Design file
+  // that other features already name is checked in that feature, or, when several share it, once in a design home
+  // whose feature.json maps each screen to its feature; never in a new folder no table reaches.
+  const shared = sharedDesign(feature.split('/')[0], m[2] ?? m[1], feature), mine = existsSync(join(featureDir(feature), 'feature.json')) && JSON.parse(readFileSync(join(featureDir(feature), 'feature.json'), 'utf8')).design_for;
+  if (shared.homes.length && !mine) { console.error(`This Design file is already checked in ${shared.homes.join(', ')} (a design home): run the figma skill there.`); process.exit(2); }
+  if (shared.features.length && !mine) {
+    if (!process.argv.includes('--home')) {
+      console.error(`This Design file is already the Design of ${shared.features.join(', ')}.\n` +
+        (shared.features.length === 1 ? `  Run the design check on ${shared.features[0]} instead.\n` : '') +
+        `  To check it once for ${shared.features.length > 1 ? 'all of them' : 'it and others'}, make ${feature} their design home: run init again with --home, then set each feature's screen pattern in its feature.json › design_for (figma/SKILL.md › *One Design file, several features*).`);
+      process.exit(2);
+    }
+    const fj = join(featureDir(feature), 'feature.json'), cur = existsSync(fj) ? JSON.parse(readFileSync(fj, 'utf8')) : {};
+    writeJson(fj, { ...cur, design_for: Object.fromEntries(shared.features.map(f => [f, ''])), design_for_note: 'design home (lib/design-home.ts): set each feature\'s regex on the screen names that are only its own; screens no pattern matches are shared by all' });
+    console.log(`${fj.slice(ROOT.length + 1)}: design home for ${shared.features.join(', ')}: set each pattern before the plan is reviewed`);
+  }
   const today = new Date().toISOString().slice(0, 10), newest = listSpecSets(feature).at(-1)?.folder ?? today;
   const ss = join(specs, newest, 'spec-set.json');
   if (!existsSync(ss)) writeJson(ss, { feature, folder: newest, received_at: new Date().toISOString(), spec_set_sha256: '', files: [], note: 'started by figma-source.ts init: Figma links only, no spec files yet' });
