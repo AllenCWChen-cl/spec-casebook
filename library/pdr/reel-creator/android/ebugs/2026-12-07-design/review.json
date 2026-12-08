@@ -1,0 +1,41 @@
+{
+ "run": false,
+ "trNote": "No TR was named for this run. TR261204-0027 names build 17.0.0.2612041 and holds the open Reel Creator tickets DRA262612P0080 – P0100 (filed 2026-12-07): likely the TR, to confirm before filing.",
+ "lede": "Design check of Reel Creator on Android: 172 ticked findings, merged into 28 eBugs, all [AIAgent][UI], S3, owner RD. Build 17.0.0 (2612041) on Google Pixel 10 / Android 16, Stage server, signed in (Free). Findings 6, 26, 13, 143 and 148 repeat open same-OS tickets (DRA262612P0083, DRA262612P0090, DRA262612P0081, DRA262611P0422) and are left off. Nothing is filed.",
+ "why": {
+  "ISS-RC-01": "Add Media title: 20 sp Bold, 11 pt further right; the Design draws 18 pt Medium.",
+  "ISS-RC-02": "The title bar shows the template's prompt instead of 「Add Media」, and the tray loses its prompt line (10 screens).",
+  "ISS-RC-03": "The All / Video / Photo buttons are 45 pt tall, not 54 pt.",
+  "ISS-RC-04": "A grey divider under the title bar that the Design does not draw.",
+  "ISS-RC-05": "The selection number is 25 sp Bold 「1」, not the Design's 16 pt Medium 「01」 (52 findings, one style).",
+  "ISS-RC-06": "「Next」 is Regular (400), not Medium (500).",
+  "ISS-RC-07": "Limit messages are Android system toasts at the bottom, not the Design's in-app toast.",
+  "ISS-RC-08": "Grid video durations are 12 sp Regular, not 11 pt Medium (49 findings, one style).",
+  "ISS-RC-09": "Tray thumbnail durations are 9 sp Regular, not 11 pt Medium.",
+  "ISS-RC-10": "The tray counter is 15 sp white, not 12 pt grey.",
+  "ISS-RC-11": "A refused file has no 「Unsupported File Format」 label in the grid; related to PM's open DRA262612P0089.",
+  "ISS-RC-12": "The ✕ on Preview thumbnails reacts only on a 10 × 8 pt spot; taps on the drawn icon miss.",
+  "ISS-RC-13": "The credit pill is 62 pt wide with less room beside the number.",
+  "ISS-RC-14": "「Generate」 sits about 4 pt right of the button's centre.",
+  "ISS-RC-15": "Language reads 「English (United States)」, not the Design's 「English」.",
+  "ISS-RC-16": "Preview thumbnails are 55 pt, not 60 pt, and the grid stops short of the right margin.",
+  "ISS-RC-17": "Recent Task card thumbnail 88 pt; its text column starts 12 pt further left.",
+  "ISS-RC-18": "The Launcher tile has no 「NEW」 badge.",
+  "ISS-RC-19": "The completion banner shows another, smaller icon, with its text closer to it.",
+  "ISS-RC-20": "Quick action tiles are 65 pt, not 72 pt; filed on 16.5.5 as DRA262607-0097 (NAB, no reason): decide whether to file again.",
+  "ISS-RC-21": "Quick action labels are white, not the Design's #CCD5E1.",
+  "ISS-RC-22": "The consent line drops 「us」 and adds a full stop.",
+  "ISS-RC-23": "Feedback fields have no outline; their text starts 11 pt from the edge, not 16 pt.",
+  "ISS-RC-24": "「Attach Screenshots (Images)」 is 14 sp, smaller than the other 16 pt labels.",
+  "ISS-RC-25": "「Submit」 is 14 sp, not 17 pt, and its disabled grey is lighter than drawn.",
+  "ISS-RC-26": "Send Feedback's title and tabs are Bold (700), not Medium (500).",
+  "ISS-RC-27": "「My Credits」 is Medium (500), not Regular (400).",
+  "ISS-RC-28": "The demo video is 283 pt wide, not 311 pt, and the sheet starts about 90 pt lower."
+ },
+ "related": {
+  "ISS-RC-02": "DRA262612P0090 (tray reads 「N clips selected」, open, another defect).",
+  "ISS-RC-11": "DRA262612P0089 (PM: which files are unsupported, open).",
+  "ISS-RC-20": "DRA262607-0097 (16.5.5, NAB with no reason, older Design).",
+  "ISS-RC-28": "DRA262611P0410 (older Design's tutorial video margins)."
+ }
+}

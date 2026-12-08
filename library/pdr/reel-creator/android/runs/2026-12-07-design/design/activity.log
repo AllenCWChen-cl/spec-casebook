@@ -1,0 +1,114 @@
+2026-12-07T08:10:18.336Z status 
+2026-12-07T08:10:21.733Z check 2026-12-07-design
+2026-12-07T08:11:23.778Z status 
+2026-12-07T08:12:14.165Z status 2026-12-07-design
+2026-12-07T08:12:14.496Z status 2026-12-07-design
+2026-12-07T08:12:15.082Z status 2026-12-07-design
+2026-12-07T08:21:31.352Z status 2026-12-07-design
+2026-12-07T08:21:31.677Z status 2026-12-07-design
+2026-12-07T08:21:32.277Z status 2026-12-07-design
+2026-12-07T08:29:08.264Z settle 2026-12-07-design
+2026-12-07T08:29:08.580Z status 
+2026-12-07T08:11:20.649Z file compare.json
+2026-12-07T08:20:58.082Z file builder.json
+2026-12-07T08:29:08.015Z file reviewer.json
+2026-12-07T08:29:08.301Z file findings.json
+2026-12-07T10:09:07.098Z status 
+2026-12-07T10:09:10.429Z ebugs 2026-12-07-design
+2026-12-07T10:17:10.820Z sheet 2026-12-07-design --screen 1425:37205 --items position:I1425:37241;13610:4834,si
+2026-12-07T10:17:12.113Z sheet 2026-12-07-design --screen 1425:38424 --items missing:I1425:38480;13610:4834,pos
+2026-12-07T10:17:13.287Z sheet 2026-12-07-design --screen 1425:37773 --items missing:1425:37794 --out C:\Users\
+2026-12-07T10:17:14.445Z sheet 2026-12-07-design --screen 1425:40425 --items missing:1438:11585 --out C:\Users\
+2026-12-07T10:17:15.578Z sheet 2026-12-07-design --screen 1425:38424 --items missing:1425:38452 --out C:\Users\
+2026-12-07T10:17:16.724Z sheet 2026-12-07-design --screen 1425:40425 --items padding:1425:40455,padding:1425:40
+2026-12-07T10:17:17.826Z sheet 2026-12-07-design --screen 1425:37205 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:17:18.992Z sheet 2026-12-07-design --screen 1425:38424 --items size:I1425:38427;15254:1006,size:I
+2026-12-07T10:17:20.121Z sheet 2026-12-07-design --screen 1425:37822 --items weight:I1425:37846;1462:16006 --ou
+2026-12-07T10:17:21.262Z sheet 2026-12-07-design --screen 1425:38481 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:17:22.444Z sheet 2026-12-07-design --screen 1425:40425 --items size:I1425:40428;15254:879,size:I1
+2026-12-07T10:17:23.548Z sheet 2026-12-07-design --screen 1437:10954 --items size:I1437:10978;15254:1038;15254:
+2026-12-07T10:17:24.684Z sheet 2026-12-07-design --screen 1425:40468 --items size:1437:10179,colour:1437:10179 
+2026-12-07T10:17:25.834Z sheet 2026-12-07-design --screen 1437:10180 --items missing:I1437:10188;15254:950 --ou
+2026-12-07T10:17:26.958Z sheet 2026-12-07-design --screen 1423:38687 --items unspecced:reelCreatorPreviewMediaD
+2026-12-07T10:17:27.958Z sheet 2026-12-07-design --screen 1423:38687 --items padding:I1423:38699;13730:5101;137
+2026-12-07T10:17:28.930Z sheet 2026-12-07-design --screen 1423:38687 --items align:I1423:38696;14559:212;13697:
+2026-12-07T10:17:29.910Z sheet 2026-12-07-design --screen 1427:42663 --items copy:I1427:42668;15335:4584 --out 
+2026-12-07T10:17:30.998Z sheet 2026-12-07-design --screen 1427:42718 --items copy:I1427:42773;15339:3278;15335:
+2026-12-07T10:17:32.008Z sheet 2026-12-07-design --screen 1427:42663 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:17:33.028Z sheet 2026-12-07-design --screen 1427:45831 --items position:1427:45838,position:1427:
+2026-12-07T10:17:33.957Z sheet 2026-12-07-design --screen 1423:37791 --items copy:1423:37833 --out C:\Users\All
+2026-12-07T10:17:34.990Z sheet 2026-12-07-design --screen 1423:37981 --items copy:1423:38000 --out C:\Users\All
+2026-12-07T10:17:36.117Z sheet 2026-12-07-design --screen 1423:37791 --items missing:I1423:37834;14828:38683 --
+2026-12-07T10:17:37.150Z sheet 2026-12-07-design --screen 1427:45858 --items visual:1,padding:I1427:46047;580:1
+2026-12-07T10:17:38.235Z sheet 2026-12-07-design --screen 1427:46048 --items position:1427:46086,position:1427:
+2026-12-07T10:17:39.328Z sheet 2026-12-07-design --screen 1427:46048 --items colour:1427:46086,colour:1427:4609
+2026-12-07T10:17:40.423Z sheet 2026-12-07-design --screen 1423:38873 --items copy:1423:38895 --out C:\Users\All
+2026-12-07T10:17:41.403Z sheet 2026-12-07-design --screen 1423:38873 --items visual:2,position:I1423:38881;872:
+2026-12-07T10:17:42.416Z sheet 2026-12-07-design --screen 1423:38873 --items size:1423:38889 --out C:\Users\All
+2026-12-07T10:17:43.428Z sheet 2026-12-07-design --screen 1423:38873 --items size:I1423:38894;325:297;315:8365,
+2026-12-07T10:17:44.407Z sheet 2026-12-07-design --screen 1423:38873 --items weight:I1423:38899;716:3002,weight
+2026-12-07T10:17:45.368Z sheet 2026-12-07-design --screen 1427:45337 --items weight:1427:45344 --out C:\Users\A
+2026-12-07T10:17:46.456Z sheet 2026-12-07-design --screen 1424:36876 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:19:07.597Z sheet 2026-12-07-design --screen 1425:37205 --items position:I1425:37241;13610:4834,si
+2026-12-07T10:19:08.768Z sheet 2026-12-07-design --screen 1425:38424 --items missing:I1425:38480;13610:4834,pos
+2026-12-07T10:19:09.911Z sheet 2026-12-07-design --screen 1425:37773 --items missing:1425:37794 --out C:\Users\
+2026-12-07T10:19:11.062Z sheet 2026-12-07-design --screen 1425:40425 --items missing:1438:11585 --out C:\Users\
+2026-12-07T10:19:12.200Z sheet 2026-12-07-design --screen 1425:38424 --items missing:1425:38452 --out C:\Users\
+2026-12-07T10:19:13.330Z sheet 2026-12-07-design --screen 1425:40425 --items padding:1425:40455,padding:1425:40
+2026-12-07T10:19:14.416Z sheet 2026-12-07-design --screen 1425:37205 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:19:15.582Z sheet 2026-12-07-design --screen 1425:38424 --items size:I1425:38427;15254:1006,size:I
+2026-12-07T10:19:16.814Z sheet 2026-12-07-design --screen 1425:37822 --items weight:I1425:37846;1462:16006 --ou
+2026-12-07T10:19:18.087Z sheet 2026-12-07-design --screen 1425:38481 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:19:19.429Z sheet 2026-12-07-design --screen 1425:40425 --items size:I1425:40428;15254:879,size:I1
+2026-12-07T10:19:20.686Z sheet 2026-12-07-design --screen 1437:10954 --items size:I1437:10978;15254:1038;15254:
+2026-12-07T10:19:21.881Z sheet 2026-12-07-design --screen 1425:40468 --items size:1437:10179,colour:1437:10179 
+2026-12-07T10:19:22.987Z sheet 2026-12-07-design --screen 1437:10180 --items missing:I1437:10188;15254:950 --ou
+2026-12-07T10:19:24.428Z sheet 2026-12-07-design --screen 1423:38687 --items unspecced:reelCreatorPreviewMediaD
+2026-12-07T10:19:25.428Z sheet 2026-12-07-design --screen 1423:38687 --items padding:I1423:38699;13730:5101;137
+2026-12-07T10:19:26.370Z sheet 2026-12-07-design --screen 1423:38687 --items align:I1423:38696;14559:212;13697:
+2026-12-07T10:19:27.511Z sheet 2026-12-07-design --screen 1427:42663 --items copy:I1427:42668;15335:4584 --out 
+2026-12-07T10:19:28.763Z sheet 2026-12-07-design --screen 1427:42718 --items copy:I1427:42773;15339:3278;15335:
+2026-12-07T10:19:30.017Z sheet 2026-12-07-design --screen 1427:42663 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:19:31.257Z sheet 2026-12-07-design --screen 1427:45831 --items position:1427:45838,position:1427:
+2026-12-07T10:19:32.238Z sheet 2026-12-07-design --screen 1423:37791 --items copy:1423:37833 --out C:\Users\All
+2026-12-07T10:19:33.261Z sheet 2026-12-07-design --screen 1423:37981 --items copy:1423:38000 --out C:\Users\All
+2026-12-07T10:19:34.406Z sheet 2026-12-07-design --screen 1423:37791 --items missing:I1423:37834;14828:38683 --
+2026-12-07T10:19:35.474Z sheet 2026-12-07-design --screen 1427:45858 --items visual:1,padding:I1427:46047;580:1
+2026-12-07T10:19:36.548Z sheet 2026-12-07-design --screen 1427:46048 --items position:1427:46086,position:1427:
+2026-12-07T10:19:37.660Z sheet 2026-12-07-design --screen 1427:46048 --items colour:1427:46086,colour:1427:4609
+2026-12-07T10:19:38.713Z sheet 2026-12-07-design --screen 1423:38873 --items copy:1423:38895 --out C:\Users\All
+2026-12-07T10:19:39.726Z sheet 2026-12-07-design --screen 1423:38873 --items visual:2,position:I1423:38881;872:
+2026-12-07T10:19:40.719Z sheet 2026-12-07-design --screen 1423:38873 --items size:1423:38889 --out C:\Users\All
+2026-12-07T10:19:41.701Z sheet 2026-12-07-design --screen 1423:38873 --items size:I1423:38894;325:297;315:8365,
+2026-12-07T10:19:42.687Z sheet 2026-12-07-design --screen 1423:38873 --items weight:I1423:38899;716:3002,weight
+2026-12-07T10:19:43.685Z sheet 2026-12-07-design --screen 1427:45337 --items weight:1427:45344 --out C:\Users\A
+2026-12-07T10:19:44.715Z sheet 2026-12-07-design --screen 1424:36876 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:27:01.936Z sheet 2026-12-07-design --screen 1425:37205 --items position:I1425:37241;13610:4834,si
+2026-12-07T10:27:03.321Z sheet 2026-12-07-design --screen 1425:38424 --items missing:I1425:38480;13610:4834,pos
+2026-12-07T10:27:04.690Z sheet 2026-12-07-design --screen 1425:40425 --items padding:1425:40455,padding:1425:40
+2026-12-07T10:27:05.936Z sheet 2026-12-07-design --screen 1425:37205 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:27:07.194Z sheet 2026-12-07-design --screen 1425:38424 --items size:I1425:38427;15254:1006,size:I
+2026-12-07T10:27:08.448Z sheet 2026-12-07-design --screen 1425:37822 --items weight:I1425:37846;1462:16006 --ou
+2026-12-07T10:27:09.674Z sheet 2026-12-07-design --screen 1425:38481 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:27:10.942Z sheet 2026-12-07-design --screen 1425:40425 --items size:I1425:40428;15254:879,size:I1
+2026-12-07T10:27:12.260Z sheet 2026-12-07-design --screen 1437:10954 --items size:I1437:10978;15254:1038;15254:
+2026-12-07T10:27:13.815Z sheet 2026-12-07-design --screen 1425:40468 --items size:1437:10179,colour:1437:10179 
+2026-12-07T10:27:15.300Z sheet 2026-12-07-design --screen 1437:10180 --items missing:I1437:10188;15254:950 --ou
+2026-12-07T10:27:16.996Z sheet 2026-12-07-design --screen 1423:38687 --items unspecced:reelCreatorPreviewMediaD
+2026-12-07T10:27:18.218Z sheet 2026-12-07-design --screen 1423:38687 --items padding:I1423:38699;13730:5101;137
+2026-12-07T10:27:19.329Z sheet 2026-12-07-design --screen 1423:38687 --items align:I1423:38696;14559:212;13697:
+2026-12-07T10:27:20.419Z sheet 2026-12-07-design --screen 1427:42663 --items copy:I1427:42668;15335:4584 --out 
+2026-12-07T10:27:21.538Z sheet 2026-12-07-design --screen 1427:42718 --items copy:I1427:42773;15339:3278;15335:
+2026-12-07T10:27:22.649Z sheet 2026-12-07-design --screen 1427:42663 --items visual:1 --out C:\Users\AllenCW_Ch
+2026-12-07T10:27:24.008Z sheet 2026-12-07-design --screen 1427:45831 --items position:1427:45838,position:1427:
+2026-12-07T10:27:25.299Z sheet 2026-12-07-design --screen 1423:37791 --items missing:I1423:37834;14828:38683 --
+2026-12-07T10:27:26.578Z sheet 2026-12-07-design --screen 1427:45858 --items visual:1,padding:I1427:46047;580:1
+2026-12-07T10:27:27.794Z sheet 2026-12-07-design --screen 1427:46048 --items position:1427:46086,position:1427:
+2026-12-07T10:27:29.178Z sheet 2026-12-07-design --screen 1427:46048 --items colour:1427:46086,colour:1427:4609
+2026-12-07T10:27:30.669Z sheet 2026-12-07-design --screen 1423:38873 --items copy:1423:38895 --out C:\Users\All
+2026-12-07T10:27:31.858Z sheet 2026-12-07-design --screen 1423:38873 --items visual:2,position:I1423:38881;872:
+2026-12-07T10:27:33.039Z sheet 2026-12-07-design --screen 1423:38873 --items size:1423:38889 --out C:\Users\All
+2026-12-07T10:27:34.313Z sheet 2026-12-07-design --screen 1423:38873 --items size:I1423:38894;325:297;315:8365,
+2026-12-07T10:27:35.449Z sheet 2026-12-07-design --screen 1423:38873 --items weight:I1423:38899;716:3002,weight
+2026-12-07T10:27:36.790Z sheet 2026-12-07-design --screen 1427:45337 --items weight:1427:45344 --out C:\Users\A
+2026-12-07T10:27:38.320Z sheet 2026-12-07-design --screen 1424:36876 --items visual:1 --out C:\Users\AllenCW_Ch

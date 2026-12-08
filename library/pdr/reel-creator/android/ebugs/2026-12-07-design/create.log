@@ -1,0 +1,98 @@
+Filing as Creator: ALLENCW_CHEN
+  Creator verified — last filed PHA262026P0249 on 2026-12-04
+  Template 「Generic v17.0」 (23178) = the TR's template
+Format check: PDR-A 17.0.0
+
+27 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+[Reel-Creator-Design-01] created DRA262612P0101
+  DRA262612P0101  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+[Reel-Creator-Design-02] created DRA262612P0102
+[Reel-Creator-Design-03] created DRA262612P0103
+[Reel-Creator-Design-04] created DRA262612P0104
+[Reel-Creator-Design-05] created DRA262612P0105
+[Reel-Creator-Design-06] created DRA262612P0106
+[Reel-Creator-Design-07] created DRA262612P0107
+[Reel-Creator-Design-08] created DRA262612P0108
+[Reel-Creator-Design-09] created DRA262612P0109
+[Reel-Creator-Design-10] created DRA262612P0110
+[Reel-Creator-Design-11] created DRA262612P0111
+[Reel-Creator-Design-12] created DRA262612P0112
+[Reel-Creator-Design-13] created DRA262612P0113
+[Reel-Creator-Design-14] created DRA262612P0114
+[Reel-Creator-Design-15] created DRA262612P0115
+[Reel-Creator-Design-16] created DRA262612P0116
+[Reel-Creator-Design-17] created DRA262612P0117
+[Reel-Creator-Design-18] created DRA262612P0118
+[Reel-Creator-Design-19] created DRA262612P0119
+[Reel-Creator-Design-20] created DRA262612P0120
+[Reel-Creator-Design-21] created DRA262612P0121
+[Reel-Creator-Design-22] created DRA262612P0122
+[Reel-Creator-Design-23] created DRA262612P0123
+[Reel-Creator-Design-24] created DRA262612P0124
+[Reel-Creator-Design-25] created DRA262612P0125
+[Reel-Creator-Design-26] created DRA262612P0126
+[Reel-Creator-Design-27] created DRA262612P0127
+
+created 27 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262612P0101  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0102  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0103  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0104  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0105  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0106  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0107  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0108  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0109  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0110  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0111  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0112  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0113  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0114  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0115  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0116  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0117  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0118  sev 3  PM  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0119  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0120  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0121  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0122  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0123  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0124  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0125  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0126  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+  DRA262612P0127  sev 3  RD  BugNeedReview  build 2612041  by ALLENCW_CHEN
+
+Required fields the API cannot set — fill them on each ticket's web edit form:
+  DRA262612P0101  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0102  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0103  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0104  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0105  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0106  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0107  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0108  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0109  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0110  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0111  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0112  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0113  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0114  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0115  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0116  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0117  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0118  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0119  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0120  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0121  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0122  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0123  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0124  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0125  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0126  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0127  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).
