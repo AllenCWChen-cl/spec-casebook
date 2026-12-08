@@ -292,7 +292,7 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 | `references/ebugs.md` | Turning run failures into eBug drafts, the review page and filing |
 | `references/mui.md` | The MUI test: languages, translation sheet and tags, MUI rows, running them, MUI eBug tags |
 | `references/page-checks.md` | The formatting check every HTML page or artifact gets before hand-over |
-| the `whats-next` skill | Refreshing the Dashboard's 「What's next」 summary: at the end of every completed run, and after a Save, filed eBugs, a QR or an AT conversion |
+| the `whats-next` skill | Refreshing the Dashboard's 「To do」 summary: at the end of every completed run, and after a Save, filed eBugs, a QR or an AT conversion |
 | `references/zh-copy.md` | The Traditional Chinese reading copy of a table and its Open questions |
 | `HISTORY.md` | Why a rule exists: the run, ticket or request that showed it. Not needed to do the work |
 

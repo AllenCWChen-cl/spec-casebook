@@ -1,9 +1,9 @@
 ---
 name: whats-next
-description: Refresh the Dashboard's 「What's next」 tab - the summary, per product and platform, of what is to be done next for every agentic version under way and for the AT side, written by the agent from the library's current facts and saved for the pages server to show. Run it every time an agentic run completes (the last step of a phase wrap-up), after a table is saved, eBugs are filed, a QA Report is filed, a table is converted to AT or a new AT build is read, when a reader pressed 「Ask for an update」 or commented under a summary, and when the user asks to refresh, update or rewrite the dashboard summary or the next steps. Not for changing a table, a run or an eBug, and not for the Dashboard's layout.
+description: Refresh the Dashboard's 「To do / 待辦事項」 tab (formerly 「What's next」) - the summary, per product and platform, of what is to be done next for every agentic version under way and for the AT side, written by the agent from the library's current facts and saved for the pages server to show. Run it every time an agentic run completes (the last step of a phase wrap-up), after a table is saved, eBugs are filed, a QA Report is filed, a table is converted to AT or a new AT build is read, when a reader pressed 「Ask for an update」 or commented under a summary, and when the user asks to refresh, update or rewrite the dashboard summary or the next steps. Not for changing a table, a run or an eBug, and not for the Dashboard's layout.
 ---
 
-# What's next: the Dashboard's summary
+# To do: the Dashboard's summary
 
 The Dashboard's first tab tells a reader, per product and platform, what is to be done next: for every agentic
 version under way, and for the AT side. The sentences are written by an agent (Claude or Codex) and saved in the
@@ -13,7 +13,7 @@ the tab stays current: it runs at the end of the work that changes the figures.
 ## When
 
 - **Every time an agentic run completes**: the last step of a phase wrap-up (`spec-agent-v2/references/run.md`), in a
-  fresh subagent briefed "Refresh the What's next summary of <product> <platform> per the whats-next skill", which
+  fresh subagent briefed "Refresh the To do summary of <product> <platform> per the whats-next skill", which
   replies with the save line. A stopped or failed segment is no reason to skip it: the summary says where the run
   stands.
 - After the other work that changes a product's figures: a Save, a filed eBug batch, a QA Report, an AT conversion,

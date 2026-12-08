@@ -60,7 +60,7 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'mui', name: 'MUI (translation and truncation) phase', need: ['node', 'deps', 'adb', 'appium'], optional: ['ecl'] },
   { id: 'knowledge', name: 'Domain knowledge intake (domain-knowledge)', need: ['node'] },
   { id: 'at', name: 'Convert a table to AT checklist and code (at-conversion)', need: ['node', 'python'], optional: ['atCreds'] },
-  { id: 'whats-next', name: 'Refresh the Dashboard\'s What\'s next summary (whats-next)', need: ['node'] },
+  { id: 'whats-next', name: 'Refresh the Dashboard\'s To do summary (whats-next)', need: ['node'] },
   { id: 'dashboard', name: 'Dashboard and pages (Cases, Progress, Results, Coverage, Design, AT)', need: ['node', 'deps'], optional: ['ecl', 'atCreds'] },
 ];
 

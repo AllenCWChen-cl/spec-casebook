@@ -444,6 +444,9 @@ belongs to no skill.
   moved (runs, eBugs, questions, tables, AT builds, GM), not on every figure; each comment shows whether the
   summary shown was written with it in view; a reader can mark a step done or not relevant; readers' data moved out
   of git to the pages computer's state folder; comments are drawn as blocks of their own, new ones in apricot.
+- **「What's next」 renamed 「To do」 (2026-12-08).** User: find a better name for What's next / 下一步; the page should
+  tell whoever views it what tasks are to be completed and should be planned or executed now. Chosen: 「To do / 待辦事項」;
+  section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names (`whats-next`, `summary.ts`) kept.
 - **Dashboard opens on the next GM; each product and platform is its own (2026-12-07).** User, on PowerDirector iOS:
   「why is it showing all the way to 17.1.0 when the next GM is 16.8.6?」, then: 「the default rule for the dashboard
   should be showing the past ones folded, and showing the "Next GM", then only showing the others when selected via

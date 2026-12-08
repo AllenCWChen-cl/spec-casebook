@@ -45,7 +45,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Design, Figma, AT and pages | Design check: does the app match the Design, screen by screen | `figma` (conformance) | `design` |
 | Design, Figma, AT and pages | Full Design Figma data (geometry, styling, text, variables, arrows) | `figma` (source) | `figma-data` |
 | Design, Figma, AT and pages | Convert a finished table to an AT checklist (team sheet format) and pytest code | `at-conversion` | `at` |
-| Design, Figma, AT and pages | Refresh the Dashboard's 「What's next」 summary (done by itself after every completed run) | `whats-next` | `whats-next` |
+| Design, Figma, AT and pages | Refresh the Dashboard's 「To do」 summary (done by itself after every completed run) | `whats-next` | `whats-next` |
 | Design, Figma, AT and pages | Dashboard and pages: Cases, Progress, Results, Coverage, Design, AT, Settings | `node scripts/pages.ts` | `dashboard` |
 
 ## What each one needs
@@ -120,13 +120,13 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Stays yours: confirming the checklist (Confirm AT) and any export into the AT repo.
 - Say: "Convert the <feature> Android table to AT, P1."
 
-**What's next** (`whats-next`)
+**To do** (`whats-next`)
 - Bring: nothing. Access: none. It runs by itself at the end of every completed run and after a Save, a filing or an
   AT conversion; the page's 「Ask for an update」 leaves a request the next session picks up.
 - Say: "Refresh the dashboard summary."
 
 **Pages** (`node scripts/pages.ts`)
-- The Dashboard opens on 「What's next」: per product and platform, an agent's summary of what is to be done next for
+- The Dashboard opens on 「To do」: per product and platform, an agent's summary of what is to be done next for
   the versions under way and for AT, with comments from any reader.
 - The Dashboard lists every product, platform and table; each table has Cases, Progress, Results, Coverage and Design
   tabs, and its AT pages once converted. Refreshing eBug or AT figures needs the eCL token or AT credentials.

@@ -52,7 +52,7 @@ about driving the app (debug menus, tier and server switches, log lines, quirks)
   observation names an entry). It corrects contradicted entries, stamps `verified` on entries the run used and found
   true, files the parked items, and replies in at most 10 lines; the phase report quotes them.
 - **The Dashboard's summary.** The very last step of a phase wrap-up, and of a run that ends any other way (stopped,
-  blocked, out of usage), is one fresh subagent briefed "Refresh the What's next summary of <product> <platform> per
+  blocked, out of usage), is one fresh subagent briefed "Refresh the To do summary of <product> <platform> per
   the whats-next skill". It replies with the save line; the orchestrator passes it on and does not read the summary.
 
 ## Tap log and coverage proof

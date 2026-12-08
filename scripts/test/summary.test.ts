@@ -1,4 +1,4 @@
-// The Dashboard's 「What's next」 summaries (lib/summary.ts): when a saved summary counts as out of date, and what the
+// The Dashboard's 「To do」 summaries (lib/summary.ts): when a saved summary counts as out of date, and what the
 // page lists as changed since.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

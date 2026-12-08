@@ -108,6 +108,8 @@ library/*/*/*/runs/plan-server*.log
 # eBug filing staging folders are regenerated copies of the drafts' bodies and attachments (drafts_to_bodies.py)
 library/*/*/*/ebugs/*/upload/
 library/*/*/*/ebugs/*/upload_filing/
+# Test files attached to one eBug (copies of the AT material, zipped for upload) stay local
+library/*/*/*/ebugs/*/test-files-*/
 
 # Domain knowledge (user, 2026-11-03): entries are small Markdown and are committed; a source's original files (docs,
 # PDFs, exports, images) stay local like spec files, and only its source.json and extracted text are shared.

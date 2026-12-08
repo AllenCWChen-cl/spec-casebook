@@ -319,7 +319,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   *Usability and HTML standards*).
 - **One-off HTML pages (2026-11-05).** A local file, not an artifact, never on the Desktop:
   `library/<product>/<feature>/comparisons/<date>_<topic>.html` (git-ignored).
-- **「What's next」 summaries (2026-12-07).** The Dashboard's first tab shows, per product and platform, an agent's
+- **「To do」 summaries (2026-12-07).** The Dashboard's first tab shows, per product and platform, an agent's
   summary of what is to be done next for the agentic versions under way and for AT, with readers' comments. The
   `whats-next` skill rewrites it as the last step of every completed run, and after a Save, filed eBugs, a QR, an AT
   conversion or a new AT build (`node scripts/summary.ts due` lists what is due); never edit the saved file by hand;
@@ -327,9 +327,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   (`~/.spec-agent-v2/summary/`, never in git). A session that starts with summaries due says so once (Claude Code: the
   SessionStart hook in `.claude/settings.json`; Codex: run `node scripts/summary.ts due` first). Under way = before its GM with a table or at least a draft: no version
   past its GM, none with only roadmap items. Every card folds (`whats-next/SKILL.md`, `scripts/PAGES.md`).
-- **Dashboard opens on the next GM (2026-12-07).** Agentic runs and What's next show the next GM by default, past
+- **Dashboard opens on the next GM (2026-12-07).** Agentic runs and To do show the next GM by default, past
   versions folded under it on Agentic runs; later versions only from the Version menu (「Next 2 GMs」…, 「All
-  versions」); What's next always has a card for the next GM (`scripts/PAGES.md`, `whats-next/SKILL.md`).
+  versions」); To do always has a card for the next GM (`scripts/PAGES.md`, `whats-next/SKILL.md`).
 - **Each product and platform is its own (2026-12-07).** On the Dashboard, in a summary and in its versions, a product
   on one platform never takes versions, GM dates, results, bugs or answers from another platform or product
   (`scripts/PAGES.md`, `whats-next/SKILL.md`).

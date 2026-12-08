@@ -397,7 +397,7 @@ async function saveRegression(req: import('node:http').IncomingMessage, res: imp
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
-// The 「What's next」 tab (user, 2026-12-07): anyone who reached the page may comment under the summary, delete a
+// The 「To do」 tab (user, 2026-12-07): anyone who reached the page may comment under the summary, delete a
 // comment of their own browser (this computer: any) and ask for a new summary; the summary itself is written by an
 // agent with scripts/summary.ts (lib/summary.ts).
 async function summaryPost(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: 'comment' | 'ask' | 'step') {

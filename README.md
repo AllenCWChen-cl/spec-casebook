@@ -585,7 +585,7 @@ second start just prints the running server's address.
 **The Dashboard** (the first page):
 
 - Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Three tabs: **What's next** (an agent's summary, per product and platform, of what is to be done next for the
+- Three tabs: **To do** (an agent's summary, per product and platform, of what is to be done next for the
   versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
   agent, waiting for AT conversion) and **Regression (AT)** (converted, with their Jenkins results). Each product and
   platform is its own: no versions, results or answers are taken from another platform.
@@ -766,7 +766,7 @@ current list.
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance) |
 | `at-conversion` | A finished Android table → AT checklist in the team's sheet format and pytest code |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
-| `whats-next` | Refreshes the Dashboard's 「What's next」 summary after every completed run, Save, filing or AT conversion |
+| `whats-next` | Refreshes the Dashboard's 「To do」 summary after every completed run, Save, filing or AT conversion |
 | `capabilities` | `/capabilities`: what the repo can do, what each capability needs, and whether this computer is ready |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
@@ -854,7 +854,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `pages.ts [--lan] [--passcode <code>] [--idle <min>]` | The Dashboard and every table's tabs on one address |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
-| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「What's next」 summaries: which need writing, today's facts for the agent, and saving its draft |
+| `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
 | `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral; copy them to `.codex/skills/` |

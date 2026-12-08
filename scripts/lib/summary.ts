@@ -1,4 +1,4 @@
-// The Dashboard's 「What's next」 tab (user, 2026-12-07): per product and platform, a summary of what is to be done
+// The Dashboard's 「To do」 tab (user, 2026-12-07): per product and platform, a summary of what is to be done
 // next for the agentic versions still under way and for the AT side, written by an agent (Claude or Codex), with
 // comments from anyone who can open the pages.
 //

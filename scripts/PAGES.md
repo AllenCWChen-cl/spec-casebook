@@ -15,8 +15,10 @@ reduced motion, print (`page-checks.md` › *Foundations*). **Sizes from the tok
 text size is `--fs-*`, every corner `--r-*`, every transition `--dur`; a page writes none of its own, and the
 Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
 
-- **「What's next」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
-  lands: per product and platform, what is to be done next. One card per agentic version under way, then one card for the AT side, then Comments.
+- **「To do」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
+  lands: per product and platform, the tasks to plan or do now. **Named 「To do / 待辦事項」 (user, 2026-12-08)**,
+  formerly 「What's next / 下一步」; section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names
+  (`whats-next` skill, `summary.ts`, tab id `next`) unchanged. One card per agentic version under way, then one card for the AT side, then Comments.
   **Next GM by default (user, 2026-12-07):** the same Version menu as Agentic runs, alone in the toolbar: 「Next GM」
   (the default) shows the next GM's card only, which is always under way (with its roadmap items, even with no table
   yet); 「Next 2 GMs」… the cards among the roadmap's next 2… versions (offered only when it adds a card); 「All versions」
@@ -80,8 +82,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Every step with a filter and search kept in the address (`?show=F|S|N|flaky&q=`); the open [AT Found] eBugs; the
   AT code. On the Dashboard a converted table's line links 「AT results」 and its Fail figure opens the failures.
 - **The name goes home (user, 2026-12-07).** 「Spec Agent v2」 in the Dashboard's top bar is a link to where the
-  Dashboard starts: What's next, with no version filter or search, on the product and platform shown.
-- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: What's next (2026-12-07, above), then two tabs, Agentic runs (tables
+  Dashboard starts: To do, with no version filter or search, on the product and platform shown.
+- **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: To do (2026-12-07, above), then two tabs, Agentic runs (tables
   waiting for their conversion to AT) and Regression (AT) (converted), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
   PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
   never listed together), one toolbar (Version, Sort, Search), then per product and app version
