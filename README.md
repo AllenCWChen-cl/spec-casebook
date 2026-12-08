@@ -672,6 +672,7 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
         ├── profile/          # The product's own rules (preferences.md, <skill>.md, <skill>.<platform>.md;
         │                     #   at/<platform>/ = its AT reference, scripts/at-reference.ts)
         ├── releases.json     # GM dates and roadmap items (from Kanban, never hand-edited)
+        ├── skipped.json      # Roadmap items skipped per platform: no table, tested and filed by hand (skip.ts)
         ├── knowledge/        # Facts true of every feature of the product (KP-…)
         └── <feature>/        # One folder per feature (below)
 ```
@@ -881,6 +882,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `pages.ts [--lan] [--passcode <code>] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
+| `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |

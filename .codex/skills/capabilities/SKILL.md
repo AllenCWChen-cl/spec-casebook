@@ -57,7 +57,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Knowledge, rules and upkeep | Read the knowledge that applies to a feature; check it; see what is parked | `scripts/knowledge.ts` | `knowledge` |
 | Knowledge, rules and upkeep | Add or change a standing rule; a product's own rules; add a product | `AGENTS.md`, `preferences/`, `library/<product>/profile/` | `rules` |
 | Knowledge, rules and upkeep | This computer's and this browser's settings (seat size, appearance, language, name) | Settings page, `scripts/settings.ts` | `dashboard` |
-| Knowledge, rules and upkeep | Refresh the roadmap (GM dates, versions) and a product's entry points from the team's sheets | `scripts/roadmap.ts`, `scripts/entry-points.ts` | `roadmap` |
+| Knowledge, rules and upkeep | Refresh the roadmap (GM dates, versions) and a product's entry points from the team's sheets | `scripts/roadmap.ts`, `scripts/entry-points.ts`, `scripts/skip.ts` | `roadmap` |
 | Knowledge, rules and upkeep | See every table and open draft; export a table to Excel / HTML | `scripts/status.ts`, `scripts/export.ts` | `table` |
 | Knowledge, rules and upkeep | Disk used by run folders and safe clean-ups; what stays local | `scripts/runs-storage.ts` | `upkeep` |
 | Knowledge, rules and upkeep | Check before a commit or push; keep skills and pages to their rules | `scripts/pr-check.ts`, `skill-lint.ts`, `page-lint.ts`, `npm test` | `upkeep` |
@@ -197,11 +197,14 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   `profile/` folder; then its first feature (README › *Adding a product*).
 - Stays yours: what the rule is. Say: "From now on, <rule>." or "Add <product> as a product."
 
-**Roadmap and entry points** (`scripts/roadmap.ts`, `scripts/entry-points.ts`)
+**Roadmap and entry points** (`scripts/roadmap.ts`, `scripts/entry-points.ts`, `scripts/skip.ts`)
 - GM dates, versions and roadmap items come from the team's Kanban sheet; the pages server re-reads it every 6 hours.
   `node scripts/roadmap.ts all fetch` reads it now (`--dry-run` previews). A product's toolbar entry points:
   `node scripts/entry-points.ts <product> fetch`. Access: none (public sheet exports). Never edited by hand.
-- Say: "Refresh the roadmap."
+- A roadmap item that gets no table (tested by hand, filed by hand) is marked skipped so the Dashboard lists it apart
+  and To do leaves it out: 「Skip」 on Agentic runs (this computer), or `node scripts/skip.ts <product> <platform>
+  "<item title>" [--note "<why>"]` (`--off` undoes it; no arguments lists them). Stays yours: which items to skip.
+- Say: "Refresh the roadmap.", "Skip <roadmap item> on <platform>: we test it by hand."
 
 **Tables at a glance, and exports** (`scripts/status.ts`, `scripts/export.ts`)
 - `node scripts/status.ts` lists every approved table and open draft; `node scripts/export.ts <product>/<feature>

@@ -133,7 +133,8 @@ h2 .fold:hover, h3 .fold:hover { background: var(--hover) }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .card { position: relative }
 .sec .meta .badge { vertical-align: 1px }
-.feat.road .name > b { font-weight: 500; color: var(--ink) } 
+.feat.road .name > b { font-weight: 500; color: var(--ink) } .feat.road.skip .name > b { color: var(--muted) }
+.roadsub { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px }
 .feat.empty { color: var(--muted) }
 .feat.suite .name > b { font-weight: 600 } .feat.suite { background: var(--bg) } /* the product's own suite: set apart from the features under it */
 .card { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--panel); box-shadow: 0 1px 0 rgba(0, 0, 0, .03); overflow: hidden }
@@ -526,10 +527,16 @@ function refreshHtml(list) {
 const nFeat = n => tx(`${n} feature${n === 1 ? '' : 's'}`, `${n} 個功能`);
 // a .cb-meta line led by a badge: no dot after the badge (page-shared.css.tpl)
 const metaLine = (badge, facts, tag = 'small', cls = '') => `<${tag} class="cb-meta${cls ? ` ${cls}` : ''}">${badge ? `<span class="cb-nodot">${badge}</span>` : ''}${facts.filter(Boolean).map((f, i) => `<span${badge && !i ? ' class="cb-nodot"' : ''}>${f}</span>`).join('')}</${tag}>`;
-const itemLine = it => `<div class="feat road"><div class="name"><b>${cbEsc(it.title)}</b>${metaLine(`<span class="badge">${tx('No table yet', '尚無表格')}</span>`, [tx('Roadmap', '路線圖'), /^\d+$/.test(it.priority ?? '') ? `P${cbEsc(it.priority)}` : '', cbEsc(it.category)])}</div>${line(Array(COLS().length).fill(dash))}</div>`;
-const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, items, folded } = g, suites = g.suites ?? [];
+// A roadmap item the team skips (user, 2026-12-08; lib/skipped.ts): no table and no cases, tested by hand and filed by
+// hand. 「Skip」 on an item with no table (this computer only) asks for the reason, moves the item under the others of its
+// version as 「Skipped」 and takes it out of the To do figures; 「List again」 undoes it. Each platform is its own.
+const skipBtn = (it, on) => D.local ? `<button type="button" class="atb undo" data-skip="${on ? 1 : 0}" data-title="${cbEsc(it.title)}" data-note="${cbEsc(it.skip?.note ?? '')}" title="${cbEsc(on ? tx('No table for this item: it is tested by hand and its bugs are filed by hand. It leaves the To do summary.', '此項目不建立表格：手動測試、手動開單，並從待辦事項摘要中移除。') : tx('List this item again as waiting for a table', '重新列為待建立表格'))}">${on ? tx('Skip', '略過') : tx('List again', '重新列入')}</button>` : '';
+const itemLine = it => { const sk = it.skip, facts = [tx('Roadmap', '路線圖'), /^\d+$/.test(it.priority ?? '') ? `P${cbEsc(it.priority)}` : '', cbEsc(it.category)];
+  const sub = sk ? metaLine(`<span class="badge">${tx('Skipped', '略過')}</span>`, [tx('Tested by hand', '手動測試'), ...facts, tx(`since ${md(sk.since)}`, `${md(sk.since)} 起`), cbEsc(sk.note ?? '')]) : metaLine(`<span class="badge">${tx('No table yet', '尚無表格')}</span>`, facts);
+  return `<div class="feat road${sk ? ' skip' : ''}"><div class="name"><b>${cbEsc(it.title)}</b><div class="roadsub">${sub}${skipBtn(it, !sk)}</div></div>${line(Array(COLS().length).fill(dash))}</div>`; };
+const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, folded } = g, suites = g.suites ?? [], skipped = g.items.filter(it => it.skip), items = g.items.filter(it => !it.skip);
   const stageTag = stage === 'next' ? `<span class="badge go">${tx('Next GM', '下一個 GM')}</span>` : stage === 'just' ? `<span class="badge go">${tx('Latest GM', '最近 GM')}</span>` : stage === 'past' ? `<span class="badge">${tx('GM passed', '已過 GM')}</span>` : '';
-  const held = [g.core ? tx('SFT results', 'SFT 結果') : '', g.core ? tx('in no version', '不屬任何版本') : '', list.length ? nFeat(list.length) : '', items.length ? tx(`${items.length} roadmap item${items.length === 1 ? '' : 's'} without a table`, `${items.length} 個路線圖項目尚無表格`) : ''].filter(Boolean);
+  const held = [g.core ? tx('SFT results', 'SFT 結果') : '', g.core ? tx('in no version', '不屬任何版本') : '', list.length ? nFeat(list.length) : '', items.length ? tx(`${items.length} roadmap item${items.length === 1 ? '' : 's'} without a table`, `${items.length} 個路線圖項目尚無表格`) : '', skipped.length ? tx(`${skipped.length} skipped`, `${skipped.length} 個略過`) : ''].filter(Boolean);
   const facts = [...held, gm];
   const head = `<div class="sec"><h2><button type="button" class="fold" data-fold="${cbEsc(key)}" aria-expanded="${!folded}" aria-controls="v-${cbEsc(key)}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>${cbEsc(title)}</button></h2>${metaLine(stageTag, facts, 'span', 'meta')}${gauge}</div>`;
   const AT = VIEW.tab === 'at';
@@ -540,8 +547,8 @@ const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, items,
   const tbl = rows => `<div class="tbl" aria-label="${cbEsc(title)}">${rows}</div>`, hdRow = cls => `<div class="feat hd${cls}"><div class="name">${tx('Feature', '功能')}</div>${headLine()}</div>`;
   if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(x => suiteRow(x)).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
   const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : featHref(root, s)}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(p.latest, p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
-  const none = !list.length && !items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
-  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
+  const none = !list.length && !g.items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
+  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${skipped.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
 function tableRoles(root) {
   for (const t of root.querySelectorAll('.tbl')) { t.setAttribute('role', 'table');
     for (const r of t.querySelectorAll(':scope > .feat')) { const hd = r.classList.contains('hd'); r.setAttribute('role', 'row');
@@ -838,7 +845,11 @@ function render() {
   const gmHtml = v => { const gm = relOf(v)?.gm; return gm ? `<span title="${cbEsc(tx('GM date on the Kanban roadmap', 'Kanban 路線圖上的 GM 日期'))}">GM <b>${cbEsc(gm)}</b></span>` : ''; };
   // the next version's roadmap items that no table's release.json covers (a search matches their titles too)
   const covered = new Set(platted.flatMap(x => x.p.items ?? []).map(t => t.trim().toLowerCase()));
-  const itemsOf = v => (v === next || pick?.includes(v)) && VIEW.tab === 'runs' ? (relOf(v)?.items ?? []).filter(it => !covered.has(it.title.trim().toLowerCase()) && (!q || it.title.toLowerCase().includes(q))) : [];
+  // those the team skips (lib/skipped.ts) are listed last, as 「Skipped」; a title the sheet lengthened still matches
+  const itemKey = t => t.replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const skips = (D.products.find(p => p.id === VIEW.prod)?.skipped ?? {})[VIEW.plat] ?? [];
+  const skipOf = t => { const x = itemKey(t); return skips.find(k => { const y = itemKey(k.title); return x === y || (Math.min(x.length, y.length) >= 12 && (x.startsWith(y) || y.startsWith(x))); }) ?? null; };
+  const itemsOf = v => (v === next || pick?.includes(v)) && VIEW.tab === 'runs' ? (relOf(v)?.items ?? []).filter(it => !covered.has(it.title.trim().toLowerCase()) && (!q || it.title.toLowerCase().includes(q))).map(it => ({ ...it, skip: skipOf(it.title) })) : [];
   // shown: the next N GMs (the default: the next one) with the versions past their GM and 「Not tested yet」 under
   // them, every version, or the one chosen; a search looks in every version, whatever the menu shows
   const showVers = pick ? [...new Set([...pick, ...vers.filter(v => q || stageOf(v) === 'past' || v === 'none')])].sort(byVer) : vers.filter(v => !one || v === one);
@@ -941,6 +952,23 @@ $('list').addEventListener('change', async e => {
     toast(moved ? cbEsc(now === 'at' ? tx(`${t} moved to Regression (AT).`, `${t} 已移到「回歸測試（AT）」。`) : tx(`${t} moved back to Agentic runs (${AT_NAMES()[now]}).`, `${t} 已移回「Agent 執行」（${AT_NAMES()[now]}）。`))
       : cbEsc(tx(`${t}: ${AT_NAMES()[now]}.`, `${t}：${AT_NAMES()[now]}。`)), () => setAt(f, p, was));
   } catch (err) { sel.disabled = false; sel.value = was; alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); }
+});
+// 「Skip」 and 「List again」 on a roadmap item with no table (this computer only): asks why (optional; Cancel leaves it),
+// saves through the pages server, redraws from its answer and offers an Undo
+async function setSkip(product, platform, title, on, note) {
+  const r = await fetch('/skipped', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product, platform, title, on, note: note ?? '' }) }), j = await r.json();
+  if (!r.ok) throw new Error(j.error ?? r.status);
+  D = j; render();
+}
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('[data-skip]'); if (!b) return;
+  const on = b.dataset.skip === '1', title = b.dataset.title, prod = VIEW.prod, plat = VIEW.plat;
+  let note = b.dataset.note;
+  if (on) { note = prompt(tx(`Skip 「${title}」 on ${platName(plat)}: no table and no cases, tested by hand and filed by hand, left out of To do.\n\nWhy? (optional)`, `在 ${platName(plat)} 略過「${title}」：不建立表格與案例，手動測試、手動開單，不列入待辦事項。\n\n原因？（可不填）`), ''); if (note === null) return; }
+  b.disabled = true;
+  try { await setSkip(prod, plat, title, on, note);
+    toast(cbEsc(on ? tx(`Skipped: ${title}`, `已略過：${title}`) : tx(`Listed again: ${title}`, `已重新列入：${title}`)), () => setSkip(prod, plat, title, !on, note)); }
+  catch (err) { b.disabled = false; alert(tx(`Not saved: ${err.message}`, `未儲存：${err.message}`)); }
 });
 // 「Link Jenkins job」 (this computer only): the job's URL, then its latest build is read at once
 $('list').addEventListener('click', async e => {

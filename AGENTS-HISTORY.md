@@ -458,3 +458,9 @@ belongs to no skill.
   runs and suggested carrying Android's answers over. The summary facts now always hold the next GM (a card even with
   no table), cards run by GM date, and the whats-next skill forbids citing another platform. Replaces the 2026-12-02
   「All versions」 default and the rule that 「Next GM」 is never offered.
+- **Skipped roadmap items (2026-12-08).** User: 「for the dashboard I'll need a way to mark a feature to be "skipped",
+  meaning that it won't have any cases and is small enough or have other reasons to be tested by hand and filed by
+  hand so that these kind of features are not included in the todo summary and pollute the results」. A feature with
+  no cases is, on the Dashboard, a roadmap item with no table (agent's reading), so the mark is on roadmap items:
+  `library/<product>/skipped.json` per platform, 「Skip」 on Agentic runs or `scripts/skip.ts`; the To do facts leave
+  skipped items out of `uncovered_items`.

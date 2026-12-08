@@ -263,3 +263,14 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Superseded), a long body folded, the open inbox items on top. Filters: Product, Platform, Kind (Knowledge only) and
   a search that marks its hits; a box the reader opened stays open across a redraw. Rule and knowledge texts stay
   as recorded (English); the page's own words are in both languages.
+- **Skipped roadmap items (user, 2026-12-08).** A roadmap item with no table that the team will not give cases
+  (small enough, or another reason, to be tested by hand and filed by hand) is marked skipped, per product and
+  platform: 「Skip」 beside its 「No table yet」 line on Agentic runs (this computer only; it asks for the reason,
+  optional, and offers an Undo) or `node scripts/skip.ts <product> <platform> "<item title>" [--note "<why>"]`
+  (`--off` lists it again). The mark is `library/<product>/skipped.json`, committed (`lib/skipped.ts`); it follows the
+  item by its title whatever version the roadmap moves it to, and each platform is its own. On Agentic runs a skipped
+  item sits under its version's other items, muted, as 「Skipped · Tested by hand · since 12-08 · <reason>」 with
+  「List again」, and the version's heading counts it apart (「3 roadmap items without a table · 2 skipped」). **To do
+  leaves it out:** it is not in a card's 「Roadmap items without a table」 figure nor in the facts' `uncovered_items`
+  (`skipped_items` names them, so the writer knows not to write a step for them), and marking one makes a summary
+  that counted it out of date (「1 roadmap item marked skipped」).

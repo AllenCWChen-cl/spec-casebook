@@ -59,7 +59,7 @@ them all):
 | Any Figma read, the control and arrow inventory, and the design check | `preferences/figma.md` (19 rules) |
 | Planning or running any segment on a phone, a recheck, or a phase wrap-up | `preferences/runs.md` (14 rules) |
 | Verifying bugs on a TR or writing a QA Report | `preferences/qa-reports.md` (8 rules) |
-| Making or changing any HTML page, the Dashboard, the To do summaries or the roadmap | `preferences/pages.md` (12 rules) |
+| Making or changing any HTML page, the Dashboard, the To do summaries or the roadmap | `preferences/pages.md` (13 rules) |
 | Converting a table to AT or reading an AT repo | `preferences/at.md` (4 rules) |
 
 Add a new standing preference dated, in one line, and put the full rule in the skill or reference file that applies it:

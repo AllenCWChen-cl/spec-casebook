@@ -39,6 +39,7 @@ import { housekeeping } from './lib/housekeeping.ts';
 import { LIBRARY, PLATFORMS, PLATFORM_RE, arg, platformName, twinPlatform, assertIds, atDir, readManifest, tableDir } from './lib/library.ts';
 import { isLocal } from './lib/local.ts';
 import { readRegression, setRegression } from './lib/regression.ts';
+import { setSkipped } from './lib/skipped.ts';
 import { readRecords } from './lib/csv.ts';
 import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource, type AtResult, type AtTests } from './lib/at-results.ts';
 import { className } from './lib/at-convert.ts';
@@ -397,6 +398,18 @@ async function saveRegression(req: import('node:http').IncomingMessage, res: imp
     json(200, boardsData(true));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
+// 「Skip」 on a roadmap item with no table (user, 2026-12-08): the feature gets no cases, it is tested and filed by
+// hand, and the To do summaries leave it out (lib/skipped.ts). From this computer only, like the AT mark.
+async function saveSkipped(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const json = (status: number, body: unknown) => { res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(body)); };
+  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can mark a roadmap item as skipped.' }); return; }
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
+  try {
+    const body = JSON.parse(raw);
+    setSkipped(String(body.product ?? ''), String(body.platform ?? ''), String(body.title ?? ''), !!body.on, { note: String(body.note ?? '') });
+    json(200, boardsData(true));
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
 
 // The 「To do」 tab (user, 2026-12-07): anyone who reached the page may comment under the summary, delete a
 // comment of their own browser (this computer: any) and ask for a new summary; the summary itself is written by an
@@ -556,6 +569,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (url === '/' || url.startsWith('/?')) { sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, boardsPage(isLocal(req.socket.remoteAddress))); return; }
   if (url === '/boards.json') { sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(boardsData(isLocal(req.socket.remoteAddress)))); return; }
   if (url === '/regression' && req.method === 'POST') { await saveRegression(req, res); return; }
+  if (url === '/skipped' && req.method === 'POST') { await saveSkipped(req, res); return; }
   if (url === '/ebugs/refresh' && req.method === 'POST') { await refreshEbugs(req, res); return; }
   if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }
   if (url === '/summary/comment' && req.method === 'POST') { await summaryPost(req, res, 'comment'); return; }

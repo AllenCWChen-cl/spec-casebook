@@ -49,6 +49,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **Roadmap from Kanban (2026-12-02).** GM dates, roadmap items and versions come from the Kanban sheet (the pages
   server every 6 hours, or `node scripts/roadmap.ts all fetch`); never hand-edit `releases.json`; fix a feature's
   `release.json` only where the script reports an item it cannot match (`scripts/PAGES.md`).
+- **Skipped roadmap items (2026-12-08).** A roadmap item that gets no table and no cases (tested by hand, filed by
+  hand) is marked skipped per product and platform, on Agentic runs (「Skip」, this computer only) or with
+  `node scripts/skip.ts`; it is listed apart under its version and left out of To do: no figure counts it and no
+  summary writes a step for it (`scripts/PAGES.md`, `lib/skipped.ts`, `whats-next/SKILL.md`).
 - **Rules and knowledge page (2026-12-08).** Settings › Rules and knowledge (`/settings/rules/`) shows the rules for
   every session, the preferences by kind of work, each product's rules, which files each skill reads per platform,
   and every knowledge entry with filters by product, platform and kind; it reads the repo and changes nothing

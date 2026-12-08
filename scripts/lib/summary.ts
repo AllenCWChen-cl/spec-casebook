@@ -21,6 +21,7 @@ import { listBoards } from './boards.ts';
 import { atReading } from './at-results.ts';
 import { taipeiToday } from './regression.ts';
 import { STATE_HOME } from './legacy-names.ts';
+import { skipOf, type Skip } from './skipped.ts';
 
 export type T = { en: string; zh: string };
 export const WHO = ['QA', 'Agent', 'PM', 'RD', 'Design'] as const;
@@ -49,7 +50,9 @@ export type TableFacts = {
   bugs: Pair; design_bugs: Pair; mui_bugs: Pair; mui: 'due' | 'run' | 'none'; design: 'due' | 'none' | { screens: number; differs: number; unreviewed: number };
   at: 'waiting' | 'to-confirm' | 'not-capable'; blocked_why: { n: number; why: string }[];
 };
-export type VersionFacts = { version: string; gm: string; stage: 'next' | 'later' | 'past' | 'none'; ongoing: boolean; days_to_gm?: number; uncovered_items: string[]; tables: TableFacts[] };
+export type VersionFacts = { version: string; gm: string; stage: 'next' | 'later' | 'past' | 'none'; ongoing: boolean; days_to_gm?: number; uncovered_items: string[];
+  /** roadmap items with no table that the team skips: tested by hand, filed by hand (lib/skipped.ts). Not work for the agent, never in `uncovered_items`. */
+  skipped_items?: string[]; tables: TableFacts[] };
 export type AtTableFacts = {
   feature: string; title: string; version: string; state: 'in-at' | 'to-confirm'; linked: boolean; error: string;
   build: number; build_on: string; tests: number; pass: number; fail: number; skip: number; bugs_open: number;
@@ -116,14 +119,17 @@ export function summaryFacts(product: string, platform: string, products: any[] 
   // roadmap items but no table or draft is not being prepared yet (no cases, usually no build): neither is summarised.
   // Upcoming versions run by their GM date (the next first), then those the roadmap does not date.
   const covered = new Set(tables.flatMap(x => x.p.items ?? []).map((t: string) => t.trim().toLowerCase()));
+  const skips: Skip[] = pr.skipped?.[platform] ?? [];
   // The next GM is always listed (user, 2026-12-07): the Dashboard opens on it, so it gets a card with its roadmap items
   // even before it has a table. Each product and platform is its own: only this platform's roadmap and tables count.
   const vers = [...new Set([...(next ? [next] : []), ...[...agentic, ...drafted].map(vOf)])].filter(v => stageOf(v) !== 'past');
   const RANK = { next: 0, later: 1, past: 2, none: 3 };
   const versions = vers.map((version): VersionFacts => {
     const stage = stageOf(version), list = agentic.filter(x => vOf(x) === version).map(tableFacts).sort((a, b) => a.title.localeCompare(b.title));
-    const gm = relOf(version)?.gm ?? '', uncovered = stage === 'next' || stage === 'later' ? (relOf(version)?.items ?? []).filter((it: any) => !covered.has(String(it.title).trim().toLowerCase())).map((it: any) => String(it.title)) : [];
-    return { version, gm, stage, ongoing: true, ...(gm && gm >= today ? { days_to_gm: Math.round((Date.parse(gm) - Date.parse(today)) / 86_400_000) } : {}), uncovered_items: uncovered, tables: list };
+    const gm = relOf(version)?.gm ?? '', noTable: string[] = stage === 'next' || stage === 'later' ? (relOf(version)?.items ?? []).filter((it: any) => !covered.has(String(it.title).trim().toLowerCase())).map((it: any) => String(it.title)) : [];
+    // skipped items (user, 2026-12-08): no table by decision, tested and filed by hand; kept out of the items to cover
+    const uncovered = noTable.filter(t => !skipOf(skips, t)), skipped = noTable.filter(t => skipOf(skips, t));
+    return { version, gm, stage, ongoing: true, ...(gm && gm >= today ? { days_to_gm: Math.round((Date.parse(gm) - Date.parse(today)) / 86_400_000) } : {}), uncovered_items: uncovered, ...(skipped.length ? { skipped_items: skipped } : {}), tables: list };
   }).sort((a, b) => RANK[a.stage] - RANK[b.stage] || (a.stage === 'past' || a.stage === 'none' ? verKey(b.version).localeCompare(verKey(a.version)) : (a.gm || '9999').localeCompare(b.gm || '9999') || verKey(a.version).localeCompare(verKey(b.version))));
   // a feature with only a draft (never saved) waits for its review: listed with its version as a table of 0 cases
   for (const x of drafted) versions.find(g => g.version === vOf(x))?.tables.push({ ...tableFacts(x), cases: 0, not_run: 0 });
@@ -182,7 +188,10 @@ export function changesSince(was: Facts, now: Facts): T[] {
     if (!o) say(`${v.version} is new on the list`, `${v.version} 新列入`);
     else { if (o.stage !== v.stage) say(`${v.version} is now ${v.stage === 'past' ? 'past its GM' : v.stage === 'next' ? 'the next GM' : v.stage}`, `${v.version} 現為${v.stage === 'past' ? '已過 GM' : v.stage === 'next' ? '下一個 GM' : v.stage}`);
       if (o.gm !== v.gm) say(`${v.version} GM moved ${o.gm || '–'} → ${v.gm || '–'}`, `${v.version} GM 由 ${o.gm || '–'} 改為 ${v.gm || '–'}`);
-      const d = v.uncovered_items.length - o.uncovered_items.length; if (d) say(`${v.version}: ${Math.abs(d)} ${d > 0 ? 'more' : 'fewer'} roadmap ${Math.abs(d) === 1 ? 'item' : 'items'} without a table`, `${v.version}：尚無表格的路線圖項目${d > 0 ? '增加' : '減少'} ${Math.abs(d)} 項`); } }
+      // an item marked skipped leaves the items without a table: said as what it is, not as one fewer to cover
+      const sk = (v.skipped_items?.length ?? 0) - (o.skipped_items?.length ?? 0);
+      if (sk) say(`${v.version}: ${Math.abs(sk)} roadmap ${Math.abs(sk) === 1 ? 'item' : 'items'} ${sk > 0 ? 'marked skipped (tested by hand)' : 'no longer skipped'}`, `${v.version}：${Math.abs(sk)} 個路線圖項目${sk > 0 ? '標為略過（手動測試）' : '不再略過'}`);
+      const d = v.uncovered_items.length - o.uncovered_items.length + sk; if (d) say(`${v.version}: ${Math.abs(d)} ${d > 0 ? 'more' : 'fewer'} roadmap ${Math.abs(d) === 1 ? 'item' : 'items'} without a table`, `${v.version}：尚無表格的路線圖項目${d > 0 ? '增加' : '減少'} ${Math.abs(d)} 項`); } }
   for (const [id, { v, t }] of b) { const o = a.get(id);
     if (!o) { say(`${t.title}: new table under ${v.version}`, `${t.title}：${v.version} 的新表格`); continue; }
     const bits: [string, string][] = [], n = (k: 'cases' | 'ran' | 'pass' | 'fail' | 'blocked' | 'drafts' | 'questions_open' | 'answers_to_apply', en: string, zh: string) => { if (o.t[k] !== t[k]) bits.push([`${en} ${o.t[k]} → ${t[k]}`, `${zh} ${o.t[k]} → ${t[k]}`]); };

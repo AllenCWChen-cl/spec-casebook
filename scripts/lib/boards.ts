@@ -3,6 +3,7 @@
 import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { readRecords } from './csv.ts';
+import { readSkipped } from './skipped.ts';
 import { LIBRARY, PLATFORMS, atDir, draftsDir, listFeatures, readManifest, tableDir } from './library.ts';
 import { parseQuestions, readAnswers, readSettled } from './questions.ts';
 import { bugStatus, isOpenStatus } from './ebug-status.ts';
@@ -312,10 +313,10 @@ function atOf(feature: string, platform: string) {
 }
 
 export function listBoards() {
-  const products = new Map<string, { id: string; name: string; releases: unknown[]; roadmap: unknown; at_suites: unknown[]; features: unknown[] }>();
+  const products = new Map<string, { id: string; name: string; releases: unknown[]; skipped: unknown; roadmap: unknown; at_suites: unknown[]; features: unknown[] }>();
   for (const id of listFeatures()) {
     const product = id.split('/')[0];
-    if (!products.has(product)) products.set(product, { id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), roadmap: roadmapInfo(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] });
+    if (!products.has(product)) products.set(product, { id: product, name: json(join(LIBRARY, product, 'product.json'))?.name ?? NAMES[product] ?? product, releases: releases(product), skipped: readSkipped(product), roadmap: roadmapInfo(product), at_suites: PLATFORMS.flatMap(pl => readSuites(product, pl).map(x => suiteOf(product, pl, x))), features: [] });
     let title = '';
     // a table being saved right now (a half-written file) sits out this view; the rest of the list still shows
     const platforms = PLATFORMS.filter(p => existsSync(tableDir(id, p))).flatMap(platform => { try {

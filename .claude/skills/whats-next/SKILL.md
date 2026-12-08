@@ -38,6 +38,9 @@ alone, so it needs an entry even with no table (what is due before its GM, its r
 ask). Two kinds are left out, by the facts themselves:
 
 - a version past its GM: it is done as far as this tab goes, whatever its tables still hold;
+- a roadmap item marked skipped (`skipped_items` of a version; `scripts/skip.ts`, or 「Skip」 on Agentic runs): the
+  team gives it no table and no cases, and tests it and files its bugs by hand. It is not in the items no table
+  covers. Never write a step for it, count it, or name it in a status;
 - a later version with roadmap items but no table and no draft: nothing is being prepared for it yet (no cases,
   usually no build). A feature being prepared has at least a draft.
 
@@ -55,7 +58,7 @@ whatever version they belong to.
 1. `node scripts/summary.ts <product> <platform> facts` prints a `fingerprint` of today's facts (copy it into the
    draft as `"written_from"`) and three things:
    - `facts`: today's state. `versions`, only those under way (each with `stage`: `next` = the next GM, `later`, or
-     `none` = not on the roadmap; the days to its GM; roadmap items no table covers; and its tables not yet converted to AT, each with cases, results,
+     `none` = not on the roadmap; the days to its GM; roadmap items no table covers (`uncovered_items`; those marked skipped are apart in `skipped_items` and are nobody's step); and its tables not yet converted to AT, each with cases, results,
      open eBugs, open PM questions, drafts, answers to apply, whether MUI or the design check is due, its AT state and
      why its cases are blocked) and `at` (converted tables with their latest build and failed tests, the product's
      own suite, and `candidates`: tables fully run and ready for their conversion).
