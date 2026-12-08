@@ -1,6 +1,6 @@
 # Spec Agent v2 eBug rules — shared by ebug-draft-generator and ebug-tr-filer
 
-Both eBug skills read this file before drafting or filing. Rule numbers are cited elsewhere (AGENTS.md: "rule 5 of the eBug overlays"); keep them stable.
+Both eBug skills read this file before drafting or filing. Rule numbers are cited elsewhere (`preferences/ebugs.md`, AGENTS.md: "rule 5 of the eBug overlays"); keep them stable.
 
 ## Reviewer rules (user, 2026-10-21, from the eBug reviewers) — every entry, every batch
 
@@ -44,7 +44,7 @@ Both eBug skills read this file before drafting or filing. Rule numbers are cite
    the review page adds the tag. `check_ebug_format.py` fails `[AIAgent][UX]` owned by anyone but PM. This supersedes
    the 2026-10-20 rule "a UX problem goes to PM (BugBelong PM)" for RD-owned findings.
    **To revert** (back to `[AIAgent][UX]` with BugBelong PM): delete this rule 5 from this file (`.claude` and
-   `.codex` copies), restore the 2026-10-20 wording of *eBug owner and type* in `AGENTS.md` (kept in
+   `.codex` copies), restore the 2026-10-20 wording of *eBug owner and type* in `preferences/ebugs.md` (kept in
    `AGENTS-HISTORY.md` under "Revert"), drop the UX line in the spec agent v2 skill's *eBug drafts and review page* step 1, and run
    `check_ebug_format.py --allow-agent-ux` and `ALLOW_AGENT_UX=1 verify_ebug_drafts.py`.
 6. **No comments on existing tickets (user, 2026-10-21, until the user lifts it; a QR's own evidence files may be

@@ -5,6 +5,9 @@ description: Figma work for a product feature, on its own or beside spec-agent-v
 
 # Figma
 
+**Before starting (2026-12-08).** Team preferences: `preferences/figma.md` (repo root; read it first).
+Knowledge is read before a design check and new facts are parked (*Domain knowledge*, below).
+
 Two branches over one read of the Design file. Read the reference the task needs.
 
 | Branch | Read | For | Main command |
@@ -61,7 +64,7 @@ Commit what each step writes (the tables above and in each reference say what).
   a design pass walks them. A first run needs the product's app ids (`library/<product>/product.json`, README ›
   Adding a product) and the phone setup in the README.
 - **When both exist**, a Design screen only the Design's arrows reach is a **gap** in the spec agent v2 table, fixed by the
-  analysis (AGENTS.md *What the repo is for*); the design check never writes rows. Never edit `cases.csv`,
+  analysis (`preferences/analysis.md` *What the repo is for*); the design check never writes rows. Never edit `cases.csv`,
   `requirements.md` or the inventory from here.
 
 ## Domain knowledge
@@ -78,7 +81,7 @@ in the inbox (spec-agent-v2 `run.md`, *Knowledge during a run*).
 1. **Design Figma links only** (user, 2026-10-30). The file is `files.design` (`fileKey`, `page`) in the spec set's
    `extracted/figma-frames.json`, read through `figma-design`; `figma-source.ts` refuses any other role. PM and MX
    Figma files keep spec-agent-v2's inventory reads.
-2. Follow AGENTS.md › *Figma access*: `whoami` on `figma-design` first, never switch accounts by hand, never use a
+2. Follow `preferences/figma.md` › *Figma access*: `whoami` on `figma-design` first, never switch accounts by hand, never use a
    claude.ai Figma connector. Without the sign-in, say so and stop the source branch; conformance still runs on the
    committed read.
 3. Quota is small. The default route (REST + one `use_figma` call) costs 2–3 REST calls and 1 MCP call per read; on

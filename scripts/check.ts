@@ -16,7 +16,7 @@ import { CHANGES, COLUMNS, ROOT, arg, assertIds, draftsDir, featureDir, readMani
 import { parseCsv } from './lib/csv.ts';
 import { parseQuestions, readAnswers, readSettled } from './lib/questions.ts';
 import { linkBlocks } from './lib/links.ts';
-import { lintRegressions, skillDiffs } from './lib/skills.ts';
+import { lintRegressions, skillDiffs, platformRegressions } from './lib/skills.ts';
 import { KB_ID, applicable, knowledgeHash, loadKnowledge } from './lib/knowledge.ts';
 
 const [feature, platform] = process.argv.slice(2);
@@ -347,6 +347,9 @@ const skillDrift = skillDiffs();
 if (skillDrift.length) warnings.push(`.codex/skills differs from .claude/skills (${skillDrift.length} file(s), e.g. ${skillDrift[0]}): run node scripts/sync-skills.ts`);
 // Product-neutral skills (user, 2026-12-01): a skill file gained product, feature or ticket mentions
 const skillSpecific = lintRegressions();
+// Platform-neutral shared references (user, 2026-12-08): a shared skill file gained one platform's tooling
+const skillPlatform = platformRegressions();
+if (skillPlatform.length) warnings.push(`${skillPlatform.length} shared skill file(s) hold more of one platform's tooling than their baseline (e.g. ${skillPlatform[0].file}): move it to the skill's -ios.md / -android.md file (node scripts/skill-lint.ts)`);
 if (skillSpecific.length) warnings.push(`${skillSpecific.length} skill file(s) name a product, feature or ticket beyond their baseline (e.g. ${skillSpecific[0].file}): move it to library/<product>/profile/ (node scripts/skill-lint.ts)`);
 
 console.log(JSON.stringify({ table: csv, rows: rows.length, errors, warnings }, null, 2));

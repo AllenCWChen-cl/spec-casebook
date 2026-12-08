@@ -46,7 +46,7 @@ colour, wrapping), `cosmetic`. In the full check (the default since 2026-11-19) 
 like any other, with the severities of the table in §3 (`copy` major, minor when one text holds the other or only a
 number's format differs; `position` minor); only a run checked `--standard` leaves wording and a text's own place out
 (user, 2026-11-06). The frame is the spec under the spec agent v2's rules: a dated frame older than the newest PM file loses to it,
-a superseded frame is not the spec, and a conflict is a question (AGENTS.md *Design vs PM*).
+a superseded frame is not the spec, and a conflict is a question (`preferences/analysis.md` *Design vs PM*).
 
 ## 5. Decisions and eBugs
 

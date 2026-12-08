@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PhDM Roadmap",
- "read": "2026-12-04",
+ "read": "2026-12-08",
  "releases": [
   {
    "platform": "android",
@@ -525,16 +525,6 @@
    "items": [
     {
      "priority": "1",
-     "category": "Photo",
-     "title": "Batch Editing Phase 2: support Text, Filter, Backgound, Stickers"
-    },
-    {
-     "priority": "1",
-     "category": "Photo",
-     "title": "Swipe Collage: support Custom & Cutout when adding image"
-    },
-    {
-     "priority": "1",
      "category": "GAI",
      "title": "AI Edit Agent (Edit by Chat) Phase 3: guide users to native feature room"
     },
@@ -542,6 +532,11 @@
      "priority": "1",
      "category": "GAI",
      "title": "AI Creative Studio: support inpiration"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Swipe Collage: support Custom & Cutout when adding image"
     },
     {
      "priority": "1",
@@ -597,33 +592,8 @@
     },
     {
      "priority": "1",
-     "category": "GAI",
-     "title": "AI Edit Agent (Edit by Chat) Phase 4: support TTI"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Removal: support text & passerby segmentation"
-    },
-    {
-     "priority": "1",
      "category": "UI",
      "title": "Foldable Phone Support: Phase 2 (Google Play Requirement)"
-    },
-    {
-     "priority": "2",
-     "category": "GAI",
-     "title": "LLM Celebrity check for TTI"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Sticker: UIUX optimization"
-    },
-    {
-     "priority": "2",
-     "category": "UX",
-     "title": "Refine \"Network error\" dialog popup timing (AI Hair volume, AI glow up)"
     }
    ]
   },
@@ -635,22 +605,17 @@
     {
      "priority": "1",
      "category": "Photo",
+     "title": "Batch Editing Phase 2: support Text, Filter, Backgound, Stickers"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
      "title": "AI Removal: Add Text segmentation"
     },
     {
      "priority": "1",
-     "category": "Photo",
-     "title": "Swipe Collage: support video input (TBD)"
-    },
-    {
-     "priority": "1",
-     "category": "Photo",
-     "title": "Collage: support video input (TBD)"
-    },
-    {
-     "priority": "1",
      "category": "GAI",
-     "title": "AI Edit Agent (Edit by Chat) Phase 5: support TTV"
+     "title": "AI Edit Agent (Edit by Chat) Phase 4: support TTI"
     },
     {
      "priority": "1",
@@ -669,8 +634,8 @@
     },
     {
      "priority": "2",
-     "category": "Photo",
-     "title": "Auto Straighten"
+     "category": "GAI",
+     "title": "LLM Celebrity check for TTI"
     },
     {
      "priority": "2",
@@ -691,8 +656,23 @@
    "items": [
     {
      "priority": "1",
+     "category": "GAI",
+     "title": "AI Edit Agent (Edit by Chat) Phase 5: support TTV"
+    },
+    {
+     "priority": "1",
      "category": "Photo",
      "title": "Adjustment: supports AI Masking (SAM)"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Swipe Collage: support video input (TBD)"
+    },
+    {
+     "priority": "1",
+     "category": "Photo",
+     "title": "Collage: support video input (TBD)"
     },
     {
      "priority": "2",
@@ -713,6 +693,11 @@
      "priority": "2",
      "category": "GAI",
      "title": "AI Smile"
+    },
+    {
+     "priority": "2",
+     "category": "Photo",
+     "title": "Auto Straighten"
     },
     {
      "priority": "2",
@@ -864,12 +849,12 @@
   {
    "platform": "ios",
    "version": "20.16.6",
-   "gm": "2026-12-10",
+   "gm": "2026-12-11",
    "items": [
     {
      "priority": "1",
      "category": "Photo",
-     "title": "Remove Face Reshape & Body Reshape"
+     "title": "Refine Face Reshape & Body Tuner for Apple Review"
     },
     {
      "priority": "1",
@@ -949,11 +934,6 @@
      "priority": "1",
      "category": "UX",
      "title": "AI Removal: Feature room UI Refinement"
-    },
-    {
-     "priority": "1",
-     "category": "GAI",
-     "title": "AI Glow Up: Upgrade to Flux 2 Klein"
     },
     {
      "priority": "1",
@@ -1071,6 +1051,11 @@
      "priority": "1",
      "category": "GAI",
      "title": "Character Motion Swap: supports SCAIL-2 & support model list (CMS config)"
+    },
+    {
+     "priority": "1",
+     "category": "GAI",
+     "title": "AI Glow Up: Upgrade to Flux 2 Klein"
     },
     {
      "priority": "1",

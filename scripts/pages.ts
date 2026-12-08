@@ -46,6 +46,7 @@ import { refreshBugs } from './lib/ebug-status.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
+import { rulesData } from './lib/rules.ts';
 import { SEAT_PRESETS, readSettings, seatAt, setSeat, settingsFile } from './lib/settings.ts';
 
 const IDLE_MS = Number(arg('idle') ?? 10) * 60_000, MAX_LIVE = 12;
@@ -496,6 +497,11 @@ const atPage = (ref: Ref, local: boolean) => withShared(readFileSync(script('at-
 // The Settings page (user, 2026-11-17): this computer's settings (lib/settings.ts), linked only from the navigation
 // page's top bar so the table pages stay uncrowded. Other computers see it read-only; saving is local, like Save.
 const settingsData = (local: boolean) => ({ ...readSettings(), now: seatAt() ?? null, presets: SEAT_PRESETS, local, file: settingsFile() });
+// Settings › Rules and knowledge (user, 2026-12-08): what the agent is told (the rules for every session, the team
+// preferences by kind of work, each product's own rules, which files each skill reads per platform) and what it knows
+// (the domain knowledge of every scope), read from the repo on every view (lib/rules.ts). It changes nothing.
+const rulesPage = () => withShared(readFileSync(script('rules-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
+  .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(rulesData()).replace(/</g, '\\u003c'));
 const settingsPage = (local: boolean) => withShared(readFileSync(script('settings-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(settingsData(local)).replace(/</g, '\\u003c'));
 async function saveSeat(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
@@ -573,6 +579,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   }
   if (url === '/settings' || url === '/settings/') { if (url === '/settings') { res.writeHead(301, { location: '/settings/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, settingsPage(isLocal(req.socket.remoteAddress))); return; }
   if (url === '/settings/seat' && req.method === 'POST') { await saveSeat(req, res); return; }
+  if (url === '/settings/rules' || url === '/settings/rules/') { if (url === '/settings/rules') { res.writeHead(301, { location: '/settings/rules/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, rulesPage()); return; }
   if (url === '/favicon.ico') { res.writeHead(204); res.end(); return; }
   // old addresses, from before there was a table in the path (user, 2026-11-06); /review/ and /plan/ are older names
   const names: Record<string, string> = { review: 'cases', plan: 'progress' };

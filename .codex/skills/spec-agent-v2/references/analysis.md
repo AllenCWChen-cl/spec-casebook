@@ -195,7 +195,7 @@ Read these on every new or updated draft, even when the spec set has not changed
      A `question` goes to Open questions, citing the entry.
    - An `observed` rule, a `fact` or a `quirk` is an expectation, never a row's only basis: use it to spot what the
      spec leaves unsaid (an Open question, or a hidden clause the spec does state). A finding resting only on one is a
-     PM question, not an eBug (AGENTS.md, owner and type).
+     PM question, not an eBug (`preferences/ebugs.md`, owner and type).
    - Where the spec and an entry disagree, the spec wins for its feature: an Open question, and the entry goes to the
      domain-knowledge skill to be marked `disputed`.
    `check.ts` fails a draft that leaves an applicable rule out and warns when the knowledge changed after the draft

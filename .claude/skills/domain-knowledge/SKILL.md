@@ -5,6 +5,10 @@ description: Take in and maintain domain knowledge for CyberLink apps (PowerDire
 
 # Domain knowledge
 
+**Before starting (2026-12-08).** Team preferences: `preferences/analysis.md` › *Domain knowledge* (repo root).
+Every skill reads the brief before its work and parks what it learns (`AGENTS.md` › *Knowledge on every piece of
+work*); this skill is the only one that files it.
+
 Keeps `knowledge/` folders that spec-agent-v2, the figma skill and eBug drafting read (user, 2026-11-03). This skill
 **writes** them; the skills that use them only run `node scripts/knowledge.ts …` (below, *How the other skills read
 it*). All commands run from the repo root.
@@ -136,7 +140,13 @@ Reading is one command, run by the skill doing the work; none of it needs this s
 | spec-agent-v2 analysis | `knowledge.ts <feature> <platform> --for analysis --out <draft>/knowledge.md` | Standing inputs 6 (`analysis.md`): `spec` / `team` rules become requirements `[KB: …]`, decisions feed the value check, risks the variants, questions the Open questions; `check.ts` enforces the rules |
 | spec-agent-v2 run segment | `knowledge.ts <feature> <platform> --for run [--tags <area>]` once at its start | How-tos, quirks, facts and decisions in full, the rest as titles (`--grep <id>` prints one), `--now` inbox items on top |
 | figma design check | `--for analysis --tags <screen words>` | Terms name the screens; a `decision` that rules a difference acceptable keeps it off the eBug list |
-| eBug drafts | `--for ebug` | The app's names for screens and controls; decisions that make a finding not a bug |
+| eBug drafts and filing | `--for ebug` | The app's names for screens and controls; decisions that make a finding not a bug |
+| qa-report bug verify | `--for verify` (reads what a run reads) | How-tos, debug switches and quirks for the journey; a decision that changes what a bug expected |
+| at-conversion | `--for at` (reads what a run reads) | How the app is driven and its quirks, so a step is written the way that works |
+
+**Every skill also parks what it learns (user, 2026-12-08).** Whatever the work, a fact it shows that no spec
+states goes to the inbox the same turn (`inbox add`, above) and is filed by this skill at the wrap-up; a skill
+never writes an entry itself.
 
 ## Facts a skill file also states
 

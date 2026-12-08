@@ -2,7 +2,7 @@
 // scope wins, superseded and overridden entries left out), so an analysis or a run segment reads one short file.
 // Format and rules: the domain-knowledge skill (.claude/skills/domain-knowledge/SKILL.md).
 // Usage:
-//   node scripts/knowledge.ts <product>[/<feature>] [ios|android|pc|mac] [--for analysis|run|ebug] [--tags a,b] [--grep text]
+//   node scripts/knowledge.ts <product>[/<feature>] [ios|android|pc|mac] [--for analysis|run|ebug|verify|at] [--tags a,b] [--grep text]
 //        [--ids] [--out <file>]       print the brief (--ids: one line per entry; --out: also write it, e.g. a draft's knowledge.md)
 //   node scripts/knowledge.ts <product>[/<feature>] --check          validate every entry in the three scopes
 //   node scripts/knowledge.ts <product>[/<feature>] --next company|product|feature   the next free id of that scope
@@ -10,7 +10,7 @@
 //        park knowledge given mid-run, list the open items, or close one with the entries it became
 import { writeFileSync } from 'node:fs';
 import { PLATFORMS, arg } from './lib/library.ts';
-import { USES, addInbox, applicable, closeInbox, inboxPath, loadKnowledge, nextId, nowItems, oversized, readInbox, render, staleness, type Scope } from './lib/knowledge.ts';
+import { USES, USE_ALIAS, addInbox, applicable, closeInbox, inboxPath, loadKnowledge, nextId, nowItems, oversized, readInbox, render, staleness, type Scope } from './lib/knowledge.ts';
 
 const [id, maybePlatform] = process.argv.slice(2);
 if (!id || !/^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)?$/.test(id)) {
@@ -54,8 +54,9 @@ if (next) {
   process.exit(0);
 }
 
-const use = arg('for');
-if (use && !USES.includes(use)) { console.error(`--for takes ${USES.join(', ')}`); process.exit(2); }
+const asked = arg('for');
+if (asked && !USES.includes(asked) && !USE_ALIAS[asked]) { console.error(`--for takes ${[...USES, ...Object.keys(USE_ALIAS)].join(', ')}`); process.exit(2); }
+const use = asked ? USE_ALIAS[asked] ?? asked : undefined;
 const filter = { platform, use, tags: arg('tags')?.split(',').map(s => s.trim()).filter(Boolean), grep: arg('grep') };
 const { shown, hidden } = applicable(entries, filter);
 for (const p of problems) console.error(`knowledge: ${p}`);

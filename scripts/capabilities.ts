@@ -3,7 +3,7 @@
 // Usage:
 //   node scripts/capabilities.ts               every capability: Ready, or what is missing on this computer
 //   node scripts/capabilities.ts <id>          one capability (ids below: table, run-ios, run-android, ebugs, qr, design,
-//                                              figma-data, knowledge, at, dashboard, mui)
+//                                              figma-data, knowledge, at, dashboard, mui, whats-next, rules, roadmap, upkeep)
 //   node scripts/capabilities.ts --json        the same as JSON (for the skill)
 // What each capability needs from the person (files, decisions, sign-ins) is in .claude/skills/capabilities/SKILL.md;
 // this script only answers "is this computer ready".
@@ -58,10 +58,13 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'design', name: 'Design check: app against the Design Figma (figma, conformance)', need: ['node', 'python', 'figmaMcp', 'adb', 'appium'], optional: ['figmaToken'] },
   { id: 'figma-data', name: 'Full Design Figma data (figma, source)', need: ['node', 'figmaMcp'], optional: ['figmaToken'] },
   { id: 'mui', name: 'MUI (translation and truncation) phase', need: ['node', 'deps', 'adb', 'appium'], optional: ['ecl'] },
-  { id: 'knowledge', name: 'Domain knowledge intake (domain-knowledge)', need: ['node'] },
-  { id: 'at', name: 'Convert a table to AT checklist and code (at-conversion)', need: ['node', 'python'], optional: ['atCreds'] },
+  { id: 'knowledge', name: 'Domain knowledge: add to it, read a brief, check it (domain-knowledge, knowledge.ts)', need: ['node'] },
+  { id: 'at', name: 'Convert a table to AT checklist and code; read an AT repo into the AT reference (at-conversion)', need: ['node', 'deps', 'python'], optional: ['atCreds'] },
   { id: 'whats-next', name: 'Refresh the Dashboard\'s To do summary (whats-next)', need: ['node'] },
-  { id: 'dashboard', name: 'Dashboard and pages (Cases, Progress, Results, Coverage, Design, AT)', need: ['node', 'deps'], optional: ['ecl', 'atCreds'] },
+  { id: 'dashboard', name: 'Page servers: Dashboard, each table\'s pages, Settings, Rules and knowledge (pages.ts)', need: ['node', 'deps'], optional: ['ecl', 'atCreds', 'seat'] },
+  { id: 'rules', name: 'Rules and product profiles: see them, add one, add a product (AGENTS.md, preferences/, profile.ts)', need: ['node'] },
+  { id: 'roadmap', name: 'Roadmap and entry points from the team\'s sheets (roadmap.ts, entry-points.ts)', need: ['node'] },
+  { id: 'upkeep', name: 'Upkeep: disk use, checks before a push, skills kept in sync (runs-storage.ts, pr-check.ts, skill-lint.ts)', need: ['node', 'deps'] },
 ];
 
 const args = process.argv.slice(2), json = args.includes('--json'), want = args.find(a => !a.startsWith('--'));

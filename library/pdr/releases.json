@@ -298,7 +298,7 @@
      "title": "(STT) Model change to 11Labs"
     },
     {
-     "category": "UI",
+     "category": "Feature",
      "title": "Support foldable UI (EX: Samsung Fold) - Internal develop"
     },
     {
@@ -350,15 +350,23 @@
    "items": [
     {
      "category": "Feature",
-     "title": "Story to Video (up to 30s, cost?) (TBD)"
-    },
-    {
-     "category": "Feature",
      "title": "Image to Video (model list) [Landscape+Chromebook Landscape]"
     },
     {
      "category": "Feature",
      "title": "Video Enhance add BytePlus solution + UIUX revamp [Landscape]"
+    },
+    {
+     "category": "Feature",
+     "title": "Image to Video (custom support start end frame) [Portrait + Landscape + Chromebook Landscape]"
+    },
+    {
+     "category": "Feature",
+     "title": "Support foldable UI (EX: Samsung Fold) - Internal develop"
+    },
+    {
+     "category": "UI",
+     "title": "統一功能面板設計"
     },
     {
      "category": "UX",
@@ -375,10 +383,6 @@
     {
      "category": "UX",
      "title": "Enable Title Room and Transition Room to expand upward and display more template styles"
-    },
-    {
-     "category": "UI",
-     "title": "Support foldable UI (EX: Samsung Fold) - Internal develop"
     },
     {
      "category": "UX",
@@ -402,10 +406,6 @@
     },
     {
      "category": "UX",
-     "title": "Denoise Revisit (??)"
-    },
-    {
-     "category": "UX",
      "title": "AI Voice Changer: Support My Favorites"
     },
     {
@@ -421,22 +421,6 @@
    "items": [
     {
      "category": "Feature",
-     "title": "[AI Mini Drama] Support batch generation for multi-episode workflows"
-    },
-    {
-     "category": "Feature",
-     "title": "[Image to Video] Support AI Assistant for video prompt writing"
-    },
-    {
-     "category": "Feature",
-     "title": "Image to Video (custom support start end frame) [Portrait + Landscape + Chromebook Landscape]"
-    },
-    {
-     "category": "Feature",
-     "title": "Stylized Text (花字) with new templates"
-    },
-    {
-     "category": "Feature",
      "title": "AI Assistant (Entry in Timeline, assistant base)"
     },
     {
@@ -445,11 +429,19 @@
     },
     {
      "category": "Feature",
-     "title": "Auto Reframe"
+     "title": "Stylized Text (花字) with new templates"
+    },
+    {
+     "category": "Feature",
+     "title": "Text to SFX (11Labs)"
     },
     {
      "category": "Feature",
      "title": "Formal release support Foldable UI (EX: Samsung Fold8)"
+    },
+    {
+     "category": "UX",
+     "title": "Motion Tracking quality improvement"
     },
     {
      "category": "UX",
@@ -801,8 +793,8 @@
   },
   {
    "platform": "ios",
-   "version": "17.1.0",
-   "gm": "2027-02-17",
+   "version": "16.9.0",
+   "gm": "2027-03-31",
    "items": [
     {
      "category": "Feature",
@@ -811,30 +803,18 @@
     {
      "category": "Feature",
      "title": "Opus5.5 in Reel Creator as new templates"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
-   "version": "16.9.0",
-   "gm": "2027-03-31",
-   "items": [
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "AI Mini-drama Edit by Chat (Luna)"
     },
     {
      "category": "Feature",
-     "title": "Mini Drama support Seedance 2.0, 2.5, mini"
+     "title": "Stylized Text (花字) with new templates"
     },
     {
      "category": "Feature",
-     "title": "Mini Drama support changing character look by chatting"
+     "title": "Text to SFX (11Labs)"
     },
     {
-     "category": "Feature",
-     "title": "Mini Drama support TTS Gemini Flash 3.8 for better voice quality"
+     "category": "UI",
+     "title": "統一功能面板設計"
     },
     {
      "category": "UI",
@@ -854,18 +834,6 @@
     },
     {
      "category": "UX",
-     "title": "Cannot apply Motion for video/photo at master track"
-    },
-    {
-     "category": "UX",
-     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
-    },
-    {
-     "category": "UX",
-     "title": "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page"
-    },
-    {
-     "category": "UX",
      "title": "Filter/Effect Overlay(Decor)/ Background support my favorite"
     },
     {
@@ -873,13 +841,16 @@
      "title": "OK/Cancel button and category list are each on a separate line in the UI"
     },
     {
-     "priority": "1",
      "category": "UX",
-     "title": "Should auto sync. captions and video after adjusting video speed"
+     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
     },
     {
      "category": "UX",
-     "title": "Select the object on preview directly, even it’s covered by another object"
+     "title": "Cannot apply Motion for video/photo at master track"
+    },
+    {
+     "category": "UX",
+     "title": "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page"
     },
     {
      "category": "UX",
@@ -887,15 +858,7 @@
     },
     {
      "category": "UX",
-     "title": "when tap Undo/redo pop up toast"
-    },
-    {
-     "category": "UX",
      "title": "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動"
-    },
-    {
-     "category": "UX",
-     "title": "(Beats Marker) Allow user to preview the audio in Beats Marker"
     },
     {
      "category": "UX",
@@ -914,17 +877,11 @@
    "items": [
     {
      "category": "Feature",
-     "title": "[Mini Drama V2] support free trial (from characters -> storyboard for 3 times)"
+     "title": "Story to video"
     },
     {
-     "priority": "1",
      "category": "Feature",
-     "title": "[TTS] Auto-split voiceovers & captions into editable timeline clips"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Support Photo Enhancer in Timeline"
+     "title": "AI Assistant (Entry in Timeline, assistant base)"
     },
     {
      "priority": "1",
@@ -934,6 +891,10 @@
     {
      "category": "Feature",
      "title": "Cinematic Reel Creator supports seedance 2.0 templates"
+    },
+    {
+     "category": "Feature",
+     "title": "Auto Reframe"
     },
     {
      "priority": "1",
@@ -947,6 +908,15 @@
     {
      "category": "MX",
      "title": "Ultra Subscription Plan [Landscape]"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Should auto sync. captions and video after adjusting video speed"
+    },
+    {
+     "category": "UX",
+     "title": "Select the object on preview directly, even it’s covered by another object"
     },
     {
      "priority": "1",
@@ -977,6 +947,30 @@
      "priority": "1",
      "category": "UX",
      "title": "Expand caption translation & to all supported UI languages"
+    }
+   ]
+  },
+  {
+   "platform": "ios",
+   "version": "17.1.0",
+   "gm": "2027-06-23",
+   "items": [
+    {
+     "category": "Feature",
+     "title": "Cover Designer (Youtube Video Thumbnail)"
+    },
+    {
+     "category": "Feature",
+     "title": "AI Video Generator (Video Extend)(Makes video longer)"
+    },
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "[TTS] Auto-split voiceovers & captions into editable timeline clips"
+    },
+    {
+     "category": "Feature",
+     "title": "[AI Mini Drama] Support batch generation for multi-episode workflows"
     }
    ]
   }

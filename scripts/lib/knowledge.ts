@@ -26,6 +26,9 @@ export function entryPlatforms(v: string): string[] {
 
 export const KINDS = ['rule', 'decision', 'risk', 'question', 'howto', 'quirk', 'fact', 'term'];
 export const USES = ['analysis', 'run', 'ebug'];
+// What a brief may be asked for beyond an entry's own uses (user, 2026-12-08: every skill reads knowledge): a bug
+// verify and an AT conversion both drive the app, so they read what a run reads.
+export const USE_ALIAS: Record<string, string> = { verify: 'run', at: 'run' };
 export const AUTHORITIES = ['spec', 'team', 'observed'];
 export type Scope = 'company' | 'product' | 'feature';
 export const PREFIX: Record<Scope, string> = { company: 'KC', product: 'KP', feature: 'KF' };

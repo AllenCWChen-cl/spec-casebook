@@ -112,7 +112,7 @@ Expected Result. Each row's Spec Ref is its requirement (and the sheet tab when 
 
 - MUI rows run as their own phase (`run-log.ts <run dir> init <table> --phase <phases.json> MUI`, run folder
   `runs/<date>-mui/`), one language per segment, never inside a full run (a language switch is a phone setting the
-  run makes itself and undoes, AGENTS.md *Phone settings for fixtures*).
+  run makes itself and undoes, `preferences/runs.md` *Phone settings for fixtures*).
 - Preflight: `mui.json` has a tag for every language; otherwise stop and ask the user (§1.3).
 - **Android translations first, from the APK** (`MUI-apk`): run `mui-strings.ts` on the build under test and read
   `mui-strings.json` one language at a time against the English (the judging rules below); `mui-strings.md` lists
@@ -159,7 +159,7 @@ MUI findings follow the eBug rules of `ebugs.md` and the spec agent v2 overlay (
   as in the Short Description: `MUI: translation — JPN, DEU`, `MUI: translation — all`, `MUI: truncation — DEU`.
   The Spec Link is the translation sheet (file name or URL, tab and row or key); with no sheet, the Design or PM board
   that draws the English string.
-- **Owner** (AGENTS.md *Translation problems go to PC-Doc*; user, 2026-11-26, replaces PM here): the app truncates
+- **Owner** (`preferences/ebugs.md` *Translation problems go to PC-Doc*; user, 2026-11-26, replaces PM here): the app truncates
   or breaks a translation, or does not show one the build has → RD; anything whose fix is the translation's own
   wording → **PC-Doc** (BugBelong `PC-Doc`), never PM: no text for that language (`null`), a string left in English,
   a wrong, unnatural or inconsistent translation, its capitalisation or punctuation, a text that cannot fit and must

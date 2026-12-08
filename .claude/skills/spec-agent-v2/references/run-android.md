@@ -1,12 +1,13 @@
 # On-device run (Android)
 
-Part of the spec-agent-v2 skill. Android runs follow every rule of `run.md`; only the device commands change. The
+Part of the spec-agent-v2 skill. Android runs follow every rule of `run.md`; this file is the Android side of it
+(an Android run does not read `run-ios.md`). The
 client is `node scripts/device-android.ts <run dir> <command>` (Appium + UiAutomator2 on the QA Sony Xperia 10 III,
 adb serial HQ61563393, Android 12, 1080 × 2520; setup in README › Android phone setup).
 
 What one product's Android build has (its debug controls, tier switch, server switch, accessibility-id style, a
 feature's debug export) is in the product profile, printed by `node scripts/profile.ts <product>/<feature>
-spec-agent-v2`; read it at the segment start, with `run.md`. The bullets marked *product profile* below keep only
+spec-agent-v2 --platform android`; read it at the segment start, with `run.md`. The bullets marked *product profile* below keep only
 the rule that holds for every product. Why a rule exists is in `../HISTORY.md`.
 
 Bullets, in order: Same commands, same files · Every action is recorded · *Drags taken as taps* · *Judging a drag* ·

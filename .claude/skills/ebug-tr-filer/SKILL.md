@@ -3,6 +3,10 @@ name: ebug-tr-filer
 description: File verified QA findings as real CyberLink eBugs — via the ECL web form on old-ASP TRs, or the IF3 REST API where the project has migrated. Builds the HTML review page for severity sign-off, dedupes against the whole pool with eBug Search, runs a pre-filing format check, fills every field, attaches screenshots, submits, and reads each bug back. Use when the user asks to post/file/create eBugs on TR, submit bugs to ECL, "automatically post the bugs", or to take an eBug draft file and actually raise the tickets. Also holds the Short Description format rule and the eBug description body rules. Never files findings that have not been verified on the build the TR is for.
 ---
 
+**Before starting (2026-12-08).** Team preferences: `preferences/ebugs.md` (repo root; read it first).
+Knowledge: read `node scripts/knowledge.ts <product>/<feature> <platform> --for ebug` once before the dedupe (the
+app's names for screens, and decisions that make a finding not a bug); park any fact the work shows that no spec states (how the app behaves, a debug switch, a quirk, an element id, a ruling) the same turn with `node scripts/knowledge.ts <product>/<feature> inbox add "<text>" --from "<who, where>"`; never process it mid-task (the `domain-knowledge` skill does, at the wrap-up or when asked).
+
 ## Read first
 
 1. **The product's own rules:** `node scripts/profile.ts <product>/<feature> ebug-tr-filer` (templates, pools, accounts

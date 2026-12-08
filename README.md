@@ -124,7 +124,9 @@ flowchart LR
 
 ## Rules every table and run follows
 
-The full list is in [`AGENTS.md`](AGENTS.md) › Team preferences and in the skills. The ones you meet most often:
+The full list is in [`AGENTS.md`](AGENTS.md) › Team preferences (the rules for every session) and in
+[`preferences/`](preferences/) (one file per kind of work, read when that work starts); the pages server shows them
+all, with the domain knowledge, under Settings › Rules and knowledge. The ones you meet most often:
 
 **Tables**
 
@@ -442,7 +444,7 @@ of the repo.
 
 | You want to… | Say something like… |
 | --- | --- |
-| See what the repo can do | `/capabilities` |
+| See what the repo can do, where things are kept, how to start the pages | `/capabilities` (covers every part of the repo) |
 | Make a new table | "Make the test cases for AI Mini Drama from these spec files" (attach files, a Figma link or a Jira ticket link) |
 | Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text, attachments and comments are the spec, for its project's platform only) |
 | Read a Kanban ticket | "Look at PDRA-700" or paste its link (summary, scope, status, Figma links; read-only) |
@@ -459,6 +461,9 @@ of the repo.
 | Run the MUI test | "Run the MUI phase for …" (only on request, never part of a full run) |
 | Check the app against the Design | "Does the app match the Design for …?" |
 | Teach it a fact | "Remember that …" or hand over notes (domain knowledge) |
+| See what it knows and is told | "Show me the knowledge page" (Settings › Rules and knowledge), or "What do you know about … on PowerDirector?" |
+| Add a standing rule | "From now on …" (every product) or "For PhotoDirector only …" (its profile) |
+| Start or share the pages | "Open the Dashboard", "Start the pages so my colleague can open them" |
 | See tables and results | "Open the Dashboard" |
 | Compare with the spec agent v1 | "Compare the spec agent v2 with the spec agent v1" (report only, adds no rows) |
 
@@ -619,6 +624,13 @@ dropdown opens on hover.
 **Sharing on the network.** With `--lan`, other computers enter a passcode once (printed at start, or set it with
 `--passcode <code>` to keep people signed in across restarts). It keeps the network out, but pages aren't encrypted.
 
+**Settings and 「Rules and knowledge」.** `/settings/` holds this computer's seat size and this browser's
+appearance, language and name. `/settings/rules/` (linked from Settings) shows what the agent is told and what it
+knows, read from the repo and never changed there: **Rules** (the rules for every session, the team preferences by
+kind of work, each product's own rules, and which files each skill reads on every platform or on one) and
+**Knowledge** (every domain-knowledge entry by product, then area or feature, with its status and what is parked in
+the inbox). Filter by product, platform and kind, or search.
+
 **Single-page servers.** Each page can also run alone, without a passcode (anyone on the network with the address can
 read it), so share through `pages.ts` instead. They take the next free port when busy; stop one with Ctrl+C. Don't
 leave a review server running for a draft already saved: saving again overwrites that version.
@@ -638,7 +650,9 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 
 ```text
 .
-├── AGENTS.md                 # Rules for agents, incl. the team preferences (read first)
+├── AGENTS.md                 # Rules for every agent session, and the index of the team preferences (read first)
+├── preferences/              # The team preferences by kind of work (ebugs, analysis, figma, runs, qa-reports,
+│                             #   pages, at): read when that work starts, not by every session
 ├── AGENTS-HISTORY.md         # Full wording and history of the team preferences (read on need)
 ├── CLAUDE.md                 # Points Claude Code at AGENTS.md
 ├── INVESTIGATE.md            # Ideas to investigate, not implemented
@@ -679,14 +693,17 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 Facts no spec states (terms, product-wide rules, debug menus, server and tier switches, log lines, quirks) are short
 Markdown entries at three scopes: `library/knowledge/` (`KC-…`), `library/<product>/knowledge/` (`KP-…`) and
 `library/<product>/<feature>/knowledge/` (`KF-…`). Hand the agent a note or a document and the `domain-knowledge`
-skill files each fact at the right scope. Drafts and run segments read them merged:
+skill files each fact at the right scope. Every skill reads them merged before its work (an analysis, a run segment,
+an eBug draft, a bug verify, an AT conversion) and parks what it learns:
 
 ```bash
 node scripts/knowledge.ts pdr/ai-mini-drama ios --for run
 ```
 
-`--ids` lists them one per line, `--grep <word>` finds one, `--check` validates. Something you say during a run is
-parked in the inbox and filed after the phase. Originals stay on your computer; only entries and extracted text are
+`--for` takes `analysis`, `run`, `ebug`, `verify` or `at`; `--ids` lists them one per line, `--grep <word>` finds
+one, `--check` validates, `inbox` shows what is parked. Something you say or the agent learns during any work is
+parked in the inbox and filed at the wrap-up. The pages server shows every entry under Settings › Rules and
+knowledge. Originals stay on your computer; only entries and extracted text are
 committed.
 
 ### Inside a feature folder
@@ -772,10 +789,14 @@ current list.
 | `at-conversion` | A finished table (Android, or iOS where the product has an iOS AT repo) → AT checklist in the team's sheet format and pytest code in that repo's shape |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every completed run, Save, filing or AT conversion |
-| `capabilities` | `/capabilities`: what the repo can do, what each capability needs, and whether this computer is ready |
+| `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, and whether this computer is ready |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
-so a run segment doesn't load the analysis rules. A skill's `HISTORY.md` records why its rules exist. The eBug skills
+so a run segment doesn't load the analysis rules. **Products and platforms are kept apart the same way:** a skill
+names no product (its rules are in `library/<product>/profile/`), and one platform's device detail is in that
+platform's file (`run-ios.md` / `run-android.md`, `code-ios.md` / `code-android.md`), so a run reads only its own.
+`node scripts/skill-lint.ts` holds both. Each `SKILL.md` opens with the team preferences file for its work
+(`preferences/<topic>.md`) and its knowledge step. A skill's `HISTORY.md` records why its rules exist. The eBug skills
 share their spec agent v2 rules in `ebug-tr-filer/references/spec-agent-v2-overlay.md`.
 
 **Edit skills under `.claude/skills/` only**, then copy them to `.codex/skills/`:
@@ -795,7 +816,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | --- | --- |
 | `status.ts` | Every approved table and open draft |
 | `capabilities.ts [<id>] [--json]` | What this computer is ready for, and how to fix what is missing |
-| `profile.ts <product> [<skill>] \| --list` | A product's own rules |
+| `profile.ts <product> [<skill>] [--platform p] \| --list` | A product's own rules (with `--platform`, only that platform's file) |
 | `fingerprint.ts <feature> <platform> <files…>` | Spec files vs the approved table: NEW, SAME or CHANGED |
 | `add-spec.ts <feature> <files…>` | Copies a spec set into `specs/<date>/` |
 | `new-draft.ts <feature> <platform> --title "<Name>" <files…>` | Starts a draft and records its spec set |
@@ -857,13 +878,13 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 
 | Script | What it does |
 | --- | --- |
-| `pages.ts [--lan] [--passcode <code>] [--idle <min>]` | The Dashboard and every table's tabs on one address |
+| `pages.ts [--lan] [--passcode <code>] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
-| `knowledge.ts <feature> …` | Merged domain knowledge, validation, inbox |
+| `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
-| `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral; copy them to `.codex/skills/` |
+| `skill-lint.ts`, `sync-skills.ts` | Keep skills product-neutral and one platform's detail in that platform's file; copy them to `.codex/skills/` |
 | `pr-check.ts` | Checks a branch before a push or PR |
 
 `npm run <name>` shortcuts exist for the common ones (`status`, `check`, `review`, `export`, `fingerprint`,
@@ -888,7 +909,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 
 - Write scripts in TypeScript; after changing one, run `npm run typecheck`, and `npm test` for shared or figma code.
 - Change skills under `.claude/skills/` only, then `node scripts/sync-skills.ts`.
-- Add standing preferences to [`AGENTS.md`](AGENTS.md) › Team preferences (dated; one product only → its profile),
+- Add standing preferences to [`AGENTS.md`](AGENTS.md) › *Every session* or the topic's file in `preferences/` (dated; one product only → its profile),
   and feature requests to the feature's `requests.md`, never to a personal agent memory.
 - Before changing a page, read [`scripts/PAGES.md`](scripts/PAGES.md).
 - Never edit an approved `cases.csv` by hand; go through a draft and the review page.

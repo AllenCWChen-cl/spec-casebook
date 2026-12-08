@@ -42,12 +42,14 @@ export function productByEcl(eclProduct: string): { id: string; platform: string
   return null;
 }
 
-/** Profile files that apply to a skill, in reading order: the product's preferences, then the skill's own file. */
-export function profileFiles(product: string, skill?: string): string[] {
+/** Profile files that apply to a skill, in reading order: the product's preferences, then the skill's own file(s).
+ *  With a platform, another platform's file (<skill>.<other>.md) is left out: a run reads only its own platform's rules. */
+export function profileFiles(product: string, skill?: string, platform?: string): string[] {
   const dir = profileDir(product);
   if (!existsSync(dir)) return [];
   const all = readdirSync(dir).filter(f => f.endsWith('.md')).sort();
   // a skill's rules may be split by platform: <skill>.md for every platform, <skill>.<platform>.md for one (user, 2026-12-08)
   const want = skill ? all.filter(f => f === 'preferences.md' || f === `${skill}.md` || (f.startsWith(`${skill}.`) && f.split('.').length === 3)) : all;
-  return [...want.filter(f => f === 'preferences.md'), ...want.filter(f => f !== 'preferences.md')].map(f => join(dir, f));
+  const mine = (f: string) => { const p = f.split('.'); return !platform || p.length !== 3 || p[1] === platform; };
+  return [...want.filter(f => f === 'preferences.md'), ...want.filter(f => f !== 'preferences.md' && mine(f))].map(f => join(dir, f));
 }

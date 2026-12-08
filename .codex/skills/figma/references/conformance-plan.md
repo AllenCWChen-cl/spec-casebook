@@ -35,7 +35,7 @@ every rebuild). For each Design screen of the source read, the route that reache
   screen). A screen no arrow reaches takes the path of the nearest reached screen on its board (`fit: variant`: a
   failure, an empty list or a loading state drawn beside it), then the state its name says is brought about there.
 - With a spec agent v2 table, a screen only the Design's arrows reach is a **gap**: the table has no row for a screen the
-  Design draws. Report it; the analysis fixes it in the reading step or pass that missed it (AGENTS.md *What the repo
+  Design draws. Report it; the analysis fixes it in the reading step or pass that missed it (`preferences/analysis.md` *What the repo
   is for*), never the design check.
 - A screen with none of these is `no-route`: ask the user how it is reached.
 

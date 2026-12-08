@@ -236,3 +236,14 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Progress, and the five usage tiles sit on one row (user, 2026-12-02: the box had grown to 1.5 screens).
 - **Page layout (user, 2026-11-06).** Every tab has the same page width and side gutter (`--gutter` in
   `scripts/page-shared.css.tpl`); Results shows each case in full by default, with Compact list as the option.
+- **Settings › Rules and knowledge (user, 2026-12-08).** `/settings/rules/` (`rules-page.tpl`, `lib/rules.ts`), linked
+  from the Settings page and its top bar: what the agent is told and what it knows, read from the repo on every view
+  and never changed there. Two views. **Rules:** 「Every session」 (`AGENTS.md`), 「By kind of work」
+  (`preferences/<topic>.md`, each folded with its 「Read before …」 line and count), 「Each product's own rules」
+  (`library/<product>/profile/`, a one-platform file tagged 「iOS only」), and 「What each skill reads」 (per skill:
+  shared files and size, then the files only one platform's work reads). **Knowledge:** every entry of every scope
+  (company, product, one feature) grouped by product, then area file or feature, one row per entry (title, then id,
+  kind, platforms and tags, the status as a tag: Verified / Not verified yet / Verified long ago / Disputed /
+  Superseded), a long body folded, the open inbox items on top. Filters: Product, Platform, Kind (Knowledge only) and
+  a search that marks its hits; a box the reader opened stays open across a redraw. Rule and knowledge texts stay
+  as recorded (English); the page's own words are in both languages.

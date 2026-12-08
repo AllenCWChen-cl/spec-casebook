@@ -5,6 +5,12 @@ description: Turn a CyberLink product feature spec (PowerDirector, PhotoDirector
 
 # Spec agent v2
 
+**Before starting (2026-12-08).** Team preferences, at the repo root, read the one(s) for the work at hand first:
+`preferences/analysis.md` (specs, tables, drafts, MUI), `preferences/runs.md` (any run on a phone),
+`preferences/ebugs.md` (eBug steps), `preferences/figma.md` (Figma reads), `preferences/pages.md` (any page).
+Knowledge: every analysis and every run segment reads its brief and parks what it learns (*Domain knowledge*
+below, `references/analysis.md` › Standing inputs 6, `references/run.md` › *Knowledge during a run*).
+
 Produces one reviewed test-case table per **feature × platform** (`ios`, `android`, `pc`, `mac`) from the feature's spec files.
 Everything for a feature lives in `library/<product>/<feature>/`; `library/<product>/product.json` holds the
 product's app ids and eBug product names:
@@ -297,7 +303,8 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 | `HISTORY.md` | Why a rule exists: the run, ticket or request that showed it. Not needed to do the work |
 
 Paths are relative to this skill's folder (`.claude/skills/spec-agent-v2/`, Codex: `.codex/skills/spec-agent-v2/`).
-A segment subagent reads this file and `run.md` (plus `run-android.md` on Android) and the product profile, not
+A segment subagent reads this file, `run.md` and its platform's file (`run-ios.md` or `run-android.md`, never both)
+and the product profile, not
 the analysis references. An analysis reads `reading-the-spec.md`, `figma-inventory.md`, `analysis.md` and its two
 pass files in that order; each opens with a contents list.
 

@@ -1,13 +1,16 @@
 # On-device run
 
-Part of the spec-agent-v2 skill: read it for any run segment, phase wrap-up or run plan. The iPhone (Appium +
-WebDriverAgent) is described here; Android changes only the device commands (`run-android.md`, read both). *Run
-step N* means the numbered steps under *Run steps* at the end of this file; *verdict rule N* means `analysis.md` ›
+Part of the spec-agent-v2 skill: read it for any run segment, phase wrap-up or run plan. This file holds what is
+true on every phone. **Then read the one file of the table's platform, never the other's (user, 2026-12-08):**
+`run-ios.md` (the iPhone: Appium + WebDriverAgent, `device.ts`, `app-setup.ts`) or `run-android.md` (Appium +
+UiAutomator2, `device-android.ts`). *Run step N* means the numbered steps under *Run steps* at the end of this
+file, and the same number in the platform file is that step's device detail; *verdict rule N* means `analysis.md` ›
 Coverage and verdict rules. Why a rule exists (the run that showed it) is in `../HISTORY.md`.
 
 **The product's own run rules come first.** This file names no product: the debug menu and its switches, the tier
 switch, the server switch, the log lines, the credit ledger rows and any rule one feature has for its runs are in
-the product profile. Every segment reads `node scripts/profile.ts <product>/<feature> spec-agent-v2` once at its
+the product profile. Every segment reads `node scripts/profile.ts <product>/<feature> spec-agent-v2 --platform
+<platform>` once at its
 start, with the knowledge brief below; where the profile differs from this file, the profile wins.
 
 ## Contents
@@ -19,13 +22,13 @@ start, with the knowledge brief below; where the profile differs from this file,
 | *Tap log and coverage proof* | `case <ID>`, `taps.jsonl`, the coverage page at a wrap-up |
 | *Phases, rounds and gates* | `phases.json`, merged phases, rounds, full run, needs, policy blocks, the gate |
 | *Segments and orchestration* | Segments by what each row needs · Segments are the context breaks · *Keep going without asking* · *Stall watchdog* · Resuming |
-| *Fresh installs and setup tools* | Fresh-install cases, `app-setup.ts` |
+| *Fresh installs* | Fresh-install cases (the command and the setup tools: the platform file) |
 | *Design captures* | Automatic design captures during a segment |
 | *Live run plan, time and usage* | The pages server, Progress, why cases are Blocked, *Time and token summary*, what stays in the run folder |
-| *Run steps* | 1 device session and WDA · 2 recording results · 3 device commands · 4 fault injection, Wi-Fi, *Phone settings for fixtures* · 5 observations · 6 Blocked · 7 logs · 8 refund check · 9 finish the generation |
+| *Run steps* | 1 device session · 2 recording results · 3 device commands · 4 fault injection, Wi-Fi, *Phone settings for fixtures* · 5 observations · 6 Blocked · 7 logs · 8 refund check · 9 finish the generation |
 
-A segment needs: the profile and knowledge brief, *Segments and orchestration* (its own bullet), *Tap log*, and run
-steps 1–9. The orchestrator also needs *Phases, rounds and gates*, *Keep going without asking*, *Stall watchdog*
+A segment needs: the profile and knowledge brief, *Segments and orchestration* (its own bullet), *Tap log*, run
+steps 1–9 and its platform file. The orchestrator also needs *Phases, rounds and gates*, *Keep going without asking*, *Stall watchdog*
 and *Live run plan, time and usage*.
 
 ## Before a run
@@ -122,7 +125,7 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
   subagent, one at a time (Claude Code: Agent tool, general-purpose; Codex: one new native subagent per segment,
   closed after its reply; wait for it to finish before the next), with the one-line brief "Resume spec agent v2 run
   <run dir> (or start phase <Pn>) per <RUN-PLAN>: read the plan, run-state.md and `run-log.ts <run dir> next`;
-  follow the spec-agent-v2 skill (SKILL.md, references/run.md), the product profile (`profile.ts <product>/<feature> spec-agent-v2`) and read `knowledge.ts <feature> <platform> --for run`; do exactly one segment, then pull and slice the logs,
+  follow the spec-agent-v2 skill (SKILL.md, references/run.md and run-<platform>.md), the product profile (`profile.ts <product>/<feature> spec-agent-v2 --platform <platform>`) and read `knowledge.ts <feature> <platform> --for run`; do exactly one segment, then pull and slice the logs,
   checkpoint, update the plan's Status and Log, and reply with at most 10 lines: tally, next case, blockers." A
   phase's last segment adds the phase wrap-up (summary, `time`, tokens, eBug drafts and review page, report.md, and
   every Open question settled: determined, filed or not reached, `ebugs.md` step 1). The
@@ -149,29 +152,18 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
   `run-log.ts <run dir> next`, then a screenshot to confirm the phone matches the last checkpoint. Never redo recorded
   cases; Inconclusive ones are re-run from the recovery queue at the end of their segment.
 
-## Fresh installs and setup tools
+## Fresh installs
 
 - **Fresh-install cases (user, 2026-10-19).** **Off on any phone the product profile says the app cannot be
   reinstalled on:** never uninstall it there (AGENTS.md); record these cases Blocked `--as test-data` until the
   user lifts that rule. A case whose expected result depends on a first launch or empty local
   data (first-time hints and bubbles, empty History, on-device counters, first-use offers) reinstalls as its own
   first step: its Precondition starts with 「Fresh install (part of this case)」, and every such case reinstalls again,
-  even right after another. They go in their phase's last segment (`Fresh install`). One command (pull the logs
-  first): `app-setup.ts <run dir> fresh <version> <build> [--tier Free|Pro|Pro+|System]` — uninstall, install the
-  build under test, check the build number (a different build makes the case Blocked `--as test-data` with both
-  numbers), restore Developer Server, sign in, set the tier, turn on the logging switches `feature.json` names and
-  Write Log, screenshot the Launcher. A reinstall needs no extra approval inside a requested run, never runs outside
-  one, and what it removed (local History, debug toggles) goes in the checkpoint.
-- **Setup tools** (`scripts/app-setup.ts <run dir> …`, adapted from the team's own AT suite, which the product
-  profile names; never run that suite itself, it can buy credits and consume generations):
-  `build` (installed version and build), `reinstall <version> <build>` (from TestFlight › Previous Builds, verified;
-  `--check-only` just confirms TestFlight still offers it), `first-launch` (build notes, tracking → Ask App Not to
-  Track, GDPR Get Started, photo access, IAP close, notifications, until the Launcher), `server` (Launcher backend
-  label), `credits`, `claim-daily`, `topup --confirm` (sandbox 2000 pack; taps Purchase only when Apple's sheet says
-  「You will not be charged」, needs the user's go-ahead for the run, stops at a password prompt for the user — never
-  type a password), `devserver` (⋯ debug page: Write Log ON, 「Use developer server:」 ON, 「Server Changed」 › OK,
-  relaunch, Launcher label check), `fresh` (above). A run's first step is `build` and `reinstall … --check-only` to
-  record whether a newer build exists; which build to test is the user's call.
+  even right after another. They go in their phase's last segment (`Fresh install`). Pull the logs first, then use the
+  platform's one command (`run-ios.md` › *Fresh install and setup tools*; `run-android.md`): it installs the build
+  under test and checks the build number (a different build makes the case Blocked `--as test-data` with both
+  numbers), then restores the server, sign-in, tier and logging switches. A reinstall needs no extra approval inside
+  a requested run, never runs outside one, and what it removed (local History, debug toggles) goes in the checkpoint.
 
 ## Design captures
 
@@ -202,7 +194,7 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
   (`{ "<case>": { "group": "need:<n>" | "gate:<n>" | "upstream", "label": "…", "note": "…" } }`, fields optional) so no
   case sits in "other". `--lan` binds 0.0.0.0 (no auth: only when the user asks). Usage per phase, segment and round
   is shown as % of a 1× Pro user's limits: the main figure is "est. from token rate", calibrated in
-  `library/usage-calibration.json`, one file for every feature and platform (no copies in a feature's `runs/`) (the formula and fields are in the header of `plan-page.ts`; AGENTS.md *Plan usage*);
+  `library/usage-calibration.json`, one file for every feature and platform (no copies in a feature's `runs/`) (the formula and fields are in the header of `plan-page.ts`; `preferences/runs.md` *Plan usage*);
   "Account total (shared)" stays a muted upper bound, since other users of the account are invisible here.
   **Same figures on every computer (user, 2026-11-03).** Transcripts and screenshots stay on the machine that ran the
   session, so the page keeps what it needs in the run folder: every build appends the messages of sessions that name
@@ -234,36 +226,16 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
 
 ## Run steps
 
-1. `node scripts/device.ts <run dir> status` — reuse a live session; `start <udid>` only if none. Never stop Appium,
-   and never start it by hand in a segment: one shared server per port, which `status` counts (`Appium servers: …`).
-   Taps are in points (screenshot pixels ÷ 3 on the 3× phones).
-   **Keeping WDA alive (user, 2026-10-27):**
-   - Before a run the user sets Auto-Lock to Never and keeps the phone on the USB cable; the run plan's setup records it.
-   - **Every segment starts with `device.ts <run dir> restart`** (fresh WDA, the app back in front); `status`
-     prints WDA's uptime. Never use `useNewWDA` or uninstall WDA: removing the last app signed by the QA certificate
-     drops the phone's trust in it.
-   - `device.ts` recovers once per command when WDA vanishes (restart, re-activate, retry). When WDA cannot launch it
-     prints `BLOCKER (device): …` with the fix and exits 75; the segment subagent stops with that line in its reply and
-     the orchestrator pushes a notification to the user and waits.
-   - `start` launches WDA through xcodebuild (signing caps `xcodeOrgId` LR55RBG94F, `Apple Development`, bundle
-     `com.cyberlinkqa1-4.WebDriverAgentRunner`). `SPEC_AGENT_V2_WDA_PREINSTALLED=1` launches the WDA already on the phone
-     instead (never uninstalls), but on iOS 26.2 it never listened on port 8100 (10/27), so it is not the default.
-     Appium uninstalls WDA after a failed xcodebuild launch. Point `APPIUM_LOG` at the Appium log so the BLOCKER names
-     the exact cause.
-   - **The WDA profile lasts 7 days (2026-10-30).** A team provisioning profile expires a week after the build; then
-     xcodebuild fails (code 65, reported like an untrusted certificate), WDA ends up uninstalled, and the old build
-     cannot go back on ("This provisioning profile has expired"). Before a run, check the expiry of the newest build:
-     `security cms -D -i ~/Library/Developer/Xcode/DerivedData/WebDriverAgent-spec-agent-v2/Build/Products/Debug-iphoneos/WebDriverAgentRunner-Runner.app/embedded.mobileprovision | plutil -extract ExpirationDate raw -o - -`.
-     Within a day of it, rebuild (renews the profile through the Apple developer account signed in to Xcode; the phone
-     need not be connected), from `~/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent`:
-     `xcodebuild build-for-testing -project WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner -destination
-     'generic/platform=iOS' -allowProvisioningUpdates DEVELOPMENT_TEAM=LR55RBG94F CODE_SIGN_STYLE=Automatic
-     "CODE_SIGN_IDENTITY=Apple Development" PRODUCT_BUNDLE_IDENTIFIER=com.cyberlinkqa1-4.WebDriverAgentRunner
-     -derivedDataPath ~/Library/Developer/Xcode/DerivedData/WebDriverAgent-spec-agent-v2`. If WDA is missing from the phone,
-     `device.ts <dir> install-wda` installs the newest build (SPEC_AGENT_V2_UDID set when the run folder has no `.udid`),
-     then the user trusts the certificate once (Settings › General › VPN & Device Management).
-   - **Device troubleshooting is not run time.** Debug WDA or the phone in `runs/_wda-debug-<date>/` (no results.csv),
-     never in a phase's run folder, whose `activity.log` decides the run's time and tokens; move stray commands out.
+1. **Device session.** `<device script> <run dir> status` reuses a live session; `start` only if none. Never stop
+   Appium, and never start it by hand in a segment: one shared server per port, which `status` counts
+   (`Appium servers: …`). **Every segment starts with `<device script> <run dir> restart`** (a fresh automation
+   server on the phone, the app back in front). The script recovers once per command when the phone's automation
+   server vanishes; when it cannot, it prints `BLOCKER (device): …` with the fix and exits 75: the segment subagent
+   stops with that line in its reply and the orchestrator pushes a notification to the user and waits. Before a run
+   the user keeps the phone awake and on the USB cable; the run plan's setup records it.
+   **Device troubleshooting is not run time.** Debug the phone or its automation server in `runs/_wda-debug-<date>/`
+   (no results.csv), never in a phase's run folder, whose `activity.log` decides the run's time and tokens; move
+   stray commands out. The device script, its units and how the session is kept alive: the platform file, step 1.
 2. `node scripts/run-log.ts <run dir> init <cases.csv> --phase <draft>/phases.json <phase id>`, then record every case
    as it is exercised: `set <ID> <Pass|Fail|Blocked|Inconclusive|Not run> "<what was seen>" [--as <disposition>]
    screenshots/<file>.png …` (verdict rule 4). Quote on-screen strings exactly. **A Fail says the problem first
@@ -271,51 +243,41 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
    expected), then the details; a row with several steps writes `Step N (…): … pass.` / `Step N: … defect …` per
    step, so the Results page can list the steps and mark the failing one under 「What happened」. `summary` shows the tally; the run is
    complete only at 0 Not run and an empty Inconclusive queue.
-3. Device commands: `shot`, `els [filter]`, `source`, `logs [ID]`, `ledger [ID]`, `tap`, `hold`, `drag`, `id`, `lbl`,
-   `type`, `pinch X Y FROM TO [ms]`, `setval <id> <text>` (fast long input), `clear <id>`, `hidekb`, `burst X Y [n]`,
-   `scrollto "<exact name>" [X TOP BOTTOM]`. The clipboard can't be set on a real device, so paste cases are typed
-   and the result says so.
+3. Device commands (the same names on both platforms; units, element fields and the platform's own commands are in
+   the platform file, step 3): `shot`, `els [filter]`, `source`, `logs [ID]`, `ledger [ID]`, `tap`, `hold`, `drag`,
+   `id`, `lbl`, `type`, `pinch X Y FROM TO [ms]`, `setval <id> <text>` (fast long input), `clear <id>`, `hidekb`,
+   `burst X Y [n]`, `scrollto "<exact name>" [X TOP BOTTOM]`. The clipboard can't be set on a real device, so paste
+   cases are typed and the result says so.
    **Scripts over hand-driving (user, 2026-10-20).** Round trips are what cost tokens (nearly half of one phase's
    device commands were `els`). Use:
    - `waitfor "<success>|<failure>|…" [--timeout S]` for every wait on a generation or screen change; it prints once,
      with the elapsed seconds.
-   - `pink open "<the feature's debug menu row>"`, `pink set "<row>" on|off|<option>`, `pink tap "<row>"`, `pink show`,
-     `pink close`, `pink tier Free|Pro|Pro+|System` (set and tier read the row back and screenshot it; `pink tier`
-     is slow, ~6 min, fix pending). The `pink` commands drive the debug overlay of builds that have one; the product
-     profile says which builds, how it opens and what its rows are called.
    - `do <recipe.steps> [args]` or `do "cmd ;; cmd ;; …"`: several commands as one call, stopping at the first failure
      with a screenshot. A sequence needed a second time becomes `library/<product>/<feature>/<platform>/recipes/<name>.steps`
      (one device.ts command per line, `$1`… for arguments, `?` before a line that may fail, a comment saying where
      it starts and ends). Use ids and labels in recipes, coordinates only where nothing else exists.
    - `tapif TEXT` for optional dialogs (「Allow」, intro pages).
-   - `launch --lang en|zh-Hant|ja` runs the app in another language (plain `launch` returns to the device language);
-     `appearance light|dark` switches Light/Dark (restore dark).
-   Lookups: prefer accessibility ids and iOS predicates without `visible == 1` (it makes WDA compute visibility for
-   the whole tree, ~4 s a query against ~0.6 s). When a command or recipe fails, fix the script rather than driving
-   around it, and note the fix in the checkpoint. Never start a drag on the debug overlay's panel or bubble.
+   When a command or recipe fails, fix the script rather than driving around it, and note the fix in the checkpoint.
    **Finding a row in a list (user, 2026-10-19):** always `scrollto`, never a hand-written drag-and-grep loop. It
-   matches the exact name/label of any element type (a debug-menu row is a `Switch`), steps half a viewport, sweeps both
+   matches the exact name/label of any element type, steps half a viewport, sweeps both
    ends and exits 1 when the row is not there. Off-screen rows carry stale frames from recycled cells, so never steer
    by an invisible element's position. After `scrollto`, screenshot before tapping, and read back every value a tap
-   sets. Inside the debug panel (use the `pink` commands) taps below the band hit the Dismiss bar or the Launcher, and
-   picking an option in a value list pops back one level by itself (do not tap Back again).
+   sets.
 4. Fault injection (builds with a debug overlay; the product profile says how to reveal it and where the feature's
    switches are). Record every toggle you change in the result text,
    and set them all back to Off before the run ends. The overlay's simulated failures do not replace a real one: offline
    cases need real network loss.
    **Wi-Fi during a run (user, 2026-10-21):** offline cases may turn Wi-Fi off and on once the phone is
-   confirmed on USB (`xcrun devicectl device info details --device <udid>` shows transport `wired`; a loopback proxy
-   to the phone's Wi-Fi address is still Wi-Fi) and `device.ts status` shows the live session. Turn it back on right
-   after the case and confirm the app is online.
+   confirmed on USB (how to confirm it and the command: the platform file, step 4) and `status` shows the live
+   session. Turn it back on right after the case and confirm the app is online.
    **Phone settings for fixtures (user, 2026-11-18):** a row whose fixture or setup needs a phone or app setting gets
    it from the run, with no separate go-ahead: app notifications off/on, app permissions (grant every one asked for;
    the user also said "you can access anything you want on the phone"), photo/media access, gallery contents (hide
    the test videos for an empty-album row), language, Airplane mode, and in-app account consents such as Google Drive
    for the test account. Change it right before the row, restore it right after (also when the row fails), read back
-   both, and record each change in the result text. Such a row is never Blocked for the setting. Android:
-   `scripts/phone-settings.ts` (`run-android.md`); the iOS equivalent is not scripted yet, so on iOS the agent does
-   it through the Settings app with Appium. Unchanged: never type a password, purchases follow their own rule (`topup`),
-   never uninstall WDA, and never uninstall the app on a phone the product profile says it cannot be reinstalled on.
+   both, and record each change in the result text. Such a row is never Blocked for the setting. How each platform
+   changes a setting: the platform file, step 4. Unchanged: never type a password, purchases follow their own rule,
+   and never uninstall the app on a phone the product profile says it cannot be reinstalled on.
 5. Keep off-case findings in `<run dir>/observations.md` (O-1, O-2 …, closest case, evidence).
 6. Blocked needs an exact reason (missing fixture, upstream failure, account state). Never mark Pass on prior
    evidence.
@@ -326,17 +288,16 @@ refuses them), and it runs in one folder, e.g. `runs/<date>-p23-regression-flows
    - at the end of every segment, before its checkpoint, while nothing is generating;
    - before anything that wipes the app's data (a reinstall, Delete Database);
    - before a hand-off or an expected compaction, if the segment isn't done.
-   `app-setup.ts <run dir> pull-logs <segment>` does it from any screen (⋯ › Send logs via..., into
-   `logs/<segment>-<time>/`, share sheet closed; never send logs to anyone). Then `log-slice.ts <run dir> <pull dir>`
+   The platform's `pull-logs <segment>` does it (the platform file, step 7; into `logs/<segment>-<time>/`; never
+   send logs to anyone). Then `log-slice.ts <run dir> <pull dir>`
    writes `by-case/<ID>.txt` per recorded case and prints a table; read the excerpts of every Fail, Blocked,
    Inconclusive and charged case and add the cause to its result before the checkpoint (the failure, toast and
    charge lines to look for are the patterns in `feature.json` › `logs`; the product profile says what each means).
    Record each case right after doing it so its window is accurate. eBugs cite excerpts only, checked for
-   tokens; logs stay out of git. On the ⋯ page never tap Delete Database, Delete files in sandbox, Reset user default
-   or Trigger Crash, and never capture the token rows.
+   tokens; logs stay out of git.
 8. **Refund check on every failure.** Read the credit balance right before the charged action, after the failure shows,
    and again after leaving and reopening the feature (the balance shown can be stale). Then open the app's credit
-   history and run `device.ts <run dir> ledger <case ID>`: the charge rows and the refund row must match, and the
+   history and run `<device script> <run dir> ledger <case ID>`: the charge rows and the refund row must match, and the
    log shows what was charged (the product profile names the page, the rows and the log line). The account is
    shared, so match rows by time and amount, never by
    balance difference alone. A failed item costs nothing net; a partial failure costs only the items that succeeded.

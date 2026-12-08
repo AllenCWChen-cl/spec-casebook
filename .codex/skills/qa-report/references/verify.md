@@ -17,7 +17,7 @@ Never start fresh for each bug. Before touching the phone, write `verify-plan.md
 4. Count the plan's cost against the account's limits (daily free uses, credits) before starting; a step the limit
    would block goes where it still fits, or the user decides.
 
-Then run it in that order, one segment per context (AGENTS.md › *One section per context*), noting every bug's
+Then run it in that order, one segment per context (`preferences/runs.md` › *One section per context*), noting every bug's
 evidence as it is passed. A bug whose stage the journey could not reach is Hold.
 
 ## RD's notes: root cause first

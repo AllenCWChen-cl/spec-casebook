@@ -5,6 +5,9 @@ description: Turn QA verification / sign-off results for a CyberLink product fea
 
 # eBug Draft Generator
 
+**Before starting (2026-12-08).** Team preferences: `preferences/ebugs.md` (repo root; read it first).
+Knowledge: step 4 below reads the brief; park any fact the work shows that no spec states (how the app behaves, a debug switch, a quirk, an element id, a ruling) the same turn with `node scripts/knowledge.ts <product>/<feature> inbox add "<text>" --from "<who, where>"`; never process it mid-task (the `domain-knowledge` skill does, at the wrap-up or when asked).
+
 Writes the eBug drafts for one feature and one batch: a Markdown file with one entry per defect, each holding the
 **Short Description** and the **Information → Description** body, plus a folder of the screenshots each entry cites.
 It is the write-up step after a spec agent v2 run or a design check. It does not test the app and files nothing:

@@ -5,6 +5,11 @@ description: Convert a finished agentic spec agent v2 run into automated tests (
 
 # Spec Agent v2 table → AT checklist → AT code
 
+**Before starting (2026-12-08).** Team preferences: `preferences/at.md` (repo root; read it first). Knowledge:
+read `node scripts/knowledge.ts <product>/<feature> <platform> --for at` once before the flow (how the app is
+driven, its debug switches and quirks, automation notes); park any fact the work shows that no spec states (how the app behaves, a debug switch, a quirk, an element id, a ruling) the same turn with `node scripts/knowledge.ts <product>/<feature> inbox add "<text>" --from "<who, where>"`; never process it mid-task (the `domain-knowledge` skill does, at the wrap-up or when asked).
+What an AT repo shows about the app's ids belongs in the product's AT reference, not in knowledge.
+
 A table that an agentic run has finished is the input. The output is what the AT team's own tools produce by hand
 today: a checklist (a sheet in their workbook's format, plus the same steps as a plain-text outline) and pytest code
 in their repo's shape. Three things make it more than a rewrite:
@@ -45,8 +50,8 @@ no AT framework here yet.
 
 **Product profile.** This skill is product-neutral; a product's own rules for it are in
 `library/<product>/profile/` (`at-conversion.md` for every platform, `at-conversion.<platform>.md` for one). Before
-starting, run `node scripts/profile.ts <product>/<feature> at-conversion` and follow what it prints for the table's
-platform; where it differs from this skill, the profile wins.
+starting, run `node scripts/profile.ts <product>/<feature> at-conversion --platform <platform>` and follow what it
+prints (another platform's file is left out); where it differs from this skill, the profile wins.
 
 ## The feature's reference
 
@@ -202,7 +207,7 @@ conversion, 2026-12-01, all panel, dialog, Recent task and Result locators came 
   link to its AT pages (`/<product>/<feature>/<platform>/at/`: Checklist, Coverage, AT results), and its AT cell under
   Agentic runs is a 「Confirm AT」 button. Confirming is the user's step and means the checklist is accepted: it sets
   the AT mark and takes the whole table off Agentic runs, whatever priorities were converted. Never press it or run
-  `regression.ts` for them. The Jenkins link is added only when they give the job or folder (AGENTS.md, *Dashboard*).
+  `regression.ts` for them. The Jenkins link is added only when they give the job or folder (`preferences/at.md`, *AT results linked by themselves*).
   Open the AT pages from the pages server for the user at hand-over; another computer sees them once `at/` is
   committed and pulled.
 - Commit `selection.json`, `flow.json`, `conversion.json`, `checklist.xlsx`, `checklist.txt` and `code/`.

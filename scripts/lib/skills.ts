@@ -72,3 +72,35 @@ export function lintRegressions(): { file: string; now: number; allowed: number 
   const base: Record<string, number> = existsSync(LINT_BASELINE) ? JSON.parse(readFileSync(LINT_BASELINE, 'utf8')) : {};
   return Object.entries(skillMentions()).filter(([f, n]) => n > (base[f] ?? 0)).map(([file, now]) => ({ file, now, allowed: base[file] ?? 0 }));
 }
+
+// Platform-neutral shared references (user, 2026-12-08): a skill's shared files hold what is true on every platform,
+// and one platform's device detail lives in that platform's own file (run-ios.md, code-android.md …), so a run reads
+// only its platform. The lint counts, per shared file, the lines that name one platform's tooling, against a
+// committed baseline that may only go down: new platform detail goes in the platform's file.
+export const PLATFORM_BASELINE = 'scripts/skill-platform-baseline.json';
+const PLATFORM_FILE = /-(ios|android|pc|mac)\.md$/;
+const PLATFORM_ONLY = [
+  /\b(WebDriverAgent|WDA|xcodebuild|xcrun|devicectl|TestFlight|XCUIElementType\w*|XCUITest|provisioning profile)\b/,   // iOS
+  /\b(adb|UiAutomator2?|logcat|resource-id|content-desc|FLAG_SECURE)\b|\.apk\b|\bAPK\b/,                                // Android
+];
+export const isPlatformFile = (file: string) => PLATFORM_FILE.test(file);
+export function platformLines(text: string): { line: number; text: string }[] {
+  const lines = text.split('\n'); let start = 0;
+  if (lines[0] === '---') { const end = lines.indexOf('---', 1); if (end > 0) start = end + 1; }
+  const out: { line: number; text: string }[] = [];
+  for (let i = start; i < lines.length; i++) if (PLATFORM_ONLY.some(re => re.test(lines[i]))) out.push({ line: i + 1, text: lines[i] });
+  return out;
+}
+/** One-platform line count per shared skill Markdown file; platform files and HISTORY.md are not counted. */
+export function platformMentions(): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const f of listFiles(CLAUDE_SKILLS).filter(f => f.endsWith('.md') && !f.endsWith('HISTORY.md') && !isPlatformFile(f))) {
+    const n = platformLines(readFileSync(join(CLAUDE_SKILLS, f), 'utf8')).length;
+    if (n) out[f] = n;
+  }
+  return out;
+}
+export function platformRegressions(): { file: string; now: number; allowed: number }[] {
+  const base: Record<string, number> = existsSync(PLATFORM_BASELINE) ? JSON.parse(readFileSync(PLATFORM_BASELINE, 'utf8')) : {};
+  return Object.entries(platformMentions()).filter(([f, n]) => n > (base[f] ?? 0)).map(([file, now]) => ({ file, now, allowed: base[file] ?? 0 }));
+}

@@ -5,6 +5,8 @@ description: Refresh the Dashboard's 「To do / 待辦事項」 tab (formerly �
 
 # To do: the Dashboard's summary
 
+**Before starting (2026-12-08).** Team preferences: `preferences/pages.md` (repo root; read it first).
+
 The Dashboard's first tab tells a reader, per product and platform, the tasks to plan or do now: for every agentic
 version under way, and for the AT side. The sentences are written by an agent (Claude or Codex) and saved in the
 repo; the figures beside them are read live by the pages server. The server cannot write them, so this skill is how

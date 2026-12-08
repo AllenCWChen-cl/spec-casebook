@@ -50,7 +50,7 @@ section + h2.grp { margin-top: 32px }
 </style>
 </head>
 <body>
-<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-home" href="/" data-en="All features" data-zh="全部功能">All features</a><b data-en="Settings" data-zh="設定">Settings</b><span class="cb-note">__NOTE__</span><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
+<nav class="cb-tabs" aria-label="Spec Agent v2"><a class="cb-home" href="/" data-en="All features" data-zh="全部功能">All features</a><b data-en="Settings" data-zh="設定">Settings</b><a href="/settings/rules/" data-en="Rules and knowledge" data-zh="規則與知識">Rules and knowledge</a><span class="cb-note">__NOTE__</span><span class="cb-lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="zh">中文</button></span></nav>
 <h1 id="t"></h1>
 <p class="lead" id="lead"></p>
 <h2 class="grp" id="g-pc"></h2>
@@ -88,6 +88,12 @@ section + h2.grp { margin-top: 32px }
   <ul class="kept" id="rv"></ul>
   <button type="button" class="ghost" id="forget"></button><span class="done" id="rv-ok" hidden></span>
 </section>
+<h2 class="grp" id="g-ag"></h2>
+<section>
+  <h3 id="rk-h"></h3>
+  <p class="why" id="rk-why"></p>
+  <a class="cb-link" id="rk-a" href="/settings/rules/"></a>
+</section>
 <script>
 /*__SHARED_JS__*/
 let D = __DATA__;
@@ -103,6 +109,10 @@ function render() {
   $('lead').textContent = tx('This computer\'s settings are kept outside the repo, and every table and run on it uses them. This browser\'s settings stay in this browser and apply at once.', '「這台電腦」的設定存放在 repo 之外，這台電腦上的每份表格與每次執行都會使用。「這個瀏覽器」的設定只存在這個瀏覽器，變更後立即生效。');
   $('g-pc').textContent = tx('This computer', '這台電腦');
   $('g-br').textContent = tx('This browser', '這個瀏覽器');
+  $('g-ag').textContent = tx('The agent', 'Agent');
+  $('rk-h').textContent = tx('Rules and knowledge', '規則與知識');
+  $('rk-why').textContent = tx('What the agent is told and what it knows: the team\'s rules by kind of work, each product\'s own rules, and the knowledge learned about the apps, by product and platform. Read from the repo; nothing is changed there.', 'Agent 被告知的規則與它知道的知識：依工作種類分的團隊規則、各產品自己的規則，以及依產品與平台整理、關於 app 的知識。直接讀自 repo，該頁不會修改任何內容。');
+  $('rk-a').textContent = tx('Open Rules and knowledge', '開啟「規則與知識」');
   $('seat-h').textContent = tx('Claude account seat size', 'Claude 帳號席位大小');
   $('seat-why').textContent = tx('How large the account running the agent is, in Pro units. Progress and Design turn the usage card\'s percentages into Pro-% with it, so a run on a 6.25× Team seat is not read as six times the Pro usage. Saving marks the change in the usage log of every run active in the last 12 hours.',
     '執行 agent 的帳號有多大，以 Pro 為單位。Progress 與 Design 頁用它把用量卡的百分比換算成 Pro-%，6.25× Team 席位上的執行才不會被當成六倍的 Pro 用量。儲存時，會在過去 12 小時內有活動的每次執行的用量紀錄中標記此變更。');
