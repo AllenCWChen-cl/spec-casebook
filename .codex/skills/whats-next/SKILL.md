@@ -126,6 +126,10 @@ Several products or platforms due at once: one subagent per product, each replyi
   checklist steps with no code yet; tables in `candidates` that can be converted; tables whose results are not linked
   or not read; the product's own suite when a folder fails heavily. A product with nothing on the AT side says so in
   the headline and lists the conversions that can start.
+- Setup the agent does itself during a run is never a step (2026-12-08): restoring the tier or subscription the
+  rows need, buying credits, phone settings, signing in with the phone's own account, when the product's profile lets
+  the run do it. It belongs inside the run's own step (「Re-run the 39 blocked cases …」), and at most its `why` says the
+  run restores it. Only what the agent may not do (a password, a real payment, a decision) is a step for a person.
 - With nothing to do, `next` is an empty list and the status says so.
 
 ## Wording

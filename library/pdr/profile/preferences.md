@@ -49,4 +49,8 @@ this file.
   (`fixtures.md`). Never types a password. Claude Code's auto mode allows it through `autoMode.allow` in
   `.claude/settings.json` (the safety check refused the tap without it). **2026-12-07 (user):** this holds on every QA
   phone (Sony, Samsung A53 and A55) with a test build: buy credit packs whenever rows need them, no go-ahead.
+  **2026-12-08 (user):** the same for Pro: when the test account's Pro test subscription has lapsed (Mine shows Free)
+  and the rows run on Pro, the run buys it again itself before those rows, on the same test sheet. Restoring Pro is
+  never a task for QA or the user: no run plan, Dashboard To do step or blocked case asks for it
+  (`profile/spec-agent-v2.md` › *Android tier*).
 - **MUI languages (user, 2026-11-24).** every feature is tested in the 26 languages of `library/pdr/product.json` › `mui` (tags ENU…UKR); there is no translation sheet, so the run judges each translation, files the doubts it has a better wording for (2026-11-30, above) and lists the rest on the eBug review page for the user to file or accept.

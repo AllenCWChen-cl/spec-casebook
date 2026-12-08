@@ -1,7 +1,7 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-08T03:11:39.733Z",
+  "written_at": "2026-12-08T03:19:48.467Z",
   "by": "Claude",
   "fingerprint": "f41f051c757273e2",
   "facts": {
@@ -416,8 +416,8 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "17.0.0 goes GM on 2026-12-16: both Reel Creator tables are fully run, but Generate still fails on every Opus5.5 template (rechecked on 12-07, same build), so 39 of its cases and its last 3 open questions wait on one RD fix. The test account now shows Free, not Pro. One 17.0.0 roadmap item, Report AI Issue on the generation result pages, has no table yet.",
-      "zh": "17.0.0 於 2026-12-16 GM：兩個 Reel Creator 表格都已跑完，但 Opus5.5 每個範本的 Generate 仍然失敗（12-07 在同一個 build 上複查過），有 39 個案例和最後 3 個待確認問題都卡在同一個 RD 修正上。測試帳號目前顯示為 Free，不是 Pro。17.0.0 還有一個路線圖項目（生成結果頁的 Report AI Issue）沒有表格。"
+      "en": "17.0.0 goes GM on 2026-12-16: both Reel Creator tables are fully run, but Generate still fails on every Opus5.5 template (rechecked on 12-07, same build), so 39 of its cases and its last 3 open questions wait on one RD fix. One 17.0.0 roadmap item, Report AI Issue on the generation result pages, has no table yet.",
+      "zh": "17.0.0 於 2026-12-16 GM：兩個 Reel Creator 表格都已跑完，但 Opus5.5 每個範本的 Generate 仍然失敗（12-07 在同一個 build 上複查過），有 39 個案例和最後 3 個待確認問題都卡在同一個 RD 修正上。17.0.0 還有一個路線圖項目（生成結果頁的 Report AI Issue）沒有表格。"
     },
     "versions": [
       {
@@ -437,20 +437,6 @@
               "zh": "39 個受阻案例中有 24 個寫明是這個原因，最後 3 個待確認問題也卡在這裡；12-07 在同一個 build 上複查，失敗情形相同。GM 在 2026-12-16，這個功能在 Generate 之後的流程都還沒測到。"
             },
             "who": "RD",
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Restore Pro on the Android test account before the next Reel Creator run",
-              "zh": "在下一次 Reel Creator 執行前，把 Android 測試帳號恢復為 Pro"
-            },
-            "why": {
-              "en": "The account showed Free on 12-07 because its test subscription lapsed. The tables were run on Pro, and on Free a Generate with too few credits opens the subscription page instead of the credit page, so cases that assume Pro would give different results.",
-              "zh": "12-07 時帳號顯示為 Free，因為測試訂閱已到期。表格當初是用 Pro 執行的；在 Free 帳號上點數不足時按 Generate 會開啟訂閱頁而不是點數頁，預設 Pro 的案例結果會不同。"
-            },
-            "who": "QA",
             "when": "now",
             "feature": "pdr/reel-creator-opus",
             "link": "results"
@@ -501,8 +487,8 @@
               "zh": "拿到 Generate 可用的第一個 build 後，重跑 Reel Creator Opus5.5 的 39 個受阻案例"
             },
             "why": {
-              "en": "Waits on the generation fix. They cover the task card, the result page, credit charging and the completion notice, and the same re-run settles the 3 open questions: where Back leads after Generate, what a generation is charged, and when the completion notice arrives.",
-              "zh": "要等生成問題修正。這些案例涵蓋任務卡、結果頁、扣點與完成通知；同一次重跑也能確定剩下的 3 個問題：Generate 之後返回會到哪裡、一次生成扣多少點、完成通知何時送達。"
+              "en": "Waits on the generation fix. They cover the task card, the result page, credit charging and the completion notice, and the same re-run settles the 3 open questions: where Back leads after Generate, what a generation is charged, and when the completion notice arrives. The run first restores the test account's Pro subscription, which lapsed on 12-07, by itself.",
+              "zh": "要等生成問題修正。這些案例涵蓋任務卡、結果頁、扣點與完成通知；同一次重跑也能確定剩下的 3 個問題：Generate 之後返回會到哪裡、一次生成扣多少點、完成通知何時送達。重跑前，Agent 會自行恢復測試帳號在 12-07 失效的 Pro 訂閱。"
             },
             "who": "Agent",
             "when": "plan",
