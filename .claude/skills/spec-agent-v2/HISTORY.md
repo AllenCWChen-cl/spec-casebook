@@ -103,6 +103,8 @@ and request names were moved out of the skill files into this file and `library/
 | 2026-11-04 | Figma-only spec | User; first used for `phd/i2v-reuse`, PM page 6336:3478 |
 | 2026-11-19 | Figma-only spec: `SPEC:` is PM, `Guideline:` is Design | User, `phd/i2v-reuse` REQ-009: SPEC = PM page 6336:3478, Guideline = Design page 4701:15518 |
 | 2026-11-11 | No Figma access: Another table read Figma | `phd/batch-editing` REQ-011 |
+| 2026-12-08 | Each platform is its own feature: a spec, ticket, ruling or answer for one platform changes only its table; the only link is a new table starting from the other's rows; `check.ts` no longer asks a PDF-only table to read the other's Figma | User. `pdr/aigc-watermark` REQ-025: the PM ruling on iOS ticket PDRIOS-722 was drafted into the Android table too (draft 20261207-160000), under the 2026-11-11 *One source for both* rule; the user: iOS and Android are different features |
+| 2026-12-07 | Jira ticket as the spec: comments are spec, read again on every update; `jira-ticket.ts` writes them | `pdr/aigc-watermark` REQ-025: PM's PDRIOS-722 comment of 2026-10-01 (metadata in every feature) was never read, because the spec set kept only the description; Q-13 asked PM a question already answered there and Android filed DRA262611P0322 on it |
 
 ## references/run.md and run-android.md
 

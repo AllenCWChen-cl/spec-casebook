@@ -682,10 +682,15 @@ TC-154,C2PA 中繼資料,"1. TC-064 匯出的檔案（AI Text to Speech 專案�
 2. TC-070 匯出的檔案（AI Anime 專案，開關 Off）已在電腦上
 3. TC-065 匯出的檔案（AI Text to Speech 專案，開關 On）已在電腦上","1. 讀取 TC-064 檔案的 Content Credentials（c2patool <file>）
 2. 讀取 TC-070 檔案的 Content Credentials
-3. 讀取 TC-065 檔案的 Content Credentials","步驟 1–3：記下每個檔案是帶有 C2PA manifest，還是 c2patool 回覆「No claim found」
-步驟 1–3：有 manifest 的檔案，記下簽署者、各個 action 及其 digitalSourceType，以及有沒有 ingredient
-步驟 3：記下開關 On 的匯出檔和同一專案開關 Off 的匯出檔（步驟 1）有沒有差別
-步驟 1–3：規格沒有寫編輯器匯出的檔案要不要帶 manifest（Q-13），所以任何結果都不算 Pass：把讀到的內容記為 Fail（question）交給 PM",P2,R-053; REQ-014,Q-13。不用另外匯出：這一列讀的是 TC-064、TC-070 和 TC-065 產出的檔案，所以要把它們留在 run 資料夾的 files/ 裡。Android 上已知：相片加歌曲的專案在開關 Off 時匯出，雖然有載入 C2PA 函式庫，卻沒有寫入 claim（KF-008）。時間軸工具本身產生的素材仍然無法以檔案讀取（TC-121 – TC-125）。,未變更,REQ-014：Q-13 — 之前沒有任何一列去讀含已簽章 AI 內容的編輯器匯出檔的 Content Credentials（R-053）
+3. 讀取 TC-065 檔案的 Content Credentials","步驟 1–3：每個檔案都帶有一份有效的 C2PA manifest，由 CyberLink 簽署
+步驟 1–3：manifest 標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient
+步驟 3：開關 On 的匯出檔和同一專案開關 Off 的匯出檔（步驟 1）帶的是同一份 manifest，只有 ID 和 hash 不同",P2,"R-066, R-052, R-056; REQ-014, REQ-025",REQ-025：PM 在 PDRIOS-722 裁定（2026-10-01）每個功能都要加 metadata，避免 AI 結果拿去編輯後 metadata 掉了；Q-13 已結案。不用另外匯出：這一列讀的是 TC-064、TC-070 和 TC-065 產出的檔案，所以要把它們留在 run 資料夾的 files/ 裡。時間軸工具本身產生的素材仍然暫緩（TC-121 – TC-125）。,修改,R-066（REQ-025）：含 AI 內容的編輯器匯出檔要保留 CyberLink 的 manifest；這一列改為直接驗證，不再記下來交給 PM（Q-13 結案）
+TC-334,C2PA 中繼資料,1. 一個只有非 AI 素材（一般影片片段、文字、貼圖）的專案：任何軌道上都沒有 AI 內容（可沿用 TC-081 的專案）,"1. 點「Export」
+2. 點「Produce」
+3. 把檔案複製到電腦
+4. 讀取它的 Content Credentials（c2patool <file>）","步驟 4：記下檔案是帶有 C2PA manifest，還是 c2patool 回覆「No claim found」
+步驟 4：有 manifest 的話，記下簽署者、各個 action 及其 digitalSourceType，以及有沒有 ingredient
+步驟 4：PM 的裁定只講到含有 AI 內容的檔案（R-066、Q-24），所以任何結果都不算 Pass：把讀到的內容記為 Fail（question）交給 PM",P2,"R-066; REQ-014, REQ-025",Q-24。沒有 AI 內容的專案匯出檔：「全部feature都做」有沒有涵蓋到它。,新增,Q-24（REQ-025、REQ-014）：PM 裁定每個功能都要加 metadata，但只講到含有 AI 內容的檔案；這一列觀察完全沒有 AI 內容的匯出檔
 TC-156,入口 › Launcher、AI Magic 分頁和其他入口,以測試帳號登入（fixtures.md）,"1. 在 Launcher 上查看大捷徑和兩頁小捷徑
 2. 查看「AI-Powered Creation」這一列和它的「View more」
 3. 開啟 AI Magic 分頁，列出所有工具
@@ -1473,7 +1478,7 @@ TC-270,入口 › 編輯器 › Global 工具列 › Text › Text to Speech,"1.
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › Text › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 9：有一份有效的 C2PA manifest，由 CyberLink 簽署，標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient，和 TC-154 相同",P1,"R-060, R-037, R-038, R-043, R-066; REQ-015, REQ-025",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,修改,R-066（REQ-025）：現在直接驗證匯出檔的 manifest，不再記下來交給 PM（Q-13 結案）
 TC-271,入口 › 編輯器 › Global 工具列 › Text › Text to Speech,"1. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Text to Speech 面板的返回按鈕（‹ 或 ✕）,"AI Text to Speech 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
@@ -1510,7 +1515,7 @@ TC-275,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Speech
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › AI Magic › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 9：有一份有效的 C2PA manifest，由 CyberLink 簽署，標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient，和 TC-154 相同",P1,"R-060, R-037, R-038, R-043, R-066; REQ-015, REQ-025",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,修改,R-066（REQ-025）：現在直接驗證匯出檔的 manifest，不再記下來交給 PM（Q-13 結案）
 TC-276,入口 › 編輯器 › Global 工具列 › AI Magic › Text to Speech,"1. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Text to Speech 面板的返回按鈕（‹ 或 ✕）,"AI Text to Speech 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
@@ -1545,7 +1550,7 @@ TC-280,入口 › 編輯器 › Text 工具列 › Text to Speech,"1. Menu › S
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Text 工具列 › Text to Speech 進入 AI Text to Speech，這個入口做一次 UI 檢查（pass 12）
+步驟 9：有一份有效的 C2PA manifest，由 CyberLink 簽署，標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient，和 TC-154 相同",P1,"R-060, R-037, R-038, R-043, R-066; REQ-015, REQ-025",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,修改,R-066（REQ-025）：現在直接驗證匯出檔的 manifest，不再記下來交給 PM（Q-13 結案）
 TC-281,入口 › 編輯器 › Text 工具列 › Text to Speech,"1. 從這個入口開啟的 AI Text to Speech 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Text to Speech 面板的返回按鈕（‹ 或 ✕）,"AI Text to Speech 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
@@ -1582,7 +1587,7 @@ TC-285,入口 › 編輯器 › Global 工具列 › Audio › AI Voice Changer,
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Global 工具列 › Audio › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 9：有一份有效的 C2PA manifest，由 CyberLink 簽署，標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient，和 TC-154 相同",P1,"R-060, R-037, R-038, R-043, R-066; REQ-015, REQ-025",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,修改,R-066（REQ-025）：現在直接驗證匯出檔的 manifest，不再記下來交給 PM（Q-13 結案）
 TC-286,入口 › 編輯器 › Global 工具列 › Audio › AI Voice Changer,"1. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Voice Changer 面板的返回按鈕（‹ 或 ✕）,"AI Voice Changer 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
@@ -1618,7 +1623,7 @@ TC-290,入口 › 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 9：有一份有效的 C2PA manifest，由 CyberLink 簽署，標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient，和 TC-154 相同",P1,"R-060, R-037, R-038, R-043, R-066; REQ-015, REQ-025",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,修改,R-066（REQ-025）：現在直接驗證匯出檔的 manifest，不再記下來交給 PM（Q-13 結案）
 TC-291,入口 › 編輯器 › PIP Video 工具列 › Audio Tools › AI Voice Changer,"1. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Voice Changer 面板的返回按鈕（‹ 或 ✕）,"AI Voice Changer 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
@@ -1654,7 +1659,7 @@ TC-295,入口 › 編輯器 › Audio 工具列 › Audio Tools › AI Voice Cha
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer 進入 AI Voice Changer，這個入口做一次 UI 檢查（pass 12）
+步驟 9：有一份有效的 C2PA manifest，由 CyberLink 簽署，標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient，和 TC-154 相同",P1,"R-060, R-037, R-038, R-043, R-066; REQ-015, REQ-025",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,修改,R-066（REQ-025）：現在直接驗證匯出檔的 manifest，不再記下來交給 PM（Q-13 結案）
 TC-296,入口 › 編輯器 › Audio 工具列 › Audio Tools › AI Voice Changer,"1. 從這個入口開啟的 AI Voice Changer 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Voice Changer 面板的返回按鈕（‹ 或 ✕）,"AI Voice Changer 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
@@ -1690,7 +1695,7 @@ TC-300,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Tr
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon 進入 AI Cartoon，這個入口做一次 UI 檢查（pass 12）
+步驟 9：有一份有效的 C2PA manifest，由 CyberLink 簽署，標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient，和 TC-154 相同",P1,"R-060, R-037, R-038, R-043, R-066; REQ-015, REQ-025",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,修改,R-066（REQ-025）：現在直接驗證匯出檔的 manifest，不再記下來交給 PM（Q-13 結案）
 TC-301,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Cartoon,"1. 從這個入口開啟的 AI Cartoon 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Cartoon 面板的返回按鈕（‹ 或 ✕）,"AI Cartoon 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
@@ -1726,7 +1731,7 @@ TC-305,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Tr
 步驟 3：預覽左上角在前兩秒顯示 AI 標記，之後消失
 步驟 4：跳出匯出用的 AIGC 對話框
 步驟 8：左上角在 0.0 s 和 1.9 s 有 AI 標記，2.1 s 消失
-步驟 9：記下 manifest（簽署者、action、ingredient）或「No claim found」，以及和 TC-154 的差異：規格沒寫（Q-13），記為 Fail（question）交給 PM",P1,"R-060, R-037, R-038, R-043, R-053; REQ-015",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,未變更,REQ-015：從 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch 進入 AI Sketch，這個入口做一次 UI 檢查（pass 12）
+步驟 9：有一份有效的 C2PA manifest，由 CyberLink 簽署，標示內容含有 AI（記下它的 digitalSourceType），只有一個 action，沒有 ingredient，和 TC-154 相同",P1,"R-060, R-037, R-038, R-043, R-066; REQ-015, REQ-025",規格只畫了這個工具的一個入口；這一列以主要入口的行為為準（pass 12）。步驟 3 見 Q-10。單向狀態：要在 TC-127（匯出對話框的「Don’t show again」）之前跑。,修改,R-066（REQ-025）：現在直接驗證匯出檔的 manifest，不再記下來交給 PM（Q-13 結案）
 TC-306,入口 › 編輯器 › PIP Photo 工具列 › Portrait › AI Style Transfer › AI Sketch,"1. 從這個入口開啟的 AI Sketch 面板，還沒套用任何東西
 2. 已記下點數餘額",點 AI Sketch 面板的返回按鈕（‹ 或 ✕）,"AI Sketch 關閉
 畫面回到編輯器，專案、選取的片段和播放位置都跟原本一樣
@@ -2396,7 +2401,7 @@ TC-144,MUI 多國語系,"1. App 語言設為阿拉伯文（`launch --lang ar-SA`
 12. Settings 列：「Remove AIGC Watermark」，旁邊有 ⓘ 和開關
 13. 說明面板：「AIGC Watermark」、「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」、「Got it」
 14. 音樂對話框：「AIGC Watermark」、「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Generate」
-15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI ARA（ar-SA）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,修改,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
+15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI ARA（ar-SA）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,未變更,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-145,MUI 多國語系,"1. App 語言設為越南文（`launch --lang vi-VN`）
 2. 這列跑完後用一般的 `launch` 把語言改回來
 3. 任一方案（Launcher › Pink › ☰ › [0] IAP），點數至少 6 點
@@ -2513,7 +2518,7 @@ TC-148,MUI 多國語系,"1. App 語言設為波斯文（`launch --lang fa-IR`）
 12. Settings 列：「Remove AIGC Watermark」，旁邊有 ⓘ 和開關
 13. 說明面板：「AIGC Watermark」、「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」、「Got it」
 14. 音樂對話框：「AIGC Watermark」、「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Generate」
-15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI FAR（fa-IR）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,修改,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
+15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI FAR（fa-IR）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,未變更,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-149,MUI 多國語系,"1. App 語言設為希伯來文（`launch --lang he-IL`）
 2. 這列跑完後用一般的 `launch` 把語言改回來
 3. 任一方案（Launcher › Pink › ☰ › [0] IAP），點數至少 6 點
@@ -2543,7 +2548,7 @@ TC-149,MUI 多國語系,"1. App 語言設為希伯來文（`launch --lang he-IL`
 12. Settings 列：「Remove AIGC Watermark」，旁邊有 ⓘ 和開關
 13. 說明面板：「AIGC Watermark」、「Depending on applicable laws and regulations, you may need to label or watermark AI-generated content before sharing it publicly. This feature is provided to help you meet those requirements.」、「Got it」
 14. 音樂對話框：「AIGC Watermark」、「Your generated music will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Generate」
-15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI HEB（he-IL）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,修改,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
+15. 匯出對話框：「AIGC Watermark」、「Your exported file will include an AIGC watermark. To remove the watermark, go to Menu > Settings.」、「Don’t show again」、「Cancel」、「Export」",P2,R-057; R-058; REQ-011; REQ-012; REQ-021,MUI HEB（he-IL）。每個畫面一次 `texts` 讀取加截圖；不產生、不匯出任何東西（兩個對話框都以「Cancel」結束）。,未變更,REQ-021（使用者，2026-12-01）：不支援 RTL，版面維持英文的排列，不左右對調（KP-151）
 TC-150,MUI 多國語系,"1. App 語言設為瑞典文（`launch --lang sv-SE`）
 2. 這列跑完後用一般的 `launch` 把語言改回來
 3. 任一方案（Launcher › Pink › ☰ › [0] IAP），點數至少 6 點

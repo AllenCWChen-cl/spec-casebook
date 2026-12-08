@@ -22,7 +22,7 @@ and a pointer here.
 | Step 10 | Inventory every screen, control and arrow from Figma: accounts, quota, *Plan, call, save*, fingerprints, overlays, merge, review, board screenshots, *Board warnings*, *Everything is marked* | `figma-inventory.md` |
 | *Figma-only spec* | A Figma link and no PDF | here |
 | *Jira ticket as the spec* | A ticket link: its PM and Design links, its text and attachments | here |
-| *No Figma access* | PDF-only, *Another table read Figma*, *Catching up* | here |
+| *No Figma access* | PDF-only, *The other table's Figma*, *Catching up* | here |
 
 ## Steps
 
@@ -168,6 +168,13 @@ ticket's own text is a spec file beside them. Never ask for the links the ticket
    「Figma Design Final」 → Design; any field naming PM, Design / Guideline or MX that holds a Figma link), then from
    `SPEC:` / `Guideline:` in the description (as above). A Figma link with no role (`other`) is asked about once,
    never guessed. Several tickets that name the same PM and Design links are one feature: one spec file for all.
+   **A ticket is for its project's platform (2026-12-08).** The project key says the platform (the product's profile
+   maps each key); the ticket, its text, attachments and comments included, changes only that platform's table
+   (SKILL.md step 0, *Each platform is its own feature*). Tickets of both platforms are two specs, one per table.
+   **Comments are spec (2026-12-07).** The file also holds every comment, oldest first; when the reply carries fewer
+   than the ticket's total, read the rest with `listJiraIssueComments` and add them. A PM or RD decision in a comment
+   is a ruling: it goes into `requests.md` and the requirements like any other, and on a later update the comments
+   are read again, since rulings arrive there long after the description.
 3. **Attachments** (a text spec, sheets) are spec files too, and the agent downloads them itself (user, 2026-12-04).
    The server lists them without their content. In order: the command line (`curl` on
    `https://cyberlinkcorp.atlassian.net/rest/api/3/attachment/content/<id>` when a Jira API token is set up); else the
@@ -183,7 +190,8 @@ ticket's own text is a spec file beside them. Never ask for the links the ticket
 5. **What the ticket text is.** Its scope line (what this ticket covers) decides which rows the ticket's tag goes on;
    its TBD list becomes Open questions; an API or server note is a fixture fact for `fixtures.md`, not a requirement.
    Where the ticket text and a Figma board disagree, the source-priority rules of `analysis.md` pass 7 decide, the
-   ticket counting as PM with the ticket's `updated` date.
+   ticket counting as PM with the ticket's `updated` date. A comment counts as its author's source (PM or RD) with
+   its own date, and a newer comment overrides the description where they differ.
 
 A ticket with no PM or Design link at all is a request, not a spec: add it to `requests.md` and ask for the spec.
 
@@ -205,11 +213,11 @@ Figma file by days, and the control list is read by eye instead of from layers),
   `arrows.json` as step 7 says (node = the board id plus a counter, e.g. `pm-main-flow-a3`, when the PDF carries no
   Figma link). Write rows that press them as usual. With no `inventory.json` there is no `control-trace.json` and the
   coverage page shows board images only; that is the owed part.
-- **Another table read Figma (2026-11-11).** When the other platform's table of the same
-  feature, or another spec set of it, has the Figma text (`extracted/figma-inventory-*.json`, a Figma-only snapshot),
-  this analysis is not PDF-only for what that read covers: read those texts beside the PDF (`[PMF:…]` / `[DS:…]` tags,
-  naming the set in `requirements.md`), run `figma-check.ts` on that set first, and let the Figma text win where the
-  two differ (the PDF is the older export). `check.ts` stops warning once `requirements.md` names that set.
+- **The other table's Figma (2026-11-11; platforms independent 2026-12-08).** The other platform's Figma reads are
+  that platform's spec, not this one's: a PDF-only analysis stays PDF-only until Figma is read for this platform
+  (SKILL.md step 0, *Each platform is its own feature*). Read the other set only when the user gives it for this
+  platform; then read it beside the PDF (`[PMF:…]` / `[DS:…]` tags, naming the set in `requirements.md`), run
+  `figma-check.ts` on it first, and let the Figma text win where the two differ.
 - **Catching up** (a machine where both `whoami` are right, on the user's yes; SKILL.md step 0). Run steps 8 and 10 on
   the same spec set as written, then compare: frames the PDF lacked and controls or arrows the PDF read missed or got
   wrong go through the update plan (SKILL.md step 3) into a draft, `controls.ts` traces every control, and the

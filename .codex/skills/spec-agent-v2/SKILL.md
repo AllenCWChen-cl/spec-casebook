@@ -115,17 +115,25 @@ the ticket already holds; then go on as for Figma links (fingerprint, new table 
   `node scripts/status.ts` when the feature is already in the library.
 - Platform: `ios`, `android` (the mobile apps), `pc` (Windows) or `mac` (macOS) (the desktop apps, 2026-12-02). Each
   platform has its own table, reviewed and approved separately. The platforms come in two pairs, iOS + Android and
-  PC + Mac; "both" below means the pair the spec is for. **When the user names no platform, do both of the pair
-  (user, 2026-11-04)**; do not ask. A mobile spec is the mobile pair, a desktop spec the desktop pair; ask only when
-  the spec could be either. For both, run the whole workflow once per platform (the second draft may start from the first platform's
-  rows, adjusted for platform differences the spec states). Then read every Precondition and Action against the second
-  platform's controls (its debug menu, log, tier switch, install path, system settings): a step that names a control the
-  platform lacks is rewritten or parked, never copied (2026-10-27).
-  **One source for both (2026-11-11).** Both platforms read the same, newest spec state.
-  When one platform's table was read from Figma (a spec set with `figma` links or `figma_only`) and the other from a
-  PDF export, the PDF-only one also reads that Figma set before its next approval (`reading-the-spec.md`, *No Figma
-  access* › *Another table read Figma*), and an Open question on one platform that the other's requirements answer is
-  a gap, never an assumption; `check.ts` warns when the two tables' spec sets differ this way.
+  PC + Mac; "both" below means the pair the spec is for.
+  **Each platform is its own feature (user, 2026-12-08).** The two tables of a pair are independent features that
+  share a folder: each has its own spec state, rulings, Open questions and answers, request entries, runs and
+  versions, and nothing given for one changes the other. A spec, update, Jira ticket, comment, ruling, question
+  answer or run finding for one platform is applied to that platform's table only; never draft, check or re-open the
+  other table for it, even when the source plainly reads true for both and even when the other table has an Open
+  question it would answer. Which platform a source is for: the user's words, else the source itself (a Jira
+  ticket's project key, which the product's profile maps to its platform; a TR's or eBug's OS; a spec marked for one
+  OS); when neither tells, ask. When a source for one platform also looks relevant to the other, say so in one line
+  and leave the other table alone unless the user asks for it there, as that platform's own request.
+  **The one link: a new table from the other's rows.** When a platform's table is first created and the other
+  platform of the pair already has a table, the new draft may start from that table's rows, adjusted for platform
+  differences its own spec states; read every Precondition and Action against this platform's controls (its debug
+  menu, log, tier switch, install path, system settings): a step naming a control the platform lacks is rewritten or
+  parked, never copied (2026-10-27). After that first draft the two tables go their own ways.
+  **When the user names no platform** for a new feature, make both tables of the pair (user, 2026-11-04), each its own
+  workflow, the second starting from the first's rows as above; a mobile spec is the mobile pair, a desktop spec the
+  desktop pair; ask only when the spec could be either. An update, ticket or ruling is never "both" by default: it is
+  for the platform it came for.
 - Spec files: every file the user supplied for this feature (PDF, images, exported Figma pages, text).
   Ask for missing ones only if the user said there are more.
 - **MUI test (user, 2026-11-24).** When the feature has no `library/<product>/<feature>/mui.json`, it takes the
@@ -250,7 +258,7 @@ answer) in `new-case-notes.json`, and tell the user which rows each note became.
 the approved table's) in a collapsed panel above the table, **Questions for the team**: each question in plain words,
 the assumption its rows use, its rows and an answer box; each row a question touches shows a small `Q-n ?` marker that
 opens it (no separate tab: the user wants the pages few and easy to read). **Save answers** works apart from the table
-Save and writes `library/<product>/<feature>/question-answers.json` (one file for both platforms, keyed by Q-id, the
+Save and writes `library/<product>/<feature>/question-answers.json` (one file for the feature, each answer carrying its platform, keyed by Q-id, the
 question text kept with each answer, `status: "open"`). Write Open questions so anyone can read them: what is unclear,
 where the sources differ and what the rows assume, ending `Assumption: …` and the R- and TC- ids (the panel shows
 the ids as row links). Whenever the user says answers are in, and before any other work on the feature, run
@@ -258,7 +266,7 @@ the ids as row links). Whenever the user says answers are in, and before any oth
 answer from PM, Design or RD that the spec lacks is a ruling, so record it in `requests.md` (next REQ ID, From = the
 name given), then change the requirement and its rows in the open draft (a new draft from the approved version when
 there is none, as for new-case notes), move the question out of Open questions with the answer and REQ cited, run
-`check.ts` on both platforms, and set the answer's `status` to `done` with a one-line `resolution` naming the rows and
+`check.ts` on that platform, and set the answer's `status` to `done` with a one-line `resolution` naming the rows and
 requirements changed. An answer that raises a new question stays `open` and gets a reply in chat. Tell the user which
 rows each answer changed.
 

@@ -167,7 +167,9 @@ question that says 「No row asserts it」 stays open run after run.
 Read these on every new or updated draft, even when the spec set has not changed.
 
 1. **Request ledger** `library/<product>/<feature>/requests.md`: every request from the user, a colleague, a reviewer or RD
-   (ID, date, from, request, kind `table` / `run` / `analysis`, platform `ios` / `android` / `both`, status). When
+   (ID, date, from, request, kind `table` / `run` / `analysis`, platform `ios` / `android` / `pc` / `mac`, status;
+   `both` only when the user asked for both tables in words, 2026-12-08: a request about one platform never reaches
+   the other). When
    the user asks for coverage, a check or a run rule for a feature, add an entry there in the same session (dated,
    next ID). Re-apply every open `table` entry: its requirements cite the entry (`[Req: REQ-…]`) and the
    `### Request ledger coverage` table in `requirements.md` lists entry → requirements. `check.ts` fails a draft that

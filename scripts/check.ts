@@ -12,7 +12,7 @@
 //   for the requirements that need them (user, 2026-10-22, REQ-032);
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { CHANGES, COLUMNS, ROOT, arg, twinPlatform, assertIds, draftsDir, featureDir, readManifest, readTable, tableDir } from './lib/library.ts';
+import { CHANGES, COLUMNS, ROOT, arg, assertIds, draftsDir, featureDir, readManifest, readTable, tableDir } from './lib/library.ts';
 import { parseCsv } from './lib/csv.ts';
 import { parseQuestions, readAnswers, readSettled } from './lib/questions.ts';
 import { linkBlocks } from './lib/links.ts';
@@ -153,17 +153,7 @@ if (reqText && reqIds) {
     // PDF-only analysis (Reading the spec, "No Figma access"): the Figma reads are owed, not skipped
     const p: { since?: string; reason?: string; owed?: string[] } = JSON.parse(readFileSync(pendingPath, 'utf8'));
     warnings.push(`PDF-only analysis since ${p.since ?? '?'} (${p.reason ?? 'no Figma access'}): Figma reads owed: ${(p.owed ?? []).join(', ') || 'steps 8 and 10'} (figma-pending.json)`);
-    // One source for both platforms (SKILL.md step 0, 2026-11-11): the other table of the pair (iOS ↔ Android,
-    // PC ↔ Mac) read this feature's Figma
-    const other = twinPlatform(platform);
-    const otherSet = readManifest(feature, other)?.spec_folder;
-    const otherSpec = otherSet ? join(featureDir(feature), otherSet, 'spec-set.json') : '';
-    if (otherSet && otherSet !== specFolder && existsSync(otherSpec)) {
-      const o = JSON.parse(readFileSync(otherSpec, 'utf8'));
-      const folder = otherSet.replace(/^specs\//, '');
-      if ((o.figma_only || Object.values(o.figma ?? {}).some(Boolean)) && !reqText?.includes(folder))
-        warnings.push(`The ${other} table reads this feature's Figma (${otherSet}) while this one is PDF-only: read that set too and name it in requirements.md (Reading the spec, "No Figma access" › "Another table read Figma")`);
-    }
+    // The other platform's Figma is not read for this one: each platform is its own feature (SKILL.md step 0, 2026-12-08)
   } else if (figmaPath && existsSync(figmaPath)) {
     const frames: { label: string; read?: string }[] = JSON.parse(readFileSync(figmaPath, 'utf8')).frames ?? [];
     const unread = frames.filter(f => !f.read?.trim()).map(f => f.label);

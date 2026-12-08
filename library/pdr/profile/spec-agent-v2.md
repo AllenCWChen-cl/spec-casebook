@@ -6,6 +6,8 @@ from the skill, this file wins. The section names say which reference each part 
 
 ## Analysis (`analysis.md`, `analysis-variants.md`, `analysis-controls.md`)
 
+- **Jira projects by platform (user, 2026-12-08).** `PDRIOS-…` tickets are iOS and change only the iOS table;
+  `PDRA-…` tickets are Android and change only the Android table (`reading-the-spec.md` › *Jira ticket as the spec*).
 - **Tier and quota setup (verdict rule 5).** Switch the app tier through Launcher › Pink › ☰ › [0] IAP › Status
   (Follow account / Free / Pro / Pro+), verify it in Mine, and restore the previous value after the tier group; no
   purchase or extra account is needed. Daily chat limits are server-configured (the spec agent v1's MX source gives

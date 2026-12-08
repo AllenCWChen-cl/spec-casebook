@@ -274,7 +274,14 @@ belongs to no skill.
 - **Colours set and drawn (user, 2026-11-05).** A design check colour item lists the value set (Figma fill and token,
   the app's value and resource) beside the colour drawn on each image; `check` reports app values the screen does not
   show (`figma/references/conformance-check.md` §3).
-- **One source for both platforms (user, 2026-11-11, batch-editing REQ-011).** Both tables of a feature read the same,
+- **Each platform is its own feature (user, 2026-12-08).** "PDRIOS-722 means it's an iOS specific Jira ticket …
+  in the future iOS and android versions are completely independent features, other than creating cases when the
+  other one already have some." Said after the PDRIOS-722 PM comment (REQ-025) was drafted into the Android table as
+  well. Replaces *One source for both platforms* below: a spec, ticket, comment, ruling, answer or finding for one
+  platform changes only that platform's table; the only link is a new table that starts from the other's rows;
+  `check.ts` no longer warns that a PDF-only table should read the other's Figma. The default of both tables for a
+  new feature with no platform named stays (`SKILL.md` step 0).
+- **One source for both platforms (user, 2026-11-11, batch-editing REQ-011; replaced 2026-12-08).** Both tables of a feature read the same,
   newest spec state: a PDF-only table also reads the Figma set the other table used, the Figma text wins, an Open
   question the other table answers is a gap; `check.ts` warns. Controls with states get every state-changing event
   (`analysis.md` pass 10b); Figma-only board text is compared exactly (`figma-text.ts`) (`SKILL.md` step 0).
@@ -437,3 +444,12 @@ belongs to no skill.
   moved (runs, eBugs, questions, tables, AT builds, GM), not on every figure; each comment shows whether the
   summary shown was written with it in view; a reader can mark a step done or not relevant; readers' data moved out
   of git to the pages computer's state folder; comments are drawn as blocks of their own, new ones in apricot.
+- **Dashboard opens on the next GM; each product and platform is its own (2026-12-07).** User, on PowerDirector iOS:
+  「why is it showing all the way to 17.1.0 when the next GM is 16.8.6?」, then: 「the default rule for the dashboard
+  should be showing the past ones folded, and showing the "Next GM", then only showing the others when selected via
+  the dropdown」, and What's next follows the same rule. Asked whether iOS and Android had been treated as the same
+  feature: 「each product and platform combination should be treated as its own individual thing and not effect each
+  other」. The Dashboard code already read each platform's own roadmap rows; the iOS summary, however, cited Android's
+  runs and suggested carrying Android's answers over. The summary facts now always hold the next GM (a card even with
+  no table), cards run by GM date, and the whats-next skill forbids citing another platform. Replaces the 2026-12-02
+  「All versions」 default and the rule that 「Next GM」 is never offered.

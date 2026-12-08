@@ -28,6 +28,11 @@ landing, the values read from its input, every control once, the main action onc
 Content Credentials) and every exit once. New: R-059 – R-065, Q-22; 178 new rows (TC-156 – TC-333); the timeline tools' first rows
 (TC-063, TC-066, TC-069, TC-072, TC-075) now name their primary entry.
 
+Draft 20261207-160000 [Req: REQ-025]: PM's comment on the iOS Jira PDRIOS-722 (Phoebe_Chang, 2026-10-01) 「meta data: 決定全部feature都做 因為就算是非gen AI的功能，user也有可能把AI生成的結果拿過去編輯，這時候要確保metadata不會掉」 was
+missed when the ticket was read: the spec set kept only the description. It settles Q-13 for exports: an editor export that holds
+AI content keeps a CyberLink manifest. New: R-066, Q-24, TC-334; changed: TC-154 (asserts the manifest) and the eight editor-entry exports
+(TC-270, TC-275, TC-280, TC-285, TC-290, TC-295, TC-300, TC-305, the export's Content Credentials step asserts it). Q-13 leaves the Open questions; the timeline assets stay parked under R-053.
+
 ## Settings entry
 - R-001 [DS:d-aigc-settings] Menu › Settings has the row 「Remove AIGC Watermark」: the remove-AI icon, the text, an ⓘ right after the text and a switch at the right (no chevron).
 - R-002 [DS:d-aigc-settings; PM:pm-settings Essential User] For a free (Essential) user the row sits directly below 「Remove Watermark」 and above 「Preferences」.
@@ -92,8 +97,9 @@ Content Credentials) and every exit once. New: R-059 – R-065, Q-22; 178 new ro
 ## C2PA metadata
 - R-050 [Jira 「加meta data」, 「meta data server side會always打sign」; Req: REQ-002, REQ-007] Every AI result the app saves carries a C2PA manifest (Content Credentials) signed by CyberLink, whichever effect made it: the sheet's 有簽章 / 無簽章 and its signer name the provider's own file, not the saved result (DRA262611P0220 NAB).
 - R-052 [Jira 「UI setting 是控 visible watermark是否開or關」; 「meta data server side」; Req: REQ-007] 「Remove AIGC Watermark」 only changes the app\'s visible watermark; the C2PA signature is the same with the switch On or Off (DRA262611P0220 RD note).
-- R-053 [PM:pm-rules timeline AI content; Req: REQ-002] Timeline AI content made by a 有簽章 effect (AI Anime, AI Cartoon, AI Sketch, Voice Changer, AI Text to Speech) is signed as the sheet says — NOT TESTABLE on the phone: the generated asset stays inside the project and no file of it can be read (Q-13).
+- R-053 [PM:pm-rules timeline AI content; Req: REQ-002] Timeline AI content made by a 有簽章 effect (AI Anime, AI Cartoon, AI Sketch, Voice Changer, AI Text to Speech) is signed as the sheet says — NOT TESTABLE on the phone: the generated asset stays inside the project and no file of it can be read (rows TC-121 – TC-125 parked).
 - R-056 [Req: REQ-008; CLC2PA 1.0.1012+ (Jira PDRA-649 comment, RD note on DRA262611P0221)] The saved result\'s manifest is CyberLink\'s alone: one `c2pa.created` action with a `digitalSourceType`, no ingredient (no parentOf / componentOf), and a provider\'s manifest (Google, BytePlus, Kling…) is replaced, not kept.
+- R-066 [Jira PDRIOS-722 comment (PM Phoebe_Chang, 2026-10-01) 「meta data: 決定全部feature都做 因為就算是非gen AI的功能，user也有可能把AI生成的結果拿過去編輯，這時候要確保metadata不會掉」; Req: REQ-025] Every feature adds metadata, not only the generative ones: a file the app exports or saves from a non-AI feature (the editor's Export, a result opened in 「Full Editor」) that holds AI content keeps one C2PA manifest signed by CyberLink, marking the content as containing AI (`digitalSourceType` compositeWithTrainedAlgorithmicMedia or trainedAlgorithmicMedia), with one action and no ingredient as R-056; the switch does not change it (R-052). Whether an export with no AI content carries one is Q-24.
 
 ## Entry points (pass 12)
 - R-059 [Rule 12: every entry point; Req: REQ-015; KB: KP-107] A tool opened from any place under ### Entry points opens with the same page or panel, inputs and credit price as from its primary entry; what the entry brings in (the selected clip, photo, audio or title, or nothing) is recorded.
@@ -120,13 +126,13 @@ Content Credentials) and every exit once. New: R-059 – R-065, Q-22; 178 new ro
 - Q-10 「Timeline: 會根據 Preference 設定來決定會不會有 watermark」 for TTS, Voice Changer, AI Anime, AI Cartoon, AI Sketch, while My Artwork results show none in the timeline. Assumption: the editor preview shows the label over the project's first two seconds when the switch is Off. R-037. Rows: TC-063, TC-065, TC-066, TC-068, TC-069, TC-071, TC-072, TC-074, TC-075, TC-077.
 - Q-11 Which scope items are My Artwork results and which are editor tools? Assumption: videos = Video Edit by Chat, Image to Video, Cinematic Reel Creator, Character Motion Swap, Video Object Removal, AI Storytelling, Text to Video, AI Anime Video, Talking Avatar; images = AI Art, Text to Image; timeline tools = AI Text to Speech, Voice Changer, AI Anime, AI Cartoon, AI Sketch (the PM timeline note names them); Music Generator = pure audio. Rows of a feature the build lacks on ios are n/a. Rows: each feature's rows look for its result or tool where it is assumed (videos TC-017 – TC-043; images TC-046 – TC-051; timeline tools TC-063 – TC-077; music TC-054), and one found somewhere else is recorded with where it was. The Android R3 run found AI Storytelling's result under its own history (「Generated Story」, 「Export」) and not in My Artwork, no Video Object Removal, AI Cartoon and AI Sketch only in the Launcher's AI Magic, and a Voice Changer effect voice not treated as AI content: look at each on iOS.
 - Q-12 Which sheet effect does each PDR feature and model call? Since REQ-007 / REQ-008 [KB: KF-007] the signer is CyberLink on every path, so the answer no longer changes a row; the rows keep the sheet line in Notes for reference. QA reads the manifest with c2patool. R-050, R-056. Rows: TC-088 – TC-120.
-- Q-13 Should an editor export that holds signed AI content carry C2PA metadata, and can a timeline tool's generated asset be read as a file? The spec is silent. Assumption: none. TC-154 reads the Content Credentials of the AI Text to Speech and AI Anime exports (the files of TC-064, TC-070 and, with the switch On, TC-065) and records what each carries as Fail (question) for PM. A timeline tool's own asset cannot be read as a file, so those rows stay parked (TC-121 – TC-125). R-053.
 - Q-14 The PM 「AIGC Watermark Spec.pptx」 (SharePoint) could not be opened; it may hold margin, opacity or per-feature rules not in Figma. No row: nobody has read the file, so there is no rule of it to take the app to; the rows measured on the device follow the Figma rules only (TC-009 – TC-013). PM has to supply the file.
 - Q-16 A video result shorter than two seconds: assumption the label stays for the whole video. R-015. No row: no feature or model is known to return a result shorter than two seconds (the shortest seen on Android is about 4 s, Text to Video with Veo 3.1 4s, and Video Edit by Chat takes a 3–10 s source), so the app cannot be taken there. When one can, a row saves that result with the switch Off and grabs its frames up to the last one.
 - Q-17 The Jira is iOS (PDRIOS-722). Is Android in the same release with the same rules? The Android table assumes so. No row: it asks about the Android build, which no iOS row can observe; the Android table's R3 run determined it (Android has the feature in 16.9.0 with the same rules, Jira PDRA-649).
 - Q-19 A My Artwork video opened with 「Full Editor」 and exported: the PM says only that the timeline shows no watermark. Assumption: the export follows the switch like other AI content. TC-082 (switch Off) and TC-155 (switch On) export a result that was never saved with the switch Off, so the export's own label can be told from one burned into the clip. R-042.
 - Q-20 AI Music Generator still shows 「AIGC Watermark」 「Your generated music will include an AIGC watermark…」 with the switch Off (PM pm-music), but REQ-009 drops the audio watermark, and a song only gets the visible label once it is exported in a project (R-035). Does the music dialog stay, and what does its text promise? Assumption: the dialog stays as the PM draws it (R-027 – R-031 unchanged); DRA262611P0229 (no dialog) is open. R-027, R-028, R-029, R-030, R-031. Rows: TC-054 – TC-056, TC-062, TC-126.
 - Q-22 Places the build may lack: the toolbar sheet's release notes (Video Edit by Chat 「8/M」 / 「7/E」, Cinematic Reel Creator 「7/E」, 「AI Remove (4/E IOS)」), 「AI Remove」 taken to be Video Object Removal (not named in the sheet), AI Style Transfer (AI Cartoon, AI Sketch) under Portrait while Android R3 found none in the editor, and entries known only on one platform (the Launcher big shortcut, KP-010; AI Art's 「Turn the image into a video」, KP-122; Add Music › AI Music Generator, KP-097; the completion banner, KP-055). Assumption: each is present as listed. Rows: the first row of each such Section records presence (TC-157, TC-162, TC-167, TC-172, TC-177, TC-182, TC-187, TC-192, TC-197, TC-202, TC-207, TC-212, TC-217, TC-222, TC-227, TC-232, TC-237, TC-242, TC-247, TC-252, TC-257, TC-262, TC-267, TC-272, TC-277, TC-282, TC-287, TC-292, TC-297, TC-302, TC-307, TC-313, TC-319, TC-331). R-062.
+- Q-24 R-066 (PM, REQ-025) says every feature adds metadata so it is not lost when an AI result is edited, but names only files that hold AI content. Does an export of a project with no AI content (only non-AI clips, text and stickers) carry a C2PA manifest, and what does it state? Assumption: nothing is required of it. TC-334 exports such a project, reads its Content Credentials and records what it carries as Fail (question) for PM. R-066.
 
 ## Added 2026-11-17 — coverage passes and standing inputs
 
@@ -160,8 +166,9 @@ Content Credentials) and every exit once. New: R-059 – R-065, Q-22; 178 new ro
 | R-052 | the switch leaves the metadata alone | c2patool on a file saved with the switch On | TC-119, TC-120 |
 | R-055 | no spoken AI clip on any song | the preview, the downloaded file and the timeline | TC-014, TC-057, TC-058, TC-059, TC-062 |
 | R-028 | Cancel takes no credits | the credit balance before and after | TC-055 |
-| R-053 | timeline-tool assets are signed | no file to read on the phone (parked, Q-13) | TC-121, TC-122, TC-123, TC-124, TC-125 |
-| R-053 | whether an editor export that holds signed AI content carries a manifest (Q-13) | c2patool on the exported files of the AI Text to Speech and AI Anime projects | TC-154 |
+| R-053 | timeline-tool assets are signed | no file to read on the phone (parked) | TC-121, TC-122, TC-123, TC-124, TC-125 |
+| R-066 | an editor export that holds AI content keeps a CyberLink manifest | c2patool on the exported files of the AI Text to Speech and AI Anime projects (switch Off and On) and of each editor entry's export | TC-154, TC-270, TC-275, TC-280, TC-285, TC-290, TC-295, TC-300, TC-305 |
+| R-066 | whether an export with no AI content carries a manifest (Q-24) | c2patool on the export of a project with only non-AI content | TC-334 |
 | R-046 | the export dialog's 「Don’t show again」 is its own, not the music dialog's (Q-8) | the export dialog opened after the music dialog's box was ticked | TC-126 |
 | R-042 | the label is the export's own, not one burned into the clip (Q-19) | a result never saved with the switch Off, exported Off and On | TC-082, TC-155 |
 
@@ -364,9 +371,18 @@ the result lands, watermark and Content Credentials on it) and every exit once. 
 ### Flow arrows walked by existing rows
 - R-005, R-006, R-022, R-023: walked by the rows named on each requirement. The other arrows are requirements with their own rows (3816-10913 R-004, 86-955 R-043, 86-956 R-044, 97-1818 R-027, 97-1819 R-029, 97-1820 R-028).
 
+### Repeated screens
+
+| Board | Screen | What differs | Rows |
+|---|---|---|---|
+| AIGC Watermark settings | menu | 3815:9038 Menu › Settings of a free user (「Remove Watermark」 switch Off, 「Remove AIGC Watermark」 with ⓘ and switch On) · 3816:10317 the same Menu dimmed under the 「AIGC Watermark」 sheet with 「Got it」 (arrow 3816:10913 from ⓘ) | TC-001, TC-004 |
+| pm-settings | menu | 1:315 Essential user Settings (「Remove Watermark」, 「Remove AIGC Watermark」, 「Preferences」, 「User Sign in」, Pro+ banner) · 3:871 the Essential Menu under the ⓘ sheet (the PM sheet adds an X top-left; the Design sheet has none and wins) · 1:371 Paid user Settings (only 「Remove AIGC Watermark」, the signed-in account row, Information: Send Feedback, About, Youtube, Instagram) | TC-001, TC-004, TC-002, TC-003 |
+| pm-music | AI Music | 97:1121 the AI Music Generator page (「Generate for ◆ 6」) · 97:1323 the page under the 「AIGC Watermark」 music dialog (「Don’t show again」, 「Cancel」, 「Generate」) · 97:1574 the page under the 「Generating...10%」 popup with 「Go to My AI Music」 | TC-054, TC-055, TC-056 |
+
 ### Domain rules
 | Entry | Requirements |
 |---|---|
+| KF-012 The tools in the AIGC watermark scope | Q-11 (the tool list; RD puts Video Object Removal and Music Generator outside the visible-watermark scope, while R-050 / R-066 keep every saved AI result signed). Not re-applied to rows in draft 20261207-160000, which carries REQ-025 only |
 | KP-007 A failed generation refunds its credits | n/a (this feature adds no failure path; generation failures belong to each AI feature's table) |
 | KP-139 GAI performance: upload time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
 | KP-140 GAI performance: processing time limit | n/a (this feature adds no AI task: it only marks the results of existing AI tools; each tool's upload and processing time belongs to that AI feature's table) |
@@ -386,3 +402,4 @@ the result lands, watermark and Content Credentials on it) and every exit once. 
 | REQ-012 (table: plan the MUI cases, 2026-11-25) | R-057, R-058 |
 | REQ-014 (table: every Open question still open gets an observing row, 2026-11-25) | R-030, R-046 (TC-126); R-042 (TC-082, TC-155); R-053 (TC-154); Q-8, Q-13, Q-14, Q-16, Q-19, Q-11, Q-17 |
 | REQ-015 (table: every entry point, full table from the primary entry and a UI pass from each other one, 2026-11-26) | R-059 – R-065; ### Entry points; TC-063, TC-066, TC-069, TC-072, TC-075 pinned to their primary entry |
+| REQ-025 (table: PM ruling on PDRIOS-722, metadata in every feature, 2026-10-01; recorded 2026-12-07) | R-066 (TC-154, TC-270, TC-275, TC-280, TC-285, TC-290, TC-295, TC-300, TC-305); Q-24 (TC-334); Q-13 closed |

@@ -10,7 +10,8 @@
 //   --from     a saved getJiraIssue reply instead of the transcripts (one key only)
 //   --days     how far back to look in the transcripts (default 2)
 //
-// Prints JSON: { tickets: [{ key, summary, status, links: { pm, design, mx, other[] }, attachments[] }], file }.
+// Prints JSON: { tickets: [{ key, summary, status, links: { pm, design, mx, other[] }, attachments[], comments, commentTotal }], file }.
+// The file holds the description and every comment the reply carries (comments are spec: rulings live there).
 // Roles come from the ticket's own fields first ("Figma PM Spec", "Figma Design Final", any field whose name says PM,
 // Design / Guideline or MX and holds a Figma link), then from `SPEC:` (PM) and `Guideline:` (Design) in the
 // description. A Figma link with no role is listed under `other`: ask the user, never guess.
@@ -78,7 +79,8 @@ const htmlToText = (h: string) => h
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
   .replace(/\n{3,}/g, '\n\n').trim();
 
-type Ticket = { key: string; summary: string; status: string; updated: string; links: { pm: string | null; design: string | null; mx: string | null; other: string[] }; fields: Record<string, string>; attachments: { id: string; filename: string; size: number }[]; description: string };
+type Ticket = { key: string; summary: string; status: string; updated: string; links: { pm: string | null; design: string | null; mx: string | null; other: string[] }; fields: Record<string, string>; attachments: { id: string; filename: string; size: number }[]; description: string;
+  comments: { author: string; created: string; body: string }[]; commentTotal: number };
 
 function ticketOf(key: string, raw: string): Ticket {
   const is = issueOf(raw); if (!is) throw new Error(`${key}: the reply holds no issue (${raw.slice(0, 120)})`);
@@ -105,7 +107,12 @@ function ticketOf(key: string, raw: string): Ticket {
   const known = new Set([links.pm, links.design, links.mx].filter(Boolean).map(u => u!.split('&t=')[0]));
   for (const u of [...desc.matchAll(FIGMA)].map(m => clean(m[0]))) if (!known.has(u.split('&t=')[0]) && !links.other.includes(u)) links.other.push(u);
   const attachments = (f.attachment ?? []).map((a: any) => ({ id: String(a.id), filename: a.filename, size: a.size }));
-  return { key: is.key ?? key, summary: f.summary ?? '', status: f.status?.name ?? '', updated: f.updated ?? '', links, fields: named, attachments, description: desc };
+  // comments are spec too (2026-12-07): PM and RD rulings often live only there
+  const asText = (b: any) => typeof b === 'string' ? (/<\w/.test(b) ? htmlToText(b) : b.trim()) : text(b).trim();
+  const comments = (f.comment?.comments ?? []).map((c: any) => ({ author: c.author?.displayName ?? '', created: c.created ?? '', body: asText(c.body) }))
+    .sort((a: any, b: any) => a.created.localeCompare(b.created));
+  const commentTotal = Number(f.comment?.total ?? comments.length);
+  return { key: is.key ?? key, summary: f.summary ?? '', status: f.status?.name ?? '', updated: f.updated ?? '', links, fields: named, attachments, description: desc, comments, commentTotal };
 }
 
 const days = Number(opt('--days') ?? 2);
@@ -132,8 +139,11 @@ if (out) {
     '## Fields', '', ...Object.entries(t.fields).map(([n, v]) => `- ${n}: ${v}`), '',
     '## Attachments', '', ...(t.attachments.length ? t.attachments.map(a => `- ${a.filename} (${a.size} bytes, attachment ${a.id})`) : ['- none']), '',
     '## Description', '', t.description, '',
+    `## Comments (${t.commentTotal}, oldest first)`, '',
+    ...(t.comments.length ? t.comments.flatMap(c => [`- **${c.author}**, ${c.created}:`, ...c.body.split('\n').map(l => `  ${l}`)]) : ['- none']),
+    ...(t.commentTotal > t.comments.length ? ['', `Only ${t.comments.length} of ${t.commentTotal} comments came with the issue: read the rest with listJiraIssueComments and add them here.`] : []), '',
   ].join('\n')).join('\n---\n\n');
   file = join(out, `${keys.join(' + ')} Jira description.md`);
   writeFileSync(file, md);
 }
-console.log(JSON.stringify({ tickets: tickets.map(({ description, fields, ...t }) => t), file }, null, 2));
+console.log(JSON.stringify({ tickets: tickets.map(({ description, fields, comments, ...t }) => ({ ...t, comments: comments.length })), file }, null, 2));

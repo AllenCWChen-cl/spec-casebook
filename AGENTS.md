@@ -141,17 +141,16 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **No question left open by a completed run (2026-11-25).** At every phase wrap-up each Open question is determined
   (`<platform>/question-status.json`), filed as a PM eBug naming the Q-id, or marked not reached with the reason
   (`ebugs.md` step 1).
-- **One source for both platforms (2026-11-11).** Both tables read the same, newest spec state; a PDF-only table also
-  reads the other table's Figma set and the Figma text wins; controls with states get every state-changing event
-  (`SKILL.md` step 0, `analysis.md` pass 10b).
-- **Both platforms by default (2026-11-04; PC and Mac 2026-12-02).** iOS + Android unless the user names one; a
-  desktop spec gets `pc` + `mac`, a pair reading one spec state. Knowledge entries take `platform: pc | mac | desktop
-  | all` (`both` stays iOS + Android) (`SKILL.md` step 0).
+- **Each platform is its own feature (2026-12-08).** iOS and Android (PC and Mac) tables are independent: a spec,
+  ticket (its project's platform, e.g. `PDRIOS-…` = iOS), comment, ruling, answer or finding for one platform changes only its table; the only link
+  is a new table starting from the other's rows. A new feature with no platform named still gets both tables of the
+  pair; knowledge entries take `platform: pc | mac | desktop | all` (`both` stays iOS + Android) (`SKILL.md` step 0).
+- **Controls with states (2026-11-11).** Controls with states get every state-changing event (`analysis.md` pass 10b).
 - **A Figma link is the spec (2026-11-04).** A Figma link with no PDF is read directly; do not ask for a PDF export
   (`reading-the-spec.md`, *Figma-only spec*).
 - **Jira tickets (2026-12-04).** A ticket link is a spec: read it on the repo's `atlassian` MCP server (v2, each
   user's own sign-in, README Setup 5b), read-only, and analyse from the PM and Design links its fields and text name,
-  plus its text and attachments (`jira-ticket.ts`, `reading-the-spec.md` › *Jira ticket as the spec*).
+  plus its text, attachments and comments (comments hold rulings, 2026-12-07) (`jira-ticket.ts`, `reading-the-spec.md` › *Jira ticket as the spec*).
 - **Kanban links (2026-11-19).** In a Kanban item, `SPEC:` is the PM spec (`figma-pm`) and `Guideline:` the Design
   spec (`figma-design`).
 - **One step per line (2026-11-03).** Two or more steps in a table cell: each on its own numbered line (`formats.md`).
@@ -328,6 +327,12 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   (`~/.spec-agent-v2/summary/`, never in git). A session that starts with summaries due says so once (Claude Code: the
   SessionStart hook in `.claude/settings.json`; Codex: run `node scripts/summary.ts due` first). Under way = before its GM with a table or at least a draft: no version
   past its GM, none with only roadmap items. Every card folds (`whats-next/SKILL.md`, `scripts/PAGES.md`).
+- **Dashboard opens on the next GM (2026-12-07).** Agentic runs and What's next show the next GM by default, past
+  versions folded under it on Agentic runs; later versions only from the Version menu (「Next 2 GMs」…, 「All
+  versions」); What's next always has a card for the next GM (`scripts/PAGES.md`, `whats-next/SKILL.md`).
+- **Each product and platform is its own (2026-12-07).** On the Dashboard, in a summary and in its versions, a product
+  on one platform never takes versions, GM dates, results, bugs or answers from another platform or product
+  (`scripts/PAGES.md`, `whats-next/SKILL.md`).
 - **Roadmap from Kanban (2026-12-02).** GM dates, roadmap items and versions come from the Kanban sheet (the pages
   server every 6 hours, or `node scripts/roadmap.ts all fetch`); never hand-edit `releases.json`; fix a feature's
   `release.json` only where the script reports an item it cannot match (`scripts/PAGES.md`).

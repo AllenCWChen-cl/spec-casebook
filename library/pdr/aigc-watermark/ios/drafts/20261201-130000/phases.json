@@ -1,30 +1,37 @@
 {
-  "draft": "20261126-111601",
+  "draft": "20261201-130000",
   "current": [
     "R1"
   ],
   "needs": {
     "TC-008": [
-      "fresh-install"
+      "fresh-install",
+      "visible-watermark"
     ],
     "TC-009": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-010": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-011": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-012": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-013": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-014": [
       "credits",
-      "app-language"
+      "app-language",
+      "visible-watermark"
     ],
     "TC-015": [
       "credits",
@@ -35,204 +42,269 @@
       "app-language"
     ],
     "TC-017": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-018": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-019": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-020": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-021": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-022": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-023": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-024": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-025": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-026": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-027": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-028": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-029": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-030": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-031": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-032": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-033": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-034": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-035": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-036": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-037": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-038": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-039": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-040": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-041": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-042": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-043": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-044": [
       "credits",
-      "share-app"
+      "share-app",
+      "visible-watermark"
     ],
     "TC-045": [
       "credits",
-      "share-app"
+      "share-app",
+      "visible-watermark"
     ],
     "TC-046": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-047": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-048": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-049": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-050": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-051": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-052": [
       "credits",
-      "share-app"
+      "share-app",
+      "visible-watermark"
     ],
     "TC-053": [
       "credits",
-      "share-app"
+      "share-app",
+      "visible-watermark"
     ],
     "TC-054": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-056": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-057": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-058": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-059": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-060": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-062": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-063": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-064": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-065": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-066": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-067": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-068": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-069": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-070": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-071": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-072": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-073": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-074": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-075": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-076": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-077": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-078": [
       "credits",
-      "share-app"
+      "share-app",
+      "visible-watermark"
     ],
     "TC-079": [
-      "share-app"
+      "share-app",
+      "visible-watermark"
     ],
     "TC-080": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-082": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-083": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-087": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-088": [
       "credits",
@@ -392,10 +464,12 @@
       "observability-asset"
     ],
     "TC-126": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-127": [
-      "credits"
+      "credits",
+      "visible-watermark"
     ],
     "TC-160": [
       "credits"
@@ -504,23 +578,144 @@
     ],
     "TC-332": [
       "credits"
+    ],
+    "TC-001": [
+      "visible-watermark"
+    ],
+    "TC-002": [
+      "visible-watermark"
+    ],
+    "TC-003": [
+      "visible-watermark"
+    ],
+    "TC-004": [
+      "visible-watermark"
+    ],
+    "TC-005": [
+      "visible-watermark"
+    ],
+    "TC-006": [
+      "visible-watermark"
+    ],
+    "TC-007": [
+      "visible-watermark"
+    ],
+    "TC-055": [
+      "visible-watermark"
+    ],
+    "TC-061": [
+      "visible-watermark"
+    ],
+    "TC-081": [
+      "visible-watermark"
+    ],
+    "TC-155": [
+      "visible-watermark"
+    ],
+    "TC-084": [
+      "visible-watermark"
+    ],
+    "TC-085": [
+      "visible-watermark"
+    ],
+    "TC-086": [
+      "visible-watermark"
+    ],
+    "TC-128": [
+      "visible-watermark"
+    ],
+    "TC-129": [
+      "visible-watermark"
+    ],
+    "TC-130": [
+      "visible-watermark"
+    ],
+    "TC-131": [
+      "visible-watermark"
+    ],
+    "TC-132": [
+      "visible-watermark"
+    ],
+    "TC-133": [
+      "visible-watermark"
+    ],
+    "TC-134": [
+      "visible-watermark"
+    ],
+    "TC-135": [
+      "visible-watermark"
+    ],
+    "TC-136": [
+      "visible-watermark"
+    ],
+    "TC-137": [
+      "visible-watermark"
+    ],
+    "TC-138": [
+      "visible-watermark"
+    ],
+    "TC-139": [
+      "visible-watermark"
+    ],
+    "TC-140": [
+      "visible-watermark"
+    ],
+    "TC-141": [
+      "visible-watermark"
+    ],
+    "TC-142": [
+      "visible-watermark"
+    ],
+    "TC-143": [
+      "visible-watermark"
+    ],
+    "TC-144": [
+      "visible-watermark"
+    ],
+    "TC-145": [
+      "visible-watermark"
+    ],
+    "TC-146": [
+      "visible-watermark"
+    ],
+    "TC-147": [
+      "visible-watermark"
+    ],
+    "TC-148": [
+      "visible-watermark"
+    ],
+    "TC-149": [
+      "visible-watermark"
+    ],
+    "TC-150": [
+      "visible-watermark"
+    ],
+    "TC-151": [
+      "visible-watermark"
+    ],
+    "TC-152": [
+      "visible-watermark"
+    ],
+    "TC-153": [
+      "visible-watermark"
     ]
   },
   "unavailable": {
     "observability-asset": "observability: a timeline tool's generated asset stays inside the project; no file to read its C2PA manifest from (Q-13)",
-    "fresh-install": "PowerDirector cannot be reinstalled on the QA iPhone (AGENTS.md, until lifted)"
+    "fresh-install": "PowerDirector cannot be reinstalled on the QA iPhone (AGENTS.md, until lifted)",
+    "visible-watermark": "test-data: the visible AIGC watermark (AI label, the 「Remove AIGC Watermark」 switch, the AIGC dialogs, audio watermark) is not in iOS 17.0.0; only the C2PA metadata ships (user, 2026-12-07, REQ-024)"
   },
   "phases": [
     {
       "id": "R1",
-      "name": "Full run of the draft (ios)",
+      "name": "iOS 17.0.0, metadata only (ios v8)",
       "round": true,
-      "note": "Every saved or exported file is copied to the computer and checked there: frames at 0.0 / 1.9 / 2.1 s with ffmpeg, the label size in pixels on the full-resolution file, C2PA with c2patool. Read the switch at every segment start and record it. Never post to Instagram.",
+      "note": "iOS 17.0.0 scope (REQ-024): metadata only. Judge each row on its C2PA / Content Credentials checks and the entry UI; steps that check the AI label, the switch or an AIGC dialog are recorded as 「not in 17.0.0」 in the result text and never decide it. A switch precondition is met by the build as it is (no switch). If the build does show an AI label, the switch or an AIGC dialog, stop and tell the user: the scope changed. Every saved or exported file is copied to the computer and read with c2patool. Never post to Instagram.",
       "segments": [
         {
           "id": "R1-a",
-          "name": "Settings: the switch row, tiers, ⓘ sheet, persistence",
-          "note": "Free tier first, then each paid tier; restore the tier at the end. Leave the switch Off when done.",
+          "name": "Settings: the switch row, tiers, ⓘ sheet, persistence (not in 17.0.0)",
+          "note": "Every row is recorded Blocked by visible-watermark at init. Nothing to walk.",
           "cases": [
             "TC-001",
             "TC-002",
@@ -533,8 +728,8 @@
         },
         {
           "id": "R1-b",
-          "name": "Image results: Text to Image (portrait, landscape, square), AI Art, image C2PA, re-save",
-          "note": "One Text to Image generation per aspect ratio; each result is saved Off, then On. Keep the files for c2patool.",
+          "name": "Image results: Text to Image, AI Art, image C2PA",
+          "note": "First segment that runs: before the first case, look at Menu › Settings and at one saved Text to Image file; a 「Remove AIGC Watermark」 switch or an AI label means the scope changed: stop and tell the user. One generation per result a C2PA row needs; keep every file for c2patool.",
           "cases": [
             "TC-009",
             "TC-010",
@@ -555,8 +750,8 @@
         },
         {
           "id": "R1-c",
-          "name": "Image to Video: tile → list → View, Save Off / On, Share, already-saved files, C2PA per model",
-          "note": "One generation per model the build offers (n/a for a model it lacks). The Save Off / On files of the first model feed the already-saved rows.",
+          "name": "Image to Video: C2PA per model",
+          "note": "One generation per model the C2PA rows name (n/a for a model the build lacks). Save each result once; keep the files.",
           "cases": [
             "TC-020",
             "TC-021",
@@ -578,7 +773,7 @@
         },
         {
           "id": "R1-d",
-          "name": "Other video results: Video Edit by Chat, Cinematic Reel Creator, Character Motion Swap, Video Object Removal, AI Storytelling, AI Anime Video, Talking Avatar",
+          "name": "Other video results: C2PA per feature (Video Edit by Chat, Cinematic Reel Creator, Character Motion Swap, Video Object Removal, AI Storytelling, AI Anime Video, Talking Avatar)",
           "note": "One generation per feature (per model where a C2PA row names one).",
           "cases": [
             "TC-017",
@@ -616,7 +811,8 @@
         },
         {
           "id": "R1-e",
-          "name": "Text to Video: portrait / landscape label size, Save Off / On, C2PA per model",
+          "name": "Text to Video: C2PA per model",
+          "note": "One generation per model the C2PA rows name.",
           "cases": [
             "TC-012",
             "TC-013",
@@ -635,12 +831,10 @@
         },
         {
           "id": "R1-f",
-          "name": "Music Generator: dialog, Cancel, Generate, spoken clip (Preview, Download, timeline, export), languages, C2PA",
-          "note": "Language rows switch the app language and restore it after the segment.",
+          "name": "Music Generator: C2PA",
+          "note": "One prompt-only song and one with lyrics where the rows name them; Download or Save each and read it.",
           "cases": [
             "TC-014",
-            "TC-015",
-            "TC-016",
             "TC-054",
             "TC-055",
             "TC-056",
@@ -657,8 +851,8 @@
         },
         {
           "id": "R1-g",
-          "name": "Editor: TTS, Voice Changer, AI Anime, AI Cartoon, AI Sketch on the timeline, export dialog, project export rules",
-          "note": "One project per tool; reuse it for preview, export Off and export On.",
+          "name": "Editor: timeline tools' assets and editor exports (C2PA)",
+          "note": "TC-154 reads the exports of an AI Text to Speech project and an AI Anime project: make and export both (as TC-064 and TC-070 describe, without judging their label steps) and keep the files. Its step 3 (the switch On export, TC-065) is not in 17.0.0. TC-121 – TC-125 stay parked unless the asset can be read as a file.",
           "cases": [
             "TC-063",
             "TC-064",
@@ -680,19 +874,234 @@
             "TC-080",
             "TC-081",
             "TC-082",
+            "TC-155",
             "TC-083",
             "TC-084",
             "TC-121",
             "TC-122",
             "TC-123",
             "TC-124",
-            "TC-125"
+            "TC-125",
+            "TC-154"
+          ]
+        },
+        {
+          "id": "R1-i",
+          "name": "Entry › Launcher, AI Magic tab and other entries · Launcher › Video Edit by Chat big shortcut · Editor › Global toolbar › AI Magic › Video Edit by Chat · Editor › Video toolbar › Effects › Video Edit by Chat · Editor › PIP Video toolbar › Effects › Video Edit by Chat · Editor › Global toolbar › AI Magic › Image to Video · AI Art result › Turn the image into a video · Editor › Global toolbar › AI Magic › Cinematic Reel Creator",
+          "note": "Every control once, the main action once: its saved or exported file goes to the computer for c2patool (one CyberLink manifest). AI label steps are not in 17.0.0.",
+          "cases": [
+            "TC-156",
+            "TC-157",
+            "TC-158",
+            "TC-159",
+            "TC-160",
+            "TC-161",
+            "TC-162",
+            "TC-163",
+            "TC-164",
+            "TC-165",
+            "TC-166",
+            "TC-167",
+            "TC-168",
+            "TC-169",
+            "TC-170",
+            "TC-171",
+            "TC-172",
+            "TC-173",
+            "TC-174",
+            "TC-175",
+            "TC-176",
+            "TC-177",
+            "TC-178",
+            "TC-179",
+            "TC-180",
+            "TC-181",
+            "TC-182",
+            "TC-183",
+            "TC-184",
+            "TC-185",
+            "TC-186",
+            "TC-187",
+            "TC-188",
+            "TC-189",
+            "TC-190",
+            "TC-191"
+          ]
+        },
+        {
+          "id": "R1-j",
+          "name": "Entry › Editor › Photo toolbar › Effects › Cinematic Reel Creator · Editor › PIP Photo toolbar › Effects › Cinematic Reel Creator · Editor › Video toolbar › AI Remove · Editor › PIP Video toolbar › AI Remove · Editor › Global toolbar › AI Magic › Text to Video · Editor › Video toolbar › Effects › AI Anime Video · Editor › PIP Video toolbar › Effects › AI Anime Video · Editor › Global toolbar › AI Magic › Talking Avatar",
+          "note": "Every control once, the main action once: its saved or exported file goes to the computer for c2patool (one CyberLink manifest). AI label steps are not in 17.0.0.",
+          "cases": [
+            "TC-192",
+            "TC-193",
+            "TC-194",
+            "TC-195",
+            "TC-196",
+            "TC-197",
+            "TC-198",
+            "TC-199",
+            "TC-200",
+            "TC-201",
+            "TC-202",
+            "TC-203",
+            "TC-204",
+            "TC-205",
+            "TC-206",
+            "TC-207",
+            "TC-208",
+            "TC-209",
+            "TC-210",
+            "TC-211",
+            "TC-212",
+            "TC-213",
+            "TC-214",
+            "TC-215",
+            "TC-216",
+            "TC-217",
+            "TC-218",
+            "TC-219",
+            "TC-220",
+            "TC-221",
+            "TC-222",
+            "TC-223",
+            "TC-224",
+            "TC-225",
+            "TC-226",
+            "TC-227",
+            "TC-228",
+            "TC-229",
+            "TC-230",
+            "TC-231"
+          ]
+        },
+        {
+          "id": "R1-k",
+          "name": "Entry › Editor › Audio toolbar › Talking Avatar · Editor › Global toolbar › AI Magic › AI Art · Editor › Global toolbar › AI Magic › Text to Image · Editor › Photo toolbar › Tools › Text to Image · Editor › PIP Photo toolbar › Tools › AI Text to Image · Launcher › AI Magic tab › AI Cartoon · Launcher › AI Magic tab › AI Sketch · Editor › Global toolbar › Text › Text to Speech",
+          "note": "Every control once, the main action once: its saved or exported file goes to the computer for c2patool (one CyberLink manifest). AI label steps are not in 17.0.0.",
+          "cases": [
+            "TC-232",
+            "TC-233",
+            "TC-234",
+            "TC-235",
+            "TC-236",
+            "TC-237",
+            "TC-238",
+            "TC-239",
+            "TC-240",
+            "TC-241",
+            "TC-242",
+            "TC-243",
+            "TC-244",
+            "TC-245",
+            "TC-246",
+            "TC-247",
+            "TC-248",
+            "TC-249",
+            "TC-250",
+            "TC-251",
+            "TC-252",
+            "TC-253",
+            "TC-254",
+            "TC-255",
+            "TC-256",
+            "TC-257",
+            "TC-258",
+            "TC-259",
+            "TC-260",
+            "TC-261",
+            "TC-262",
+            "TC-263",
+            "TC-264",
+            "TC-265",
+            "TC-266",
+            "TC-267",
+            "TC-268",
+            "TC-269",
+            "TC-270",
+            "TC-271"
+          ]
+        },
+        {
+          "id": "R1-l",
+          "name": "Entry › Editor › Global toolbar › AI Magic › Text to Speech · Editor › Text toolbar › Text to Speech · Editor › Global toolbar › Audio › AI Voice Changer · Editor › PIP Video toolbar › Audio Tools › AI Voice Changer · Editor › Audio toolbar › Audio Tools › AI Voice Changer · Editor › PIP Photo toolbar › Portrait › AI Style Transfer › AI Cartoon · Editor › PIP Photo toolbar › Portrait › AI Style Transfer › AI Sketch",
+          "note": "Every control once, the main action once: its saved or exported file goes to the computer for c2patool (one CyberLink manifest). AI label steps are not in 17.0.0.",
+          "cases": [
+            "TC-272",
+            "TC-273",
+            "TC-274",
+            "TC-275",
+            "TC-276",
+            "TC-277",
+            "TC-278",
+            "TC-279",
+            "TC-280",
+            "TC-281",
+            "TC-282",
+            "TC-283",
+            "TC-284",
+            "TC-285",
+            "TC-286",
+            "TC-287",
+            "TC-288",
+            "TC-289",
+            "TC-290",
+            "TC-291",
+            "TC-292",
+            "TC-293",
+            "TC-294",
+            "TC-295",
+            "TC-296",
+            "TC-297",
+            "TC-298",
+            "TC-299",
+            "TC-300",
+            "TC-301",
+            "TC-302",
+            "TC-303",
+            "TC-304",
+            "TC-305",
+            "TC-306"
+          ]
+        },
+        {
+          "id": "R1-m",
+          "name": "Entry › Editor › Global toolbar › Audio › AI Music Generator · Editor › Global toolbar › AI Magic › AI Music Generator · Editor › Global toolbar › Audio › Music › AI Music Generator · ☰ Menu › My Artwork · Mine › My Artwork · Editor completion banner › View",
+          "note": "Every control once, the main action once: its saved or exported file goes to the computer for c2patool (one CyberLink manifest). AI label steps are not in 17.0.0.",
+          "cases": [
+            "TC-307",
+            "TC-308",
+            "TC-309",
+            "TC-310",
+            "TC-311",
+            "TC-312",
+            "TC-313",
+            "TC-314",
+            "TC-315",
+            "TC-316",
+            "TC-317",
+            "TC-318",
+            "TC-319",
+            "TC-320",
+            "TC-321",
+            "TC-322",
+            "TC-323",
+            "TC-324",
+            "TC-325",
+            "TC-326",
+            "TC-327",
+            "TC-328",
+            "TC-329",
+            "TC-330",
+            "TC-331",
+            "TC-332",
+            "TC-333"
           ]
         },
         {
           "id": "R1-h",
-          "name": "One-way states last: music and export 「Don’t show again」, default on a fresh install",
-          "note": "Each row here leaves a state the UI cannot undo; the default row resets the app (Android pm clear) and runs very last.",
+          "name": "One-way states last: 「Don’t show again」, default on a fresh install (not in 17.0.0)",
+          "note": "Every row is recorded Blocked by visible-watermark at init. Nothing to walk.",
           "cases": [
             "TC-008",
             "TC-126",
@@ -704,7 +1113,7 @@
     {
       "id": "MUI",
       "name": "MUI: 26 languages (translation and truncation on the phone)",
-      "note": "REQ-011 (user, 2026-11-24). Run on request, never in a full run. One segment per language; every segment ends with a plain launch. Needs both 「Don’t show again」 unticked (before TC-126 / TC-127). Doubtful translations go to mui-doubts.md (references/mui.md §3).",
+      "note": "REQ-011 (user, 2026-11-24). Run on request, never in a full run. One segment per language; every segment ends with a plain launch. Needs both 「Don’t show again」 unticked (before TC-126 / TC-127). Doubtful translations go to mui-doubts.md (references/mui.md §3). Not in iOS 17.0.0: the MUI rows read the visible-watermark strings (REQ-024); every row is recorded Blocked by `visible-watermark`.",
       "segments": [
         {
           "id": "MUI-CHT",
