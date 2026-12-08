@@ -126,8 +126,8 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Say: "Refresh the dashboard summary."
 
 **Pages** (`node scripts/pages.ts`)
-- The Dashboard opens on 「To do」: per product and platform, an agent's summary of what is to be done next for
-  the versions under way and for AT, with comments from any reader.
+- The Dashboard opens on 「To do」: per product and platform, an agent's summary of the tasks to plan or do now
+  for the versions under way and for AT, with comments from any reader.
 - The Dashboard lists every product, platform and table; each table has Cases, Progress, Results, Coverage and Design
   tabs, and its AT pages once converted. Refreshing eBug or AT figures needs the eCL token or AT credentials.
 - Say: "Open the dashboard."

@@ -2,7 +2,7 @@
 // page lists as changed since.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { changesSince, fingerprint, stepKey, type Facts, type TableFacts } from '../lib/summary.ts';
+import { changesSince, checkSteps, fingerprint, stepKey, type Facts, type TableFacts } from '../lib/summary.ts';
 
 const table = (over: Partial<TableFacts> = {}): TableFacts => ({ feature: 'x/one', title: 'One', cases: 10, ran: 4, pass: 3, fail: 1, blocked: 0, not_run: 6, last_run: '2026-12-01', tested_on: '1.2.0', running: false,
   drafts: 0, questions_open: 2, answers_to_apply: 0, notes_open: 0, bugs: { open: 1, filed: 1 }, design_bugs: { open: 0, filed: 0 }, mui_bugs: { open: 0, filed: 0 }, mui: 'none', design: 'none', at: 'waiting', blocked_why: [], ...over });
@@ -46,4 +46,14 @@ test('a step keeps its key while its title and card stay the same', () => {
   const s = { do: { en: 'Run it again', zh: '重跑' }, who: 'QA' as const };
   assert.equal(stepKey('1.2.0', s), stepKey('1.2.0', { ...s, why: { en: 'because', zh: '因為' } }));
   assert.notEqual(stepKey('1.2.0', s), stepKey('at', s));
+});
+
+test('every step is to do now, or to plan by a date (2026-12-08)', () => {
+  const f = new Set<string>(), d = { do: { en: 'Run it', zh: '執行' }, who: 'QA' };
+  assert.deepEqual(checkSteps([{ ...d, when: 'now' }], 'v', f, '2026-12-08')[0].when, 'now');
+  assert.equal(checkSteps([{ ...d, when: 'plan', by: '2026-12-14' }], 'v', f, '2026-12-08')[0].by, '2026-12-14');
+  assert.throws(() => checkSteps([d], 'v', f, '2026-12-08'), /"when"/);
+  assert.throws(() => checkSteps([{ ...d, when: 'plan' }], 'v', f, '2026-12-08'), /needs "by"/);
+  assert.throws(() => checkSteps([{ ...d, when: 'plan', by: '2026-12-01' }], 'v', f, '2026-12-08'), /already past/);
+  assert.throws(() => checkSteps([{ ...d, when: 'now', by: '2026-12-14' }], 'v', f, '2026-12-08'), /no "by"/);
 });

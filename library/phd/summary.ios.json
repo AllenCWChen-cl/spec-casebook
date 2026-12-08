@@ -1,21 +1,21 @@
 {
   "product": "phd",
   "platform": "ios",
-  "written_at": "2026-12-07T09:03:26.239Z",
+  "written_at": "2026-12-08T03:10:38.563Z",
   "by": "Claude",
   "fingerprint": "9dce5f832d90ab87",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "ios",
-    "today": "2026-12-07",
+    "today": "2026-12-08",
     "versions": [
       {
         "version": "20.16.6",
         "gm": "2026-12-10",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 3,
+        "days_to_gm": 2,
         "uncovered_items": [
           "Remove Face Reshape & Body Reshape",
           "My Artwork: Add report button in all GAI results",
@@ -262,7 +262,8 @@
               "en": "Removals are quick to check and must be confirmed before the GM on 12-10; a leftover entry would open a feature that no longer exists.",
               "zh": "移除項目檢查起來很快，必須在 12-10 GM 前確認；若有入口沒拿掉，會開到已不存在的功能。"
             },
-            "who": "QA"
+            "who": "QA",
+            "when": "now"
           },
           {
             "do": {
@@ -273,7 +274,8 @@
               "en": "With no spec there is nothing to check these three against; with the GM on 12-10 they can get a short check list rather than a full table.",
               "zh": "沒有 spec 就沒有判斷依據；GM 在 12-10，這三項來得及做的是簡短的檢查清單，而不是完整的表。"
             },
-            "who": "QA"
+            "who": "QA",
+            "when": "now"
           },
           {
             "do": {
@@ -284,7 +286,8 @@
               "en": "These change what every Gen AI result shows and which images can be generated from, so a miss reaches every Gen AI feature.",
               "zh": "這兩項會影響每個 Gen AI 結果的畫面以及哪些圖片可以拿來生成，漏測會波及所有 Gen AI 功能。"
             },
-            "who": "Agent"
+            "who": "Agent",
+            "when": "now"
           },
           {
             "do": {
@@ -295,7 +298,8 @@
               "en": "Metadata cannot be seen on screen; without the expected fields and a way to read them the item cannot be judged before GM.",
               "zh": "Metadata 在畫面上看不到；沒有預期欄位與讀取方法，GM 前無法判斷這項是否正確。"
             },
-            "who": "PM"
+            "who": "PM",
+            "when": "now"
           }
         ]
       },
@@ -315,7 +319,8 @@
               "en": "Until a table has a version the Dashboard cannot show it against a GM date, and nobody knows which build to run it on.",
               "zh": "表沒有版本，Dashboard 就無法把它對到 GM 日期，也沒人知道該用哪個 build 執行。"
             },
-            "who": "QA"
+            "who": "QA",
+            "when": "now"
           },
           {
             "do": {
@@ -327,6 +332,7 @@
               "zh": "這張表還沒有任何核准的 case，草稿儲存之前無法執行。"
             },
             "who": "QA",
+            "when": "now",
             "feature": "phd/swipe-collage-custom",
             "link": "cases"
           },
@@ -340,6 +346,7 @@
               "zh": "它同樣還是草稿，沒有核准的 case。"
             },
             "who": "QA",
+            "when": "now",
             "feature": "phd/ai-creative-studio-inspiration",
             "link": "cases"
           },
@@ -353,6 +360,7 @@
               "zh": "執行應該從最新的表開始，而不是草稿即將修改的那 125 個 case。"
             },
             "who": "QA",
+            "when": "now",
             "feature": "phd/batch-editing",
             "link": "cases"
           },
@@ -365,7 +373,8 @@
               "en": "They are the two smallest finished tables and have no drafts pending, so they are the quickest way to get the first iOS results; AI Background's design check is due and rides on the same run.",
               "zh": "這是兩張最小、已完成且沒有待審草稿的表，最快能拿到第一批 iOS 結果；AI Background 的設計比對也待做，可以跟著同一次執行完成。"
             },
-            "who": "Agent"
+            "who": "Agent",
+            "when": "now"
           },
           {
             "do": {
@@ -377,6 +386,7 @@
               "zh": "這是最大的 iOS 表，目前完全沒有結果。"
             },
             "who": "Agent",
+            "when": "now",
             "feature": "phd/scrollable-collage",
             "link": "progress"
           },
@@ -389,7 +399,8 @@
               "en": "These three are the tables that can be run first, and answers before the run keep their cases from being judged against assumptions.",
               "zh": "這三張是可以最先執行的表，執行前拿到答案，相關 case 就不必依假設來判定。"
             },
-            "who": "PM"
+            "who": "PM",
+            "when": "now"
           }
         ]
       }

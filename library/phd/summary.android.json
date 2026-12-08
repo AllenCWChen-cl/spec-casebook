@@ -1,21 +1,21 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-07T09:03:26.928Z",
+  "written_at": "2026-12-08T03:10:37.854Z",
   "by": "Claude",
   "fingerprint": "550e44c0ba6ebdb6",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "android",
-    "today": "2026-12-07",
+    "today": "2026-12-08",
     "versions": [
       {
         "version": "20.19.5",
         "gm": "2026-12-09",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 2,
+        "days_to_gm": 1,
         "uncovered_items": [
           "AI Edit Agent: switch I2I model to GPT Image 2.5 sunburst medium",
           "AI Enhance: all scenarios migrate to GPT Image 2.5 sunburst (medium quality)",
@@ -30,7 +30,7 @@
         "gm": "2027-01-13",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 37,
+        "days_to_gm": 36,
         "uncovered_items": [
           "Batch Editing Phase 2: support Text, Filter, Backgound, Stickers",
           "Swipe Collage: support Custom & Cutout when adding image",
@@ -247,7 +247,8 @@
               "en": "The roadmap item says all scenarios, but on 20.19.5 only the Advanced ones use the new model; if Standard should too, it is a bug to file before GM on 12-09.",
               "zh": "路線圖寫的是所有情境，但 20.19.5 上只有 Advanced 使用新模型；若 Standard 也該換，就是要在 12-09 GM 前提報的 bug。"
             },
-            "who": "PM"
+            "who": "PM",
+            "when": "now"
           },
           {
             "do": {
@@ -258,7 +259,8 @@
               "en": "It is the same kind of model switch as AI Enhance and can be checked the same way, one generation and its log, before GM.",
               "zh": "這和 AI Enhance 是同一類換模型，可以用同樣方式在 GM 前檢查：生成一次並看 log。"
             },
-            "who": "Agent"
+            "who": "Agent",
+            "when": "now"
           },
           {
             "do": {
@@ -269,7 +271,8 @@
               "en": "None of the three has a spec in the repo; with GM on 12-09 a short check is what fits, not a full table.",
               "zh": "這三項在 repo 裡都沒有 spec；GM 在 12-09，來得及做的是簡短檢查，而不是完整的表。"
             },
-            "who": "QA"
+            "who": "QA",
+            "when": "now"
           }
         ]
       },
@@ -290,6 +293,7 @@
               "zh": "三張表中它的待解問題最多，在 PM 回覆前，每一題對應的 case 預期結果都只是假設。"
             },
             "who": "PM",
+            "when": "now",
             "feature": "phd/swipe-collage-custom",
             "link": "cases"
           },
@@ -299,10 +303,12 @@
               "zh": "回覆 Batch Editing Phase 2 的 6 個與 AI Creative Studio Inspiration 的 5 個待解問題。"
             },
             "why": {
-              "en": "Answers given before the first run save a second run of the same cases.",
-              "zh": "在第一次執行前拿到答案，就不必為同一批 case 再跑一次。"
+              "en": "Answers given before the first run of these tables save a second run of the same cases; the run needs a 20.20.0 build and time before the GM on 01-13.",
+              "zh": "在這兩張表第一次執行前拿到答案，就不必為同一批 case 再跑一次；執行要等 20.20.0 的 build，並且要在 01-13 GM 前留出時間。"
             },
-            "who": "PM"
+            "who": "PM",
+            "when": "plan",
+            "by": "2026-12-23"
           },
           {
             "do": {
@@ -313,7 +319,8 @@
               "en": "The roadmap titles were reworded after the tables were linked, so the Dashboard counts both items as having no table.",
               "zh": "表對應完之後 roadmap 的標題改過，所以 Dashboard 把這兩項算成沒有表。"
             },
-            "who": "Agent"
+            "who": "Agent",
+            "when": "now"
           },
           {
             "do": {
@@ -324,7 +331,8 @@
               "en": "Foldable Phone Support is a Google Play requirement and needs a foldable phone, so it is the one to start earliest.",
               "zh": "Foldable Phone Support 是 Google Play 的要求，而且需要折疊手機，應該最早開始準備。"
             },
-            "who": "QA"
+            "who": "QA",
+            "when": "now"
           },
           {
             "do": {
@@ -332,10 +340,12 @@
               "zh": "拿到第一個包含 Batch Editing Phase 2、Swipe Collage Custom、AI Creative Studio Inspiration 的 20.20.0 build 後交給 agent，開始這 205 個 case 的第一次執行。"
             },
             "why": {
-              "en": "All three tables are approved and waiting only for a build to run on.",
-              "zh": "三張表都已核准，只差一個可以執行的 build。"
+              "en": "All three tables are approved and wait only for a 20.20.0 build that contains them; 205 cases need a few weeks of running and fixing before the GM on 01-13.",
+              "zh": "三張表都已核准，只差一個包含它們的 20.20.0 build；205 個 case 的執行與修正需要幾週，必須在 01-13 GM 前完成。"
             },
-            "who": "QA"
+            "who": "QA",
+            "when": "plan",
+            "by": "2026-12-23"
           }
         ]
       }
@@ -357,6 +367,7 @@
           "zh": "10 個 case 全部通過、沒有被擋住的，是最乾淨的一張表，適合拿來驗證 PhotoDirector 的第一次轉換。"
         },
         "who": "QA",
+        "when": "now",
         "feature": "phd/ai-replace-ref-image-ux",
         "link": "results"
       },
@@ -370,6 +381,7 @@
           "zh": "沒有失敗的 case；被擋住的 4 個是手機上觀察不到的 analytics 檢查，自動化測試同樣驗不到。"
         },
         "who": "QA",
+        "when": "now",
         "feature": "phd/my-ai-artwork-category-list",
         "link": "results"
       },
@@ -382,18 +394,21 @@
           "en": "Cutout has 9 failed cases and none blocked out of 51; Gen AI auto-save dialog is small (13 cases, 2 failed, 3 blocked); Batch Editing is the largest stable table, with 154 of 176 cases passing. Failed cases are always included in a conversion, so they will show as failing until RD's fixes land.",
           "zh": "Cutout 的 51 個 case 中 9 個失敗、沒有被擋住的；Gen AI auto-save dialog 規模小（13 個 case，2 個失敗、3 個被擋住）；Batch Editing 是最大的穩定表，176 個 case 中 154 個通過。失敗的 case 一律會被納入轉換，所以在 RD 修好之前，它們在 AT 上會顯示為失敗。"
         },
-        "who": "QA"
+        "who": "QA",
+        "when": "now"
       },
       {
         "do": {
-          "en": "Hold the conversion of Creative Reel, Xmas & NY Sale, AI Hair Color Custom and Image to Video Reuse until their blocked cases can run.",
-          "zh": "Creative Reel、Xmas & NY Sale、AI Hair Color Custom、Image to Video Reuse 先不要轉換，等被擋住的 case 可以執行後再說。"
+          "en": "Convert Creative Reel, Xmas & NY Sale, AI Hair Color Custom and Image to Video Reuse once their blocked cases can run.",
+          "zh": "等 Creative Reel、Xmas & NY Sale、AI Hair Color Custom、Image to Video Reuse 被擋住的 case 可以執行後，再轉換這四張表。"
         },
         "why": {
-          "en": "Each has many failed or blocked cases (Creative Reel 42 failed, Xmas & NY Sale 30 blocked), and AT locators come only from what a run recorded, so cases that never got through would have no code.",
-          "zh": "這幾張表失敗或被擋住的 case 都很多（Creative Reel 42 個失敗、Xmas & NY Sale 30 個被擋住），而 AT 的 locator 只能取自執行時的紀錄，沒走完的 case 就寫不出程式。"
+          "en": "Each has many failed or blocked cases (Creative Reel 42 failed, Xmas & NY Sale 30 blocked), and AT locators come only from what a run recorded, so cases that never got through would have no code. A rerun on a later build has to show them running first.",
+          "zh": "這幾張表失敗或被擋住的 case 都很多（Creative Reel 42 個失敗、Xmas & NY Sale 30 個被擋住），而 AT 的 locator 只能取自執行時的紀錄，沒走完的 case 就寫不出程式；要先在之後的 build 上重跑，確認它們能執行。"
         },
-        "who": "QA"
+        "who": "QA",
+        "when": "plan",
+        "by": "2027-01-13"
       }
     ]
   }

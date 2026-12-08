@@ -585,8 +585,8 @@ second start just prints the running server's address.
 **The Dashboard** (the first page):
 
 - Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Three tabs: **To do** (an agent's summary, per product and platform, of what is to be done next for the
-  versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
+- Three tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
+  the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
   agent, waiting for AT conversion) and **Regression (AT)** (converted, with their Jenkins results). Each product and
   platform is its own: no versions, results or answers are taken from another platform.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.

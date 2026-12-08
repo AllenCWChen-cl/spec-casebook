@@ -447,6 +447,8 @@ belongs to no skill.
 - **「What's next」 renamed 「To do」 (2026-12-08).** User: find a better name for What's next / 下一步; the page should
   tell whoever views it what tasks are to be completed and should be planned or executed now. Chosen: 「To do / 待辦事項」;
   section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names (`whats-next`, `summary.ts`) kept.
+  Same day, user asked for the other changes proposed: remaining 「done next」 wording, and each step marked `now` (can
+  start today) or `plan` with a `by` date, shown as 「Do now」 and 「Plan」 groups; the save check refuses a step without them.
 - **Dashboard opens on the next GM; each product and platform is its own (2026-12-07).** User, on PowerDirector iOS:
   「why is it showing all the way to 17.1.0 when the next GM is 16.8.6?」, then: 「the default rule for the dashboard
   should be showing the past ones folded, and showing the "Next GM", then only showing the others when selected via

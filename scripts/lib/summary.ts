@@ -26,7 +26,10 @@ export type T = { en: string; zh: string };
 export const WHO = ['QA', 'Agent', 'PM', 'RD', 'Design'] as const;
 /** Where a step's link opens: a page of the table it names, or its AT pages. */
 export const LINKS = ['cases', 'progress', 'results', 'coverage', 'design', 'at', 'at-results'] as const;
-export type Step = { do: T; why?: T; who: typeof WHO[number]; feature?: string; link?: typeof LINKS[number] };
+/** When a step is for (user, 2026-12-08: the tab tells a reader the tasks to plan or do now): `now` = can start today;
+ *  `plan` = to be scheduled, done by the date in `by` (YYYY-MM-DD). Summaries saved before then have no `when`: now. */
+export const WHEN = ['now', 'plan'] as const;
+export type Step = { do: T; why?: T; who: typeof WHO[number]; when?: typeof WHEN[number]; by?: string; feature?: string; link?: typeof LINKS[number] };
 export type Summary = {
   product: string; platform: string; written_at: string; by: string; fingerprint: string; facts: Facts;
   /** ids of the readers' comments on this computer when it was saved: the ones it was written with in view */
@@ -232,7 +235,7 @@ const both = (v: any, what: string, max: number): T => {
   if (!t.en || !t.zh) throw new Error(`${what}: needs both "en" and "zh"`);
   return t;
 };
-const steps = (list: unknown, what: string, features: Set<string>): Step[] => {
+export const checkSteps = (list: unknown, what: string, features: Set<string>, today = taipeiToday()): Step[] => {
   if (!Array.isArray(list)) throw new Error(`${what}: "next" must be a list`);
   if (list.length > 12) throw new Error(`${what}: at most 12 steps (${list.length}); keep the ones that matter next`);
   return list.map((s: any, i): Step => {
@@ -240,7 +243,11 @@ const steps = (list: unknown, what: string, features: Set<string>): Step[] => {
     if (!WHO.includes(s?.who)) throw new Error(`${at}: "who" is one of ${WHO.join(', ')}`);
     if (s.feature != null && !features.has(s.feature)) throw new Error(`${at}: "${s.feature}" is not a feature in the facts`);
     if (s.link != null && (!LINKS.includes(s.link) || !s.feature)) throw new Error(`${at}: "link" is one of ${LINKS.join(', ')} and needs "feature"`);
-    return { do: both(s.do, `${at} "do"`, 400), ...(s.why ? { why: both(s.why, `${at} "why"`, 500) } : {}), who: s.who, ...(s.feature ? { feature: s.feature } : {}), ...(s.link ? { link: s.link } : {}) };
+    if (!WHEN.includes(s.when)) throw new Error(`${at}: "when" is "now" (can start today) or "plan" (to be scheduled, with "by")`);
+    if (s.when === 'now' && s.by != null) throw new Error(`${at}: a "now" step has no "by"; a step with a date to meet is "plan"`);
+    if (s.when === 'plan' && (!/^\d{4}-\d\d-\d\d$/.test(String(s.by ?? '')) || isNaN(Date.parse(s.by)))) throw new Error(`${at}: a "plan" step needs "by", the date it must be done by (YYYY-MM-DD)`);
+    if (s.when === 'plan' && s.by < today) throw new Error(`${at}: "by" ${s.by} is already past; a step that is late is "now"`);
+    return { do: both(s.do, `${at} "do"`, 400), ...(s.why ? { why: both(s.why, `${at} "why"`, 500) } : {}), who: s.who, when: s.when, ...(s.when === 'plan' ? { by: s.by } : {}), ...(s.feature ? { feature: s.feature } : {}), ...(s.link ? { link: s.link } : {}) };
   });
 };
 
@@ -261,14 +268,14 @@ export function saveSummary(product: string, platform: string, draft: any, by: s
     const version = String(v?.version ?? '');
     if (!known.has(version)) throw new Error(`agentic: version "${version}" is not in the facts (${[...known].join(', ')})`);
     if (seen.has(version)) throw new Error(`agentic: version ${version} is listed twice`); seen.add(version);
-    return { version, status: both(v.status, `agentic ${version} "status"`, 900), next: steps(v.next, `agentic ${version}`, features) };
+    return { version, status: both(v.status, `agentic ${version} "status"`, 900), next: checkSteps(v.next, `agentic ${version}`, features) };
   });
   const missing = facts.versions.filter(v => v.ongoing && !seen.has(v.version)).map(v => v.version);
   if (missing.length) throw new Error(`agentic: every version under way needs an entry; missing ${missing.join(', ')}`);
   const t = readThread(product, platform);
   const s: Summary = { product, platform, written_at: new Date().toISOString(), by: text(by, 60) || 'Agent', fingerprint: fingerprint(facts), facts, comments_read: t.comments.map(c => c.id),
     agentic: { headline: both(draft.agentic.headline, 'agentic "headline"', 600), versions },
-    at: { headline: both(draft?.at?.headline, 'at "headline"', 600), next: steps(draft?.at?.next, 'at', features) } };
+    at: { headline: both(draft?.at?.headline, 'at "headline"', 600), next: checkSteps(draft?.at?.next, 'at', features) } };
   writeJson(summaryFile(product, platform), s);
   // the request is answered, and the marks were on the steps of the summary this one replaces
   if (t.asked || t.marks_on) writeThread(product, platform, { asked: null, comments: t.comments });

@@ -1,11 +1,11 @@
 ---
 name: whats-next
-description: Refresh the Dashboard's 「To do / 待辦事項」 tab (formerly 「What's next」) - the summary, per product and platform, of what is to be done next for every agentic version under way and for the AT side, written by the agent from the library's current facts and saved for the pages server to show. Run it every time an agentic run completes (the last step of a phase wrap-up), after a table is saved, eBugs are filed, a QA Report is filed, a table is converted to AT or a new AT build is read, when a reader pressed 「Ask for an update」 or commented under a summary, and when the user asks to refresh, update or rewrite the dashboard summary or the next steps. Not for changing a table, a run or an eBug, and not for the Dashboard's layout.
+description: Refresh the Dashboard's 「To do / 待辦事項」 tab (formerly 「What's next」) - the summary, per product and platform, of the tasks to plan or do now for every agentic version under way and for the AT side, written by the agent from the library's current facts and saved for the pages server to show. Run it every time an agentic run completes (the last step of a phase wrap-up), after a table is saved, eBugs are filed, a QA Report is filed, a table is converted to AT or a new AT build is read, when a reader pressed 「Ask for an update」 or commented under a summary, and when the user asks to refresh, update or rewrite the dashboard summary or the next steps. Not for changing a table, a run or an eBug, and not for the Dashboard's layout.
 ---
 
 # To do: the Dashboard's summary
 
-The Dashboard's first tab tells a reader, per product and platform, what is to be done next: for every agentic
+The Dashboard's first tab tells a reader, per product and platform, the tasks to plan or do now: for every agentic
 version under way, and for the AT side. The sentences are written by an agent (Claude or Codex) and saved in the
 repo; the figures beside them are read live by the pages server. The server cannot write them, so this skill is how
 the tab stays current: it runs at the end of the work that changes the figures.
@@ -90,7 +90,8 @@ Several products or platforms due at once: one subagent per product, each replyi
         "status": { "en": "…", "zh": "…" },
         "next": [
           { "do": { "en": "…", "zh": "…" }, "why": { "en": "…", "zh": "…" },
-            "who": "QA", "feature": "<product>/<feature>", "link": "results" }
+            "who": "QA", "when": "now", "feature": "<product>/<feature>", "link": "results" },
+          { "do": { … }, "why": { … }, "who": "PM", "when": "plan", "by": "2026-12-14" }
         ] }
     ]
   },
@@ -105,12 +106,18 @@ Several products or platforms due at once: one subagent per product, each replyi
 - `status`: two or three sentences on where the version stands: how far the run is, what the failures and blocks
   come down to, what is waiting on whom. Say the cause, not only the count (「26 cases are blocked because generation
   fails on every template」, not 「42 blocked」).
-- `next`: the steps, most important first, at most 12 per version; six is usually enough. Each step:
+- `next`: the steps, most important first (the `now` steps in the order to do them), at most 12 per version; six is usually enough. Each step:
   - `do`: one action a person can start on today, in the imperative, naming the feature (「Run the 29 cases of … that
     never ran」).
   - `why`: what it unblocks or what happens when it waits. Optional, but leave it out only when `do` says it.
   - `who`: who it waits on: `QA`, `Agent` (an agent session can do it with no decision from a person), `PM`, `RD` or
     `Design`.
+  - `when` (2026-12-08: the tab tells a reader the tasks to plan or do now): `now` when its owner can start it today
+    (nothing it needs is missing); `plan` when it must be put on someone's schedule: it cannot start yet (a build, a
+    fix or an answer still to come) or need not start yet, and has a date it must be done by. A `plan` step takes
+    `by`, that date (`YYYY-MM-DD`, not past): the GM, or an earlier date the work needs (an answer before the run that
+    needs it, MUI before GM). A step already late is `now`. The page shows 「Do now」 first in your order, then 「Plan」
+    sorted by `by`; say in `why` what it waits on.
   - `feature` and `link`: the table the step is about and the page that shows it (`cases`, `progress`, `results`,
     `coverage`, `design`, `at` = the AT checklist, `at-results`). Give both whenever the step is about one table.
 - `at.headline`: where the AT side stands in two or three sentences. `at.next`: its steps, the same shape. Look at:

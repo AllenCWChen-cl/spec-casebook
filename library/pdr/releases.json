@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PDRM Roadmap",
- "read": "2026-12-07",
+ "read": "2026-12-08",
  "releases": [
   {
    "platform": "android",
@@ -290,12 +290,12 @@
      "title": "AI Music Generator using Lyria3 (Landscape)"
     },
     {
-     "category": "Feature",
-     "title": "Support new free trial mechanism"
+     "category": "Engine",
+     "title": "(Mini Drama) Update agent to GPT6.0 Luna"
     },
     {
      "category": "Engine",
-     "title": "(Mini Drama) Update agent to GPT6.0 Luna"
+     "title": "(STT) Model change to 11Labs"
     },
     {
      "category": "UI",
@@ -315,11 +315,31 @@
     },
     {
      "category": "UX",
-     "title": "Support switch music category by left, right swipe"
+     "title": "(Mask) Sync invert behavior and button position with Capcut"
     },
     {
      "category": "UX",
-     "title": "Motion tracking from video beginning"
+     "title": "(Mask) Support on preview adjust feather (Sync. Capcut)"
+    },
+    {
+     "category": "UX",
+     "title": "(Mask) Rectangle and Parallel default mask size不要放滿全螢幕 (Invert會全黑，看起來像bug)"
+    },
+    {
+     "category": "UX",
+     "title": "Support add material from AI Creations"
+    },
+    {
+     "category": "UX",
+     "title": "(TTS) Sync the UI layout with Capcut"
+    },
+    {
+     "category": "UX",
+     "title": "(TTS) 支援可以用user的text來試聽audio profile"
+    },
+    {
+     "category": "UX",
+     "title": "(TTS) Filter支援語言及年紀"
     }
    ]
   },
@@ -339,6 +359,14 @@
     {
      "category": "Feature",
      "title": "Video Enhance add BytePlus solution + UIUX revamp [Landscape]"
+    },
+    {
+     "category": "UX",
+     "title": "Support switch music category by left, right swipe"
+    },
+    {
+     "category": "UX",
+     "title": "Motion tracking from video beginning"
     },
     {
      "category": "UX",
