@@ -17,7 +17,11 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
 
 - **「What's next」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
   lands: per product and platform, what is to be done next. One card per agentic version under way, then one card for the AT side, then Comments.
-  **Under way (user, 2026-12-07, same day):** a version still before its GM (or not on the roadmap yet) with a table
+  **Next GM by default (user, 2026-12-07):** the same Version menu as Agentic runs, alone in the toolbar: 「Next GM」
+  (the default) shows the next GM's card only, which is always under way (with its roadmap items, even with no table
+  yet); 「Next 2 GMs」… the cards among the roadmap's next 2… versions (offered only when it adds a card); 「All versions」
+  every version under way. The summary still covers every version under way.
+  **Under way (user, 2026-12-07, same day):** the next GM, and a version still before its GM (or not on the roadmap yet) with a table
   or at least a draft; a version past its GM is never listed, and neither is one with roadmap items but no table or
   draft (no cases, no build: nothing is being prepared). **Every card folds (user, 2026-12-07):** a version card and
   the AT card to their heading and today's figures, Comments to its heading, from the heading or with 「Collapse all」
@@ -167,12 +171,15 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   its GM on top, with its roadmap items that no table covers (`releases.json` › `items`, read from the Kanban sheet),
   then later ones, then versions past GM, folded to one line; every version folds from its heading (per browser).
   **Next GMs and folding (user, 2026-12-02):** versions run newest first (upcoming ones with the furthest GM on top,
-  then past ones). The Version menu's 「Next GM」, 「Next 2 GMs」… (`ver=next2` in the address) add the roadmap's next
-  versions, with no table yet too and with their roadmap items, on top of what All versions shows: they never hide a
-  version, so they carry no count, and neither does All versions. A choice is offered only when it adds a version the
-  one before it did not (user, 2026-12-02): All versions already holds the next GM, so there is no 「Next GM」, and
-  Regression (AT) offers none.
-  Every version but the next GM starts folded; **on Regression (AT) the version that GM'd last starts open instead
+  then past ones). **Next GM by default (user, 2026-12-07; replaces 2026-12-02's 「All versions」 default):** Agentic
+  runs opens on the Version menu's 「Next GM」 (`ver=` empty): the next GM, open, with its roadmap items and even with no
+  table yet, and the versions past their GM (and 「Not tested yet」) folded under it; later versions show only when the
+  menu adds them: 「Next 2 GMs」… (`ver=next2`) the roadmap's next 2… versions, each open, or 「All versions」
+  (`ver=all`) every one. The next N carry no count; a search looks in every version whatever the menu shows. Regression
+  (AT) offers no 「Next N」 and shows every version. **Each product and platform is its own (user, 2026-12-07):** its
+  next GM, versions and items come only from its own platform's rows of `releases.json` and its own tables'
+  `release.json` entry, never from another platform of the product or another product.
+  Every version but the next GM starts folded (the next N chosen from the menu start open); **on Regression (AT) the version that GM'd last starts open instead
   (user, 2026-12-03)**, marked 「Latest GM」: the next GM's tables reach AT only once it has GM'd and they are converted; one opened or folded from its heading stays so in that browser, and a
   version chosen alone or holding a search's matches opens unless folded by hand. The next GM moves on by itself the
   day after its GM date, from `releases.json`.

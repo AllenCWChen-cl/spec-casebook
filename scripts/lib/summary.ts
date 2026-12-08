@@ -4,7 +4,7 @@
 //
 // The server cannot write the summary itself, so it is split in two:
 //   facts    what the library says right now (this file, no agent): each version under way with its tables' figures,
-//            (not past its GM, and with a table or a draft), the converted tables' latest AT build, the product's suite. Numbers on the page always come from here.
+//            (not past its GM, with a table or a draft; the next GM always), the converted tables' latest AT build, the product's suite. Numbers on the page always come from here.
 //   summary  what an agent wrote from those facts: library/<product>/summary.<platform>.json (committed), stamped with
 //            the facts it was written from. When today's facts differ, the page says the summary is out of date and
 //            lists what changed, and `node scripts/summary.ts due` lists it for the next agent session.
@@ -109,16 +109,19 @@ export function summaryFacts(product: string, platform: string, products: any[] 
       at: awaiting(p) ? 'to-confirm' : p.at?.state === 'na' ? 'not-capable' : 'waiting', blocked_why: l.blocked ? blockedWhy(f.id, platform) : [] };
   };
   // Versions under way (user, 2026-12-07): those still before their GM (or not on the roadmap yet) that have a table
-  // or at least a draft. A version past its GM is done here, and one with roadmap items but no table or draft is not
-  // being prepared yet (no cases, usually no build): neither is summarised.
+  // or at least a draft, and the next GM whatever it holds. A version past its GM is done here, and a later one with
+  // roadmap items but no table or draft is not being prepared yet (no cases, usually no build): neither is summarised.
+  // Upcoming versions run by their GM date (the next first), then those the roadmap does not date.
   const covered = new Set(tables.flatMap(x => x.p.items ?? []).map((t: string) => t.trim().toLowerCase()));
-  const vers = [...new Set([...agentic, ...drafted].map(vOf))].filter(v => stageOf(v) !== 'past');
+  // The next GM is always listed (user, 2026-12-07): the Dashboard opens on it, so it gets a card with its roadmap items
+  // even before it has a table. Each product and platform is its own: only this platform's roadmap and tables count.
+  const vers = [...new Set([...(next ? [next] : []), ...[...agentic, ...drafted].map(vOf)])].filter(v => stageOf(v) !== 'past');
   const RANK = { next: 0, later: 1, past: 2, none: 3 };
   const versions = vers.map((version): VersionFacts => {
     const stage = stageOf(version), list = agentic.filter(x => vOf(x) === version).map(tableFacts).sort((a, b) => a.title.localeCompare(b.title));
     const gm = relOf(version)?.gm ?? '', uncovered = stage === 'next' || stage === 'later' ? (relOf(version)?.items ?? []).filter((it: any) => !covered.has(String(it.title).trim().toLowerCase())).map((it: any) => String(it.title)) : [];
     return { version, gm, stage, ongoing: true, ...(gm && gm >= today ? { days_to_gm: Math.round((Date.parse(gm) - Date.parse(today)) / 86_400_000) } : {}), uncovered_items: uncovered, tables: list };
-  }).sort((a, b) => RANK[a.stage] - RANK[b.stage] || (a.stage === 'past' || a.stage === 'none' ? verKey(b.version).localeCompare(verKey(a.version)) : verKey(a.version).localeCompare(verKey(b.version))));
+  }).sort((a, b) => RANK[a.stage] - RANK[b.stage] || (a.stage === 'past' || a.stage === 'none' ? verKey(b.version).localeCompare(verKey(a.version)) : (a.gm || '9999').localeCompare(b.gm || '9999') || verKey(a.version).localeCompare(verKey(b.version))));
   // a feature with only a draft (never saved) waits for its review: listed with its version as a table of 0 cases
   for (const x of drafted) versions.find(g => g.version === vOf(x))?.tables.push({ ...tableFacts(x), cases: 0, not_run: 0 });
 

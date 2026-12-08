@@ -30,8 +30,9 @@
             is folded to one line (its total) until opened from its heading, and what is opened or folded is remembered
             per browser (user, 2026-12-02); a version chosen alone, or a search's matches, open unless folded by hand.
             Versions run newest first: upcoming ones (later GMs above the next), then past ones, 「Not tested yet」 last.
-            The Version menu's 「Next 2 GMs」… (ver=next2 in the address) adds the next 2… roadmap versions, with
-            their items and with no table yet too, on top of what All versions shows; it never hides a version.
+            The Version menu (user, 2026-12-07) opens on 「Next GM」: the next GM with the past versions folded under
+            it; 「Next 2 GMs」… (ver=next2) the next 2… roadmap versions, 「All versions」 (ver=all) every one. Each
+            product and platform is its own: only its own roadmap rows and release.json entries count.
    Results  Pass, Fail and Blocked count each case at its newest result from any run (Results › Latest results).
    Empty    a figure that never had a value is 「–」, one that had a value and is now none is 0 (no run yet –, no failure
             in a run 0; no eBug ever filed –, all closed 0 / N; no question ever asked –, all settled 0).
@@ -577,13 +578,31 @@ const C_DRAFT = {};   // comment drafts, per product/platform
 $('list').addEventListener('input', e => { if (e.target.id === 'ctext') C_DRAFT[e.target.dataset.view] = e.target.value; });
 $('list').addEventListener('toggle', e => { const k = e.target.dataset?.st; if (k) ST_OPEN[e.target.open ? 'add' : 'delete'](k); }, true);
 function renderNext(prodName, nTables) {
-  document.querySelector('.bar').hidden = true; $('none').hidden = true;
+  $('none').hidden = true;
   const S = D.summaries?.[VIEW.prod]?.[VIEW.plat], where = `${prodName} ${platName(VIEW.plat)}`;
+  // the versions shown (user, 2026-12-07), as on Agentic runs: by default the next GM's card only; 「Next 2 GMs」… the
+  // cards of the next 2… roadmap versions (a version with no table and no draft has no card); 「All versions」 every
+  // version under way. Only this product's and platform's own roadmap counts. The toolbar holds the Version menu alone.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+  const upcoming = (D.products.find(p => p.id === VIEW.prod)?.releases ?? []).filter(r => r.platform === VIEW.plat && r.gm >= today)
+    .sort((a, b) => a.gm.localeCompare(b.gm) || verKey(a.version).localeCompare(verKey(b.version))).map(r => r.version);
+  const allVers = (S?.facts.versions ?? []).filter(v => v.ongoing), hasCard = new Set(allVers.map(v => v.version));
+  const cardsIn = n => upcoming.slice(0, n).filter(v => hasCard.has(v)).length;
+  const offered = upcoming.length && hasCard.has(upcoming[0]) ? upcoming.map((_, i) => i + 1).filter(n => n === 1 || cardsIn(n) > cardsIn(n - 1)) : [];
+  if (VIEW.ver === 'next1' || (VIEW.ver !== 'all' && !/^next\d+$/.test(VIEW.ver))) VIEW.ver = '';
+  if (/^next\d+$/.test(VIEW.ver)) { const n = offered.filter(k => k <= +VIEW.ver.slice(4)).at(-1) ?? 1; VIEW.ver = n > 1 ? `next${n}` : ''; }
+  const nShow = offered.length ? (VIEW.ver === 'all' ? 0 : VIEW.ver ? +VIEW.ver.slice(4) : 1) : 0;
+  const shownVers = nShow ? new Set(upcoming.slice(0, nShow)) : null;
+  const vopt = (v, label) => `<option value="${v}"${VIEW.ver === v ? ' selected' : ''}>${cbEsc(label)}</option>`;
+  document.querySelector('.bar').hidden = !S || !allVers.length; $('q').hidden = true; $('sort').hidden = true;
+  $('fver').setAttribute('aria-label', tx('Versions shown', '顯示的版本'));
+  $('fver').innerHTML = (offered.length ? `<optgroup label="${cbEsc(tx('Upcoming GMs', '即將到來的 GM'))}">${offered.map(n => n === 1 ? vopt('', tx('Next GM', '下一個 GM')) : vopt(`next${n}`, tx(`Next ${n} GMs`, `接下來 ${n} 個 GM`))).join('')}</optgroup>` : '')
+    + vopt(offered.length ? 'all' : '', tx('All versions', '全部版本'));
   $('f').textContent = tx('The sentences are written by an agent (Claude or Codex) from the figures of the day it names; the figures on each card are today\'s. All times Taipei.', '文字由 Agent（Claude 或 Codex）依其註明日期的數字撰寫；每張卡片上的數字為今日數字。時間皆為台北時間。');
   toUrl();
   if (!S) { NEXT_KEY = ''; $('list').innerHTML = ''; $('none').hidden = false; $('none').textContent = nTables ? tx(`No ${where} table yet.`, `${where} 還沒有表格。`) : tx(`No table for ${prodName} yet.`, `${prodName} 還沒有表格。`); return; }
   // drawn again only when what it shows changed: a redraw would empty a comment being typed
-  const key = JSON.stringify([L, VIEW.prod, VIEW.plat, D.local, S, myComments(), FOLD]);
+  const key = JSON.stringify([L, VIEW.prod, VIEW.plat, VIEW.ver, D.local, S, myComments(), FOLD]);
   if (key === NEXT_KEY && $('list').firstChild) return;
   NEXT_KEY = key;
   const sum = S.summary, F = S.facts;
@@ -596,7 +615,7 @@ function renderNext(prodName, nTables) {
   // one card per version under way (today's facts), with what the agent wrote for it
   const stageTag = v => v.stage === 'next' ? `<span class="badge go">${tx('Next GM', '下一個 GM')}</span>` : v.stage === 'past' ? `<span class="badge">${tx('GM passed', '已過 GM')}</span>` : '';
   const written = new Map((sum?.agentic.versions ?? []).map(v => [v.version, v]));
-  const vers = F.versions.filter(v => v.ongoing);
+  const vers = allVers.filter(v => !shownVers || shownVers.has(v.version));
   // every card folds to its heading and figures (user, 2026-12-07), remembered per browser like the versions elsewhere
   const CHEV = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
   const fkey = id => `next/${VIEW.prod}/${VIEW.plat}/${id}`, shut = id => !!FOLD[fkey(id)];
@@ -618,7 +637,7 @@ function renderNext(prodName, nTables) {
     const body = w ? `${statusHtml(v.version, tx('Where this version stands', '此版本目前狀況'), tt(w.status))}${w.next.length ? stepsHtml(w.next) : `<p class="none">${tx('Nothing to do next for this version.', '此版本目前沒有待辦事項。')}</p>`}`
       : `<p class="none">${sum ? tx('Not in the summary yet: this version came under way after it was written.', '尚未列入摘要：此版本在摘要撰寫後才開始進行。') : tx('The summary is not written yet; the figures above are today\'s.', '摘要尚未撰寫；以上為今日數字。')}</p>`;
     return `<article class="card vcard${shut(v.version) ? ' shut' : ''}" id="c-${cbEsc(v.version)}" aria-label="${cbEsc(`${prodName} ${name}`)}"><div class="vhd"><h3>${foldBtn(v.version, cbEsc(`${prodName} ${name}`))}</h3><span class="meta cb-meta"><span class="cb-nodot">${stageTag(v)}</span>${gm}</span>${gauge}</div><div class="fx cb-meta">${facts}</div>${body}</article>`; };
-  const agentic = `<section><div class="sec"><h2>${tx('Agentic runs: what\'s next', 'Agent 執行：下一步')}</h2><span class="meta">${tx(`${vers.length} ${vers.length === 1 ? 'version' : 'versions'} under way`, `${vers.length} 個版本進行中`)}</span></div>${sum ? `<p class="lede">${tt(sum.agentic.headline)}</p>` : ''}${vers.map(vCard).join('') || `<div class="card vcard"><p class="none" style="margin:0">${tx('No version is under way: no table or draft belongs to a version still before its GM.', '沒有進行中的版本：尚未 GM 的版本都還沒有表格或草稿。')}</p></div>`}</section>`;
+  const agentic = `<section><div class="sec"><h2>${tx('Agentic runs: what\'s next', 'Agent 執行：下一步')}</h2><span class="meta">${vers.length < allVers.length ? tx(`${vers.length} of ${allVers.length} versions under way shown`, `顯示 ${allVers.length} 個進行中版本中的 ${vers.length} 個`) : tx(`${allVers.length} ${allVers.length === 1 ? 'version' : 'versions'} under way`, `${allVers.length} 個版本進行中`)}</span></div>${sum ? `<p class="lede">${tt(sum.agentic.headline)}</p>` : ''}${vers.map(vCard).join('') || `<div class="card vcard"><p class="none" style="margin:0">${tx('No version is under way: no table or draft belongs to a version still before its GM.', '沒有進行中的版本：尚未 GM 的版本都還沒有表格或草稿。')}</p></div>`}</section>`;
   // the AT side: today's figures of the converted tables and the product's suite, then the agent's steps
   const A = F.at, inAt = A.tables.filter(x => x.state === 'in-at'), toConfirm = A.tables.length - inAt.length, sumA = k => A.tables.reduce((n, x) => n + x[k], 0);
   const resFacts = (r, tests) => [fact(tx('Tests', '測試'), num(tests)), fact(tx('Pass', '通過'), num(r.pass), 'ok'), fact(tx('Fail', '失敗'), num(r.fail), 'x'), r.blocked ? fact(tx('Blocked', '受阻'), num(r.blocked), 'am') : '', fact(tx('Skipped', '略過'), num(r.skip), 'sk')].join('');
@@ -735,33 +754,37 @@ function render() {
   // GM, by date, then any later version with a table that the roadmap does not date
   const upcoming = [...new Set([...rels.filter(r => r.platform === VIEW.plat && r.gm >= today).sort((a, b) => a.gm.localeCompare(b.gm) || verKey(a.version).localeCompare(verKey(b.version))).map(r => r.version),
     ...vers.filter(v => stageOf(v) === 'later')])];
-  const nextN = v => +((v || '').match(/^next(\d+)$/)?.[1] ?? 0);
-  // a 「Next N GMs」 is offered only when it shows more than the one before it (user, 2026-12-02): All versions already
-  // holds the next GM and every version with a table, so 「Next GM」 never shows and a next version that already has a
-  // table adds nothing; Regression (AT) lists only converted tables, so it offers none. An old or linked choice that
-  // is no longer offered falls back to the largest one below it, else All versions.
-  const adds = n => VIEW.tab === 'runs' ? upcoming.slice(0, n).filter(v => !vers.includes(v)).length : 0;
-  const offered = upcoming.map((_, i) => i + 1).filter(n => adds(n) > adds(n - 1));
-  if (nextN(VIEW.ver)) VIEW.ver = (n => n ? `next${n}` : '')(offered.filter(n => n <= nextN(VIEW.ver)).at(-1));
-  else if (VIEW.ver && !vers.includes(VIEW.ver)) VIEW.ver = '';
-  const pick = nextN(VIEW.ver) ? upcoming.slice(0, nextN(VIEW.ver)) : null;
+  // The view on Agentic runs (user, 2026-12-07): by default the next GM, open, with the versions past their GM folded
+  // under it (and 「Not tested yet」); later versions only from the Version menu: 「Next 2 GMs」… add the next 2… roadmap
+  // versions (with their items, with no table yet too), 「All versions」 shows every one. ver='' is that default,
+  // 'nextN' the next N, 'all' every version. Regression (AT) lists only converted tables: it offers no 「Next N」 and
+  // its default is every version. Each product and platform is its own: only this platform's roadmap counts. An old or
+  // linked choice no longer offered falls back to the largest one below it, else the default.
+  const nextN = v => v === '' ? 1 : +((v || '').match(/^next(\d+)$/)?.[1] ?? 0);
+  const runs = VIEW.tab === 'runs' && upcoming.length > 0;
+  const offered = runs ? upcoming.map((_, i) => i + 1) : [];
+  if (VIEW.ver === 'next1' || (VIEW.ver === 'all' && !runs)) VIEW.ver = '';
+  if (/^next\d+$/.test(VIEW.ver)) VIEW.ver = (n => n > 1 ? `next${n}` : '')(offered.filter(n => n <= nextN(VIEW.ver)).at(-1) ?? 1);
+  else if (VIEW.ver && VIEW.ver !== 'all' && !vers.includes(VIEW.ver)) VIEW.ver = '';
+  const pick = runs && nextN(VIEW.ver) ? upcoming.slice(0, nextN(VIEW.ver)) : null;
   const vName = v => v === 'none' ? tx('Not tested yet', '尚未測試') : v;
   const opt = (v, label, n) => `<option value="${cbEsc(v)}"${VIEW.ver === v ? ' selected' : ''}>${cbEsc(label)}${n == null ? '' : ` (${n})`}</option>`, nVer = v => tabbed.filter(x => vOf(x) === v).length;
   $('fver').setAttribute('aria-label', tx('Versions shown', '顯示的版本'));
-  // (the next N add versions to the list rather than filter it, so they carry no count)
-  const nextOpts = offered.map(n => opt(`next${n}`, tx(`Next ${n} GMs`, `接下來 ${n} 個 GM`))).join('');
-  $('fver').innerHTML = opt('', tx('All versions', '全部版本'))
-    + (nextOpts ? `<optgroup label="${cbEsc(tx('Upcoming GMs', '即將到來的 GM'))}">${nextOpts}</optgroup>` : '')
+  // (the next N choose roadmap versions, some with no table yet, so they carry no count)
+  const nextOpts = offered.map(n => n === 1 ? opt('', tx('Next GM', '下一個 GM')) : opt(`next${n}`, tx(`Next ${n} GMs`, `接下來 ${n} 個 GM`))).join('');
+  $('fver').innerHTML = (nextOpts ? `<optgroup label="${cbEsc(tx('Upcoming GMs', '即將到來的 GM'))}">${nextOpts}</optgroup>` : '')
+    + opt(runs ? 'all' : '', tx('All versions', '全部版本'))
     + `<optgroup label="${cbEsc(tx('One version', '單一版本'))}">${vers.map(v => opt(v, vName(v), nVer(v))).join('')}</optgroup>`;
   $('q').placeholder = tx('Search features…', '搜尋功能…'); $('q').setAttribute('aria-label', tx('Search features', '搜尋功能'));
   const lgi = (c, en, zh) => `<span><i class="${c}" aria-hidden="true"></i>${tx(en, zh)}</span>`;
   $('lg').innerHTML = `<span>${tx('Bar under each feature:', '功能下方長條：')}</span>${lgi('p', 'Pass', '通過')}${lgi('f', 'Fail', '失敗')}${lgi('b', 'Blocked', '受阻')}${VIEW.tab === 'at' ? lgi('s', 'Skipped', '略過') : lgi('n', 'Not run', '尚未執行')}`;
   $('sort').setAttribute('aria-label', tx('Sort features', '功能排序'));
   $('sort').innerHTML = SORTS.map(([id, en, zh]) => `<option value="${id}"${id === SORT ? ' selected' : ''}>${tx(`Sort: ${en}`, `排序：${zh}`)}</option>`).join('');
-  document.querySelector('.bar').hidden = !platted.length;
+  document.querySelector('.bar').hidden = !platted.length; $('q').hidden = false; $('sort').hidden = false;
   const s = seen();
   const q = $('q').value.trim().toLowerCase();
-  const shown = tabbed.filter(x => (!VIEW.ver || pick || vOf(x) === VIEW.ver) && (!q || `${x.f.title} ${x.f.id}`.toLowerCase().includes(q))).sort((a, b) => order(a.f, b.f));
+  const one = VIEW.ver && VIEW.ver !== 'all' && !pick ? VIEW.ver : '';
+  const shown = tabbed.filter(x => (!one || vOf(x) === one) && (!q || `${x.f.title} ${x.f.id}`.toLowerCase().includes(q))).sort((a, b) => order(a.f, b.f));
   // per version: how many of its cases have been run on a device, of the cases created (user, 2026-11-26): the approved
   // tables' rows without MUI, and those of them with a Pass, Fail or Blocked result from any run (lib/boards.ts ranCases). Every table of the version counts, whatever the tab or the search shows.
   NEWEST = platted.map(x => x.p.ran).filter(Boolean).sort((a, b) => verKey(a).localeCompare(verKey(b))).at(-1) ?? '';
@@ -780,16 +803,16 @@ function render() {
   // the next version's roadmap items that no table's release.json covers (a search matches their titles too)
   const covered = new Set(platted.flatMap(x => x.p.items ?? []).map(t => t.trim().toLowerCase()));
   const itemsOf = v => (v === next || pick?.includes(v)) && VIEW.tab === 'runs' ? (relOf(v)?.items ?? []).filter(it => !covered.has(it.title.trim().toLowerCase()) && (!q || it.title.toLowerCase().includes(q))) : [];
-  // shown: every version, the one chosen, or every version plus the next N GMs on top (user, 2026-12-02: added to the
-  // view, never replacing it; on Agentic runs also those with no table yet)
-  const showVers = pick ? [...new Set([...vers, ...(VIEW.tab === 'runs' ? pick : [])])].sort(byVer) : vers.filter(v => !VIEW.ver || v === VIEW.ver);
+  // shown: the next N GMs (the default: the next one) with the versions past their GM and 「Not tested yet」 under
+  // them, every version, or the one chosen; a search looks in every version, whatever the menu shows
+  const showVers = pick ? [...new Set([...pick, ...vers.filter(v => q || stageOf(v) === 'past' || v === 'none')])].sort(byVer) : vers.filter(v => !one || v === one);
   // folded unless it is the next GM (user, 2026-12-02), the one version chosen, or holds a search's matches; a version
   // opened or folded from its heading stays so in this browser; with no dated next GM the first version is open
   // On Regression (AT) the version that GM'd last opens instead (user, 2026-12-03): the next GM's tables reach AT only
   // once it has GM'd and they are converted; with no version past its GM, the first one
   const gmOf = v => relOf(v)?.gm ?? '', justGm = vers.filter(v => stageOf(v) === 'past').sort((a, b) => gmOf(b).localeCompare(gmOf(a)) || verKey(b).localeCompare(verKey(a)))[0] ?? '';
-  const isOpenStage = v => VIEW.tab === 'at' ? v === justGm : stageOf(v) === 'next';
-  const openByDefault = (v, i) => isOpenStage(v) || (!!VIEW.ver && !pick) || !!q || (VIEW.tab === 'at' ? !justGm && i === 0 : !next && i === 0);
+  const isOpenStage = v => VIEW.tab === 'at' ? v === justGm : stageOf(v) === 'next' || !!pick?.includes(v);
+  const openByDefault = (v, i) => isOpenStage(v) || !!one || !!q || (VIEW.tab === 'at' ? !justGm && i === 0 : !next && i === 0);
   const groups = showVers.map((v, i) => { const key = `${VIEW.prod}/${VIEW.plat}/${v}`, list = shown.filter(x => vOf(x) === v), items = itemsOf(v);
     return { key, title: `${prodName} ${vName(v)}`, list, items, gm: gmHtml(v), gauge: casesHtml(v), stage: VIEW.tab === 'at' && v === justGm ? 'just' : stageOf(v), folded: FOLD[key] ?? !openByDefault(v, i) }; })
     .filter(g => g.list.length || g.items.length || ((g.stage === 'next' || pick) && !q));

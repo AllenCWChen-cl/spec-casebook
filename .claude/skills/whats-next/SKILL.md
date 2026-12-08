@@ -30,12 +30,20 @@ Writing a summary changes no table, run or eBug. It needs no go-ahead.
 
 ## Which versions
 
-A version is under way, and gets an entry, when it is still before its GM (or the roadmap has not placed it yet) and
-has at least one table or draft. Two kinds are left out, by the facts themselves:
+A version is under way, and gets an entry, when it is the next GM, or when it is still before its GM (or the roadmap
+has not placed it yet) and has at least one table or draft. The next GM is always there: the tab opens on its card
+alone, so it needs an entry even with no table (what is due before its GM, its roadmap items with no table, who to
+ask). Two kinds are left out, by the facts themselves:
 
 - a version past its GM: it is done as far as this tab goes, whatever its tables still hold;
-- a version with roadmap items but no table and no draft: nothing is being prepared for it yet (no cases, usually
-  no build). A feature being prepared has at least a draft.
+- a later version with roadmap items but no table and no draft: nothing is being prepared for it yet (no cases,
+  usually no build). A feature being prepared has at least a draft.
+
+**Each product and platform is its own.** A summary is about one product on one platform: its own roadmap, versions,
+tables, runs, eBugs and questions. Never cite another platform's results, bugs or answers (「Android found 93
+failures」, 「carry the Android answers over」), never order or judge its work by another platform's, and never say two
+platforms ship together. What the other platform's run found is not a fact of this one until this platform's own run
+or its own table shows it.
 
 The AT side is not tied to a version: a converted table, and a fully run table ready for its conversion, are listed
 whatever version they belong to.
@@ -90,7 +98,8 @@ Several products or platforms due at once: one subagent per product, each replyi
 }
 ```
 
-- `versions`: one entry for **every version in the facts**, and no other, in their order (the next GM first).
+- `versions`: one entry for **every version in the facts**, and no other, in their order (the next GM first, then by
+  GM date). The headline is read beside the next GM's card alone (the default view), so it leads with that version.
   A version that has several things going at once is covered in full: one version partly tested and the one after it
   with cases created and ready to run both get their own entry.
 - `status`: two or three sentences on where the version stands: how far the run is, what the failures and blocks

@@ -1,15 +1,30 @@
 {
   "product": "phd",
   "platform": "ios",
-  "written_at": "2026-12-07T06:52:41.705Z",
+  "written_at": "2026-12-07T09:03:26.239Z",
   "by": "Claude",
-  "fingerprint": "d6349e7e0a6ad1ac",
+  "fingerprint": "9dce5f832d90ab87",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "ios",
     "today": "2026-12-07",
     "versions": [
+      {
+        "version": "20.16.6",
+        "gm": "2026-12-10",
+        "stage": "next",
+        "ongoing": true,
+        "days_to_gm": 3,
+        "uncovered_items": [
+          "Remove Face Reshape & Body Reshape",
+          "My Artwork: Add report button in all GAI results",
+          "Add image celebrity check & NSFW check before generation",
+          "Remove AI Group Shot & AI Video Try-on",
+          "AIGC Metadata"
+        ],
+        "tables": []
+      },
       {
         "version": "none",
         "gm": "",
@@ -224,12 +239,66 @@
       "candidates": []
     }
   },
+  "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Nothing has been run on PhotoDirector iOS yet. Six tables exist but the roadmap has not placed them in a version, and two of them are still drafts waiting for review.",
-      "zh": "PhotoDirector iOS 目前還沒有任何執行紀錄。現有六個表格還沒被路線圖排進任何版本，其中兩個仍是等待審閱的草稿。"
+      "en": "20.16.6 goes GM on 12-10 with no table: its two removals, the My Artwork report button, the celebrity and NSFW check and AIGC Metadata need a check on the 20.16.6 build before then. Six other iOS tables are not placed in any version and none has been run.",
+      "zh": "20.16.6 於 12-10 GM，但沒有任何表：兩項移除、My Artwork 檢舉按鈕、名人與 NSFW 檢查、AIGC Metadata 都要在 GM 前於 20.16.6 的 build 上檢查。另外六張 iOS 表尚未排進任何版本，也都還沒執行過。"
     },
     "versions": [
+      {
+        "version": "20.16.6",
+        "status": {
+          "en": "GM is on 12-10 and no table covers this version. Its five roadmap items are two removals (Face Reshape & Body Reshape; AI Group Shot & AI Video Try-on), a report button on every Gen AI result in My Artwork, a celebrity and NSFW check on images before generation, and AIGC metadata. None of them has a spec in the repo or a check on a 20.16.6 build yet.",
+          "zh": "GM 在 12-10，這個版本目前沒有任何表。路線圖上的五個項目是：兩項移除（Face Reshape & Body Reshape；AI Group Shot & AI Video Try-on）、My Artwork 所有 Gen AI 結果加上檢舉按鈕、生成前的圖片名人與 NSFW 檢查，以及 AIGC Metadata。這五項在 repo 裡都還沒有 spec，也還沒在 20.16.6 的 build 上檢查過。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Install the 20.16.6 build on the QA iPhone and check that Face Reshape, Body Reshape, AI Group Shot and AI Video Try-on are gone from every place they used to open from.",
+              "zh": "在 QA iPhone 上裝好 20.16.6 的 build，確認 Face Reshape、Body Reshape、AI Group Shot、AI Video Try-on 已從原本所有的入口移除。"
+            },
+            "why": {
+              "en": "Removals are quick to check and must be confirmed before the GM on 12-10; a leftover entry would open a feature that no longer exists.",
+              "zh": "移除項目檢查起來很快，必須在 12-10 GM 前確認；若有入口沒拿掉，會開到已不存在的功能。"
+            },
+            "who": "QA"
+          },
+          {
+            "do": {
+              "en": "Hand the agent the PM specs of the My Artwork report button, the celebrity and NSFW check before generation, and AIGC Metadata.",
+              "zh": "把 My Artwork 檢舉按鈕、生成前名人與 NSFW 檢查、AIGC Metadata 的 PM spec 交給 agent。"
+            },
+            "why": {
+              "en": "With no spec there is nothing to check these three against; with the GM on 12-10 they can get a short check list rather than a full table.",
+              "zh": "沒有 spec 就沒有判斷依據；GM 在 12-10，這三項來得及做的是簡短的檢查清單，而不是完整的表。"
+            },
+            "who": "QA"
+          },
+          {
+            "do": {
+              "en": "Check the report button on a result of every Gen AI feature in My Artwork, and the celebrity and NSFW check with a celebrity photo and an unsafe image, on the 20.16.6 build.",
+              "zh": "在 20.16.6 的 build 上，於 My Artwork 檢查每個 Gen AI 功能結果的檢舉按鈕，並用名人照片與不當圖片檢查名人與 NSFW 檢查。"
+            },
+            "why": {
+              "en": "These change what every Gen AI result shows and which images can be generated from, so a miss reaches every Gen AI feature.",
+              "zh": "這兩項會影響每個 Gen AI 結果的畫面以及哪些圖片可以拿來生成，漏測會波及所有 Gen AI 功能。"
+            },
+            "who": "Agent"
+          },
+          {
+            "do": {
+              "en": "Ask PM what AIGC Metadata must write into a saved Gen AI image and how it can be read.",
+              "zh": "向 PM 確認 AIGC Metadata 要在存下的 Gen AI 圖片寫入哪些內容，以及要用什麼方式讀取。"
+            },
+            "why": {
+              "en": "Metadata cannot be seen on screen; without the expected fields and a way to read them the item cannot be judged before GM.",
+              "zh": "Metadata 在畫面上看不到；沒有預期欄位與讀取方法，GM 前無法判斷這項是否正確。"
+            },
+            "who": "PM"
+          }
+        ]
+      },
       {
         "version": "none",
         "status": {

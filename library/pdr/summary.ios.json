@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-07T07:45:45.323Z",
+  "written_at": "2026-12-07T09:02:04.568Z",
   "by": "Claude",
-  "fingerprint": "186cd74d3589de80",
+  "fingerprint": "022f3b73856df219",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -11,13 +11,24 @@
     "today": "2026-12-07",
     "versions": [
       {
+        "version": "16.8.6",
+        "gm": "2026-12-10",
+        "stage": "next",
+        "ongoing": true,
+        "days_to_gm": 3,
+        "uncovered_items": [
+          "Fix GettyImage issue",
+          "Add AIGC (C2PA) for GenAI features"
+        ],
+        "tables": []
+      },
+      {
         "version": "16.8.7",
         "gm": "2026-12-15",
         "stage": "later",
         "ongoing": true,
         "days_to_gm": 8,
         "uncovered_items": [
-          "Add AIGC (C2PA) for GenAI features",
           "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
         ],
         "tables": [
@@ -50,6 +61,82 @@
               "open": 0
             },
             "mui": "none",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          }
+        ]
+      },
+      {
+        "version": "17.1.0",
+        "gm": "2027-02-17",
+        "stage": "later",
+        "ongoing": true,
+        "days_to_gm": 72,
+        "uncovered_items": [],
+        "tables": [
+          {
+            "feature": "pdr/reel-creator-ai-transition",
+            "title": "Reel Creator — AI Transition templates",
+            "cases": 94,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 94,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 23,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
+            "design": "none",
+            "at": "waiting",
+            "blocked_why": []
+          },
+          {
+            "feature": "pdr/reel-creator-opus",
+            "title": "Reel Creator — Opus5.5 templates",
+            "cases": 98,
+            "ran": 0,
+            "pass": 0,
+            "fail": 0,
+            "blocked": 0,
+            "not_run": 98,
+            "last_run": "",
+            "tested_on": "",
+            "running": false,
+            "drafts": 0,
+            "questions_open": 28,
+            "answers_to_apply": 0,
+            "notes_open": 0,
+            "bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "design_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui_bugs": {
+              "filed": 0,
+              "open": 0
+            },
+            "mui": "due",
             "design": "none",
             "at": "waiting",
             "blocked_why": []
@@ -251,82 +338,6 @@
             "blocked_why": []
           }
         ]
-      },
-      {
-        "version": "17.1.0",
-        "gm": "2027-02-17",
-        "stage": "later",
-        "ongoing": true,
-        "days_to_gm": 72,
-        "uncovered_items": [],
-        "tables": [
-          {
-            "feature": "pdr/reel-creator-ai-transition",
-            "title": "Reel Creator — AI Transition templates",
-            "cases": 94,
-            "ran": 0,
-            "pass": 0,
-            "fail": 0,
-            "blocked": 0,
-            "not_run": 94,
-            "last_run": "",
-            "tested_on": "",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 23,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "due",
-            "design": "none",
-            "at": "waiting",
-            "blocked_why": []
-          },
-          {
-            "feature": "pdr/reel-creator-opus",
-            "title": "Reel Creator — Opus5.5 templates",
-            "cases": 98,
-            "ran": 0,
-            "pass": 0,
-            "fail": 0,
-            "blocked": 0,
-            "not_run": 98,
-            "last_run": "",
-            "tested_on": "",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 28,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "design_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui_bugs": {
-              "filed": 0,
-              "open": 0
-            },
-            "mui": "due",
-            "design": "none",
-            "at": "waiting",
-            "blocked_why": []
-          }
-        ]
       }
     ],
     "at": {
@@ -338,15 +349,46 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "On iOS only AI Mini Drama has ever been run, and that was on 10-22. Six other tables (1,066 cases) are written and waiting for their first run on an iOS build; the nearest GM is 16.8.7 on 2026-12-15, whose Christmas & New Year Sales table has not run.",
-      "zh": "iOS 目前只有 AI Mini Drama 跑過，而且是 10-22 的事。另外六個表格（1,066 個案例）已寫好，等待在 iOS build 上第一次執行；最近的 GM 是 2026-12-15 的 16.8.7，其 Christmas & New Year Sales 表格尚未執行。"
+      "en": "The next iOS GM is 16.8.6 on 12-10, and nothing is prepared for it: its two items (the Getty Images fix and AIGC C2PA) have no table. 16.8.7 follows on 12-15 with the Christmas & New Year Sales table not yet run. On iOS only AI Mini Drama has ever run, on 10-22; six other tables (1,066 cases) wait for their first run.",
+      "zh": "下一個 iOS GM 是 12-10 的 16.8.6，目前尚未準備任何測試：兩個項目（Getty Images 修正、AIGC C2PA）都沒有表格。接著是 12-15 的 16.8.7，其 Christmas & New Year Sales 表格尚未執行。iOS 目前只有 AI Mini Drama 跑過（10-22），另外六個表格（1,066 個案例）等待第一次執行。"
     },
     "versions": [
       {
+        "version": "16.8.6",
+        "status": {
+          "en": "The next iOS GM is on 12-10. Its two roadmap items, the Getty Images fix and AIGC (C2PA) for GenAI features, have no table and no draft, so nothing is prepared for them yet.",
+          "zh": "下一個 iOS GM 在 12-10。兩個路線圖項目（Getty Images 修正、GenAI 功能的 AIGC（C2PA））都沒有表格或草稿，目前尚未準備任何測試。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Ask PM for the spec of AIGC (C2PA) for GenAI features on iOS, then draft its table",
+              "zh": "向 PM 索取 iOS 上 GenAI 功能 AIGC（C2PA）的規格，再起草表格"
+            },
+            "why": {
+              "en": "GM is on 12-10 and there are no cases for it yet.",
+              "zh": "GM 在 12-10，目前還沒有任何案例。"
+            },
+            "who": "QA"
+          },
+          {
+            "do": {
+              "en": "Ask RD which build carries the Getty Images fix and check it on the iPhone",
+              "zh": "向 RD 確認哪個 build 含 Getty Images 修正，並在 iPhone 上確認"
+            },
+            "why": {
+              "en": "It is a fix, not a feature: a check on the build is enough, no table is needed.",
+              "zh": "這是修正而非功能：在 build 上確認即可，不需要表格。"
+            },
+            "who": "QA"
+          }
+        ]
+      },
+      {
         "version": "16.8.7",
         "status": {
-          "en": "GM is on 2026-12-15. The Christmas & New Year Sales table (211 cases) is written and has never run on iOS. Six PM questions are open and two answers already given are not yet applied to the table. Two roadmap items of this version have no table: AIGC (C2PA) for GenAI features and Report AI Issue on the generation result pages.",
-          "zh": "GM 在 2026-12-15。Christmas & New Year Sales 表格（211 個案例）已寫好，但從未在 iOS 上執行。PM 待答問題 6 個，另有 2 個已回覆的答案尚未套用到表格。此版本有兩個路線圖項目沒有表格：GenAI 功能的 AIGC（C2PA），以及生成結果頁的 Report AI Issue。"
+          "en": "GM is on 12-15. The Christmas & New Year Sales table (211 cases) is written and has never run on iOS. Six PM questions are open and two answers already given are not yet applied to the table. One roadmap item of this version has no table: Report AI Issue on the generation result pages (AIGC C2PA has moved to 16.8.6).",
+          "zh": "GM 在 12-15。Christmas & New Year Sales 表格（211 個案例）已寫好，但從未在 iOS 上執行。PM 待答問題 6 個，另有 2 個已回覆的答案尚未套用到表格。此版本有一個路線圖項目沒有表格：生成結果頁的 Report AI Issue（AIGC C2PA 已移到 16.8.6）。"
         },
         "next": [
           {
@@ -355,8 +397,8 @@
               "zh": "把兩個 PM 回覆套用到 Christmas & New Year Sales 表格"
             },
             "why": {
-              "en": "The table should be final before its first run, and GM is on 2026-12-15.",
-              "zh": "表格應在第一次執行前定稿，而 GM 在 2026-12-15。"
+              "en": "The table should be final before its first run, and GM is on 12-15.",
+              "zh": "表格應在第一次執行前定稿，而 GM 在 12-15。"
             },
             "who": "Agent",
             "feature": "pdr/christmas-new-year-sale",
@@ -368,8 +410,8 @@
               "zh": "在 16.8.7 的 iOS build 上執行 Christmas & New Year Sales 表格"
             },
             "why": {
-              "en": "None of its 211 cases has a result, and this is the iOS version closest to its GM.",
-              "zh": "211 個案例都還沒有結果，而這是最接近 GM 的 iOS 版本。"
+              "en": "None of its 211 cases has a result, and its GM on 12-15 is close.",
+              "zh": "211 個案例都還沒有結果，而 GM 12-15 已經很近。"
             },
             "who": "Agent",
             "feature": "pdr/christmas-new-year-sale",
@@ -391,10 +433,45 @@
         ]
       },
       {
+        "version": "17.1.0",
+        "status": {
+          "en": "GM is on 2027-02-17. The two Reel Creator tables are written (AI Transition 94 cases, Opus5.5 98) and have not run on iOS. They carry 51 open PM questions.",
+          "zh": "GM 為 2027-02-17。兩個 Reel Creator 表格已寫好（AI Transition 94 個案例、Opus5.5 98 個），尚未在 iOS 上執行。兩者共有 51 個 PM 待答問題。"
+        },
+        "next": [
+          {
+            "do": {
+              "en": "Run both Reel Creator tables once an iOS build has the new templates",
+              "zh": "等 iOS build 有新範本後，執行兩個 Reel Creator 表格"
+            },
+            "why": {
+              "en": "GM is on 2027-02-17; none of the 192 cases has a result.",
+              "zh": "GM 在 2027-02-17；192 個案例都還沒有結果。"
+            },
+            "who": "QA",
+            "feature": "pdr/reel-creator-ai-transition",
+            "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Answer the open PM questions on Reel Creator Opus5.5 (28) and AI Transition (23)",
+              "zh": "回答 Reel Creator Opus5.5（28 個）與 AI Transition（23 個）的 PM 待答問題"
+            },
+            "why": {
+              "en": "Their rows can only be judged on assumptions until then.",
+              "zh": "在此之前，相關案例只能依假設判定。"
+            },
+            "who": "PM",
+            "feature": "pdr/reel-creator-opus",
+            "link": "cases"
+          }
+        ]
+      },
+      {
         "version": "16.9.0",
         "status": {
-          "en": "AI Mini Drama is the only iOS table with results: 390 of 462 cases, last run on 10-22. 72 cases never ran and 127 are blocked, 48 of them because one preparation step (generating the video for a drama) failed during that run and everything depending on it stopped. 59 eBugs are open and 18 PM questions are unanswered. The roadmap now dates iOS 16.9.0 at 2027-03-31 and lists many more items under it, none with a table.",
-          "zh": "AI Mini Drama 是 iOS 唯一有結果的表格：462 個案例中 390 個有結果，最近一次執行是 10-22。72 個案例從未執行，127 個受阻，其中 48 個是因為當次執行的一個準備步驟（為劇集生成影片）失敗，後續相依案例全部停擺。未結 eBug 59 張，PM 待答問題 18 個。路線圖目前把 iOS 16.9.0 的 GM 排在 2027-03-31，底下還列了許多沒有表格的項目。"
+          "en": "AI Mini Drama is the only iOS table with results: 390 of 462 cases, last run on 10-22. 72 cases never ran and 127 are blocked, 48 of them because one preparation step (generating the video for a drama) failed during that run and everything depending on it stopped. 59 eBugs are open and 18 PM questions are unanswered. GM is on 2027-03-31, and 18 roadmap items of this version have no table.",
+          "zh": "AI Mini Drama 是 iOS 唯一有結果的表格：462 個案例中 390 個有結果，最近一次執行是 10-22。72 個案例從未執行，127 個受阻，其中 48 個是因為當次執行的一個準備步驟（為劇集生成影片）失敗，後續相依案例全部停擺。未結 eBug 59 張，PM 待答問題 18 個。GM 在 2027-03-31，此版本有 18 個路線圖項目沒有表格。"
         },
         "next": [
           {
@@ -429,8 +506,8 @@
               "zh": "對 AI Mini Drama 執行設計比對與 MUI 測試"
             },
             "why": {
-              "en": "A design plan exists with nothing captured on iOS, and languages are set with no MUI run. Android's design check found 34 of 36 screens differing.",
-              "zh": "設計比對計畫已建立，但 iOS 還沒擷取任何畫面；語言已設定，但沒有 MUI 執行。Android 的設計比對發現 36 個畫面中有 34 個不同。"
+              "en": "A design plan exists with nothing captured on iOS, and languages are set with no MUI run.",
+              "zh": "設計比對計畫已建立，但 iOS 還沒擷取任何畫面；語言已設定，但沒有 MUI 執行。"
             },
             "who": "Agent",
             "feature": "pdr/ai-mini-drama",
@@ -441,8 +518,8 @@
       {
         "version": "17.0.0",
         "status": {
-          "en": "Three tables are written and none has run: AIGC Watermark (305 cases), Video Enhance (233) and Recent Task Model Info (125). All three have run on Android, where they found 173 failures between them, so the cases themselves are proven. They hold 49 open PM questions. The roadmap dates iOS 17.0.0 at 2027-05-12, which is later than 17.1.0 and looks out of order.",
-          "zh": "三個表格已寫好但都沒跑過：AIGC Watermark（305 個案例）、Video Enhance（233）、Recent Task Model Info（125）。這三個功能在 Android 都已執行，合計找出 173 個失敗，案例本身已驗證可用。三者共有 49 個 PM 待答問題。路線圖把 iOS 17.0.0 的 GM 排在 2027-05-12，比 17.1.0 還晚，順序看起來不對。"
+          "en": "Three tables are written and none has run on iOS: AIGC Watermark (305 cases), Video Enhance (233) and Recent Task Model Info (125). They hold 49 open PM questions. The roadmap dates iOS 17.0.0 at 2027-05-12, later than 17.1.0 and 16.9.0, which looks out of order.",
+          "zh": "三個表格已寫好，但都沒在 iOS 上執行過：AIGC Watermark（305 個案例）、Video Enhance（233）、Recent Task Model Info（125）。三者共有 49 個 PM 待答問題。路線圖把 iOS 17.0.0 的 GM 排在 2027-05-12，比 17.1.0 和 16.9.0 還晚，順序看起來不對。"
         },
         "next": [
           {
@@ -451,8 +528,8 @@
               "zh": "在 Kanban 路線圖上確認這三個功能在 iOS 實際隨哪個版本上線"
             },
             "why": {
-              "en": "The order of work depends on it: the sheet currently puts iOS 17.0.0 in May 2027, after 17.1.0 and 17.2.0.",
-              "zh": "工作順序取決於此：表單目前把 iOS 17.0.0 排在 2027 年 5 月，在 17.1.0 與 17.2.0 之後。"
+              "en": "The order of work depends on it: the sheet puts iOS 17.0.0 in May 2027, after 17.1.0, 17.2.0 and 16.9.0.",
+              "zh": "工作順序取決於此：表單把 iOS 17.0.0 排在 2027 年 5 月，在 17.1.0、17.2.0 與 16.9.0 之後。"
             },
             "who": "QA"
           },
@@ -475,8 +552,8 @@
               "zh": "接著在 iOS 執行 Video Enhance 與 AIGC Watermark"
             },
             "why": {
-              "en": "538 cases between them. Video Enhance failed 93 cases on Android, the most of any 16.9.0 table.",
-              "zh": "兩者合計 538 個案例。Video Enhance 在 Android 有 93 個失敗，是 16.9.0 所有表格中最多的。"
+              "en": "538 cases between them, none with a result on iOS yet.",
+              "zh": "兩者合計 538 個案例，在 iOS 上都還沒有結果。"
             },
             "who": "Agent",
             "feature": "pdr/video-enhance",
@@ -488,46 +565,11 @@
               "zh": "回答 Video Enhance（25 個）與 AIGC Watermark（18 個）的 PM 待答問題"
             },
             "why": {
-              "en": "Many were settled on Android by the device or by a filed eBug; an answer here lets the iOS rows start with the right expectation.",
-              "zh": "其中不少在 Android 已由實機或已開立的 eBug 確定；在這裡回答，iOS 的案例就能從正確的預期開始。"
+              "en": "Their rows start from assumptions until the questions are answered.",
+              "zh": "問題回答之前，相關案例只能從假設出發。"
             },
             "who": "PM",
             "feature": "pdr/video-enhance",
-            "link": "cases"
-          }
-        ]
-      },
-      {
-        "version": "17.1.0",
-        "status": {
-          "en": "GM is 2027-02-17. The two Reel Creator tables are written (AI Transition 94 cases, Opus5.5 98) and have not run. They carry 51 open PM questions, many of which the Android run on 17.0.0 has already settled on the device.",
-          "zh": "GM 為 2027-02-17。兩個 Reel Creator 表格已寫好（AI Transition 94 個案例、Opus5.5 98 個），尚未執行。兩者共有 51 個 PM 待答問題，其中許多在 Android 17.0.0 的執行中已由實機確定。"
-        },
-        "next": [
-          {
-            "do": {
-              "en": "Wait for an iOS build that has the new Reel Creator, then run both tables",
-              "zh": "等有包含新版 Reel Creator 的 iOS build 後，再執行兩個表格"
-            },
-            "why": {
-              "en": "No rush: GM is on 2027-02-17, and Android showed generation failing on every Opus5.5 template, so an early iOS build may be blocked the same way.",
-              "zh": "不急：GM 在 2027-02-17；而且 Android 上 Opus5.5 每個範本的生成都失敗，太早的 iOS build 可能會卡在同一個地方。"
-            },
-            "who": "QA",
-            "feature": "pdr/reel-creator-ai-transition",
-            "link": "cases"
-          },
-          {
-            "do": {
-              "en": "Carry the answers the Android run found over to the iOS tables' open questions",
-              "zh": "把 Android 執行中確定的答案帶到 iOS 表格的待答問題"
-            },
-            "why": {
-              "en": "It would close a large part of the 51 questions without asking PM again; only the ones about iOS itself would stay.",
-              "zh": "這樣不必再問 PM 就能結掉 51 個問題中的大部分，只留下與 iOS 本身有關的。"
-            },
-            "who": "Agent",
-            "feature": "pdr/reel-creator-opus",
             "link": "cases"
           }
         ]
