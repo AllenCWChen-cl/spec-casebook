@@ -594,9 +594,10 @@ second start just prints the running server's address.
 **The Dashboard** (the first page):
 
 - Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Three tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
+- Four tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
   the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
-  agent, waiting for AT conversion) and **Regression (AT)** (converted, with their Jenkins results). Each product and
+  agent, waiting for AT conversion), **Regression (AT)** (converted, with their Jenkins results) and **Crashes &
+  known bugs** (crash rates an agent read from iDelphiva, and the product's open eBugs from eCL). Each product and
   platform is its own: no versions, results or answers are taken from another platform.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
@@ -624,8 +625,8 @@ dropdown opens on hover.
 **Sharing on the network.** With `--lan`, other computers enter a passcode once (printed at start, or set it with
 `--passcode <code>` to keep people signed in across restarts). It keeps the network out, but pages aren't encrypted.
 
-**Settings and 「Rules and knowledge」.** `/settings/` holds this computer's seat size and this browser's
-appearance, language and name. `/settings/rules/` (linked from Settings) shows what the agent is told and what it
+**Settings and 「Rules and knowledge」.** `/settings/` holds this browser's appearance, language and name (usage is always shown as a
+share of a 6.25× Team seat; the seat is fixed). `/settings/rules/` (linked from Settings) shows what the agent is told and what it
 knows, read from the repo and never changed there: **Rules** (the rules for every session, the team preferences by
 kind of work, each product's own rules, and which files each skill reads on every platform or on one) and
 **Knowledge** (every domain-knowledge entry by product, then area or feature, with its status and what is parked in
@@ -789,7 +790,8 @@ current list.
 | `figma` | Full Design Figma data (source) and the design check against the app (conformance) |
 | `at-conversion` | A finished table (Android, or iOS where the product has an iOS AT repo) → AT checklist in the team's sheet format and pytest code in that repo's shape |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
-| `whats-next` | Refreshes the Dashboard's 「To do」 summary after every completed run, Save, filing or AT conversion |
+| `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
+| `crash-rate` | The Dashboard's 「Crashes & known bugs」 tab: crash rates per version read from iDelphiva (the connector must be connected in the session) and saved; the product's open eBugs read from eCL |
 | `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, and whether this computer is ready |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
@@ -862,7 +864,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `log-slice.ts <run dir> <pull dir>` | Cuts a log pull into per-case excerpts |
 | `mui-strings.ts <feature> --apk <file>` | A feature's strings in every language, from the Android APK |
 | `runs-storage.ts` | Measures run folders; clears restorable copies only with `--apply` |
-| `token-usage.ts`, `usage-log.ts`, `settings.ts` | Token and plan usage for run reports; this computer's seat size |
+| `token-usage.ts`, `usage-log.ts`, `settings.ts` | Token and plan usage for run reports (always a 6.25× Team seat); this computer's settings |
 
 **eBugs, QA Reports and AT**
 
@@ -883,6 +885,8 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
+| `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
+| `known-bugs.ts <product> <platform> [--cached] [--json]` | The product's known bugs read from eCL by the rule of the team's weekly eBug report (project list in `product.json` › `ecl_projects`), by severity, standing and version, as the Dashboard's last tab lists them (reading only) |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |

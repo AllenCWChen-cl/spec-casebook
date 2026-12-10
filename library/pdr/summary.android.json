@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-08T09:59:42.781Z",
+  "written_at": "2026-12-10T07:32:21.388Z",
   "by": "Claude",
-  "fingerprint": "1885017deeac140d",
+  "fingerprint": "74f1ced9dba8debc",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "android",
-    "today": "2026-12-08",
+    "today": "2026-12-10",
     "versions": [
       {
         "version": "17.0.0",
         "gm": "2026-12-16",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 8,
+        "days_to_gm": 6,
         "uncovered_items": [
           "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
         ],
@@ -76,19 +76,19 @@
             "cases": 112,
             "ran": 112,
             "pass": 55,
-            "fail": 18,
-            "blocked": 39,
+            "fail": 12,
+            "blocked": 45,
             "not_run": 0,
-            "last_run": "2026-12-04",
+            "last_run": "2026-12-10",
             "tested_on": "17.0.0",
             "running": false,
             "drafts": 0,
-            "questions_open": 3,
+            "questions_open": 1,
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
               "filed": 7,
-              "open": 7
+              "open": 4
             },
             "design_bugs": {
               "filed": 28,
@@ -107,16 +107,16 @@
             "at": "waiting",
             "blocked_why": [
               {
-                "n": 20,
-                "why": "Generate fails on every template (TC-055, TC-057: 「Generate ◆70」 → 「An error has occurred」, no task, nothing charged; checkFeatureCredit … getCreditSystemFeatur"
+                "n": 16,
+                "why": "No Photos & Videos template on Stage since 2026-12-09 18:48 (O-3, to file): Reel Creator Home (rechecked 12:28 at R3-b's start, screenshots/R3b-home.png) lists "
               },
               {
                 "n": 4,
-                "why": "Gate generate failed (TC-057, 16:05 on 17.0.0 2612041; DRA262612P0080 Assigned): 「Generate ◆70」 → 「An error has occurred」, no task of this table can be made."
+                "why": "No Photos & Videos template on Stage since 2026-12-09 18:48 (O-3, to file): the UI pass needs a 「Photos & Videos」 template with Language / Aspect Ratio, clips a"
               },
               {
                 "n": 3,
-                "why": "Upstream TC-018: no 「More」 on 「Paper Play」's two-line cut description, so there is nothing to expand."
+                "why": "Upstream TC-018: no 「More」 on 「Handheld Camera」's two-line cut description, so there is nothing to expand."
               }
             ]
           }
@@ -132,8 +132,8 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 799,
-          "build_on": "2026-12-04",
+          "build": 800,
+          "build_on": "2026-12-08",
           "tests": 725,
           "pass": 67,
           "fail": 7,
@@ -199,8 +199,8 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 799,
-          "build_on": "2026-12-04",
+          "build": 800,
+          "build_on": "2026-12-08",
           "tests": 222,
           "pass": 13,
           "fail": 3,
@@ -242,12 +242,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 799,
-          "build_on": "2026-12-04",
+          "build": 800,
+          "build_on": "2026-12-08",
           "tests": 340,
-          "pass": 26,
+          "pass": 20,
           "fail": 6,
-          "skip": 308,
+          "skip": 314,
           "bugs_open": 0,
           "checklist": {
             "steps": 340,
@@ -277,9 +277,9 @@
               "bugs": []
             },
             {
-              "test": "Test_recent_task_model_info_from_editor::test_007",
-              "step": "Tap the photo box → Enter photo picker",
-              "msg": "AssertionError: Photo picker not opened",
+              "test": "Test_recent_task_model_info_from_editor::test_001",
+              "step": "Launch AP → Enter launcher",
+              "msg": "AssertionError: Not on home page after launch",
               "bugs": []
             },
             {
@@ -303,12 +303,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 799,
-          "build_on": "2026-12-04",
+          "build": 800,
+          "build_on": "2026-12-08",
           "tests": 657,
-          "pass": 23,
+          "pass": 9,
           "fail": 7,
-          "skip": 627,
+          "skip": 641,
           "bugs_open": 0,
           "checklist": {
             "steps": 657,
@@ -320,27 +320,27 @@
           "agentic_fail": 93,
           "failures": [
             {
-              "test": "Test_ai_video_enhance_from_shortcut::test_009",
-              "step": "Tap the 12:30 1080p 60fps video → Enter AI Video Enhance room",
-              "msg": "AssertionError: ve-1230-1080p60.mp4 not found in the album",
+              "test": "Test_ai_video_enhance_from_shortcut::test_002",
+              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
+              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_004",
-              "step": "Tap the 3.2 s 720p 30fps video → Enter AI Video Enhance room",
-              "msg": "AssertionError: ve-real-000320-720p30.mp4 not found in the album",
+              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_002",
+              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
+              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_setting_combinations_from_shortcut::test_004",
-              "step": "Tap the 3.2 s 720p 30fps video → Enter AI Video Enhance room",
-              "msg": "AssertionError: ve-real-000320-720p30.mp4 not found in the album",
+              "test": "Test_ai_video_enhance_setting_combinations_from_shortcut::test_002",
+              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
+              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_as_a_free_user_from_shortcut::test_005",
-              "step": "Check the CTA → Show 'Unlock Pro to Enhance'",
-              "msg": "AssertionError: CTA reads '' (is the account Free?)",
+              "test": "Test_ai_video_enhance_as_a_free_user_from_shortcut::test_002",
+              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
+              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
               "bugs": []
             },
             {
@@ -366,30 +366,30 @@
       ],
       "suite": {
         "name": "Core AT suite",
-        "build": 799,
-        "build_on": "2026-12-04",
+        "build": 800,
+        "build_on": "2026-12-08",
         "version": "17.0.0",
         "tests": 5666,
-        "pass": 3591,
-        "fail": 329,
-        "skip": 1746,
+        "pass": 3341,
+        "fail": 349,
+        "skip": 1976,
         "launch": {
-          "name": "SFT #335",
+          "name": "SFT #336",
           "tests": 7610,
-          "pass": 3720,
-          "fail": 352,
+          "pass": 3450,
+          "fail": 372,
           "blocked": 0,
-          "skip": 3538
+          "skip": 3788
         },
         "worst": [
           {
             "folder": "2_timeline_editing",
-            "fail": 161,
+            "fail": 162,
             "tests": 237
           },
           {
             "folder": "bft",
-            "fail": 93,
+            "fail": 112,
             "tests": 1745
           },
           {
@@ -399,7 +399,7 @@
           },
           {
             "folder": "ai_video_upscaler",
-            "fail": 11,
+            "fail": 12,
             "tests": 430
           },
           {
@@ -423,55 +423,56 @@
           "title": "Reel Creator — Opus5.5 templates",
           "version": "17.0.0",
           "cases": 112,
-          "fail": 18,
-          "blocked": 39
+          "fail": 12,
+          "blocked": 45
         }
       ]
     }
   },
   "comments_read": [
-    "e53f7394ff4f"
+    "e53f7394ff4f",
+    "1d51b2442ea1"
   ],
   "agentic": {
     "headline": {
-      "en": "17.0.0 goes GM on 2026-12-16: both Reel Creator tables are fully run and their design check was done on 12-07, with its Design eBugs filed. Generate still fails on every Opus5.5 template (rechecked on 12-07, same build), so 39 of its cases and its last 3 open questions wait on one RD fix. The MUI test has not run on either table, and one 17.0.0 roadmap item, Report AI Issue on the generation result pages, has no table yet.",
-      "zh": "17.0.0 於 2026-12-16 GM：兩個 Reel Creator 表格都已跑完，設計比對也在 12-07 完成，設計 eBug 已開立。Opus5.5 每個範本的 Generate 仍然失敗（12-07 在同一個 build 上複查過），有 39 個案例和最後 3 個待確認問題都卡在同一個 RD 修正上。兩個表格都還沒做 MUI 測試，17.0.0 還有一個路線圖項目（生成結果頁的 Report AI Issue）沒有表格。"
+      "en": "17.0.0 goes GM on 2026-12-16. The third full run of Reel Creator Opus5.5 finished on 12-10: 55 Pass, 12 Fail, 45 Blocked. Every failure repeats an open eBug or one of the second run's two drafts, which still wait to be filed. 41 of the blocked cases need a Photos & Videos template, and Stage has listed none since 12-09 18:48. The MUI test has not run on either Reel Creator table, and the Report AI Issue roadmap item still has no table.",
+      "zh": "17.0.0 將於 2026-12-16 GM。Reel Creator Opus5.5 的第三次完整執行已於 12-10 完成：55 個通過、12 個失敗、45 個受阻。每個失敗都是已開立且未結的 eBug，或第二次執行的兩張草稿之一，這兩張草稿仍待開立。受阻案例中有 41 個需要 Photos & Videos 範本，而 Stage 自 12-09 18:48 起就沒有任何這類範本。兩個 Reel Creator 表格都還沒做 MUI 測試，路線圖上的 Report AI Issue 項目也仍沒有表格。"
     },
     "versions": [
       {
         "version": "17.0.0",
         "status": {
-          "en": "Both tables for this version have a result on every case (220 of 220), and all their eBugs are still open: 7 functional and 25 Design on Reel Creator AI Transition, 7 functional and 28 Design on Opus5.5. The Design eBugs come mostly from the design check of 12-07 on build 17.0.0 (2612041), which compared the screens with the Reel Creator Design and found differences on 28 of 34 screens for AI Transition and 24 of 29 for Opus5.5; the two features share most screens, so a difference on a shared screen is counted under both tables. The biggest gap is Opus5.5: a recheck on 12-07, on the same build, found Generate still ending in 「An error has occurred」 with nothing charged (eBug DRA262612P0080), so nothing after generation (the task card, the result page, credits, the completion notice) can be checked; its 3 open questions need a reel that finishes generating, not a PM answer. AI Transition ",
-          "zh": "此版本的兩個表格每個案例都有結果（220／220），eBug 全部未結：Reel Creator AI Transition 有 7 張功能、25 張設計 eBug，Opus5.5 有 7 張功能、28 張設計 eBug。設計 eBug 大多來自 12-07 在 build 17.0.0（2612041）上做的設計比對：把畫面與 Reel Creator 的 Design 逐一對照，AI Transition 的 34 個畫面中有 28 個不同，Opus5.5 的 29 個畫面中有 24 個不同；兩個功能共用大部分畫面，所以共用畫面上的差異會同時算在兩個表格。最大的缺口在 Opus5.5：12-07 在同一個 build 上複查，Generate 仍然出現「An error has occurred」且沒有扣點（eBug DRA262612P0080），所以生成之後的流程（任務卡、結果頁、點數、完成通知）都無法驗證；剩下的 3 個待確認問題要等到有一支 Reel 能生成完成才能確認，不需要 PM 回答。AI Transition 已沒有待確認問題；它的 10 個受阻案例中，5 個需要長寬比選項，但 Stage 伺服器沒有任何範本提供；3 個卡在長說明沒有「More」（已開 eBug）；1 個卡在同一個 Generate 失敗；1 個需要一張會被內容審核拒絕的照片，RD 尚未提供。兩個表格都還沒做 MUI 測試。"
+          "en": "Reel Creator Opus5.5 has now had three full runs on the same build; the third (12-10) found nothing new to draft. Its 12 failures are on open eBugs (the old 「Cinematic Reel Creator」 name, no 「More」 on cut descriptions, a still frame while dragging the preview timeline, the result page's share targets, Back paths, Send Feedback and offline Retry, Reel Creator's place in the editor) or on the unfiled draft about a Free account with too few credits getting the Pro page. Its 45 blocked cases come down mostly to the missing Photos & Videos templates on Stage, plus the missing 「More」; one question (the ◆70 charge of a Photos & Videos reel) waits on those templates. AI Transition is unchanged: no open questions, 10 blocked cases mostly behind the missing Aspect Ratio template or the missing 「More」 (filed). The design check of 12-07 is finished and filed for both.",
+          "zh": "Reel Creator Opus5.5 已在同一個 build 上完成三次完整執行，12-10 的第三次沒有發現需要新起草的問題。12 個失敗都對應到未結 eBug（仍顯示舊名稱「Cinematic Reel Creator」、截斷說明沒有「More」、拖曳預覽時間軸時只顯示一張靜止畫面、結果頁的分享目標、返回路徑、Send Feedback 與離線 Retry、Reel Creator 在編輯器中的位置），或尚未開立的草稿（免費帳號點數不足時開啟 Pro 頁）。45 個受阻案例主要是因為 Stage 沒有 Photos & Videos 範本，另有截斷說明缺少「More」；一個待確認問題（Photos & Videos Reel 的 ◆70 扣點）也要等這類範本。AI Transition 沒有變化：沒有待確認問題，10 個受阻案例大多是因為沒有可選長寬比的範本，或缺少「More」（已開 eBug）。兩個表格 12-07 的設計比對都已完成並開立 eBug。"
         },
         "next": [
           {
             "do": {
-              "en": "Fix generation in Reel Creator Opus5.5 templates (eBug DRA262612P0080)",
-              "zh": "修正 Reel Creator Opus5.5 範本的生成失敗（eBug DRA262612P0080）"
+              "en": "Review and file the two eBug drafts of Reel Creator Opus5.5 that wait since its second full run",
+              "zh": "審閱並開立 Reel Creator Opus5.5 自第二次完整執行起就在等待的兩張 eBug 草稿"
             },
             "why": {
-              "en": "It is the cause named by 24 of the 39 blocked cases and it holds the last 3 open questions; the 12-07 recheck on the same build failed the same way. With GM on 2026-12-16, everything after Generate in this feature is untested.",
-              "zh": "39 個受阻案例中有 24 個寫明是這個原因，最後 3 個待確認問題也卡在這裡；12-07 在同一個 build 上複查，失敗情形相同。GM 在 2026-12-16，這個功能在 Generate 之後的流程都還沒測到。"
+              "en": "The third run reproduced both and drafted nothing new, so these two are all that is left to file. One goes to PM: a Free account with too few credits gets the 「PowerDirector Pro」 page instead of the credit page. One goes to RD or the template owner: the Stage server lists no Photos & Videos template.",
+              "zh": "第三次執行兩者都重現了，且沒有新的草稿，所以只剩這兩張要開立。一張給 PM：免費帳號點數不足時會開啟「PowerDirector Pro」頁，而不是點數頁。一張給 RD 或範本負責人：Stage 伺服器沒有任何 Photos & Videos 範本。"
             },
-            "who": "RD",
+            "who": "QA",
             "when": "now",
             "feature": "pdr/reel-creator-opus",
             "link": "results"
           },
           {
             "do": {
-              "en": "Add a template with an Aspect Ratio choice to the Stage server for Reel Creator AI Transition",
-              "zh": "在 Stage 伺服器為 Reel Creator AI Transition 加入一個可選長寬比的範本"
+              "en": "Bring the Photos & Videos templates of Reel Creator back on the Stage server",
+              "zh": "讓 Stage 伺服器的 Reel Creator 重新提供 Photos & Videos 範本"
             },
             "why": {
-              "en": "No template on Stage shows an Aspect Ratio row, so 5 cases of AI Transition stay blocked and the design check could not capture the Aspect Ratio menu either.",
-              "zh": "Stage 上沒有任何範本顯示長寬比選項，AI Transition 有 5 個案例因此受阻，設計比對也擷取不到長寬比選單。"
+              "en": "Since 12-09 18:48 Reel Creator Home on Stage shows only 「Cinematic」 and 「Transitions」, still so at every check of the third run on 12-10 (last 14:25). 41 Opus5.5 cases (the template label, clips, file and video limits, Language and Aspect Ratio, timed generations), the ◆70 charge question and the recheck of the first run's Generate failure (eBug DRA262612P0080) cannot run without them.",
+              "zh": "自 12-09 18:48 起，Stage 上的 Reel Creator 首頁只剩「Cinematic」與「Transitions」，12-10 第三次執行的每次檢查（最後一次 14:25）都是如此。Opus5.5 有 41 個案例（範本標籤、影片片段、檔案數與影片長度限制、語言與長寬比、生成計時）、◆70 扣點的待確認問題，以及第一次執行的 Generate 失敗複測（eBug DRA262612P0080），沒有這些範本都無法執行。"
             },
             "who": "PM",
             "when": "now",
-            "feature": "pdr/reel-creator-ai-transition",
-            "link": "results"
+            "feature": "pdr/reel-creator-opus",
+            "link": "progress"
           },
           {
             "do": {
@@ -480,19 +481,47 @@
             },
             "why": {
               "en": "It is on the 17.0.0 roadmap and no table covers it. It touches every GenAI result page, so its analysis has to start now to leave time for a run before the 12-16 GM.",
-              "zh": "它列在 17.0.0 路線圖上，但沒有任何表格涵蓋。此項目影響所有 GenAI 結果頁，必須現在就開始分析，才來得及在 12-16 GM 前執行。"
+              "zh": "它列在 17.0.0 路線圖上，但沒有任何表格涵蓋。此項目影響所有 GenAI 結果頁，必須現在開始分析，才來得及在 12-16 GM 前執行。"
             },
             "who": "QA",
             "when": "now"
           },
           {
             "do": {
-              "en": "Update both Reel Creator tables for what the three Design Guideline pages state",
-              "zh": "依三個 Design Guideline 頁面的內容更新兩個 Reel Creator 表格"
+              "en": "Draft the update of the Reel Creator Opus5.5 table for the rulings and answers of its runs",
+              "zh": "依各次執行得到的結論與答案，起草 Reel Creator Opus5.5 表格的更新"
             },
             "why": {
-              "en": "The pages (Dropdown, Media Room, Recent Task card) were read on 12-07 and contradict no case, but they add look rules no case checks yet: fixed menu widths, long labels that wrap instead of being cut, a failed card with an 「Error」 mark, a new 「unsupported」 state for photos. The next draft places them and brings the failed-card case of AI Transition up to date.",
-              "zh": "這三個頁面（Dropdown、Media Room、Recent Task 卡片）已於 12-07 讀完，沒有與任何案例衝突，但多了目前沒有案例檢查的外觀規則：選單固定寬度、過長的文字要換行而不是截斷、失敗卡片帶「Error」標記、照片新增「不支援」狀態。下一版草稿要把這些規則放進去，並更新 AI Transition 的失敗卡片案例。"
+              "en": "Three eBugs were closed as Not a Bug (no Recents or My Cloud source on Android, the stock tabs, the 10-file minimum), so the Add Media rows that check those points must change; the third run already passed the Add Media sources case without its My Cloud step. The runs also settled where the home icon leads after Generate, and the three Design Guideline pages add look rules no case checks yet.",
+              "zh": "有三張 eBug 以 Not a Bug 結案（Android 沒有 Recents 與 My Cloud 來源、圖庫分頁、至少 10 個檔案的限制），檢查這些地方的 Add Media 案例必須修改；第三次執行已在略過 My Cloud 步驟的情況下判定 Add Media 來源案例通過。各次執行也確定了 Generate 後首頁圖示會回到哪裡，而三個 Design Guideline 頁面還多了目前沒有案例檢查的外觀規則。"
+            },
+            "who": "Agent",
+            "when": "now",
+            "feature": "pdr/reel-creator-opus",
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Add a template with an Aspect Ratio choice to the Stage server for Reel Creator AI Transition",
+              "zh": "在 Stage 伺服器為 Reel Creator AI Transition 加入一個可選長寬比的範本"
+            },
+            "why": {
+              "en": "No template on Stage shows an Aspect Ratio row, so the Aspect Ratio cases of AI Transition stay blocked and the design check could not capture that menu either.",
+              "zh": "Stage 上沒有任何範本顯示長寬比選項，AI Transition 的長寬比案例因此一直受阻，設計比對也擷取不到該選單。"
+            },
+            "who": "PM",
+            "when": "now",
+            "feature": "pdr/reel-creator-ai-transition",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Update the Reel Creator AI Transition table for what the three Design Guideline pages state",
+              "zh": "依三個 Design Guideline 頁面的內容更新 Reel Creator AI Transition 表格"
+            },
+            "why": {
+              "en": "The pages (Dropdown, Media Room, Recent Task card) contradict no case but add look rules no case checks yet: fixed menu widths, long labels that wrap instead of being cut, a failed card with an 「Error」 mark, an 「unsupported」 state for photos.",
+              "zh": "這三個頁面（Dropdown、Media Room、Recent Task 卡片）沒有與任何案例衝突，但多了目前沒有案例檢查的外觀規則：選單固定寬度、過長文字換行而非截斷、失敗卡片帶「Error」標記、照片的「不支援」狀態。"
             },
             "who": "Agent",
             "when": "now",
@@ -516,18 +545,33 @@
           },
           {
             "do": {
-              "en": "Re-run the 39 blocked cases of Reel Creator Opus5.5 on the first build where Generate works",
-              "zh": "拿到 Generate 可用的第一個 build 後，重跑 Reel Creator Opus5.5 的 39 個受阻案例"
+              "en": "Run the 41 blocked Reel Creator Opus5.5 cases that need a Photos & Videos template, and recheck its Generate failure",
+              "zh": "執行 Reel Creator Opus5.5 中需要 Photos & Videos 範本的 41 個受阻案例，並複測 Generate 失敗"
             },
             "why": {
-              "en": "Waits on the generation fix. They cover the task card, the result page, credit charging and the completion notice, and the same re-run settles the 3 open questions: where Back leads after Generate, what a generation is charged, and when the completion notice arrives. The run first restores the test account's Pro subscription, which lapsed on 12-07, by itself.",
-              "zh": "要等生成問題修正。這些案例涵蓋任務卡、結果頁、扣點與完成通知；同一次重跑也能確定剩下的 3 個問題：Generate 之後返回會到哪裡、一次生成扣多少點、完成通知何時送達。重跑前，Agent 會自行恢復測試帳號在 12-07 失效的 Pro 訂閱。"
+              "en": "Waits on the templates coming back on Stage. The same run settles the last open question (the ◆70 charge of a Photos & Videos reel) and shows whether eBug DRA262612P0080 still happens; the run buys the credits it needs on the test sheet.",
+              "zh": "要等 Stage 恢復這類範本。同一次執行也能確定最後一個待確認問題（Photos & Videos Reel 的 ◆70 扣點），並確認 eBug DRA262612P0080 是否仍會發生；執行時會在測試付款頁購買所需點數。"
             },
             "who": "Agent",
             "when": "plan",
             "by": "2026-12-15",
             "feature": "pdr/reel-creator-opus",
             "link": "progress"
+          },
+          {
+            "do": {
+              "en": "Re-run the 12 failed cases of Reel Creator Opus5.5 on the next 17.0.0 build that carries RD's fixes",
+              "zh": "拿到含 RD 修正的下一個 17.0.0 build 後，重跑 Reel Creator Opus5.5 的 12 個失敗案例"
+            },
+            "why": {
+              "en": "Waits on RD's fixes and a new build. The failures come down to the old 「Cinematic Reel Creator」 name, no 「More」 on cut descriptions, the still frame while dragging the preview timeline, Reel Creator's place in the editor, and the result page (share targets, Back paths, Send Feedback, offline Retry); the too-few-credits case waits on PM's answer to its draft.",
+              "zh": "要等 RD 修正與新的 build。失敗集中在仍顯示舊名稱「Cinematic Reel Creator」、截斷說明沒有「More」、拖曳預覽時間軸時只有靜止畫面、Reel Creator 在編輯器中的位置，以及結果頁（分享目標、返回路徑、Send Feedback、離線 Retry）；點數不足的案例則要等 PM 對該草稿的答覆。"
+            },
+            "who": "Agent",
+            "when": "plan",
+            "by": "2026-12-16",
+            "feature": "pdr/reel-creator-opus",
+            "link": "results"
           },
           {
             "do": {
@@ -550,8 +594,8 @@
               "zh": "拿到含設計修正的 build 後，為兩個 Reel Creator 表格重做設計比對"
             },
             "why": {
-              "en": "Waits on RD's fixes and a new build. The 12-07 check is complete and reviewed, and its eBugs are filed; a recheck shows which of the differences are gone. The Opus5.5 screens after Generate can be captured with one of its own templates only once generation is fixed.",
-              "zh": "要等 RD 修正與新的 build。12-07 的比對已完成並審閱，eBug 也已開立；重新比對可以看出哪些差異已消失。Opus5.5 在 Generate 之後的畫面，要等生成修正後才能用它自己的範本擷取。"
+              "en": "Waits on RD's fixes and a new build. The 12-07 check is complete and its eBugs are filed; a recheck shows which differences are gone, and the Opus5.5 screens after Generate can now be captured on a photo template.",
+              "zh": "要等 RD 修正與新的 build。12-07 的比對已完成，eBug 也已開立；重新比對可看出哪些差異已消失，而 Opus5.5 在 Generate 之後的畫面現在可用照片範本擷取。"
             },
             "who": "Agent",
             "when": "plan",
@@ -565,18 +609,18 @@
   },
   "at": {
     "headline": {
-      "en": "SFT build #799 (launch SFT #335) ran 7,610 tests on 12-04: 3,720 passed, 352 failed and 3,538 were skipped. The four converted tables are 1,944 of those tests and only 129 of them passed: 23 failed and 1,792 were skipped because an earlier step in the same flow failed. Almost every failure is a setup problem on the AT phone (test videos missing from the album, a screen that did not open, the wrong account), not a product bug. Both Reel Creator tables are now fully run and listed for conversion: AI Transition can be converted now; Opus5.5 is better left until Generate works, because nothing aft",
-      "zh": "12-04 的 SFT build #799（launch SFT #335）共執行 7,610 個測試：3,720 個通過、352 個失敗、3,538 個略過。其中 1,944 個屬於四個已轉成 AT 的表格，只通過 129 個：23 個失敗，另有 1,792 個因同一流程中前面的步驟失敗而被略過。幾乎所有失敗都是 AT 手機的環境問題（相簿缺測試影片、畫面沒開啟、帳號不對），不是產品 bug。兩個 Reel Creator 表格現在都已跑完並列為可轉換：AI Transition 可以馬上轉；Opus5.5 建議等 Generate 可用之後再轉，因為 Generate 之後的操作都沒有錄到。"
+      "en": "SFT build #800 (launch SFT #336, 12-08) ran 7,610 tests: 3,450 passed, 372 failed and 3,788 were skipped. The four converted tables are 1,944 of those tests and only 109 passed: 23 failed and 1,812 were skipped behind an earlier failed step. The failures are setup or screen changes on the AT phone (a launcher shortcut or card not found, test videos missing, a timeline or template page that did not open), not product bugs, and none of the four tables has an open eBug. Both Reel Creator tables are now fully run and can be converted: AI Transition in full, Opus5.5 for the flows its 12-10 run reac",
+      "zh": "12-08 的 SFT build #800（launch SFT #336）共執行 7,610 個測試：3,450 個通過、372 個失敗、3,788 個略過。其中 1,944 個屬於四個已轉成 AT 的表格，只通過 109 個：23 個失敗，1,812 個因前面步驟失敗而被略過。這些失敗都是 AT 手機的環境或畫面變動（找不到 Launcher 捷徑或卡片、缺測試影片、時間軸或範本頁沒開啟），不是產品 bug，四個表格目前都沒有未結 eBug。兩個 Reel Creator 表格現在都已跑完、可以轉換：AI Transition 可完整轉換，Opus5.5 則先轉 12-10 執行在照片範本上走到的流程。"
     },
     "next": [
       {
         "do": {
-          "en": "Put the Video Enhance test videos into the AT phone's album",
-          "zh": "把 Video Enhance 的測試影片放進 AT 手機的相簿"
+          "en": "Find out why Video Enhance's AT flows cannot find their entry on the launcher and AI Magic",
+          "zh": "查明 Video Enhance 的 AT 流程為何在 Launcher 與 AI Magic 找不到入口"
         },
         "why": {
-          "en": "Five of its seven failures are 「… .mp4 not found in the album」, and they stop 627 of its 657 tests. The files must come from the product's AT material album.",
-          "zh": "七個失敗中有五個是「相簿找不到 … .mp4」，連帶讓 657 個測試中的 627 個被略過。檔案必須取自產品的 AT 素材相簿。"
+          "en": "Four flows fail on 「Shortcut 'Video Enhance' not found」 and one on the missing AI Magic card; two more lack their test videos in the album. 641 of 657 tests are skipped. The build now runs 17.0.0, so check whether the entry moved and the checklist needs updating, and add the two videos from the product's AT material album.",
+          "zh": "四個流程因「找不到 Video Enhance 捷徑」失敗，一個找不到 AI Magic 卡片，另有兩個是相簿缺測試影片；657 個測試中有 641 個被略過。目前 build 執行的是 17.0.0，請確認入口是否移動、清單是否需要更新，並從產品的 AT 素材相簿補上那兩支影片。"
         },
         "who": "QA",
         "when": "now",
@@ -589,8 +633,8 @@
           "zh": "修正 AIGC Watermark 中無法進入時間軸或找不到已存專案的起始步驟"
         },
         "why": {
-          "en": "Three flows stop at 「Timeline not opened」 after Next, one cannot find the project 「AT AIGC Text to Speech」, and one finds no 「Sign in to CyberLink」: 651 of 725 tests are skipped behind them. Check whether the phone needs the project and a signed-out state prepared, or the code needs a longer wait.",
-          "zh": "有三個流程在按下 Next 後停在「Timeline not opened」，一個找不到專案「AT AIGC Text to Speech」，一個找不到「Sign in to CyberLink」：725 個測試中有 651 個因此被略過。請確認是手機需要先準備好該專案與登出狀態，還是程式碼需要更長的等待。"
+          "en": "Three flows stop at 「Timeline not opened」 after Next; others cannot find the project 「AT AIGC Text to Speech」 or 「Sign in to CyberLink」, cannot select 9:16, or hit an Appium error on the AI Art tile. 651 of 725 tests are skipped behind them.",
+          "zh": "有三個流程在按下 Next 後停在「Timeline not opened」；其他則找不到專案「AT AIGC Text to Speech」或「Sign in to CyberLink」、無法選取 9:16，或在 AI Art 圖塊遇到 Appium 錯誤。725 個測試中有 651 個因此被略過。"
         },
         "who": "QA",
         "when": "now",
@@ -604,7 +648,7 @@
         },
         "why": {
           "en": "Both Launcher flows fail at this step and 206 of 222 tests are skipped. On 17.0.0 the entry is being renamed to 「Reel Creator」 and opens a new Home, so the checklist may need updating for the new build rather than the phone fixing.",
-          "zh": "兩個 Launcher 流程都在這一步失敗，222 個測試中有 206 個被略過。17.0.0 的入口正改名為「Reel Creator」並開啟新的首頁，因此可能是清單需要配合新 build 更新，而不是手機的問題。"
+          "zh": "兩個 Launcher 流程都在這一步失敗，222 個測試中有 206 個被略過。17.0.0 的入口正改名為「Reel Creator」並開啟新的首頁，可能是清單需要配合新 build 更新，而不是手機的問題。"
         },
         "who": "QA",
         "when": "now",
@@ -617,8 +661,8 @@
           "zh": "為 Recent Task Model Info 準備 AT 帳號：My Artwork 需要有一筆「Text to Video」任務"
         },
         "why": {
-          "en": "Two flows fail on 「No 'Text to Video' row」 and four more on a screen that did not open (photo picker, home button, the 「Animate your image」 card); 308 of 340 tests are skipped.",
-          "zh": "兩個流程因「沒有 Text to Video 列」失敗，另外四個是畫面沒開啟（相片選擇器、首頁按鈕、「Animate your image」卡片）；340 個測試中有 308 個被略過。"
+          "en": "Two flows fail on 「No 'Text to Video' row」 and four more on a screen that did not open (the launcher after launch, the photo picker, the home button, the 「Animate your image」 card); 314 of 340 tests are skipped.",
+          "zh": "兩個流程因「沒有 Text to Video 列」失敗，另外四個是畫面沒開啟（啟動後的 Launcher、相片選擇器、首頁按鈕、「Animate your image」卡片）；340 個測試中有 314 個被略過。"
         },
         "who": "QA",
         "when": "now",
@@ -655,30 +699,29 @@
       },
       {
         "do": {
-          "en": "Look into the Core AT suite's timeline editing folder: 161 of its 237 tests failed",
-          "zh": "檢查 Core AT suite 的 timeline editing 資料夾：237 個測試中有 161 個失敗"
+          "en": "Convert Reel Creator Opus5.5 to AT",
+          "zh": "將 Reel Creator Opus5.5 轉成 AT"
         },
         "why": {
-          "en": "It is by far the worst folder of SFT #799 (352 failures in the whole launch, 329 of them in tests no table was converted into), and a failure rate that high usually means one broken first step rather than 161 bugs.",
-          "zh": "這是 SFT #799 中狀況最差的資料夾（整個 launch 共 352 個失敗，其中 329 個屬於未由表格轉換的測試）；失敗率這麼高，通常代表某個起始步驟壞了，而不是有 161 個 bug。"
+          "en": "Its third full run finished on 12-10 with every case recorded, and the flow is recorded on photo templates through Generate, Recent Task and the result page. The 41 cases that need a Photos & Videos template were blocked in that run, so their steps stay not ready until those templates are back on Stage and the cases have run. Say which priorities to convert.",
+          "zh": "第三次完整執行已於 12-10 完成，所有案例都有結果，並已在照片範本上錄下從 Generate、Recent Task 到結果頁的操作。需要 Photos & Videos 範本的 41 個案例在這次執行中受阻，這些步驟要等 Stage 恢復範本並跑過後才算就緒。請指定要轉換哪些優先度。"
         },
         "who": "QA",
-        "when": "now"
+        "when": "now",
+        "feature": "pdr/reel-creator-opus",
+        "link": "results"
       },
       {
         "do": {
-          "en": "Convert Reel Creator Opus5.5 to AT once Generate works and its 39 blocked cases are re-run",
-          "zh": "等 Generate 可用、39 個受阻案例重跑後，再將 Reel Creator Opus5.5 轉成 AT"
+          "en": "Look into the Core AT suite's timeline editing folder: 162 of its 237 tests failed",
+          "zh": "檢查 Core AT suite 的 timeline editing 資料夾：237 個測試中有 162 個失敗"
         },
         "why": {
-          "en": "Waits on the generation fix and the re-run: AT steps come only from what a run recorded on the phone, and nothing after Generate was recorded; the 12-07 recheck failed at Generate again. Due a week after the 17.0.0 GM.",
-          "zh": "要等生成修正與重跑：AT 步驟只能來自執行時在手機上錄到的操作，而 Generate 之後的操作都沒有錄到；12-07 的複查同樣在 Generate 失敗。預計在 17.0.0 GM 後一週內完成。"
+          "en": "It is by far the worst folder of SFT #336 (372 failures in the whole launch, 349 of them in tests no table was converted into), and a rate that high usually means one broken first step rather than 162 bugs.",
+          "zh": "這是 SFT #336 中狀況最差的資料夾（整個 launch 共 372 個失敗，其中 349 個屬於未由表格轉換的測試）；失敗率這麼高，通常代表某個起始步驟壞了，而不是有 162 個 bug。"
         },
         "who": "QA",
-        "when": "plan",
-        "by": "2026-12-23",
-        "feature": "pdr/reel-creator-opus",
-        "link": "results"
+        "when": "now"
       }
     ]
   }

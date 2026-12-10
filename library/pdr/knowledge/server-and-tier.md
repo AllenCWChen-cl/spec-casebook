@@ -2,11 +2,13 @@
 
 ## KP-004 Switching the tier on iOS
 - kind: howto · platform: ios · use: analysis, run · tags: tier, pink
-- source: analysis.md verdict rule 5 (spec agent v1 rules, 2026-10-19); exploration KB ai-mini-drama.md (2026-10-08: default and reset)
+- source: analysis.md verdict rule 5 (spec agent v1 rules, 2026-10-19); exploration KB ai-mini-drama.md (2026-10-08: default and reset); AIGC Watermark iOS run 2026-12-09-r2-full R2-a (inbox I-069) · verified: 16.8.6 build 190051 (2026-12-09)
 
 Launcher › Pink › ☰ › `[0] IAP` › 「status」: Follow account / Free / Pro / Pro+; it defaults to 「System (lock button
 in debug mode)」 and returns to it on relaunch unless set again. Verify the tier in Mine and restore the
 previous value after the tier group. No purchase or extra account is needed.
+On the QA iPhone 17 Air (16.8.6) each tier change took 5–6 min and opening `[0] IAP` over 3 min; plan tier
+groups to need few switches.
 
 ## KP-005 Stage or Production on Android
 - kind: howto · platform: android · use: run · tags: server
@@ -64,12 +66,16 @@ out again, this time with no message at all (Mine still 「User Sign in」). Sti
 
 ## KP-137 Screens after `pm clear` on a Play account holding Pro
 - kind: fact · platform: android · use: run · tags: reset, first-launch, sign-in, tier
-- source: inbox I-004 (Video Enhance Android Q1 run 2026-11-26-q1-questions O-1, 2611231); Video Enhance Android run 2026-11-26-r4-full O-5, O-27; AIGC Watermark Android run 2026-12-01-r5-full O-34 (inbox I-053) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: inbox I-004 (Video Enhance Android Q1 run 2026-11-26-q1-questions O-1, 2611231); Video Enhance Android run 2026-11-26-r4-full O-5, O-27; AIGC Watermark Android run 2026-12-01-r5-full O-34 (inbox I-053); Reel Creator Opus Android run 2026-12-09-r2-full R2-a, R2-b TC-040 (inbox I-120); Reel Creator Opus Android run 2026-12-10-r3-full R3-a, R3-b TC-040 · verified: 17.0.0 build 2612041 (2026-12-10)
 
 After `pm clear` (testserver.config kept) the app shows 「Welcome to PowerDirector」 (Terms / Privacy, box pre-ticked,
 「Get Started」), the notification permission, then the Pro offer (the paywall, 「Close」, or the 「Use credits to enjoy
 AI features」 dialog when Play holds Pro, KP-072); sign-in adds 「Account Sign In」 (「Got it」, KP-093). A tool entry then
 asks 「File access permission is required」 (Next, music and photos/videos). No AI or cloud consent is asked. On 2611301 the first relaunch also showed an 「AI Mini Drama」 promo (Back closes it).
+On 2612041 a `pm clear` leaves every media permission denied: the first 「Use」 opens Add Media behind 「File access
+permission is required」, which system Back does not close, then the system prompts (music and audio, then photos and
+videos). Grant them (that flow, or `phone-settings.ts permissions grant-all`) before other Add Media rows. Editor
+projects are gone too (KP-198).
 
 ## KP-158 Changing the Play store country with Play Billing Lab
 - kind: howto · platform: android · use: run · tags: billing, country, pricing, play-billing-lab

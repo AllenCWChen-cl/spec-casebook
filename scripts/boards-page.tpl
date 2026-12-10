@@ -67,6 +67,8 @@
             agentic versions under way and for the AT side, with today's figures on each card, a mark when the figures
             moved on since it was written, 「Ask for an update」 and the readers' comments (lib/summary.ts,
             scripts/summary.ts). Every card folds to its heading and figures, one by one or all at once. No toolbar or legend there: it is read, not searched.
+   Live tab 「Crashes & known bugs」, right of Regression (AT) (user, 2026-12-10): the crash rates an agent read from
+            iDelphiva (lib/crash.ts) and the product's open eBugs read from eCL (lib/known-bugs.ts); renderLive.
    AT tab   one line per table in the regression suite (user, 2026-11-27): its latest completed Jenkins build as Tests,
             Pass, Fail, Blocked, Skipped, its [AT Found] eBugs (this run / open), and the build's own report (Allure or
             ReportPortal) last; read by 「Refresh AT」 (and once an hour on opening the tab), lib/at-results.ts. Above the
@@ -74,11 +76,11 @@
             converted table linked to one of its folders is its own line and leaves the suite's figures.
    Narrow   below 1060px each table is a card with each figure's column name in front; below 600px the gauge takes its
             own line and the two menus share one under the search. */
-:root { --bg: #f7f7f5; --panel: #fff; --line: #e6e5e1; --slash: #cfcdc6; --ink: #1a1a19; --muted: #6b6a65; --hover: #f7f7f4; --sel: #efeeea; --track: #ecebe7; --fail: #c2334d; --fail-bg: #fdedf0; --amber: #a8500e; --amber-bg: #fcefe1; --blue: #0068d6; --blue-bg: #e9f4ff; --accent: #1f9d6c; --accent-bg: #dcf3e8; --accent-ink: #157a53; --skip: #4f52b8; --skip-bg: #ececfb;
+:root { --bg: #f7f7f5; --panel: #fff; --line: #e6e5e1; --slash: #cfcdc6; --ink: #1a1a19; --muted: #6b6a65; --hover: #f7f7f4; --sel: #efeeea; --track: #ecebe7; --fail: #c2334d; --fail-bg: #fdedf0; --amber: #a8500e; --amber-bg: #fcefe1; --blue: #0068d6; --blue-bg: #e9f4ff; --accent: #1f9d6c; --accent-bg: #dcf3e8; --accent-ink: #157a53; --skip: #4f52b8; --skip-bg: #ececfb; --s1: #0068d6; --s2: #c2410c;
   --body: "DM Sans", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; --display: var(--body);
   --mono: var(--body) } /* figures: the body face with tabular numerals, not a typewriter face */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; --skip: #a5a8f5; --skip-bg: #1f2040; color-scheme: dark } }
-:root[data-theme="dark"] { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; --skip: #a5a8f5; --skip-bg: #1f2040; color-scheme: dark }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; --skip: #a5a8f5; --skip-bg: #1f2040; --s1: #338ced; --s2: #d9772b; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #111110; --panel: #191918; --line: #2c2b28; --slash: #4a4844; --ink: #ecebe6; --muted: #a09e96; --hover: #1f1f1d; --sel: #262523; --track: #2c2b28; --fail: #fb7185; --fail-bg: #3a1520; --amber: #f6b26b; --amber-bg: #38250f; --blue: #52a8ff; --blue-bg: #06193a; --accent: #3ccf91; --accent-bg: #10301f; --accent-ink: #6ee0ad; --skip: #a5a8f5; --skip-bg: #1f2040; --s1: #338ced; --s2: #d9772b; color-scheme: dark }
 /* the shared scale with Signal's own values: 14px text, a 20px slash, 10px controls, 18px cards */
 :root { --fs-md: 14px; --fs-lg: 20px; --r-lg: 10px; --r-card: 18px }
 body { padding-bottom: 48px; font: var(--fs-md)/1.5 var(--body); -webkit-font-smoothing: antialiased }
@@ -278,6 +280,37 @@ h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03
 @media (max-width: 600px) { .sumtop .ghost { margin-left: 0 } .vhd .right { margin-left: 0; flex: 1 1 100% } .vcard { padding: 16px } }
 @media (pointer: coarse) { .cform input, .cm .who .ghost, .solid { min-height: 44px } }
 @media (max-width: 600px) { .cm { grid-template-columns: minmax(0, 1fr) } .cm .av { display: none } }
+/* 「Crashes & known bugs」 (user, 2026-12-10): the tab right of Regression (AT). Crash rate: the newest version's
+   rate as the headline figure, then a plain table, a row per version. Known bugs: counts as chips, the filters, then
+   one row per bug (title, one muted line of facts, its eCL status as the tag at the right). */
+.kpis { display: flex; flex-wrap: wrap; gap: 12px 32px }
+.kpi { display: grid; gap: 4px; min-width: 120px; max-width: 280px; align-content: start }
+.kpi .kl, .kpi .ks { color: var(--muted); font-size: var(--fs-sm) } .kpi .kv { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; font-variant-numeric: tabular-nums }
+.up { color: var(--fail) } .down { color: var(--accent-ink) }
+.qt { width: 100%; margin-top: 16px; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.qt th, .qt td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap } .qt tbody tr:last-child > * { border-bottom: 0 }
+.qt thead th { font-size: var(--fs-xs); font-weight: 500; color: var(--muted) } .qt tbody th { font-weight: 600 }
+.qt .n { text-align: right } .qt td.r { font-weight: 600 }
+.qt th:first-child, .qt td:first-child { padding-left: 0 } .qt th:last-child, .qt td:last-child { padding-right: 0 }
+.lcs { --cb-min: 320px; --cb-gap: 16px 32px; margin-top: 20px } .lc { margin: 0; min-width: 0 } .lc figcaption { color: var(--muted); font-size: var(--fs-sm) }
+.lk { --cb-gap: 4px 16px; margin-top: 4px; color: var(--muted); font-size: var(--fs-xs) } .lk span { display: inline-flex; align-items: center; gap: 6px } .lk i, .ltr i { width: 14px; height: 2px; border-radius: var(--r-sm); flex: none }
+.lw { position: relative; margin-top: 8px; border-radius: var(--r-md) } .lw svg { display: block; width: 100%; height: auto; overflow: visible }
+.lg { stroke: var(--line); stroke-width: 1 } .lx { stroke: var(--slash); stroke-width: 1 } .lt, .le { fill: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums } .le { fill: var(--ink); font-weight: 600 } .lo { fill: var(--ink); font-size: var(--fs-xs); font-variant-numeric: tabular-nums }
+.ll { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round } .ld { stroke: var(--panel); stroke-width: 2 }
+.ll.s1 { stroke: var(--s1) } .ll.s2 { stroke: var(--s2) } .ld.s1 { fill: var(--s1) } .ld.s2 { fill: var(--s2) } i.s1 { background: var(--s1) } i.s2 { background: var(--s2) }
+.ltip { position: absolute; top: 0; z-index: 2; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); font-size: var(--fs-xs); white-space: nowrap; pointer-events: none }
+.ltip .lth { color: var(--muted) } .ltr { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--muted) } .ltr b { color: var(--ink); font-size: var(--fs-sm); font-variant-numeric: tabular-nums }
+.qt .sh { min-width: 132px } .qt .sh > span { display: inline-block; vertical-align: middle } .shb { width: 72px; height: 6px; margin-right: 8px; border-radius: var(--r-sm); background: var(--track); overflow: hidden } .shb i { display: block; height: 100%; border-radius: var(--r-sm); background: var(--muted) }
+.vcard .st .cb-scroll { max-width: none }
+.cb-chip i.f { background: var(--fail) } .cb-chip i.b { background: var(--amber) }
+.vcard .bar { margin-top: 16px } .vcard .bar + .fx { margin-top: 12px }
+.kbl { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line) }
+.kb { display: flex; align-items: flex-start; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line) } .kb:last-child { border-bottom: 0; padding-bottom: 0 }
+.kb .kt { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px } .kb .kt > a { justify-self: start; font-weight: 600; overflow-wrap: anywhere }
+.kb .ks { color: var(--muted); font-size: var(--fs-sm) } .kb .badge { flex: none; margin-top: 2px }
+.kmore { margin: 16px 0 0 } .lwait { margin-top: 32px }
+@media (max-width: 600px) { .kb { flex-direction: column } .qt th, .qt td { padding-inline: 8px } }
+@media (pointer: coarse) { .kmore .ghost, .lwait .ghost { min-height: 44px } }
 /* narrow: a card per table, each figure with its column's name in front */
 @media (max-width: 1060px) {
   .feat { grid-template-columns: minmax(0, 1fr); gap: 8px }
@@ -568,15 +601,21 @@ const keep = () => { try { localStorage.setItem('spec-agent-v2-dash', JSON.strin
 // cases of the last run), or name.
 const SORTS = [['recent', 'Recent activity', '最近活動'], ['attention', 'Needs attention', '待處理'], ['name', 'Name', '名稱']];
 let SORT = 'recent'; try { SORT = SORTS.some(x => x[0] === localStorage.getItem('spec-agent-v2-sort')) ? localStorage.getItem('spec-agent-v2-sort') : 'recent'; } catch (e) {}
+// 「Crashes & known bugs」 (below): what /live.json answered per product/platform, and the known bugs' filters
+const LIVE = {}, LIVE_BUSY = {}; let LIVE_KEY = '';
+const KB = { ver: '', sev: '', st: '', fig: '', q: '', all: false };
 // The view is also in the address (?prod=pdr&plat=android&tab=runs&ver=16.9.0&sort=name&q=…), so a link opens the same
 // view; a link's view wins over what this browser remembers, and is remembered only once the reader changes something.
 const fromUrl = () => { const u = new URLSearchParams(location.search), g = k => u.get(k) ?? '';
-  if (g('prod')) VIEW.prod = g('prod'); if (g('plat')) VIEW.plat = g('plat'); if (['next', 'runs', 'at'].includes(g('tab'))) VIEW.tab = g('tab');
+  if (g('prod')) VIEW.prod = g('prod'); if (g('plat')) VIEW.plat = g('plat'); if (['next', 'runs', 'at', 'live'].includes(g('tab'))) VIEW.tab = g('tab');
+  for (const [p, f] of [['kver', 'ver'], ['ksev', 'sev'], ['kst', 'st'], ['kfig', 'fig'], ['kq', 'q']]) KB[f] = g(p);
   if (u.has('ver')) VIEW.ver = g('ver'); if (SORTS.some(x => x[0] === g('sort'))) SORT = g('sort'); if (g('q')) $('q').value = g('q'); };
 fromUrl();
 addEventListener('popstate', () => { VIEW.ver = ''; $('q').value = ''; fromUrl(); keep(); render(); });
 const toUrl = () => { const u = new URLSearchParams(), q = $('q').value.trim();
   for (const [k, v] of [['prod', VIEW.prod], ['plat', VIEW.plat], ['tab', VIEW.tab], ['ver', VIEW.ver], ['sort', SORT], ['q', q]]) if (v || k === 'ver') u.set(k, v);
+  // the known bugs' own filters, on their tab only
+  if (VIEW.tab === 'live') for (const [k, v] of [['kver', KB.ver], ['ksev', KB.sev], ['kst', KB.st], ['kfig', KB.fig], ['kq', KB.q.trim()]]) if (v) u.set(k, v);
   const next = `${location.pathname}?${u}`; if (next !== location.pathname + location.search) history.replaceState(null, '', next); };
 const draftAt = d => (d.match(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/) ?? []).slice(1).reduce((a, x, i) => a + ['', '-', '-', 'T', ':', ':'][i] + x, '');
 const activity = f => f.platforms.flatMap(p => [p.last?.at, p.approved_at, ...p.drafts.map(draftAt)]).filter(Boolean).map(t => t.slice(0, 19)).sort().at(-1) ?? '';
@@ -748,6 +787,187 @@ $('list').addEventListener('click', async e => {
       toast(cbEsc(tx('Comment deleted.', '留言已刪除。')), async () => { const k = await sumPost('/summary/comment', { by: c.by, text: c.text, token: cid(), restore: c }); rememberMine(k.added); render(); }); }
     catch (err) { del.disabled = false; alert(tx(`Not deleted: ${err.message}`, `未刪除：${err.message}`)); } }
 });
+// ---- 「Crashes & known bugs」 (user, 2026-12-10): the tab right of Regression (AT), for this product and platform.
+// Crash rate first (the figure that matters most): what an agent read from iDelphiva and saved (lib/crash.ts), the
+// newest version's rate as the headline, a row per version, and how each moved since the reading before. Then the
+// known bugs: every eBug of the platform's eCL product still open (lib/known-bugs.ts), counted by severity and by
+// where it stands, one row per bug (title, then code · severity · build · filed, its eCL status as the tag), with
+// filters kept in the address. Fetched when the tab opens (/live.json), not with the Dashboard's own data.
+const KB_GROUPS = () => [['new', tx('Waiting for RD', '待 RD 處理')], ['rd', tx('RD working', 'RD 處理中')], ['postpone', tx('Proposed to postpone', '提議延後')]];
+// a day of this year as 12-10, of another year in full: the known bugs reach a year back
+const liveDay = d => !d ? '' : d.slice(0, 4) === String(new Date().getFullYear()) ? md(d) : d;
+const livePct = v => `${v < 10 ? v.toFixed(2) : v.toFixed(1)}%`;
+async function loadLive(k, refresh) {
+  const [product, platform] = k.split('/'); LIVE_BUSY[k] = refresh ? 'refresh' : 'load'; if (refresh) render();
+  try {
+    const r = refresh ? await fetch('/known-bugs/refresh', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product, platform }) })
+      : await fetch(`/live.json?prod=${encodeURIComponent(product)}&plat=${encodeURIComponent(platform)}`, { cache: 'no-store' });
+    const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error ?? r.status);
+    LIVE[k] = { ...j, got: Date.now() };
+    if (refresh) toast(cbEsc(j.known?.error ? tx(`eCL was not read: ${j.known.error}`, `未能讀取 eCL：${j.known.error}`) : tx(`Known bugs read from eCL: ${j.known?.bugs.length ?? 0} open.`, `已從 eCL 讀取已知問題：${j.known?.bugs.length ?? 0} 張未結。`)));
+  } catch (e) { if (refresh) alert(tx(`Not read: ${e.message}`, `未讀取：${e.message}`)); else LIVE[k] = { failed: String(e.message ?? e), got: Date.now() }; }
+  delete LIVE_BUSY[k]; if (VIEW.tab === 'live') render();
+}
+// Line charts of the crash section (dataviz rules: one axis, 2px lines, recessive grid, a legend and direct labels for
+// two series, a crosshair tooltip that lists every series, a table view under each chart; --s1 / --s2 validated for
+// colour-blind separation on both surfaces). CHARTS keeps each chart's points for the hover layer.
+const CHARTS = {};
+const pct2 = v => `${v.toFixed(2)}%`;
+function lineChart(id, label, series, xText) {
+  const W = matchMedia('(max-width: 600px)').matches ? 340 : 560, H = 200, m = { l: 48, r: series.length > 1 ? 64 : 56, t: 12, b: 26 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const xs = [...new Set(series.flatMap(s => s.pts.map(p => p.x)))].sort((a, b) => a - b), ys = series.flatMap(s => s.pts.map(p => p.y));
+  if (xs.length < 2) return '';
+  // the scale ends at 100% and starts a step under the lowest day: a crash-free share is read against 100, never from 0
+  // one day far below the rest (an outage) would flatten every other day: the scale is set by the other days, and
+  // such a day is drawn at the floor with its own figure beside it (the tooltip and the table keep it too)
+  const gaps = ys.map(y => 100 - y).sort((a, b) => a - b), usual = gaps[Math.floor(gaps.length * 0.9)] || gaps.at(-1), off = y => 100 - y > Math.max(usual * 3, 0.5), low = Math.min(...ys.filter(y => !off(y)));
+  const step = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10].find(s => (100 - low) / s <= 4) ?? 20, lo = Math.max(0, 100 - Math.ceil((100 - low) / step + 1e-9) * step);
+  const X = x => m.l + (x - xs[0]) / (xs.at(-1) - xs[0]) * pw, Y = y => m.t + Math.min(1, (100 - y) / (100 - lo || 1)) * ph;
+  const offs = series.flatMap(s => s.pts.filter(p => off(p.y)).map(p => `<text class="lo" x="${X(p.x)}" y="${m.t + ph - 6}" text-anchor="${X(p.x) > W / 2 ? 'end' : 'start'}" dx="${X(p.x) > W / 2 ? -6 : 6}">▼ ${pct2(p.y)}</text>`)).slice(0, 3).join('');
+  const ticks = []; for (let v = 100; v >= lo - 1e-9; v -= step) ticks.push(Math.round(v * 100) / 100);
+  const grid = ticks.map(v => `<line class="lg" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="lt" x="${m.l - 8}" y="${Y(v)}" text-anchor="end" dominant-baseline="middle">${step < 1 ? v.toFixed(step < 0.1 ? 2 : 1) : v}%</text>`).join('');
+  const xt = [xs[0], xs[Math.floor((xs.length - 1) / 2)], xs.at(-1)].map((x, i) => `<text class="lt" x="${X(x)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}">${cbEsc(xText(x))}</text>`).join('');
+  // end labels keep 14px apart so two lines that end close together stay readable
+  const ends = series.map(s => ({ s, p: s.pts.at(-1) })).sort((a, b) => Y(a.p.y) - Y(b.p.y)); let last = -99;
+  for (const e of ends) { e.y = Math.max(Y(e.p.y), last + 14); last = e.y; }
+  const lines = series.map(s => `<path class="ll ${s.cls}" d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('')}"/><circle class="ld ${s.cls}" cx="${X(s.pts.at(-1).x)}" cy="${Y(s.pts.at(-1).y)}" r="4"/>`).join('')
+    + ends.map(e => `<text class="le" x="${X(e.p.x) + 8}" y="${e.y}" dominant-baseline="middle">${cbEsc(series.length > 1 ? e.s.name : pct2(e.p.y))}</text>`).join('');
+  CHARTS[id] = { series, xs, X: xs.map(X), Y, xText, W, H, m };
+  const legend = series.length > 1 ? `<div class="lk cb-cluster">${series.map(s => `<span><i class="${s.cls}" aria-hidden="true"></i>${cbEsc(s.name)}</span>`).join('')}</div>` : '';
+  const table = `<details class="st"><summary>${tx('Show as a table', '以表格顯示')}</summary><div class="cb-scroll" tabindex="0" role="region" aria-label="${cbEsc(label)}"><table class="qt"><thead><tr><th scope="col">${cbEsc(xText(null))}</th>${series.map(s => `<th scope="col" class="n">${cbEsc(s.name)}</th>`).join('')}</tr></thead><tbody>${xs.map(x => `<tr><th scope="row">${cbEsc(xText(x))}</th>${series.map(s => { const p = s.pts.find(q => q.x === x); return `<td class="n">${p ? pct2(p.y) : dash}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  return `<figure class="lc"><figcaption>${cbEsc(label)}</figcaption>${legend}<div class="lw" data-lc="${id}" tabindex="0" role="img" aria-label="${cbEsc(`${label}. ${series.map(s => `${s.name}: ${tx('latest', '最新')} ${pct2(s.pts.at(-1).y)}, ${tx('lowest', '最低')} ${pct2(Math.min(...s.pts.map(p => p.y)))}`).join('; ')}`)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}${xt}${lines}${offs}<line class="lx" y1="${m.t}" y2="${H - m.b}" hidden/><g class="lh"></g></svg><div class="ltip" hidden></div></div>${table}</figure>`;
+}
+// the hover layer: the crosshair snaps to the nearest day and the tooltip lists every series there (also with ← →)
+function chartAt(box, i) {
+  const C = CHARTS[box.dataset.lc]; if (!C) return; const svg = box.querySelector('svg'), tip = box.querySelector('.ltip'), lx = box.querySelector('.lx'), lh = box.querySelector('.lh');
+  if (i == null) { tip.hidden = true; lx.setAttribute('hidden', ''); lh.replaceChildren(); delete box.dataset.i; return; }
+  i = Math.max(0, Math.min(C.xs.length - 1, i)); box.dataset.i = i; const x = C.xs[i];
+  lx.removeAttribute('hidden'); lx.setAttribute('x1', C.X[i]); lx.setAttribute('x2', C.X[i]);
+  const NS = 'http://www.w3.org/2000/svg'; lh.replaceChildren();
+  tip.replaceChildren(Object.assign(document.createElement('div'), { className: 'lth', textContent: C.xText(x) }));
+  for (const s of C.series) { const p = s.pts.find(q => q.x === x); if (!p) continue;
+    const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('class', `ld ${s.cls}`); dot.setAttribute('cx', C.X[i]); dot.setAttribute('cy', C.Y(p.y)); dot.setAttribute('r', 4); lh.append(dot);
+    const row = document.createElement('div'); row.className = 'ltr'; const key = document.createElement('i'); key.className = s.cls;
+    const v = document.createElement('b'); v.textContent = pct2(p.y); const nm = document.createElement('span'); nm.textContent = `${s.name}${p.sub ? ` · ${p.sub}` : ''}`;
+    row.append(key, v, nm); tip.append(row); }
+  tip.hidden = false; const r = svg.getBoundingClientRect(), px = C.X[i] / C.W * r.width;
+  tip.style.left = `${Math.min(Math.max(px + 12, 0), Math.max(0, r.width - tip.offsetWidth))}px`; if (px + 12 + tip.offsetWidth > r.width) tip.style.left = `${Math.max(0, px - 12 - tip.offsetWidth)}px`;
+}
+function chartEvent(e) {
+  const box = e.target.closest?.('[data-lc]'); if (!box) return; const C = CHARTS[box.dataset.lc]; if (!C) return;
+  if (e.type === 'pointerleave' || e.type === 'blur') return chartAt(box, null);
+  if (e.type === 'keydown') { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); return chartAt(box, (box.dataset.i == null ? C.xs.length - 1 : +box.dataset.i) + (box.dataset.i == null ? 0 : d)); }
+  if (e.type === 'focus') return chartAt(box, C.xs.length - 1);
+  const r = box.querySelector('svg').getBoundingClientRect(), px = (e.clientX - r.left) / r.width * C.W; let best = 0;
+  C.X.forEach((x, i) => { if (Math.abs(x - px) < Math.abs(C.X[best] - px)) best = i; }); chartAt(box, best);
+}
+function wireCharts() { document.querySelectorAll('[data-lc]').forEach(b => { if (b.dataset.w) return; b.dataset.w = 1; for (const t of ['pointermove', 'pointerdown', 'pointerleave', 'focus', 'blur', 'keydown']) b.addEventListener(t, chartEvent); }); }
+
+function crashHtml(X, where) {
+  const C = X.crash, head = meta => `<section><div class="sec"><h2>${tx('Crashes', '當機')}</h2><span class="meta cb-meta">${meta}</span></div>`;
+  if (!C) return `${head(`<span>${tx('From iDelphiva', '來自 iDelphiva')}</span>`)}<div class="card vcard"><p class="cnone">${tx(`No crash figures are saved for ${where} yet. An agent session with the iDelphiva connector reads them and saves them here: ask one to 「update the crash rates」 (the crash-rate skill, node scripts/crash.ts).`, `尚未儲存 ${where} 的當機數字。由已連上 iDelphiva connector 的 Agent 工作階段讀取並儲存：請它「更新當機率」（crash-rate skill，node scripts/crash.ts）。`)}</p></div></section>`;
+  // a rise in crash-free users is good (green ▲), a rise in the crash rate is bad (rose ▲): `good` says which way is better
+  const chg = (c, since, good = -1) => c == null ? '' : c === 0 ? `<span>${tx('no change', '無變化')}${since}</span>` : `<span class="${Math.sign(c) === good ? 'down' : 'up'}">${c > 0 ? '▲' : '▼'} ${Math.abs(c).toFixed(2)} ${tx('pt', '個百分點')}${since}</span>`;
+  const since = C.before ? tx(` since ${md(C.before.period.to)}`, `（相較 ${md(C.before.period.to)}）`) : '';
+  const kpi = (label, value, sub = '') => `<div class="kpi"><span class="kl">${label}</span><b class="kv">${value}</b>${sub ? `<span class="ks">${sub}</span>` : ''}</div>`;
+  const row = v => C.rows.find(r => r.version === v), lead = row(C.lead), cur = row(C.current), free = r => r?.crash_free_users != null;
+  const share = r => r.share == null ? '' : tx(`${r.share < 10 ? r.share.toFixed(1) : Math.round(r.share)}% of sessions`, `佔工作階段 ${r.share < 10 ? r.share.toFixed(1) : Math.round(r.share)}%`);
+  const hit = c => c?.users != null && c.affected_users != null ? tx(`${num(c.affected_users)} of ${num(c.users)} users had a crash`, `${num(c.users)} 位使用者中 ${num(c.affected_users)} 位遇到當機`) : '';
+  const vkpi = (r, what) => kpi(`${cbEsc(r.version)} · ${what}${share(r) ? ` · ${share(r)}` : ''}`, free(r) ? pct2(r.crash_free_users) : livePct(r.rate), free(r) ? (chg(r.free_change, since, 1) || hit(r)) : chg(r.change, since));
+  const kpis = C.app?.crash_free_users != null
+    ? [kpi(tx('Crash-free users · whole app', '無當機使用者 · 整體'), pct2(C.app.crash_free_users), chg(C.app.change, since, 1) || hit(C.app)),
+      ...(lead ? [vkpi(lead, tx('most used', '最多人使用'))] : []), ...(cur && cur !== lead ? [vkpi(cur, tx('newest release', '最新版本'))] : []),
+      ...(C.app.rate != null ? [kpi(tx('Sessions with a crash · whole app', '當機 ÷ 工作階段 · 整體'), livePct(C.app.rate), tx(`${num(C.app.crashes)} crashes in ${num(C.app.sessions)} sessions`, `${num(C.app.sessions)} 個工作階段中 ${num(C.app.crashes)} 次當機`))] : [])].join('')
+    : [...(lead ? [vkpi(lead, tx('most used', '最多人使用'))] : [kpi(tx(`${cbEsc(C.rows[0].version)} crash rate`, `${cbEsc(C.rows[0].version)} 當機率`), livePct(C.rows[0].rate), chg(C.rows[0].change, since))]),
+      ...(C.total ? [kpi(tx(C.total.partial ? 'Versions with counts' : 'All versions listed', C.total.partial ? '有次數的版本' : '所列全部版本'), livePct(C.total.rate)), kpi(tx('Sessions', '工作階段'), num(C.total.sessions)), kpi(tx('Crashes', '當機次數'), num(C.total.crashes))] : [])].join('');
+  // the trend of the whole app, and the two releases at the same days since their launch
+  const day = d => new Date(`${d}T00:00:00Z`).getTime() / 864e5, days = (C.daily ?? []).filter(d => d.crash_free_users != null);
+  const trend = days.length > 1 ? lineChart('trend', tx(`Crash-free users per day, whole app, ${md(days[0].date)} to ${md(days.at(-1).date)}`, `每日無當機使用者（整體），${md(days[0].date)} 至 ${md(days.at(-1).date)}`),
+    [{ name: tx('Whole app', '整體'), cls: 's1', pts: days.map(d => ({ x: day(d.date), y: d.crash_free_users, sub: tx(`${num(d.affected_users)} of ${num(d.users)} users`, `${num(d.users)} 位中 ${num(d.affected_users)} 位`) })) }],
+    x => x == null ? tx('Day', '日期') : md(new Date(x * 864e5).toISOString().slice(0, 10))) : '';
+  const rel = (C.releases ?? []).map((r, i) => ({ name: r.version, cls: i ? 's2' : 's1', pts: r.days.filter(d => d.crash_free_users != null).map(d => ({ x: d.n, y: d.crash_free_users, sub: md(d.date) })) })).filter(s => s.pts.length > 1);
+  const cmp = rel.length ? lineChart('rel', rel.length > 1 ? tx(`Crash-free users by day since launch: ${rel[0].name} against ${rel[1].name}`, `上線後每日無當機使用者：${rel[0].name} 與 ${rel[1].name}`) : tx(`Crash-free users by day since launch: ${rel[0].name}`, `上線後每日無當機使用者：${rel[0].name}`),
+    rel, x => x == null ? tx('Day since launch', '上線後天數') : tx(`Day ${x + 1}`, `第 ${x + 1} 天`)) : '';
+  const charts = trend || cmp ? `<div class="lcs cb-grid">${trend}${cmp}</div>` : '';
+  const n = v => v == null ? dash : num(v), hasBuild = C.rows.some(r => r.build), hasUsers = C.rows.some(r => r.users != null), hasFree = C.rows.some(free), hasShare = C.rows.some(r => r.share != null), hasChg = C.rows.some(r => (hasFree ? r.free_change : r.change) != null);
+  const tr = r => `<tr><th scope="row">${cbEsc(r.version)}</th>${hasBuild ? `<td>${cbEsc(r.build ?? '') || dash}</td>` : ''}${hasShare ? `<td class="sh">${r.share == null ? dash : `<span class="shb" aria-hidden="true"><i style="width:${Math.max(2, Math.min(100, r.share))}%"></i></span><span>${r.share < 10 ? r.share.toFixed(1) : Math.round(r.share)}%</span>`}</td>` : ''}${hasFree ? `<td class="n r">${free(r) ? pct2(r.crash_free_users) : dash}</td>` : ''}<td class="n${hasFree ? '' : ' r'}">${livePct(r.rate)}</td><td class="n">${n(r.sessions)}</td><td class="n">${n(r.crashes)}</td>${hasUsers ? `<td class="n">${n(r.users)}</td>` : ''}${hasChg ? `<td class="n">${(hasFree ? chg(r.free_change, '', 1) : chg(r.change, '')) || dash}</td>` : ''}</tr>`;
+  const thead = `<thead><tr><th scope="col">${tx('Version', '版本')}</th>${hasBuild ? `<th scope="col">${tx('Build', '建置')}</th>` : ''}${hasShare ? `<th scope="col">${tx('Share of sessions', '工作階段佔比')}</th>` : ''}${hasFree ? `<th scope="col" class="n">${tx('Crash-free users', '無當機使用者')}</th>` : ''}<th scope="col" class="n">${tx('Crashes ÷ sessions', '當機 ÷ 工作階段')}</th><th scope="col" class="n">${tx('Sessions', '工作階段')}</th><th scope="col" class="n">${tx('Crashes', '當機次數')}</th>${hasUsers ? `<th scope="col" class="n">${tx('Users', '使用者')}</th>` : ''}${hasChg ? `<th scope="col" class="n">${tx(`Since ${md(C.before.period.to)}`, `相較 ${md(C.before.period.to)}`)}</th>` : ''}</tr></thead>`;
+  const tbl = (rows, label) => `<div class="cb-scroll" tabindex="0" role="region" aria-label="${cbEsc(label)}"><table class="qt">${thead}<tbody>${rows.map(tr).join('')}</tbody></table></div>`;
+  const major = C.rows.filter(r => !r.minor), minor = C.rows.filter(r => r.minor);
+  const table = tbl(major.length ? major : C.rows, tx('Crashes by version', '各版本當機'))
+    + (major.length && minor.length ? `<details class="st" data-k="crash-minor"><summary>${tx(`${minor.length} ${minor.length === 1 ? 'version' : 'versions'} under 1% of sessions`, `${minor.length} 個版本低於工作階段 1%`)}</summary>${tbl(minor, tx('Versions under 1% of sessions', '低於工作階段 1% 的版本'))}</details>` : '');
+  const notes = [C.definition ? `<p class="fx">${tt(C.definition)}</p>` : '', C.note ? `<p class="fx">${tt(C.note)}</p>` : '',
+    C.queries?.length ? `<p class="fx cb-meta"><span>${tx('Queries', '查詢')}</span>${C.queries.map(q => `<span>${cbEsc(q.id)}${q.scanned_mb != null ? tx(` (${num(q.scanned_mb)} MB scanned)`, `（掃描 ${num(q.scanned_mb)} MB）`) : ''}</span>`).join('')}</p>` : ''].join('');
+  const meta = `<span>${cbEsc(C.period.from)} → ${cbEsc(C.period.to)}</span><span>${tx(`read ${cbWhen(C.read_at)} by ${cbEsc(C.by)}`, `${cbWhen(C.read_at)} 由 ${cbEsc(C.by)} 讀取`)}</span><span>${cbEsc(C.source)}</span>${C.stale ? `<span class="cb-nodot"><span class="badge amber">${tx('Over a week old', '已超過一週')}</span></span>` : ''}`;
+  return `${head(meta)}<article class="card vcard"><div class="kpis">${kpis}</div>${charts}${table}${notes}</article></section>`;
+}
+function knownHtml(X, where, k) {
+  const K = X.known, busy = LIVE_BUSY[k] === 'refresh';
+  const btn = X.ecl_product ? `<span class="right"><button type="button" class="ghost" data-kbre${busy ? ' disabled' : ''} title="${cbEsc(tx('Reads the open eBugs of this product from eCL now (reading only)', '立即從 eCL 讀取此產品的未結 eBug（僅讀取）'))}">${busy ? tx('Reading eCL…', '讀取 eCL 中…') : tx('Refresh from eCL', '從 eCL 更新')}</button></span>` : '';
+  const head = meta => `<section><div class="sec"><h2>${tx('Known bugs', '已知問題')}</h2><span class="meta cb-meta">${meta}</span>${btn}</div>`;
+  if (!X.ecl_product) return `${head('')}<div class="card vcard"><p class="cnone">${tx(`${where} has no eCL product name yet (product.json › ${VIEW.plat} › ecl_product), so its eBugs cannot be read.`, `${where} 尚未設定 eCL 產品名稱（product.json › ${VIEW.plat} › ecl_product），無法讀取其 eBug。`)}</p></div></section>`;
+  if (!K || !K.at) return `${head(`<span>${cbEsc(X.ecl_product)}</span>`)}<div class="card vcard"><p class="cnone">${K?.error ? tx(`eCL was not read: ${cbEsc(K.error)}`, `未能讀取 eCL：${cbEsc(K.error)}`) : tx('Not read from eCL on this computer yet. 「Refresh from eCL」 reads the known bugs of this product, by the rule of the team\'s weekly eBug report.', '此電腦尚未從 eCL 讀取。按「從 eCL 更新」依團隊每週 eBug 報告的規則讀取此產品的已知問題。')}</p></div></section>`;
+  const B = K.bugs;
+  const vers = [...new Set(B.map(b => b.version).filter(Boolean))].sort((a, b) => verKey(b).localeCompare(verKey(a)));
+  if (KB.ver && KB.ver !== 'none' && !vers.includes(KB.ver)) KB.ver = '';
+  const o = (v, label, cur) => `<option value="${cbEsc(v)}"${cur === v ? ' selected' : ''}>${cbEsc(label)}</option>`;
+  const bar = `<div class="bar"><input id="kq" type="search" autocomplete="off" value="${cbEsc(KB.q)}" placeholder="${cbEsc(tx('Search title, code or TR', '搜尋標題、代碼或 TR'))}" aria-label="${cbEsc(tx('Search known bugs', '搜尋已知問題'))}">
+    <select id="kver" aria-label="${cbEsc(tx('Version', '版本'))}">${o('', tx('All versions', '全部版本'), KB.ver)}${vers.map(v => o(v, v, KB.ver)).join('')}${B.some(b => !b.version) ? o('none', tx('No version in title', '標題無版本'), KB.ver) : ''}</select></div>`;
+  const meta = `<span>${cbEsc(K.ecl_product)}</span><span>${K.current ? tx(`current version ${cbEsc(K.current.name)}, from ${liveDay(K.current.start)}: ${num(K.fresh)} new in it left out`, `目前版本 ${cbEsc(K.current.name)}（${liveDay(K.current.start)} 起）：其 ${num(K.fresh)} 張新問題不計`) : tx('no project list for this product: bugs new in the current version are not left out', '此產品尚無專案清單：未排除目前版本的新問題')}</span>${K.unjudged ? `<span title="${cbEsc(tx('Whether these were moved in from another project could not be read, so they are kept', '無法讀取這些是否由其他專案移入，故保留'))}">${tx(`${num(K.unjudged)} kept unchecked`, `${num(K.unjudged)} 張未能判定而保留`)}</span>` : ''}<span>${tx(`read ${cbWhen(new Date(K.at).toISOString())}`, `${cbWhen(new Date(K.at).toISOString())} 讀取`)}</span>${K.complete ? '' : `<span class="cb-warn">${tx(`read back to ${liveDay(K.reached)} only`, `僅讀到 ${liveDay(K.reached)}`)}</span>`}${K.error ? `<span class="cb-warn" title="${cbEsc(K.error)}">${tx('last read failed', '上次讀取失敗')}</span>` : ''}`;
+  return `${head(meta)}<article class="card vcard"><div class="cb-facets" id="kfac"></div>${bar}<p class="fx" id="kcnt" role="status" aria-live="polite"></p><ul class="kbl" id="kbl"></ul><p class="kmore" id="kmore" hidden></p></article></section>`;
+}
+// the list alone is drawn again when a filter changes, so the search box keeps its focus
+function drawKnown(X) {
+  const K = X?.known; if (!$('kbl') || !K) return;
+  const q = KB.q.trim().toLowerCase(), old = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  // one test per filter; a chip's count is what choosing it would list, with every other filter as it is
+  const FIG = { s12: b => b.severity <= 2, rd: b => b.severity <= 2 && b.belong === 'RD', old: b => b.severity <= 2 && !!b.created && b.created <= old };
+  const T = { ver: (b, v) => !v || (v === 'none' ? !b.version : b.version === v), sev: (b, v) => !v || String(b.severity) === v, st: (b, v) => !v || b.group === v, fig: (b, v) => !FIG[v] || FIG[v](b),
+    q: b => !q || `${b.short} ${b.code} ${b.tr} ${b.status} ${b.project ?? ''}`.toLowerCase().includes(q) };
+  const pass = (b, skip, v) => Object.keys(T).every(f => T[f](b, f === skip ? v : KB[f]));
+  const facet = (f, label, opts) => `<div class="cb-facet" role="group" aria-label="${cbEsc(label)}"><span class="cb-facet-l">${cbEsc(label)}</span><div class="cb-cluster">${[['', tx('All', '全部'), ''], ...opts].map(([v, text, dot]) => { const n = K.bugs.filter(b => pass(b, f, v)).length, on = KB[f] === v;
+    return `<button type="button" class="cb-chip" data-kf="${f}" data-v="${v}" aria-pressed="${on}"${!n && !on ? ' disabled' : ''}>${dot ? `<i class="${dot}" aria-hidden="true"></i>` : ''}${cbEsc(text)} <b>${num(n)}</b></button>`; }).join('')}</div></div>`;
+  const had = document.activeElement?.closest?.('#kfac .cb-chip');
+  $('kfac').innerHTML = facet('sev', tx('Severity', '嚴重度'), [['1', 'S1', 'f'], ['2', 'S2', 'b'], ['3', 'S3', ''], ['4', 'S4', '']])
+    + facet('st', tx('Status', '狀態'), KB_GROUPS().map(([g, l]) => [g, l, '']))
+    + facet('fig', tx('Weekly report', '週報數字'), [['s12', 'S1+S2', ''], ['rd', tx('S1+S2, RD\'s own', 'S1+S2 屬 RD'), ''], ['old', tx('S1+S2 open over 90 days', 'S1+S2 超過 90 天'), '']]);
+  if (had) $('kfac').querySelector(`[data-kf="${had.dataset.kf}"][data-v="${had.dataset.v}"]`)?.focus();
+  const list = K.bugs.filter(b => pass(b))
+    .sort((a, b) => (a.severity ?? 9) - (b.severity ?? 9) || b.created.localeCompare(a.created) || b.code.localeCompare(a.code));
+  const CAP = 200, shown = KB.all ? list : list.slice(0, CAP);
+  const tag = { new: ' blue', rd: '', postpone: ' amber' };
+  // the product and version every title starts with (「PDR-A 17.0.0 - 」) are said once, as the version in the line below
+  const title = b => b.short.replace(/^\s*[\w-]+\s+v?\d+(?:\.\d+){1,3}\s*[-–:]\s*/, '') || b.short || b.code;
+  $('kbl').innerHTML = shown.map(b => `<li class="kb"><div class="kt"><a class="cb-link" href="https://ecl.cyberlink.com/IF3/ebug/BPM/FormView/${encodeURIComponent(b.code)}" target="_blank" rel="noopener">${cbEsc(title(b))}</a>
+    <div class="ks"><span class="cb-meta"><span>${cbEsc(b.code)}</span>${b.severity ? `<span>S${b.severity}</span>` : ''}${b.version ? `<span>${cbEsc(b.version)}</span>` : ''}${b.build ? `<span>${tx('build', '建置')} ${cbEsc(b.build)}</span>` : ''}${b.created ? `<span>${tx(`filed ${liveDay(b.created)}`, `${liveDay(b.created)} 開立`)}</span>` : ''}${b.tr ? `<span>${cbEsc(b.tr)}</span>` : ''}${b.project ? `<span>${cbEsc(b.project)}</span>` : ''}</span></div></div><span class="badge${tag[b.group] ?? ''}">${cbEsc(b.status)}</span></li>`).join('');
+  $('kcnt').textContent = list.length === K.bugs.length ? tx(`${num(list.length)} known ${list.length === 1 ? 'bug' : 'bugs'}, most severe first`, `${num(list.length)} 張已知問題，依嚴重度排序`) : tx(`${num(list.length)} of ${num(K.bugs.length)} known bugs match`, `${num(K.bugs.length)} 張已知問題中有 ${num(list.length)} 張符合`);
+  const more = $('kmore'); more.hidden = list.length <= shown.length;
+  more.innerHTML = more.hidden ? '' : `<button type="button" class="ghost" data-kball>${tx(`Show all ${num(list.length)}`, `顯示全部 ${num(list.length)} 張`)}</button>`;
+}
+function renderLive(prodName) {
+  $('none').hidden = true; document.querySelector('.bar').hidden = true;
+  const where = `${prodName} ${platName(VIEW.plat)}`, k = `${VIEW.prod}/${VIEW.plat}`;
+  $('f').textContent = tx('Crash rates are read from iDelphiva by an agent and kept, like the known bugs read from eCL, on the computer that serves these pages. All times Taipei.', '當機率由 Agent 從 iDelphiva 讀取；與從 eCL 讀取的已知問題一樣，保存在提供此頁面的電腦上。時間皆為台北時間。');
+  toUrl();
+  if (!VIEW.plat) { LIVE_KEY = ''; $('list').innerHTML = ''; $('none').hidden = false; $('none').textContent = tx(`No table for ${prodName} yet.`, `${prodName} 還沒有表格。`); return; }
+  const X = LIVE[k];
+  // read when the tab opens, and again when what was read is over 5 minutes old (an agent may have saved a reading)
+  if ((!X || Date.now() - X.got > 300_000) && !LIVE_BUSY[k]) loadLive(k);
+  if (!X) { LIVE_KEY = ''; $('list').innerHTML = `<p class="cnone lwait" role="status">${tx('Reading…', '讀取中…')}</p>`; return; }
+  if (X.failed) { LIVE_KEY = ''; $('list').innerHTML = `<p class="cnone lwait" role="alert">${cbEsc(tx(`Not read: ${X.failed}`, `未讀取：${X.failed}`))} <button type="button" class="ghost" data-livere>${tx('Try again', '再試一次')}</button></p>`; return; }
+  const key = JSON.stringify([L, k, X.got, LIVE_BUSY[k] ?? '']);
+  if (key !== LIVE_KEY || !$('list').firstChild) { LIVE_KEY = key; const at = document.activeElement?.id; $('list').innerHTML = crashHtml(X, where) + knownHtml(X, where, k); if (at && /^k(q|ver|sev|st)$/.test(at)) $(at)?.focus(); }
+  drawKnown(X); wireCharts();
+}
+$('list').addEventListener('input', e => { if (e.target.id !== 'kq') return; KB.q = e.target.value; KB.all = false; toUrl(); drawKnown(LIVE[`${VIEW.prod}/${VIEW.plat}`]); });
+$('list').addEventListener('change', e => { const f = { kver: 'ver' }[e.target.id]; if (!f) return; KB[f] = e.target.value; KB.all = false; toUrl(); drawKnown(LIVE[`${VIEW.prod}/${VIEW.plat}`]); });
+$('list').addEventListener('click', e => {
+  const k = `${VIEW.prod}/${VIEW.plat}`;
+  if (e.target.closest('[data-kbre]')) { if (!LIVE_BUSY[k]) loadLive(k, true); return; }
+  if (e.target.closest('[data-livere]')) { delete LIVE[k]; render(); return; }
+  const kf = e.target.closest('[data-kf]'); if (kf) { KB[kf.dataset.kf] = KB[kf.dataset.kf] === kf.dataset.v ? '' : kf.dataset.v; KB.all = false; toUrl(); drawKnown(LIVE[k]); return; }
+  if (e.target.closest('[data-kball]')) { KB.all = true; drawKnown(LIVE[k]); $('kbl').lastElementChild?.querySelector('a')?.focus(); }
+});
 function render() {
   document.documentElement.lang = L === 'zh' ? 'zh-Hant' : 'en';
   document.querySelectorAll('.cb-tabs [data-zh]').forEach(e => e.textContent = e.dataset[L]);
@@ -772,11 +992,13 @@ function render() {
   if (!nPlat(VIEW.plat)) VIEW.plat = mine.length ? [...PLATS].sort((a, b) => nPlat(b) - nPlat(a))[0] : '';
   $('plats').innerHTML = (VIEW.plat ? '' : `<option value="" selected disabled hidden>${tx('No platform yet', '尚無平台')}</option>`) + PLATS.map(pl => `<option value="${pl}"${VIEW.plat === pl ? ' selected' : ''}${nPlat(pl) ? '' : ' disabled'}>${platName(pl)}</option>`).join('');
   const platted = mine.filter(x => x.p.platform === VIEW.plat), nAt = platted.filter(isAt).length;
-  $('tabs').innerHTML = [['next', tx('To do', '待辦事項'), 0, tx('Tasks to plan or do now for the versions under way and for AT, summarised by an agent', '進行中版本與 AT 現在該規劃或執行的工作，由 Agent 摘要')], ['runs', tx('Agentic runs', 'Agent 執行'), platted.length - nAt, tx('Tables tested by the agent, waiting for their conversion to AT', '由 Agent 測試、待轉成 AT 的表格')], ['at', tx('Regression (AT)', '回歸測試（AT）'), nAt, tx('Tables converted to automated tests', '已轉成自動化測試的表格')]]
+  $('tabs').innerHTML = [['next', tx('To do', '待辦事項'), 0, tx('Tasks to plan or do now for the versions under way and for AT, summarised by an agent', '進行中版本與 AT 現在該規劃或執行的工作，由 Agent 摘要')], ['runs', tx('Agentic runs', 'Agent 執行'), platted.length - nAt, tx('Tables tested by the agent, waiting for their conversion to AT', '由 Agent 測試、待轉成 AT 的表格')], ['at', tx('Regression (AT)', '回歸測試（AT）'), nAt, tx('Tables converted to automated tests', '已轉成自動化測試的表格')], ['live', tx('Crashes & known bugs', '當機與已知問題'), 0, tx('Crash rates from iDelphiva and the open eBugs of this product in eCL', '來自 iDelphiva 的當機率，以及此產品在 eCL 的未結 eBug')]]
     .map(([id, label, n, tip]) => `<button type="button" role="tab" id="tab-${id}" data-tab="${id}" aria-controls="list" aria-selected="${VIEW.tab === id}" tabindex="${VIEW.tab === id ? 0 : -1}" title="${cbEsc(tip)}">${label}</button>`).join('');
   $('list').setAttribute('aria-labelledby', `tab-${VIEW.tab}`);
-  document.querySelector('.legend').hidden = VIEW.tab === 'next';
+  document.querySelector('.legend').hidden = VIEW.tab === 'next' || VIEW.tab === 'live';
   if (VIEW.tab === 'next') { renderNext(prodName, mine.length); return; }
+  if (VIEW.tab === 'live') { NEXT_KEY = ''; renderLive(prodName); return; }
+  LIVE_KEY = '';
   NEXT_KEY = '';
   // the version menu offers what this product, platform and tab hold; a choice that no longer exists falls back to All
   const tabbed = platted.filter(inTab), vOf = x => x.p.app || 'none';
