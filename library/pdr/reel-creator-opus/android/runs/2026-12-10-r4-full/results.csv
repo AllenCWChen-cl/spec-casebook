@@ -1,0 +1,545 @@
+﻿ID,Phase,Segment,Needs,Section,Action,Expected Result,Result,Disposition,Actual,Evidence,Recorded At
+TC-001,R1,R4-a,,Entry points,"1. Find the shortcut 「Reel Creator」 in the Launcher shortcut grid (swipe the grid to its second page when it is not on the first, KP-012)
+2. Tap 「Reel Creator」","Step 1: the shortcut reads 「Reel Creator」 (no longer 「Cinematic Reel Creator」) with the Reel Creator icon and a 「NEW」 badge
+Step 2: the Demo page opens over the Reel Creator Home (theme shelf), not the Home alone",Fail,defect,"The Launcher shortcut still reads 「Cinematic Reel Creator」 with no 「NEW」 badge, against 「Reel Creator」 with a NEW badge (as R1, DRA262612P0081). Step 1 (shortcut): defect: grid page 1 holds 「Cinematic Reel Creator」 (old icon, no badge; AI Mini Drama has NEW, Image to Video HOT); page 2 (Auto Edit, Photo Enhance, Replace BG, Fix Shake, AI Anime Video, Adjust Speed, Facial Mosaic, Voice Changer) has no 「Reel Creator」 tile. Tile names come from the CMS (KP-012; the APK's own string is 「Reel Creator」, KP-184). Step 2: tapping it opened the first-entry Demo 「What is Reel Creator?」 as a bottom panel over the dimmed Reel Creator Home (first row 「Cinematic 📽️」 behind it): pass. Account read in Mine before the run: acda.test6@gmail.com (Acd Test), Free, 145 credits.",screenshots/TC-001-grid1.png screenshots/TC-001-grid2.png screenshots/TC-001-tap.png,2026-12-10T12:08:55.097Z
+TC-002,R1,R4-a,,Demo page,"1. Look at the Demo page and watch the demo video for two loops
+2. Tap ✕ at the top-left of the Demo page","Step 1: the Demo page is a panel over the Reel Creator Home, the Home dimmed behind it
+Step 1: it shows ✕ at the top-left, the title 「What is Reel Creator?」 and the line 「Pick a template, add your media, and AI turns it into a reel.」
+Step 1: the full-width demo video starts by itself and loops without a tap
+Step 1: there is no 「Don't show again」 tick
+Step 1: no 「Each template tells you what to add」 block or input-label rows show (Design 26.11 draws none, Q-2)
+Step 2: the Demo page closes and the Reel Creator Home (theme shelf) is shown",Pass,,"Step 1: the Demo is a bottom panel (design_bottom_sheet, y 686–2177) over the dimmed Reel Creator Home; ✕ (iv_close) top-left, title 「What is Reel Creator?」, line 「Pick a template, add your media, and AI turns it into a reel.」; the full-width demo video (exo player_view) started by itself and looped about every 12 s through two loops in 25.7 s with no tap (recordings/TC-002-demo.mp4, recordings/TC-002-tile.png at 1 fps); no 「Don't show again」 tick, no 「Each template tells you what to add」 block or label rows in the page source (Q-2). Step 2: ✕ closed the panel and the Home (theme shelf: 「Cinematic 📽️」, 「Transitions 🎞️」 rows) is shown.",screenshots/TC-001-tap.png recordings/TC-002-tile.png screenshots/TC-002-closed.png,2026-12-10T11:29:29.460Z
+TC-005,R1,R4-a,,Home (theme shelf),"1. Look at the top bar and the first screen of the Home
+2. Scroll the Home down to its last theme row","Step 1: the top bar shows ‹, the credit balance pill, 「?」 and the Recent Task (history) icon
+Step 1: there are no tabs
+Step 1: each theme is one row: its theme name above a row of 9:16 template cards
+Step 1: each card shows the template's example video as its picture and no input label (no 「Photos & Videos」, 「1 Photo」 or 「2-10 Photos」 tag) at its top-left, also on a photos & videos card
+Steps 1–2: no 「See all」 on any theme row
+Step 2: record every theme name and the templates of each row in order (theme names, order and templates come from the CMS, Q-4)",Pass,,"Step 1: top bar ‹ (iv_back), credit pill (tv_credit 「145」), 「?」 (iv_tutorial) and Recent Task icon (iv_history); no tabs; each theme is a row (text_theme_name above recycler_template_cards); cards 338 × 599 px (9:16) showing the template's moving example video (two shots 2 s apart differ, PSNR 13 dB), with no input label at the top-left on any card (Cinematic cards carry a small input-photo thumbnail at the bottom-left). Steps 1–2: no 「See all」 on any row (none in the page source). Step 2 themes in order (CMS, Q-4): only 「Cinematic 📽️」 and 「Transitions 🎞️」 (last; the Home does not scroll further). No row holds a photos & videos template: Trending, Year-End Recap, Daily and Sport (R1 on 2612041, and the Pixel 10 on 2612081 on 2026-12-09, signed out) are gone on this signed-in Free account, also after leaving / reopening and after an app relaunch (observation O-1).",screenshots/TC-005-top.png screenshots/TC-005-bottom.png screenshots/TC-005-a.png screenshots/TC-005-b.png,2026-12-10T11:33:36.613Z
+TC-006,R1,R4-a,,Home (theme shelf),"1. Swipe the first theme row left to its last card
+2. Swipe it back right to its first card
+3. Do the same on the last theme row","Steps 1–3: the row scrolls sideways card by card and the page does not scroll up or down
+Steps 1–3: every card keeps its 9:16 shape and picture
+Steps 1–3: the other rows do not move",Pass,,"Steps 1–2: the Cinematic row scrolled sideways card by card to its last card (6 long swipes, the last card ends at x 1035) and back to its first card at x 45; the page did not scroll (theme titles stayed at y 257 / 1020) and the Transitions row did not move. Step 3: the Transitions row (last) did the same to its end (last card at x 697–1035) and back; Cinematic above it unchanged. Cards kept 9:16 (338 × 599) and their pictures.",screenshots/TC-006-row1-end.png screenshots/TC-006-row2-end.png,2026-12-10T11:34:49.563Z
+TC-008,R1,R4-a,,Home (theme shelf),"1. Tap 「?」 in the top bar
+2. Close what opened
+3. Tap the Recent Task (history) icon
+4. Tap ‹
+5. Tap the credit balance pill
+6. Tap ‹","Step 1: the Demo page opens (Q-6: no note says where Home 「?」 leads)
+Step 3: Recent Task (Reel Creator) opens (Q-6)
+Step 4: back on the Home
+Step 5: the credit page (My Credits) opens (Q-6)
+Step 6: back on the Home, nothing changed",Pass,,"Step 1: 「?」 (iv_tutorial) opened the Demo page 「What is Reel Creator?」 (Q-6 assumption holds). Step 2: ✕ closed it. Step 3: the history icon (iv_history) opened Recent Task titled 「Reel Creator」, empty on this account: 「No videos yet. Choose a template to create!」 with 「Create Now」 (btnBack top-left, btnHome top-right). Step 4: ‹ (btnBack) back on the Home. Step 5: the pill (layout_credit) opened My Credits (145, 「Expiring within 7 days: 0 credits」, Complimentary daily credits 「Claim」, 「Join the Pro」 card, Details, Buy More). Step 6: ‹ (btn_back) back on the Home at the top (Cinematic, Transitions), pill still 145, nothing changed.",screenshots/TC-008-demo.png screenshots/TC-008-recent.png screenshots/TC-008-credits.png screenshots/TC-008-back.png,2026-12-10T11:36:36.107Z
+TC-127,R1,R4-a,,Home (theme shelf),Press system Back on the Reel Creator Home,"Back on the Launcher, as ‹ does",Pass,,"System Back on the Reel Creator Home (opened from the Launcher shortcut) returned to the Launcher Home (Home tab selected, Stage bar), as ‹ does.",screenshots/TC-127-launcher.png,2026-12-10T11:36:56.318Z
+TC-009,R1,R4-a,,Template preview,"1. Tap the card of a photos & videos template (label 「Photos & Videos」; Design sample 「Travel Diary」, 0:20) that offers Language and Aspect Ratio
+2. Watch for 5 s without touching the screen","Step 1: the template preview opens full screen and its example video plays
+Step 1: the hint 「Swipe up and down to switch templates」 with a hand shows over the video
+Step 2: the hint fades out by itself about 3 s after it appeared
+Step 2: the video keeps playing",Pass,,"No photos & videos template is on the Home (only Cinematic and Transitions, O-1), so the row ran on the first template opened on this phone: Cinematic card 1 「One-Take Shot」 (「1 Photo」, 0:08). Step 1: the preview opened full screen and its video played; the hint 「Swipe up and down to switch templates」 with a hand icon showed over it from the first frame (recordings/TC-009-hint.mp4, 2 fps tiles TC-009-tile.png / TC-009-tile2.png: 5.5 s–8.5 s). Step 2: the hint faded out by itself about 3 s after it appeared (fading at 8.5 s, gone at 9.0 s); the video kept playing (frames change through 18 s). Note for TC-013: the first ~1.5 s after the tap were black behind the hint before the picture came.",recordings/TC-009-tile.png recordings/TC-009-tile2.png,2026-12-10T11:46:07.535Z
+TC-012,R1,R4-a,,Template preview,"1. Tap a template card
+2. Tap ‹
+3. Close PowerDirector from the app switcher and launch it again
+4. Open Reel Creator and tap another template card",Steps 1 and 4: the template preview opens with no hint,Pass,,"Hint seen in TC-009 (One-Take Shot). Steps 1–2: Cinematic card 2 「Handheld Camera」 opened with no hint (shots at about 1 s and 2 s), then ‹ back on the Home. Step 3: the app was force-stopped and launched again (device-android launch = terminate + activate). Step 4: Reel Creator › Cinematic card 3 「Micro Cinema」 opened with no hint. Both previews stayed on their cover with no timeline bar (two shots 1 s apart identical): the no-autoplay defect already filed as DRA262612P0137 (O-2), not this row's point.",screenshots/TC-012-card2-1s.png screenshots/TC-012-card2-2s.png screenshots/TC-012-card3-1s.png screenshots/TC-012-card3-2s.png,2026-12-10T11:46:07.363Z
+TC-013,R1,R4-a,,Template preview,"1. Tap the card of a photos & videos template (label 「Photos & Videos」; Design sample 「Travel Diary」, 0:20) that offers Language and Aspect Ratio and watch the first second
+2. Look at the whole preview","Step 1: a still cover picture shows until the video starts (no black or blank frame)
+Step 2: the example video fills the screen and plays with sound (sound on by default)
+Step 2: the top bar shows ‹, the credit balance pill, 「?」 and the Recent Task icon
+Step 2: at the bottom: the template name, its one-line description, the photo-and-video icon with 「Photos & Videos」, the clock icon with the output length 「0:20」, the volume icon and a blue 「Use」 button
+Step 2: a thin blue timeline runs along the bottom edge and advances with the video",Fail,defect,"The video area goes fully black for about 0.2 s between the cover picture and the video start, against a still cover until the video starts with no black frame. No photos & videos template on the Home (O-1): run on Cinematic card 1 「One-Take Shot」 (first card of its shelf, which plays on tap; 「1 Photo」, 0:08). Media volume 8/15. Step 1 (first second): defect: recordings/TC-013-open.mp4 at 10 fps (TC-013-black.png): the card's still cover shows at 1.6–1.8 s, then two fully black frames (mean luma 16 at 1.9 s and 2.0 s), then the video fades in (luma 33 → 64 → 94 by 2.3 s). In TC-009 (first open) the area was black for about 1.5 s behind the hint. Step 2: pass: the video fills the area under the top bar (player 0,223–1080,2143) and plays with sound (dumpsys audio: AudioTrack USAGE_MEDIA state:started for the app's uid 13925; volume icon unmuted); top bar ‹, pill 145, 「?」, Recent Task icon; bottom: name 「One-Take Shot」, description (2 lines, cut), photo icon + 「1 Photo」 (this template's input; no 「Photos & Videos」 template to show), clock icon + 「0:08」, volume icon, blue 「Use」; the thin blue timeline (seek_bar_timeline) advanced 6996 → (loop) 3323 ms between two reads 2 s apart.",recordings/TC-013-tile.png recordings/TC-013-black.png screenshots/TC-013-a.png,2026-12-10T11:47:55.893Z
+TC-014,R1,R4-a,,Template preview,"1. Swipe up
+2. Swipe up again until the last template of that theme row
+3. Swipe up once more on the last template
+4. Swipe down back to the first template
+5. Swipe down once more on the first template","Steps 1–2: each swipe shows the next template of the same theme in the Home order, with its own name, description, label and video
+Step 4: each swipe down shows the previous template
+Steps 3 and 5: record what happens past either end (stays, bounces, moves to another theme): the spec says only 「same theme」 (Q-7)",Pass,,"No photos & videos theme on the Home (O-1): run on the Cinematic row from its first template, long swipes (y 1700 ↔ 400). Steps 1–2: each swipe up showed the next template of the same theme in the Home order, each with its own name, description, label and video: 「One-Take Shot」 → 「Handheld Camera」 → 「Micro Cinema」 → 「Time Lapse」 → 「Fast Cut」 (all 「1 Photo」, 0:08) → 「Horror Movie」 (「1 Photo」, 0:10): 6 templates, the first three matching the Home's Cinematic cards. Step 3: past the last, 4 more swipes up stayed on 「Horror Movie」 (no move to Transitions). Step 4: swipes down went back through each previous template (Fast Cut, Time Lapse, Micro Cinema, Handheld Camera) to 「One-Take Shot」, each with its own description. Step 5: past the first, 2 more swipes down stayed on 「One-Take Shot」. Q-7: the preview stops at both ends of the theme.",screenshots/TC-014-last.png screenshots/TC-014-first.png,2026-12-10T11:51:54.330Z
+TC-015,R1,R4-a,,Template preview,"1. Tap the middle of the video
+2. Tap it again","Step 1: the video pauses and a play icon shows in the middle
+Step 2: the play icon goes and the video plays on from where it paused",Pass,,"On Cinematic 「One-Take Shot」 (no photos & videos template, O-1), playing. Step 1: a tap in the middle paused the video (timeline stayed at 3939 ms across 1 s) and a white play icon showed in the middle. Step 2: a second tap removed the icon and the video played on from the paused point (6214 ms 1 s later, then looping).",screenshots/TC-015-paused.png screenshots/TC-015-play.png,2026-12-10T11:53:15.884Z
+TC-016,R1,R4-a,,Template preview,"1. Press on the blue timeline and drag it to about three quarters of the way
+2. Without lifting, drag back to about one quarter
+3. Release","Steps 1–2: the timeline becomes thicker while it is dragged
+Steps 1–2: the video frame follows the finger at several moments of each drag, forward and backward, with no visible lag
+Step 3: the timeline goes back to its thin look and the video plays on from the released point",Fail,defect,"While the timeline is dragged the video frame does not move at all: it stays on the frame shown before the press and jumps to the handle's place only at release, against a frame that follows the finger forward and backward with no visible lag. On Cinematic 「One-Take Shot」 (8 s; no photos & videos template, O-1). Judged from recordings: recordings/TC-016-drag.mp4 (one touch: adb motionevent DOWN at x 200, moves to x 815 (~3/4) and back to x 275 (~1/4), UP; the moves took about 6 s) and a repeat with fingerdrag x 150 → 900 (TC-016-drag2.mp4). Step 1: pass: the bar grew from a thin line to about 28 px for the whole drag (TC-016-bar.png) and the handle followed the finger. Step 2: defect: the video area was pixel-identical in every 4-fps frame from the press to the release (2.0–8.25 s in the first recording, 1.75–4.5 s in the repeat; frame-difference luma 0), i.e. no new frame for 6.25 s and 2.75 s while the handle swept about half the clip. Step 3: pass: at release the bar went back thin, the frame jumped to the released point (about 2 s in, the lemon-basket shot) and the video played on from there. R1 on 2612041 (A55) saw the frame follow the handle.",recordings/TC-016-tile.png recordings/TC-016-bar.png recordings/TC-016-bar2.png recordings/TC-016-tile2.png recordings/TC-016-tile3.png,2026-12-10T11:55:19.607Z
+TC-017,R1,R4-a,,Template preview,"1. Tap the volume icon
+2. Swipe up to the next template
+3. Tap the volume icon again","Step 1: the sound mutes and the icon shows muted (Q-6: no note for the icon)
+Step 2: record whether the next template starts muted or with sound
+Step 3: the sound comes back",Pass,,"On Cinematic 「One-Take Shot」 with sound (no photos & videos template, O-1). Sound read from dumpsys media.audio_flinger, the app's active track volume. Step 1: the volume icon (iv_volume) muted the sound (track L/R vol 1.0 → 0.0) and showed the struck-through speaker. Step 2: after a long swipe up, 「Handheld Camera」 started muted (its track L/R vol 0.0): the mute carries to the next template. But its icon showed the plain (unmuted) speaker 2.5 s after the swipe while the audio was muted (TC-017-icons.png; O-3, also seen once in R1 O-1). Step 3: tapping the icon brought the sound back (track vol 1.0), icon unmuted.",screenshots/TC-017-muted.png screenshots/TC-017-next.png screenshots/TC-017-unmuted.png screenshots/TC-017-icons.png,2026-12-10T11:56:57.387Z
+TC-018,R1,R4-a,,Template preview,"1. Open the template preview of the long-description template
+2. Swipe to the short-description template","Step 1: the description shows two lines, cut at the end of line 2 with 「… More」
+Step 2: the description shows in full with no 「More」",Fail,defect,"The long description is cut with 「…」 but no 「More」 shows, against 「… More」 at the end of line 2 (as R1, DRA262612P0082). No photos & videos template (O-1): Cinematic templates used. Step 1: defect: 「One-Take Shot」 (full text 「A seamless slow camera reveal. One photo becomes a smooth cinematic camera move.」) shows two lines ending 「smooth cinematic c…」 with no 「More」 (none in the page source either). Step 2: swiped to 「Micro Cinema」: 「Dreamy close-ups turn a single image into a poetic cinematic video.」 shows in full on two lines, no 「More」: pass.",screenshots/TC-018-long.png screenshots/TC-018-short.png,2026-12-10T11:58:00.596Z
+TC-019,R1,R4-a,,Template preview,"1. Tap 「More」
+2. Tap the video away from the description
+3. Tap the video again
+4. Tap the expanded description","Step 1: the whole description shows, growing upward
+Step 1: no 「Hide」 shows
+Step 1: 「Use」 and the label / length row stay where they were
+Step 1: the video keeps playing
+Step 2: the video pauses and the description stays expanded
+Step 3: the video plays again
+Step 4: the description folds back to two lines with 「… More」",Blocked,defect,"Upstream TC-018 (DRA262612P0082): no 「More」 on 「One-Take Shot」's two-line cut description, so there is nothing to expand. Tapping the cut description itself did not expand it (tv_description still 2 lines, 101 px high): it paused the video like a tap on the video (timeline stayed at 3328 ms).",screenshots/TC-019-tapdesc.png,2026-12-10T11:58:50.025Z
+TC-020,R1,R4-a,,Template preview,"1. Swipe up to the next template
+2. Swipe down back to the first template",Step 2: the description is folded to two lines with 「… More」 again,Blocked,defect,"Upstream TC-018 (DRA262612P0082): no 「More」, so the description cannot be expanded before switching templates.",,2026-12-10T11:58:50.216Z
+TC-129,R1,R4-a,,Template preview,Press system Back on the template preview with its description expanded,"Record whether Back folds the description or leaves to the Home (spec silent): either is fine, a crash or a blank screen is not",Blocked,defect,"Upstream TC-018 (DRA262612P0082): no 「More」, so the description cannot be expanded; system Back on the preview is covered by TC-128.",,2026-12-10T11:58:50.410Z
+TC-021,R1,R4-a,,Template preview,"1. Tap 「?」 in the top bar
+2. Look at the Demo page
+3. Tap ✕","Step 1: the Demo page opens over the template preview
+Step 2: the same layout and texts as the first-entry Demo page (✕, 「What is Reel Creator?」, the line, the looping demo video)
+Step 3: the Demo closes and the same template preview is shown",Pass,,"On Cinematic 「One-Take Shot」 (no photos & videos template, O-1). Step 1: 「?」 opened the Demo panel over the dimmed template preview. Step 2: same layout and texts as the first-entry Demo (✕, 「What is Reel Creator?」, 「Pick a template, add your media, and AI turns it into a reel.」, the demo video playing). Step 3: ✕ closed it and the same preview 「One-Take Shot」 is shown.",screenshots/TC-021-demo.png screenshots/TC-021-closed.png,2026-12-10T12:00:53.664Z
+TC-130,R1,R4-a,,Template preview,Press system Back on the Demo page opened from 「?」,"The Demo closes and the template preview is shown, as ✕ does",Pass,,"On 「One-Take Shot」, 「?」 opened the Demo; system Back closed it and the same template preview 「One-Take Shot」 is shown, as ✕ does.",screenshots/TC-130-back.png,2026-12-10T12:00:53.820Z
+TC-022,R1,R4-a,,Template preview,"1. Turn Wi-Fi and mobile data off
+2. Tap 「?」
+3. Watch the demo video for 10 s
+4. Tap the dimmed area outside the Demo panel
+5. Turn Wi-Fi back on","Steps 2–3: the Demo page shows its title, line and demo video, and the video plays offline (written in the app, not the CMS)
+Step 4: the Demo closes and the template preview is shown",Pass,,"On 「One-Take Shot」 (no photos & videos template, O-1), its video loaded. Step 1: Wi-Fi off (device-android wifi off) and mobile data off (svc data disable); ping 8.8.8.8: Network is unreachable. Steps 2–3: 「?」 opened the Demo with its title, line and demo video, which played offline through its loop for 11 s (recordings/TC-022-offline-demo.mp4, 1 fps tile TC-022-tile.png: cup, shoes, bench, tulips). Step 4: a tap on the dimmed area above the panel (540, 400) closed the Demo and the preview 「One-Take Shot」 is shown. Step 5: Wi-Fi and mobile data back on; ping 0% loss, online again.",recordings/TC-022-tile.png screenshots/TC-022-demo.png screenshots/TC-022-closed.png,2026-12-10T12:02:25.026Z
+TC-023,R1,R4-a,,Template preview,Tap ‹,"The Reel Creator Home is shown, at the same theme row",Pass,,"The Home holds only two theme rows and does not scroll (Cinematic y 257, Transitions y 1020, O-1), so the row was checked from the lower row: Transitions card 1 opened 「Selfie Shake」 (「4 Photos」, 0:04); ‹ returned to the Reel Creator Home at the same place (both theme titles at the same y).",screenshots/TC-023-preview.png screenshots/TC-023-home.png,2026-12-10T12:03:52.606Z
+TC-128,R1,R4-a,,Template preview,Press system Back on the template preview,"The Reel Creator Home is shown, as ‹ does",Pass,,"From the Home, Transitions card 2 opened 「Outfit Recap」 (「4 Photos」, 0:10); system Back returned to the Reel Creator Home at the same place (Cinematic y 257, Transitions y 1020), as ‹ does.",screenshots/TC-128-home.png,2026-12-10T12:04:27.813Z
+TC-004,R1,R4-a,,Demo page,"1. Tap 「Reel Creator」
+2. Tap ‹ on the Reel Creator Home
+3. Close PowerDirector from the app switcher and launch it again
+4. Tap 「Reel Creator」","Step 1: the Reel Creator Home (theme shelf) opens directly, no Demo page
+Step 2: back on the Launcher
+Step 4: again the Home directly, no Demo page",Pass,,"Step 1: Launcher › 「Cinematic Reel Creator」 opened the Reel Creator Home (Cinematic, Transitions) directly, no Demo panel. Step 2: ‹ back on the Launcher Home. Step 3: app force-stopped and launched again. Step 4: the shortcut again opened the Home directly, no Demo (Q-1: Demo at the first entry only, as the Design says).",screenshots/TC-004-home1.png screenshots/TC-004-home2.png,2026-12-10T12:05:42.980Z
+TC-007,R1,R4-a,,Home (theme shelf),"1. Launch PowerDirector
+2. Tap 「Reel Creator」
+3. Turn Wi-Fi back on and wait 10 s","Step 2: record what the Home shows offline (empty rows, cached cards, a message): the spec designs no loading or failure state and calls one a bug (Q-5), so anything but a usable shelf is recorded as Fail (question) for PM
+Step 3: record whether the shelf fills in by itself once online",Pass,,"Wi-Fi and mobile data off (ping: Network is unreachable), app force-stopped, then launched offline (Launcher from cache, Stage bar). Step 2: the Reel Creator Home showed a usable shelf from cache: both theme rows (Cinematic, Transitions) with their card pictures; a card opened offline and its preview played (One-Take Shot, timeline 2801 → 7313 ms); the credit pill read 「--」. Step 3: Wi-Fi and data back on (ping 0% loss), 12 s: the shelf was already full; the pill stayed 「--」 and also after leaving and reopening Reel Creator, and read 145 only after an app relaunch (as R1 O-2, KP-067).",screenshots/TC-007-launcher-offline.png screenshots/TC-007-offline-home.png screenshots/TC-007-offline-preview.png screenshots/TC-007-online.png,2026-12-10T12:08:54.915Z
+TC-003,R1,R4-a,,Demo page,"1. Tap 「Reel Creator」
+2. Tap the dimmed area above the Demo panel","Step 1: the first-entry Demo page opens
+Step 2: the Demo page closes and the Reel Creator Home (theme shelf) is shown
+Step 2: nothing under the tapped spot opens (no template preview)",Pass,,"Reset: logs pulled (logs/R4-a-pre-clear1-*), pm clear, testserver.config still in /sdcard/cyberlink/PDR/, launch in English, Welcome › Get Started, notifications Allowed, the Pro paywall (Free account) closed with [AID]IAP_Back, Mine › User Sign in › Google: Chrome went straight to 「You Are All Set!」 (no password), 「You're signed in」 › Continue: signed in as acda.test6@gmail.com, Free, 145 credits. Launcher top bar yellow (Stage, RGB 244,216,160). Step 1: Launcher › Reel Creator opened the first-entry Demo again. Step 2: a tap on the dimmed area over Cinematic card 1 (214, 450) closed the Demo; the Home (Cinematic, Transitions) is shown and no template preview opened.",screenshots/TC-003-launcher.png screenshots/TC-003-demo.png screenshots/TC-003-closed.png,2026-12-10T12:15:43.913Z
+TC-010,R1,R4-a,,Template preview,"1. Tap the card of a photos & videos template (label 「Photos & Videos」; Design sample 「Travel Diary」, 0:20) that offers Language and Aspect Ratio
+2. While the hint shows, tap the 「Use」 button under it","Step 2: only the hint closes
+Step 2: Add Media does not open and the video does not pause",Pass,,"Reset: logs pulled (R4-a-pre-clear2), pm clear (testserver.config kept), recipes/reset-signin.steps (English launch, consent, notifications, Pro paywall closed, Google via Chrome, no password): signed in at the first try as acda.test6@gmail.com, Free, 145; Launcher yellow (Stage). Reel Creator › first-entry Demo closed with ✕. No photos & videos template (O-1): Cinematic card 1 「One-Take Shot」. Step 1: the card opened and the first-time hint showed (recordings/TC-010-hint-use.mp4, 4 fps tile: hint from 1.5 s). Step 2: 「Use」 tapped under the hint 1.3 s after the card (adb input tap, for speed): only the hint closed (gone at 3.0 s, before its own ~3 s fade at about 4.5 s); Add Media did not open (still on the preview 「One-Take Shot」) and the video did not pause (frames keep changing, timeline 7306 → 775 ms after the loop).",recordings/TC-010-tile.png screenshots/TC-010-after.png,2026-12-10T12:19:05.153Z
+TC-126,R1,R4-a,,Demo page,"1. Tap 「Reel Creator」
+2. Press system Back on the Demo page","Step 2: the Demo page closes and the Reel Creator Home is shown, as ✕ does",Pass,,"Reset: logs pulled (R4-a-pre-clear3), pm clear (testserver.config kept), recipes/reset-signin.steps: signed in at the first try (acda.test6@gmail.com, Free, 145). Step 1: Launcher › Reel Creator opened the first-entry Demo. Step 2: system Back closed the Demo and the Reel Creator Home (Cinematic, Transitions) is shown, as ✕ does.",screenshots/TC-126-launcher.png screenshots/TC-126-demo.png screenshots/TC-126-home.png,2026-12-10T12:22:01.288Z
+TC-011,R1,R4-a,,Template preview,"1. Tap the first card of a theme row that holds a photos & videos template (label 「Photos & Videos」; Design sample 「Travel Diary」, 0:20) that offers Language and Aspect Ratio
+2. While the hint shows, swipe up on the video",Step 2: the hint disappears and the next template of the same theme row shows and plays,Pass,,"Reset: logs pulled (R4-a-pre-clear4), pm clear (testserver.config kept), English launch, consent, notifications, Pro paywall closed. Before signing in, Reel Creator was opened signed out (Demo closed with ✕): the Home again held only Cinematic and Transitions (pill 0), so O-1 does not depend on the account. Then Mine › User Sign in › Google (Chrome, no password) › Continue: signed in (acda.test6@gmail.com, Free, 145); Launcher yellow. No photos & videos template (O-1): Cinematic row. Step 1: Cinematic card 1 「One-Take Shot」 opened with the first-time hint (recordings/TC-011-hint-swipe.mp4, 4 fps tile: hint 1.5 s–3.5 s). Step 2: a long swipe up (y 1900 → 400, adb motionevent) about 2 s after the tap, while the hint showed: the hint disappeared and the next template of the Cinematic row, 「Handheld Camera」, showed and played (frames change; timeline 6699 → 367 ms after its loop).",recordings/TC-011-tile.png screenshots/TC-011-signedout-home2.png screenshots/TC-011-launcher.png,2026-12-10T12:26:04.717Z
+TC-024,R1,R4-b,,Add Media · Photos & Videos,"1. Tap 「Use」
+2. Look at Add Media without selecting anything
+3. Note the counter values {N} and {M}","Step 1: Add Media opens
+Step 2: the type row reads 「All」, 「Video」, 「Photo」 with 「All」 selected, and the grid shows photos and videos together
+Step 2: every video thumbnail carries its length in two-digit minutes (「00:05」) in a tag of fixed width
+Step 2: photos carry no length tag
+Step 2: the sources are 「Recents」 and 「My Cloud」 and no stock source (gettyimages, iStock, GIPHY, pixabay) shows (Q-10)
+Step 2: the bottom panel reads 「Select photos & videos」 and under it 「0/{N} files · Video 00:00 / {M}」, both times in two-digit minutes
+Step 2: 「Next」 looks disabled (or is not shown: record which, the Design draws none at 0/20)
+Step 3: {N} is at most 50 and {M} at most 05:00 (record both: whether 50 / 05:00 themselves can be set is Q-24)",Not run,,,,
+TC-025,R1,R4-b,,Add Media · Photos & Videos,"1. Tap 「Next」
+2. Tap one 5-s clip
+3. Tap 「Next」","Step 1: a toast shows on Add Media and Add Media stays (record its text: the minimum and its words are TBD, Q-19; PM proposes 「At least 1 photo or video is required.」)
+Step 2: the clip gets a blue frame with 「01」 (Q-8) and the counter reads 「1/{N} files · Video 00:05 / {M}」
+Step 2: the panel lists the clip with its length and ✕
+Step 3: with one item 「Next」 is enabled and opens the preview page (PM board 「最少 1 個素材」; if it toasts instead, record the toast and the minimum it names, Q-19)",Not run,,,,
+TC-026,R1,R4-b,,Add Media · Photos & Videos,"1. Tap two photos
+2. Tap two 5-s clips
+3. Tap four more photos and two more 5-s clips, mixing them
+4. Tap 「Next」","Step 1: they are numbered 「01」, 「02」 and the counter reads 「2/{N} files · Video 00:00 / {M}」
+Step 2: they are numbered 「03」, 「04」 and the counter reads 「4/{N} files · Video 00:10 / {M}」
+Step 3: the numbers run on to 「10」 across photos and videos and the counter reads 「10/{N} files · Video 00:20 / {M}」, updated at each tap
+Step 3: 「Next」 is enabled (blue) and the panel lists all ten, the clips with 「00:05」
+Step 4: the preview page opens with all ten under 「Your media」, counter 「10/{N}」",Not run,,,,
+TC-027,R1,R4-b,,Add Media · Photos & Videos,"1. Tap 「Video」 in the type row
+2. Tap one more 5-s clip
+3. Tap 「Photo」
+4. Tap one more photo
+5. Tap 「All」","Step 1: only videos show, each with its length, the two clips still framed 「03」 「04」 (or as numbered)
+Step 2: the clip is added and the counter reads 「5/{N} files · Video 00:15 / {M}」
+Step 3: only photos show, the two photos still framed
+Step 4: the counter reads 「6/{N} files · Video 00:15 / {M}」
+Step 5: photos and videos show together with all six picks framed, the counter unchanged",Not run,,,,
+TC-028,R1,R4-b,,Add Media · Photos & Videos,"1. Tap a selected 5-s clip in the grid
+2. Tap ✕ on a photo in the bottom panel
+3. Tap ✕ on a clip in the bottom panel","Step 1: the clip is deselected and the counter reads 「5/{N} files · Video 00:10 / {M}」
+Step 1: the numbers left follow Media Room (record whether they close up)
+Step 2: the photo leaves the panel and the grid, the counter reads 「4/{N} files · Video 00:10 / {M}」
+Step 3: the counter reads 「3/{N} files · Video 00:05 / {M}」",Not run,,,,
+TC-029,R1,R4-b,,Add Media · Photos & Videos,"1. Tap three photos and no video
+2. Tap 「Next」
+3. Look at the preview page and its 「Generate」
+4. Tap ‹ (Add Media opens empty, Q-15)
+5. Tap two 5-s clips and no photo
+6. Tap 「Next」
+7. Look at the preview page and its 「Generate」","Step 2: the preview page opens with the three photos (counter 「3/{N}」)
+Step 3: 「Generate」 is enabled
+Step 6: the preview page opens with the two clips (counter 「2/{N}」)
+Step 7: 「Generate」 is enabled
+Any toast or a disabled 「Next」 / 「Generate」 for one kind only is recorded as Fail (question) for PM (Q-26), not filed",Not run,,,,
+TC-030,R1,R4-b,,Add Media · Photos & Videos,"1. Tap two 5-s clips
+2. Tap photos until the counter reads 「{N} − 1」 files
+3. Look at the grid
+4. Tap one more photo
+5. Look at the grid and 「Next」","Step 2: no 「Up to … photos for this template.」 toast shows on the way, however many photos (Q-20 item 2)
+Step 3: every unselected photo and video is still enabled
+Step 4: the photo is selected and the counter reads 「{N}/{N} files · Video 00:10 / {M}」
+Step 5: every unselected thumbnail, photos and videos alike, is disabled (faded to about 30% opacity)
+Step 5: 「Next」 stays enabled",Not run,,,,
+TC-031,R1,R4-b,,Add Media · Photos & Videos,"1. Tap an unselected photo
+2. Wait for the toast to go
+3. Tap an unselected 5-s clip
+4. Quickly tap two more unselected thumbnails
+5. Wait 5 s","Step 1: the photo is not selected and the toast 「You can add up to {N} files for this template.」 shows (Design 「… 20 files for this template.」)
+Step 3: the clip is not selected (it fits the time left, so only the file limit is broken) and the same file toast shows
+Step 4: only one toast shows at a time and the counter stays 「{N}/{N} files · Video 00:10 / {M}」
+Step 5: the toast has gone by itself",Not run,,,,
+TC-032,R1,R4-b,,Add Media · Photos & Videos,"1. Tap ✕ on one photo in the panel
+2. Look at the grid
+3. Tap an unselected 5-s clip
+4. Look at the grid","Step 1: the counter reads 「{N} − 1」 files
+Step 2: every thumbnail is enabled again (no faded one)
+Step 3: the clip is selected, the counter reads 「{N}/{N} files」 with video 00:15
+Step 4: every unselected thumbnail is disabled again",Not run,,,,
+TC-132,R1,R4-b,,Add Media · Photos & Videos,Press system Back on Add Media while the toast shows,The template preview is shown (the toast does not block Back) and no crash,Not run,,,,
+TC-033,R1,R4-b,,Add Media · Photos & Videos,"1. Tap the clip of {M} − 10 s
+2. Look at the videos
+3. Tap a 5-s clip
+4. Tap the 6-s clip
+5. Tap another 5-s clip
+6. Look at the grid and 「Next」","Step 1: the counter reads 「1/{N} files · Video {M − 10 s} / {M}」
+Step 2: every video longer than 10 s is disabled
+Step 2: the 5-s, 6-s, 3-s and shorter clips and every photo stay enabled
+Step 3: the clip is selected (it fits) and the counter reads 「2/{N} files · Video {M − 5 s} / {M}」
+Step 3: now the 6-s clip is disabled too
+Step 4: the 6-s clip (one second over) is not selected and the toast 「Videos can be up to {M} in total for this template.」 shows with {M} in two-digit minutes (Design 「Videos can be up to 01:00 in total for this template.」)
+Step 5: the clip is selected and the counter reads 「3/{N} files · Video {M} / {M}」 (exactly the total)
+Step 6: every unselected video is disabled, every photo stays enabled, 「Next」 is enabled",Not run,,,,
+TC-034,R1,R4-b,,Add Media · Photos & Videos,"1. Tap an unselected 5-s clip
+2. Wait for the toast to go
+3. Tap an unselected photo
+4. Tap a second photo","Step 1: the clip is not selected and 「Videos can be up to {M} in total for this template.」 shows
+Step 1: the file count stays 3
+Step 3: the photo is selected with no toast and the counter reads 「4/{N} files · Video {M} / {M}」 (photos still selectable)
+Step 4: selected, 「5/{N} files」",Not run,,,,
+TC-035,R1,R4-b,,Add Media · Photos & Videos,"1. Tap ✕ on one 5-s clip in the panel
+2. Look at the videos
+3. Tap the 3-s clip
+4. Look at the videos","Step 1: the counter shows video {M − 5 s}
+Step 2: the clips of 5 s or less are enabled again, the longer ones stay disabled
+Step 3: the 3-s clip is selected, video {M − 2 s}
+Step 4: the 5-s clips are disabled again, the 1-s clip (if supported) stays enabled",Not run,,,,
+TC-036,R1,R4-b,,Add Media · Photos & Videos,"1. Look at the clip of {M} + 1 s and tap it
+2. Look at the clip of exactly {M} and tap it
+3. Look at the grid","Step 1: record how the clip shows before the tap (enabled, disabled, or masked 「Unsupported File Format」) and what the tap does
+Step 1: assumption (Q-20 item 3): it is not selected and 「Videos can be up to {M} in total for this template.」 shows
+Step 1: the counter stays 「0/{N} files · Video 00:00 / {M}」
+Step 2: the clip is selected and the counter reads 「1/{N} files · Video {M} / {M}」
+Step 3: every other video is disabled and every photo enabled",Not run,,,,
+TC-037,R1,R4-b,,Add Media · Photos & Videos,"1. Tap the clip of {M} − 10 s
+2. Tap the 6-s clip (video {M} − 4 s: a 5-s clip no longer fits)
+3. Tap photos until the counter reads 「{N}/{N} files」
+4. Tap an unselected 5-s clip
+5. Wait for the toast to go
+6. Tap an unselected photo
+7. Wait for the toast to go
+8. Tap the 3-s clip (it still fits the 4 s left)","Step 3: the counter reads 「{N}/{N} files · Video {M − 4 s} / {M}」 and every unselected thumbnail is disabled
+Step 4: the clip is not selected and the toast 「You've reached the limit of {N} files and {M} of video.」 shows (Design 「You've reached the limit of 20 files and 01:00 of video.」)
+Step 6: the photo is not selected and only the file toast 「You can add up to {N} files for this template.」 shows
+Step 8: the clip is not selected and only the file toast shows (it breaks the file limit only)
+Steps 4–8: one toast at a time, each going by itself, the counter unchanged",Not run,,,,
+TC-038,R1,R4-b,,Add Media · Photos & Videos,"1. Find each candidate in Recents (「All」)
+2. Tap each one","Step 1: record which show the mask 「Unsupported File Format」 over the thumbnail (conditions TBD, Q-11)
+Step 2: a masked file is not selected and both counts stay unchanged (record any toast)
+Step 2: an unmasked one is selected normally or refused by the limits as the other rows say",Not run,,,,
+TC-039,R1,R4-b,,Add Media · Photos & Videos,"1. Open its template preview and tap 「Use」
+2. Select files up to its file limit and tap one more photo
+3. Clear the picks, pick videos up to its video total and tap one more clip","Step 1: the counter reads 「0/{N2} files · Video 00:00 / {M2}」 with that template's own numbers
+Step 2: the toast reads 「You can add up to {N2} files for this template.」
+Step 3: the toast reads 「Videos can be up to {M2} in total for this template.」",Not run,,,,
+TC-041,R1,R4-b,,Add Media · Photos & Videos,"1. Tap ‹
+2. Tap 「Use」 again","Step 1: the template preview of the same template is shown (Q-6)
+Step 2: Add Media opens and record whether the three picks are still selected",Not run,,,,
+TC-042,R1,R4-b,,Add Media · Photos & Videos,"1. Tap the camera icon at the top-right
+2. Close the camera without recording
+3. Tap the filter (slider) button at the end of the type row
+4. Close it
+5. Tap 「Recents」 ▾
+6. Close the album list
+7. Tap 「My Cloud」","Steps 1–4: each opens the existing Media Room control (camera, filter) and closes back to Add Media with nothing selected (Q-6)
+Step 5: the album list opens
+Step 7: My Cloud lists its photos and videos, the videos with their length",Not run,,,,
+TC-131,R1,R4-b,,Add Media · Photos & Videos,Press system Back on Add Media,"The template preview of the same template is shown (as ‹, Q-6)",Not run,,,,
+TC-040,R1,R4-b,,Add Media · Photos & Videos,"1. Tap 「Use」
+2. Follow the permission prompt and allow access","Step 1: the app's existing photo-permission flow shows (no new Reel Creator screen)
+Step 2: photos and videos show in Recents and can be selected",Not run,,,,
+TC-043,R1,R4-c,,Preview page,Look at the whole preview page,"The top bar shows ‹, the credit balance pill, 「?」 and the Recent Task icon
+Under it: the template picture, its name and 「Photos & Videos」 · 「0:20」 with their icons (a picture card, not a large playing video, Q-16)
+「Your media」 with the counter 「10/{N}」 at the right
+The first cell is a ＋ cell, then the ten items, each with ✕ and no order number
+Each clip shows 「00:05」 in its length tag
+Photos show no length tag
+There is no Auto Arrange, drag handle or output-length control
+The settings card shows 「Language」 「English」 ▾ and 「Aspect Ratio」 「9:16」 ▾
+At the bottom 「Generate」 with the credit icon and a price (Design 「XX」, Q-18)",Not run,,,,
+TC-044,R1,R4-c,,Preview page,"1. Tap the second item
+2. Tap a clip
+3. Long-press a clip and drag it onto the fifth item","Steps 1–2: nothing happens (no viewer, no playback, no selection)
+Step 3: the items do not move and keep their order",Not run,,,,
+TC-045,R1,R4-c,,Preview page,"1. Tap the ＋ cell
+2. Look at Add Media
+3. Select one more 5-s clip and two more photos
+4. Tap 「Next」","Step 1: Add Media opens
+Step 2: the ten items are still selected and the counter reads 「10/{N} files · Video 00:20 / {M}」 (Q-12)
+Step 3: the counter reads 「13/{N} files · Video 00:25 / {M}」
+Step 4: the preview page shows thirteen items, counter 「13/{N}」",Not run,,,,
+TC-046,R1,R4-c,,Preview page,"1. Tap ✕ on a clip
+2. Tap ✕ on a photo","Step 1: the clip is gone and the counter reads 「9/{N}」
+Step 2: the photo is gone, 「8/{N}」
+Steps 1–2: 「Generate」 stays enabled and no toast shows",Not run,,,,
+TC-047,R1,R4-c,,Preview page,"1. Tap ✕ on the photo
+2. Tap ✕ on the clip (the last item)
+3. Tap 「Generate」
+4. Tap the ＋ cell, select one photo and tap 「Next」","Step 1: the photo is deleted, 「1/{N}」, 「Generate」 enabled
+Step 2: record what happens: assumption (Design, minimum one): the clip is deleted, a toast shows (record its words: the Design's shared text 「At least {N} photos are required.」 names photos only), the counter 「0/{N}」 turns red and 「Generate」 is disabled
+Step 2: the PM alternatives are recorded as Fail (question), not filed: the last item kept with 「At least 1 photo or video is required.」 (PM board), or 「Add 1 more」 under the media (PM text spec)
+Step 3: nothing is generated and no credits are taken
+Step 4: the counter reads 「1/{N}」 in its normal colour and 「Generate」 is enabled again",Not run,,,,
+TC-048,R1,R4-c,,Preview page,"1. Tap ＋ and add photos until the counter reads 「{N}/{N} files」, tap 「Next」
+2. Tap the ＋ cell
+3. Tap ✕ on one photo
+4. Tap the ＋ cell","Step 1: the counter reads 「{N}/{N}」 and the ＋ cell looks disabled (faded)
+Step 2: the toast 「You can add up to {N} files for this template.」 shows and Add Media does not open
+Step 3: the counter reads 「{N} − 1」 and the ＋ cell looks normal again
+Step 4: Add Media opens",Not run,,,,
+TC-049,R1,R4-c,,Preview page,"1. Look at the ＋ cell and tap it
+2. Look at Add Media
+3. Tap an unselected photo
+4. Tap an unselected 5-s clip","Step 1: the ＋ cell looks normal and Add Media opens (assumption, Q-28)
+Step 2: the counter reads 「5/{N} files · Video {M} / {M}」, every unselected video is disabled and every photo enabled
+Step 3: the photo is selected
+Step 4: the clip is not selected and 「Videos can be up to {M} in total for this template.」 shows",Not run,,,,
+TC-050,R1,R4-c,,Preview page,"1. Tap ‹
+2. Look at Add Media","Step 1: Add Media opens
+Step 2: nothing is selected and the counter reads 「0/{N} files · Video 00:00 / {M}」 (Design 26.11: back does not keep the selection, Q-15)",Not run,,,,
+TC-051,R1,R4-c,,Preview page,"1. Tap 「English」 ▾ beside 「Language」
+2. Scroll the menu
+3. Tap 「Traditional Chinese」
+4. Open the menu again and tap outside it","Step 1: a menu opens upward from the field (not a bottom sheet) with the current language 「English」 ticked
+Step 2: with more than six languages the menu scrolls (record the list, Q-17)
+Step 3: the menu closes and the field reads 「Traditional Chinese」
+Step 4: the menu closes and the field is unchanged",Not run,,,,
+TC-134,R1,R4-c,,Preview page,Press system Back on the open Language menu,"The menu closes, the preview page stays and the language is unchanged",Not run,,,,
+TC-052,R1,R4-c,,Preview page,"1. Tap 「9:16」 ▾ beside 「Aspect Ratio」
+2. Tap 「16:9」
+3. Open the menu again and tap outside it","Step 1: a small menu opens upward with exactly 「9:16」 and 「16:9」, the current one ticked (not a sheet, not a segmented switch)
+Step 2: the field reads 「16:9」
+Step 3: the menu closes and the field is unchanged",Not run,,,,
+TC-135,R1,R4-c,,Preview page,Press system Back on the open Aspect Ratio menu,"The menu closes, the preview page stays and the ratio is unchanged",Not run,,,,
+TC-133,R1,R4-c,,Preview page,Press system Back on the preview page,"Add Media opens with nothing selected, as ‹ does (Q-15)",Not run,,,,
+TC-054,R1,R4-c,,Preview page,Open its preview page with two photos and one clip,No settings card shows: 「Your media」 is followed by 「Generate」,Not run,,,,
+TC-056,R1,R4-c,,Preview page,Look at the Language field,The Language field shows Traditional Chinese (in the app's language list wording) without being chosen,Not run,,,,
+TC-053,R1,R4-c,,Preview page,"1. Open its preview page with three photos and one 5-s clip and look at the settings card
+2. Tap 「Generate」, wait for 「View」 and open the result","Step 1: no 「Language」 row
+Step 1: 「Aspect Ratio」 shows if the template offers it
+Step 2: record the language of the narration and text in the result: the template's default language",Not run,,,,
+TC-055,R1,R4-c,,Preview page,"1. Open its preview page with two photos and one clip and look at the settings card
+2. Generate and open the result","Step 1: no 「Aspect Ratio」 row
+Step 2: record the result's aspect ratio (the template default)",Not run,,,,
+TC-057,R1,R4-d,,Generate and credits,"1. Note the price on 「Generate」
+2. Tap 「Generate」
+3. Wait for the task to finish and open it with 「View」","Step 2: Recent Task (Reel Creator) opens at once with the new task 「Processing...」
+Step 2: no toast, no loading page, no 「View later」, 「Create another one」 or 「We'll let you know when it's ready!」
+Step 2: the balance drops by exactly the price of step 1, once (Mine › Credits › Details shows one charge)
+Step 3: the result is a 9:16 video of the template's length (0:20), its narration and text (if any) in English",Not run,,,,
+TC-067,R1,R4-d,,Recent Task,"1. Look at Recent Task
+2. Stay on the page until the task finishes, reading the card every minute","Step 1: the title reads 「Reel Creator」 with 「Select」 and the notice 「Tasks are stored on the cloud for 1 Year. Please download any you want to keep in local storage.」
+Step 1: the new card shows a thumbnail, the date, the template name, the length 「00:20」, 「Processing...」 and 「N minutes left ...」
+Step 2: the card goes to 「Downloading...」 and then shows 「View」
+Step 2: no wait without a moving indicator lasts over 10 s",Not run,,,,
+TC-137,R1,R4-d,,Recent Task,Press system Back on Recent Task,"Record where Back leads (the preview page, Add Media or the Reel Creator Home, Q-6)
+A crash or blank screen is a fail",Not run,,,,
+TC-072,R1,R4-d,,Recent Task,Tap 「View」,The result page opens with that reel,Not run,,,,
+TC-077,R1,R4-d,,Result page,"1. Watch the result to the end
+2. Look at the page","Step 1: one video (flattened) plays, 9:16, length 0:20
+Step 2: 「Share to」 with 「Shorts」, 「Youtube」, 「TikTok」, 「IG Reels」, 「Instagram」
+Step 2: 「Quick actions」 with 「Save」, 「Full Edit」, 「Add Text」, 「Edit Music」
+Step 2: a feedback icon at the top-right",Not run,,,,
+TC-078,R1,R4-d,,Result page,"1. Tap 「Save」
+2. Open the phone's gallery","Step 1: the save is confirmed
+Step 2: the reel is in the gallery and plays with the same length and aspect",Not run,,,,
+TC-079,R1,R4-d,,Result page,Tap 「Full Edit」,The editor opens with the reel on the timeline,Not run,,,,
+TC-080,R1,R4-d,,Result page,"1. Tap 「Add Text」
+2. Go back to the result page
+3. Tap 「Edit Music」
+4. Go back to the result page","Step 1: the text (title) tool opens on the reel
+Step 3: the music tool opens on the reel
+Steps 2 and 4: the result page is back unchanged",Not run,,,,
+TC-081,R1,R4-d,,Result page,"1. Tap 「Shorts」 and come back
+2. Tap 「Youtube」 and come back
+3. Tap 「TikTok」 and come back
+4. Tap 「IG Reels」 and come back
+5. Tap 「Instagram」 and come back",Steps 1–5: each opens sharing to that app with the reel (or the store page when the app is not installed) and nothing is posted unless confirmed there,Not run,,,,
+TC-082,R1,R4-d,,Result page,Tap ‹,Recent Task (Reel Creator) is shown (Q-6),Not run,,,,
+TC-138,R1,R4-d,,Result page,Press system Back on the result page,"Recent Task is shown, as ‹ (Q-6)",Not run,,,,
+TC-083,R1,R4-d,,Send Feedback,"1. Tap the feedback icon at the top-right
+2. Look at the form
+3. Close the form without 「Submit」","Step 1: 「Send Feedback」 opens on the 「AI Issues」 tab (tabs 「General」, 「AI Issues」, 「Order Problems」)
+Step 2: 「AI Feature Name*」 is filled with 「Reel Creator」
+Step 2: a screenshot of the result is already attached under 「Attach Screenshots (Images)」
+Step 2: 「Contact Information*」, 「What is the issue?*」 and 「What Prompt did you use?」 show with 「Submit」
+Step 3: back on the result page",Not run,,,,
+TC-139,R1,R4-d,,Send Feedback,Press system Back on Send Feedback,"Back on the result page, nothing sent",Not run,,,,
+TC-058,R1,R4-d,,Generate and credits,"1. Note the price on 「Generate」
+2. Tap 「Generate」
+3. Wait for the task to finish and open it with 「View」","Step 2: Recent Task opens with the new task and the balance drops by the price once
+Step 3: the result is a 16:9 video of the template's length (0:20), its narration and text (if any) in English",Not run,,,,
+TC-074,R1,R4-d,,Completion notice,"1. Wait on the Launcher until the task finishes
+2. Tap 「View」 on the notice","Step 1: an in-app notice shows with the Reel Creator icon and 「Good news! Your Reel Creator task has been completed. Tap here to view your results.」, 「Close」 and 「View」
+Step 1: record whether it comes when the task is done on the server or once downloaded (KP-061, Q-23)
+Step 2: the result page of that task opens",Not run,,,,
+TC-059,R1,R4-d,,Generate and credits,"1. Note the price on 「Generate」
+2. Tap 「Generate」
+3. Wait for the task to finish and open it with 「View」","Step 2: Recent Task opens with the new task and the balance drops by the price once
+Step 3: the result is a 9:16 video of the template's length (0:20), its narration and text (if any) in Traditional Chinese",Not run,,,,
+TC-075,R1,R4-d,,Completion notice,"1. Wait for the completion notice
+2. Tap 「Close」","Step 2: the notice goes, the Launcher stays
+Step 2: the task shows 「View」 in Recent Task",Not run,,,,
+TC-060,R1,R4-d,,Generate and credits,"1. Note the price on 「Generate」
+2. Tap 「Generate」
+3. Wait for the task to finish and open it with 「View」","Step 2: Recent Task opens with the new task and the balance drops by the price once
+Step 3: the result is a 16:9 video of the template's length (0:20), its narration and text (if any) in Traditional Chinese",Not run,,,,
+TC-076,R1,R4-d,,Completion notice,"1. Send PowerDirector to the background (home screen)
+2. Wait for the push notification
+3. Tap it","Step 2: a push notification for the Reel Creator task arrives
+Step 3: PowerDirector opens on the result page of that task",Not run,,,,
+TC-061,R1,R4-d,,Generate and credits,"1. Note the price on 「Generate」
+2. Tap 「Generate」
+3. Wait for the task to finish and open it with 「View」","Step 1: record the price (the same as with a mix, Q-18)
+Step 2: Recent Task opens with the new task and the balance drops by the price once
+Step 3: the result is a video of the template's length made from the three clips",Not run,,,,
+TC-068,R1,R4-d,,Recent Task,"1. Tap the Home tab of PowerDirector and open another tool
+2. After 1 minute go to AI Magic › My Artwork › 「Reel Creator」","Step 2: Recent Task shows the same task still processing or finished, nothing lost
+Step 2: no extra task or second charge",Not run,,,,
+TC-062,R1,R4-d,,Generate and credits,"1. Note the price on 「Generate」
+2. Tap 「Generate」
+3. Wait for the task to finish and open it with 「View」","Step 1: record the price (Q-18)
+Step 2: Recent Task opens with the new task and the balance drops by the price once
+Step 3: the result is a video of the template's length made from the three photos",Not run,,,,
+TC-069,R1,R4-d,,Recent Task,"1. Close PowerDirector from the app switcher
+2. Wait 2 minutes and launch it again
+3. Open Recent Task (Reel Creator)",Step 3: the task is there and goes on to finish (generated in the cloud),Not run,,,,
+TC-063,R1,R4-d,,Generate and credits,"1. Tap 「Generate」
+2. Open the finished task with 「View」
+3. Play the whole result","Step 3: each of the six photos and footage from each of the four clips appears in the result at least once (AI uses all of them)
+Step 3: record the order they appear in (the AI decides it)",Not run,,,,
+TC-070,R1,R4-d,,Recent Task,"1. Turn Wi-Fi and mobile data off and keep Recent Task open until the card changes (at most 5 min)
+2. Turn Wi-Fi on
+3. Tap 「Retry」
+4. When 「View」 shows, tap it","Step 1: the card shows 「Retry」 (network error)
+Step 3: the card goes back to processing or downloading
+Step 4: the whole result opens and plays
+Steps 1–4: no second charge",Not run,,,,
+TC-073,R1,R4-d,,Recent Task,"1. Tap 「Select」
+2. Tap one task
+3. Leave selection without deleting (Cancel / ‹)
+4. Tap the home icon at the top-right","Step 1: the page enters selection mode (Q-6)
+Step 2: the task is marked selected
+Step 3: both tasks are still there
+Step 4: record where it leads (assumption: the Reel Creator Home, Q-6)",Not run,,,,
+TC-085,R1,R4-d,,Performance,"Compare the template's name, label, limits and length on the template preview, Add Media, preview page, Recent Task and result","The name is the same on every screen
+The label reads 「Photos & Videos」 wherever it shows
+Add Media enforces the {N} and {M} its counter states
+The length on the label is the result's length (0:20)",Not run,,,,
+TC-071,R1,R4-d,moderation,Recent Task,"1. Tap 「Generate」 and wait for the card to change
+2. Tap 「View Details」
+3. Read the balance and Mine › Credits › Details","Step 1: the card shows 「View Details」
+Step 2: the moderation explanation opens
+Step 3: the price is refunded (a refund line matching the charge, KP-007)",Blocked,test-data,Not run by policy: needs moderation (test-data: no clip the moderation refuses (RD fixture not provided)),,2026-12-10T10:09:45.604Z
+TC-086,R1,R4-e,,Entry › AI Magic tab › Reel Creator,"1. Tap the 「AI Magic」 tab
+2. Tap the 「Reel Creator」 card under 「AI Creation」
+3. Look at the landing screen
+4. Tap ‹","Step 2: the card reads 「Reel Creator」 (renamed) and the Reel Creator Home opens directly (Demo already seen)
+Step 3: nothing is brought in (no photo or video, no template chosen)
+Step 4: back on the AI Magic tab",Not run,,,,
+TC-087,R1,R4-e,,Entry › AI Magic tab › Reel Creator,"1. Tap 「?」 and close the Demo with ✕
+2. Open a photos & videos template (label 「Photos & Videos」; Design sample 「Travel Diary」, 0:20) that offers Language and Aspect Ratio
+3. Tap the video twice, drag the timeline, tap the volume icon twice
+4. Tap 「Use」, tap 「Video」 and 「Photo」 in the type row, select two photos and one clip, tap 「Next」
+5. Tap ＋, add one clip, tap 「Next」, tap ✕ on one photo
+6. Open the Language and Aspect Ratio menus and pick a value in each","Steps 1–6: each control responds as in the rows of the Launcher entry (Template preview, Add Media · Photos & Videos and Preview page sections) with no error, crash, freeze or empty screen",Not run,,,,
+TC-088,R1,R4-e,,Entry › AI Magic tab › Reel Creator,"1. Tap 「Generate」
+2. Wait for 「View」 and tap it
+3. Tap ‹ until Reel Creator is left","Step 1: Recent Task opens with the task and the price is taken once
+Step 2: the result plays
+Step 3: back on the AI Magic tab
+Step 3: the reel is also in AI Magic › My Artwork › 「Reel Creator」",Not run,,,,
+TC-089,R1,R4-e,,Entry › My Artwork › Reel Creator,"1. Tap the 「AI Magic」 tab › 「My Artwork」
+2. Look at the 「Reel Creator」 row
+3. Tap the row
+4. Tap 「View」 on a finished task
+5. Tap ‹ twice","Step 2: the recent-task block is named 「Reel Creator」 (not Cinematic Reel Creator) with thumbnails and a 「+ N」 card for the rest
+Step 3: Recent Task (Reel Creator) opens
+Step 4: the result opens
+Step 5: back on My Artwork",Not run,,,,
+TC-090,R1,R4-e,,Entry › Editor › Global Toolbar › AI Magic › Reel Creator,"1. Open a project in the editor with nothing selected
+2. Tap 「AI Magic」 in the Global Toolbar
+3. Tap 「Reel Creator」 (the sheet still says 「Cinematic Reel Creator」)
+4. Look at the landing screen
+5. Tap ‹","Step 3: the Reel Creator Home opens directly (Q-21)
+Step 4: nothing is brought in from the project
+Step 5: back in the editor, the project unchanged (KP-112)",Not run,,,,
+TC-091,R1,R4-e,,Entry › Editor › Global Toolbar › AI Magic › Reel Creator,"1. Tap 「?」 and close the Demo with ✕
+2. Open a photos & videos template (label 「Photos & Videos」; Design sample 「Travel Diary」, 0:20) that offers Language and Aspect Ratio
+3. Tap the video twice, drag the timeline, tap the volume icon twice
+4. Tap 「Use」, tap 「Video」 and 「Photo」 in the type row, select two photos and one clip, tap 「Next」
+5. Tap ＋, add one clip, tap 「Next」, tap ✕ on one photo
+6. Open the Language and Aspect Ratio menus and pick a value in each","Steps 1–6: each control responds as in the rows of the Launcher entry (Template preview, Add Media · Photos & Videos and Preview page sections) with no error, crash, freeze or empty screen",Not run,,,,
+TC-092,R1,R4-e,,Entry › Editor › Global Toolbar › AI Magic › Reel Creator,"1. Tap 「Generate」
+2. Wait for 「View」 and tap it
+3. Tap ‹ until Reel Creator is left","Step 1: Recent Task opens with the task and the price is taken once
+Step 2: the result plays
+Step 3: back in the editor, the project unchanged (KP-112)
+Step 3: the reel is also in AI Magic › My Artwork › 「Reel Creator」",Not run,,,,
+TC-093,R1,R4-e,,Entry › Editor › Photo Toolbar › Effects › Reel Creator,"1. Open a project and select a main-track photo
+2. Tap 「Effects」
+3. Tap 「Reel Creator」 (the sheet still says 「Cinematic Reel Creator」)
+4. Look at the landing screen
+5. Tap ‹","Step 3: the Reel Creator Home opens directly (Q-21)
+Step 4: the selected photo is not brought in (KP-171)
+Step 5: back in the editor with the photo still selected and unchanged",Not run,,,,
+TC-094,R1,R4-e,,Entry › Editor › Photo Toolbar › Effects › Reel Creator,"1. Tap 「?」 and close the Demo with ✕
+2. Open a photos & videos template (label 「Photos & Videos」; Design sample 「Travel Diary」, 0:20) that offers Language and Aspect Ratio
+3. Tap the video twice, drag the timeline, tap the volume icon twice
+4. Tap 「Use」, tap 「Video」 and 「Photo」 in the type row, select two photos and one clip, tap 「Next」
+5. Tap ＋, add one clip, tap 「Next」, tap ✕ on one photo
+6. Open the Language and Aspect Ratio menus and pick a value in each","Steps 1–6: each control responds as in the rows of the Launcher entry (Template preview, Add Media · Photos & Videos and Preview page sections) with no error, crash, freeze or empty screen",Not run,,,,
+TC-095,R1,R4-e,,Entry › Editor › Photo Toolbar › Effects › Reel Creator,"1. Tap 「Generate」
+2. Wait for 「View」 and tap it
+3. Tap ‹ until Reel Creator is left","Step 1: Recent Task opens with the task and the price is taken once
+Step 2: the result plays
+Step 3: back in the editor with the photo still selected and unchanged
+Step 3: the reel is also in AI Magic › My Artwork › 「Reel Creator」",Not run,,,,
+TC-096,R1,R4-e,,Entry › Editor › PIP Photo Toolbar › Effects › Reel Creator,"1. Open a project and select an overlay photo
+2. Tap 「Effects」
+3. Tap 「Reel Creator」 (the sheet still says 「Cinematic Reel Creator」)
+4. Look at the landing screen
+5. Tap ‹","Step 3: the Reel Creator Home opens directly (Q-21)
+Step 4: the selected overlay photo is not brought in (KP-171)
+Step 5: back in the editor with the overlay photo still selected and unchanged",Not run,,,,
+TC-097,R1,R4-e,,Entry › Editor › PIP Photo Toolbar › Effects › Reel Creator,"1. Tap 「?」 and close the Demo with ✕
+2. Open a photos & videos template (label 「Photos & Videos」; Design sample 「Travel Diary」, 0:20) that offers Language and Aspect Ratio
+3. Tap the video twice, drag the timeline, tap the volume icon twice
+4. Tap 「Use」, tap 「Video」 and 「Photo」 in the type row, select two photos and one clip, tap 「Next」
+5. Tap ＋, add one clip, tap 「Next」, tap ✕ on one photo
+6. Open the Language and Aspect Ratio menus and pick a value in each","Steps 1–6: each control responds as in the rows of the Launcher entry (Template preview, Add Media · Photos & Videos and Preview page sections) with no error, crash, freeze or empty screen",Not run,,,,
+TC-098,R1,R4-e,,Entry › Editor › PIP Photo Toolbar › Effects › Reel Creator,"1. Tap 「Generate」
+2. Wait for 「View」 and tap it
+3. Tap ‹ until Reel Creator is left","Step 1: Recent Task opens with the task and the price is taken once
+Step 2: the result plays
+Step 3: back in the editor with the overlay photo still selected and unchanged
+Step 3: the reel is also in AI Magic › My Artwork › 「Reel Creator」",Not run,,,,
+TC-084,R1,R4-f,,Performance,"1. Generate five times one after the other with the same media
+2. For each task note the time from 「Generate」 to the end of the upload (log) and from there to 「View」","Step 2: the average upload time of the five is under 50 s (2.5 × the 00:20 of video picked, KP-139)
+Step 2: the average processing time of the five is under 5 minutes (KP-140)
+Step 2: every upload and processing time is recorded",Not run,,,,
+TC-064,R1,R4-f,low-balance,Generate and credits,Tap 「Generate」,"The credit page opens (My Credits with 「Buy More」)
+No free-trial offer is shown on the way
+No task is created and no credits are taken",Not run,,,,
+TC-066,R1,R4-f,,Generate and credits,Tap ‹ on the credit page without buying,"The preview page is back with its media and settings kept (Q-6)
+No task was created",Not run,,,,
+TC-136,R1,R4-f,,Generate and credits,Press system Back on the credit page,"The preview page is back with its media and settings kept, as ‹ (Q-6)",Not run,,,,
+TC-065,R1,R4-f,purchase,Generate and credits,"1. Buy the smallest credit pack with the Google Play license-tester sheet (「Test card, always approves」, product rule); close the follow-up offer and backup dialogs (KP-071)
+2. Look at the screen after the purchase","Step 2: the preview page is back with the new balance in the credit pill
+Step 2: the ten items, 「Traditional Chinese」 and 「16:9」 are kept",Not run,,,,

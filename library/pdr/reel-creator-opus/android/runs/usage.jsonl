@@ -29,3 +29,7 @@
 {"at":"2026-12-10T06:23:51.974Z","fiveHourPct":13,"fiveHourResetsAt":"2026-12-10T10:40:00.000Z","weeklyPct":53,"weeklyResetsAt":"2026-12-12T15:00:00.000Z","proMultiplier":6.25,"note":"R3-e end / R3-f start (5-hour window reset 05:40Z)"}
 {"at":"2026-12-10T06:43:04.624Z","fiveHourPct":33,"fiveHourResetsAt":"2026-12-10T10:40:00.000Z","weeklyPct":56,"weeklyResetsAt":"2026-12-12T15:00:00.000Z","proMultiplier":6.25,"note":"R3 run end (R3-f + wrap-up done; weekly 56 is the shared account, other sessions ran too)"}
 {"at":"2026-12-10T08:45:38.994Z","fiveHourPct":77,"fiveHourResetsAt":"2026-12-10T10:40:00.000Z","weeklyPct":64,"weeklyResetsAt":"2026-12-12T15:00:00.000Z","proMultiplier":6.25,"note":"MUI phase start"}
+{"at":"2026-12-10T10:11:04.561Z","fiveHourPct":99,"fiveHourResetsAt":"2026-12-10T10:40:00.690Z","weeklyPct":67,"weeklyResetsAt":"2026-12-12T15:00:00.690Z","proMultiplier":6.25,"note":"R2 Pixel 10 setup"}
+{"at":"2026-12-10T10:41:19.465Z","fiveHourPct":0,"fiveHourResetsAt":"2026-12-10T15:40:00.082Z","weeklyPct":68,"weeklyResetsAt":"2026-12-12T15:00:00.082Z","proMultiplier":6.25,"note":"R4-a start"}
+{"at":"2026-12-10T11:06:06.248Z","fiveHourPct":4,"fiveHourResetsAt":"2026-12-10T15:40:00.232Z","weeklyPct":68,"weeklyResetsAt":"2026-12-12T15:00:00.232Z","proMultiplier":6.25,"note":"R4-a start (A53)"}
+{"at":"2026-12-10T12:27:46.776Z","fiveHourPct":21,"fiveHourResetsAt":"2026-12-10T15:40:00.000Z","weeklyPct":71,"weeklyResetsAt":"2026-12-12T15:00:00.000Z","proMultiplier":6.25,"note":"R4-a end (A53)"}
