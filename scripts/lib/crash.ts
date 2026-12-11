@@ -50,7 +50,8 @@ export type CrashReading = {
   daily?: Day[];
   /** the whole app per full ISO week, oldest first (the year and all-time views of the trend) */
   weekly?: Week[];
-  /** the current release, then the one before it, per day (the comparison at the same days since launch) */
+  /** the current release, then the one before it (the comparison at the same days since launch), then earlier ones
+   *  (the Released versions tab's first 7 and 30 days), per day from launch for 31 days */
   releases?: Release[];
   /** the queries behind it (iDelphiva's query_execution_id and megabytes scanned), to look a figure up again */
   queries?: { id: string; scanned_mb?: number }[];
@@ -112,7 +113,7 @@ export function checkCrash(draft: any, by: string, now = new Date()): CrashReadi
       const c = counts(w, `weekly[${i}]`); if (!c.sessions && !c.users) { bad.push(`weekly[${i}] has no sessions or users: leave the week out`); continue; } weekly.push({ week, ...c }); }
       weekly.sort((a, b) => a.week.localeCompare(b.week)); } }
   const releases: Release[] = [];
-  if (draft?.releases != null) { if (!Array.isArray(draft.releases) || draft.releases.length > 2) bad.push('releases is the current release, then the one before it: at most two');
+  if (draft?.releases != null) { if (!Array.isArray(draft.releases) || draft.releases.length > 8) bad.push('releases is the current release, then the one before it, then earlier ones: at most eight');
     else for (const [i, r] of draft.releases.entries()) { const version = text(r?.version), launched = text(r?.launched);
       if (!/^\d+(\.\d+){1,3}$/.test(version)) bad.push(`releases[${i}].version must be an app version like 17.0.0`);
       if (launched && !DAY.test(launched)) bad.push(`releases[${i}].launched must be a day (YYYY-MM-DD), or "" when the rollout began before the days read`);
@@ -158,7 +159,7 @@ export function crashView(product: string, platform: string, dir = DIR, now = Da
   const day = (d: Day) => ({ ...d, rate: rateOf(d), crash_free_users: (d.users ?? 0) >= MIN_DAY_USERS ? crashFree(d) : undefined });
   const app = latest.app ? { ...latest.app, rate: rateOf(latest.app), crash_free_users: crashFree(latest.app), ...diff(crashFree(latest.app), crashFree(before?.app)) } : null;
   const releases = (latest.releases ?? []).map(r => ({ version: r.version, launched: r.launched,
-    days: r.launched ? r.days.filter(d => d.date >= r.launched).map(d => ({ n: Math.round((Date.parse(d.date) - Date.parse(r.launched)) / 86_400_000), ...day(d) })).filter(d => d.n <= 27) : [] }));
+    days: r.launched ? r.days.filter(d => d.date >= r.launched).map(d => ({ n: Math.round((Date.parse(d.date) - Date.parse(r.launched)) / 86_400_000), ...day(d) })).filter(d => d.n <= 30) : [] }));
   // the trend keeps every day and week any reading of this source held (the newest reading wins), so it grows past
   // what one reading carries; a week's Monday is worked out for the chart's axis
   const merged = <K extends 'daily' | 'weekly', V extends Day | Week>(field: K, key: (v: V) => string): V[] => { const m = new Map<string, V>();

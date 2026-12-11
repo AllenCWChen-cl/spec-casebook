@@ -6,7 +6,8 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkCrash, crashView, saveCrash } from '../lib/crash.ts';
-import { forecastAt, groupOf, knownBugs, knownFigures, nextRelease, projectOf, refreshKnownBugs, versionOf, weekDue, weekOf } from '../lib/known-bugs.ts';
+import { qualityView, refreshQuality, suggestTable } from '../lib/quality.ts';
+import { forecastAt, groupOf, importWeekly, isOlderVersion, knownBugs, knownFigures, nextRelease, projectOf, refreshKnownBugs, versionOf, weekDue, weekOf } from '../lib/known-bugs.ts';
 
 const now = new Date('2026-12-10T04:00:00Z');
 const draft = (over: object = {}) => ({ period: { from: '2026-12-03', to: '2026-12-09' }, source: 'test.table', rows: [{ version: '17.0.0', sessions: 1000, crashes: 10 }], ...over });
@@ -59,8 +60,8 @@ test('crash-free users, share of sessions, the version most users are on, and th
   const w = crashView('pdr', 'android', dir, now.getTime())!;
   assert.deepEqual(w.daily.map(x => [x.date, x.crash_free_users]), [['2026-12-08', undefined], ['2026-12-09', 99], ['2026-12-10', 99.9]]);
   assert.deepEqual(w.weekly.map(x => [x.week, x.monday, x.crash_free_users]), [['2026W49', '2026-11-30', 99]]);
-  assert.throws(() => checkCrash(draft({ rows: [{ version: '17.0.0', sessions: 10, crashes: 1, users: 5, affected_users: 9 }], app: { users: 5, affected_users: 9 }, daily: [{ date: 'soon' }], releases: [{}, {}, {}] }), 'Claude', now),
-    (e: Error) => ['rows[0].affected_users', 'app.affected_users', 'daily[0].date', 'at most two'].every(x => e.message.includes(x)));
+  assert.throws(() => checkCrash(draft({ rows: [{ version: '17.0.0', sessions: 10, crashes: 1, users: 5, affected_users: 9 }], app: { users: 5, affected_users: 9 }, daily: [{ date: 'soon' }], releases: Array.from({ length: 9 }, () => ({})) }), 'Claude', now),
+    (e: Error) => ['rows[0].affected_users', 'app.affected_users', 'daily[0].date', 'at most eight'].every(x => e.message.includes(x)));
 });
 
 test('where an open eBug stands, and the version its title names', () => {
@@ -70,30 +71,58 @@ test('where an open eBug stands, and the version its title names', () => {
   assert.equal(versionOf('[AT Found] crash on launch'), '');
 });
 
-test('known bugs: the open bugs in the project of the version shipped next, each ticket once', async () => {
+test('the eBug report: open statuses, S1 to S4, the report\'s projects, each ticket once', async () => {
   assert.deepEqual([projectOf('Generic v17.0', '17.0.0'), projectOf('Generic v17.0', '17.0.5'), projectOf('Generic v17.0', '17.1.0'), projectOf('Generic v1', '17.0.0'), projectOf('AIFound eBugs pool', '17.0.0')], [true, true, false, false, false]);
   assert.deepEqual(nextRelease('pdr', 'android', '2099-01-01'), null);
-  const row = (BugCode: string, Status: string, over: object = {}) => ({ BugCode, Status, ProductName: 'PowerDirector Mobile for Android', ShortDescription: `PDR-A 17.0.0 - ${BugCode}`, EbugSeverity: 2, CreateTime: '2026-12-01T10:00:00', Build: '1', BugBelong: 'RD', ParentTRCode: 'TR1', TemplateID: 1, TemplateName: 'Generic v17.0', ...over });
+  const row = (BugCode: string, Status: string, over: object = {}) => ({ BugCode, Status, ProductName: 'PowerDirector Mobile for Android', ShortDescription: `PDR-A 16.9.0 - ${BugCode}`, EbugSeverity: 2, EbugPriority: 2, CreateTime: '2026-11-01T10:00:00', Build: '1', BugBelong: 'RD', ParentTRCode: 'TR1', TemplateID: 1, TemplateName: 'Generic v17.0', Assignee: 'RD_ONE', Creator: 'QA_ONE', ...over });
   const rows = [row('A1', 'Assigned', { EbugSeverity: 1 }), row('A2', 'Close'), row('A3', 'RDResolved'), row('A1', 'Assigned'), row('B1', 'Assigned', { ProductName: 'PowerDirector Mobile for iOS' }), row('A4', 'NewCreated', { IsValid: false }),
     row('A5', 'QA Propose Postpone', { ShortDescription: 'no version here', EbugSeverity: 3, BugBelong: 'QA' }), row('A6', 'NewCreated', { EbugSeverity: 5 }), row('A7', 'Resume', { CreateTime: '2026-06-01T10:00:00', BugBelong: 'QA' }),
-    row('O1', 'Assigned', { TemplateName: 'Generic v16.9' }), row('O2', 'Assigned', { TemplateName: 'Generic v17' }), row('O3', 'Assigned', { TemplateName: 'AIFound eBugs pool' })];
-  const r = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], release: { version: '17.0.0', gm: '2026-12-16' } });
+    row('O1', 'NewCreated', { TemplateName: 'Generic v16.9' }), row('O2', 'Propose Postpone', { TemplateName: 'Generic v16.8', EbugSeverity: 4 }),
+    row('X1', 'Assigned', { TemplateName: 'Chromebook v16.1.5' }), row('X2', 'Assigned', { TemplateName: 'Generic v15.9' }), row('X3', 'Assigned', { TemplateName: 'AIFound eBugs pool' })];
+  // no team list: the projects named like the current one, of this major version and the one before
+  const r = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], release: { version: '17.0.0', gm: '2026-12-16' }, start: '2026-12-03', today: '2026-12-10',
+    moved: async bugs => new Map(bugs.map(b => [b.code, true] as [string, boolean])) });
   assert.equal(r.error, undefined);
-  // carried over or new, a bug counts when it sits in the version's project; the most exact project name wins
-  assert.deepEqual(r.bugs.map(b => b.code), ['A1', 'A5', 'A7']);
-  assert.deepEqual([r.current, r.complete], [{ name: '17.0.0', gm: '2026-12-16', project: 'Generic v17.0' }, true]);
+  assert.deepEqual(r.bugs.map(b => [b.code, b.where]), [['A1', 'cur'], ['A5', 'curp'], ['A7', 'cur'], ['O1', 'oth'], ['O2', 'othp']]);
+  assert.deepEqual([r.current, r.fresh, r.complete], [{ name: '17.0.0', gm: '2026-12-16', project: 'Generic v17.0', start: '2026-12-03', inferred: true }, 0, true]);
+  assert.deepEqual([r.bugs[0].rd, r.bugs[0].priority, r.bugs[0].creator], ['RD_ONE', 2, 'QA_ONE']);
   // the report's figures: postponed ones are counted in each, and RD's own is by who the bug belongs to
-  assert.deepEqual(knownFigures(r, Date.parse('2026-12-10')), { total: 3, s1_s2: 2, s1_s2_rd: 1, s3_s4: 1, long_open: 1, postpone: 1, severity: { 1: 1, 2: 1, 3: 1 }, group: { rd: 1, postpone: 1, new: 1 }, version: { '17.0.0': 2, none: 1 } });
+  assert.deepEqual(knownFigures(r, Date.parse('2026-12-10')), { total: 5, s1_s2: 3, s1_s2_rd: 2, s3_s4: 2, long_open: 1, postpone: 2, where: { cur: 2, curp: 1, oth: 1, othp: 1 }, severity: { 1: 1, 2: 2, 3: 1, 4: 1 }, group: { rd: 1, postpone: 2, new: 2 }, version: { '16.9.0': 4, none: 1 } });
   // a version with no project of its own holding an open bug counts none, and says which version it looked for
-  const none = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], release: { version: '18.0.0', gm: '2027-01-01' } });
-  assert.deepEqual([none.bugs.length, none.current.project], [0, '']);
+  const none = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], release: { version: '18.0.0', gm: '2027-01-01' }, start: '2026-12-03' });
+  assert.deepEqual([none.bugs.filter(b => b.where === 'cur').length, none.current.project], [0, '']);
+});
+
+test('the eBug report: bugs new in the current version are in no figure, by the team\'s rule', async () => {
+  const projects = { '10': { name: '16.8.0', start: '2026-10-01' }, '11': { name: '16.9.0', start: '2026-11-05' }, '12': { name: '17.0.0', start: '2026-12-20' } };
+  assert.equal(isOlderVersion('16.8', '16.9.0'), true); assert.equal(isOlderVersion('16.9', '16.9.0'), false);
+  const row = (BugCode: string, TemplateID: number, TemplateName: string, CreateTime: string, Status = 'Assigned') => ({ BugCode, Status, ProductName: 'PowerDirector Mobile for Android', ShortDescription: BugCode, EbugSeverity: 2, CreateTime, TemplateID, TemplateName });
+  const rows = [
+    row('C1', 11, 'Generic 16.9', '2026-11-20T00:00:00'),   // current project, filed in the cycle: new
+    row('C2', 11, 'Generic 16.9', '2026-10-20T00:00:00'),   // current project, older, moved in: Current
+    row('C3', 11, 'Generic 16.9', '2026-10-21T00:00:00'),   // current project, older, not moved: new
+    row('C4', 11, 'Generic 16.9', '2026-11-21T00:00:00', 'Propose Postpone'),   // current project, postponed, moved in: Current_postpone whatever its date
+    row('O1', 10, 'Generic 16.8', '2026-11-25T00:00:00'),   // older project: Others whatever its date
+    row('N1', 12, 'Generic 17.0', '2026-11-25T00:00:00'),   // newer project, filed in the cycle, found in 17.0: new
+    row('N2', 12, 'Generic 17.0', '2026-11-26T00:00:00'),   // same, but found in another version: Others
+    row('N3', 12, 'Generic 17.0', '2026-11-27T00:00:00'),   // same, but moved in: Others
+    row('N4', 12, 'Generic 17.0', '2026-11-28T00:00:00'),   // move could not be read: kept
+    row('N5', 12, 'Generic 17.0', '2026-09-01T00:00:00'),   // filed before the cycle: Others
+    row('X1', 99, 'Generic 16.7', '2026-09-01T00:00:00'),   // a project outside the team's list: not counted
+  ];
+  const r = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], projects, release: { version: '16.9.0', gm: '2026-12-15' }, today: '2026-12-10',
+    moved: async bugs => new Map(bugs.filter(b => b.code !== 'N4').map(b => [b.code, ['C2', 'C4', 'N3'].includes(b.code)] as [string, boolean])),
+    sameVersion: async bugs => new Set(bugs.map(b => b.code).filter(c => c !== 'N2')) });
+  assert.deepEqual(Object.fromEntries(r.bugs.map(b => [b.code, b.where])), { C1: 'new', C2: 'cur', C3: 'new', C4: 'curp', O1: 'oth', N1: 'new', N2: 'oth', N3: 'oth', N4: 'oth', N5: 'oth' });
+  // the team's list gives the version's start: nothing is inferred
+  assert.deepEqual([r.current.start, r.current.inferred, r.fresh, r.unjudged, r.points[0].figures.total], ['2026-11-05', false, 3, 1, 7]);
 });
 
 test('known bugs: one point a week with the list as it stood, as the team\'s report keeps them', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'known-'));
   assert.deepEqual([weekOf('2026-12-10'), weekOf('2026-12-13'), weekOf('2027-01-01'), weekOf('2024-12-30')], [{ week: '2026W50', monday: '2026-12-07' }, { week: '2026W50', monday: '2026-12-07' }, { week: '2026W53', monday: '2026-12-28' }, { week: '2025W01', monday: '2024-12-30' }]);
   const row = (BugCode: string, sev = 2) => ({ BugCode, Status: 'Assigned', ProductName: 'PowerDirector Mobile for Android', ShortDescription: BugCode, EbugSeverity: sev, CreateTime: '2026-06-01T00:00:00', BugBelong: 'RD', TemplateID: 1, TemplateName: 'Generic v17.0' });
-  const read = (codes: string[], today: string) => refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? codes.map(c => row(c)) : [], release: { version: '17.0.0', gm: '2026-12-16' }, today, dir });
+  const read = (codes: string[], today: string) => refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? codes.map(c => row(c)) : [], release: { version: '17.0.0', gm: '2026-12-16' }, start: '2026-12-03', moved: async bugs => new Map(bugs.map(b => [b.code, true] as [string, boolean])), today, dir });
   await read(['A1', 'A2', 'A3'], '2026-12-03');
   await read(['A1', 'A2'], '2026-12-08');
   const r = await read(['A1'], '2026-12-10');   // the same week again: its point and its list are replaced
@@ -102,9 +131,39 @@ test('known bugs: one point a week with the list as it stood, as the team\'s rep
   // an earlier week's list is the snapshot kept with its point
   const old = knownBugs('pdr', 'android', '2026W49', dir)!;
   assert.deepEqual([old.week, old.bugs.map(b => b.code)], ['2026W49', ['A1', 'A2', 'A3']]);
+  // the snapshot is due from Monday 08:00 Taipei, once a week; a point sits on the day its data was read
   assert.equal(weekDue('pdr', 'android', dir, Date.parse('2026-12-12T00:00:00+08:00')), false);
-  assert.equal(weekDue('pdr', 'android', dir, Date.parse('2026-12-14T09:00:00+08:00')), true);
+  assert.equal(weekDue('pdr', 'android', dir, Date.parse('2026-12-14T07:59:00+08:00')), false);
+  assert.equal(weekDue('pdr', 'android', dir, Date.parse('2026-12-14T08:00:00+08:00')), true);
+  assert.equal(weekDue('pdr', 'android', dir, Date.parse('2026-12-17T15:00:00+08:00')), true);
+  assert.deepEqual(r.points.map(p => [p.week, p.monday, p.day]), [['2026W49', '2026-11-30', '2026-12-03'], ['2026W50', '2026-12-07', '2026-12-10']]);
+  // the team's own weekly history fills the weeks no read made a point for; a week read here keeps its own
+  assert.deepEqual(importWeekly('pdr', 'android', { '2026W47': { total: 79, s1_s2: 33, s1_s2_rd: 30, s3_s4: 46, long_open: 5 }, '2026W49': { total: 1, s1_s2: 1, s1_s2_rd: 1, s3_s4: 0, long_open: 0 }, '2026W51': { total: 0, s1_s2: 0, s1_s2_rd: 0, s3_s4: 0, long_open: 0 }, note: 'x' }, dir), ['2026W47']);
+  const h = knownBugs('pdr', 'android', '', dir)!;
+  assert.deepEqual(h.points.map(p => [p.week, p.monday, p.figures.s1_s2, !!p.imported]), [['2026W47', '2026-11-16', 33, true], ['2026W49', '2026-11-30', 3, false], ['2026W50', '2026-12-07', 1, false]]);
+  assert.deepEqual([h.week, h.bugs.length], ['2026W50', 1]);
   // the report's forecast: a straight line over its weeks, whole numbers, nothing outside them
   const rep = { start_s1_s2: 40, final_s1_s2: 30, weeks: 11, start_day: '2026-11-30' };
   assert.deepEqual(['2026-11-23', '2026-11-30', '2026-12-07', '2027-02-08', '2027-02-15'].map(d => forecastAt(rep, d)), [null, 40, 39, 30, null]);
+});
+
+test('released versions: before and after GM, DRE, shares, the KPI light, and the open bugs by create and close time', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'quality-'));
+  assert.equal(suggestTable('PDR-A 16.9.0 - [AIAgent] AI Video Enhance: thumbnail shown first', ['pdr/video-enhance', 'pdr/ai-mini-drama']), 'pdr/video-enhance');
+  assert.equal(suggestTable('PDR-A 16.9.0 - Timeline: preview freezes', ['pdr/video-enhance', 'pdr/ai-mini-drama']), '');
+  const row = (BugCode: string, version: string, CreateTime: string, over: object = {}) => ({ BugCode, Status: 'Close', ProductName: 'PowerDirector Mobile for Android', ShortDescription: `PDR-A ${version} - ${BugCode}`, EbugSeverity: 2, CreateTime: `${CreateTime}T10:00:00`, CloseTime: '2026-12-09T10:00:00', TemplateName: 'Generic v16.9', Creator: 'QA_ONE', ...over });
+  const rows = [row('A1', '16.9.0', '2026-11-20'), row('A2', '16.9.0', '2026-11-25', { ShortDescription: 'PDR-A 16.9.0 - [AIFound] A2', EbugSeverity: 3 }), row('A3', '16.9.0', '2026-12-05', { Status: 'Assigned', CloseTime: null }),
+    row('A4', '16.9.0', '2026-12-06', { Status: 'NAB' }), row('A5', '16.9.0', '2026-12-07', { IsValid: false }), row('C1', '16.9.0', '2026-12-08', { TemplateName: '[CS] PowerDirector for Android', EbugSeverity: 3, Status: 'NewCreated', CloseTime: null }),
+    row('B1', '16.8.0', '2026-10-30'), row('Z1', '16.9.0', '2026-11-21', { ProductName: 'PowerDirector Mobile for iOS' })];
+  const s = await refreshQuality('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], today: '2026-12-11', dir });
+  assert.deepEqual([s.bugs.length, s.complete], [7, true]);
+  const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-11T04:00:00Z') });
+  const r = v.rows.find(x => x.version === '16.9.0')!;
+  // a rejected or invalid ticket is no defect; a customer-service ticket and a bug filed after the GM day escaped
+  assert.deepEqual([r.released, r.before, r.after, r.cs, r.escapes_s12, r.dre, r.s12_share, r.ai_share], [true, 2, 1, 1, 1, 50, 50, 25]);
+  assert.deepEqual(r.escapes.map(e => [e.code, e.cs, e.open]), [['A3', false, true], ['C1', true, true]]);
+  // one S1+S2 escaped against a limit of none: missed; the next version is not judged
+  assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s12')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['red', false, false, 'none', false]);
+  // open on a Monday = filed by then and not yet closed
+  assert.deepEqual(v.trend.slice(-2), [{ monday: '2026-11-30', open: 3, s12: 2 }, { monday: '2026-12-07', open: 4, s12: 3 }]);
 });

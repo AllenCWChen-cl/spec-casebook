@@ -537,3 +537,24 @@ belongs to no skill.
   the ones found in it, and not the report's known-issue rule) with the current version taken from the roadmap's
   next GM (not the team's project list). The report's Moved-From and found-in-version checks and the PhotoDirector
   project lists were removed with the rule they served; its weekly format, status sets and forecast stayed.
+- **The eBug report as the team's (2026-12-11).** User, with the team's report page for PowerDirector Android
+  (2026-12-08): "here's the ebug report that is currently implemented, dashboard's ebug report should be similar to
+  this". The page showed what the day before's choice had dropped: Current (the version's project, carried-over
+  bugs only), Others (the 16.x projects), each one's postponed, and the 17.0.0 bugs filed since the cycle began in
+  none of them. The report's rule and its Moved-From checks came back, the section took the report's five sections
+  and lists, and PowerDirector's project list, not in the repo, is inferred from that page (it reproduced the
+  page's Others 85 and Others_postpone 10 exactly). The chips and the single folded list were replaced.
+- **Monday snapshot; Released versions tab (2026-12-11).** User, on the eBug data: "since it should be the same as
+  the provided python file, make sure that the script snapshots the data every monday morning at 8am (so no need for
+  refresh button), and the data should be the same day as the dot (currently it's 12-07, but the data is from
+  12-11)". Then, on the six suggestions of a review artifact of the Dashboard (someone else's, 「PowerDirector Android
+  Dashboard 加強建議」): "all of them". Built: the Released versions tab (1), KPI thresholds and lights with the
+  review's two examples as defaults (2), the open-bug trend rebuilt from create and close times with the S1+S2 and
+  agent-found shares (3), crash-free D+7 and D+30 (4), and a reason per escaped bug (6). Not possible from what is
+  connected: fatal crashes apart from ANRs and top crashes linked to eBugs (5; GA4 has no such field, Crashlytics
+  and Play Console are not connected). FCS days and hotfix records are not in the repo either: GM days and later
+  patch versions stand in, and the page says so.
+- **A server the user started is theirs to restart (2026-12-11).** User, after several turns that each ended by
+  asking whether to restart the pages server on port 4386: "remember this in the repo, if it's a external server
+  (one that I manually opened in terminal), I'll always restart it myself, just tell me I need to do so when a
+  change requires it".

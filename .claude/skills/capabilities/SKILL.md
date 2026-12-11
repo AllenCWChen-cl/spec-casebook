@@ -168,8 +168,8 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   sign-in; the team's 「iDelphiva 使用指南」 has the steps) and your account on its user list; for known bugs, the eCL
   token (`~/.ecl_token`).
 - Stays yours: connecting the connector; any notification, schedule or alert it could send.
-- Say: "Update the crash rates of <product> <platform>." or "Refresh the known bugs." (or press 「Refresh from eCL」
-  on the tab).
+- Say: "Update the crash rates of <product> <platform>." The eBug report and the Released versions tab update
+  themselves every Monday at 08:00; "Say why the escaped bugs of <version> were missed." tags them.
 
 **Starting, sharing and stopping the page servers** (`node scripts/pages.ts`)
 - **Start**: `node scripts/pages.ts` serves everything on `http://127.0.0.1:4386/` (the Dashboard; each table under

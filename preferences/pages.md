@@ -28,6 +28,11 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   list: one labelled group per dimension on its own line, 「All」 first, one choice per group, the count in the chip
   and true to the other filters, chips up to about eight values and a menu beyond, the shared `.cb-facets` /
   `.cb-chip` (`page-checks.md` › *Count chips that filter*).
+- **Released versions tab; Monday snapshot (2026-12-11).** The Dashboard's tab right of Crashes & known bugs: a row
+  per version with escaped bugs, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30 and a KPI light whose thresholds
+  are the team's (`product.json` › `kpi`), each escaped bug's reason kept in git; the eBug data is snapshotted every
+  Monday at 08:00 by the pages server, with no refresh button, each dot on the day it was read (`scripts/PAGES.md`,
+  `lib/quality.ts`, `lib/known-bugs.ts`).
 - **Every dropdown opens on hover (2026-12-02).** Native `<select>`s with the shared `scripts/hover-menu.js.tpl`,
   never a list of a page's own (`scripts/PAGES.md`, `page-checks.md`).
 - **Usability and HTML standards (2026-12-02).** Nielsen's heuristics, the WHATWG HTML standard, WCAG 2.2 AA and
@@ -68,6 +73,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **Crashes & known bugs tab (2026-12-10).** The Dashboard's last tab, right of Regression (AT): the crash rate per
   version, read from iDelphiva by an agent and saved with `scripts/crash.ts` (the `crash-rate` skill; crash rate is
   the figure that matters most from it; it leads with crash-free users and has a Week / Month / Year / All switch),
-  and the product's known bugs: the open eBugs in the eBug project of the version it ships next (the roadmap's next
-  GM), kept in the format of the team's weekly eBug report (their script, 2026-12-10): a point a week with the report's five figures as line charts against its forecast, the list kept as
-  a snapshot with each point and folded under the charts (`scripts/known-bugs.ts`, `product.json` › `ecl_report`). Both stay on the pages computer, never in git (`scripts/PAGES.md`).
+  and the eBug report, counted and laid out as the team's weekly eBug report is (their script 2026-12-10, a page of
+  it 2026-12-11): its five sections, each with a weekly line chart against the forecast and Current, Others and each
+  one's postponed with their eBug lists; bugs new in the current version in no figure; a point a week, each keeping
+  its lists (`scripts/known-bugs.ts`, `product.json` › `ecl_projects`, `ecl_report`). Both stay on the pages computer, never in git (`scripts/PAGES.md`).

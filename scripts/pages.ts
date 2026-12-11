@@ -45,8 +45,9 @@ import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, 
 import { className } from './lib/at-convert.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
 import { crashView } from './lib/crash.ts';
-import { eclProduct, knownBugs, refreshKnownBugs, weekDue } from './lib/known-bugs.ts';
+import { eclProduct, knownBugs, refreshKnownBugs, snapshotTargets, weekDue } from './lib/known-bugs.ts';
 import { token as eclToken } from './lib/ebug-status.ts';
+import { qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -488,22 +489,34 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
 // The Dashboard's 「Crashes & known bugs」 tab (user, 2026-12-10), right of Regression (AT): the crash rates an agent
 // read from iDelphiva and saved (lib/crash.ts) and the product's open eBugs read from eCL (lib/known-bugs.ts), for
 // one product and platform. Fetched when the tab is opened, not with every view of the Dashboard (a product's known
-// bugs are a few hundred rows). 「Refresh」 asks eCL again, from any computer that reached the page, with this
-// computer's token; reading only.
+// bugs are a few hundred rows).
 const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: crashView(product, platform), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
-// a point a week: the first look at the tab in a new week reads eCL once in the background (reading only), so the
-// weekly line grows without anyone pressing 「Refresh」; the page shows it at its next read
-const weeklyRead = (product: string, platform: string) => { try { if (weekDue(product, platform) && eclToken()) void refreshKnownBugs(product, platform).catch(() => {}); } catch {} };
-async function liveRefresh(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+// The Dashboard's 「Released versions」 tab (user, 2026-12-11; lib/quality.ts): the versions' bugs before and after
+// their GM, the KPI lights and the open-bug trend, from every bug of the product read from eCL; read again with the
+// Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is set
+// from this computer only, like the AT mark, and kept in the product's library folder.
+const qualityData = (product: string, platform: string) => qualityView(product, platform);
+async function escapeTag(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
+  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can say why a bug was missed.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
-    const body = JSON.parse(raw), product = String(body.product ?? ''), platform = String(body.platform ?? '');
-    if (!eclProduct(product, platform)) throw new Error(`No eCL product name for ${product} ${platform} (product.json › ${platform} › ecl_product).`);
-    await refreshKnownBugs(product, platform);
-    json(200, liveData(product, platform));
+    const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? '');
+    setTag(product, platform, String(b.code ?? ''), { reason: String(b.reason ?? ''), table: String(b.table ?? ''), by: 'Dashboard' });
+    json(200, qualityData(product, platform));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
+
+// The eBug report's weekly snapshot (user, 2026-12-11): every Monday from 08:00 Taipei, as the team's report runs, one
+// read of eCL per product and platform, one after the other; checked every 10 minutes, so a server started later in
+// the week takes the snapshot then. Reading only. Nothing on the page asks eCL: there is no refresh button.
+let snapshotting = false;
+async function weeklySnapshots() {
+  if (snapshotting || !eclToken()) return; snapshotting = true;
+  try { for (const { product, platform } of snapshotTargets()) if (weekDue(product, platform)) { await refreshQuality(product, platform).catch(() => {}); const r = await refreshKnownBugs(product, platform); console.log(`eBug snapshot ${product} ${platform}: ${r.error ? `not read (${r.error})` : `${r.bugs.length} bugs, ${r.week}`}`); } }
+  catch (e) { console.log(`eBug snapshot: ${(e as Error).message}`); } finally { snapshotting = false; }
+}
+setTimeout(weeklySnapshots, 20_000).unref(); setInterval(weeklySnapshots, 10 * 60_000).unref();
 
 // The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
 // automated results (scripts/at-page.tpl). A page set of its own at /<feature>/<platform>/at/, apart from the agentic
@@ -583,9 +596,13 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (url === '/regression' && req.method === 'POST') { await saveRegression(req, res); return; }
   if (url === '/skipped' && req.method === 'POST') { await saveSkipped(req, res); return; }
   if (url === '/ebugs/refresh' && req.method === 'POST') { await refreshEbugs(req, res); return; }
+  if (url.startsWith('/quality.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
+    if (!/^[a-z0-9-]+$/.test(pr) || !(PLATFORMS as readonly string[]).includes(pl)) { sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify({ error: 'No such product or platform.' })); return; }
+    if (!qualityStore(pr, pl) && eclProduct(pr, pl) && eclToken()) await refreshQuality(pr, pl).catch(() => {});   // nothing read yet: read once now
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(qualityData(pr, pl))); return; }
+  if (url === '/escapes/tag' && req.method === 'POST') { await escapeTag(req, res); return; }
   if (url.startsWith('/live.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
-    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(/^[a-z0-9-]+$/.test(pr) && (PLATFORMS as readonly string[]).includes(pl) ? (weeklyRead(pr, pl), liveData(pr, pl, /^\d{4}W\d{2}$/.test(u.searchParams.get('week') ?? '') ? u.searchParams.get('week')! : '')) : { error: 'No such product or platform.' })); return; }
-  if (url === '/known-bugs/refresh' && req.method === 'POST') { await liveRefresh(req, res); return; }
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(/^[a-z0-9-]+$/.test(pr) && (PLATFORMS as readonly string[]).includes(pl) ? (liveData(pr, pl, /^\d{4}W\d{2}$/.test(u.searchParams.get('week') ?? '') ? u.searchParams.get('week')! : '')) : { error: 'No such product or platform.' })); return; }
   if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }
   if (url === '/summary/comment' && req.method === 'POST') { await summaryPost(req, res, 'comment'); return; }
   if (url === '/summary/ask' && req.method === 'POST') { await summaryPost(req, res, 'ask'); return; }

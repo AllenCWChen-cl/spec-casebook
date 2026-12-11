@@ -594,10 +594,12 @@ second start just prints the running server's address.
 **The Dashboard** (the first page):
 
 - Choose the **product**, then the **platform** (PC, Mac, Android, iOS; one with no table yet is dimmed).
-- Four tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
+- Five tabs: **To do** (an agent's summary, per product and platform, of the tasks to plan or do now for
   the versions under way and for AT, with readers' comments; it opens on the next GM), **Agentic runs** (tested by the
-  agent, waiting for AT conversion), **Regression (AT)** (converted, with their Jenkins results) and **Crashes &
-  known bugs** (crash rates an agent read from iDelphiva, and the product's open eBugs from eCL). Each product and
+  agent, waiting for AT conversion), **Regression (AT)** (converted, with their Jenkins results), **Crashes &
+  known bugs** (crash rates an agent read from iDelphiva, and the eBug report as the team's weekly report counts it,
+  snapshotted every Monday at 08:00) and **Released versions** (per version: escaped bugs, customer tickets,
+  hotfixes, DRE, crashes after launch and KPI lights). Each product and
   platform is its own: no versions, results or answers are taken from another platform.
 - Features are grouped by the **app version** the Kanban roadmap puts them in, newest first, then 「Not tested yet」.
   Only the next GM is open; the Version menu adds the next GMs. The roadmap is re-read every few hours, or now with
@@ -886,7 +888,8 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
 | `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
-| `known-bugs.ts <product> <platform> [--cached] [--json]` | The open eBugs in the eBug project of the version the product ships next (the roadmap's next GM), in the format of the team's weekly eBug report: writes this week's point and its list snapshot, prints the report's figures (reading only) |
+| `known-bugs.ts <product> <platform> [--cached] [--json] \| import <weekly.json>` | The product's eBug report, counted as the team's weekly eBug report is (Current, Others and each one's postponed; bugs new in the current version apart): writes this week's point and its list snapshot, prints the figures; `import <weekly.json>` takes in the team's weekly history (reading only) |
+| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |
