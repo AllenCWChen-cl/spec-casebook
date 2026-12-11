@@ -64,7 +64,7 @@ in the preview and the export; likely EXIF orientation. Use portrait photos with
 
 ## KP-112 AI tools started from the editor leave the timeline alone
 - kind: fact · platform: android · use: analysis, run · tags: editor, entry-point, timeline, ai-task
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-12 (inbox I-007, I-011, I-014); Recent Task Model Info Android run 2026-11-26-r1-full O-13 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-047, I-048, I-049, I-050); Reel Creator Opus Android run 2026-12-04-r1-full TC-090 – TC-097; Reel Creator Opus Android run 2026-12-09-r2-full TC-090, TC-092, TC-095, TC-098; Reel Creator Opus Android run 2026-12-10-r3-full TC-090 – TC-098; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-086 – TC-094 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-12 (inbox I-007, I-011, I-014); Recent Task Model Info Android run 2026-11-26-r1-full O-13 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-047, I-048, I-049, I-050); Reel Creator Opus Android run 2026-12-04-r1-full TC-090 – TC-097; Reel Creator Opus Android run 2026-12-09-r2-full TC-090, TC-092, TC-095, TC-098; Reel Creator Opus Android run 2026-12-10-r3-full TC-090 – TC-098; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-086 – TC-094; Reel Creator AI Transition Android run 2026-12-10-r3-full TC-086 – TC-097, R3-e TC-088, TC-091 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 From the editor, Generate in AI Anime Video, Talking Avatar, AI Art, Text to Image, Cinematic Reel Creator or Video
 Edit by Chat goes to the tool's task list or result; results land there and in My Artwork, and Back returns to the
@@ -102,7 +102,7 @@ to Speech `TextToSpeechCloud/Cache/1_<ms>.mp3`, AI Voice Changer `AIAudioTools/<
 
 ## KP-171 Editor promotion entries do not take the selected clip
 - kind: decision · platform: android · use: analysis, run, ebug · tags: entry-point, editor, video-edit-by-chat, cinematic-reel
-- source: eCL DRA262611P0342 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-047, I-048); Reel Creator Opus Android run 2026-12-04-r1-full TC-093, TC-096 (Reel Creator); Reel Creator Opus Android run 2026-12-09-r2-full TC-093, TC-096; Reel Creator Opus Android run 2026-12-10-r3-full TC-093, TC-096; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-089 – TC-094 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: eCL DRA262611P0342 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-047, I-048); Reel Creator Opus Android run 2026-12-04-r1-full TC-093, TC-096 (Reel Creator); Reel Creator Opus Android run 2026-12-09-r2-full TC-093, TC-096; Reel Creator Opus Android run 2026-12-10-r3-full TC-093, TC-096; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-089 – TC-094; Reel Creator AI Transition Android run 2026-12-10-r3-full TC-086 – TC-097 (Reel Creator), R3-e TC-091 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 The clip-toolbar entries of Video Edit by Chat and Cinematic Reel Creator are promotion entry points only: they open the
 tool as from the Launcher and leave the selected clip and timeline alone. Expected, not a bug.

@@ -19,7 +19,7 @@ screen is reopened, and the Pro tab can trail one charge behind the ledger (Andr
 
 ## KP-041 Daily free credits
 - kind: fact · platform: both · use: analysis, run · tags: credits, claim
-- source: exploration KB mine-page.md (2026-09-07 PDRM TestFlight, and 2026-09-29, 16.9.0 build 189315, Free); Android: Video Enhance run 2026-11-10-r1-full O-27 (offer seen, not claimed); Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-5 (inbox I-031); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-052); Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-008 (inbox I-109); Reel Creator Opus Android run 2026-12-10-r3-full O-1, TC-008 (inbox I-152); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-059 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: exploration KB mine-page.md (2026-09-07 PDRM TestFlight, and 2026-09-29, 16.9.0 build 189315, Free); Android: Video Enhance run 2026-11-10-r1-full O-27 (offer seen, not claimed); Christmas & New Year Sales Android run 2026-11-26-r3-lowbalance O-5 (inbox I-031); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-052); Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-008 (inbox I-109); Reel Creator Opus Android run 2026-12-10-r3-full O-1, TC-008 (inbox I-152); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-059; Reel Creator AI Transition Android run 2026-12-10-r3-full TC-008 (Free acda.test6 after `pm clear`, first open from Reel Creator's credit pill) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 My Credits carries 「Complimentary daily credits / Claim once every 24 hours / Claim」; a claim gives 5 credits
 (toast 「5 Credits Received · valid for 7 days」). Yet 「Expiring within 7 days」 stays 「0 credit」 after it
@@ -33,10 +33,11 @@ On a Free account (2612041) opening Mine › Credits or a tool's credit pill fir
 0 (stale) while the pill read 3. After a `pm clear` the dialog offers 「Claim daily credits」 again although the
 account's claim for the day was already taken; the tap gives nothing, with no toast (log `getDailyBonusSuccess: 1,
 totalRemain: 0`), and My Credits reads 「Claimed」: the offer follows local app data, not the account (2612041).
+The dialog's other button is 「See how credits work」; system Back closes it without claiming (2612081).
 
 ## KP-067 Credits can read 「--」 or 0 right after a launch
 - kind: quirk · platform: android · use: run · tags: credits, billing, logs, launch
-- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101); Reel Creator Opus Android run 2026-12-10-r4-full TC-007 and Reel Creator AI Transition Android run 2026-12-10-r3-full TC-007 (pill 「--」 after an offline launch until a relaunch, 2612081) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 At some launches (right after a Google Play purchase, but also after a plain relaunch or a `locale reset`),
 CreditSystemManager logs `getCreditRemain error, creditSystemUUID is null`, `refreshMemberToken error` and
@@ -91,7 +92,7 @@ Omni Flash 1.1 5 s 25. Prices are server-set: recheck on each build (Image / Tex
 
 ## KP-092 Reading the balance from the Android log
 - kind: howto · platform: android · use: run · tags: credits, logs
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-1, O-7, O-18, O-25; AIGC Watermark Android run 2026-11-23-r2-changed · verified: 16.9.0 build 2611231 (2026-11-25)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-1, O-7, O-18, O-25; AIGC Watermark Android run 2026-11-23-r2-changed; Reel Creator AI Transition Android run 2026-12-10-r3-full TC-059 (GGetMemberRemainResponse totalRemain=25 = pill) · verified: 17.0.0 build 2612081 (2026-12-10)
 
 CreditSystemManager logs `totalRemain=<n>` after each launch and each charge; it matched the credit pill every time,
 so a charge can be checked by clock time in logcat without opening Mine › Credits.
@@ -150,7 +151,7 @@ categoryWording=Expired`). Wait for the sweep before filing a missing refund (KP
 
 ## KP-189 Reel Creator's three template families bill as three features
 - kind: fact · platform: android · use: analysis, run, ebug · tags: reel-creator, credits, price, ledger, models, stage
-- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-8, O-9, O-10, TC-052, TC-088, TC-091 (inbox I-063); Reel Creator Opus KF-005; Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (inbox I-129, I-135); Reel Creator Opus Android run 2026-12-10-r3-full R3-c – R3-e; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-052, TC-054, TC-080, TC-084 – TC-094 (inbox I-191, I-193; corrected: CreativeReel generates on 2612101) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-8, O-9, O-10, TC-052, TC-088, TC-091 (inbox I-063); Reel Creator Opus KF-005; Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (inbox I-129, I-135); Reel Creator Opus Android run 2026-12-10-r3-full R3-c – R3-e; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-052, TC-054, TC-080, TC-084 – TC-094 (inbox I-191, I-193; corrected: CreativeReel generates on 2612101); Reel Creator AI Transition Android run 2026-12-10-r3-full TC-050, TC-056, TC-081 and R3-e TC-065 – TC-091 (six 「AI Transition -36」 rows) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 「Photos & Videos」 templates are credit feature CreativeReel (◆70), Cinematic ones AICinematicShorts (Kling O3 Pro 1080p,
 6 a second) and Transitions ones AITransition (Seedance 2.5 720p, 9 a second; ledger 「AI Transition -90」 for Travel
@@ -159,3 +160,5 @@ error has occurred」, DRA262612P0080); on 2612101 it generates (Memory Quest �
 `checkFeatureCredit … JsonSyntaxException` is still logged at each Generate. Photo templates (2612041): One-Take Shot
 (Cinematic, 0:08) ◆48, Selfie Shake (Transitions, 0:04) ◆36, Snap & Sway (0:06) ◆54; Micro Cinema 1080 × 1920 8.04 s,
 Snap & Sway 720 × 1280 6.04 s, both with audio; the ledger names them 「Cinematic Reel Creator」 and 「AI Transition」.
+On 2612081 (Free) the rates held: Selfie Shake ◆36, Micro Cinema ◆48, Snap & Sway and Walking Shift ◆54, Travel
+Recap ◆90, one ledger row per generation.

@@ -58,6 +58,7 @@ result page; tap 「Leave」 by id `action2Button` (a label tap can report a cli
 ## KF-023 Offline during processing, the card freezes
 - kind: fact · platform: android · use: run, ebug · tags: offline, recent-task, polling, retry
 - source: Reel Creator Opus Android run 2026-12-09-r2-full TC-070 (inbox I-135); filed as DRA262612P0096; Reel Creator Opus Android run 2026-12-10-r3-full TC-070 · verified: 17.0.0 build 2612041 (2026-12-10)
+- status: superseded by KP-253
 
 With the network off during processing, Recent Task stops polling after the first UnknownHostException
 (`demo.myedit.online`), keeps the card at its last % with no 「Retry」, and does not resume when the network returns;

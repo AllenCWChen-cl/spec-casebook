@@ -138,7 +138,7 @@ result has an audio track (5 s, 25 credits).
 
 ## KP-099 Cinematic Reel Creator saves into the Video Enhance folder
 - kind: quirk · platform: android · use: run, ebug · tags: cinematic-reel, save, files
-- source: AIGC Watermark Android run 2026-11-23-r2-changed O-6; Reel Creator Opus Android run 2026-12-09-r2-full TC-078, O-6 (Reel Creator; inbox I-136); Reel Creator Opus Android run 2026-12-10-r3-full TC-078; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-073 (inbox I-191) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: AIGC Watermark Android run 2026-11-23-r2-changed O-6; Reel Creator Opus Android run 2026-12-09-r2-full TC-078, O-6 (Reel Creator; inbox I-136); Reel Creator Opus Android run 2026-12-10-r3-full TC-078; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-073 (inbox I-191); Reel Creator AI Transition Android run 2026-12-10-r3-full TC-073 (「ImageToVideo - Dec 10 - 1 - …」) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 Cinematic Reel Creator's Quick actions 「Save」 writes to Movies/cyberlink/PowerDirector/Video Enhance/ with an
 「ImageToVideo - <date> - N - <ms>.mp4」 name, not a Cinematic Reel folder, and (17.0.0, Reel Creator) the toast 「Saved to Gallery」 shows.
@@ -177,7 +177,7 @@ showed 「View」. Each updated only after its tool's task list was opened once 
 
 ## KP-114 Completion banners and notifications on Android
 - kind: fact · platform: android · use: analysis, run · tags: ai-task, banner, notification, logs
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-4, O-5, O-19 (inbox I-025, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-2, O-16 (inbox I-008, I-011); Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-2 (inbox I-006); Reel Creator Opus Android run 2026-12-09-r2-full TC-074 – TC-076 (「Your Reel Creator task」) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-4, O-5, O-19 (inbox I-025, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-2, O-16 (inbox I-008, I-011); Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-2 (inbox I-006); Reel Creator Opus Android run 2026-12-09-r2-full TC-074 – TC-076 (「Your Reel Creator task」); Reel Creator AI Transition Android run 2026-12-10-r3-full R3-c TC-050, TC-056, TC-062; corrected by Reel Creator AI Transition Android run 2026-12-10-r3-full R3-e TC-069 – TC-071 · verified: 17.0.0 build 2612081 (2026-12-11)
 
 Each finished task raises its own 「Good news! Your <tool> task has been completed. Tap here to view your results.」
 banner (Close / View) over any screen, editor and Launcher included, queued one per task; a system notification comes
@@ -185,6 +185,8 @@ with it (not always: none for one Cinematic Reel task). Image to Video holds its
 Each finish logs FcmInstanceIDService 「key = Msg, value = Good news!…」 with `pdr://click_<tool>?oid=…`, usable to time
 it; the notification's tap deep-links to the result and drops the page stack. `DownloadUriTask … URI is not absolute`
 at a finish has no visible effect. Android counterpart of KP-055.
+Reel Creator's notice (2612081) comes about 3–8 s after the FCM push. The file is already downloaded only when
+Recent Task was polling (reel-creator-ai-transition KF-012); from the Launcher it downloads only after the notice's View.
 
 ## KP-115 Where Back goes from a banner's result page
 - kind: quirk · platform: android · use: run · tags: ai-task, banner, navigation
@@ -282,7 +284,7 @@ import page (「Import 1 Image」).
 
 ## KP-125 Cinematic Reel Creator tasks
 - kind: fact · platform: android · use: analysis, run · tags: cinematic-reel, task-list, naming, navigation
-- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full (entries, inbox I-061); Reel Creator Opus Android run 2026-12-09-r2-full R2-d (「Selfie Shake 01」 …); Reel Creator Opus Android run 2026-12-10-r3-full R3-d; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-062, TC-068, TC-084 – TC-094 (inbox I-191; corrected: Photos & Videos tasks have no counter or countdown) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full (entries, inbox I-061); Reel Creator Opus Android run 2026-12-09-r2-full R2-d (「Selfie Shake 01」 …); Reel Creator Opus Android run 2026-12-10-r3-full R3-d; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-062, TC-068, TC-084 – TC-094 (inbox I-191; corrected: Photos & Videos tasks have no counter or countdown); Reel Creator AI Transition Android run 2026-12-10-r3-full TC-062, TC-081 (「Selfie Shake 01」 / 「02」), R3-e TC-084 – TC-091 (「Selfie Shake 03」 – 「08」) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 Photo-template tasks (Cinematic, Transitions) are named by template and a counter (「Micro Cinema 01」, 「Travel Recap
 02」…), not by date, and show 「Processing…」 「N minutes left…」 with a moving bar. On 2612101 a 「Photos & Videos」 task is
@@ -404,7 +406,7 @@ offers only 「View Details」 › 「Need Help?」 and Delete, and the 25 credi
 
 ## KP-191 Reel Creator's home icon leaves for the Launcher
 - kind: fact · platform: android · use: analysis, run · tags: reel-creator, recent-task, navigation, home · authority: observed
-- source: Reel Creator Opus Android run 2026-12-07-recheck-questions O-2 (beside TC-073); Reel Creator AI Transition Android run 2026-12-04-r1-full TC-068 (same result); Reel Creator Opus Android run 2026-12-09-r2-full TC-073 (inbox I-133); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-068, TC-076, TC-078 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator Opus Android run 2026-12-07-recheck-questions O-2 (beside TC-073); Reel Creator AI Transition Android run 2026-12-04-r1-full TC-068 (same result); Reel Creator Opus Android run 2026-12-09-r2-full TC-073 (inbox I-133); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-068, TC-076, TC-078; Reel Creator AI Transition Android run 2026-12-10-r3-full R3-e TC-069, TC-070 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 The home icon on Reel Creator's Recent Task page opens the PowerDirector Launcher Home, not the Reel Creator Home, and
 the files picked on the preview page are dropped (as the other tools' task lists do, KP-115). Recent Task opened from AI
@@ -539,18 +541,47 @@ shows no toast. A screenshot after the tap misses it: record the tap (record sta
 
 ## KP-244 Stage's Reel Creator Home rows can change between launches
 - kind: fact · platform: android · use: analysis, run, ebug · tags: reel-creator, cms, stage, templates, test-data, home
-- source: Reel Creator Opus KF-017 (Opus runs 2026-12-09-r2-full O-3, 2026-12-10-r3-full O-3; inbox I-127; drafted as ISS-RCO-16); Reel Creator AI Transition Android run 2026-12-11-r2-full O-1, O-4, TC-005, TC-035 (inbox I-186, I-188) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator Opus KF-017 (Opus runs 2026-12-09-r2-full O-3, 2026-12-10-r3-full O-3; inbox I-127; drafted as ISS-RCO-16); Reel Creator AI Transition Android run 2026-12-11-r2-full O-1, O-4, TC-005, TC-035 (inbox I-186, I-188); Reel Creator Opus Android run 2026-12-10-r4-full O-1, TC-005, TC-011 (A53, 2612081, Free signed in and signed out, also after a relaunch) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 The Stage CMS can serve Reel Creator Home with only 「Cinematic」 and 「Transitions」: every 「Photos & Videos」 row (Trending,
-Year-End Recap, Daily, Sport) gone, with no log line (2026-12-09 18:48 to at least 2026-12-10 14:25; 2026-12-11 until
+Year-End Recap, Daily, Sport) gone, with no log line (2026-12-09 18:48 to at least 2026-12-10 19:29, a relaunch included; 2026-12-11 until
 12:16). It is read at launch: on 2026-12-11 a relaunch (12:17) brought Trending, Year-End Recap and Cinematic back. Check
 the Home's rows at each segment start and relaunch once before recording a row Blocked; Opus rows still missing their
 templates are Blocked `--as defect` (Opus REQ-017).
 
 ## KP-246 Reel Creator generation times on Stage
 - kind: fact · platform: android · use: run · tags: reel-creator, timing, generation, stage, performance
-- source: Reel Creator AI Transition Android run 2026-12-11-r2-full TC-052, TC-080, TC-084 – TC-094 (inbox I-191, I-193); Reel Creator Opus KF-021 (photo templates 3–6 min, 2612041) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator AI Transition Android run 2026-12-11-r2-full TC-052, TC-080, TC-084 – TC-094 (inbox I-191, I-193); Reel Creator Opus KF-021 (photo templates 3–6 min, 2612041); Reel Creator AI Transition Android run 2026-12-10-r3-full R3-c TC-056, TC-062 and R3-e TC-080 (A53, 2612081; from Apply Effect to Done) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 From 「Generate」 to the completion notice on 2612101: Travel Recap (Transitions ◆90) 3 min 45 s – 4 min 20 s (four runs);
 Memory Quest (「Photos & Videos」 ◆70, ten photos) 11–13 min, 12 min 51 s on average over five runs (over KP-140, ISS-RCAT2-03).
 Plan a segment's waits on these.
+On 2612081 (A53, from Apply Effect to Done): Micro Cinema (1 photo) 4 min 47 s; Selfie Shake (4 photos) 2:57 and
+~3:30 on 2026-12-10 but 3:53 – 8:17 on 2026-12-11 (five in a row, average 5:28): server load varies, so plan up to
+9 min a Transitions generation. Over 5 minutes is recorded, not filed, for Transitions (reel-creator-ai-transition KF-015).
+
+## KP-250 Reel Creator's preview mute can carry to the next template
+- kind: fact · platform: android · use: analysis, run · tags: reel-creator, preview, audio, mute · authority: observed
+- source: Reel Creator AI Transition Android run 2026-12-10-r3-full R3-a TC-018; Reel Creator Opus Android run 2026-12-10-r4-full R4-a TC-017, O-3 · verified: 17.0.0 build 2612081 (2026-12-10)
+- status: disputed: reel-creator-ai-transition KF-002 (2612041, re-verified on 2612101) says each template keeps its own mute, and on 2612101 the icon and the sound disagreed after swipes (ISS-RCAT2-01); the spec is silent (Q-6)
+
+On 2612081 muting a template's preview and swiping to the next started that template muted too (track at 0, KP-249);
+a tap unmuted it. Once (Opus O-3, R1 O-1) the next template's icon showed the plain speaker while its sound was muted:
+judge mute rows by the sound and the icon together.
+
+## KP-252 Reel Creator's photo templates have no settings card
+- kind: fact · platform: android · use: analysis, run · tags: reel-creator, preview, settings, language, aspect-ratio, photo-template, cms, test-data
+- source: Reel Creator Opus KF-016 (Opus runs 2026-12-09-r2-full R2-c O-5, TC-133, TC-051, inbox I-128; 2026-12-10-r3-full R3-a – R3-f, inbox I-153); Reel Creator AI Transition Android run 2026-12-10-r3-full TC-045, TC-049, TC-050 (Micro Cinema and all six Transitions templates; Q-16 for PM) · verified: 17.0.0 build 2612081 (2026-12-10)
+
+The preview page of a Cinematic or Transitions photo template (Micro Cinema, One-Take Shot and all six Transitions
+templates seen) goes from 「Your media」 straight to 「Generate ◆N」: no Language and no Aspect Ratio row. Rows needing
+either are Blocked test-data until the CMS offers a template with one.
+
+## KP-253 Offline, Reel Creator's Recent Task stops polling for good
+- kind: quirk · platform: android · use: run, ebug · tags: reel-creator, offline, network, recent-task, polling, retry, logs
+- source: Reel Creator Opus KF-023 (Opus runs 2026-12-09-r2-full TC-070, inbox I-135, and 2026-12-10-r3-full TC-070); filed as DRA262612P0096; Reel Creator AI Transition Android run 2026-12-10-r3-full R3-e TC-065, TC-084 (still reproduces on 2612081) · verified: 17.0.0 build 2612081 (2026-12-11)
+
+With the network off during processing, Recent Task stops polling at the first failed query (UnknownHostException
+`demo.myedit.online`, or one okhttp error ~15 s after Wi-Fi off), keeps the card at its last 「Processing…」 or % with
+no 「Retry」, and does not resume when the network returns while it stays open, though the server finished. Leaving and
+reopening Recent Task queries again and shows 「View」. One charge, no refund.

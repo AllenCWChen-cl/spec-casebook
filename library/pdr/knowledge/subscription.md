@@ -107,7 +107,7 @@ visible effect.
 
 ## KP-074 The Pro paywall opens by itself on a Free account
 - kind: quirk · platform: android · use: run · tags: paywall, tier, export
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-2, O-21, O-23; AIGC Watermark Android run 2026-11-23-r3-full O-7, O-8; corrected by AIGC Watermark Android run 2026-11-26-r4-changed O-4; Video Enhance Android run 2026-11-26-r4-full O-25; AIGC Watermark Android run 2026-12-01-r5-full O-33 (inbox I-053); Reel Creator AI Transition Android run 2026-12-11-r2-full O-7 (paywall at the R2-d relaunch on Free) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-2, O-21, O-23; AIGC Watermark Android run 2026-11-23-r3-full O-7, O-8; corrected by AIGC Watermark Android run 2026-11-26-r4-changed O-4; Video Enhance Android run 2026-11-26-r4-full O-25; AIGC Watermark Android run 2026-12-01-r5-full O-33 (inbox I-053); Reel Creator AI Transition Android run 2026-12-11-r2-full O-7 (paywall at the R2-d relaunch on Free); Reel Creator AI Transition Android run 2026-12-10-r3-full O-6, TC-064 (paywall at a cold start) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 On a Free account the 「PowerDirector Pro」 paywall can open at a launch, and opens at 「Produce」 (2611201: right away,
 before 「Saved to Gallery」). Some exports show a 「Your video is awesome!」 rating dialog (「Not now」 / 「Rate now」) instead.

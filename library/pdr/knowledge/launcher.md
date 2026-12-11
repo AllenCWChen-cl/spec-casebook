@@ -19,7 +19,7 @@ file against them. The big-shortcut list follows 8/E F14 (…Video Enhance), not
 
 ## KP-012 Shortcut tiles come from the CMS
 - kind: fact · platform: both · use: analysis, run · tags: launcher, cms
-- source: exploration KB launcher-home.md (deep dive 2026-09-16, 16.7.5 build 188977, Developer Server, Pro+); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 (tile names, inbox I-062, KP-184); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (KP-190); Reel Creator Opus Android run 2026-12-09-r2-full TC-001, TC-086; Reel Creator Opus Android run 2026-12-10-r3-full TC-001, TC-086; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-001 (tile still 「Cinematic Reel Creator」) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: exploration KB launcher-home.md (deep dive 2026-09-16, 16.7.5 build 188977, Developer Server, Pro+); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 (tile names, inbox I-062, KP-184); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (KP-190); Reel Creator Opus Android run 2026-12-09-r2-full TC-001, TC-086; Reel Creator Opus Android run 2026-12-10-r3-full TC-001, TC-086; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-001 (tile still 「Cinematic Reel Creator」); Reel Creator AI Transition Android run 2026-12-10-r3-full TC-001 and Reel Creator Opus Android run 2026-12-10-r4-full TC-001 (the tile still 「Cinematic Reel Creator」, 2612081) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 Which tools the Launcher's small shortcuts show (and in what order) is set on the CMS (Design: 「Shortcut on CMS」), up to
 16 tiles over two pages. A tile list that differs from the Design is not a defect; reach a tool through AI Magic when
@@ -145,13 +145,13 @@ reach Text to Video from AI Magic when the Home entry is not the row's subject.
 
 ## KP-157 Intro pages before the Launcher after a reset
 - kind: fact · platform: android · use: analysis, run · tags: launch, intro, reset
-- source: Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-8; Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-001, TC-008, TC-012 (inbox I-109); Reel Creator Opus Android run 2026-12-10-r3-full O-5 (inbox I-153) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-8; Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-001, TC-008, TC-012 (inbox I-109); Reel Creator Opus Android run 2026-12-10-r3-full O-5 (inbox I-153); Reel Creator AI Transition Android run 2026-12-10-r3-full O-6 (A53, a plain cold start at 22:07) · verified: 17.0.0 build 2612081 (2026-12-10)
 
 On the second launch after `pm clear` (en-US) the app shows 「Welcome to PowerDirector」 「Get Started」 (Open intro),
 then an AI Mini Drama intro (「Turn your ideas and characters into captivating mini dramas.」 「Continue」, then 「Try It
 Now」 with 「Don't show again」); its back arrow goes on to the next launch page (a campaign interstitial, else the
 Launcher). Rows that start from a launch walk past these pages first.
-On 2612041 with a Free account any launch can show the AI Mini Drama intro (`cancel_button`, ~135,135) and then the Pro
+On 2612041 and 2612081 (A53, a plain cold start) with a Free account any launch can show the AI Mini Drama intro (`cancel_button`, ~135,135) and then the Pro
 paywall (`[AID]IAP_Back`); the Reel Creator Opus recipe `launch-to-launcher.steps` closes both.
 
 ## KP-165 The sale countdown keeps Launcher captures unsettled

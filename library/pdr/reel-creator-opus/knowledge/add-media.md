@@ -23,11 +23,12 @@ Leaving Add Media with ‹, or with Back and 「Use」 again from the template p
 
 ## KF-004 Stage templates offer Language only
 - kind: fact · platform: android · use: analysis, run · tags: preview, settings, language, aspect-ratio, cms, test-data
-- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-c, TC-043, TC-051 – TC-054, TC-135 (inbox I-060) · verified: 17.0.0 build 2612041 (2026-12-04)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-c, TC-043, TC-051 – TC-054, TC-135 (inbox I-060); Reel Creator Opus Android run 2026-12-10-r4-full O-1 (none of these themes on Stage's Home, 2612081) · verified: 17.0.0 build 2612041 (2026-12-04)
 
 All 20 photos & videos templates (Trending 6, Year-End Recap 5, Daily 6, Sport 3) show the preview settings card with
 「Language」 only, defaulting to the app language, a menu of 28 languages each in its own wording; none offers Aspect
 Ratio, so Aspect Ratio rows are Blocked test-data. The Cinematic and Transitions themes hold photo templates, which have no settings card at all (KF-016).
+On 2026-12-10 (2612081, A53) none of these themes was on Stage's Home (KP-244).
 
 ## KF-005 A reel costs 70 credits on Stage
 - kind: fact · platform: android · use: analysis, run · tags: credits, price, stage
@@ -118,10 +119,10 @@ Add Media's grid shows the new one: give regenerated test files new names.
 
 ## KF-016 Photo templates have no settings card and count 「clips」
 - kind: fact · platform: android · use: analysis, run · tags: preview, settings, add-media, photo-template, counter
-- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-c O-5, TC-133, TC-051 (inbox I-128); Reel Creator Opus Android run 2026-12-10-r3-full R3-a – R3-f (inbox I-153) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-c O-5, TC-133, TC-051 (inbox I-128); Reel Creator Opus Android run 2026-12-10-r3-full R3-a – R3-f (inbox I-153); settings card promoted to KP-252 · verified: 17.0.0 build 2612041 (2026-12-10)
 
 Cinematic and Transitions photo templates (One-Take Shot, Selfie Shake, Snap & Sway) show no settings card on the
-preview page: no Language, no Aspect Ratio. Their Add Media reads 「Select N photos」 with the panel 「N clips selected」
+preview page (KP-252). Their Add Media reads 「Select N photos」 with the panel 「N clips selected」
 (not 「n/N files」); a 1-photo template's Add Media is titled 「Add Media」 and opens the preview page on the first pick. Their Sort by
 sheet has no Duration key (Name / Date / Resolution / File size).
 

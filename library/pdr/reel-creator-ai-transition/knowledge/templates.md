@@ -2,7 +2,7 @@
 
 ## KF-001 Stage's Cinematic and Transitions templates
 - kind: fact · platform: android · use: analysis, run · tags: templates, cms, stage, test-data, label
-- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-2 (R1-a, TC-005, TC-013, TC-014); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-005, TC-015 (same Cinematic and Transitions names and order) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-2 (R1-a, TC-005, TC-013, TC-014); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-005, TC-015 (same Cinematic and Transitions names and order); Reel Creator AI Transition Android run 2026-12-10-r3-full TC-005, TC-015 (same twelve templates, the Home's only two themes on 2026-12-10, KP-244) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 Cinematic: One-Take Shot, Handheld Camera, Micro Cinema, Time Lapse, Fast Cut (「1 Photo」 0:08), Horror Movie (「1 Photo」
 0:10). Transitions: Selfie Shake (「4 Photos」 0:04), Outfit Recap (「4 Photos」 0:10), Snap & Sway (「6 Photos」 0:06), Travel
