@@ -1,0 +1,15 @@
+# Reel Creator preview page of the template preview in front, to read its settings card and price (R3-b survey,
+# A53 SM-A5360 1080 × 2400). Starts: a template preview. Ends: the preview page
+# with up to the first six grid photos (extra taps past the template's count only toast); not for 1-photo templates; charges nothing. 2026-12-10, 2612081.
+id tv_use
+wait 3
+?tapif Next
+tap 199 800
+?tap 540 800
+?tap 881 800
+?tap 199 1100
+?tap 540 1100
+?tap 881 1100
+?id mediaPickerStoryboardOK
+wait 3
+texts

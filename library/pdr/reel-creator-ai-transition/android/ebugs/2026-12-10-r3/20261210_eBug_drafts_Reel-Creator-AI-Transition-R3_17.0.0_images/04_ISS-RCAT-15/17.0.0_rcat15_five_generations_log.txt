@@ -1,0 +1,43 @@
+Reel Creator (AI Transition, Selfie Shake 4 photos) - five generations one after the other, same photos
+PowerDirector 17.0.0.2612081, Samsung SM-A5360 / Android 12, Stage server, Wi-Fi, 2026-12-11 (phone time, UTC+8)
+Logcat excerpt (logs/R3-e-20261211-111944/logcat-live.txt); signed URL queries removed.
+Processing = 'Apply Effect: start' (uploads done) -> server Done (push 'Good news!' or 'applyEffect status: Done').
+
+== Run 1: Generate tapped 10:28:25.1 (device log of taps); processing 5 min 13.6 s
+2026-12-11 10:28:29.927 E Apply Effect: start
+2026-12-11 10:28:35.769 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 10:32:20.311 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 10:33:43.520 D FcmInstanceIDService: key = Msg, value = Good news! Your Reel Creator task has been completed. Tap here to view your results.
+2026-12-11 10:34:08.363 D ImageToVideo: run: {"status":"Done","files":[{"mediaId":5,"name":"ai_transition_1_1_0.mp4","size":6588843,"url":"https://demo-dsol-media.cyberlink.com/Vgen/results/Credit/91782214/results/none/ai_transiti
+2026-12-11 10:34:08.595 E Apply Effect: finish
+
+== Run 2: Generate tapped 10:37:24.1 (device log of taps); processing 3 min 53.1 s
+2026-12-11 10:37:28.773 E Apply Effect: start
+2026-12-11 10:37:34.419 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 10:37:39.589 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 10:41:21.860 D FcmInstanceIDService: key = Msg, value = Good news! Your Reel Creator task has been completed. Tap here to view your results.
+
+== Run 3: Generate tapped 10:44:59.7 (device log of taps); processing 8 min 16.8 s
+2026-12-11 10:45:05.813 E Apply Effect: start
+2026-12-11 10:45:11.453 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 10:45:16.964 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 10:53:22.593 D FcmInstanceIDService: key = Msg, value = Good news! Your Reel Creator task has been completed. Tap here to view your results.
+2026-12-11 10:54:15.136 D ImageToVideo: run: {"status":"Done","files":[{"mediaId":5,"name":"ai_transition_1_1_0.mp4","size":4665414,"url":"https://demo-dsol-media.cyberlink.com/Vgen/results/Credit/91782238/results/none/ai_transiti
+2026-12-11 10:54:15.374 E Apply Effect: finish
+
+== Run 4: Generate tapped 10:58:00.7 (device log of taps); processing 5 min 56.6 s
+2026-12-11 10:58:05.841 E Apply Effect: start
+2026-12-11 10:58:11.390 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 11:03:57.234 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 11:04:02.407 D ImageToVideoRepository: applyEffect status: Done null
+2026-12-11 11:04:02.644 E Apply Effect: finish
+
+== Run 5: Generate tapped 11:09:06.5 (device log of taps); processing 3 min 57.9 s
+2026-12-11 11:09:11.218 E Apply Effect: start
+2026-12-11 11:09:16.745 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 11:13:05.400 D ImageToVideoRepository: applyEffect status: Applying 0
+2026-12-11 11:13:09.073 D FcmInstanceIDService: key = Msg, value = Good news! Your Reel Creator task has been completed. Tap here to view your results.
+2026-12-11 11:13:10.607 D ImageToVideoRepository: applyEffect status: Done null
+2026-12-11 11:13:10.856 E Apply Effect: finish
+
+Averages: upload (Generate -> Apply Effect start) 5.1 s; processing 327.6 s = 5 min 28 s (limit: under 5 min, KP-140).

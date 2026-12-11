@@ -1,0 +1,65 @@
+# Every control once from a Reel Creator entry (the 「Steps 1–6」 rows of each entry), on Selfie Shake (Transitions'
+# first card, 「4 Photos」, the range stand-in). Starts: the Reel Creator Home. Ends: the preview page at 「3/4」 after the
+# last ✕ (＋ cell shown, Generate disabled); charges nothing. A53 SM-A5360 (1080 × 2400) positions. 2026-12-10, 2612081.
+id iv_tutorial
+wait 2
+expect What is Reel Creator?
+shot $1-demo
+id iv_close
+wait 2
+expect-not What is Reel Creator?
+tap 214 1415
+wait 3
+expect Selfie Shake
+tap 540 1100
+els seek_bar_timeline
+shot $1-paused
+wait 2
+els seek_bar_timeline
+tap 540 1100
+wait 2
+els seek_bar_timeline
+fingerdrag 200 2160 800 2160
+els seek_bar_timeline
+id iv_volume
+wait 1
+shot $1-muted
+id iv_volume
+wait 1
+shot $1-unmuted
+id tv_use
+wait 3
+expect Select 4 photos
+tap 199 800
+tap 540 800
+wait 1
+expect 2 clips selected
+id mediaPickerStoryboardOK
+wait 2
+expect Select 4 photos
+tap 881 800
+tap 199 1100
+wait 1
+expect 4 clips selected
+id mediaPickerStoryboardOK
+wait 3
+expect 4/4
+shot $1-preview
+tap 793 837
+wait 1
+expect 3/4
+id reelCreatorPreviewAddCell
+wait 3
+expect 3 clips selected
+tap 540 1100
+wait 1
+expect 4 clips selected
+id mediaPickerStoryboardOK
+wait 3
+expect 4/4
+tap 793 837
+wait 1
+expect 3/4
+els reelCreatorPreviewGenerateButton
+shot $1-x
+texts

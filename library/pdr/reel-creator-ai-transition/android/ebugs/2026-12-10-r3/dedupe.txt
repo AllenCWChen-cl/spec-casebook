@@ -1,0 +1,44 @@
+# Dedupe — Reel Creator AI Transition Android R3 (17.0.0.2612081), 2026-12-10
+# Pool: PowerDirector Mobile for Android. `ecl_query.py dedupe upload/bodies.json` (2026-12-10: 167 candidates, 54 open on
+# 17.0.0; rerun 2026-12-11 with ISS-RCAT-15, dedupe-query.txt: 191 candidates, every entry searched the same 191, 78 open on
+# 17.0.0, each read against every entry) plus `ecl_query.py bugs --text` for "paywall", "credit page", "not enough credits",
+# "Insufficient credits", "Send Feedback", "Attach Screenshots" and, on 2026-12-11, "Reel Creator", "Cinematic Reel",
+# "AI Transition", "Selfie Shake", "processing time", "Performance", "minutes", "generation time", "takes too long", "average".
+#
+# Same-OS tickets — left off the drafts and the review page (overlay rule 7): <code> TAB <what it covers> TAB <case IDs>
+DRA262612P0081	Launcher tile / AI Magic card still 「Cinematic Reel Creator」 (NewCreated)	TC-001, TC-082
+DRA262612P0118	Launcher Reel Creator tile has no 「NEW」 badge (NewCreated)	TC-001
+DRA262612P0092	Black page before the template preview cover (NeedCodeReview)	TC-013
+DRA262612P0091	Q-7 Fast timeline drag holds one frame (NeedCodeReview)	TC-017
+DRA262612P0082	Long description cut with 「…」, no 「More」 (NeedCodeReview)	TC-019, TC-020, TC-021, TC-125
+DRA262612P0083	No panel / counter / Next at 0 picks (NeedCodeReview)	TC-027, TC-033
+DRA262612P0090	Panel reads 「N clips selected」, no (n/max) (Assigned)	TC-028, TC-029, TC-033
+DRA262612P0105	Selection number 「1」, not 「01」 (Assigned, design check)	TC-028, TC-029
+DRA262612P0089	Q-11 No 「Unsupported File Format」 mask; conditions undefined (Assigned)	TC-034
+DRA262612P0111	Add Media grid shows no 「Unsupported File Format」 label on a refused file (Assigned)	TC-034
+DRA262612P0086	＋ cell removed at the maximum instead of faded (NeedCodeReview)	TC-044
+DRA262612P0093	New task card shows 「Retry」 before 「Processing…」 (NeedCodeReview)	TC-056
+DRA262612P0131	Selfie Shake shots skip photos and do not follow the media order (Assigned)	TC-058
+DRA262612P0130	Selfie Shake invents a person when photos contain no people (NewCreated, PM)	TC-058
+DRA262612P0094	Task card stuck at 「7 minutes left…」 and half progress (Assigned)	TC-062
+DRA262612P0096	Offline card never shows 「Retry」, stays 「Processing…」 after reconnecting (RDResolved on 2612041; reproduces on 2612081 in R3-e, 2026-12-11; information only, no comment)	TC-065
+DRA262611P0422	No 「Shorts」 in 「Share to」 (NeedCodeReview)	TC-072, TC-076
+DRA262612P0097	No 「IG Reels」 (and on 2612041 no 「Instagram」) in 「Share to」 (Assigned)	TC-072, TC-076
+DRA262612P0098	Back from Add Text / Edit Music lands on Recent Task (NewCreated)	TC-075
+DRA262612P0099	Send Feedback attaches no result screenshot (Assigned); the missing ＋ tile is ISS-RCAT-14	TC-079
+DRA262612P0088	Q-21 Reel Creator first-layer on Photo / PIP Photo toolbars, not under Effects (NewCreated)	TC-089, TC-092
+DRA262612P0137	Non-first template cards open frozen on the cover, no timeline (Assigned)	TC-012
+#
+# Rulings (closed NAB, read why: by design; no newer spec contradicts them) — not raised:
+# Q-10 DRA262612P0084 — No Recents / My Cloud: NAB 2026-12-08, My Cloud is iOS-only (TC-025, TC-027, TC-037).
+# Q-10 DRA262612P0085 — Stock tabs on photo templates: NAB 2026-12-08, Android Add Media is Local + 3rd party (TC-025, TC-027).
+# Q-19 DRA262612P0087 — Photos & Videos templates need 10 files: NAB 2026-12-08, spec changed to the template's own minimum.
+#
+# Candidates read and judged not duplicates:
+# ISS-RCAT-12 — DRA262612P0090 (panel wording), P0109 (tray duration font), P0103 (type buttons), P0083 (0-pick panel): other defects of the same panel.
+# ISS-RCAT-13 — DRA262612P0127 (My Credits font weight): layout; no ticket about the paywall shown to a Free account short of credits ("paywall": DRA262608-0099 closed, trial entry, 16.6.0).
+# ISS-RCAT-14 — DRA262612P0124 (「Attach Screenshots (Images)」 font size), P0099 (no auto screenshot, related, named on the card).
+# ISS-RCAT-15 — DRA262612P0094 (card estimate stands still: the card, not the server time), P0133 (template thumbnails blank 9–18 s),
+#   P0091 (preview drag lag), P0130 / P0131 (Selfie Shake content, shared phrase only); other features' processing-time tickets
+#   (DRA262611P0084 AI Video Enhance ProposeNAB, DRA262610P0172 AI Mini Drama Close) are not this feature. No ticket on Reel
+#   Creator / AI Transition processing time: new entry.

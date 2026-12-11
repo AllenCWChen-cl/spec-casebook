@@ -72,7 +72,11 @@ if (want('rc-photo-9000px')) {
 }
 if (want('rc-photo-heic')) {
   const f = join(OUT, 'rc-photo-heic.heic');
-  if (remake(f)) execFileSync('sips', ['-s', 'format', 'heic', join(OUT, 'rc-photo-01.jpg'), '--out', f], { stdio: 'ignore' });
+  // sips is macOS only; elsewhere (Windows, 2026-12-10) the HEIC is skipped and not pushed, and TC-038 says the phone has none.
+  if (remake(f)) {
+    try { execFileSync('sips', ['-s', 'format', 'heic', join(OUT, 'rc-photo-01.jpg'), '--out', f], { stdio: 'ignore' }); }
+    catch { console.warn('rc-photo-heic: no sips on this computer, HEIC skipped'); }
+  }
 }
 console.log(`made in ${OUT} (M = ${M} s)`);
 
@@ -83,7 +87,7 @@ if (serial) {
     ...VIDEOS.filter(x => want(x.name)).map(x => [`${x.name}.mp4`, '/sdcard/Movies/rc-opus/']),
     ...PHOTOS.filter(want).map(n => [`${n}.jpg`, '/sdcard/Pictures/rc-opus/']),
     ...(want('rc-photo-9000px') ? [['rc-photo-9000px.jpg', '/sdcard/Pictures/rc-opus/']] : []),
-    ...(want('rc-photo-heic') ? [['rc-photo-heic.heic', '/sdcard/Pictures/rc-opus/']] : []),
+    ...(want('rc-photo-heic') && existsSync(join(OUT, 'rc-photo-heic.heic')) ? [['rc-photo-heic.heic', '/sdcard/Pictures/rc-opus/']] : []),
   ];
   for (const [name, dest] of files) {
     adb('push', join(OUT, name), dest);

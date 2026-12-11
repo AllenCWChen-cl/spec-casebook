@@ -1,0 +1,70 @@
+{
+ "TC-020": {
+  "group": "upstream",
+  "note": "TC-019: a long description is cut with 「…」 and has no 「More」 to tap (DRA262612P0082)."
+ },
+ "TC-021": {
+  "group": "upstream",
+  "note": "TC-019: no 「More」, so a description cannot be expanded (DRA262612P0082)."
+ },
+ "TC-125": {
+  "group": "upstream",
+  "note": "TC-019: no 「More」, so the description cannot be expanded before Back (DRA262612P0082)."
+ },
+ "TC-041": {
+  "label": "Stage Home shows only Cinematic and Transitions (no range template)",
+  "note": "Every template on the Home is a fixed count (1, 3, 4 or 6 Photos), so no template has room above its minimum; R1 ran it on Paper Play (Photos & Videos), not on this Home."
+ },
+ "TC-038": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "No 「2-10 Photos」 template; none of the Cinematic or Transitions templates has a settings card (surveyed in R3-b)."
+ },
+ "TC-047": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "No template offers 「Language」; the Photos & Videos templates that had it in R1 are not on this Home."
+ },
+ "TC-048": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "No template on Stage offers 「Aspect Ratio」 (R1 and R3)."
+ },
+ "TC-051": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "No Language field to read in Traditional Chinese."
+ },
+ "TC-130": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "No Language menu to close with system Back."
+ },
+ "TC-131": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "No Aspect Ratio menu to close with system Back."
+ },
+ "TC-052": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "English + 9:16 cannot be set; the generic Generate checks ran on the stand-ins (TC-056, TC-062)."
+ },
+ "TC-053": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "English + 16:9 cannot be set."
+ },
+ "TC-054": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "Traditional Chinese + 9:16 cannot be set."
+ },
+ "TC-055": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "Traditional Chinese + 16:9 cannot be set."
+ },
+ "TC-057": {
+  "label": "No template with Language / Aspect Ratio on the Stage Home",
+  "note": "No 1-photo template shows Aspect Ratio, so 16:9 cannot be chosen (Micro Cinema generated at its fixed 9:16)."
+ },
+ "TC-060": {
+  "label": "Credit page not reached: a Free account short of credits gets the Pro paywall (TC-059, ISS-RCAT-13)",
+  "note": "The row buys a pack from the credit page; on this Free account 「Generate」 short of credits opens the Pro paywall instead, and Language 「Traditional Chinese」 / Aspect Ratio 「16:9」 cannot be set (no template with a settings card, TC-047 / TC-048). R3-e (2026-12-11) reran only the nine rows Blocked for credits, not this one. Retest on a template with Language and Aspect Ratio, from the credit page."
+ },
+ "TC-066": {
+  "group": "need:moderation",
+  "note": "Not run by policy: no photo the moderation refuses has been provided by RD."
+ }
+}

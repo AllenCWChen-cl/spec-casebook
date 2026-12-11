@@ -1,0 +1,17 @@
+{
+ "tr": "TR261208-0047",
+ "build": "2612081",
+ "trNote": "TR of the run's build (17.0.0.2612081, header checked 2026-12-10); not the R1 batch's TR261204-0027.",
+ "lede": "Second full run of Reel Creator AI Transition templates on 17.0.0.2612081, Samsung SM-A5360 (A53), Stage, Free account: 108 rows, after the R3-e credit reruns of 2026-12-11 62 Pass, 28 Fail, 18 Blocked. Most failures repeat open tickets (R1 batch DRA262612P0090 – P0099, Opus batch P0081 – P0089, design-check and exploration tickets P0105 – P0131, P0137, P0422) and stay in dedupe.txt; P0084 / P0085 were ruled NAB (Android Add Media is Local + 3rd party). TC-065 still fails on DRA262612P0096 (RDResolved): listed in dedupe.txt for information only, no comment. Three new defects for RD (one of them, ISS-RCAT-15, from R3-e), one decision for PM.",
+ "why": {
+  "ISS-RCAT-12": "RD: after ✕ in the bottom panel the removed photo's thumbnail stays; new on 2612081 (passed on 2612041).",
+  "ISS-RCAT-13": "PM decision, Type UX: the Design says credits short → Credit page; a Free account gets the Pro paywall (Pro accounts got the credit page in R1).",
+  "ISS-RCAT-14": "RD: Send Feedback has no ＋ tile any more (2612041 had one), so nothing can be attached; related to DRA262612P0099. Drop if judged the same defect.",
+  "ISS-RCAT-15": "RD: five Selfie Shake generations in a row averaged 5 min 28 s of processing (3:53–8:17), over the team's 5-minute GAI limit (KP-140); new from the R3-e rerun, no ticket in the pool."
+ },
+ "related": {
+  "ISS-RCAT-13": "R1 O-7 (Pro: credit page). Log shows checkFeatureCredit JsonSyntaxException (as DRA262612P0080) before REMAIN_NOT_ENOUGH.",
+  "ISS-RCAT-14": "DRA262612P0099 (no auto screenshot, Assigned); DRA262612P0124 (label font size).",
+  "ISS-RCAT-15": "R1 TC-080 averaged 4:07 on 2612041 (Snap & Sway); R3-c 2:57 / 3:30 on this template. DRA262612P0094 (card estimate stands still) is the card, not the server time. RD comment on DRA262611P0084 (vendor model time)."
+ }
+}
