@@ -74,7 +74,7 @@ async function waitFor(ping: (ms: number) => Promise<boolean>, seconds: number) 
  * Make sure the Appium server at `base` answers, starting it only when no server exists on that port.
  * `ping(ms)` is GET /status with that timeout, true when it answers. Returns 'running' or 'started'.
  */
-export async function ensureAppium(base: string, opts: { ping: (ms: number) => Promise<boolean>; log: string; env?: NodeJS.ProcessEnv; label?: string }): Promise<'running' | 'started'> {
+export async function ensureAppium(base: string, opts: { ping: (ms: number) => Promise<boolean>; log: string; env?: NodeJS.ProcessEnv; label?: string; args?: string[] }): Promise<'running' | 'started'> {
   const { ping, log } = opts;
   const label = opts.label ?? 'Appium';
   if (await ping(15_000)) return 'running';
@@ -110,7 +110,7 @@ export async function ensureAppium(base: string, opts: { ping: (ms: number) => P
     writeFileSync(fd, String(process.pid)); closeSync(fd);
     mkdirSync(join(log, '..'), { recursive: true });
     const out = openSync(log, 'a');
-    const args = ['--address', host, '--port', port, '--log-timestamp', '--local-timezone'];
+    const args = ['--address', host, '--port', port, ...(opts.args ?? []), '--log-timestamp', '--local-timezone'];
     const bin = WIN ? (process.env.ComSpec ?? 'cmd.exe') : (['/opt/homebrew/bin/appium', '/usr/local/bin/appium'].find(existsSync) ?? 'appium');
     const child = spawn(bin, WIN ? ['/d', '/s', '/c', 'appium', ...args] : args,
       { detached: true, windowsHide: true, stdio: ['ignore', out, out], env: opts.env ?? process.env });

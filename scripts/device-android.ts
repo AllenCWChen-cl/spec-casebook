@@ -138,7 +138,28 @@ const LIVE = join(runDir, 'logs', '.live'), LOGCAT_PID = join(LIVE, 'logcat.pid'
 const UIA_GONE = /socket hang up|ECONNREFUSED|ECONNRESET|instrumentation process is not running|invalid session id|terminated or not started|Could not proxy command|UiAutomator2 server.*(not running|crashed)|A session is either terminated/i;
 logActivity(runDir, cmd, rest);
 
-const { call, sid, s, mobile, pointer } = webdriver(BASE, SID);
+const { call, sid, s, mobile: mobileRaw, pointer } = webdriver(BASE, SID);
+// Appium 1.x's UiAutomator2 driver (the Windows install, 1.22.3, 2026-10-31) lacks most `mobile:` commands used here;
+// on "Unknown mobile command" each falls back to W3C actions, the legacy keycode endpoint, setValue or adb.
+async function mobile(script: string, args: any = {}): Promise<any> {
+  try { return await mobileRaw(script, args); } catch (e) {
+    if (!/Unknown mobile command/i.test(String(e))) throw e;
+    switch (script) {
+      case 'clickGesture': return pointer([{ type: 'pointerMove', duration: 0, x: args.x, y: args.y }, { type: 'pointerDown', button: 0 },
+        { type: 'pause', duration: 60 }, { type: 'pointerUp', button: 0 }]);
+      case 'longClickGesture': return pointer([{ type: 'pointerMove', duration: 0, x: args.x, y: args.y }, { type: 'pointerDown', button: 0 },
+        { type: 'pause', duration: args.duration ?? 1500 }, { type: 'pointerUp', button: 0 }]);
+      case 'pressKey': return s('POST', '/appium/device/press_keycode', { keycode: args.keycode });
+      case 'type': { const a = (await s('GET', '/element/active')).value; const id = a.ELEMENT ?? a['element-6066-11e4-a52e-4f735466cecf'] ?? Object.values(a)[0];
+        return s('POST', `/element/${id}/value`, { text: args.text, value: [...args.text] }); }
+      case 'activateApp': return { value: sh(`monkey -p ${args.appId} -c android.intent.category.LAUNCHER 1`) };
+      case 'terminateApp': return { value: sh(`am force-stop ${args.appId}`) };
+      case 'queryAppState': { const pid = (() => { try { return sh(`pidof ${args.appId}`).trim(); } catch { return ''; } })();
+        if (!pid) return { value: 1 }; const f = sh('dumpsys window | grep -m1 mCurrentFocus'); return { value: f.includes(args.appId) ? 4 : 3 }; }
+    }
+    throw e;
+  }
+}
 
 // adb on the run's phone. `serial()` is the stored one, else SPEC_AGENT_V2_SERIAL, else the only device adb lists.
 function serial(): string {
@@ -216,7 +237,8 @@ function ensurePhone(sn?: string) {
 async function ensureServer() {
   const port = new URL(BASE).port || '4724';
   const sep = process.platform === 'win32' ? ';' : ':';
-  await ensureAppium(BASE, { label: 'Appium (Android)',
+  // --base-path / keeps Appium 1.x (default /wd/hub; a Windows install is 1.22.3, 2026-10-31) on Appium 2's URLs.
+  await ensureAppium(BASE, { label: 'Appium (Android)', args: process.platform === 'win32' ? ['--base-path', '/'] : [],
     ping: ms => call('GET', '/status', undefined, ms).then(() => true, () => false),
     log: join(HOME, 'Library/Logs', `appium-android-${port}.log`),
     env: { ...process.env, ANDROID_HOME, ANDROID_SDK_ROOT: ANDROID_HOME, JAVA_HOME, PATH: `${join(ANDROID_HOME, 'platform-tools')}${sep}${join(JAVA_HOME, 'bin')}${sep}${process.env.PATH}` } });
@@ -250,7 +272,10 @@ function parse(xml: string): El[] {
     sibs.forEach((c, i) => { if (sibs.some((d, j) => j !== i && order(d, j) > order(c, i) && covers(d, c) && labelled(d))) hide(c); });
     sibs.forEach(c => walk(c.kids));
   };
-  walk(roots);
+  // An older UiAutomator2 server (4.27.0 under Appium 1.22.3, A53 2026-12-10) writes no drawing-order, and there the
+  // child order is not the drawing order (Reel Creator's template preview is the first child of fragment_container,
+  // drawn over the Home after it), so nothing is hidden: every displayed page is listed, as in `source`.
+  if (out.some(e => e.a['drawing-order'] !== undefined)) walk(roots);
   return out;
 }
 const shown = (e: El) => !e.hidden && e.a.displayed !== 'false' && e.w > 0 && e.h > 0;
@@ -346,7 +371,7 @@ async function elementByIdOrText(name: string) {
   throw new Error(`no element with resource-id, text or content-desc "${name}"`);
 }
 // dumpsys prints userId= up to Android 13, appId= from 14 (the Samsung A53 on 15)
-function uid() { const m = /(?:userId|appId)=(\d+)/.exec(sh(`dumpsys package ${PKG} 2>/dev/null | grep -m1 -E 'userId=|appId='`)); if (!m) throw new Error(`${PKG} is not installed`); return m[1]; }
+function uid() { const m = /(?:userId|appId)=(\d+)/.exec(sh(`dumpsys package ${PKG} 2>/dev/null | grep -m1 -E "userId=|appId="`)); if (!m) throw new Error(`${PKG} is not installed`); return m[1]; }
 // The pid file can outlive its capture (and its pid be reused): it counts only while that pid is one of our captures.
 const logcatRunning = () => { if (!existsSync(LOGCAT_PID)) return 0; const pid = +readFileSync(LOGCAT_PID, 'utf8'); return phoneCaptures().some(c => c.pid === pid) ? pid : 0; };
 // Every capture startLogcat spawned for this phone, whichever run folder it writes to: the adb command line is ours
@@ -410,6 +435,9 @@ switch (cmd) {
       'appium:disableWindowAnimation': false };
     const r = await call('POST', '/session', { capabilities: { alwaysMatch: caps } }, 600_000);
     writeFileSync(SID, r.value.sessionId); writeFileSync(SERIAL_FILE, sn); writeFileSync(UIA_FILE, new Date().toISOString());
+    // A finder on a screen that never idles (a looping preview or paywall video) waited without end for the UI to idle
+    // (A53, UiAutomator2 4.27.0, 2026-12-10: `id iv_back` on the Reel Creator preview, `lbl [AID]IAP_Back` on the paywall).
+    await call('POST', `/session/${r.value.sessionId}/appium/settings`, { settings: { waitForIdleTimeout: 100 } }).catch(() => {});
     console.log('session', r.value.sessionId, 'on', sn);
     break;
   }

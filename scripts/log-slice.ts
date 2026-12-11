@@ -16,7 +16,8 @@ const [runDir, pullDir, ...only] = process.argv.slice(2);
 if (!runDir || !pullDir) { console.error('Usage: node scripts/log-slice.ts <run dir> <pull dir> [ID ...]'); process.exit(2); }
 const walk = (d: string): string[] => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const { logs } = configForRunDir(runDir);
-const files = walk(pullDir).filter(f => logs.files.test(f));
+// feature.json patterns are written with '/' separators; on Windows join() gives '\'
+const files = walk(pullDir).filter(f => logs.files.test(f.replace(/\\/g, '/')));
 if (!files.length) throw new Error(`No log files matching ${logs.files} under ${pullDir}`);
 
 type L = { t: number; file: string; text: string };
