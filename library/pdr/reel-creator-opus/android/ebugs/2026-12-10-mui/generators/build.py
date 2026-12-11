@@ -74,7 +74,7 @@ for kind, lst in (('T', T), ('B', B)):
         out.append(f'## {n}. {iid} — {title}  ·  Class: {cls}  ·  Severity: S3  ·  Owner: {owner}\n\n'
                    f'**Report step:** {rep}  ·  **Reproduce:** 1/1  ·  **Verified on:** 17.0.0.2612041\n\n'
                    f'> **QA note — not pasted into eBug.** {qa}\n\n'
-                   f'**Short Description:**\n\n```\nPDR-A 17.0.0 - [AIAgent][{tag}] Reel Creator: {short}\n```\n\n'
+                   f'**Short Description:**\n\n```\nPDR-A 17.0.0 - [AIAgent][{tag}] IAP page: {short.removeprefix('Pro page ')}\n```\n\n'
                    f'**Description:**\n\n```\nRepro Steps:\n{steps(tag, check)}\n\nResult:\n{body_res}\n{{{jpg}}}\n\n'
                    f'Expect Result:\n{body_exp}\n\nNote:\nDevice: Samsung SM-A5560 (Galaxy A55) / Android 17\n{mui}\n'
                    f'Spec Link: {PAY_LINK}\n<Claude Reviewed>\n```\n\n**Images:** `{NAME}_images/{folder}/`\n\n---\n')

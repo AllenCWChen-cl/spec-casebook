@@ -144,3 +144,11 @@ The 「PowerDirector Pro」 paywall's footer gives each link a third of the widt
 breaks mid-word (JPN 「プライバシー ポリシー」, DEU 「Nutzungsbedingung / en」, RUS, THA, NOR; short CHT / CHS / HEB / SVE / DAN
 links fit). Its badge and tile strings are translated word for word: '59% OFF' becomes a switch's Off (NLD UIT, ESM
 DESACTIVADO, ARA إيقاف, VIT TẮT, TRK KAPALI, NOR AV). Walk it on Free below a tool's price (KF-005).
+
+## KP-243 Paywall eBugs name the feature 「IAP page」
+- kind: rule · platform: android · use: ebug · tags: ebug, paywall, iap, short-description · authority: team
+- source: user 2026-12-11 (chat, REQ-023 of pdr/reel-creator-opus; inbox I-185); given on Android bugs, iOS not stated
+
+An eBug about the 「PowerDirector Pro」 subscription paywall (the IAP page) names the feature 「IAP page」 in its Short
+Description, never the feature whose flow opened it (DRA262612P0167 – P0185 were retitled from 「Reel Creator: Pro page
+…」 to 「… IAP page: …」). This holds for every feature that reaches the paywall.

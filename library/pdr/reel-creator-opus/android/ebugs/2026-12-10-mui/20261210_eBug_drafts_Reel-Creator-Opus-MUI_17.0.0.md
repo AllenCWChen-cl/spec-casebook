@@ -6,6 +6,8 @@
 
 **Filed by:** ETHAN_HSU on 2026-12-11 (Creator read back on every ticket).
 
+**Renamed 2026-12-11 (user):** the feature in all 19 Short Descriptions is 「IAP page」, not 「Reel Creator: Pro page」, and OS Language is ticked 「24 Languages」 on each (web Edit form, read back).
+
 Rules: spec-agent-v2 `ebugs.md` step 1, `references/mui.md` §4 and the spec agent v2 overlay (one action per Repro step, a Spec Link with its URL on its own line and an image on every entry, no video). None is failure-related (no generation was started; the sliced logs hold no failure line of this feature and no crash), so no log excerpt is attached. There is no translation sheet (`mui.json` sheet null): the translations were judged by the run (`mui.md` §3).
 
 **Deduped against the sister feature first.** Reel Creator AI Transition and Reel Creator Opus share every Reel Creator screen and string, and the sister's MUI run (`library/pdr/reel-creator-ai-transition/android/ebugs/2026-12-10-mui/`, unfiled) already drafts them: the Home title clipping (ISS-RCAT-12), the PLK template name (ISS-RCAT-13), the 18 untranslated `reel_creator_*` strings and the stale What is Reel Creator? body (ISS-RCAT-14), the Send Feedback markup (ISS-RCAT-15) and white asterisks (ISS-RCAT-16), and the per-language translation bugs (ISS-RCAT-17 – ISS-RCAT-35). This run saw the same strings on the same screens, so none is drafted again (`dedupe.txt` names the sister draft for each); file those once, from the sister batch.
@@ -25,7 +27,7 @@ Legend — Class: Functional / UI / UX · Severity: S1 critical and blocking onl
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][CHS] Reel Creator: Pro page badge 「熱門」 is traditional Chinese
+PDR-A 17.0.0 - [AIAgent][CHS] IAP page: badge 「熱門」 is traditional Chinese
 ```
 
 **Description:**
@@ -72,7 +74,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][DEU] Reel Creator: Pro page subtitle 「Unbegrenze Assets」
+PDR-A 17.0.0 - [AIAgent][DEU] IAP page: subtitle 「Unbegrenze Assets」
 ```
 
 **Description:**
@@ -119,7 +121,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][ITA] Reel Creator: Pro page subtitle article and capitals
+PDR-A 17.0.0 - [AIAgent][ITA] IAP page: subtitle article and capitals
 ```
 
 **Description:**
@@ -166,7 +168,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][NLD] Reel Creator: Pro page badge 「59% UIT」
+PDR-A 17.0.0 - [AIAgent][NLD] IAP page: badge 「59% UIT」
 ```
 
 **Description:**
@@ -213,7 +215,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][HIN] Reel Creator: Pro page subtitle 「असीमित गुण」
+PDR-A 17.0.0 - [AIAgent][HIN] IAP page: subtitle 「असीमित गुण」
 ```
 
 **Description:**
@@ -260,7 +262,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][ESM] Reel Creator: Pro page 「59% DESACTIVADO」 and 「Video Mejorar」
+PDR-A 17.0.0 - [AIAgent][ESM] IAP page: 「59% DESACTIVADO」 and 「Video Mejorar」
 ```
 
 **Description:**
@@ -307,7 +309,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][ARA] Reel Creator: Pro page badge 「59% إيقاف」
+PDR-A 17.0.0 - [AIAgent][ARA] IAP page: badge 「59% إيقاف」
 ```
 
 **Description:**
@@ -354,7 +356,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][VIT] Reel Creator: Pro page 「59% TẮT」 and three tiles
+PDR-A 17.0.0 - [AIAgent][VIT] IAP page: 「59% TẮT」 and three tiles
 ```
 
 **Description:**
@@ -401,7 +403,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][PLK] Reel Creator: Pro page benefit tiles grammar
+PDR-A 17.0.0 - [AIAgent][PLK] IAP page: benefit tiles grammar
 ```
 
 **Description:**
@@ -448,7 +450,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][TRK] Reel Creator: Pro page 「59% KAPALI」 and 「Video İyileştir」
+PDR-A 17.0.0 - [AIAgent][TRK] IAP page: 「59% KAPALI」 and 「Video İyileştir」
 ```
 
 **Description:**
@@ -495,7 +497,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][SVE] Reel Creator: Pro page subtitle case and 「Video förbättra」
+PDR-A 17.0.0 - [AIAgent][SVE] IAP page: subtitle case and 「Video förbättra」
 ```
 
 **Description:**
@@ -542,7 +544,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][DAN] Reel Creator: Pro page tiles 「Ingen Vandmærke」, 「Video forbedring」
+PDR-A 17.0.0 - [AIAgent][DAN] IAP page: tiles 「Ingen Vandmærke」, 「Video forbedring」
 ```
 
 **Description:**
@@ -589,7 +591,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][NOR] Reel Creator: Pro page badge 「59% AV」 and 「Video forbedre」
+PDR-A 17.0.0 - [AIAgent][NOR] IAP page: badge 「59% AV」 and 「Video forbedre」
 ```
 
 **Description:**
@@ -636,7 +638,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][UKR] Reel Creator: Pro page tiles 「100 Місячні кредити」, 「Покращення Відео」
+PDR-A 17.0.0 - [AIAgent][UKR] IAP page: tiles 「100 Місячні кредити」, 「Покращення Відео」
 ```
 
 **Description:**
@@ -683,7 +685,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][JPN] Reel Creator: Pro page footer link 「プライバシー ポリシー」 breaks mid-word
+PDR-A 17.0.0 - [AIAgent][JPN] IAP page: footer link 「プライバシー ポリシー」 breaks mid-word
 ```
 
 **Description:**
@@ -730,7 +732,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][DEU] Reel Creator: Pro page footer link 「Nutzungsbedingungen」 breaks mid-word
+PDR-A 17.0.0 - [AIAgent][DEU] IAP page: footer link 「Nutzungsbedingungen」 breaks mid-word
 ```
 
 **Description:**
@@ -777,7 +779,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][RUS] Reel Creator: Pro page footer link 「Политика конфиденциальности」 breaks mid-word
+PDR-A 17.0.0 - [AIAgent][RUS] IAP page: footer link 「Политика конфиденциальности」 breaks mid-word
 ```
 
 **Description:**
@@ -824,7 +826,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][THA] Reel Creator: Pro page footer links break mid-word
+PDR-A 17.0.0 - [AIAgent][THA] IAP page: footer links break mid-word
 ```
 
 **Description:**
@@ -871,7 +873,7 @@ https://www.figma.com/design/w2cTi3WTU9vGDE3laY1H1t/Reel-Creator?node-id=1427-46
 **Short Description:**
 
 ```
-PDR-A 17.0.0 - [AIAgent][NOR] Reel Creator: Pro page footer link 「Personvernerklæring」 breaks mid-word
+PDR-A 17.0.0 - [AIAgent][NOR] IAP page: footer link 「Personvernerklæring」 breaks mid-word
 ```
 
 **Description:**

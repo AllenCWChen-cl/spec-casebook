@@ -28,3 +28,5 @@ TRCode: TR261204-0027 (17.0.0.2612041, header re-read 2026-12-11)
 | F-17 | ISS-RCO-34 | 3 | RD | UI | file | PDR-A 17.0.0 - [AIAgent][RUS] Reel Creator: Pro page footer link 「Политика конфиденциальности」 breaks mid-word |  |
 | F-18 | ISS-RCO-35 | 3 | RD | UI | file | PDR-A 17.0.0 - [AIAgent][THA] Reel Creator: Pro page footer links break mid-word |  |
 | F-19 | ISS-RCO-36 | 3 | RD | UI | file | PDR-A 17.0.0 - [AIAgent][NOR] Reel Creator: Pro page footer link 「Personvernerklæring」 breaks mid-word |  |
+
+**Renamed 2026-12-11 (user):** the feature in all 19 Short Descriptions is 「IAP page」, not 「Reel Creator: Pro page」, and OS Language is ticked 「24 Languages」 on each (web Edit form, read back).
