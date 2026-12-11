@@ -55,6 +55,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   (`run.md`; header of `plan-page.ts`).
 - **Parallel phones: investigate only.** An open idea in `INVESTIGATE.md`; do not build multi-device support without
   asking.
+- **Nothing left running after a run (2026-12-11).** The run's last log pull stops the live capture (Android
+  `pull-logs <segment> --end`), a segment stops every wait and background command it started before replying, and
+  the orchestrator stops a finished segment subagent still listed (`run.md` › *Keep going without asking*,
+  `run-android.md` › *Logs*).
 - **To do after every test on a device (2026-12-10).** The last step of every run on a phone or computer (a full
   run, a recheck, an MUI run, a design check's captures, a TR's bug verification), finished, stopped or blocked, is
   the `whats-next` refresh of that product and platform's 「To do」 summary (`run.md` › *Knowledge during a run*,

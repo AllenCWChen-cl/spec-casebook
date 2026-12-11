@@ -135,3 +135,12 @@ bought. So whether it blocks depends on the build: try the CTA once before marki
 After a fresh install or `pm clear`, the first 「Restore Purchase」 › OK opens Google's 「Get a list of Google accounts
 on the device」 permission; after Allow the app shows no result (log: GoogleAuthUtil `NEED_PERMISSION`). Only a second
 tap gives the result (「Your current Google Play Store account has no purchases.」). Tap it twice before judging.
+
+## KP-241 The Pro paywall's footer and badges in other languages
+- kind: risk · platform: android · use: run, ebug · tags: mui, paywall, iap, footer, line-break
+- source: Reel Creator Opus Android run 2026-12-10-mui O-1 (TC-102, TC-105, TC-108, TC-112, TC-124; ISS-RCO-18 – 36; inbox I-184) · verified: 17.0.0 build 2612041 (2026-12-10)
+
+The 「PowerDirector Pro」 paywall's footer gives each link a third of the width and wraps by character, so a long link
+breaks mid-word (JPN 「プライバシー ポリシー」, DEU 「Nutzungsbedingung / en」, RUS, THA, NOR; short CHT / CHS / HEB / SVE / DAN
+links fit). Its badge and tile strings are translated word for word: '59% OFF' becomes a switch's Off (NLD UIT, ESM
+DESACTIVADO, ARA إيقاف, VIT TẮT, TRK KAPALI, NOR AV). Walk it on Free below a tool's price (KF-005).

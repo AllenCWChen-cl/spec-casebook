@@ -28,3 +28,4 @@
 {"at":"2026-12-10T05:39:42.799Z","fiveHourPct":56,"fiveHourResetsAt":"2026-12-10T05:40:00.000Z","weeklyPct":51,"weeklyResetsAt":"2026-12-12T15:00:00.000Z","proMultiplier":6.25,"note":"R3-d end / R3-e start (5-hour resets now)"}
 {"at":"2026-12-10T06:23:51.974Z","fiveHourPct":13,"fiveHourResetsAt":"2026-12-10T10:40:00.000Z","weeklyPct":53,"weeklyResetsAt":"2026-12-12T15:00:00.000Z","proMultiplier":6.25,"note":"R3-e end / R3-f start (5-hour window reset 05:40Z)"}
 {"at":"2026-12-10T06:43:04.624Z","fiveHourPct":33,"fiveHourResetsAt":"2026-12-10T10:40:00.000Z","weeklyPct":56,"weeklyResetsAt":"2026-12-12T15:00:00.000Z","proMultiplier":6.25,"note":"R3 run end (R3-f + wrap-up done; weekly 56 is the shared account, other sessions ran too)"}
+{"at":"2026-12-10T08:45:38.994Z","fiveHourPct":77,"fiveHourResetsAt":"2026-12-10T10:40:00.000Z","weeklyPct":64,"weeklyResetsAt":"2026-12-12T15:00:00.000Z","proMultiplier":6.25,"note":"MUI phase start"}

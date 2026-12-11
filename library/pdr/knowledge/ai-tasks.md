@@ -523,3 +523,11 @@ result page's 「Save Result」 / 「Add to Timeline」 are not in the accessibi
 Not on the AI Magic tab: reached from the editor's AI Magic menu, the Audio toolbar and the audio clip toolbar's first
 layer. It shows its intro (「Try it now」) on every editor entry; from an audio clip it opens on 「By Voice」 with that clip
 as the voice (Trim, Voice Changer). The 「+」 avatar upload first asks an age / rights consent.
+
+## KP-236 Reel Creator's below-minimum toast shows only on ✕
+- kind: fact · platform: android · use: run, ebug · tags: reel-creator, preview, toast, mui, recording
+- source: Reel Creator AI Transition Android run 2026-12-10-mui MUI-CHT-KOR (inbox I-173) · verified: 17.0.0 build 2612041 (2026-12-10)
+
+On Reel Creator's preview page, tapping ✕ on a photo that takes the count below the template's minimum shows the
+toast 「At least N photos are required.」 (English in every language); a tap on the greyed 「Generate」 below the minimum
+shows no toast. A screenshot after the tap misses it: record the tap (record start / tap ✕ / record stop, KP-188).

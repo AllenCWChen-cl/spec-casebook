@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-10T07:32:21.388Z",
+  "written_at": "2026-12-11T01:33:48.336Z",
   "by": "Claude",
-  "fingerprint": "74f1ced9dba8debc",
+  "fingerprint": "7e7d490d6a35b621",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "android",
-    "today": "2026-12-10",
+    "today": "2026-12-11",
     "versions": [
       {
         "version": "17.0.0",
         "gm": "2026-12-16",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 6,
+        "days_to_gm": 5,
         "uncovered_items": [
           "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
         ],
@@ -41,14 +41,14 @@
               "open": 7
             },
             "design_bugs": {
-              "filed": 25,
-              "open": 25
+              "filed": 26,
+              "open": 26
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "filed": 23,
+              "open": 23
             },
-            "mui": "due",
+            "mui": "run",
             "design": {
               "screens": 34,
               "differs": 28,
@@ -95,10 +95,10 @@
               "open": 28
             },
             "mui_bugs": {
-              "filed": 0,
-              "open": 0
+              "filed": 19,
+              "open": 19
             },
-            "mui": "due",
+            "mui": "run",
             "design": {
               "screens": 29,
               "differs": 24,
@@ -435,25 +435,53 @@
   ],
   "agentic": {
     "headline": {
-      "en": "17.0.0 goes GM on 2026-12-16. The third full run of Reel Creator Opus5.5 finished on 12-10: 55 Pass, 12 Fail, 45 Blocked. Every failure repeats an open eBug or one of the second run's two drafts, which still wait to be filed. 41 of the blocked cases need a Photos & Videos template, and Stage has listed none since 12-09 18:48. The MUI test has not run on either Reel Creator table, and the Report AI Issue roadmap item still has no table.",
-      "zh": "17.0.0 將於 2026-12-16 GM。Reel Creator Opus5.5 的第三次完整執行已於 12-10 完成：55 個通過、12 個失敗、45 個受阻。每個失敗都是已開立且未結的 eBug，或第二次執行的兩張草稿之一，這兩張草稿仍待開立。受阻案例中有 41 個需要 Photos & Videos 範本，而 Stage 自 12-09 18:48 起就沒有任何這類範本。兩個 Reel Creator 表格都還沒做 MUI 測試，路線圖上的 Report AI Issue 項目也仍沒有表格。"
+      "en": "17.0.0 goes GM on 2026-12-16. The MUI eBugs of both Reel Creator tables were filed on 12-11 (43 tickets: Home section titles cut in every language, Reel Creator's strings untranslated in all 26 languages, and per-language wording on Reel Creator and the 「PowerDirector Pro」 page); each still needs its OS Language set on the web form, and 9 translation doubts on AI Transition are undecided. Opus5.5's two drafts from its second run are still unfiled, Stage still lists no Photos & Videos template (blocking 41 Opus5.5 cases), and the Report AI Issue roadmap item has no table.",
+      "zh": "17.0.0 將於 2026-12-16 GM。兩個 Reel Creator 表格的 MUI eBug 已於 12-11 開立（共 43 張：首頁區段標題在每種語言都被切掉、Reel Creator 字串在 26 種語言都沒翻譯，以及 Reel Creator 與「PowerDirector Pro」頁的各語言用詞問題）；每張都還要在網頁表單補填 OS Language，AI Transition 另有 9 個翻譯疑點尚未決定。Opus5.5 第二次執行的兩張草稿仍未開立，Stage 仍沒有 Photos & Videos 範本（讓 Opus5.5 有 41 個案例受阻），路線圖上的 Report AI Issue 項目也還沒有表格。"
     },
     "versions": [
       {
         "version": "17.0.0",
         "status": {
-          "en": "Reel Creator Opus5.5 has now had three full runs on the same build; the third (12-10) found nothing new to draft. Its 12 failures are on open eBugs (the old 「Cinematic Reel Creator」 name, no 「More」 on cut descriptions, a still frame while dragging the preview timeline, the result page's share targets, Back paths, Send Feedback and offline Retry, Reel Creator's place in the editor) or on the unfiled draft about a Free account with too few credits getting the Pro page. Its 45 blocked cases come down mostly to the missing Photos & Videos templates on Stage, plus the missing 「More」; one question (the ◆70 charge of a Photos & Videos reel) waits on those templates. AI Transition is unchanged: no open questions, 10 blocked cases mostly behind the missing Aspect Ratio template or the missing 「More」 (filed). The design check of 12-07 is finished and filed for both.",
-          "zh": "Reel Creator Opus5.5 已在同一個 build 上完成三次完整執行，12-10 的第三次沒有發現需要新起草的問題。12 個失敗都對應到未結 eBug（仍顯示舊名稱「Cinematic Reel Creator」、截斷說明沒有「More」、拖曳預覽時間軸時只顯示一張靜止畫面、結果頁的分享目標、返回路徑、Send Feedback 與離線 Retry、Reel Creator 在編輯器中的位置），或尚未開立的草稿（免費帳號點數不足時開啟 Pro 頁）。45 個受阻案例主要是因為 Stage 沒有 Photos & Videos 範本，另有截斷說明缺少「More」；一個待確認問題（Photos & Videos Reel 的 ◆70 扣點）也要等這類範本。AI Transition 沒有變化：沒有待確認問題，10 個受阻案例大多是因為沒有可選長寬比的範本，或缺少「More」（已開 eBug）。兩個表格 12-07 的設計比對都已完成並開立 eBug。"
+          "en": "The 12-10 MUI test of both Reel Creator tables failed every row, and its findings were filed on 12-11 on the 17.0.0 TR: 24 eBugs for AI Transition (they cover Opus5.5's Reel Creator screens too: Home titles cut at the bottom in every language for RD; untranslated Reel Creator strings and Send Feedback markup and wording for PC-Doc) and 19 for Opus5.5 (the 「PowerDirector Pro」 page: badge and tile wording in 14 languages, footer links breaking mid-word in five). Their OS Language is not set yet, and 9 translation doubts on the AI Transition review page were left undecided and not filed. Opus5.5's third full run (12-10) left 12 failures and 45 blocked cases, mostly behind the missing Photos & Videos templates on Stage; its two drafts from the second run and one question (the ◆70 charge) still wait. AI Transition's full run is unchanged: 10 blocked cases behind the missing Aspect Ratio templ",
+          "zh": "兩個 Reel Creator 表格 12-10 的 MUI 測試所有列都失敗，結果已於 12-11 在 17.0.0 的 TR 開立：AI Transition 24 張（也涵蓋 Opus5.5 的 Reel Creator 畫面：首頁標題在每種語言底部被切掉，給 RD；Reel Creator 字串未翻譯、Send Feedback 的標記與用詞，給 PC-Doc），Opus5.5 19 張（「PowerDirector Pro」頁：14 種語言的標籤與功能項目用詞、五種語言的頁尾連結在單字中間斷行）。這些 eBug 的 OS Language 還沒設定，AI Transition 審閱頁上的 9 個翻譯疑點也尚未決定、沒有開立。Opus5.5 12-10 的第三次完整執行留下 12 個失敗與 45 個受阻案例，主要因為 Stage 缺少 Photos & Videos 範本；第二次執行的兩張草稿與一個待確認問題（◆70 扣點）仍在等待。AI Transition 的完整執行沒有變化：10 個受阻案例是因為沒有可選長寬比的範本，或缺少「More」（已開 eBug）。"
         },
         "next": [
+          {
+            "do": {
+              "en": "Set the OS Language on the 43 Reel Creator MUI eBugs filed on 12-11 (24 for AI Transition, 19 for Opus5.5)",
+              "zh": "為 12-11 開立的 43 張 Reel Creator MUI eBug（AI Transition 24 張、Opus5.5 19 張）補填 OS Language"
+            },
+            "why": {
+              "en": "They were filed over the API, which cannot set that field, so it is done on each ticket's web form; the language is in each title's tag. RD and PC-Doc need it to route the translation fixes before the 12-16 GM.",
+              "zh": "這些 eBug 是透過 API 開立，API 無法設定這個欄位，必須在每張單的網頁表單上填寫；語言就在單據標題的標籤中。RD 與 PC-Doc 需要它才能在 12-16 GM 前分派翻譯修正。"
+            },
+            "who": "QA",
+            "when": "now",
+            "feature": "pdr/reel-creator-ai-transition",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Decide the 9 translation doubts left on the MUI review page of Reel Creator AI Transition",
+              "zh": "決定 Reel Creator AI Transition MUI 審閱頁上剩下的 9 個翻譯疑點"
+            },
+            "why": {
+              "en": "They were not filed with the 24 eBugs. Any you judge wrong becomes one more eBug, and translations need time before the 12-16 GM.",
+              "zh": "它們沒有隨那 24 張 eBug 一起開立。判定有錯的就要再開 eBug，而翻譯修正需要時間，必須趕在 12-16 GM 前。"
+            },
+            "who": "QA",
+            "when": "now",
+            "feature": "pdr/reel-creator-ai-transition",
+            "link": "results"
+          },
           {
             "do": {
               "en": "Review and file the two eBug drafts of Reel Creator Opus5.5 that wait since its second full run",
               "zh": "審閱並開立 Reel Creator Opus5.5 自第二次完整執行起就在等待的兩張 eBug 草稿"
             },
             "why": {
-              "en": "The third run reproduced both and drafted nothing new, so these two are all that is left to file. One goes to PM: a Free account with too few credits gets the 「PowerDirector Pro」 page instead of the credit page. One goes to RD or the template owner: the Stage server lists no Photos & Videos template.",
-              "zh": "第三次執行兩者都重現了，且沒有新的草稿，所以只剩這兩張要開立。一張給 PM：免費帳號點數不足時會開啟「PowerDirector Pro」頁，而不是點數頁。一張給 RD 或範本負責人：Stage 伺服器沒有任何 Photos & Videos 範本。"
+              "en": "Every later run reproduced both. One goes to PM: a Free account with too few credits gets the 「PowerDirector Pro」 page instead of the credit page (the MUI walks saw the same in every language). One goes to RD or the template owner: the Stage server lists no Photos & Videos template.",
+              "zh": "之後每次執行都重現了這兩個問題。一張給 PM：免費帳號點數不足時會開啟「PowerDirector Pro」頁，而不是點數頁（MUI 測試在每種語言都看到同樣情形）。一張給 RD 或範本負責人：Stage 伺服器沒有任何 Photos & Videos 範本。"
             },
             "who": "QA",
             "when": "now",
@@ -466,8 +494,8 @@
               "zh": "讓 Stage 伺服器的 Reel Creator 重新提供 Photos & Videos 範本"
             },
             "why": {
-              "en": "Since 12-09 18:48 Reel Creator Home on Stage shows only 「Cinematic」 and 「Transitions」, still so at every check of the third run on 12-10 (last 14:25). 41 Opus5.5 cases (the template label, clips, file and video limits, Language and Aspect Ratio, timed generations), the ◆70 charge question and the recheck of the first run's Generate failure (eBug DRA262612P0080) cannot run without them.",
-              "zh": "自 12-09 18:48 起，Stage 上的 Reel Creator 首頁只剩「Cinematic」與「Transitions」，12-10 第三次執行的每次檢查（最後一次 14:25）都是如此。Opus5.5 有 41 個案例（範本標籤、影片片段、檔案數與影片長度限制、語言與長寬比、生成計時）、◆70 扣點的待確認問題，以及第一次執行的 Generate 失敗複測（eBug DRA262612P0080），沒有這些範本都無法執行。"
+              "en": "Since 12-09 18:48 Reel Creator Home on Stage shows only 「Cinematic」 and 「Transitions」, still so at every MUI walk on 12-10. 41 Opus5.5 cases (the template label, clips, file and video limits, Language and Aspect Ratio, timed generations), the ◆70 charge question, the recheck of the first run's Generate failure (eBug DRA262612P0080) and the MUI check of the Photos & Videos screens cannot run without them.",
+              "zh": "自 12-09 18:48 起，Stage 上的 Reel Creator 首頁只剩「Cinematic」與「Transitions」，12-10 每一次 MUI 測試時仍是如此。Opus5.5 有 41 個案例（範本標籤、影片片段、檔案數與影片長度限制、語言與長寬比、生成計時）、◆70 扣點的待確認問題、第一次執行的 Generate 失敗複測（eBug DRA262612P0080），以及 Photos & Videos 畫面的 MUI 檢查，沒有這些範本都無法執行。"
             },
             "who": "PM",
             "when": "now",
@@ -506,8 +534,8 @@
               "zh": "在 Stage 伺服器為 Reel Creator AI Transition 加入一個可選長寬比的範本"
             },
             "why": {
-              "en": "No template on Stage shows an Aspect Ratio row, so the Aspect Ratio cases of AI Transition stay blocked and the design check could not capture that menu either.",
-              "zh": "Stage 上沒有任何範本顯示長寬比選項，AI Transition 的長寬比案例因此一直受阻，設計比對也擷取不到該選單。"
+              "en": "No template on Stage shows an Aspect Ratio row, so the Aspect Ratio cases of AI Transition stay blocked, and neither the design check nor the MUI walks could capture that menu.",
+              "zh": "Stage 上沒有任何範本顯示長寬比選項，AI Transition 的長寬比案例因此一直受阻，設計比對與 MUI 測試也都擷取不到該選單。"
             },
             "who": "PM",
             "when": "now",
@@ -526,21 +554,6 @@
             "who": "Agent",
             "when": "now",
             "feature": "pdr/reel-creator-ai-transition",
-            "link": "cases"
-          },
-          {
-            "do": {
-              "en": "Run the MUI test on both Reel Creator tables",
-              "zh": "對兩個 Reel Creator 表格執行 MUI 測試"
-            },
-            "why": {
-              "en": "Languages are set for both features and no MUI run exists yet; it has to be done before GM. It runs only on request, so say which build to use.",
-              "zh": "兩個功能都已設定語言，但還沒有任何 MUI 執行，須在 GM 前完成。MUI 只在提出要求時才執行，請指定要用的 build。"
-            },
-            "who": "QA",
-            "when": "plan",
-            "by": "2026-12-15",
-            "feature": "pdr/reel-creator-opus",
             "link": "cases"
           },
           {
@@ -590,12 +603,12 @@
           },
           {
             "do": {
-              "en": "Repeat the design check of both Reel Creator tables on the build that carries the Design fixes",
-              "zh": "拿到含設計修正的 build 後，為兩個 Reel Creator 表格重做設計比對"
+              "en": "Repeat the design check and the MUI walks of both Reel Creator tables on the build that carries the fixes",
+              "zh": "拿到含修正的 build 後，為兩個 Reel Creator 表格重做設計比對與 MUI 測試"
             },
             "why": {
-              "en": "Waits on RD's fixes and a new build. The 12-07 check is complete and its eBugs are filed; a recheck shows which differences are gone, and the Opus5.5 screens after Generate can now be captured on a photo template.",
-              "zh": "要等 RD 修正與新的 build。12-07 的比對已完成，eBug 也已開立；重新比對可看出哪些差異已消失，而 Opus5.5 在 Generate 之後的畫面現在可用照片範本擷取。"
+              "en": "Waits on RD's fixes, the new translations and a new build. The 12-07 design check and the 12-10 MUI findings are filed. A recheck shows which differences, cut titles and wordings are gone, and the Opus5.5 screens after Generate can now be captured on a photo template.",
+              "zh": "要等 RD 修正、新的翻譯與新的 build。12-07 的設計比對與 12-10 的 MUI 結果都已開立 eBug。重新檢查可看出哪些差異、被切掉的標題與用詞已修正，而 Opus5.5 在 Generate 之後的畫面現在可用照片範本擷取。"
             },
             "who": "Agent",
             "when": "plan",
@@ -609,7 +622,7 @@
   },
   "at": {
     "headline": {
-      "en": "SFT build #800 (launch SFT #336, 12-08) ran 7,610 tests: 3,450 passed, 372 failed and 3,788 were skipped. The four converted tables are 1,944 of those tests and only 109 passed: 23 failed and 1,812 were skipped behind an earlier failed step. The failures are setup or screen changes on the AT phone (a launcher shortcut or card not found, test videos missing, a timeline or template page that did not open), not product bugs, and none of the four tables has an open eBug. Both Reel Creator tables are now fully run and can be converted: AI Transition in full, Opus5.5 for the flows its 12-10 run reac",
+      "en": "SFT build #800 (launch SFT #336, 12-08) ran 7,610 tests: 3,450 passed, 372 failed and 3,788 were skipped. The four converted tables are 1,944 of those tests and only 109 passed: 23 failed and 1,812 were skipped behind an earlier failed step. The failures are setup or screen changes on the AT phone (a launcher shortcut or card not found, test videos missing, a timeline or template page that did not open), not product bugs, and none of the four tables has an open eBug. Both Reel Creator tables are fully run and can be converted: AI Transition in full, Opus5.5 for the flows its 12-10 run reached",
       "zh": "12-08 的 SFT build #800（launch SFT #336）共執行 7,610 個測試：3,450 個通過、372 個失敗、3,788 個略過。其中 1,944 個屬於四個已轉成 AT 的表格，只通過 109 個：23 個失敗，1,812 個因前面步驟失敗而被略過。這些失敗都是 AT 手機的環境或畫面變動（找不到 Launcher 捷徑或卡片、缺測試影片、時間軸或範本頁沒開啟），不是產品 bug，四個表格目前都沒有未結 eBug。兩個 Reel Creator 表格現在都已跑完、可以轉換：AI Transition 可完整轉換，Opus5.5 則先轉 12-10 執行在照片範本上走到的流程。"
     },
     "next": [

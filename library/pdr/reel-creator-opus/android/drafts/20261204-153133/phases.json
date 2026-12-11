@@ -1,7 +1,7 @@
 {
   "draft": "20261204-153133",
   "current": [
-    "R3"
+    "MUI"
   ],
   "needs": {
     "TC-071": [
@@ -946,6 +946,76 @@
             "TC-066",
             "TC-136",
             "TC-065"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MUI",
+      "name": "MUI: translations from the APK, then a truncation walk per language",
+      "note": "REQ-002; run asked 2026-12-10 (user: \"Run MUI phase\"). Its own phase, never in a full run (references/mui.md). The walks generate nothing: they reuse the tasks already in Recent Task. Doubtful translations go to mui-doubts.md. Languages grouped five or six per segment, as recent-task-model-info did.",
+      "segments": [
+        {
+          "id": "MUI-apk",
+          "name": "Translations from the APK (no phone)",
+          "cases": [
+            "TC-099"
+          ]
+        },
+        {
+          "id": "MUI-CHT-KOR",
+          "name": "Truncation walks CHT, CHS, JPN, ESP, KOR",
+          "cases": [
+            "TC-100",
+            "TC-101",
+            "TC-102",
+            "TC-103",
+            "TC-104"
+          ]
+        },
+        {
+          "id": "MUI-DEU-PTB",
+          "name": "Truncation walks DEU, FRA, ITA, RUS, PTB",
+          "cases": [
+            "TC-105",
+            "TC-106",
+            "TC-107",
+            "TC-108",
+            "TC-109"
+          ]
+        },
+        {
+          "id": "MUI-NLD-ESM",
+          "name": "Truncation walks NLD, IND, THA, MAY, HIN, ESM",
+          "cases": [
+            "TC-110",
+            "TC-111",
+            "TC-112",
+            "TC-113",
+            "TC-114",
+            "TC-115"
+          ]
+        },
+        {
+          "id": "MUI-ARA-FAR",
+          "name": "Truncation walks ARA, VIT, PLK, TRK, FAR",
+          "cases": [
+            "TC-116",
+            "TC-117",
+            "TC-118",
+            "TC-119",
+            "TC-120"
+          ]
+        },
+        {
+          "id": "MUI-HEB-UKR",
+          "name": "Truncation walks HEB, SVE, DAN, NOR, UKR",
+          "cases": [
+            "TC-121",
+            "TC-122",
+            "TC-123",
+            "TC-124",
+            "TC-125"
           ]
         }
       ]

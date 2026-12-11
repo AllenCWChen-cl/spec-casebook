@@ -11,7 +11,7 @@ gone from every entry across relaunches, with no log line about it. Check the Ho
 
 ## KF-018 Too few credits on a Free account opens the Pro page
 - kind: fact · platform: android · use: analysis, run, ebug · tags: credits, paywall, free, generate
-- source: Reel Creator Opus Android run 2026-12-09-r2-full TC-064, TC-066, TC-136 (inbox I-129, I-148); run 2026-12-07-recheck-questions (I-067); Reel Creator Opus Android run 2026-12-10-r3-full TC-064, TC-136 · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-09-r2-full TC-064, TC-066, TC-136 (inbox I-129, I-148); run 2026-12-07-recheck-questions (I-067); Reel Creator Opus Android run 2026-12-10-r3-full TC-064, TC-136; Reel Creator Opus Android run 2026-12-10-mui (every walk) · verified: 17.0.0 build 2612041 (2026-12-10)
 - status: disputed: R-086 says the credit page; drafted to PM as ISS-RCO-15 (TC-064)
 
 On a Free account 「Generate」 below the price opens the full-screen 「PowerDirector Pro」 subscription page every time (no

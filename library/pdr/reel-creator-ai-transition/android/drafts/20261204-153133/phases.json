@@ -1,7 +1,7 @@
 {
  "draft": "20261204-153133",
  "current": [
-  "R1"
+  "MUI"
  ],
  "needs": {
   "TC-059": [
@@ -25,46 +25,6 @@
   "moderation": "no photo the moderation refuses has been provided by RD"
  },
  "phases": [
-  {
-   "id": "MUI",
-   "name": "MUI: app strings in every language (REQ-002)",
-   "note": "Run on request, never in a full run (mui.md).",
-   "segments": [
-    {
-     "id": "MUI-a",
-     "name": "MUI rows",
-     "cases": [
-      "TC-095",
-      "TC-096",
-      "TC-097",
-      "TC-098",
-      "TC-099",
-      "TC-100",
-      "TC-101",
-      "TC-102",
-      "TC-103",
-      "TC-104",
-      "TC-105",
-      "TC-106",
-      "TC-107",
-      "TC-108",
-      "TC-109",
-      "TC-110",
-      "TC-111",
-      "TC-112",
-      "TC-113",
-      "TC-114",
-      "TC-115",
-      "TC-116",
-      "TC-117",
-      "TC-118",
-      "TC-119",
-      "TC-120",
-      "TC-121"
-     ]
-    }
-   ]
-  },
   {
    "id": "R1",
    "name": "Round 1: full run of Android v1 on 17.0.0 (2612041), TR261204-0027, Samsung SM-A5360 (A53)",
@@ -315,6 +275,76 @@
       "TC-092",
       "TC-093",
       "TC-094"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MUI",
+   "name": "MUI: translations from the APK, then a truncation walk per language",
+   "note": "REQ-002; run asked 2026-12-10 (user: \"Run MUI phase\"). Its own phase, never in a full run (references/mui.md). The walks generate nothing: they reuse the tasks already in Recent Task. Doubtful translations go to mui-doubts.md. Languages grouped five or six per segment, as recent-task-model-info did.",
+   "segments": [
+    {
+     "id": "MUI-apk",
+     "name": "Translations from the APK (no phone)",
+     "cases": [
+      "TC-095"
+     ]
+    },
+    {
+     "id": "MUI-CHT-KOR",
+     "name": "Truncation walks CHT, CHS, JPN, ESP, KOR",
+     "cases": [
+      "TC-096",
+      "TC-097",
+      "TC-098",
+      "TC-099",
+      "TC-100"
+     ]
+    },
+    {
+     "id": "MUI-DEU-PTB",
+     "name": "Truncation walks DEU, FRA, ITA, RUS, PTB",
+     "cases": [
+      "TC-101",
+      "TC-102",
+      "TC-103",
+      "TC-104",
+      "TC-105"
+     ]
+    },
+    {
+     "id": "MUI-NLD-ESM",
+     "name": "Truncation walks NLD, IND, THA, MAY, HIN, ESM",
+     "cases": [
+      "TC-106",
+      "TC-107",
+      "TC-108",
+      "TC-109",
+      "TC-110",
+      "TC-111"
+     ]
+    },
+    {
+     "id": "MUI-ARA-FAR",
+     "name": "Truncation walks ARA, VIT, PLK, TRK, FAR",
+     "cases": [
+      "TC-112",
+      "TC-113",
+      "TC-114",
+      "TC-115",
+      "TC-116"
+     ]
+    },
+    {
+     "id": "MUI-HEB-UKR",
+     "name": "Truncation walks HEB, SVE, DAN, NOR, UKR",
+     "cases": [
+      "TC-117",
+      "TC-118",
+      "TC-119",
+      "TC-120",
+      "TC-121"
      ]
     }
    ]

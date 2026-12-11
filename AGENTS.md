@@ -57,7 +57,7 @@ them all):
 | Drafting, reviewing, deduping or filing an eBug, and any eBug step of a run wrap-up | `preferences/ebugs.md` (15 rules) |
 | Reading a spec, writing or changing a table or its drafts, MUI rows, and taking in domain knowledge | `preferences/analysis.md` (21 rules) |
 | Any Figma read, the control and arrow inventory, and the design check | `preferences/figma.md` (19 rules) |
-| Planning or running any segment on a phone, a recheck, or a phase wrap-up | `preferences/runs.md` (17 rules) |
+| Planning or running any segment on a phone, a recheck, or a phase wrap-up | `preferences/runs.md` (18 rules) |
 | Verifying bugs on a TR or writing a QA Report | `preferences/qa-reports.md` (8 rules) |
 | Making or changing any HTML page, the Dashboard, the To do summaries or the roadmap | `preferences/pages.md` (17 rules) |
 | Converting a table to AT or reading an AT repo | `preferences/at.md` (4 rules) |

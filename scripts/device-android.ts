@@ -71,9 +71,14 @@
 //   build                     installed app versionName / versionCode / last update time
 //   logcat start|stop|status  background capture of the app's logcat (main, system, crash buffers, app uid only) into
 //                             <run dir>/logs/.live/; the phone's ring buffer holds only ~1 MB, so start it at the
-//                             segment start or the early lines are gone by the pull
-//   pull-logs [SEGMENT]       into <run dir>/logs/<SEGMENT>-<YYYYMMDD-HHMMSS>/: the live logcat capture so far (rotated,
-//                             capture keeps running), a dump of the ring buffer, and the app's log files on shared
+//                             segment start or the early lines are gone by the pull. `start` first stops any capture
+//                             of this phone left running by an earlier run folder (2026-12-11: eight were found
+//                             writing for up to 6 days); `stop --all` stops every capture of this phone; `status`
+//                             also lists them
+//   pull-logs [SEGMENT] [--end]
+//                             into <run dir>/logs/<SEGMENT>-<YYYYMMDD-HHMMSS>/: the live logcat capture so far (rotated,
+//                             capture keeps running; with --end it is stopped instead: the run's last segment, a
+//                             phase wrap-up, a stop), a dump of the ring buffer, and the app's log files on shared
 //                             storage when it wrote any; prints a summary (failures, toasts, crash lines)
 //   wait SECONDS              sleep (keeps the session alive with a status call)
 //   waitfor "A|B" [--gone] [--bottom] [--fail "X|Y"] [--timeout S] [--every S]
@@ -342,7 +347,27 @@ async function elementByIdOrText(name: string) {
 }
 // dumpsys prints userId= up to Android 13, appId= from 14 (the Samsung A53 on 15)
 function uid() { const m = /(?:userId|appId)=(\d+)/.exec(sh(`dumpsys package ${PKG} 2>/dev/null | grep -m1 -E 'userId=|appId='`)); if (!m) throw new Error(`${PKG} is not installed`); return m[1]; }
-const logcatRunning = () => { if (!existsSync(LOGCAT_PID)) return 0; const pid = +readFileSync(LOGCAT_PID, 'utf8'); try { process.kill(pid, 0); return pid; } catch { return 0; } };
+// The pid file can outlive its capture (and its pid be reused): it counts only while that pid is one of our captures.
+const logcatRunning = () => { if (!existsSync(LOGCAT_PID)) return 0; const pid = +readFileSync(LOGCAT_PID, 'utf8'); return phoneCaptures().some(c => c.pid === pid) ? pid : 0; };
+// Every capture startLogcat spawned for this phone, whichever run folder it writes to: the adb command line is ours
+// alone (`-T 1 --uid=`), so a match is a capture this script started. Its file is read from lsof when it can be.
+function phoneCaptures(): { pid: number; file: string }[] {
+  const ps = execFileSync('ps', ['-axo', 'pid=,command='], { encoding: 'utf8' });
+  const sn = serial(); const out: { pid: number; file: string }[] = [];
+  for (const l of ps.split('\n')) {
+    const m = /^\s*(\d+)\s+(.*)$/.exec(l);
+    if (!m || !/\badb\b/.test(m[2]) || !m[2].includes(`-s ${sn} logcat -b main,system,crash -v threadtime,year -T 1 --uid=`)) continue;
+    let file = '';
+    try { file = /\s(\/\S+\.txt)\s*$/m.exec(execFileSync('lsof', ['-a', '-p', m[1], '-d', '1'], { encoding: 'utf8' }))?.[1] ?? ''; } catch {}
+    out.push({ pid: +m[1], file });
+  }
+  return out;
+}
+function stopCaptures(keep = 0) {
+  const stopped = phoneCaptures().filter(c => c.pid !== keep);
+  for (const c of stopped) { try { process.kill(c.pid); } catch {} if (c.file) try { unlinkSync(join(c.file, '..', 'logcat.pid')); } catch {} console.log(`stopped leftover capture pid ${c.pid}${c.file ? ` → ${c.file}` : ''}`); }
+  return stopped.length;
+}
 function startLogcat() {
   mkdirSync(LIVE, { recursive: true });
   const file = join(LIVE, `logcat-${stamp()}.txt`); const fd = openSync(file, 'a');
@@ -694,20 +719,36 @@ switch (cmd) {
   }
   case 'logcat': {
     const sub = rest[0] ?? 'status'; const pid = logcatRunning();
-    if (sub === 'status') { console.log(pid ? `running (pid ${pid}) → ${readFileSync(join(LIVE, 'current'), 'utf8')}` : 'not running'); break; }
-    if (sub === 'stop') { if (pid) { process.kill(pid); try { unlinkSync(LOGCAT_PID); } catch {} } console.log(pid ? `stopped (pid ${pid})` : 'not running'); break; }
-    if (sub === 'start') { if (pid) { console.log(`already running (pid ${pid})`); break; } console.log(`capturing → ${startLogcat()}`); break; }
+    if (sub === 'status') {
+      console.log(pid ? `running (pid ${pid}) → ${readFileSync(join(LIVE, 'current'), 'utf8')}` : 'not running');
+      const others = phoneCaptures().filter(c => c.pid !== pid);
+      for (const c of others) console.log(`  other capture of this phone: pid ${c.pid}${c.file ? ` → ${c.file}` : ''} (\`logcat stop --all\`)`);
+      break;
+    }
+    if (sub === 'stop') {
+      if (pid) { process.kill(pid); try { unlinkSync(LOGCAT_PID); } catch {} }
+      console.log(pid ? `stopped (pid ${pid})` : 'not running');
+      if (rest.includes('--all')) stopCaptures();
+      break;
+    }
+    if (sub === 'start') {
+      stopCaptures(pid);
+      if (pid) { console.log(`already running (pid ${pid})`); break; }
+      console.log(`capturing → ${startLogcat()}`); break;
+    }
     throw new Error('logcat start|stop|status');
   }
   case 'pull-logs': {
     // The live capture so far (rotated: a new capture file starts at once), the ring buffer (app uid, may overlap
     // the capture), and any log files the app wrote on shared storage.
-    const name = [rest[0], stamp()].filter(Boolean).join('-');
+    const end = rest.includes('--end'); const seg = rest.find(a => a !== '--end');
+    const name = [seg, stamp()].filter(Boolean).join('-');
     const dir = join(runDir, 'logs', name); mkdirSync(dir, { recursive: true });
     const pid = logcatRunning();
     if (pid) {
       const cur = readFileSync(join(LIVE, 'current'), 'utf8'); process.kill(pid); try { unlinkSync(LOGCAT_PID); } catch {}
-      await sleep(0.5); renameSync(cur, join(dir, 'logcat-live.txt')); startLogcat();
+      await sleep(0.5); renameSync(cur, join(dir, 'logcat-live.txt'));
+      if (end) console.log('live capture stopped (--end)'); else startLogcat();
     } else console.log('(no live logcat capture: run `logcat start` at the segment start; only the ring buffer is pulled)');
     writeFileSync(join(dir, 'logcat-buffer.txt'), adb(['logcat', '-d', '-b', 'main,system,crash', '-v', 'threadtime,year', `--uid=${uid()}`]));
     for (const remote of APP_LOG_DIRS) {

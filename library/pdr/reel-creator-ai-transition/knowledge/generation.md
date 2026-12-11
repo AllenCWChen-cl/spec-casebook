@@ -2,7 +2,7 @@
 
 ## KF-005 Short of credits on Free, Generate opens the Pro paywall
 - kind: fact · platform: android · use: analysis, run, ebug · tags: credits, paywall, tier, free
-- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-7 (R1-c, TC-059; which page is intended is not in the spec, for PM); Reel Creator Opus Android run 2026-12-07-recheck-questions O-1 (Travel Recap, 77 < 90; inbox I-067) · verified: 17.0.0 build 2612041 (2026-12-07)
+- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-7 (R1-c, TC-059; which page is intended is not in the spec, for PM); Reel Creator Opus Android run 2026-12-07-recheck-questions O-1 (Travel Recap, 77 < 90; inbox I-067); Reel Creator Opus Android run 2026-12-10-mui (Free, every Generate opened the paywall); Reel Creator AI Transition Android run 2026-12-10-mui (every Generate opened My Credits, tier not recorded) · verified: 17.0.0 build 2612041 (2026-12-10)
 
 With too few credits (41 < 54) 「Generate」 on a Free account opens the 「PowerDirector Pro」 subscription paywall; on Pro
 it opens the credit page (My Credits). The paywall's ‹ (`[AID]IAP_Back`) returns to the preview page with the picked

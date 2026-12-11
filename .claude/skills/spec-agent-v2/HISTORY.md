@@ -128,6 +128,14 @@ and request names were moved out of the skill files into this file and `library/
 | 2026-11-09 / 11-12 | Android: tier without a sign-in | User, `phd/swipe-collage` REQ-010, KP-131, KP-106 (PhotoDirector profile) |
 | 2026-10-27 | Android: Debug controls | Rechecked on PowerDirector 16.8.0 build 2610212 (PowerDirector profile) |
 
+- **Nothing left running at a run's end (2026-12-11).** After the Reel Creator AI Transition and Opus MUI runs
+  (Android, A55) the user found four Monitor waits and two walk subagents still listed 16 h after their replies, and
+  eight `adb logcat` captures still writing into finished run folders (the oldest 6 days, one into a folder already
+  in the Trash, two on the second phone from a Video Enhance verify run). Cause: `pull-logs` always restarted the
+  capture, no step stopped it, and each run folder kept its own pid file, so a new run never saw the old capture;
+  segment subagents armed waits and replied without stopping them. Fix: `pull-logs --end`, `logcat start` / `stop
+  --all` clear leftover captures of the phone, and the segment brief and phase wrap-up end with nothing running.
+
 ## references/ebugs.md, mui.md, formats.md, zh-copy.md
 
 | Date | Rule | What showed it |

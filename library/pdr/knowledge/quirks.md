@@ -240,3 +240,10 @@ Settings › General › VPN & Device Management with the passcode.
 (com.android.permissioncontroller `permission_allow_button` / `permission_allow_all_button`) are not found by id, and
 `lbl 允許` hits the message text: tap the button by position guarded with `--on permission_allow_button`. The prompts
 come in the phone's system language (zh-Hant on the QA phones) even after `launch --lang en-US`.
+
+## KP-235 `launch --lang` sets a per-app language on the A55
+- kind: quirk · platform: android · use: run · tags: mui, locale, device-android, automation
+- source: Reel Creator AI Transition Android run 2026-12-10-mui MUI-CHT-KOR (SM-A5560, Android 17; inbox I-174) · verified: 17.0.0 build 2612041 (2026-12-10)
+
+On the SM-A5560 `launch --lang <tag>` sets PowerDirector's per-app language, while `device-android.ts locale status`
+keeps printing the phone's system locale (zh-Hant-TW). Confirm the language on screen, not from the status line.

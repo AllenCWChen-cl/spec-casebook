@@ -21,3 +21,11 @@ Muting one template's preview does not mute the others: each template keeps its 
 - source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-6 (R1-b, Micro Cinema, TC-045) · verified: 17.0.0 build 2612041 (2026-12-07)
 
 System Back and ‹ on the preview page of a 「1 Photo」 template return to Add Media first, not to the template preview.
+
+## KF-008 Long template descriptions are cut without 「More」 in other languages too
+- kind: risk · platform: android · use: run, ebug · tags: mui, templates, description, truncation
+- source: Reel Creator AI Transition Android run 2026-12-10-mui TC-099 (ESP), TC-112 – TC-116 (PLK, TRK; inbox I-176) · verified: 17.0.0 build 2612041 (2026-12-10)
+
+A template description longer than two lines is cut with 「…」 and no 「More」 (TC-019's defect) in every language whose
+text runs long: ESP Walking Shift 「…mientras el fondo …」, PLK both templates (and PLK's Walking Shift name cut on one
+line), TRK Walking Shift; CHT / CHS / JPN / KOR fit in two lines.
