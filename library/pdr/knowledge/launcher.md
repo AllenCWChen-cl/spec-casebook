@@ -19,7 +19,7 @@ file against them. The big-shortcut list follows 8/E F14 (…Video Enhance), not
 
 ## KP-012 Shortcut tiles come from the CMS
 - kind: fact · platform: both · use: analysis, run · tags: launcher, cms
-- source: exploration KB launcher-home.md (deep dive 2026-09-16, 16.7.5 build 188977, Developer Server, Pro+); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 (tile names, inbox I-062, KP-184); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (KP-190); Reel Creator Opus Android run 2026-12-09-r2-full TC-001, TC-086; Reel Creator Opus Android run 2026-12-10-r3-full TC-001, TC-086 · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: exploration KB launcher-home.md (deep dive 2026-09-16, 16.7.5 build 188977, Developer Server, Pro+); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 (tile names, inbox I-062, KP-184); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (KP-190); Reel Creator Opus Android run 2026-12-09-r2-full TC-001, TC-086; Reel Creator Opus Android run 2026-12-10-r3-full TC-001, TC-086; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-001 (tile still 「Cinematic Reel Creator」) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 Which tools the Launcher's small shortcuts show (and in what order) is set on the CMS (Design: 「Shortcut on CMS」), up to
 16 tiles over two pages. A tile list that differs from the Design is not a defect; reach a tool through AI Magic when

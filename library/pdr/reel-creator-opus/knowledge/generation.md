@@ -3,6 +3,7 @@
 ## KF-017 Stage's Photos & Videos templates can disappear
 - kind: fact · platform: android · use: analysis, run, ebug · tags: cms, stage, templates, test-data, home
 - source: Reel Creator Opus Android run 2026-12-09-r2-full O-3, R2-c to R2-f home rechecks (inbox I-127); drafted as ISS-RCO-16; Reel Creator Opus Android run 2026-12-10-r3-full O-3, home rechecks 11:53 – 14:25 · verified: 17.0.0 build 2612041 (2026-12-10)
+- status: superseded by KP-244
 
 From 2026-12-09 18:48 to at least 2026-12-10 14:25 (the R3 run's last home check) the Stage CMS served Reel Creator Home with only 「Cinematic」 and
 「Transitions」 (first card 「One-Take Shot」): every Photos & Videos template (Trending, Year-End Recap, Daily, Sport) was
@@ -89,6 +90,7 @@ read it from a screenshot and tap 「OK」 by position (SM-A5560 ~540,1460).
 ## KF-030 A generating editor round trip leaves the playhead at the reel's length
 - kind: quirk · platform: android · use: run · tags: editor, entry-point, playhead, timeline
 - source: Reel Creator Opus Android run 2026-12-10-r3-full R3-e O-8, TC-090, TC-092, TC-095, TC-098 (inbox I-170) · verified: 17.0.0 build 2612041 (2026-12-10)
+- status: superseded by KP-245
 
 After an editor entry's Reel Creator round trip that generated and viewed a reel (0:04), the editor's playhead stood at
 00:04 / 00:05 instead of 00:00; clips, selection and Undo were unchanged (KP-112 holds). Without a generation it stayed

@@ -138,13 +138,14 @@ result has an audio track (5 s, 25 credits).
 
 ## KP-099 Cinematic Reel Creator saves into the Video Enhance folder
 - kind: quirk · platform: android · use: run, ebug · tags: cinematic-reel, save, files
-- source: AIGC Watermark Android run 2026-11-23-r2-changed O-6; Reel Creator Opus Android run 2026-12-09-r2-full TC-078, O-6 (Reel Creator; inbox I-136); Reel Creator Opus Android run 2026-12-10-r3-full TC-078 · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: AIGC Watermark Android run 2026-11-23-r2-changed O-6; Reel Creator Opus Android run 2026-12-09-r2-full TC-078, O-6 (Reel Creator; inbox I-136); Reel Creator Opus Android run 2026-12-10-r3-full TC-078; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-073 (inbox I-191) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 Cinematic Reel Creator's Quick actions 「Save」 writes to Movies/cyberlink/PowerDirector/Video Enhance/ with an
 「ImageToVideo - <date> - N - <ms>.mp4」 name, not a Cinematic Reel folder, and (17.0.0, Reel Creator) the toast 「Saved to Gallery」 shows.
 The share sheets and the editor clip carry the same name. Find the file by time, or with a content query on external
 video media, newest date_added. Reel Creator results: One-Take Shot 1080 × 1920 (8.04 s, no audio track), Selfie Shake and Snap &
 Sway 720 × 1280.
+On 2612101 a 「Photos & Videos」 result (Memory Quest) saves as 「ReelCreator_<oid> - <ms>.mp4」 in the same folder.
 
 ## KP-100 Source video uploads take minutes
 - kind: quirk · platform: android · use: run · tags: upload, ai-task, timing
@@ -281,11 +282,15 @@ import page (「Import 1 Image」).
 
 ## KP-125 Cinematic Reel Creator tasks
 - kind: fact · platform: android · use: analysis, run · tags: cinematic-reel, task-list, naming, navigation
-- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full (entries, inbox I-061); Reel Creator Opus Android run 2026-12-09-r2-full R2-d (「Selfie Shake 01」 …); Reel Creator Opus Android run 2026-12-10-r3-full R3-d · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full (entries, inbox I-061); Reel Creator Opus Android run 2026-12-09-r2-full R2-d (「Selfie Shake 01」 …); Reel Creator Opus Android run 2026-12-10-r3-full R3-d; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-062, TC-068, TC-084 – TC-094 (inbox I-191; corrected: Photos & Videos tasks have no counter or countdown) · verified: 17.0.0 build 2612101 (2026-12-11)
 
-Tasks are named by template and a counter (「Micro Cinema 01」, 「02」…), not by date. Generate switches to the task
-list; system Back on 「Analyzing & Generating」 returns to the preview while the task runs on. On 16.9 any editor entry
-opens the template carousel as from the Launcher (17.0.0: the Reel Creator Home, KP-185) and never brings in the selected photo (expected, KP-171).
+Photo-template tasks (Cinematic, Transitions) are named by template and a counter (「Micro Cinema 01」, 「Travel Recap
+02」…), not by date, and show 「Processing…」 「N minutes left…」 with a moving bar. On 2612101 a 「Photos & Videos」 task is
+named by the template alone (「Memory Quest」), shows no 「N minutes left…」 and a bar at 0.0 until 「View」, and the app
+logs no create-session, upload or apply line for it (only the FCM push and DownloadUriTask). Generate switches to the
+task list; system Back on 「Analyzing & Generating」 returns to the preview while the task runs on. On 16.9 any editor
+entry opens the template carousel as from the Launcher (17.0.0: the Reel Creator Home, KP-185) and never brings in the
+selected photo (expected, KP-171).
 
 ## KP-126 Talking Avatar's entries and voice check
 - kind: fact · platform: android · use: analysis, run · tags: talking-avatar, entry-point, audio, fixtures
@@ -399,7 +404,7 @@ offers only 「View Details」 › 「Need Help?」 and Delete, and the 25 credi
 
 ## KP-191 Reel Creator's home icon leaves for the Launcher
 - kind: fact · platform: android · use: analysis, run · tags: reel-creator, recent-task, navigation, home · authority: observed
-- source: Reel Creator Opus Android run 2026-12-07-recheck-questions O-2 (beside TC-073); Reel Creator AI Transition Android run 2026-12-04-r1-full TC-068 (same result); Reel Creator Opus Android run 2026-12-09-r2-full TC-073 (inbox I-133) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-07-recheck-questions O-2 (beside TC-073); Reel Creator AI Transition Android run 2026-12-04-r1-full TC-068 (same result); Reel Creator Opus Android run 2026-12-09-r2-full TC-073 (inbox I-133); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-068, TC-076, TC-078 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 The home icon on Reel Creator's Recent Task page opens the PowerDirector Launcher Home, not the Reel Creator Home, and
 the files picked on the preview page are dropped (as the other tools' task lists do, KP-115). Recent Task opened from AI
@@ -531,3 +536,21 @@ as the voice (Trim, Voice Changer). The 「+」 avatar upload first asks an age 
 On Reel Creator's preview page, tapping ✕ on a photo that takes the count below the template's minimum shows the
 toast 「At least N photos are required.」 (English in every language); a tap on the greyed 「Generate」 below the minimum
 shows no toast. A screenshot after the tap misses it: record the tap (record start / tap ✕ / record stop, KP-188).
+
+## KP-244 Stage's Reel Creator Home rows can change between launches
+- kind: fact · platform: android · use: analysis, run, ebug · tags: reel-creator, cms, stage, templates, test-data, home
+- source: Reel Creator Opus KF-017 (Opus runs 2026-12-09-r2-full O-3, 2026-12-10-r3-full O-3; inbox I-127; drafted as ISS-RCO-16); Reel Creator AI Transition Android run 2026-12-11-r2-full O-1, O-4, TC-005, TC-035 (inbox I-186, I-188) · verified: 17.0.0 build 2612101 (2026-12-11)
+
+The Stage CMS can serve Reel Creator Home with only 「Cinematic」 and 「Transitions」: every 「Photos & Videos」 row (Trending,
+Year-End Recap, Daily, Sport) gone, with no log line (2026-12-09 18:48 to at least 2026-12-10 14:25; 2026-12-11 until
+12:16). It is read at launch: on 2026-12-11 a relaunch (12:17) brought Trending, Year-End Recap and Cinematic back. Check
+the Home's rows at each segment start and relaunch once before recording a row Blocked; Opus rows still missing their
+templates are Blocked `--as defect` (Opus REQ-017).
+
+## KP-246 Reel Creator generation times on Stage
+- kind: fact · platform: android · use: run · tags: reel-creator, timing, generation, stage, performance
+- source: Reel Creator AI Transition Android run 2026-12-11-r2-full TC-052, TC-080, TC-084 – TC-094 (inbox I-191, I-193); Reel Creator Opus KF-021 (photo templates 3–6 min, 2612041) · verified: 17.0.0 build 2612101 (2026-12-11)
+
+From 「Generate」 to the completion notice on 2612101: Travel Recap (Transitions ◆90) 3 min 45 s – 4 min 20 s (four runs);
+Memory Quest (「Photos & Videos」 ◆70, ten photos) 11–13 min, 12 min 51 s on average over five runs (over KP-140, ISS-RCAT2-03).
+Plan a segment's waits on these.

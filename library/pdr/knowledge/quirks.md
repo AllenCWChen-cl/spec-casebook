@@ -109,7 +109,7 @@ dropdown. Android has no Recents or My Cloud (KP-195).
 
 ## KP-187 Swipes on the Samsung SM-A5560 must be long
 - kind: quirk · platform: android · use: run · tags: device, samsung, swipe, gestures
-- source: user, chat 2026-12-04 (Reel Creator Opus R1-a, inbox I-058); Reel Creator Opus Android run 2026-12-09-r1b-raw (the template pager pages vertically, inbox I-103); Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-011; Reel Creator Opus Android run 2026-12-10-r3-full TC-011, TC-017 · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: user, chat 2026-12-04 (Reel Creator Opus R1-a, inbox I-058); Reel Creator Opus Android run 2026-12-09-r1b-raw (the template pager pages vertically, inbox I-103); Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-011; Reel Creator Opus Android run 2026-12-10-r3-full TC-011, TC-017; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-011 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 Short swipes do not move the screen. Switch templates vertically with about y=1900 → 400 mid-screen and swipe a theme
 row sideways with about x=950 → 100 on the row (`fingerdrag` or a long drag); screenshot after each swipe to confirm it
@@ -117,7 +117,7 @@ moved.
 
 ## KP-188 Counting toasts in the Samsung's logcat
 - kind: howto · platform: android · use: run · tags: device, samsung, logs, toast
-- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-030 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-031 (inbox I-119) · verified: 17.0.0 build 2612041 (2026-12-09)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-030 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-031 (inbox I-119); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-045 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 On the SM-A5560 the system logs every toast as `I Toast   : show: caller = …` followed by a `show: contextDispId …`
 line, without the toast's text: count the `show: caller` lines in a case's log slice to prove a toast did or did not
@@ -127,7 +127,7 @@ time」 from a screen recording.
 
 ## KP-192 `uiautomator dump` fails while a video plays and leaves the old file
 - kind: quirk · platform: android · use: run · tags: automation, adb, uiautomator, playback
-- source: Reel Creator Opus Android run 2026-12-09-r1b-manual, raw adb on the template preview (inbox I-075) · verified: 17.0.0 build 2612041 (2026-12-09)
+- source: Reel Creator Opus Android run 2026-12-09-r1b-manual, raw adb on the template preview (inbox I-075); Reel Creator AI Transition Android run 2026-12-11-r2-full R2-b, R2-c (id taps hang while the template video plays) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 While a video plays, `uiautomator dump` fails with 「could not get idle state」 and the previous dump stays in place, so a
 fixed path returns stale state: dump to a fresh file name each time and check the output says 「dumped」. Related: KF-011
@@ -159,7 +159,7 @@ http_proxy :0`, then Wi-Fi off and on, clears it.
 
 ## KP-197 A label tap on the Google Play test sheet may not buy
 - kind: quirk · platform: android · use: run · tags: purchase, google-play, automation, credits
-- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-c TC-055 (SM-A5560, zh-Hant sheet; inbox I-131) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-c TC-055 (SM-A5560, zh-Hant sheet; inbox I-131); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-060 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 `lbl 一鍵購買` on the Play test sheet reported a click that did not take; a coordinate tap guarded by the label (SM-A5560:
 `tap 540 2114 --on 一鍵購買`) bought. The Reel Creator Opus recipe `buy-credits-50.steps` does this and checks the test

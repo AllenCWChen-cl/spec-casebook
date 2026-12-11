@@ -40,7 +40,7 @@ or confirmation), per-entry unread state, multi-open accordions, refresh frequen
 
 ## KP-229 Grouped PowerDirector pushes open only on their own row
 - kind: quirk · platform: android · use: run · tags: notification, push, shade, automation
-- source: Reel Creator Opus Android run 2026-12-10-r3-full R3-d TC-074, TC-076, TC-081, TC-083 (SM-A5560; inbox I-164) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-10-r3-full R3-d TC-074, TC-076, TC-081, TC-083 (SM-A5560; inbox I-164); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-074 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 With several PowerDirector completion pushes in the shade they are grouped (a count shows); a tap on the group's text
 only expands the group. Tap the wanted notification's own row (find it by its time) to open its result.

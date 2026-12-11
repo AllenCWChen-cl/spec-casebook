@@ -94,7 +94,7 @@ guard grid taps with `--on "select_view|source_image_view|album_area"`.
 
 ## KF-013 A template's file minimum is its own
 - kind: decision · platform: android · use: analysis, run, ebug · tags: add-media, preview, minimum, toast
-- source: eCL DRA262612P0087 closed NAB, spec changed (GARY_HSIEH 2026-12-08, read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-04-r1-full TC-025, TC-029, TC-046, TC-047 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full TC-025, TC-029 (Q-19) · verified: 17.0.0 build 2612041 (2026-12-09)
+- source: eCL DRA262612P0087 closed NAB, spec changed (GARY_HSIEH 2026-12-08, read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-04-r1-full TC-025, TC-029, TC-046, TC-047 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full TC-025, TC-029 (Q-19); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-052 (Memory Quest enables Next from 10 files; inbox I-191) · verified: 17.0.0 build 2612101 (2026-12-11)
 
 The minimum number of files follows each template's own minimum, not the board's 「最少 1 個素材」. Every Stage photos &
 videos template needs 10: below it Add Media's 「Next」 and the preview page answer 「At least 10 files are required.」 (red

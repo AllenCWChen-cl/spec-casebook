@@ -58,7 +58,7 @@ selection in (KP-171). ‹ returns to the unchanged editor with the selection ke
 
 ## KP-195 Android's Add Media has no Recents or My Cloud
 - kind: decision · platform: android · use: analysis, run, ebug · tags: add-media, picker, my-cloud, recents
-- source: eCL DRA262612P0084 and DRA262612P0085 closed NAB 2026-12-08 (read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-09-r2-full TC-024, TC-042; Reel Creator Opus Android run 2026-12-10-r3-full TC-024, TC-042 · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: eCL DRA262612P0084 and DRA262612P0085 closed NAB 2026-12-08 (read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-09-r2-full TC-024, TC-042; Reel Creator Opus Android run 2026-12-10-r3-full TC-024, TC-042; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-025, TC-037, TC-024 · verified: 17.0.0 build 2612101 (2026-12-11)
 
 The Media Picker's Recents and My Cloud are a PowerDirector iOS-only feature; Android's Add Media is local media (the
 album dropdown 「All ▾」) plus third-party stock (KP-164) by design. A spec drawing them is not asserted on Android.
