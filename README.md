@@ -886,7 +886,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
 | `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
-| `known-bugs.ts <product> <platform> [--cached] [--json]` | The product's known bugs read from eCL by the rule of the team's weekly eBug report (project list in `product.json` › `ecl_projects`), by severity, standing and version, as the Dashboard's last tab lists them (reading only) |
+| `known-bugs.ts <product> <platform> [--cached] [--json]` | The open eBugs in the eBug project of the version the product ships next (the roadmap's next GM), in the format of the team's weekly eBug report: writes this week's point and its list snapshot, prints the report's figures (reading only) |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |

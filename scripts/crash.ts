@@ -30,6 +30,7 @@ try {
       rows: [{ version: '17.0.0', build: '', sessions: 0, crashes: 0, users: 0, affected_users: 0 }, { version: '16.9.0', rate: 0.0 }],
       app: { sessions: 0, crashes: 0, users: 0, affected_users: 0 },
       daily: [{ date: 'YYYY-MM-DD', sessions: 0, crashes: 0, users: 0, affected_users: 0 }],
+      weekly: [{ week: '2026W49', sessions: 0, crashes: 0, users: 0, affected_users: 0 }],
       releases: [{ version: '17.0.0', launched: 'YYYY-MM-DD', days: [{ date: 'YYYY-MM-DD', sessions: 0, crashes: 0, users: 0, affected_users: 0 }] }, { version: '16.9.0', launched: 'YYYY-MM-DD', days: [] }],
       queries: [{ id: '<query_execution_id>', scanned_mb: 0 }], note: { en: '', zh: '' } }, null, 2));
     process.exit(0);

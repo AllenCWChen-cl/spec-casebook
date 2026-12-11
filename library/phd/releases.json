@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PhDM Roadmap",
- "read": "2026-12-10",
+ "read": "2026-12-11",
  "releases": [
   {
    "platform": "android",
@@ -639,6 +639,11 @@
     },
     {
      "priority": "1",
+     "category": "Photo",
+     "title": "Photo Grid (Basic collage) (TBD)"
+    },
+    {
+     "priority": "1",
      "category": "GAI",
      "title": "AI Edit Agent (Edit by Chat) Phase 4: support TTI"
     },
@@ -692,12 +697,7 @@
     {
      "priority": "1",
      "category": "Photo",
-     "title": "Swipe Collage: support video input (TBD)"
-    },
-    {
-     "priority": "1",
-     "category": "Photo",
-     "title": "Collage: support video input (TBD)"
+     "title": "Swipe Collage: support video input"
     },
     {
      "priority": "2",
@@ -735,11 +735,6 @@
      "title": "Edit room: adjust the animation for entering feature, phase 2"
     }
    ]
-  },
-  {
-   "platform": "ios",
-   "version": "20.8.5",
-   "gm": "2025-12-10"
   },
   {
    "platform": "ios",

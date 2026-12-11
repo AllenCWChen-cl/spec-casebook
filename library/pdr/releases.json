@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PDRM Roadmap",
- "read": "2026-12-09",
+ "read": "2026-12-11",
  "releases": [
   {
    "platform": "android",
@@ -357,10 +357,6 @@
      "title": "Support foldable UI (EX: Samsung Fold) - Internal develop"
     },
     {
-     "category": "UI",
-     "title": "統一功能面板設計"
-    },
-    {
      "category": "UX",
      "title": "(TTS) Sync the UI layout with Capcut"
     },
@@ -426,6 +422,10 @@
     {
      "category": "Engine",
      "title": "(STT) Model change to 11Labs"
+    },
+    {
+     "category": "UI",
+     "title": "統一功能面板設計"
     },
     {
      "category": "UX",
@@ -612,47 +612,7 @@
   {
    "platform": "ios",
    "version": "16.7.5",
-   "gm": "2026-09-11",
-   "items": [
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Text to video support model list (Google Omni, Seedance2.5, Seedance2.0, Happyhorse, Kling O3, Veo3.1)"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Text to video support ref. images/videos"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Text to Image support model list (Gemini, ChatGPT-2)"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Text to Image support ref. image"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Artwork: update timeout messages for I2V, Character Motion Swap, Cinestory, AI Anime Video"
-    },
-    {
-     "category": "UX",
-     "title": "In-app dialogue for app rating after exporting a project"
-    },
-    {
-     "category": "UX",
-     "title": "Storytelling support finer video duration (15s, 20s, ... 120s)"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Long-term Free User Intro Offer"
-    }
-   ]
+   "gm": "2026-09-11"
   },
   {
    "platform": "ios",
@@ -787,7 +747,7 @@
   {
    "platform": "ios",
    "version": "17.2.0",
-   "gm": "2027-02-17",
+   "gm": "2027-02-19",
    "items": [
     {
      "category": "Feature",
@@ -834,7 +794,7 @@
   {
    "platform": "ios",
    "version": "17.3.0",
-   "gm": "2027-03-31",
+   "gm": "2027-04-02",
    "items": [
     {
      "category": "Feature",
@@ -878,7 +838,7 @@
     },
     {
      "category": "UX",
-     "title": "(TTS) Filter支援語言及年紀"
+     "title": "(TTS) Filter支援語言及年紀 (看server那邊是怎麼分類，人工or azure吐回來的)"
     },
     {
      "category": "UX",
@@ -922,7 +882,7 @@
   {
    "platform": "ios",
    "version": "17.4.0",
-   "gm": "2027-05-12",
+   "gm": "2027-05-14",
    "items": [
     {
      "priority": "1",
@@ -951,7 +911,7 @@
   {
    "platform": "ios",
    "version": "17.5.0",
-   "gm": "2027-06-23",
+   "gm": "2027-06-25",
    "items": [
     {
      "category": "Feature",
@@ -974,7 +934,7 @@
   {
    "platform": "ios",
    "version": "17.6.0",
-   "gm": "2027-08-04",
+   "gm": "2027-08-06",
    "items": [
     {
      "category": "Feature",

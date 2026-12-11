@@ -45,7 +45,8 @@ import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, 
 import { className } from './lib/at-convert.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
 import { crashView } from './lib/crash.ts';
-import { eclProduct, knownBugs, refreshKnownBugs } from './lib/known-bugs.ts';
+import { eclProduct, knownBugs, refreshKnownBugs, weekDue } from './lib/known-bugs.ts';
+import { token as eclToken } from './lib/ebug-status.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -489,7 +490,10 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
 // one product and platform. Fetched when the tab is opened, not with every view of the Dashboard (a product's known
 // bugs are a few hundred rows). 「Refresh」 asks eCL again, from any computer that reached the page, with this
 // computer's token; reading only.
-const liveData = (product: string, platform: string) => ({ product, platform, crash: crashView(product, platform), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform) });
+const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: crashView(product, platform), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
+// a point a week: the first look at the tab in a new week reads eCL once in the background (reading only), so the
+// weekly line grows without anyone pressing 「Refresh」; the page shows it at its next read
+const weeklyRead = (product: string, platform: string) => { try { if (weekDue(product, platform) && eclToken()) void refreshKnownBugs(product, platform).catch(() => {}); } catch {} };
 async function liveRefresh(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
@@ -580,7 +584,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (url === '/skipped' && req.method === 'POST') { await saveSkipped(req, res); return; }
   if (url === '/ebugs/refresh' && req.method === 'POST') { await refreshEbugs(req, res); return; }
   if (url.startsWith('/live.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
-    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(/^[a-z0-9-]+$/.test(pr) && (PLATFORMS as readonly string[]).includes(pl) ? liveData(pr, pl) : { error: 'No such product or platform.' })); return; }
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(/^[a-z0-9-]+$/.test(pr) && (PLATFORMS as readonly string[]).includes(pl) ? (weeklyRead(pr, pl), liveData(pr, pl, /^\d{4}W\d{2}$/.test(u.searchParams.get('week') ?? '') ? u.searchParams.get('week')! : '')) : { error: 'No such product or platform.' })); return; }
   if (url === '/known-bugs/refresh' && req.method === 'POST') { await liveRefresh(req, res); return; }
   if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }
   if (url === '/summary/comment' && req.method === 'POST') { await summaryPost(req, res, 'comment'); return; }

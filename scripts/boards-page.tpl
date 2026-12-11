@@ -293,6 +293,9 @@ h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03
 .qt .n { text-align: right } .qt td.r { font-weight: 600 }
 .qt th:first-child, .qt td:first-child { padding-left: 0 } .qt th:last-child, .qt td:last-child { padding-right: 0 }
 .lcs { --cb-min: 320px; --cb-gap: 16px 32px; margin-top: 20px } .lc { margin: 0; min-width: 0 } .lc figcaption { color: var(--muted); font-size: var(--fs-sm) }
+.lr { display: inline-flex; gap: 2px; margin-top: 8px; padding: 2px; border-radius: var(--r-md); background: var(--sel) } .lr button { min-height: 24px; padding: 0 10px; border: 0; border-radius: var(--r-sm); background: none; color: var(--muted); font: inherit; font-size: var(--fs-xs); cursor: pointer } .lr button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 600 }
+@media (pointer: coarse) { .lr button { min-height: var(--tap) } }
+.ll.sf { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4 } i.sf { background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 8px) } .le.lf { fill: var(--muted); font-weight: 400 }
 .lk { --cb-gap: 4px 16px; margin-top: 4px; color: var(--muted); font-size: var(--fs-xs) } .lk span { display: inline-flex; align-items: center; gap: 6px } .lk i, .ltr i { width: 14px; height: 2px; border-radius: var(--r-sm); flex: none }
 .lw { position: relative; margin-top: 8px; border-radius: var(--r-md) } .lw svg { display: block; width: 100%; height: auto; overflow: visible }
 .lg { stroke: var(--line); stroke-width: 1 } .lx { stroke: var(--slash); stroke-width: 1 } .lt, .le { fill: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums } .le { fill: var(--ink); font-weight: 600 } .lo { fill: var(--ink); font-size: var(--fs-xs); font-variant-numeric: tabular-nums }
@@ -301,7 +304,7 @@ h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -0.03
 .ltip { position: absolute; top: 0; z-index: 2; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); font-size: var(--fs-xs); white-space: nowrap; pointer-events: none }
 .ltip .lth { color: var(--muted) } .ltr { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--muted) } .ltr b { color: var(--ink); font-size: var(--fs-sm); font-variant-numeric: tabular-nums }
 .qt .sh { min-width: 132px } .qt .sh > span { display: inline-block; vertical-align: middle } .shb { width: 72px; height: 6px; margin-right: 8px; border-radius: var(--r-sm); background: var(--track); overflow: hidden } .shb i { display: block; height: 100%; border-radius: var(--r-sm); background: var(--muted) }
-.vcard .st .cb-scroll { max-width: none }
+.vcard .st .cb-scroll { max-width: none } .vcard .kbd { max-width: none; margin-top: 20px } .vcard .kbd > .cb-facets { margin-top: 12px }
 .cb-chip i.f { background: var(--fail) } .cb-chip i.b { background: var(--amber) }
 .vcard .bar { margin-top: 16px } .vcard .bar + .fx { margin-top: 12px }
 .kbl { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line) }
@@ -603,19 +606,22 @@ const SORTS = [['recent', 'Recent activity', '最近活動'], ['attention', 'Nee
 let SORT = 'recent'; try { SORT = SORTS.some(x => x[0] === localStorage.getItem('spec-agent-v2-sort')) ? localStorage.getItem('spec-agent-v2-sort') : 'recent'; } catch (e) {}
 // 「Crashes & known bugs」 (below): what /live.json answered per product/platform, and the known bugs' filters
 const LIVE = {}, LIVE_BUSY = {}; let LIVE_KEY = '';
-const KB = { ver: '', sev: '', st: '', fig: '', q: '', all: false };
+const KB = { ver: '', sev: '', st: '', fig: '', q: '', week: '', all: false };
+const LOPEN = new Set();
+let CR = 'm';   // the period the crash trend shows: w, m, y or all
 // The view is also in the address (?prod=pdr&plat=android&tab=runs&ver=16.9.0&sort=name&q=…), so a link opens the same
 // view; a link's view wins over what this browser remembers, and is remembered only once the reader changes something.
 const fromUrl = () => { const u = new URLSearchParams(location.search), g = k => u.get(k) ?? '';
   if (g('prod')) VIEW.prod = g('prod'); if (g('plat')) VIEW.plat = g('plat'); if (['next', 'runs', 'at', 'live'].includes(g('tab'))) VIEW.tab = g('tab');
-  for (const [p, f] of [['kver', 'ver'], ['ksev', 'sev'], ['kst', 'st'], ['kfig', 'fig'], ['kq', 'q']]) KB[f] = g(p);
+  for (const [p, f] of [['kver', 'ver'], ['ksev', 'sev'], ['kst', 'st'], ['kfig', 'fig'], ['kweek', 'week'], ['kq', 'q']]) KB[f] = g(p);
+  CR = ['w', 'm', 'y', 'all'].includes(g('crange')) ? g('crange') : 'm';
   if (u.has('ver')) VIEW.ver = g('ver'); if (SORTS.some(x => x[0] === g('sort'))) SORT = g('sort'); if (g('q')) $('q').value = g('q'); };
 fromUrl();
 addEventListener('popstate', () => { VIEW.ver = ''; $('q').value = ''; fromUrl(); keep(); render(); });
 const toUrl = () => { const u = new URLSearchParams(), q = $('q').value.trim();
   for (const [k, v] of [['prod', VIEW.prod], ['plat', VIEW.plat], ['tab', VIEW.tab], ['ver', VIEW.ver], ['sort', SORT], ['q', q]]) if (v || k === 'ver') u.set(k, v);
   // the known bugs' own filters, on their tab only
-  if (VIEW.tab === 'live') for (const [k, v] of [['kver', KB.ver], ['ksev', KB.sev], ['kst', KB.st], ['kfig', KB.fig], ['kq', KB.q.trim()]]) if (v) u.set(k, v);
+  if (VIEW.tab === 'live') for (const [k, v] of [['kver', KB.ver], ['ksev', KB.sev], ['kst', KB.st], ['kfig', KB.fig], ['kweek', KB.week], ['kq', KB.q.trim()], ['crange', CR === 'm' ? '' : CR]]) if (v) u.set(k, v);
   const next = `${location.pathname}?${u}`; if (next !== location.pathname + location.search) history.replaceState(null, '', next); };
 const draftAt = d => (d.match(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/) ?? []).slice(1).reduce((a, x, i) => a + ['', '-', '-', 'T', ':', ':'][i] + x, '');
 const activity = f => f.platforms.flatMap(p => [p.last?.at, p.approved_at, ...p.drafts.map(draftAt)]).filter(Boolean).map(t => t.slice(0, 19)).sort().at(-1) ?? '';
@@ -801,10 +807,10 @@ async function loadLive(k, refresh) {
   const [product, platform] = k.split('/'); LIVE_BUSY[k] = refresh ? 'refresh' : 'load'; if (refresh) render();
   try {
     const r = refresh ? await fetch('/known-bugs/refresh', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ product, platform }) })
-      : await fetch(`/live.json?prod=${encodeURIComponent(product)}&plat=${encodeURIComponent(platform)}`, { cache: 'no-store' });
+      : await fetch(`/live.json?prod=${encodeURIComponent(product)}&plat=${encodeURIComponent(platform)}${/^\d{4}W\d{2}$/.test(KB.week) ? `&week=${KB.week}` : ''}`, { cache: 'no-store' });
     const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error ?? r.status);
-    LIVE[k] = { ...j, got: Date.now() };
-    if (refresh) toast(cbEsc(j.known?.error ? tx(`eCL was not read: ${j.known.error}`, `未能讀取 eCL：${j.known.error}`) : tx(`Known bugs read from eCL: ${j.known?.bugs.length ?? 0} open.`, `已從 eCL 讀取已知問題：${j.known?.bugs.length ?? 0} 張未結。`)));
+    LIVE[k] = { ...j, got: Date.now() }; if (refresh) KB.week = '';
+    if (refresh) toast(cbEsc(j.known?.error ? tx(`eCL was not read: ${j.known.error}`, `未能讀取 eCL：${j.known.error}`) : tx(`Read from eCL: ${j.known?.bugs.length ?? 0} open in ${j.known?.current?.name ?? ''}.`, `已從 eCL 讀取：${j.known?.current?.name ?? ''} 有 ${j.known?.bugs.length ?? 0} 張未結。`)));
   } catch (e) { if (refresh) alert(tx(`Not read: ${e.message}`, `未讀取：${e.message}`)); else LIVE[k] = { failed: String(e.message ?? e), got: Date.now() }; }
   delete LIVE_BUSY[k]; if (VIEW.tab === 'live') render();
 }
@@ -813,29 +819,38 @@ async function loadLive(k, refresh) {
 // colour-blind separation on both surfaces). CHARTS keeps each chart's points for the hover layer.
 const CHARTS = {};
 const pct2 = v => `${v.toFixed(2)}%`;
-function lineChart(id, label, series, xText) {
-  const W = matchMedia('(max-width: 600px)').matches ? 340 : 560, H = 200, m = { l: 48, r: series.length > 1 ? 64 : 56, t: 12, b: 26 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+function lineChart(id, label, series, xText, opt = {}) {
+  const count = opt.kind === 'count', fmt = count ? v => num(v) : pct2;
+  const W = matchMedia('(max-width: 600px)').matches ? 340 : 560, H = 200, m = { l: 48, r: series.length > 1 ? 72 : 56, t: 12, b: 26 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
   const xs = [...new Set(series.flatMap(s => s.pts.map(p => p.x)))].sort((a, b) => a - b), ys = series.flatMap(s => s.pts.map(p => p.y));
-  if (xs.length < 2) return '';
-  // the scale ends at 100% and starts a step under the lowest day: a crash-free share is read against 100, never from 0
-  // one day far below the rest (an outage) would flatten every other day: the scale is set by the other days, and
-  // such a day is drawn at the floor with its own figure beside it (the tooltip and the table keep it too)
-  const gaps = ys.map(y => 100 - y).sort((a, b) => a - b), usual = gaps[Math.floor(gaps.length * 0.9)] || gaps.at(-1), off = y => 100 - y > Math.max(usual * 3, 0.5), low = Math.min(...ys.filter(y => !off(y)));
-  const step = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10].find(s => (100 - low) / s <= 4) ?? 20, lo = Math.max(0, 100 - Math.ceil((100 - low) / step + 1e-9) * step);
-  const X = x => m.l + (x - xs[0]) / (xs.at(-1) - xs[0]) * pw, Y = y => m.t + Math.min(1, (100 - y) / (100 - lo || 1)) * ph;
-  const offs = series.flatMap(s => s.pts.filter(p => off(p.y)).map(p => `<text class="lo" x="${X(p.x)}" y="${m.t + ph - 6}" text-anchor="${X(p.x) > W / 2 ? 'end' : 'start'}" dx="${X(p.x) > W / 2 ? -6 : 6}">▼ ${pct2(p.y)}</text>`)).slice(0, 3).join('');
-  const ticks = []; for (let v = 100; v >= lo - 1e-9; v -= step) ticks.push(Math.round(v * 100) / 100);
-  const grid = ticks.map(v => `<line class="lg" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="lt" x="${m.l - 8}" y="${Y(v)}" text-anchor="end" dominant-baseline="middle">${step < 1 ? v.toFixed(step < 0.1 ? 2 : 1) : v}%</text>`).join('');
-  const xt = [xs[0], xs[Math.floor((xs.length - 1) / 2)], xs.at(-1)].map((x, i) => `<text class="lt" x="${X(x)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}">${cbEsc(xText(x))}</text>`).join('');
+  if (!xs.length) return '';
+  const X = x => xs.length === 1 ? m.l + pw / 2 : m.l + (x - xs[0]) / (xs.at(-1) - xs[0]) * pw;
+  let Y, ticks = [], tick, offs = '';
+  if (count) {
+    // a count is read from 0, as the report draws it; the top is the next round step above the highest week
+    const top = Math.max(1, ...ys), step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(s => top / s <= 4) ?? 10000, hi = Math.ceil(top / step) * step;
+    Y = y => m.t + (1 - y / hi) * ph; for (let v = hi; v >= 0; v -= step) ticks.push(v); tick = v => num(v);
+  } else {
+    // the scale ends at 100% and starts a step under the lowest day: a crash-free share is read against 100, never from 0.
+    // One day far below the rest (an outage) would flatten every other day: the scale is set by the other days, and
+    // such a day is drawn at the floor with its own figure beside it (the tooltip and the table keep it too)
+    const gaps = ys.map(y => 100 - y).sort((a, b) => a - b), usual = gaps[Math.floor(gaps.length * 0.9)] || gaps.at(-1), off = y => 100 - y > Math.max(usual * 3, 0.5), low = Math.min(...ys.filter(y => !off(y)));
+    const step = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10].find(s => (100 - low) / s <= 4) ?? 20, lo = Math.max(0, 100 - Math.ceil((100 - low) / step + 1e-9) * step);
+    Y = y => m.t + Math.min(1, (100 - y) / (100 - lo || 1)) * ph; for (let v = 100; v >= lo - 1e-9; v -= step) ticks.push(Math.round(v * 100) / 100); tick = v => `${step < 1 ? v.toFixed(step < 0.1 ? 2 : 1) : v}%`;
+    offs = series.flatMap(s => s.pts.filter(p => off(p.y)).map(p => `<text class="lo" x="${X(p.x)}" y="${m.t + ph - 6}" text-anchor="${X(p.x) > W / 2 ? 'end' : 'start'}" dx="${X(p.x) > W / 2 ? -6 : 6}">▼ ${pct2(p.y)}</text>`)).slice(0, 3).join('');
+  }
+  const grid = ticks.map(v => `<line class="lg" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="lt" x="${m.l - 8}" y="${Y(v)}" text-anchor="end" dominant-baseline="middle">${tick(v)}</text>`).join('');
+  const xt = (xs.length === 1 ? [xs[0]] : xs.length === 2 || W < 500 ? [xs[0], xs.at(-1)] : [xs[0], xs[Math.floor((xs.length - 1) / 2)], xs.at(-1)]).map((x, i, a) => `<text class="lt" x="${X(x)}" y="${H - 6}" text-anchor="${a.length === 1 ? 'middle' : i === 0 ? 'start' : i === a.length - 1 ? 'end' : 'middle'}">${cbEsc(xText(x))}</text>`).join('');
   // end labels keep 14px apart so two lines that end close together stay readable
   const ends = series.map(s => ({ s, p: s.pts.at(-1) })).sort((a, b) => Y(a.p.y) - Y(b.p.y)); let last = -99;
   for (const e of ends) { e.y = Math.max(Y(e.p.y), last + 14); last = e.y; }
-  const lines = series.map(s => `<path class="ll ${s.cls}" d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('')}"/><circle class="ld ${s.cls}" cx="${X(s.pts.at(-1).x)}" cy="${Y(s.pts.at(-1).y)}" r="4"/>`).join('')
-    + ends.map(e => `<text class="le" x="${X(e.p.x) + 8}" y="${e.y}" dominant-baseline="middle">${cbEsc(series.length > 1 ? e.s.name : pct2(e.p.y))}</text>`).join('');
-  CHARTS[id] = { series, xs, X: xs.map(X), Y, xText, W, H, m };
+  const lines = series.map(s => `<path class="ll ${s.cls}" d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('')}"/>${s.dash ? '' : `<circle class="ld ${s.cls}" cx="${X(s.pts.at(-1).x)}" cy="${Y(s.pts.at(-1).y)}" r="4"/>`}`).join('')
+    + ends.map(e => `<text class="le${e.s.dash ? ' lf' : ''}" x="${X(e.p.x) + 8}" y="${e.y}" dominant-baseline="middle">${cbEsc(series.length > 1 ? e.s.name : fmt(e.p.y))}</text>`).join('');
+  CHARTS[id] = { series, xs, X: xs.map(X), Y, xText, W, H, m, fmt };
   const legend = series.length > 1 ? `<div class="lk cb-cluster">${series.map(s => `<span><i class="${s.cls}" aria-hidden="true"></i>${cbEsc(s.name)}</span>`).join('')}</div>` : '';
-  const table = `<details class="st"><summary>${tx('Show as a table', '以表格顯示')}</summary><div class="cb-scroll" tabindex="0" role="region" aria-label="${cbEsc(label)}"><table class="qt"><thead><tr><th scope="col">${cbEsc(xText(null))}</th>${series.map(s => `<th scope="col" class="n">${cbEsc(s.name)}</th>`).join('')}</tr></thead><tbody>${xs.map(x => `<tr><th scope="row">${cbEsc(xText(x))}</th>${series.map(s => { const p = s.pts.find(q => q.x === x); return `<td class="n">${p ? pct2(p.y) : dash}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></details>`;
-  return `<figure class="lc"><figcaption>${cbEsc(label)}</figcaption>${legend}<div class="lw" data-lc="${id}" tabindex="0" role="img" aria-label="${cbEsc(`${label}. ${series.map(s => `${s.name}: ${tx('latest', '最新')} ${pct2(s.pts.at(-1).y)}, ${tx('lowest', '最低')} ${pct2(Math.min(...s.pts.map(p => p.y)))}`).join('; ')}`)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}${xt}${lines}${offs}<line class="lx" y1="${m.t}" y2="${H - m.b}" hidden/><g class="lh"></g></svg><div class="ltip" hidden></div></div>${table}</figure>`;
+  const table = `<details class="st" data-k="tbl-${id}"><summary>${tx('Show as a table', '以表格顯示')}</summary><div class="cb-scroll" tabindex="0" role="region" aria-label="${cbEsc(label)}"><table class="qt"><thead><tr><th scope="col">${cbEsc(xText(null))}</th>${series.map(s => `<th scope="col" class="n">${cbEsc(s.name)}</th>`).join('')}</tr></thead><tbody>${xs.map(x => `<tr><th scope="row">${cbEsc(xText(x))}</th>${series.map(s => { const p = s.pts.find(q => q.x === x); return `<td class="n">${p ? fmt(p.y) : dash}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  const real = series.filter(s => !s.dash);
+  return `<figure class="lc"><figcaption>${cbEsc(label)}</figcaption>${opt.tools ?? ''}${legend}<div class="lw" data-lc="${id}" tabindex="0" role="img" aria-label="${cbEsc(`${label}. ${real.map(s => `${s.name}: ${tx('latest', '最新')} ${fmt(s.pts.at(-1).y)}, ${tx('lowest', '最低')} ${fmt(Math.min(...s.pts.map(p => p.y)))}, ${tx('highest', '最高')} ${fmt(Math.max(...s.pts.map(p => p.y)))}`).join('; ')}`)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}${xt}${lines}${offs}<line class="lx" y1="${m.t}" y2="${H - m.b}" hidden/><g class="lh"></g></svg><div class="ltip" hidden></div></div>${opt.note ? `<p class="fx">${opt.note}</p>` : ''}${table}</figure>`;
 }
 // the hover layer: the crosshair snaps to the nearest day and the tooltip lists every series there (also with ← →)
 function chartAt(box, i) {
@@ -846,9 +861,9 @@ function chartAt(box, i) {
   const NS = 'http://www.w3.org/2000/svg'; lh.replaceChildren();
   tip.replaceChildren(Object.assign(document.createElement('div'), { className: 'lth', textContent: C.xText(x) }));
   for (const s of C.series) { const p = s.pts.find(q => q.x === x); if (!p) continue;
-    const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('class', `ld ${s.cls}`); dot.setAttribute('cx', C.X[i]); dot.setAttribute('cy', C.Y(p.y)); dot.setAttribute('r', 4); lh.append(dot);
+    const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('class', `ld ${s.cls}`); if (s.dash) dot.setAttribute('r', 0); dot.setAttribute('cx', C.X[i]); dot.setAttribute('cy', C.Y(p.y)); dot.setAttribute('r', 4); lh.append(dot);
     const row = document.createElement('div'); row.className = 'ltr'; const key = document.createElement('i'); key.className = s.cls;
-    const v = document.createElement('b'); v.textContent = pct2(p.y); const nm = document.createElement('span'); nm.textContent = `${s.name}${p.sub ? ` · ${p.sub}` : ''}`;
+    const v = document.createElement('b'); v.textContent = C.fmt(p.y); const nm = document.createElement('span'); nm.textContent = `${s.name}${p.sub ? ` · ${p.sub}` : ''}`;
     row.append(key, v, nm); tip.append(row); }
   tip.hidden = false; const r = svg.getBoundingClientRect(), px = C.X[i] / C.W * r.width;
   tip.style.left = `${Math.min(Math.max(px + 12, 0), Math.max(0, r.width - tip.offsetWidth))}px`; if (px + 12 + tip.offsetWidth > r.width) tip.style.left = `${Math.max(0, px - 12 - tip.offsetWidth)}px`;
@@ -882,9 +897,16 @@ function crashHtml(X, where) {
       ...(C.total ? [kpi(tx(C.total.partial ? 'Versions with counts' : 'All versions listed', C.total.partial ? '有次數的版本' : '所列全部版本'), livePct(C.total.rate)), kpi(tx('Sessions', '工作階段'), num(C.total.sessions)), kpi(tx('Crashes', '當機次數'), num(C.total.crashes))] : [])].join('');
   // the trend of the whole app, and the two releases at the same days since their launch
   const day = d => new Date(`${d}T00:00:00Z`).getTime() / 864e5, days = (C.daily ?? []).filter(d => d.crash_free_users != null);
-  const trend = days.length > 1 ? lineChart('trend', tx(`Crash-free users per day, whole app, ${md(days[0].date)} to ${md(days.at(-1).date)}`, `每日無當機使用者（整體），${md(days[0].date)} 至 ${md(days.at(-1).date)}`),
-    [{ name: tx('Whole app', '整體'), cls: 's1', pts: days.map(d => ({ x: day(d.date), y: d.crash_free_users, sub: tx(`${num(d.affected_users)} of ${num(d.users)} users`, `${num(d.users)} 位中 ${num(d.affected_users)} 位`) })) }],
-    x => x == null ? tx('Day', '日期') : md(new Date(x * 864e5).toISOString().slice(0, 10))) : '';
+  // Week and Month are days; Year and All are the source's own weeks (a week's users are not the sum of its days)
+  const weeks = (C.weekly ?? []).filter(w => w.crash_free_users != null), RANGES = [['w', tx('Week', '週')], ['m', tx('Month', '月')], ['y', tx('Year', '年')], ['all', tx('All', '全部')]];
+  const byWeek = (CR === 'y' || CR === 'all') && weeks.length > 1, span = byWeek ? (CR === 'y' ? weeks.slice(-53) : weeks) : (CR === 'w' ? days.slice(-7) : CR === 'm' ? days.slice(-30) : days);
+  const full = d => liveDay(d), sub = c => tx(`${num(c.affected_users)} of ${num(c.users)} users`, `${num(c.users)} 位中 ${num(c.affected_users)} 位`);
+  const tools = `<div class="lr" role="group" aria-label="${cbEsc(tx('Period shown', '顯示期間'))}">${RANGES.map(([v, l]) => `<button type="button" data-cr="${v}" aria-pressed="${CR === v}">${l}</button>`).join('')}</div>`;
+  const trend = span.length > 1 ? lineChart('trend', byWeek ? tx(`Crash-free users per week, whole app, ${full(span[0].monday)} to ${full(span.at(-1).monday)}`, `每週無當機使用者（整體），${full(span[0].monday)} 至 ${full(span.at(-1).monday)}`)
+      : tx(`Crash-free users per day, whole app, ${full(span[0].date)} to ${full(span.at(-1).date)}`, `每日無當機使用者（整體），${full(span[0].date)} 至 ${full(span.at(-1).date)}`),
+    [{ name: tx('Whole app', '整體'), cls: 's1', pts: span.map(d => ({ x: day(byWeek ? d.monday : d.date), y: d.crash_free_users, sub: sub(d) })) }],
+    x => x == null ? (byWeek ? tx('Week of', '週（週一）') : tx('Day', '日期')) : full(new Date(x * 864e5).toISOString().slice(0, 10)),
+    { tools, note: (CR === 'y' || CR === 'all') && !byWeek ? tx('No weekly history is saved yet: the days saved are shown.', '尚未儲存每週歷史：顯示已儲存的每日資料。') : '' }) : '';
   const rel = (C.releases ?? []).map((r, i) => ({ name: r.version, cls: i ? 's2' : 's1', pts: r.days.filter(d => d.crash_free_users != null).map(d => ({ x: d.n, y: d.crash_free_users, sub: md(d.date) })) })).filter(s => s.pts.length > 1);
   const cmp = rel.length ? lineChart('rel', rel.length > 1 ? tx(`Crash-free users by day since launch: ${rel[0].name} against ${rel[1].name}`, `上線後每日無當機使用者：${rel[0].name} 與 ${rel[1].name}`) : tx(`Crash-free users by day since launch: ${rel[0].name}`, `上線後每日無當機使用者：${rel[0].name}`),
     rel, x => x == null ? tx('Day since launch', '上線後天數') : tx(`Day ${x + 1}`, `第 ${x + 1} 天`)) : '';
@@ -906,22 +928,41 @@ function knownHtml(X, where, k) {
   const btn = X.ecl_product ? `<span class="right"><button type="button" class="ghost" data-kbre${busy ? ' disabled' : ''} title="${cbEsc(tx('Reads the open eBugs of this product from eCL now (reading only)', '立即從 eCL 讀取此產品的未結 eBug（僅讀取）'))}">${busy ? tx('Reading eCL…', '讀取 eCL 中…') : tx('Refresh from eCL', '從 eCL 更新')}</button></span>` : '';
   const head = meta => `<section><div class="sec"><h2>${tx('Known bugs', '已知問題')}</h2><span class="meta cb-meta">${meta}</span>${btn}</div>`;
   if (!X.ecl_product) return `${head('')}<div class="card vcard"><p class="cnone">${tx(`${where} has no eCL product name yet (product.json › ${VIEW.plat} › ecl_product), so its eBugs cannot be read.`, `${where} 尚未設定 eCL 產品名稱（product.json › ${VIEW.plat} › ecl_product），無法讀取其 eBug。`)}</p></div></section>`;
-  if (!K || !K.at) return `${head(`<span>${cbEsc(X.ecl_product)}</span>`)}<div class="card vcard"><p class="cnone">${K?.error ? tx(`eCL was not read: ${cbEsc(K.error)}`, `未能讀取 eCL：${cbEsc(K.error)}`) : tx('Not read from eCL on this computer yet. 「Refresh from eCL」 reads the known bugs of this product, by the rule of the team\'s weekly eBug report.', '此電腦尚未從 eCL 讀取。按「從 eCL 更新」依團隊每週 eBug 報告的規則讀取此產品的已知問題。')}</p></div></section>`;
-  const B = K.bugs;
+  if (!K || !K.at) return `${head(`<span>${cbEsc(X.ecl_product)}</span>`)}<div class="card vcard"><p class="cnone">${K?.error ? tx(`eCL was not read: ${cbEsc(K.error)}`, `未能讀取 eCL：${cbEsc(K.error)}`) : tx('Not read from eCL on this computer yet. 「Refresh from eCL」 reads the open bugs of the version this product ships next.', '此電腦尚未從 eCL 讀取。按「從 eCL 更新」讀取此產品下一個出貨版本的未結問題。')}</p></div></section>`;
+  const B = K.bugs, P = K.points ?? [], latest = P.at(-1), prev = P.at(-2), F = latest.figures, R = K.report;
+  // the report's five figures, in its order; more open bugs is worse (rose ▲), fewer is better (green ▼)
+  const FIGS = [['s1_s2_rd', tx('S1+S2 (RD only)', 'S1+S2（僅 RD）')], ['s1_s2', 'S1+S2'], ['long_open', tx('Open over 3 months', '超過 3 個月')], ['total', 'S1+S2+S3+S4'], ['s3_s4', 'S3+S4']];
+  const day = d => new Date(`${d}T00:00:00Z`).getTime() / 864e5, wk = d => tx(`week of ${liveDay(d)}`, `${liveDay(d)} 當週`);
+  const fc = monday => { if (!R) return null; const i = Math.round((day(monday) - day(R.start_day) + ((new Date(`${R.start_day}T00:00:00Z`).getUTCDay() + 6) % 7)) / 7); return i < 0 || i >= R.weeks ? null : Math.trunc(R.start_s1_s2 - (R.start_s1_s2 - R.final_s1_s2) * (i / (R.weeks - 1))); };
+  const delta = f => { if (!prev) return ''; const c = F[f] - prev.figures[f]; return c === 0 ? `<span>${tx(`no change since the ${wk(prev.monday)}`, `與${wk(prev.monday)}相同`)}</span>` : `<span class="${c > 0 ? 'up' : 'down'}">${c > 0 ? '▲' : '▼'} ${num(Math.abs(c))} ${tx(`since the ${wk(prev.monday)}`, `（相較${wk(prev.monday)}）`)}</span>`; };
+  const kpi = (label, value, sub) => `<div class="kpi"><span class="kl">${label}</span><b class="kv">${value}</b>${sub ? `<span class="ks">${sub}</span>` : ''}</div>`;
+  const kpis = FIGS.map(([f, label]) => kpi(label, num(F[f]), delta(f) || (f.startsWith('s1_s2') && fc(latest.monday) != null ? tx(`forecast ${num(fc(latest.monday))}`, `預估 ${num(fc(latest.monday))}`) : ''))).join('');
+  // one line chart per figure, a point a week; the two S1+S2 figures carry the report's forecast as a dashed line
+  const mondays = R ? Array.from({ length: R.weeks }, (_, i) => new Date((day(R.start_day) - ((new Date(`${R.start_day}T00:00:00Z`).getUTCDay() + 6) % 7) + 7 * i) * 864e5).toISOString().slice(0, 10)) : [];
+  const charts = FIGS.map(([f, label]) => { const forecast = f.startsWith('s1_s2') && R;
+    return lineChart(`kb-${f}`, forecast ? tx(`${label}: actual against forecast, per week`, `${label}：每週實際與預估`) : tx(`${label}, per week`, `${label}，每週`),
+      [{ name: forecast ? tx('Actual', '實際') : label, cls: 's1', pts: P.map(p => ({ x: day(p.monday), y: p.figures[f], sub: `${p.current.name} · ${tx(`read ${cbWhen(new Date(p.at).toISOString())}`, `${cbWhen(new Date(p.at).toISOString())} 讀取`)}` })) },
+        ...(forecast ? [{ name: tx('Forecast', '預估'), cls: 'sf', dash: true, pts: mondays.map(d => ({ x: day(d), y: fc(d) })) }] : [])],
+      x => x == null ? tx('Week of', '週（週一）') : liveDay(new Date(x * 864e5).toISOString().slice(0, 10)), { kind: 'count' }); }).join('');
+  const moved = new Set(P.map(p => p.current.name)).size > 1 ? `<p class="fx">${tx(`The line follows the version being shipped: it moved to ${cbEsc(cur.name)} after the GM before it, so a step there is the change of version, not of the bugs. The tooltip names each point's version.`, `折線跟隨出貨中的版本：前一版 GM 後改為 ${cbEsc(cur.name)}，該處的落差來自版本更換。提示框標示每個點的版本。`)}</p>` : '';
+  const first = P.length === 1 ? `<p class="fx">${tx(`The first point was added in the ${wk(latest.monday)}. Each week adds one: the first look at this tab in a new week reads eCL, and 「Refresh from eCL」 replaces this week's point.`, `第一個點加入於${wk(latest.monday)}。每週新增一點：新的一週首次開啟此分頁時會讀取 eCL，「從 eCL 更新」則取代本週的點。`)}</p>` : '';
   const vers = [...new Set(B.map(b => b.version).filter(Boolean))].sort((a, b) => verKey(b).localeCompare(verKey(a)));
   if (KB.ver && KB.ver !== 'none' && !vers.includes(KB.ver)) KB.ver = '';
   const o = (v, label, cur) => `<option value="${cbEsc(v)}"${cur === v ? ' selected' : ''}>${cbEsc(label)}</option>`;
+  // the list is the snapshot kept with a point: the newest by default, an earlier week's from the menu
+  const snap = P.length > 1 ? `<select id="kweek" aria-label="${cbEsc(tx('Snapshot', '快照'))}">${[...P].reverse().map((p, i) => o(i ? p.week : '', `${tx('Snapshot of the', '快照：')} ${wk(p.monday)}${i ? '' : tx(' (latest)', '（最新）')} (${num(p.figures.total)})`, K.week === latest.week ? '' : K.week)).join('')}</select>` : '';
   const bar = `<div class="bar"><input id="kq" type="search" autocomplete="off" value="${cbEsc(KB.q)}" placeholder="${cbEsc(tx('Search title, code or TR', '搜尋標題、代碼或 TR'))}" aria-label="${cbEsc(tx('Search known bugs', '搜尋已知問題'))}">
-    <select id="kver" aria-label="${cbEsc(tx('Version', '版本'))}">${o('', tx('All versions', '全部版本'), KB.ver)}${vers.map(v => o(v, v, KB.ver)).join('')}${B.some(b => !b.version) ? o('none', tx('No version in title', '標題無版本'), KB.ver) : ''}</select></div>`;
-  const meta = `<span>${cbEsc(K.ecl_product)}</span><span>${K.current ? tx(`current version ${cbEsc(K.current.name)}, from ${liveDay(K.current.start)}: ${num(K.fresh)} new in it left out`, `目前版本 ${cbEsc(K.current.name)}（${liveDay(K.current.start)} 起）：其 ${num(K.fresh)} 張新問題不計`) : tx('no project list for this product: bugs new in the current version are not left out', '此產品尚無專案清單：未排除目前版本的新問題')}</span>${K.unjudged ? `<span title="${cbEsc(tx('Whether these were moved in from another project could not be read, so they are kept', '無法讀取這些是否由其他專案移入，故保留'))}">${tx(`${num(K.unjudged)} kept unchecked`, `${num(K.unjudged)} 張未能判定而保留`)}</span>` : ''}<span>${tx(`read ${cbWhen(new Date(K.at).toISOString())}`, `${cbWhen(new Date(K.at).toISOString())} 讀取`)}</span>${K.complete ? '' : `<span class="cb-warn">${tx(`read back to ${liveDay(K.reached)} only`, `僅讀到 ${liveDay(K.reached)}`)}</span>`}${K.error ? `<span class="cb-warn" title="${cbEsc(K.error)}">${tx('last read failed', '上次讀取失敗')}</span>` : ''}`;
-  return `${head(meta)}<article class="card vcard"><div class="cb-facets" id="kfac"></div>${bar}<p class="fx" id="kcnt" role="status" aria-live="polite"></p><ul class="kbl" id="kbl"></ul><p class="kmore" id="kmore" hidden></p></article></section>`;
+    <select id="kver" aria-label="${cbEsc(tx('Version', '版本'))}">${o('', tx('All versions', '全部版本'), KB.ver)}${vers.map(v => o(v, v, KB.ver)).join('')}${B.some(b => !b.version) ? o('none', tx('No version in title', '標題無版本'), KB.ver) : ''}</select>${snap}</div>`;
+  const cur = latest.current, meta = `<span>${cbEsc(K.ecl_product)}</span><span>${tx(`open bugs of ${cbEsc(cur.name)}, GM ${liveDay(cur.gm)}`, `${cbEsc(cur.name)} 的未結問題，GM ${liveDay(cur.gm)}`)}</span><span>${cur.project ? tx(`project 「${cbEsc(cur.project)}」`, `專案「${cbEsc(cur.project)}」`) : `<span class="cb-warn">${tx('no project named for this version holds an open bug', '沒有以此版本命名的專案有未結問題')}</span>`}</span><span>${tx(`${cbEsc(latest.week)}, read ${cbWhen(new Date(latest.at).toISOString())}`, `${cbEsc(latest.week)}，${cbWhen(new Date(latest.at).toISOString())} 讀取`)}</span>${latest.complete ? '' : `<span class="cb-warn">${tx(`read back to ${liveDay(latest.reached)} only`, `僅讀到 ${liveDay(latest.reached)}`)}</span>`}${K.error ? `<span class="cb-warn" title="${cbEsc(K.error)}">${tx('last read failed', '上次讀取失敗')}</span>` : ''}`;
+  const list = `<details class="st kbd" data-k="kb-list"><summary>${tx(`Bug list: ${num(B.length)} ${B.length === 1 ? 'bug' : 'bugs'}, as read ${cbWhen(new Date(K.at).toISOString())} (the snapshot of the ${wk(K.monday)})`, `問題清單：${num(B.length)} 張，${cbWhen(new Date(K.at).toISOString())} 讀取（${wk(K.monday)}的快照）`)}</summary><div class="cb-facets" id="kfac"></div>${bar}<p class="fx" id="kcnt" role="status" aria-live="polite"></p><ul class="kbl" id="kbl"></ul><p class="kmore" id="kmore" hidden></p></details>`;
+  return `${head(meta)}<article class="card vcard"><div class="kpis">${kpis}</div><div class="lcs cb-grid">${charts}</div>${first}${moved}${list}</article></section>`;
 }
 // the list alone is drawn again when a filter changes, so the search box keeps its focus
 function drawKnown(X) {
   const K = X?.known; if (!$('kbl') || !K) return;
   const q = KB.q.trim().toLowerCase(), old = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
   // one test per filter; a chip's count is what choosing it would list, with every other filter as it is
-  const FIG = { s12: b => b.severity <= 2, rd: b => b.severity <= 2 && b.belong === 'RD', old: b => b.severity <= 2 && !!b.created && b.created <= old };
+  const FIG = { s34: b => b.severity > 2, s12: b => b.severity <= 2, rd: b => b.severity <= 2 && b.belong === 'RD', old: b => b.severity <= 2 && !!b.created && b.created <= old };
   const T = { ver: (b, v) => !v || (v === 'none' ? !b.version : b.version === v), sev: (b, v) => !v || String(b.severity) === v, st: (b, v) => !v || b.group === v, fig: (b, v) => !FIG[v] || FIG[v](b),
     q: b => !q || `${b.short} ${b.code} ${b.tr} ${b.status} ${b.project ?? ''}`.toLowerCase().includes(q) };
   const pass = (b, skip, v) => Object.keys(T).every(f => T[f](b, f === skip ? v : KB[f]));
@@ -930,7 +971,7 @@ function drawKnown(X) {
   const had = document.activeElement?.closest?.('#kfac .cb-chip');
   $('kfac').innerHTML = facet('sev', tx('Severity', '嚴重度'), [['1', 'S1', 'f'], ['2', 'S2', 'b'], ['3', 'S3', ''], ['4', 'S4', '']])
     + facet('st', tx('Status', '狀態'), KB_GROUPS().map(([g, l]) => [g, l, '']))
-    + facet('fig', tx('Weekly report', '週報數字'), [['s12', 'S1+S2', ''], ['rd', tx('S1+S2, RD\'s own', 'S1+S2 屬 RD'), ''], ['old', tx('S1+S2 open over 90 days', 'S1+S2 超過 90 天'), '']]);
+    + facet('fig', tx('Report figure', '報告數字'), [['rd', tx('S1+S2 (RD only)', 'S1+S2（僅 RD）'), ''], ['s12', 'S1+S2', ''], ['old', tx('Open over 3 months', '超過 3 個月'), ''], ['s34', 'S3+S4', '']]);
   if (had) $('kfac').querySelector(`[data-kf="${had.dataset.kf}"][data-v="${had.dataset.v}"]`)?.focus();
   const list = K.bugs.filter(b => pass(b))
     .sort((a, b) => (a.severity ?? 9) - (b.severity ?? 9) || b.created.localeCompare(a.created) || b.code.localeCompare(a.code));
@@ -955,16 +996,20 @@ function renderLive(prodName) {
   if ((!X || Date.now() - X.got > 300_000) && !LIVE_BUSY[k]) loadLive(k);
   if (!X) { LIVE_KEY = ''; $('list').innerHTML = `<p class="cnone lwait" role="status">${tx('Reading…', '讀取中…')}</p>`; return; }
   if (X.failed) { LIVE_KEY = ''; $('list').innerHTML = `<p class="cnone lwait" role="alert">${cbEsc(tx(`Not read: ${X.failed}`, `未讀取：${X.failed}`))} <button type="button" class="ghost" data-livere>${tx('Try again', '再試一次')}</button></p>`; return; }
-  const key = JSON.stringify([L, k, X.got, LIVE_BUSY[k] ?? '']);
+  const key = JSON.stringify([L, k, X.got, LIVE_BUSY[k] ?? '', CR, matchMedia('(max-width: 600px)').matches]);
   if (key !== LIVE_KEY || !$('list').firstChild) { LIVE_KEY = key; const at = document.activeElement?.id; $('list').innerHTML = crashHtml(X, where) + knownHtml(X, where, k); if (at && /^k(q|ver|sev|st)$/.test(at)) $(at)?.focus(); }
+  // a folded part the reader opened (a chart's table, the bug list) stays open over a redraw
+  document.querySelectorAll('#list details[data-k]').forEach(d => { if (d.dataset.w) return; d.dataset.w = 1; if (LOPEN.has(d.dataset.k)) d.open = true; d.addEventListener('toggle', () => d.open ? LOPEN.add(d.dataset.k) : LOPEN.delete(d.dataset.k)); });
   drawKnown(X); wireCharts();
 }
 $('list').addEventListener('input', e => { if (e.target.id !== 'kq') return; KB.q = e.target.value; KB.all = false; toUrl(); drawKnown(LIVE[`${VIEW.prod}/${VIEW.plat}`]); });
-$('list').addEventListener('change', e => { const f = { kver: 'ver' }[e.target.id]; if (!f) return; KB[f] = e.target.value; KB.all = false; toUrl(); drawKnown(LIVE[`${VIEW.prod}/${VIEW.plat}`]); });
+$('list').addEventListener('change', e => { if (e.target.id === 'kweek') { KB.week = e.target.value; KB.all = false; toUrl(); loadLive(`${VIEW.prod}/${VIEW.plat}`); return; }
+  const f = { kver: 'ver' }[e.target.id]; if (!f) return; KB[f] = e.target.value; KB.all = false; toUrl(); drawKnown(LIVE[`${VIEW.prod}/${VIEW.plat}`]); });
 $('list').addEventListener('click', e => {
   const k = `${VIEW.prod}/${VIEW.plat}`;
   if (e.target.closest('[data-kbre]')) { if (!LIVE_BUSY[k]) loadLive(k, true); return; }
   if (e.target.closest('[data-livere]')) { delete LIVE[k]; render(); return; }
+  const cr = e.target.closest('[data-cr]'); if (cr) { CR = cr.dataset.cr; toUrl(); render(); document.querySelector(`[data-cr="${CR}"]`)?.focus(); return; }
   const kf = e.target.closest('[data-kf]'); if (kf) { KB[kf.dataset.kf] = KB[kf.dataset.kf] === kf.dataset.v ? '' : kf.dataset.v; KB.all = false; toUrl(); drawKnown(LIVE[k]); return; }
   if (e.target.closest('[data-kball]')) { KB.all = true; drawKnown(LIVE[k]); $('kbl').lastElementChild?.querySelector('a')?.focus(); }
 });

@@ -525,3 +525,15 @@ belongs to no skill.
   most users are on and the whole app, show each version's share of sessions and mute the tiny ones (12 crashes in
   290 sessions had read as 4.14%, the worst row), and add a 28-day trend and a comparison of the current release
   with the one before at the same days since launch. A target line was left out: the threshold is the team's.
+- **Known bugs as weekly points; crash trend periods (2026-12-10).** User: "known bug should use the attached zip
+  format, the visual representation should be similar to the crash rate line graph (per week etc.). the full list
+  should still be accessible but shouldn't be the main point. the list maybe should be a snapshot of when the new
+  point is added on the graph? crash rate should have week/month/year/all toggles". Known bugs became one point per
+  ISO week with the report's five figures and its forecast, each point keeping its list; the crash trend got the
+  four periods, with two years of weekly history read from GA4. Past known-bug weeks were not estimated: eCL has no
+  status history to rebuild them from, so the line starts on 2026-12-10.
+- **Known bugs are the current version's open bugs (2026-12-10).** User, on the weekly charts: "the bugs should be
+  open bugs for this current version"; asked which, chose every open bug in the version's eBug project (not only
+  the ones found in it, and not the report's known-issue rule) with the current version taken from the roadmap's
+  next GM (not the team's project list). The report's Moved-From and found-in-version checks and the PhotoDirector
+  project lists were removed with the rule they served; its weekly format, status sets and forecast stayed.

@@ -1,6 +1,6 @@
 ---
 name: crash-rate
-description: Fill and refresh the Dashboard's 「Crashes & known bugs」 tab (right of Regression (AT)) for a product on one platform - read the product's crash rate per app version from iDelphiva, the company's analytics connector (Athena and GA4 behind eCL sign-in), and save the reading for the pages server to show; and read the product's known bugs (its open eBugs in eCL, by the rule of the team's weekly eBug report) with the repo's script. Use when the user asks for the crash rate, crash numbers or crash trend of a product or version, to update or refresh the crash rates or the known bugs, to check a build's crashes after a release, or when `node scripts/crash.ts due` lists a reading as missing or over a week old. Needs the iDelphiva connector in the session for the crash part. Not for filing or commenting on an eBug, and not for the Dashboard's layout.
+description: Fill and refresh the Dashboard's 「Crashes & known bugs」 tab (right of Regression (AT)) for a product on one platform - read the product's crash rate per app version from iDelphiva, the company's analytics connector (Athena and GA4 behind eCL sign-in), and save the reading for the pages server to show; and read the product's known bugs (the open eBugs of the version it ships next, kept weekly in the format of the team's eBug report) with the repo's script. Use when the user asks for the crash rate, crash numbers or crash trend of a product or version, to update or refresh the crash rates or the known bugs, to check a build's crashes after a release, or when `node scripts/crash.ts due` lists a reading as missing or over a week old. Needs the iDelphiva connector in the session for the crash part. Not for filing or commenting on an eBug, and not for the Dashboard's layout.
 ---
 
 # Crash rates and known bugs
@@ -9,7 +9,7 @@ description: Fill and refresh the Dashboard's 「Crashes & known bugs」 tab (ri
 own rules for this skill, when it has any: `node scripts/profile.ts <product> crash-rate --platform <platform>`.
 
 The Dashboard's last tab shows two things per product and platform: the **crash rate** (the figure that matters most
-from iDelphiva) and the **known bugs** (the product's open eBugs in eCL that the team's weekly eBug report counts as known issues). The pages server reads eCL itself,
+from iDelphiva) and the **known bugs** (the open eBugs of the version the product ships next). The pages server reads eCL itself,
 but it cannot reach iDelphiva: that is an MCP connector of an agent's session, signed in as one person. So, like the
 「To do」 summaries, the crash figures are read by an agent and saved with a script; the page shows what was saved,
 when, by whom and from which source. Each platform is its own: its own reading, its own eCL product.
@@ -45,7 +45,10 @@ Saving a reading changes no table, run or eBug. It needs no go-ahead. Sending an
    reached (`affected_users`) where the source has them:
    - **per app version** (and per build where the source has builds): the versions with the most sessions;
    - **the whole app** in the period (`app`): every version, not the sum of the rows;
-   - **the whole app per day** for the last 28 days (`daily`): the trend;
+   - **the whole app per day** for the last 30 days (`daily`): the Week and Month views of the trend;
+   - **the whole app per full ISO week** (`weekly`, 「2026W49」, the source's own weekly users, never a sum of
+     days): the Year and All views. The first reading takes two years; later ones only the weeks since the last
+     reading (the page merges the days and weeks of every saved reading);
    - **the current release and the one before it, per day** from each one's launch for 28 days (`releases`, the
      current one first): the current release is the newest version with a real share of sessions, the one before is
      the version it replaced; a release's `launched` is the first day it reached the profile's user count (read
@@ -100,21 +103,28 @@ confirm it with the user (step 3).
 ## Known bugs
 
 The page's 「Refresh from eCL」 button reads them (any computer that reached the page; this computer's eCL token).
-From a session: `node scripts/known-bugs.ts <product> <platform>` reads eCL now and prints the known bugs by
-severity, by where they stand and by version (`--json` for the list, `--cached` for the last reading without asking
-eCL).
+The tab keeps the team's weekly eBug report's format: one point per ISO week (「2026W50」) with the report's five
+figures (S1+S2 RD only, S1+S2, open over 3 months, S1+S2+S3+S4, S3+S4), drawn as a line per figure, the two S1+S2
+lines against the report's forecast (`product.json` › `<platform>` › `ecl_report`: start and final S1+S2, the number
+of weeks and the start day, copied from the team's configuration). Each read writes this week's point and the list
+as it stood then (the snapshot); a second read in the same week replaces both, earlier weeks stay. The pages server
+reads eCL once on the first look at the tab in a new week, so nobody has to remember; the full list is folded under
+the charts and shows any kept week's snapshot.
 
-Known follows the team's weekly eBug report's rule (its script, given 2026-12-10; `lib/known-bugs.ts` states it in full): valid
-S1 to S4 eBugs of the product's eBug projects (`product.json` › `<platform>` › `ecl_projects`, each with its
-version's start date; with no list, every project of `ecl_product`) whose status is waiting for RD (NewCreated,
-Resume), RD working (Assigned, Investigating, Fail, Need Rework) or proposed to postpone, without the bugs new in
-the current version (the project whose start is the latest not after today): filed in the current project and not
-moved in from another, or filed since its start in a project not older, not moved in, and found in that project's
-own version. A status in no set (fixed and waiting for QA, proposed won't fix…) is not counted, as in the report;
-with no project list nothing is left out as new, and the tab says so.
+From a session: `node scripts/known-bugs.ts <product> <platform>` reads eCL now (this week's point and snapshot)
+and prints the report's figures and the list by severity, by where the bugs stand and by version (`--json` for the
+list, `--cached` for the last reading without asking eCL). Past weeks cannot be read back from eCL (it keeps no
+status history a count could be rebuilt from): the line starts at the first read and never carries an estimate.
 
-The project list is the team's own (their report's configuration): a product's `ecl_projects` is copied from it,
-never guessed, and a new version's project is added with its start date when the team adds it to theirs. A product
-with no list says so in every reading; ask the user for the team's list before giving its figures as the team's.
+Known bugs are the open eBugs of the version the product ships next (user, 2026-12-10: "the bugs should be open
+bugs for this current version"): the next GM on the roadmap (`releases.json`, the first GM today or later), and every
+open bug sitting in that version's eBug project (the eCL project of `ecl_product` whose name carries the version,
+「Generic v17.0」 for 17.0.0), carried over or new alike. Open is as the team's weekly eBug report counts it: valid,
+S1 to S4, and waiting for RD (NewCreated, Resume), RD working (Assigned, Investigating, Fail, Need Rework) or
+proposed to postpone; a status in no set (fixed and waiting for QA, proposed won't fix…) is not counted. When the
+roadmap moves on after a GM, the next point is of the next version, and the page says so.
+A version with no project of its own holding an open bug reads as none, and the reading names the version it looked for.
+The forecast was made for the report's own count (every project, without the bugs new in the version): on this
+count it is a reference line.
 
 Reading only: nothing is written to a ticket, and no ticket is commented on, reopened or closed from here.

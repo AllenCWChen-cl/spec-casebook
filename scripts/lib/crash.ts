@@ -29,6 +29,8 @@ export type CrashRow = { version: string; build?: string; sessions?: number; cra
 /** Counts of one day or of the whole period: sessions, crashes, users and the users a crash reached. */
 export type Counts = { sessions?: number; crashes?: number; users?: number; affected_users?: number };
 export type Day = Counts & { date: string };
+/** One ISO week of the whole app (「2026W49」): the source's own weekly users, not a sum of days. */
+export type Week = Counts & { week: string };
 export type Release = { version: string; /** the first day of its rollout, '' when it began before the days read */ launched: string; days: Day[] };
 /** A version with less than this share (percent) of the app's sessions is minor: folded away on the page. */
 export const MINOR_SHARE = 1;
@@ -46,6 +48,8 @@ export type CrashReading = {
   app?: Counts;
   /** the whole app per day, oldest first (the trend) */
   daily?: Day[];
+  /** the whole app per full ISO week, oldest first (the year and all-time views of the trend) */
+  weekly?: Week[];
   /** the current release, then the one before it, per day (the comparison at the same days since launch) */
   releases?: Release[];
   /** the queries behind it (iDelphiva's query_execution_id and megabytes scanned), to look a figure up again */
@@ -101,7 +105,12 @@ export function checkCrash(draft: any, by: string, now = new Date()): CrashReadi
     return list.sort((a, b) => a.date.localeCompare(b.date)); };
   const app = draft?.app == null ? undefined : counts(draft.app, 'app');
   const daily = draft?.daily == null ? undefined : days(draft.daily, 'daily');
-  if (daily && daily.length > 92) bad.push('daily holds more than 92 days: the trend is the last weeks');
+  if (daily && daily.length > 400) bad.push('daily holds more than 400 days: read the longer past by week (weekly)');
+  const weekly: Week[] = [];
+  if (draft?.weekly != null) { if (!Array.isArray(draft.weekly)) bad.push('weekly must be a list of weeks: { "week": "2026W49", "sessions": …, "crashes": …, "users": …, "affected_users": … }');
+    else { const got = new Set<string>(); for (const [i, w] of draft.weekly.entries()) { const week = text(w?.week); if (!/^\d{4}W(0[1-9]|[1-4]\d|5[0-3])$/.test(week) || got.has(week)) { bad.push(`weekly[${i}].week must be an ISO week like 2026W49, each once`); continue; } got.add(week);
+      const c = counts(w, `weekly[${i}]`); if (!c.sessions && !c.users) { bad.push(`weekly[${i}] has no sessions or users: leave the week out`); continue; } weekly.push({ week, ...c }); }
+      weekly.sort((a, b) => a.week.localeCompare(b.week)); } }
   const releases: Release[] = [];
   if (draft?.releases != null) { if (!Array.isArray(draft.releases) || draft.releases.length > 2) bad.push('releases is the current release, then the one before it: at most two');
     else for (const [i, r] of draft.releases.entries()) { const version = text(r?.version), launched = text(r?.launched);
@@ -111,7 +120,7 @@ export function checkCrash(draft: any, by: string, now = new Date()): CrashReadi
   const definition = both(draft?.definition, 'definition'), note = both(draft?.note, 'note');
   const queries = Array.isArray(draft?.queries) ? draft.queries.filter((q: any) => text(q?.id)).map((q: any) => ({ id: text(q.id), ...(Number.isFinite(q.scanned_mb) ? { scanned_mb: Number(q.scanned_mb) } : {}) })) : [];
   if (bad.length) throw new Error(`The crash reading was not saved:\n${bad.map(b => `  - ${b}`).join('\n')}`);
-  return { read_at: now.toISOString(), by: text(by), period: { from, to }, source: text(draft.source), ...(definition ? { definition } : {}), rows, ...(app && Object.keys(app).length ? { app } : {}), ...(daily?.length ? { daily } : {}), ...(releases.length ? { releases } : {}), ...(queries.length ? { queries } : {}), ...(note ? { note } : {}) };
+  return { read_at: now.toISOString(), by: text(by), period: { from, to }, source: text(draft.source), ...(definition ? { definition } : {}), rows, ...(app && Object.keys(app).length ? { app } : {}), ...(daily?.length ? { daily } : {}), ...(weekly.length ? { weekly } : {}), ...(releases.length ? { releases } : {}), ...(queries.length ? { queries } : {}), ...(note ? { note } : {}) };
 }
 
 /** Save a checked reading on top; one of the same period and source replaces the earlier one. */
@@ -150,7 +159,15 @@ export function crashView(product: string, platform: string, dir = DIR, now = Da
   const app = latest.app ? { ...latest.app, rate: rateOf(latest.app), crash_free_users: crashFree(latest.app), ...diff(crashFree(latest.app), crashFree(before?.app)) } : null;
   const releases = (latest.releases ?? []).map(r => ({ version: r.version, launched: r.launched,
     days: r.launched ? r.days.filter(d => d.date >= r.launched).map(d => ({ n: Math.round((Date.parse(d.date) - Date.parse(r.launched)) / 86_400_000), ...day(d) })).filter(d => d.n <= 27) : [] }));
-  return { ...latest, rows, total, app, lead: lead ? lead.version : null, current: current ? current.version : null, daily: (latest.daily ?? []).map(day), releases,
+  // the trend keeps every day and week any reading of this source held (the newest reading wins), so it grows past
+  // what one reading carries; a week's Monday is worked out for the chart's axis
+  const merged = <K extends 'daily' | 'weekly', V extends Day | Week>(field: K, key: (v: V) => string): V[] => { const m = new Map<string, V>();
+    for (const r of [...all].reverse()) if (r.source === latest.source) for (const v of (r[field] ?? []) as unknown as V[]) m.set(key(v), v);
+    return [...m.values()].sort((a, b) => key(a).localeCompare(key(b))); };
+  const mondayOf = (week: string) => { const y = +week.slice(0, 4), jan4 = Date.UTC(y, 0, 4), w1 = jan4 - ((new Date(jan4).getUTCDay() + 6) % 7) * 86_400_000; return new Date(w1 + (+week.slice(5) - 1) * 7 * 86_400_000).toISOString().slice(0, 10); };
+  const daily = merged<'daily', Day>('daily', d => d.date).slice(-400).map(day);
+  const weekly = merged<'weekly', Week>('weekly', w => w.week).map(w => ({ ...w, monday: mondayOf(w.week), rate: rateOf(w), crash_free_users: crashFree(w) }));
+  return { ...latest, rows, total, app, lead: lead ? lead.version : null, current: current ? current.version : null, daily, weekly, releases,
     before: before ? { period: before.period } : null, readings: all.length,
     stale: now - Date.parse(`${latest.period.to}T23:59:59+08:00`) > (STALE_DAYS + 1) * 86_400_000 };
 }

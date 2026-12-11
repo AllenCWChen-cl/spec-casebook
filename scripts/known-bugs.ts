@@ -1,7 +1,8 @@
-// Known bugs of a product on one platform (user, 2026-12-10), as the Dashboard's 「Crashes & known bugs」 tab lists
-// them and by the team's weekly eBug report's rule (lib/known-bugs.ts): valid S1 to S4 eBugs of the product's projects
-// that wait for RD, are with RD or are proposed to postpone, without the ones new in the current version.
-// Reading only; the reading stays on this computer.
+// Known bugs of a product on one platform (user, 2026-12-10): the open eBugs in the eBug project of the version it
+// ships next (the roadmap's next GM), in the format of the team's weekly eBug report (lib/known-bugs.ts), as the
+// Dashboard's 「Crashes & known bugs」 tab shows them.
+// Each read writes this week's point and the list as it stands (the snapshot); earlier weeks stay as they were.
+// Reading only; the readings stay on this computer.
 // Usage: node scripts/known-bugs.ts <product> <ios|android|pc|mac> [--json]            read eCL now and print the figures
 //        node scripts/known-bugs.ts <product> <platform> --cached [--json]             the last reading, without asking eCL
 import { platformName } from './lib/library.ts';
@@ -19,8 +20,8 @@ const asJson = process.argv.includes('--json');
 if (asJson) console.log(JSON.stringify({ ...r, figures: f }, null, 2));   // no process.exit: a piped reader would get the output cut
 const list = (o: Record<string, number>, name: (k: string) => string) => Object.entries(o).sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true })).map(([k, n]) => `${name(k)} ${n}`).join(' · ') || '–';
 if (!asJson) {
-console.log(`${r!.ecl_product}: ${f.known} known${r!.current ? ` · current version ${r!.current.name} (from ${r!.current.start}), ${r!.fresh} new in it left out` : ' · no project list (product.json › ecl_projects): bugs new in the current version are not left out'}${r!.unjudged ? ` · ${r!.unjudged} kept without their move read` : ''}${r!.complete ? '' : ` (read back to ${r!.reached} only)`} · read ${new Date(r!.at).toISOString().slice(0, 16)}Z`);
-console.log(`  S1+S2 ${f.s1s2} (RD's own ${f.s1s2_rd}) · S3+S4 ${f.s3s4} · proposed to postpone ${f.postpone} · S1+S2 open over ${LONG_OPEN_DAYS} days ${f.long_open}`);
+console.log(`${r!.ecl_product}, week ${r!.week} (${r!.points.length} ${r!.points.length === 1 ? 'point' : 'points'} kept): ${f.total} open in ${r!.current.name} (GM ${r!.current.gm})${r!.current.project ? `, project 「${r!.current.project}」` : ': no project named for this version holds an open bug'}${r!.complete ? '' : ` (read back to ${r!.reached} only)`} · read ${new Date(r!.at).toISOString().slice(0, 16)}Z`);
+console.log(`  S1+S2 (RD only) ${f.s1_s2_rd} · S1+S2 ${f.s1_s2} · over 3 months ${f.long_open} · S1+S2+S3+S4 ${f.total} · S3+S4 ${f.s3_s4} · of them proposed to postpone ${f.postpone}`);
 console.log(`  severity: ${list(f.severity as Record<string, number>, k => `S${k}`)}`);
 console.log(`  standing: ${list(f.group, k => ({ new: 'waiting for RD', rd: 'RD working', postpone: 'proposed to postpone' } as Record<string, string>)[k] ?? k)}`);
 console.log(`  version:  ${list(f.version, k => k === 'none' ? 'no version' : k)}`);

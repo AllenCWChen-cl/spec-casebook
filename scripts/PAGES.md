@@ -78,7 +78,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   sessions, the newest release when that is another version, and crashes ÷ sessions for the whole app, each with
   its change since the reading before (a rise in crash-free users is green, a rise in the crash rate rose) or the
   counts behind it. Then two line charts side by side (one column on a phone): crash-free users per day for the
-  whole app over 28 days, and the current release against the one before it by day since launch (`--s1` blue,
+  whole app with a Week / Month / Year / All switch (2026-12-10; `crange`; Week and Month are days, Year and All
+  the source's own ISO weeks; days and weeks of every saved reading are merged, so the history grows), and the current release against the one before it by day since launch (`--s1` blue,
   `--s2` orange, validated for colour-blind separation on both surfaces; legend and end labels; a crosshair tooltip
   that lists both, also with ← →; 「Show as a table」 under each; a day far below the rest is drawn at the floor
   with its figure, so one outage does not flatten the other days; a day under 1,000 users is left out). Then the
@@ -86,22 +87,30 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   sessions, Sessions, Crashes, Users, change; versions under 1% of sessions are folded under 「N versions under 1%
   of sessions」; under it the definition, the note and the query ids. A reading with no users shows by its crash
   rate alone. No reading: one sentence saying how one is made.
-  **Known bugs** below it, by the team's weekly eBug report's rule (its script, given 2026-12-10; `lib/known-bugs.ts` states it in full): valid
-  S1 to S4 eBugs of the product's eBug projects (`product.json` › `<platform>` › `ecl_projects`, each with its
-  version's start date; with no list, every project of `ecl_product`) whose status is waiting for RD (NewCreated,
-  Resume), RD working (Assigned, Investigating, Fail, Need Rework) or proposed to postpone, without the bugs new in
-  the current version (the project whose start is the latest not after today): filed in the current project and not
-  moved in from another, or filed since its start in a project not older, not moved in, and found in that project's
-  own version. A status in no set (fixed and waiting for QA, proposed won't fix…) is not counted, as in the report;
-  with no project list nothing is left out as new, and the tab says so;
-  read by 「Refresh from eCL」 (any computer that reached the page, this computer's token, reading only). The
-  counts are chips that filter the list (2026-12-10, `page-checks.md` › *Count chips that filter*): three labelled
-  groups, 「All」 first, one choice each: Severity (S1 with a rose dot, S2 apricot, S3, S4), Status (Waiting for RD,
-  RD working, Proposed to postpone) and Weekly report (S1+S2, S1+S2 RD's own, S1+S2 open over 90 days: the report's
-  figures); then Search and the Version menu; all kept in the address (`ksev`, `kst`, `kfig`, `kq`, `kver`), then one row per bug, most severe
+  **Known bugs** below it: the open eBugs of the version the product ships next (user, 2026-12-10: "the bugs should be open
+  bugs for this current version"): the next GM on the roadmap (`releases.json`, the first GM today or later), and every
+  open bug sitting in that version's eBug project (the eCL project of `ecl_product` whose name carries the version,
+  「Generic v17.0」 for 17.0.0), carried over or new alike. Open is as the team's weekly eBug report counts it: valid,
+  S1 to S4, and waiting for RD (NewCreated, Resume), RD working (Assigned, Investigating, Fail, Need Rework) or
+  proposed to postpone; a status in no set (fixed and waiting for QA, proposed won't fix…) is not counted. When the
+  roadmap moves on after a GM, the next point is of the next version, and the page says so (`lib/known-bugs.ts`);
+  read by 「Refresh from eCL」 (any computer that reached the page, this computer's token, reading only).
+  **In the report's format, a point a week** (user, 2026-12-10: "known bug should use the attached zip format, the
+  visual representation should be similar to the crash rate line graph (per week etc.). the full list should still
+  be accessible but shouldn't be the main point. the list maybe should be a snapshot of when the new point is added
+  on the graph?"): each read writes the ISO week's point (the report's 「2026W50」: total, s1_s2, s1_s2_rd, s3_s4,
+  long_open) and the list as it stood (the snapshot); a second read in a week replaces both, and the first look at
+  the tab in a new week reads eCL once in the background, so the line grows a point a week. Shown: the report's
+  five figures as tiles in its order (S1+S2 RD only, S1+S2, Open over 3 months, S1+S2+S3+S4, S3+S4) with the change
+  since the week before (more is rose, fewer green), then a line chart per figure, counts from 0, the two S1+S2
+  charts with the report's forecast as a dashed grey line (`product.json` › `ecl_report`). The list is folded under
+  them (「Bug list: N bugs, as read …」) and is the snapshot of the newest point, or of an earlier week from the
+  Snapshot menu (`kweek`). Inside it the counts are chips that filter (`page-checks.md` › *Count chips that
+  filter*): Severity, Status and Report figure; then Search and the Version menu; all kept in the address (`ksev`,
+  `kst`, `kfig`, `kq`, `kver`), then one row per bug, most severe
   first: the title without the product and version every title starts with, one muted line (code · severity ·
   version · build · filed · TR · project), its eCL status as the tag at the right; 200 rows, then 「Show all」. Both kinds of data are fetched when the tab opens (`/live.json`), not
-  with the Dashboard's own, and stay on the pages computer (`~/.spec-agent-v2/crash/`, `known-bugs.json`), never in
+  with the Dashboard's own, and stay on the pages computer (`~/.spec-agent-v2/crash/`, `known-bugs/`), never in
   git (`renderLive` in `scripts/boards-page.tpl`, `scripts/test/live.test.ts`).
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<feature>/` at the repo root
   (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」

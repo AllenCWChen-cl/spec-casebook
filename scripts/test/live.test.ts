@@ -6,7 +6,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkCrash, crashView, saveCrash } from '../lib/crash.ts';
-import { currentProject, groupOf, isOlderVersion, knownFigures, refreshKnownBugs, versionOf } from '../lib/known-bugs.ts';
+import { forecastAt, groupOf, knownBugs, knownFigures, nextRelease, projectOf, refreshKnownBugs, versionOf, weekDue, weekOf } from '../lib/known-bugs.ts';
 
 const now = new Date('2026-12-10T04:00:00Z');
 const draft = (over: object = {}) => ({ period: { from: '2026-12-03', to: '2026-12-09' }, source: 'test.table', rows: [{ version: '17.0.0', sessions: 1000, crashes: 10 }], ...over });
@@ -54,6 +54,11 @@ test('crash-free users, share of sessions, the version most users are on, and th
   assert.deepEqual(v.daily.map(x => [x.date, x.crash_free_users]), [['2026-12-08', undefined], ['2026-12-09', 99.8]]);
   // a release's days count from its launch; one that began before the days read has none to compare
   assert.deepEqual(v.releases.map(r => [r.version, r.days.map(x => [x.n, x.crash_free_users])]), [['17.0.0', [[0, 99.6], [1, 99.8]]], ['16.9.0', []]]);
+  // the trend keeps the days and weeks of every reading of the source: an earlier reading's stay, the newest wins
+  saveCrash('pdr', 'android', checkCrash(draft({ period: { from: '2026-12-04', to: '2026-12-10' }, daily: [d('2026-12-09', 3000, 30), d('2026-12-10', 2000, 2)], weekly: [{ week: '2026W49', sessions: 10, crashes: 1, users: 5000, affected_users: 50 }] }), 'Claude', now), dir);
+  const w = crashView('pdr', 'android', dir, now.getTime())!;
+  assert.deepEqual(w.daily.map(x => [x.date, x.crash_free_users]), [['2026-12-08', undefined], ['2026-12-09', 99], ['2026-12-10', 99.9]]);
+  assert.deepEqual(w.weekly.map(x => [x.week, x.monday, x.crash_free_users]), [['2026W49', '2026-11-30', 99]]);
   assert.throws(() => checkCrash(draft({ rows: [{ version: '17.0.0', sessions: 10, crashes: 1, users: 5, affected_users: 9 }], app: { users: 5, affected_users: 9 }, daily: [{ date: 'soon' }], releases: [{}, {}, {}] }), 'Claude', now),
     (e: Error) => ['rows[0].affected_users', 'app.affected_users', 'daily[0].date', 'at most two'].every(x => e.message.includes(x)));
 });
@@ -65,37 +70,41 @@ test('where an open eBug stands, and the version its title names', () => {
   assert.equal(versionOf('[AT Found] crash on launch'), '');
 });
 
-test('known bugs: this product only, the team\'s open statuses, S1 to S4, each ticket once', async () => {
-  const row = (BugCode: string, Status: string, over: object = {}) => ({ BugCode, Status, ProductName: 'PowerDirector Mobile for Android', ShortDescription: `PDR-A 17.0.0 - ${BugCode}`, EbugSeverity: 2, CreateTime: '2026-12-01T10:00:00', Build: '1', BugBelong: 'RD', ParentTRCode: 'TR1', TemplateID: 1, TemplateName: 'Generic 17.0', ...over });
+test('known bugs: the open bugs in the project of the version shipped next, each ticket once', async () => {
+  assert.deepEqual([projectOf('Generic v17.0', '17.0.0'), projectOf('Generic v17.0', '17.0.5'), projectOf('Generic v17.0', '17.1.0'), projectOf('Generic v1', '17.0.0'), projectOf('AIFound eBugs pool', '17.0.0')], [true, true, false, false, false]);
+  assert.deepEqual(nextRelease('pdr', 'android', '2099-01-01'), null);
+  const row = (BugCode: string, Status: string, over: object = {}) => ({ BugCode, Status, ProductName: 'PowerDirector Mobile for Android', ShortDescription: `PDR-A 17.0.0 - ${BugCode}`, EbugSeverity: 2, CreateTime: '2026-12-01T10:00:00', Build: '1', BugBelong: 'RD', ParentTRCode: 'TR1', TemplateID: 1, TemplateName: 'Generic v17.0', ...over });
   const rows = [row('A1', 'Assigned', { EbugSeverity: 1 }), row('A2', 'Close'), row('A3', 'RDResolved'), row('A1', 'Assigned'), row('B1', 'Assigned', { ProductName: 'PowerDirector Mobile for iOS' }), row('A4', 'NewCreated', { IsValid: false }),
-    row('A5', 'QA Propose Postpone', { ShortDescription: 'no version here', EbugSeverity: 3, BugBelong: 'QA' }), row('A6', 'NewCreated', { EbugSeverity: 5 }), row('A7', 'Resume', { CreateTime: '2026-06-01T10:00:00', BugBelong: 'QA' })];
-  const r = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], projects: {} });
+    row('A5', 'QA Propose Postpone', { ShortDescription: 'no version here', EbugSeverity: 3, BugBelong: 'QA' }), row('A6', 'NewCreated', { EbugSeverity: 5 }), row('A7', 'Resume', { CreateTime: '2026-06-01T10:00:00', BugBelong: 'QA' }),
+    row('O1', 'Assigned', { TemplateName: 'Generic v16.9' }), row('O2', 'Assigned', { TemplateName: 'Generic v17' }), row('O3', 'Assigned', { TemplateName: 'AIFound eBugs pool' })];
+  const r = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], release: { version: '17.0.0', gm: '2026-12-16' } });
   assert.equal(r.error, undefined);
+  // carried over or new, a bug counts when it sits in the version's project; the most exact project name wins
   assert.deepEqual(r.bugs.map(b => b.code), ['A1', 'A5', 'A7']);
-  assert.deepEqual([r.current, r.fresh, r.complete], [null, 0, true]);
-  assert.deepEqual(knownFigures(r, Date.parse('2026-12-10')), { known: 3, s1s2: 2, s1s2_rd: 1, s3s4: 1, postpone: 1, long_open: 1, severity: { 1: 1, 2: 1, 3: 1 }, group: { rd: 1, postpone: 1, new: 1 }, version: { '17.0.0': 2, none: 1 } });
+  assert.deepEqual([r.current, r.complete], [{ name: '17.0.0', gm: '2026-12-16', project: 'Generic v17.0' }, true]);
+  // the report's figures: postponed ones are counted in each, and RD's own is by who the bug belongs to
+  assert.deepEqual(knownFigures(r, Date.parse('2026-12-10')), { total: 3, s1_s2: 2, s1_s2_rd: 1, s3_s4: 1, long_open: 1, postpone: 1, severity: { 1: 1, 2: 1, 3: 1 }, group: { rd: 1, postpone: 1, new: 1 }, version: { '17.0.0': 2, none: 1 } });
+  // a version with no project of its own holding an open bug counts none, and says which version it looked for
+  const none = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], release: { version: '18.0.0', gm: '2027-01-01' } });
+  assert.deepEqual([none.bugs.length, none.current.project], [0, '']);
 });
 
-test('known bugs: bugs new in the current version are left out, by the team\'s rule', async () => {
-  const projects = { '10': { name: '16.8.0', start: '2026-10-01' }, '11': { name: '16.9.0', start: '2026-11-05' }, '12': { name: '17.0.0', start: '2026-12-20' } };
-  assert.deepEqual(currentProject(projects, '2026-12-10'), { id: '11', name: '16.9.0', start: '2026-11-05' });
-  assert.equal(isOlderVersion('16.8', '16.9.0'), true); assert.equal(isOlderVersion('16.9', '16.9.0'), false);
-  const row = (BugCode: string, TemplateID: number, TemplateName: string, CreateTime: string) => ({ BugCode, Status: 'Assigned', ProductName: 'PowerDirector Mobile for Android', ShortDescription: BugCode, EbugSeverity: 2, CreateTime, TemplateID, TemplateName });
-  const rows = [
-    row('C1', 11, 'Generic 16.9', '2026-11-20T00:00:00'),   // current project, created in the cycle: new
-    row('C2', 11, 'Generic 16.9', '2026-10-20T00:00:00'),   // current project, older, moved in: known
-    row('C3', 11, 'Generic 16.9', '2026-10-21T00:00:00'),   // current project, older, not moved: new
-    row('O1', 10, 'Generic 16.8', '2026-11-25T00:00:00'),   // older project: known whatever its date
-    row('N1', 12, 'Generic 17.0', '2026-11-25T00:00:00'),   // newer project, created in the cycle, found in 17.0: new
-    row('N2', 12, 'Generic 17.0', '2026-11-26T00:00:00'),   // same, but found in another version: known
-    row('N3', 12, 'Generic 17.0', '2026-11-27T00:00:00'),   // same, but moved in: known
-    row('N4', 12, 'Generic 17.0', '2026-11-28T00:00:00'),   // move could not be read: kept
-    row('N5', 12, 'Generic 17.0', '2026-09-01T00:00:00'),   // created before the cycle: known
-    row('X1', 99, 'Another pool', '2026-09-01T00:00:00'),   // a project outside the list: not counted
-  ];
-  const r = await refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], projects, today: '2026-12-10',
-    moved: async bugs => new Map(bugs.filter(b => b.code !== 'N4').map(b => [b.code, ['C2', 'N3'].includes(b.code)] as [string, boolean])),
-    sameVersion: async bugs => new Set(bugs.map(b => b.code).filter(c => c !== 'N2')) });
-  assert.deepEqual(r.bugs.map(b => b.code).sort(), ['C2', 'N2', 'N3', 'N4', 'N5', 'O1']);
-  assert.deepEqual([r.current, r.fresh, r.unjudged], [{ name: '16.9.0', start: '2026-11-05' }, 3, 1]);
+test('known bugs: one point a week with the list as it stood, as the team\'s report keeps them', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'known-'));
+  assert.deepEqual([weekOf('2026-12-10'), weekOf('2026-12-13'), weekOf('2027-01-01'), weekOf('2024-12-30')], [{ week: '2026W50', monday: '2026-12-07' }, { week: '2026W50', monday: '2026-12-07' }, { week: '2026W53', monday: '2026-12-28' }, { week: '2025W01', monday: '2024-12-30' }]);
+  const row = (BugCode: string, sev = 2) => ({ BugCode, Status: 'Assigned', ProductName: 'PowerDirector Mobile for Android', ShortDescription: BugCode, EbugSeverity: sev, CreateTime: '2026-06-01T00:00:00', BugBelong: 'RD', TemplateID: 1, TemplateName: 'Generic v17.0' });
+  const read = (codes: string[], today: string) => refreshKnownBugs('pdr', 'android', { search: async (_c, page) => page === 1 ? codes.map(c => row(c)) : [], release: { version: '17.0.0', gm: '2026-12-16' }, today, dir });
+  await read(['A1', 'A2', 'A3'], '2026-12-03');
+  await read(['A1', 'A2'], '2026-12-08');
+  const r = await read(['A1'], '2026-12-10');   // the same week again: its point and its list are replaced
+  assert.deepEqual(r.points.map(p => [p.week, p.figures.s1_s2, p.figures.long_open]), [['2026W49', 3, 3], ['2026W50', 1, 1]]);
+  assert.deepEqual(knownBugs('pdr', 'android', '', dir)!.bugs.map(b => b.code), ['A1']);
+  // an earlier week's list is the snapshot kept with its point
+  const old = knownBugs('pdr', 'android', '2026W49', dir)!;
+  assert.deepEqual([old.week, old.bugs.map(b => b.code)], ['2026W49', ['A1', 'A2', 'A3']]);
+  assert.equal(weekDue('pdr', 'android', dir, Date.parse('2026-12-12T00:00:00+08:00')), false);
+  assert.equal(weekDue('pdr', 'android', dir, Date.parse('2026-12-14T09:00:00+08:00')), true);
+  // the report's forecast: a straight line over its weeks, whole numbers, nothing outside them
+  const rep = { start_s1_s2: 40, final_s1_s2: 30, weeks: 11, start_day: '2026-11-30' };
+  assert.deepEqual(['2026-11-23', '2026-11-30', '2026-12-07', '2027-02-08', '2027-02-15'].map(d => forecastAt(rep, d)), [null, 40, 39, 30, null]);
 });

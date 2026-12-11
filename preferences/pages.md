@@ -67,6 +67,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   roadmap read or a new TR (`scripts/PAGES.md` › *Links checked*).
 - **Crashes & known bugs tab (2026-12-10).** The Dashboard's last tab, right of Regression (AT): the crash rate per
   version, read from iDelphiva by an agent and saved with `scripts/crash.ts` (the `crash-rate` skill; crash rate is
-  the figure that matters most from it), and the product's known bugs read from eCL by the rule of the team's
-  weekly eBug report (2026-12-10, their script: project list, open statuses, without the bugs new in the current
-  version; `scripts/known-bugs.ts`, `product.json` › `ecl_projects`). Both stay on the pages computer, never in git (`scripts/PAGES.md`).
+  the figure that matters most from it; it leads with crash-free users and has a Week / Month / Year / All switch),
+  and the product's known bugs: the open eBugs in the eBug project of the version it ships next (the roadmap's next
+  GM), kept in the format of the team's weekly eBug report (their script, 2026-12-10): a point a week with the report's five figures as line charts against its forecast, the list kept as
+  a snapshot with each point and folded under the charts (`scripts/known-bugs.ts`, `product.json` › `ecl_report`). Both stay on the pages computer, never in git (`scripts/PAGES.md`).

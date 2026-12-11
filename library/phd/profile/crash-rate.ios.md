@@ -14,5 +14,7 @@ First reading 2026-12-10 (agent's choice of definition; the team has not confirm
 - **Whole app, trend and releases.** The same two reports with no dimension (the period), by `date` (28 days), and
   by `appVersion, date` with the filter `appVersion=~^(<current>|<previous>)$` (90 days, further back when the
   previous release began earlier). A release's first day is the first day it had 1,000 users.
+- **Weekly history.** The same two reports by `isoYearIsoWeek`, full weeks only (end on a Sunday); two years on
+  the first reading (2025-01-06 on), then the weeks since.
 - **Rows.** The 10 versions with the most sessions in the period; read sessions and crashes in two reports (asking
   for the crash metrics together with sessions folds versions into 「(other)」).
