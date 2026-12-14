@@ -2,13 +2,8 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PhDM Roadmap",
- "read": "2026-12-11",
+ "read": "2026-12-13",
  "releases": [
-  {
-   "platform": "android",
-   "version": "20.8.5",
-   "gm": "2025-12-12"
-  },
   {
    "platform": "android",
    "version": "20.8.7",
@@ -624,6 +619,11 @@
      "priority": "2",
      "category": "UX",
      "title": "Artwork: Video result auto save"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Removal: Add retry flow"
     }
    ]
   },
@@ -857,7 +857,7 @@
   {
    "platform": "ios",
    "version": "20.16.6",
-   "gm": "2026-12-11",
+   "gm": "2026-12-10",
    "items": [
     {
      "priority": "1",
@@ -1020,6 +1020,16 @@
     },
     {
      "priority": "2",
+     "category": "UX",
+     "title": "Image to Video: sample photo support localization"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Filter: UI/UX optimzation"
+    },
+    {
+     "priority": "2",
      "category": "RD",
      "title": "Update Firebase SDK"
     },
@@ -1119,6 +1129,21 @@
      "priority": "2",
      "category": "UX",
      "title": "My Artwork: Handle AI Removal result errors"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Settings: add option for users to clear download contents"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "Artwork: Video result auto save"
+    },
+    {
+     "priority": "2",
+     "category": "UX",
+     "title": "AI Removal: Add retry flow"
     }
    ]
   },
