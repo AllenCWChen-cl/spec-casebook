@@ -221,15 +221,30 @@ const unlock = () => { try { if (readFileSync(lockFile(), 'utf8') === String(pro
 
 // PROGRESS (user, 2026-12-17: a push typed in a terminal showed nothing until its last line). With `progress`, rsync
 // names each file it sends (-v) and this filter keeps one line on the terminal (the child's fd 3): how many files are
-// compared, then the count sent and the file being sent. rsync's own output still reaches the caller for the figures.
+// compared, then the bar below. rsync's own output still reaches the caller for the figures.
 // rsync holds its lines back when it writes to a pipe, so `stdbuf -oL` (macOS and Linux have it) makes each line come
 // as its file is sent; without it the lines come in blocks. Asked only by a push a person runs in a terminal; a push the pages or a run asks for stays silent.
-const PROGRESS = `set -o pipefail; if command -v stdbuf >/dev/null; then stdbuf -oL rsync "$@"; else rsync "$@"; fi | awk '
+// BAR (user, 2026-12-17: "a progress bar that moves"). A dry run first lists what will be sent (mode scan: only the
+// comparing line); the files' sizes go to a list file, and the real run (mode send) draws a bar weighted by bytes:
+// [█████░░░░░] 47%  120/300 files  1.2 GB of 3.4 GB  <file>. rsync -v names a file as it starts, so the bar counts the
+// files before it as done.
+const PROGRESS = `set -o pipefail; if command -v stdbuf >/dev/null; then stdbuf -oL rsync "$@"; else rsync "$@"; fi | awk -v mode="$MODE" -v list="$LIST" -v cols="$COLS" '
+function hb(b) { return b >= 1073741824 ? sprintf("%.1f GB", b / 1073741824) : b >= 1048576 ? sprintf("%.1f MB", b / 1048576) : sprintf("%.0f KB", b / 1024) }
+function draw(name,   pct, w, bar, i, info, room) {
+  pct = totB > 0 ? doneB / totB : (totN > 0 ? n / totN : 0); if (pct > 1) pct = 1
+  w = 24; bar = ""; for (i = 0; i < w; i++) bar = bar (i < int(pct * w + 0.5) ? "\\342\\226\\210" : "\\342\\226\\221")
+  info = sprintf("  [%s] %3d%%  %d/%d files  %s of %s", bar, int(pct * 100), n, totN, hb(doneB), hb(totB))
+  room = cols - (length(info) - 2 * w) - 2; if (name != "" && room > 12) { if (length(name) > room) name = "..." substr(name, length(name) - room + 4); info = info "  " name }
+  printf "\\r\\033[K%s", info > "/dev/fd/3"; fflush("/dev/fd/3")
+}
+BEGIN { if (cols < 40) cols = 80; if (mode == "send" && list != "") while ((getline line < list) > 0) { t = index(line, "\\t"); sz[substr(line, t + 1)] = substr(line, 1, t - 1) + 0; totN++; totB += substr(line, 1, t - 1) + 0 } }
 /^Number of files|^$/ { done = 1 }
-!done && /^Transfer starting: / { printf "\\r\\033[K  comparing %s files with the hub...", $3 > "/dev/fd/3"; fflush("/dev/fd/3") }
-!done && !/\\/$/ && !/^(Transfer starting|sending incremental|building file list)/ { n++; l = $0; if (length(l) > 72) l = "..." substr(l, length(l) - 68); printf "\\r\\033[K  %d sent: %s", n, l > "/dev/fd/3"; fflush("/dev/fd/3") }
+!done && /^Transfer starting: / { if (mode == "scan") { printf "\\r\\033[K  comparing %s files with the hub...", $3 > "/dev/fd/3"; fflush("/dev/fd/3") } else draw("") }
+mode == "send" && !done && !/\\/$/ && !/^(Transfer starting|sending incremental|building file list)/ { draw($0); n++; doneB += sz[$0]; if (!($0 in sz)) totN++ }
 { print }
-END { printf "\\r\\033[K" > "/dev/fd/3" }'`;
+END { if (mode == "send") { doneB = totB; draw("") ; printf "\\n" > "/dev/fd/3" } else printf "\\r\\033[K" > "/dev/fd/3" }'`;
+/** The files a dry run's verbose output names (no folders, no rsync headers or figures). */
+const sentNames = (out: string) => { const names: string[] = []; for (const l of out.split('\n')) { if (/^Number of files/.test(l) || l === '') break; if (!l.endsWith('/') && !/^(Transfer starting|sending incremental|building file list)/.test(l)) names.push(l); } return names; };
 
 /** `scope` narrows the push to one product or feature (`pdr`, `pdr/video-enhance`), `run` to one run folder; without
  *  them, everything. `tier` light sends the small files and the screenshots' small copies (made first), full the rest too. */
@@ -260,9 +275,17 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
     if (local) mkdirSync(to, { recursive: true });
     say(`${dryRun ? 'comparing with' : 'sending to'} ${local ? to : `the hub (${to})`}: ${sources.join(' ')}`);
     const run = { cwd: from, encoding: 'utf8' as const, maxBuffer: 256 << 20, timeout: 6 * 3_600_000 };
-    const out = progress
-      ? execFileSync('bash', ['-c', PROGRESS, 'bash', '-v', ...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe', 2] })
-      : execFileSync('rsync', [...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe'] });
+    const live = (mode: 'scan' | 'send', a: string[], list = '') => execFileSync('bash', ['-c', PROGRESS, 'bash', '-v', ...a, ...sources, `${to}/`],
+      { ...run, stdio: ['ignore', 'pipe', 'pipe', 2], env: { ...process.env, MODE: mode, LIST: list, COLS: String(process.stderr.columns ?? 80) } });
+    let out: string;
+    if (progress && !dryRun) {
+      // what will be sent, with each file's size, for the bar
+      const names = sentNames(live('scan', [...args, '-n']));
+      const tmp = mkdtempSync(join(tmpdir(), 'hub-push-')), list = join(tmp, 'files.tsv');
+      writeFileSync(list, names.map(n => { let s = 0; try { s = statSync(join(from, n)).size; } catch {} return `${s}\t${n}\n`; }).join(''));
+      try { out = names.length ? live('send', args, list) : execFileSync('rsync', [...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe'] }); }
+      finally { rmSync(tmp, { recursive: true, force: true }); }
+    } else out = progress ? live('scan', args) : execFileSync('rsync', [...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe'] });
     const num = (re: RegExp) => { const m = out.match(re); return m ? Number(m[1].replace(/[,.]/g, '')) : undefined; };
     const done: Push = { ok: true, to, local, dryRun, tier, files: num(/Number of (?:regular )?files transferred: ([\d,.]+)/), bytes: num(/Total transferred file size: ([\d,.]+)/), ...(thumbs ? { thumbs } : {}) };
     if (dryRun) return done;
