@@ -343,7 +343,7 @@ export async function refreshAt(tables: [string, string][]): Promise<{ asked: nu
         const r = load()[sk]?.result, folder = src.folder, f = r?.folders?.[folder];
         if (!suite) { e.error = `No suite "${want}" in ${product}/product.json › at.${platform}`; delete e.result; }
         else if (!r) { e.error = load()[sk]?.error ?? 'The suite was not read'; delete e.result; }
-        else if (!f) { e.error = r.folders ? `No folder "${folder}" in ${r.launch?.name ?? 'the launch'} (folders: ${Object.keys(r.folders).join(', ')})` : 'The suite\'s results have no folders (ReportPortal not read)'; delete e.result; }
+        else if (!f) { e.error = r.folders ? `No folder "${folder}" in ${r.launch?.name ?? 'the launch'} (folders: ${Object.keys(r.folders).join(', ')})` : `The suite's results have no folders: ${r.warn?.replace(/; figures from the console$/, '') ?? 'ReportPortal not read'}`; delete e.result; }
         else { e.result = { ...r, folders: undefined, folder, total: f.total, pass: f.pass, fail: f.fail, skip: f.skip, blocked: Math.max(0, f.total - f.pass - f.fail - f.skip), report: `${r.launch!.url}/ui/#${r.launch!.project}/launches/all/${r.launch!.id}/${f.id}`, note: undefined, warn: undefined }; delete e.error; read++; await withTests(e, f.id); }
         if (e.error) errors.push(`${feature} ${platform}: ${e.error}`);
       } else if (src?.jenkins) {
