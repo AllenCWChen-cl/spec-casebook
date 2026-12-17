@@ -315,3 +315,90 @@
 2026-12-17T04:52:06.454Z els layout_normal
 2026-12-17T04:52:06.776Z tap 168 1478
 2026-12-17T04:52:07.210Z waitfor btnMultiselect --timeout 15
+2026-12-17T05:24:46.279Z restart 
+2026-12-17T05:29:46.483Z logcat start
+2026-12-17T05:29:51.713Z status 
+2026-12-17T05:29:52.168Z texts C-recent-now
+2026-12-17T05:30:16.601Z launch --lang nl-NL
+2026-12-17T05:30:17.774Z waitfor Stage_Server --timeout 30
+2026-12-17T05:30:34.079Z texts C-nld-launcher
+2026-12-17T05:30:35.344Z els 
+2026-12-17T05:30:43.617Z launch --lang nl-NL
+2026-12-17T05:30:44.787Z waitfor Stage_Server --timeout 30
+2026-12-17T05:31:01.041Z tap 410 980
+2026-12-17T05:31:07.123Z texts C-nld-i2v
+2026-12-17T05:31:08.358Z tapif Close
+2026-12-17T05:31:08.660Z id iv_history
+2026-12-17T05:31:08.976Z waitfor btn_action --timeout 20
+2026-12-17T05:31:31.794Z texts C-nld-card
+2026-12-17T05:31:32.931Z els btn_action
+2026-12-17T05:31:33.146Z id btn_action
+2026-12-17T05:31:33.469Z waitfor action1Button --timeout 10
+2026-12-17T05:31:46.041Z texts C-nld-dialog
+2026-12-17T05:31:47.290Z els action1Button
+2026-12-17T05:31:47.514Z id action1Button
+2026-12-17T05:31:54.359Z launch --lang nl-NL
+2026-12-17T05:31:55.743Z waitfor Stage_Server --timeout 30
+2026-12-17T05:32:04.387Z lbl Afbeelding naar video
+2026-12-17T05:32:10.761Z id tv_try_it_now
+2026-12-17T05:32:14.190Z texts C-nld-i2v
+2026-12-17T05:32:15.220Z els 
+2026-12-17T05:32:15.800Z id btnHistory
+2026-12-17T05:32:16.632Z waitfor btn_action --timeout 20
+2026-12-17T05:32:40.267Z texts C-nld-card
+2026-12-17T05:32:41.414Z els btn_action
+2026-12-17T05:32:41.951Z id btn_action
+2026-12-17T05:32:42.687Z waitfor action1Button --timeout 10
+2026-12-17T05:32:56.094Z texts C-nld-dialog
+2026-12-17T05:32:57.196Z els action1Button
+2026-12-17T05:32:57.710Z id action1Button
+2026-12-17T05:33:04.606Z launch --lang nl-NL
+2026-12-17T05:33:05.860Z waitfor Stage_Server --timeout 30
+2026-12-17T05:33:11.971Z lbl Afbeelding naar video
+2026-12-17T05:33:18.563Z id tv_try_it_now
+2026-12-17T05:33:22.025Z texts C-nld-i2v
+2026-12-17T05:33:23.037Z els 
+2026-12-17T05:33:23.551Z id ivHistory
+2026-12-17T05:33:24.375Z waitfor btn_action --timeout 20
+2026-12-17T05:33:25.642Z texts C-nld-card
+2026-12-17T05:33:26.346Z els btn_action
+2026-12-17T05:33:26.555Z id btn_action
+2026-12-17T05:33:26.966Z waitfor action1Button --timeout 10
+2026-12-17T05:33:28.216Z texts C-nld-dialog
+2026-12-17T05:33:28.914Z els action1Button
+2026-12-17T05:33:29.111Z id action1Button
+2026-12-17T05:33:33.680Z launch --lang da-DK
+2026-12-17T05:33:34.796Z waitfor Stage_Server --timeout 30
+2026-12-17T05:33:40.818Z lbl Billede til video
+2026-12-17T05:33:47.326Z id tv_try_it_now
+2026-12-17T05:33:50.806Z texts C-dan-i2v
+2026-12-17T05:33:52.130Z els 
+2026-12-17T05:33:52.615Z id ivHistory
+2026-12-17T05:33:53.503Z waitfor btn_action --timeout 20
+2026-12-17T05:33:54.799Z texts C-dan-card
+2026-12-17T05:33:55.463Z els btn_action
+2026-12-17T05:33:55.673Z id btn_action
+2026-12-17T05:33:56.106Z waitfor action1Button --timeout 10
+2026-12-17T05:33:57.355Z texts C-dan-dialog
+2026-12-17T05:33:58.046Z els action1Button
+2026-12-17T05:33:58.248Z id action1Button
+2026-12-17T05:33:58.660Z launch --lang nb-NO
+2026-12-17T05:33:59.815Z waitfor Stage_Server --timeout 30
+2026-12-17T05:34:05.899Z lbl Bilde til video
+2026-12-17T05:34:12.760Z id tv_try_it_now
+2026-12-17T05:34:16.243Z texts C-nor-i2v
+2026-12-17T05:34:17.141Z els 
+2026-12-17T05:34:17.767Z id ivHistory
+2026-12-17T05:34:18.638Z waitfor btn_action --timeout 20
+2026-12-17T05:34:19.933Z texts C-nor-card
+2026-12-17T05:34:20.632Z els btn_action
+2026-12-17T05:34:20.838Z id btn_action
+2026-12-17T05:34:21.232Z waitfor action1Button --timeout 10
+2026-12-17T05:34:22.451Z texts C-nor-dialog
+2026-12-17T05:34:23.131Z els action1Button
+2026-12-17T05:34:23.330Z id action1Button
+2026-12-17T05:34:31.068Z locale reset
+2026-12-17T05:34:31.443Z launch 
+2026-12-17T05:34:32.519Z waitfor Stage_Server --timeout 30
+2026-12-17T05:34:44.824Z pull-logs C --end
+2026-12-17T05:34:47.942Z logcat status

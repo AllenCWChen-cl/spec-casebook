@@ -82,16 +82,17 @@ function impact(reductions: number[], annual: Comparison['annual'], notes: strin
     if (amount(testingPct, 'testingPct') > 100) throw new Error('testingPct must be at most 100');
     const budget = amount(spend, 'annual spend') * testingPct / 100;
     const money = new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 });
-    cards.push(`<div>${tx('Potential annual savings', '全年可省成本')}<b>${range(r => money.format(budget * r))}</b>
+    const estimate = new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumSignificantDigits: 2 });
+    cards.push(`<div>${tx('Potential annual savings', '全年可省成本')}<b>${range(r => estimate.format(budget * r))}</b>
       <small>${tx('Annual testing spend', '全年測試費用')} ${money.format(budget)} × ${savings}</small></div>`);
-    notes.push(tx(`Assumes ${testingPct}% of ${money.format(spend)} annual AI spend goes to testing. This is the value of capacity freed. Fixed fees may stay the same.`,
-      `假設每年 AI 費用 ${money.format(spend)} 中有 ${testingPct}% 用於測試。估算的是釋出額度的價值，固定月費可能不變。`));
+    notes.push(tx(`Testing accounts for ${testingPct}% of an assumed ${money.format(spend)} annual AI budget. Fixed fees may stay the same.`,
+      `假設每年 AI 預算為 ${money.format(spend)}，其中 ${testingPct}% 用於測試。固定月費可能不變。`));
   }
   const capacity = (r: number) => 1 / (1 - r);
   cards.push(`<div>${tx('Test volume at the same usage', '同樣用量可執行的測試量')}<b>${range(r => capacity(r).toFixed(1) + '×')}</b>
     <small>${range(r => '+' + pct((capacity(r) - 1) * 100))} ${tx('more rounds', '額外測試輪次')}</small></div>`);
-  notes.push(tx(`If the selected reductions (${savings}) generalize, capacity is 1 ÷ (1 − reduction). Savings and extra runs are alternative uses of the same budget.`,
-    `假設所選比較的降幅（${savings}）可推廣至其他測試，測試量倍數為 1 ÷（1 − 降幅）。節省成本與增加測試量是同一筆預算的兩種用途。`));
+  notes.push(tx(`If these reductions hold across tests, volume scales by 1 ÷ (1 − reduction). Choose savings or extra runs.`,
+    '若所有測試達到相同降幅，測試量倍數為 1 ÷（1 − 降幅）。節省成本與增加測試量是兩種替代情境。'));
   return `<section><h2>${annual ? tx('Annual impact (estimate)', '全年效益（估算）') : tx('Capacity estimate', '測試量估算')}</h2>
     <div class="impact">${cards.join('')}</div></section>`;
 }
@@ -125,7 +126,7 @@ export function comparisonPage(data: Comparison) {
       ${metric(a.weekly, b.weekly, 'weekly', same)}${metric(a.time, b.time, 'time', same)}${metric(a.cost, b.cost, 'cost', same)}</tr>`);
     groups.set(pair.workflow, rows);
   }
-  notes.add(tx('Weekly usage uses unrounded per-run Progress estimates. Plans have separate limits.',
+  notes.add(tx('Weekly figures use unrounded Progress estimates for each run. Plan limits differ.',
     '每週用量採用進度頁各輪未四捨五入的估計值。不同方案的額度各自計算。'));
   const fees = [...plans].filter(p => data.monthlyUSD?.[p] !== undefined).map(p => `${esc(p)} ${usd(data.monthlyUSD![p])}`);
   if (fees.length) notes.add(tx('Cost per round ≈ weekly share × monthly fee × 12 ÷ 52.', '每輪成本 ≈ 每週用量占比 × 月費 × 12 ÷ 52。') + ' ' + fees.join(' / '));

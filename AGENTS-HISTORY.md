@@ -661,3 +661,7 @@ belongs to no skill.
   Then: "add the cleanup as an enforced wrap-up step in run-log.ts finish". It is the step `storage`, asked of a run
   started 2026-12-17 or later (the agent's choice, so the runs already finished keep passing); `finish` also fails
   a `storage done` whose run folder still holds a restorable unzipped log copy.
+- **Not as expected = Fail (2026-12-17).** User, on two bugs held because RD asked to split off the part not fixed
+  (DRA262612P0164 / P0165, TR261216-0056): "if the results doesn't follow the expected result or any comments in the
+  bug, it's not fixed and should be a fail". Comments that change the expectation still replace that part of it (the
+  agent's reading, to keep the 2026-12-01 rule on RD's Solution); Hold stays for paths not checked.

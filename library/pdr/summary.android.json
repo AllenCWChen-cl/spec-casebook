@@ -1,134 +1,25 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-16T15:00:55.924Z",
+  "written_at": "2026-12-17T05:46:55.956Z",
   "by": "Claude",
-  "fingerprint": "79137bfbeb067d8b",
+  "fingerprint": "4140a9cbe39fe623",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "android",
-    "today": "2026-12-16",
+    "today": "2026-12-17",
     "versions": [
       {
-        "version": "17.0.0",
-        "gm": "2026-12-16",
+        "version": "17.0.1",
+        "gm": "2026-12-30",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 0,
+        "days_to_gm": 13,
         "uncovered_items": [
-          "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
+          "Switch data integration from Mixpanel to UMA"
         ],
-        "tables": [
-          {
-            "feature": "pdr/reel-creator-ai-transition",
-            "title": "Reel Creator — AI Transition templates",
-            "cases": 108,
-            "ran": 108,
-            "pass": 74,
-            "fail": 24,
-            "blocked": 7,
-            "not_run": 0,
-            "last_run": "2026-12-15",
-            "tested_on": "17.0.0",
-            "running": false,
-            "drafts": 0,
-            "questions_open": 0,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 16,
-              "open": 12
-            },
-            "design_bugs": {
-              "filed": 27,
-              "open": 22
-            },
-            "mui_bugs": {
-              "filed": 23,
-              "open": 23
-            },
-            "mui": "run",
-            "design": {
-              "screens": 34,
-              "differs": 28,
-              "unreviewed": 0
-            },
-            "at": "waiting",
-            "blocked_why": [
-              {
-                "n": 2,
-                "why": "Instagram is not installed (A55 pm list packages com.instagram, no matches)."
-              },
-              {
-                "n": 1,
-                "why": "No qualifying range template or Aspect Ratio field across eight previews on this Stage roster after relaunch."
-              },
-              {
-                "n": 1,
-                "why": "No Aspect Ratio menu to open for system Back on the eight Stage previews in TC-048."
-              }
-            ],
-            "owners": [
-              "Ethan",
-              "Allen"
-            ]
-          },
-          {
-            "feature": "pdr/reel-creator-opus",
-            "title": "Reel Creator — Opus5.5 templates",
-            "cases": 112,
-            "ran": 112,
-            "pass": 88,
-            "fail": 10,
-            "blocked": 14,
-            "not_run": 0,
-            "last_run": "2026-12-10",
-            "tested_on": "17.0.0",
-            "running": true,
-            "drafts": 0,
-            "questions_open": 0,
-            "answers_to_apply": 0,
-            "notes_open": 0,
-            "bugs": {
-              "filed": 7,
-              "open": 2
-            },
-            "design_bugs": {
-              "filed": 28,
-              "open": 26
-            },
-            "mui_bugs": {
-              "filed": 19,
-              "open": 19
-            },
-            "mui": "run",
-            "design": {
-              "screens": 29,
-              "differs": 24,
-              "unreviewed": 0
-            },
-            "at": "waiting",
-            "blocked_why": [
-              {
-                "n": 2,
-                "why": "Not reached by the row's path: with 24133 credits the credit page cannot be opened from 「Generate」 with too few credits (TC-064)."
-              },
-              {
-                "n": 1,
-                "why": "No photos & videos template on Stage has other limits than Paper Play's."
-              },
-              {
-                "n": 1,
-                "why": "Run during generation 2 of TC-084."
-              }
-            ],
-            "owners": [
-              "Ethan",
-              "Allen"
-            ]
-          }
-        ]
+        "tables": []
       }
     ],
     "at": {
@@ -447,6 +338,18 @@
           "cases": 108,
           "fail": 24,
           "blocked": 7
+        },
+        {
+          "feature": "pdr/reel-creator-opus",
+          "title": "Reel Creator — Opus5.5 templates",
+          "version": "17.0.0",
+          "owners": [
+            "Ethan",
+            "Allen"
+          ],
+          "cases": 112,
+          "fail": 10,
+          "blocked": 14
         }
       ]
     }
@@ -457,202 +360,30 @@
   ],
   "agentic": {
     "headline": {
-      "en": "Ten things block the 17.0.0 GM on 12-16. The biggest is with RD: two Reel Creator templates fail every time on the newest build. Ethan and Allen decide on six unfiled issues and verify the last serious fix.",
-      "zh": "17.0.0 在 12-16 GM 前有 10 件事要先處理。最重要的在 RD：最新 build 上有兩個 Reel Creator 範本每次生成都失敗。Ethan 和 Allen 要決定六項未開立的問題，並驗證最後一項嚴重問題的修正。"
+      "en": "One thing blocks the 17.0.1 GM on 12-30: nobody has decided how to test the switch of usage data from Mixpanel to UMA, its only roadmap item. QA decides.",
+      "zh": "17.0.1 在 12-30 GM 前有 1 件事要先處理：唯一的路線圖項目是把使用數據從 Mixpanel 改到 UMA，目前還沒決定怎麼測，由 QA 決定。"
     },
     "versions": [
       {
-        "version": "17.0.0",
+        "version": "17.0.1",
         "status": {
-          "en": "Reel Creator Opus5.5 finished all 112 cases on 12-16: 88 passed, 10 failed and 14 are blocked by missing templates, an account with too many credits, TikTok not installed or no media that the content check refuses. Reel Creator AI Transition finished all 108 on an older build: 74 passed, 24 still count as failures and seven are blocked for similar reasons. The broken category emoji, the old name on the AI Magic card, the wrong template titles and the reels that closed while opening were all confirmed fixed by 12-16.",
-          "zh": "Reel Creator Opus5.5 在 12-16 跑完全部 112 個案例：88 個通過、10 個失敗、14 個受阻，原因是缺少範本、帳號點數過多、未安裝 TikTok，或沒有會被內容審核拒絕的素材。Reel Creator AI Transition 在較舊的 build 上跑完 108 個：74 個通過、24 個仍算失敗、7 個因類似原因受阻。分類標題的 emoji、AI Magic 卡片的舊名稱、範本標題錯誤，以及影片開啟時關閉的問題，到 12-16 都已確認修好。"
+          "en": "17.0.1 has one roadmap item and no test table yet, so nothing has been tested here. The 12-17 check of six fixes on the 17.0.0 build of 12-16 confirmed three and failed three: Video Enhance still charges one credit too many for some clips on one test phone (DRA262611P0076), and two Reel Creator template names still have the wrong capitals in Danish and Norwegian (DRA262612P0164, DRA262612P0165). The roadmap does not list those three for 17.0.1. RD asks for a separate PM ticket for the template names, which has not been filed.",
+          "zh": "17.0.1 只有一個路線圖項目，還沒有測試表格，所以這裡尚無測試紀錄。12-17 在 17.0.0 的 12-16 build 上驗證六項修正，三項通過、三項未通過：Video Enhance 在一支測試手機上，部分影片仍多收 1 點（DRA262611P0076）；Reel Creator 有兩個範本名稱在丹麥文與挪威文的大小寫仍不正確（DRA262612P0164、DRA262612P0165）。路線圖沒有把這三項列入 17.0.1。範本名稱的部分，RD 要求另開 PM 單，目前尚未開立。"
         },
         "next": [
           {
             "do": {
-              "en": "Fix the Retro Poster and Golden Year templates in Reel Creator, which fail every time a reel is generated",
-              "zh": "修正 Reel Creator 的 Retro Poster 與 Golden Year 範本，目前每次生成影片都會失敗"
+              "en": "Decide whether the switch of usage data from Mixpanel to UMA gets a test table or is tested by hand",
+              "zh": "決定使用數據從 Mixpanel 改到 UMA 這個項目要建立測試表格，還是以手動測試"
             },
             "why": {
-              "en": "This is the most severe open Reel Creator eBug, filed on 12-16 on the newest build (DRA262612P0234). Nobody is assigned yet, and users of these two templates would get no reel.",
-              "zh": "這是 Reel Creator 目前最嚴重的未結 eBug，12-16 在最新 build 上開立（DRA262612P0234），還沒有指派負責人。不修的話，使用者用這兩個範本做不出影片。"
-            },
-            "who": "RD",
-            "owner": "RD",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Decide which of the six Reel Creator issues found in testing to file as eBugs",
-              "zh": "決定測試中發現的六項 Reel Creator 問題，哪些要開立 eBug"
-            },
-            "why": {
-              "en": "The most serious is English text inside Traditional Chinese reels. The others are an example video that stops for about 4 seconds, usable clips shown as unavailable, no 「Downloading...」 message, blank My Artwork thumbnails and a credit message with no number. RD cannot start on them until they are filed.",
-              "zh": "最嚴重的是繁中影片裡出現英文字幕。其他是範例影片停住約 4 秒、可用的影片顯示成不可選、沒有「Downloading...」提示、「我的作品」縮圖空白，以及點數訊息缺少數字。開單之前 RD 無法處理。"
-            },
-            "who": "QA",
-            "owner": "Ethan / Allen",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Verify on the newest 17.0.0 build that the untranslated Reel Creator texts are now translated",
-              "zh": "在最新的 17.0.0 build 上驗證 Reel Creator 漏翻的文字已經翻譯"
-            },
-            "why": {
-              "en": "RD has delivered the fix for 「Use」, 「Your media」 and the Add Media titles and messages, which were in English in all 26 languages (DRA262612P0145). It is the last serious Reel Creator fix waiting for QA.",
-              "zh": "RD 已交付修正，內容是「Use」、「Your media」以及 Add Media 的標題與訊息，原本在 26 種語言中都是英文（DRA262612P0145）。這是 Reel Creator 最後一項等待 QA 驗證的嚴重問題修正。"
-            },
-            "who": "QA",
-            "owner": "Ethan / Allen",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/reel-creator-ai-transition",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Move the file counter on Reel Creator's Add Media page away from the bottom edge of its panel",
-              "zh": "調整 Reel Creator 的 Add Media 頁面，讓檔案計數不要緊貼面板下緣"
-            },
-            "why": {
-              "en": "It was filed as a serious eBug on the newest build on 12-16 and nobody is assigned yet (DRA262612P0235).",
-              "zh": "這是 12-16 在最新 build 上開立的嚴重 eBug，還沒有指派負責人（DRA262612P0235）。"
-            },
-            "who": "RD",
-            "owner": "RD",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Decide where Back leads from Add Text and Edit Music, and where Reel Creator sits on the photo toolbar",
-              "zh": "裁定從 Add Text 與 Edit Music 按返回要回到哪裡，以及 Reel Creator 在照片工具列的位置"
-            },
-            "why": {
-              "en": "The app differs from the spec in both, and both eBugs wait for PM (DRA262612P0098, DRA262612P0088). Until PM answers, RD does not know whether to change them before the GM.",
-              "zh": "這兩處 app 的行為都與 spec 不同，兩張 eBug 都在等 PM（DRA262612P0098、DRA262612P0088）。PM 沒有答覆前，RD 不知道 GM 前是否要修改。"
-            },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Run the four Reel Creator Opus5.5 cases about too few credits on a Free account with fewer than 90 credits",
-              "zh": "用點數少於 90 的免費帳號，執行 Reel Creator Opus5.5 四個點數不足的案例"
-            },
-            "why": {
-              "en": "The 12-16 tests used an account with about 24,000 credits, so what a user short of credits sees is still untested. An earlier finding, the Pro page opening instead of the credit page, waits on the same check.",
-              "zh": "12-16 的測試帳號約有 24,000 點，所以點數不足時使用者看到的畫面仍未測試。先前發現的問題（跳出 Pro 頁而不是點數頁）也在等這項確認。"
-            },
-            "who": "QA",
-            "owner": "Ethan / Allen",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Decide whether 「Add Report AI Issue in generation result page」 gets a test table or is tested by hand",
-              "zh": "決定「Add Report AI Issue in generation result page」要建立測試表格，還是以手動測試"
-            },
-            "why": {
-              "en": "It is on the 17.0.0 roadmap, touches every GenAI result page, and no table covers it, so nothing here shows it was tested before the GM. A table needs its spec from PM.",
-              "zh": "它列在 17.0.0 路線圖上，影響所有 GenAI 結果頁，卻沒有任何表格涵蓋，所以目前沒有紀錄能證明它在 GM 前測過。若要建表，需要 PM 提供 spec。"
+              "en": "It is the only item on the 17.0.1 roadmap and no table covers it, so nothing here would show it was tested before the GM. A table needs its spec from PM.",
+              "zh": "這是 17.0.1 路線圖上唯一的項目，卻沒有表格涵蓋，GM 前不會有紀錄能證明它測過。若要建表，需要 PM 提供 spec。"
             },
             "who": "QA",
             "owner": "QA",
             "gm": true,
             "when": "now"
-          },
-          {
-            "do": {
-              "en": "Add Reel Creator templates with other settings to the test server, including an Aspect Ratio choice",
-              "zh": "在測試伺服器加入其他設定的 Reel Creator 範本，包含可選長寬比的範本"
-            },
-            "why": {
-              "en": "Eleven cases are blocked because no template there has the settings they check: seven in Opus5.5 and four in AI Transition. The 9:16 / 16:9 menu would reach the GM untested.",
-              "zh": "有 11 個案例受阻（Opus5.5 七個、AI Transition 四個），因為測試伺服器上沒有任何範本具備要檢查的設定。9:16 / 16:9 選單會在未經測試的情況下 GM。"
-            },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Repeat the four Reel Creator sharing cases on a phone with Instagram and TikTok installed",
-              "zh": "在已安裝 Instagram 與 TikTok 的手機上重測 Reel Creator 的四個分享案例"
-            },
-            "why": {
-              "en": "Reel Creator hides apps that are not installed, and the test phones lacked them. Two cases in each Reel Creator table are blocked, so sharing to these apps is not confirmed for the GM.",
-              "zh": "Reel Creator 會隱藏未安裝的 app，而測試手機上沒有安裝。兩個 Reel Creator 表格各有兩個案例受阻，GM 前還無法確認能分享到這些 app。"
-            },
-            "who": "QA",
-            "owner": "Ethan / Allen",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Give QA a photo and a video that the content check refuses",
-              "zh": "提供 QA 會被內容審核拒絕的照片與影片"
-            },
-            "why": {
-              "en": "One case in each Reel Creator table is blocked without them, so what users see when their media is refused is untested.",
-              "zh": "沒有這些素材，兩個 Reel Creator 表格各有一個案例受阻，使用者的素材被拒絕時會看到什麼仍未測試。"
-            },
-            "who": "RD",
-            "owner": "RD",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Confirm with PM that the Reel Creator task card may ship with a progress bar that does not move",
-              "zh": "向 PM 確認 Reel Creator 任務卡的進度條完全不動時仍可出貨"
-            },
-            "why": {
-              "en": "The 12-15 bug review agreed not to fix the missing time left because the bar still moves. Both 12-16 tests with Photos & Videos templates saw it stay empty, the latest for about 10 minutes (DRA262612P0189).",
-              "zh": "12-15 的 bug review 同意不修剩餘時間，理由是進度條仍會動。但 12-16 兩次用 Photos & Videos 範本測試，進度條都一直是空的，最近一次約 10 分鐘（DRA262612P0189）。"
-            },
-            "who": "QA",
-            "owner": "Ethan / Allen",
-            "gm": false,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Shorten the time Reel Creator takes to make a reel from photos and videos",
-              "zh": "縮短 Reel Creator 用照片與影片製作影片的時間"
-            },
-            "why": {
-              "en": "It averaged 9 min 56 s in the latest test, against a limit of 5 minutes (DRA262612P0190).",
-              "zh": "最近一次測試平均要 9 分 56 秒，超過 5 分鐘的上限（DRA262612P0190）。"
-            },
-            "who": "RD",
-            "owner": "Mika",
-            "gm": false,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
           }
         ]
       }
@@ -765,6 +496,21 @@
         "owner": "Ethan / Allen",
         "when": "now",
         "feature": "pdr/reel-creator-ai-transition",
+        "link": "cases"
+      },
+      {
+        "do": {
+          "en": "Convert the Reel Creator Opus5.5 table to AT",
+          "zh": "將 Reel Creator Opus5.5 表格轉換為 AT"
+        },
+        "why": {
+          "en": "All 112 cases have been run, so the conversion can start. The 14 blocked cases, mostly missing templates or test media, have to wait until they can be run.",
+          "zh": "112 個案例都已跑過，可以開始轉換。其中 14 個受阻的案例（多半是缺少範本或測試素材）要等能執行後再轉換。"
+        },
+        "who": "Agent",
+        "owner": "Ethan / Allen",
+        "when": "now",
+        "feature": "pdr/reel-creator-opus",
         "link": "cases"
       }
     ]
