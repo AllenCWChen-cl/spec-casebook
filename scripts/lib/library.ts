@@ -126,3 +126,13 @@ export function arg(name: string, argv = process.argv): string | undefined {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 ? argv[i + 1] : undefined;
 }
+
+/** The run plan of a run folder: the RUN-PLAN*.md beside it whose `Run folder:` line names it, else the oldest that
+ *  names it. A later run's plan names the runs it follows (a recheck names the full run it rechecks), so the newest
+ *  plan that names a run is often another run's (2026-12-15: a brief or a check of R4 took the recheck's plan). */
+export function runPlanFile(runDir: string): string | undefined {
+  const dir = resolve(runDir), runs = dirname(dir), name = basename(dir), text = (f: string) => { try { return readFileSync(f, 'utf8'); } catch { return ''; } };
+  const plans = (existsSync(runs) ? readdirSync(runs) : []).filter(f => /^RUN-PLAN.*\.md$/.test(f)).sort().map(f => join(runs, f)).filter(f => text(f).includes(name));
+  const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return plans.find(f => new RegExp(`^Run folder:.*${esc}`, 'm').test(text(f))) ?? plans[0];
+}

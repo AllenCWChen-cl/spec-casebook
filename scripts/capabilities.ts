@@ -51,6 +51,7 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'table', name: 'Test-case table from a spec (spec-agent-v2)', need: ['node', 'deps'], optional: ['macos', 'swift', 'figmaMcp', 'atlassianMcp'] },
   { id: 'run-android', name: 'Run a table on an Android phone', need: ['node', 'deps', 'adb', 'appium'], optional: ['python'] },
   { id: 'run-ios', name: 'Run a table on the QA iPhone', need: ['node', 'deps', 'macos', 'xcode', 'appium'], optional: ['python'] },
+  { id: 'run-comparison', name: 'Render a bilingual management comparison of completed runs', need: ['node'] },
   { id: 'ebugs', name: 'Draft and file eBugs (ebug-draft-generator, ebug-tr-filer)', need: ['node', 'python', 'ecl'] },
   { id: 'qr', name: 'Verify a TR\'s bugs and file its QA Report (qa-report)', need: ['node', 'python', 'ecl', 'adb', 'appium'] },
   { id: 'design', name: 'Design check: app against the Design Figma (figma, conformance)', need: ['node', 'python', 'figmaMcp', 'adb', 'appium'], optional: ['figmaToken'] },

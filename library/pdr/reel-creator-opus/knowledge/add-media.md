@@ -2,7 +2,7 @@
 
 ## KF-001 Stage templates allow 40 files and 05:00 of video
 - kind: fact · platform: android · use: analysis, run · tags: add-media, limits, cms, stage, test-data
-- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-039 (inbox I-059); runs 2026-12-09-r1b-manual and 2026-12-09-r1b-scripts (TC-024, TC-039); Reel Creator Opus Android run 2026-12-09-r2-full TC-039 · verified: 17.0.0 build 2612041 (2026-12-09)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-039 (inbox I-059); runs 2026-12-09-r1b-manual and 2026-12-09-r1b-scripts (TC-024, TC-039); Reel Creator Opus Android run 2026-12-09-r2-full TC-039; Reel Creator Opus Android run 2026-12-16-r4-full TC-024, TC-039, O-8 · verified: 17.0.0 build 2612151 (2026-12-16)
 
 Every photos & videos template on Stage takes up to 40 files ({N}) and 05:00 of video in total ({M}); no template has
 other limits, so rows needing a different limit are Blocked test-data until the CMS adds one.
@@ -23,14 +23,14 @@ Leaving Add Media with ‹, or with Back and 「Use」 again from the template p
 
 ## KF-004 Stage templates offer Language only
 - kind: fact · platform: android · use: analysis, run · tags: preview, settings, language, aspect-ratio, cms, test-data
-- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-c, TC-043, TC-051 – TC-054, TC-135 (inbox I-060) · verified: 17.0.0 build 2612041 (2026-12-04)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-c, TC-043, TC-051 – TC-054, TC-135 (inbox I-060); Reel Creator Opus Android run 2026-12-16-r4-full TC-043, TC-052, TC-054, O-8 · verified: 17.0.0 build 2612151 (2026-12-16)
 
-All 20 photos & videos templates (Trending 6, Year-End Recap 5, Daily 6, Sport 3) show the preview settings card with
+All 20 photos & videos templates (Trending 6, Year-End Recap 4, Daily 7, Sport 3 on 2026-12-16) show the preview settings card with
 「Language」 only, defaulting to the app language, a menu of 28 languages each in its own wording; none offers Aspect
 Ratio, so Aspect Ratio rows are Blocked test-data. The Cinematic and Transitions themes hold photo templates, which have no settings card at all (KF-016).
 
 ## KF-005 A reel costs 70 credits on Stage
-- kind: fact · platform: android · use: analysis, run · tags: credits, price, stage
+- kind: fact · platform: android · use: analysis, run · tags: credits, price, stage · status: superseded by KP-189
 - source: Reel Creator Opus Android run 2026-12-04-r1-full R1-c / R1-d, logcat creditSystemFeatureList (inbox I-060) · verified: 17.0.0 build 2612041 (2026-12-04)
 
 The preview page reads 「Generate ◆70」 on every template; the credit feature list names it CreativeReel
@@ -55,10 +55,12 @@ on the circle's right half does nothing. Tap the element by id or its bounds.
 
 ## KF-008 The album picked in Add Media stays selected
 - kind: quirk · platform: android · use: run · tags: add-media, album, fixtures, navigation
-- source: Reel Creator Opus Android runs 2026-12-09-r1b-manual O-1 (TC-038, TC-042; inbox I-074) and 2026-12-09-r1b-scripts O-2 (TC-041) · verified: 17.0.0 build 2612041 (2026-12-09)
+- source: Reel Creator Opus Android runs 2026-12-09-r1b-manual O-1 (TC-038, TC-042; inbox I-074) and 2026-12-09-r1b-scripts O-2 (TC-041); Reel Creator Opus Android run 2026-12-16-r5-full O-5, TC-027 · verified: 17.0.0 build 2612041 (2026-12-09); 17.0.0 build 2612151 (2026-12-16)
 
 The album chosen in Add Media's dropdown (e.g. 「rc-opus」) is still selected when Add Media opens again from 「Use」,
 also from another template, although the picks are cleared (KF-003): set it back to 「All」 after any row that changes it.
+On the A53 「rc-opus」 is two albums of one name: All and Video list its 22 videos (Movies), Photo its photos (Pictures). A row that
+needs both kinds together on All uses the album 「All」.
 
 ## KF-009 Faded Add Media thumbnails still read enabled in the page source
 - kind: quirk · platform: android · use: run · tags: add-media, disabled, automation, page-source
@@ -69,10 +71,13 @@ toast, never by the enabled flag.
 
 ## KF-010 The video total cuts down to whole seconds; a clip's tag rounds up
 - kind: fact · platform: android · use: analysis, run · tags: add-media, counter, duration, limits
-- source: Reel Creator Opus Android run 2026-12-04-r1-full O-4 (TC-029, TC-033, TC-038; Q-27 determined); run 2026-12-09-r1b-manual O-4 (TC-038; inbox I-074); Reel Creator Opus Android run 2026-12-09-r2-full R2-b · verified: 17.0.0 build 2612041 (2026-12-09)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full O-4 (TC-029, TC-033, TC-038; Q-27 determined); run 2026-12-09-r1b-manual O-4 (TC-038; inbox I-074); Reel Creator Opus Android run 2026-12-09-r2-full R2-b; Reel Creator Opus Android run 2026-12-16-r4-full O-5, TC-033, TC-035, TC-036, TC-038 · verified: 17.0.0 build 2612151 (2026-12-16)
 
 The counter adds the clips' real lengths and shows whole seconds cut down (00:10 + 1 s → 00:11, + 0.5 s → still
 00:11), while a 0.5-s clip's own tag reads 「00:01」; a set adding up to exactly 05:00 fits.
+Acceptance uses whole seconds too: clips the phone reads as 5.021 s, 290.021 s and 300.021 s (an audio track adds 21 ms)
+fit 05:00, while the dimming compares the exact length, so they look dimmed yet can be picked (ISS-RCO-37). For boundary
+rows also use copies without audio (`ffmpeg -an -c copy`), which read exactly 5.000 / 290.000 / 300.000 s.
 
 ## KF-011 Element clicks hang about 2 min on pages that play a video
 - kind: quirk · platform: android · use: run · tags: automation, appium, preview, tap-target
@@ -94,7 +99,7 @@ guard grid taps with `--on "select_view|source_image_view|album_area"`.
 
 ## KF-013 A template's file minimum is its own
 - kind: decision · platform: android · use: analysis, run, ebug · tags: add-media, preview, minimum, toast
-- source: eCL DRA262612P0087 closed NAB, spec changed (GARY_HSIEH 2026-12-08, read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-04-r1-full TC-025, TC-029, TC-046, TC-047 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full TC-025, TC-029 (Q-19); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-052 (Memory Quest enables Next from 10 files; inbox I-191) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: eCL DRA262612P0087 closed NAB, spec changed (GARY_HSIEH 2026-12-08, read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-04-r1-full TC-025, TC-029, TC-046, TC-047 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full TC-025, TC-029 (Q-19); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-052 (Memory Quest enables Next from 10 files; inbox I-191); Reel Creator Opus Android run 2026-12-16-r4-full TC-025, TC-029, TC-046 · verified: 17.0.0 build 2612151 (2026-12-16)
 
 The minimum number of files follows each template's own minimum, not the board's 「最少 1 個素材」. Every Stage photos &
 videos template needs 10: below it Add Media's 「Next」 and the preview page answer 「At least 10 files are required.」 (red
@@ -141,10 +146,19 @@ On Selfie Shake (4 Photos) the other photos fade at 4/4 and a fifth tap gives th
 template.」 (not the photos & videos 「You can add up to {N} files…」); system Back during the toast returns to the
 template preview.
 
-## KF-028 The template preview's timeline drag shows one still frame
+## KF-028 The template preview's timeline drag showed one still frame before 2612151
 - kind: quirk · platform: android · use: run, ebug · tags: preview, timeline, drag, photo-template
-- source: Reel Creator Opus Android run 2026-12-10-r3-full R3-a TC-016, recordings/TC-016-drag.mp4 (inbox I-151); open eBug DRA262612P0091 · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-10-r3-full R3-a TC-016, recordings/TC-016-drag.mp4 (inbox I-151); open eBug DRA262612P0091; Reel Creator Opus Android run 2026-12-16-r4-full O-4, TC-016 (Paper Play only) · verified: 17.0.0 build 2612041 (2026-12-10); 17.0.0 build 2612151 (2026-12-16)
 
-Dragging the template preview's timeline on photo template One-Take Shot (0:08) dims the picture and shows one still
+Before 2612151: dragging the template preview's timeline on photo template One-Take Shot (0:08) dims the picture and shows one still
 frame for the whole drag, forward or back; playback goes on from the released point. On a 20-s Photos & Videos example
 (R2) only a few frames changed (~4 s apart): the drag preview looks keyframe-only. A known defect, not a new eBug.
+On 2612151 the picture follows the finger in both directions on Paper Play (20-s example, A53), at most ~0.3 s behind: a
+still frame there is a defect again. Photo templates were not rechecked on that build.
+
+## KF-034 Add Media's bottom panel shows before any pick from 2612151
+- kind: fact · platform: android · use: analysis, run · tags: add-media, counter, panel, next
+- source: Reel Creator Opus Android run 2026-12-16-r4-full O-6, TC-024, TC-025 (the missing panel was DRA262612P0083) · verified: 17.0.0 build 2612151 (2026-12-16)
+
+On Photos & Videos templates the panel with 「0/40 files · Video 00:00 / 05:00」 shows as soon as Add Media opens; there is
+still no 「Next」 at 0/40, it comes with the first pick. On earlier builds the whole panel came only with the first pick.

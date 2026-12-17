@@ -22,7 +22,8 @@
 //                             (dark or light, keyboard up or down; --anyway keeps it with the reason), to
 //                             screenshots/design/<id>.png/.xml, logged in
 //                             design/captures.jsonl with the case running (`case ID`) and the window size
-//   shot NAME                 save <run dir>/screenshots/NAME.png (device pixels)
+//   shot NAME [--settle]      save <run dir>/screenshots/NAME.png (device pixels); --settle waits first until the
+//                             screen holds still (replay lists)
 //   look NAME [NAME…] [--crop Y1-Y2] [--h PX]
 //                             one small JPEG of those screenshots side by side (cropped to rows Y1–Y2, PX high, default
 //                             900) → screenshots/look/<names>.jpg: read it in place of the full PNGs (lib/look.ts)
@@ -79,10 +80,12 @@ import { join } from 'node:path';
 import { configForRunDir, productValue } from './lib/feature-config.ts';
 import { look } from './lib/look.ts';
 import { BLOCKER, env, logActivity, onMatches, runRecipe, sleep, stamp, takeOn, webdriver } from './lib/device-common.ts';
-import { armWatch, saveCapture, settledCapture, stateMismatch, watchSource } from './lib/design-watch.ts';
+import { armWatch, saveCapture, settledCapture, stateMismatch, waitStill, watchSource } from './lib/design-watch.ts';
 import { appiumServersLine } from './lib/appium-server.ts';
 
 const BASE = process.env.APPIUM_URL ?? 'http://127.0.0.1:4723';
+// The run-ios.md WDA rebuild's derived data (launched prebuilt when it holds an .xctestrun).
+const WDA_DERIVED = env('WDA_DERIVED') ?? join(process.env.HOME ?? '', 'Library/Developer/Xcode/DerivedData/WebDriverAgent-spec-agent-v2');
 const [runDir, cmd, ...rest] = process.argv.slice(2);
 if (!runDir || !cmd) { console.error('Usage: node scripts/device.ts <run dir> <command> [args]'); process.exit(2); }
 const BUNDLE = env('APP_BUNDLE', 'BUNDLE') ?? productValue(runDir, p => p.ios?.bundle_id, 'APP_BUNDLE');
@@ -269,7 +272,12 @@ switch (cmd) {
       // SPEC_AGENT_V2_WDA_PREINSTALLED=1 launches the WDA already on the phone through devicectl (no xcodebuild, never uninstalled),
       // but on iOS 26.2 with this WDA build it never listened on 8100 (10/27), so xcodebuild stays the default. Appium
       // uninstalls WDA after a failed xcodebuild launch; then `install-wda` and the user trusts the certificate again.
-      ...(env('WDA_PREINSTALLED') === '1' ? { 'appium:usePreinstalledWDA': true } : {}) };
+      ...(env('WDA_PREINSTALLED') === '1' ? { 'appium:usePreinstalledWDA': true } : {}),
+      // Since Xcode 27 the WDA project's own deployment target (12.0) no longer builds, so Appium's own build fails with
+      // code 65 (2026-12-14). When the run-ios.md rebuild (IPHONEOS_DEPLOYMENT_TARGET=15.0) is in its derived data,
+      // launch that build (test-without-building) instead of letting Appium build it again.
+      ...(env('WDA_PREINSTALLED') !== '1' && existsSync(WDA_DERIVED) && readdirSync(join(WDA_DERIVED, 'Build', 'Products')).some(f => f.endsWith('.xctestrun'))
+        ? { 'appium:usePrebuiltWDA': true, 'appium:derivedDataPath': WDA_DERIVED } : {}) };
     let r;
     try { r = await call('POST', '/session', { capabilities: { alwaysMatch: caps } }, 900_000); }
     catch (e: any) {
@@ -350,6 +358,8 @@ switch (cmd) {
   case 'shot': {
     const dir = join(runDir, 'screenshots'); mkdirSync(dir, { recursive: true });
     const p = join(dir, `${rest[0]}.png`);
+    if (rest.includes('--settle') && !(await waitStill(async () => (await s('GET', '/source')).value).catch(() => true)))
+      console.log('(the screen kept changing: this screenshot may show it moving)');
     writeFileSync(p, Buffer.from((await s('GET', '/screenshot')).value, 'base64'));
     console.log(p);
     return p;

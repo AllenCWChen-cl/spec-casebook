@@ -44,10 +44,11 @@ import { readRecords } from './lib/csv.ts';
 import { atBugFigures, atLink as atLinkOf, atReading, refreshAt, refreshSuites, setAtSource, type AtResult, type AtTests } from './lib/at-results.ts';
 import { className } from './lib/at-convert.ts';
 import { refreshBugs } from './lib/ebug-status.ts';
+import { linkedCodes } from './lib/closed-bugs.ts';
 import { crashView } from './lib/crash.ts';
 import { eclProduct, knownBugs, refreshKnownBugs, snapshotTargets, weekDue } from './lib/known-bugs.ts';
 import { token as eclToken } from './lib/ebug-status.ts';
-import { qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
+import { markHotfixes, qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -476,7 +477,9 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 20_000) break; }
   try {
     const tables: [string, string][] = (JSON.parse(raw).tables ?? []).slice(0, 60);
-    const codes = tables.flatMap(([f, p]) => { assertIds(f, p); return filedBugs(f, p).map(b => b.code); });
+    // the eBugs the tables filed, and the existing tickets their failed cases are linked to: a case's Fail is counted by
+    // what eCL says about its eBugs (lib/closed-bugs.ts), so both are read
+    const codes = tables.flatMap(([f, p]) => { assertIds(f, p); return [...filedBugs(f, p).map(b => b.code), ...linkedCodes(f, p)]; });
     // one read per group at a time: a second request for the same tables joins the one under way
     const key = JSON.stringify(tables.map(([f, p]) => [f, p]).sort());
     let run = refreshing.get(key);
@@ -490,7 +493,7 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
 // read from iDelphiva and saved (lib/crash.ts) and the product's open eBugs read from eCL (lib/known-bugs.ts), for
 // one product and platform. Fetched when the tab is opened, not with every view of the Dashboard (a product's known
 // bugs are a few hundred rows).
-const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: crashView(product, platform), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
+const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: markHotfixes(product, platform, crashView(product, platform)), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
 // The Dashboard's 「Released versions」 tab (user, 2026-12-11; lib/quality.ts): the versions' bugs before and after
 // their GM, the KPI lights and the open-bug trend, from every bug of the product read from eCL; read again with the
 // Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is set
@@ -498,11 +501,13 @@ const liveData = (product: string, platform: string, week = '') => ({ product, p
 const qualityData = (product: string, platform: string) => qualityView(product, platform);
 async function escapeTag(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
-  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can say why a bug was missed.' }); return; }
+  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can change what is said about an escaped bug.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
     const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? '');
-    setTag(product, platform, String(b.code ?? ''), { reason: String(b.reason ?? ''), table: String(b.table ?? ''), by: 'Dashboard' });
+    // only the fields the page sent change (why it was missed and its table, its source, where its fix went, the version it escaped)
+    const given = (k: string) => b[k] == null ? undefined : String(b[k]);
+    setTag(product, platform, String(b.code ?? '').trim(), { reason: given('reason'), table: given('table'), source: given('source'), fix: given('fix'), version: given('version'), by: 'Dashboard' });
     json(200, qualityData(product, platform));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }

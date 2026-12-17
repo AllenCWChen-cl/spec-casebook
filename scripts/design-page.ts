@@ -45,7 +45,7 @@ import { isLocal } from './lib/local.ts';
 import { thumbnail } from './lib/thumbs.ts';
 import { designEbugs, uiFromRuns } from './lib/design-ebugs.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
-import { activityPoints, localRunMessages, syncTokens } from './lib/run-ledger.ts';
+import { activityPoints, localKnown, localRunMessages, syncTokens } from './lib/run-ledger.ts';
 import { IDLE, W, activity, inAny, estimator, readCalibration, readSnaps, spanStats, weeklyRatio, weight, type Group } from './lib/usage-estimate.ts';
 import { addMsg, projectTranscripts, zero, type Msg } from './token-usage.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -153,9 +153,9 @@ function usageData() {
   const cal = readCalibration(runsDir), { snaps, readings, seatAssumed } = readSnaps(runsDir);
   // the calibration's basis phase, counted the way Progress counts it (its run folder's ledger inside its active spans)
   const basisDir = cal && existsSync(runsDir) ? readdirSync(runsDir).find(d => phaseOf(d) === cal.basis && rowsOf(d)) : undefined;
-  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set([...dirs, ...(basisDir ? [basisDir] : [])]), feature);
+  const files = projectTranscripts(ROOT), local = localRunMessages(files, new Set([...dirs, ...(basisDir ? [basisDir] : [])]), feature), known = localKnown(files);
   const inSpans = (sp: { a: number; b: number }[]) => { const has = inAny(sp); return (m: Msg & { whole?: boolean }) => !!m.whole || has(m.t); };
-  const ledger = (d: string, sp: { a: number; b: number }[]) => syncTokens(join(runsDir, d, 'tokens.jsonl'), (local.get(d) ?? []).filter(inSpans(sp)));
+  const ledger = (d: string, sp: { a: number; b: number }[]) => syncTokens(join(runsDir, d, 'tokens.jsonl'), (local.get(d) ?? []).filter(inSpans(sp)), { known, mine: local.get(d) ?? [] });
   let basisW = cal?.basisWeightedTokens ?? 0;
   if (cal && basisDir) { const sp = activity(join(runsDir, basisDir), rowsOf(basisDir)!, cal.basis).spans, u = zero(), inSp = inSpans(sp); for (const m of ledger(basisDir, sp)) if (inSp(m)) addMsg(u, m); basisW = weight(u) || basisW; }
   const rate = cal && basisW ? cal.fiveHourPct * (cal.seat ?? 1) / basisW : null, wr = weeklyRatio(cal, readings), est = estimator(rate, wr.weekRatio);

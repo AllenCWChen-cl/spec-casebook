@@ -163,3 +163,6 @@ library/**/recipes/**/*.out
 
 # AT test material made for a conversion (videos, zipped for the AT album): never committed (user, 2026-12-07)
 at/*/*/material/
+
+# A segment's brief (scripts/segment-brief.ts) is rebuilt from committed files before each segment: local only (2026-12-14)
+library/*/*/*/runs/*/briefs/

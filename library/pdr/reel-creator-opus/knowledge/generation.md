@@ -21,11 +21,11 @@ kept, no task and no charge. The Pro-account path is unchecked.
 
 ## KF-019 Reaching My Credits and Recent Task from the preview page
 - kind: howto · platform: android · use: run · tags: credits, purchase, preview, recent-task, navigation
-- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-f TC-064 – TC-066, TC-136 (inbox I-148); Reel Creator Opus Android run 2026-12-10-r3-full R3-d – R3-f · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-f TC-064 – TC-066, TC-136 (inbox I-148); Reel Creator Opus Android run 2026-12-10-r3-full R3-d – R3-f; Reel Creator Opus Android run 2026-12-16-r4-full O-22, TC-065, TC-066 · verified: 17.0.0 build 2612151 (2026-12-16)
 
 On Free, My Credits is reached from the preview page's credit pill, not from 「Generate」 (KF-018);
-`recipes/buy-credits-50.steps` works there. After a test pack the app stays on My Credits with the new balance at once,
-and one Back returns to the preview page with the picks and the new pill. The paywall's ‹ is at ~90,191 and the history
+`recipes/buy-credits-50.steps` works there on the SM-A5560 (zh-Hant Play sheet) only; on the A53 see KP-197. After a test pack the app stays on My Credits with the new balance at once,
+and one Back returns to the preview page with the picks, the Language and the new pill. The paywall's ‹ is at ~90,191 and the history
 icon at ~1000,156 (SM-A5560); Recent Task's ‹ (86,195) returns to the preview page.
 
 ## KF-020 A new task's card shows 「Retry」 during its upload
@@ -36,13 +36,18 @@ Right after Generate, Recent Task shows the new card with 「Retry」 for about 
 S3), then 「Processing… N minutes left…」. `checkFeatureCredit … JsonSyntaxException` is still logged at preview open and
 Generate but does not stop photo templates (KP-067, KP-189).
 
-## KF-021 The completion notice comes when the server finishes
+## KF-021 The notice, 「View」 and the download each follow the server's finish on their own
 - kind: fact · platform: android · use: analysis, run · tags: banner, notification, download, timing, recent-task
-- source: Reel Creator Opus Android run 2026-12-09-r2-full TC-074 – TC-076, O-9 (inbox I-132; Q-23 determined); Reel Creator Opus Android run 2026-12-10-r3-full TC-074 – TC-076 (inbox I-164) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-09-r2-full TC-074 – TC-076, O-9 (inbox I-132; Q-23 determined); Reel Creator Opus Android run 2026-12-10-r3-full TC-074 – TC-076 (inbox I-164); Reel Creator Opus Android run 2026-12-16-r4-full O-13, O-16, O-17, TC-074 – TC-076, TC-088, TC-092, TC-095, TC-098 (inbox I-265, I-266); RD note on DRA262612P0217 / P0218 (read 2026-12-16); Reel Creator Opus Android run 2026-12-16-r5-full O-13, TC-088, TC-092, TC-095, TC-098 · verified: 17.0.0 build 2612151 (2026-12-16)
 
 The in-app 「Good news! Your Reel Creator task has been completed. Tap here to view your results.」 banner and the system
-push fire when the task is done on the server, before any download; the reel downloads only when its result page
-opens (log ImageToVideo download / DownloadUriTask): 1–3 s from 「View」, but ~85 s of spinner from the push (O-9).
+push follow the server's finish, not the download. They can be late: once 2 min 24 s after the card read 「View」
+(TC-095), so wait on the card or the task cache (`resultStatus` Success, KP-254), not on the banner alone.
+On 2612151 the app in front starts the download (log DownloadUriTask) by itself as soon as the server is done, before
+any 「View」; in the background it downloads when opened from the push. 「View」 shows before the download ends, and the
+result page is then a bare spinner until it does: 2 – 54 s on 17F-QAAPP-2.4G (a 64 MB reel takes 61 s), ISS-RCO-39. By
+RD's note the page waits up to 5 minutes for the running download, so do not call it hung earlier. On 2612041 the
+download began only when the result page opened (1–3 s from 「View」, ~85 s from the push).
 Photo-template tasks took 3–6 min from Generate to 「View」 on Stage. Tap the banner's 「View」 by id `tv_view`: a
 label tap can report a click that did not take.
 
@@ -58,6 +63,7 @@ result page; tap 「Leave」 by id `action2Button` (a label tap can report a cli
 ## KF-023 Offline during processing, the card freezes
 - kind: fact · platform: android · use: run, ebug · tags: offline, recent-task, polling, retry
 - source: Reel Creator Opus Android run 2026-12-09-r2-full TC-070 (inbox I-135); filed as DRA262612P0096; Reel Creator Opus Android run 2026-12-10-r3-full TC-070 · verified: 17.0.0 build 2612041 (2026-12-10)
+- status: superseded by KP-255
 
 With the network off during processing, Recent Task stops polling after the first UnknownHostException
 (`demo.myedit.online`), keeps the card at its last % with no 「Retry」, and does not resume when the network returns;
@@ -74,6 +80,7 @@ generated. Rerun with other photos. In scripts match 「View」 as the whole but
 ## KF-025 Catching the template preview's first-time hint
 - kind: howto · platform: android · use: run · tags: preview, hint, automation, recording
 - source: Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-010, TC-012, TC-015 (inbox I-110) · verified: 17.0.0 build 2612041 (2026-12-09)
+- status: superseded by KP-251
 
 Page-source reads while the example plays take 5–15 s, so the ~1 s first-time hint cannot be caught with `waitfor`: act
 under it with `burst X Y 1` or `fingerdrag` (no page read) right after the card tap and judge from a screen recording;
@@ -95,3 +102,38 @@ read it from a screenshot and tap 「OK」 by position (SM-A5560 ~540,1460).
 After an editor entry's Reel Creator round trip that generated and viewed a reel (0:04), the editor's playhead stood at
 00:04 / 00:05 instead of 00:00; clips, selection and Undo were unchanged (KP-112 holds). Without a generation it stayed
 at 00:00. Position only: read a row's timeline checks from the clips, not the playhead.
+
+## KF-031 A template description over two lines ends 「… More」
+- kind: fact · platform: android · use: run · tags: preview, description, more, pager
+- source: TR261211-0046 verify S2, A53 (inbox I-203) · verified: 17.0.0 build 2612111 (2026-12-14)
+
+On 2612111 a long Template Preview description (`tv_description`) ends 「… More」; tapping More (≈730,2025 on the
+SM-A5360) expands it and moves `tv_name` up, tapping the text collapses it, and swiping to another template and back
+resets it to collapsed (compare AI Transition KF-008). The preview pager scrolls vertically (drag up = next) and covers
+only the tapped card's row.
+
+## KF-032 The preview page's + cell at the file limit
+- kind: fact · platform: android · use: run, ebug · tags: preview, add-cell, limit, toast, opacity
+- source: TR261211-0046 verify S2, A53 (inbox I-204) · verified: 17.0.0 build 2612111 (2026-12-14)
+
+At the limit `reelCreatorPreviewAddCell` stays first at 30% opacity (glyph 70,72,75 against 206,213,224 on 12,12,12);
+a tap shows 「You can add up to 40 files for this template.」 (Photos & Videos) or 「Up to 4 photos for this template.」
+(4 Photos) and does not open Add Media. It keeps enabled=true: measure the opacity by pixels.
+
+## KF-033 Paper Play from 2612111: completion and slow thumbnails
+- kind: fact · platform: android · use: run · tags: generation, notification, preview, thumbnails, timing
+- source: TR261211-0046 verify S2, A53 (inbox I-207); Reel Creator Opus Android run 2026-12-16-r4-full O-9, TC-055 (completion only) · verified: 17.0.0 build 2612111 (2026-12-14); 17.0.0 build 2612151 (2026-12-16)
+
+A Paper Play task (4 clips + 6 photos, ◆70) stayed 「Processing…」 with an empty bar ~11 min (KP-246), then the in-app
+banner 「Good news! Your Reel Creator task has been completed…」 (`pdr://click_cinematic_reel_creator?oid=<session>`,
+KP-114) with View. After 40 picks the preview page's Your media thumbnails stay empty ~10–17 s before loading (not looked at on 2612151).
+On 2612151 it was the same at ◆90: empty bar, 11 min 12 s, then the result opened at once. More times: KP-246.
+
+## KF-035 The first template preview after a fresh start stops about 1.6 s in
+- kind: quirk · platform: android · use: run, ebug · tags: template-preview, example-video, first-entry, network, playback
+- source: Reel Creator Opus Android run 2026-12-16-r5-full O-2, TC-009, TC-010 (SM-A5360, 17F-QAAPP-2.4G) · verified: 17.0.0 build 2612151 (2026-12-16)
+
+After the app's data is cleared, the phone downloads at 10 – 20 Mbps for more than 30 s from the Reel Creator Home's opening. A
+template preview opened in that time stops at 1.6 – 1.7 s of its example for 4 – 5 s, then plays on (drafted as ISS-RCO-41;
+that the downloads cause it is likely, not proven). Opened after about 25 s on the Home it played through (1 try). Rows about playback
+or gestures wait 25 s first; TC-009 itself does not. Paper Play's example is 16.4 MB, 20 s, 1080 × 1920, about 6.6 Mbps.

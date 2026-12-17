@@ -11,6 +11,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 
 - **Page servers after Save (2026-11-06).** Once the user says they saved, stop the review or page servers started
   for that table without asking; other features' servers and a pages server the user started stay (`SKILL.md` step 4).
+- **Run comparisons for managers (2026-12-17).** Default to the bilingual conclusion, comparison table, methods, impact and assumptions in `spec-agent-v2/references/run-comparison.md` and `scripts/PAGES.md`.
 - **Formatting and design check on every page (2026-11-19/25).** Any HTML page or artifact made or changed is looked
   at rendered before hand-over (about 1100 px and 375 px, both languages, light and dark) and held to the general UI
   design rules; fix and look again (`page-checks.md`).
@@ -30,9 +31,23 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   `.cb-chip` (`page-checks.md` › *Count chips that filter*).
 - **Released versions tab; Monday snapshot (2026-12-11).** The Dashboard's tab right of Crashes & known bugs: a row
   per version with escaped bugs, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30 and a KPI light whose thresholds
-  are the team's (`product.json` › `kpi`), each escaped bug's reason kept in git; the eBug data is snapshotted every
+  are the team's (`product.json` › `kpi`), each escaped bug's reason kept in git; a version on the Kanban is never a hotfix (2026-12-14); the eBug data is snapshotted every
   Monday at 08:00 by the pages server, with no refresh button, each dot on the day it was read (`scripts/PAGES.md`,
   `lib/quality.ts`, `lib/known-bugs.ts`).
+- **Escaped bugs by source and fix; hotfix marks (2026-12-16).** Released versions sums up per version what escaped
+  by where it came from (CS, VIP, forum reproduced by QA, QA after the GM; not only bugs filed after the GM) and
+  lists the customers' critical (S1+S2) ones fixed by a hotfix and fixed in a later version apart; what eCL shows is
+  filled in (project and title tags, 「Close to build」), the rest is set on the page (source, fix, a bug added by its
+  code), kept in git; a bug's menus sit under its title, never in a wide table's last columns. A version that is not
+  on the Kanban is marked 「Hotfix」 on the Crash page too (`scripts/PAGES.md`, `lib/quality.ts`).
+- **A Fail follows its eBugs (2026-12-16).** On the Dashboard, To do and Results › Latest results a failed case whose
+  linked eBugs are all Close in eCL counts as Pass, one whose eBugs were ruled out (NAB, Won't fix…) leaves Fail and is
+  counted apart; an open, unread or missing eBug keeps it Fail, so does a failure recorded after the bug was closed as fixed; a case's
+  eBugs are read from every form the batches use, and the eBug review's rulings (fixed and verified again, ruled not
+  to file, question determined) count like a closed eBug; Blocked stays Blocked, results.csv is never changed
+  (`scripts/PAGES.md` › *Dashboard versions and results*, `lib/closed-bugs.ts`).
+- **One #list, one key per tab (2026-12-16).** The Dashboard's tabs share one container: a tab that redraws only when
+  its key changed forgets the other tabs' keys when it is left (`render` in `scripts/boards-page.tpl`).
 - **Every dropdown opens on hover (2026-12-02).** Native `<select>`s with the shared `scripts/hover-menu.js.tpl`,
   never a list of a page's own (`scripts/PAGES.md`, `page-checks.md`).
 - **Usability and HTML standards (2026-12-02).** Nielsen's heuristics, the WHATWG HTML standard, WCAG 2.2 AA and
@@ -49,6 +64,12 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   past its GM, none with only roadmap items. Every card folds (`whats-next/SKILL.md`, `scripts/PAGES.md`).
 - **To do: do now or plan (2026-12-08).** The first tab is 「To do / 待辦事項」; every step is `now` (can start today)
   or `plan` with the date it must be done by, shown as two groups (`whats-next/SKILL.md` › *The draft*,
+  `scripts/PAGES.md`).
+- **To do: GM blockers first, named owners, plain words (2026-12-16).** A version's steps say whether they block
+  the GM (`gm`) and are shown 「Blocks the GM: handle first」 then 「Can wait」; every step names who does it (`owner`,
+  「Ethan / Allen」; a table's owners are the people who filed its eBugs, else the name a run asked for, a name set
+  with `summary.ts … owner` winning); the wording is for a
+  reader outside QA: no phone nicknames, round names, code lists or session shorthand (`whats-next/SKILL.md`,
   `scripts/PAGES.md`).
 - **Dashboard opens on the next GM (2026-12-07).** Agentic runs and To do show the next GM by default, past
   versions folded under it on Agentic runs; later versions only from the Version menu (「Next 2 GMs」…, 「All

@@ -30,6 +30,15 @@ Made by `node library/pdr/reel-creator-opus/fixtures/make-media.ts [--m <s>] --p
   rc-vid-m-minus10,rc-vid-m,rc-vid-m-plus1` and push before TC-033. No ProRes / AV1 clip (TC-038 says so if the phone has none).
 - Moderation fixture (TC-071): none; Blocked (test-data) until RD gives one.
 
+- SM-A5360 (A53): the whole rc-opus set (22 videos, 44 images, M = 05:00) pushed 2026-12-16 for R4, build 2612151 (TR261215-0049).
+  The set is two albums of the same name (videos, photos): use the album 「All」 when a row needs both on the All tab (KF-008).
+  TikTok is not installed there: TC-077 and TC-081 need a phone with it (KP-273). After Wi-Fi off and on, check that the phone
+  is back on 17F-QAAPP-2.4G, not 17F_QA_Wifi_5G. TC-064, TC-065, TC-066 and TC-136 need an account with fewer than 90 credits.
+- SM-A5360 (A53, TR261211-0046 verify, 2026-12-14): no rc-opus media then; `/sdcard/Pictures/rc-verify/rcv-photo-01..40.jpg`
+  and `/sdcard/Movies/rc-verify/rcv-clip-1..4.mp4` (made by that run's `tools/make-rc-verify-media.py`) head Add Media
+  (Video: V3 V4 V1 V2). Plain numbered solid colours generated Paper Play with no moderation failure. On the A53 the
+  bottom panel's top is y 1856 once something is picked (inbox I-206).
+
 ## Editor project (entry Sections)
 - A saved project with one photo on the main track and one photo on an overlay track, opened from the Launcher's Project
   tab. Made by R1-e's first editor row from the rc-opus photos when the phone has none; the rows leave it unchanged.
