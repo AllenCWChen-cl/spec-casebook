@@ -1,7 +1,7 @@
 {
   "product": "phd",
   "platform": "ios",
-  "written_at": "2026-12-17T06:42:07.279Z",
+  "written_at": "2026-12-17T06:49:04.015Z",
   "by": "Claude",
   "fingerprint": "5118a9114ae710e4",
   "facts": {
@@ -275,6 +275,7 @@
       }
     ],
     "at": {
+      "results_owner": "Willy",
       "tables": [],
       "suite": null,
       "candidates": []
@@ -284,14 +285,14 @@
   "agentic": {
     "headline": {
       "en": "Six things block the 20.16.7 GM on 12-21: its five roadmap items have no iOS test cases and no written expected behaviour, and none has been checked on the build. The biggest is the Xmas & NY Sale, which has neither iOS cases nor a decision to test it by hand; QA has to decide that now, and PM owes the expected behaviour of the other four items, including the newly added Content dialog sunset.",
-      "zh": "20.16.7 的 GM 改到 12-21，目前有六件事會擋住 GM：五個路線圖項目都沒有 iOS 測試案例，也沒有書面的預期行為，更還沒在 build 上檢查過。最大的一件是 Xmas & NY Sale，既沒有 iOS 案例，也沒決定是否改為手動測試，QA 現在就要決定；其餘四個項目（包含新加入的 Content dialog sunset）的預期行為則要由 PM 提供。"
+      "zh": "20.16.7 的 GM 改到 12-21，目前有六件事會擋住 GM：五個路線圖項目都沒有 iOS 測試案例，也沒有書面的預期行為，更還沒在 build 上檢查過。最大的一件是 Xmas & NY Sale，既沒有 iOS 案例，也沒有決定是否改為手動測試，QA 現在就要決定；其餘四個項目（包含新加入的 Content dialog sunset）的預期行為則要由 PM 提供。"
     },
     "versions": [
       {
         "version": "20.16.7",
         "status": {
-          "en": "GM moved from 12-17 to 12-21 and no table covers this version. Its five roadmap items are the Xmas & NY Sale, the app sending its log events to Uma for the Mixpanel sunset, AI Enhance switching its default mode to the non-generative version, the removal of the Gen AI first-time free trial, and Content dialog sunset, which joined the roadmap after the last summary. No iOS spec for any of them is in the repo; for the sale, an iOS table was ruled out on 11-20 because the specs received describe the Google Play store only, and the item is not marked as tested by hand either. What still fits before the GM is short hand checks once PM says what to expect, not a table.",
-          "zh": "GM 從 12-17 改到 12-21，這個版本沒有任何測試表。路線圖上的五個項目是：Xmas & NY Sale、因應 Mixpanel 停用由 App 把 log event 送到 Uma、AI Enhance 預設模式改為非生成式版本、移除 Gen AI 首次免費試用，以及上次摘要之後才加入路線圖的 Content dialog sunset。這五項在 repo 裡都沒有 iOS 的 spec；其中特賣在 11-20 已決定不寫 iOS 的表，因為收到的 spec 只描述 Google Play 商店，但這個項目也沒有標記為手動測試。GM 前還來得及做的，是 PM 說明預期行為後的簡短手動檢查，而不是一張測試表。"
+          "en": "GM moved from 12-17 to 12-21 and no table covers this version. Its five roadmap items are the Xmas & NY Sale, the app sending its log events to Uma for the Mixpanel sunset, AI Enhance switching its default mode to the non-generative version, the removal of the Gen AI first-time free trial, and Content dialog sunset, which joined the roadmap after 12-16. No iOS spec for any of them is in the repo; for the sale, an iOS table was ruled out on 11-20 because the specs received describe the Google Play store only, and the item is not marked as tested by hand either. What still fits before the GM is short hand checks once PM says what to expect, not a table.",
+          "zh": "GM 從 12-17 改到 12-21，這個版本沒有任何測試表。路線圖上的五個項目是：Xmas & NY Sale、因應 Mixpanel 停用由 App 把 log event 送到 Uma、AI Enhance 預設模式改為非生成式版本、移除 Gen AI 首次免費試用，以及 12-16 之後才加入路線圖的 Content dialog sunset。這五項在 repo 裡都沒有 iOS 的 spec；其中特賣在 11-20 已決定不寫 iOS 的表，因為收到的 spec 只描述 Google Play 商店，但這個項目也沒有標記為手動測試。GM 前還來得及做的，是 PM 說明預期行為後的簡短手動檢查，而不是一張測試表。"
         },
         "next": [
           {
@@ -352,12 +353,12 @@
           },
           {
             "do": {
-              "en": "Tell QA which content dialog is retired in 20.16.7 by Content dialog sunset, where it used to appear, and what the user sees in its place.",
-              "zh": "告訴 QA 20.16.7 的 Content dialog sunset 要停用的是哪個內容對話框、原本出現在哪裡，以及停用後使用者改看到什麼。"
+              "en": "Tell QA what Content dialog sunset removes in 20.16.7: which dialog goes away, where it used to appear, and what users see in its place.",
+              "zh": "告訴 QA 20.16.7 的 Content dialog sunset 拿掉了什麼：哪個對話框會消失、原本出現在哪裡，以及使用者改看到什麼。"
             },
             "why": {
-              "en": "The item joined the 20.16.7 roadmap with no spec in the repo; without the answer QA does not know which screens to check before the GM on 12-21.",
-              "zh": "這個項目剛加入 20.16.7 的路線圖，repo 裡沒有 spec；沒有答案，QA 不知道 12-21 GM 前該檢查哪些畫面。"
+              "en": "The item was added to the 20.16.7 roadmap after 12-16 and no spec states it, so it cannot be checked on the build before the GM on 12-21 without PM's answer.",
+              "zh": "這個項目是 12-16 之後才加進 20.16.7 路線圖的，也沒有 spec；沒有 PM 的答案，就無法在 12-21 GM 前於 build 上檢查。"
             },
             "who": "PM",
             "owner": "PM",
@@ -366,8 +367,8 @@
           },
           {
             "do": {
-              "en": "On the 20.16.7 build, check as a Free user AI Enhance's default mode, the removed Gen AI free trial and the retired content dialog, and check the Uma log events against the list.",
-              "zh": "在 20.16.7 的 build 上，以 Free 使用者檢查 AI Enhance 的預設模式、已移除的 Gen AI 免費試用與已停用的內容對話框，並依清單檢查送到 Uma 的 log event。"
+              "en": "On the 20.16.7 build, check AI Enhance's default mode, the removed Gen AI free trial and the removed content dialog as a Free user, and the Uma log events against the list.",
+              "zh": "在 20.16.7 的 build 上，以 Free 使用者檢查 AI Enhance 的預設模式、已移除的 Gen AI 免費試用與已拿掉的 content dialog，並依清單檢查送到 Uma 的 log event。"
             },
             "why": {
               "en": "It waits on PM's answers and the 20.16.7 build. These checks are the only test the four items get before the GM on 12-21.",

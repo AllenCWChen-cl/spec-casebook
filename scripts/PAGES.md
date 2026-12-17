@@ -43,7 +43,12 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   starts (`run.md` › *Before a run*), and a name given by hand (`feature.json` › `owners` › `<platform>`,
   `node scripts/summary.ts <product> <platform> owner <feature> ["<Name>, <Name>"]`; with no names it prints who and
   why) wins over the filers. They are given to the agent in the facts and left out of the fingerprint; `save` refuses
-  a step with no `owner`, and a version's step with no `gm`. The wording rules for a reader outside QA are in
+  a step with no `owner`, and a version's step with no `gm`. **AT run results have their own owner (user,
+  2026-12-17:** "if it's related to the code running results (eg. video enhance have a lot of fails and skips), then
+  it should go to the respective owner for that product platform combination"**):** an AT step about what the code's
+  runs show is owned by the product's `at` › `results_owner` › `<platform>` in `product.json` (in the facts as
+  `at.results_owner`), not by the table's owners; `save` refuses an AT step that links `at-results` under another
+  name. The wording rules for a reader outside QA are in
   `whats-next/SKILL.md` › *Wording*.
   **Next GM by default (user, 2026-12-07):** the same Version menu as Agentic runs, alone in the toolbar: 「Next GM」
   (the default) shows the next GM's card only, which is always under way (with its roadmap items, even with no table

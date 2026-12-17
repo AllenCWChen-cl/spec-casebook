@@ -70,7 +70,9 @@ export type AtTableFacts = {
 export type Facts = {
   product: string; product_name: string; platform: string; today?: string;
   versions: VersionFacts[];
-  at: { tables: AtTableFacts[]; suite: { name: string; build: number; build_on: string; version: string; tests: number; pass: number; fail: number; skip: number; launch: { name: string; tests: number; pass: number; fail: number; blocked: number; skip: number }; worst: { folder: string; fail: number; tests: number }[] } | null; candidates: { feature: string; title: string; version: string; cases: number; fail: number; blocked: number; owners?: string[] }[] };
+  /** `results_owner` (user, 2026-12-17): who looks after the AT code's run results of this product on this platform
+   *  (product.json › at › results_owner › <platform>); an AT step about what the runs show is theirs. Not in the fingerprint. */
+  at: { results_owner?: string; tables: AtTableFacts[]; suite: { name: string; build: number; build_on: string; version: string; tests: number; pass: number; fail: number; skip: number; launch: { name: string; tests: number; pass: number; fail: number; blocked: number; skip: number }; worst: { folder: string; fail: number; tests: number }[] } | null; candidates: { feature: string; title: string; version: string; cases: number; fail: number; blocked: number; owners?: string[] }[] };
 };
 
 const verKey = (v: string) => v.split('.').map(n => n.padStart(6, '0')).join('.');
@@ -116,6 +118,14 @@ export function setOwners(feature: string, platform: string, names: string[]): s
   const owners = { ...(cur.owners ?? {}) }; if (clean.length) owners[platform] = clean; else delete owners[platform];
   const { owners: _was, ...rest } = cur; writeJson(file, { ...rest, ...(Object.keys(owners).length ? { owners } : {}) });
   return clean;
+}
+
+/** Who looks after the AT code's run results of a product on one platform (user, 2026-12-17: a To do step about the
+ *  code's running results, many fails and skips, goes to that product and platform's AT owner): product.json › at ›
+ *  results_owner › <platform>; '' when the product names nobody. */
+export function atResultsOwner(product: string, platform: string): string {
+  const file = join(LIBRARY, product, 'product.json');
+  return text(byFile(file, () => json(file)?.at?.results_owner)?.[platform], 30);
 }
 
 /** Why the table's cases are blocked: each case at its newest result, the blocked ones grouped by the first sentence
@@ -195,7 +205,8 @@ export function summaryFacts(product: string, platform: string, products: any[] 
   // (a table of a version past its GM is still a candidate: AT is where it goes next)
   const candidates = agentic.filter(({ p }) => !p.at && !p.conversion && (p.cases ?? 0) > 0 && p.ran_cases >= p.cases && !p.last?.live)
     .map(({ f, p }) => ({ feature: f.id, title: f.title, version: p.app || '', owners: ownersOf(f.id, platform), cases: p.cases, fail: p.latest?.fail ?? 0, blocked: p.latest?.blocked ?? 0 })).sort((a, b) => a.title.localeCompare(b.title));
-  return { product, product_name: pr.name, platform, today, versions, at: { tables: atTables, suite, candidates } };
+  const resultsOwner = atResultsOwner(product, platform);
+  return { product, product_name: pr.name, platform, today, versions, at: { ...(resultsOwner ? { results_owner: resultsOwner } : {}), tables: atTables, suite, candidates } };
 }
 
 /** The facts without what moves by the calendar alone (today, the days left), hashed: a summary is out of date when
@@ -331,10 +342,14 @@ export function saveSummary(product: string, platform: string, draft: any, by: s
   });
   const missing = facts.versions.filter(v => v.ongoing && !seen.has(v.version)).map(v => v.version);
   if (missing.length) throw new Error(`agentic: every version under way needs an entry; missing ${missing.join(', ')}`);
+  const atNext = checkSteps(draft?.at?.next, 'at', features, undefined, 'at'), ro = facts.at.results_owner;
+  // the code's run results have their own owner (user, 2026-12-17): a step that opens the AT results is theirs
+  if (ro) atNext.forEach((st, i) => { if (st.link === 'at-results' && !String(st.owner ?? '').split(/\s*[\/,、，]\s*/).some(n => n.toLowerCase() === ro.toLowerCase()))
+    throw new Error(`at step ${i + 1}: a step about the AT code's run results (failed or skipped tests of a build; it links "at-results") is owned by ${ro}, who looks after them for this product and platform ("at.results_owner" in the facts), not "${st.owner}"; when the step is not about the run results, link the page it is about`); });
   const t = readThread(product, platform);
   const s: Summary = { product, platform, written_at: new Date().toISOString(), by: text(by, 60) || 'Agent', fingerprint: fingerprint(facts), facts, comments_read: t.comments.map(c => c.id),
     agentic: { headline: both(draft.agentic.headline, 'agentic "headline"', 600), versions },
-    at: { headline: both(draft?.at?.headline, 'at "headline"', 600), next: checkSteps(draft?.at?.next, 'at', features, undefined, 'at') } };
+    at: { headline: both(draft?.at?.headline, 'at "headline"', 600), next: atNext } };
   writeJson(summaryFile(product, platform), s);
   // the request is answered, and the marks were on the steps of the summary this one replaces
   if (t.asked || t.marks_on) writeThread(product, platform, { asked: null, comments: t.comments });

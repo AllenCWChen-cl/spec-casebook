@@ -71,6 +71,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   with `summary.ts … owner` winning); the wording is for a
   reader outside QA: no phone nicknames, round names, code lists or session shorthand (`whats-next/SKILL.md`,
   `scripts/PAGES.md`).
+- **To do: AT run results go to the AT owner (2026-12-17).** An AT step about the code's run results (a build's
+  failed or skipped tests) is owned by that product and platform's AT results owner (`product.json` › `at` ›
+  `results_owner`), not by the table's owners; conversions and checklist work keep theirs (`whats-next/SKILL.md` ›
+  *The draft*, `scripts/PAGES.md`).
 - **Dashboard opens on the next GM (2026-12-07).** Agentic runs and To do show the next GM by default, past
   versions folded under it on Agentic runs; later versions only from the Version menu (「Next 2 GMs」…, 「All
   versions」); To do always has a card for the next GM (`scripts/PAGES.md`, `whats-next/SKILL.md`).

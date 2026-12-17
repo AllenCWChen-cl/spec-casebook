@@ -132,6 +132,14 @@ Several products or platforms due at once: one subagent per product, each replyi
     and say in your reply which tables have no owner. A table gets one by itself once eBugs are filed from it, and a
     run asks for the name before it starts (`run.md` › *Before a run*); the user can also name one any time
     (`node scripts/summary.ts <product> <platform> owner <feature> "<Name>, <Name>"`).
+    **An AT step about the code's run results (2026-12-17)** is owned by `at.results_owner` in the facts, the person
+    who looks after the AT code's runs for this product on this platform, not by the table's owners: failed or
+    skipped tests of a build (a table's or the product's own suite), whatever the cause looks like (a test file
+    missing on the AT phone, a screen that did not open, a wrong step, a likely product bug), and tests skipped
+    because an earlier one failed. Such a step about one table links `at-results`, and `save` refuses it under
+    another name. The other AT steps keep their owners: choosing priorities, a conversion, confirming a converted
+    table, checklist steps with no code yet, linking a table's results. With no `results_owner` in the facts, use
+    the table's owners and say so in your reply.
   - `gm` (2026-12-16, required on a version's steps, not on AT's): `true` when the version cannot reach its GM with
     the step undone, `false` when it can wait. Blocking: cases of a feature shipping in this version that never ran
     or are blocked; a failure not yet filed, or a filed S1 or S2 bug of this version with no fix verified; a PM

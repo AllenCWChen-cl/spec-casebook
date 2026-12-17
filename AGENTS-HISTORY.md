@@ -689,3 +689,10 @@ belongs to no skill.
   Corrected the same day: the agent had read the rule as covering RD's request to split; RD objected on both bugs, and
   the user said "do both, and modify the QR" (the PM ticket and the rule). A split RD asks for in the bug is now the
   exception: OK with a Note, the separate ticket drafted in the same job.
+- **To do: AT run results go to the AT owner (2026-12-17).** User: "for the AT todo, if it's related to the code
+  running results (eg. video enhance have a lot of fails and skips), then it should go to the respective owner for
+  that product platform combination (pdra - Allen, pdri - Angol, phda phdi - Willy)". Until then every AT step
+  carried the table's owners (who filed its eBugs), so the failures of a build were listed under the person who
+  tested the table by hand. Kept per product in `product.json` › `at` › `results_owner`; `save` refuses an AT step
+  linking `at-results` under another name. The agent's reading: conversions, priorities and checklist steps with no
+  code keep the table's owners.

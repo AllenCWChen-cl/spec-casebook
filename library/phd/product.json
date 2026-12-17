@@ -173,6 +173,7 @@
     }
   },
   "at": {
+    "results_owner": { "_note": "Who looks after the AT code's run results on each platform (user, 2026-12-17): on the Dashboard's To do tab an AT step about what the code's runs show (failed or skipped tests of a build) is theirs, not the table's owners' (lib/summary.ts atResultsOwner; whats-next/SKILL.md).", "android": "Willy", "ios": "Willy" },
     "_note": "The product's AT suites, per platform (user, 2026-12-08). iOS: the recorder suite, read from the repo the user passed on (DebbyChen-cl/iosRecorder_v2 at d63f1e8, cloned 2026-12-08): pytest + Appium XCUITest tests recorded on a live iPhone and exported one flat test function per file; the at-conversion skill writes PhotoDirector iOS tests in that shape (references/code-ios.md, library/phd/profile/at-conversion.ios.md). The digest of its tests and locators is library/phd/profile/at/ios/ (scripts/at-reference.ts). Android (user, 2026-12-15): the scenario suites of CyberLink-Team/qadm-phd-android, read at c84404a (2026-12-03, cloned 2026-12-15): two ATFramework suites, phda_sft (the editor's SFT) and phda_sft_gai (the GenAI features), each one scenario file per feature with one test method per check; the at-conversion skill writes PhotoDirector Android tests in that shape (references/code-scenario-android.md, library/phd/profile/at-conversion.android.md).",
     "ios": [
       {

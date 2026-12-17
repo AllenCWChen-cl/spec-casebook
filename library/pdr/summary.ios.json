@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-17T06:45:43.448Z",
+  "written_at": "2026-12-17T06:52:01.148Z",
   "by": "Claude",
-  "fingerprint": "9669c4e20df72520",
+  "fingerprint": "300a40bb9dba1642",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -64,7 +64,7 @@
             "cases": 462,
             "ran": 390,
             "pass": 180,
-            "fail": 82,
+            "fail": 79,
             "blocked": 127,
             "not_run": 72,
             "last_run": "2026-10-22",
@@ -76,11 +76,11 @@
             "notes_open": 0,
             "bugs": {
               "filed": 42,
-              "open": 42
+              "open": 35
             },
             "design_bugs": {
               "filed": 18,
-              "open": 18
+              "open": 17
             },
             "mui_bugs": {
               "filed": 0,
@@ -112,8 +112,8 @@
             "title": "AIGC Watermark",
             "cases": 306,
             "ran": 306,
-            "pass": 231,
-            "fail": 17,
+            "pass": 232,
+            "fail": 10,
             "blocked": 35,
             "not_run": 0,
             "last_run": "2026-12-09",
@@ -125,7 +125,7 @@
             "notes_open": 0,
             "bugs": {
               "filed": 6,
-              "open": 6
+              "open": 2
             },
             "design_bugs": {
               "filed": 0,
@@ -354,6 +354,7 @@
       }
     ],
     "at": {
+      "results_owner": "Angol",
       "tables": [],
       "suite": null,
       "candidates": [
@@ -365,7 +366,7 @@
             "Ethan"
           ],
           "cases": 306,
-          "fail": 17,
+          "fail": 10,
           "blocked": 35
         }
       ]
@@ -374,41 +375,25 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Five things block the iOS 16.9.0 GM on 12-18. The biggest: AI Mini Drama could not be opened on the 12-11 build and no later build has been checked; Ethan has it. Christmas & New Year Sales (211 cases) has never run on iOS and has no tester named yet.",
-      "zh": "iOS 16.9.0 在 12-18 GM，目前有 5 件事擋住 GM。最大的一件：12-11 的 build 上 AI Mini Drama 打不開，之後的 build 都還沒確認過，由 Ethan 負責。另外 Christmas & New Year Sales（211 個案例）在 iOS 上從未執行，也還沒有指定測試負責人。"
+      "en": "Seven things block the iOS 16.9.0 GM on 12-18. The biggest: none of the 211 cases of Christmas & New Year Sales has run on iOS, and no tester is named for it yet. Next, RD still has to fix AI Mini Drama's video generation, and Ethan has 10 fixes to verify and AIGC Watermark to re-check on the 16.9.0 build.",
+      "zh": "iOS 16.9.0 在 12-18 GM，目前有 7 件事擋住 GM。最大的一件：Christmas & New Year Sales 的 211 個案例在 iOS 上一個都還沒跑，也還沒有指定測試負責人。其次，RD 還沒修好 AI Mini Drama 的影片生成；Ethan 有 10 個修正待驗證，還要在 16.9.0 build 上重新檢查 AIGC Watermark。"
     },
     "versions": [
       {
         "version": "16.9.0",
         "status": {
-          "en": "GM is on 12-18. AI Mini Drama could not be opened on the 16.9.0 build of 12-11: its entry in AI Magic did nothing and its home shortcut was gone. That was filed on 12-14 at the highest severity, and no later build has been checked for it. Christmas & New Year Sales (211 cases) has no result on iOS and six PM questions are open. AIGC Watermark has a result for all 306 cases from 12-10; two of its six eBugs are verified fixed and closed (the switch that should not be in Settings, and results written to Photos without Save), four have no verified fix on record, the overcharge among them. Its MUI test waits until the visible label ships. Five roadmap items have no table.",
-          "zh": "GM 在 12-18。12-11 的 16.9.0 build 上 AI Mini Drama 完全打不開：AI Magic 裡的入口點了沒反應，首頁捷徑也不見了。這個問題已在 12-14 以最高嚴重度開單，之後的 build 都還沒有確認過。Christmas & New Year Sales（211 個案例）在 iOS 上沒有任何結果，另有 6 個 PM 待答問題。AIGC Watermark 的 306 個案例在 12-10 都已有結果；六張 eBug 中有兩張已驗證修正並關閉（不該出現在設定裡的開關、沒按 Save 就寫入相簿），另外四張沒有驗證修正的紀錄，包含多扣點數那一張。它的 MUI 測試要等可見標籤上線後才做。另有 5 個路線圖項目沒有表格。"
+          "en": "GM is on 12-18. Christmas & New Year Sales (211 cases) has no result on iOS: the table was approved on 12-04 while the iOS test build was not ready, no run has been recorded since, six PM questions are open (four are iOS-only) and no tester is named. AIGC Watermark has a result for all 306 cases, but from the 16.8.6 build of 12-09; the 16.9.0 build of 12-14 no longer shows the 「Remove AIGC Watermark」 switch or puts the AI label on saved files, so this version ships the Content Credentials only. Eight of its failures are not filed yet, two filed bugs (moderate) are with RD, and most of its 35 blocked cases need things the build or the phone lacks (models and entries not offered, Instagram not signed in). AI Mini Drama last had a full run on 10-22: 48 cases are blocked because video generation fails on the server every time, 72 cases have no result, 35 eBugs are open and 10 of them have a ",
+          "zh": "GM 在 12-18。Christmas & New Year Sales（211 個案例）在 iOS 上沒有任何結果：表格在 12-04 核准時 iOS 測試 build 還沒準備好，之後也沒有執行紀錄；有 6 個 PM 待答問題（其中 4 個只跟 iOS 有關），也還沒有指定測試負責人。AIGC Watermark 的 306 個案例都有結果，但來自 12-09 的 16.8.6 build；12-14 的 16.9.0 build 已不再顯示「Remove AIGC Watermark」開關，存檔也不再加上 AI 標籤，所以這一版只出 Content Credentials。它還有 8 個失敗沒有開單，2 張已開的 eBug（中等嚴重度）在 RD 手上，35 個受阻案例多半是 build 或手機缺少條件（沒有提供的模型與入口、Instagram 未登入）。AI Mini Drama 上次完整執行是 10-22：48 個案例因為伺服器端影片生成每次都失敗而受阻，72 個案例沒有結果，35 張 eBug 未結，其中 10 張已有修正、等 QA 驗證；MUI 案例與設計比對都還沒開始。iOS 路線圖在 16.9.0 沒有列 AI Mini Drama 項目，所以只把它嚴重的未結 bug 算作擋 GM。16.9.0 另有 5 個路線圖項目沒有表格。"
         },
         "next": [
           {
             "do": {
-              "en": "Confirm on the newest 16.9.0 build that AI Mini Drama opens again",
-              "zh": "在最新的 16.9.0 build 上確認 AI Mini Drama 能再次開啟"
+              "en": "Run all 211 cases of Christmas & New Year Sales on iOS for the first time",
+              "zh": "在 iOS 上第一次執行 Christmas & New Year Sales 的全部 211 個案例"
             },
             "why": {
-              "en": "On the 12-11 build nobody could open the feature (DRI261900P0015, highest severity). If it still fails, 16.9.0 ships with AI Mini Drama unusable. An older Mini Drama bug also waits on this to be verified.",
-              "zh": "12-11 的 build 上沒有人能開啟這個功能（DRI261900P0015，最高嚴重度）。如果還是打不開，16.9.0 出貨時 AI Mini Drama 就無法使用。另有一張較早的 Mini Drama bug 也要等它修好才能驗證。"
-            },
-            "who": "QA",
-            "owner": "Ethan",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/ai-mini-drama",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "Run the 211 cases of Christmas & New Year Sales on iOS for the first time",
-              "zh": "在 iOS 上第一次執行 Christmas & New Year Sales 的 211 個案例"
-            },
-            "why": {
-              "en": "None has a result on iOS, the Christmas sale period began on 12-11 and GM is on 12-18. Nobody has confirmed which iOS build carries the sale, so the run starts by checking the build on the test iPhone. No tester is named for this table on iOS.",
-              "zh": "這些案例在 iOS 上都沒有結果，聖誕特賣期間已從 12-11 開始，而 GM 在 12-18。目前沒有人確認過哪個 iOS build 含有特賣，所以執行時要先確認測試 iPhone 上的 build。這個表格在 iOS 上還沒有指定測試負責人。"
+              "en": "The feature ships in 16.9.0 and the spec puts the Christmas sale from 12-11 to 12-27, yet it has no test result on iOS. The last note on record (12-04) says the iOS test build was not ready; 16.9.0 builds reached QA on 12-11 and 12-14. Nobody is named as its tester, so the run first needs a name.",
+              "zh": "這個功能隨 16.9.0 出貨，spec 上聖誕特賣期間是 12-11 到 12-27，但 iOS 上完全沒有測試結果。最後一筆紀錄（12-04）寫的是 iOS 測試 build 還沒準備好；之後 12-11、12-14 都有 16.9.0 build 到 QA。目前沒有指定測試負責人，執行前要先有人接手。"
             },
             "who": "Agent",
             "owner": "QA",
@@ -419,12 +404,12 @@
           },
           {
             "do": {
-              "en": "Answer the six open questions on Christmas & New Year Sales, first which App Store products, prices and plan the iOS sale uses",
-              "zh": "回覆 Christmas & New Year Sales 的 6 個待答問題，先確認 iOS 特賣使用哪些 App Store 商品、價格與方案"
+              "en": "Answer the six open questions on Christmas & New Year Sales for iOS",
+              "zh": "回覆 Christmas & New Year Sales 在 iOS 上的 6 個待答問題"
             },
             "why": {
-              "en": "The PM offer is written for Android. Until PM answers, the iOS cases on prices, the free-trial button, the trial terms and Credit Auto Pass are judged on assumptions.",
-              "zh": "PM 的優惠內容是針對 Android 寫的。在 PM 回覆之前，iOS 上關於價格、免費試用按鈕、試用條款與 Credit Auto Pass 的案例只能依假設判定。"
+              "en": "Four are iOS-only and change what the cases expect: which App Store products and prices the sale uses, whether iOS sells Pro or Pro+, the cancel wording, and whether iOS has Credit Auto Pass. Without them the first run judges those cases on assumptions.",
+              "zh": "其中 4 個只跟 iOS 有關，而且會改變案例的預期結果：特賣用哪些 App Store 商品與價格、iOS 賣的是 Pro 還是 Pro+、取消訂閱的文字，以及 iOS 有沒有 Credit Auto Pass。沒有答案，第一次執行只能依假設判定。"
             },
             "who": "PM",
             "owner": "PM",
@@ -435,12 +420,60 @@
           },
           {
             "do": {
-              "en": "Check on the newest 16.9.0 build whether Video Edit by Chat still charges too many credits with the Happy Horse model",
-              "zh": "在最新的 16.9.0 build 上確認 Video Edit by Chat 使用 Happy Horse 模型時是否仍多扣點數"
+              "en": "Fix video generation in AI Mini Drama, which fails every time",
+              "zh": "修正 AI Mini Drama 每次都失敗的影片生成"
             },
             "why": {
-              "en": "A 6-second clip cost 108 credits where the page says 8 per second (DRI261900P0003, filed 12-10, severity 2). No fix is verified on record. Three smaller AIGC Watermark bugs are in the same state.",
-              "zh": "6 秒的影片被扣了 108 點，但頁面寫的是每秒 8 點（DRI261900P0003，12-10 開單，嚴重度 2）。目前沒有驗證修正的紀錄。AIGC Watermark 另外三張較輕微的 bug 也是同樣狀況。"
+              "en": "A critical bug filed on 10-19 and still open (DRI261897P0006): no drama could produce a video in the last run or in the check on 10-27, and 48 cases stay blocked behind it.",
+              "zh": "這是 10-19 開的最嚴重等級 bug，至今未結（DRI261897P0006）：上次執行和 10-27 的檢查都沒有任何短劇能產生影片，48 個案例因此一直受阻。"
+            },
+            "who": "RD",
+            "owner": "RD",
+            "gm": true,
+            "when": "now",
+            "feature": "pdr/ai-mini-drama",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Verify the 10 AI Mini Drama fixes that are waiting for QA",
+              "zh": "驗證 AI Mini Drama 等待 QA 確認的 10 個修正"
+            },
+            "why": {
+              "en": "Five of them are important bugs, and a fix does not count until QA has confirmed it. The check on 12-14 was put on hold because the feature could not be opened on that build; that bug was closed on 12-15.",
+              "zh": "其中 5 個是重要等級的 bug，修正要經 QA 確認才算數。12-14 的驗證因為那版 build 打不開這個功能而暫停；那張 bug 已在 12-15 結案。"
+            },
+            "who": "QA",
+            "owner": "Ethan",
+            "gm": true,
+            "when": "now",
+            "feature": "pdr/ai-mini-drama",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Re-check the Content Credentials cases of AIGC Watermark on the newest 16.9.0 build",
+              "zh": "在最新的 16.9.0 build 上重新檢查 AIGC Watermark 的 Content Credentials 案例"
+            },
+            "why": {
+              "en": "All 306 results come from the 16.8.6 build of 12-09. The 16.9.0 build of 12-14 removed the switch and the AI label, and only one saved image has been checked on it, so the version going to GM has almost no result of its own.",
+              "zh": "306 個結果全部來自 12-09 的 16.8.6 build。12-14 的 16.9.0 build 拿掉了開關與 AI 標籤，而在這版上只檢查過一張存檔圖片，所以要 GM 的這一版幾乎沒有自己的結果。"
+            },
+            "who": "Agent",
+            "owner": "Ethan",
+            "gm": true,
+            "when": "now",
+            "feature": "pdr/aigc-watermark",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "File or drop the eight AIGC Watermark failures that have no eBug yet",
+              "zh": "決定 AIGC Watermark 還沒開單的 8 個失敗要開 eBug 還是排除"
+            },
+            "why": {
+              "en": "They are differences found on the way into other tools: a clip length rounded up, Back leading to the wrong page, an empty text left behind after cancelling Text to Speech. Until each is filed or ruled out, they stay failures of this version.",
+              "zh": "這些是進入其他工具途中發現的差異：片段長度被無條件進位、返回鍵回到錯的頁面、取消 Text to Speech 後留下空白文字。在開單或排除之前，它們都算這一版的失敗。"
             },
             "who": "QA",
             "owner": "Ethan",
@@ -451,12 +484,12 @@
           },
           {
             "do": {
-              "en": "Decide for each of the five 16.9.0 roadmap items without a table whether it gets one or is tested by hand",
-              "zh": "決定 16.9.0 沒有表格的 5 個路線圖項目，各自要建立表格還是以手動測試"
+              "en": "Decide which of the five 16.9.0 roadmap items without a table get one or are tested by hand",
+              "zh": "決定 16.9.0 沒有表格的 5 個路線圖項目，哪些要建表、哪些手動測試"
             },
             "why": {
-              "en": "They are the Getty Images fix, Report AI Issue on every AI result page, removing Share from Intro/Outro templates, removing the sale's remote switch, and the NSFW and celebrity checks. Nothing here shows they were tested before the 12-18 GM.",
-              "zh": "這五項是：Getty Images 修正、所有 AI 結果頁的 Report AI Issue、移除 Intro/Outro 範本的分享功能、移除特賣的雲控機制，以及 NSFW 與名人檢查。目前沒有任何紀錄能證明它們在 12-18 GM 前測過。"
+              "en": "No table covers them: the GettyImage fix, 「Report AI Issue」 on the generation result pages, removing share from Intro/Outro templates, removing the sales cloud control, and the unsafe-prompt, image and celebrity check. With the GM on 12-18, each needs a decision now.",
+              "zh": "這些項目沒有任何表格涵蓋：GettyImage 修正、生成結果頁的「Report AI Issue」、拿掉 Intro/Outro 範本的分享、拿掉特賣的雲控機制，以及不當 prompt、圖片與名人檢查。GM 在 12-18，每一項現在就要決定。"
             },
             "who": "QA",
             "owner": "QA",
@@ -465,35 +498,52 @@
           },
           {
             "do": {
-              "en": "Write the next draft of the AIGC Watermark table from what the run and the rulings settled",
-              "zh": "依執行結果與已確定的裁示，撰寫 AIGC Watermark 表格的下一版草稿"
+              "en": "Run the 72 cases of AI Mini Drama that have no result on iOS",
+              "zh": "執行 AI Mini Drama 在 iOS 上沒有結果的 72 個案例"
             },
             "why": {
-              "en": "16.9.0 ships the hidden content credentials only: the 「Remove AIGC Watermark」 switch was ruled a bug and is gone. The run also settled several questions, such as no label in the editor preview. The 17 cases still counted as failed include cases written for the old behaviour.",
-              "zh": "16.9.0 只出貨隱藏的內容憑證：「Remove AIGC Watermark」開關已被裁定為 bug 並移除。這次執行也釐清了幾個問題，例如編輯器預覽不顯示標籤。目前仍算失敗的 17 個案例中，包含依舊行為寫的案例。"
+              "en": "The last full run was on 10-22 and the table has grown since. It can wait for the GM only because the iOS roadmap lists no AI Mini Drama item for 16.9.0.",
+              "zh": "上次完整執行是 10-22，之後表格又增加了案例。可以不擋 GM，只是因為 iOS 路線圖在 16.9.0 沒有列 AI Mini Drama 項目。"
             },
             "who": "Agent",
             "owner": "Ethan",
             "gm": false,
             "when": "now",
-            "feature": "pdr/aigc-watermark",
-            "link": "cases"
+            "feature": "pdr/ai-mini-drama",
+            "link": "progress"
           },
           {
             "do": {
-              "en": "Decide whether AI Mini Drama needs a new run on iOS",
-              "zh": "決定 AI Mini Drama 是否需要在 iOS 上重新執行"
+              "en": "Run the MUI test on AI Mini Drama",
+              "zh": "對 AI Mini Drama 執行 MUI 測試"
             },
             "why": {
-              "en": "The iOS roadmap has no Mini Drama item in 16.9.0; the table is listed here because it was last tested on a 16.9.0 build, on 10-22. Then 72 cases never ran and 127 were blocked, 48 of them by one failed video step.",
-              "zh": "iOS 路線圖在 16.9.0 沒有 Mini Drama 項目；表格列在這裡，是因為上次測試（10-22）用的是 16.9.0 build。當時有 72 個案例沒跑、127 個受阻，其中 48 個是被同一個失敗的影片步驟擋住。"
+              "en": "It was asked for on 11-24 and has not started on iOS: the language rows are not in the iOS table yet. The design check of this table has not started either.",
+              "zh": "11-24 就要求要做，但 iOS 上還沒開始：語言案例還沒加進 iOS 表格。這個表格的設計比對也還沒開始。"
             },
-            "who": "QA",
+            "who": "Agent",
             "owner": "Ethan",
             "gm": false,
             "when": "now",
             "feature": "pdr/ai-mini-drama",
-            "link": "progress"
+            "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Re-run the 48 AI Mini Drama cases blocked by the video failure",
+              "zh": "重跑 AI Mini Drama 因影片生成失敗而受阻的 48 個案例"
+            },
+            "why": {
+              "en": "It waits on RD's fix for video generation; until a build or the server has it, these cases cannot go past the storyboard.",
+              "zh": "要等 RD 修好影片生成；在 build 或伺服器帶有修正之前，這些案例走不過分鏡階段。"
+            },
+            "who": "Agent",
+            "owner": "Ethan",
+            "gm": false,
+            "when": "plan",
+            "by": "2026-12-18",
+            "feature": "pdr/ai-mini-drama",
+            "link": "results"
           }
         ]
       },
@@ -692,8 +742,8 @@
   },
   "at": {
     "headline": {
-      "en": "Nothing on iOS is converted to AT yet. AIGC Watermark has a result for all 306 cases and is the first iOS table that can be converted; the team's iOS AT suite was read on 12-15, so the conversion can start once QA says which cases to automate.",
-      "zh": "iOS 目前還沒有任何表格轉成 AT。AIGC Watermark 的 306 個案例都有結果，是第一個可以轉換的 iOS 表格；團隊的 iOS AT 套件已在 12-15 讀入，只要 QA 指定要自動化哪些案例，就能開始轉換。"
+      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark has a result for all 306 cases and is the first iOS table that can be converted; the team's iOS AT suite was read on 12-15, so the conversion can start once Ethan says which cases to automate.",
+      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。AIGC Watermark 的 306 個案例都有結果，是第一個可以轉換的 iOS 表格；團隊的 iOS AT 套件已在 12-15 讀入，只要 Ethan 指定要自動化哪些案例，就能開始轉換。"
     },
     "next": [
       {
@@ -702,8 +752,8 @@
           "zh": "決定 AIGC Watermark 在 iOS 上要把哪些優先度的案例轉成 AT"
         },
         "why": {
-          "en": "The conversion starts from that choice. Its 17 failed and 35 blocked cases are better settled or left out first, so the automated tests do not start out failing.",
-          "zh": "轉換要從這個決定開始。其中 17 個失敗與 35 個受阻的案例，最好先釐清或排除，免得自動化測試一開始就失敗。"
+          "en": "The conversion starts from that choice. Its 10 failed and 35 blocked cases are better settled or left out first, and the cases about the switch and the AI label no longer match the 16.9.0 build, so the automated tests do not start out failing.",
+          "zh": "轉換要從這個決定開始。其中 10 個失敗與 35 個受阻的案例最好先釐清或排除；跟開關與 AI 標籤有關的案例也已經和 16.9.0 build 不符，先處理好，自動化測試才不會一開始就失敗。"
         },
         "who": "QA",
         "owner": "Ethan",
