@@ -112,7 +112,7 @@ if (!cmd) {
   if (p.state === 'updated' && p.scripts) console.log('Hub: the pages server itself changed; stop it and start it again (node scripts/hub.ts serve).');
 } else if (cmd === 'push') {
   const quiet = has('--quiet'), run = arg('run'), dryRun = has('--dry-run');
-  const p = pushOnce({ scope: run ? undefined : value, run, tier: has('--light') ? 'light' : 'full', dryRun, check: !quiet });
+  const p = pushOnce({ scope: run ? undefined : value, run, tier: has('--light') ? 'light' : 'full', dryRun, check: !quiet, progress: !quiet && !!process.stderr.isTTY });
   const before = lastPush(), what = `${run ?? value ?? 'everything'}${has('--light') ? ' (light)' : ''}`;
   if (!dryRun && !p.busy) recordPush(p, what);
   // in the background a failure is said once, not at every recorded case

@@ -219,9 +219,21 @@ function lock(): boolean {
 }
 const unlock = () => { try { if (readFileSync(lockFile(), 'utf8') === String(process.pid)) unlinkSync(lockFile()); } catch {} };
 
+// PROGRESS (user, 2026-12-17: a push typed in a terminal showed nothing until its last line). With `progress`, rsync
+// names each file it sends (-v) and this filter keeps one line on the terminal (the child's fd 3): how many files are
+// compared, then the count sent and the file being sent. rsync's own output still reaches the caller for the figures.
+// rsync holds its lines back when it writes to a pipe, so `stdbuf -oL` (macOS and Linux have it) makes each line come
+// as its file is sent; without it the lines come in blocks. Asked only by a push a person runs in a terminal; a push the pages or a run asks for stays silent.
+const PROGRESS = `set -o pipefail; if command -v stdbuf >/dev/null; then stdbuf -oL rsync "$@"; else rsync "$@"; fi | awk '
+/^Number of files|^$/ { done = 1 }
+!done && /^Transfer starting: / { printf "\\r\\033[K  comparing %s files with the hub...", $3 > "/dev/fd/3"; fflush("/dev/fd/3") }
+!done && !/\\/$/ && !/^(Transfer starting|sending incremental|building file list)/ { n++; l = $0; if (length(l) > 72) l = "..." substr(l, length(l) - 68); printf "\\r\\033[K  %d sent: %s", n, l > "/dev/fd/3"; fflush("/dev/fd/3") }
+{ print }
+END { printf "\\r\\033[K" > "/dev/fd/3" }'`;
+
 /** `scope` narrows the push to one product or feature (`pdr`, `pdr/video-enhance`), `run` to one run folder; without
  *  them, everything. `tier` light sends the small files and the screenshots' small copies (made first), full the rest too. */
-export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRun?: boolean; from?: string; to?: string; check?: boolean; state?: string } = {}): Push {
+export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRun?: boolean; from?: string; to?: string; check?: boolean; state?: string; progress?: boolean } = {}): Push {
   const from = opt.from ?? ROOT, dryRun = !!opt.dryRun, tier: Tier = opt.tier ?? 'full';
   const local = opt.to !== undefined || isHub(), ssh = hubSsh();
   const to = opt.to ?? (local ? hubFolder() : ssh ? `${ssh}:${hubFolderName()}` : '');
@@ -239,16 +251,23 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
   const sshArgs = local ? [] : ['-z', '-e', 'ssh -o BatchMode=yes -o ConnectTimeout=10'];
   const filters = [...EXCLUDE.flatMap(x => ['--exclude', x]), ...(tier === 'light' ? LIGHT : ['--exclude', '.thumbs/'])];
   const args = ['-a', '-u', '-R', '--stats', ...(dryRun ? ['-n'] : []), ...sshArgs, ...filters];
+  const progress = !!opt.progress && process.platform !== 'win32', say = (line: string) => { if (progress) process.stderr.write(`  ${line}\n`); };
   if (!dryRun && !lock()) return fail('another push from this computer is still going; this one was skipped.', true);
   try {
     // the small copies first, for the runs this push covers and that changed in the last day
+    if (tier === 'light' && !dryRun) say('making the small copies of new screenshots...');
     const thumbs = tier === 'light' && !dryRun ? recentRuns(from, sources, 24 * 3_600_000).reduce((n, r) => n + makeThumbs(join(from, r)), 0) : 0;
     if (local) mkdirSync(to, { recursive: true });
-    const out = execFileSync('rsync', [...args, ...sources, `${to}/`], { cwd: from, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 << 20, timeout: 6 * 3_600_000 });
+    say(`${dryRun ? 'comparing with' : 'sending to'} ${local ? to : `the hub (${to})`}: ${sources.join(' ')}`);
+    const run = { cwd: from, encoding: 'utf8' as const, maxBuffer: 256 << 20, timeout: 6 * 3_600_000 };
+    const out = progress
+      ? execFileSync('bash', ['-c', PROGRESS, 'bash', '-v', ...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe', 2] })
+      : execFileSync('rsync', [...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe'] });
     const num = (re: RegExp) => { const m = out.match(re); return m ? Number(m[1].replace(/[,.]/g, '')) : undefined; };
     const done: Push = { ok: true, to, local, dryRun, tier, files: num(/Number of (?:regular )?files transferred: ([\d,.]+)/), bytes: num(/Total transferred file size: ([\d,.]+)/), ...(thumbs ? { thumbs } : {}) };
     if (dryRun) return done;
     // what the hub kept because its copy is newer and differs: said, never replaced (another computer sent it later)
+    if (opt.check) say('checking for files that are newer on the hub...');
     if (opt.check) try {
       const diff = execFileSync('rsync', ['-n', '-a', '-R', '-i', '--existing', ...sshArgs, ...EXCLUDE.flatMap(x => ['--exclude', x]), ...LIGHT, ...sources, `${to}/`], { cwd: from, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 << 20, timeout: 600_000 });
       const newer = diff.split('\n').map(l => l.match(/^[<>]f[.c]s\S*\s+(.+)$/)?.[1]).filter((x): x is string => !!x);
