@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-17T06:45:58.655Z",
+  "written_at": "2026-12-17T07:31:43.226Z",
   "by": "Claude",
-  "fingerprint": "5448d74831c7e919",
+  "fingerprint": "ea5475ae863291a4",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -23,6 +23,7 @@
       }
     ],
     "at": {
+      "results_owner": "Allen",
       "tables": [
         {
           "feature": "pdr/aigc-watermark",
@@ -34,12 +35,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 0,
-          "build_on": "",
-          "tests": 0,
-          "pass": 0,
-          "fail": 0,
-          "skip": 0,
+          "build": 810,
+          "build_on": "2026-12-16",
+          "tests": 725,
+          "pass": 88,
+          "fail": 7,
+          "skip": 630,
           "bugs_open": 0,
           "checklist": {
             "steps": 725,
@@ -48,8 +49,51 @@
             "left_out": 5,
             "not_ready": 4
           },
-          "agentic_fail": 49,
-          "failures": []
+          "agentic_fail": 42,
+          "failures": [
+            {
+              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_010",
+              "step": "Select '9:16' → '9:16' is selected",
+              "msg": "AssertionError: '9:16' is not selected",
+              "bugs": []
+            },
+            {
+              "test": "Test_aigc_watermark_on_ai_music_from_launcher::test_011",
+              "step": "Tap recent task button → Enter 'My AI Music'",
+              "msg": "AssertionError: No song in My AI Music",
+              "bugs": []
+            },
+            {
+              "test": "Test_aigc_watermark_on_export_of_saved_ai_projects_from_launcher::test_007",
+              "step": "Tap the AI Text to Speech project → Enter timeline",
+              "msg": "AssertionError: Project 'AT AIGC Text to Speech' not found",
+              "bugs": []
+            },
+            {
+              "test": "Test_aigc_watermark_entries_from_launcher::test_028",
+              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
+              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
+              "bugs": []
+            },
+            {
+              "test": "Test_aigc_watermark_entries_from_timeline::test_010",
+              "step": "Switch to 'Photo' tab → Show photos",
+              "msg": "AssertionError: Test album not found",
+              "bugs": []
+            },
+            {
+              "test": "Test_aigc_watermark_music_entries_from_timeline::test_014",
+              "step": "Tap 'AI Magic' → Show the AI Magic tools",
+              "msg": "AssertionError: 'AI Magic' not found in the toolbar",
+              "bugs": []
+            },
+            {
+              "test": "Test_aigc_watermark_default_after_clearing_app_data::test_003",
+              "step": "Tap 'Sign in to CyberLink' → Show the sign-in choices",
+              "msg": "AssertionError: 'Sign in to CyberLink' not found",
+              "bugs": []
+            }
+          ]
         },
         {
           "feature": "pdr/cinematic-reel-recommendation",
@@ -61,12 +105,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 0,
-          "build_on": "",
-          "tests": 0,
-          "pass": 0,
-          "fail": 0,
-          "skip": 0,
+          "build": 810,
+          "build_on": "2026-12-16",
+          "tests": 222,
+          "pass": 16,
+          "fail": 3,
+          "skip": 203,
           "bugs_open": 0,
           "checklist": {
             "steps": 222,
@@ -75,8 +119,27 @@
             "left_out": 0,
             "not_ready": 1
           },
-          "agentic_fail": 18,
-          "failures": []
+          "agentic_fail": 11,
+          "failures": [
+            {
+              "test": "Test_cinematic_reel_creator_from_launcher::test_004",
+              "step": "Tap 'Reel Creator' → Enter template page",
+              "msg": "AssertionError: Template page not opened",
+              "bugs": []
+            },
+            {
+              "test": "Test_cinematic_reel_creator_from_launcher_ai_magic::test_004",
+              "step": "Tap 'Reel Creator' → Enter template page with no tutorial",
+              "msg": "AssertionError: Template page not opened from the AI Magic tab",
+              "bugs": []
+            },
+            {
+              "test": "Test_cinematic_reel_creator_from_editor::test_011",
+              "step": "Tap 'Reel Creator' → Enter template page with no tutorial",
+              "msg": "AssertionError: Template page not opened",
+              "bugs": []
+            }
+          ]
         },
         {
           "feature": "pdr/recent-task-model-info",
@@ -88,12 +151,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 0,
-          "build_on": "",
-          "tests": 0,
-          "pass": 0,
-          "fail": 0,
-          "skip": 0,
+          "build": 810,
+          "build_on": "2026-12-16",
+          "tests": 340,
+          "pass": 68,
+          "fail": 20,
+          "skip": 252,
           "bugs_open": 0,
           "checklist": {
             "steps": 340,
@@ -102,7 +165,112 @@
             "left_out": 0,
             "not_ready": 3
           },
-          "agentic_fail": 30,
+          "agentic_fail": 27,
+          "failures": [
+            {
+              "test": "Test_recent_task_model_info_from_ai_magic::test_014",
+              "step": "Wait for the template task to finish → First card shows 'View'",
+              "msg": "AssertionError: The template task did not finish in 10 min",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_005",
+              "step": "Check the 'Text to Video' row → Show 'Text to Video'",
+              "msg": "AssertionError: No 'Text to Video' row on My Artwork",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_006",
+              "step": "Check the 'Text to Image' row → Show 'Text to Image'",
+              "msg": "AssertionError: No 'Text to Image' row on My Artwork",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_007",
+              "step": "Check the 'Cinematic Reel Creator' row → Show 'Cinematic Reel Creator'",
+              "msg": "AssertionError: No 'Cinematic Reel Creator' row on My Artwork",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_011",
+              "step": "Check the tag of the first card → Show 'Vidu Q2'",
+              "msg": "AssertionError: First card '' has the tag 'None'",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_012",
+              "step": "Check the template card → No model tag",
+              "msg": "AssertionError: No 'Breakthrough' template card in the list",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_017",
+              "step": "Tap the 'Text to Video' row → Enter 'Text to Video' Recent tasks",
+              "msg": "AssertionError: Cannot open the 'Text to Video' row",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_home_menu::test_006",
+              "step": "Check the 'Text to Video' row → Show 'Text to Video'",
+              "msg": "AssertionError: No 'Text to Video' row on My Artwork",
+              "bugs": []
+            }
+          ]
+        },
+        {
+          "feature": "pdr/reel-creator-ai-transition",
+          "title": "Reel Creator — AI Transition templates",
+          "version": "17.0.0",
+          "owners": [
+            "Ethan",
+            "Allen"
+          ],
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 226,
+            "todo": 1,
+            "cases_chosen": 34,
+            "left_out": 3,
+            "not_ready": 3
+          },
+          "agentic_fail": 24,
+          "failures": []
+        },
+        {
+          "feature": "pdr/reel-creator-opus",
+          "title": "Reel Creator — Opus5.5 templates",
+          "version": "17.0.0",
+          "owners": [
+            "Ethan",
+            "Allen"
+          ],
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 216,
+            "todo": 8,
+            "cases_chosen": 33,
+            "left_out": 1,
+            "not_ready": 6
+          },
+          "agentic_fail": 10,
           "failures": []
         },
         {
@@ -115,12 +283,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 0,
-          "build_on": "",
-          "tests": 0,
-          "pass": 0,
-          "fail": 0,
-          "skip": 0,
+          "build": 810,
+          "build_on": "2026-12-16",
+          "tests": 657,
+          "pass": 180,
+          "fail": 10,
+          "skip": 467,
           "bugs_open": 0,
           "checklist": {
             "steps": 657,
@@ -129,51 +297,122 @@
             "left_out": 6,
             "not_ready": 1
           },
-          "agentic_fail": 93,
-          "failures": []
+          "agentic_fail": 85,
+          "failures": [
+            {
+              "test": "Test_ai_video_enhance_from_shortcut::test_053",
+              "step": "Drag right trim handle to '02:29' → 'Selected Length' shows '02:29'",
+              "msg": "AssertionError: Selected Length is '02:20'",
+              "bugs": []
+            },
+            {
+              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_033",
+              "step": "Tap play button → Preview the video",
+              "msg": "AssertionError: Time stays '00:01/00:03' after play",
+              "bugs": []
+            },
+            {
+              "test": "Test_ai_video_enhance_setting_combinations_from_shortcut::test_010",
+              "step": "Drag right trim handle to the right end → Price shows '4'",
+              "msg": "AssertionError: CTA price is 1, expected 4",
+              "bugs": []
+            },
+            {
+              "test": "Test_ai_video_enhance_from_launcher_ai_magic::test_061",
+              "step": "Check where back button on 'Add Media' went → Went back to Demo page",
+              "msg": "AssertionError: Back on 'Add Media' went to the AI Magic tab",
+              "bugs": []
+            },
+            {
+              "test": "Test_ai_video_enhance_from_timeline::test_019",
+              "step": "Check the source label → Show '30fps · 1080p'",
+              "msg": "AssertionError: the source label reads '24fps · 1080p'",
+              "bugs": []
+            },
+            {
+              "test": "Test_ai_video_enhance_from_timeline::test_022",
+              "step": "Check the preview time → Show '00:00/00:30'",
+              "msg": "AssertionError: the preview time reads '00:00/00:10'",
+              "bugs": []
+            },
+            {
+              "test": "Test_ai_video_enhance_from_timeline::test_023",
+              "step": "Check 'Selected Length' → Show '00:30'",
+              "msg": "AssertionError: Selected Length reads '00:10'",
+              "bugs": []
+            },
+            {
+              "test": "Test_ai_video_enhance_from_timeline::test_024",
+              "step": "Check the price → Show '60'",
+              "msg": "AssertionError: CTA price is 20, expected 60",
+              "bugs": []
+            }
+          ]
         }
       ],
-      "suite": null,
-      "candidates": [
-        {
-          "feature": "pdr/reel-creator-ai-transition",
-          "title": "Reel Creator — AI Transition templates",
-          "version": "17.0.0",
-          "owners": [
-            "Ethan",
-            "Allen"
-          ],
-          "cases": 108,
-          "fail": 24,
-          "blocked": 7
+      "suite": {
+        "name": "Core AT suite",
+        "build": 810,
+        "build_on": "2026-12-16",
+        "version": "17.0.0",
+        "tests": 5666,
+        "pass": 3539,
+        "fail": 325,
+        "skip": 1802,
+        "launch": {
+          "name": "SFT #345",
+          "tests": 7610,
+          "pass": 3891,
+          "fail": 365,
+          "blocked": 0,
+          "skip": 3354
         },
-        {
-          "feature": "pdr/reel-creator-opus",
-          "title": "Reel Creator — Opus5.5 templates",
-          "version": "17.0.0",
-          "owners": [
-            "Ethan",
-            "Allen"
-          ],
-          "cases": 112,
-          "fail": 10,
-          "blocked": 14
-        }
-      ]
+        "worst": [
+          {
+            "folder": "2_timeline_editing",
+            "fail": 161,
+            "tests": 237
+          },
+          {
+            "folder": "bft",
+            "fail": 89,
+            "tests": 1745
+          },
+          {
+            "folder": "text_to_image",
+            "fail": 35,
+            "tests": 777
+          },
+          {
+            "folder": "ai_video_upscaler",
+            "fail": 13,
+            "tests": 430
+          },
+          {
+            "folder": "1_import",
+            "fail": 7,
+            "tests": 113
+          }
+        ]
+      },
+      "candidates": []
     }
   },
-  "comments_read": [],
+  "comments_read": [
+    "e53f7394ff4f",
+    "1d51b2442ea1"
+  ],
   "agentic": {
     "headline": {
-      "en": "One thing blocks the 17.0.1 GM on 12-30: nobody has decided how to test the switch of usage data from Mixpanel to UMA, its only roadmap item. QA decides. Not blocking: five eBug drafts from the Reel Creator Opus5.5 runs wait for review by Ethan / Allen.",
-      "zh": "17.0.1 在 12-30 GM 前有 1 件事要先處理：唯一的路線圖項目是把使用數據從 Mixpanel 改到 UMA，目前還沒決定怎麼測，由 QA 決定。不擋 GM 的事項：Reel Creator Opus5.5 執行後留下 5 份 eBug 草稿，等 Ethan / Allen 審閱。"
+      "en": "One thing blocks the 17.0.1 GM on 12-30: nobody has decided how to test the switch of usage data from Mixpanel to UMA, its only roadmap item. QA decides.",
+      "zh": "17.0.1 在 12-30 GM 前有 1 件事要先處理：唯一的路線圖項目是把使用數據從 Mixpanel 改到 UMA，目前還沒決定怎麼測，由 QA 決定。"
     },
     "versions": [
       {
         "version": "17.0.1",
         "status": {
-          "en": "17.0.1 has one roadmap item and no test table yet, so nothing has been tested here. From 17.0.0, which went GM on 12-16: the 12-17 check of six fixes confirmed five, and Video Enhance still charges one credit too many for some clips on one test phone (DRA262611P0076). The wrong capitals in two Reel Creator template names come from the CMS and went to PM as a separate ticket on 12-17 (DRA262612P0237). A long video's empty thumbnail strip in Video Enhance still shows on the 12-15 build. Five eBug drafts from the Reel Creator Opus5.5 full runs of 12-15 and 12-16 wait for QA's review; none is filed.",
-          "zh": "17.0.1 只有一個路線圖項目，還沒有測試表格，所以這裡尚無測試紀錄。17.0.0 已在 12-16 GM，留下的事項有：12-17 驗證六項修正，五項通過，Video Enhance 在一支測試手機上，部分影片仍多收 1 點（DRA262611P0076）。Reel Creator 兩個範本名稱的大小寫錯誤來自 CMS，已在 12-17 另開單給 PM（DRA262612P0237）。Video Enhance 長影片縮圖列空白的問題，在 12-15 的 build 上仍會出現。Reel Creator Opus5.5 在 12-15 與 12-16 完整執行後留下 5 份 eBug 草稿，等待 QA 審閱，都還沒開單。"
+          "en": "17.0.1 has one roadmap item and no test table yet, so nothing has been tested here. The 12-17 check of six fixes on the 17.0.0 build of 12-16 confirmed five; one failed: Video Enhance still charges one credit too many for some clips on one test phone (DRA262611P0076). The roadmap does not list it for 17.0.1. Two Reel Creator template names still have the wrong capitals in Russian, Danish and Norwegian; they come from the CMS, so they are now a separate ticket for PM, waiting for review (DRA262612P0237).",
+          "zh": "17.0.1 只有一個路線圖項目，還沒有測試表格，所以這裡尚無測試紀錄。12-17 在 17.0.0 的 12-16 build 上驗證六項修正，五項通過、一項未通過：Video Enhance 在一支測試手機上，部分影片仍多收 1 點（DRA262611P0076），路線圖沒有把它列入 17.0.1。Reel Creator 有兩個範本名稱在俄文、丹麥文與挪威文的大小寫仍不正確；名稱來自 CMS，已另開 PM 單，目前等待審閱（DRA262612P0237）。"
         },
         "next": [
           {
@@ -189,22 +428,6 @@
             "owner": "QA",
             "gm": true,
             "when": "now"
-          },
-          {
-            "do": {
-              "en": "Review the five eBug drafts from the Reel Creator Opus5.5 full runs and say which to file",
-              "zh": "審閱 Reel Creator Opus5.5 完整執行留下的 5 份 eBug 草稿，並決定哪些要開單"
-            },
-            "why": {
-              "en": "They come from the runs of 12-15 and 12-16 and none is filed, so RD does not know of them. One: a Free account with too few credits gets a Pro page with a free trial, not the credit page. 17.0.0 has shipped, so a fix would go into a later version.",
-              "zh": "這些草稿來自 12-15 與 12-16 的執行，都還沒開單，RD 並不知道這些問題。其中一份：點數不足的 Free 帳號會看到含免費試用的 Pro 頁面，而不是點數頁面。17.0.0 已出貨，修正只能排進之後的版本。"
-            },
-            "who": "QA",
-            "owner": "Ethan / Allen",
-            "gm": false,
-            "when": "now",
-            "feature": "pdr/reel-creator-opus",
-            "link": "results"
           }
         ]
       }
@@ -212,8 +435,8 @@
   },
   "at": {
     "headline": {
-      "en": "The latest AT launch (SFT #345, build #810 on 12-16) ran 7,610 tests: 3,891 passed, 365 failed and 3,354 were skipped. In the four converted tables 1,552 tests were skipped because an earlier step failed, mostly on missing test content or a screen that did not open. Fix those steps before anything else.",
-      "zh": "最新一次 AT 執行（SFT #345，12-16 的 build #810）共 7,610 個測試：3,891 個通過、365 個失敗、3,354 個略過。四個已轉換的表格中有 1,552 個測試因前面的步驟失敗而被略過，多半是缺少測試內容或畫面沒有開啟。請先修好這些步驟。"
+      "en": "The latest AT launch (SFT #345, build #810 on 12-16) ran 7,610 tests: 3,891 passed, 365 failed and 3,354 were skipped; 1,552 of the skipped ones are in four converted tables, where an earlier step failed, mostly on missing test content or a screen that did not open. Fix those steps first. The two Reel Creator tables were converted on 12-17 (P1 cases only) and wait to be confirmed; their tests have not run on a phone yet.",
+      "zh": "最新一次 AT 執行（SFT #345，12-16 的 build #810）共 7,610 個測試：3,891 個通過、365 個失敗、3,354 個略過；其中 1,552 個略過的測試在四個已轉換的表格，因前面的步驟失敗而沒有執行，多半是缺少測試內容或畫面沒有開啟，請先修好這些步驟。兩個 Reel Creator 表格已在 12-17 轉換（只含 P1 案例），正等待確認，測試還沒有在手機上執行過。"
     },
     "next": [
       {
@@ -226,7 +449,7 @@
           "zh": "七個失敗中有四個是缺少內容：My AI Music 的歌曲、已儲存的 Text to Speech 專案、Image to Video 任務，以及測試相簿。另外三個是 9:16 選項、AI Magic 工具與「Sign in to CyberLink」。725 個測試中有 630 個被略過。"
         },
         "who": "QA",
-        "owner": "Ethan",
+        "owner": "Allen",
         "when": "now",
         "feature": "pdr/aigc-watermark",
         "link": "at-results"
@@ -241,7 +464,7 @@
           "zh": "測試現在找得到功能入口，但在後面的步驟停住：六個在時間軸流程，顯示的是別的影片或找不到影片；四個在修剪、點數、播放與返回鍵。657 個測試中有 467 個被略過。"
         },
         "who": "QA",
-        "owner": "Ethan",
+        "owner": "Allen",
         "when": "now",
         "feature": "pdr/video-enhance",
         "link": "at-results"
@@ -256,7 +479,7 @@
           "zh": "測試已改點新名稱的入口，但三個失敗都停在偵測不到範本頁開啟，所以 222 個測試中有 203 個被略過。測試可能還在等舊的頁面。"
         },
         "who": "QA",
-        "owner": "Ethan",
+        "owner": "Allen",
         "when": "now",
         "feature": "pdr/cinematic-reel-recommendation",
         "link": "at-results"
@@ -271,24 +494,54 @@
           "zh": "20 個失敗中有 18 個是在任務清單裡找不到任務、列或模型標籤，例如 Text to Video 與 Text to Image。另外兩個是範本任務 10 分鐘內未完成，以及找不到「Animate your image」卡片。340 個測試中有 252 個被略過。"
         },
         "who": "QA",
-        "owner": "Ethan",
+        "owner": "Allen",
         "when": "now",
         "feature": "pdr/recent-task-model-info",
         "link": "at-results"
       },
       {
         "do": {
-          "en": "Write the code for the 17 checklist steps that still have none",
-          "zh": "補上清單中仍沒有程式碼的 17 個步驟"
+          "en": "Review the AT checklist of Reel Creator AI Transition and confirm it",
+          "zh": "檢查 Reel Creator AI Transition 的 AT 清單並確認"
         },
         "why": {
-          "en": "AIGC Watermark has 8, Cinematic Reel Creator 7, and Recent Task Model Info and Video Enhance one each. Until then those checks are not automated.",
-          "zh": "AIGC Watermark 有 8 個、Cinematic Reel Creator 有 7 個，Recent Task Model Info 與 Video Enhance 各 1 個。補上之前，這些檢查都還沒有自動化。"
+          "en": "Its 226 steps cover 28 of the 34 P1 cases, 21 of them only in part. Three cases were left out and three were blocked in the last run. Once it is confirmed, the code can be copied to the AT project for its first run on a phone.",
+          "zh": "226 個步驟涵蓋 34 個 P1 案例中的 28 個，其中 21 個只涵蓋一部分；另有三個案例未納入、三個在上次測試時受阻。確認後，就能把程式碼放進 AT 專案，第一次在手機上執行。"
         },
-        "who": "Agent",
-        "owner": "Ethan",
+        "who": "QA",
+        "owner": "Ethan / Allen",
         "when": "now",
-        "feature": "pdr/aigc-watermark",
+        "feature": "pdr/reel-creator-ai-transition",
+        "link": "at"
+      },
+      {
+        "do": {
+          "en": "Review the AT checklist of Reel Creator Opus5.5 and confirm it",
+          "zh": "檢查 Reel Creator Opus5.5 的 AT 清單並確認"
+        },
+        "why": {
+          "en": "Its 216 steps cover 26 of the 33 P1 cases, 19 of them only in part. One case was left out and six were blocked in the last run. Once it is confirmed, the code can be copied to the AT project for its first run on a phone.",
+          "zh": "216 個步驟涵蓋 33 個 P1 案例中的 26 個，其中 19 個只涵蓋一部分；另有一個案例未納入、六個在上次測試時受阻。確認後，就能把程式碼放進 AT 專案，第一次在手機上執行。"
+        },
+        "who": "QA",
+        "owner": "Ethan / Allen",
+        "when": "now",
+        "feature": "pdr/reel-creator-opus",
+        "link": "at"
+      },
+      {
+        "do": {
+          "en": "Add the 8 videos and 27 photos that the Reel Creator Opus5.5 file-limit tests need to the AT album",
+          "zh": "把 Reel Creator Opus5.5 檔案上限測試所需的 8 支影片與 27 張相片加入 AT 相簿"
+        },
+        "why": {
+          "en": "Without them, the part that checks the limits on file count and video length stops at its first pick and the rest of it is skipped. The test file lists the names: rc-*.mp4 and rc-photo-*.jpg.",
+          "zh": "少了這些檔案，檢查檔案數量與影片長度上限的那一段會停在第一次選檔，後面的步驟都會被略過。檔名列在測試檔中：rc-*.mp4 與 rc-photo-*.jpg。"
+        },
+        "who": "QA",
+        "owner": "Ethan / Allen",
+        "when": "now",
+        "feature": "pdr/reel-creator-opus",
         "link": "at"
       },
       {
@@ -301,38 +554,23 @@
           "zh": "失敗率這麼高，通常代表某個起始步驟壞了，而不是有 161 個 bug。在不是由表格轉換而來的測試中，這個 build 的 5,666 個有 325 個失敗。"
         },
         "who": "QA",
-        "owner": "QA",
+        "owner": "Allen",
         "when": "now"
       },
       {
         "do": {
-          "en": "Convert the Reel Creator AI Transition table to AT",
-          "zh": "將 Reel Creator AI Transition 表格轉換為 AT"
+          "en": "Record the missing controls for the nine AT checks that always fail, and finish their code",
+          "zh": "補錄九項必定失敗的 AT 檢查所缺的控制項，並完成程式碼"
         },
         "why": {
-          "en": "All 108 cases have been run, so the conversion can start. Until then every new build needs these checks run again without AT.",
-          "zh": "108 個案例都已跑完，可以開始轉換。轉換之前，每個新 build 都無法用 AT 進行這些檢查。"
+          "en": "Eight are in AIGC Watermark, such as the music watermark dialog, and one is in Cinematic Reel Creator. The control each one needs was never recorded on a phone, so these checks cannot pass on any build.",
+          "zh": "八項在 AIGC Watermark（例如音樂的浮水印對話框），一項在 Cinematic Reel Creator。這些檢查需要的控制項從未在手機上記錄過，所以在任何 build 上都不會通過。"
         },
         "who": "Agent",
-        "owner": "Ethan / Allen",
+        "owner": "Ethan",
         "when": "now",
-        "feature": "pdr/reel-creator-ai-transition",
-        "link": "cases"
-      },
-      {
-        "do": {
-          "en": "Convert the Reel Creator Opus5.5 table to AT",
-          "zh": "將 Reel Creator Opus5.5 表格轉換為 AT"
-        },
-        "why": {
-          "en": "All 112 cases have been run, so the conversion can start. The 14 blocked cases, mostly missing templates or test media, have to wait until they can be run.",
-          "zh": "112 個案例都已跑過，可以開始轉換。其中 14 個受阻的案例（多半是缺少範本或測試素材）要等能執行後再轉換。"
-        },
-        "who": "Agent",
-        "owner": "Ethan / Allen",
-        "when": "now",
-        "feature": "pdr/reel-creator-opus",
-        "link": "cases"
+        "feature": "pdr/aigc-watermark",
+        "link": "at"
       }
     ]
   }

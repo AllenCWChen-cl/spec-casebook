@@ -1,23 +1,23 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-16T03:46:04.712Z",
+  "written_at": "2026-12-17T07:32:50.180Z",
   "by": "Claude",
-  "fingerprint": "e2e5df5457a3d201",
+  "fingerprint": "2e532743fce905a6",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "android",
-    "today": "2026-12-16",
+    "today": "2026-12-17",
     "versions": [
       {
         "version": "20.19.7",
         "gm": "2026-12-23",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 7,
+        "days_to_gm": 6,
         "uncovered_items": [
-          "Log events: sunset Mixpanel and move data to Uma"
+          "Log events: Uma setting adjustment for Mixpanel sunset project"
         ],
         "tables": []
       },
@@ -26,7 +26,7 @@
         "gm": "2027-01-13",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 28,
+        "days_to_gm": 27,
         "uncovered_items": [
           "AI Edit Agent (Edit by Chat) Phase 3: guide users to native feature room",
           "Foldable Phone Support: Phase 1 (Google Play Requirement)",
@@ -114,7 +114,7 @@
         "gm": "2027-03-17",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 91,
+        "days_to_gm": 90,
         "uncovered_items": [
           "Makeup: Engine upgrade & content refinement",
           "AI Removal: Add Passerby segmentation",
@@ -164,9 +164,8 @@
       }
     ],
     "at": {
-      "tables": [],
-      "suite": null,
-      "candidates": [
+      "results_owner": "Willy",
+      "tables": [
         {
           "feature": "phd/ai-hair-color-custom",
           "title": "AI Hair Color Custom",
@@ -174,18 +173,50 @@
           "owners": [
             "Willy"
           ],
-          "cases": 87,
-          "fail": 18,
-          "blocked": 13
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 126,
+            "todo": 0,
+            "cases_chosen": 28,
+            "left_out": 0,
+            "not_ready": 2
+          },
+          "agentic_fail": 17,
+          "failures": []
         },
         {
           "feature": "phd/ai-replace-ref-image-ux",
           "title": "AI Replace: Reference image UX",
           "version": "20.19.0",
           "owners": [],
-          "cases": 10,
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
           "fail": 0,
-          "blocked": 0
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 27,
+            "todo": 0,
+            "cases_chosen": 4,
+            "left_out": 0,
+            "not_ready": 0
+          },
+          "agentic_fail": 0,
+          "failures": []
         },
         {
           "feature": "phd/batch-editing",
@@ -194,9 +225,25 @@
           "owners": [
             "Willy"
           ],
-          "cases": 176,
-          "fail": 12,
-          "blocked": 10
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 393,
+            "todo": 1,
+            "cases_chosen": 86,
+            "left_out": 3,
+            "not_ready": 4
+          },
+          "agentic_fail": 12,
+          "failures": []
         },
         {
           "feature": "phd/creative-reel",
@@ -205,9 +252,25 @@
           "owners": [
             "Willy"
           ],
-          "cases": 150,
-          "fail": 42,
-          "blocked": 16
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 189,
+            "todo": 7,
+            "cases_chosen": 43,
+            "left_out": 3,
+            "not_ready": 1
+          },
+          "agentic_fail": 23,
+          "failures": []
         },
         {
           "feature": "phd/cutout",
@@ -216,9 +279,25 @@
           "owners": [
             "Willy"
           ],
-          "cases": 51,
-          "fail": 9,
-          "blocked": 0
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 169,
+            "todo": 6,
+            "cases_chosen": 33,
+            "left_out": 0,
+            "not_ready": 0
+          },
+          "agentic_fail": 9,
+          "failures": []
         },
         {
           "feature": "phd/genai-autosave-dialog",
@@ -227,9 +306,25 @@
           "owners": [
             "Willy"
           ],
-          "cases": 13,
-          "fail": 2,
-          "blocked": 3
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 15,
+            "todo": 0,
+            "cases_chosen": 2,
+            "left_out": 1,
+            "not_ready": 0
+          },
+          "agentic_fail": 2,
+          "failures": []
         },
         {
           "feature": "phd/i2v-reuse",
@@ -238,18 +333,77 @@
           "owners": [
             "Willy"
           ],
-          "cases": 50,
-          "fail": 10,
-          "blocked": 11
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 106,
+            "todo": 0,
+            "cases_chosen": 16,
+            "left_out": 0,
+            "not_ready": 2
+          },
+          "agentic_fail": 4,
+          "failures": []
         },
         {
           "feature": "phd/my-ai-artwork-category-list",
           "title": "My AI Artwork: All categories",
           "version": "20.19.0",
           "owners": [],
-          "cases": 32,
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
           "fail": 0,
-          "blocked": 4
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 28,
+            "todo": 0,
+            "cases_chosen": 5,
+            "left_out": 0,
+            "not_ready": 0
+          },
+          "agentic_fail": 0,
+          "failures": []
+        },
+        {
+          "feature": "phd/swipe-collage",
+          "title": "Swipe Collage",
+          "version": "20.19.0",
+          "owners": [
+            "Willy"
+          ],
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 373,
+            "todo": 8,
+            "cases_chosen": 68,
+            "left_out": 2,
+            "not_ready": 0
+          },
+          "agentic_fail": 30,
+          "failures": []
         },
         {
           "feature": "phd/xmas-ny-sale",
@@ -258,49 +412,67 @@
           "owners": [
             "Willy"
           ],
-          "cases": 61,
-          "fail": 10,
-          "blocked": 30
+          "state": "to-confirm",
+          "linked": false,
+          "error": "",
+          "build": 0,
+          "build_on": "",
+          "tests": 0,
+          "pass": 0,
+          "fail": 0,
+          "skip": 0,
+          "bugs_open": 0,
+          "checklist": {
+            "steps": 80,
+            "todo": 0,
+            "cases_chosen": 27,
+            "left_out": 2,
+            "not_ready": 12
+          },
+          "agentic_fail": 7,
+          "failures": []
         }
-      ]
+      ],
+      "suite": null,
+      "candidates": []
     }
   },
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Three things block the 20.19.7 GM on 12-23, all for its one roadmap item, the move of log events from Mixpanel to Uma, which has no test cases. The biggest is the missing list of events that move: PM has it, and QA cannot check the build without it. For 20.20.0 (GM on 01-13), 179 written cases have never run and nine roadmap items have no table.",
-      "zh": "20.19.7 將於 12-23 GM，目前有三件事會擋住 GM，都屬於同一個路線圖項目：把 log event 從 Mixpanel 移到 Uma，這個項目還沒有任何測試案例。最大的一件是缺少「哪些事件要搬」的清單，要由 PM 提供，沒有它 QA 無法在 build 上檢查。20.20.0（01-13 GM）有 179 個已寫好的案例從未執行，另有九個路線圖項目沒有測試表。"
+      "en": "Three things block the 20.19.7 GM on 12-23, all for its one roadmap item, the Uma setting adjustment for retiring Mixpanel, which has no test cases. The first is with RD: nobody has told QA which setting changes, so the build cannot be checked. For 20.20.0 (GM on 01-13), 179 written cases have never run and nine roadmap items have no table.",
+      "zh": "20.19.7 將於 12-23 GM，目前有三件事會擋住 GM，都屬於同一個路線圖項目：為了停用 Mixpanel 而調整 Uma 設定，這個項目還沒有任何測試案例。第一件要由 RD 處理：QA 還不知道改的是哪個設定，因此無法檢查 build。20.20.0（01-13 GM）有 179 個已寫好的案例從未執行，另有九個路線圖項目沒有測試表。"
     },
     "versions": [
       {
         "version": "20.19.7",
         "status": {
-          "en": "GM is on 12-23 and no table covers this version. Its only roadmap item is sunsetting Mixpanel and moving the log events to Uma. No spec in the repo says which events move, whether their names or parameters change, or whether Mixpanel stops logging altogether. The app already writes both kinds of event to the phone's log, so a log capture on the build can show the result without access to a data dashboard.",
-          "zh": "GM 在 12-23，這個版本沒有任何測試表。唯一的路線圖項目是停用 Mixpanel、把 log event 移到 Uma。repo 裡沒有 spec 說明哪些事件要搬、名稱或參數會不會改、Mixpanel 是否完全停止記錄。App 本來就會把這兩種事件寫進手機的 log，所以在 build 上抓 log 就能看出結果，不需要數據後台的權限。"
+          "en": "GM is on 12-23 and no table covers this version. The roadmap has reworded its only item: it is now an adjustment of the Uma setting for the Mixpanel sunset project. No spec in the repo says which setting changes, which log events it affects, or whether Mixpanel should stop logging in this version. The app writes both kinds of event to the phone's log, so a log capture on the build can show the result without access to a data dashboard.",
+          "zh": "GM 在 12-23，這個版本沒有任何測試表。路線圖改寫了唯一的項目，現在是「為停用 Mixpanel 專案調整 Uma 設定」。repo 裡沒有 spec 說明改哪個設定、影響哪些 log event，以及這個版本的 Mixpanel 是否要停止記錄。App 會把這兩種事件都寫進手機的 log，所以在 build 上抓 log 就能看出結果，不需要數據後台的權限。"
         },
         "next": [
           {
             "do": {
-              "en": "Give QA the list of events that move from Mixpanel to Uma in 20.19.7, with names and parameters, and say whether Mixpanel must stop logging entirely.",
-              "zh": "提供 20.19.7 從 Mixpanel 移到 Uma 的事件清單（含名稱與參數）給 QA，並說明 Mixpanel 是否要完全停止記錄。"
+              "en": "Tell QA which Uma setting changes in 20.19.7, which log events it affects, and whether Mixpanel should still record them.",
+              "zh": "告訴 QA 20.19.7 改了哪個 Uma 設定、影響哪些 log event，以及 Mixpanel 是否還要繼續記錄這些事件。"
             },
             "why": {
-              "en": "Without the list there is nothing to compare the build against, so the item goes into the GM untested and a missing event only shows up in the data after release.",
-              "zh": "沒有清單就無從比對 build，這個項目會在沒測過的情況下進 GM；漏掉的事件要到上架後才會在數據裡發現。"
+              "en": "Without this there is nothing to compare the build against, so the item reaches the GM untested and a missing event only shows up in the data after release.",
+              "zh": "沒有這些資訊就無從比對 build，這個項目會在沒測過的情況下進 GM；漏掉的事件要到上架後才會在數據裡發現。"
             },
-            "who": "PM",
-            "owner": "PM",
+            "who": "RD",
+            "owner": "RD",
             "gm": true,
             "when": "now"
           },
           {
             "do": {
-              "en": "Turn PM's event list into a short check list for the event move, by handing it to the agent as the spec.",
-              "zh": "把 PM 的事件清單當成 spec 交給 agent，整理成事件搬移的簡短檢查清單。"
+              "en": "Turn RD's answer into a short check list for the Uma setting change, by handing it to the agent as the spec.",
+              "zh": "把 RD 的說明當成 spec 交給 agent，整理成 Uma 設定調整的簡短檢查清單。"
             },
             "why": {
-              "en": "It waits on PM's list. With the GM on 12-23 a short check list fits; a full table would not be ready in time.",
-              "zh": "要等 PM 的清單。GM 在 12-23，簡短的檢查清單來得及，完整的測試表來不及。"
+              "en": "It waits on RD's answer. With the GM on 12-23 a short check list fits; a full table would not be ready in time.",
+              "zh": "要等 RD 的說明。GM 在 12-23，簡短的檢查清單來得及，完整的測試表來不及。"
             },
             "who": "QA",
             "owner": "QA",
@@ -310,8 +482,8 @@
           },
           {
             "do": {
-              "en": "On the 20.19.7 build, use the main features while recording the phone's log, and check every listed event reaches Uma and none still goes to Mixpanel.",
-              "zh": "在 20.19.7 的 build 上操作主要功能並錄下手機 log，確認清單上的每個事件都送到 Uma，且不再送到 Mixpanel。"
+              "en": "On the 20.19.7 build, use the main features while recording the phone's log, and check that each listed event is recorded the way RD described.",
+              "zh": "在 20.19.7 的 build 上操作主要功能並錄下手機 log，確認清單上的每個事件都照 RD 說明的方式記錄。"
             },
             "why": {
               "en": "It waits on the 20.19.7 build and the check list. It is the only test of this version's one roadmap item, so the GM on 12-23 cannot be signed off without it.",
@@ -475,48 +647,78 @@
   },
   "at": {
     "headline": {
-      "en": "PhotoDirector Android has nothing on the AT side yet: no table has been converted and no AT suite result has been read. Nine tables are fully run and can be converted; the ones with the fewest failed and blocked cases make the most stable first conversions.",
-      "zh": "PhotoDirector Android 的 AT 目前是空的：沒有任何測試表轉成 AT，也還沒讀過任何 AT 測試結果。已有九張表完整執行過、可以開始轉換；失敗與被擋住的案例越少的表，越適合當第一批轉換。"
+      "en": "Ten PhotoDirector Android tables were converted to AT on 12-17, covering their P1 cases only. All ten wait to be confirmed, and none has run on a phone or been handed to the AT repo. Most urgent is Xmas & NY Sale, whose tests only work on the sale's own dates. Ten tests in three other tables still have no code.",
+      "zh": "PhotoDirector Android 有十張測試表在 12-17 轉成 AT，只包含 P1 案例。十張都還在等人確認，尚未在手機上執行，也還沒交到 AT repo。最急的是 Xmas & NY Sale，它的測試只能在特賣期間的指定日期執行。另外三張表共有十個測試還沒有程式碼。"
     },
     "next": [
       {
         "do": {
-          "en": "Convert AI Replace: Reference image UX to AT first, after choosing which case priorities to include.",
-          "zh": "先把 AI Replace: Reference image UX 轉成 AT，轉換前先決定要包含哪些優先度的案例。"
+          "en": "Confirm the converted Xmas & NY Sale checklist before the other tables.",
+          "zh": "優先確認 Xmas & NY Sale 轉換後的檢查清單。"
         },
         "why": {
-          "en": "All 10 cases passed with nothing blocked, so it is the cleanest table to prove the first PhotoDirector conversion on.",
-          "zh": "10 個案例全部通過、沒有被擋住的，是最乾淨的一張表，適合用來驗證 PhotoDirector 的第一次轉換。"
+          "en": "Its tests check the phone's date and skip on any other day. The Dec 11 to 24 part can run now; after that the chance is gone for this sale.",
+          "zh": "這些測試會檢查手機日期，不在指定日期就會略過。12-11 到 12-24 的部分現在就能執行，過了就錯過這次特賣。"
         },
         "who": "QA",
-        "owner": "QA",
+        "owner": "Willy",
         "when": "now",
-        "feature": "phd/ai-replace-ref-image-ux",
-        "link": "results"
+        "feature": "phd/xmas-ny-sale",
+        "link": "at"
       },
       {
         "do": {
-          "en": "Convert My AI Artwork: All categories next.",
-          "zh": "接著轉換 My AI Artwork: All categories。"
+          "en": "Run the Dec 11 to 24 part of the Xmas & NY Sale tests on the AT phone.",
+          "zh": "在 AT 手機上執行 Xmas & NY Sale 測試中 12-11 到 12-24 的部分。"
         },
         "why": {
-          "en": "No case failed; the 4 blocked ones check usage data that cannot be seen on the phone, which an automated test could not check either.",
-          "zh": "沒有失敗的案例；被擋住的 4 個是檢查手機上看不到的使用數據，自動化測試同樣驗不到。"
+          "en": "It waits for the checklist to be confirmed and the code to be put in the AT repo. The part for the days before the sale can no longer run, as it ended on 12-10.",
+          "zh": "要等檢查清單確認、程式碼放進 AT repo。特賣開始前的部分只到 12-10，已經無法執行。"
         },
         "who": "QA",
-        "owner": "QA",
-        "when": "now",
-        "feature": "phd/my-ai-artwork-category-list",
-        "link": "results"
+        "owner": "Willy",
+        "when": "plan",
+        "by": "2026-12-24",
+        "feature": "phd/xmas-ny-sale",
+        "link": "at"
       },
       {
         "do": {
-          "en": "Convert Cutout Reset / Undo / Redo, Gen AI auto-save dialog and Batch Editing after those two.",
-          "zh": "在這兩張之後，轉換 Cutout Reset / Undo / Redo、Gen AI auto-save dialog 與 Batch Editing。"
+          "en": "Run the remaining Xmas & NY Sale parts on their own dates, from midnight of 12-24 until the sale ends on 01-05.",
+          "zh": "從 12-24 午夜到 01-05 特賣結束，依各自的日期執行 Xmas & NY Sale 其餘的部分。"
         },
         "why": {
-          "en": "Most of their cases pass (Batch Editing 154 of 176). Failed cases are converted too, so they will show as failing in AT until RD's fixes land.",
-          "zh": "這三張表大多數案例都通過（Batch Editing 176 個中 154 個）。失敗的案例也會一併轉換，所以在 RD 修好之前，它們在 AT 上會顯示為失敗。"
+          "en": "Two parts must start just before midnight, on 12-24 and on 01-02. The last part checks the app after the sale and can run from 01-06.",
+          "zh": "有兩個部分必須在 12-24 與 01-02 的午夜前開始。最後一部分檢查特賣結束後的 app，01-06 起可以執行。"
+        },
+        "who": "QA",
+        "owner": "Willy",
+        "when": "plan",
+        "by": "2027-01-05",
+        "feature": "phd/xmas-ny-sale",
+        "link": "at"
+      },
+      {
+        "do": {
+          "en": "Confirm the converted AI Replace: Reference image UX and My AI Artwork: All categories.",
+          "zh": "確認轉換後的 AI Replace: Reference image UX 與 My AI Artwork: All categories。"
+        },
+        "why": {
+          "en": "They are short and no case failed in their last run, so they are the easiest to prove the AT code on. Neither table has a named tester yet.",
+          "zh": "這兩張表很短，上次執行也沒有失敗的案例，最適合先驗證 AT 程式碼。兩張表目前都沒有指定的測試人員。"
+        },
+        "who": "QA",
+        "owner": "QA",
+        "when": "now"
+      },
+      {
+        "do": {
+          "en": "Confirm the other seven: AI Hair Color Custom, Batch Editing, Creative Reel, Cutout Reset / Undo / Redo, Gen AI auto-save dialog, Image to Video Reuse and Swipe Collage.",
+          "zh": "確認其餘七張：AI Hair Color Custom、Batch Editing、Creative Reel、Cutout Reset / Undo / Redo、Gen AI auto-save dialog、Image to Video Reuse 與 Swipe Collage。"
+        },
+        "why": {
+          "en": "Their code cannot go to the AT repo until they are confirmed. Cases that failed in the earlier runs were converted too, so some tests will fail until RD fixes the bugs.",
+          "zh": "確認之前，程式碼不能放進 AT repo。先前執行失敗的案例也一併轉換了，所以部分測試在 RD 修好 bug 之前會失敗。"
         },
         "who": "QA",
         "owner": "Willy",
@@ -524,15 +726,57 @@
       },
       {
         "do": {
-          "en": "Convert Creative Reel, Xmas & NY Sale, AI Hair Color Custom and Image to Video Reuse once a rerun shows their blocked cases running.",
-          "zh": "等重新執行確認 Creative Reel、Xmas & NY Sale、AI Hair Color Custom、Image to Video Reuse 被擋住的案例可以跑完後，再轉換這四張表。"
+          "en": "Record the missing buttons and tiles on a phone and write the ten tests without code: Creative Reel 3, Cutout 3, Swipe Collage 4.",
+          "zh": "在手機上補記錄缺少的按鈕與縮圖，寫完十個還沒有程式碼的測試：Creative Reel 3 個、Cutout 3 個、Swipe Collage 4 個。"
         },
         "why": {
-          "en": "Each has many failed or blocked cases (Creative Reel 42 failed, Xmas & NY Sale 30 blocked), and an automated test can only be written for a case that was walked through on the phone.",
-          "zh": "這幾張表失敗或被擋住的案例都很多（Creative Reel 42 個失敗、Xmas & NY Sale 30 個被擋住），而自動化測試只能替在手機上實際走完的案例撰寫。"
+          "en": "The earlier runs did not record how to find these on the screen, so the ten checks have no code and cannot pass until it is added.",
+          "zh": "先前執行時沒有記錄如何在畫面上找到這些元件，所以這十項檢查沒有程式碼，補上之前不會通過。"
+        },
+        "who": "Agent",
+        "owner": "Willy",
+        "when": "now"
+      },
+      {
+        "do": {
+          "en": "Make the four videos that the Image to Video Reuse tests need, on the account the AT phone uses.",
+          "zh": "在 AT 手機使用的帳號上，製作 Image to Video Reuse 測試需要的四支影片。"
+        },
+        "why": {
+          "en": "The tests open these videos in My AI Artwork and stop if they are missing. The settings and prompts to use are written in the test code, above the first test.",
+          "zh": "測試會在 My AI Artwork 開啟這些影片，找不到就會停止。要用的設定與提示詞寫在測試程式碼中第一個測試的上方。"
         },
         "who": "QA",
         "owner": "Willy",
+        "when": "now",
+        "feature": "phd/i2v-reuse",
+        "link": "at"
+      },
+      {
+        "do": {
+          "en": "Merge five converted tables by hand into test files the AT repo already has: AI Replace, Cutout, Image to Video Reuse, My AI Artwork and Swipe Collage.",
+          "zh": "把五張轉換後的表手動合併到 AT repo 既有的測試檔：AI Replace、Cutout、Image to Video Reuse、My AI Artwork 與 Swipe Collage。"
+        },
+        "why": {
+          "en": "It waits for the five to be confirmed. Copying the new files over the old ones would delete the tests already there.",
+          "zh": "要等這五張確認完成。若直接用新檔覆蓋舊檔，原有的測試就會消失。"
+        },
+        "who": "QA",
+        "owner": "Willy / QA",
+        "when": "plan",
+        "by": "2027-01-13"
+      },
+      {
+        "do": {
+          "en": "Run the nine converted tables other than Xmas & NY Sale on the AT phone for the first time.",
+          "zh": "在 AT 手機上第一次執行 Xmas & NY Sale 以外的九張轉換後的表。"
+        },
+        "why": {
+          "en": "It waits for the confirmation and the merge. The code has only been checked on the computer, so a first run is needed before its results can be trusted.",
+          "zh": "要等確認與合併完成。程式碼目前只在電腦上檢查過，必須先實際執行一次，結果才可信。"
+        },
+        "who": "QA",
+        "owner": "Willy / QA",
         "when": "plan",
         "by": "2027-01-13"
       }

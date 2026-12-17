@@ -46,7 +46,7 @@ named after the feature): read both whole before the flow and before the code.
 | Character Motion Swap | `…_G00_01_05_character_motion_swap.py` | 16 | |
 | AI Video Try On | `…_G00_01_06_ai_video_try_on.py` | 35 | |
 | AI Group Shot | `…_G00_01_07_ai_group_shot.py` | 24 | |
-| Cinematic Reel Creator | `…_G00_01_08_cinematic_reel_creator.py` | 33 | `phd/creative-reel` is likely this feature under its spec name: confirm with the user before relying on it |
+| Cinematic Reel Creator | `…_G00_01_08_cinematic_reel_creator.py` | 33 | (not `phd/creative-reel`, which is a different feature: user, 2026-12-17) |
 | AI Scene | `…_G01_01_01_ai_scene.py` | 13 | |
 | AI Replace | `…_G01_01_05_ai_replace.py` | 29 | `phd/ai-replace-ref-image-ux` |
 | AI Background | `…_G01_01_06_ai_background.py` | 14 | `phd/ai-background` |
@@ -130,5 +130,13 @@ are then merged by hand, on the user's word).
 - **Where results are read.** Allure per TR on the Jenkins agent and an HTML report per TR in `SFT/check_list/`;
   no job address was given, so the Dashboard's Regression (AT) tab does not read it.
 - **The phone's model and Android version**, and which of the two suites' owners takes a converted block.
-- **Whether `phd/creative-reel` is the suite's Cinematic Reel Creator.**
-- **No PhotoDirector Android table has been converted** (2026-12-15); `material` needs a finished run of the table.
+
+## Converted tables (P1, 2026-12-17)
+
+New files, ids proposed here and the owner's to settle: `G00_01_09` creative-reel, `G02_02_16` ai-hair-color-custom,
+`G03_02` genai-autosave-dialog (suite `gai`); `06_04` batch-editing, `07_02` xmas-ny-sale (suite `sft`). Blocks to merge into
+an existing file: `G01_01_05` ai-replace-ref-image-ux, `G02_02_07` i2v-reuse, `G03_01` my-ai-artwork-category-list,
+`06_01_02` cutout, `06_03` swipe-collage. None has run on the AT phone.
+
+- **Pick a free id by class name, not file name:** the `gai` suite's class names do not all match their files
+  (`…_G00_01_07_ai_group_shot.py` holds `Test_SFT_Scenario_G02_02_14`, and Cinematic Reel Creator's class is `…_G02_02_15`).

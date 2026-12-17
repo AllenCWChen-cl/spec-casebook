@@ -84,7 +84,9 @@ const latest = new Map<string, { run: string; at: number; rec: Record<string, st
 for (const run of runs) for (const r of results(run)) if (ran(r)) { const at = Date.parse(r['Recorded At']) || 0; if ((latest.get(r.ID)?.at ?? -1) <= at) latest.set(r.ID, { run, at, rec: r }); }
 // the walk order: the newest full run's order (its plan's segments), else the run with the most rows
 const fullRuns = runs.filter(n => /full/i.test(n) && results(n).length);
-const orderRun = fullRuns.at(-1) ?? [...runs].sort((a, b) => results(a).length - results(b).length).at(-1) ?? '';
+// (rows with a result, not rows listed: a one-row recheck's results.csv may list the whole table as 「Not run」)
+const ranIn = (n: string) => results(n).filter(ran).length;
+const orderRun = fullRuns.at(-1) ?? [...runs].sort((a, b) => ranIn(a) - ranIn(b)).at(-1) ?? '';
 const order = new Map(results(orderRun).map((r, i) => [r.ID, i]));
 const bugsIn = (t: string) => [...new Set(t.match(/\b[A-Z]{3}\d{6}P\d{4}\b/g) ?? [])];
 const planOf = (run: string) => { const f = existsSync(runsDir) ? readdirSync(runsDir).filter(n => /^RUN-PLAN.*\.md$/.test(n)).map(n => join(runsDir, n)).find(p => readFileSync(p, 'utf8').includes(run)) : undefined;
