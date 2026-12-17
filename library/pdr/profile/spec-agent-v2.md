@@ -49,9 +49,7 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
 
 ## Runs on the iPhone (`run.md`)
 
-- **No reinstall on the QA iPhone (since 2026-10-29).** PowerDirector cannot be installed again there, so never
-  uninstall it (AGENTS.md, `preferences.md`); record fresh-install cases Blocked `--as test-data` until the user
-  lifts that rule. A one-way-state reset (verdict rule 9) is Blocked as test-data there for the same reason.
+- **QA app resets.** Follow `preferences.md` › *QA app resets* for fresh installs and one-way-state resets.
 - **Setup tools.** `scripts/app-setup.ts` was adapted from the user's AT_PDRi suite at
   `~/Desktop/PDRA AT QE/AT_PDRi`; never run that suite itself, it can buy credits and consume generations.
   `fresh` restores Developer Server, signs in, sets the tier, turns Log stage timings and Write Log on and
@@ -128,6 +126,27 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
   signed-out turn (`403 "Fail to verify uuid"`); `adb shell pm clear <package>` makes a new ID on Stage. On Stage the
   Launcher's **top bar is yellow**, on Production dark: confirm it at every segment start and after every (re)install;
   don't rely on the `[AID]…_Server` content-desc.
+
+### Reel Creator on Android
+
+- **Use the wait is on for Opus only (user, 2026-12-16; run step 9).** For Reel Creator Opus a segment runs its
+  `phases.json` › `while_waiting` rows during a generation. For **Reel Creator AI Transition it stays off**: wait for
+  every generation in place and run no other row meanwhile; its rows stay parked in `while_waiting_off`, and the
+  bullets below do not apply to it.
+- **A generation goes on after its page is left (user, 2026-12-16; run step 9, *Use the wait*).** Reel Creator (AI
+  Transition and Opus) generates on the server: the task finished after its page was left, and after the app was
+  closed from the app switcher, with one charge. So a segment runs its `while_waiting` rows during a wait, except in
+  a round whose note says 「no rows during the wait」. Not checked on iOS.
+- **Finding the result.** Recent Task (the history icon on the Reel Creator Home), or AI Magic › My Artwork › Reel
+  Creator: the new card shows 「View」 when it is done. The 「Good news!」 notice can come up over any page: note the
+  time, tap Close and finish the row in hand. Do not tap its View, which opens the result with a new back stack.
+- **One generation at a time.** Start the next one only when the last shows 「View」: two at once take longer.
+- **The five-generation timing rows may use the wait.** Their upload and processing times come from the app's task
+  cache and logcat, never from when the card was looked at, so this replaces 「timing rows wait in place」 for them.
+  Wait for the first of the five in place and say in the result which generations had rows running meanwhile. If
+  those are clearly slower than the first, say so and do not judge the average from them.
+- **Waited for in place:** rows that watch the card, the notice or the push; rows with Wi-Fi off or the app closed;
+  and generations started from the editor or the AI Magic tab, whose rows check the way back.
 
 ### AI Mini Drama on Android
 

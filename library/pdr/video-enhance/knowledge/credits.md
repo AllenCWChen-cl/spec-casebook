@@ -25,7 +25,7 @@ taken when the upload reaches the server: that gap is the table's Q-2, not settl
 
 ## KF-003 A task that never uploaded is refunded hours later
 - kind: quirk · platform: android · use: run · tags: credits, refund, failure
-- source: Video Enhance Android run 2026-11-10-r1-full O-11, O-29 and the wrap-up recheck; Video Enhance Android run 2026-11-18-r2-full O-15, O-23; Video Enhance Android run 2026-11-24-r3-full O-8, O-10, O-16; Video Enhance Android run 2026-11-26-r4-full O-15, O-23, O-25; Video Enhance Android run 2026-12-01-r5-full O-12, O-17, O-23; TR261208-0047 verify on SM-A5360 Segment B (inbox I-114) · verified: 17.0.0 build 2612081 (2026-12-09)
+- source: Video Enhance Android run 2026-11-10-r1-full O-11, O-29 and the wrap-up recheck; Video Enhance Android run 2026-11-18-r2-full O-15, O-23; Video Enhance Android run 2026-11-24-r3-full O-8, O-10, O-16; Video Enhance Android run 2026-11-26-r4-full O-15, O-23, O-25; Video Enhance Android run 2026-12-01-r5-full O-12, O-17, O-23 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 Two 30-credit tasks left during the upload (「Leave」 18:38, Home 18:44) stayed charged with 「Retry」 cards, then got
 「Generation failed, credits returned +30」 at 21:40 and 22:00 with no app call around them: the server refunds such
@@ -36,8 +36,6 @@ apply-effect 401: 3 h 7 min – 3 h 39 min after the charge; R4 (2611251) for a 
 status: Error` was refunded at once. R5 (2611301): left tasks charged ~21:0x and 21:25 got +180 at 00:00:00 and +4 at
 00:40:00 (about 3 h later, on a whole minute), although their 「Error」 card's 「View Details」 already said 「Credits have been
 refunded.」. Read the ledger again at the end of the run before calling a refund missing.
-On 2612081 a Wi-Fi loss before create session (during the local conversion) ends in 「Error」 / 「View Details」 with no
-charge; one at 「Upload to S3: start」 ends the same way with the charge kept until the server refund.
 
 ## KF-012 The panel's credit pill opens My Credits
 - kind: howto · platform: android · use: run · tags: credits, buy-more, panel

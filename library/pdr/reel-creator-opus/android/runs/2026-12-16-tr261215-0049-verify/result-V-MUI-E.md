@@ -84,7 +84,7 @@ Side effects: none seen (places checked: Cancel and Refund forms, labels, hints,
 - **O-1** RUS template name 「Встряхивание Сел…」 is cut on the template preview (CMS name; long 「Использовать」 button).
 - **O-2** KOR 「?」 title wraps inside the last word 「무엇인가 / 요?」 (as in V-MUI-A).
 - **O-3** Wording: ESP tab 「video」 in lower case beside 「Todos」, 「Foto」; KOR tab 「비디오」 beside title 「동영상」; TRK 「Use」 is 「Uygula」 (Apply); CHS template description (CMS) says 「你的照片」 while the app says 「您」.
-- **O-4** Right after a language switch the Launcher first shows its old layout, then moves the shortcuts (helper waits for it). Parked I-241, I-242.
+- **O-4** Right after a language switch the Launcher first shows its old layout, then moves the shortcuts (helper waits for it). Parked I-321, I-322.
 
 ## State left
 System languages **en-US, th-TH** (read back), date automatic (`auto_time` 1), heads-up notifications back to 1 (0 during the walks, to keep the Xperia update banner off the captures),

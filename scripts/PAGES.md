@@ -15,12 +15,36 @@ reduced motion, print (`page-checks.md` › *Foundations*). **Sizes from the tok
 text size is `--fs-*`, every corner `--r-*`, every transition `--dur`; a page writes none of its own, and the
 Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
 
+- **Run comparisons for managers (user, 2026-12-17).** Use `scripts/comparison-page.tpl` via
+  `node scripts/comparison-page.ts <comparison.json> <report.html>`. Follow
+  `spec-agent-v2/references/run-comparison.md` for the figures and audience. One reading column, English and
+  Traditional Chinese switch, conclusion first. Keep related rows together in one four-column table. Emphasize
+  signed changes over the original and new values, or show unlike plans side by side. Use green for reductions,
+  amber for increases and neutral text for incomparable or missing figures. On phones keep the labels with each
+  row. Follow with numbered changes, the two conditional impact figures, assumptions and the run count and dates.
+  Keep diagnostics in the evidence files. The spec agent v1 coverage comparison has its own format.
 - **「To do」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
   lands: per product and platform, the tasks to plan or do now. **Named 「To do / 待辦事項」 (user, 2026-12-08)**,
   formerly 「What's next / 下一步」; section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names
   (`whats-next` skill, `summary.ts`, tab id `next`) unchanged. **Do now / Plan (user, 2026-12-08):** each card's steps
   come in two groups, 「Do now / 現在執行」 in the agent's order, then 「Plan / 排入計畫」 sorted by the date each must be
   done by (an amber 「By 12-14 / 12-14 前」 badge); a summary saved before then shows all its steps under Do now. One card per agentic version under way, then one card for the AT side, then Comments.
+  **GM blockers first, named owners (user, 2026-12-16:** 「讓所有人都看得懂」, 「放的東西應該是什麼會擋 GM 需要先處理」,
+  「誰待辦應該要列是誰，e.g. Reel Creator: Ethan / Allen」**):** a version's steps each say whether they block its GM
+  (`gm`), and the card shows 「Blocks the GM: handle first / 會擋 GM：優先處理」 (rose heading; 「Nothing is blocking
+  the GM now」 when empty), then 「Can wait: does not block the GM / 可稍後：不擋 GM」; inside each, the steps to do
+  now in the agent's order, then the planned ones by date with their 「By」 badge. The AT card has no GM and keeps Do
+  now / Plan, as does a summary saved before then. Every step carries a blue badge with who does it and the kind of
+  work (「Ethan / Allen · QA」, `owner` + `who`); a step with no owner (an older summary) shows the role alone. **A
+  table's owners come from its eBug filing (user, 2026-12-16:** "use the ebug filing when running the case to mark
+  them … alternatively before running new tests ask the user for the name"**):** the Creator of every ticket in the
+  table's `filed_bugcodes.json`, most tickets first, shown by the name the team uses (the login's first part;
+  `library/people.json` › `names` where that differs); a table with nothing filed is asked about before its run
+  starts (`run.md` › *Before a run*), and a name given by hand (`feature.json` › `owners` › `<platform>`,
+  `node scripts/summary.ts <product> <platform> owner <feature> ["<Name>, <Name>"]`; with no names it prints who and
+  why) wins over the filers. They are given to the agent in the facts and left out of the fingerprint; `save` refuses
+  a step with no `owner`, and a version's step with no `gm`. The wording rules for a reader outside QA are in
+  `whats-next/SKILL.md` › *Wording*.
   **Next GM by default (user, 2026-12-07):** the same Version menu as Agentic runs, alone in the toolbar: 「Next GM」
   (the default) shows the next GM's card only, which is always under way (with its roadmap items, even with no table
   yet); 「Next 2 GMs」… the cards among the roadmap's next 2… versions (offered only when it adds a card); 「All versions」
@@ -86,7 +110,12 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   table, a row per version (and build): Share of sessions as a bar and a figure, Crash-free users, Crashes ÷
   sessions, Sessions, Crashes, Users, change; versions under 1% of sessions are folded under 「N versions under 1%
   of sessions」; under it the definition, the note and the query ids. A reading with no users shows by its crash
-  rate alone. No reading: one sentence saying how one is made.
+  rate alone. No reading: one sentence saying how one is made. **Hotfix versions are marked (user, 2026-12-16:**
+  「Hotfix 版要標出來（不在 kanban 的就是 hotfix）」**):** a version that is not on the Kanban roadmap and is newer than
+  the roadmap's oldest version gets an amber 「Hotfix」 badge wherever the section names it (the table, the tiles;
+  「16.8.2 (hotfix)」 in the chart's legend and end label), its tooltip naming the Kanban version before it, and a
+  note under the table says what the badge means (`markHotfixes` / `hotfixBase` in `lib/quality.ts`, added to
+  `/live.json`; the saved reading itself is unchanged).
   **The eBug report** below it: the team's weekly eBug report, counted and laid out as that report is (user, 2026-12-11, with a page of
   it: "dashboard's ebug report should be similar to this"). The current version is the next GM on the roadmap and its
   project the eCL project whose name carries it (「Generic v17.0」, the report's 「current: 17.0」). Counted are the valid
@@ -109,7 +138,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   with the report's forecast as a dashed grey line over its weeks, `product.json` › `ecl_report`) and the report's
   「eBug Info: N」 block on the right: Current, Others, Current_postpone and Others_postpone with their counts, each
   with a folded 「eBug list (N)」 in the report's columns (BugCode, Status, RD Assigned, P, S, ShortDescription,
-  Project, Creator). Under them 「New in <version>」 with its own list, and the notes (first point, inferred list,
+  Project, Creator). The five charts share one range of days (user, 2026-12-14: "all the rows doesn't have the same
+  range"): every week's point and the forecast's weeks, so a week sits at the same place in each (`lineChart` › `opt.domain`). Under them 「New in <version>」 with its own list, and the notes (first point, inferred list,
   bugs kept unchecked). With more than one read week, a Snapshot menu (`kweek`) shows an earlier week's lists. The
   chips, search and the single folded list of 2026-12-10 were replaced by this. Both kinds of data are fetched when the tab opens (`/live.json`), not
   with the Dashboard's own, and stay on the pages computer (`~/.spec-agent-v2/crash/`, `known-bugs/`), never in
@@ -119,9 +149,11 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   them"). From `/quality.json` (`lib/quality.ts`): every bug of the product filed in the last 400 days, read from eCL
   with the Monday snapshot (and once when the tab is first opened with nothing read), kept on the pages computer.
   **One row per version of the roadmap**, newest first, the next GM on top in grey, eight rows then 「Show all」:
-  GM day, the KPI light, found before GM, escaped (filed after the GM day), S1+S2 escaped in rose, [CS] (tickets of
-  the customer-service project), hotfixes (later patch versions of the same minor on the roadmap or in the crash
-  readings), DRE (found before ÷ (before + escaped)), the share of S1+S2 and of agent-found bugs (title tags) as
+  GM day, the KPI light, found before GM, escaped (filed after the GM day, or a ticket of the customer-service
+  project; 2026-12-14: the column, the list under the table, S1+S2 escaped and DRE all count the same bugs), S1+S2
+  escaped in rose, [CS] (the customer-service tickets among them), hotfixes (user, 2026-12-14: "anything that's on
+  the kanban is not a hotfix": later patch versions of the same minor that are not on the roadmap, seen in the crash
+  readings or in at least 3 eBug titles, each under the roadmap version it followed), DRE (found before ÷ (before + escaped)), the share of S1+S2 and of agent-found bugs (title tags) as
   bars, and crash-free users over the first 7 and 30 days from launch. **The light** is a tag with words, never
   colour alone: 「Missed」 red when a threshold is missed, 「Not all judged yet」 amber when none is missed but one
   cannot be judged, 「All met」 green; its tooltip lists each check. Thresholds are `product.json` › `<platform>` ›
@@ -135,6 +167,33 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   create and close times, with a note that it is not the eBug report's count. Notes under it state the definitions
   and what is not available: FCS days and a hotfix record (the roadmap has GM days only), and fatal crashes apart
   from ANRs (GA4 has no such field; Crashlytics and Play Console are not connected).
+  **What escaped, by source and by fix (user, 2026-12-16:** how many critical CS / VIP issues each version had
+  after it went out, those a hotfix fixed and those a later version fixed listed apart, read automatically where
+  possible and filled in on the page where not; each version sums up what leaked, from CS, from VIP, and what QA
+  saw on the forum and reproduced, 「不只是 GM 後發的 bug」; and the two menus had not shown**).** A bug is escaped by
+  where it came from: a customer-service ticket (the 「[CS] …」 project, a 「_CS:」 or [CS] title), a VIP user's report
+  ([VIP] / [VVIP]), a forum report QA reproduced ([Forum], or said on the page: eCL has no mark for it), or a bug QA
+  filed after the GM day for that version. A customer's report counts for the release that was out when it was
+  filed, whatever version its title names; a QA bug filed after the GM day whose fix went into a build of that same
+  version did not escape (it counts as found before). Where a fix went comes from eCL's 「Close to build」
+  (「17.0.0.2612151」 → 17.0.0): a version off the Kanban is a hotfix, a later Kanban version is 「later」, a bug still
+  open is 「not fixed yet」, a closed one with no build is 「not said」. Critical = S1 or S2. **The table** replaces
+  [CS] with 「CS / VIP critical」 (the critical ones from CS, VIP and the forum; its tooltip counts those not fixed
+  or not said), 「Fixed by hotfix」 and 「Fixed in later version」. **Under the table**, a folded block per released
+  version, its summary line the counts by source (「16.8.0: 15 escaped · CS 2 · VIP 0 · forum 0 · QA after GM 13 ·
+  14 critical」); inside, one sentence on the customers' critical issues by fix, two rows of count chips that filter
+  the list (Came from; Fix: the shared `.cb-facets`, each count true to the other choice), then one row per bug:
+  its title without the shared 「PDR-A 16.8.0 - 」 prefix, a muted line (code, S, status, filed), the source and the
+  fix as tags at the right, and **four labelled menus under the title, wrapping** (Came from, Fix went into, Why it
+  was missed, Table that should have caught it; `.esel`, 32 px). They were the last two columns of a table wider
+  than the window and were scrolled out of sight; nothing a person must set sits in a scrolled table now. The first
+  option of Came from and Fix is what eCL shows (「From eCL: CS」); choosing another is a person's word, 「Not an
+  escape」 keeps the bug listed, dimmed and out of every figure. A form adds a bug the list lacks by its code to that
+  version, with its source (forum by default), and such a bug has 「Take off the list」. All of it from this computer
+  only (`POST /escapes/tag` sends the one field that changed), kept in git in
+  `library/<product>/escapes.<platform>.json` (`reason`, `table`, `source`, `fix`, `version`; also
+  `scripts/quality.ts … mark`). The store keeps each bug's build and 「Close to build」 since 2026-12-16; a store read
+  before shows the fix after its next read, and the notes say so.
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<feature>/` at the repo root
   (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
   while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
@@ -249,7 +308,24 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   and remove this entry.
 - **Dashboard versions and results (user, 2026-11-27).** Pass, Fail and Blocked count each case at its newest result
   from any run (R1 pass, pass, fail; R2 re-runs 2 and 3 as fail, blocked → 1 / 1 / 1), opening Results' 「Latest
-  results」 (`boards.ts latestTally`, `results-page.ts`). Versions follow the roadmap's GM dates: the next version before
+  results」 (`boards.ts latestTally`, `results-page.ts`). **A Fail follows its eBugs (user, 2026-12-16):** 「Refresh
+  eBugs」 lowered the open eBugs but left the Fail count, so a version read as few bugs with many failures. A case whose
+  newest result is Fail and whose linked eBugs are all finished in eCL is counted by what eCL says, on the Dashboard,
+  in To do and on Results › Latest results alike, without touching results.csv: all Close (fix verified) → Pass; all
+  finished with one ruled out (NAB, Won't fix, Cancelled, Not reproducible…) → out of Fail, counted apart (Results:
+  「Not a bug」; the Dashboard says how many on the Pass and Fail figures' hover). Still Fail: an eBug open or not read,
+  no eBug linked, or a failure recorded after eCL closed the bug as fixed or not reproducible (its CloseTime, kept
+  with the status: the bug came back, or it is another problem; a ruling stands whenever it was made). The links are
+  every way the batches name a case's eBug (user, same day: 「I thought that I have asked for all failed cases to be
+  linked to a bug」; they were, the reader knew two forms of six): the Report step of an entry filed, filed under a
+  「Filed as / by」 line or left unfiled as a repeat of an existing ticket (`filed_bugcodes.json` › `dispositions`),
+  a draft's summary-table row, and dedupe.txt's three forms. **The eBug review's rulings count too (user, same
+  day):** an entry's disposition 「已修正（重驗）」 → Pass (for a failure recorded no later than that batch's day);
+  「不開單（使用者 / 審核者裁示…）」, 「撤回」, a WITHDRAWN entry, or a summary-table row that says the question was
+  determined or 「not a defect / not an eBug」 → out of Fail, counted apart; an entry on hold, or drafted with no eBug
+  and no ruling, keeps its cases Fail (these are the real 「Fail with no eBug」). Blocked stays Blocked: nobody has seen it pass. A
+  run's own view on Results always shows what the run recorded. 「Refresh eBugs」 reads the existing tickets the cases
+  are linked to as well as the ones the tables filed (`lib/closed-bugs.ts`). Versions follow the roadmap's GM dates: the next version before
   its GM on top, with its roadmap items that no table covers (`releases.json` › `items`, read from the Kanban sheet),
   then later ones, then versions past GM, folded to one line; every version folds from its heading (per browser).
   **Next GMs and folding (user, 2026-12-02):** versions run newest first (upcoming ones with the furthest GM on top,
@@ -335,6 +411,20 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   visible on entering the page: make it more compact, never collapse it or move it below the content.
   Design's table lists only runs with design work; spec agent v2 runs that only carried captures share one line pointing to
   Progress, and the five usage tiles sit on one row (user, 2026-12-02: the box had grown to 1.5 screens).
+- **Codex usage on Progress (user, 2026-12-15).** A run made with Codex shows its tokens from the run folder's
+  `tokens-codex.jsonl`: the tokens tile reads 「AI tokens」 with the total, then a Codex line and a Claude line, each
+  with its weighted figure, and every table row gives the same two lines. **A run made mostly with Codex shows Codex's
+  % (same day):** the estimate tiles and cells give its share of the Codex plan (「of the Codex plan」, a 「Codex
+  plan」 tag in the table; never divided by the seat), a limit the plan does not have shows a dash with the reason,
+  the account tile gives the rise of the Codex account's own readings (「2% → 5%」), and the little Claude usage is
+  said under each tile as a share of the 6.25× seat. **The estimate's rate is per model (same day, later):** from
+  every one-point rise of the reading this computer logged, the approval reviewer's responses left out
+  (`lib/codex-usage.ts` › *the Codex plan's limits*); the footnote says how many intervals it rests on. A Claude run with some Codex usage keeps Claude's estimates,
+  marked 「Claude only」. A run with no Codex ledger looks as before (`plan-page.ts`, `cbUsageTiles` in `page-shared.js.tpl`).
+- **Rounds under way at once are separate runs (user, 2026-12-15).** When `phases.json` › `current` lists two or
+  more phases marked `round` (two phones running R5 and R6), Progress never merges them into one 「R5 + R6」 run: the
+  run menu has an entry for each, both marked current, the page opens on the first, and each shows only its own
+  results, time and usage. Phases of one run (P1 + P2) still share the top of the page (`plan-page.tpl` `splitCur`).
 - **Page layout (user, 2026-11-06).** Every tab has the same page width and side gutter (`--gutter` in
   `scripts/page-shared.css.tpl`); Results shows each case in full by default, with Compact list as the option.
 - **Usage in a 6.25× seat only (user, 2026-12-10; replaces 2026-12-08).** Every usage strip, table and note (Progress,

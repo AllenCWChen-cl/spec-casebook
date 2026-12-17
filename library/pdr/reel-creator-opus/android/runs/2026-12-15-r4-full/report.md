@@ -1,7 +1,7 @@
 # Reel Creator — Opus5.5 templates (Android) — round R4 (fourth full run, MUI aside) — report
 
 Table: approved v1 (`../../cases.csv`), phase `R4` of `drafts/20261204-153133/phases.json` (112 rows, six segments as
-R1–R3). Plan `../RUN-PLAN-20261215-R4.md` (REQ-024). Sony Xperia 10 III (XQ-BT52, HQ61563393, Android 12), build 17.0.0
+R1–R3). Plan `../RUN-PLAN-20261215-R4.md` (REQ-040). Sony Xperia 10 III (XQ-BT52, HQ61563393, Android 12), build 17.0.0
 (2612101, TR261210-0057, installed fresh 11:30 after `install -r` was refused for the signature), Stage, account acda.test7
 (Google sign-in, **Free** throughout; Pro never bought). 2026-12-15 11:30 → 18:43 (UTC+8). Standard run format
 (run.md step 3). Nothing filed.
@@ -133,15 +133,15 @@ Selfie Shake is billed 「AI Transition -36」, six tasks run at once.
 
 ## Knowledge
 
-Parked during R4: I-195 – I-199 (R4-a), I-200 – I-203 (R4-b), I-204, I-205 (R4-c), I-206, I-207 (R4-d), I-208, I-209
-(R4-e), I-210, I-211 (R4-f). The inbox is processed by the orchestrator's separate subagent.
+Parked during R4: I-275 – I-279 (R4-a), I-280 – I-283 (R4-b), I-284, I-285 (R4-c), I-286, I-287 (R4-d), I-288, I-289
+(R4-e), I-290, I-291 (R4-f). The inbox is processed by the orchestrator's separate subagent.
 
 ## Table changes for the next draft
 
 - TC-064: give the Free → Pro page question a Q-id; name the free trial (ISS-RCO-18's outcome decides the row).
 - TC-024 (stock sources, P0085 NAB), TC-025 / TC-029 (template minimum, P0087 NAB), TC-042 (no My Cloud on Android),
   TC-073 (home icon → Launcher), as R2 / R3 noted.
-- `recipes/buy-credits-50.steps`: the Play sheet is English on the Sony and the pill sits at 736,70 (I-210).
+- `recipes/buy-credits-50.steps`: the Play sheet is English on the Sony and the pill sits at 736,70 (I-290).
 
 ## Phone state at the end
 

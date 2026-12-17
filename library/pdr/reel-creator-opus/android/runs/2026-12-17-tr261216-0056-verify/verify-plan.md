@@ -1,6 +1,6 @@
 # Verify plan — TR261216-0056 (PDR-A 17.0.0.2612161, R6), 2026-12-17
 
-Request: user, 2026-12-17: 「Yes, check and file」 (REQ-025, continued). The user pre-authorised the QR without a review page.
+Request: user, 2026-12-17: 「Yes, check and file」 (REQ-041, continued). The user pre-authorised the QR without a review page.
 Scope: ETHAN_HSU's six bugs on this TR, moved from TR261215-0049 on 2026-12-16 19:21. Earlier results (2612151): `../2026-12-16-tr261215-0049-verify/`.
 Phone: Sony Xperia 10 III (XQ-BT52), HQ61563393, Android 12. Stage. acda.test7@gmail.com (Free).
 

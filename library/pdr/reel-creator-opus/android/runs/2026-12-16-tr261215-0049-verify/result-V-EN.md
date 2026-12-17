@@ -116,4 +116,4 @@ Side effects: n/a.
 - Account state left: Pro (Google Play test monthly subscription, renews on the test schedule until it lapses), credits
   202. Wi-Fi on (17F-QAAPP-2.4G), system language en-US, app on the Launcher. New editor project 「Project 12-16」 and
   Reel Creator tasks Micro Cinema 01/02, Travel Recap 01/02, Selfie Shake 18 and AI Video Enhance 1216 left in History.
-- Knowledge parked: I-216 – I-222.
+- Knowledge parked: I-296 – I-302.

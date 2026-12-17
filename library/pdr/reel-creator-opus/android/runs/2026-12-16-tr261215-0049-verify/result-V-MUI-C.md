@@ -123,8 +123,8 @@ Side effects: none seen (longest: VIT 「Nhìn lại năm qua」, ARA 「ملخ�
 Footer order stays English left-to-right in ARA/FAR/HEB (KP-151, expected).
 
 ## Other observations
-- **O-1** Shelf-title emoji still draw as CJK glyphs (灑 嗰 醶 笠 壘) or a box in all six languages (private-use code points, as V-MUI-B O-1 / I-228). Not filed.
-- **O-2** With the phone date set to 2027 the Reel Creator Home kept the previous language's CMS shelf titles: Hindi titles with the app in Vietnamese (`V-MUI-C_VIT_where.png`, and the Hindi template name/description beside 「Thêm」 in `V-MUI-C_VIT_tplpreview.png`; the first VIT crop was overwritten by the later one). With the date automatic the titles came in Vietnamese. Test artefact of the date change (CMS refresh fails or is skipped), not a product finding. Parked I-233.
+- **O-1** Shelf-title emoji still draw as CJK glyphs (灑 嗰 醶 笠 壘) or a box in all six languages (private-use code points, as V-MUI-B O-1 / I-308). Not filed.
+- **O-2** With the phone date set to 2027 the Reel Creator Home kept the previous language's CMS shelf titles: Hindi titles with the app in Vietnamese (`V-MUI-C_VIT_where.png`, and the Hindi template name/description beside 「Thêm」 in `V-MUI-C_VIT_tplpreview.png`; the first VIT crop was overwritten by the later one). With the date automatic the titles came in Vietnamese. Test artefact of the date change (CMS refresh fails or is skipped), not a product finding. Parked I-313.
 - **O-3 (pre-check watch item, ARA)** Send Feedback has no consent line under 「إرسال」: `policy_area` text "" (47 px), `17.0.0.2612151_DRA262612P0146_ARA_feedback.png` + `V-MUI-C_ARA_feedback.xml`. Same fault RD fixed for VIT in P0161. Not filed.
 - **O-4** ARA Send Feedback: pressing Back again while the leave dialog was up stacked further dialogs; 「مغادرة」 had to be tapped three times (`V-MUI-C_ARA_stuck.png`). Seen once after quick repeated Back; not rechecked in other languages. Not filed.
 - **O-5** ARA IAP page mixes digits: badge 「59%」 / 「58%」 and subtitle 「50%」 in Latin digits, prices 「NT$١١٩٠/سنة」 and the renewal line in Arabic-Indic; the price reads 「NT$سنة/١١٩٠」 (bidi order of a currency + slash string). Also SF 「0.1 MB 5 من MB مستخدم」 (ARA) and 「0.1 MB 5 از MB استفاده شده」 (FAR) are bidi-scrambled. Not in a bug.
@@ -137,4 +137,4 @@ Footer order stays English left-to-right in ARA/FAR/HEB (KP-151, expected).
 System languages **en-US, th-TH** (read back: `persist.sys.locale` en-US, `system_locales` en-US,th-TH); date automatic
 (`auto_time` 1, 2026-12-16 16:26); PowerDirector in English on the Launcher (Stage, 「Try Pro 7 days for free」 = Free);
 103 credits; Wi-Fi on. Nothing generated, bought, claimed or charged. Logcat capture stopped (`not running`); no
-background command left. Knowledge parked: I-233 – I-235.
+background command left. Knowledge parked: I-313 – I-315.

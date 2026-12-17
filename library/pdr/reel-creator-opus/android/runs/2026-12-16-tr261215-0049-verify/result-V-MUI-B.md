@@ -129,17 +129,17 @@ Side effects: none seen (longest: RUS 「Кинематографический�
 | THA | ข้อกำหนดในการใช้ / งาน \| นโยบายความเป็น / ส่วนตัว \| คืนค่าการซื้อ (312×3) | **Terms splits 「ใช้ / งาน」 as filed in P0184**; Privacy now wraps 「เป็น / ส่วนตัว」 (was 「ส่วน / ตัว」) | `…_FOOTER_THA_footer_crop.png`, `OBS_THA_footer_terms_split.png` |
 
 ## Other observations
-- **O-1** Reel Creator Home shelf titles: since ~15:20 the emoji draw as CJK glyphs (「Trending 灑」, 「Year-End Recap 嗰」, 「醶」, 「笠」, 「壘」) or a box, in all six languages and in English. The page source holds private-use code points (U+F525, U+F4C6, U+F4FD, U+F39E …) where V-MUI-A (to ~15:10) still drew real emoji (🔥 📆 📽 🎞 🧸 🥊), i.e. the leading 1 of U+1F525 etc. is lost. Titles are CMS text; cause (CMS data or the app's decoding) unknown. Evidence `OBS_ENU_shelf_emoji_pua.png`, every `…_P0143_<LANG>_header_crop.png` here. Not filed. Parked I-228.
+- **O-1** Reel Creator Home shelf titles: since ~15:20 the emoji draw as CJK glyphs (「Trending 灑」, 「Year-End Recap 嗰」, 「醶」, 「笠」, 「壘」) or a box, in all six languages and in English. The page source holds private-use code points (U+F525, U+F4C6, U+F4FD, U+F39E …) where V-MUI-A (to ~15:10) still drew real emoji (🔥 📆 📽 🎞 🧸 🥊), i.e. the leading 1 of U+1F525 etc. is lost. Titles are CMS text; cause (CMS data or the app's decoding) unknown. Evidence `OBS_ENU_shelf_emoji_pua.png`, every `…_P0143_<LANG>_header_crop.png` here. Not filed. Parked I-308.
 - **O-2 (P0184, THA; not in this segment's list)** The THA Terms link still breaks 「ข้อกำหนดในการใช้ / งาน」 exactly as the filed Result; the columns stay equal (312×3), so the fitter takes ใช้|งาน as an allowed Thai break. Privacy improved (「นโยบายความเป็น / ส่วนตัว」, between words). Whoever verifies P0184 should judge from `OBS_THA_footer_terms_split.png`.
 - **O-3 (pre-check watch item, NLD)** Send Feedback has no consent line under 「Verzenden」: `policy_area` is empty (47 px) on the AI-problemen and Algemeen tabs (`OBS_NLD_feedback_consent_blank.png`). Also NLD SF: contact placeholder 「Wat' je e-mailadres?」 (broken 「Wat is」) and 「Schermafbeeldingen Toevoegen (Afbeeldingen)」 title case. Not filed.
 - **O-4** RUS Christmas IAP page: the header 「Рождественская / акция」 runs into the ‹ back arrow (the 「Р」 sits on it), `OBS_RUS_christmas_title_back_arrow.png`. Christmas variant only. Not filed.
-- **O-5** Only 「Hulp nodig?」 dialogs on this account's failed tasks (P0155 Hold). Parked I-229.
+- **O-5** Only 「Hulp nodig?」 dialogs on this account's failed tasks (P0155 Hold). Parked I-309.
 - **O-6** An Xperia System Update page came up once over the app (15:24, DEU) and a heads-up notification once over the THA Home; Back/wait cleared them; 「UPDATE」 never tapped.
 - **O-7** Small wording points not in a bug: DEU tile 「Video Enhancer」 (English), NLD 「Video Verbeteren」, RUS 「ИИ-Проблемы」 title case, IND consent 「masukan info sistem」 missing a comma, THA refund heading wraps inside 「คืนเงิน」.
-- Route note: Generate on Free with credits ≥ price starts a generation (Selfie Shake ◆48 < 103); the IAP page came from the Launcher pill. Parked I-230 (with the date steps).
+- Route note: Generate on Free with credits ≥ price starts a generation (Selfie Shake ◆48 < 103); the IAP page came from the Launcher pill. Parked I-310 (with the date steps).
 
 ## State left
 System languages **en-US, th-TH** (read back: `persist.sys.locale` en-US, `system_locales` en-US,th-TH); date automatic
 (`auto_time` 1, 2026-12-16 15:50); PowerDirector in English on the Launcher (Stage, 「Try Pro 7 days for free」 = Free);
 103 credits (log `totalRemain=103`); Wi-Fi on. Nothing generated, bought or charged. Logcat capture stopped; no
-background command left. Knowledge parked: I-228 – I-230.
+background command left. Knowledge parked: I-308 – I-310.

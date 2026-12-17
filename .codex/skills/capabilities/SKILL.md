@@ -46,6 +46,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Bugs, verifies and reports | Draft eBugs from a run's failures and show them on a review page | `ebug-draft-generator` | `ebugs` |
 | Bugs, verifies and reports | Dedupe, format-check and file the reviewed eBugs on a TR | `ebug-tr-filer` | `ebugs` |
 | Bugs, verifies and reports | Verify a TR's bugs on its build and file the QA Report | `qa-report` | `qr` |
+| Bugs, verifies and reports | Compare completed runs for managers in a bilingual HTML report | `spec-agent-v2` (run comparison) | `run-comparison` |
 | Design, Figma, AT and pages | Design check: does the app match the Design, screen by screen | `figma` (conformance) | `design` |
 | Design, Figma, AT and pages | Full Design Figma data (geometry, styling, text, variables, arrows) | `figma` (source) | `figma-data` |
 | Design, Figma, AT and pages | Convert a finished table to an AT checklist (team sheet format) and pytest code | `at-conversion` | `at` |
@@ -116,6 +117,12 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - Makes: a batch folder under `<platform>/ebugs/` with drafts, the review page, and after filing the bug codes.
 - Say: "Draft the eBugs for the last run", then "file them" after the review.
 
+**Management comparison** (`spec-agent-v2`, `references/run-comparison.md`)
+- Bring: completed runs and the comparisons to make. The agent uses the Progress estimates and run evidence.
+  Supply plan fees for estimated costs and a testing budget for an annual scenario when available.
+- Output: local bilingual HTML with the conclusion, comparisons, methods and estimated impact. No phone or
+  account sign-in is needed to render a prepared draft. Sharing is a separate decision.
+
 **TR verify and QA Report** (`qa-report`)
 - Bring: the TR code; which phones to use if several are connected.
 - Access: the eCL token; the phone(s) with the TR's build (downloaded automatically).
@@ -150,7 +157,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   <platform> --ids` (one line each), `--grep <word>`, `--check` (validates), `inbox` (what is parked).
 - Say: "What do you know about <topic> on <product>?", "Show me the knowledge page.", "Process the knowledge inbox."
 
-**AT conversion** (`at-conversion`; Android, and iOS where the product has an iOS AT repo)
+**AT conversion** (`at-conversion`; any platform where the product names its AT repo)
 - Bring: the platform and the priorities to convert (P1, P2, P3 or a mix); the team's checklist sample if the
   platform's format reference has none; for a product or platform new to AT, the AT repo's checkout (it is read
   into the product's AT reference: `scripts/at-reference.ts`).
@@ -169,7 +176,8 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   token (`~/.ecl_token`).
 - Stays yours: connecting the connector; any notification, schedule or alert it could send.
 - Say: "Update the crash rates of <product> <platform>." The eBug report and the Released versions tab update
-  themselves every Monday at 08:00; "Say why the escaped bugs of <version> were missed." tags them.
+  themselves every Monday at 08:00; "Say why the escaped bugs of <version> were missed." tags them, and "<BugCode>
+  came from the forum and escaped <version>" adds what eCL does not show.
 
 **Starting, sharing and stopping the page servers** (`node scripts/pages.ts`)
 - **Start**: `node scripts/pages.ts` serves everything on `http://127.0.0.1:4386/` (the Dashboard; each table under
@@ -244,7 +252,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 
 **Disk and what stays local** (`scripts/runs-storage.ts`)
 - `node scripts/runs-storage.ts` measures the run folders; `logs` and `dedupe` are clean-ups that change no evidence
-  and do nothing without `--apply`, which is left to you. Run screenshots, logs, original spec files and app builds
+  that the agent applies itself when a run finishes (`--apply`). Run screenshots, logs, original spec files and app builds
   are never committed; older runs' media are moved to the Trash when a newer run finishes (you empty it).
 - Say: "How much disk do the runs use?"
 

@@ -13,7 +13,7 @@ full-screen 「AI Mini Drama」 intro page (✕ to close), which hid the Launche
 
 ## KF-005 Task timings
 - kind: fact · platform: android · use: run · tags: timing, upload, wait
-- source: Video Enhance Android run 2026-11-10-r1-full O-14, O-26, O-28; Video Enhance Android run 2026-11-18-r2-full O-15, O-19, O-22, O-29; Video Enhance Android run 2026-11-24-r3-full R3-g1, R3-g2, R3-h; Video Enhance Android run 2026-11-26-r4-full O-8, O-23, O-25; Video Enhance Android run 2026-12-01-r5-full O-10, O-18, O-21, O-24; TR261208-0047 verify on SM-A5360 Segment B (inbox I-111) · verified: 17.0.0 build 2612081 (2026-12-09)
+- source: Video Enhance Android run 2026-11-10-r1-full O-14, O-26, O-28; Video Enhance Android run 2026-11-18-r2-full O-15, O-19, O-22, O-29; Video Enhance Android run 2026-11-24-r3-full R3-g1, R3-g2, R3-h; Video Enhance Android run 2026-11-26-r4-full O-8, O-23, O-25; Video Enhance Android run 2026-12-01-r5-full O-10, O-18, O-21, O-24 · verified: 16.9.0 build 2611301 (2026-12-02)
 
 The ring sits at 「0%」 through a local transcode (38 s for 01:30 1080p) before the upload; a 01:30 1080p upload took
 9.5 min, a 3 s 720p one 1 s. From the Enhance tap to Done a 3.2 s clip took 66–151 s in Standard (4K the longest) and
@@ -25,8 +25,6 @@ transcode 43 s for 01:30 1080p, Professional Done 228–271 s (720p / 1080p) and
 Timeline upload 9 min 51–53 s with Done 2–2.5 min after it. The ring may read
 「100%」 while the upload still runs (once 16 s more): time the upload from logcat. Plan waits from these, not from the
 spec's seconds, and allow for slow-upload days.
-On 2612081 (SM-A5360, 17F_QA_Wifi_5G, 2026-12-09) the upload was fast: 4.4 MB 00:30 720p in 8.6 s, 0.13 MB 1-s clips under
-1 s. A Leave-during-upload row then needs Cancel › Leave within ~8 s of create session, or a bigger file.
 
 ## KF-006 Since 2611251 only Save Result writes the result
 - kind: fact · platform: android · use: run · tags: storage, save, result
@@ -55,7 +53,7 @@ not listed again. Whether a reinstall should bring them back is a PM question, n
 
 ## KF-010 A very long upload fails the task
 - kind: quirk · platform: android · use: run · tags: upload, failure, retry
-- source: Video Enhance Android run 2026-11-18-r2-full O-15, O-18, O-19; Video Enhance Android run 2026-11-24-r3-full O-6, O-7, O-8, O-13; Video Enhance Android run 2026-11-26-r4-full O-15, O-16, O-29; Video Enhance Android run 2026-12-01-r5-full O-12, O-23, O-24 (inbox I-043); TR261208-0047 verify on SM-A5360 Segment B (inbox I-113) · verified: 17.0.0 build 2612081 (2026-12-09)
+- source: Video Enhance Android run 2026-11-18-r2-full O-15, O-18, O-19; Video Enhance Android run 2026-11-24-r3-full O-6, O-7, O-8, O-13; Video Enhance Android run 2026-11-26-r4-full O-15, O-16, O-29; Video Enhance Android run 2026-12-01-r5-full O-12, O-23, O-24 (inbox I-043) · verified: 16.9.0 build 2611301 (2026-12-02)
 
 A 92.5 MB upload that took 26 min ended 「upload response code->400」, and a 22.8 MB one that took 70 min failed at the
 next call 「apply effect response code->401」 (likely an expired token). Such a task's card shows 「Retry」 or 「View
@@ -69,21 +67,18 @@ had run 52 min), and the left task keeps a 「Retry」 card with no length; a re
 「Leave」 (whose dialog says 「Leaving this page will cancel the process」) still let the upload run to its end, the
 「Keep Uploading」 task's create session (charge) logged 1 s after it, and the left task, charged and never applied,
 turned into an 「Error」 / 「View Details」 card within ~2 min (once 「Retry」 first). Use small sources when the upload is slow.
-On 2612081 「Leave」 during 「Video uploading...」 turns the card 「Error」 / 「View Details」 at once while the S3 upload runs on to
-response 200 ~15 s later, the task staying charged until the server refund (KF-003); Home during the upload makes it
-fail in the background (`SocketException: Broken pipe`), card 「Error」 / 「View Details」.
 
 ## KF-013 An upload over 1 minute is a bug
 - kind: decision · platform: both · use: analysis, run · tags: upload, timing, performance
-- source: user ruling 2026-11-19 (REQ-027); Video Enhance Android run 2026-11-24-r3-full O-6, O-13 (63–70 s for 1–2 MB, 23.5 min for 7.6 MB); Video Enhance Android run 2026-11-26-r4-full O-11, O-15, O-23, O-25, O-26; Video Enhance Android run 2026-12-01-r5-full O-14, O-18, O-21, O-24; TR261208-0047 verify on SM-A5360 Segment B (inbox I-111) · verified: 17.0.0 build 2612081 (2026-12-09)
+- source: user ruling 2026-11-19 (REQ-027); Video Enhance Android run 2026-11-24-r3-full O-6, O-13 (63–70 s for 1–2 MB, 23.5 min for 7.6 MB); Video Enhance Android run 2026-11-26-r4-full O-11, O-15, O-23, O-25, O-26; Video Enhance Android run 2026-12-01-r5-full O-14, O-18, O-21, O-24; TR261208-0047 verify Segment B, SM-A5360 (inbox I-111) · verified: 17.0.0 build 2612081 (2026-12-09)
 
 The 「Video uploading...」 leg (logcat 「Upload to S3: start」 → 「upload response code->200」) must finish within 1
 minute; anything longer is unacceptable and filed, whatever the file size or network. R2 measured 65 s for a 1.02 MB
 clip (41 uploads), 23 min for 7.6 MB and 70 min for 22.8 MB; 2611181 repeated 65 s for 1.02 MB twice. 2611251 (R4,
 17F_QA_Wifi_5G, no loss): 64–66 s for 1.0 MB (every upload), 9 min 51 s for 4.4 MB, 12 min 52 s for a 10 s 1080p clip,
-and 92.5 MB still at 82% after 52 min. 2611301 (R5, 17F-QAAPP-2.4G): 63–70 s for 0.47–1 MB, 9 min 51 s for 4.4 MB. KF-005's
-timings are what the build does, not what it should do.
-2612081 met it (4.4 MB in 8.6 s, KF-005).
+and 92.5 MB still at 82% after 52 min. 2611301 (R5, 17F-QAAPP-2.4G): 63–70 s for 0.47–1 MB, 9 min 51 s for 4.4 MB. 2612081 (SM-A5360,
+17F_QA_Wifi_5G) passes: 4.4 MB (30 s 720p) in 8.6 s, 0.13 MB in under 1 s, so a Leave-during-upload row must act
+within ~8 s of Create session or use a bigger file. KF-005's timings are what the build does, not what it should do.
 
 ## KF-014 Recent task's layout and ‹ depend on how it was opened
 - kind: fact · platform: android · use: run · tags: recent-task, navigation, back
@@ -96,3 +91,18 @@ panel came from the Launcher, to the editor when it came from a clip toolbar (ne
 「Enhance More」 › Enhance (2611231, not rechecked) it had ‹ and ⌂ and ‹ went to Add Media. On 2611231 the icon and
 auto-opened pages had only ⌂ and 「Create another one」. On 2611301 the auto-opened page also has 「Manage」 and the
 「…for 1 Year.」 hint; R5 saw ‹ (no ⌂) twice and ⌂ at top left once. A Recent task row records which way it came in.
+
+## KF-025 Leaving or Home during the upload on 2612081
+- kind: fact · platform: android · use: run, ebug · tags: upload, leave, home, error, refund
+- source: TR261208-0047 verify Segment B, SM-A5360 (inbox I-113) · verified: 17.0.0 build 2612081 (2026-12-09)
+
+Leave during 「Video uploading...」 turns the card 「Error」 / View Details at once, yet the S3 upload runs on and ends
+with response 200 ~15 s later; the 31 credits stay charged until the server refund (KF-003). Home during the upload:
+the background upload fails (SocketException Broken pipe) and the card is 「Error」 / View Details.
+
+## KF-026 Where a Wi-Fi loss falls decides the charge
+- kind: fact · platform: android · use: run, ebug · tags: offline, wifi, credits, error
+- source: TR261208-0047 verify Segment B, SM-A5360 (inbox I-114) · verified: 17.0.0 build 2612081 (2026-12-09)
+
+Wi-Fi off before Create session (2 s after Enhance, during the local conversion) ends in an 「Error」 / View Details card
+with no charge; Wi-Fi off at 「Upload to S3: start」 ends the same way but the charge stays until the server refund (KF-003).

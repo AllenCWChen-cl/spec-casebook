@@ -12,7 +12,7 @@ and overlap are still checked in these languages as in any other.
 
 ## KP-152 My Artwork dates stay in English
 - kind: fact · platform: android · use: run, ebug · tags: mui, my-artwork, date
-- source: Recent Task Model Info Android run 2026-11-30-mui O-2 (TC-048 – TC-052) · verified: 16.9.0 build 2611251 (2026-11-30)
+- source: Recent Task Model Info Android run 2026-11-30-mui O-2 (TC-048 – TC-052); TR261211-0046 verify S4, A53 (inbox I-218; ESP, DEU, NLD, THA, HIN, RUS) · verified: 17.0.0 build 2612111 (2026-12-14)
 
 My Artwork's tile date badge reads 「Nov 30」 in English in CHT, CHS, JPN, ESP and KOR while the rest of the tab is
 translated. Not in any table's string list yet; whether dates should be localized is for the user at review.
@@ -48,7 +48,7 @@ rows are dropped at the next draft (Cinematic Reel Recommendation TC-062 / TC-06
 Reel Creator's 「What is Reel Creator?」 sheet and its completion notice reuse the old Cinematic Reel keys
 cine_story_tutorial_title / cine_story_tutorial_content / cine_story_notify_description with new English; their 26
 translations are still the old Cinematic Reel texts (one photo to a cinematic video). Shared by every Reel Creator
-template family.
+template family. On 2612111 the sheet's title shows the 17.0 short name instead (KP-258); its body was not rechecked.
 
 ## KP-233 Reel Creator Home's section titles clip the bottom of the line
 - kind: risk · platform: android · use: run, ebug · tags: mui, reel-creator, home, clipping, screenshot
@@ -90,3 +90,13 @@ is translated). Check for a red asterisk in every MUI walk's feedback screenshot
 
 The leave dialog's No button reads ARA 「لا يوجد」 (there is none), TRK 「Medya yok」 (no media) and VIT 「Ko」 (shorthand);
 the strings are shared with other screens. Judged as translation doubts on the MUI review page.
+
+## KP-258 Reel Creator's in-app name is a 17.0 short-name string; AI Magic and shortcuts are CMS
+- kind: fact · platform: android · use: analysis, run, ebug · tags: mui, reel-creator, strings, cms, my-artwork
+- source: TR261211-0046 verify S4, S5, A53 (inbox I-217, I-219) · verified: 17.0.0 build 2612111 (2026-12-14)
+
+My Artwork's Reel Creator row, its Recent page title, the Recent delete dialog and the ? tutorial title use a 17.0 short
+name (ITA 「Creatore di Reel」, DEU 「Reel-Creator」, NLD 「Reelmaker」, RUS 「Создатель рилсов」, SV 「Reelskapare」, DA
+「Reelskaber」), not the cine_story keys (main_title_page_4, menu_cine_story, recent_task_delete_content_cine_story,
+cine_story_tutorial_title). AI Magic cards and Launcher shortcuts keep CMS names that differ from the APK strings (SV
+card 「Cinematic Reel-skapare」, shortcut 「Filmiska reels」; ITA 「Testo a immagine」; THA 「รูปภาพเป็นวิดีโอ」), KP-184.

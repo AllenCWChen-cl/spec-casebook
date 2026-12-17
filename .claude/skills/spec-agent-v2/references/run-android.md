@@ -21,6 +21,9 @@ settings, app language, Back / Home) · Logs · *Debug controls* and build downl
   stamps, and exit 75 with `BLOCKER (device): …` when the phone is unplugged, unauthorized or PIN-locked. Coordinates
   are **pixels** (the screenshot frame), not points. `els` prints `class | resource-id | text | content-desc | x,y,w,h |
   flags`; `id` takes a resource-id (short or `<pkg>:id/…`), `lbl` / `tapif` / `waitfor` match text or content-desc.
+  **Replay flows (2026-12-15).** Every press, typing and Back also records the page it was done on (the resource ids
+  on screen) in actions.jsonl; `page <ids>` in a flow checks it, and `do <flow> --from N` carries a stopped flow on
+  (`run.md` step 3, *Replay*).
   An app's accessibility ids may be content-descs with a prefix of their own (the product profile gives the form).
   Recipes go in `library/<product>/<feature>/android/recipes/`.
 - **Every action is recorded for the AT conversion (user, 2026-12-01).** Each press, gesture, text entry, wait and
@@ -51,6 +54,8 @@ settings, app language, Back / Home) · Logs · *Debug controls* and build downl
   own. Leave `--bottom` off only in the rows
   that test the scrolling itself, where tapping ↓ is a step of the case. The product profile names the features this
   applies to, the ↓ button's id and those rows' requirements.
+- **Volume at 0 (user, 2026-12-14; `run.md` step 1).** `adb -s <serial> shell cmd media_session volume --stream 3
+  --set 0` before the first test action; a row that must hear sound sets the lowest audible level (`--set 1`), then 0.
 - **One Appium server (user, 2026-11-12).** `start` / `restart` start the shared Android server (port 4724) only when
   no server exists on that port, detached so it outlives the segment, on macOS and Windows (`lib/appium-server.ts`:
   a busy server is waited for, a held port is never given a second server, a lock stops two segments starting it at

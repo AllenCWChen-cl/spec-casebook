@@ -6,7 +6,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkCrash, crashView, saveCrash } from '../lib/crash.ts';
-import { qualityView, refreshQuality, suggestTable } from '../lib/quality.ts';
+import { hotfixBase, markHotfixes, qualityView, refreshQuality, suggestTable } from '../lib/quality.ts';
 import { forecastAt, groupOf, importWeekly, isOlderVersion, knownBugs, knownFigures, nextRelease, projectOf, refreshKnownBugs, versionOf, weekDue, weekOf } from '../lib/known-bugs.ts';
 
 const now = new Date('2026-12-10T04:00:00Z');
@@ -166,4 +166,26 @@ test('released versions: before and after GM, DRE, shares, the KPI light, and th
   assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s12')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['red', false, false, 'none', false]);
   // open on a Monday = filed by then and not yet closed
   assert.deepEqual(v.trend.slice(-2), [{ monday: '2026-11-30', open: 3, s12: 2 }, { monday: '2026-12-07', open: 4, s12: 3 }]);
+});
+
+test('released versions: what escaped by where it came from, and where each critical fix went (2026-12-16)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'quality-'));
+  const row = (BugCode: string, ShortDescription: string, CreateTime: string, over: object = {}) => ({ BugCode, Status: 'Close', ProductName: 'PowerDirector Mobile for Android', ShortDescription, EbugSeverity: 2, CreateTime: `${CreateTime}T10:00:00`, CloseTime: '2026-12-09T10:00:00', TemplateName: 'Generic v16.8', Creator: 'QA_ONE', ...over });
+  const rows = [
+    // a VIP user's report, titled with the version being tested: it escaped the release that was out; fixed by a hotfix
+    row('V1', 'PDR-A 16.9.0 - [VVIP] V1', '2026-11-10', { EbugSeverity: 1, CloseToBuild: '16.8.2.2611201' }),
+    // customer service filing in the version's project: escaped, fixed in a later Kanban version
+    row('C2', '_CS: PDRA export fails CS0001', '2026-11-08', { CloseToBuild: '16.9.0.2611251' }),
+    // QA after the GM day: one fixed in a build of the same version (it did not escape), one still open
+    row('Q1', 'PDR-A 16.8.0 - Q1', '2026-11-07', { CloseToBuild: '16.8.0.2611071' }), row('Q2', 'PDR-A 16.8.0 - Q2', '2026-11-08', { Status: 'Assigned', CloseTime: null })];
+  await refreshQuality('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], today: '2026-12-11', dir });
+  const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-11T04:00:00Z') });
+  const r = v.rows.find(x => x.version === '16.8.0')!;
+  assert.deepEqual([r.before, r.escaped, r.cs, r.vip, r.forum, r.after, r.escapes_s12], [1, 3, 1, 1, 0, 1, 3]);
+  assert.deepEqual([r.crit_customer, r.crit_hotfix, r.crit_later, r.crit_open, r.crit_unsaid], [2, 1, 1, 0, 0]);
+  assert.deepEqual(r.escapes.map(e => [e.code, e.source, e.fix, e.fix_version]), [['V1', 'vip', 'hotfix', '16.8.2'], ['C2', 'cs', 'later', '16.9.0'], ['Q2', 'qa', 'open', '']]);
+  // a version off the Kanban is a hotfix of the Kanban version before it; one on it, or older than all of it, is not
+  const rels = [{ version: '16.8.0' }, { version: '16.8.1' }, { version: '16.9.0' }];
+  assert.deepEqual(['16.8.2', '16.8.1', '16.7.9', 'beta'].map(x => hotfixBase(x, rels)), ['16.8.1', '', '', '']);
+  assert.deepEqual(markHotfixes('pdr', 'android', { rows: [{ version: '16.8.2' }, { version: '16.8.1' }] }).rows, [{ version: '16.8.2', hotfix_of: '16.8.1' }, { version: '16.8.1' }]);
 });

@@ -1,6 +1,6 @@
 # Reel Creator — Opus5.5 templates (Android) — eBug drafts, round R4, PDR-A 17.0.0 build 2612101
 
-**Source:** pdr-spec-agent-v2 run `library/pdr/reel-creator-opus/android/runs/2026-12-15-r4-full/` — round R4 (fourth full run of the approved v1 table, MUI aside: 112 rows, REQ-024), 2026-12-15 11:30 → 18:43 (UTC+8) on Sony Xperia 10 III (XQ-BT52) / adb HQ61563393, Android 12, build 17.0.0 (2612101, TR261210-0057, fresh install), Stage server, account acda.test7 (Google sign-in; Free; credits 87 at the end). Tally: see `runs/2026-12-15-r4-full/report.md`.
+**Source:** pdr-spec-agent-v2 run `library/pdr/reel-creator-opus/android/runs/2026-12-15-r4-full/` — round R4 (fourth full run of the approved v1 table, MUI aside: 112 rows, REQ-040), 2026-12-15 11:30 → 18:43 (UTC+8) on Sony Xperia 10 III (XQ-BT52) / adb HQ61563393, Android 12, build 17.0.0 (2612101, TR261210-0057, fresh install), Stage server, account acda.test7 (Google sign-in; Free; credits 87 at the end). Tally: see `runs/2026-12-15-r4-full/report.md`.
 
 **Status:** drafts only, nothing filed. Filing waits for the reviewer's decisions, the account and the TR (TR261210-0057, build 2612101: confirm before filing).
 

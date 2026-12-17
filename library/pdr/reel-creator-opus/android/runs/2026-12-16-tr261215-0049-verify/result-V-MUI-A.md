@@ -141,4 +141,4 @@ Side effects: none seen (longest: FRA 「Rétrospective de fin d'année 📆」 
 ## State left
 System languages **en-US, th-TH** (read back: `persist.sys.locale` en-US, `system_locales` en-US,th-TH); date automatic again;
 PowerDirector in English on the Launcher (Stage, 「Try Pro 7 days for free」 pill = Free); account Free, 103 credits; Wi-Fi on.
-One Shot Flow preview page left (picks cleared on leaving); nothing generated, bought or charged in this segment. Knowledge parked: I-223 – I-227.
+One Shot Flow preview page left (picks cleared on leaving); nothing generated, bought or charged in this segment. Knowledge parked: I-303 – I-307.

@@ -131,14 +131,14 @@ Side effects: none seen (longest: SVE 「Årssammanfattning」, PLK 「Podsumowa
 
 ## Other observations
 - **O-1** Shelf-title emoji still draw as CJK glyphs (灑 嗰 醶 笠 壘) or a box in all five languages (private-use code points, as B O-1 / C O-1). Not filed.
-- **O-2** Failed tasks on this account open only the Need-help dialog in DAN and NOR (「Brug for hjælp?」, 「Trenger du hjelp?」), as in B (I-229); the try-different-content dialog needs a moderation-rejected task. P0164/P0165 Hold.
+- **O-2** Failed tasks on this account open only the Need-help dialog in DAN and NOR (「Brug for hjælp?」, 「Trenger du hjelp?」), as in B (I-309); the try-different-content dialog needs a moderation-rejected task. P0164/P0165 Hold.
 - **O-3 (UKR, Christmas page)** The trial button reads 「Отримайте 7-денний безкоштовний пробний」: the text is 「…пробний період」 in the page source (`continueBtn_text`, 940×78 px) but only the first line shows, top-aligned in the button; 「період」 is cut. Regular page 「Продовжити」 fine. Shared IAP page (christmas-new-year-sale), not in a bug of this TR; dedupe before any filing. `OBS_V-MUI-D_UKR_christmas_cta_crop.png`, `17.0.0.2612151_DRA262612P0180-christmas_UKR_pro_page.png/.xml`.
 - **O-4** Wording not in a bug: PLK SF labels Title Case 「Dane Kontaktowe」, 「Nazwa Funkcji AI」, 「Załącz Zrzuty Ekranu (Obrazy)」 and the trial button 「Uzyskaj 7-dniowy Bezpłatny Okres Próbny」, PLK Christmas tag 「Oferta Specjalna」, footer 「Polityka Prywatności」; DAN Christmas title 「Julens Særtilbud」; NOR Christmas title 「Jule- tilbud」 (hyphen then a line break, reads as a broken compound 「Juletilbud」); UKR SF tab 「AI Проблеми」, field 3 「Яку підказку…」 vs its hint 「точний запит」; NOR tile 「Uten vannmerke」 vs subtitle 「Ingen vannmerke」, UKR tile 「водяного знака」 vs subtitle 「знаку」; SVE/NOR subtitle 「50 %」 vs badge 「59%」 on the same page. The 「?」 sheet illustration labels 「Shot 1/2/3」 are English (image asset).
 - **O-5** Xperia system update heads-up notifications came over the app three times (SVE, DAN regular page captures, NOR Home); none tapped, they cleared on their own.
-- **O-6** Helper notes: `sys-lang.py add` cannot type non-ASCII names (「Norwegian Bokmål」) and Polish has no region list; `restore` run while Ukrainian was still the UI language stopped at the More options / Remove menu and left the five languages in the list; a second `restore` from English finished it. Parked I-238 (and I-236 for the adb date change, I-237 for the UKR Launcher / DAN-NOR template names).
+- **O-6** Helper notes: `sys-lang.py add` cannot type non-ASCII names (「Norwegian Bokmål」) and Polish has no region list; `restore` run while Ukrainian was still the UI language stopped at the More options / Remove menu and left the five languages in the list; a second `restore` from English finished it. Parked I-318 (and I-316 for the adb date change, I-317 for the UKR Launcher / DAN-NOR template names).
 
 ## State left
 System languages **en-US, th-TH** (read back: `persist.sys.locale` en-US, `system_locales` en-US,th-TH); date automatic
 (`auto_time` 1, `date` 2026-12-16 17:02); PowerDirector in English on the Launcher (Stage, 「Try Pro 7 days for free」 = Free);
 103 credits (`totalRemain=103`); Wi-Fi on. Nothing generated, bought, claimed or charged. Logcat capture stopped
-(`pull-logs V-MUI-D --end`, `logcat status` = not running); no background command left. Knowledge parked: I-236 – I-238.
+(`pull-logs V-MUI-D --end`, `logcat status` = not running); no background command left. Knowledge parked: I-316 – I-318.
