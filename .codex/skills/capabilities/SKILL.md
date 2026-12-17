@@ -193,7 +193,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   10 minutes for a running feature and every hour for everything; the originals and logs at each checkpoint and
   wrap-up. To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
   --hub` (this checkout's pages and the hub's in one start) or `node scripts/hub.ts serve`; `hub.ts autostart on`
-  starts it at login. Stays yours: which computer is the hub, turning on Remote Login, starting it, adding each
+  starts it at login. `node scripts/capabilities.ts hub` says whether this computer is ready for it. Stays yours: which computer is the hub, turning on Remote Login, starting it, adding each
   computer's SSH key, the passcode.
 - **It looks after itself**: a table's pages start on the first visit and stop after 10 idle minutes (`--idle
   <minutes>`); a change to a script or to the library reaches open pages without a restart (only a change to
@@ -271,7 +271,8 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 
 **Setting up this computer** (`scripts/capabilities.ts`, README › Setup)
 - `node scripts/capabilities.ts` says, per capability, Ready or what is missing and the fix (Node, npm packages,
-  Python, the eCL token, the Figma and Atlassian servers, each phone's tools, AT credentials).
+  Python, the eCL token, the Figma and Atlassian servers, each phone's tools, AT credentials, and for the hub:
+  whether one is named, whether this computer can send to it or hosts it, whether its pages answer).
   Sign-ins and tokens are yours to do; the agent walks you through each and never prints a token.
 - Say: "Is this computer ready for Android runs?"
 
