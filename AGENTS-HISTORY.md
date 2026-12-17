@@ -673,7 +673,9 @@ belongs to no skill.
   (the agent's choice: nobody has seen them pass). **Changed 2026-12-17:** the ruled cases left Pass + Fail + Blocked
   short of Cases (Reel Creator AI Transition 74 + 24 + 7 = 105 of 108, Christmas & New Year Sales 197 of 203), and the
   user ruled "NAB should be pass, postpone and won't fix are fail": NAB, Cancelled, CreatorClose, Not reproducible and
-  the eBug review's not-a-bug rulings count as Pass; Won't fix, Postpone and External issue keep the case Fail.
+  the eBug review's not-a-bug rulings count as Pass; Won't fix, Postpone and External issue keep the case Fail. Asked about the other statuses eCL uses (37 in 2026), the
+  user ruled: NewFeature stays Fail, ProposeNAB stays Fail until eCL says NAB, Cancelled / CreatorClose and
+  NotReproducible (a failure recorded before the close) count as Pass.
   Later the same day: "why are there still 'fail' cases that are not filed?", "I thought that I have asked for all
   failed cases to be linked to a bug?" They were: the reader knew two of the six ways the batches name a case's eBug
   (440 of 754 failed cases tied to an eBug, 626 once it read them all). A fix settles only a failure recorded before

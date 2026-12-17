@@ -7,6 +7,9 @@
 //     「NAB should be pass」; until then out of Fail and counted apart)
 //   - any linked eBug Won't fix, Postpone or External issue (the problem stays in the app: 「postpone and won't fix are
 //     fail」, user 2026-12-17), still open, not read yet, or no eBug linked    → still Fail
+// The rest of eCL's statuses (37 in 2026, read 2026-12-17), confirmed by the user the same day: NewFeature, ProposeNAB,
+// every Propose… / QA Propose…, RDResolved, BuildResolved, TRCreated, NeedMoreInfo and the other working states keep the
+// case Fail (ProposeNAB until eCL says NAB); Cancelled, CreatorClose and NotReproducible count as Pass as above.
 // Only a Fail is settled this way. A Blocked case stays Blocked: nobody has seen it pass.
 // Rulings made on the eBug review page count the same way (user, 2026-12-16), read from the batch that holds them:
 //   - a draft entry's disposition 「已修正（重驗）」 (fixed and verified again before filing) → `fixed`, for a failure
