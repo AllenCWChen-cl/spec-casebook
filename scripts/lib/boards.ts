@@ -115,7 +115,8 @@ export function waiting(feature: string, platform: string, draft?: string) {
 // The app version a table was last tested on (user, 2026-11-25: the dashboard groups features by version, 16.9.0, not by
 // build or TR): the highest version its runs name (run-state.md, "16.9.0 (2611231)" or "20.19.0.v2026…") or, for runs
 // that name only a TR, that TR's line (lib/tr-info.ts). Three parts only; the build is left out on purpose.
-const BUILD = /\b(\d+\.\d+\.\d+)(?:\s*\(\d{5,}\)|\.v?\d{5,})/g;
+// a run plan may name the TR beside the build, 「17.0.0 (2612151, TR261215-0049)」 (2026-12-15 on): the build still counts
+const BUILD = /\b(\d+\.\d+\.\d+)(?:\s*\(\d{5,}[,)]|\.v?\d{5,})/g;
 const verKey = (v: string) => v.split('.').map(n => n.padStart(6, '0')).join('.');
 export function testedVersion(feature: string, platform: string): string {
   const dir = join(tableDir(feature, platform), 'runs'), found: string[] = [];
@@ -156,15 +157,17 @@ export function releases(product: string): { platform: string; version: string; 
 const NOT_FULL = /design|mui|recheck|verify|check/i;
 export function lastTested(feature: string, platform: string): { date: string; build: string } | null {
   const dir = join(tableDir(feature, platform), 'runs');
-  let dated: { date: string; build: string } | null = null;   // the newest full run, when none names a build
+  // the date is always the newest full run's (user, 2026-12-17: R4 and R5 named the build as 「(2612151, TR…)」, which
+  // was not read, so the Dashboard showed R3's date); the build is the newest one a full run names
+  let date = '';
   for (const n of names(dir).reverse()) {
     if (n.startsWith('_') || NOT_FULL.test(n) || !existsSync(join(dir, n, 'results.csv'))) continue;
-    dated ??= { date: n.match(/^\d{4}-\d\d-\d\d/)?.[0] ?? '', build: '' };
+    date ||= n.match(/^\d{4}-\d\d-\d\d/)?.[0] ?? '';
     const file = join(dir, n, 'run-state.md');
-    const build = byFile(file, () => readFileSync(file, 'utf8').match(/\b(\d+\.\d+\.\d+)(?:\s*\((\d{5,})\)|\.(v?\d{5,}))/), 'build:') ?? null;
-    if (build) return { date: n.match(/^\d{4}-\d\d-\d\d/)?.[0] ?? '', build: `${build[1]} (${build[2] ?? build[3]})` };
+    const build = byFile(file, () => readFileSync(file, 'utf8').match(/\b(\d+\.\d+\.\d+)(?:\s*\((\d{5,})[,)]|\.(v?\d{5,}))/), 'build:') ?? null;
+    if (build) return { date, build: `${build[1]} (${build[2] ?? build[3]})` };
   }
-  return dated?.date ? dated : null;
+  return date ? { date, build: '' } : null;
 }
 
 /** The approved table's rows without its MUI section, and the MUI rows beside them (cases.csv, read once per change). */
@@ -290,7 +293,8 @@ export function designStatus(feature: string, platform: string) {
  *  leaves the earlier one standing; a case removed from the table since is left out. Ties go to the later run folder.
  *  Results opens the same view as its 「Latest results」 run (results-page.ts).
  *  A Fail whose eBugs are all finished in eCL is counted by what eCL says (user, 2026-12-16; lib/closed-bugs.ts): all
- *  Close → Pass (`fixed` of the passes), ruled out (NAB, Won't fix…) → out of Fail and counted apart (`ruled`). */
+ *  Close → Pass (`fixed` of the passes); ruled not a bug (NAB…) → Pass too (`ruled` of the passes; user, 2026-12-17);
+ *  Won't fix, Postpone → still Fail. */
 export function latestTally(feature: string, platform: string): { pass: number; fail: number; blocked: number; other: number; fixed: number; ruled: number } | null {
   const csv = join(tableDir(feature, platform), 'cases.csv'), dir = join(tableDir(feature, platform), 'runs');
   const ids = new Set(byFile(csv, () => readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID && r.Section !== 'MUI').map(r => r.ID), 'ids:') ?? []);
@@ -306,7 +310,7 @@ export function latestTally(feature: string, platform: string): { pass: number; 
   let pass = 0, fail = 0, blocked = 0, fixed = 0, ruled = 0;
   for (const [id, x] of best) {
     if (/^pass/i.test(x.result)) pass++; else if (/^block/i.test(x.result)) blocked++;
-    else if (/^fail/i.test(x.result)) { const s = settled(id, x.at); if (s?.state === 'fixed') { pass++; fixed++; } else if (s) ruled++; else fail++; }
+    else if (/^fail/i.test(x.result)) { const s = settled(id, x.at); if (s?.state === 'fixed') { pass++; fixed++; } else if (s) { pass++; ruled++; } else fail++; }
   }
   return { pass, fail, blocked, other: best.size - pass - fail - blocked, fixed, ruled };
 }

@@ -40,9 +40,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   filled in (project and title tags, 「Close to build」), the rest is set on the page (source, fix, a bug added by its
   code), kept in git; a bug's menus sit under its title, never in a wide table's last columns. A version that is not
   on the Kanban is marked 「Hotfix」 on the Crash page too (`scripts/PAGES.md`, `lib/quality.ts`).
-- **A Fail follows its eBugs (2026-12-16).** On the Dashboard, To do and Results › Latest results a failed case whose
-  linked eBugs are all Close in eCL counts as Pass, one whose eBugs were ruled out (NAB, Won't fix…) leaves Fail and is
-  counted apart; an open, unread or missing eBug keeps it Fail, so does a failure recorded after the bug was closed as fixed; a case's
+- **A Fail follows its eBugs (2026-12-16; NAB as Pass 2026-12-17).** On the Dashboard, To do and Results › Latest results a failed case whose
+  linked eBugs are all Close in eCL counts as Pass, so does one ruled not a bug (NAB, Cancelled…); Won't fix, Postpone
+  and External issue keep it Fail; an open, unread or missing eBug keeps it Fail, so does a failure recorded after the bug was closed as fixed; a case's
   eBugs are read from every form the batches use, and the eBug review's rulings (fixed and verified again, ruled not
   to file, question determined) count like a closed eBug; Blocked stays Blocked, results.csv is never changed
   (`scripts/PAGES.md` › *Dashboard versions and results*, `lib/closed-bugs.ts`).

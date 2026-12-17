@@ -142,7 +142,8 @@ function buildData(link: (abs: string) => string) {
 // the view behind the Dashboard's Pass, Fail and Blocked (lib/boards.ts latestTally). A record with no result or 「Not
 // run」 leaves the earlier one standing; each case keeps the run it came from (`from`).
 // A Fail whose eBugs are all finished in eCL is shown by what eCL says (user, 2026-12-16; lib/closed-bugs.ts), as the
-// Dashboard counts it: all Close → Pass, ruled out → 「Ruled」 (shown as Not a bug); `closed` keeps what was recorded
+// Dashboard counts it: all Close → Pass, ruled not a bug (NAB…) → Pass (user, 2026-12-17; Won't fix and Postpone stay
+// Fail, lib/closed-bugs.ts); `closed` keeps what was recorded
 // and the eBugs' statuses. A run's own view always shows what the run recorded.
 export const LATEST = 'latest';
 function latestOf(runs: any[], cases: Record<string, string>[]) {
@@ -154,7 +155,7 @@ function latestOf(runs: any[], cases: Record<string, string>[]) {
   }
   if (!best.size) return null;
   const settled = settledBy(feature, platform);
-  for (const [id, c] of best) { const s = /^fail/i.test(c.result) && settled(id, Date.parse(c.at) || 0); if (s) best.set(id, { ...c, result: s.state === 'fixed' ? 'Pass' : 'Ruled', closed: { was: c.result, ...s } }); }
+  for (const [id, c] of best) { const s = /^fail/i.test(c.result) && settled(id, Date.parse(c.at) || 0); if (s) best.set(id, { ...c, result: 'Pass', closed: { was: c.result, ...s } }); }
   const list = [...best.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const times = list.map(c => Date.parse(c.at)).filter(Boolean);
   return { id: LATEST, all: true, phase: '', build: '', report: false, first: times.length ? new Date(Math.min(...times)).toISOString() : '', last: times.length ? new Date(Math.max(...times)).toISOString() : '',

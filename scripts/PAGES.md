@@ -317,8 +317,10 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   eBugs」 lowered the open eBugs but left the Fail count, so a version read as few bugs with many failures. A case whose
   newest result is Fail and whose linked eBugs are all finished in eCL is counted by what eCL says, on the Dashboard,
   in To do and on Results › Latest results alike, without touching results.csv: all Close (fix verified) → Pass; all
-  finished with one ruled out (NAB, Won't fix, Cancelled, Not reproducible…) → out of Fail, counted apart (Results:
-  「Not a bug」; the Dashboard says how many on the Pass and Fail figures' hover). Still Fail: an eBug open or not read,
+  finished with one ruled not a bug (NAB, Cancelled, CreatorClose, Not reproducible, or the eBug review's ruling) →
+  Pass too, and a finished eBug that leaves the problem in the app (Won't fix, Postpone, External issue) keeps the case
+  Fail (user, 2026-12-17: 「NAB should be pass, postpone and won't fix are fail」; until then ruled cases were counted
+  apart and Pass + Fail + Blocked fell short of Cases); the Pass figure's hover says how many. Still Fail: an eBug open or not read,
   no eBug linked, or a failure recorded after eCL closed the bug as fixed or not reproducible (its CloseTime, kept
   with the status: the bug came back, or it is another problem; a ruling stands whenever it was made). The links are
   every way the batches name a case's eBug (user, same day: 「I thought that I have asked for all failed cases to be
@@ -327,7 +329,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   a draft's summary-table row, and dedupe.txt's three forms. **The eBug review's rulings count too (user, same
   day):** an entry's disposition 「已修正（重驗）」 → Pass (for a failure recorded no later than that batch's day);
   「不開單（使用者 / 審核者裁示…）」, 「撤回」, a WITHDRAWN entry, or a summary-table row that says the question was
-  determined or 「not a defect / not an eBug」 → out of Fail, counted apart; an entry on hold, or drafted with no eBug
+  determined or 「not a defect / not an eBug」 → Pass, like NAB (user, 2026-12-17); an entry on hold, or drafted with no eBug
   and no ruling, keeps its cases Fail (these are the real 「Fail with no eBug」). Blocked stays Blocked: nobody has seen it pass. A
   run's own view on Results always shows what the run recorded. 「Refresh eBugs」 reads the existing tickets the cases
   are linked to as well as the ones the tables filed (`lib/closed-bugs.ts`). Versions follow the roadmap's GM dates: the next version before

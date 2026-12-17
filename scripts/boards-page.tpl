@@ -34,7 +34,7 @@
             it; 「Next 2 GMs」… (ver=next2) the next 2… roadmap versions, 「All versions」 (ver=all) every one. Each
             product and platform is its own: only its own roadmap rows and release.json entries count.
    Results  Pass, Fail and Blocked count each case at its newest result from any run (Results › Latest results); a Fail
-            whose eBugs are all closed in eCL counts as Pass, one whose eBugs were ruled out leaves Fail (lib/closed-bugs.ts).
+            whose eBugs are all closed or ruled not a bug (NAB) counts as Pass; Won't fix / Postpone stay Fail (lib/closed-bugs.ts).
    Empty    a figure that never had a value is 「–」, one that had a value and is now none is 0 (no run yet –, no failure
             in a run 0; no eBug ever filed –, all closed 0 / N; no question ever asked –, all settled 0).
    Type     DM Sans 14px, figures 14px tabular; headings 700 with -0.035em tracking; names 600; column heads 12px
@@ -542,11 +542,13 @@ function tableLine(f, p, s) {
   // Pass, Fail, Blocked (user, 2026-11-27): each case at its newest result from any run, not the last run alone; each count
   // opens Results' 「Latest results」 filtered to that result
   // a Fail whose eBugs are all finished in eCL is counted by what eCL says (user, 2026-12-16; lib/closed-bugs.ts): all
-  // Close → Pass, ruled out (NAB, Won't fix…) → out of Fail, counted apart; the eBug review's own rulings count the
-  // same way; the figures say how many on hover
+  // Close → Pass, ruled not a bug (NAB…) → Pass too, Won't fix or Postpone → still Fail (user, 2026-12-17); the eBug
+  // review's own rulings count the same way; Pass says how many on hover
   const newest = tx('Cases at their newest result from any run', '各案例在所有執行中的最新結果');
-  const tip = { Pass: r?.fixed ? tx(`${newest}; ${r.fixed} of them failed and were fixed since (eBug closed in eCL, or fixed and verified again at the eBug review), not re-run`, `${newest}；其中 ${r.fixed} 個原為失敗，之後已修正（eBug 在 eCL 已關閉，或 eBug 審核時已修正並重驗），尚未重新執行`) : newest,
-    Fail: r?.ruled ? tx(`${newest}; ${r.ruled} more failed and were ruled not a bug (NAB, Won't fix or Cancelled in eCL, or a ruling at the eBug review) and are counted apart`, `${newest}；另有 ${r.ruled} 個失敗已判定非 bug（eCL 的 NAB、Won't fix、Cancelled，或 eBug 審核時的裁示），另外計算`) : newest };
+  const fixedT = r?.fixed ? tx(`${r.fixed} failed and were fixed since (eBug closed in eCL, or fixed and verified again at the eBug review)`, `${r.fixed} 個原為失敗，之後已修正（eBug 在 eCL 已關閉，或 eBug 審核時已修正並重驗）`) : '';
+  const nabT = r?.ruled ? tx(`${r.ruled} failed and were ruled not a bug (NAB or Cancelled in eCL, or a ruling at the eBug review)`, `${r.ruled} 個原為失敗，之後判定非 bug（eCL 的 NAB、Cancelled，或 eBug 審核時的裁示）`) : '';
+  const tip = { Pass: fixedT || nabT ? tx(`${newest}; of them ${[fixedT, nabT].filter(Boolean).join(', ')}, not re-run`, `${newest}；其中 ${[fixedT, nabT].filter(Boolean).join('，')}，尚未重新執行`) : newest,
+    Fail: tx(`${newest}; a failure whose eBug is Won't fix or Postpone stays Fail`, `${newest}；eBug 為 Won't fix 或 Postpone 的失敗仍算失敗`) };
   const res = (n, k, cls) => r ? `<a${cls && n ? ` class="${cls}"` : ''} href="${root}/results/?run=latest&res=${k}" title="${cbEsc(tip[k] ?? newest)}">${n}</a>` : dash;
   const bugs = bugPair(B.fn, `${root}/results/?bugs=1`, tx('eBugs (functional and UX)', '功能與 UX eBug')) || dash;
   const wait = (w.questions ?? 0) + (w.answers ?? 0) + (w.notes ?? 0);

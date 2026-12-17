@@ -670,7 +670,10 @@ belongs to no skill.
   appearance that there's little bugs with a lot of failures" (Christmas & New Year Sales Android showed Fail 88 beside
   eBugs 2 / 13). Asked how to count a failed case whose eBugs are all closed, the user chose: Close counts as Pass;
   NAB, Won't fix, Cancelled and Not reproducible leave Fail and are counted apart. Blocked cases were left as Blocked
-  (the agent's choice: nobody has seen them pass).
+  (the agent's choice: nobody has seen them pass). **Changed 2026-12-17:** the ruled cases left Pass + Fail + Blocked
+  short of Cases (Reel Creator AI Transition 74 + 24 + 7 = 105 of 108, Christmas & New Year Sales 197 of 203), and the
+  user ruled "NAB should be pass, postpone and won't fix are fail": NAB, Cancelled, CreatorClose, Not reproducible and
+  the eBug review's not-a-bug rulings count as Pass; Won't fix, Postpone and External issue keep the case Fail.
   Later the same day: "why are there still 'fail' cases that are not filed?", "I thought that I have asked for all
   failed cases to be linked to a bug?" They were: the reader knew two of the six ways the batches name a case's eBug
   (440 of 754 failed cases tied to an eBug, 626 once it read them all). A fix settles only a failure recorded before

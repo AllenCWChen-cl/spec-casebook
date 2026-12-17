@@ -2,14 +2,16 @@
 // the Fail count, so a version read as few bugs with many failures). The Dashboard's Pass / Fail and Results › Latest
 // results count such a case by what eCL says, without touching its record in results.csv:
 //   - every linked eBug is Close (the fix was verified)                       → `fixed`: counted as Pass
-//   - every linked eBug is finished and at least one was ruled out (NAB, Won't fix, Cancelled, Not reproducible…)
-//                                                                              → `ruled`: out of Fail, counted apart
-//   - any linked eBug still open, not read yet, or no eBug linked              → still Fail
+//   - every linked eBug is finished and at least one was ruled not a bug (NAB, Cancelled, CreatorClose, Not
+//     reproducible), the rest Close                                            → `ruled`: counted as Pass (user, 2026-12-17:
+//     「NAB should be pass」; until then out of Fail and counted apart)
+//   - any linked eBug Won't fix, Postpone or External issue (the problem stays in the app: 「postpone and won't fix are
+//     fail」, user 2026-12-17), still open, not read yet, or no eBug linked    → still Fail
 // Only a Fail is settled this way. A Blocked case stays Blocked: nobody has seen it pass.
 // Rulings made on the eBug review page count the same way (user, 2026-12-16), read from the batch that holds them:
 //   - a draft entry's disposition 「已修正（重驗）」 (fixed and verified again before filing) → `fixed`, for a failure
 //     recorded no later than the batch's day
-//   - 「不開單（使用者裁示：…）」, 「不開單（user …: not a bug）」, 「撤回」 or a WITHDRAWN entry → `ruled`
+//   - 「不開單（使用者裁示：…）」, 「不開單（user …: not a bug）」, 「撤回」 or a WITHDRAWN entry → `ruled` (Pass, like NAB)
 //   - a draft summary-table row that says the question was determined, or 「not a defect」 / 「not an eBug」 /
 //     「nothing to file」 → `ruled`
 // An entry on hold, or drafted with no eBug and no ruling, is waiting: its cases stay Fail whatever else names them.
@@ -151,7 +153,9 @@ export function bugsOf(feature: string, platform: string): (id: string) => strin
 }
 
 // a ruling stands whenever it was made; a fix or 「not reproducible」 only settles a failure recorded before it
-const RULED = ['nab', "won't fix", 'wont fix', 'cancelled', 'canceled', 'creatorclose', 'external issue'];
+const RULED = ['nab', 'cancelled', 'canceled', 'creatorclose'];
+// finished in eCL, but the problem stays in the app: the case stays Fail (user, 2026-12-17)
+const STAYS_FAIL = ["won't fix", 'wont fix', 'external issue', 'postpone', 'postponed'];
 /** For one table: is a Fail record settled by its eBugs and the review's rulings? `at`: when the record was made (its Recorded At, ms). */
 export function settledBy(feature: string, platform: string): (id: string, at: number) => Settled | null {
   const t = tableLinks(feature, platform), of = bugsOf(feature, platform);
@@ -162,6 +166,7 @@ export function settledBy(feature: string, platform: string): (id: string, at: n
     const codes = of(id), said = (t.rulings.get(id) ?? []).filter(r => !(r.state === 'fixed' && r.day < day));
     if (!codes.length && !said.length) return null;
     const bugs = codes.map(code => { const now = bugStatus(code); return { code, status: now?.status ?? t.filed.get(code) ?? '', closed: now?.closed ?? 0 }; });
+    if (bugs.some(b => STAYS_FAIL.includes(b.status.trim().toLowerCase()))) return null;
     if (bugs.some(b => !b.status || isOpenStatus(b.status) || (!RULED.includes(b.status.trim().toLowerCase()) && !(b.closed > at)))) return null;
     if (said.some(r => r.state === 'waiting')) return null;
     return { state: bugs.every(b => isFixedStatus(b.status)) && said.every(r => r.state === 'fixed') ? 'fixed' : 'ruled', bugs: bugs.map(({ code, status }) => ({ code, status })), rulings: said.map(({ entry, text }) => ({ entry, text })) };
