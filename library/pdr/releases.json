@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PDRM Roadmap",
- "read": "2026-12-11",
+ "read": "2026-12-16",
  "releases": [
   {
    "platform": "android",
@@ -702,7 +702,7 @@
   {
    "platform": "ios",
    "version": "16.9.0",
-   "gm": "2026-12-15",
+   "gm": "2026-12-18",
    "items": [
     {
      "category": "UX",
@@ -715,6 +715,18 @@
     {
      "category": "UX",
      "title": "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)"
+    },
+    {
+     "category": "UX",
+     "title": "拔掉Intro/Outro template的share功能"
+    },
+    {
+     "category": "MX",
+     "title": "拔掉Chritmas & New Year sales的雲控機制"
+    },
+    {
+     "category": "MX",
+     "title": "做nsfw prompt跟image以及名人的檢查(all AI features)"
     },
     {
      "category": "MX",
@@ -738,6 +750,31 @@
    "version": "17.1.0",
    "gm": "2027-01-18",
    "items": [
+    {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Video Enhance add BytePlus solution + UIUX revamp [Portrait]"
+    },
+    {
+     "category": "Feature",
+     "title": "Cinematic Reel Creator supports seedance 2.0 templates"
+    },
+    {
+     "category": "MX",
+     "title": "Ultra Subscription Plan [Portrait]"
+    },
+    {
+     "category": "MX",
+     "title": "Ultra Subscription Plan [Landscape]"
+    },
+    {
+     "category": "RD excellent",
+     "title": "Credit security enhancement"
+    },
+    {
+     "category": "UI",
+     "title": "Result video, image with AIGC Watermark (visible)"
+    },
     {
      "category": "UI",
      "title": "AI-Generated Content Labels"
@@ -802,11 +839,11 @@
     },
     {
      "category": "Feature",
-     "title": "AI Transition in Reel Creator as new templates"
+     "title": "AI Transition in Reel Creator and new templates"
     },
     {
      "category": "Feature",
-     "title": "Opus5.5 in Reel Creator as new templates"
+     "title": "Opus5.5 in Reel Creator and new templates"
     },
     {
      "category": "Feature",

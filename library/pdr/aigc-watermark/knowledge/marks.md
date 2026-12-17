@@ -117,3 +117,20 @@ Video Object Removal to be in scope is not stated anywhere for iOS.
 
 The run's `tools/badge.py` misses the semi-transparent label over coloured skies. Compare the top-left crop of the
 frames at 1.9 s and 2.1 s (the label is on the first, gone on the second), as `tools/vcheck.sh` in that run does.
+
+## KF-025 RD's TR note: iOS 16.8.6 adds the AI badge, the switch and C2PA signing
+- kind: fact · platform: ios · use: analysis · tags: label, switch, c2pa, scope, release
+- source: RD note on TR261208-0048, read 2026-12-09 (inbox I-068; REQ-024 had assumed 17.0.0 metadata only)
+- status: disputed: Remus, 2026-12-10, says the switch should have no UI (KF-026); which of the RD note's parts ship in 16.8.6 is for the user / PM
+
+The TR's RD note lists for iOS 16.8.6: an optional AI badge on supported saves and exports (test: toggle 「Remove AIGC
+Watermark」, check saved photos and videos, previews stay badge-free) and C2PA signing of eligible Photos saves and
+timeline exports (verify with the badge off and after editing an AI clip; the shared export flow first).
+
+## KF-026 iOS 16.8.6 should have no switch for the AIGC watermark
+- kind: decision · platform: ios · use: analysis, run, ebug · tags: switch, settings, scope, release
+- source: Remus, chat with Sam Chang 2026-12-10 15:24, screenshot pasted by the user (REQ-031; inbox I-171)
+
+For 16.8.6 (roadmap 「Add AIGC (C2PA) for GenAI features」) there should be no UI to switch the AIGC watermark: the
+「Remove AIGC Watermark」 row in Menu › Settings on 190051 (KF-016) is a bug (Remus: 「不應該有UI可以切換，那是bug」).
+Whether the AI label on saves is also out of 16.8.6 was not said. iOS only.

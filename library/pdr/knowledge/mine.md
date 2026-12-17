@@ -125,3 +125,11 @@ can only be checked after one of its tasks exists.
 
 A finished AI Anime Video or Cinematic Reel tile still read 「Processing...」 while its task list showed 「View」. Judge
 completion in the tool's task list.
+
+## KP-269 The credit ledger on Android opens from Mine's credit figure
+- kind: howto · platform: android · use: run · tags: mine, credits, ledger, navigation, automation
+- source: Reel Creator AI Transition Android run 2026-12-15-recheck-tc058 O-4 (SM-A5560; inbox I-245) · verified: 17.0.0 build 2612101 (2026-12-15)
+
+The ledger (KP-008) is Mine › the credit figure (`credit_point_textview`) › 「Details」 on My Credits; the 「Credits」
+label itself does not open it. The row under it on Mine (`account_entry_switcher`) opens the account page with
+「Delete Account」: tap Mine by id, never by position, and press Back at once if that page opens.

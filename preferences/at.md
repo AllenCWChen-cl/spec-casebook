@@ -19,8 +19,12 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **AT chains link only actions (2026-12-07).** In converted AT code a `Check …` step is no link of the dependency
   chain, so a failed check skips nothing; positional presses never become invented XPath axes; first-use screens of the
   AT phones are closed where the module asks them passed (`at-conversion/references/code-android.md`).
-- **AT references per platform and per feature (2026-12-08).** A table is converted with its own platform's
-  references (`checklist-android.md` / `code-android.md`, `checklist-ios.md` / `code-ios.md`; `at.ts … --platform`)
+- **AT references per platform, per framework and per feature (2026-12-08; frameworks 2026-12-15).** A table is
+  converted with the references of its own platform and of its product's AT framework there (`product.json` ›
+  `at.<platform>[].framework`: Android `pom-chain` → `code-android.md`, Android `scenario` →
+  `code-scenario-android.md`, iOS `recorder` → `code-ios.md`, iOS `pom-chain` → `code-pom-chain-ios.md`, with
+  `checklist-<platform>.md`; `at.ts … --platform` writes and checks all four; a framework on a platform it was
+  never read on has no shape and `at.ts` refuses its `code`, never writing another suite's shape)
   and the product's profile for that platform (`profile/at-conversion.<platform>.md`), and each feature is written
   against its own slice of the product's AT reference (`node scripts/at-reference.ts <product>/<feature> <platform>`,
   read from the team's AT repo into `library/<product>/profile/at/<platform>/`; no test data or credential is

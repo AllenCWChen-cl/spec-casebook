@@ -22,6 +22,7 @@ import { thumbnail } from './lib/thumbs.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
 import { zhCaseText } from './lib/zh.ts';
 import { withShared } from './lib/page-shared.ts';
+import { bugsOf, settledBy } from './lib/closed-bugs.ts';
 
 const [feature, platform] = process.argv.slice(2);
 assertIds(feature, platform);
@@ -86,15 +87,18 @@ function ebugIndex() {
       }
     }
   }
-  return (run: string, id: string, text: string) => {
+  const of = (run: string, id: string, text: string) => {
     const m = new Map<string, string>(byRun.get(run)?.get(id) ?? []);
     for (const c of text.match(CODE) ?? []) if (!m.has(c)) m.set(c, 'mentioned');
     return [...m].map(([code, kind]) => ({ code, kind, title: info.get(code)?.title ?? '', tags: info.get(code)?.tags ?? '' }));
   };
+  return Object.assign(of, { info: (code: string) => ({ title: info.get(code)?.title ?? '', tags: info.get(code)?.tags ?? '' }) });
 }
 
 function buildData(link: (abs: string) => string) {
-  const ebugsOf = ebugIndex();
+  // a Fail's eBugs: what this page reads from the batches, and every other link the Dashboard counts by (lib/closed-bugs.ts)
+  const indexed = ebugIndex(), linked = bugsOf(feature, platform);
+  const ebugsOf = (run: string, id: string, text: string, carried: string) => { const list = indexed(run, id, text); for (const code of linked(id)) if (!list.some(b => b.code.toUpperCase() === code)) list.push({ code, kind: 'known', ...indexed.info(code) }); return list; };
   const cases = existsSync(join(table, 'cases.csv')) ? readTable(join(table, 'cases.csv')) : [];
   const row = new Map(cases.map(r => [r.ID, r]));
   const zh = zhCaseText(join(table, 'cases.csv'), cases);   // 中文 mode's case text (lib/zh.ts)
@@ -115,9 +119,9 @@ function buildData(link: (abs: string) => string) {
       const t = row.get(id);
       latest.set(id, { id, t: at, at: r['Recorded At'] ?? '', phase: r.Phase ?? '', seg: r.Segment ?? '', needs: r.Needs ?? '', section: r.Section || t?.Section || '',
         pre: t?.Precondition ?? '', prio: t?.Priority ?? '', action: r.Action || t?.Action || '', expected: r['Expected Result'] || t?.['Expected Result'] || '',
-        result: r.Result || 'Not run', disp: r.Disposition ?? '', actual: r.Actual ?? '', why: blocked[id]?.note ?? '', group: blocked[id]?.group ?? '',
+        result: r.Result || 'Not run', disp: r.Disposition ?? '', actual: r.Actual ?? '', carried: r.Carried ?? '', why: blocked[id]?.note ?? '', group: blocked[id]?.group ?? '',
         zh: zh[id] && (!r.Action || r.Action === t?.Action) ? zh[id] : undefined,
-        shots, files: other, ebugs: /^fail/i.test(r.Result ?? '') ? ebugsOf(d, id, `${r.Actual ?? ''} ${r.Disposition ?? ''}`) : [] });
+        shots, files: other, ebugs: /^fail/i.test(r.Result ?? '') ? ebugsOf(d, id, `${r.Actual ?? ''} ${r.Disposition ?? ''}`, r.Carried ?? '') : [] });
     }
     if (!latest.size) continue;
     const list = [...latest.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
@@ -134,6 +138,9 @@ function buildData(link: (abs: string) => string) {
 // 「Latest results」 (user, 2026-11-27): each case of the approved table (MUI left out) at its newest result from any run,
 // the view behind the Dashboard's Pass, Fail and Blocked (lib/boards.ts latestTally). A record with no result or 「Not
 // run」 leaves the earlier one standing; each case keeps the run it came from (`from`).
+// A Fail whose eBugs are all finished in eCL is shown by what eCL says (user, 2026-12-16; lib/closed-bugs.ts), as the
+// Dashboard counts it: all Close → Pass, ruled out → 「Ruled」 (shown as Not a bug); `closed` keeps what was recorded
+// and the eBugs' statuses. A run's own view always shows what the run recorded.
 export const LATEST = 'latest';
 function latestOf(runs: any[], cases: Record<string, string>[]) {
   const ids = new Set(cases.filter(r => r.ID && r.Section !== 'MUI').map(r => r.ID));
@@ -143,6 +150,8 @@ function latestOf(runs: any[], cases: Record<string, string>[]) {
     if ((Date.parse(best.get(c.id)?.at) || -1) <= (Date.parse(c.at) || 0)) best.set(c.id, { ...c, from: r.id, fromName: r.phase || r.id.replace(/^\d{4}-\d{2}-\d{2}-/, '').toUpperCase() });
   }
   if (!best.size) return null;
+  const settled = settledBy(feature, platform);
+  for (const [id, c] of best) { const s = /^fail/i.test(c.result) && settled(id, Date.parse(c.at) || 0); if (s) best.set(id, { ...c, result: s.state === 'fixed' ? 'Pass' : 'Ruled', closed: { was: c.result, ...s } }); }
   const list = [...best.values()].sort((a, b) => a.seg.localeCompare(b.seg, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const times = list.map(c => Date.parse(c.at)).filter(Boolean);
   return { id: LATEST, all: true, phase: '', build: '', report: false, first: times.length ? new Date(Math.min(...times)).toISOString() : '', last: times.length ? new Date(Math.max(...times)).toISOString() : '',

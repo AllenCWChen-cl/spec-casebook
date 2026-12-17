@@ -173,7 +173,7 @@
     }
   },
   "at": {
-    "_note": "The product's AT suites, per platform (user, 2026-12-08). iOS: the recorder suite, read from the repo the user passed on (DebbyChen-cl/iosRecorder_v2 at d63f1e8, cloned 2026-12-08): pytest + Appium XCUITest tests recorded on a live iPhone and exported one flat test function per file; the at-conversion skill writes PhotoDirector iOS tests in that shape (references/code-ios.md, library/phd/profile/at-conversion.ios.md). The digest of its tests and locators is library/phd/profile/at/ios/ (scripts/at-reference.ts). Android: no AT structure given yet.",
+    "_note": "The product's AT suites, per platform (user, 2026-12-08). iOS: the recorder suite, read from the repo the user passed on (DebbyChen-cl/iosRecorder_v2 at d63f1e8, cloned 2026-12-08): pytest + Appium XCUITest tests recorded on a live iPhone and exported one flat test function per file; the at-conversion skill writes PhotoDirector iOS tests in that shape (references/code-ios.md, library/phd/profile/at-conversion.ios.md). The digest of its tests and locators is library/phd/profile/at/ios/ (scripts/at-reference.ts). Android (user, 2026-12-15): the scenario suites of CyberLink-Team/qadm-phd-android, read at c84404a (2026-12-03, cloned 2026-12-15): two ATFramework suites, phda_sft (the editor's SFT) and phda_sft_gai (the GenAI features), each one scenario file per feature with one test method per check; the at-conversion skill writes PhotoDirector Android tests in that shape (references/code-scenario-android.md, library/phd/profile/at-conversion.android.md).",
     "ios": [
       {
         "id": "recorder",
@@ -203,6 +203,99 @@
         },
         "build": {
           "_note": "The suite installs the build under test from TestFlight (pytest/installbuild.py: version and build number from the Jenkins build string, app 「PhotoDirector: AI Photo Editor」)."
+        }
+      }
+    ],
+    "android": [
+      {
+        "id": "sft",
+        "name": "Android SFT suites (qadm-phd-android)",
+        "framework": "scenario",
+        "file": "test_aPHD_SFT_Scenario_{id}_{feature}.py",
+        "class": "Test_SFT_Scenario_{id}",
+        "repo": "https://github.com/CyberLink-Team/qadm-phd-android",
+        "read": {
+          "commit": "c84404a",
+          "committed": "2026-12-03",
+          "on": "2026-12-15"
+        },
+        "suites": [
+          {
+            "id": "gai",
+            "folder": "phda_sft_gai/ATFramework_aPHD",
+            "tests": "phda_sft_gai/ATFramework_aPHD/SFT",
+            "allure_suite": "SFT Scenario GAI",
+            "files": 27,
+            "_note": "The GenAI features (AI photos / AI videos entries, credits, My AI Artwork): test_aPHD_SFT_Scenario_G<NN>_<NN>_<NN>_<feature>.py. The newer files are written from [Action] / [Verify] step lists, without UUIDs."
+          },
+          {
+            "id": "sft",
+            "folder": "phda_sft/ATFramework_aPHD",
+            "tests": "phda_sft/ATFramework_aPHD/SFT",
+            "files": 38,
+            "_note": "The editor: test_aPHD_SFT_Scenario_<NN>_<NN>[_<NN>].py, several features per file (@allure.feature per method), most cases numbered with a UUID (the owner's report ids)."
+          }
+        ],
+        "phone": {
+          "serial": "R5CX30YHZHV",
+          "_note": "The Jenkins agent PHDA-agent (Windows) drives one phone, the default --udid in SFT/conftest.py; Appium 1.x at localhost:4723/wd/hub, UiAutomator2, the app started in en-US."
+        },
+        "run": "python -m pytest \"phda_sft_gai/ATFramework_aPHD/SFT/<file>.py\" -k \"<section slug>\" -s",
+        "results": {
+          "_note": "Each suite's main.py takes the TR's build and runs every scenario file; Allure per TR under <suite>/ATFramework_aPHD/SFT/report/<serial>_<TR>_allure, merged by the Jenkins pipeline (pipeline.txt), and an HTML report per TR in SFT/check_list/. Not read by the Dashboard: no job address was given (ask before linking results)."
+        },
+        "material": {
+          "album": "00PHDa_Testing_Material",
+          "read": "2026-12-15",
+          "_note": "The phone's material albums, kept in the repo under <suite>/ATFramework_aPHD/SFT/test_material/ and on /sdcard/DCIM/. Photos are picked by album and position (main_page.select_an_album(name), select_a_photo_of_album(n, mode)), not by file name. 「Sample Photos」 is the app's own album, a different thing. 01PHDa_Testing_Material holds the ground-truth pictures the older cases compare with, not source photos.",
+          "albums": [
+            {
+              "name": "00PHDa_Testing_Material",
+              "files": [
+                "2023-09-22-18-09-31-043.jpg",
+                "bmp.bmp",
+                "gif.gif",
+                "jpg.jpg",
+                "png.png",
+                "red-eye.jpg"
+              ]
+            },
+            {
+              "name": "00PHDa_Testing_Material_Avatar",
+              "files": [
+                "1.jpg … 10.jpg"
+              ]
+            },
+            {
+              "name": "Sample Photos",
+              "files": [
+                "the app's built-in samples"
+              ]
+            }
+          ],
+          "files": [
+            {
+              "name": "2023-09-22-18-09-31-043.jpg"
+            },
+            {
+              "name": "bmp.bmp"
+            },
+            {
+              "name": "gif.gif"
+            },
+            {
+              "name": "jpg.jpg"
+            },
+            {
+              "name": "png.png"
+            },
+            {
+              "name": "red-eye.jpg"
+            }
+          ]
+        },
+        "build": {
+          "_note": "The suite installs the TR's APK itself (tools/prepare_build.py, scenario 01_01); a conversion installs nothing."
         }
       }
     ]

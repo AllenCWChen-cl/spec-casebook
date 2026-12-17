@@ -7,7 +7,9 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
 
 1. Write `ebugs/<date>/<YYYYMMDD>_eBug_drafts_<Feature>_<version>.md` with `ebug-draft-generator` rules: merge
    failed cases that share one defect, cite the case IDs on each entry's `Report step:` line, and map every
-   failed case and observation in the reconciliation. A generator script for the batch can live in
+   failed case and observation in the reconciliation. A case carried forward as a known failure (results.csv ›
+   `Carried`, `run.md` › *Known failures carried forward*) was not run: it gets no draft and no dedupe line, and the
+   reconciliation lists it under the eBug it names. A generator script for the batch can live in
    `ebugs/<date>/generators/`. Follow the reviewer rules of the eBug spec agent v2 overlay (one action per Repro step,
    a `Spec Link:` on every entry, image and log attachments, no video unless asked, no `[UX]`).
    **Spec basis check (reviewer, 2026-10-29).** Before an entry goes on the
@@ -50,6 +52,10 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
      Settled questions (determined or filed) leave the Cases page's question list for its closed 「Settled」 list.
      The Dashboard's Questions figure counts only what is neither answered nor filed, so after a full run it should
      be 0 or the not-reached ones.
+     **The list in `report.md` is generated (2026-12-15):** `run-log.ts <run dir> report-tables --write` writes the
+     `## Open questions` table, one line per question of `requirements.md` and `question-status.json` with its
+     outcome and eBug, and `run-log.ts <run dir> finish` fails while a question has none (`run.md` › *A run is
+     finished when the check passes*). Counts alone (「18 determined, 5 filed」) are not the list.
    - the rule is written for the screen, state and entry path in the Repro steps; when the row's own path could not
      be reached, the row is Blocked (test-data) — never a finding on a nearby screen or a substitute flow;
    - **only the named Design source (user, 2026-11-11):** when the user names the Design page or
@@ -120,3 +126,13 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    TR, build, attachments on the page), write `filed_bugcodes.json` / `.md` (`ecl_if3.py export-filing`), rebuild the
    review page with the BugCodes, and add one line per batch to the run plan's Log. Existing same-OS tickets are
    never commented on (they stay in `dedupe.txt`).
+
+**At a phase wrap-up, each step above is recorded (2026-12-15).** `run-log.ts <run dir> wrapup ebug-drafts done`
+after step 1 (also when the run has no new finding and the batch has 0 entries), `wrapup ebug-dedupe done` after
+step 3, `wrapup ebug-review-page done` after step 4's look at 600 px, `wrapup questions done` once every question
+has its outcome. Each observation gets its outcome as the reconciliation maps it (`run-log.ts <run dir> observe
+<O-n> --outcome ebug "<ISS id>"`, `ticket "<code>"` for one in `dedupe.txt`, or the kind that fits: `run.md` run
+step 5). A step that could not be done is recorded `not-done "<what stopped it>"`: the dedupe command a
+permission refused, the review page that could not be opened in a browser. The wrap-up then ends with
+`run-log.ts <run dir> report-tables --write` and `run-log.ts <run dir> finish` (`run.md` › *A run is finished when
+the check passes*).

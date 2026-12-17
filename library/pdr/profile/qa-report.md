@@ -4,7 +4,7 @@ Read with `qa-report` (`node scripts/profile.ts pdr qa-report`). PowerDirector Q
 (lettered Details, evidence on each eBug).
 
 - **Test Result prefix:** `PDR-A` on Android, `PDR-i` on iOS (`product.json`).
-- **Template:** Standard Report is `QRTemplateID=14564` on the PDR-A TRs (first filing QR261103-0039, 2026-11-03).
+- **Template:** Standard Report is `QRTemplateID=14564` on the PDR-A TRs (first filing QR261103-0039, 2026-11-03) and `QRTemplateID=19038` on the PDR-I TRs (first filing QR261215-0015, 2026-12-15; its OS list offers iOS 15–18 only, so a newer iOS stays unticked and Details names it).
 - **Account line:** read from the Launcher ☰ menu, the account at the top, with its tier.
 - **Filled example draft:** `library/pdr/ai-mini-drama/android/runs/2026-11-03-tr261102-0018-verify/qr-draft.json`.
 - **One journey on AI Mini Drama:** order the checks along the drama's stages, so one drama carries every bug it

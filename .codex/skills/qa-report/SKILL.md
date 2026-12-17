@@ -49,8 +49,13 @@ Standard Report template (`qr_template_id`) and a team template style the script
 | Result | When | Reason on the form |
 | --- | --- | --- |
 | OK | Every path the original eBug names is fixed on this build (it does what the bug's Expect Result says), **or the scenario can no longer be completed or triggered by any means** (flow or control removed, input capped so the state cannot be reached) | `Verified OK with build (v<version.build>) on <device> / <OS>`, plus one `Note:` line when it needs one: why the scenario cannot happen any more, or a fix that is the spec's fallback |
-| Fail | Any original symptom still happens | first line `Verify Fail with build (…) on …`, then `Result:` and `Expected Result:` (one or two plain sentences each), then the evidence |
+| Fail | Any original symptom still happens, **or the build does not do what the bug's Expect Result or a comment in the bug says** (*Not as expected = Fail*, below) | first line `Verify Fail with build (…) on …`, then `Result:` and `Expected Result:` (one or two plain sentences each), then the evidence |
 | Hold | Anything not fully verified: a path not checked, a fixture missing, a run stopped | **not on the QR at all** (not in the bug rows, not in Details); the bug is left alone and stays "Not yet verified" on the TR |
+
+**Not as expected = Fail (user, 2026-12-17).** A checked bug whose result does not follow its Expect Result, or what a
+comment in the bug says it should do, is not fixed: Fail, without asking. That includes a part of the bug left as it was
+when the rest is fixed, and a note by RD that the part is not theirs, comes from another system or should be filed
+separately (`references/verify.md` › *Not as expected = Fail*).
 
 Never file NotVerified on a QR. Before calling something unreachable, try every way into it (the way RD's notes name, other entry
 points, real input by hand, other tiers); "the automation can't do it" is not unreachable. A row is never held to save

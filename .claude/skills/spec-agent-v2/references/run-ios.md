@@ -39,9 +39,14 @@ Taps are in points (screenshot pixels ÷ 3 on the 3× phones).
   `xcodebuild build-for-testing -project WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner -destination
   'generic/platform=iOS' -allowProvisioningUpdates DEVELOPMENT_TEAM=LR55RBG94F CODE_SIGN_STYLE=Automatic
   "CODE_SIGN_IDENTITY=Apple Development" PRODUCT_BUNDLE_IDENTIFIER=com.cyberlinkqa1-4.WebDriverAgentRunner
-  -derivedDataPath ~/Library/Developer/Xcode/DerivedData/WebDriverAgent-spec-agent-v2`. If WDA is missing from the phone,
+  IPHONEOS_DEPLOYMENT_TARGET=15.0 -derivedDataPath ~/Library/Developer/Xcode/DerivedData/WebDriverAgent-spec-agent-v2`. Since Xcode 27 the
+  project's own target (12.0) does not build, so Appium cannot build WDA itself: `device.ts start` launches this
+  build prebuilt whenever its folder holds an `.xctestrun` (2026-12-14). If WDA is missing from the phone,
   `device.ts <dir> install-wda` installs the newest build (SPEC_AGENT_V2_UDID set when the run folder has no `.udid`),
   then the user trusts the certificate once (Settings › General › VPN & Device Management).
+- **Volume at 0 (user, 2026-12-14; `run.md` step 1).** Press volume down (WDA `pressButton` `volumeDown`) until the
+  volume indicator is empty, before the first test action; a row that must hear sound presses volume up once, then
+  down again.
 - **Device troubleshooting is not run time.** Debug WDA or the phone in `runs/_wda-debug-<date>/` (no results.csv),
   never in a phase's run folder, whose `activity.log` decides the run's time and tokens; move stray commands out.
 

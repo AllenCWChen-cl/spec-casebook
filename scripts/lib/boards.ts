@@ -7,6 +7,7 @@ import { readSkipped } from './skipped.ts';
 import { LIBRARY, PLATFORMS, atDir, draftsDir, listFeatures, readManifest, tableDir } from './library.ts';
 import { parseQuestions, readAnswers, readSettled } from './questions.ts';
 import { bugStatus, isOpenStatus } from './ebug-status.ts';
+import { settledBy } from './closed-bugs.ts';
 import { readRegression } from './regression.ts';
 import { atBugFigures, atLink, atReading, readSuites, suiteOf } from './at-results.ts';
 import { tableTr, trInfo } from './tr-info.ts';
@@ -287,21 +288,27 @@ export function designStatus(feature: string, platform: string) {
 /** Each case of the approved table (MUI left out) at its newest result from any run (user, 2026-11-27): R1 passed 1, 2
  *  and failed 3, R2 re-ran 2 (Fail) and 3 (Blocked) → 1 Pass, 1 Fail, 1 Blocked. A record with no result or 「Not run」
  *  leaves the earlier one standing; a case removed from the table since is left out. Ties go to the later run folder.
- *  Results opens the same view as its 「Latest results」 run (results-page.ts). */
-export function latestTally(feature: string, platform: string): { pass: number; fail: number; blocked: number; other: number } | null {
+ *  Results opens the same view as its 「Latest results」 run (results-page.ts).
+ *  A Fail whose eBugs are all finished in eCL is counted by what eCL says (user, 2026-12-16; lib/closed-bugs.ts): all
+ *  Close → Pass (`fixed` of the passes), ruled out (NAB, Won't fix…) → out of Fail and counted apart (`ruled`). */
+export function latestTally(feature: string, platform: string): { pass: number; fail: number; blocked: number; other: number; fixed: number; ruled: number } | null {
   const csv = join(tableDir(feature, platform), 'cases.csv'), dir = join(tableDir(feature, platform), 'runs');
   const ids = new Set(byFile(csv, () => readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID && r.Section !== 'MUI').map(r => r.ID), 'ids:') ?? []);
-  const best = new Map<string, { at: number; result: string }>();
+  const best = new Map<string, { at: number; result: string; run: string; carried: string }>();
   for (const n of names(dir).sort()) {
     if (n.startsWith('_')) continue;
     const c = join(dir, n, 'results.csv');
-    const recs = byFile(c, () => readRecords(readFileSync(c, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && r.Result && !/^not run/i.test(r.Result)).map(r => ({ id: r.ID, at: Date.parse(r['Recorded At']) || 0, result: r.Result })), 'latest:') ?? [];
-    for (const r of recs) if (ids.has(r.id) && (best.get(r.id)?.at ?? -1) <= r.at) best.set(r.id, { at: r.at, result: r.result });
+    const recs = byFile(c, () => readRecords(readFileSync(c, 'utf8')).filter(r => r.ID && r.Section !== 'MUI' && r.Result && !/^not run/i.test(r.Result)).map(r => ({ id: r.ID, at: Date.parse(r['Recorded At']) || 0, result: r.Result, carried: r.Carried ?? '' })), 'latest2:') ?? [];
+    for (const r of recs) if (ids.has(r.id) && (best.get(r.id)?.at ?? -1) <= r.at) best.set(r.id, { at: r.at, result: r.result, run: n, carried: r.carried });
   }
   if (!best.size) return null;
-  const n = (re: RegExp) => [...best.values()].filter(x => re.test(x.result)).length;
-  const pass = n(/^pass/i), fail = n(/^fail/i), blocked = n(/^block/i);
-  return { pass, fail, blocked, other: best.size - pass - fail - blocked };
+  const settled = settledBy(feature, platform);
+  let pass = 0, fail = 0, blocked = 0, fixed = 0, ruled = 0;
+  for (const [id, x] of best) {
+    if (/^pass/i.test(x.result)) pass++; else if (/^block/i.test(x.result)) blocked++;
+    else if (/^fail/i.test(x.result)) { const s = settled(id, x.at); if (s?.state === 'fixed') { pass++; fixed++; } else if (s) ruled++; else fail++; }
+  }
+  return { pass, fail, blocked, other: best.size - pass - fail - blocked, fixed, ruled };
 }
 
 /** A table's AT side (user, 2026-11-27): its Jenkins job (at.json), the latest build read from it and its [AT] eBugs

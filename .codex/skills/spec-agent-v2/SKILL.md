@@ -1,6 +1,6 @@
 ---
 name: spec-agent-v2
-description: Turn a CyberLink product feature spec (PowerDirector, PhotoDirector and others; PM / Design / MX files) into a plain test-case table (Action + Expected Result per row, one table per platform), get it reviewed on an HTML review page, and keep the approved table as the feature's "correct answer". Use when the user gives spec files and asks for test cases, a test table or a checklist for a feature; asks to review, update or reuse a feature's approved cases; or gives an updated spec for a feature that already has a table. Formerly named spec-casebook: also use when the user says "casebook", "the casebook" or "spec-casebook". Do not use for exploration testing or eBug filing.
+description: Turn a CyberLink product feature spec (PowerDirector, PhotoDirector and others; PM / Design / MX files) into a plain test-case table (Action + Expected Result per row, one table per platform), get it reviewed on an HTML review page, and keep the approved table as the feature's "correct answer". Use when the user gives spec files and asks for test cases, a test table or a checklist for a feature; asks to review, update or reuse a feature's approved cases; gives an updated spec for a feature that already has a table; or asks to compare test runs, agents or optimizations for management. Formerly named spec-casebook: also use when the user says "casebook", "the casebook" or "spec-casebook". Do not use for exploration testing or eBug filing.
 ---
 
 # Spec agent v2
@@ -8,8 +8,9 @@ description: Turn a CyberLink product feature spec (PowerDirector, PhotoDirector
 **Before starting (2026-12-08).** Team preferences, at the repo root, read the one(s) for the work at hand first:
 `preferences/analysis.md` (specs, tables, drafts, MUI), `preferences/runs.md` (any run on a phone),
 `preferences/ebugs.md` (eBug steps), `preferences/figma.md` (Figma reads), `preferences/pages.md` (any page).
-Knowledge: every analysis and every run segment reads its brief and parks what it learns (*Domain knowledge*
-below, `references/analysis.md` › Standing inputs 6, `references/run.md` › *Knowledge during a run*).
+Knowledge: every analysis reads its brief, every run segment gets its part of it in the segment's own brief, and both
+park what they learn (*Domain knowledge* below, `references/analysis.md` › Standing inputs 6, `references/run.md` ›
+*Knowledge during a run*).
 
 Produces one reviewed test-case table per **feature × platform** (`ios`, `android`, `pc`, `mac`) from the feature's spec files.
 Everything for a feature lives in `library/<product>/<feature>/`; `library/<product>/product.json` holds the
@@ -72,6 +73,9 @@ only) and the case that showed it in `HISTORY.md` (this skill's folder), where p
 belong. No comparison runs during an analysis or before a proposal.
 
 ## Workflow
+
+**Comparing completed runs?** For a run comparison report, use `references/run-comparison.md` and
+`preferences/pages.md` directly. Use existing evidence. A comparison request alone starts no new run.
 
 ### 0. Identify the feature, platform and spec files
 
@@ -295,6 +299,7 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 | `references/analysis-variants.md` | Coverage passes 9, 10 and 10b (cited as 「`analysis.md` pass 9 / 10 / 10b」): hidden clauses, variants, appearances, combinations, control states |
 | `references/analysis-controls.md` | Coverage passes 11 and 12 (cited as 「`analysis.md` pass 11 / 12」): every control traced and pressed, every entry point |
 | `references/spec-agent-v1-comparison.md` | The spec agent v1 comparison, only when the user asks for it |
+| `references/run-comparison.md` | Management comparison of completed runs, agents or process changes |
 | `references/formats.md` | Writing `requirements.md`, `draft.csv` / `cases.csv`, `update-plan.md` |
 | `references/run.md` | Any on-device run segment, phase wrap-up or run plan (iPhone and shared run rules) |
 | `references/run-android.md` | Android runs, together with `run.md` |
@@ -308,9 +313,9 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 | `HISTORY.md` | Why a rule exists: the run, ticket or request that showed it. Not needed to do the work |
 
 Paths are relative to this skill's folder (`.claude/skills/spec-agent-v2/`, Codex: `.codex/skills/spec-agent-v2/`).
-A segment subagent reads this file, `run.md` and its platform's file (`run-ios.md` or `run-android.md`, never both)
-and the product profile, not
-the analysis references. An analysis reads `reading-the-spec.md`, `figma-inventory.md`, `analysis.md` and its two
+A segment subagent reads only its brief (`node scripts/segment-brief.ts <run dir>`, `run.md` › *What a segment
+does*): the parts of `run.md`, its platform's file (`run-ios.md` or `run-android.md`, never both), the product
+profile and the knowledge its rows need, cut from those files; not this file and not the analysis references. An analysis reads `reading-the-spec.md`, `figma-inventory.md`, `analysis.md` and its two
 pass files in that order; each opens with a contents list.
 
 ## Running cases and filing eBugs
