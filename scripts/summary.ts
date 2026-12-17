@@ -15,6 +15,7 @@
 // shows the saved summary beside the live figures and says so when the facts have moved on (lib/summary.ts).
 import { readFileSync } from 'node:fs';
 import { PLATFORMS } from './lib/library.ts';
+import { kickPush } from './lib/hub.ts';
 import { changesSince, dueSummaries, fingerprint, isStale, ownersFrom, readSummary, readThread, saveSummary, setOwners, stepMarks, summaryFacts, summaryFile } from './lib/summary.ts';
 
 const args = process.argv.slice(2), flag = (name: string) => { const i = args.indexOf(name); return i < 0 ? '' : args.splice(i, 2)[1] ?? ''; };
@@ -69,6 +70,7 @@ try {
   } else if (cmd === 'save') {
     if (!file) usage();
     const s = saveSummary(a, b, JSON.parse(readFileSync(file, 'utf8')), by);
+    kickPush({ scope: a, tier: 'light', gapMs: 60_000 });   // the hub's To do shows it without waiting for the hourly push
     console.log(`Saved ${summaryFile(a, b)}: ${s.agentic.versions.length} ${s.agentic.versions.length === 1 ? 'version' : 'versions'} (${s.agentic.versions.reduce((n, v) => n + v.next.length, 0)} steps), ${s.at.next.length} AT steps, by ${s.by}.`);
   } else {
     const s = readSummary(a, b); if (!s) throw new Error(`No summary for ${a} ${b} yet`);

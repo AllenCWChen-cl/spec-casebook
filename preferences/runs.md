@@ -100,9 +100,11 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   run, a recheck, an MUI run, a design check's captures, a TR's bug verification), finished, stopped or blocked, is
   the `whats-next` refresh of that product and platform's 「To do」 summary (`run.md` › *Knowledge during a run*,
   `whats-next/SKILL.md` › *When*).
-- **Files to the hub after every test on a device (2026-12-11).** Right after the To do refresh, send the feature's
-  files to the hub: `node scripts/hub.ts push <product>/<feature>`; report its one line; a failure is reported once,
-  never retried in a loop, and never holds the wrap-up (`run.md` › *Knowledge during a run*).
+- **Files to the hub after every test on a device (2026-12-11; during it 2026-12-17).** Right after the To do
+  refresh, send the feature's files to the hub: `node scripts/hub.ts push <product>/<feature>`; report its one line;
+  a failure is reported once, never retried in a loop, and never holds the wrap-up. It is the wrap-up step `hub`
+  (`n/a` where `hub.json` names no hub). During the run `run-log.ts` sends by itself: nothing to do, and never a
+  reason to wait (`run.md` › *Knowledge during a run*).
 - **Who is running it (2026-12-16).** A table's owner on To do is whoever filed its eBugs; before the first segment
   of a run on a table with no owner on record, ask the user once for the name and save it, never guess
   (`run.md` › *Before a run*).

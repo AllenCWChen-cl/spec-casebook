@@ -144,7 +144,9 @@ changed; give one too when the filing account is not the person who owns the tab
 - **Files to the hub.** Then, when `hub.json` names a hub: `node scripts/hub.ts push <product>/<feature>` (rsync over
   SSH: the feature's cases, results, screenshots, logs and design files, committed or not). The report quotes its
   one line. A failure (the hub off, no SSH key yet) is reported once with what the line says to do; it is never
-  retried in a loop and never holds the wrap-up.
+  retried in a loop and never holds the wrap-up. Record it: `run-log.ts <run dir> wrapup hub done "<its line>"`
+  (`n/a` with no hub named). During the run nothing is asked of a segment: each recorded case sends the run's small
+  files and small copies of its screenshots in the background, and each `checkpoint` the originals and logs.
 
 ## Tap log and coverage proof
 

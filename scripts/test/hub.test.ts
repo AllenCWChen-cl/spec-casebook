@@ -2,14 +2,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 const tmp = mkdtempSync(join(tmpdir(), 'hub-test-'));
 process.env.SPEC_AGENT_V2_SETTINGS = join(tmp, 'state', 'settings.json');
 process.env.SPEC_AGENT_V2_HUB_FILE = join(tmp, 'hub.json');
-const { cleanAddress, hubAddress, hubFolderName, hubPort, hubSetting, hubSsh, isHub, isOwnAddress, ownAddress, pullOnce, pushOnce, pushMarks, setHub, setupHubFolder, writeHubAddress } = await import('../lib/hub.ts');
+const { cleanAddress, hubAddress, hubFolderName, hubPort, hubSetting, hubSsh, isHub, isOwnAddress, kickPush, mergeState, ownAddress, pullOnce, pushOnce, pushLine, pushMarks, setHub, setupHubFolder, thumbOf, tidy, writeHubAddress } = await import('../lib/hub.ts');
 
 test('an address is kept as scheme, host and port only', () => {
   assert.equal(cleanAddress('my-mac.local'), 'http://my-mac.local:4386/');
@@ -136,4 +136,93 @@ test('a push sends every file, ignored ones too, never deletes and never replace
   assert.equal(pullOnce(folder).state, 'updated');
   assert.equal(readFileSync(at('scripts/s.ts'), 'utf8'), '2'); assert.equal(readFileSync(at('library/x/releases.json'), 'utf8'), 'newer on hub');
   assert.equal(pushOnce({ from: folder, to: folder }).ok, false); assert.equal(pushOnce({ from: work, to: folder, scope: '../x' }).ok, false);
+});
+
+// ---- 2026-12-17: light and full pushes, one at a time, removed folders, readings, the hub's own node_modules ----------
+const R2 = 'library/x/one/android/runs/r2';
+test('a light push sends the small files and the screenshots\' small copies; the originals follow with a full one', () => {
+  put(work, `${R2}/results.csv`, 'ID,Result\nTC-001,Pass,\nTC-002,Not run,\n'); put(work, `${R2}/screenshots/a.png`, 'original'); put(work, `${R2}/logs/app.log`, 'log');
+  put(work, `${R2}/recordings/a.mp4`, 'video'); put(work, `${R2}/.thumbs/screenshots/a.jpg`, 'small'); put(work, `${R2}/briefs/s.md`, 'rebuilt');
+  put(work, 'library/x/one/android/ebugs/b1/drafts.md', 'draft'); put(work, 'library/x/one/android/ebugs/b1/b1_images/1.png', 'ebug image'); put(work, 'library/x/one/android/ebugs/b1/full_logs/l.txt', 'rebuilt');
+  const at = (f: string) => join(folder, f);
+  const light = pushOnce({ from: work, to: folder, run: R2, tier: 'light' });
+  assert.equal(light.ok, true); assert.equal(light.tier, 'light'); assert.match(pushLine(light), /small files/);
+  assert.ok(existsSync(at(`${R2}/results.csv`))); assert.ok(existsSync(at(`${R2}/.thumbs/screenshots/a.jpg`)));
+  assert.ok(!existsSync(at(`${R2}/screenshots/a.png`))); assert.ok(!existsSync(at(`${R2}/logs/app.log`))); assert.ok(!existsSync(at(`${R2}/recordings/a.mp4`)));
+  assert.ok(!existsSync(at('library/x/one/android/ebugs/b1/drafts.md')));                       // --run: that run only
+  assert.equal(thumbOf(at(R2), 'screenshots/a.png'), at(`${R2}/.thumbs/screenshots/a.jpg`));
+  // the computer says which run it is in the middle of
+  const m = pushMarks(folder)[0]; assert.equal(m.tier, 'light'); assert.deepEqual(m.running?.map(r => [r.run, r.done, r.total]), [[R2, 1, 2]]);
+  // a feature's light push carries the eBug batch with its images, never what is built again
+  assert.equal(pushOnce({ from: work, to: folder, scope: 'x/one', tier: 'light' }).ok, true);
+  assert.ok(existsSync(at('library/x/one/android/ebugs/b1/b1_images/1.png'))); assert.ok(!existsSync(at('library/x/one/android/ebugs/b1/full_logs/l.txt'))); assert.ok(!existsSync(at(`${R2}/screenshots/a.png`)));
+  const full = pushOnce({ from: work, to: folder, run: R2 });
+  assert.equal(full.ok, true); assert.equal(readFileSync(at(`${R2}/screenshots/a.png`), 'utf8'), 'original'); assert.ok(existsSync(at(`${R2}/logs/app.log`))); assert.ok(!existsSync(at(`${R2}/briefs/s.md`)));
+  assert.equal(pushOnce({ from: work, to: folder, run: 'library/x/one' }).ok, false);            // not a run folder
+});
+
+test('a second push while one is going is skipped, and a stale lock is taken over', () => {
+  const lock = join(tmp, 'state', 'hub-push.lock');
+  writeFileSync(lock, String(process.pid));
+  const p = pushOnce({ from: work, to: folder, scope: 'x/one', tier: 'light' });
+  assert.equal(p.ok, false); assert.equal(p.busy, true);
+  assert.equal(pushOnce({ from: work, to: folder, scope: 'x/one', dryRun: true }).ok, true);     // a dry run moves nothing and needs no turn
+  writeFileSync(lock, '999999');                                                                  // a process that is gone
+  assert.equal(pushOnce({ from: work, to: folder, scope: 'x/one', tier: 'light' }).ok, true); assert.ok(!existsSync(lock));
+});
+
+test('a file newer on the hub that differs is named, and kept', () => {
+  const f = 'library/x/one/requests.md';
+  put(work, f, 'mine'); assert.equal(pushOnce({ from: work, to: folder, scope: 'x/one', tier: 'light' }).ok, true);
+  writeFileSync(join(folder, f), 'from another computer, later'); utimesSync(join(folder, f), new Date(), new Date(Date.now() + 60_000));
+  const p = pushOnce({ from: work, to: folder, scope: 'x/one', tier: 'light', check: true });
+  assert.deepEqual(p.newer, [f]); assert.match(pushLine(p), /newer on the hub/);
+  assert.equal(readFileSync(join(folder, f), 'utf8'), 'from another computer, later');
+});
+
+test('a run folder its sender removed is moved aside on the hub, unless another computer still has it or files arrived since', () => {
+  const gone = 'library/x/one/android/runs/r-stopped', kept = 'library/x/one/android/runs/r-shared';
+  put(work, `${gone}/results.csv`, 'a'); put(work, `${kept}/results.csv`, 'b');
+  assert.equal(pushOnce({ from: work, to: folder, scope: 'x/one' }).ok, true);
+  assert.ok(existsSync(join(folder, gone))); assert.ok(existsSync(join(folder, kept)));
+  // another computer has r-shared too
+  writeFileSync(join(folder, 'pushes', 'other-mac.folders.json'), JSON.stringify({ folders: { [kept]: new Date().toISOString() }, gone: {} }));
+  rmSync(join(work, gone), { recursive: true }); rmSync(join(work, kept), { recursive: true });
+  // a push of one run says nothing about the other folders
+  assert.deepEqual(pushOnce({ from: work, to: folder, run: R2, tier: 'light' }).moved, undefined); assert.ok(existsSync(join(folder, gone)));
+  const p = pushOnce({ from: work, to: folder, scope: 'x/one' });
+  assert.deepEqual(p.moved, [gone]); assert.match(pushLine(p), /moved aside/);
+  assert.ok(!existsSync(join(folder, gone))); assert.ok(existsSync(join(folder, 'removed', new Date().toISOString().slice(0, 10), gone, 'results.csv')));
+  assert.ok(existsSync(join(folder, kept)));                                                      // the other computer's copy stays
+  assert.ok(existsSync(join(folder, R2, 'screenshots', 'a.png')));                               // a file is never taken out of a folder that is still there
+  // a folder that got files after it was said gone stays
+  const late = 'library/x/one/android/runs/r-late';
+  mkdirSync(join(folder, late), { recursive: true }); writeFileSync(join(folder, late, 'results.csv'), 'c');
+  writeFileSync(join(folder, 'pushes', 'third-mac.folders.json'), JSON.stringify({ folders: {}, gone: { [late]: new Date(Date.now() - 3_600_000).toISOString() } }));
+  assert.deepEqual(tidy(folder), []); assert.ok(existsSync(join(folder, late)));
+});
+
+test('readings from other computers are folded in: the newest per bug, the newest file per snapshot', () => {
+  const state = join(tmp, 'hub-state'), src = join(folder, 'state-in', 'other-mac');
+  mkdirSync(join(src, 'crash'), { recursive: true }); mkdirSync(join(state, 'crash'), { recursive: true });
+  writeFileSync(join(state, 'ebug-status.json'), JSON.stringify({ A1: { status: 'Open', at: 10 }, A2: { status: 'Close', at: 50 } }));
+  writeFileSync(join(src, 'ebug-status.json'), JSON.stringify({ A1: { status: 'Close', at: 20 }, A2: { status: 'Open', at: 40 }, A3: { status: 'Open', at: 5 } }));
+  writeFileSync(join(state, 'crash', 'pdr.ios.json'), 'old'); utimesSync(join(state, 'crash', 'pdr.ios.json'), new Date(1e12), new Date(1e12));
+  writeFileSync(join(src, 'crash', 'pdr.ios.json'), 'new'); writeFileSync(join(src, 'settings.json'), '{"hub":{"passcode":"x"}}');
+  assert.equal(mergeState(folder, state), 2);
+  assert.deepEqual(JSON.parse(readFileSync(join(state, 'ebug-status.json'), 'utf8')), { A1: { status: 'Close', at: 20 }, A2: { status: 'Close', at: 50 }, A3: { status: 'Open', at: 5 } });
+  assert.equal(readFileSync(join(state, 'crash', 'pdr.ios.json'), 'utf8'), 'new'); assert.ok(!existsSync(join(state, 'settings.json')));
+  assert.equal(mergeState(folder, state), 0);                                                     // again: nothing new
+});
+
+test('a push is only asked for a run of this checkout\'s library, and the hub folder keeps its own node_modules', () => {
+  assert.equal(kickPush({ run: join(tmp, 'somewhere', 'runs', 'r1') }), false);                   // a test's temporary run
+  const mods = join(folder, 'node_modules');
+  rmSync(mods, { recursive: true, force: true }); symlinkSync(join(work, 'scripts'), mods);       // as the first version left it
+  const did = setupHubFolder(folder, work);
+  assert.ok(did.some(l => /link/.test(l))); assert.ok(!lstatSync(mods).isSymbolicLink()); assert.ok(lstatSync(mods).isDirectory());
+  git(folder, 'remote', 'set-url', 'origin', '/old/address.git');
+  assert.ok(setupHubFolder(folder, work).some(l => /origin is now/.test(l)));
+  assert.equal(git(folder, 'remote', 'get-url', 'origin'), git(work, 'remote', 'get-url', 'origin'));
+  assert.equal(setHub(true, undefined, true).withPages, true); assert.equal(hubSetting().withPages, true); assert.equal(setHub(true).withPages, true); assert.equal(setHub(true, undefined, false).withPages, undefined);
 });

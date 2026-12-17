@@ -19,6 +19,7 @@ import { networkInterfaces } from 'node:os';
 import { join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { thumbnail } from './lib/thumbs.ts';
+import { thumbOf } from './lib/hub.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
 import { zhCaseText } from './lib/zh.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -114,8 +115,10 @@ function buildData(link: (abs: string) => string) {
       if (!id || (latest.get(id)?.t ?? -1) > at) continue;
       // Evidence lists files relative to the run folder, separated by spaces; anything else in it is kept as a note
       const ev = (r.Evidence ?? '').split(/\s+/).filter(Boolean);
-      const shots = ev.filter(e => IMG.test(e) && existsSync(join(dir, e))).map(e => ({ src: link(join(dir, e)), name: e.split('/').pop() }));
-      const other = ev.filter(e => !IMG.test(e) || !existsSync(join(dir, e)));
+      // on the hub a run in progress has only the small copy of a screenshot until its originals arrive (lib/hub.ts › thumbOf)
+      const hasShot = (e: string) => IMG.test(e) && (existsSync(join(dir, e)) || existsSync(thumbOf(dir, e)));
+      const shots = ev.filter(hasShot).map(e => ({ src: link(join(dir, e)), name: e.split('/').pop(), ...(existsSync(join(dir, e)) ? {} : { small: true }) }));
+      const other = ev.filter(e => !hasShot(e));
       const t = row.get(id);
       latest.set(id, { id, t: at, at: r['Recorded At'] ?? '', phase: r.Phase ?? '', seg: r.Segment ?? '', needs: r.Needs ?? '', section: r.Section || t?.Section || '',
         pre: t?.Precondition ?? '', prio: t?.Priority ?? '', action: r.Action || t?.Action || '', expected: r['Expected Result'] || t?.['Expected Result'] || '',
@@ -199,7 +202,13 @@ if (serve) {
       const f = url.match(/^\/files\/([^?#]+)/);
       if (f) {
         const p = join(ROOT, decodeURIComponent(f[1]));
-        if (IMG.test(p) && relative(runsDir, p).split(/[\\/]/)[0] !== '..' && existsSync(p)) {
+        const inRuns = IMG.test(p) && relative(runsDir, p).split(/[\\/]/)[0] !== '..';
+        // the original has not arrived yet: its small copy answers for both sizes
+        if (inRuns && !existsSync(p)) {
+          const [run, ...rest] = relative(runsDir, p).split(/[\\/]/), small = thumbOf(join(runsDir, run), rest.join('/'));
+          if (rest.length && existsSync(small)) { res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'max-age=60', 'x-small-copy': '1' }); res.end(readFileSync(small)); return; }
+        }
+        if (inRuns && existsSync(p)) {
           const send = (file: string, type: string) => { res.writeHead(200, { 'content-type': type, 'cache-control': 'max-age=300' }); res.end(readFileSync(file)); };
           const original = () => send(p, /png$/i.test(p) ? 'image/png' : 'image/jpeg');
           if (/[?&]thumb\b/.test(url)) thumbnail(p).then(t => t ? send(t, 'image/jpeg') : original()).catch(() => { if (!res.headersSent) original(); });

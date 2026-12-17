@@ -100,5 +100,6 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   its lists (`scripts/known-bugs.ts`, `product.json` › `ecl_projects`, `ecl_report`). Both stay on the pages computer, never in git (`scripts/PAGES.md`).
 - **The hub (2026-12-11).** One computer holds everyone's files and hosts the pages. Files reach it by rsync over
   SSH (`node scripts/hub.ts push`), never by git; it marks itself with `hub.ts on` (its own setting), `hub.json`
-  commits only its address, SSH account and folder, and its pages (`hub.ts serve`) show and never save
-  (`scripts/PAGES.md` › *The hub*, `lib/hub.ts`).
+  commits only its address, SSH account and folder, and its pages (`hub.ts serve`, or `pages.ts --hub` beside a
+  checkout's own) show and never save. Pushes are light (small files, small copies of screenshots: during a run and
+  on a timer) or full (originals and logs: checkpoint, wrap-up) (`scripts/PAGES.md` › *The hub*, `lib/hub.ts`).

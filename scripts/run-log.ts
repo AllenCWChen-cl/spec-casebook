@@ -81,6 +81,7 @@ import { readRecords, writeRecords } from './lib/csv.ts';
 import { carriedRecord, caseBugs, decide, previousResults } from './lib/carry-forward.ts';
 import { bugStatus, refreshBugs } from './lib/ebug-status.ts';
 import { PLATFORMS } from './lib/library.ts';
+import { kickPush } from './lib/hub.ts';
 import { hm, runTime } from './lib/run-ledger.ts';
 
 const COLS = ['ID', 'Phase', 'Segment', 'Needs', 'Section', 'Action', 'Expected Result', 'Result', 'Disposition', 'Actual', 'Evidence', 'Carried', 'Recorded At'];
@@ -142,6 +143,9 @@ if (cmd === 'init') {
   if (result !== 'Not run' && !(actual ?? '').trim()) console.log(`  note: ${id} has an empty Actual; \`finish\` fails on it. Record what was seen.`);
   if (result === 'Fail') { const { expectedSteps, missingSteps } = await import('./lib/run-finish.ts'), miss = missingSteps(r['Expected Result'] ?? '', actual ?? '');
     if (miss.length) console.log(`  note: ${id} fails a row with steps ${expectedSteps(r['Expected Result']).join(', ')} and its text names no Step ${miss.join(', ')}; \`finish\` fails on it (run step 2: 「Step N: …」 per step).`); }
+  // the hub sees a run while it is going (2026-12-17): the small files and small copies of the screenshots, in the
+  // background, at most every 2 minutes; nothing where no hub is named (lib/hub.ts › kickPush)
+  kickPush({ run: runDir, tier: 'light', gapMs: 2 * 60_000 });
 } else if (cmd === 'carry') {
   const m = new RegExp(`library/([a-z0-9-]+/[a-z0-9-]+)/(${PLATFORMS.join('|')})/runs/([^/]+)$`).exec(resolve(runDir).replace(/\\/g, '/'));
   if (!m) throw new Error(`carry needs a run folder of a table (library/<product>/<feature>/<platform>/runs/<run>): ${runDir}`);
@@ -179,6 +183,7 @@ if (cmd === 'init') {
   appendFileSync(STATE, `\n### ${new Date().toISOString()}${open ? ` · next ${open.ID} (${open.Segment || '-'})` : ' · all recorded'}\n` +
     `${JSON.stringify(c)}\n\n${rest.join(' ')}\n`);
   console.log(`checkpoint written to ${STATE}`);
+  kickPush({ run: runDir, tier: 'full' });   // a checkpoint ends a stretch of work: the originals and logs follow (2026-12-17)
 } else if (cmd === 'next') {
   const rows = load(); const c: Record<string, number> = {};
   for (const r of rows) c[r.Result] = (c[r.Result] ?? 0) + 1;

@@ -188,9 +188,13 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - **The hub**: one computer holds everyone's files and hosts the pages. `node scripts/hub.ts` shows it (from
   `hub.json`) and whether it answers; open its address and enter the passcode its owner gives you. `node
   scripts/hub.ts push [<product>/<feature>]` sends this computer's cases, results, screenshots, logs and design
-  files there with rsync over SSH (runs do it at every wrap-up); once first, `ssh-copy-id` to the account it names.
-  To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/hub.ts serve`.
-  Stays yours: which computer is the hub, turning on Remote Login, adding each computer's SSH key, the passcode.
+  files there with rsync over SSH; once first, `ssh-copy-id` to the account it names. It also happens by itself:
+  the small files and small copies of the screenshots after each recorded case and, while `pages.ts` is open, every
+  10 minutes for a running feature and every hour for everything; the originals and logs at each checkpoint and
+  wrap-up. To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
+  --hub` (this checkout's pages and the hub's in one start) or `node scripts/hub.ts serve`; `hub.ts autostart on`
+  starts it at login. Stays yours: which computer is the hub, turning on Remote Login, starting it, adding each
+  computer's SSH key, the passcode.
 - **It looks after itself**: a table's pages start on the first visit and stop after 10 idle minutes (`--idle
   <minutes>`); a change to a script or to the library reaches open pages without a restart (only a change to
   `pages.ts` itself needs one). A second server for a test goes on its own port (`--port <n>`).

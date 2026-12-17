@@ -39,6 +39,7 @@ export const WRAPUP_STEPS: { id: string; what: string; since?: string }[] = [
   { id: 'knowledge', what: 'the knowledge inbox and the observations processed (run.md › Knowledge during a run)' },
   { id: 'usage', what: 'time and AI usage read and written in the report (run.md › Time and token summary)' },
   { id: 'todo', what: 'the To do summary refreshed (whats-next skill)' },
+  { id: 'hub', since: '2026-12-18', what: "the feature's files sent to the hub, after the To do refresh: hub.ts push <product>/<feature>, its one line in the note; n/a where hub.json names no hub (run.md › Knowledge during a run)" },
   { id: 'storage', since: '2026-12-17', what: "the feature's run folders cleaned, after the eBug steps: runs-storage.ts logs, then dedupe, each with --apply (AGENTS.md › Storage and git)" },
 ];
 /** The steps asked of a run: a step with `since` is not asked of a run started before that day, unless it recorded it. */

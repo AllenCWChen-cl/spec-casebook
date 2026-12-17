@@ -643,8 +643,13 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
 
 - **Sending** (any computer): `node scripts/hub.ts push [<product>[/<feature>]] [--dry-run]` sends this checkout's
   `library/` and `at/`: cases, results, run screenshots, logs, design boards and captures, committed or not. Nothing
-  is deleted on the hub, and a file that is newer there is never replaced. Runs do it at every wrap-up. Once per
+  is deleted on the hub, and a file that is newer there is never replaced (the push's line names it). Once per
   computer, first: `ssh-copy-id <the account hub.json names>`.
+- **By itself**: `--light` is the small push (results, plans, cases, eBug drafts, and a 480 px copy of each run
+  screenshot): a run sends it after each recorded case, a Save and a To do save send it, and an open `pages.ts` sends
+  it every 10 minutes for a feature with a run going and every hour for everything. The full push (original
+  screenshots, logs, recordings) goes at each checkpoint and at the wrap-up. Results on the hub shows the small copy
+  until the original arrives. One push runs at a time; `node scripts/hub.ts` shows the last one.
 - **Where the hub is**: `hub.json` at the repo root (committed): its pages' address, the SSH account and the folder
   files go to. No passcode or key is ever committed.
 - **Becoming the hub** (that computer's own setting, never in git): `node scripts/hub.ts on` marks it, writes
@@ -652,11 +657,16 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
   `at/` git leaves alone, filled first with that computer's own files. Turn on Remote Login in System Settings.
   `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network with one kept passcode,
   on the address's port, following `origin/main` for its code every 5 minutes. They show and never save: review and
-  save on your own computer's pages, then push.
+  save on your own computer's pages, then push (To do comments are the exception: typed on the hub, kept there).
+  `node scripts/pages.ts --hub` starts this checkout's own pages and the hub's in one go (`hub.ts on --with-pages`:
+  every start does); `node scripts/hub.ts autostart on` starts the hub at login and keeps the computer awake.
+- **Removed and read elsewhere**: a run or eBug folder its sender removed is moved to `removed/<date>/` in the hub's
+  folder, never deleted; each computer's eBug statuses, TR details and crash and known-bug readings are folded into
+  the hub's own.
 - `node scripts/hub.ts` shows the hub, whether it answers, and on the hub which computer sent files when.
 
-Not on the hub yet: what each computer keeps outside the repo (To do summaries and comments, crash readings, known
-bugs, AT and Skip marks) and runs still in progress.
+Not on the hub yet: AT and Skip marks, an SSH key limited to the hub's folder, a way in from outside the office
+network, and a limit on how long the hub keeps original screenshots.
 
 **Settings and 「Rules and knowledge」.** `/settings/` holds this browser's appearance, language and name (usage is always shown as a
 share of a 6.25× Team seat; the seat is fixed). `/settings/rules/` (linked from Settings) shows what the agent is told and what it

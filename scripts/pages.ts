@@ -27,7 +27,7 @@
 // accepted from this computer.
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, watch } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, watch } from 'node:fs';
 import { createServer, request } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join, relative, sep } from 'node:path';
@@ -54,16 +54,21 @@ import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, 
 import { withShared } from './lib/page-shared.ts';
 import { rulesData } from './lib/rules.ts';
 import { SEAT } from './lib/settings.ts';
-import { hubAddress, hubPort, hubSetting, isOwnAddress } from './lib/hub.ts';
+import { hubAddress, hubFolder, hubPort, hubSetting, hubSsh, isOwnAddress, kickPush, recentRuns } from './lib/hub.ts';
 
 const IDLE_MS = Number(arg('idle') ?? 10) * 60_000, MAX_LIVE = 12;
 // The hub (user, 2026-12-11; lib/hub.ts): `--hub`, on the computer that marked itself with `hub.ts on` and from the
 // hub's own folder (`hub.ts serve` starts it so), shares on the network with the kept passcode, takes the port of the
 // committed address, follows origin/main by itself and saves nothing: it shows the files every computer sent.
 // A plain start on the same computer stays that checkout's own server, on the next port.
+// One start for both (user, 2026-12-17): `--hub` from a working checkout, or any start on a hub marked `--with-pages`,
+// keeps this checkout's own server and starts the hub's beside it (`hub.ts serve`, stopped with this one).
 const argv = process.argv.slice(2);
-const hubMode = argv.includes('--hub') ? hubSetting() : { on: false as const, passcode: undefined };
-if (argv.includes('--hub') && !hubMode.on) { console.error('--hub: this computer is not marked as the hub (node scripts/hub.ts on).'); process.exit(2); }
+const sameDir = (a: string, b: string) => { try { return realpathSync(a) === realpathSync(b); } catch { return a === b; } };
+const inHubFolder = sameDir(ROOT, hubFolder());
+const withHub = !inHubFolder && hubSetting().on && (argv.includes('--hub') || !!hubSetting().withPages);
+const hubMode = argv.includes('--hub') && inHubFolder ? hubSetting() : { on: false as const, passcode: undefined };
+if (argv.includes('--hub') && !hubSetting().on) { console.error('--hub: this computer is not marked as the hub (node scripts/hub.ts on).'); process.exit(2); }
 const lan = argv.includes('--lan') || hubMode.on;
 const [cliFeature, cliPlatform] = argv.filter((a, i) => !a.startsWith('--') && !['--draft', '--plan', '--plan-draft', '--port', '--idle', '--passcode'].includes(argv[i - 1]));
 if (cliFeature) assertIds(cliFeature, cliPlatform);
@@ -158,7 +163,8 @@ if (!arg('port')) {
   }
   // the first port nothing answers on: listening alone is not enough, macOS lets 127.0.0.1:<port> sit beside a --lan
   // server's 0.0.0.0:<port> and take this computer's requests from it
-  port = seen.find(x => !x.hub)?.p ?? port;
+  // a working checkout's server leaves the hub's port to the hub
+  port = seen.find(x => !x.hub && !(hubSetting().on && !hubMode.on && x.p === hubPort()))?.p ?? port;
   // the hub listens where hub.json says, or the other computers' links to it break
   const want = hubMode.on ? hubPort() ?? FIRST_PORT : port;
   if (want !== port) { if (await hubAt(want)) console.log(`Hub: port ${want} of the committed address is taken by another program; listening on ${port} instead, so ${hubAddress()} will not reach these pages.`); else port = want; }
@@ -196,9 +202,25 @@ const followMain = () => {
   if (pulling) return; pulling = true;
   const p = spawn(process.execPath, [script('hub.ts'), 'pull', '--quiet'], { stdio: ['ignore', 'pipe', 'pipe'] });
   let out = ''; p.stdout.on('data', x => out += x); p.stderr.on('data', x => out += x);
-  p.on('close', () => { pulling = false; if (out.trim()) console.log(out.trim()); }); p.on('error', e => { pulling = false; console.log(`Hub: pull not run (${e.message})`); });
+  p.on('close', () => {
+    pulling = false; if (out.trim()) console.log(out.trim());
+    // its own code changed: end with 75 and `hub.ts serve` starts it again (2026-12-17); started any other way, the line above says to
+    if (/the pages server itself changed/.test(out) && process.env.SPEC_AGENT_V2_HUB_SERVE) { stop(); process.exit(75); }
+    // then what the other computers removed or read (lib/hub.ts › tidy, mergeState)
+    const t = spawn(process.execPath, [script('hub.ts'), 'tidy', '--quiet'], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let said = ''; t.stdout.on('data', x => said += x); t.on('close', () => { if (said.trim()) console.log(said.trim()); }); t.on('error', () => {});
+  });
+  p.on('error', e => { pulling = false; console.log(`Hub: pull not run (${e.message})`); });
 };
 if (hubMode.on) { setTimeout(followMain, 15_000).unref(); setInterval(followMain, 5 * 60_000).unref(); }
+// A working checkout sends its files to the hub while its pages are open (user, 2026-12-17; lib/hub.ts › TIERS): every
+// 10 minutes the small files of each feature with a run that recorded something since, every hour the small files of
+// everything. Each push is its own process and a second one waits its turn; with no hub named nothing is asked.
+if (!hubMode.on && !inHubFolder && hubAddress() && (hubSetting().on || hubSsh())) {
+  const sendRunning = () => { for (const f of new Set(recentRuns(ROOT, ['library/'], 10 * 60_000).map(r => r.split('/').slice(1, 3).join('/')))) kickPush({ scope: f, tier: 'light', gapMs: 5 * 60_000 }); };
+  setInterval(sendRunning, 10 * 60_000).unref();
+  setTimeout(() => kickPush({ tier: 'light', gapMs: 50 * 60_000 }), 60_000).unref(); setInterval(() => kickPush({ tier: 'light', gapMs: 50 * 60_000 }), 60 * 60_000).unref();
+}
 // The Dashboard's reload button beside the Kanban link (user, 2026-12-03): read one product's sheet now, from any
 // computer that reached the page (the sheet is read without a sign-in); a second click joins the read under way.
 const roadmapReading = new Map<string, Promise<unknown>>();
@@ -753,3 +775,10 @@ server.on('listening', () => {
   console.log('  This computer needs no passcode. The pages travel unencrypted on the network. Review Save is accepted from this computer only.');
 });
 server.listen(port, host);
+// the hub's own pages beside this checkout's (withHub above): its lines follow in this terminal, and it stops with this server
+if (withHub) {
+  const h = spawn(process.execPath, [script('hub.ts'), 'serve'], { stdio: 'inherit' });
+  process.on('exit', () => { try { h.kill('SIGTERM'); } catch {} });
+  h.on('exit', code => { if (code) console.log(`Hub: its pages stopped (code ${code}); this checkout's pages go on. Start them again: node scripts/hub.ts serve`); });
+  h.on('error', e => console.log(`Hub: its pages were not started (${e.message}).`));
+}

@@ -403,7 +403,26 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   hub); **where the hub is, is committed** (`hub.json`: address, SSH account, folder; never a passcode or key).
   `hub.ts serve` runs `pages.ts --hub` from the folder: `--lan` with the kept passcode on the address's port, and
   every Save is refused there (the hub shows, working computers save and push). A plain `pages.ts` on the same
-  computer stays that checkout's own server on the next port. Not built yet: the state folder's data (To do
+  computer stays that checkout's own server on the next port.
+  **One start for both, and while a run is going (user, 2026-12-17).** `node scripts/pages.ts --hub` from a working
+  checkout on the hub computer keeps that checkout's own pages and starts the hub's beside them (`hub.ts on
+  --with-pages` makes every start do so; `hub.ts autostart on` starts the hub at login and keeps the computer awake);
+  a working server never takes the hub's port. **A push is light or full** (`lib/hub.ts` › TIERS). Light: the small
+  files and a 480 px copy of each run screenshot (`<run>/.thumbs/`, git-ignored), which Results shows until the
+  original arrives. Full: the originals, logs and recordings too. **When** (chosen over "every N cases", which a
+  20-second case and a 20-minute one make uneven): light after each recorded case (at most every 2 minutes), after a
+  Save and a To do save, every 10 minutes for a feature with a run that recorded something, every hour for everything
+  (the last two from a running `pages.ts`); full at each checkpoint and at the wrap-up (step `hub` of `run-log.ts
+  finish`). One push at a time per computer; a background push that fails says so once, and `hub.ts` shows the last
+  one. **Also sent:** this computer's readings (eBug statuses, TR details, crash, known-bug and released-version
+  snapshots), which the hub folds into its own (`mergeState`: the newest per bug, the newest file per snapshot);
+  never settings, tokens, the passcode or the To do comments (typed on the hub's pages, kept there). **Removed
+  folders:** a run or eBug batch folder its sender no longer has is moved to `<hub folder>/removed/<date>/` unless
+  another computer has it (`tidy`); a file is never taken out of a folder that is still there, so the hub keeps the
+  originals a computer cleared under the newest-run rule. A file newer on the hub that differs is named in the push's
+  line and kept. The hub's server tidies every 5 minutes and, started by `hub.ts serve`, starts again by itself when
+  a pull changed its own code. Not built yet: a key limited to the hub's folder for the SSH account, a way in from
+  outside the office network, a limit on how long the hub keeps originals; and still: the state folder's data (To do
   summaries and comments, crash readings, known bugs, AT and Skip marks) and runs in progress reaching the hub.
 - **Full images where things are compared (user, 2026-11-06).** Coverage boards and Design comparisons stay full quality and
   load in the background behind a small copy; only Design's screen cards use the small copy itself.

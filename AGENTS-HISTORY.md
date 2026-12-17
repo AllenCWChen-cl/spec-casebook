@@ -638,6 +638,15 @@ belongs to no skill.
   (chosen over syncing into the checkout), where git keeps only the code current. Still to build: the state
   folder's data (To do summaries and comments, crash readings, known bugs, AT and Skip marks) having the hub as its
   one owner, and runs in progress.
+- **The hub while a run is going (2026-12-17).** User, after asking whether another computer's results and ongoing
+  runs reach this one periodically (they did not): "the hub should have an option to be ran with the hosting pages
+  script", "figure out when the file should be synced (every x amount of cases? every y amount of time?)", "what
+  should be synced (logs and results; images for the results and design page, full image or thumbnail; ebug content;
+  anything else?)", "check the hub and see if there's anything else that should be included"; then "Build it" on the
+  plan. Decided by the agent in that plan: events with a time floor rather than a case count; small copies first and
+  originals at checkpoints; the hub keeps every original (no limit yet); removed folders are moved aside, never
+  deleted. Found on the way: this Mac's hub setting was gone and its folder followed the old repository address.
+  Left to the user: Remote Login, starting the shared server, `--with-pages` and `autostart`.
 - **Escaped bugs by source and fix; hotfix marks; To do for everyone (2026-12-16).** User, as a list of notes on the
   Dashboard (from a review of it): on the Crash page, 「Hotfix 版要標出來（不在 kanban 的就是 hotfix）」; per released
   version, how many critical CS / VIP issues it had (「hotfix 修掉的，後續版本解掉的，這兩個可以分開列」; 「可以自動撈就

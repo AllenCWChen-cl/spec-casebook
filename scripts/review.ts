@@ -21,6 +21,7 @@ import { renderPage } from './lib/render.ts';
 import { readZhCopy } from './lib/zh.ts';
 import { exportTable } from './lib/exporter.ts';
 import { writeFeatureIndex } from './lib/feature-index.ts';
+import { kickPush } from './lib/hub.ts';
 import { parseQuestions, readAnswers, readQuestionsZh, readSettled, saveAnswers } from './lib/questions.ts';
 import { isLocal } from './lib/local.ts';
 import { filedQuestions } from './lib/boards.ts';
@@ -128,6 +129,7 @@ const server = createServer(async (req, res) => {
       if (!local) { res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Save works only on the computer running scripts/review.ts.' })); return; }
       const parts: Buffer[] = []; for await (const c of req) parts.push(c as Buffer); const raw = Buffer.concat(parts).toString('utf8'); // decode once: a 「 split across chunks became U+FFFD
       const result = await save(JSON.parse(raw));
+      kickPush({ scope: process.argv[2], tier: 'light' });   // the saved table reaches the hub now, not at the next hourly push
       console.log(`Saved version ${result.version}: ${result.cases} cases → ${result.csv}${result.notes ? ` · ${result.notes} new-case notes → ${result.notes_file}` : ''}`);
       res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(result)); return;
     }
