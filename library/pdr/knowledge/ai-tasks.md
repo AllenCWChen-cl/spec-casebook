@@ -138,7 +138,7 @@ result has an audio track (5 s, 25 credits).
 
 ## KP-099 Cinematic Reel Creator saves into the Video Enhance folder
 - kind: quirk · platform: android · use: run, ebug · tags: cinematic-reel, save, files
-- source: AIGC Watermark Android run 2026-11-23-r2-changed O-6; Reel Creator Opus Android run 2026-12-09-r2-full TC-078, O-6 (Reel Creator; inbox I-136); Reel Creator Opus Android run 2026-12-10-r3-full TC-078; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-073 (inbox I-191) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: AIGC Watermark Android run 2026-11-23-r2-changed O-6; Reel Creator Opus Android run 2026-12-09-r2-full TC-078, O-6 (Reel Creator; inbox I-136); Reel Creator Opus Android run 2026-12-10-r3-full TC-078; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-073 (inbox I-191); Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-15)
 
 Cinematic Reel Creator's Quick actions 「Save」 writes to Movies/cyberlink/PowerDirector/Video Enhance/ with an
 「ImageToVideo - <date> - N - <ms>.mp4」 name, not a Cinematic Reel folder, and (17.0.0, Reel Creator) the toast 「Saved to Gallery」 shows.
@@ -282,7 +282,7 @@ import page (「Import 1 Image」).
 
 ## KP-125 Cinematic Reel Creator tasks
 - kind: fact · platform: android · use: analysis, run · tags: cinematic-reel, task-list, naming, navigation
-- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full (entries, inbox I-061); Reel Creator Opus Android run 2026-12-09-r2-full R2-d (「Selfie Shake 01」 …); Reel Creator Opus Android run 2026-12-10-r3-full R3-d; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-062, TC-068, TC-084 – TC-094 (inbox I-191; corrected: Photos & Videos tasks have no counter or countdown) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-1 (inbox I-005, I-006); AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full (entries, inbox I-061); Reel Creator Opus Android run 2026-12-09-r2-full R2-d (「Selfie Shake 01」 …); Reel Creator Opus Android run 2026-12-10-r3-full R3-d; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-062, TC-068, TC-084 – TC-094 (inbox I-191; corrected: Photos & Videos tasks have no counter or countdown); Reel Creator Opus Android run 2026-12-15-r4-full O-6, O-8, TC-061 (inbox I-206; clips-only Paper Play, no counter, no minutes line) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 Photo-template tasks (Cinematic, Transitions) are named by template and a counter (「Micro Cinema 01」, 「Travel Recap
 02」…), not by date, and show 「Processing…」 「N minutes left…」 with a moving bar. On 2612101 a 「Photos & Videos」 task is
@@ -404,7 +404,7 @@ offers only 「View Details」 › 「Need Help?」 and Delete, and the 25 credi
 
 ## KP-191 Reel Creator's home icon leaves for the Launcher
 - kind: fact · platform: android · use: analysis, run · tags: reel-creator, recent-task, navigation, home · authority: observed
-- source: Reel Creator Opus Android run 2026-12-07-recheck-questions O-2 (beside TC-073); Reel Creator AI Transition Android run 2026-12-04-r1-full TC-068 (same result); Reel Creator Opus Android run 2026-12-09-r2-full TC-073 (inbox I-133); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-068, TC-076, TC-078 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator Opus Android run 2026-12-07-recheck-questions O-2 (beside TC-073); Reel Creator AI Transition Android run 2026-12-04-r1-full TC-068 (same result); Reel Creator Opus Android run 2026-12-09-r2-full TC-073 (inbox I-133); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-068, TC-076, TC-078; Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-15)
 
 The home icon on Reel Creator's Recent Task page opens the PowerDirector Launcher Home, not the Reel Creator Home, and
 the files picked on the preview page are dropped (as the other tools' task lists do, KP-115). Recent Task opened from AI
@@ -490,10 +490,11 @@ an 「AI Processing Notice」 (I Agree). A provider failure shows 「Refund Comp
 
 ## KP-209 AI Anime Video on iOS 16.8.6
 - kind: fact · platform: ios · use: analysis, ebug · tags: ai-anime-video, credits, refund, editor
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-24, O-25, O-26, TC-217 – TC-226 (inbox I-093, I-121, I-137) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-24, O-25, O-26, TC-217 – TC-226 (inbox I-093, I-121, I-137); AIGC Watermark iOS eBug recheck 2026-12-10, runs/2026-12-10-recheck (inbox I-166, I-169) · verified: 16.8.6 build 190051 (2026-12-10)
 
 「Generate for ◆ 40」 (10 s tier, Vivid) takes the credits before the trim page; a task takes about 13 min. Backing out
-of the trim page leaves an 「Error」 task whose 「Retry」 does nothing, an 「Unfinished Task」 dialog (Later / Continue) on
+of the trim page (no dialog) leaves an 「Error」 task (session stays Init) whose 「Retry」 did nothing in R2 but on the
+2026-12-10 recheck opened the 「Generate for ◆ 40」 tier page again (a new charge if tapped; DRI261900P0007), an 「Unfinished Task」 dialog (Later / Continue, which only opens the task list) on
 every later entry, and a refund 「Generation failed, credits returned +40」 about 3 h later with no notice. Its ‹ goes
 back to the tips sheet before the editor; Terms of Use / Privacy Policy open Safari.
 
@@ -539,7 +540,7 @@ shows no toast. A screenshot after the tap misses it: record the tap (record sta
 
 ## KP-244 Stage's Reel Creator Home rows can change between launches
 - kind: fact · platform: android · use: analysis, run, ebug · tags: reel-creator, cms, stage, templates, test-data, home
-- source: Reel Creator Opus KF-017 (Opus runs 2026-12-09-r2-full O-3, 2026-12-10-r3-full O-3; inbox I-127; drafted as ISS-RCO-16); Reel Creator AI Transition Android run 2026-12-11-r2-full O-1, O-4, TC-005, TC-035 (inbox I-186, I-188) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator Opus KF-017 (Opus runs 2026-12-09-r2-full O-3, 2026-12-10-r3-full O-3; inbox I-127; drafted as ISS-RCO-16); Reel Creator AI Transition Android run 2026-12-11-r2-full O-1, O-4, TC-005, TC-035 (inbox I-186, I-188); Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-15)
 
 The Stage CMS can serve Reel Creator Home with only 「Cinematic」 and 「Transitions」: every 「Photos & Videos」 row (Trending,
 Year-End Recap, Daily, Sport) gone, with no log line (2026-12-09 18:48 to at least 2026-12-10 14:25; 2026-12-11 until
@@ -549,8 +550,16 @@ templates are Blocked `--as defect` (Opus REQ-017).
 
 ## KP-246 Reel Creator generation times on Stage
 - kind: fact · platform: android · use: run · tags: reel-creator, timing, generation, stage, performance
-- source: Reel Creator AI Transition Android run 2026-12-11-r2-full TC-052, TC-080, TC-084 – TC-094 (inbox I-191, I-193); Reel Creator Opus KF-021 (photo templates 3–6 min, 2612041) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator AI Transition Android run 2026-12-11-r2-full TC-052, TC-080, TC-084 – TC-094 (inbox I-191, I-193); Reel Creator Opus KF-021 (photo templates 3–6 min, 2612041); Reel Creator Opus Android run 2026-12-15-r4-full TC-061, TC-064, O-8, O-14 (inbox I-206, I-211) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 From 「Generate」 to the completion notice on 2612101: Travel Recap (Transitions ◆90) 3 min 45 s – 4 min 20 s (four runs);
 Memory Quest (「Photos & Videos」 ◆70, ten photos) 11–13 min, 12 min 51 s on average over five runs (over KP-140, ISS-RCAT2-03).
-Plan a segment's waits on these.
+On 2026-12-15 (Sony): Paper Play with ten 5-s clips ~13.5 min; Selfie Shake (◆36) 3–7 min, six submitted back to back from
+one preview page running at once. Plan a segment's waits on these.
+
+## KP-251 Text to Video's result page is portrait-only on phones
+- kind: fact · platform: android · use: analysis, run · tags: text-to-video, image-to-video, result-page, orientation
+- source: TR261208-0047 verify on SM-A5360 segment C (aapt2 manifest dump, Galaxy A53; inbox I-115) · verified: 17.0.0 build 2612081 (2026-12-09)
+
+`TextToVideoProduceActivity` is locked to portrait (manifest `screenOrientation=portrait`), so the Text to Video result
+page's landscape layouts cannot be reached on a phone; `ImageToVideoProduceActivity` has no lock and turns.

@@ -33,7 +33,7 @@
     "state": "determined",
     "by": "R2 (2026-12-09-r2-full, 17.0.0.2612041)",
     "at": "2026-12-10",
-    "note": "Determined on photo templates (REQ-017; no Photos & Videos template on Stage, O-3), same pages: ‹ on Add Media → template preview (R1); Back on Recent Task opened by 「Generate」 → the preview page with the picks kept (TC-137); 「Select」 → selection mode, 「Cancel」 keeps every task (TC-073); the Recent Task home icon → the PowerDirector Launcher Home, not the Reel Creator Home of the assumption (TC-073: change the row at the next draft); ‹ on the result page → Recent Task (TC-082). Credit page: on a Free account 「Generate」 with too few credits opens the 「PowerDirector Pro」 page, whose ‹ and system Back return to the preview page with the media kept (TC-066, TC-136); My Credits opened from the pill returns to the preview page with one Back (TC-065). Whether Free should get the Pro page at all is filed to PM (R2 draft ISS-RCO-15, TC-064)."
+    "note": "Determined on photo templates (REQ-017; no Photos & Videos template on Stage, O-3), same pages: ‹ on Add Media → template preview (R1); Back on Recent Task opened by 「Generate」 → the preview page with the picks kept (TC-137); 「Select」 → selection mode, 「Cancel」 keeps every task (TC-073); the Recent Task home icon → the PowerDirector Launcher Home, not the Reel Creator Home of the assumption (TC-073: change the row at the next draft); ‹ on the result page → Recent Task (TC-082). Credit page: on a Free account 「Generate」 with too few credits opens the 「PowerDirector Pro」 page, whose ‹ and system Back return to the preview page with the media kept (TC-066, TC-136); My Credits opened from the pill returns to the preview page with one Back (TC-065). Whether Free should get the Pro page at all is filed to PM (R2 draft ISS-RCO-15, TC-064). R4 (2026-12-15, 17.0.0.2612101, Sony, acda.test7): the same Pro page now offers a 7-day free trial (「Receive 35 credits during free trial」), against R-086's 「沒有免費試用」: drafted as ISS-RCO-18 (ebugs/2026-12-15-r4, RD), which takes over R2's ISS-RCO-15. ‹ and system Back on it again return to the preview page with the media kept (TC-066, TC-136)."
   },
   "Q-7": {
     "state": "filed",
@@ -111,10 +111,10 @@
     "note": "The Language menu lists 28 languages in their own wording with region, English (United States) first (TC-051); a zh-Hant app opens on 中文 (台灣) (TC-056). Narration and text in the result not reached (Generate fails)."
   },
   "Q-18": {
-    "state": "not-reached",
-    "by": "R3 (2026-12-10-r3-full, 17.0.0.2612041)",
-    "at": "2026-12-10",
-    "note": "No Photos & Videos template on Stage since 2026-12-09 18:48 (O-3, R2 draft ISS-RCO-16), so no ◆70 photos & videos reel could be charged and the media-mix question stays open. On photo templates the price shown is charged once (Snap & Sway ◆54: 58 → 4, TC-057; Selfie Shake ◆36 ×9, One-Take Shot ◆48) and failed tasks are refunded (O-10, O-11). R3: still no Photos & Videos template at any segment start (11:53 – 14:25); photo templates charged the shown ◆36 once per task (12 tasks) and refunded both moderation failures (O-6, O-7). Recheck when the templates return."
+    "state": "determined",
+    "by": "R4 (2026-12-15-r4-full, 17.0.0.2612101)",
+    "at": "2026-12-15",
+    "note": "Every photos & videos template shows 「Generate ◆70」 whatever the media: six photos + four clips (TC-057), ten clips (TC-061), ten photos (TC-062) all ◆70 (Stage, 2612101). Charged once at Generate (Credit Details 「Creative Reel -70」); TC-061's clips-only reel kept the charge, every failed task was refunded 「Generation failed, credits returned +70」 about 1 min later (O-7). Photo templates have their own price (Selfie Shake ◆36, billed 「AI Transition -36」, O-14). No row changes."
   },
   "Q-19": {
     "state": "determined",

@@ -5,7 +5,8 @@
     "testflight_name": "PowerDirector",
     "ecl_product": "PowerDirector Mobile for iOS",
     "short_prefix": "PDR-I",
-    "qr_prefix": "PDR-i"
+    "qr_prefix": "PDR-i",
+    "qr_template_id": 19038
   },
   "android": {
     "package": "com.cyberlink.powerdirector.DRA140225_01",

@@ -31,3 +31,11 @@ Earlier builds put the photo tips headings away from their bars in Arabic, Persi
 Danish 「Bevægelsesfornemmelse」 mid-word (P0318) and left the chip and the sheet's first sentence in English (P0290).
 All three are fixed on 2611301 (on the SM-A5560, Android 17); keep those languages and the long Danish compound in
 each MUI walk.
+
+## KF-008 Template cards show 「Use」, not 「Import a Photo」, from 2612081
+- kind: fact · platform: android · use: analysis, run · tags: templates, cta, reel-creator, strings
+- source: TR261208-0047 verify on SM-A5360 Segment A (inbox I-106) · verified: 17.0.0 build 2612081 (2026-12-09)
+
+On 17.0.0 every template card (1-photo ones such as Horror Movie and Micro Cinema, and the Photos & Videos ones) shows
+the blue 「Use」 of the Reel Creator layout, then Add Media; 「Import a Photo」 (string `add_a_photo`) is now used only by
+AI Art's import box.

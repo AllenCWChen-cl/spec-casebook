@@ -177,6 +177,12 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   table (`pages.ts <product>/<feature> <platform> [--draft <id>] [--plan <RUN-PLAN.md>]`) it prints that table's
   address. One server is enough: a second start prints the running one's address and ends. The agent opens pages
   for you in the browser pane from this server, never as a file.
+- **The hub**: one computer holds everyone's files and hosts the pages. `node scripts/hub.ts` shows it (from
+  `hub.json`) and whether it answers; open its address and enter the passcode its owner gives you. `node
+  scripts/hub.ts push [<product>/<feature>]` sends this computer's cases, results, screenshots, logs and design
+  files there with rsync over SSH (runs do it at every wrap-up); once first, `ssh-copy-id` to the account it names.
+  To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/hub.ts serve`.
+  Stays yours: which computer is the hub, turning on Remote Login, adding each computer's SSH key, the passcode.
 - **It looks after itself**: a table's pages start on the first visit and stop after 10 idle minutes (`--idle
   <minutes>`); a change to a script or to the library reaches open pages without a restart (only a change to
   `pages.ts` itself needs one). A second server for a test goes on its own port (`--port <n>`).

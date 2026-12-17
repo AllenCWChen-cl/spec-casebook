@@ -36,7 +36,7 @@ totalRemain: 0`), and My Credits reads 「Claimed」: the offer follows local ap
 
 ## KP-067 Credits can read 「--」 or 0 right after a launch
 - kind: quirk · platform: android · use: run · tags: credits, billing, logs, launch
-- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101); Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-15)
 
 At some launches (right after a Google Play purchase, but also after a plain relaunch or a `locale reset`),
 CreditSystemManager logs `getCreditRemain error, creditSystemUUID is null`, `refreshMemberToken error` and
@@ -62,7 +62,7 @@ before filing.
 
 ## KP-071 Buying credits is followed by an offer and a backup dialog
 - kind: fact · platform: android · use: analysis, run · tags: credits, buy-more, dialog
-- source: Video Enhance Android run 2026-11-18-r2-full O-12; Video Enhance Android run 2026-11-24-r3-full O-5; Video Enhance Android run 2026-11-26-r4-full O-12; AIGC Watermark Android run 2026-12-01-r5-full O-20 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full R1-c (TC-055); Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (nine 50-credit packs: a 200-credit offer, no backup dialog); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-060, TC-091 (inbox I-194) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Video Enhance Android run 2026-11-18-r2-full O-12; Video Enhance Android run 2026-11-24-r3-full O-5; Video Enhance Android run 2026-11-26-r4-full O-12; AIGC Watermark Android run 2026-12-01-r5-full O-20 (inbox I-048); Reel Creator Opus Android run 2026-12-04-r1-full R1-c (TC-055); Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (nine 50-credit packs: a 200-credit offer, no backup dialog); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-060, TC-091 (inbox I-194); Reel Creator Opus Android run 2026-12-15-r4-full R4-f TC-065 (inbox I-210) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 After a 500-credit test purchase the app offers another pack, which varies between purchases (「Want to get 50
 Credits, too?」 「NT$170.00」 on 2611091 and 2611251, 「Want to get 1000 Credits, too?」 「NT$2,010.00」 on 2611231), with
@@ -74,6 +74,8 @@ NT$2740 (「Get 2000 Credits for NT$2740」) on 2611251: tap the wanted pack til
 On 2612041 a 50 pack (pdrm_50_credit_paiduser) was followed by a 200-credit offer and, after declining it, no
 backup dialog: expect either. On 2612101 a 50 pack was followed by a 100-credit offer and a 200 pack by a 50-credit offer,
 each declined with 「暫時不要」, and no backup dialog came.
+On 2612101 (Sony, Free) the pack page lists 50 / 100 / 200 / 500 / 1000 / 2000 (50 = NT$330), and a 50 pack was followed
+by 「Want to get 1000 Credits, too?」 (「Not now」).
 
 ## KP-091 Credit prices seen on Android (Free, Stage)
 - kind: fact · platform: android · use: analysis, run · tags: credits, price
@@ -150,7 +152,7 @@ categoryWording=Expired`). Wait for the sweep before filing a missing refund (KP
 
 ## KP-189 Reel Creator's three template families bill as three features
 - kind: fact · platform: android · use: analysis, run, ebug · tags: reel-creator, credits, price, ledger, models, stage
-- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-8, O-9, O-10, TC-052, TC-088, TC-091 (inbox I-063); Reel Creator Opus KF-005; Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (inbox I-129, I-135); Reel Creator Opus Android run 2026-12-10-r3-full R3-c – R3-e; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-052, TC-054, TC-080, TC-084 – TC-094 (inbox I-191, I-193; corrected: CreativeReel generates on 2612101) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-8, O-9, O-10, TC-052, TC-088, TC-091 (inbox I-063); Reel Creator Opus KF-005; Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (inbox I-129, I-135); Reel Creator Opus Android run 2026-12-10-r3-full R3-c – R3-e; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-052, TC-054, TC-080, TC-084 – TC-094 (inbox I-191, I-193; corrected: CreativeReel generates on 2612101); Reel Creator Opus Android run 2026-12-15-r4-full TC-057, TC-064, O-7, O-14 (inbox I-211) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 「Photos & Videos」 templates are credit feature CreativeReel (◆70), Cinematic ones AICinematicShorts (Kling O3 Pro 1080p,
 6 a second) and Transitions ones AITransition (Seedance 2.5 720p, 9 a second; ledger 「AI Transition -90」 for Travel
@@ -159,3 +161,4 @@ error has occurred」, DRA262612P0080); on 2612101 it generates (Memory Quest �
 `checkFeatureCredit … JsonSyntaxException` is still logged at each Generate. Photo templates (2612041): One-Take Shot
 (Cinematic, 0:08) ◆48, Selfie Shake (Transitions, 0:04) ◆36, Snap & Sway (0:06) ◆54; Micro Cinema 1080 × 1920 8.04 s,
 Snap & Sway 720 × 1280 6.04 s, both with audio; the ledger names them 「Cinematic Reel Creator」 and 「AI Transition」.
+Credit Details names a 「Photos & Videos」 charge 「Creative Reel -70」 and a Selfie Shake one 「AI Transition -36」 (2612101).

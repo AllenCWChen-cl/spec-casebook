@@ -627,6 +627,26 @@ dropdown opens on hover.
 **Sharing on the network.** With `--lan`, other computers enter a passcode once (printed at start, or set it with
 `--passcode <code>` to keep people signed in across restarts). It keeps the network out, but pages aren't encrypted.
 
+**The hub: one computer that holds everyone's files and hosts the pages.** Each working computer sends its files
+straight to the hub with rsync over SSH, so the hub's Dashboard is the complete one; git is not what carries them.
+
+- **Sending** (any computer): `node scripts/hub.ts push [<product>[/<feature>]] [--dry-run]` sends this checkout's
+  `library/` and `at/`: cases, results, run screenshots, logs, design boards and captures, committed or not. Nothing
+  is deleted on the hub, and a file that is newer there is never replaced. Runs do it at every wrap-up. Once per
+  computer, first: `ssh-copy-id <the account hub.json names>`.
+- **Where the hub is**: `hub.json` at the repo root (committed): its pages' address, the SSH account and the folder
+  files go to. No passcode or key is ever committed.
+- **Becoming the hub** (that computer's own setting, never in git): `node scripts/hub.ts on` marks it, writes
+  `hub.json` (commit it) and makes the hub's folder, `~/spec-agent-v2-hub`: a clone for the code whose `library/` and
+  `at/` git leaves alone, filled first with that computer's own files. Turn on Remote Login in System Settings.
+  `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network with one kept passcode,
+  on the address's port, following `origin/main` for its code every 5 minutes. They show and never save: review and
+  save on your own computer's pages, then push.
+- `node scripts/hub.ts` shows the hub, whether it answers, and on the hub which computer sent files when.
+
+Not on the hub yet: what each computer keeps outside the repo (To do summaries and comments, crash readings, known
+bugs, AT and Skip marks) and runs still in progress.
+
 **Settings and 「Rules and knowledge」.** `/settings/` holds this browser's appearance, language and name (usage is always shown as a
 share of a 6.25× Team seat; the seat is fixed). `/settings/rules/` (linked from Settings) shows what the agent is told and what it
 knows, read from the repo and never changed there: **Rules** (the rules for every session, the team preferences by
@@ -884,6 +904,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | Script | What it does |
 | --- | --- |
 | `pages.ts [--lan] [--passcode <code>] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
+| `hub.ts [push [<product>[/<feature>]] \| on \| serve \| off \| address [<url>] \| pull]` | The hub: show it, send this checkout's files to it (rsync over SSH), become it, start its pages |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |
 | `skip.ts [<product> <platform> "<item title>" [--note "<why>"] [--off]]` | Marks a roadmap item as skipped (no table, tested and filed by hand): listed apart on the Dashboard, left out of To do |
@@ -902,7 +923,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 
 ## What is not committed
 
-`.gitignore` keeps these on the computer that made them:
+`.gitignore` keeps these out of git, on the computer that made them (and on the hub, once `node scripts/hub.ts push` sent them there over SSH):
 
 - **Spec originals** (large PDFs, Figma exports) and rendered tiles. `spec-set.json`, extracted text and notes are
   committed.

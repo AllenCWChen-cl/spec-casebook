@@ -315,6 +315,20 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   is cleared (`scripts/pages.ts` header, `lib/housekeeping.ts`). A second start reuses the running server.
 - **`--lan` passcode (user, 2026-11-06).** Other computers enter a passcode, made at each start and printed for copying,
   or set with `--passcode`; this computer needs none (`lib/passcode.ts`).
+- **The hub (user, 2026-12-11).** One computer holds every computer's files and hosts the pages, so its Dashboard is
+  the complete one. **Files travel by rsync over SSH, never by git** (user, the same day: "it shouldn't be using git
+  to sync"; expected on the hub: logs, key images, cases, results, design boards): `node scripts/hub.ts push` sends a
+  checkout's `library/` and `at/`, git-ignored files included, `-a -u` with no delete, so a file newer on the hub is
+  never replaced; session and pid files, app builds and evidence ZIPs are left out; each push leaves a mark the hub's
+  `hub.ts` lists. **The hub's folder** (`hub.json` › `folder`, `~/spec-agent-v2-hub`) is its own clone, not a working
+  checkout: sparse, with `library/` and `at/` outside git's hands, so git only keeps the code on `origin/main`
+  (`lib/hub.ts` › `pullOnce`, fast-forward only, every 5 minutes from the server) and never meets the synced files.
+  **A computer marks itself** (`hub.ts on`: its own `settings.json`, one kept passcode; nothing in git can make a
+  hub); **where the hub is, is committed** (`hub.json`: address, SSH account, folder; never a passcode or key).
+  `hub.ts serve` runs `pages.ts --hub` from the folder: `--lan` with the kept passcode on the address's port, and
+  every Save is refused there (the hub shows, working computers save and push). A plain `pages.ts` on the same
+  computer stays that checkout's own server on the next port. Not built yet: the state folder's data (To do
+  summaries and comments, crash readings, known bugs, AT and Skip marks) and runs in progress reaching the hub.
 - **Full images where things are compared (user, 2026-11-06).** Coverage boards and Design comparisons stay full quality and
   load in the background behind a small copy; only Design's screen cards use the small copy itself.
 - **Usage table stays on top (user, 2026-11-06).** Progress and Design open with the time and plan usage, clear and

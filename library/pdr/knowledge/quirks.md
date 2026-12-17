@@ -89,16 +89,19 @@ the image, and only after AI Magic has loaded (credit pill no longer 「--」, K
 
 ## KP-163 Google Sign-In fails on the re-signed debuggable build
 - kind: quirk · platform: android · use: run · tags: re-signed, debuggable, google-drive, sign-in, viewdump
-- source: Video Enhance Android run 2026-12-01-r5-full O-1, TC-255 (scope: seen in Video Enhance's Add Media; the re-signed build is product-wide) · verified: 16.9.0 build 2611301 (2026-12-01)
+- source: Video Enhance Android run 2026-12-01-r5-full O-1, TC-255 (scope: seen in Video Enhance's Add Media; the re-signed build is product-wide); TR261208-0047 verify on SM-A5360 Segment A (Video Enhance; inbox I-105) · verified: 17.0.0 build 2612081 (2026-12-09)
 
 On the APK re-signed by `scripts/android-viewdump.ts`, Add Media › Google Drive › 「Choose an account」 returns to the
 previous tab; logcat `ApiException: 10` / `signInResult:failed code=10` (the new signing certificate is not registered
 with Google's OAuth client). A test-build artifact, not an app defect: run rows that need Google Drive or another Google
 Sign-In API on the original-signed APK.
+On 17.0.0 2612081 Google sign-in on the re-signed build even finishes in Chrome (「You Are All Set!」) but the app logs
+`CreditSystemManager: [updateAfterLogin] bindMember failed` and stays signed out (0 credits), and Buy credits shows
+「Unofficial Version」 (KP-155): plan sign-in, purchases and generations on the official APK, or before re-signing.
 
 ## KP-164 Add Media has a Getty 「Premium」 tab on 2611301
 - kind: fact · platform: android · use: analysis, run · tags: add-media, stock, getty, iap
-- source: Video Enhance Android run 2026-12-01-r5-full O-2, TC-255 (scope: seen in Video Enhance's Add Media, the app's shared picker); Reel Creator Opus Android run 2026-12-04-r1-full R1-b TC-024 (Reel Creator's Add Media Video and Photo tabs, inbox I-059); Reel Creator AI Transition Android run 2026-12-04-r1-full O-4 (R1-b, TC-051, zh-Hant tabs); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-024 (inbox I-117) · verified: 17.0.0 build 2612041 (2026-12-09)
+- source: Video Enhance Android run 2026-12-01-r5-full O-2, TC-255 (scope: seen in Video Enhance's Add Media, the app's shared picker); Reel Creator Opus Android run 2026-12-04-r1-full R1-b TC-024 (Reel Creator's Add Media Video and Photo tabs, inbox I-059); Reel Creator AI Transition Android run 2026-12-04-r1-full O-4 (R1-b, TC-051, zh-Hant tabs); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-024 (inbox I-117); Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-15)
 
 Add Media's provider tabs gained a separate 「Premium」 tab (`pickerGettyPro`) after gettyimages | iStock; 2611251 had
 none. The tabs follow the app language: in zh-Hant a 「Pro」 badge over gettyimages, then iStock and 「Pexels」 (2612041). Its clips open the 「Get Getty Images Premium Stock Media」 offer (Yearly NT$1,350.00, Monthly NT$160.00; store
@@ -117,7 +120,7 @@ moved.
 
 ## KP-188 Counting toasts in the Samsung's logcat
 - kind: howto · platform: android · use: run · tags: device, samsung, logs, toast
-- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-030 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-031 (inbox I-119); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-045 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full R1-b, TC-030 (inbox I-059); Reel Creator Opus Android run 2026-12-09-r2-full R2-b TC-031 (inbox I-119); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-045; Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-15)
 
 On the SM-A5560 the system logs every toast as `I Toast   : show: caller = …` followed by a `show: contextDispId …`
 line, without the toast's text: count the `show: caller` lines in a case's log slice to prove a toast did or did not
@@ -151,19 +154,22 @@ alone, and the next `device-android.ts restart` starts a fresh UiAutomator2 serv
 
 ## KP-196 A deleted proxy can stay active on an Android QA phone
 - kind: quirk · platform: android · use: run · tags: network, proxy, adb, phone
-- source: agent, TR261208-0047 verify on SM-A5360 (inbox I-104; same morning as Video Enhance I-108) · verified: 17.0.0 build 2612081 (2026-12-09)
+- source: agent, TR261208-0047 verify on SM-A5360 (inbox I-104; same morning as Video Enhance I-108); Video Enhance TR261208-0047 verify Segment A (inbox I-108) · verified: 17.0.0 build 2612081 (2026-12-09)
 
 When every HTTP(S) call fails with 「Failed to connect to /127.0.0.1:8877」 while DNS and ping work and no proxy shows in
 Wi-Fi or global settings, a proxy was removed with `settings delete` and is still active: `adb shell settings put global
 http_proxy :0`, then Wi-Fi off and on, clears it.
+`adb logcat | grep 8877` shows it when the app reports ERR_PROXY_CONNECTION_FAILED.
 
 ## KP-197 A label tap on the Google Play test sheet may not buy
 - kind: quirk · platform: android · use: run · tags: purchase, google-play, automation, credits
-- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-c TC-055 (SM-A5560, zh-Hant sheet; inbox I-131); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-060 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-c TC-055 (SM-A5560, zh-Hant sheet; inbox I-131); Reel Creator AI Transition Android run 2026-12-11-r2-full TC-060; Reel Creator Opus Android run 2026-12-15-r4-full R4-f TC-065 (inbox I-210) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 `lbl 一鍵購買` on the Play test sheet reported a click that did not take; a coordinate tap guarded by the label (SM-A5560:
 `tap 540 2114 --on 一鍵購買`) bought. The Reel Creator Opus recipe `buy-credits-50.steps` does this and checks the test
 card first.
+On the Sony (2026-12-15) the sheet came in English: 「1-tap buy」 at 540,2302, then 「Not now」 at 295,2302 on the follow-up offer
+(KP-071).
 
 ## KP-199 An open toolbar submenu hides the editor's first-layer buttons
 - kind: quirk · platform: android · use: run · tags: editor, toolbar, automation
@@ -234,12 +240,15 @@ Settings › General › VPN & Device Management with the passcode.
 
 ## KP-230 System permission dialogs: tap by position, read in the phone's language
 - kind: quirk · platform: android · use: run · tags: permission, automation, device-android, locale
-- source: Reel Creator Opus Android run 2026-12-10-r3-full R3-b TC-040 (SM-A5560; inbox I-154) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-10-r3-full R3-b TC-040 (SM-A5560; inbox I-154); Reel Creator Opus Android run 2026-12-15-r4-full R4-b TC-040 (Sony; inbox I-201) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 `device-android.ts` resolves a short `id` to the app's package, so the permission dialog's buttons
 (com.android.permissioncontroller `permission_allow_button` / `permission_allow_all_button`) are not found by id, and
 `lbl 允許` hits the message text: tap the button by position guarded with `--on permission_allow_button`. The prompts
 come in the phone's system language (zh-Hant on the QA phones) even after `launch --lang en-US`.
+On the Sony XQ-BT52 (Android 12) after `pm clear` Add Media shows the app's 「File access permission is required」 › Next,
+then one system prompt 「Allow PowerDirector to access photos and media on your device?」 (ALLOW / DON'T ALLOW; ALLOW at
+~540,1358); Android 12 grants READ / WRITE_EXTERNAL_STORAGE, not READ_MEDIA_* (KP-193).
 
 ## KP-235 `launch --lang` sets a per-app language on the A55
 - kind: quirk · platform: android · use: run · tags: mui, locale, device-android, automation
@@ -247,3 +256,32 @@ come in the phone's system language (zh-Hant on the QA phones) even after `launc
 
 On the SM-A5560 `launch --lang <tag>` sets PowerDirector's per-app language, while `device-android.ts locale status`
 keeps printing the phone's system locale (zh-Hant-TW). Confirm the language on screen, not from the status line.
+
+## KP-247 `launch --lang` fails on the Sony XQ-BT52: set the language in Settings
+- kind: quirk · platform: android · use: run · tags: sony, locale, device-android, automation, mui
+- source: Reel Creator Opus Android run 2026-12-15-r4-full R4-a O-2, R4-c TC-056 (inbox I-195, I-205) · verified: 17.0.0 build 2612101 (2026-12-15)
+
+On the Sony (Android 12) `device-android.ts launch --lang en-US` fails: Appium Settings 8.4.3 answers
+`NoSuchMethodException … IActivityManager … updateConfiguration`. Set the system language in Settings › Languages
+(add it, drag it first). To remove one: ⋮ › Remove › tick › trash › 「REMOVE」 by id `android:id/button1` (`lbl REMOVE`
+did not take); the ⋮ tap can land on the 「USB debugging connected」 heads-up, so wait ~5 s first. Compare KP-235 (A55).
+
+## KP-248 Reading an in-app mute on Android 12
+- kind: howto · platform: android · use: run · tags: audio, mute, adb, sony
+- source: Reel Creator Opus Android run 2026-12-15-r4-full R4-a TC-017 (`runs/2026-12-15-r4-full/tools/track-volume.sh`; inbox I-197) · verified: 17.0.0 build 2612101 (2026-12-15)
+
+On Android 12 (Sony) `dumpsys audio` has no `mutedState`; an in-app mute shows as the app's audio_flinger track L/R
+dB going to -inf (`dumpsys media.audio_flinger`), as the R4 run's `tools/track-volume.sh` reads it.
+
+## KP-249 Swiping the app away in the Sony's recent-apps switcher
+- kind: quirk · platform: android · use: run · tags: sony, gestures, automation, kill
+- source: Reel Creator Opus Android run 2026-12-15-r4-full R4-d TC-069 (inbox I-207) · verified: 17.0.0 build 2612101 (2026-12-15)
+
+On the Sony XQ-BT52 a `fingerdrag` does not swipe PowerDirector away in the recent-apps switcher; an Appium drag does.
+
+## KP-252 Driving iOS Control Center with device.ts
+- kind: howto · platform: ios · use: run · tags: automation, network, control-center, device-ts
+- source: AIGC Watermark iOS eBug recheck 2026-12-10 (iPhone 17 Air; inbox I-167) · verified: 16.8.6 build 190051 (2026-12-10)
+
+`device.ts tap` / `waitfor` inside Control Center take ~15–40 s each; drive it by drags instead: open with `drag 405 2
+405 400 250`, the Wi-Fi tile is a `drag 88 275 88 275 30` (a tap with no element lookup), close with the same at 20,450.

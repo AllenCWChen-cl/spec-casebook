@@ -19,13 +19,14 @@ file against them. The big-shortcut list follows 8/E F14 (…Video Enhance), not
 
 ## KP-012 Shortcut tiles come from the CMS
 - kind: fact · platform: both · use: analysis, run · tags: launcher, cms
-- source: exploration KB launcher-home.md (deep dive 2026-09-16, 16.7.5 build 188977, Developer Server, Pro+); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 (tile names, inbox I-062, KP-184); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (KP-190); Reel Creator Opus Android run 2026-12-09-r2-full TC-001, TC-086; Reel Creator Opus Android run 2026-12-10-r3-full TC-001, TC-086; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-001 (tile still 「Cinematic Reel Creator」) · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: exploration KB launcher-home.md (deep dive 2026-09-16, 16.7.5 build 188977, Developer Server, Pro+); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 (tile names, inbox I-062, KP-184); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (KP-190); Reel Creator Opus Android run 2026-12-09-r2-full TC-001, TC-086; Reel Creator Opus Android run 2026-12-10-r3-full TC-001, TC-086; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-001 (tile still 「Cinematic Reel Creator」); Reel Creator Opus Android run 2026-12-15-r4-full TC-001, TC-086, O-10 (inbox I-196, I-208) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 Which tools the Launcher's small shortcuts show (and in what order) is set on the CMS (Design: 「Shortcut on CMS」), up to
 16 tiles over two pages. A tile list that differs from the Design is not a defect; reach a tool through AI Magic when
 it is not on the first page.
 The tile and AI Magic card names come from the CMS too: on 2612041 both still read 「Cinematic Reel Creator」 while the
-APK names the tool 「Reel Creator」 (KP-184). Without the CMS the app shows its own layout and tiles (KP-190).
+APK names the tool 「Reel Creator」 (KP-184); on 2612101 (2026-12-15) the Launcher tile reads 「Reel Creator」 with a NEW
+badge while AI Magic's AI Creation card still reads 「Cinematic Reel Creator」 (DRA262612P0081 fixed for the tile only). Without the CMS the app shows its own layout and tiles (KP-190).
 
 ## KP-013 Launcher View more destinations
 - kind: rule · platform: ios · use: analysis, run · tags: launcher, navigation · authority: observed
@@ -145,7 +146,7 @@ reach Text to Video from AI Magic when the Home entry is not the row's subject.
 
 ## KP-157 Intro pages before the Launcher after a reset
 - kind: fact · platform: android · use: analysis, run · tags: launch, intro, reset
-- source: Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-8; Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-001, TC-008, TC-012 (inbox I-109); Reel Creator Opus Android run 2026-12-10-r3-full O-5 (inbox I-153) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-8; Reel Creator Opus Android run 2026-12-09-r2-full R2-a TC-001, TC-008, TC-012 (inbox I-109); Reel Creator Opus Android run 2026-12-10-r3-full O-5 (inbox I-153); Reel Creator Opus Android run 2026-12-15-r4-full R4-a (inbox I-198) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 On the second launch after `pm clear` (en-US) the app shows 「Welcome to PowerDirector」 「Get Started」 (Open intro),
 then an AI Mini Drama intro (「Turn your ideas and characters into captivating mini dramas.」 「Continue」, then 「Try It
@@ -153,6 +154,8 @@ Now」 with 「Don't show again」); its back arrow goes on to the next launch p
 Launcher). Rows that start from a launch walk past these pages first.
 On 2612041 with a Free account any launch can show the AI Mini Drama intro (`cancel_button`, ~135,135) and then the Pro
 paywall (`[AID]IAP_Back`); the Reel Creator Opus recipe `launch-to-launcher.steps` closes both.
+On the Sony (2612101) a fresh install's first launch showed a holiday Pro paywall (close `iv_close`), and later launches
+can show a 「New AI Models for Image to Video」 intro (close `cancel_button`).
 
 ## KP-165 The sale countdown keeps Launcher captures unsettled
 - kind: quirk · platform: android · use: run · tags: launcher, countdown, design-check, sale
@@ -164,7 +167,7 @@ capture failure.
 
 ## KP-184 Check a tool's name in the APK before calling a tile name an app bug
 - kind: howto · platform: android · use: run, ebug · tags: naming, cms, apk, launcher, ai-magic, mui
-- source: Reel Creator Opus Android run 2026-12-04-r1-full wrap-up, TC-001, TC-086 (inbox I-062); Reel Creator Opus Android run 2026-12-09-r2-full TC-001, TC-086 (names unchanged); Reel Creator Opus Android run 2026-12-10-r3-full TC-001, TC-086; Reel Creator AI Transition and Opus Android runs 2026-12-10-mui MUI-apk (inbox I-172) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator Opus Android run 2026-12-04-r1-full wrap-up, TC-001, TC-086 (inbox I-062); Reel Creator Opus Android run 2026-12-09-r2-full TC-001, TC-086 (names unchanged); Reel Creator Opus Android run 2026-12-10-r3-full TC-001, TC-086; Reel Creator AI Transition and Opus Android runs 2026-12-10-mui MUI-apk (inbox I-172); Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-15)
 
 `aapt2 dump resources` on the build's APK lists the app's own strings. On 2612041 menu_cine_story and
 main_title_page_4 read 「Reel Creator」 (ja 「AI シネマ動画」, zh-rTW 「AI 電影感運鏡」) and no string reads 「Cinematic Reel

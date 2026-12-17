@@ -43,6 +43,9 @@ this file.
 - **Chat waits go to the bottom (user, 2026-11-06, REQ-107).** The AI Mini Drama chat pins the sent message to the
   top (R-250), so a wait or check for a new card taps ↓ first (`waitfor … --bottom`, `expect … --bottom`, `bottom`),
   except in the rows that test the scrolling itself (`run-android.md`).
+- **iOS: no sign-in, sandbox credits as needed (user, 2026-12-16).** iOS runs and verifies need no signed-in account;
+  the agent buys sandbox credits (`topup --confirm`, 「You will not be charged」 only) whenever rows need them, no
+  go-ahead (`profile/spec-agent-v2.md` › *Runs on the iPhone*).
 - **Test purchases in the app (user, 2026-11-19).** The agent may always buy the Pro test subscription and credit
   packs in PowerDirector on the test account, with no separate go-ahead, as long as the Google Play sheet shows a test
   purchase (license tester, 「Test card, always approves」); a sheet showing a real payment method stops for the user

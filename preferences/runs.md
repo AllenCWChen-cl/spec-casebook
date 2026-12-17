@@ -63,3 +63,6 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   run, a recheck, an MUI run, a design check's captures, a TR's bug verification), finished, stopped or blocked, is
   the `whats-next` refresh of that product and platform's 「To do」 summary (`run.md` › *Knowledge during a run*,
   `whats-next/SKILL.md` › *When*).
+- **Files to the hub after every test on a device (2026-12-11).** Right after the To do refresh, send the feature's
+  files to the hub: `node scripts/hub.ts push <product>/<feature>`; report its one line; a failure is reported once,
+  never retried in a loop, and never holds the wrap-up (`run.md` › *Knowledge during a run*).

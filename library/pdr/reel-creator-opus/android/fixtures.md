@@ -3,6 +3,8 @@
 None of this can be committed. Check it before the first segment; a new row that needs something new adds it here.
 
 ## Phone, app and account
+- **Sony run (user, 2026-12-15, REQ-024):** R4 runs on the Sony Xperia 10 III (XQ-BT52), serial HQ61563393, build 17.0.0
+  (2612101, TR261210-0057) installed fresh after an uninstall (`install -r` refused: the Sony's 16.9.0 had another signature); Stage config present; media pushed 2026-12-15 (M = 300 s). System language English (United States) first, Thai second, kept so after the run (user, 2026-12-16); `launch --lang` fails on the Sony, switch in Settings.
 - Phone: Samsung SM-A5560 (Galaxy A55) on adb, serial R5CXA1FBTFJ (user, 2026-12-04). A second Samsung (SM-A5360,
   R5CTB22S05Y) is often plugged in too: every device command goes to the run folder's `.serial`.
 - Build: 17.0.0 (2612041), TR261204-0027 (its RD note: the Reel Creator flow rewritten), from the TR's OneDrive folder

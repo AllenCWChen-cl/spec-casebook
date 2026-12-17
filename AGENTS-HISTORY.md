@@ -558,3 +558,15 @@ belongs to no skill.
   asking whether to restart the pages server on port 4386: "remember this in the repo, if it's a external server
   (one that I manually opened in terminal), I'll always restart it myself, just tell me I need to do so when a
   change requires it".
+- **The hub (2026-12-11).** User: an earlier session (on another computer, never pushed) had been about making one
+  computer with the repo "a hosting server for the entire project, so that every products' results and logs etc.
+  will be synced to one computer and the dashboard will be complete"; asked to design it here. Decided the same day:
+  this Mac mini is the hub "for now"; a computer marks itself as the hub locally (asked whether that was possible
+  "or does it have to be set when pushed to github"), and the hub's address is committed in the repo (chosen over
+  setting it on each computer). A first build had the hub only pull from GitHub; the user: "I was expecting at least
+  the logs, key images, and cases, results, design boards will be synced? last time I researched I was recommended
+  rsync ssh to sync the files, it shouldn't be using git to sync". Rebuilt so: `hub.ts push` (rsync over SSH, the
+  whole `library/` and `at/`, logs included), and the hub's data in its own folder outside any working checkout
+  (chosen over syncing into the checkout), where git keeps only the code current. Still to build: the state
+  folder's data (To do summaries and comments, crash readings, known bugs, AT and Skip marks) having the hub as its
+  one owner, and runs in progress.

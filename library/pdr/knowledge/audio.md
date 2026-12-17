@@ -113,3 +113,11 @@ Error Has Occurred / The server may be busy, or your photo may not meet our term
 Global › AI Magic, Text and Audio › Text to Speech first add a 「Tap to Edit」 text (its step has only ✓) and then
 open Select Voice; cancelling there leaves that empty text on the timeline. The Text clip toolbar's 「Text to Speech」
 opens Select Voice with the selected title as the script and leaves nothing on cancel. 2 credits per 1,000 characters.
+
+## KP-250 The editor's Add Music is the Music library Reel Creator's Edit Music opens
+- kind: fact · platform: android · use: analysis, run · tags: music, editor, reel-creator, layout
+- source: TR261208-0047 verify on SM-A5360 Segment A (Cinematic Reel Recommendation; inbox I-107) · verified: 17.0.0 build 2612081 (2026-12-09)
+
+New Project › Add Music opens the same Music library home as Reel Creator's result › Edit Music (Creator Music / Meta /
+AI Music Generator tabs; ids `first_recycler_view`, `second_recycler_view`, `first_see_all`, `personal_area`), so its
+layout can be checked without generating a reel. Meta's first grid is 「By Genre」.

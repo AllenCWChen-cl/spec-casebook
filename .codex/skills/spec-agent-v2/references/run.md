@@ -58,6 +58,10 @@ about driving the app (debug menus, tier and server switches, log lines, quirks)
   has run, whatever its kind: a full run's phase wrap-up, a recheck, an MUI run, a design run, a verify run), and of
   a run that ends any other way (stopped, blocked, out of usage), is one fresh subagent briefed "Refresh the To do summary of <product> <platform> per
   the whats-next skill". It replies with the save line; the orchestrator passes it on and does not read the summary.
+- **Files to the hub.** Then, when `hub.json` names a hub: `node scripts/hub.ts push <product>/<feature>` (rsync over
+  SSH: the feature's cases, results, screenshots, logs and design files, committed or not). The report quotes its
+  one line. A failure (the hub off, no SSH key yet) is reported once with what the line says to do; it is never
+  retried in a loop and never holds the wrap-up.
 
 ## Tap log and coverage proof
 
