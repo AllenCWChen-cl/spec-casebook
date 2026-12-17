@@ -42,8 +42,8 @@ newest of each supersedes earlier ones.
    stay as before (「a real failure still shows the error」).
 4. **Expected behaviour.** A Solution that changes the expectation ("ux modify", "after discussion, we decided …")
    is what the build is held to: the build doing what the Solution says is OK, even where the bug's Expect Result
-   asked for more. A "no need fix", "not ours" or "file it separately" note changes nothing in the build: where the
-   filed symptom is still there, the bug is Fail (*Not as expected = Fail*). Only when comments, a newer spec item and
+   asked for more. A "no need fix" note changes nothing in the build: where the filed symptom is still there, the bug is
+   Fail; a "please file this part separately" note is the exception in *Not as expected = Fail*. Only when comments, a newer spec item and
    the Solution contradict each other on what the build should do does the question go to the user before the
    verdict (list it in the run's result).
 5. **Side effects from the impact field.** The *might impact* field names the area the change can break; check it
@@ -109,7 +109,10 @@ a Fail.
   Fail, however many others are.
 - **What counts as the expectation.** A comment or Solution that changes the expected behaviour replaces that part of the
   Expect Result (*RD's notes* step 4), and today's spec still applies (*Expected = today's spec*).
-- **What does not excuse it.** RD saying the rest is not in their files, comes from a server or CMS, or should be a
-  separate ticket; a partial fix; "cannot reproduce" when this run reproduced it.
+- **What does not excuse it.** A partial fix; "cannot reproduce" when this run reproduced it; "no need fix".
+- **The exception: RD asks to split it (user, 2026-12-17).** RD's note in the bug says the part that is left is not theirs (a server
+  or CMS text, another team's) and asks for a separate ticket, and everything RD can fix is fixed and seen on the build:
+  OK. The `Note:` says what is fixed, what is left and that it goes to a separate ticket; draft that ticket in the same job
+  (dedupe first, `ebug-draft-generator`), so the part left is never untracked. Without such a request in the bug, Fail.
 - **On the form.** `Result:` says what is fixed and what still is not; `Expected Result:` names only the part not met.
-  Tell the user when RD asked for a separate ticket; filing one is their call.
+  Filing a separate ticket is the user's call, after its review page.

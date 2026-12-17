@@ -665,3 +665,6 @@ belongs to no skill.
   (DRA262612P0164 / P0165, TR261216-0056): "if the results doesn't follow the expected result or any comments in the
   bug, it's not fixed and should be a fail". Comments that change the expectation still replace that part of it (the
   agent's reading, to keep the 2026-12-01 rule on RD's Solution); Hold stays for paths not checked.
+  Corrected the same day: the agent had read the rule as covering RD's request to split; RD objected on both bugs, and
+  the user said "do both, and modify the QR" (the PM ticket and the rule). A split RD asks for in the bug is now the
+  exception: OK with a Note, the separate ticket drafted in the same job.

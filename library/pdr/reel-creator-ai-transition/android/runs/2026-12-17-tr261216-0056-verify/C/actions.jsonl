@@ -192,3 +192,17 @@
 {"at":"2026-12-17T05:34:31.301Z","cmd":"locale","args":["reset"]}
 {"at":"2026-12-17T05:34:32.328Z","cmd":"launch","args":[]}
 {"at":"2026-12-17T05:34:37.754Z","cmd":"waitfor","args":["Stage_Server","--timeout","30"],"el":{"id":"toolbar","desc":"[AID]Stage_Server","cls":"ViewGroup","box":[0,88,1080,180]}}
+{"at":"2026-12-17T06:09:40.044Z","cmd":"launch","args":["--lang","ru-RU"]}
+{"at":"2026-12-17T06:09:43.183Z","cmd":"waitfor","args":["Stage_Server","--timeout","30"],"el":{"id":"toolbar","desc":"[AID]Stage_Server","cls":"ViewGroup","box":[0,88,1080,263]}}
+{"at":"2026-12-17T06:09:57.055Z","cmd":"lbl","args":["Создатель рилсов"],"el":{"id":"tv_name","text":"Создатель рилсов","cls":"TextView","box":[548,1265,241,102]},"page":["action_bar_root","appbar","card_container","content","content_view","first_section_layout","full_layout_container","image_style","iv_ai_magic","iv_banner_tagline_chevron","iv_home","iv_hot","iv_icon","iv_menu","iv_new","iv_notification","iv_premium","iv_premium_tag","iv_thumb_frame","iv_trending_icon","iv_trending_view_more_arrow","layout_ai_magic","layout_banner_overlay","layout_container","layout_edit_entry","layout_home","layout_instant_edits_indicator","layout_premium","layout_project","layout_template","layout_trending_view_more","layout_try_badge","layout_try_badge_container","nested_scroll_view","project_main","rv_instant_edits","rv_trending","shortcut_entry_item","tl_instant_edits","toolbar","trending_section","tv_ai_magic","tv_banner_tagline","tv_home","tv_name","tv_premium","tv_stage_server_badge","tv_title","tv_trending","tv_trending_view_more","tv_try","view_bottom_bg","view_bottom_divider","vp_instant_edits"]}
+{"at":"2026-12-17T06:09:59.509Z","cmd":"waitfor","args":["image_template_card","--timeout","25"],"el":{"id":"image_template_card","cls":"ImageView","box":[45,364,338,599],"of":9,"index":0}}
+{"at":"2026-12-17T06:10:12.366Z","cmd":"drag","args":["540","1900","540","500","700"]}
+{"at":"2026-12-17T06:10:22.194Z","cmd":"tap","args":["210","1060"],"el":{"id":"image_template_card","cls":"ImageView","box":[45,765,338,599],"of":9,"index":3,"click":{"cls":"FrameLayout","box":[45,765,338,599]}},"page":["action_bar_root","content","fragment_container","image_template_card","iv_back","iv_credit","iv_history","iv_tutorial","layout_credit","recycler_template_cards","recycler_theme_shelves","text_theme_name","tv_credit"]}
+{"at":"2026-12-17T06:10:25.435Z","cmd":"waitfor","args":["tv_use","--timeout","15"],"el":{"id":"tv_use","text":"Использовать","cls":"TextView","box":[626,2007,386,113]}}
+{"at":"2026-12-17T06:10:30.354Z","cmd":"drag","args":["540","1600","540","400","250"]}
+{"at":"2026-12-17T06:10:37.156Z","cmd":"drag","args":["540","1600","540","400","250"]}
+{"at":"2026-12-17T06:10:44.563Z","cmd":"drag","args":["540","1600","540","400","250"]}
+{"at":"2026-12-17T06:10:52.476Z","cmd":"drag","args":["540","1600","540","400","250"]}
+{"at":"2026-12-17T06:10:59.520Z","cmd":"drag","args":["540","1600","540","400","250"]}
+{"at":"2026-12-17T06:11:06.841Z","cmd":"locale","args":["reset"]}
+{"at":"2026-12-17T06:11:08.088Z","cmd":"launch","args":[]}

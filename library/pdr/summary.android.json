@@ -1,9 +1,9 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-17T05:46:55.956Z",
+  "written_at": "2026-12-17T06:14:59.460Z",
   "by": "Claude",
-  "fingerprint": "4140a9cbe39fe623",
+  "fingerprint": "0b54ab858ba5043b",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
@@ -34,12 +34,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 808,
-          "build_on": "2026-12-15",
+          "build": 810,
+          "build_on": "2026-12-16",
           "tests": 725,
-          "pass": 2,
-          "fail": 8,
-          "skip": 715,
+          "pass": 88,
+          "fail": 7,
+          "skip": 630,
           "bugs_open": 0,
           "checklist": {
             "steps": 725,
@@ -51,45 +51,39 @@
           "agentic_fail": 42,
           "failures": [
             {
-              "test": "Test_aigc_watermark_switch_as_a_free_user_from_launcher::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
+              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_010",
+              "step": "Select '9:16' → '9:16' is selected",
+              "msg": "AssertionError: '9:16' is not selected",
               "bugs": []
             },
             {
-              "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
+              "test": "Test_aigc_watermark_on_ai_music_from_launcher::test_011",
+              "step": "Tap recent task button → Enter 'My AI Music'",
+              "msg": "AssertionError: No song in My AI Music",
               "bugs": []
             },
             {
-              "test": "Test_aigc_watermark_on_ai_music_from_launcher::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
+              "test": "Test_aigc_watermark_on_export_of_saved_ai_projects_from_launcher::test_007",
+              "step": "Tap the AI Text to Speech project → Enter timeline",
+              "msg": "AssertionError: Project 'AT AIGC Text to Speech' not found",
               "bugs": []
             },
             {
-              "test": "Test_aigc_watermark_on_export_of_saved_ai_projects_from_launcher::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
+              "test": "Test_aigc_watermark_entries_from_launcher::test_028",
+              "step": "Scroll to 'Image to Video' → Show the 'Image to Video' row",
+              "msg": "AssertionError: No 'Image to Video' row in My Artwork",
               "bugs": []
             },
             {
-              "test": "Test_aigc_watermark_entries_from_launcher::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
+              "test": "Test_aigc_watermark_entries_from_timeline::test_010",
+              "step": "Switch to 'Photo' tab → Show photos",
+              "msg": "AssertionError: Test album not found",
               "bugs": []
             },
             {
-              "test": "Test_aigc_watermark_entries_from_timeline::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
-              "bugs": []
-            },
-            {
-              "test": "Test_aigc_watermark_music_entries_from_timeline::test_001",
-              "step": "Launch AP → Enter launcher",
-              "msg": "AssertionError: Not on home page after launch",
+              "test": "Test_aigc_watermark_music_entries_from_timeline::test_014",
+              "step": "Tap 'AI Magic' → Show the AI Magic tools",
+              "msg": "AssertionError: 'AI Magic' not found in the toolbar",
               "bugs": []
             },
             {
@@ -110,12 +104,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 808,
-          "build_on": "2026-12-15",
+          "build": 810,
+          "build_on": "2026-12-16",
           "tests": 222,
-          "pass": 12,
+          "pass": 16,
           "fail": 3,
-          "skip": 207,
+          "skip": 203,
           "bugs_open": 0,
           "checklist": {
             "steps": 222,
@@ -127,21 +121,21 @@
           "agentic_fail": 11,
           "failures": [
             {
-              "test": "Test_cinematic_reel_creator_from_launcher::test_003",
-              "step": "Tap 'Home' tab → Back to launcher",
-              "msg": "AssertionError: Launcher not shown: no 'Cinematic Reel Creator' entry",
+              "test": "Test_cinematic_reel_creator_from_launcher::test_004",
+              "step": "Tap 'Reel Creator' → Enter template page",
+              "msg": "AssertionError: Template page not opened",
               "bugs": []
             },
             {
               "test": "Test_cinematic_reel_creator_from_launcher_ai_magic::test_004",
-              "step": "Tap 'Cinematic Reel Creator' → Enter template page with no tutorial",
+              "step": "Tap 'Reel Creator' → Enter template page with no tutorial",
               "msg": "AssertionError: Template page not opened from the AI Magic tab",
               "bugs": []
             },
             {
-              "test": "Test_cinematic_reel_creator_from_editor::test_008",
-              "step": "Select a photo → Overlay photo is added",
-              "msg": "AssertionError: Timeline not shown",
+              "test": "Test_cinematic_reel_creator_from_editor::test_011",
+              "step": "Tap 'Reel Creator' → Enter template page with no tutorial",
+              "msg": "AssertionError: Template page not opened",
               "bugs": []
             }
           ]
@@ -156,12 +150,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 808,
-          "build_on": "2026-12-15",
+          "build": 810,
+          "build_on": "2026-12-16",
           "tests": 340,
-          "pass": 26,
-          "fail": 6,
-          "skip": 308,
+          "pass": 68,
+          "fail": 20,
+          "skip": 252,
           "bugs_open": 0,
           "checklist": {
             "steps": 340,
@@ -173,9 +167,9 @@
           "agentic_fail": 27,
           "failures": [
             {
-              "test": "Test_recent_task_model_info_from_ai_magic::test_008",
-              "step": "Tap home button → Back to launcher",
-              "msg": "AssertionError: No home button",
+              "test": "Test_recent_task_model_info_from_ai_magic::test_014",
+              "step": "Wait for the template task to finish → First card shows 'View'",
+              "msg": "AssertionError: The template task did not finish in 10 min",
               "bugs": []
             },
             {
@@ -185,27 +179,39 @@
               "bugs": []
             },
             {
+              "test": "Test_recent_task_model_info_from_mine::test_006",
+              "step": "Check the 'Text to Image' row → Show 'Text to Image'",
+              "msg": "AssertionError: No 'Text to Image' row on My Artwork",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_007",
+              "step": "Check the 'Cinematic Reel Creator' row → Show 'Cinematic Reel Creator'",
+              "msg": "AssertionError: No 'Cinematic Reel Creator' row on My Artwork",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_011",
+              "step": "Check the tag of the first card → Show 'Vidu Q2'",
+              "msg": "AssertionError: First card '' has the tag 'None'",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_012",
+              "step": "Check the template card → No model tag",
+              "msg": "AssertionError: No 'Breakthrough' template card in the list",
+              "bugs": []
+            },
+            {
+              "test": "Test_recent_task_model_info_from_mine::test_017",
+              "step": "Tap the 'Text to Video' row → Enter 'Text to Video' Recent tasks",
+              "msg": "AssertionError: Cannot open the 'Text to Video' row",
+              "bugs": []
+            },
+            {
               "test": "Test_recent_task_model_info_from_home_menu::test_006",
               "step": "Check the 'Text to Video' row → Show 'Text to Video'",
               "msg": "AssertionError: No 'Text to Video' row on My Artwork",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_editor::test_007",
-              "step": "Tap the photo box → Enter photo picker",
-              "msg": "AssertionError: Photo picker not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_home_shortcut::test_003",
-              "step": "Tap the photo box → Enter photo picker",
-              "msg": "AssertionError: Photo picker not opened",
-              "bugs": []
-            },
-            {
-              "test": "Test_recent_task_model_info_from_ai_powered_creation::test_003",
-              "step": "Tap 'Animate your image' → Enter 'Image to Video' page",
-              "msg": "AssertionError: No 'Animate your image' card",
               "bugs": []
             }
           ]
@@ -220,12 +226,12 @@
           "state": "in-at",
           "linked": true,
           "error": "",
-          "build": 808,
-          "build_on": "2026-12-15",
+          "build": 810,
+          "build_on": "2026-12-16",
           "tests": 657,
-          "pass": 9,
-          "fail": 7,
-          "skip": 641,
+          "pass": 180,
+          "fail": 10,
+          "skip": 467,
           "bugs_open": 0,
           "checklist": {
             "steps": 657,
@@ -237,45 +243,51 @@
           "agentic_fail": 85,
           "failures": [
             {
-              "test": "Test_ai_video_enhance_from_shortcut::test_002",
-              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
-              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
+              "test": "Test_ai_video_enhance_from_shortcut::test_053",
+              "step": "Drag right trim handle to '02:29' → 'Selected Length' shows '02:29'",
+              "msg": "AssertionError: Selected Length is '02:20'",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_002",
-              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
-              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
+              "test": "Test_ai_video_enhance_generate_and_result_from_shortcut::test_033",
+              "step": "Tap play button → Preview the video",
+              "msg": "AssertionError: Time stays '00:01/00:03' after play",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_setting_combinations_from_shortcut::test_002",
-              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
-              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
+              "test": "Test_ai_video_enhance_setting_combinations_from_shortcut::test_010",
+              "step": "Drag right trim handle to the right end → Price shows '4'",
+              "msg": "AssertionError: CTA price is 1, expected 4",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_as_a_free_user_from_shortcut::test_002",
-              "step": "Tap shortcut 'Video Enhance' → Enter Demo page",
-              "msg": "AssertionError: Shortcut 'Video Enhance' not found on the launcher",
+              "test": "Test_ai_video_enhance_from_launcher_ai_magic::test_061",
+              "step": "Check where back button on 'Add Media' went → Went back to Demo page",
+              "msg": "AssertionError: Back on 'Add Media' went to the AI Magic tab",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_from_launcher_ai_magic::test_002",
-              "step": "Switch to AI Magic → There is an entry for AI Video Enhance",
-              "msg": "AssertionError: 'AI Video Enhance' card not found under 'AI Enhance'",
+              "test": "Test_ai_video_enhance_from_timeline::test_019",
+              "step": "Check the source label → Show '30fps · 1080p'",
+              "msg": "AssertionError: the source label reads '24fps · 1080p'",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_from_timeline::test_003",
-              "step": "Select the five test videos → Videos are selected",
-              "msg": "AssertionError: ve-fps24-1080p.mp4 not found in the album",
+              "test": "Test_ai_video_enhance_from_timeline::test_022",
+              "step": "Check the preview time → Show '00:00/00:30'",
+              "msg": "AssertionError: the preview time reads '00:00/00:10'",
               "bugs": []
             },
             {
-              "test": "Test_ai_video_enhance_from_timeline_pip_video::test_003",
-              "step": "Select the 00:30 1080p 30fps video → Video is selected",
-              "msg": "AssertionError: ve-0030-1080p30.mp4 not found in the album",
+              "test": "Test_ai_video_enhance_from_timeline::test_023",
+              "step": "Check 'Selected Length' → Show '00:30'",
+              "msg": "AssertionError: Selected Length reads '00:10'",
+              "bugs": []
+            },
+            {
+              "test": "Test_ai_video_enhance_from_timeline::test_024",
+              "step": "Check the price → Show '60'",
+              "msg": "AssertionError: CTA price is 20, expected 60",
               "bugs": []
             }
           ]
@@ -283,30 +295,30 @@
       ],
       "suite": {
         "name": "Core AT suite",
-        "build": 808,
-        "build_on": "2026-12-15",
+        "build": 810,
+        "build_on": "2026-12-16",
         "version": "17.0.0",
         "tests": 5666,
-        "pass": 2579,
-        "fail": 356,
-        "skip": 2731,
+        "pass": 3539,
+        "fail": 325,
+        "skip": 1802,
         "launch": {
-          "name": "SFT #343",
+          "name": "SFT #345",
           "tests": 7610,
-          "pass": 2628,
-          "fail": 380,
+          "pass": 3891,
+          "fail": 365,
           "blocked": 0,
-          "skip": 4602
+          "skip": 3354
         },
         "worst": [
           {
             "folder": "2_timeline_editing",
-            "fail": 195,
+            "fail": 161,
             "tests": 237
           },
           {
             "folder": "bft",
-            "fail": 87,
+            "fail": 89,
             "tests": 1745
           },
           {
@@ -315,14 +327,14 @@
             "tests": 777
           },
           {
-            "folder": "1_import",
-            "fail": 9,
-            "tests": 113
+            "folder": "ai_video_upscaler",
+            "fail": 13,
+            "tests": 430
           },
           {
-            "folder": "ai_anime_video",
-            "fail": 4,
-            "tests": 465
+            "folder": "1_import",
+            "fail": 7,
+            "tests": 113
           }
         ]
       },
@@ -367,8 +379,8 @@
       {
         "version": "17.0.1",
         "status": {
-          "en": "17.0.1 has one roadmap item and no test table yet, so nothing has been tested here. The 12-17 check of six fixes on the 17.0.0 build of 12-16 confirmed three and failed three: Video Enhance still charges one credit too many for some clips on one test phone (DRA262611P0076), and two Reel Creator template names still have the wrong capitals in Danish and Norwegian (DRA262612P0164, DRA262612P0165). The roadmap does not list those three for 17.0.1. RD asks for a separate PM ticket for the template names, which has not been filed.",
-          "zh": "17.0.1 只有一個路線圖項目，還沒有測試表格，所以這裡尚無測試紀錄。12-17 在 17.0.0 的 12-16 build 上驗證六項修正，三項通過、三項未通過：Video Enhance 在一支測試手機上，部分影片仍多收 1 點（DRA262611P0076）；Reel Creator 有兩個範本名稱在丹麥文與挪威文的大小寫仍不正確（DRA262612P0164、DRA262612P0165）。路線圖沒有把這三項列入 17.0.1。範本名稱的部分，RD 要求另開 PM 單，目前尚未開立。"
+          "en": "17.0.1 has one roadmap item and no test table yet, so nothing has been tested here. The 12-17 check of six fixes on the 17.0.0 build of 12-16 confirmed five; one failed: Video Enhance still charges one credit too many for some clips on one test phone (DRA262611P0076). The roadmap does not list it for 17.0.1. Two Reel Creator template names still have the wrong capitals in Russian, Danish and Norwegian; they come from the CMS, so they are now a separate ticket for PM, waiting for review (DRA262612P0237).",
+          "zh": "17.0.1 只有一個路線圖項目，還沒有測試表格，所以這裡尚無測試紀錄。12-17 在 17.0.0 的 12-16 build 上驗證六項修正，五項通過、一項未通過：Video Enhance 在一支測試手機上，部分影片仍多收 1 點（DRA262611P0076），路線圖沒有把它列入 17.0.1。Reel Creator 有兩個範本名稱在俄文、丹麥文與挪威文的大小寫仍不正確；名稱來自 CMS，已另開 PM 單，目前等待審閱（DRA262612P0237）。"
         },
         "next": [
           {
@@ -391,18 +403,18 @@
   },
   "at": {
     "headline": {
-      "en": "The latest AT launch (SFT #343, build #808 on 12-15) ran 7,610 tests: 2,628 passed, 380 failed and 4,602 were skipped. In the four converted tables 1,871 tests were skipped because an early step failed, mostly an entry on the Launcher that the test could not find. Fix those first steps before anything else.",
-      "zh": "最新一次 AT 執行（SFT #343，12-15 的 build #808）共 7,610 個測試：2,628 個通過、380 個失敗、4,602 個略過。四個已轉換的表格中有 1,871 個測試因前面的步驟失敗而被略過，多半是測試在 Launcher 上找不到入口。請先修好這些起始步驟。"
+      "en": "The latest AT launch (SFT #345, build #810 on 12-16) ran 7,610 tests: 3,891 passed, 365 failed and 3,354 were skipped. In the four converted tables 1,552 tests were skipped because an earlier step failed, mostly on missing test content or a screen that did not open. Fix those steps before anything else.",
+      "zh": "最新一次 AT 執行（SFT #345，12-16 的 build #810）共 7,610 個測試：3,891 個通過、365 個失敗、3,354 個略過。四個已轉換的表格中有 1,552 個測試因前面的步驟失敗而被略過，多半是缺少測試內容或畫面沒有開啟。請先修好這些步驟。"
     },
     "next": [
       {
         "do": {
-          "en": "Find out why the AIGC Watermark AT tests are not on the home page after the app launches",
-          "zh": "查明 AIGC Watermark 的 AT 測試為何在 app 啟動後不在首頁"
+          "en": "Prepare the songs, projects and photos the AIGC Watermark AT tests need on the test phone and account",
+          "zh": "在測試手機與帳號上，準備 AIGC Watermark 的 AT 測試所需的歌曲、專案與相片"
         },
         "why": {
-          "en": "Seven of its eight failures stop at that first step, so 715 of its 725 tests are skipped; the eighth cannot find 「Sign in to CyberLink」 after clearing the app's data. A new screen at launch on 17.0.0 is the likely cause.",
-          "zh": "八個失敗中有七個停在這第一步，所以 725 個測試中有 715 個被略過；第八個是清除 app 資料後找不到「Sign in to CyberLink」。很可能是 17.0.0 啟動時多了新畫面。"
+          "en": "Four of its seven failures are missing content: a song in My AI Music, a saved Text to Speech project, an Image to Video task and the test album. The other three are a 9:16 choice, the AI Magic tool and 「Sign in to CyberLink」. 630 of 725 tests are skipped.",
+          "zh": "七個失敗中有四個是缺少內容：My AI Music 的歌曲、已儲存的 Text to Speech 專案、Image to Video 任務，以及測試相簿。另外三個是 9:16 選項、AI Magic 工具與「Sign in to CyberLink」。725 個測試中有 630 個被略過。"
         },
         "who": "QA",
         "owner": "Ethan",
@@ -412,12 +424,12 @@
       },
       {
         "do": {
-          "en": "Find out why the Video Enhance AT tests cannot find the feature's entry on the Launcher and in AI Magic",
-          "zh": "查明 Video Enhance 的 AT 測試為何在 Launcher 與 AI Magic 找不到功能入口"
+          "en": "Check the ten Video Enhance AT failures and separate wrong test steps from product bugs",
+          "zh": "檢查 Video Enhance 的十個 AT 失敗，分辨是測試步驟有誤還是產品 bug"
         },
         "why": {
-          "en": "Four tests fail on the missing Launcher shortcut and one on the missing AI Magic card, and two lack their test videos in the album, so 641 of 657 tests are skipped. Check whether the entry moved in 17.0.0 and add the two videos from the AT material album.",
-          "zh": "四個測試因找不到 Launcher 捷徑而失敗，一個找不到 AI Magic 卡片，另外兩個是相簿裡缺少測試影片，所以 657 個測試中有 641 個被略過。請確認 17.0.0 的入口是否移動，並從 AT 素材相簿補上那兩支影片。"
+          "en": "The tests now find the feature, but stop later: six in the timeline flows, where a different or missing clip is shown, and four on trimming, price, playback and the back button. 467 of 657 tests are skipped.",
+          "zh": "測試現在找得到功能入口，但在後面的步驟停住：六個在時間軸流程，顯示的是別的影片或找不到影片；四個在修剪、點數、播放與返回鍵。657 個測試中有 467 個被略過。"
         },
         "who": "QA",
         "owner": "Ethan",
@@ -427,12 +439,12 @@
       },
       {
         "do": {
-          "en": "Update the Cinematic Reel Creator AT tests for the entry now named 「Reel Creator」",
-          "zh": "依改名為「Reel Creator」的入口更新 Cinematic Reel Creator 的 AT 測試"
+          "en": "Find out why the Cinematic Reel Creator AT tests do not reach the template page from 「Reel Creator」",
+          "zh": "查明 Cinematic Reel Creator 的 AT 測試點「Reel Creator」後為何沒有進入範本頁"
         },
         "why": {
-          "en": "The tests look for a 「Cinematic Reel Creator」 entry that 17.0.0 no longer shows and for the old template page, so 207 of 222 tests are skipped. The checklist needs the new path; the phone is fine.",
-          "zh": "測試還在找 17.0.0 已經沒有的「Cinematic Reel Creator」入口和舊的範本頁，所以 222 個測試中有 207 個被略過。要改的是清單上的路徑，手機本身沒問題。"
+          "en": "The tests now tap the renamed entry, but all three failures stop because the template page is not recognised as open, so 203 of 222 tests are skipped. The test may still expect the old page.",
+          "zh": "測試已改點新名稱的入口，但三個失敗都停在偵測不到範本頁開啟，所以 222 個測試中有 203 個被略過。測試可能還在等舊的頁面。"
         },
         "who": "QA",
         "owner": "Ethan",
@@ -442,12 +454,12 @@
       },
       {
         "do": {
-          "en": "Give the AT account a 「Text to Video」 task in My Artwork for the Recent Task Model Info tests",
-          "zh": "為 Recent Task Model Info 的測試，在 AT 帳號的 My Artwork 準備一筆「Text to Video」任務"
+          "en": "Give the AT account the finished tasks in My Artwork that the Recent Task Model Info tests look for",
+          "zh": "為 Recent Task Model Info 的測試，在 AT 帳號的 My Artwork 準備所需的已完成任務"
         },
         "why": {
-          "en": "Two tests fail because My Artwork has no such row, and four more on a screen that did not open (the home button, the photo picker twice, the 「Animate your image」 card); 308 of 340 tests are skipped.",
-          "zh": "兩個測試因 My Artwork 沒有這一列而失敗，另外四個是畫面沒有開啟（首頁按鈕、相片選擇器兩次、「Animate your image」卡片）；340 個測試中有 308 個被略過。"
+          "en": "18 of its 20 failures are on tasks, rows or model tags not found in the task lists, such as Text to Video and Text to Image. The other two are a template task not finished in 10 minutes and a missing 「Animate your image」 card. 252 of 340 tests are skipped.",
+          "zh": "20 個失敗中有 18 個是在任務清單裡找不到任務、列或模型標籤，例如 Text to Video 與 Text to Image。另外兩個是範本任務 10 分鐘內未完成，以及找不到「Animate your image」卡片。340 個測試中有 252 個被略過。"
         },
         "who": "QA",
         "owner": "Ethan",
@@ -472,12 +484,12 @@
       },
       {
         "do": {
-          "en": "Look into the timeline editing folder of the product's own AT suite: 195 of its 237 tests failed",
-          "zh": "檢查產品本身 AT 套件的 timeline editing 資料夾：237 個測試中有 195 個失敗"
+          "en": "Look into the timeline editing folder of the product's own AT suite: 161 of its 237 tests failed",
+          "zh": "檢查產品本身 AT 套件的 timeline editing 資料夾：237 個測試中有 161 個失敗"
         },
         "why": {
-          "en": "A rate that high usually means one broken first step, not 195 bugs. In the tests no table was converted into, 356 of 5,666 failed on this build.",
-          "zh": "失敗率這麼高，通常代表某個起始步驟壞了，而不是有 195 個 bug。在不是由表格轉換而來的測試中，這個 build 的 5,666 個有 356 個失敗。"
+          "en": "A rate that high usually means one broken first step, not 161 bugs. In the tests no table was converted into, 325 of 5,666 failed on this build.",
+          "zh": "失敗率這麼高，通常代表某個起始步驟壞了，而不是有 161 個 bug。在不是由表格轉換而來的測試中，這個 build 的 5,666 個有 325 個失敗。"
         },
         "who": "QA",
         "owner": "QA",

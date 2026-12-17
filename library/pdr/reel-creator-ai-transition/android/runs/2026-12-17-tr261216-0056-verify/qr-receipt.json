@@ -5,7 +5,7 @@
  "tester": "ETHAN_HSU",
  "created": "2026-12-17 (IF3 Standard Report, template 14564)",
  "build": "17.0.0.2612161",
- "testResult": "PDR-A - Bug verification [OK=3, Fail=3]",
+ "testResult": "PDR-A - Bug verification [OK=5, Fail=1]",
  "readBack": "form hashes equal to qr-text.txt before Create; saved page read back, no mismatch seen",
  "trAfter": "10 of 10 verified: OK rows Close, Fail rows Fail",
  "osLanguage": "none ticked",
@@ -14,8 +14,8 @@
   "DRA262612P0145": "OK",
   "DRA262612P0148": "OK",
   "DRA262612P0155": "OK",
-  "DRA262612P0164": "Fail",
-  "DRA262612P0165": "Fail"
+  "DRA262612P0164": "OK",
+  "DRA262612P0165": "OK"
  },
  "files": {
   "DRA262611P0076": [
@@ -52,5 +52,6 @@
    "17.0.0.2612161_DRA262612P0165_02_nor-gaaende-forskyvning.png",
    "17.0.0.2612161_DRA262612P0165_04_dialog_title.png"
   ]
- }
+ },
+ "corrected": "2026-12-17 14:08 by Edit › Save once, user's request: P0164 / P0165 Fail → OK; read back, both Close, the other four bugs' status logs unchanged"
 }

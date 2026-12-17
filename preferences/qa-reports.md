@@ -23,8 +23,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   current spec in the repo first; a build that does what the bug expected is OK even with a question open
   (`verify.md` › *Expected = today's spec*).
 - **Not as expected = Fail (2026-12-17).** A result that does not follow the bug's Expect Result, or what any comment in
-  the bug says it should do, is not fixed: Fail, never Hold or a question, also when only part is left or RD asks for
-  a separate ticket (`verify.md` › *Not as expected = Fail*).
+  the bug says it should do, is not fixed: Fail, never Hold or a question, also when only part is left. Exception: RD's
+  note asks to file that part separately and the rest is fixed → OK with a Note, and the separate ticket is drafted in
+  the same job (`verify.md` › *Not as expected = Fail*).
 - **Side effects of a fix (2026-11-06, REQ-102).** A bug judged fixed is also checked as it looks, everywhere the fix
   shows, from the screenshot; findings go under Other observations (`verify.md` › *Side effects of the fix*).
 - **Evidence on each eBug (2026-11-05, REQ-099 / REQ-101).** A QR's screenshots and logs are uploaded to each bug
