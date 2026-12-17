@@ -125,7 +125,7 @@ function start(c: Child) {
     proc.stdout!.on('data', b => { if (c.port) return; out += b; const m = out.match(/http:\/\/127\.0\.0\.1:(\d+)\//); if (m && c.proc === proc) { c.port = +m[1]; out = ''; done(); } });
     proc.stderr!.on('data', b => { err += b; process.stderr.write(`[${c.key}] ${b}`); });
     // stopped on purpose (idle, code change) or replaced: nothing to report, the next request starts it again
-    proc.on('exit', code => { if (c.proc !== proc) { done(); return; } c.proc = undefined; const was = c.port; c.port = undefined; c.error = `${c.def.label} ${was ? 'stopped' : 'did not start'} (exit ${code}): ${err.trim().split('\n').slice(-3).join(' ')}`; done(); });
+    proc.on('exit', code => { if (c.proc !== proc) { done(); return; } c.proc = undefined; const was = c.port; c.port = undefined; c.error = `${c.def.label} ${was ? 'stopped' : 'did not start'} (exit ${code}): ${err.split('\n').map(l => l.trim()).find(l => /^(?:Uncaught )?\w*Error\b/.test(l)) ?? err.trim().split('\n').slice(-3).join(' ')}`; done(); });
   });
 }
 // a start stopped on purpose before it was up (a scripts change, the oldest of too many) leaves no port and no error:

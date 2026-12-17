@@ -656,7 +656,9 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
   files go to. No passcode or key is ever committed.
 - **Becoming the hub** (that computer's own setting, never in git): `node scripts/hub.ts on` marks it, writes
   `hub.json` (commit it) and makes the hub's folder, `~/spec-agent-v2-hub`: a clone for the code whose `library/` and
-  `at/` git leaves alone, filled first with that computer's own files. Turn on Remote Login in System Settings.
+  `at/` git leaves alone, filled first with that computer's own files. Turn on Remote Login in System Settings. The folder gets its own
+  packages (`npm install --omit=dev`, by `on` and at every start of `serve` when one is missing or the lock file
+  changed): without them a page that needs one does not start.
   `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network with one kept passcode,
   on the address's port, following `origin/main` for its code every 5 minutes. They show and never save: review and
   save on your own computer's pages, then push (To do comments are the exception: typed on the hub, kept there).

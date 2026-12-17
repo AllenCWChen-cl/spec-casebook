@@ -186,7 +186,20 @@ export function setupHubFolder(folder = hubFolder(), from = ROOT): string[] {
   let linked = false; try { linked = lstatSync(mods).isSymbolicLink(); } catch {}
   if (linked) { unlinkSync(mods); did.push('node_modules: the link into a working checkout is gone'); }
   if (!existsSync(mods)) { mkdirSync(mods, { recursive: true }); did.push('made its own node_modules (page caches)'); }
+  did.push(...hubPackages(folder));
   return did;
+}
+/** The packages the hub's pages need (2026-12-17: the hub's Cases page did not start, exceljs was never installed in
+ *  its folder). Installed with npm from the folder's own package-lock.json when one of package.json's dependencies is
+ *  missing or the lock file is newer than the last install; the page caches under node_modules/.cache stay. */
+export function hubPackages(folder = hubFolder()): string[] {
+  try {
+    const deps = Object.keys(json(join(folder, 'package.json'))?.dependencies ?? {}), mods = join(folder, 'node_modules');
+    const at = (f: string) => { try { return statSync(f).mtimeMs; } catch { return 0; } };
+    if (!deps.length || (deps.every(d => existsSync(join(mods, d, 'package.json'))) && at(join(mods, '.package-lock.json')) >= at(join(folder, 'package-lock.json')))) return [];
+    execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['install', '--omit=dev', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: folder, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 600_000, shell: process.platform === 'win32' });
+    return [`installed the packages its pages need (${deps.join(', ')})`];
+  } catch (e) { return [`its packages could not be installed (${firstLine(e)}): in ${folder}, npm install --omit=dev`]; }
 }
 
 // ---- sending files to the hub ------------------------------------------------------------------------------------

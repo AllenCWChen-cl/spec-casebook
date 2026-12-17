@@ -24,7 +24,7 @@
 //   node scripts/hub.ts pull [--quiet]          fast-forward this checkout's code to origin/main (the hub's server does it)
 import { ROOT, arg } from './lib/library.ts';
 import { DEFAULT_PORT, SYNCED, freeSpace, hubAddress, hubFile, hubFolder, hubPort, hubSetting, hubSsh, isOwnAddress, lastPull, lastPush, mergeState, ownAddress, pullLine, pullOnce, pushLine, pushMarks, pushOnce,
-  recordPull, recordPush, setHub, setupHubFolder, size, tidy, writeHubAddress } from './lib/hub.ts';
+  recordPull, recordPush, setHub, setupHubFolder, hubPackages, size, tidy, writeHubAddress } from './lib/hub.ts';
 import { settingsFile } from './lib/settings.ts';
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -149,6 +149,7 @@ if (!cmd) {
   // exit code 75 = "my own code changed in a pull, start me again" (pages.ts › followMain); anything else ends here
   let child: ReturnType<typeof spawn>, stopping = false;
   const start = () => {
+    for (const l of hubPackages(folder)) console.log(`Hub: ${l}`);   // also after a pull changed what the pages need
     child = spawn(process.execPath, [join(folder, 'scripts', 'pages.ts'), '--hub', ...process.argv.slice(3)], { cwd: folder, stdio: 'inherit', env: { ...process.env, SPEC_AGENT_V2_HUB_SERVE: '1' } });
     child.on('exit', code => { if (code === 75 && !stopping) { console.log('Hub: starting the pages again with the new code.'); setTimeout(start, 1_000); } else process.exit(code ?? 0); });
   };
