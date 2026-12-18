@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PDRM Roadmap",
- "read": "2026-12-16",
+ "read": "2026-12-18",
  "releases": [
   {
    "platform": "android",
@@ -298,6 +298,10 @@
      "title": "(Mini Drama) Update engine to Terra/Luna"
     },
     {
+     "category": "MX",
+     "title": "Launcher data跟AI Magic的data在cms上分開"
+    },
+    {
      "category": "UI",
      "title": "AI-Generated Content Labels"
     },
@@ -307,7 +311,7 @@
     },
     {
      "category": "UX",
-     "title": "Title template panel支援拉滿全螢幕 (sync. Sticker)"
+     "title": "Title template panel支援拉滿全螢幕 (sync. Sticker) - 打字狀態"
     },
     {
      "category": "UX",
@@ -327,7 +331,23 @@
     },
     {
      "category": "UX",
+     "title": "(Mask) Add Heart and Star shapes"
+    },
+    {
+     "category": "UX",
      "title": "Support add material from AI Creations"
+    },
+    {
+     "category": "Content",
+     "title": "Auto-edit Template: JPN template (7)"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: Loop >> Other (7)"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: Loop >> Basic (1)"
     }
    ]
   },
@@ -399,6 +419,18 @@
     {
      "category": "MX",
      "title": "IAP Page Refinement: Price Cache"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Highlight (8)"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: Out >> Bounce & Drop, Glow & Glitter (8)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Light (7)"
     }
    ]
   },
@@ -430,6 +462,18 @@
     {
      "category": "UX",
      "title": "Motion Tracking quality improvement"
+    },
+    {
+     "category": "Content",
+     "title": "T2V Inspiration (10)"
+    },
+    {
+     "category": "Content",
+     "title": "V2V Template: Template page (5)"
+    },
+    {
+     "category": "Content",
+     "title": "V2V Template (10)"
     }
    ]
   },
@@ -449,6 +493,18 @@
     {
      "category": "Feature",
      "title": "Text to SFX (11Labs)"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: In >> Other (6)"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: In >> Bounce & Drop (3)"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: Out >> Sliding (3)"
     }
    ]
   },
@@ -472,6 +528,18 @@
     {
      "category": "Feature",
      "title": "AI Video Generator (Video Extend)(Makes video longer)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Nature (10)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Motion (7)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Border (10)"
     }
    ]
   },
@@ -760,6 +828,11 @@
      "title": "Cinematic Reel Creator supports seedance 2.0 templates"
     },
     {
+     "priority": "1",
+     "category": "Feature",
+     "title": "Support Photo Enhancer in Timeline"
+    },
+    {
      "category": "MX",
      "title": "Ultra Subscription Plan [Portrait]"
     },
@@ -778,6 +851,14 @@
     {
      "category": "UI",
      "title": "AI-Generated Content Labels"
+    },
+    {
+     "category": "Content",
+     "title": "T2V Inspiration (10)"
+    },
+    {
+     "category": "Content",
+     "title": "V2V Template: Template page (5)"
     }
    ]
   },
@@ -825,6 +906,18 @@
     {
      "category": "MX",
      "title": "IAP Page Refinement: Price Cache"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Highlight (8)"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: Out >> Bounce & Drop, Glow & Glitter (8)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Light (7)"
     }
    ]
   },
@@ -913,6 +1006,14 @@
      "priority": "3",
      "category": "MX",
      "title": "Inapp-to-Appstore Review Guide"
+    },
+    {
+     "category": "Content",
+     "title": "V2V Template (10)"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: Loop >> Basic (1)"
     }
    ]
   },
@@ -942,6 +1043,18 @@
      "priority": "1",
      "category": "RD excellent",
      "title": "Credit security enhancement"
+    },
+    {
+     "category": "Content",
+     "title": "Title Animation: In >> Emphasis & Spinning (5)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Motion (8)"
+    },
+    {
+     "category": "Content",
+     "title": "Video Effect: Light (8)"
     }
    ]
   },

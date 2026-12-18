@@ -191,13 +191,15 @@ Tools opened from it wait on a spinner (credit 「--」) until the network retur
 
 ## KP-219 iOS Launcher on the 2026-12-09 CMS
 - kind: fact · platform: ios · use: analysis · tags: launcher, cms
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-18, R2-i (inbox I-101) · verified: 16.8.6 build 190051 (2026-12-09)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-18, R2-i (inbox I-101); AIGC Watermark iOS run 2026-12-17-r3-full TC-156, TC-182 (inbox I-338) · verified: 16.8.6 build 190051 (2026-12-09)
 
 Hero 「Create with Seedance 2.5」 › Image to Video intro. Tiles p1: Image to Video, Character Motion Swap, Cinematic
 Reel Creator, AI Storytelling, Video Object Removal, Text To Video, Auto Captions, Auto Edit; p2: Video Quick Actions,
 AI Video Upscaler, Fix Shake, Photo Enhance, Adjust Speed, Facial Mosaic, Replace BG, AI Anime Video. 「AI-Powered
 Creation」 cards lead to Cinematic Reel Creator, Video Object Removal, Video Edit by Chat, Image to Video (twice), Text
 to Video and AI Storytelling; its View more switches to AI Magic, which has Voice Changer and no Talking Avatar (KP-012).
+On 2026-12-17 (16.9.0 190163) the hero read 「Create videos from text」 › Text to Video intro, 「Create with Veo3.1」
+opened Image to Video on Veo 3.1, and AI Magic › AI Creation no longer listed AI Mini Drama (KP-012).
 
 ## KP-220 Menu › Settings by tier on iOS 16.8.6
 - kind: fact · platform: ios · use: analysis · tags: menu, settings, tier

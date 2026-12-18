@@ -2,12 +2,13 @@
 
 ## KP-055 Completion banner in the editor
 - kind: fact · platform: ios · use: analysis, run · tags: ai-task, banner
-- source: exploration KB ai-task-completion-banner.md (short blind run 2026-09-08, Developer Server; Video Upscaler and Super Slow Motion); AIGC Watermark iOS run 2026-12-09-r2-full O-25 (AI Anime Video banner; not reliable from the editor, KP-211) · verified: 16.8.6 build 190051 (2026-12-09)
+- source: exploration KB ai-task-completion-banner.md (short blind run 2026-09-08, Developer Server; Video Upscaler and Super Slow Motion); AIGC Watermark iOS run 2026-12-09-r2-full O-25 (AI Anime Video banner; not reliable from the editor, KP-211); AIGC Watermark iOS run 2026-12-17-r3-full O-14 · verified: 16.9.0 build 190163 (2026-12-18)
 
 When a background AI task ends, the editor shows 「Good news! Your <Task> task has been completed. Tap here to view your
 results.」 with 「Close」 and 「View」, over the top of the preview. Banners queue: dealing with one shows the next
 finished task. Close was not tested.
 On 16.8.6 it does not show for every editor-started task (KP-211).
+Which editor-started tasks bring it on 16.9.0: KP-211.
 
 ## KP-056 Task list states
 - kind: rule · platform: ios · use: analysis, run · tags: ai-task, task-list, download · authority: observed
@@ -416,24 +417,34 @@ result page has a second home icon (`iv_home`), not yet tapped.
 
 ## KP-200 Finished results are written to Photos by themselves on iOS
 - kind: fact · platform: ios · use: analysis, run, ebug · tags: save, gallery, results, photos
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-5, O-8, O-12, O-15, O-21, O-23, O-29, O-31, O-34 (inbox I-076, I-085, I-099, I-124) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-5, O-8, O-12, O-15, O-21, O-23, O-29, O-31, O-34 (inbox I-076, I-085, I-099, I-124); AIGC Watermark iOS run 2026-12-17-r3-full O-8, TC-097 – TC-114 (inbox I-329, I-331, I-333, I-355) · verified: 16.9.0 build 190163 (2026-12-18)
 
 2–7 s after a task's `cl_myedit … downloadFile` line the result appears in the camera roll with no Save tap: Video
-Edit by Chat, Video Object Removal, Character Motion Swap, Cinematic Reel Creator, Talking Avatar, AI Anime Video and
-Text to Video every time, Image to Video only sometimes (1 of 6 in R2-c, 0 of 2 in R2-i, 1 in R2-m). Once (TC-195) a
-Cinematic Reel wrote nothing while its own task list stayed in front. Not AI Storytelling, songs, Text to Speech, Voice
-Changer or AI Style Transfer. The copy follows the switch at that moment. No iOS spec states it; count camera-roll files
-before and after each generation to keep them apart from Save taps.
+Edit by Chat, Video Object Removal, Character Motion Swap, Talking Avatar, AI Anime Video and Text to Video every time
+(16.8.6 and 16.9.0); Cinematic Reel Creator on 16.8.6 (once not), never on 16.9.0 (0 of 5). Image to Video only
+sometimes on 16.8.6 and never on 16.9.0 (fixed from 190146, KP-282). Not AI Storytelling, songs, Text to Speech, Voice
+Changer or AI Style Transfer. The copy follows the switch at that moment; on 16.9.0 it is marked composite (KF-021). No
+iOS spec states it; count camera-roll files before and after each generation to keep them apart from Save taps.
 
-## KP-202 Result pages and their save controls on iOS 16.8.6
+## KP-282 Only Image to Video stopped writing results to Photos by itself
+- kind: decision · platform: ios · use: analysis, run, ebug · tags: save, gallery, results, photos
+- source: eCL DRI261900P0005 comments, read at the R3 wrap-up 2026-12-18 (RD Sean Kao 2026-12-15; Gary Hsieh 2026-12-15; inbox I-355); AIGC Watermark iOS run 2026-12-17-r3-full O-8 · verified: 16.9.0 build 190163 (2026-12-18)
+
+DRI261900P0005 (Image to Video results written to Photos with no Save tap) was fixed in 16.9.0.190146 for Image to Video
+only (its in-app completion path skipped the setting). Text to Video, Character Motion Swap, Video Object Removal and
+Cinematic Reel are not covered: stopping their automatic copy is a spec change for PM / QA per tool, in a separate
+ticket (as on PDR-A). Gary Hsieh: results should reach Photos only on Save or Share. On 190163 they still do (KP-200).
+
+## KP-202 Result pages and their save controls on iOS
 - kind: fact · platform: ios · use: analysis · tags: ai-task, result, save
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-1, O-2, O-10, O-12 (inbox I-071, I-073, I-080, I-084) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-1, O-2, O-10, O-12 (inbox I-071, I-073, I-080, I-084); AIGC Watermark iOS run 2026-12-17-r3-full R3-c (inbox I-329) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Video results (Image / Text to Video, Video Edit by Chat…) show Share Video, 「Full Editor」, 「Save」
 (`genVideoProduceAndShare.UIButton.save`, then 「Save Successful!」; another tap writes nothing until the page is
 reopened) and Description. Text to Image / AI Art save with a download icon (toast 「Saved to Photos」); Text to Image
 opened from My Artwork has 「Add to Timeline」 instead of 「Generate ◆3」 and no Full Editor. Video Object Removal:
 「Save Result」 / 「Add to Timeline」; Cinematic Reel: Quick actions 「Save」 / 「Full Edit」; result ⌂ goes to Launcher Home.
+On 16.9.0 (190163) the video result Save toast read 「Saved to Photos」 once and 「Save Successful!」 six times.
 
 ## KP-203 Share Video targets on an iOS result page
 - kind: fact · platform: ios · use: analysis · tags: share, result, youtube
@@ -444,56 +455,67 @@ then iOS asks to use google.com to sign in and 「Please Log In」. FB Reels sho
 goes straight on; either opens the App Store when its app is missing. IG Reels / Instagram ask to open Instagram (on the
 QA iPhone Instagram is installed but not signed in). The play button opens a full-screen player; its back shows on a tap.
 
-## KP-204 Image to Video on iOS 16.8.6
+## KP-204 Image to Video on iOS
 - kind: fact · platform: ios · use: analysis · tags: image-to-video, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-5, O-6, O-18, O-22, R2-c (inbox I-073, I-100, I-102) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-5, O-6, O-18, O-22, R2-c (inbox I-073, I-100, I-102); AIGC Watermark iOS run 2026-12-17-r3-full O-4, O-22, TC-088 – TC-096, TC-179 – TC-185 (inbox I-328, I-338, I-339) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Fifteen models (`i2vModelSheet.UIView.row.Model_<id>`): Kling O3 (default, 25), Pixverse V6 (20), Wan 3.0, Gemini Omni
 Flash 1.1 (25), Happy Horse 1.1, Seedance 2.5, Seedance 2.0 (40), Kling 3.0, Kling 2.6, Kling 2.5 Turbo, Kling O1 (20),
 Veo 3.1 (32 at Standard 4 s), Vidu Q3, Vidu Q2 (15), Wan 2.7 (40); no Flux or Hailuo. Sizes vary by model (Veo /
-Seedance 720×1280, Kling O1 / Vidu 716×1284, Pixverse 1072×1920). From the editor the page keeps the last-used model; the
-Launcher 「Create with Veo3.1」 card opened it on Gemini Omni Flash 1.1; AI Art's result icon opens it on Kling O3. Gemini
-Omni Flash may refuse a photo (「Try Different Content」, refunded).
+Seedance 720×1280, Kling O1 / Vidu 716×1284, Pixverse 1072×1920). From the editor it kept the last-used model on 16.8.6
+and opens on Kling O3 on 16.9.0; AI Art's result icon (`genImageBrowserVC.UIButton.imageToVideo`, no text) opens it on
+Kling O3 with the image; the Launcher 「Create with Veo3.1」 card (CMS) opened Gemini Omni Flash 1.1 on 16.8.6, Veo 3.1 on
+16.9.0. An inspiration card over a typed prompt asks 「Use Another Inspiration?」 Cancel / Continue (empty: fills at once).
+Gemini Omni Flash may refuse a photo, and on 16.9.0 Veo 3.1 refused an AI Art child photo (errorCode=4000, 「Try
+Different Content」), refunded; use a non-person image (KP-279).
 
-## KP-205 Text to Video on iOS 16.8.6
+## KP-205 Text to Video on iOS
 - kind: fact · platform: ios · use: analysis · tags: text-to-video, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-13, O-25, R2-e, R2-j (inbox I-083, I-084, I-126) · verified: 16.8.6 build 190051 (2026-12-09)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-13, O-25, R2-e, R2-j (inbox I-083, I-084, I-126); AIGC Watermark iOS run 2026-12-17-r3-full TC-097 – TC-104 (inbox I-333) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Eight models: Wan 3.0 (default), Seedance 2.5, Seedance 2.0, Gemini Omni Flash, Happy Horse 1.1, Wan 2.7, Veo 3.1, Kling
 O3. Settings (Aspect Ratio, Duration, Mode or Resolution, Generate Sound by AI) open from
 `ttvSettingsBar.UIControl.container`; Wan 3.0 greys out Sound Off. Prices: Wan 3.0 5 s 720p 25 / 1080p 50, 10 s 100,
 15 s 150; Veo 3.1 4 s Fast 36; Kling O3 5 s 1080p 30; Seedance 2.0 5 s Fast 720p 40; Gemini Omni Flash 25; Happy Horse
 1.1 40. Generate goes straight to the task list (Custom N, minutes left); 「Create another one」 resets to Wan 3.0.
+16.9.0 (190163) offers the same eight models at the same prices (Wan 3.0 9:16 5 s 1080p 50).
 
-## KP-206 Video Edit by Chat on iOS 16.8.6
+## KP-206 Video Edit by Chat on iOS
 - kind: fact · platform: ios · use: analysis, ebug · tags: video-edit-by-chat, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-11, O-19, O-35, TC-159 – TC-161 (inbox I-078, I-097, I-098, I-162) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-11, O-19, O-35, TC-159 – TC-161 (inbox I-078, I-097, I-098, I-162); AIGC Watermark iOS run 2026-12-17-r3-full TC-159, TC-163, TC-164 (inbox I-336) · verified: 16.9.0 build 190163 (2026-12-18)
 
-Models Happy Horse (1080p only), Kling O3 (1080p, 7 credits/s) and PixVerse V6 (720p, 4/s). Happy Horse is billed 18/s
-(a 0:06 clip: 「Generate Video ◆ 108」, 108 charged) under its line 「Charge 8 credits per second」, on the Launcher and
-editor entries alike. The clip's length is rounded up to whole seconds (7.08 s → 0:08) and priced by that.
+Models Happy Horse (1080p only), Kling O3 (1080p, 7 credits/s) and PixVerse V6 (720p, 4/s). Happy Horse is billed 18/s;
+on 16.8.6 its line read 「Charge 8 credits per second」 (a 0:06 clip: 「Generate Video ◆ 108」), on 16.9.0 (190163) it
+reads 「Charge 18 credits per second」 (◆ 180 for 10 s), on the Launcher and editor entries alike. The clip's length is
+rounded up to whole seconds (7.08 s → 0:08 → ◆ 144) and priced by that. Celebrity check on the source: KP-279.
 
 ## KP-207 Cinematic Reel Creator and Character Motion Swap vendors on iOS
 - kind: fact · platform: ios · use: analysis · tags: cinematic-reel, motion-swap, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-11 (cl_myedit apply vendor / style_id; inbox I-077, I-078) · verified: 16.8.6 build 190051 (2026-12-09)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-11 (cl_myedit apply vendor / style_id; inbox I-077, I-078); AIGC Watermark iOS run 2026-12-17-r3-full TC-105, TC-106, TC-109, TC-110, TC-113 (inbox I-331, I-332) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Cinematic Reel Creator has no model picker; the template sets it: Handheld Camera, Micro Cinema (Style_003_Ethereal),
 One-Take Shot, Time Lapse = Kling kling-v3-omni (48 credits), Fast Cut = Alibaba happyhorse-1.0-i2v (72); no BytePlus
 template on the Developer Server (2026-12-09). Character Motion Swap: Wan 2.2 Animate (3/s, vendor CL) and Kling Motion
 Control (6/s, kling-v3).
+16.9.0 (190163): the same five templates (Micro Cinema Style_003, Time Lapse Style_004, One-Take Shot Style_001,
+Handheld Camera Style_002 = Kling 48; Fast Cut Style_005 = Alibaba 72), 3–4 min each; the carousel loops. Character
+Motion Swap's 「Try with example」 inputs: Wan 2.2 Animate 39 credits (~10 min), Kling Motion Control 60 (~8 min).
 
-## KP-208 Text to Image and AI Art on iOS 16.8.6
+## KP-208 Text to Image and AI Art on iOS
 - kind: fact · platform: ios · use: analysis · tags: text-to-image, ai-art, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-2, O-3, O-18, O-29 (inbox I-070, I-071, I-100, I-140) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-2, O-3, O-18, O-29 (inbox I-070, I-071, I-100, I-140); AIGC Watermark iOS run 2026-12-17-r3-full O-17, TC-244, TC-249, TC-254 (inbox I-343) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Text to Image: GPT-Image-2.5 Sunburst (default), GPT-Image-2.5 Flare, GPT-Image-2; 1K 3 credits, 2K 6; 1K saves
 800×1424 (9:16), 1424×800 (16:9), 1024×1024. Its result page has an 「Image to Video」 button, no 「You might also
 like」. AI Art styles are Gemini (6 credits, some such as Figure and Heart Shadow 2), saves 768×1376; the first run asks
 an 「AI Processing Notice」 (I Agree). A provider failure shows 「Refund Completed」 (ledger +6).
+16.9.0 (190163) adds Nano Banana 2 (Gemini 3.1): 1K ◆ 3, 2K ◆ 5, 4K ◆ 7, a 2,500-character prompt, 14 reference
+images (16 for the GPT models) and an Inspirations grid that fills the prompt; every model's ratio row also scrolls to
+4:3 and 3:4. The same at the Launcher, Global › AI Magic and Photo / PIP Photo › Tools. Prompts with 「a」: KP-278.
 
-## KP-209 AI Anime Video on iOS 16.8.6
+## KP-209 AI Anime Video on iOS
 - kind: fact · platform: ios · use: analysis, ebug · tags: ai-anime-video, credits, refund, editor
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-24, O-25, O-26, TC-217 – TC-226 (inbox I-093, I-121, I-137); corrected by AIGC Watermark iOS recheck 2026-12-10 (inbox I-166, I-169; filed DRI261900P0007) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-24, O-25, O-26, TC-217 – TC-226 (inbox I-093, I-121, I-137); corrected by AIGC Watermark iOS recheck 2026-12-10 (inbox I-166, I-169; filed DRI261900P0007); AIGC Watermark iOS run 2026-12-17-r3-full O-11, O-13, O-16, TC-113, TC-219 (inbox I-332, I-335, I-340, I-345) · verified: 16.9.0 build 190163 (2026-12-18)
 
 「Generate for ◆ 40」 (10 s tier, Vivid) takes the credits before the trim page; a task takes about 13 min. Backing out
 of the trim page (no dialog) charges 40 at `createSession` (session left `status=Init`) and leaves an 「Error / Retry」
@@ -501,6 +523,10 @@ task; in the recheck 「Retry」 opened the 「Generate for 40」 tier page agai
 An 「Unfinished Task」 dialog (Later / Continue; Continue only opens the task list) comes on every later entry, no refund
 came within 7 min, and a refund 「Generation failed, credits returned +40」 about 3 h later with no notice. Its ‹ goes
 back to the tips sheet before the editor; Terms of Use / Privacy Policy open Safari.
+Unchanged on 16.9.0 (190163): charged at the tap, +40 about 3.5 h later; an 8 s Vivid task took ~20 min. From the
+editor, after Terms / Privacy and history visits, 「Generate for」 charged and then asked for a video in 「Select Media」
+(no way out without one) instead of taking the selected clip; a fresh entry took it. The 「You bought 10 seconds, but
+are only using 6 … Continue?」 dialog's Continue is id `videoAnimeTrimmingConfirmationDialog.UIButton.confirm`.
 
 ## KP-210 Where iOS AI results are kept
 - kind: fact · platform: ios · use: analysis · tags: my-artwork, results, storytelling
@@ -512,27 +538,52 @@ Cartoon / AI Sketch results stay in the editor (export only), never My Artwork. 
 
 ## KP-211 AI tools started from the iOS editor
 - kind: fact · platform: ios · use: analysis · tags: editor, ai-task, banner, timeline
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-25, O-34 (inbox I-093, I-099, I-125) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-25, O-34 (inbox I-093, I-099, I-125); AIGC Watermark iOS run 2026-12-17-r3-full O-11, O-14, TC-154, TC-195 – TC-230, TC-331 (inbox I-335, I-340, I-352) · verified: 16.9.0 build 190163 (2026-12-18)
 
-Generate opens the tool's task list over the editor (✕ back). The completion banner (KP-055) is not reliable: R2-i saw
-it for Video Edit by Chat and Image to Video, R2-j only for AI Anime Video, R2-m none for Image to Video in 9.5 min.
-Results never change the timeline, except that AI Anime Video once replaced its source clip (R2-g, not R2-j).
+Generate opens the tool's task list over the editor (✕ back). Results never change the timeline, except that AI Anime
+Video once replaced its source clip on 16.8.6 (R2-g, not R2-j); on 16.9.0 it leaves the clip, and the result goes on
+only by the result page's 「Add to Timeline」 (after the clip). Completion banner (KP-055): on 16.8.6 not reliable; on
+16.9.0 (190163) it shows for Cinematic Reel, Video Object Removal, Text to Video, AI Anime Video and Talking Avatar when
+the editor comes back after the task ended (not when shown before), and never for Image to Video from Global › AI Magic.
 
 ## KP-212 Video Object Removal on iOS
 - kind: fact · platform: ios · use: analysis · tags: object-removal, editor, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-10, O-25 (inbox I-080, I-123) · verified: 16.8.6 build 190051 (2026-12-09)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-10, O-25 (inbox I-080, I-123); AIGC Watermark iOS run 2026-12-17-r3-full O-9, TC-107 (inbox I-330) · verified: 16.9.0 build 190163 (2026-12-18)
 
 The video / PIP video toolbars' 「Object Removal」 (the sheet's 「AI Remove」) opens a trim page (max 30 s) › Next › the
 removal page (Brush / Erase / Reset / Size, 「Remove ◆ 2」 per second), whose ‹ returns straight to the editor. The
 result page's 「Save Result」 / 「Add to Timeline」 are not in the accessibility tree: tap them by position.
+On 16.9.0 the brush page preview of a .MOV stays black at 00:00 until Play; the source goes through the celebrity check (KP-279).
 
 ## KP-213 Talking Avatar on iOS
 - kind: fact · platform: ios · use: analysis · tags: talking-avatar, entry-point
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-10, O-25, O-29 (inbox I-079, I-138) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-10, O-25, O-29 (inbox I-079, I-138); AIGC Watermark iOS run 2026-12-17-r3-full O-15, TC-230 (inbox I-340) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Not on the AI Magic tab: reached from the editor's AI Magic menu, the Audio toolbar and the audio clip toolbar's first
 layer. It shows its intro (「Try it now」) on every editor entry; from an audio clip it opens on 「By Voice」 with that clip
 as the voice (Trim, Voice Changer). The 「+」 avatar upload first asks an age / rights consent.
+On 16.9.0 (190163) a typed script needs the new 「Generate Voice」 (free) under Select Voice before 「Generate for ◆ 10」
+is enabled; 16.8.6 made the speech by itself when the keyboard closed.
+
+## KP-278 iOS 16.9.0 refuses any text holding the word 「a」
+- kind: quirk · platform: ios · use: analysis, run, ebug · tags: moderation, prompt, text-to-image, storytelling, text-to-speech
+- source: AIGC Watermark iOS run 2026-12-17-r3-full O-1, O-7, O-20 (inbox I-325, I-348) · verified: 16.9.0 build 190163 (2026-12-18)
+
+Text to Image shows the red 「Some of the text in the description may violate our terms…」 and greys out Generate for
+any prompt with 「a」/「A」 (「A flower」 flagged; 「flower」, 「The flower」 not; its own placeholder starts with 「A」).
+AI Storytelling (its default Video Topic too) and AI Text to Speech (after ~2 min, no cue) end in 「Try Different
+Content / … use another photo or video …」, nothing charged. 16.8.6 took the same texts. Write run texts without 「a」.
+Word list: `Library/Application Support/AISticker/unsafe_word_list_en-US.txt`.
+
+## KP-279 The celebrity check on iOS 16.9.0
+- kind: fact · platform: ios · use: analysis, run, ebug · tags: moderation, celebrity, inputs, fixtures
+- source: AIGC Watermark iOS run 2026-12-17-r3-full O-4, O-5, O-9, O-12, O-18, TC-088, TC-091, TC-107, TC-165, TC-258 (inbox I-327, I-330, I-337, I-344) · verified: 16.9.0 build 190163 (2026-12-18)
+
+Image to Video, Video Object Removal (at Remove), Video Edit by Chat (at Generate) and AI Style Transfer (each style)
+refuse a well-known face with 「Celebrity face detected in the uploaded image and it may violate our terms. Please choose
+another one.」 (also for a video), no charge; log `[GenAI][moderation] phase=result, verdict=celebrity`. A timed-out check
+(`pdrios_CelebrityChecker` 「getSessionStatus failed … -1001」) shows the same on a flower: read the log first. QA iPhone
+inputs refused: IMG_4410, IMG_2861, IMG_2862, IMG_0521; passing: IMG_4605 (tulip), IMG_0209.MOV, IMG_2863, IMG_0085.
 
 ## KP-236 Reel Creator's below-minimum toast shows only on ✕
 - kind: fact · platform: android · use: run, ebug · tags: reel-creator, preview, toast, mui, recording

@@ -26,7 +26,7 @@ chevron respond; the label and row centre do nothing (ISS-MP-26). Tap the balanc
 
 ## KP-032 My Artwork switches tab
 - kind: quirk · platform: ios · use: run · tags: mine, navigation
-- source: exploration KB mine-page.md (deep dive 2026-09-01, 16.8.0 build 188407, TestFlight, Developer Server, VIP); AIGC Watermark iOS run 2026-12-09-r2-full R2-m (inbox I-159: Home ☰ Menu › 「My Artwork」 does the same) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: exploration KB mine-page.md (deep dive 2026-09-01, 16.8.0 build 188407, TestFlight, Developer Server, VIP); AIGC Watermark iOS run 2026-12-09-r2-full R2-m (inbox I-159: Home ☰ Menu › 「My Artwork」 does the same); AIGC Watermark iOS run 2026-12-17-r3-full R3-m (Mine and Home ☰ Menu) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Mine › 「My Artwork >」 does not push a page: it switches to the AI Magic tab with its 「AI Magic | My Artwork」 control
 on My Artwork, with no back control (ISS-MP-05). Return by tapping Mine. 「Demo Videos >」 does push a page with ‹.

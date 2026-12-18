@@ -334,7 +334,12 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
     runRel = relative(from, resolve(from, opt.run)).split(sep).join('/');
     if (!RUN_DIR.test(runRel) || !existsSync(join(from, runRel))) return fail(`not a run folder of this checkout: ${opt.run}`);
   }
-  const sources = (runRel ? [`${runRel}/`] : opt.scope ? [`library/${opt.scope}/`, ...PLATFORM_DIRS.map(p => `at/${p}/${opt.scope}/`)] : SYNCED.map(d => `${d}/`)).filter(d => existsSync(join(from, d)));
+  // a run's push carries its plan with it (user, 2026-12-17: "at least the plan should be pushed so it shows up"): the
+  // run plans beside the run folder and the platform's phases drafts, which a plan written after `init` is otherwise not in
+  const plans = (rel: string) => { const runs = dirname(rel), platform = dirname(runs), list = (d: string) => { try { return readdirSync(join(from, d)); } catch { return []; } };
+    return [...list(runs).filter(f => /^RUN-PLAN-.*\.md$/.test(f)).map(f => `${runs}/${f}`),
+      ...list(`${platform}/drafts`).map(d => `${platform}/drafts/${d}/phases.json`)]; };
+  const sources = (runRel ? [`${runRel}/`, ...plans(runRel)] : opt.scope ? [`library/${opt.scope}/`, ...PLATFORM_DIRS.map(p => `at/${p}/${opt.scope}/`)] : SYNCED.map(d => `${d}/`)).filter(d => existsSync(join(from, d)));
   if (!sources.length) return fail(`nothing to send: ${opt.scope ? `library/${opt.scope}` : 'library/'} is not in this checkout.`);
   const sshArgs = local ? [] : ['-z', '-e', `ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new${pushKeyArg(from)}`];
   const filters = [...EXCLUDE.flatMap(x => ['--exclude', x]), ...(tier === 'light' ? LIGHT : ['--exclude', '.thumbs/'])];

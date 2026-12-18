@@ -200,7 +200,7 @@ clear it, set the text, then close the keyboard with a tap on the header before 
 
 ## KP-222 iOS editor toolbar cells carry several tools' names
 - kind: quirk · platform: ios · use: run · tags: editor, toolbar, automation
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-31, TC-287, TC-296 (inbox I-150) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-31, TC-287, TC-296 (inbox I-150); AIGC Watermark iOS run 2026-12-17-r3-full R3-l, R3-m · verified: 16.9.0 build 190163 (2026-12-18)
 
 Recycled toolbar cells concatenate accessibility names (the Video Edit by Chat icon's contains 「AI Audio Tool」, HQ
 Denoise's 「AI Voice Changer」), so `lbl <tool>` can press the wrong item. Tap the item's StaticText label position
@@ -224,13 +224,29 @@ cancel n). Select Voice's ⓘ tip covers the language tabs until ⓘ is pressed 
 
 ## KP-225 Getting saved files off the QA iPhone
 - kind: howto · platform: ios · use: run · tags: photos, files, c2pa, automation
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-4, O-14, R2-b, R2-c (inbox I-072, I-073, I-088) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-4, O-14, R2-b, R2-c (inbox I-072, I-073, I-088); AIGC Watermark iOS run 2026-12-17-r3-full TC-117, TC-310 – TC-322 (inbox I-353) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Photos: AFC with appium-ios-device (`services.startAfcService(udid)`, `listDirectory('/DCIM/104APPLE')`,
 `createReadStream`); Appium `pullFolder` on /DCIM/ hangs and ImageCaptureCore sees no device. App container (songs):
 `xcrun devicectl device copy from --domain-type appDataContainer --domain-identifier com.cyberlink.ios.powerdirector`
 (TestFlight build). Photos opened over Appium asks about iCloud Photos once (Not Now); an mp3 tapped in Files opens
 Filmora, so use long-press › Quick Look.
+Saving a song to Files from My AI Music: KP-281.
+
+## KP-280 Every row of the iOS Image to Video task list says 「View」
+- kind: quirk · platform: ios · use: run · tags: automation, task-list, image-to-video
+- source: AIGC Watermark iOS run 2026-12-17-r3-full O-6, TC-088 (inbox I-329) · verified: 16.9.0 build 190163 (2026-12-18)
+
+The rows' buttons share the label 「View」, so `lbl View` can open an older task (R3 opened the day before's Custom 22).
+Tap the newest row's View by position (357,257 on the iPhone Air) and check the result page's Description.
+
+## KP-281 The Files 「Save to Files」 picker's Save sits lower than WDA says
+- kind: quirk · platform: ios · use: run · tags: automation, files, ai-music
+- source: AIGC Watermark iOS run 2026-12-17-r3-full TC-310, TC-316, TC-322 (inbox I-353) · verified: 16.9.0 build 190163 (2026-12-18)
+
+In the picker opened from My AI Music › ⋮ › Share › 「Save to Files」, WDA reports Save at y≈42 pt while it is drawn at
+y≈118 pt: tap (360, 118); `lbl Save` hits the share sheet's 「Save to Files」 cell behind it. A Files copy cannot be
+pulled: copy the song from the app container (`Library/Application Support/AIMusic/Audio`, KP-225).
 
 ## KP-226 WDA on the QA iPhone hangs on a free personal team's trust
 - kind: quirk · platform: ios · use: run · tags: wda, appium, automation, signing

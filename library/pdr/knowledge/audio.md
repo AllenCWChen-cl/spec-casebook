@@ -96,7 +96,7 @@ updates only at the next open.
 
 ## KP-214 AI Music Generator on iOS 16.8.6
 - kind: fact · platform: ios · use: analysis · tags: ai-music, credits, entry-point
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-14, O-32, TC-054 – TC-058, TC-309 – TC-324 (inbox I-087, I-088, I-089, I-155, I-156, I-158) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-14, O-32, TC-054 – TC-058, TC-309 – TC-324 (inbox I-087, I-088, I-089, I-155, I-156, I-158); AIGC Watermark iOS run 2026-12-17-r3-full O-10, O-21, TC-117, TC-118, TC-307 – TC-324 (inbox I-334) · verified: 16.9.0 build 190163 (2026-12-18)
 
 One Lyria 3 form (description, Vocal with Vocal Gender / Language, Genre / Mood / Theme, up to 10 images, length
 default 01:30, min 00:30, songs 1–5 at ◆ 5 each; the length does not change the price and a song can run longer). No

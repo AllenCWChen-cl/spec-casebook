@@ -124,7 +124,7 @@ Full Edit adds more, KF-022).
 
 ## KP-217 AI Style Transfer and AI Voice Changer in the iOS editor
 - kind: fact · platform: ios · use: analysis · tags: style-transfer, voice-changer, editor, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-27, O-29, O-30, O-35 (inbox I-094, I-139, I-142, I-149); AIGC Watermark iOS recheck 2026-12-10 (runs/2026-12-10-recheck; inbox I-165, I-168; filed DRI261900P0006) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-27, O-29, O-30, O-35 (inbox I-094, I-139, I-142, I-149); AIGC Watermark iOS recheck 2026-12-10 (runs/2026-12-10-recheck; inbox I-165, I-168; filed DRI261900P0006); AIGC Watermark iOS run 2026-12-17-r3-full O-18, O-19, TC-258 – TC-305 (inbox I-344, I-349) · verified: 16.9.0 build 190163 (2026-12-18)
 
 Photo / PIP photo › Portrait › AI Style Transfer opens on the AI Anime tab (Trending, AI Anime, AI Cartoon, AI Sketch,
 Body Effects); the Launcher's AI Cartoon / AI Sketch open the same panel on a new project (AI Sketch after a tips
@@ -132,13 +132,17 @@ page). A style task whose `getSessionStatus` fails during 「Working our magic..
 with Wi-Fi off 5–8 s) stops polling and closes with no message, the photo unchanged and no style selected; offline at
 the tap instead shows 「Server error / No connection available」 (OK). On a stable network a style applies in 10–60 s. Global › Audio lists AI Voice
 Changer (and the denoise tools) only while the playhead is on a clip and works on that main clip. Both are free.
+On 16.9.0 (190163) each style first runs an image moderation session (~5 s, twice ~2.2 min; KP-279), then the ani
+session with `consumeTaskId=nil`. An applied style shows a 「Report」 ⓘ (`rendererViewController.UIButton.report`) that
+opens Send Feedback › AI Issues (「AI Style Transfer」 prefilled; ‹ asks 「Are you sure you want to leave?…」): never submit it.
 
 ## KP-227 New iOS projects can come with an audio track nobody added
 - kind: quirk · platform: ios · use: run · tags: editor, project, audio
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-30, O-35 · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-30, O-35; AIGC Watermark iOS run 2026-12-17-r3-full TC-282 – TC-297 · verified: 16.9.0 build 190163 (2026-12-18)
 
 In R2-l and R2-h every New Project › <video> came with a non-AI audio 「<video>(2)」 on music track 1 (after an
 earlier Extract Audio? not isolated). Check the tracks before judging an export's audio or label.
+On 16.9.0 every new project came with the extracted speech of IMG_2862 (「IMG_2862(3)(n)」) on music track 1.
 
 ## KP-231 Android's Overlay asks Photo or Video first
 - kind: fact · platform: android · use: run · tags: editor, overlay, pip, add-media

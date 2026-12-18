@@ -81,7 +81,7 @@ import { readRecords, writeRecords } from './lib/csv.ts';
 import { carriedRecord, caseBugs, decide, previousResults } from './lib/carry-forward.ts';
 import { bugStatus, refreshBugs } from './lib/ebug-status.ts';
 import { PLATFORMS } from './lib/library.ts';
-import { kickPush } from './lib/hub.ts';
+import { featureOf, kickPush } from './lib/hub.ts';
 import { hm, runTime } from './lib/run-ledger.ts';
 
 const COLS = ['ID', 'Phase', 'Segment', 'Needs', 'Section', 'Action', 'Expected Result', 'Result', 'Disposition', 'Actual', 'Evidence', 'Carried', 'Recorded At'];
@@ -127,6 +127,10 @@ if (cmd === 'init') {
     return row;
   }));
   console.log(`${cases.length} cases → ${file}${pre ? `; ${pre} recorded Blocked up front because they need an unavailable fixture` : ''}`);
+  // the hub sees a run from its start, not from its first recorded case (user, 2026-12-17): the feature's small files,
+  // so the new run folder arrives with the phase it runs; nothing where no hub is named (lib/hub.ts › kickPush)
+  const feature = featureOf(runDir);
+  kickPush(feature ? { scope: feature, tier: 'light' } : { run: runDir, tier: 'light' });
 } else if (cmd === 'set') {
   const args = [...rest];
   const ai = args.indexOf('--as');

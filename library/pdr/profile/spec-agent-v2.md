@@ -74,6 +74,18 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
 - **Debug page.** On the ⋯ page never tap Delete Database, Delete files in sandbox, Reset user default or Trigger
   Crash, and never capture the token rows.
 
+### AIGC Watermark runs on the iPhone
+
+- **Use the wait is on (user, 2026-12-18, REQ-037; run step 9).** A segment runs its `phases.json` ›
+  `while_waiting` rows (entry-opening and source rows of the next entries) during a generation, then goes back to
+  the result. Each AI tool keeps its tasks in its own task list (AI Magic › My Artwork › <tool>, or the tool's
+  history), where the result is found again. **Not yet checked on iOS:** the first generation a segment leaves is
+  checked to finish with one charge; if one is lost, failed or charged twice after its page was left, record it on
+  the row that started it (「left during the wait」) and wait in place for the rest of the segment.
+- **Waited for in place:** a generation whose row looks at where the result lands (the tool page, the editor
+  timeline) before it is ready, a generation started from the editor (its result goes into the project), and any
+  row with Wi-Fi off. A row that is left once the task shows in its list says where it landed in its result.
+
 ### AI Mini Drama runs
 
 - **Segments.** A segment is about 10–40 cases sharing one area and usually one drama; merged phases are ordered by

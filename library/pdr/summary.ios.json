@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-17T06:52:01.148Z",
+  "written_at": "2026-12-18T05:47:33.309Z",
   "by": "Claude",
-  "fingerprint": "300a40bb9dba1642",
+  "fingerprint": "bb225327f2d646bf",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "ios",
-    "today": "2026-12-17",
+    "today": "2026-12-18",
     "versions": [
       {
         "version": "16.9.0",
         "gm": "2026-12-18",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 1,
+        "days_to_gm": 0,
         "uncovered_items": [
           "Fix GettyImage issue",
           "Add Report AI Issue in generation result page (All GenAI, 列出所有需要加的GenAI result page)",
@@ -63,7 +63,7 @@
             "title": "AI Mini Drama",
             "cases": 462,
             "ran": 390,
-            "pass": 180,
+            "pass": 184,
             "fail": 79,
             "blocked": 127,
             "not_run": 72,
@@ -112,11 +112,11 @@
             "title": "AIGC Watermark",
             "cases": 306,
             "ran": 306,
-            "pass": 232,
-            "fail": 10,
-            "blocked": 35,
+            "pass": 183,
+            "fail": 9,
+            "blocked": 114,
             "not_run": 0,
-            "last_run": "2026-12-09",
+            "last_run": "2026-12-17",
             "tested_on": "16.9.0",
             "running": false,
             "drafts": 0,
@@ -140,16 +140,16 @@
             "at": "waiting",
             "blocked_why": [
               {
+                "n": 88,
+                "why": "Not run by policy: needs visible-watermark (test-data: the visible AIGC watermark (AI label, the 「Remove AIGC Watermark」 switch and its ⓘ sheet, the AIGC dialog"
+              },
+              {
                 "n": 5,
                 "why": "Not run by policy: needs observability-asset (observability: a timeline tool's generated asset stays inside the project; no file to read its C2PA manifest from "
               },
               {
                 "n": 4,
-                "why": "n/a on this build: Text to Video on 16.8.6 (190051) offers eight models, Wan 3.0, Seedance 2.5, Seedance 2.0, Gemini Omni Flash, Happy Horse 1.1, Wan 2.7, Veo 3"
-              },
-              {
-                "n": 4,
-                "why": "Upstream: the entry Editor › Video toolbar › Effects › Video Edit by Chat does not exist on 16.8.6 (190051) (TC-167: Effects lists Filter, Effects, Effect Overl"
+                "why": "n/a on this build: Text to Video on 16.9.0 (190163) offers eight models: Wan 3.0, Seedance 2.5, Seedance 2.0, Gemini Omni Flash, Happy Horse 1.1, Wan 2.7, Veo 3"
               }
             ],
             "owners": [
@@ -163,7 +163,7 @@
         "gm": "2026-12-30",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 13,
+        "days_to_gm": 12,
         "uncovered_items": [
           "Switch data integration from Mixpanel to UMA"
         ],
@@ -209,7 +209,7 @@
         "gm": "2027-04-02",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 106,
+        "days_to_gm": 105,
         "uncovered_items": [
           "AI Assistant (Entry in Timeline, assistant base)",
           "AI Transition in Reel Creator and new templates",
@@ -230,7 +230,9 @@
           "When adjusting crop and rotate, show the target social media UI",
           "AI Voice Changer: Support My Favorites",
           "IAP Page Refinement: Price Cache",
-          "Inapp-to-Appstore Review Guide"
+          "Inapp-to-Appstore Review Guide",
+          "V2V Template (10)",
+          "Title Animation: Loop >> Basic (1)"
         ],
         "tables": [
           {
@@ -308,12 +310,15 @@
         "gm": "2027-05-14",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 148,
+        "days_to_gm": 147,
         "uncovered_items": [
           "Story to video",
           "Text to SFX (11Labs)",
           "Stylized Text (花字) with new templates",
-          "Credit security enhancement"
+          "Credit security enhancement",
+          "Title Animation: In >> Emphasis & Spinning (5)",
+          "Video Effect: Motion (8)",
+          "Video Effect: Light (8)"
         ],
         "tables": [
           {
@@ -366,8 +371,8 @@
             "Ethan"
           ],
           "cases": 306,
-          "fail": 10,
-          "blocked": 35
+          "fail": 9,
+          "blocked": 114
         }
       ]
     }
@@ -375,15 +380,15 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Seven things block the iOS 16.9.0 GM on 12-18. The biggest: none of the 211 cases of Christmas & New Year Sales has run on iOS, and no tester is named for it yet. Next, RD still has to fix AI Mini Drama's video generation, and Ethan has 10 fixes to verify and AIGC Watermark to re-check on the 16.9.0 build.",
-      "zh": "iOS 16.9.0 在 12-18 GM，目前有 7 件事擋住 GM。最大的一件：Christmas & New Year Sales 的 211 個案例在 iOS 上一個都還沒跑，也還沒有指定測試負責人。其次，RD 還沒修好 AI Mini Drama 的影片生成；Ethan 有 10 個修正待驗證，還要在 16.9.0 build 上重新檢查 AIGC Watermark。"
+      "en": "Six things block the iOS 16.9.0 GM today (12-18). The biggest: none of the 211 cases of Christmas & New Year Sales has run on iOS, and no tester is named for it. AIGC Watermark finished its full run on the 16.9.0 build: the Content Credentials hold everywhere the app signs, and Ethan has two new bug drafts to decide on.",
+      "zh": "iOS 16.9.0 今天（12-18）GM，目前有 6 件事擋住 GM。最大的一件：Christmas & New Year Sales 的 211 個案例在 iOS 上一個都還沒跑，也沒有指定測試負責人。AIGC Watermark 已在 16.9.0 build 上跑完整輪：app 會簽署的每個地方 Content Credentials 都正確，Ethan 還有 2 份新的 eBug 草稿要決定是否提交。"
     },
     "versions": [
       {
         "version": "16.9.0",
         "status": {
-          "en": "GM is on 12-18. Christmas & New Year Sales (211 cases) has no result on iOS: the table was approved on 12-04 while the iOS test build was not ready, no run has been recorded since, six PM questions are open (four are iOS-only) and no tester is named. AIGC Watermark has a result for all 306 cases, but from the 16.8.6 build of 12-09; the 16.9.0 build of 12-14 no longer shows the 「Remove AIGC Watermark」 switch or puts the AI label on saved files, so this version ships the Content Credentials only. Eight of its failures are not filed yet, two filed bugs (moderate) are with RD, and most of its 35 blocked cases need things the build or the phone lacks (models and entries not offered, Instagram not signed in). AI Mini Drama last had a full run on 10-22: 48 cases are blocked because video generation fails on the server every time, 72 cases have no result, 35 eBugs are open and 10 of them have a ",
-          "zh": "GM 在 12-18。Christmas & New Year Sales（211 個案例）在 iOS 上沒有任何結果：表格在 12-04 核准時 iOS 測試 build 還沒準備好，之後也沒有執行紀錄；有 6 個 PM 待答問題（其中 4 個只跟 iOS 有關），也還沒有指定測試負責人。AIGC Watermark 的 306 個案例都有結果，但來自 12-09 的 16.8.6 build；12-14 的 16.9.0 build 已不再顯示「Remove AIGC Watermark」開關，存檔也不再加上 AI 標籤，所以這一版只出 Content Credentials。它還有 8 個失敗沒有開單，2 張已開的 eBug（中等嚴重度）在 RD 手上，35 個受阻案例多半是 build 或手機缺少條件（沒有提供的模型與入口、Instagram 未登入）。AI Mini Drama 上次完整執行是 10-22：48 個案例因為伺服器端影片生成每次都失敗而受阻，72 個案例沒有結果，35 張 eBug 未結，其中 10 張已有修正、等 QA 驗證；MUI 案例與設計比對都還沒開始。iOS 路線圖在 16.9.0 沒有列 AI Mini Drama 項目，所以只把它嚴重的未結 bug 算作擋 GM。16.9.0 另有 5 個路線圖項目沒有表格。"
+          "en": "GM is today (12-18). Christmas & New Year Sales (211 cases) still has no result on iOS: no run has been recorded since the table was approved on 12-04, six PM questions are open and no tester is named. AIGC Watermark ran all 306 cases on the 16.9.0 build of 12-17 and the run is complete (169 pass, 23 fail, 114 blocked as recorded; 183 pass and 9 fail once the failures RD ruled not a bug count as passes): every saved AI result and every export with AI content carries a valid CyberLink Content Credentials record. The 114 blocked cases are mostly the visible watermark, which 16.9.0 does not ship. Five song failures match RD's 「not a bug」 ruling and most others are table wording to fix at the next draft; two new bug drafts wait for Ethan, and the two earlier bugs still open with RD are moderate. AI Mini Drama last had a full run on 10-22: 48 cases are blocked because video generation fails o",
+          "zh": "GM 就是今天（12-18）。Christmas & New Year Sales（211 個案例）在 iOS 上仍沒有任何結果：表格 12-04 核准後就沒有執行紀錄，有 6 個 PM 待答問題，也沒有指定測試負責人。AIGC Watermark 已在 12-17 的 16.9.0 build 上跑完全部 306 個案例，整輪已完成（紀錄為 169 通過、23 失敗、114 受阻；把 RD 判定不是 bug 的失敗算作通過後，為 183 通過、9 失敗）：每個存下的 AI 結果、每個含 AI 內容的匯出，都帶有有效的 CyberLink Content Credentials 紀錄。114 個受阻案例大多是可見浮水印相關，而 16.9.0 不出這部分。5 個歌曲失敗符合 RD「不是 bug」的判定，其餘多半是下次草稿要修的表格寫法；2 份新的 eBug 草稿等 Ethan 決定，RD 手上還有 2 張先前開的中等嚴重度 bug。AI Mini Drama 上次完整執行是 10-22：48 個案例因伺服器端影片生成每次都失敗而受阻，72 個案例沒有結果，另有 10 個修正等 QA 驗證。"
         },
         "next": [
           {
@@ -452,28 +457,12 @@
           },
           {
             "do": {
-              "en": "Re-check the Content Credentials cases of AIGC Watermark on the newest 16.9.0 build",
-              "zh": "在最新的 16.9.0 build 上重新檢查 AIGC Watermark 的 Content Credentials 案例"
+              "en": "Decide whether to file the two new AIGC Watermark bug drafts from the 16.9.0 run",
+              "zh": "決定是否提交 AIGC Watermark 在 16.9.0 執行中整理出的 2 份新 eBug 草稿"
             },
             "why": {
-              "en": "All 306 results come from the 16.8.6 build of 12-09. The 16.9.0 build of 12-14 removed the switch and the AI label, and only one saved image has been checked on it, so the version going to GM has almost no result of its own.",
-              "zh": "306 個結果全部來自 12-09 的 16.8.6 build。12-14 的 16.9.0 build 拿掉了開關與 AI 標籤，而在這版上只檢查過一張存檔圖片，所以要 GM 的這一版幾乎沒有自己的結果。"
-            },
-            "who": "Agent",
-            "owner": "Ethan",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/aigc-watermark",
-            "link": "results"
-          },
-          {
-            "do": {
-              "en": "File or drop the eight AIGC Watermark failures that have no eBug yet",
-              "zh": "決定 AIGC Watermark 還沒開單的 8 個失敗要開 eBug 還是排除"
-            },
-            "why": {
-              "en": "They are differences found on the way into other tools: a clip length rounded up, Back leading to the wrong page, an empty text left behind after cancelling Text to Speech. Until each is filed or ruled out, they stay failures of this version.",
-              "zh": "這些是進入其他工具途中發現的差異：片段長度被無條件進位、返回鍵回到錯的頁面、取消 Text to Speech 後留下空白文字。在開單或排除之前，它們都算這一版的失敗。"
+              "en": "One is serious: AI Storytelling refuses its own default topic and Text to Speech refuses any text with the word 「a」. The other: Character Motion Swap and Video Object Removal still save results to Photos without a Save tap. Nothing is filed until Ethan decides on the review page.",
+              "zh": "其中一份較嚴重：AI Storytelling 會拒絕它自己的預設主題，Text to Speech 只要文字裡有「a」這個字就拒絕。另一份：Character Motion Swap 和 Video Object Removal 仍會在沒按 Save 的情況下把結果存進相簿。Ethan 在審查頁做決定之前，什麼都不會提交。"
             },
             "who": "QA",
             "owner": "Ethan",
@@ -495,6 +484,22 @@
             "owner": "QA",
             "gm": true,
             "when": "now"
+          },
+          {
+            "do": {
+              "en": "Update the AIGC Watermark table with what the 16.9.0 run settled",
+              "zh": "依 16.9.0 執行確認的結果更新 AIGC Watermark 表格"
+            },
+            "why": {
+              "en": "RD ruled that songs downloaded from AI Music Generator are not signed by the app, so the five song cases should stop expecting it; entries in other places, back navigation and rounded lengths need the same fix. It does not block the GM: these failures are table wording, not product bugs.",
+              "zh": "RD 判定從 AI Music Generator 下載的歌曲本來就不由 app 簽署，所以 5 個歌曲案例不該再預期它；入口位置、返回行為與長度進位也要一併修正。這不擋 GM：這些失敗是表格寫法的問題，不是產品 bug。"
+            },
+            "who": "Agent",
+            "owner": "Ethan",
+            "gm": false,
+            "when": "now",
+            "feature": "pdr/aigc-watermark",
+            "link": "cases"
           },
           {
             "do": {
@@ -640,8 +645,8 @@
       {
         "version": "17.3.0",
         "status": {
-          "en": "GM is on 2027-04-02. The two Reel Creator tables (AI Transition with 94 cases, Opus5.5 with 98) are written and have not run on iOS; 51 PM questions are open on them. Twenty roadmap items of this version have no table yet. Nobody is named as these tables' tester on iOS yet.",
-          "zh": "GM 在 2027-04-02。兩個 Reel Creator 表格（AI Transition 94 個案例、Opus5.5 98 個）已寫好，尚未在 iOS 上執行，共有 51 個 PM 待答問題。此版本另有 20 個路線圖項目還沒有表格。這兩個表格在 iOS 上還沒有指定測試負責人。"
+          "en": "GM is on 2027-04-02. The two Reel Creator tables (AI Transition with 94 cases, Opus5.5 with 98) are written and have not run on iOS; 51 PM questions are open on them. Twenty-two roadmap items of this version have no table yet. Nobody is named as these tables' tester on iOS yet.",
+          "zh": "GM 在 2027-04-02。兩個 Reel Creator 表格（AI Transition 94 個案例、Opus5.5 98 個）已寫好，尚未在 iOS 上執行，共有 51 個 PM 待答問題。此版本另有 22 個路線圖項目還沒有表格。這兩個表格在 iOS 上還沒有指定測試負責人。"
         },
         "next": [
           {
@@ -680,8 +685,8 @@
           },
           {
             "do": {
-              "en": "Decide which of the 20 roadmap items of 17.3.0 without a table get one",
-              "zh": "決定 17.3.0 沒有表格的 20 個路線圖項目中，哪些要建立表格"
+              "en": "Decide which of the 22 roadmap items of 17.3.0 without a table get one",
+              "zh": "決定 17.3.0 沒有表格的 22 個路線圖項目中，哪些要建立表格"
             },
             "why": {
               "en": "Only the two Reel Creator items are being prepared. Each of the others needs its spec early enough for a table and a run before the GM, or a decision to test it by hand.",
@@ -698,8 +703,8 @@
       {
         "version": "17.4.0",
         "status": {
-          "en": "GM is on 2027-05-14. Video Enhance (233 cases) is written, has not run on iOS and has 25 open PM questions. Four roadmap items of this version have no table yet. Nobody is named as this table's tester on iOS yet.",
-          "zh": "GM 在 2027-05-14。Video Enhance（233 個案例）已寫好，尚未在 iOS 上執行，有 25 個 PM 待答問題。此版本另有 4 個路線圖項目還沒有表格。這個表格在 iOS 上還沒有指定測試負責人。"
+          "en": "GM is on 2027-05-14. Video Enhance (233 cases) is written, has not run on iOS and has 25 open PM questions. Seven roadmap items of this version have no table yet. Nobody is named as this table's tester on iOS yet.",
+          "zh": "GM 在 2027-05-14。Video Enhance（233 個案例）已寫好，尚未在 iOS 上執行，有 25 個 PM 待答問題。此版本另有 7 個路線圖項目還沒有表格。這個表格在 iOS 上還沒有指定測試負責人。"
         },
         "next": [
           {
@@ -742,8 +747,8 @@
   },
   "at": {
     "headline": {
-      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark has a result for all 306 cases and is the first iOS table that can be converted; the team's iOS AT suite was read on 12-15, so the conversion can start once Ethan says which cases to automate.",
-      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。AIGC Watermark 的 306 個案例都有結果，是第一個可以轉換的 iOS 表格；團隊的 iOS AT 套件已在 12-15 讀入，只要 Ethan 指定要自動化哪些案例，就能開始轉換。"
+      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark has finished its full run on the 16.9.0 build and is ready for conversion, the first iOS table to be, once Ethan says which cases to automate.",
+      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。AIGC Watermark 已在 16.9.0 build 上跑完整輪，是第一個可以轉成 AT 的 iOS 表格，只要 Ethan 指定要自動化哪些案例就能開始。"
     },
     "next": [
       {
@@ -752,8 +757,8 @@
           "zh": "決定 AIGC Watermark 在 iOS 上要把哪些優先度的案例轉成 AT"
         },
         "why": {
-          "en": "The conversion starts from that choice. Its 10 failed and 35 blocked cases are better settled or left out first, and the cases about the switch and the AI label no longer match the 16.9.0 build, so the automated tests do not start out failing.",
-          "zh": "轉換要從這個決定開始。其中 10 個失敗與 35 個受阻的案例最好先釐清或排除；跟開關與 AI 標籤有關的案例也已經和 16.9.0 build 不符，先處理好，自動化測試才不會一開始就失敗。"
+          "en": "The conversion starts from that choice. The visible-watermark cases are better left out, since 16.9.0 does not ship it, and the song cases updated first, so the automated tests do not start out failing.",
+          "zh": "轉換要從這個決定開始。可見浮水印的案例最好先排除，因為 16.9.0 不出這部分；歌曲案例也最好先更新，自動化測試才不會一開始就失敗。"
         },
         "who": "QA",
         "owner": "Ethan",
