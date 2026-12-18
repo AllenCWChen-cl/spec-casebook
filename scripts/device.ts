@@ -9,8 +9,12 @@
 //                             the developer certificate (only the user can restore it on the phone, with the passcode;
 //                             2026-12-09 18:54), so restarts are kept to what a long-lived WDA needs.
 //                             WDA stays installed: uninstalling it (useNewWDA) drops that trust too.
-//   install-wda [app path]    install the built WebDriverAgentRunner-Runner.app (newest in Xcode's DerivedData) with
-//                             devicectl and leave it installed, so the phone keeps the QA certificate it can trust
+//   install-wda [path]        install the WDA build `start` launches (or the .app / derived data folder given) with
+//                             devicectl and leave it installed, so the phone keeps a developer certificate it trusts
+// WDA build (2026-12-18, lib/wda-build.ts): start, install-wda and status pick the same DerivedData/WebDriverAgent-*
+// build: SPEC_AGENT_V2_WDA_DERIVED if set, else of the builds whose certificate is not revoked or expired and whose
+// profile is live, the one whose bundle is on the phone, else the newest. An uninstallable build is refused (BLOCKER,
+// exit 75) before Appium sees it, since its failed install makes Appium uninstall the phone's WDA and lose the trust.
 //   status                    Appium status, whether the stored session is alive, how long WDA has been up and when the
 //                             newest WDA build's provisioning profile expires (a free team profile lasts 7 days)
 // WDA recovery (2026-10-27): a command that fails because WDA is gone (socket hang up, connection refused, dead
@@ -82,10 +86,9 @@ import { look } from './lib/look.ts';
 import { BLOCKER, env, logActivity, onMatches, runRecipe, sleep, stamp, takeOn, webdriver } from './lib/device-common.ts';
 import { armWatch, saveCapture, settledCapture, stateMismatch, waitStill, watchSource } from './lib/design-watch.ts';
 import { appiumServersLine } from './lib/appium-server.ts';
+import { chooseWdaBuild, profileLine, readWdaBuild, refusedLines, type WdaChoice } from './lib/wda-build.ts';
 
 const BASE = process.env.APPIUM_URL ?? 'http://127.0.0.1:4723';
-// The run-ios.md WDA rebuild's derived data (launched prebuilt when it holds an .xctestrun).
-const WDA_DERIVED = env('WDA_DERIVED') ?? join(process.env.HOME ?? '', 'Library/Developer/Xcode/DerivedData/WebDriverAgent-spec-agent-v2');
 const [runDir, cmd, ...rest] = process.argv.slice(2);
 if (!runDir || !cmd) { console.error('Usage: node scripts/device.ts <run dir> <command> [args]'); process.exit(2); }
 const BUNDLE = env('APP_BUNDLE', 'BUNDLE') ?? productValue(runDir, p => p.ios?.bundle_id, 'APP_BUNDLE');
@@ -128,28 +131,24 @@ async function describe(id: string) {
   const [label, r] = await Promise.all([s('GET', `/element/${id}/attribute/label`).then(x => x.value).catch(() => ''), s('GET', `/element/${id}/rect`).then(x => x.value).catch(() => null)]);
   return `${String(label ?? '').slice(0, 120)}${r ? ` | ${r.x},${r.y},${r.width},${r.height}` : ''}`;
 }
-function blocker(why: string): never {
-  console.error(`BLOCKER (device): ${why}\nUnlock the iPhone and leave it on the home screen; if that is not enough, unplug and replug the USB cable. Then: node scripts/device.ts <run dir> restart`);
+function blocker(why: string, fix = 'Unlock the iPhone and leave it on the home screen; if that is not enough, unplug and replug the USB cable.'): never {
+  console.error(`BLOCKER (device): ${why}\n${fix} Then: node scripts/device.ts <run dir> restart`);
   process.exit(BLOCKER);
 }
-// The provisioning profile of the newest WDA build in Xcode's DerivedData: a free (personal) team profile lasts 7 days,
-// and once it expires WDA no longer launches (run-ios.md › The WDA profile lasts 7 days).
+// The WDA build device.ts launches (lib/wda-build.ts chooses it the same way for start, install-wda and status) and its
+// provisioning profile: a free (personal) team profile lasts 7 days, and once it expires WDA no longer launches
+// (run-ios.md › The WDA profile lasts 7 days).
+let wdaChoice: WdaChoice | undefined;
+const storedUdid = () => existsSync(UDID_FILE) ? readFileSync(UDID_FILE, 'utf8').trim() : env('UDID');
+function chosenWda(udid = storedUdid()): WdaChoice { return wdaChoice ??= chooseWdaBuild(udid); }
 function wdaProfileLine(): string {
   try {
-    const dd = join(process.env.HOME ?? '', 'Library/Developer/Xcode/DerivedData');
-    const app = readdirSync(dd).filter(d => d.startsWith('WebDriverAgent-'))
-      .map(d => join(dd, d, 'Build/Products/Debug-iphoneos/WebDriverAgentRunner-Runner.app')).filter(existsSync)
-      .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
-    if (!app) return 'WDA profile: no WDA build in DerivedData';
-    const xml = execFileSync('security', ['cms', '-D', '-i', join(app, 'embedded.mobileprovision')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    const exp = /<key>ExpirationDate<\/key>\s*<date>([^<]+)<\/date>/.exec(xml)?.[1];
-    if (!exp) return 'WDA profile: expiry not readable';
-    const h = (Date.parse(exp) - Date.now()) / 3_600_000;
-    const when = new Date(exp).toLocaleString('sv-SE').slice(0, 16);
-    if (h <= 0) return `WDA profile EXPIRED ${when}: WDA will not launch; rebuild it (run-ios.md › The WDA profile lasts 7 days) before any restart`;
-    return `WDA profile expires ${when} (${h < 48 ? `${h.toFixed(1)} h` : `${(h / 24).toFixed(1)} days`})${h < 24 ? ' — WARNING: rebuild it before it runs out, between segments (run-ios.md › The WDA profile lasts 7 days)' : ''}`;
+    const c = chosenWda();
+    if (!c.build) return `WDA build: none usable (${c.why})${c.refused.length ? '\n' + refusedLines(c) : ''}`;
+    return profileLine(c.build) + (c.warn ? `\nWDA WARNING: ${c.warn}` : '');
   } catch (e) { return `WDA profile: not read (${String(e).slice(0, 80)})`; }
 }
+const REBUILD_FIX = 'Rebuild WDA with a signing account whose certificate is valid (run-ios.md › The WDA profile lasts 7 days, the xcodebuild build-for-testing command), or set SPEC_AGENT_V2_WDA_DERIVED to a build that is. Nothing was installed or uninstalled on the phone.';
 // The last lines of the Appium server log, when APPIUM_LOG points at it (xcodebuild's own reason for code 70).
 function appiumTail() { try { const f = process.env.APPIUM_LOG; if (!f) return ''; const b = readFileSync(f); return b.subarray(Math.max(0, b.length - 200_000)).toString('utf8'); } catch { return ''; } }
 // Run another command without its own output (for composite commands).
@@ -261,29 +260,38 @@ switch (cmd) {
   case 'start': {
     const udid = (rest[0] && !rest[0].startsWith('--') ? rest[0] : undefined) ?? (existsSync(UDID_FILE) ? readFileSync(UDID_FILE, 'utf8').trim() : undefined) ?? env('UDID');
     if (!udid) throw new Error('Pass the device UDID (xcrun xctrace list devices) or set SPEC_AGENT_V2_UDID.');
+    // Refuse an uninstallable WDA build before Appium sees it: its failed install would make Appium uninstall the WDA
+    // that is on the phone, and the phone would drop its trust in that developer (2026-12-18, lib/wda-build.ts).
+    const preinstalled = env('WDA_PREINSTALLED') === '1';
+    const choice = preinstalled ? undefined : chosenWda(udid);
+    if (choice && !choice.build && (choice.refused.length || env('WDA_DERIVED')))
+      blocker(`WDA not launched: ${choice.why}.\n${refusedLines(choice)}`, REBUILD_FIX);
+    const wda = choice?.build;
+    if (wda) console.error(`WDA build ${wda.dir.split('/').pop()} (${wda.bundle}, ${wda.teamName}): ${choice!.why}${choice!.warn ? `\nWDA WARNING: ${choice!.warn}` : ''}`);
     const caps = { platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': udid, 'appium:noReset': true,
       'appium:newCommandTimeout': 7200, 'appium:wdaLaunchTimeout': 180000, 'appium:wdaConnectionTimeout': 180000,
       // WDA signing (the QA team's, as the AT_PDRi suite uses it); without it a rebuild fails with "requires a development team".
-      'appium:xcodeOrgId': env('WDA_TEAM') ?? 'LR55RBG94F', 'appium:xcodeSigningId': 'Apple Development',
-      'appium:updatedWDABundleId': env('WDA_BUNDLE') ?? 'com.cyberlinkqa1-4.WebDriverAgentRunner',
+      // The chosen prebuilt build's own team and bundle, so Appium launches and looks for the WDA that is installed.
+      'appium:xcodeOrgId': env('WDA_TEAM') ?? wda?.team ?? 'LR55RBG94F', 'appium:xcodeSigningId': 'Apple Development',
+      'appium:updatedWDABundleId': env('WDA_BUNDLE') ?? wda?.bundle ?? 'com.cyberlinkqa1-4.WebDriverAgentRunner',
       'appium:showXcodeLog': true,
       // lets xcodebuild renew the 7-day team profile through the account signed in to Xcode instead of failing on it
       'appium:allowProvisioningUpdates': true,
       // SPEC_AGENT_V2_WDA_PREINSTALLED=1 launches the WDA already on the phone through devicectl (no xcodebuild, never uninstalled),
       // but on iOS 26.2 with this WDA build it never listened on 8100 (10/27), so xcodebuild stays the default. Appium
       // uninstalls WDA after a failed xcodebuild launch; then `install-wda` and the user trusts the certificate again.
-      ...(env('WDA_PREINSTALLED') === '1' ? { 'appium:usePreinstalledWDA': true } : {}),
+      ...(preinstalled ? { 'appium:usePreinstalledWDA': true } : {}),
       // Since Xcode 27 the WDA project's own deployment target (12.0) no longer builds, so Appium's own build fails with
       // code 65 (2026-12-14). When the run-ios.md rebuild (IPHONEOS_DEPLOYMENT_TARGET=15.0) is in its derived data,
-      // launch that build (test-without-building) instead of letting Appium build it again.
-      ...(env('WDA_PREINSTALLED') !== '1' && existsSync(WDA_DERIVED) && readdirSync(join(WDA_DERIVED, 'Build', 'Products')).some(f => f.endsWith('.xctestrun'))
-        ? { 'appium:usePrebuiltWDA': true, 'appium:derivedDataPath': WDA_DERIVED } : {}) };
+      // launch that build (test-without-building) instead of letting Appium build it again. lib/wda-build.ts picks it.
+      ...(wda ? { 'appium:usePrebuiltWDA': true, 'appium:derivedDataPath': wda.dir } : {}) };
     let r;
     try { r = await call('POST', '/session', { capabilities: { alwaysMatch: caps } }, 900_000); }
     catch (e: any) {
       const m = String(e?.message ?? e) + appiumTail();
       if (/not (been explicitly )?trusted/i.test(m)) blocker('WDA cannot launch: the phone does not trust the developer certificate (after a failed launch Appium uninstalls WDA, and removing the last app of that developer drops the trust). On the iPhone: Settings › General › VPN & Device Management › the Developer App certificate › Trust, and enter the passcode. ' + wdaProfileLine());
       if (LOCKED.test(m)) blocker('WDA cannot launch (xcodebuild code 70): the phone is locked, or Xcode still holds a "preparation error" from an earlier lock.');
+      if (/0xe8008018|-402620392|identity used to sign the executable is no longer valid/i.test(m)) blocker('WDA could not be installed: the phone says the identity that signed it is no longer valid (its certificate was revoked, usually by another Mac signing in to Xcode with the same Apple ID). Appium has uninstalled the WDA on the phone, so the next WDA needs the phone to trust its developer once. ' + wdaProfileLine(), REBUILD_FIX.replace(' Nothing was installed or uninstalled on the phone.', ''));
       if (/xcodebuild failed with code 6\d/.test(m)) blocker('WDA cannot launch (xcodebuild code 65): usually the phone no longer trusts the developer certificate (Settings › General › VPN & Device Management › Developer App › Trust), or the phone is locked. Set APPIUM_LOG to the Appium server log to see which.');
       throw e;
     }
@@ -293,12 +301,20 @@ switch (cmd) {
     break;
   }
   case 'install-wda': {
-    const udid = existsSync(UDID_FILE) ? readFileSync(UDID_FILE, 'utf8').trim() : env('UDID');
-    const dd = join(process.env.HOME ?? '', 'Library/Developer/Xcode/DerivedData');
-    const app = rest[0] ?? readdirSync(dd).filter(d => d.startsWith('WebDriverAgent-'))
-      .map(d => join(dd, d, 'Build/Products/Debug-iphoneos/WebDriverAgentRunner-Runner.app')).filter(existsSync)
-      .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
-    if (!app) throw new Error('No built WebDriverAgentRunner-Runner.app in DerivedData; pass its path');
+    const udid = storedUdid();
+    // The same build `start` launches (lib/wda-build.ts); a path names an .app or a derived data folder instead.
+    let app: string | undefined;
+    if (rest[0]) {
+      const b = rest[0].endsWith('.app') ? undefined : readWdaBuild(rest[0]);
+      if (b?.problem) blocker(`WDA not installed: ${rest[0]}: ${b.problem}.`, REBUILD_FIX);
+      app = b?.app ?? rest[0];
+    } else {
+      const c = chosenWda(udid);
+      if (!c.build) blocker(`WDA not installed: ${c.why}.\n${refusedLines(c)}`, REBUILD_FIX);
+      app = c.build.app;
+      console.log(`WDA build ${c.build.dir.split('/').pop()} (${c.build.bundle}, ${c.build.teamName}): ${c.why}`);
+    }
+    if (!app || !existsSync(app)) throw new Error(`No WebDriverAgentRunner-Runner.app at ${app}`);
     // devicectl wants its own device identifier; map the UDID through `devicectl list devices`.
     let dev = udid ?? '';
     try {

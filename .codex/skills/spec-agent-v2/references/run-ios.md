@@ -25,8 +25,14 @@ Taps are in points (screenshot pixels ÷ 3 on the 3× phones).
 - `device.ts` recovers once per command when WDA vanishes (restart, re-activate, retry). When WDA cannot launch it
   prints `BLOCKER (device): …` with the fix and exits 75; the segment subagent stops with that line in its reply and
   the orchestrator pushes a notification to the user and waits.
-- `start` launches WDA through xcodebuild (signing caps `xcodeOrgId` LR55RBG94F, `Apple Development`, bundle
-  `com.cyberlinkqa1-4.WebDriverAgentRunner`). `SPEC_AGENT_V2_WDA_PREINSTALLED=1` launches the WDA already on the phone
+- `start` launches WDA through xcodebuild. **Which WDA build (2026-12-18):** `start`, `install-wda` and `status` pick
+  the same `DerivedData/WebDriverAgent-*` build: `SPEC_AGENT_V2_WDA_DERIVED` if set, else of the builds whose signing
+  certificate is not revoked or expired and whose profile is live, the one whose bundle is already on the phone (its
+  developer is trusted there), else the newest; its team and bundle become the signing caps. A build signed with a
+  revoked certificate fails to install (0xe8008018) and Appium then uninstalls the phone's WDA, losing the trust, so
+  `start` refuses it with a BLOCKER before Appium sees it; `status` names the build and lists the refused ones. A shared
+  free Apple ID's certificate is revoked whenever another Mac signs in to Xcode with it: rebuild under an account whose
+  certificate is valid. `SPEC_AGENT_V2_WDA_PREINSTALLED=1` launches the WDA already on the phone
   instead (never uninstalls), but on iOS 26.2 it never listened on port 8100 (10/27), so it is not the default.
   Appium uninstalls WDA after a failed xcodebuild launch. Point `APPIUM_LOG` at the Appium log so the BLOCKER names
   the exact cause.
@@ -42,7 +48,7 @@ Taps are in points (screenshot pixels ÷ 3 on the 3× phones).
   IPHONEOS_DEPLOYMENT_TARGET=15.0 -derivedDataPath ~/Library/Developer/Xcode/DerivedData/WebDriverAgent-spec-agent-v2`. Since Xcode 27 the
   project's own target (12.0) does not build, so Appium cannot build WDA itself: `device.ts start` launches this
   build prebuilt whenever its folder holds an `.xctestrun` (2026-12-14). If WDA is missing from the phone,
-  `device.ts <dir> install-wda` installs the newest build (SPEC_AGENT_V2_UDID set when the run folder has no `.udid`),
+  `device.ts <dir> install-wda` installs the build `start` would launch (SPEC_AGENT_V2_UDID set when the run folder has no `.udid`),
   then the user trusts the certificate once (Settings › General › VPN & Device Management).
 - **Volume at 0 (user, 2026-12-14; `run.md` step 1).** Press volume down (WDA `pressButton` `volumeDown`) until the
   volume indicator is empty, before the first test action; a row that must hear sound presses volume up once, then
