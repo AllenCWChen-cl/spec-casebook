@@ -315,7 +315,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   from any run (R1 pass, pass, fail; R2 re-runs 2 and 3 as fail, blocked → 1 / 1 / 1), opening Results' 「Latest
   results」 (`boards.ts latestTally`, `results-page.ts`). **A run going now counts from zero (user, 2026-12-17):** while a
   table's last run is Running, its Pass, Fail and Blocked, the bar under its name and the group's total show that run's
-  own results, 0 0 0 when it starts and rising as it records (a Fail still follows its eBugs), each count opening
+  own results as recorded, 0 0 0 when it starts and rising as it records, the same figures Progress shows (user,
+  2026-12-18: no Fail follows its eBugs while the run goes; that rule counts again when it has stopped), each count opening
   Results on that run; the page reads them again every 10 seconds while any run is Running, as Progress does. When
   the run is no longer Running the newest results from any run come back (`latestTally` › `only`, `running` in
   `/boards.json`, `shown` in `boards-page.tpl`). **A Fail follows its eBugs (user, 2026-12-16):** 「Refresh

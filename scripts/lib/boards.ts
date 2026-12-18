@@ -295,8 +295,10 @@ export function designStatus(feature: string, platform: string) {
  *  A Fail whose eBugs are all finished in eCL is counted by what eCL says (user, 2026-12-16; lib/closed-bugs.ts): all
  *  Close → Pass (`fixed` of the passes); ruled not a bug (NAB…) → Pass too (`ruled` of the passes; user, 2026-12-17);
  *  Won't fix, Postpone → still Fail.
- *  `only` (user, 2026-12-17): one run's own results, counted the same way and from zero, for the run going now:
- *  the Dashboard's Pass, Fail and Blocked start at 0 0 0 when a run starts and rise as it records. */
+ *  `only` (user, 2026-12-17): one run's own results from zero, for the run going now: the Dashboard's Pass, Fail and
+ *  Blocked start at 0 0 0 when a run starts and rise as it records. They are the run's results as recorded, the same
+ *  figures Progress shows (user, 2026-12-18): no Fail follows its eBugs while the run goes; that rule counts again
+ *  when the run has stopped and the newest results from any run are shown. */
 export function latestTally(feature: string, platform: string, only?: string): { pass: number; fail: number; blocked: number; other: number; fixed: number; ruled: number; run?: string } | null {
   const csv = join(tableDir(feature, platform), 'cases.csv'), dir = join(tableDir(feature, platform), 'runs');
   const ids = new Set(byFile(csv, () => readRecords(readFileSync(csv, 'utf8')).filter(r => r.ID && r.Section !== 'MUI').map(r => r.ID), 'ids:') ?? []);
@@ -308,7 +310,7 @@ export function latestTally(feature: string, platform: string, only?: string): {
     for (const r of recs) if (ids.has(r.id) && (best.get(r.id)?.at ?? -1) <= r.at) best.set(r.id, { at: r.at, result: r.result, run: n, carried: r.carried });
   }
   if (!best.size) return only ? { pass: 0, fail: 0, blocked: 0, other: 0, fixed: 0, ruled: 0, run: only } : null;
-  const settled = settledBy(feature, platform);
+  const settled = only ? () => null : settledBy(feature, platform);
   let pass = 0, fail = 0, blocked = 0, fixed = 0, ruled = 0;
   for (const [id, x] of best) {
     if (/^pass/i.test(x.result)) pass++; else if (/^block/i.test(x.result)) blocked++;

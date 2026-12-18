@@ -548,11 +548,11 @@ function tableLine(f, p, s) {
   // a Fail whose eBugs are all finished in eCL is counted by what eCL says (user, 2026-12-16; lib/closed-bugs.ts): all
   // Close → Pass, ruled not a bug (NAB…) → Pass too, Won't fix or Postpone → still Fail (user, 2026-12-17); the eBug
   // review's own rulings count the same way; Pass says how many on hover
-  const newest = now ? tx(`The run going now (${now.run}), so far`, `執行中的這一輪（${now.run}）目前的結果`) : tx('Cases at their newest result from any run', '各案例在所有執行中的最新結果');
+  const newest = now ? tx(`The run going now (${now.run}), so far, as recorded`, `執行中的這一輪（${now.run}）目前記錄的結果`) : tx('Cases at their newest result from any run', '各案例在所有執行中的最新結果');
   const fixedT = r?.fixed ? tx(`${r.fixed} failed and were fixed since (eBug closed in eCL, or fixed and verified again at the eBug review)`, `${r.fixed} 個原為失敗，之後已修正（eBug 在 eCL 已關閉，或 eBug 審核時已修正並重驗）`) : '';
   const nabT = r?.ruled ? tx(`${r.ruled} failed and were ruled not a bug (NAB or Cancelled in eCL, or a ruling at the eBug review)`, `${r.ruled} 個原為失敗，之後判定非 bug（eCL 的 NAB、Cancelled，或 eBug 審核時的裁示）`) : '';
   const tip = { Pass: fixedT || nabT ? tx(`${newest}; of them ${[fixedT, nabT].filter(Boolean).join(', ')}, not re-run`, `${newest}；其中 ${[fixedT, nabT].filter(Boolean).join('，')}，尚未重新執行`) : newest,
-    Fail: tx(`${newest}; a failure whose eBug is Won't fix or Postpone stays Fail`, `${newest}；eBug 為 Won't fix 或 Postpone 的失敗仍算失敗`) };
+    Fail: now ? tx(`${newest}; closed and ruled eBugs are counted when the run has stopped`, `${newest}；已關閉或已裁示的 eBug 於執行結束後才計入`) : tx(`${newest}; a failure whose eBug is Won't fix or Postpone stays Fail`, `${newest}；eBug 為 Won't fix 或 Postpone 的失敗仍算失敗`) };
   const res = (n, k, cls) => r ? `<a${cls && n ? ` class="${cls}"` : ''} href="${root}/results/?run=${now ? encodeURIComponent(now.run) : 'latest'}&res=${k}" title="${cbEsc(tip[k] ?? newest)}">${n}</a>` : dash;
   const bugs = bugPair(B.fn, `${root}/results/?bugs=1`, tx('eBugs (functional and UX)', '功能與 UX eBug')) || dash;
   const wait = (w.questions ?? 0) + (w.answers ?? 0) + (w.notes ?? 0);

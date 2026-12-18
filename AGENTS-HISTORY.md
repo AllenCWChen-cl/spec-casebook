@@ -668,7 +668,8 @@ belongs to no skill.
 - **A run going now counts from zero (2026-12-17).** User: "on the dashboard, when a new run is started, the results
   column should be cleared to be 0 0 0 and start going up in real time like the progress page". Before, the columns
   kept every case's newest result from any run, so a new run changed them one case at a time and the page was read
-  again only when it came back into view.
+  again only when it came back into view. 2026-12-18, on a run whose Dashboard Fail (5) differed from Progress (13)
+  because eight failures had eBugs ruled not a bug: "match progress, update to follow the ebug rule at the end".
 - **A Fail follows its eBugs (2026-12-16).** User, on the Dashboard's Agentic tab: "when clicking the 'refresh ebug'
   button, if a bug have been closed, the ebug number gets updated, but the case results didn't so the numbers gave the
   appearance that there's little bugs with a lot of failures" (Christmas & New Year Sales Android showed Fail 88 beside
