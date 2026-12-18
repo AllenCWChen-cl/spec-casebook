@@ -274,7 +274,7 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
     runRel = relative(from, resolve(from, opt.run)).split(sep).join('/');
     if (!RUN_DIR.test(runRel) || !existsSync(join(from, runRel))) return fail(`not a run folder of this checkout: ${opt.run}`);
   }
-  const sources = (runRel ? [`${runRel}/`] : opt.scope ? [`library/${opt.scope}/`, ...(opt.scope.includes('/') ? PLATFORM_DIRS.map(p => `at/${opt.scope!.split('/')[0]}/${p}/${opt.scope!.split('/')[1]}/`) : [`at/${opt.scope}/`])] : SYNCED.map(d => `${d}/`)).filter(d => existsSync(join(from, d)));
+  const sources = (runRel ? [`${runRel}/`] : opt.scope ? [`library/${opt.scope}/`, ...PLATFORM_DIRS.map(p => `at/${p}/${opt.scope}/`)] : SYNCED.map(d => `${d}/`)).filter(d => existsSync(join(from, d)));
   if (!sources.length) return fail(`nothing to send: ${opt.scope ? `library/${opt.scope}` : 'library/'} is not in this checkout.`);
   const sshArgs = local ? [] : ['-z', '-e', 'ssh -o BatchMode=yes -o ConnectTimeout=10'];
   const filters = [...EXCLUDE.flatMap(x => ['--exclude', x]), ...(tier === 'light' ? LIGHT : ['--exclude', '.thumbs/'])];

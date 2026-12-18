@@ -286,7 +286,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Knowledge | `library/knowledge/`, `library/<product>/knowledge/`, `library/<product>/<feature>/knowledge/` |
 | Rules | `AGENTS.md`, `preferences/`, `library/<product>/profile/` |
 | A product's app ids, eCL names, languages, AT suites | `library/<product>/product.json` |
-| AT conversions | `at/<product>/<platform>/<feature>/` |
+| AT conversions | `at/<platform>/<product>/<feature>/` |
 | How a page must look and behave | `scripts/PAGES.md` |
 | The skills | `.claude/skills/<skill>/` (`SKILL.md`, `references/`, `HISTORY.md`) |
 | This computer's settings and tokens (never in the repo) | `~/.spec-agent-v2/`, `~/.ecl_token` |

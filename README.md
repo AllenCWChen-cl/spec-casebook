@@ -101,7 +101,7 @@ flowchart LR
 | **Run** | The table runs in phases and segments on the QA phone; every case is recorded with evidence, app logs and credit reads. | `runs/<date>-<phase>/` |
 | **eBugs** | Failed cases become eBug drafts, deduplicated against ECL, shown on a review page, filed only after your sign-off. | `ebugs/<date>/` |
 | **Coverage** | Figma boards with every control and arrow marked pressed, blocked, planned or excluded, with tap screenshots as proof. | Coverage page |
-| **AT** | A finished Android table becomes a checklist in the team's sheet format and pytest code. | `at/<product>/android/<feature>/` |
+| **AT** | A finished Android table becomes a checklist in the team's sheet format and pytest code. | `at/android/<product>/<feature>/` |
 
 ## Key concepts
 
@@ -549,7 +549,7 @@ against its own slice of the product's AT reference (`scripts/at-reference.ts`, 
 `library/<product>/profile/at/<platform>/`). You pick P1, P2, P3 or a mix; failed cases are always included. The
 output is a checklist in the team's sheet format (one sheet per feature, Step / Expected Result / Note) wired along
 the last run's segments, and pytest code in the AT repo's shape whose locators come from what the run recorded and
-from the existing AT tests of the feature. Files go in `at/<product>/<platform>/<feature>/` at the repo root; nothing is
+from the existing AT tests of the feature. Files go in `at/<platform>/<product>/<feature>/` at the repo root; nothing is
 copied into the AT repo until you say so. 「Mark as AT」 on the Dashboard (or `regression.ts`) then moves the table
 into the Regression (AT) list.
 
@@ -714,7 +714,7 @@ has no Figma screenshot from its spec PDF; `--runs <folders>` limits the page to
 │   ├── figma/                # Figma plugin scripts run through use_figma
 │   └── test/                 # npm test
 ├── templates/                # Exported table template
-├── at/<product>/<platform>/<feature>/  # AT conversion of a table: selection, flow, checklist, pytest code (at-conversion)
+├── at/<platform>/<product>/<feature>/  # AT conversion of a table: selection, flow, checklist, pytest code (at-conversion)
 └── library/
     ├── knowledge/            # Facts true of every CyberLink product (KC-…)
     └── <product>/            # pdr = PowerDirector, phd = PhotoDirector

@@ -1,7 +1,7 @@
 // Convert a finished spec agent v2 table into automated tests (AT) for the product's AT repo on that platform:
 // the cases of the chosen priorities → a checklist in the AT outline format, ordered as one continuous flow → pytest
 // code whose locators come from what the agentic run recorded (at-conversion skill; user, 2026-12-01).
-// Everything is kept in at/<product>/<platform>/<feature>/ at the repo root (atDir, lib/library.ts; user, 2026-12-04/18):
+// Everything is kept in at/<platform>/<product>/<feature>/ at the repo root (atDir, lib/library.ts; user, 2026-12-04/18):
 //   selection.json   the priorities chosen, the cases they give with their newest result, and the ones no run walked
 //   material.md      per case: the row, what the run saw, and every action the run recorded with its locator (not committed)
 //   flow.json        written by the agent: classes → steps (action, expected result, the cases each step checks), left_out

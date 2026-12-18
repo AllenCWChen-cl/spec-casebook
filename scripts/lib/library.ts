@@ -61,9 +61,9 @@ export const productDir = (feature: string) => join(LIBRARY, productOf(feature))
 export const featureDir = (feature: string) => join(LIBRARY, feature);
 export const tableDir = (feature: string, platform: string) => join(LIBRARY, feature, platform);
 export const draftsDir = (feature: string, platform: string) => join(tableDir(feature, platform), 'drafts');
-/** A table's AT conversion (at-conversion skill, scripts/at.ts): at/<product>/<platform>/<feature>/ at the repo root,
- *  apart from the library (user, 2026-12-04; product first, as library/, user, 2026-12-18). */
-export const atDir = (feature: string, platform: string) => join(ROOT, 'at', productOf(feature), platform, feature.split('/').slice(1).join('/'));
+/** A table's AT conversion (at-conversion skill, scripts/at.ts): at/<platform>/<product>/<feature>/ at the repo root,
+ *  apart from the library (user, 2026-12-04; the product in the path, user, 2026-12-18). */
+export const atDir = (feature: string, platform: string) => join(ROOT, 'at', platform, productOf(feature), feature.split('/').slice(1).join('/'));
 
 export function sha256File(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex');
