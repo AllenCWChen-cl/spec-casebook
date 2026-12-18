@@ -313,7 +313,12 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   and remove this entry.
 - **Dashboard versions and results (user, 2026-11-27).** Pass, Fail and Blocked count each case at its newest result
   from any run (R1 pass, pass, fail; R2 re-runs 2 and 3 as fail, blocked → 1 / 1 / 1), opening Results' 「Latest
-  results」 (`boards.ts latestTally`, `results-page.ts`). **A Fail follows its eBugs (user, 2026-12-16):** 「Refresh
+  results」 (`boards.ts latestTally`, `results-page.ts`). **A run going now counts from zero (user, 2026-12-17):** while a
+  table's last run is Running, its Pass, Fail and Blocked, the bar under its name and the group's total show that run's
+  own results, 0 0 0 when it starts and rising as it records (a Fail still follows its eBugs), each count opening
+  Results on that run; the page reads them again every 10 seconds while any run is Running, as Progress does. When
+  the run is no longer Running the newest results from any run come back (`latestTally` › `only`, `running` in
+  `/boards.json`, `shown` in `boards-page.tpl`). **A Fail follows its eBugs (user, 2026-12-16):** 「Refresh
   eBugs」 lowered the open eBugs but left the Fail count, so a version read as few bugs with many failures. A case whose
   newest result is Fail and whose linked eBugs are all finished in eCL is counted by what eCL says, on the Dashboard,
   in To do and on Results › Latest results alike, without touching results.csv: all Close (fix verified) → Pass; all

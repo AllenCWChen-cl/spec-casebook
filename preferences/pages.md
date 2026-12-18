@@ -46,6 +46,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   eBugs are read from every form the batches use, and the eBug review's rulings (fixed and verified again, ruled not
   to file, question determined) count like a closed eBug; Blocked stays Blocked, results.csv is never changed
   (`scripts/PAGES.md` › *Dashboard versions and results*, `lib/closed-bugs.ts`).
+- **A run going now counts from zero (2026-12-17).** While a table's last run is Running, the Dashboard's Pass, Fail
+  and Blocked (row, bar and group total) show that run's own results from 0 0 0, read again every 10 seconds; the
+  newest results from any run come back when it stops (`scripts/PAGES.md` › *Dashboard versions and results*).
 - **One #list, one key per tab (2026-12-16).** The Dashboard's tabs share one container: a tab that redraws only when
   its key changed forgets the other tabs' keys when it is left (`render` in `scripts/boards-page.tpl`).
 - **Every dropdown opens on hover (2026-12-02).** Native `<select>`s with the shared `scripts/hover-menu.js.tpl`,
