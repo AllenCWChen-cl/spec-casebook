@@ -169,12 +169,12 @@ test('released versions: before and after GM, DRE, shares, the KPI light, and th
 });
 
 test('a CS tag with its ticket number is still the tag (2026-12-18)', () => {
-  const q = (ShortDescription: string) => { const b = toQBug({ BugCode: 'X1', Status: 'Assigned', ShortDescription, TemplateName: 'Generic v17.0' })!; return [b.cs, b.vip, b.ai]; };
+  const q = (ShortDescription: string) => { const b = toQBug({ BugCode: 'X1', Status: 'Assigned', ShortDescription, TemplateName: 'Generic v17.0' })!; return [b.cs, 'vip' in b, b.ai]; };
   assert.deepEqual(q('PDR-A 17.0.0 - [AIFound][CS003194680] Auto Captions: Network warning'), [true, false, true]);
   assert.deepEqual(q('PDR-A 17.0.0 - [AIFound][UX][CS003196273] Timeline: No frame counter'), [true, false, true]);
   assert.deepEqual(q('PDR-A 17.0.0 - [CS] Export fails'), [true, false, false]);
   assert.deepEqual(q('PDR-A 17.0.0 - [cs-12345] Export fails'), [true, false, false]);
-  assert.deepEqual(q('PDR-A 17.0.0 - [VVIP] Crash on launch'), [false, true, false]);
+  assert.deepEqual(q('PDR-A 17.0.0 - [VVIP] Crash on launch'), [false, false, false]);   // VIP is no source (2026-12-18)
   assert.deepEqual(q('PDR-A 17.0.0 - [CSV] Import: a comma in a title'), [false, false, false]);
 });
 
@@ -182,7 +182,9 @@ test('released versions: what escaped by where it came from, and where each crit
   const dir = mkdtempSync(join(tmpdir(), 'quality-'));
   const row = (BugCode: string, ShortDescription: string, CreateTime: string, over: object = {}) => ({ BugCode, Status: 'Close', ProductName: 'PowerDirector Mobile for Android', ShortDescription, EbugSeverity: 2, CreateTime: `${CreateTime}T10:00:00`, CloseTime: '2026-12-09T10:00:00', TemplateName: 'Generic v16.8', Creator: 'QA_ONE', ...over });
   const rows = [
-    // a VIP user's report, titled with the version being tested: it escaped the release that was out; fixed by a hotfix
+    // a forum report, titled with the version being tested: it escaped the release that was out; fixed by a hotfix
+    row('F1', 'PDR-A 16.9.0 - [Forum] F1', '2026-11-10', { EbugSeverity: 1, CloseToBuild: '16.8.2.2611201' }),
+    // a [VVIP] title is no source (2026-12-18): read as a QA bug of the version it names, here not out yet, so no escape
     row('V1', 'PDR-A 16.9.0 - [VVIP] V1', '2026-11-10', { EbugSeverity: 1, CloseToBuild: '16.8.2.2611201' }),
     // customer service filing in the version's project: escaped, fixed in a later Kanban version
     row('C2', '_CS: PDRA export fails CS0001', '2026-11-08', { CloseToBuild: '16.9.0.2611251' }),
@@ -191,9 +193,9 @@ test('released versions: what escaped by where it came from, and where each crit
   await refreshQuality('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], today: '2026-12-11', dir });
   const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-11T04:00:00Z') });
   const r = v.rows.find(x => x.version === '16.8.0')!;
-  assert.deepEqual([r.before, r.escaped, r.cs, r.vip, r.forum, r.after, r.escapes_s12], [1, 3, 1, 1, 0, 1, 3]);
+  assert.deepEqual([r.before, r.escaped, r.cs, 'vip' in r, r.forum, r.after, r.escapes_s12], [1, 3, 1, false, 1, 1, 3]);
   assert.deepEqual([r.crit_customer, r.crit_hotfix, r.crit_later, r.crit_open, r.crit_unsaid], [2, 1, 1, 0, 0]);
-  assert.deepEqual(r.escapes.map(e => [e.code, e.source, e.fix, e.fix_version]), [['V1', 'vip', 'hotfix', '16.8.2'], ['C2', 'cs', 'later', '16.9.0'], ['Q2', 'qa', 'open', '']]);
+  assert.deepEqual(r.escapes.map(e => [e.code, e.source, e.fix, e.fix_version]), [['F1', 'forum', 'hotfix', '16.8.2'], ['C2', 'cs', 'later', '16.9.0'], ['Q2', 'qa', 'open', '']]);
   // a version off the Kanban is a hotfix of the Kanban version before it; one on it, or older than all of it, is not
   const rels = [{ version: '16.8.0' }, { version: '16.8.1' }, { version: '16.9.0' }];
   assert.deepEqual(['16.8.2', '16.8.1', '16.7.9', 'beta'].map(x => hotfixBase(x, rels)), ['16.8.1', '', '', '']);

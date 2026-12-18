@@ -14,9 +14,9 @@
 //    when a threshold is missed, amber when none is missed but one cannot be judged yet, green when all are met;
 //  - why each escaped bug was missed (escapes.<platform>.json in the product's library folder, kept in git: a
 //    person's or an agent's judgement, never worked out by the server).
-// What escaped a release (user, 2026-12-16: "不只是 GM 後發的 bug"; each version sums up what leaked, from CS, from VIP
-// users and what QA reproduced from the forum): a bug counts as escaped by where it came from, not only by its filing
-// day. Its source is read where eCL shows it (the 「[CS] …」 project, a 「_CS:」 or [CS] title; a [VIP] / [VVIP] title; a
+// What escaped a release (user, 2026-12-16: "不只是 GM 後發的 bug"; each version sums up what leaked, from CS and
+// what QA reproduced from the forum; VIP users' reports were a source of their own until 2026-12-18, below): a bug counts as escaped by where it came from, not only by its filing
+// day. Its source is read where eCL shows it (the 「[CS] …」 project, a 「_CS:」 or [CS] title; a
 // [Forum] title; else QA, when filed after the GM day) and a person corrects it on the page where eCL does not (a
 // forum report has no mark of its own), or leaves a bug out (「Not an escape」), or adds one by its code. A customer's
 // report escaped the release that was out when it was filed, whatever version its title names. A QA bug filed after
@@ -45,9 +45,10 @@ const PAGE = 200, MAX_PAGES = 40, SPACING_MS = 300, FRESH_MS = 60_000;
 export const SINCE_DAYS = 400, TREND_WEEKS = 26;
 /** A version off the roadmap named by fewer eBug titles than this is taken for a typo, not a hotfix. */
 export const HOTFIX_MIN_BUGS = 3;
-/** Where an escaped bug came from: customer service, a VIP user, the forum (reproduced by QA), or QA itself after the
- *  GM. 'none' is a person's word that a listed bug is no escape: it stays listed and is in no figure. */
-export const SOURCES = ['cs', 'vip', 'forum', 'qa'] as const;
+/** Where an escaped bug came from: customer service, the forum (reproduced by QA), or QA itself after the GM. VIP is
+ *  not a source (user, 2026-12-18: VIP is no longer part of CS, so the tab drops it too): a [VIP] / [VVIP] title tag
+ *  says nothing here, the bug is read like any other, and an older mark of 「vip」 counts as not said. 'none' is a person's word that a listed bug is no escape: it stays listed and is in no figure. */
+export const SOURCES = ['cs', 'forum', 'qa'] as const;
 export type Source = typeof SOURCES[number];
 /** Where an escaped bug's fix went: a hotfix of the version it escaped, a later version, or nowhere yet. */
 export const FIXES = ['hotfix', 'later', 'open'] as const;
@@ -58,9 +59,9 @@ export type QBug = { code: string; short: string; status: string; severity: numb
   closed: string; project: string; creator: string;
   /** found by an agent (title tag), a customer-service ticket (its project or its title), and whether it counts as a defect */
   ai: boolean; cs: boolean; real: boolean;
-  /** reported by a VIP user, or taken from the forum (title tags); the build it was found in and eCL's 「Close to build」
+  /** taken from the forum (a title tag); the build it was found in and eCL's 「Close to build」
    *  (the build its fix went into, 「17.0.0.2612151」). Absent in a store read before 2026-12-16. */
-  vip?: boolean; forum?: boolean; build?: string; fixed?: string };
+  forum?: boolean; build?: string; fixed?: string };
 export type QStore = { at: number; ecl_product: string; since: string; complete: boolean; reached: string; bugs: QBug[]; error?: string };
 export type Reason = 'case' | 'agent' | 'scope';
 /** What a person (or an agent) said about one bug: why it was missed and the table that should have caught it, where
@@ -81,18 +82,18 @@ const pct = (a: number, b: number) => b ? Math.round(a / b * 1000) / 10 : null;
 const NOT_A_DEFECT = /^(cancelled|canceled|nab|notreproducible|newfeature|proposenab)$/;
 const AI_TAG = /\[(ai\s?found|ai\s?agent|at\s?found)\]/i;
 // customer service files in its own project (「[CS] PowerDirector for Android」) or, where a product has none, in the
-// version's project with a 「_CS:」 title; QA marks a customer's report it files itself with [CS], a VIP user's with
-// [VIP] or [VVIP], one taken from the forum with [Forum]. A tag that carries the ticket's number counts as well (user,
+// version's project with a 「_CS:」 title; QA marks a customer's report it files itself with [CS],
+// one taken from the forum with [Forum]. A tag that carries the ticket's number counts as well (user,
 // 2026-12-18: 「PDR-A 17.0.0 - [AIFound][CS003194680] Auto Captions: …」): anything that opens with 「[CS」 and goes on
-// with no letter ([CS], [CS003194680], [CS-123], [CS 123]; not [CSV] or [CSS]). The VIP tags stay as they were.
-const CS_TITLE = /^\s*_?CS\s*[:：]|\[CS(?![A-Za-z])/i, VIP_TAG = /\[V{1,2}IP\]/i, FORUM_TAG = /\[(forum|u2u|community)\]/i;
+// with no letter ([CS], [CS003194680], [CS-123], [CS 123]; not [CSV] or [CSS]).
+const CS_TITLE = /^\s*_?CS\s*[:：]|\[CS(?![A-Za-z])/i, FORUM_TAG = /\[(forum|u2u|community)\]/i;
 
 export function toQBug(row: any): QBug | null {
   const code = String(row?.BugCode ?? '').toUpperCase(), status = String(row?.Status ?? ''), short = String(row?.ShortDescription ?? ''), sev = Number(row?.EbugSeverity);
   if (!code) return null;
   const created = String(row?.CreateTime ?? '').slice(0, 10), project = String(row?.TemplateName ?? '');
   return { code, short, status, severity: sev >= 1 && sev <= 4 ? sev : null, version: versionOf(short), created, closed: isOpenStatus(status) ? '' : String(row?.CloseTime ?? '').slice(0, 10) || created,
-    project, creator: String(row?.Creator ?? ''), ai: AI_TAG.test(short), cs: /^\s*\[CS\]/i.test(project) || CS_TITLE.test(short), vip: VIP_TAG.test(short), forum: FORUM_TAG.test(short),
+    project, creator: String(row?.Creator ?? ''), ai: AI_TAG.test(short), cs: /^\s*\[CS\]/i.test(project) || CS_TITLE.test(short), forum: FORUM_TAG.test(short),
     build: String(row?.Build ?? ''), fixed: String(row?.CloseToBuild ?? ''), real: row?.IsValid !== false && !NOT_A_DEFECT.test(status.replace(/\s+/g, '').toLowerCase()) };
 }
 
@@ -129,7 +130,12 @@ async function read(product: string, platform: string, opts: { search?: typeof e
 // ---- why an escaped bug was missed: kept in the library, in git
 const tagFile = (product: string, platform: string) => join(LIBRARY, product, `escapes.${platform}.json`);
 export const REASONS: Reason[] = ['case', 'agent', 'scope'];
-export function readTags(product: string, platform: string): Record<string, Tag> { return idOk(product, platform) ? readJson<any>(tagFile(product, platform), {})?.tags ?? {} : {}; }
+export function readTags(product: string, platform: string): Record<string, Tag> {
+  const tags: Record<string, Tag> = idOk(product, platform) ? readJson<any>(tagFile(product, platform), {})?.tags ?? {} : {};
+  // a source that is no longer one (「vip」, until 2026-12-18) is read as not said: eCL's reading stands
+  for (const t of Object.values(tags)) if (t.source && t.source !== 'none' && !SOURCES.includes(t.source)) delete t.source;
+  return tags;
+}
 /** The roadmap's versions of a product on one platform, oldest GM first. */
 export function roadmapOf(product: string, platform: string): { version: string; gm: string }[] {
   return (readJson<any>(join(LIBRARY, product, 'releases.json'), {})?.releases ?? []).filter((r: any) => r?.platform === platform && r.version && typeof r.gm === 'string').map((r: any) => ({ version: String(r.version), gm: r.gm }))
@@ -153,7 +159,7 @@ export function setTag(product: string, platform: string, code: string, tag: { r
   if (!idOk(product, platform) || !existsSync(join(LIBRARY, product, 'product.json'))) throw new Error(`No such product or platform: ${product} ${platform}`);
   if (!/^[A-Z0-9-]{6,40}$/i.test(code)) throw new Error('Not an eBug code.');
   if (tag.reason && !REASONS.includes(tag.reason as Reason)) throw new Error(`The reason is one of ${REASONS.join(', ')} (case: no case covered it; agent: a case covered it and the run missed it; scope: outside what the table tests), or empty to clear it.`);
-  if (tag.source && tag.source !== 'none' && !SOURCES.includes(tag.source as Source)) throw new Error(`The source is one of ${SOURCES.join(', ')} (cs: customer service; vip: a VIP user; forum: seen on the forum and reproduced by QA; qa: found by QA after the GM), none (not an escape), or empty for what eCL shows.`);
+  if (tag.source && tag.source !== 'none' && !SOURCES.includes(tag.source as Source)) throw new Error(`The source is one of ${SOURCES.join(', ')} (cs: customer service; forum: seen on the forum and reproduced by QA; qa: found by QA after the GM), none (not an escape), or empty for what eCL shows.`);
   if (tag.fix && !FIXES.includes(tag.fix as Fix)) throw new Error(`The fix is one of ${FIXES.join(', ')} (hotfix: fixed by a hotfix; later: fixed in a later version; open: not fixed yet), or empty for what eCL shows.`);
   if (tag.version && !roadmapOf(product, platform).some(r => r.version === tag.version)) throw new Error(`${tag.version} is not a version on the ${platform} roadmap.`);
   const table = tag.table == null ? undefined : String(tag.table).trim();
@@ -165,7 +171,7 @@ export function setTag(product: string, platform: string, code: string, tag: { r
   const tbl = reason ? (table ?? was.table ?? '') : '';
   if (!reason && !source && !fix && !version) delete tags[code];
   else tags[code] = { ...(reason ? { reason } : {}), table: tbl, ...(source ? { source } : {}), ...(fix ? { fix } : {}), ...(version ? { version } : {}), ...(note ? { note } : {}), by: String(tag.by || 'someone').slice(0, 60), at: now.toISOString() };
-  writeFileSync(tagFile(product, platform), `${JSON.stringify({ _note: 'What was said about each bug that escaped a release: why it was missed (case: no case covered it; agent: a case covered it and the run missed it; scope: outside what the table tests) and the table that should have caught it; where it came from when eCL does not show it (source: cs, vip, forum, qa, or none = not an escape); where its fix went (fix: hotfix, later, open); and, for a bug added by hand, the version it escaped. Set on the Dashboard\'s Released versions tab or with scripts/quality.ts.', tags: Object.fromEntries(Object.entries(tags).sort()) }, null, 2)}\n`);
+  writeFileSync(tagFile(product, platform), `${JSON.stringify({ _note: 'What was said about each bug that escaped a release: why it was missed (case: no case covered it; agent: a case covered it and the run missed it; scope: outside what the table tests) and the table that should have caught it; where it came from when eCL does not show it (source: cs, forum, qa, or none = not an escape); where its fix went (fix: hotfix, later, open); and, for a bug added by hand, the version it escaped. Set on the Dashboard\'s Released versions tab or with scripts/quality.ts.', tags: Object.fromEntries(Object.entries(tags).sort()) }, null, 2)}\n`);
   return tags;
 }
 /** The product's features with a table on the platform, as <product>/<feature>. */
@@ -191,7 +197,7 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
   const rels = roadmapOf(product, platform), gmOf = new Map(rels.map(r => [r.version, r.gm]));
   const shown = [...rels.filter(r => r.gm < today), ...rels.filter(r => r.gm >= today).slice(0, 1)];
   const every = store?.bugs ?? [], bugs = every.filter(b => b.real), crash = crashView(product, platform, opts.crashDir, now);
-  const autoSource = (b: QBug): Source => b.cs ? 'cs' : b.vip ? 'vip' : b.forum ? 'forum' : 'qa';
+  const autoSource = (b: QBug): Source => b.cs ? 'cs' : b.forum ? 'forum' : 'qa';
   // hotfixes: versions off the roadmap (a version on the Kanban is a planned release), seen by users or named by eBugs
   const titled = new Map<string, number>(); for (const b of bugs) if (b.version && autoSource(b) === 'qa') titled.set(b.version, (titled.get(b.version) ?? 0) + 1);
   const offRoadmap = [...new Set([...(crash?.rows ?? []).map(r => r.version), ...(crash?.releases ?? []).map(r => r.version), ...[...titled].filter(([, n]) => n >= HOTFIX_MIN_BUGS).map(([v]) => v)])].filter(v => hotfixBase(v, rels));
@@ -231,7 +237,7 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     const finds = bugs.filter(b => b.version === r.version && autoSource(b) === 'qa' && !escaped.has(b.code));
     const cust = escapes.filter(e => e.source !== 'qa' && crit(e)), fixed = (f: Fix | '') => cust.filter(e => e.fix === f).length;
     const all = [...finds, ...escapes];
-    return { version: r.version, gm: r.gm, released, found: all.length, before: finds.length, after: n('qa'), cs: n('cs'), vip: n('vip'), forum: n('forum'), escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
+    return { version: r.version, gm: r.gm, released, found: all.length, before: finds.length, after: n('qa'), cs: n('cs'), forum: n('forum'), escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
       // the critical (S1+S2) issues customers reported after the release, by where their fix went
       crit_customer: cust.length, crit_hotfix: fixed('hotfix'), crit_later: fixed('later'), crit_open: fixed('open'), crit_unsaid: fixed(''),
       hotfixes: offRoadmap.filter(v => hotfixBase(v, rels) === r.version).sort((a, b) => verKey(a).localeCompare(verKey(b))),

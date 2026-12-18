@@ -176,17 +176,17 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   after it went out, those a hotfix fixed and those a later version fixed listed apart, read automatically where
   possible and filled in on the page where not; each version sums up what leaked, from CS, from VIP, and what QA
   saw on the forum and reproduced, 「不只是 GM 後發的 bug」; and the two menus had not shown**).** A bug is escaped by
-  where it came from: a customer-service ticket (the 「[CS] …」 project, a 「_CS:」 or [CS] title), a VIP user's report
-  ([VIP] / [VVIP]); a CS tag also with its ticket number, 「[CS003194680]」: anything opening with 「[CS」 that goes on
+  where it came from: a customer-service ticket (the 「[CS] …」 project, a 「_CS:」 or [CS] title);
+  a CS tag also with its ticket number, 「[CS003194680]」: anything opening with 「[CS」 that goes on
   with no letter (user, 2026-12-18), a forum report QA reproduced ([Forum], or said on the page: eCL has no mark for it), or a bug QA
   filed after the GM day for that version. A customer's report counts for the release that was out when it was
   filed, whatever version its title names; a QA bug filed after the GM day whose fix went into a build of that same
   version did not escape (it counts as found before). Where a fix went comes from eCL's 「Close to build」
   (「17.0.0.2612151」 → 17.0.0): a version off the Kanban is a hotfix, a later Kanban version is 「later」, a bug still
-  open is 「not fixed yet」, a closed one with no build is 「not said」. Critical = S1 or S2. **The table** replaces
-  [CS] with 「CS / VIP critical」 (the critical ones from CS, VIP and the forum; its tooltip counts those not fixed
+  open is 「not fixed yet」, a closed one with no build is 「not said」. Critical = S1 or S2. **VIP is not a source (user, 2026-12-18:** VIP is no longer part of CS, so the tab drops it too**):** no VIP count, column, chip or menu choice; a [VIP] / [VVIP] title tag says nothing here, so such a bug is read like any other (a QA bug: escaped only when filed after the GM day and not fixed in that version), and an older 「vip」 mark is read as not said. **The table** replaces
+  [CS] with 「CS critical」 (the critical ones from CS and the forum; its tooltip counts those not fixed
   or not said), 「Fixed by hotfix」 and 「Fixed in later version」. **Under the table**, a folded block per released
-  version, its summary line the counts by source (「16.8.0: 15 escaped · CS 2 · VIP 0 · forum 0 · QA after GM 13 ·
+  version, its summary line the counts by source (「16.8.0: 15 escaped · CS 2 · forum 0 · QA after GM 13 ·
   14 critical」); inside, one sentence on the customers' critical issues by fix, two rows of count chips that filter
   the list (Came from; Fix: the shared `.cb-facets`, each count true to the other choice), then one row per bug:
   its title without the shared 「PDR-A 16.8.0 - 」 prefix, a muted line (code, S, status, filed), the source and the

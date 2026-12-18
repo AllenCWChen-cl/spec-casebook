@@ -35,14 +35,17 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   Monday at 08:00 by the pages server, with no refresh button, each dot on the day it was read (`scripts/PAGES.md`,
   `lib/quality.ts`, `lib/known-bugs.ts`).
 - **Escaped bugs by source and fix; hotfix marks (2026-12-16).** Released versions sums up per version what escaped
-  by where it came from (CS, VIP, forum reproduced by QA, QA after the GM; not only bugs filed after the GM) and
+  by where it came from (CS, forum reproduced by QA, QA after the GM; not only bugs filed after the GM) and
   lists the customers' critical (S1+S2) ones fixed by a hotfix and fixed in a later version apart; what eCL shows is
   filled in (project and title tags, 「Close to build」), the rest is set on the page (source, fix, a bug added by its
   code), kept in git; a bug's menus sit under its title, never in a wide table's last columns. A version that is not
   on the Kanban is marked 「Hotfix」 on the Crash page too (`scripts/PAGES.md`, `lib/quality.ts`).
 - **CS tags with a ticket number (2026-12-18).** A title tag that opens with 「[CS」 and goes on with no letter is the
-  CS tag (「[AIFound][CS003194680] …」 is a customer-service bug; 「[CSV]」 is not); the VIP tags are unchanged
+  CS tag (「[AIFound][CS003194680] …」 is a customer-service bug; 「[CSV]」 is not)
   (`lib/quality.ts` `CS_TITLE`; `scripts/PAGES.md`).
+- **VIP is not a source of escaped bugs (2026-12-18).** Released versions has no VIP count, column or choice: a
+  [VIP] / [VVIP] title tag says nothing there and the bug is read like any other (`lib/quality.ts` `SOURCES`;
+  `scripts/PAGES.md`).
 - **A Fail follows its eBugs (2026-12-16; NAB as Pass 2026-12-17).** On the Dashboard, To do and Results › Latest results a failed case whose
   linked eBugs are all Close in eCL counts as Pass, so does one ruled not a bug (NAB, Cancelled…); Won't fix, Postpone
   and External issue keep it Fail; an open, unread or missing eBug keeps it Fail, so does a failure recorded after the bug was closed as fixed; a case's

@@ -725,3 +725,8 @@ belongs to no skill.
   …」: the Released versions tab matched only a bare [CS], so these were not counted as customer-service bugs. The
   agent's reading: a letter after the tag's name ([CSV]) is another tag. The agent had widened [VIP] / [VVIP] the same
   way; the user had it taken out the same day ("remove vip from CS section").
+- **VIP is not a source on Released versions (user, 2026-12-18).** "since VIP is no longer included in CS, the
+  released version should remove that as well": the VIP count, the 「CS / VIP critical」 column name (now 「CS
+  critical」), the VIP chip and the menu choice are gone. The agent's reading: a [VIP] / [VVIP] title is then read
+  like any other bug (a QA bug, escaped only when filed after the GM day and not fixed in that version), not
+  dropped and not counted as CS; an older 「vip」 mark is read as not said.
