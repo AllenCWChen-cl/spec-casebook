@@ -651,7 +651,9 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
   screenshots, logs, recordings) goes at each checkpoint and at the wrap-up. Results on the hub shows the small copy
   until the original arrives. One push runs at a time; `node scripts/hub.ts` shows the last one. A push typed in a
   terminal shows a moving bar on one line (files compared first, then percent, files and size sent, and the file
-  going); a push the pages or a run asks for, or one with `--quiet`, prints nothing until its result.
+  going); a push the pages or a run asks for, or one with `--quiet`, prints nothing until its result. Every push
+  first reads the token usage of the runs that recorded in the last day (their `tokens.jsonl`, from this computer's
+  own transcripts), so the hub's Progress shows it without anyone opening Progress on the run's computer.
 - **Where the hub is**: `hub.json` at the repo root (committed): its pages' address, the SSH account and the folder
   files go to. No passcode or key is ever committed.
 - **Becoming the hub** (that computer's own setting, never in git): `node scripts/hub.ts on` marks it, writes

@@ -261,7 +261,7 @@ const sentNames = (out: string) => { const names: string[] = []; for (const l of
 
 /** `scope` narrows the push to one product or feature (`pdr`, `pdr/video-enhance`), `run` to one run folder; without
  *  them, everything. `tier` light sends the small files and the screenshots' small copies (made first), full the rest too. */
-export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRun?: boolean; from?: string; to?: string; check?: boolean; state?: string; progress?: boolean } = {}): Push {
+export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRun?: boolean; from?: string; to?: string; check?: boolean; state?: string; progress?: boolean; tokens?: boolean } = {}): Push {
   const from = opt.from ?? ROOT, dryRun = !!opt.dryRun, tier: Tier = opt.tier ?? 'full';
   const local = opt.to !== undefined || isHub(), ssh = hubSsh();
   const to = opt.to ?? (local ? hubFolder() : ssh ? `${ssh}:${hubFolderName()}` : '');
@@ -285,6 +285,7 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
     // the small copies first, for the runs this push covers and that changed in the last day
     if (tier === 'light' && !dryRun) say('making the small copies of new screenshots...');
     const thumbs = tier === 'light' && !dryRun ? recentRuns(from, sources, 24 * 3_600_000).reduce((n, r) => n + makeThumbs(join(from, r)), 0) : 0;
+    if (!dryRun && opt.tokens !== false) { const going = recentRuns(from, sources, 24 * 3_600_000); if (going.length) { say('reading the token usage of the runs of the last day...'); topUpTokens(from, going); } }
     if (local) mkdirSync(to, { recursive: true });
     say(`${dryRun ? 'comparing with' : 'sending to'} ${local ? to : `the hub (${to})`}: ${sources.join(' ')}`);
     const run = { cwd: from, encoding: 'utf8' as const, maxBuffer: 256 << 20, timeout: 6 * 3_600_000 };
@@ -340,6 +341,28 @@ function folders(from: string, sources: string[], kinds = ['runs', 'ebugs']): st
 /** Run folders under the sources that recorded something in the last `ms`. */
 export const recentRuns = (from: string, sources: string[], ms: number): string[] =>
   folders(from, sources, ['runs']).filter(r => Date.now() - Math.max(mtime(join(from, r, 'results.csv')), mtime(join(from, r, 'run-state.md')), mtime(join(from, r, 'screenshots'))) < ms);
+
+// ---- token usage of the runs being sent (user, 2026-12-18) ------------------------------------------------------
+// A run's tokens.jsonl is written from the transcripts of the computer the run's sessions are on, and until now only
+// when that computer built the run's Progress page: a run nobody opened Progress for there reached the hub with no
+// token usage. So a push first builds Progress once, to a throw-away file, for each table with a run that recorded in
+// the last day: the same build, so the ledger holds exactly what the page would count. A table with no run plan, or a
+// build that fails, is left as it is; the push goes on.
+export function topUpTokens(from: string, runs: string[]): number {
+  let n = 0;
+  for (const table of new Set(runs.map(r => r.split('/').slice(1, 4).join('/')))) {
+    const [product, feature, platform] = table.split('/'), dir = join(from, 'library', product, feature, platform);
+    const ls = (d: string) => { try { return readdirSync(d).sort(); } catch { return []; } };
+    const md = ls(join(dir, 'runs')).filter(x => /^RUN-PLAN-.*\.md$/.test(x)).at(-1), draft = ls(join(dir, 'drafts')).filter(x => existsSync(join(dir, 'drafts', x, 'phases.json'))).at(-1);
+    if (!md || !draft) continue;
+    try {
+      execFileSync(process.execPath, [join(from, 'scripts', 'plan-page.ts'), `${product}/${feature}`, platform, draft, join(dir, 'runs', md), '--out', join(tmpdir(), `spec-agent-v2-tokens-${process.pid}.html`)], { cwd: from, stdio: 'ignore', timeout: 120_000 });
+      n++;
+    } catch {}
+  }
+  try { unlinkSync(join(tmpdir(), `spec-agent-v2-tokens-${process.pid}.html`)); } catch {}
+  return n;
+}
 
 // ---- the screenshots' small copies -------------------------------------------------------------------------------
 // <run>/.thumbs/<path under the run>.jpg, 480 px on the longest side (as lib/thumbs.ts makes for the pages), so a run in
