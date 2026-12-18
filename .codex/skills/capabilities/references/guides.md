@@ -157,7 +157,7 @@ Every capability needs the base set-up first:
 - **Use**:
   1. "Convert the <feature> <platform> table to AT, P1" (P1, P2, P3 or a mix; failed cases always go in).
   2. You get a checklist in the team's sheet format and pytest code in the AT repo's shape, in
-     `at/<platform>/<feature>/`.
+     `at/<platform>/<product>/<feature>/`.
   3. You confirm the checklist (**Confirm AT** on the Dashboard, on the computer running the pages) and say when to
      export into the AT repo. Nothing is copied there before.
 
