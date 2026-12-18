@@ -19,11 +19,13 @@
 //                                               (a LaunchAgent of this account; with no word: whether it is set)
 //   node scripts/hub.ts tidy [--quiet]          move aside folders their sender removed, fold in the readings the
 //                                               other computers sent (the hub's server does both every 5 minutes)
+//   node scripts/hub.ts key [new]               the shared key pushes sign in with (hub-key/): whether the hub accepts
+//                                               it, installing it there if not; `new` makes another pair to commit
 //   node scripts/hub.ts off                     stop being the hub (the folder and its files stay)
 //   node scripts/hub.ts address [<url>]         write hub.json again with this computer's address (or the one given)
 //   node scripts/hub.ts pull [--quiet]          fast-forward this checkout's code to origin/main (the hub's server does it)
 import { ROOT, arg } from './lib/library.ts';
-import { DEFAULT_PORT, SYNCED, freeSpace, hubAddress, hubFile, hubFolder, hubPort, hubSetting, hubSsh, isOwnAddress, lastPull, lastPush, mergeState, ownAddress, pullLine, pullOnce, pushLine, pushMarks, pushOnce,
+import { DEFAULT_PORT, PUSH_KEY, SYNCED, freeSpace, hubAddress, hubFile, hubFolder, hubPort, hubSetting, hubSsh, installPushKey, isOwnAddress, lastPull, newPushKey, pushKeyInstalled, pushKeyPrint, lastPush, mergeState, ownAddress, pullLine, pullOnce, pushLine, pushMarks, pushOnce,
   recordPull, recordPush, setHub, setupHubFolder, hubPackages, size, tidy, writeHubAddress } from './lib/hub.ts';
 import { settingsFile } from './lib/settings.ts';
 import { execFileSync, spawn } from 'node:child_process';
@@ -72,7 +74,7 @@ if (!cmd) {
   const a = hubAddress(), s = hubSetting();
   console.log(`Hub (hub.json, committed): ${!a ? 'none named. On the computer that is to be the hub: node scripts/hub.ts on' : `${a}${isOwnAddress(a) ? ' (this computer)' : ''}`}`);
   if (a) console.log(`  ${await answers(a)}`);
-  if (a && !s.on) console.log(`  Files go to ${hubSsh() ?? '(no ssh account in hub.json)'} with: node scripts/hub.ts push   (once, first: ssh-copy-id ${hubSsh() ?? '<user>@<hub>'})`);
+  if (a && !s.on) console.log(`  Files go to ${hubSsh() ?? '(no ssh account in hub.json)'} with: node scripts/hub.ts push   (${existsSync(join(ROOT, PUSH_KEY)) ? 'signed in with the repo\'s own key, hub-key/: nothing to set up' : 'this checkout has no push key yet: git pull'})`);
   console.log(`This computer: ${s.on ? `is the hub (since ${s.since?.slice(0, 10) ?? '?'}); passcode for other computers: ${s.passcode}` : 'is not the hub'}   (${settingsFile()})`);
   if (s.on) {
     if (!isOwnAddress(a)) console.log(`  hub.json does not name this computer (${ownAddress(hubPort() ?? DEFAULT_PORT)}): node scripts/hub.ts address, then commit hub.json.`);
@@ -81,6 +83,7 @@ if (!cmd) {
     const p = lastPull(); if (p) console.log(`  Code: last pull ${p.at.slice(0, 16).replace('T', ' ')} UTC, ${pullLine(p)}`);
     const free = freeSpace(existsSync(f) ? f : homedir());
     if (free !== undefined) console.log(`  Disk: ${size(free)} free${free < 20e9 ? '   (under 20 GB: the originals of old runs are the first thing to move off this disk)' : ''}`);
+    console.log(`  Push key (hub-key/): ${!existsSync(join(f, PUSH_KEY + '.pub')) ? 'not in the hub\'s folder yet (it comes with the next pull of origin/main)' : pushKeyInstalled(f) ? 'accepted here, limited to sending files into the folder' : 'not installed: node scripts/hub.ts key'}`);
     console.log(`  Starts with pages.ts: ${s.withPages ? 'yes' : 'no (node scripts/hub.ts on --with-pages)'}; at login: ${existsSync(agentFile()) ? 'yes' : 'no (node scripts/hub.ts autostart on)'}`);
     const marks = pushMarks(f);
     console.log(marks.length ? '  Files last sent by:' : '  No computer has sent files yet.');
@@ -94,9 +97,9 @@ if (!cmd) {
   if (!isOwnAddress(hubAddress())) { writeHubAddress(ownAddress(hubPort() ?? DEFAULT_PORT)); console.log(`${relative(process.cwd(), hubFile())}: now names this computer (${hubAddress()}, files to ${hubSsh()}). Commit and push it.`); }
   else if (!hubSsh()) { writeHubAddress(hubAddress()!); console.log(`${relative(process.cwd(), hubFile())}: added where files are sent (${hubSsh()}). Commit and push it.`); }
   const folder = hubFolder();
-  for (const l of [...setupHubFolder(folder), ...seed(folder)]) console.log(`  ${l}`);
+  for (const l of [...setupHubFolder(folder), ...seed(folder), ...installPushKey(folder)]) console.log(`  ${l}`);
   console.log(`This computer is the hub. Folder: ${folder}. Passcode for other computers: ${s.passcode}`);
-  console.log('Other computers send files over SSH: turn on Remote Login here (System Settings › General › Sharing), and on each of them once: ssh-copy-id ' + (hubSsh() ?? '<user>@<hub>'));
+  console.log(`Other computers send files over SSH: turn on Remote Login here (System Settings › General › Sharing). They sign in with the repo's own key (hub-key/)${pushKeyInstalled(folder) ? ', which this computer now accepts for sending files only' : existsSync(join(ROOT, PUSH_KEY)) ? ': commit and push it, and this computer accepts it after its next pull' : ': make it with node scripts/hub.ts key new'}; nothing is typed on them.`);
   console.log(s.withPages ? 'The hub\'s pages start with every node scripts/pages.ts on this computer.' : 'Start the hub\'s pages: node scripts/hub.ts serve   (or with this checkout\'s own pages: node scripts/pages.ts --hub; always so: node scripts/hub.ts on --with-pages)');
 } else if (cmd === 'off') {
   setHub(false);
@@ -121,9 +124,26 @@ if (!cmd) {
 } else if (cmd === 'tidy') {
   if (!hubSetting().on) { console.error('This computer is not marked as the hub: node scripts/hub.ts on'); process.exit(2); }
   const moved = tidy(), merged = mergeState();
+  for (const l of installPushKey()) console.log(`Hub: ${l}`);   // the key a pull brought (lib/hub.ts › PUSH KEY)
   if (moved.length) console.log(`Hub: moved aside (removed by the computer that sent them, kept in ${join(hubFolder(), 'removed')}): ${moved.join(', ')}`);
   if (merged) console.log(`Hub: ${merged} reading${merged === 1 ? '' : 's'} from other computers folded in (eBug statuses, TR details, crash and known-bug readings).`);
   if (!moved.length && !merged && !has('--quiet')) console.log('Hub: nothing to tidy.');
+} else if (cmd === 'key') {
+  const on = hubSetting().on, sandbox = process.platform === 'darwin' && existsSync('/usr/bin/sandbox-exec');
+  if (value === 'new') {
+    if (!on) { console.error('A new push key is made on the hub: there, node scripts/hub.ts key new'); process.exit(2); }
+    newPushKey();
+    console.log(`${PUSH_KEY} and ${PUSH_KEY}.pub: a new key (${pushKeyPrint()}). Commit and push both. The hub installs it at its next pull (within 5 minutes while its pages run) and the old key stops working there; other computers send again after their own git pull.`);
+  } else if (value) { console.error('Usage: node scripts/hub.ts key [new]'); process.exit(2); }
+  else {
+    const print = pushKeyPrint();
+    console.log(`Push key (${PUSH_KEY}, committed): ${print ?? 'none in this checkout' + (on ? ': node scripts/hub.ts key new, then commit and push' : ': git pull')}`);
+    if (on) {
+      const f = hubFolder(), there = pushKeyPrint(f);
+      for (const l of installPushKey(f)) console.log(`  ${l}`);
+      console.log(`  The hub's folder has ${!there ? 'no key yet (it comes with the next pull of origin/main)' : there === print ? 'the same key' : `another key (${there}): what is on origin/main is what the hub accepts`}; ${pushKeyInstalled(f) ? `it is accepted for sending files into ${f} only${sandbox ? '' : ' (checked by scripts/hub-gate.ts; without the macOS sandbox, a sender could also write the folder\'s code)'}` : 'it is not installed'}.`);
+    } else if (print) console.log('  node scripts/hub.ts push signs in with it; on the hub, node scripts/hub.ts key shows whether it is accepted.');
+  }
 } else if (cmd === 'autostart') {
   if (process.platform !== 'darwin') { console.error('autostart is for macOS (a LaunchAgent); on another system start `node scripts/hub.ts serve` from its own service manager.'); process.exit(2); }
   const f = agentFile(), uid = process.getuid!();
@@ -155,4 +175,4 @@ if (!cmd) {
   };
   for (const sig of ['SIGINT', 'SIGTERM'] as const) process.on(sig, () => { stopping = true; child.kill(sig); });
   start();
-} else { console.error('Usage: node scripts/hub.ts [push [<product>[/<feature>] | --run <run dir>] [--light] [--dry-run] | on [--passcode <code>] [--with-pages] | serve | autostart [on|off] | tidy | off | address [<url>] | pull]'); process.exit(2); }
+} else { console.error('Usage: node scripts/hub.ts [push [<product>[/<feature>] | --run <run dir>] [--light] [--dry-run] | on [--passcode <code>] [--with-pages] | serve | autostart [on|off] | tidy | key [new] | off | address [<url>] | pull]'); process.exit(2); }

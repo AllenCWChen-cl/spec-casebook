@@ -45,14 +45,14 @@ const checks: Record<string, () => Check> = {
   xcode: () => { const v = mac ? has('xcrun', ['--version']) : null; return { id: 'xcode', label: 'Xcode command line (iPhone runs)', ok: !!v, detail: v ?? 'not found', fix: 'Install Xcode (README › Setup 4)' }; },
   atCreds: () => { const ok = file(ROOT, 'config', 'at-credentials.json') || file(STATE_HOME, 'at-credentials.json') || !!process.env.JENKINS_TOKEN;
     return { id: 'atCreds', label: 'Jenkins / ReportPortal credentials (AT results)', ok, detail: ok ? 'present' : 'none', fix: 'Copy config/at-credentials.example.json to config/at-credentials.json and fill it' }; },
-  // the hub (2026-12-17). Reading only: whether the SSH port answers, never a sign-in; the key is tried by the first push
+  // the hub (2026-12-17). Reading only: whether the SSH port answers, never a sign-in; the repo's key is tried by the first push
   hubNamed: () => { const a = hubAddress(); return { id: 'hubNamed', label: 'A hub named in hub.json', ok: !!a, detail: a ?? 'none', fix: 'On the computer that is to be the hub: node scripts/hub.ts on, then commit hub.json' }; },
   hubSend: () => {
     const rsync = !!has('rsync', ['--version']), ssh = hubSsh();
     if (hubSetting().on) { const ok = rsync && file(hubFolder(), 'scripts', 'pages.ts'); return { id: 'hubSend', label: 'This computer is the hub: its folder is made', ok, detail: !rsync ? 'rsync not found' : ok ? hubFolder() : `${hubFolder()} not made`, fix: 'node scripts/hub.ts on' }; }
     const host = ssh?.split('@')[1], up = !!host && spawnSync('nc', ['-z', '-G', '3', host, '22'], { stdio: 'ignore', timeout: 8_000 }).status === 0;
-    return { id: 'hubSend', label: 'rsync, and the hub answering on SSH', ok: rsync && up, detail: !rsync ? 'rsync not found' : !ssh ? 'hub.json names no SSH account' : up ? `${ssh} answers; the key is tried by the first push` : `${host} does not answer on port 22`,
-      fix: !rsync ? 'Install rsync' : up ? '' : `Be on the hub's network, with Remote Login on there; once: ssh-copy-id ${ssh ?? '<the account hub.json names>'}` }; },
+    return { id: 'hubSend', label: 'rsync, and the hub answering on SSH', ok: rsync && up, detail: !rsync ? 'rsync not found' : !ssh ? 'hub.json names no SSH account' : up ? `${ssh} answers; pushes sign in with the repo's key (hub-key/)` : `${host} does not answer on port 22`,
+      fix: !rsync ? 'Install rsync' : up ? '' : 'Be on the hub\'s network, with Remote Login on there (the push signs in with the repo\'s key, hub-key/; on the hub, node scripts/hub.ts key)' }; },
   hubPages: () => { const a = hubAddress(); const code = a ? (spawnSync('curl', ['-s', '-m', '4', '-o', '/dev/null', '-w', '%{http_code}', new URL('/__hub', a).href], { encoding: 'utf8', timeout: 8_000 }).stdout || '').trim() : '';
     const ok = code === '200' || code === '401';
     return { id: 'hubPages', label: 'The hub\'s pages answering', ok, detail: !a ? 'no hub named' : ok ? `${a}${code === '401' ? ' (asks for the passcode)' : ''}` : `${a} does not answer`, fix: hubSetting().on ? 'node scripts/pages.ts --hub   (or node scripts/hub.ts serve; at login: node scripts/hub.ts autostart on)' : 'Ask the hub\'s owner to start it' }; },

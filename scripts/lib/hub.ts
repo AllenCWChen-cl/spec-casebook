@@ -3,6 +3,10 @@
 //     itself with `node scripts/hub.ts on`, and nothing in git can make a computer a hub.
 //   - Where the hub is, is committed: hub.json at the repo root holds only its address, so every checkout knows it
 //     after a pull. The passcode is never in git; it is kept with the hub's setting and entered once per computer.
+//   - Sending files asks a pushing computer for nothing (user, 2026-12-18: no password, no passcode, no file to hand
+//     over). One SSH key is committed, hub-key/: every checkout has it after a pull and `hub.ts push` signs in with
+//     it. On the hub it is installed limited to scripts/hub-gate.ts, so it only lets rsync write into the hub
+//     folder's data (PUSH KEY below). Having the repo is what lets a computer send.
 //   - Files are synced with rsync over SSH, not with git (user, 2026-12-11): every working computer sends its library/
 //     and at/ folders (cases, results, run screenshots, logs, design boards and captures) straight to the hub with
 //     `hub.ts push`, committed or not. A file that is newer on the hub is never replaced, and nothing is deleted there
@@ -58,7 +62,7 @@ export function writeHubAddress(address: string, ssh?: string): string {
   const a = cleanAddress(address); if (!a) throw new Error(`Not an address: ${address} (expected e.g. http://my-mac.local:${DEFAULT_PORT})`);
   const login = cleanSsh(ssh) ?? (isOwnAddress(a) ? `${userInfo().username}@${new URL(a).hostname}` : hubSsh());
   writeFileSync(hubFile(), JSON.stringify({
-    about: 'The computer that hosts the Spec Agent v2 pages for everyone (scripts/hub.ts). address: its pages. ssh and folder: where `hub.ts push` sends files with rsync (the folder is under that account\'s home). A computer is the hub when its own setting says so, and no passcode or key is ever committed.',
+    about: 'The computer that hosts the Spec Agent v2 pages for everyone (scripts/hub.ts). address: its pages. ssh and folder: where `hub.ts push` sends files with rsync (the folder is under that account\'s home). A computer is the hub when its own setting says so. No passcode is committed, and the one key that is (hub-key/) can only send files into that folder.',
     address: a, ...(login ? { ssh: login } : {}), folder: hubFolderName(),
   }, null, 2) + '\n');
   return a;
@@ -202,6 +206,62 @@ export function hubPackages(folder = hubFolder()): string[] {
   } catch (e) { return [`its packages could not be installed (${firstLine(e)}): in ${folder}, npm install --omit=dev`]; }
 }
 
+// ---- PUSH KEY: the shared key a push signs in with ----------------------------------------------------------------
+// hub-key/push_ed25519 (+ .pub) is committed (the one exception pr-check.ts makes to "no credentials"). It is safe to
+// hold because of how the hub installs it: one line in the hub account's ~/.ssh/authorized_keys, marked KEY_MARK, with
+// `restrict` and scripts/hub-gate.ts of the hub's folder as its forced command (see that file for what it lets through).
+//   - Pushing computer: the key is copied to the state folder with the 0600 mode ssh insists on (git keeps no modes) and
+//     offered beside the computer's own keys, so a computer that ran ssh-copy-id before 2026-12-18 keeps working.
+//     A hub seen for the first time is trusted as it answers (accept-new): nobody is asked anything.
+//   - Hub: installPushKey writes the line from the hub folder's own copy, so only what is on origin/main is ever
+//     installed. `hub.ts on`, `hub.ts key` and the hub's tidy (every 5 minutes) call it; unchanged, it writes nothing.
+//   - A new key (someone left, the key leaked): on the hub `node scripts/hub.ts key new`, commit and push. The hub
+//     installs it at its next pull and the old key stops working there; other computers send again after their pull.
+export const PUSH_KEY = 'hub-key/push_ed25519', KEY_MARK = 'spec-agent-v2-hub-push';
+const text = (f: string): string | undefined => { try { return readFileSync(f, 'utf8'); } catch { return undefined; } };
+/** The ssh options that offer the repo's key, '' when the checkout has none (or its state folder cannot be named to ssh). */
+function pushKeyArg(from = ROOT): string {
+  try {
+    const want = text(join(from, PUSH_KEY))?.replace(/\r\n/g, '\n');
+    if (!want) return '';
+    const to = join(stateDir(), 'hub-push-key');
+    if (text(to) !== want) { mkdirSync(dirname(to), { recursive: true }); rmSync(to, { force: true }); writeFileSync(to, want, { mode: 0o600 }); }
+    chmodSync(to, 0o600);
+    // rsync splits its -e string at spaces: a path under the home folder is given as ~/…, which ssh opens itself
+    const named = to.startsWith(homedir() + sep) ? `~/${relative(homedir(), to).split(sep).join('/')}` : to;
+    return /\s/.test(named) ? '' : ` -i ${named}`;
+  } catch { return ''; }
+}
+/** On the hub: let the repo's key send files, and nothing else. Returns what changed, one line each. */
+export function installPushKey(folder = hubFolder(), file = join(homedir(), '.ssh', 'authorized_keys')): string[] {
+  const [type, key] = text(join(folder, `${PUSH_KEY}.pub`))?.trim().split(/\s+/) ?? [], gate = join(folder, 'scripts', 'hub-gate.ts');
+  if (!type || !key || !/^[\w-]+$/.test(type) || !/^[\w+\/=]+$/.test(key) || !existsSync(gate)) return [];
+  if (/["\\\n$`]/.test(process.execPath + gate)) return [`the push key is not installed: a path holds a character authorized_keys cannot carry (${gate})`];
+  const line = `command="\\"${process.execPath}\\" --no-warnings \\"${gate}\\"",restrict ${type} ${key} ${KEY_MARK}`;
+  try {
+    const had = text(file) ?? '', lines = had.split('\n'), mine = lines.filter(l => l.trim().endsWith(` ${KEY_MARK}`));
+    if (mine.length === 1 && mine[0] === line) return [];
+    const rest = lines.filter(l => !l.trim().endsWith(` ${KEY_MARK}`)).join('\n').replace(/\n*$/, '');
+    mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
+    writeFileSync(file, `${rest ? `${rest}\n` : ''}${line}\n`, { mode: 0o600 }); chmodSync(file, 0o600);
+    return [`${file}: the repo's push key ${mine.length ? 'is replaced by the one now in hub-key/ (the old one no longer works)' : 'may now send files'}, limited to ${gate}`];
+  } catch (e) { return [`the push key could not be installed in ${file} (${firstLine(e)})`]; }
+}
+/** Whether the hub's authorized_keys holds the key that is in a folder's hub-key/ now. */
+export function pushKeyInstalled(folder = hubFolder(), file = join(homedir(), '.ssh', 'authorized_keys')): boolean {
+  const key = text(join(folder, `${PUSH_KEY}.pub`))?.trim().split(/\s+/)[1];
+  return !!key && (text(file) ?? '').split('\n').some(l => l.trim().endsWith(` ${KEY_MARK}`) && l.split(/\s+/).includes(key));
+}
+/** Make a new key pair in this checkout's hub-key/ (to be committed). The one before is gone from the checkout. */
+export function newPushKey(from = ROOT): string {
+  const f = join(from, PUSH_KEY);
+  mkdirSync(dirname(f), { recursive: true }); rmSync(f, { force: true }); rmSync(`${f}.pub`, { force: true });
+  execFileSync('ssh-keygen', ['-q', '-t', 'ed25519', '-N', '', '-C', KEY_MARK, '-f', f], { stdio: ['ignore', 'pipe', 'pipe'] });
+  return f;
+}
+/** A key's fingerprint as ssh-keygen prints it; undefined when there is no key. */
+export const pushKeyPrint = (from = ROOT): string | undefined => { try { return execFileSync('ssh-keygen', ['-lf', join(from, `${PUSH_KEY}.pub`)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim().split(/\s+/)[1]; } catch { return undefined; } };
+
 // ---- sending files to the hub ------------------------------------------------------------------------------------
 // rsync -a -u: what the hub lacks or has older, under library/ and at/, git-ignored or not. Left out always: what is
 // only this computer's (session and pid files, app builds, caches) and what is built again from other files (EXCLUDE).
@@ -276,7 +336,7 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
   }
   const sources = (runRel ? [`${runRel}/`] : opt.scope ? [`library/${opt.scope}/`, ...PLATFORM_DIRS.map(p => `at/${p}/${opt.scope}/`)] : SYNCED.map(d => `${d}/`)).filter(d => existsSync(join(from, d)));
   if (!sources.length) return fail(`nothing to send: ${opt.scope ? `library/${opt.scope}` : 'library/'} is not in this checkout.`);
-  const sshArgs = local ? [] : ['-z', '-e', 'ssh -o BatchMode=yes -o ConnectTimeout=10'];
+  const sshArgs = local ? [] : ['-z', '-e', `ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new${pushKeyArg(from)}`];
   const filters = [...EXCLUDE.flatMap(x => ['--exclude', x]), ...(tier === 'light' ? LIGHT : ['--exclude', '.thumbs/'])];
   const args = ['-a', '-u', '-R', '--stats', ...(dryRun ? ['-n'] : []), ...sshArgs, ...filters];
   const progress = !!opt.progress && process.platform !== 'win32', say = (line: string) => { if (progress) process.stderr.write(`  ${line}\n`); };
@@ -317,7 +377,9 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
     return done;
   } catch (e) {
     const err = String((e as { stderr?: string }).stderr || (e as Error).message);
-    if (/Permission denied|publickey|password/i.test(err)) return fail(`the hub refused this computer's SSH key (${ssh}). Once, on this computer: ssh-copy-id ${ssh}`);
+    if (/Permission denied|publickey|password/i.test(err)) return fail(existsSync(join(from, PUSH_KEY)) ? `the hub (${ssh}) does not accept the repo's push key yet. On the hub: node scripts/hub.ts key   (it installs the key that is on origin/main; if this checkout is behind, git pull first)`
+      : `the hub refused this computer (${ssh}): this checkout has no push key (hub-key/). git pull, then push again`);
+    if (/Host key verification failed/i.test(err)) return fail(`the hub's own SSH key is not the one this computer knew (${ssh}). If the hub was set up again, forget the old one: ssh-keygen -R ${ssh?.split('@')[1]}`);
     if (/Connection refused|timed out|Could not resolve|No route|Network is unreachable/i.test(err)) return fail(`the hub does not answer on SSH (${ssh}): is it on, on this network, with Remote Login turned on?`);
     return fail(err.split('\n').map(x => x.trim()).filter(Boolean).slice(-2).join(' / ') || 'rsync failed');
   } finally { if (!dryRun) unlock(); }

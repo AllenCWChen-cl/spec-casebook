@@ -226,3 +226,51 @@ test('a push is only asked for a run of this checkout\'s library, and the hub fo
   assert.equal(git(folder, 'remote', 'get-url', 'origin'), git(work, 'remote', 'get-url', 'origin'));
   assert.equal(setHub(true, undefined, true).withPages, true); assert.equal(hubSetting().withPages, true); assert.equal(setHub(true).withPages, true); assert.equal(setHub(true, undefined, false).withPages, undefined);
 });
+
+// The shared push key (2026-12-18; lib/hub.ts › PUSH KEY, scripts/hub-gate.ts)
+test('the push key is installed on the hub once, limited to the gate, beside the keys already there', async () => {
+  const { installPushKey, pushKeyInstalled, KEY_MARK } = await import('../lib/hub.ts');
+  const folder = join(tmp, 'key-hub'), file = join(tmp, 'key-ssh', 'authorized_keys');
+  mkdirSync(join(folder, 'hub-key'), { recursive: true }); mkdirSync(join(folder, 'scripts'), { recursive: true }); mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, 'ssh-ed25519 AAAAsomeone someone@their-mac\n');
+  assert.deepEqual(installPushKey(folder, file), []);                                   // no key, no gate: nothing
+  writeFileSync(join(folder, 'hub-key', 'push_ed25519.pub'), `ssh-ed25519 AAAAfirst ${KEY_MARK}\n`);
+  assert.deepEqual(installPushKey(folder, file), []);                                   // never a key without its gate
+  writeFileSync(join(folder, 'scripts', 'hub-gate.ts'), '');
+  assert.equal(pushKeyInstalled(folder, file), false);
+  assert.equal(installPushKey(folder, file).length, 1); assert.equal(pushKeyInstalled(folder, file), true);
+  const lines = readFileSync(file, 'utf8').trim().split('\n');
+  assert.equal(lines[0], 'ssh-ed25519 AAAAsomeone someone@their-mac');
+  assert.match(lines[1], /^command="\\".+\\" --no-warnings \\".+hub-gate\.ts\\"",restrict ssh-ed25519 AAAAfirst spec-agent-v2-hub-push$/);
+  assert.equal(lstatSync(file).mode & 0o777, 0o600);
+  assert.deepEqual(installPushKey(folder, file), []);                                   // unchanged: nothing written
+  writeFileSync(join(folder, 'hub-key', 'push_ed25519.pub'), `ssh-ed25519 AAAAsecond ${KEY_MARK}\n`);
+  assert.match(installPushKey(folder, file)[0], /replaced/);
+  const after = readFileSync(file, 'utf8');
+  assert.equal(after.trim().split('\n').length, 2); assert.ok(!after.includes('AAAAfirst')); assert.ok(after.includes('AAAAsomeone'));
+  writeFileSync(join(folder, 'hub-key', 'push_ed25519.pub'), 'ssh-ed25519 AAAA"; rm -rf x\n');
+  assert.deepEqual(installPushKey(folder, file), []); assert.equal(readFileSync(file, 'utf8'), after);   // never a line it did not build
+});
+
+test('the gate lets a push through and nothing else', async () => {
+  const { gate, profile } = await import('../hub-gate.ts');
+  const home = join(tmp, 'gate-home'), folder = join(home, 'spec-agent-v2-hub'); mkdirSync(folder, { recursive: true });
+  const ok = (c: string) => assert.ok('args' in gate(c, folder, home), c), no = (c: string, why: RegExp) => { const g = gate(c, folder, home); assert.ok('refused' in g && why.test(g.refused), `${c}: ${JSON.stringify(g)}`); };
+  ok('rsync --server -g -l -o -p -D -r -t -u -z --relative --dirs . spec-agent-v2-hub/');                       // macOS's rsync
+  ok('rsync --server -g -l -n -o -p -D -r -t -u -z --max-size=4194304 --relative --dirs . spec-agent-v2-hub/');
+  ok('rsync --server -g -l -n -o -p -D -r -t --ignore-non-existing -z --relative --dirs --log-format=%i . spec-agent-v2-hub/');
+  ok('rsync --server -vulogDtpRze.iLsfxCIvu --max-size=4M . spec-agent-v2-hub/');                                   // rsync 3
+  ok(`rsync --server -logDtpRze.iLsfxCIvu . ${folder}`);
+  no('', /no shell/); no('cat /etc/passwd', /only rsync/); no('rsync --server -a . spec-agent-v2-hub/; id', /characters/);
+  no('rsync --server --sender -logDtpre.iLsfxCIvu . spec-agent-v2-hub/library/', /reading/);
+  no('rsync --server -logDtpRze.iLsfxCIvu . .ssh/', /only/); no('rsync --server -logDtpRze.iLsfxCIvu . spec-agent-v2-hub/../.ssh/', /only/);
+  no('rsync --server -logDtpRze.iLsfxCIvu . spec-agent-v2-hub/ .ssh/', /one destination/);
+  no('rsync --server -logDtpRze.iLsfxCIvu --backup-dir=../x . spec-agent-v2-hub/', /option --backup-dir/);
+  no('rsync --server -logDtpRze.iLsfxCIvu --remove-source-files . spec-agent-v2-hub/', /option/);
+  no('rsync --server -logDtpRKze.iLsfxCIvu . spec-agent-v2-hub/', /option/); no('rsync --server -a -K . spec-agent-v2-hub/', /option -K/);
+  no('rsync --daemon --server . spec-agent-v2-hub/', /only rsync/);
+  const p = profile(folder);
+  assert.match(p, /\(deny file-write\*\)\(allow file-write\* /);
+  for (const d of ['library', 'at', 'pushes', 'state-in']) assert.ok(p.includes(`(subpath "${join(folder, d)}")`));
+  assert.ok(!p.includes(`"${join(folder, 'scripts')}"`));
+});

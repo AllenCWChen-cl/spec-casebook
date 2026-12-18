@@ -647,6 +647,13 @@ belongs to no skill.
   originals at checkpoints; the hub keeps every original (no limit yet); removed folders are moved aside, never
   deleted. Found on the way: this Mac's hub setting was gone and its folder followed the old repository address.
   Left to the user: Remote Login, starting the shared server, `--with-pages` and `autostart`.
+- **The hub's push key (2026-12-18).** User asked why a pushing computer must type the hub computer's password
+  (`ssh-copy-id`, once per computer) and whether it could go: the repo is only reached by authorized people, and they
+  wanted the fewest manual steps, "no putting in passcode or sending files manually", a key in the repo that works
+  for everyone being fine. Chosen over automatic enrolment through the hub's pages: one key pair committed in
+  `hub-key/`, which the hub installs limited to `scripts/hub-gate.ts` (rsync receiving into the hub folder's data,
+  in a sandbox on a Mac). This ends "no key is ever committed" for that one key, and `pr-check.ts` lets that file
+  through. Rule: `scripts/lib/hub.ts` › PUSH KEY; README › *The hub*.
 - **Escaped bugs by source and fix; hotfix marks; To do for everyone (2026-12-16).** User, as a list of notes on the
   Dashboard (from a review of it): on the Crash page, 「Hotfix 版要標出來（不在 kanban 的就是 hotfix）」; per released
   version, how many critical CS / VIP issues it had (「hotfix 修掉的，後續版本解掉的，這兩個可以分開列」; 「可以自動撈就

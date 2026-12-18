@@ -24,7 +24,12 @@ A guide, not a workflow: it shows the menu, checks this computer, and hands over
    with the command or page, not with the menu.
 4. **Give the card for the chosen capability**, from *What each one needs*: what to bring, the access it uses, the
    equipment, what stays theirs, what it makes and where, and one sentence they can say to start it. Add this
-   computer's readiness from step 1, with the fix for anything missing. When a product is involved, name its standing
+   computer's readiness from step 1, with the fix for anything missing. **Then its guide**, from
+   `references/guides.md` under the capability's script id (read that section, not the whole file): when to pick it
+   and which neighbour fits a slightly different goal, how to set it up once on this computer, and how to use it step
+   by step. For a capability that drives a phone, the phone's set-up is in `references/guides-android.md` or
+   `references/guides-ios.md`: read only the one for the person's phone. When the person asks "how do I set up …" or
+   "how do I use …", give the guide's steps in full, with the commands, leaving out the steps step 1 shows are done. When a product is involved, name its standing
    rules with `node scripts/profile.ts <product>` (they win over a skill).
 5. **Offer to start**: on a yes, load the named skill (or open the page from the pages server) and follow it. Starting
    is the person's call: nothing is run, filed, bought or signed in on from this skill.
@@ -64,6 +69,30 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Knowledge, rules and upkeep | Disk used by run folders and safe clean-ups; what stays local | `scripts/runs-storage.ts` | `upkeep` |
 | Knowledge, rules and upkeep | Check before a commit or push; keep skills and pages to their rules | `scripts/pr-check.ts`, `skill-lint.ts`, `page-lint.ts`, `npm test` | `upkeep` |
 | Knowledge, rules and upkeep | Check this computer's setup, and fix what is missing | `scripts/capabilities.ts`, README › Setup | (all) |
+
+## Which one to pick
+
+When a goal could belong to two capabilities, this is how they divide. The full "pick it when" of each is in
+`references/guides.md`.
+
+| The person wants | Pick | Not |
+|---|---|---|
+| Test cases from a spec, or a table brought up to a newer spec | `spec-agent-v2` | `domain-knowledge` (facts no spec states) |
+| The agent to keep a fact about the product | `domain-knowledge` | a standing rule (that is how to work, not what is true) |
+| The agent to work differently from now on | a standing rule (`AGENTS.md`, `preferences/`, the product's profile) | `domain-knowledge` |
+| A table executed on a build | `spec-agent-v2` run | `qa-report` (that verifies a TR's listed bugs) |
+| Only the questions a run could not reach | a recheck run | a full run |
+| Only translations and truncation | the MUI phase (on request only) | a full run (it never includes MUI) |
+| To know whether the app looks like the Design | `figma` conformance | a run (that checks what the feature does) |
+| The Design file's exact data, no phone | `figma` source | `figma` conformance |
+| Bug texts to review or paste | `ebug-draft-generator` | `ebug-tr-filer` |
+| Real tickets on a TR, from reviewed drafts | `ebug-tr-filer` | `ebug-draft-generator` alone |
+| A TR's bugs verified and its QA Report filed | `qa-report` | the eBug skills (those raise new tickets) |
+| Automated tests from a finished table | `at-conversion` | running the AT suite (done in the team's AT repo) |
+| Crash rates, open eBugs of a product | `crash-rate` | the eBug skills |
+| To see tables, runs and results on this computer | `node scripts/pages.ts` | the hub |
+| One Dashboard with every computer's files | the hub (`hub.ts`) | `pages.ts --lan` (that shows one computer's pages) |
+| To send files to the hub | nothing to choose: `hub.ts push` with the repo's key | a personal key (only for looking after the hub) |
 
 ## What each one needs
 
@@ -188,13 +217,18 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 - **The hub**: one computer holds everyone's files and hosts the pages. `node scripts/hub.ts` shows it (from
   `hub.json`) and whether it answers; open its address and enter the passcode its owner gives you. `node
   scripts/hub.ts push [<product>/<feature>]` sends this computer's cases, results, screenshots, logs and design
-  files there with rsync over SSH; once first, `ssh-copy-id` to the account it names. It also happens by itself:
+  files there with rsync over SSH, signed in with the repo's own key (`hub-key/`): nothing is set up or typed first. It also happens by itself:
   the small files and small copies of the screenshots after each recorded case and, while `pages.ts` is open, every
   10 minutes for a running feature and every hour for everything; the originals and logs at each checkpoint and
   wrap-up. To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
   --hub` (this checkout's pages and the hub's in one start) or `node scripts/hub.ts serve`; `hub.ts autostart on`
-  starts it at login. `node scripts/capabilities.ts hub` says whether this computer is ready for it. Stays yours: which computer is the hub, turning on Remote Login, starting it, adding each
-  computer's SSH key, the passcode.
+  starts it at login. `node scripts/capabilities.ts hub` says whether this computer is ready for it. Stays yours:
+  which computer is the hub, turning on Remote Login, starting it, the passcode, and who gets a personal key.
+- **The hub's two keys**: the **repo key** (`hub-key/`, committed) is what every push signs in with; it needs no
+  set-up on a sending computer and can only send files into the hub folder's data. A **personal key** (a computer's
+  own `~/.ssh` key, added with `ssh-copy-id <the account hub.json names>` and the hub account's password, or by the
+  hub's owner) is a full login to the hub and is only for whoever looks after it. Which to pick, how to set up, check
+  and take away each: `references/guides.md` › *hub* › The two keys.
 - **It looks after itself**: a table's pages start on the first visit and stop after 10 idle minutes (`--idle
   <minutes>`); a change to a script or to the library reaches open pages without a restart (only a change to
   `pages.ts` itself needs one). A second server for a test goes on its own port (`--port <n>`).
@@ -298,6 +332,9 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
   without the person asking.
 - When a capability is missing something, give the fix from the script (or README › Setup) and let the person choose
   whether to set it up now.
+- Every capability has a guide (user, 2026-12-18): a section in `references/guides.md` under its script id with
+  *Pick it when*, *Set up once* and *Use*, and a row in *Which one to pick* when a neighbour could be mistaken for
+  it. A capability added without them is not finished. One platform's phone set-up goes in that platform's guide.
 - Keep the menu and cards in step with the repo, not only the skills (user, 2026-12-08): when a skill, a script a
-  person would ask for, a page or a place where things are kept is added or changes, update this file, the `CAPS`
+  person would ask for, a page or a place where things are kept is added or changes, update this file, its guide, the `CAPS`
   list in `scripts/capabilities.ts` and README (*What to ask for*, *Skills*, *Scripts*, *Repository layout*).

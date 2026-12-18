@@ -49,6 +49,8 @@ const SECRET = /(gh[pousr]_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]
 let file = '';
 for (const l of lines(git('diff', '-U0', mergeBase, 'HEAD'))) {
   if (l.startsWith('+++ ')) file = l.slice(6);
+  // the one key that is committed: the hub's push key, which the hub limits to sending files (lib/hub.ts › PUSH KEY)
+  else if (file === 'hub-key/push_ed25519') continue;
   else if (l.startsWith('+') && SECRET.test(l)) blockers.push(`Possible credential in ${file}: ${l.slice(1, 120).trim()}`);
 }
 
