@@ -31,3 +31,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   copied; a locator the reference shows counts as recorded) (`at-conversion/SKILL.md` › *Platforms*, *The feature's reference*).
 - **AT results linked by themselves (2026-12-04).** A converted table's Regression (AT) row links itself to the suite
   launch's folder named exactly as its `at/<platform>/<product>/<feature>/code/tests/<folder>`; never by a similar name (`scripts/PAGES.md`).
+- **AT results from an Allure report (2026-12-18).** A suite whose Jenkins job publishes Allure (`product.json` ›
+  `at`: `jenkins`, `source: allure`, `suites[].allure_suite`) shows one line per Allure suite; a converted table is
+  the sub-suite its scenario file names, counted only by its own stories where it shares the file with the team's
+  tests (`scripts/PAGES.md` › *Allure suites*, `lib/at-results.ts`).

@@ -488,6 +488,7 @@ async function saveAtSource(req: import('node:http').IncomingMessage, res: impor
     const body = JSON.parse(raw), feature = String(body.feature), platform = String(body.platform);
     // a URL is the table's own Jenkins job; a bare name is a folder of the product's suite launch
     const v = String(body.jenkins ?? '').trim();
+    // (the suite is the one whose last reading has a folder of that name: setAtSource)
     setAtSource(feature, platform, !v ? null : /^https?:\/\//.test(v) ? { jenkins: v } : { folder: v.replace(/^tests[\\/]/, '').replace(/[\\/]+$/, '') });
     if (v) await refreshAt([[feature, platform]]);
     json(200, boardsData(true));
@@ -583,7 +584,14 @@ function atData(ref: Ref, local: boolean) {
 // The latest launch's tests on the checklist (user, 2026-12-04): Test_<section>::test_NNN is step NNN of the section
 // whose title gives that class name (lib/at-convert.ts className); a test of no section (code not made by the
 // at-conversion skill) keeps k = -1 and its own names. Read only for the launch the result counts.
-function atTestsOf(flow: { classes?: { title: string }[] } | null, t: AtTests | undefined, r: AtResult | null | undefined) {
+// From an Allure report (user, 2026-12-18): a test's story is its scenario and its title the title of the step that
+// checks (one test per check; the action steps before it run inside it), so k and i come from those.
+function atTestsOf(flow: { classes?: { title: string; steps?: { title?: string }[] }[] } | null, t: AtTests | undefined, r: AtResult | null | undefined) {
+  if (t && r?.allure && t.launch === r.build) {
+    const cls = new Map((flow?.classes ?? []).map((c, k) => [c.title, k]));
+    return { allure: r.allure, items: t.items.map(x => { const k = cls.get(x.st ?? '') ?? -1, i = k >= 0 ? (flow!.classes![k].steps ?? []).findIndex(s => s.title && s.title === x.d) : -1;
+      return { ...x, c: x.c || x.st || '', k: i >= 0 ? k : -1, i }; }), logs_capped: !!t.logs_capped };
+  }
   if (!t || !r?.launch || t.launch !== r.launch.id) return null;
   const cls = new Map((flow?.classes ?? []).map((c, k) => [className(c.title), k]));
   return { launch: r.launch, items: t.items.map(x => { const k = cls.get(x.c) ?? -1, m = /^test_(\d+)$/.exec(x.n);

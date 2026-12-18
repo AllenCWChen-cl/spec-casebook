@@ -713,3 +713,15 @@ belongs to no skill.
   tested the table by hand. Kept per product in `product.json` › `at` › `results_owner`; `save` refuses an AT step
   linking `at-results` under another name. The agent's reading: conversions, priorities and checklist steps with no
   code keep the table's owners.
+
+- **AT results from an Allure report (user, 2026-12-18).** "this is the jenkins location of the phda results, figure
+  out how the AT tab should be wired in" (`http://192.168.17.37:8080/job/PHD_Android_SFT/`), then "Wire it in". The
+  job publishes only an Allure report (no ReportPortal launch, no JUnit), lists no Allure action, and its console's
+  pytest lines made the reader report 0 tests; five of the ten converted PhotoDirector Android tables are blocks
+  merged into a scenario file the team already had, so a sub-suite alone would have counted the team's tests as the
+  table's. The agent's reading: two lines (editor and GenAI), since their pass rates differ widely.
+- **CS tags with a ticket number (user, 2026-12-18).** "for anything regarding CS tag (CS/VIP), add regular
+  expression or add the \"[CS\" string (or both)", with four filed bugs titled 「PDR-A 17.0.0 - [AIFound][CS003194680]
+  …」: the Released versions tab matched only a bare [CS], so these were not counted as customer-service bugs. The
+  agent's reading: a letter after the tag's name ([CSV]) is another tag. The agent had widened [VIP] / [VVIP] the same
+  way; the user had it taken out the same day ("remove vip from CS section").

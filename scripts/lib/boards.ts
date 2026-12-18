@@ -351,7 +351,8 @@ export function listBoards() {
   for (const pr of products.values()) for (const su of pr.at_suites as any[]) {
     const r = su.result; if (!r?.folders) continue;
     const linked = (pr.features as any[]).flatMap(f => f.platforms.filter((p: any) => p.platform === su.platform && p.version && p.at && p.at.state !== 'na' && p.at_job?.folder && p.at_job.suite === su.id && r.folders[p.at_job.folder])
-      .map((p: any) => ({ folder: p.at_job.folder, title: f.title, ...r.folders[p.at_job.folder] })));
+      // the table's own figures of this build (a sub-suite it shares with other tests gives only its scenarios), else the folder's
+      .map((p: any) => ({ folder: p.at_job.folder, title: f.title, ...(p.at_result?.build === r.build && p.at_result.folder === p.at_job.folder ? { total: p.at_result.total, pass: p.at_result.pass, fail: p.at_result.fail, skip: p.at_result.skip } : r.folders[p.at_job.folder]) })));
     if (!linked.length) continue;
     const less = (k: 'total' | 'pass' | 'fail' | 'skip') => r[k] - linked.reduce((n: number, x: any) => n + x[k], 0);
     const total = less('total'), pass = less('pass'), fail = less('fail'), skip = less('skip');

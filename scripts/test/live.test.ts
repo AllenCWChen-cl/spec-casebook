@@ -6,7 +6,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkCrash, crashView, saveCrash } from '../lib/crash.ts';
-import { hotfixBase, markHotfixes, qualityView, refreshQuality, suggestTable } from '../lib/quality.ts';
+import { hotfixBase, markHotfixes, qualityView, refreshQuality, suggestTable, toQBug } from '../lib/quality.ts';
 import { forecastAt, groupOf, importWeekly, isOlderVersion, knownBugs, knownFigures, nextRelease, projectOf, refreshKnownBugs, versionOf, weekDue, weekOf } from '../lib/known-bugs.ts';
 
 const now = new Date('2026-12-10T04:00:00Z');
@@ -166,6 +166,16 @@ test('released versions: before and after GM, DRE, shares, the KPI light, and th
   assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s12')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['red', false, false, 'none', false]);
   // open on a Monday = filed by then and not yet closed
   assert.deepEqual(v.trend.slice(-2), [{ monday: '2026-11-30', open: 3, s12: 2 }, { monday: '2026-12-07', open: 4, s12: 3 }]);
+});
+
+test('a CS tag with its ticket number is still the tag (2026-12-18)', () => {
+  const q = (ShortDescription: string) => { const b = toQBug({ BugCode: 'X1', Status: 'Assigned', ShortDescription, TemplateName: 'Generic v17.0' })!; return [b.cs, b.vip, b.ai]; };
+  assert.deepEqual(q('PDR-A 17.0.0 - [AIFound][CS003194680] Auto Captions: Network warning'), [true, false, true]);
+  assert.deepEqual(q('PDR-A 17.0.0 - [AIFound][UX][CS003196273] Timeline: No frame counter'), [true, false, true]);
+  assert.deepEqual(q('PDR-A 17.0.0 - [CS] Export fails'), [true, false, false]);
+  assert.deepEqual(q('PDR-A 17.0.0 - [cs-12345] Export fails'), [true, false, false]);
+  assert.deepEqual(q('PDR-A 17.0.0 - [VVIP] Crash on launch'), [false, true, false]);
+  assert.deepEqual(q('PDR-A 17.0.0 - [CSV] Import: a comma in a title'), [false, false, false]);
 });
 
 test('released versions: what escaped by where it came from, and where each critical fix went (2026-12-16)', async () => {

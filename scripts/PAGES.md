@@ -177,7 +177,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   possible and filled in on the page where not; each version sums up what leaked, from CS, from VIP, and what QA
   saw on the forum and reproduced, 「不只是 GM 後發的 bug」; and the two menus had not shown**).** A bug is escaped by
   where it came from: a customer-service ticket (the 「[CS] …」 project, a 「_CS:」 or [CS] title), a VIP user's report
-  ([VIP] / [VVIP]), a forum report QA reproduced ([Forum], or said on the page: eCL has no mark for it), or a bug QA
+  ([VIP] / [VVIP]); a CS tag also with its ticket number, 「[CS003194680]」: anything opening with 「[CS」 that goes on
+  with no letter (user, 2026-12-18), a forum report QA reproduced ([Forum], or said on the page: eCL has no mark for it), or a bug QA
   filed after the GM day for that version. A customer's report counts for the release that was out when it was
   filed, whatever version its title names; a QA bug filed after the GM day whose fix went into a build of that same
   version did not escape (it counts as found before). Where a fix went comes from eCL's 「Close to build」
@@ -292,6 +293,17 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Blocked, Skipped, [AT Found] eBugs (this run / open: filed since the latest build started, of every one still open; eCL Short Descriptions tagged `[AT Found]`, or `[AT]`; user, 2026-12-02; no PM column), and the build's own
   report last (Allure, ReportPortal, else JUnit). The job is `at.json` in the feature folder (「Link Jenkins job」 or
   `regression.ts … --jenkins <job URL>`); keys stay in `config/at-credentials.json` (git-ignored, user 2026-11-27: copy `config/at-credentials.example.json`; `~/.spec-agent-v2/` still read) (`lib/at-results.ts`).
+  **Allure suites (user, 2026-12-18; PhotoDirector Android, `PHD_Android_SFT`):** a suite job that publishes an Allure
+  report on Jenkins and nothing else is read from that report (`product.json` › `at`: `"jenkins"`, `"source":
+  "allure"`; a build that lists no Allure action is still asked for the report before its console counts). Each
+  Allure suite the entry names (`suites[].allure_suite`) is a line of its own, 「<job> › <Allure suite>」, counted from
+  the report's suite tree; a sub-suite (one scenario file's id) is a folder, as a ReportPortal folder is. A converted
+  table links itself to the sub-suite its one scenario file names (`@allure.sub_suite`) and is counted by its own
+  stories (its checklist's scenarios): where its blocks were merged into a file the team already had, only those
+  stories are its figures and the rest stay on the suite's line; until one of them is in the latest build it stays
+  「Not run yet」. Its AT results page reads each test from the report (class and method, message, the report's
+  history) and lays it on the checklist by story and title: in a scenario suite a step with a title is a test, the
+  action steps before it run inside it. The job's [AT Found] eBugs are counted on its first suite line only.
   **Core AT suite (user, 2026-11-27):** the automated cases the spec agent v2 did not create are one line, named after its
   job, from the product's suite job (`product.json` › `at`; PDR Android: `PDR_Android_SFT`). **SFT only, a section of
   its own (user, 2026-12-03):** the suite shows SFT results alone (no BFT or other jobs) in a 「Core AT suite」 section

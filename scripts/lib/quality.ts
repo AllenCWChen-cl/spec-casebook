@@ -82,8 +82,10 @@ const NOT_A_DEFECT = /^(cancelled|canceled|nab|notreproducible|newfeature|propos
 const AI_TAG = /\[(ai\s?found|ai\s?agent|at\s?found)\]/i;
 // customer service files in its own project (「[CS] PowerDirector for Android」) or, where a product has none, in the
 // version's project with a 「_CS:」 title; QA marks a customer's report it files itself with [CS], a VIP user's with
-// [VIP] or [VVIP], one taken from the forum with [Forum]
-const CS_TITLE = /^\s*_?CS\s*[:：]|\[CS\]/i, VIP_TAG = /\[V{1,2}IP\]/i, FORUM_TAG = /\[(forum|u2u|community)\]/i;
+// [VIP] or [VVIP], one taken from the forum with [Forum]. A tag that carries the ticket's number counts as well (user,
+// 2026-12-18: 「PDR-A 17.0.0 - [AIFound][CS003194680] Auto Captions: …」): anything that opens with 「[CS」 and goes on
+// with no letter ([CS], [CS003194680], [CS-123], [CS 123]; not [CSV] or [CSS]). The VIP tags stay as they were.
+const CS_TITLE = /^\s*_?CS\s*[:：]|\[CS(?![A-Za-z])/i, VIP_TAG = /\[V{1,2}IP\]/i, FORUM_TAG = /\[(forum|u2u|community)\]/i;
 
 export function toQBug(row: any): QBug | null {
   const code = String(row?.BugCode ?? '').toUpperCase(), status = String(row?.Status ?? ''), short = String(row?.ShortDescription ?? ''), sev = Number(row?.EbugSeverity);

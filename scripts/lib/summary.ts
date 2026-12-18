@@ -195,7 +195,13 @@ export function summaryFacts(product: string, platform: string, products: any[] 
       agentic_fail: p.latest?.fail ?? 0,
       failures: tests.filter(t => t.s === 'F').slice(0, 8).map(t => ({ test: `${t.c}::${t.n}`, step: String(t.d ?? '').slice(0, 140), msg: String(t.msg ?? '').split('\n')[0].slice(0, 160), bugs: t.bugs ?? [] })) };
   }).sort((a, b) => a.title.localeCompare(b.title));
-  const su = (pr.at_suites ?? []).find((x: any) => x.platform === platform && x.result), sr = su?.result;
+  // several suites of one job (its Allure suites, each a line of its own) are one suite here: their figures added up
+  const sus = (pr.at_suites ?? []).filter((x: any) => x.platform === platform && x.result);
+  const su = sus.length > 1 ? (() => { const add = (k: string, of = (x: any) => x.result) => sus.reduce((a: number, x: any) => a + (of(x)?.[k] ?? 0), 0), all = (x: any) => x.result.launch_all ?? x.result;
+    return { name: sus.map((x: any) => x.name).join(' + '), result: { ...sus[0].result, total: add('total'), pass: add('pass'), fail: add('fail'), skip: add('skip'), blocked: add('blocked'),
+      launch_all: { total: add('total', all), pass: add('pass', all), fail: add('fail', all), skip: add('skip', all), blocked: add('blocked', all) },
+      folders: Object.assign({}, ...sus.map((x: any) => x.result.folders ?? {})), excluded: sus.flatMap((x: any) => x.result.excluded ?? []) } }; })() : sus[0];
+  const sr = su?.result;
   const suite = sr ? { name: su.name, build: sr.build, build_on: sr.when?.slice(0, 10) ?? '', version: sr.version ?? '', tests: sr.total, pass: sr.pass, fail: sr.fail, skip: sr.skip,
     // `tests`…`skip` are the suite's own tests (the converted tables' folders left out: they are `tables`); `launch` is the
     // whole launch, converted tables included, the 「Total」 ReportPortal shows (user, 2026-12-07)
