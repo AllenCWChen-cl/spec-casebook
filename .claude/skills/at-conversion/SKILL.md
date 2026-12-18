@@ -23,7 +23,7 @@ in their repo's shape. Three things make it more than a rewrite:
   from those, never from a guess (the platform's code reference).
 
 All commands are `node scripts/at.ts <product>/<feature> <command> [--platform android|ios]` (Android when not
-said); files live in `at/<platform>/<feature>/` at the repo root, apart from the library (header of `scripts/at.ts`;
+said); files live in `at/<product>/<platform>/<feature>/` at the repo root, apart from the library (header of `scripts/at.ts`;
 user, 2026-12-04); the `at/…` names below are inside that folder.
 
 ## Platforms and frameworks: which references to read

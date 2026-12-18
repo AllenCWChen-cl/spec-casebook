@@ -199,7 +199,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   `library/<product>/escapes.<platform>.json` (`reason`, `table`, `source`, `fix`, `version`; also
   `scripts/quality.ts … mark`). The store keeps each bug's build and 「Close to build」 since 2026-12-16; a store read
   before shows the fix after its next read, and the notes say so.
-- **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<feature>/` at the repo root
+- **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<product>/<platform>/<feature>/` at the repo root
   (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
   while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
   accepted, and the whole table leaves Agentic runs. On the Regression (AT) tab a converted feature opens its AT
@@ -301,7 +301,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   whose tests sit in the suite is linked to its top-level folder (`regression.ts <feature> android --folder
   <folder>`, or 「Link AT results」), and its row is that folder of the same launch. **Linked by itself (user,
   2026-12-04):** a converted table with no link is linked at the next refresh when its AT code's one tests folder
-  (`at/<platform>/<feature>/code/tests/<folder>`) is a folder of that launch by exactly that name; unlinking keeps it off (`"auto": false`). **The suite row holds only the
+  (`at/<product>/<platform>/<feature>/code/tests/<folder>`) is a folder of that launch by exactly that name; unlinking keeps it off (`"auto": false`). **The suite row holds only the
   cases not created by the spec agent v2 (user, 2026-11-27):** a converted table's linked folder leaves its figures. Folders
   are not spec agent v2 features by name: `ai_video_upscaler` is AI Video Upscaler, not Video Enhance (KP-138).
 - **Settings: this computer and this browser (user, 2026-11-27).** The Settings page keeps this computer's settings

@@ -12,7 +12,7 @@
 // Set it with `node scripts/regression.ts <feature> <platform> --jenkins <job URL> …` or the Dashboard's 「Link job」.
 //
 // Linked by itself (user, 2026-12-04): a converted table with no link whose AT code has one tests folder
-// (at/<platform>/<feature>/code/tests/<folder>, the at-conversion skill's output) is linked at a refresh to the suite folder of
+// (at/<product>/<platform>/<feature>/code/tests/<folder>, the at-conversion skill's output) is linked at a refresh to the suite folder of
 // exactly that name, when the product's suite launch has one; never by a similar name (KP-138). Unlinking writes
 // { "auto": false }, which keeps it unlinked.
 //
@@ -73,7 +73,7 @@ const cleanUrl = (u: string) => { const x = new URL(u.trim()); if (!/^https?:$/.
 export function atLink(feature: string, platform: string): AtSource | undefined {
   const s = readAtSources(feature)[platform]; return s?.folder || s?.jenkins ? s : undefined;
 }
-/** The one tests folder of the table's converted AT code (at/<platform>/<feature>/code/tests/<folder>), or null. */
+/** The one tests folder of the table's converted AT code (at/<product>/<platform>/<feature>/code/tests/<folder>), or null. */
 export function convertedTestsFolder(feature: string, platform: string): string | null {
   const dir = join(atDir(feature, platform), 'code', 'tests');
   try {

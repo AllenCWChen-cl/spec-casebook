@@ -103,7 +103,7 @@ test('local commits and other branches are left alone', () => {
 const folder = join(tmp, 'hub-folder');
 test('the hub folder is a clone whose library/ and at/ git leaves alone', () => {
   git(hub, 'checkout', '-q', 'main'); git(hub, 'reset', '-q', '--hard', 'origin/main');
-  put(work, 'at/android/one/t.py', 'x'); push('scripts/s.ts', '1');
+  put(work, 'at/x/android/one/t.py', 'x'); push('scripts/s.ts', '1');
   git(work, 'pull', '-q');
   assert.ok(setupHubFolder(folder, work).length);
   assert.ok(existsSync(join(folder, 'scripts', 's.ts'))); assert.ok(!existsSync(join(folder, 'library'))); assert.ok(!existsSync(join(folder, 'at')));
@@ -119,7 +119,7 @@ test('a push sends every file, ignored ones too, never deletes and never replace
   const at = (f: string) => join(folder, f);
   assert.equal(readFileSync(at('library/x/one/android/runs/r1/screenshots/a.png'), 'utf8'), 'png');
   assert.equal(readFileSync(at('library/x/one/android/runs/r1/logs/app.log'), 'utf8'), 'log');
-  assert.ok(existsSync(at('at/android/one/t.py'))); assert.ok(!existsSync(at('library/x/build.apk'))); assert.ok(!existsSync(at('library/x/one/android/runs/r1/.session')));
+  assert.ok(existsSync(at('at/x/android/one/t.py'))); assert.ok(!existsSync(at('library/x/build.apk'))); assert.ok(!existsSync(at('library/x/one/android/runs/r1/.session')));
   assert.equal(pushMarks(folder).length, 1);
   // newer on the hub (another computer's later result): kept; older on the hub: replaced; gone here: still there
   writeFileSync(at('library/x/releases.json'), 'newer on hub'); utimesSync(at('library/x/releases.json'), new Date(), new Date(Date.now() + 60_000));

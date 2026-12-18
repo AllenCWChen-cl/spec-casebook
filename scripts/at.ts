@@ -1,7 +1,7 @@
 // Convert a finished spec agent v2 table into automated tests (AT) for the product's AT repo on that platform:
 // the cases of the chosen priorities → a checklist in the AT outline format, ordered as one continuous flow → pytest
 // code whose locators come from what the agentic run recorded (at-conversion skill; user, 2026-12-01).
-// Everything is kept in at/<platform>/<feature>/ at the repo root (atDir, lib/library.ts; user, 2026-12-04):
+// Everything is kept in at/<product>/<platform>/<feature>/ at the repo root (atDir, lib/library.ts; user, 2026-12-04/18):
 //   selection.json   the priorities chosen, the cases they give with their newest result, and the ones no run walked
 //   material.md      per case: the row, what the run saw, and every action the run recorded with its locator (not committed)
 //   flow.json        written by the agent: classes → steps (action, expected result, the cases each step checks), left_out
@@ -54,9 +54,6 @@ const TABLE = tableDir(feature, PLATFORM), AT = atDir(feature, PLATFORM), CODE =
 if (!existsSync(join(TABLE, 'cases.csv'))) fail(`${feature} has no approved ${PNAME} table (${relative(ROOT, TABLE)}/cases.csv). Each platform's table is converted on its own: --platform android | ios.`);
 // the product's AT reference on this platform: what its existing tests already use (scripts/at-reference.ts)
 const REFERENCE = join(LIBRARY, feature.split('/')[0], 'profile', 'at', PLATFORM, 'suite.json');
-// at/<platform>/<feature>/ names no product: refuse a folder another product's feature of the same name already holds
-{ const owner = existsSync(join(AT, 'selection.json')) ? JSON.parse(readFileSync(join(AT, 'selection.json'), 'utf8')).feature : null;
-  if (owner && owner !== feature) fail(`${relative(ROOT, AT)}/ already holds the conversion of ${owner}; two products share the feature name ${feature.split('/').slice(1).join('/')}.`); }
 const rel = (p: string) => relative(ROOT, p);
 // the product's AT test material: the album the AT phones carry; converted tests pick their files only from it (user, 2026-12-04)
 // a platform's own album (at.<platform>[0].material) comes first; the product-wide at.material is the Android phones'

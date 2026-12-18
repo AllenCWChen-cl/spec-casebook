@@ -339,7 +339,7 @@ export function listBoards() {
       title ||= m?.title ?? json(join(draftsDir(id, platform), drafts.at(-1) ?? '', 'spec.json'))?.title ?? '';
       const n = m ? caseCounts(id, platform) : null, plannedFor = planned(id, platform), ran = testedVersion(id, platform);
       return [{ platform, version: m?.version ?? null, cases: n?.cases ?? m?.cases ?? null, mui_cases: n?.mui ?? 0, ran_cases: m ? ranCases(id, platform) : 0, approved_at: m?.approved_at ?? null, drafts, plan: !!(plan.md && plan.draft), runs: runCount(id, platform), last, latest: m ? latestTally(id, platform) : null, ...(m && last?.live ? { running: latestTally(id, platform, last.id) } : {}), waiting: waiting(id, platform, m ? undefined : drafts.at(-1)), app: plannedFor?.version || ran, ran, items: plannedFor?.items ?? [], tested: lastTested(id, platform), at: readRegression(id)[platform] ?? null, ...atOf(id, platform),
-        // a table the at-conversion skill has converted (at/<platform>/<feature>/conversion.json, scripts/at.ts): listed under Regression (AT)
+        // a table the at-conversion skill has converted (at/<product>/<platform>/<feature>/conversion.json, scripts/at.ts): listed under Regression (AT)
         // as waiting to be confirmed until its AT mark is set (user, 2026-12-01)
         conversion: json(join(atDir(id, platform), 'conversion.json')) ?? null,
         bugs: bugCounts(id, platform), mui: m ? muiStatus(id, platform) : null, design: designStatus(id, platform) }];

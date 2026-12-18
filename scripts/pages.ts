@@ -343,7 +343,7 @@ const shareNote = () => lan ? tx('Shared on the network', '已在區域網路分
 // 「All features」 opens the Dashboard on this table's product and platform (user, 2026-12-01: from PDR iOS it went back
 // to the default PDR Android).
 // A converted table's agentic pages link to its AT pages (user, 2026-12-01: 「Agentic results」 on the AT pages led here with
-// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/<platform>/<feature>/conversion.json).
+// no way back). Not a sixth tab: a link out, shown only once the table has a conversion (at/<product>/<platform>/<feature>/conversion.json).
 const atLink = (r: Ref) => existsSync(join(atDir(r.feature, r.platform), 'conversion.json'))
   ? `<span class="cb-sep"></span><a href="/${r.feature}/${r.platform}/at/" title="${esc('The AT pages of this table: checklist, coverage, AT results')}">${tx('AT checklist ↗', 'AT 清單 ↗')}</a>` : '';
 const tabBar = (r: Ref, current: string, version = '', gone = false) => {
@@ -569,7 +569,7 @@ setTimeout(weeklySnapshots, 20_000).unref(); setInterval(weeklySnapshots, 10 * 6
 
 // The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
 // automated results (scripts/at-page.tpl). A page set of its own at /<feature>/<platform>/at/, apart from the agentic
-// Cases / Progress / Results / Coverage / Design; read from the table's at/<platform>/<feature>/ folder on every view, no process of its own.
+// Cases / Progress / Results / Coverage / Design; read from the table's at/<product>/<platform>/<feature>/ folder on every view, no process of its own.
 function atData(ref: Ref, local: boolean) {
   const dir = atDir(ref.feature, ref.platform), j = (f: string) => { try { return JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { return null; } };
   const m = readManifest(ref.feature, ref.platform), reading = atReading(ref.feature, ref.platform);
