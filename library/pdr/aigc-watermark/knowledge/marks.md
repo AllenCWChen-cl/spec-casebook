@@ -24,12 +24,15 @@ include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, �
 
 ## KF-006 Automatic gallery copies follow the switch when they are written
 - kind: fact · platform: android · use: analysis, run · tags: save, gallery, switch
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-13; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-5; AIGC Watermark Android run 2026-11-23-r3-full O-1, O-4; AIGC Watermark Android run 2026-11-26-r4-changed O-2, O-5; refined by AIGC Watermark Android run 2026-12-01-r5-full O-17 (inbox I-046) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-13; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-5; AIGC Watermark Android run 2026-11-23-r3-full O-1, O-4; AIGC Watermark Android run 2026-11-26-r4-changed O-2, O-5; refined by AIGC Watermark Android run 2026-12-01-r5-full O-17 (inbox I-046); AIGC Watermark Android run 2026-12-18-r6-full O-2, TC-049, TC-235, TC-241 (inbox I-361) · verified: 17.0.0 build 2612161 (2026-12-18)
 
 A tool that saves its result by itself (KP-079) labels that copy by the switch state when it writes it: Off gives the
 label (Video Edit by Chat, Talking Avatar, AI Anime Video at task finish, but on 2611301 an editor-started task wrote it only when its result was opened, ~5 min later; Text to
 Image's 「Add to Timeline」 copy), On none (AI Anime Video). The editor clip from 「Add to Timeline」 or Image to Video's
 「Full Editor」 is a separate, unlabelled file: the export adds the label. Set the switch before the task finishes.
+On 2612161 editor-started AI Anime Video tasks wrote their copy at task finish (app on the task list), not at first
+open; and Text to Image's 「Add to Timeline」 wrote a labelled copy (switch Off) even for a result already saved with the
+download icon (2611301: no copy then).
 
 ## KF-011 AI Music Generator gets no AIGC dialog and no spoken AI clip
 - kind: decision · platform: both · use: analysis, run, ebug · tags: ai-music, dialog, audio
@@ -59,6 +62,7 @@ directly) until `pm clear` resets it. Rows that need the dialog run before the t
 ## KF-014 The switch reads On after a reset on a Play account holding Pro
 - kind: fact · platform: android · use: analysis, run, ebug · tags: switch, reset, tier, sign-in
 - source: AIGC Watermark Android run 2026-12-01-r5-full O-34, TC-008 (inbox I-053); same in R1 and R3 · verified: 16.9.0 build 2611301 (2026-12-02)
+- status: superseded by KF-028
 
 After `pm clear`, with the Play Pro subscription recognised before sign-in, 「Remove AIGC Watermark」 reads On both
 signed out and after signing in (Q-1, DRA262611P0227 still reproduces). Set the switch explicitly after every reset.
@@ -121,7 +125,7 @@ frames at 1.9 s and 2.1 s (the label is on the first, gone on the second), as `t
 ## KF-025 RD's TR note: iOS 16.8.6 adds the AI badge, the switch and C2PA signing
 - kind: fact · platform: ios · use: analysis · tags: label, switch, c2pa, scope, release
 - source: RD note on TR261208-0048, read 2026-12-09 (inbox I-068; REQ-024 had assumed 17.0.0 metadata only)
-- status: disputed: Remus, 2026-12-10, says the switch should have no UI (KF-026); which of the RD note's parts ship in 16.8.6 is for the user / PM
+- status: superseded by KF-030
 
 The TR's RD note lists for iOS 16.8.6: an optional AI badge on supported saves and exports (test: toggle 「Remove AIGC
 Watermark」, check saved photos and videos, previews stay badge-free) and C2PA signing of eligible Photos saves and
@@ -134,3 +138,27 @@ timeline exports (verify with the badge off and after editing an AI clip; the sh
 For 16.8.6 (roadmap 「Add AIGC (C2PA) for GenAI features」) there should be no UI to switch the AIGC watermark: the
 「Remove AIGC Watermark」 row in Menu › Settings on 190051 (KF-016) is a bug (Remus: 「不應該有UI可以切換，那是bug」).
 Whether the AI label on saves is also out of 16.8.6 was not said. iOS only.
+
+## KF-028 The switch reads On after any reset, with or without Pro
+- kind: fact · platform: android · use: analysis, run, ebug · tags: switch, reset, tier, sign-in
+- source: AIGC Watermark Android run 2026-12-18-r6-full O-17, TC-008 (inbox I-368); KF-014 (2611301, Pro held) · verified: 17.0.0 build 2612161 (2026-12-18)
+
+After `pm clear`, 「Remove AIGC Watermark」 reads On both signed out and after Google sign-in, whether the Play Pro
+subscription is recognised (KF-014, 2611301) or has lapsed and the app is Free (2612161). The On default after a reset
+does not depend on Pro (Q-1, DRA262611P0227 still reproduces). Set the switch explicitly after every reset.
+
+## KF-029 iOS 16.9.0 from 190130: no switch row and no AI label on saves
+- kind: fact · platform: ios · use: analysis, run, ebug · tags: switch, settings, label, release
+- source: TR261214-0095 verify 2026-12-15, DRI261900P0008 (runs/2026-12-15-tr261214-0095-verify, inbox I-246) · verified: 16.9.0 build 190130 (2026-12-15)
+
+Menu › Settings lists only Preferences and User Sign in (no `settingsAIGCWatermarkCell`; 190090 still had the row,
+KF-016). A switch stored Off by 190090 no longer labels saves: the same Text to Image result saved on 190130 has no
+label and still one CyberLink C2PA manifest. Storing it on an older build: KP-291.
+
+## KF-030 iOS ships C2PA metadata only; the AI label is gated off
+- kind: decision · platform: ios · use: analysis, run, ebug · tags: label, switch, c2pa, scope, release
+- source: RD resolve note on DRI261900P0008 (fixed in 16.9.0.190130), read 2026-12-15 (inbox I-247); REQ-034; KF-025 (TR261208-0048 note)
+
+16.8.6 ships C2PA metadata only and the AI label comes in a later version: the build gates it off
+(`AIGCWatermarkSetting.isBadgeEnabled = false`), so 16.9.0 saves and exports carry no visible label and a missing label
+is not a bug; the visible-watermark rows are Blocked (REQ-024, REQ-034). KF-026 (no switch UI) agrees. iOS only.

@@ -1,21 +1,21 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-17T07:32:50.180Z",
+  "written_at": "2026-12-21T04:37:26.641Z",
   "by": "Claude",
-  "fingerprint": "2e532743fce905a6",
+  "fingerprint": "31b950728c0c371c",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "android",
-    "today": "2026-12-17",
+    "today": "2026-12-21",
     "versions": [
       {
         "version": "20.19.7",
         "gm": "2026-12-23",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 6,
+        "days_to_gm": 2,
         "uncovered_items": [
           "Log events: Uma setting adjustment for Mixpanel sunset project"
         ],
@@ -26,7 +26,7 @@
         "gm": "2027-01-13",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 27,
+        "days_to_gm": 23,
         "uncovered_items": [
           "AI Edit Agent (Edit by Chat) Phase 3: guide users to native feature room",
           "Foldable Phone Support: Phase 1 (Google Play Requirement)",
@@ -114,7 +114,7 @@
         "gm": "2027-03-17",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 90,
+        "days_to_gm": 86,
         "uncovered_items": [
           "Makeup: Engine upgrade & content refinement",
           "AI Removal: Add Passerby segmentation",
@@ -433,7 +433,51 @@
           "failures": []
         }
       ],
-      "suite": null,
+      "suite": {
+        "name": "GenAI SFT suite + Editor SFT suite",
+        "build": 437,
+        "build_on": "2026-12-08",
+        "version": "20.19.5",
+        "tests": 3509,
+        "pass": 2040,
+        "fail": 1319,
+        "skip": 34,
+        "launch": {
+          "name": "",
+          "tests": 3509,
+          "pass": 2040,
+          "fail": 1319,
+          "blocked": 116,
+          "skip": 34
+        },
+        "worst": [
+          {
+            "folder": "05_07_02",
+            "fail": 184,
+            "tests": 248
+          },
+          {
+            "folder": "05_01_04",
+            "fail": 110,
+            "tests": 196
+          },
+          {
+            "folder": "06_01_01",
+            "fail": 106,
+            "tests": 141
+          },
+          {
+            "folder": "05_08_02",
+            "fail": 97,
+            "tests": 112
+          },
+          {
+            "folder": "05_08_01",
+            "fail": 74,
+            "tests": 105
+          }
+        ]
+      },
       "candidates": []
     }
   },
@@ -471,14 +515,13 @@
               "zh": "把 RD 的說明當成 spec 交給 agent，整理成 Uma 設定調整的簡短檢查清單。"
             },
             "why": {
-              "en": "It waits on RD's answer. With the GM on 12-23 a short check list fits; a full table would not be ready in time.",
-              "zh": "要等 RD 的說明。GM 在 12-23，簡短的檢查清單來得及，完整的測試表來不及。"
+              "en": "It waits on RD's answer and is already late. With the GM on 12-23 a short check list fits; a full table would not be ready in time.",
+              "zh": "要等 RD 的說明，而且已經落後。GM 在 12-23，簡短的檢查清單來得及，完整的測試表來不及。"
             },
             "who": "QA",
             "owner": "QA",
             "gm": true,
-            "when": "plan",
-            "by": "2026-12-18"
+            "when": "now"
           },
           {
             "do": {
@@ -647,8 +690,8 @@
   },
   "at": {
     "headline": {
-      "en": "Ten PhotoDirector Android tables were converted to AT on 12-17, covering their P1 cases only. All ten wait to be confirmed, and none has run on a phone or been handed to the AT repo. Most urgent is Xmas & NY Sale, whose tests only work on the sale's own dates. Ten tests in three other tables still have no code.",
-      "zh": "PhotoDirector Android 有十張測試表在 12-17 轉成 AT，只包含 P1 案例。十張都還在等人確認，尚未在手機上執行，也還沒交到 AT repo。最急的是 Xmas & NY Sale，它的測試只能在特賣期間的指定日期執行。另外三張表共有十個測試還沒有程式碼。"
+      "en": "The product's own AT suite ran build #437 on 12-08 (20.19.5): 1319 of its 3509 tests failed, and five folders alone hold 571 of those failures; Willy looks after these results. Ten tables converted on 12-17 (P1 cases only) still wait to be confirmed, and the Xmas & NY Sale tests only work on the sale's own dates, so they come first.",
+      "zh": "產品本身的 AT 套件在 12-08 跑了 build #437（20.19.5）：3509 個測試中有 1319 個失敗，其中光是五個資料夾就佔了 571 個；這些結果由 Willy 負責。12-17 轉換的十張表（只含 P1 案例）仍在等人確認；Xmas & NY Sale 的測試只能在特賣期間的指定日期執行，所以要最先處理。"
     },
     "next": [
       {
@@ -681,6 +724,19 @@
         "by": "2026-12-24",
         "feature": "phd/xmas-ny-sale",
         "link": "at"
+      },
+      {
+        "do": {
+          "en": "Find why the five worst folders of the AT suite failed on build #437 (05_07_02, 05_01_04, 06_01_01, 05_08_02, 05_08_01) and sort the failures by cause.",
+          "zh": "找出 AT 套件在 build #437 失敗最多的五個資料夾（05_07_02、05_01_04、06_01_01、05_08_02、05_08_01）的失敗原因，並依原因分類。"
+        },
+        "why": {
+          "en": "These five folders fail on most of their tests (571 of 802), which usually means one shared cause such as a screen that did not open or a missing test file rather than many product bugs; until it is fixed the suite hides real regressions.",
+          "zh": "這五個資料夾大部分測試都失敗（802 個中有 571 個），通常代表是同一個共同原因，例如畫面沒打開或測試檔缺少，而不是很多產品 bug；修好之前，套件會掩蓋真正的回歸問題。"
+        },
+        "who": "QA",
+        "owner": "Willy",
+        "when": "now"
       },
       {
         "do": {

@@ -42,7 +42,7 @@ Check project lists after AI results and empty projects.
 
 ## KP-075 The full-screen hint covers the first Play of each project
 - kind: quirk · platform: android · use: run · tags: editor, preview, hint
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-26; AIGC Watermark Android run 2026-11-23-r2-changed TC-060; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-088 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-26; AIGC Watermark Android run 2026-11-23-r2-changed TC-060; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-088; AIGC Watermark Android run 2026-12-18-r7-full O-8 · verified: 17.0.0 build 2612161 (2026-12-19)
 
 Every time a project opens, its first Play shows 「Double tap on preview to watch your video at full screen.」 while
 playback runs behind it. Close it with X (「Don't show again」 left unticked), seek to 0:00 and play again before

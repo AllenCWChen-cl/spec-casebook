@@ -43,7 +43,7 @@ Changer, Voice-Over.
 
 ## KP-183 「Reel Creator」 is the new name of Cinematic Reel Creator
 - kind: term · platform: both · use: analysis, run, ebug · tags: reel-creator, cinematic-reel, naming, entry-point, toolbar
-- source: Design 「Reel Creator_26.11（交付板 v4）」 for PDRA-700/701 and the toolbar sheet tab 「2026/11 Auto Reframe」, read in the Reel Creator AI Transition analysis 2026-12-04 (inbox I-057); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 – TC-097 (inbox I-061); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (CMS tile still old, fallback tile new: KP-190) · verified: 17.0.0 build 2612041 (2026-12-04)
+- source: Design 「Reel Creator_26.11（交付板 v4）」 for PDRA-700/701 and the toolbar sheet tab 「2026/11 Auto Reframe」, read in the Reel Creator AI Transition analysis 2026-12-04 (inbox I-057); Reel Creator Opus Android run 2026-12-04-r1-full TC-001, TC-086 – TC-097 (inbox I-061); Reel Creator AI Transition Android run 2026-12-04-r1-full O-1 (CMS tile still old, fallback tile new: KP-190); AIGC Watermark Android run 2026-12-18-r6-full R6-j, TC-196, TC-198, TC-204, TC-210 (editor AI Magic, Photo and PIP Photo toolbars read 「Reel Creator」; inbox I-357) · verified: 17.0.0 build 2612161 (2026-12-18)
 
 The Design renames the tool 「Reel Creator」 (Launcher shortcut, AI Magic card, top bar); the toolbar sheet still writes
 「Cinematic Reel Creator」 under Global › AI Magic and Photo / PIP Photo › Effects, so look it up there by the old name.

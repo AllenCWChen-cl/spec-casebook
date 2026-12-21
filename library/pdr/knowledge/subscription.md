@@ -144,6 +144,8 @@ The 「PowerDirector Pro」 paywall's footer gives each link a third of the widt
 breaks mid-word (JPN 「プライバシー ポリシー」, DEU 「Nutzungsbedingung / en」, RUS, THA, NOR; short CHT / CHS / HEB / SVE / DAN
 links fit). Its badge and tile strings are translated word for word: '59% OFF' becomes a switch's Off (NLD UIT, ESM
 DESACTIVADO, ARA إيقاف, VIT TẮT, TRK KAPALI, NOR AV). Walk it on Free below a tool's price (KF-005).
+The yearly plan's badge is `summer_discount_off` (upper-cased) or `premiumIAPDlg_price_difference`, not `abc_capital_off`
+(TRK KAPAT); both strings changed in 2612151 (APK pre-check TR261215-0049, 2026-12-16, inbox I-292).
 
 ## KP-243 Paywall eBugs name the feature 「IAP page」
 - kind: rule · platform: android · use: ebug · tags: ebug, paywall, iap, short-description · authority: team

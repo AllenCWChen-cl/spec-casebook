@@ -97,7 +97,7 @@ Ruled by design (NAB): KF-027.
 
 ## KF-027 iOS AI Music songs are not signed by the app, by design
 - kind: decision · platform: ios · use: analysis, run, ebug · tags: c2pa, ai-music, audio, provider
-- source: eCL DRI261900P0004 comments, read at the R3 wrap-up 2026-12-18 (RD Sean Kao 2026-12-10; closed NAB 2026-12-11; inbox I-354); AIGC Watermark iOS run 2026-12-17-r3-full TC-117, TC-118 · verified: 16.9.0 build 190163 (2026-12-18)
+- source: eCL DRI261900P0004 comments, read at the R3 wrap-up 2026-12-18 (RD Sean Kao 2026-12-10; closed NAB 2026-12-11; inbox I-354); AIGC Watermark iOS run 2026-12-17-r3-full TC-117, TC-118; AIGC Watermark iOS run 2026-12-18-r4-full O-6, TC-117, TC-118 (4 songs, Google manifest only) · verified: 16.9.0 build 190163 (2026-12-21)
 
 DRI261900P0004 (R2 ISS-AWA-35: songs carry Google's manifest, not CyberLink's) is NAB: a song downloaded from AI Music
 Generator is by design not signed by the app; it goes through the app's C2PA signing only when put on the timeline and

@@ -1,23 +1,26 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-17T07:31:43.226Z",
+  "written_at": "2026-12-18T23:51:07.641Z",
   "by": "Claude",
-  "fingerprint": "ea5475ae863291a4",
+  "fingerprint": "29157f7468edbe4e",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "android",
-    "today": "2026-12-17",
+    "today": "2026-12-19",
     "versions": [
       {
-        "version": "17.0.1",
+        "version": "17.0.5",
         "gm": "2026-12-30",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 13,
+        "days_to_gm": 11,
         "uncovered_items": [
-          "Switch data integration from Mixpanel to UMA"
+          "Switch data integration from Mixpanel to UMA",
+          "Mariana Project: Lower Media Picker memory use when switching tabs",
+          "Mariana Project: Safe, reliable GIF decoding in the engine",
+          "Mariana Project: Reliable timeline thumbnails while scrolling and zooming"
         ],
         "tables": []
       }
@@ -49,7 +52,7 @@
             "left_out": 5,
             "not_ready": 4
           },
-          "agentic_fail": 42,
+          "agentic_fail": 45,
           "failures": [
             {
               "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_010",
@@ -404,15 +407,15 @@
   ],
   "agentic": {
     "headline": {
-      "en": "One thing blocks the 17.0.1 GM on 12-30: nobody has decided how to test the switch of usage data from Mixpanel to UMA, its only roadmap item. QA decides.",
-      "zh": "17.0.1 在 12-30 GM 前有 1 件事要先處理：唯一的路線圖項目是把使用數據從 Mixpanel 改到 UMA，目前還沒決定怎麼測，由 QA 決定。"
+      "en": "Four things block the 17.0.5 GM on 12-30: none of its four roadmap items (the switch of usage data from Mixpanel to UMA and three Mariana Project stability fixes) has a test table or a decided way to test it. QA decides.",
+      "zh": "17.0.5 在 12-30 GM 前有 4 件事要先處理：路線圖上的四個項目（使用數據從 Mixpanel 改到 UMA，以及三項 Mariana Project 穩定性修正）都還沒有測試表格，也還沒決定怎麼測，由 QA 決定。"
     },
     "versions": [
       {
-        "version": "17.0.1",
+        "version": "17.0.5",
         "status": {
-          "en": "17.0.1 has one roadmap item and no test table yet, so nothing has been tested here. The 12-17 check of six fixes on the 17.0.0 build of 12-16 confirmed five; one failed: Video Enhance still charges one credit too many for some clips on one test phone (DRA262611P0076). The roadmap does not list it for 17.0.1. Two Reel Creator template names still have the wrong capitals in Russian, Danish and Norwegian; they come from the CMS, so they are now a separate ticket for PM, waiting for review (DRA262612P0237).",
-          "zh": "17.0.1 只有一個路線圖項目，還沒有測試表格，所以這裡尚無測試紀錄。12-17 在 17.0.0 的 12-16 build 上驗證六項修正，五項通過、一項未通過：Video Enhance 在一支測試手機上，部分影片仍多收 1 點（DRA262611P0076），路線圖沒有把它列入 17.0.1。Reel Creator 有兩個範本名稱在俄文、丹麥文與挪威文的大小寫仍不正確；名稱來自 CMS，已另開 PM 單，目前等待審閱（DRA262612P0237）。"
+          "en": "17.0.5 has four roadmap items and no test table yet, so nothing has been tested for it: the switch of usage data from Mixpanel to UMA, and three Mariana Project fixes (Media Picker memory when switching tabs, safe GIF decoding in the engine, and timeline thumbnails while scrolling and zooming). Separately, the second AIGC Watermark regression run on the 17.0.0 build of 12-16 finished on 12-19: 257 passed, 50 failed and 26 blocked, nearly the same as the run before. Most blocks are the music watermark dialog that never opens (a known bug RD will not fix) and test data the phone lacks (no Instagram, AI models not offered on this build). Seven bug drafts wait for review, one of them new.",
+          "zh": "17.0.5 有四個路線圖項目，還沒有任何測試表格，所以尚未測試：使用數據從 Mixpanel 改到 UMA，以及三項 Mariana Project 修正（切換分頁時 Media Picker 的記憶體用量、引擎安全解碼 GIF、捲動與縮放時間軸時的縮圖）。另外，AIGC Watermark 在 12-16 的 17.0.0 build 上的第二次回歸測試已於 12-19 完成：257 通過、50 失敗、26 受阻，與前一次幾乎相同。受阻多半是音樂的浮水印對話框一直不會出現（RD 已決定不修的已知 bug），以及手機缺少測試條件（沒有安裝 Instagram、這個 build 沒有提供部分 AI 模型）。共有七張 eBug 草稿等待審閱，其中一張是新的。"
         },
         "next": [
           {
@@ -421,13 +424,43 @@
               "zh": "決定使用數據從 Mixpanel 改到 UMA 這個項目要建立測試表格，還是以手動測試"
             },
             "why": {
-              "en": "It is the only item on the 17.0.1 roadmap and no table covers it, so nothing here would show it was tested before the GM. A table needs its spec from PM.",
-              "zh": "這是 17.0.1 路線圖上唯一的項目，卻沒有表格涵蓋，GM 前不會有紀錄能證明它測過。若要建表，需要 PM 提供 spec。"
+              "en": "No table covers it, so nothing would show it was tested before the 12-30 GM. A table needs its spec from PM.",
+              "zh": "目前沒有表格涵蓋，12-30 GM 前不會有紀錄能證明它測過。若要建表，需要 PM 提供 spec。"
             },
             "who": "QA",
             "owner": "QA",
             "gm": true,
             "when": "now"
+          },
+          {
+            "do": {
+              "en": "Decide how to test the three Mariana Project fixes: Media Picker memory, GIF decoding and timeline thumbnails",
+              "zh": "決定三項 Mariana Project 修正（Media Picker 記憶體、GIF 解碼、時間軸縮圖）要怎麼測"
+            },
+            "why": {
+              "en": "They are on the 17.0.5 roadmap with no table. They are stability fixes, so a short hand-test checklist may be enough; ask RD what changed and where it could break.",
+              "zh": "這三項列在 17.0.5 路線圖上卻沒有表格。它們屬於穩定性修正，簡短的手動檢查清單可能就夠；請向 RD 確認改了什麼、可能影響哪些地方。"
+            },
+            "who": "QA",
+            "owner": "QA",
+            "gm": true,
+            "when": "now"
+          },
+          {
+            "do": {
+              "en": "Review the seven AIGC Watermark bug drafts from the 17.0.0 regression runs and file the ones that hold",
+              "zh": "審閱 AIGC Watermark 在 17.0.0 回歸測試產生的七張 eBug 草稿，並提交確認成立的項目"
+            },
+            "why": {
+              "en": "The one new draft: Talking Avatar opened from an audio clip shows an empty Voice Changer sheet with no loading sign. The others were seen before, such as songs and Voice Changer files without content credentials. All are minor (S3 or S4), so they do not hold the GM.",
+              "zh": "新的一張：從音訊片段開啟 Talking Avatar 時，Voice Changer 面板是空的，也沒有載入提示。其他幾張先前就出現過，例如歌曲與 Voice Changer 檔案沒有內容憑證。全部屬輕微等級（S3 或 S4），不會擋 GM。"
+            },
+            "who": "QA",
+            "owner": "Ethan",
+            "gm": false,
+            "when": "now",
+            "feature": "pdr/aigc-watermark",
+            "link": "results"
           }
         ]
       }

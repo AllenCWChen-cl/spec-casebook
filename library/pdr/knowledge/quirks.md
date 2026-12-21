@@ -64,12 +64,14 @@ label burned in. When a row needs a non-AI clip, pick a named fixture (`fixtures
 
 ## KP-134 device-android label matches that hit the wrong control
 - kind: quirk · platform: android · use: run · tags: tools, appium, editor, labels
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079 · verified: 16.9.0 build 2611301 (2026-12-02); 17.0.0 build 2612101 (2026-12-15)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359) · verified: 17.0.0 build 2612161 (2026-12-18)
 
 In the editor `lbl Audio` can hit `[AID]TimeLine_Audio` instead of the Global toolbar's Audio (tap by bounds, ~310,2400
 on the Sony); `lbl Male` matches Female; `lbl Replace` on 「Generate Another Voice?」 hits the tick label (tap
-action1Button); wrapped toolbar labels (「Text to Image」) do not match: tap by position. A preview Play with a clip
-selected plays only to that clip's end. On a Pro account `lbl Pro` for the bottom tab (Mine's place) matches other
+action1Button); wrapped toolbar labels (「Text to Image」) do not match: tap by position (Global › AI Magic › Text to Image icon ~740,1700 on
+the A55). A preview Play with a clip
+selected plays only to that clip's end, and on 2612161 starts at that clip's start, not at the playhead: tap an empty
+part of the timeline first to judge the preview from 00:00. On a Pro account `lbl Pro` for the bottom tab (Mine's place) matches other
 elements: tap the tab by position. Also: `lbl Pro` / `lbl Project` match 「New Project」 on the Launcher (tap the tabs by position); `clear editText` can
 close the text editor and send the next `type` to the editor (use `setval`); `waitfor "Saved to Gallery"` can answer
 at once on Produce; `id iv_home` on a My Artwork result page reported a click and stayed.
@@ -184,11 +186,13 @@ leaving the editor.
 
 ## KP-215 AI Music Generator's Vocal Gender ⓘ lies under 「Generate Song」 on iOS
 - kind: quirk · platform: ios · use: analysis, run · tags: ai-music, layout, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-32, TC-310 (inbox I-157) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-32, TC-310 (inbox I-157); AIGC Watermark iOS run 2026-12-18-r4-full O-21, TC-310, TC-316, TC-322 (inbox I-381) · verified: 16.9.0 build 190163 (2026-12-21)
 
 With Vocal On and the form not scrolled, the fixed 「Generate Song」 button half covers the Vocal Gender ⓘ, so a tap on
 the ⓘ starts a generation and takes credits: scroll the form up first. The description keyboard closes only when the
 form is dragged downward (not by hidekb or a tap on the title).
+That drag works only when the form can scroll: with Vocal Off the short form does not, so turn Vocal On, drag the
+form down, then Vocal Off again (16.9.0).
 
 ## KP-221 The QA iPhone's keyboard is Chinese (zh-Hant pinyin)
 - kind: quirk · platform: ios · use: run · tags: keyboard, automation, text
@@ -197,6 +201,15 @@ form is dragged downward (not by hidekb or a tap on the title).
 On QADM_iPhone_17_Air `device.ts type` turns English words into Chinese characters; use `setval <id> "<text>"` and
 tap 完成 / Done. A tap on a settings bar or header while the keyboard is up can type a stray candidate into the field:
 clear it, set the text, then close the keyboard with a tap on the header before opening settings.
+
+## KP-298 iOS Text to Image's prompt keyboard does not close
+- kind: quirk · platform: ios · use: run · tags: keyboard, automation, text-to-image
+- source: AIGC Watermark iOS run 2026-12-18-r4-full O-1, O-13, TC-116, TC-245 (inbox I-382) · verified: 16.9.0 build 190163 (2026-12-21)
+
+After `setval` on the prompt the keyboard (no Done; return adds a newline) stays up: `device.ts hidekb` prints
+「keyboard hidden」 without closing it, taps on labels do nothing, and the first tap on 「Generate Image」 may only
+refocus the prompt (no generation, no charge). Open history and come back with ‹ (prompt kept); a tap on the empty
+page area (200,560 on the iPhone Air) worked once. Check a charge or task before assuming Generate ran.
 
 ## KP-222 iOS editor toolbar cells carry several tools' names
 - kind: quirk · platform: ios · use: run · tags: editor, toolbar, automation
@@ -208,11 +221,39 @@ with `--on <label>`.
 
 ## KP-223 iOS sheets, lists and the timeline under device.ts
 - kind: quirk · platform: ios · use: run · tags: automation, scroll, timeline
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-7, R2-g, R2-h (inbox I-095, I-163) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-7, R2-g, R2-h (inbox I-095, I-163); AIGC Watermark iOS run 2026-12-18-r4-full O-3, TC-089 (inbox I-383) · verified: 16.9.0 build 190163 (2026-12-21)
 
 The Image to Video model sheet closes when a drag starts near its top or under `scrollto` (that once picked the wrong
 model): scroll it with short drags from y≈450 to 750. `scrollto` misses Project tab rows: page with `drag 210 750 …`.
 On the timeline a drag under ~16 pt does not move the playhead, ~15 pt of each drag is lost, ~21.5 pt per second.
+On 16.9.0 `scrollto` again swiped the model sheet closed. `scrollto` for an old item in Add Media Recents (~1,800
+newer items) ran past 120 s: reach a non-AI clip by an album or Search instead.
+
+## KP-299 iOS `lbl` can press a same-label text or a dismissed dialog's element
+- kind: quirk · platform: ios · use: run · tags: automation, device.ts, dialogs
+- source: AIGC Watermark iOS run 2026-12-18-r4-full O-7, O-10, TC-154, TC-160 (inbox I-383) · verified: 16.9.0 build 190163 (2026-12-21)
+
+`device.ts lbl Continue` on AI Anime Video's 「You bought 10 seconds, but are only using 8…」 sheet and `lbl Leave` on
+「Leave this page?」 printed success but pressed another element of that label (a StaticText, or the dismissed
+「Unfinished Task」 dialog's Continue); nothing happened. Tap the button's position, or use `--on <label>`, and check
+the screen changed. Toolbar cells: KP-222.
+
+## KP-300 iOS `device.ts hold` takes seconds, and a hold can hang WDA
+- kind: quirk · platform: ios · use: run · tags: automation, device.ts, wda, gestures
+- source: AIGC Watermark iOS run 2026-12-18-r4-full O-15, O-18, TC-259, TC-299 (inbox I-383) · verified: 16.9.0 build 190163 (2026-12-21)
+
+`hold x y <n>` holds for n seconds, not ms: `hold 388 510 2000` ran a 2000 s touchAndHold and kept WDA busy ~33 min
+(stopping the command does not end it). A hold on the AI Style Transfer compare button
+(`rendererViewController.UIButton.compareBtn`) once never returned, and the restart after it ended in a WDA BLOCKER
+(xcodebuild code 65, KP-294). Android counterpart: KP-101.
+
+## KP-301 A sideways drag on the iOS editor's text toolbar can move the title
+- kind: quirk · platform: ios · use: run · tags: automation, editor, title, toolbar
+- source: AIGC Watermark iOS run 2026-12-18-r4-full O-17, TC-277, TC-280 (inbox I-383) · verified: 16.9.0 build 190163 (2026-12-21)
+
+With a title selected, `device.ts drag 380,820 → 60,820` on the text clip toolbar moved the title below the frame: the
+preview and export then showed no title. Not seen by hand. With a text selected use a short, slow toolbar swipe, or
+`scrollto` and tap the item.
 
 ## KP-224 Tips and slow taps in the iOS editor
 - kind: quirk · platform: ios · use: run · tags: editor, tips, automation
@@ -251,12 +292,27 @@ pulled: copy the song from the app container (`Library/Application Support/AIMus
 ## KP-226 WDA on the QA iPhone hangs on a free personal team's trust
 - kind: quirk · platform: ios · use: run · tags: wda, appium, automation, signing
 - source: agent, AIGC Watermark iOS run 2026-12-09-r2-full, Mac unified log, WDA xcresult and DerivedData embedded.mobileprovision 2026-12-10 (inbox I-143, I-146)
+- status: superseded by KP-294
 
 WDA (com.qawork200, team LR55RBG94F) is signed by the free personal team 「qa qa」: its profile lasts 7 days (the
 current one ends 2026-12-11 11:33) and WDA is that team's only app on QADM_iPhone_17_Air. `device.ts restart` re-signs
 and reinstalls WDA at each segment start; after a failed launch the XCUITest driver 10.8.0 uninstalls WDA itself, which
 drops the phone's trust (「Developer App Certificate is not trusted」, 2026-12-09 18:54). A person then re-trusts it in
 Settings › General › VPN & Device Management with the passcode.
+
+## KP-294 WDA on the QA iPhone loses its trust when its signing certificate is revoked
+- kind: quirk · platform: ios · use: run · tags: wda, appium, automation, signing
+- source: agent, Appium log, keychain and DerivedData profiles 2026-12-18 (inbox I-356); KP-226 (2026-12-10); `scripts/device.ts` › WDA build (2026-12-18); orchestrator, AIGC Watermark iOS run 2026-12-18-r4-full, Appium log 2026-12-19 02:12 (inbox I-378); `scripts/lib/wda-build.ts` › trust anchor (2026-12-21)
+
+The shared QA Apple ID's free team (LR55RBG94F) has had its Apple Development certificate revoked 7 times since
+2026-07: another Mac signing in to Xcode with that ID makes a new one. A WDA signed with a revoked certificate fails to
+install (MIInstallerErrorDomain 13, 0xe8008018 「identity … no longer valid」); the XCUITest driver 10.8 then uninstalls
+the WDA on the phone, that developer's last app, so the phone drops its trust and a person re-trusts it in Settings ›
+General › VPN & Device Management. A free team's profile also lasts only 7 days. Since 2026-12-18 `device.ts` picks a
+WDA build whose certificate and profile are valid (or `SPEC_AGENT_V2_WDA_DERIVED`) and refuses an uninstallable one
+before Appium; a WDA built with a separate personal team (DerivedData/WebDriverAgent-spec-agent-v2-ethan) avoids it.
+Since 2026-12-21 `device.ts` also installs a second app of the WDA build's team (`<team prefix>.TrustAnchor`, e.g.
+com.ethanhsu7J4.TrustAnchor, never launched), so the trust stays when the driver uninstalls WDA: never uninstall it.
 
 ## KP-230 System permission dialogs: tap by position, read in the phone's language
 - kind: quirk · platform: android · use: run · tags: permission, automation, device-android, locale
@@ -272,10 +328,12 @@ then one system prompt 「Allow PowerDirector to access photos and media on your
 
 ## KP-235 `launch --lang` sets a per-app language on the A55
 - kind: quirk · platform: android · use: run · tags: mui, locale, device-android, automation
-- source: Reel Creator AI Transition Android run 2026-12-10-mui MUI-CHT-KOR (SM-A5560, Android 17; inbox I-174) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: Reel Creator AI Transition Android run 2026-12-10-mui MUI-CHT-KOR (SM-A5560, Android 17; inbox I-174); AIGC Watermark Android run 2026-12-18-r6-full R6-l (inbox I-363); AIGC Watermark Android run 2026-12-18-r7-full O-1, O-17, O-20 (inbox I-376) · verified: 17.0.0 build 2612161 (2026-12-19)
 
 On the SM-A5560 `launch --lang <tag>` sets PowerDirector's per-app language, while `device-android.ts locale status`
 keeps printing the phone's system locale (zh-Hant-TW). Confirm the language on screen, not from the status line.
+A plain `device-android.ts launch` (no `--lang`) brings the app up in the system locale zh-Hant; runs in English
+relaunch with `launch --lang en`.
 
 ## KP-249 Driving iOS Control Center fast
 - kind: howto · platform: ios · use: run · tags: control-center, wifi, network, automation, device
@@ -303,11 +361,13 @@ During KP-270 (2026-12-16 afternoon only) the source held a wrong character, not
 
 ## KP-265 Android screen recordings hold only changed frames
 - kind: quirk · platform: android · use: run · tags: recording, screenrecord, timing, ffmpeg
-- source: TR261211-0046 verify S1, A53 (inbox I-228) · verified: 17.0.0 build 2612111 (2026-12-14)
+- source: TR261211-0046 verify S1, A53 (inbox I-228); AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073 (inbox I-351) · verified: 17.0.0 build 2612161 (2026-12-18)
 
 `device-android.ts record` (screenrecord) writes a frame only when the screen changes, and a recording can end at the
 last change, before `record stop`. For real frame times use ffmpeg `-fps_mode passthrough` with showinfo or ffprobe pts
 (15–35 ms apart during a transition), never a fixed frame rate.
+A recording of the editor started less than ~2 s before Play can miss the first seconds: start it, wait 2 s, then Play
+(2612161, A55).
 
 ## KP-270 Stage's Reel Creator row titles showed a wrong character instead of the emoji on 2026-12-16
 - kind: quirk · platform: android · use: run, ebug · tags: reel-creator, home, emoji, cms, stage
@@ -340,3 +400,11 @@ dB going to -inf (`dumpsys media.audio_flinger`), as the R4 run's `tools/track-v
 - source: Reel Creator Opus Android run 2026-12-15-r4-full R4-d TC-069 (inbox I-287) · verified: 17.0.0 build 2612101 (2026-12-15)
 
 On the Sony XQ-BT52 a `fingerdrag` does not swipe PowerDirector away in the recent-apps switcher; an Appium drag does.
+
+## KP-291 An older TestFlight build installs over a newer one without an uninstall
+- kind: howto · platform: ios · use: run · tags: testflight, install, settings, automation
+- source: TR261214-0095 verify 2026-12-15 (190090 over 190130 and back, inbox I-246)
+
+TestFlight › PowerDirector › Previous Builds installs an earlier build of the same version over a newer one with no
+uninstall, app data kept. This is how a setting only an older build shows (KF-029) can be stored before the newer
+build is installed back over it.

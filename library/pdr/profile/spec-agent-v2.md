@@ -79,7 +79,8 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
 - **Use the wait is on (user, 2026-12-18, REQ-037; run step 9).** A segment runs its `phases.json` ›
   `while_waiting` rows (entry-opening and source rows of the next entries) during a generation, then goes back to
   the result. Each AI tool keeps its tasks in its own task list (AI Magic › My Artwork › <tool>, or the tool's
-  history), where the result is found again. **Not yet checked on iOS:** the first generation a segment leaves is
+  history), where the result is found again. **Checked on iOS 16.9.0 (R4, 2026-12-21, KP-297)** for Image to
+  Video, Video Edit by Chat and Cinematic Reel Creator; for other tools the first generation a segment leaves is
   checked to finish with one charge; if one is lost, failed or charged twice after its page was left, record it on
   the row that started it (「left during the wait」) and wait in place for the rest of the segment.
 - **Waited for in place:** a generation whose row looks at where the result lands (the tool page, the editor
@@ -138,6 +139,38 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
   signed-out turn (`403 "Fail to verify uuid"`); `adb shell pm clear <package>` makes a new ID on Stage. On Stage the
   Launcher's **top bar is yellow**, on Production dark: confirm it at every segment start and after every (re)install;
   don't rely on the `[AID]…_Server` content-desc.
+
+### AIGC Watermark runs on Android
+
+- **Use the wait is on (user, 2026-12-18, REQ-039; run step 9).** A segment runs its `phases.json` ›
+  `while_waiting` rows (entry-opening and source rows of the next entries) during a generation, then goes back to
+  the result. Each AI tool keeps its tasks in its own task list (☰ Menu or Mine › My Artwork › <tool>, or the tool's
+  own list), where the result is found again (R6 on 2612161: results land only there and in My Artwork, the timeline
+  is not touched). **Not yet checked on Android:** the first generation a segment leaves is checked to finish with
+  one charge (logcat `totalRemain`); if one is lost, failed or charged twice after its page was left, record it on
+  the row that started it (「left during the wait」) and wait in place for the rest of the segment.
+- **Editor-started generations are left too (user, 2026-12-21, REQ-046).** R6 and R7 on 2612161 both recorded that
+  a generation started from the editor with Reel Creator (Cinematic), AI Anime Video, Image to Video, Video Edit by
+  Chat or Talking Avatar lands only in the tool's task list and My Artwork, with a 「Good news!」 notice over the
+  editor, and adds nothing to the timeline. So these are left during the wait like the Launcher ones (R7 sat
+  through about 57 min of them: Micro Cinema ×3, AI Anime Video ×2). The row's 「where the result lands」 step is
+  answered on the way back: reopen the same project and read its tracks against what they held at Generate (note
+  them before leaving, and what the rows run meanwhile added). If a result is ever found on the timeline, record it
+  on the row and wait in place for that tool from then on.
+- **The wait plan (2026-12-21).** `phases.json` › `wait_plan` pairs each of those generations with the opening,
+  source and 「press every control」 rows of the next entry (run.md › *Rows for the wait*). Every AI tool here
+  charges at its Generate press (AI Anime Video at 「Generate for ~N」, before the trim page), so the controls row's
+  「no credits are taken」 holds beside it. **If the pill differs between that row's first and last reading (user,
+  2026-12-21, REQ-047):** open Mine › credit pill › 「Credit Details」 and account for every line since the first
+  reading (a failed generation reads 「Generation failed, credits returned +N」 against the tool's 「−N」 line), and
+  check logcat `totalRemain` agrees; the row passes that step only when no line is from its own presses.
+  The next entry's generation is not
+  started inside it when both are Reel Creator (one generation at a time, as *Reel Creator on Android*).
+- **Waited for in place:** a generation whose row looks at the progress page or at the tool page before the result
+  is ready, a generation that writes to the timeline (Text to Speech, AI Voice Changer, AI Cartoon, AI Sketch and
+  the other style effects, AI Anime on a clip: all under a minute), Text to Image and AI Art (under 90 s), timing
+  rows, and any row with Wi-Fi off. A row that is left once the task shows in its list says where it landed in its
+  result.
 
 ### Reel Creator on Android
 

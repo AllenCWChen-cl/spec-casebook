@@ -89,7 +89,9 @@ is translated). Check for a red asterisk in every MUI walk's feedback screenshot
 - source: Reel Creator AI Transition Android run 2026-12-10-mui MUI-ARA-FAR (TD-28, TD-30, TD-33; inbox I-182) · verified: 17.0.0 build 2612041 (2026-12-10)
 
 The leave dialog's No button reads ARA 「لا يوجد」 (there is none), TRK 「Medya yok」 (no media) and VIT 「Ko」 (shorthand);
-the strings are shared with other screens. Judged as translation doubts on the MUI review page.
+the strings are shared with other screens. Judged as translation doubts on the MUI review page. The dialog's text is
+`intro_video_exit_message` (two lines), not leave_produce_dialog_content, and No is `btn_no` (APK pre-check
+TR261215-0049, 2026-12-16, inbox I-293).
 
 ## KP-258 Reel Creator's in-app name is a 17.0 short-name string; AI Magic and shortcuts are CMS
 - kind: fact · platform: android · use: analysis, run, ebug · tags: mui, reel-creator, strings, cms, my-artwork
@@ -100,3 +102,11 @@ name (ITA 「Creatore di Reel」, DEU 「Reel-Creator」, NLD 「Reelmaker」, R
 「Reelskaber」), not the cine_story keys (main_title_page_4, menu_cine_story, recent_task_delete_content_cine_story,
 cine_story_tutorial_title). AI Magic cards and Launcher shortcuts keep CMS names that differ from the APK strings (SV
 card 「Cinematic Reel-skapare」, shortcut 「Filmiska reels」; ITA 「Testo a immagine」; THA 「รูปภาพเป็นวิดีโอ」), KP-184.
+
+## KP-292 Send Feedback's consent line is blank in Dutch and Arabic
+- kind: risk · platform: android · use: run, ebug · tags: mui, send-feedback, strings, apk
+- source: APK pre-check TR261215-0049, runs/2026-12-16-tr261215-0049-verify/apk-precheck.md (inbox I-294) · verified: 17.0.0 build 2612151 (APK, 2026-12-16)
+
+`feedback_policy_message` (the consent line) is 2 characters in nl and ar on 2612101 and 2612151: the translators
+translated its `<Data>` wrapper (nl 「Gegevens」, ar 「نص」), the fault of VIT DRA262612P0161. Expect a blank consent line in
+NLD and ARA walks. Not filed (2026-12-16).

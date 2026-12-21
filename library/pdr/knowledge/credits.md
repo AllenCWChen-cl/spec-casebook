@@ -39,7 +39,7 @@ On 2612151 (Free) the claim on My Credits gave +3 (ledger 「Daily Credit Bonus 
 
 ## KP-067 Credits can read 「--」 or 0 right after a launch
 - kind: quirk · platform: android · use: run · tags: credits, billing, logs, launch
-- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101); Reel Creator AI Transition Android run 2026-12-15-r5-full TC-007; Reel Creator AI Transition Android 2026-12-15-r6-full TC-008 O-2; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-007; Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-16)
+- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101); Reel Creator AI Transition Android run 2026-12-15-r5-full TC-007; Reel Creator AI Transition Android 2026-12-15-r6-full TC-008 O-2; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-007; Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-18-r6-full O-13, TC-277 (inbox I-362) · verified: 17.0.0 build 2612161 (2026-12-18)
 
 At some launches (right after a Google Play purchase, but also after a plain relaunch or a `locale reset`),
 CreditSystemManager logs `getCreditRemain error, creditSystemUUID is null`, `refreshMemberToken error` and
@@ -55,6 +55,10 @@ preview open and Generate (2612041, 2612101) and stops nothing by itself: every 
 relaunch for that line.
 After an offline launch and an online relaunch, the first My Credits popup read 「-- free credits are available daily.
 Remember to check back tomorrow!」 even with 184 credits shown. Check the daily allowance separately from the balance.
+On 2612161 (Stage, 17:03–17:40) refreshMemberToken / getMemberAuthServerKey 「Unsuccessful response」 then
+`checkCreditRemain:REMAIN_EXPIRED` lasted ~37 min: pills 「--」 and Text to Image's 「Generate image ~ 3」 did nothing at all
+(no dialog, toast or charge); two relaunches did not clear it, one 37 min later did. Relaunch and read `totalRemain`
+before judging a dead Generate; the silent Generate itself is a finding (O-13).
 
 
 ## KP-070 Credit Details drops the current month after local midnight
@@ -116,6 +120,7 @@ Reel's model shows.
 ## KP-135 Video generation prices on 2611251
 - kind: fact · platform: android · use: analysis, run · tags: credits, price, image-to-video, text-to-video, video-edit-by-chat
 - source: Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-024, I-027); AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-009); AIGC Watermark Android run 2026-12-01-r5-full O-14 (Text to Video, inbox I-044) · verified: 16.9.0 build 2611251 (2026-11-26); Text to Video 2611301 (2026-12-02)
+- status: superseded by KP-284
 
 Image to Video 5 s: Kling 4.0 70, Kling O3 25, Pixverse V6 20, Wan 3.0 50, Gemini Omni Flash 1.1 25, Happy Horse 1.1
 40, Seedance 2.5 150, Seedance 2.0 40, Veo 3.1 32, Vidu Q2 15, Wan 2.7 40; templates 15 or 25. Text to Video 9:16 5 s
@@ -139,6 +144,7 @@ As KP-091 / KP-135: Text to Video Kling O3 5 s 1080p 30, Veo 3.1 4 s Fast 28, Se
 5 s 40 / 10 s 80 / 15 s 120 / 720p 25; Cinematic Reel 70 / 72 / 48; AI Anime Video 40; Text to Image 3; TTS 2. New
 readings: Image to Video Vidu Q2 5 s 15 / 8 s 24 / Pro 25, Seedance 2.5 150; Video Edit by Chat PixVerse V6 3 a second;
 Text to Image 2K 6; AI Art per style (6, Figure 2), as on the Launcher. AI Cartoon, AI Sketch, AI Voice Changer: free.
+Image and Text to Video on 2612161: KP-284.
 
 ## KP-173 The balance can change with no action of the run
 - kind: quirk · platform: android · use: run, ebug · tags: credits, giveaway, logs
@@ -159,10 +165,10 @@ categoryWording=Expired`). Wait for the sweep before filing a missing refund (KP
 
 ## KP-189 Reel Creator's three template families bill as three features
 - kind: fact · platform: android · use: analysis, run, ebug · tags: reel-creator, credits, price, ledger, models, stage
-- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-8, O-9, O-10, TC-052, TC-088, TC-091 (inbox I-063); Reel Creator Opus KF-005; Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (inbox I-129, I-135); Reel Creator Opus Android run 2026-12-10-r3-full R3-c – R3-e; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-052, TC-054, TC-080, TC-084 – TC-094 (inbox I-191, I-193; corrected: CreativeReel generates on 2612101); Reel Creator AI Transition Android run 2026-12-14-r3-full TC-084 – TC-094 (Travel Recap from every editor entry 「AI Transition -90」, genvideo_1_sec_bytedance_seedance2.5std_enable_720p; inbox I-224); Reel Creator AI Transition Android run 2026-12-15-recheck-tc058 TC-058, O-3 (Memory Quest generated three times on Free, ledger 「Creative Reel -70」; inbox I-243); Reel Creator AI Transition Android 2026-12-15-r6-full O-4, TC-080, TC-083–084 (I-258); Reel Creator AI Transition Android run 2026-12-16-r7-full O-2, TC-038, TC-045, TC-049, TC-052, TC-084 (inbox I-261); Reel Creator Opus Android run 2026-12-16-r4-full O-7, O-14, TC-055, TC-057 (Paper Play); Reel Creator Opus Android run 2026-12-15-r4-full TC-057, TC-064, O-7, O-14 (inbox I-291) · verified: 17.0.0 build 2612101 (2026-12-16); 17.0.0 build 2612151 (2026-12-16)
+- source: Reel Creator AI Transition Android run 2026-12-04-r1-full O-8, O-9, O-10, TC-052, TC-088, TC-091 (inbox I-063); Reel Creator Opus KF-005; Reel Creator Opus Android run 2026-12-09-r2-full R2-c – R2-f (inbox I-129, I-135); Reel Creator Opus Android run 2026-12-10-r3-full R3-c – R3-e; Reel Creator AI Transition Android run 2026-12-11-r2-full O-5, TC-052, TC-054, TC-080, TC-084 – TC-094 (inbox I-191, I-193; corrected: CreativeReel generates on 2612101); Reel Creator AI Transition Android run 2026-12-14-r3-full TC-084 – TC-094 (Travel Recap from every editor entry 「AI Transition -90」, genvideo_1_sec_bytedance_seedance2.5std_enable_720p; inbox I-224); Reel Creator AI Transition Android run 2026-12-15-recheck-tc058 TC-058, O-3 (Memory Quest generated three times on Free, ledger 「Creative Reel -70」; inbox I-243); Reel Creator AI Transition Android 2026-12-15-r6-full O-4, TC-080, TC-083–084 (I-258); Reel Creator AI Transition Android run 2026-12-16-r7-full O-2, TC-038, TC-045, TC-049, TC-052, TC-084 (inbox I-261); Reel Creator Opus Android run 2026-12-16-r4-full O-7, O-14, TC-055, TC-057 (Paper Play); Reel Creator Opus Android run 2026-12-15-r4-full TC-057, TC-064, O-7, O-14 (inbox I-291); AIGC Watermark Android run 2026-12-18-r6-full R6-d, R6-j, TC-107, TC-111, TC-112, TC-196, TC-198, TC-204, TC-210 (getCreditHistory; inbox I-346, I-357) · verified: 17.0.0 build 2612161 (2026-12-18)
 
-「Photos & Videos」 templates are credit feature CreativeReel (initially ◆70), Cinematic ones AICinematicShorts (Kling O3 Pro 1080p,
-6 a second) and Transitions ones AITransition (Seedance 2.5 720p, initially 9 a second; ledger 「AI Transition -90」 for Travel
+「Photos & Videos」 templates are credit feature CreativeReel (initially ◆70), Cinematic ones AICinematicShorts (mostly Kling O3 Pro 1080p,
+6 a second; not Horror Movie, below) and Transitions ones AITransition (Seedance 2.5 720p, initially 9 a second; ledger 「AI Transition -90」 for Travel
 Recap; 「Creative Reel -70」 for Memory Quest). None needs Pro. Prices are server values: record. On Stage 2612041 only CreativeReel failed at Generate (「An
 error has occurred」, DRA262612P0080); on 2612101 it generates (Memory Quest ◆70: 1080 × 1920 60.0 s with audio), though
 `checkFeatureCredit … JsonSyntaxException` is still logged at each Generate. Photo templates (2612041): One-Take Shot
@@ -176,6 +182,10 @@ On December 16 (Stage, 2612101) Transitions cost 12 a second: Snap & Sway ◆72 
 (◆90 on the 15th), Travel Recap ◆120. Micro Cinema stays ◆48; Memory Quest, Cover Story, Paper Play, Memory Map and
 Motion Scan read ◆90. The charges matched: 「AI Transition -120」, 「Creative Reel -90」, 「Cinematic Reel Creator -48」.
 On 2612151 (A53, Free, December 16) Paper Play read ◆90 and each reel was charged once, 「Creative Reel -90」.
+On 2612161 (Stage, 2026-12-18) Micro Cinema ◆48 bills `genvideo_1_sec_kling_o3pro_enable_1080p` but Horror Movie ◆70
+`genvideo_1_sec_bytedance_seedance2.0std_enable_720p` (BytePlus). Cinematic prices with one photo: Micro Cinema 48,
+Handheld Camera 48, Fast Cut 72, One-Take Shot 48, Horror Movie 70, Time Lapse 48. Character Motion Swap 「Kling Motion
+Control」 ◆60 bills `genvideo_1_sec_kling_3.0pro_custom_photobg`, Wan 2.2 Animate ◆39 `genvideo_1_sec_cyberlink_wan2.2animate_custom_videobg`.
 
 
 ## KP-263 Buy More's Christmas Special packs (Pro, Stage, 2026-12-14)
@@ -185,3 +195,15 @@ On 2612151 (A53, Free, December 16) Paper Play read ◆90 and each reel was char
 Pro › Credits › Buy More shows a Christmas Special page: 50 / 100 / 200 / 500 / 1000 / 2000 credits at TWD 170 / 300 /
 540 / 1190 / 2010 / 3350 (Pro half price) and an Annual Auto Pass 1000+1000 at 2490. After a pack the Play sheet offers
 a 100-credit add-on (decline with 暫時不要, KP-071). Seasonal values: read them again per run.
+
+## KP-284 Image and Text to Video prices on 2612161 (Pro, Stage)
+- kind: fact · platform: android · use: analysis, run · tags: credits, price, image-to-video, text-to-video, video-edit-by-chat
+- source: AIGC Watermark Android run 2026-12-18-r6-full O-3, O-6, O-9, O-10, TC-092, TC-101, TC-186, TC-228 (inbox I-342, I-350) · verified: 17.0.0 build 2612161 (2026-12-18)
+
+Image to Video 5 s: Kling 4.0 30 (now with a Video Quality Standard / Pro row; 70 up to 2611301), Kling O3 25 (Pro 30,
+10 s 50, 15 s 75, sound Off 20), Pixverse V6 20, HappyWan 30, HappyWan Prime 40, Wan 3.0 50, Gemini Omni Flash 1.2 25,
+Happy Horse 1.1 40, Seedance 2.5 45 (was 150), Seedance 2.0 Standard 40, Veo 3.1 Standard 4 s 32, Vidu Q2 15 (Pro 25,
+8 s 24), Wan 2.7 40. Text to Video: Kling 4.0 70, Wan 3.0 50, Seedance 2.5 Standard 720p 45, Seedance 2.0 9:16 5 s Fast
+720p 40, Gemini Omni Flash 25, Happy Horse 1.1 40, Wan 2.7 9:16 5 s 1080p 40, Veo 3.1 16:9 4 s Fast 28, Kling O3 9:16 5 s
+1080p 30; HappyWan and HappyWan Prime show 「Generate」 with no price. Video Edit by Chat Gemini Omni Flash 1.1 8 a
+second; its other models not reread (KP-135, KP-168). Server values: read them again per build.

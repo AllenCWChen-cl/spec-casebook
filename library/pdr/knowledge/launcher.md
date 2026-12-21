@@ -139,12 +139,14 @@ Back from an open Recent page then lands on Home, not where it came from.
 
 ## KP-149 The Home 「Text To Video」 shortcut can hang on a spinner
 - kind: quirk · platform: android · use: run · tags: launcher, shortcut, text-to-video, loading
-- source: Recent Task Model Info Android run 2026-11-30-mui O-1 (setup, English, twice) · verified: 16.9.0 build 2611251 (2026-11-30)
+- source: Recent Task Model Info Android run 2026-11-30-mui O-1 (setup, English, twice); AIGC Watermark Android run 2026-12-18-r6-full R6-j TC-226, TC-228 (inbox I-358) · verified: 17.0.0 build 2612161 (2026-12-18)
 
 Home › shortcut 「Text To Video」 › 「Try It Now」 twice left the Text to Video page under a spinner that never cleared
 (about 1 min each, also after a relaunch; system Back did nothing, the page source held only
 `progress_hud_spinnerImageView`). From AI Magic › 「Text To Video」 the page loaded in about 15 s. Seen on one day only;
 reach Text to Video from AI Magic when the Home entry is not the row's subject.
+On 2612161 (A55) Text to Video opened from Editor › Global › AI Magic shows the same spinner about 40 s on its first open
+and ~5 s on later opens, then loads: wait for `progress_hud_spinnerImageView` to go before pressing.
 
 ## KP-157 Intro pages before the Launcher after a reset
 - kind: fact · platform: android · use: analysis, run · tags: launch, intro, reset
