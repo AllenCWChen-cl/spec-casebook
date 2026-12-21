@@ -20,7 +20,8 @@ the unit it counts in). One mail that covers several products gives one reading 
 ## When
 
 - The user hands over a weekly report (a mail file, a link, pasted text) or asks to update the CS issues.
-- `node scripts/cs.ts due` lists a report whose expected week is not saved, or a suggestion sheet not read for a week.
+- `node scripts/cs.ts due` lists a report whose next week should be in by now (its last period's end, plus a week,
+  plus six days for the mail to arrive), or a suggestion sheet not read for a week.
 
 Saving a reading changes no table, run or eBug and needs no go-ahead. Nothing is sent to anyone: never reply to the
 report, comment on a ticket it cites, or mail a summary, unless the user asks for exactly that.
@@ -111,7 +112,12 @@ The view the tab's customer-support sections are built on (`lib/cs.ts` › `csVi
   flagged; it is never turned into resolved.
 - An `all` item is shown once on each of the report's platforms as combined, with that platform's own figure where
   `split` gives it.
-- A report whose expected week is not saved is marked out of date, and listed by `cs.ts due`.
+- A report whose next week should be in by now is marked so, and listed by `cs.ts due`.
+- An issue tied to several versions counts for each of them and is listed in full once, under the newest; the
+  others point there.
+- Over a period (last 4 or 12 weeks) tickets and reviews are summed; customers are not, since one customer can
+  write in two weeks: the highest week is shown.
+- A report whose settings carry `scope` (「all environments」) is described by those words, not by its platform list.
 
 `node scripts/cs.ts <product> show <platform>` prints the view.
 

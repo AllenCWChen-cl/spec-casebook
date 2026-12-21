@@ -233,7 +233,16 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   says / tied to no version / a version) and 「Category」; the first choice says what the report says and takes the
   correction back; a corrected issue says 「corrected here」. Kept in git
   (`library/<product>/cs-corrections.json`, also `scripts/cs.ts <product> correct`), applied to that issue in every
-  week; the readings are never changed, and whether CS raised an issue is not correctable.
+  week; the readings are never changed, and whether CS raised an issue is not correctable; taking the last
+  correction back removes the file. **Refinements (user, 2026-12-21).** A report is 「not read yet」 by its own
+  rhythm: its last period's end, plus a week, plus six days for the mail (`reportDue`), never by the calendar
+  week, since the teams' weeks differ. An issue the report ties to several versions counts in each version's
+  「CS issues」 and summary, and is listed in full once, under the newest of them; under the others a single row
+  names it and links there (「Listed in full under 25.0.1208.0」). In a period, tickets and store reviews are summed
+  and customers are not (one customer can write in two weeks): the row says 「up to 12 customers in a week (WK48)」
+  and ranks by that. A report that counts every environment as one names them in its settings
+  (`product.json` › `cs` › `reports` › `scope`, 「all environments」) and the page says 「All environments together」
+  in place of a list of platforms.
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<product>/<feature>/` at the repo root
   (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
   while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is

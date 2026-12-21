@@ -25,8 +25,8 @@ try {
     const all = csStatus().filter(x => product !== 'due' || x.due);
     for (const x of all) console.log(x.kind === 'sheet'
       ? `${x.product} ${plats(x.platforms)} · suggestion sheet: ${x.read_at ? `read ${x.read_at.slice(0, 10)}, up to ${x.week ?? 'no week'}${x.due ? ' · over a week old: node scripts/cs.ts ' + x.product + ' sheet' : ''}` : `not read yet: node scripts/cs.ts ${x.product} sheet`}`
-      : `${x.product} ${plats(x.platforms)} · ${x.id} (「${x.subject}」): ${x.week ? `newest ${x.week}, read ${x.read_at!.slice(0, 10)} by ${x.by}` : 'no reading yet'}${x.due ? ` · ${x.expected} should be in by now` : ''}`);
-    if (!all.length) console.log(product === 'due' ? 'Every CS report is read up to the expected week and every suggestion sheet is under a week old.' : 'No product has CS reports set up (product.json › cs).');
+      : `${x.product} ${plats(x.platforms)} · ${x.id} (「${x.subject}」): ${x.week ? `newest ${x.week}, read ${x.read_at!.slice(0, 10)} by ${x.by}` : 'no reading yet'}${x.due ? (x.expected ? ` · ${x.expected} should be in by now` : ' · due') : ''}`);
+    if (!all.length) console.log(product === 'due' ? 'No CS report is due yet and every suggestion sheet is under a week old.' : 'No product has CS reports set up (product.json › cs).');
     process.exit(0);
   }
   const cfg = csConfig(product);

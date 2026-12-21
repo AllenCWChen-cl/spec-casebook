@@ -7,6 +7,7 @@
         "id": "desktop-weekly",
         "subject": "PDR365, PHD365 & MyEdit Product Summary",
         "platforms": ["pc", "mac", "android", "ios"],
+        "scope": { "en": "all environments", "zh": "所有環境" },
         "unit": "inquiries"
       }
     ],

@@ -19,7 +19,7 @@
 // issue in every week. The readings themselves are never changed by a correction.
 // Kept on this computer only (~/.spec-agent-v2/cs/<product>.json, never committed): the reports are internal mail.
 // Readings hold concerns and counts, never a customer's name, address or ticket number (checkCs refuses them).
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseCsv } from './csv.ts';
 import { STATE_HOME } from './legacy-names.ts';
@@ -90,7 +90,9 @@ export type CsReading = {
   items: CsItem[];
   note?: T;
 };
-export type ReportConfig = { id: string; subject: string; platforms: string[]; unit: Unit };
+export type ReportConfig = { id: string; subject: string; platforms: string[]; unit: Unit;
+  /** what the report covers, in words, where naming its platforms would mislead (「all environments」) */
+  scope?: T };
 export type SheetConfig = { sheet_id: string; gid: string; platforms: string[]; url?: string };
 export type CsConfig = { reports: ReportConfig[]; suggestions: SheetConfig | null };
 
@@ -110,8 +112,22 @@ export function isoWeek(ms: number): string {
   const week = Math.ceil(((t.getTime() - Date.UTC(t.getUTCFullYear(), 0, 1)) / 86_400_000 + 1) / 7);
   return `${t.getUTCFullYear()}W${String(week).padStart(2, '0')}`;
 }
-/** A week's report is sent late in the week after it: the newest week every report should have by now. */
-export const expectedWeek = (now = Date.now()) => isoWeek(now - 14 * 86_400_000);
+/** A report is sent some days after its week ends, and each team's weeks run a little differently: so whether the
+ *  next one is due is told from the report's own last period, never from the calendar week. */
+export const GRACE_DAYS = 6;
+/** The week after a report's own week label (「2026W52」 → 「2026W53」 in a year that has one, else 「2027W01」). */
+export function nextWeek(week: string): string {
+  const y = +week.slice(0, 4), n = +week.slice(5) + 1, last = +isoWeek(Date.UTC(y, 11, 28, 4)).slice(5);
+  return n > last ? `${y + 1}W01` : `${y}W${String(n).padStart(2, '0')}`;
+}
+/** Whether the report after `latest` should be in by now: its period ends 7 days after the last one's, and it is
+ *  due once GRACE_DAYS more have passed (Taipei days). With no reading at all a report is due. */
+export function reportDue(latest: Pick<CsReading, 'week' | 'period'> | null | undefined, now = Date.now()): { due: boolean; next_week: string | null; due_from: string | null } {
+  if (!latest) return { due: true, next_week: null, due_from: null };
+  const from = new Date(Date.parse(`${latest.period.to}T00:00:00Z`) + (7 + GRACE_DAYS + 1) * 86_400_000).toISOString().slice(0, 10);
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date(now));
+  return { due: today >= from, next_week: nextWeek(latest.week), due_from: from };
+}
 
 /** What the product's product.json says about its support reports and suggestion sheet. */
 export function csConfig(product: string): CsConfig {
@@ -119,7 +135,8 @@ export function csConfig(product: string): CsConfig {
   const plats = (v: any) => (Array.isArray(v) ? v : []).filter((p: any) => PLATFORMS.includes(p));
   const reports: ReportConfig[] = (Array.isArray(cs?.reports) ? cs.reports : [])
     .filter((r: any) => KEY.test(String(r?.id ?? '')) && String(r?.subject ?? '').trim() && plats(r?.platforms).length && UNITS.includes(r?.unit))
-    .map((r: any) => ({ id: String(r.id), subject: String(r.subject).trim(), platforms: plats(r.platforms), unit: r.unit }));
+    .map((r: any) => ({ id: String(r.id), subject: String(r.subject).trim(), platforms: plats(r.platforms), unit: r.unit,
+      ...(String(r.scope?.en ?? '').trim() && String(r.scope?.zh ?? '').trim() ? { scope: { en: String(r.scope.en).trim(), zh: String(r.scope.zh).trim() } } : {}) }));
   const s = cs?.suggestions;
   const suggestions = s && /^[\w-]{20,}$/.test(String(s.sheet_id ?? '')) && /^\d+$/.test(String(s.gid ?? '')) && plats(s.platforms).length
     ? { sheet_id: String(s.sheet_id), gid: String(s.gid), platforms: plats(s.platforms), ...(s.url ? { url: String(s.url) } : {}) } : null;
@@ -217,9 +234,9 @@ export function readCorrections(product: string, file = fixFile(product)): Corre
 }
 /** Record or take back a correction. `version`: an app version, "none" (tied to no version) or "auto" (as the report
  *  says); `category`: one of CATEGORIES or "auto". Only the fields given change. */
-export function setCorrection(product: string, report: string, key: string, change: { version?: string; category?: string }, by: string, opts: { file?: string; dir?: string; now?: Date } = {}): Corrections {
+export function setCorrection(product: string, report: string, key: string, change: { version?: string; category?: string }, by: string, opts: { file?: string; dir?: string; now?: Date; config?: CsConfig } = {}): Corrections {
   if (!productOk(product)) throw new Error(`No such product: ${product}`);
-  if (!csConfig(product).reports.some(r => r.id === report)) throw new Error(`${product} has no report "${report}"`);
+  if (!(opts.config ?? csConfig(product)).reports.some(r => r.id === report)) throw new Error(`${product} has no report "${report}"`);
   if (!csKeys(product, report, opts.dir ?? DIR).some(k => k.key === key)) throw new Error(`No issue "${key}" is saved for ${product} ${report} (see "cs.ts ${product} keys ${report}")`);
   if (!String(by ?? '').trim()) throw new Error('Who corrects it is missing (--by)');
   const file = opts.file ?? fixFile(product), all = readCorrections(product, file), cur: Partial<Correction> = { ...(all[report]?.[key] ?? {}) };
@@ -234,6 +251,8 @@ export function setCorrection(product: string, report: string, key: string, chan
   else all[report][key] = { ...(cur.versions ? { versions: cur.versions } : {}), ...(cur.category ? { category: cur.category } : {}), by: String(by).trim(), at: (opts.now ?? new Date()).toISOString() };
   if (!Object.keys(all[report]).length) delete all[report];
   const sorted = Object.fromEntries(Object.keys(all).sort().map(r => [r, Object.fromEntries(Object.keys(all[r]).sort().map(k => [k, all[r][k]]))]));
+  // the last correction taken back: no file is left behind, and none is made for nothing
+  if (!Object.keys(sorted).length) { if (existsSync(file)) rmSync(file); return sorted; }
   writeFileSync(file, `${JSON.stringify({ _note: 'What a person corrected about an issue of the weekly customer-support reports, over what the report says: the versions it belongs to ([] = none) and its category (the Dashboard\'s Released versions tab, or scripts/cs.ts <product> correct). Per report and issue key; it applies to that issue in every week.', reports: sorted }, null, 1)}\n`);
   return sorted;
 }
@@ -262,8 +281,8 @@ const total = (c: Counts | undefined) => !c ? null : c.cs != null || c.store != 
 /** What the page shows for one product and platform: per report its newest reading; the issues tied to a version,
  *  under each version; the concerns tied to none, ranked, the flagged ones also as incidents; and the suggestion
  *  sheet's rows where the product has one for this platform. Null when nothing is saved or set up. */
-export function csView(product: string, platform: string, opts: { dir?: string; now?: number; fixes?: Corrections } = {}) {
-  const dir = opts.dir ?? DIR, now = opts.now ?? Date.now(), cfg = csConfig(product), due = expectedWeek(now), fixes = opts.fixes ?? readCorrections(product);
+export function csView(product: string, platform: string, opts: { dir?: string; now?: number; fixes?: Corrections; config?: CsConfig } = {}) {
+  const dir = opts.dir ?? DIR, now = opts.now ?? Date.now(), cfg = opts.config ?? csConfig(product), fixes = opts.fixes ?? readCorrections(product);
   // a person's correction stands over the report in every week; what the report said stays beside it
   const fixed = (r: CsReading) => ({ ...r, items: r.items.map(it => { const c = fixes[r.report]?.[it.key]; if (!c) return it;
     const { relation, ...rest } = it, v = c.versions ?? it.versions;
@@ -274,14 +293,17 @@ export function csView(product: string, platform: string, opts: { dir?: string; 
   type Shown = CsItem & { corrected?: { versions?: string[]; category?: Category; by: string }; report: string; week: string; unit: Unit; level: 'critical' | 'watch'; combined: boolean; own?: number;
     trend: Trend | 'awaiting' | null; was: Counts | null; first_week: string; history: ({ week: string } & Counts)[] };
   // the concerns tied to no version, summed over the weeks read of the last 4 and 12 (a week not read is missing, not 0)
-  type Sum = { key: string; report: string; unit: Unit; title: T; category: Category; flagged: boolean; combined: boolean; counts: Counts; own?: number; in_weeks: number };
+  // Tickets and reviews add up over weeks; customers do not (the same customer can write in two weeks), so a period
+  // keeps the highest week's customers and its week instead.
+  type Sum = { key: string; report: string; unit: Unit; title: T; category: Category; flagged: boolean; combined: boolean; counts: { cs?: number; store?: number }; peak?: { customers: number; week: string }; own?: number; in_weeks: number };
   const periods: Record<'w4' | 'w12', { of: number; weeks: string[]; items: Sum[] }> = { w4: { of: 4, weeks: [], items: [] }, w12: { of: 12, weeks: [], items: [] } };
   const reports = [], issues: Shown[] = [];
   for (const rc of cfg.reports.filter(r => r.platforms.includes(platform))) {
     const mine = all.filter(r => r.report === rc.id), latest = mine[0];
-    reports.push({ id: rc.id, subject: rc.subject, unit: rc.unit, platforms: rc.platforms, combined: rc.platforms.length > 1,
+    const next = reportDue(latest, now);
+    reports.push({ id: rc.id, subject: rc.subject, unit: rc.unit, platforms: rc.platforms, combined: rc.platforms.length > 1, scope: rc.scope ?? null,
       latest: latest ? { week: latest.week, period: latest.period, source: latest.source, read_at: latest.read_at, by: latest.by, totals: (latest.totals ?? []).filter(t => t.platform === platform || t.platform === 'all'), note: latest.note ?? null } : null,
-      weeks: mine.map(r => r.week), stale: !latest || latest.week < due });
+      weeks: mine.map(r => r.week), stale: next.due, next_week: next.next_week });
     if (!latest) continue;
     const before = mine[1] ?? null;
     for (const p of Object.values(periods)) { const span = mine.filter(r => weeksBetween(latest.week, r.week) < p.of), sums = new Map<string, Sum>(), split = new Map<string, number>();
@@ -289,7 +311,8 @@ export function csView(product: string, platform: string, opts: { dir?: string; 
       for (const r of span) for (const it of r.items) { if (!(it.platform === platform || it.platform === 'all') || it.versions.length) continue;
         const own = it.platform === 'all' ? it.split?.[platform] : undefined;
         const s = sums.get(it.key) ?? { key: it.key, report: rc.id, unit: rc.unit, title: it.title, category: it.category, flagged: false, combined: it.platform === 'all' && rc.platforms.length > 1, counts: {}, in_weeks: 0 };
-        for (const k of ['cs', 'store', 'customers'] as const) if (it.counts[k] != null) s.counts[k] = (s.counts[k] ?? 0) + it.counts[k]!;
+        for (const k of ['cs', 'store'] as const) if (it.counts[k] != null) s.counts[k] = (s.counts[k] ?? 0) + it.counts[k]!;
+        if (it.counts.customers != null && it.counts.customers > (s.peak?.customers ?? -1)) s.peak = { customers: it.counts.customers, week: r.week };
         if (own != null) { s.own = (s.own ?? 0) + own; split.set(it.key, (split.get(it.key) ?? 0) + 1); }
         s.flagged ||= it.flagged; s.in_weeks++; sums.set(it.key, s); }
       // this platform's own share only where every week summed gave it: a part of the weeks is not the platform's figure
@@ -314,27 +337,31 @@ export function csView(product: string, platform: string, opts: { dir?: string; 
         if (it.flagged && it.said !== 'resolved') issues.push(shown(it, r, 'awaiting', null)); } }
   }
   const rank = (a: Shown, b: Shown) => Number(b.level === 'critical') - Number(a.level === 'critical') || Number(a.trend === 'awaiting') - Number(b.trend === 'awaiting') || (total(b.counts) ?? -1) - (total(a.counts) ?? -1) || a.key.localeCompare(b.key);
-  const byVersion = new Map<string, Shown[]>();
-  for (const it of issues) for (const v of it.versions) byVersion.set(v, [...(byVersion.get(v) ?? []), it]);
+  // an issue the report ties to several versions counts for each, and is listed in full once, under the newest of
+  // them (its versions are kept newest first); under the others a line points there (`under`)
+  const byVersion = new Map<string, (Shown & { under: string | null })[]>();
+  for (const it of issues) { const newest = [...it.versions].sort((a, b) => verKey(b).localeCompare(verKey(a)))[0];
+    for (const v of it.versions) byVersion.set(v, [...(byVersion.get(v) ?? []), { ...it, under: v === newest ? null : newest }]); }
   const versions = [...byVersion].sort((a, b) => verKey(b[0]).localeCompare(verKey(a[0]))).map(([version, list]) => ({ version, issues: list.sort(rank),
     critical: list.filter(x => x.level === 'critical').length }));
   const concerns = issues.filter(it => !it.versions.length).sort((a, b) => Number(a.trend === 'awaiting') - Number(b.trend === 'awaiting') || (total(b.counts) ?? -1) - (total(a.counts) ?? -1) || a.key.localeCompare(b.key));
   const suggestions = cfg.suggestions?.platforms.includes(platform) ? suggestionsView(product, { dir, now }) : null;
   if (!reports.length && !cfg.suggestions?.platforms.includes(platform)) return null;
-  for (const p of Object.values(periods)) p.items.sort((a, b) => (total(b.counts) ?? -1) - (total(a.counts) ?? -1) || a.key.localeCompare(b.key));
-  return { product, platform, expected_week: due, reports, versions, incidents: concerns.filter(it => it.level === 'critical'), concerns, periods, suggestions };
+  const weigh = (x: Sum) => total(x.counts) ?? x.peak?.customers ?? -1;
+  for (const p of Object.values(periods)) p.items.sort((a, b) => weigh(b) - weigh(a) || b.in_weeks - a.in_weeks || a.key.localeCompare(b.key));
+  return { product, platform, reports, versions, incidents: concerns.filter(it => it.level === 'critical'), concerns, periods, suggestions };
 }
 
 /** Every product with support reports or a suggestion sheet set up: each report's newest week and whether one is
  *  due, and the sheet's last read. For `cs.ts` and `cs.ts due`. */
 export function csStatus(dir = DIR, now = Date.now()) {
   const products = (() => { try { return readdirSync(LIBRARY, { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(join(LIBRARY, d.name, 'product.json'))).map(d => d.name).sort(); } catch { return []; } })();
-  const due = expectedWeek(now);
   return products.flatMap(product => { const cfg = csConfig(product), readings = readCs(product, dir), sheet = cfg.suggestions ? readJson(sheetFile(product, dir)) : null;
-    return [...cfg.reports.map(r => { const latest = readings.find(x => x.report === r.id); return { product, kind: 'report' as const, id: r.id, subject: r.subject, platforms: r.platforms,
-        week: latest?.week ?? null, read_at: latest?.read_at ?? null, by: latest?.by ?? null, expected: due, due: !latest || latest.week < due }; }),
+    return [...cfg.reports.map(r => { const latest = readings.find(x => x.report === r.id); const next = reportDue(latest, now);
+        return { product, kind: 'report' as const, id: r.id, subject: r.subject, platforms: r.platforms,
+        week: latest?.week ?? null, read_at: latest?.read_at ?? null, by: latest?.by ?? null, expected: next.next_week, due: next.due }; }),
       ...(cfg.suggestions ? [{ product, kind: 'sheet' as const, id: 'suggestions', subject: 'suggestion sheet', platforms: cfg.suggestions.platforms,
-        week: sheet?.latest_week ?? null, read_at: sheet?.read_at ?? null, by: null, expected: due, due: !sheet?.read_at || now - Date.parse(sheet.read_at) > SHEET_STALE_DAYS * 86_400_000 }] : [])]; });
+        week: sheet?.latest_week ?? null, read_at: sheet?.read_at ?? null, by: null, expected: null as string | null, due: !sheet?.read_at || now - Date.parse(sheet.read_at) > SHEET_STALE_DAYS * 86_400_000 }] : [])]; });
 }
 
 // ---- the suggestion sheet ----------------------------------------------------------------------------------------
