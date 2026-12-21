@@ -27,6 +27,12 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **Use the wait (2026-12-14).** Where the product profile says a generation goes on after its page is left, a
   segment runs the rows `phases.json` lists under `while_waiting` during the wait and then goes back for the
   result; timing rows and rows on the progress page wait in place (`run.md` step 9, *Use the wait*).
+- **Waits are planned and measured (user, 2026-12-21).** `phases.json` › `wait_plan` names, for each generation of
+  90 s or more that may be left, the rows to run during it (the next part's opening rows, never its own); every
+  generation is recorded with `run-log.ts <run dir> wait <ID> start|end`, and the report says how much of the
+  waiting was used (`run.md` › *Rows for the wait*, step 9). A row that only checks 「no credits are taken」 may
+  be planned; if the balance moved during it, it accounts for every line of the credit history between its two
+  readings (same place).
 - **Stall watchdog, no polling (2026-11-23).** Every segment runs beside a background `scripts/run-watchdog.ts <run
   dir>` (DONE on a new checkpoint, STALL after 20 min without activity); never poll a segment; a stall is checked
   against usage before the segment is stopped and resumed fresh (`run.md`, *Stall watchdog*).

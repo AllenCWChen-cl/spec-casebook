@@ -17,6 +17,7 @@ import { readRecords } from './lib/csv.ts';
 import { previousResults } from './lib/carry-forward.ts';
 import { PLATFORMS, ROOT, arg, listFeatures, tableDir } from './lib/library.ts';
 import { caseLogs, chooseReplays, flowFile, flows, target, type CaseLog } from './lib/replay.ts';
+import { readWaitPlan } from './lib/wait-plan.ts';
 
 const argv = process.argv.slice(2), pos = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--runs');
 const memo = new Map<string, Map<string, CaseLog>>(), logsOf = (runsDir: string) => (run: string) => memo.get(join(runsDir, run)) ?? memo.set(join(runsDir, run), caseLogs(join(runsDir, run))).get(join(runsDir, run))!;
@@ -62,7 +63,9 @@ const runsDir = join(dir, '..'), rows = readRecords(readFileSync(join(dir, 'resu
 const choices = chooseReplays(rows, previousResults(runsDir, m[2]), logsOf(runsDir)), yes = choices.filter(c => c.replay);
 const out = join(dir, 'replay'), segOf = new Map(rows.map(r => [r.ID, r.Segment ?? '']));
 // the lists of cases the last run did one after another become one flow (lib/replay.ts flows)
-const fl = flows(choices.map(c => ({ ...c, segment: segOf.get(c.id) ?? '' })), c => c.from ? logsOf(runsDir)(c.from).get(c.id)?.lines[0]?.t : undefined);
+// and a flow breaks around the rows planned for a generation's wait, which are played during it, out of the last run's order
+const wp = readWaitPlan(resolve(ROOT, /^Phases: (\S+)/m.exec(existsSync(join(dir, 'run-state.md')) ? readFileSync(join(dir, 'run-state.md'), 'utf8') : '')?.[1] ?? 'none'));
+const fl = flows(choices.map(c => ({ ...c, segment: segOf.get(c.id) ?? '' })), c => c.from ? logsOf(runsDir)(c.from).get(c.id)?.lines[0]?.t : undefined, wp.pairedTo, new Set(wp.plan.keys()));
 if (!dry) {
   // every list is written again: a flow is only for cases still to run
   if (existsSync(out)) for (const f of readdirSync(out).filter(f => f.endsWith('.steps'))) rmSync(join(out, f));

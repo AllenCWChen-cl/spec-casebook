@@ -21,6 +21,8 @@
 //               `run-log.ts time`), and how much of it was waiting: the time from a `waitfor`, `wait` or `sleep`
 //               to the next command, where that is 30 s or more (a generation, an upload; the H1 plan's change 4
 //               is judged by it)
+//   waits       the generations the run recorded (`run-log.ts wait`), and how much of that time other rows were
+//               worked on (run.md step 9, *Use the wait*; lib/wait-plan.ts)
 //   results     the tally, and every case whose result or disposition differs between the two runs
 // A case's share is what happened between the record before it and its own record, as `run-log.ts time --cases`
 // counts it. Per segment it also prints the context each step re-read (input + cache write + cache read per message):
@@ -30,6 +32,7 @@
 // case and is printed apart. Per segment agent it prints the context of its first message and of its first phone
 // command: the difference is what the agent read to get ready (the briefing).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { loadWaits } from './lib/wait-plan.ts';
 import { basename, join, resolve } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { IDLE } from './lib/usage-estimate.ts';
@@ -186,9 +189,13 @@ if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
       for (const s of segs(run, side)) console.log(`  ${s.segment.padEnd(10)} ${String(s.cases).padStart(3)} cases · ${min(s.time).padStart(7)} (waiting ${min(s.wait)}) · ${M(s.weighted).padStart(8)} · ${String(s.messages).padStart(4)} steps · context per step ${k(s.ctxMin)} smallest, ${k(s.ctxMedian)} median, ${k(s.ctxMax)} largest${s.starts.length ? ` · ${s.starts.length} agent${s.starts.length > 1 ? 's' : ''} started with ${s.starts.map(k).join(', ')}${s.atFirstCommand.length ? ` and carried ${s.atFirstCommand.map(k).join(', ')} at the first phone command` : ''}` : ''}`);
       if (run.after.messages) console.log(`  after the last record (wrap-up, in no case): ${M(run.after.weighted)} in ${run.after.messages} steps`);
     };
+    const waitUse = (d: string) => { const ws = loadWaits(resolve(d)).filter(w => w.end !== null), tot = ws.reduce((x, w) => x + (w.end! - w.start), 0), used = ws.reduce((x, w) => x + Math.min(w.usedS * 1000, w.end! - w.start), 0);
+      console.log(ws.length ? `  generation waits recorded: ${ws.length}, ${min(tot)}, of which ${min(used)} used for other rows (${tot ? Math.round(used / tot * 100) : 0}%)` : '  generation waits recorded: none (waits.jsonl, from runs made 2026-12-21 or later)'); };
     show(single ? '' : 'Before: ', names[0], r.before, A, 'a');
+    waitUse(args[0]);
     if (!single) {
       show('After:  ', names[1], r.after, B, 'b');
+      waitUse(args[1]);
       console.log(`Change: AI usage ${sameSource ? pct(r.before.weighted, r.after.weighted) : 'n/a'} · AI steps ${sameSource ? pct(r.before.messages, r.after.messages) : 'n/a'} · phone time ${pct(r.before.time, r.after.time)} · waiting ${pct(r.before.wait, r.after.wait)}`);
       if (A.source !== B.source) console.log('AI usage is not compared: the two runs are counted from different sources (run both where the transcripts are, or pass --ledger).');
       console.log(r.differ.length ? `Results differ on ${r.differ.length} of ${r.pairs.length} cases:` : `Results: the same on all ${r.pairs.length} cases.`);

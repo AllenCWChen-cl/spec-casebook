@@ -23,6 +23,7 @@ import { PLATFORMS, ROOT, platformName, runPlanFile, tableDir } from './library.
 import { applicable, loadKnowledge, nowItems, staleness, type Entry } from './knowledge.ts';
 import { profileFiles } from './profile.ts';
 import { flowCases } from './replay.ts';
+import { readWaitPlan } from './wait-plan.ts';
 
 const REFS = join(ROOT, '.claude', 'skills', 'spec-agent-v2', 'references');
 /** The sections of run.md every segment gets, and the two only some need. A heading renamed in run.md stops the
@@ -153,8 +154,15 @@ export function buildBrief(runDir: string, segment?: string, plan?: string): Bri
 
   // Rows of the segment, as the table the run started from has them.
   const phasesPath = state.match(/^Phases: (\S+)/m)?.[1];
-  let whileWaiting = new Set<string>(); try { whileWaiting = new Set(JSON.parse(read(resolve(ROOT, phasesPath!))).while_waiting ?? []); } catch {}
-  const waitRows = rows.filter(r => whileWaiting.has(r.ID) && (r.Result === 'Not run' || r.Result === 'Inconclusive')).map(r => r.ID);
+  const wp = readWaitPlan(resolve(ROOT, phasesPath ?? 'none')), whileWaiting = wp.eligible, toRun = (id: string) => rows.some(r => r.ID === id && (r.Result === 'Not run' || r.Result === 'Inconclusive'));
+  // rows planned for one generation's wait are named under that generation; the rest only qualify
+  const planned = [...wp.plan].filter(([g]) => toRun(g)).map(([g, p]) => ({ g, minutes: p.minutes, rows: p.rows.filter(toRun) })).filter(p => p.rows.length);
+  const waitRows = rows.filter(r => whileWaiting.has(r.ID) && toRun(r.ID) && !planned.some(p => p.rows.includes(r.ID))).map(r => r.ID);
+  const runLog = `node scripts/run-log.ts ${rel(dir)}`;
+  const waitMark = (id: string) => { const p = planned.find(x => x.g === id), q = planned.find(x => x.rows.includes(id));
+    return p ? `**Generates, and its wait is planned${p.minutes ? ` (about ${p.minutes} min last run)` : ''}:** right after the Generate press \`${runLog} wait ${id} start left\`, leave the page, run ${p.rows.join(', ')} in that order (stop when they are done; if the result is ready first, finish the row in hand), go back to the result, \`${runLog} wait ${id} end\`, then carry on with this row from its step after the wait and name those rows in its result (run step 9, *Use the wait*).`
+      : q ? `**Run during the wait of ${q.g}'s generation**, not before it (run step 9, *Use the wait*).`
+      : whileWaiting.has(id) ? 'May run while a generation is in progress (run step 9, *Use the wait*).' : ''; };
   // replay flows (scripts/replay.ts): the flow each row is in and the steps it takes there
   const flowDir = join(dir, 'replay'), inFlow = new Map<string, { file: string; from: number; to: number; first: boolean }>(), flowList: string[] = [];
   for (const f of existsSync(flowDir) ? readdirSync(flowDir).filter(f => f.endsWith('.steps')).sort() : []) {
@@ -168,7 +176,7 @@ export function buildBrief(runDir: string, segment?: string, plan?: string): Bri
     const t = tableRows.get(r.ID) ?? {} as Record<string, string>;
     const recorded = r.Result && r.Result !== 'Not run' ? ` · recorded ${r.Result}${r.Disposition ? ` (${r.Disposition})` : ''}${r.Result === 'Inconclusive' ? ': run it again' : ': do not redo'}` : '';
     const field = (name: string, v?: string) => v?.trim() ? `${name}: ${v.includes('\n') ? '\n' : ''}${v.trim()}` : '';
-    const marks = [whileWaiting.has(r.ID) && !recorded ? 'May run while a generation is in progress (run step 9, *Use the wait*).' : '',
+    const marks = [!recorded ? waitMark(r.ID) : '',
       replayOf(r.ID) && !recorded ? `Replay: ${replayOf(r.ID)} (run step 3, *Replay*).` : ''].filter(Boolean).join(' ');
     return [`## ${r.ID} · ${r.Section}${recorded}`, marks, field('Needs', r.Needs), field('Precondition', t.Precondition), field('Action', r.Action || t.Action), field('Expected', r['Expected Result'] || t['Expected Result']),
       field('Notes', t.Notes), recorded && r.Result !== 'Inconclusive' ? field('Seen', (r.Actual ?? '').slice(0, 300)) : ''].filter(Boolean).join('\n');
@@ -189,7 +197,8 @@ export function buildBrief(runDir: string, segment?: string, plan?: string): Bri
     ...titles.map(e => `- ${e.id} ${e.kind}: ${e.title}${e.platform !== 'both' ? ` (${e.platform})` : ''}`), '');
   if (shown.length || now.length) add('knowledge', kn.join('\n'));
   const replays = rows.filter(r => r.Result === 'Not run' && replayOf(r.ID)).map(r => r.ID);
-  const notes = [waitRows.length ? `Rows that may run while a generation is in progress: ${waitRows.join(', ')}.` : '', replays.length ? `Replay flows (each plays its rows in the last run's order, run step 3, *Replay*): ${flowList.join('; ')}.` : ''].filter(Boolean).join('\n');
+  const notes = [planned.length ? `Planned waits (the rows named run during that row's generation, in place of sitting through it; every other generation: \`${runLog} wait <ID> start in-place\` after its Generate press and \`… wait <ID> end\` at its result): ${planned.map(p => `${p.g} → ${p.rows.join(', ')}`).join('; ')}.` : '',
+    waitRows.length ? `Rows that may run while a generation is in progress: ${waitRows.join(', ')}.` : '', replays.length ? `Replay flows (each plays its rows in the last run's order, run step 3, *Replay*): ${flowList.join('; ')}.` : ''].filter(Boolean).join('\n');
   add('rows', `# The ${rows.length} rows of segment ${seg}${open < rows.length ? ` (${open} still to run)` : ''}\n\n${notes ? notes + '\n\n' : ''}${rowText}`);
 
   const file = join(dir, 'briefs', `${seg.replace(/[^A-Za-z0-9._-]+/g, '_')}.md`);

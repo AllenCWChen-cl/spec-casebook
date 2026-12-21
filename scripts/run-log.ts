@@ -58,8 +58,15 @@
 // phases.json may tag cases: top-level "needs": { "<case>": ["video" | "purchase" | …] } and "unavailable":
 // { "<need>": "<why this run can't provide it>" }. `init` records cases needing an unavailable fixture as Blocked
 // (test-data, or the disposition a reason starts with, e.g. "observability: …") right away, so nobody walks to them; a merged phase lists "origin": { "<case>": "P2" } for the report.
-// "while_waiting": ["<case>", …] names the rows that may run while a generation another row started is in progress
-// (run.md step 9 › *Use the wait*); `init` notes the phases file in run-state.md so the segment's brief can list them.
+// "while_waiting": ["<case>", …] names the rows that may run while a generation another row started is in progress,
+// and "wait_plan": { "<generating case>": { "minutes": <last run>, "rows": ["<case>", …] } } the rows to run during
+// each generation long enough to leave (run.md step 9 › *Use the wait*; lib/wait-plan.ts); `init` notes the phases
+// file in run-state.md so the segment's brief can say so under each row.
+//   node scripts/run-log.ts <run dir> wait <ID> start|end [left|in-place]
+//                                                                  a generation's start (right after its Generate
+//                                                                  press) and end (its result is ready), kept in
+//                                                                  waits.jsonl; `end` prints which rows ran meanwhile
+//                                                                  and the report's wait table counts the time used
 // Results: Pass, Fail, Blocked, Inconclusive, Not run.
 // Dispositions (required for Fail and Blocked, optional otherwise):
 //   defect          the build misses or breaks applicable required behavior (Fail; missing behavior is a Fail, not Blocked)
@@ -88,7 +95,7 @@ const COLS = ['ID', 'Phase', 'Segment', 'Needs', 'Section', 'Action', 'Expected 
 const RESULTS = ['Pass', 'Fail', 'Blocked', 'Inconclusive', 'Not run'];
 const DISPOSITIONS = ['defect', 'spec-addition', 'question', 'observability', 'test-data'];
 const [runDir, cmd, ...rest] = process.argv.slice(2);
-if (!runDir || !cmd) { console.error('Usage: node scripts/run-log.ts <run dir> init|carry|set|summary|checkpoint|next|time|gate|retest|observe|usage|wrapup|report-tables|finish ...'); process.exit(2); }
+if (!runDir || !cmd) { console.error('Usage: node scripts/run-log.ts <run dir> init|carry|set|wait|summary|checkpoint|next|time|gate|retest|observe|usage|wrapup|report-tables|finish ...'); process.exit(2); }
 const file = join(runDir, 'results.csv');
 const STATE = join(runDir, 'run-state.md');
 const load = () => readRecords(readFileSync(file, 'utf8'));
@@ -150,6 +157,17 @@ if (cmd === 'init') {
   // the hub sees a run while it is going (2026-12-17): the small files and small copies of the screenshots, in the
   // background, at most every 2 minutes; nothing where no hub is named (lib/hub.ts › kickPush)
   kickPush({ run: runDir, tier: 'light', gapMs: 2 * 60_000 });
+} else if (cmd === 'wait') {
+  const [id, what, how] = rest;
+  if (!id || !['start', 'end'].includes(what) || (how && !['left', 'in-place'].includes(how))) { console.error('Usage: node scripts/run-log.ts <run dir> wait <ID> start|end [left|in-place]'); process.exit(2); }
+  if (!load().some(r => r.ID === id)) throw new Error(`No case ${id} in ${file}`);
+  appendFileSync(join(runDir, 'waits.jsonl'), JSON.stringify({ at: new Date().toISOString(), case: id, what, ...(how ? { how } : {}) }) + '\n');
+  stampAct(`wait ${id} ${what}`);
+  if (what === 'start') console.log(`${id}: generation started${how ? ` (${how})` : ''}`);
+  else {
+    const { loadWaits } = await import('./lib/wait-plan.ts'), w = loadWaits(runDir).filter(x => x.case === id && x.end !== null).pop();
+    console.log(w ? `${id}: generation took ${Math.round((w.end! - w.start) / 1000)} s; ${w.rows.length ? `${w.rows.join(', ')} worked on meanwhile for ${Math.round(w.usedS)} s (name them in this row's result)` : 'no other row worked on meanwhile'}` : `${id}: no start was recorded for this generation (\`wait ${id} start\` goes right after the Generate press)`);
+  }
 } else if (cmd === 'carry') {
   const m = new RegExp(`library/([a-z0-9-]+/[a-z0-9-]+)/(${PLATFORMS.join('|')})/runs/([^/]+)$`).exec(resolve(runDir).replace(/\\/g, '/'));
   if (!m) throw new Error(`carry needs a run folder of a table (library/<product>/<feature>/<platform>/runs/<run>): ${runDir}`);

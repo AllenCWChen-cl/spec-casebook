@@ -136,16 +136,20 @@ export function flowCases(text: string): { id: string; from: number; to: number 
  *  after another, in one segment: an open case without a list between two of them ends it (it is run by hand there,
  *  and where it leaves the phone is not known). Cases recorded or carried since are not in `choices` and end nothing:
  *  the page check catches a start they would have set up. */
-export function flows(choices: (Choice & { segment: string })[], startedAt: (c: Choice) => number | undefined): Flow[] {
+/** `group`: the generation a case is planned for (lib/wait-plan.ts); a flow holds cases of one group only, and
+ *  ends with a case in `cutAfter` (a generating row), so that the rows planned for a generation's wait are flows of
+ *  their own and can be played during it (run step 9, *Use the wait*). */
+export function flows(choices: (Choice & { segment: string })[], startedAt: (c: Choice) => number | undefined, group = new Map<string, string>(), cutAfter = new Set<string>()): Flow[] {
   // a case with no earlier start keeps its place in the table, right after the case before it
   let last = 0; const keyed = choices.map((c, i) => { const t = startedAt(c); if (t !== undefined && Number.isFinite(t)) last = t; else last += 0.001; return { c, i, k: last }; });
   const segs = [...new Set(choices.map(c => c.segment))], out: Flow[] = [], n = new Map<string, number>();
   for (const seg of segs) {
-    let cur: Flow | undefined;
+    let cur: Flow | undefined, g: string | undefined;
     for (const { c } of keyed.filter(x => x.c.segment === seg).sort((a, b) => a.k - b.k || a.i - b.i)) {
       if (!c.replay || !c.built) { cur = undefined; continue; }
-      if (!cur || cur.from !== c.from) { const k = (n.get(seg) ?? 0) + 1; n.set(seg, k); out.push(cur = { name: `${seg || 'flow'}-${String(k).padStart(2, '0')}`, segment: seg, from: c.from!, cases: [] }); }
+      if (!cur || cur.from !== c.from || group.get(c.id) !== g) { g = group.get(c.id); const k = (n.get(seg) ?? 0) + 1; n.set(seg, k); out.push(cur = { name: `${seg || 'flow'}-${String(k).padStart(2, '0')}`, segment: seg, from: c.from!, cases: [] }); }
       cur.cases.push({ id: c.id, built: c.built });
+      if (cutAfter.has(c.id)) cur = undefined;
     }
   }
   return out;

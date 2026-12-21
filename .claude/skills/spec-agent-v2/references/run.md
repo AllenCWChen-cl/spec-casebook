@@ -244,6 +244,25 @@ list in `carry-dry.json`)
   progress, a credit balance or ledger reading, a timing, Wi-Fi off, a reinstall or an app restart, and when it
   leaves the app signed in and on the same server and tier. Tag none where the product profile does not say that the
   feature's generation goes on after its page is left.
+  **A 「no credits are taken」 row may be planned (user, 2026-12-21).** A row whose only credit reading is that its
+  own presses take nothing (it presses a page's controls, or leaves the page) may be named in a `wait_plan`, never in
+  `while_waiting`, where the profile says the generation it runs beside is charged at its Generate press. It reads
+  the balance at its start and at its end. If the two differ (a refund of the generation in progress, a late
+  charge), it opens the app's credit history and accounts for every line between the two readings, to the credit:
+  the row passes that step only when each line belongs to a generation and none to its own presses, and its result
+  names the lines; a line it cannot place is a Fail of that step. The generating row's result names the same lines.
+  **Planned by generation (2026-12-21).** A list of rows that only "may run" is not used: the rows that qualify are
+  mostly the opening rows of the part whose own generation comes next, done before that generation starts. So
+  `phases.json` also holds `"wait_plan": { "<generating case>": { "minutes": <n>, "rows": ["<case>", …] } }`: for
+  each generation that took 90 s or more in the last run (its *Generation waits* table; the result texts where a run
+  has none) and that the profile lets be left, the rows to run during it, in order. Take them from the rows that
+  qualify and come after the generating row in the same segment, first the opening, source and controls rows of the
+  next part, about as much work as the wait is long; a row is planned once, and never for the generation it leads up
+  to. A segment's first generation gets rows of later parts, never of its own. Plan nothing for a generation under
+  90 s, for one the profile says is waited for in place, or for the last generation of a segment with no row left;
+  where two tools' generations can run at once (the profile says which cannot), the next part's generating row may be
+  planned too, so its generation starts inside this one. The brief names the planned rows under the generating row
+  as an instruction, and `replay.ts` breaks its flows around them so they can be played during the wait.
 - **Segments are the context breaks.** A segment is about 10–40 cases sharing one area and usually one journey. It
   ends with every case recorded, the logs pulled and sliced and a checkpoint (*What a segment does*, step 4).
   Always also break at a phase boundary.
@@ -553,9 +572,20 @@ list in `carry-dry.json`)
    how long it took, its credits and any failed parts (with logs).
    **Use the wait (2026-12-14).** Where the product profile says the feature's generation goes on after its page is
    left and how its result is found again, a segment does not sit through a generation it has started: it notes the
-   start time, runs the rows its brief marks 「May run while a generation is in progress」 (`phases.json` ›
-   `while_waiting`), then goes back to the result and carries on with the row that started it; the result text of
-   that row says which rows ran meanwhile. Wait in place, as before, when no such row is left, when the row
+   start time, runs the rows its brief names under that row (`phases.json` › `wait_plan`: these are run then, not
+   before; where it names none, the rows marked 「May run while a generation is in progress」, `while_waiting`),
+   then goes back to the result and carries on with the row that started it; the result text of
+   that row says which rows ran meanwhile.
+   **A credit reading during a wait (user, 2026-12-21).** A planned row that checks 「no credits are taken」 reads
+   the balance at its start and its end; if they differ, open the app's credit history before recording it and
+   account for every line between the two readings (a refund or late charge of the generation in progress): the
+   step passes only when no line comes from the row's own presses, the result names each line, and the generating
+   row's result names them too. A line that cannot be placed fails the step.
+   **Every generation is recorded (2026-12-21):** `run-log.ts <run dir> wait <ID> start left|in-place` right after
+   the Generate press and `run-log.ts <run dir> wait <ID> end` when its result is ready (`end` prints the rows worked
+   on meanwhile). The report's *Generation waits* table and `run-compare.ts` count from these how much of the
+   waiting was used, and the next run's `wait_plan` takes its minutes from them.
+   Wait in place, as before, when no such row is left, when the row
    in hand or a timing row rides on this generation (its seconds come from `waitfor`), when the row checks the
    progress page itself, or when the profile says nothing about leaving. A generation that fails, is charged twice
    or is lost after the page was left is recorded on the row that started it, with 「left during the wait」 in the

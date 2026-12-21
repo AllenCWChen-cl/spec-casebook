@@ -23,6 +23,7 @@ import { parseQuestions, readAnswers, readSettled } from './questions.ts';
 import { flowCases } from './replay.ts';
 import { hm, runTime, type RunTime } from './run-ledger.ts';
 import { logPulls } from './runs-storage.ts';
+import { loadWaits, readWaitPlan, type Wait, type WaitPlan } from './wait-plan.ts';
 
 type Row = Record<string, string>;
 export const TABLES_SINCE = '2026-12-15';
@@ -217,7 +218,7 @@ export function checkObservations(obs: Observation[]): string[] {
 
 export type Question = { id: string; state: string; codes: string[]; by: string };
 export type Run = { dir: string; name: string; table: string; feature: string; platform: string; rows: Row[]; segments: string[]; phase: string; started: string;
-  planFile: string; plan: string; report: string; questions: Question[]; replayLists: Set<string>; wrapup: Wrapup; time: RunTime | null; observations: Observation[] };
+  planFile: string; plan: string; report: string; questions: Question[]; replayLists: Set<string>; waits: Wait[]; waitPlan: WaitPlan; wrapup: Wrapup; time: RunTime | null; observations: Observation[] };
 
 export function loadWrapup(runDir: string): Wrapup {
   try { const w = JSON.parse(read(join(runDir, 'wrapup.json'))); return { steps: w.steps ?? {} }; } catch { return { steps: {} }; }
@@ -259,12 +260,13 @@ export function loadRun(runDir: string, planPath?: string): Run {
   return { dir, name, table, feature, platform, rows, segments: [...new Set(rows.map(r => r.Segment).filter(Boolean))],
     phase: state.match(/^Phases: \S+ (\S+)/m)?.[1] ?? '', started: (state.match(/^Started: (\d{4}-\d\d-\d\d)/m)?.[1] ?? name.match(/^\d{4}-\d\d-\d\d/)?.[0] ?? ''),
     planFile, plan: planFile ? read(planFile) : '', report: read(join(dir, 'report.md')), questions: questionList(table, feature, platform), replayLists,
+    waits: loadWaits(dir), waitPlan: readWaitPlan(resolve(ROOT, state.match(/^Phases: (\S+)/m)?.[1] ?? 'none')),
     wrapup: loadWrapup(dir), time: runTime(dir, rows, 15, false), observations: loadObservations(dir) };
 }
 
 // ---- the report's tables ----
 
-export const BLOCKS = ['tally', 'carried', 'fails', 'replay', 'questions', 'observations', 'time', 'usage', 'wrapup'] as const;
+export const BLOCKS = ['tally', 'carried', 'fails', 'replay', 'waits', 'questions', 'observations', 'time', 'usage', 'wrapup'] as const;
 /** Tables that grow while the wrap-up goes on (activity, the ledgers): held to being there, not to matching. */
 const MOVING: Block[] = ['time', 'usage'];
 export type Block = typeof BLOCKS[number];
@@ -290,10 +292,13 @@ export function replayRows(run: Pick<Run, 'rows' | 'replayLists'>): ReplayRow[] 
   return out;
 }
 
+/** The generations of this run that the wait plan gave rows to (phases.json › wait_plan, lib/wait-plan.ts). */
+const plannedWaits = (run: Pick<Run, 'rows' | 'waitPlan'>) => run.rows.filter(r => !r.Carried && run.waitPlan.plan.has(r.ID)).map(r => r.ID);
+
 /** Which tables a run's report needs: the ones its records have something for. */
 export function neededBlocks(run: Run): Block[] {
   return BLOCKS.filter(b => b === 'carried' ? run.rows.some(r => r.Carried) : b === 'fails' ? run.rows.some(r => ['Fail', 'Blocked'].includes(r.Result))
-    : b === 'replay' ? replayRows(run).length > 0 || run.replayLists.size > 0 : b === 'questions' ? run.questions.length > 0 : b === 'observations' ? run.observations.length > 0 : true);
+    : b === 'replay' ? replayRows(run).length > 0 || run.replayLists.size > 0 : b === 'waits' ? run.waits.length > 0 || plannedWaits(run).length > 0 : b === 'questions' ? run.questions.length > 0 : b === 'observations' ? run.observations.length > 0 : true);
 }
 
 export function block(run: Run, name: Block): string {
@@ -322,6 +327,17 @@ export function block(run: Run, name: Block): string {
       line('「Replayed from <run>」: played to the end, judged from its screenshots', of('replayed')),
       line('「Replay stopped at step N」: finished by hand', of('stopped'), x => `${x.id} (step ${x.step})`),
       line('Had a list, the result names neither: run by hand', of('by-hand'))]));
+  } else if (name === 'waits') {
+    // Generations and what was done during them (run step 9, *Use the wait*): the time other rows were worked on
+    // inside each recorded generation, against what the plan asked for.
+    const done = run.waits.filter(w => w.end !== null), min = (s: number) => (s / 60).toFixed(1), dur = (w: Wait) => (w.end! - w.start) / 1000;
+    const total = done.reduce((s, w) => s + dur(w), 0), used = done.reduce((s, w) => s + Math.min(w.usedS, dur(w)), 0);
+    const planned = plannedWaits(run), unrec = planned.filter(id => !run.waits.some(w => w.case === id));
+    const lines = run.waits.map(w => { const p = run.waitPlan.plan.get(w.case)?.rows ?? [], ran = p.filter(x => w.rows.includes(x));
+      return [w.case, w.end === null ? 'no end recorded' : min(dur(w)), w.how || '', w.end === null ? '' : min(Math.min(w.usedS, dur(w))), w.rows.join(', '), p.length ? `${ran.length} of ${p.length}${ran.length < p.length ? ` (not ${p.filter(x => !ran.includes(x)).join(', ')})` : ''}` : 'none planned']; });
+    body.push(`## Generation waits (${done.length} recorded: ${min(total)} min, ${min(used)} min of it used for other rows${total ? `, ${Math.round(used / total * 100)}%` : ''})`, '',
+      lines.length ? table(['Generation of', 'Minutes', 'How', 'Minutes used', 'Rows worked on meanwhile', 'Planned rows run in it'], lines) : 'No generation was recorded (`run-log.ts <run dir> wait <ID> start|end`).',
+      ...(unrec.length ? ['', `Planned but not recorded: ${unrec.join(', ')}.`] : []));
   } else if (name === 'questions') {
     const qs = run.questions, n = (s: string) => qs.filter(q => q.state === s).length, states = [...new Set(qs.map(q => q.state))];
     body.push(`## Open questions (${qs.length}: ${states.map(s => `${n(s)} ${s}`).join(', ')})`, '', table(['Question', 'Outcome', 'eBug', 'Settled by'], qs.map(q => [q.id, q.state, q.codes.join(', '), q.by])));
