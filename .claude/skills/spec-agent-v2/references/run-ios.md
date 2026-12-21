@@ -19,9 +19,14 @@ Taps are in points (screenshot pixels ÷ 3 on the 3× phones).
 - **Every segment starts with `device.ts <run dir> restart`**: it keeps a live WDA younger than 3 h (the app back in
   front) and starts a fresh one otherwise (`--force` always does); `status` prints WDA's uptime and the WDA profile's
   expiry. Never use `useNewWDA` or uninstall WDA: removing the last app signed by the QA certificate drops the
-  phone's trust in it. Each fresh start rebuilds and reinstalls WDA, and when its launch fails Appium uninstalls WDA
-  itself, so the trust is lost and the user re-trusts it on the phone with the passcode (2026-12-10): restart only as
-  often as that rule says.
+  phone's trust in it.
+- **WDA owned by `device.ts` (2026-12-21).** `start` launches the prebuilt WDA itself (`xcodebuild
+  test-without-building` on the build's `.xctestrun`, log in `~/.spec-agent-v2/wda/<udid>.log`), forwards
+  `127.0.0.1:8200` to the phone's 8100 over USB (`scripts/wda-forward.ts`, kept running) and gives Appium only
+  `appium:webDriverAgentUrl`: Appium never builds, signs, installs or uninstalls WDA, so a failed launch (locked phone,
+  「Timed out while enabling automation mode」, revoked or expired build) leaves WDA and the trust on the phone and
+  ends in a BLOCKER naming the cause. `SPEC_AGENT_V2_WDA_APPIUM=1` lets Appium launch it the old way (it then
+  uninstalls WDA after a failed launch); a build without an `.xctestrun` also falls back to it.
 - `device.ts` recovers once per command when WDA vanishes (restart, re-activate, retry). When WDA cannot launch it
   prints `BLOCKER (device): …` with the fix and exits 75; the segment subagent stops with that line in its reply and
   the orchestrator pushes a notification to the user and waits.
@@ -34,7 +39,11 @@ Taps are in points (screenshot pixels ÷ 3 on the 3× phones).
   free Apple ID's certificate is revoked whenever another Mac signs in to Xcode with it: rebuild under an account whose
   certificate is valid. `SPEC_AGENT_V2_WDA_PREINSTALLED=1` launches the WDA already on the phone
   instead (never uninstalls), but on iOS 26.2 it never listened on port 8100 (10/27), so it is not the default.
-  Appium uninstalls WDA after a failed xcodebuild launch. Point `APPIUM_LOG` at the Appium log so the BLOCKER names
+  Appium uninstalls WDA after a failed xcodebuild launch, and when WDA is its developer's only app the phone drops
+  the trust with it. **Trust anchor (2026-12-21):** `start` and `install-wda` also install `<team prefix>.TrustAnchor`
+  (WDA's IntegrationApp signed by the WDA build's team, built once into `DerivedData/TrustAnchor-<team>`), never
+  launched or uninstalled, so the trust survives a failed launch; `status` warns when it is missing. Never remove it.
+  Without `APPIUM_LOG` the BLOCKER reads the shared server's log (`~/Library/Logs/appium-android-<port>.log`). Point `APPIUM_LOG` at another Appium log so the BLOCKER names
   the exact cause.
 - **The WDA profile lasts 7 days (2026-10-30).** A team provisioning profile expires a week after the build; then
   xcodebuild fails (code 65, reported like an untrusted certificate), WDA ends up uninstalled, and the old build

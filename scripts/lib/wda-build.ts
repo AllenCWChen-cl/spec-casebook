@@ -74,15 +74,61 @@ export function wdaBuilds(): WdaBuild[] {
     .filter((b): b is WdaBuild => !!b).sort((a, b) => b.builtAt - a.builtAt);
 }
 
-// The WDA runner bundles installed on the phone (devicectl), or undefined when they cannot be read.
-export function phoneWdaBundles(udid: string | undefined): string[] | undefined {
+// Every bundle id installed on the phone (devicectl), or undefined when they cannot be read.
+export function phoneBundles(udid: string | undefined): string[] | undefined {
   if (!udid) return undefined;
   const tmp = mkdtempSync(join(tmpdir(), 'wda-apps-'));
   try {
     execFileSync('xcrun', ['devicectl', 'device', 'info', 'apps', '--device', udid, '--json-output', join(tmp, 'apps.json')], { stdio: 'ignore', timeout: 60_000 });
     const apps: any[] = JSON.parse(readFileSync(join(tmp, 'apps.json'), 'utf8')).result?.apps ?? [];
-    return apps.map(a => String(a.bundleIdentifier ?? '')).filter(id => /WebDriverAgentRunner/.test(id)).map(id => id.replace(/\.xctrunner$/, ''));
+    return apps.map(a => String(a.bundleIdentifier ?? ''));
   } catch { return undefined; } finally { rmSync(tmp, { recursive: true, force: true }); }
+}
+
+// The WDA runner bundles installed on the phone (devicectl), or undefined when they cannot be read.
+export function phoneWdaBundles(udid: string | undefined): string[] | undefined {
+  return phoneBundles(udid)?.filter(id => /WebDriverAgentRunner/.test(id)).map(id => id.replace(/\.xctrunner$/, ''));
+}
+
+// Trust anchor (2026-12-21). After any failed WDA launch the XCUITest driver uninstalls WDA (driver.js
+// quitAndUninstall, no capability turns it off for an xcodebuild launch). When WDA is the only app of its developer on
+// the phone, iOS drops the trust with it and every later launch fails 「Developer App Certificate is not trusted」
+// until a person taps Trust (12-18 13:53 after a revoked build, 12-19 02:12 after a 「Timed out while enabling
+// automation mode」 restart). A second app signed by the same team, never launched and never uninstalled, keeps the
+// developer on the phone, so the trust survives. It is WDA's own IntegrationApp, built with the team's bundle prefix.
+export type Anchor = { bundle: string; dir: string; app: string };
+export function anchorFor(b: WdaBuild): Anchor {
+  const prefix = b.bundle.replace(/\.WebDriverAgentRunner$/, '');
+  const dir = join(DERIVED_DATA, `TrustAnchor-${b.team}`);
+  return { bundle: `${prefix}.TrustAnchor`, dir, app: join(dir, 'Build/Products/Debug-iphoneos/IntegrationApp.app') };
+}
+const WDA_PROJECT = join(process.env.HOME ?? '', '.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent/WebDriverAgent.xcodeproj');
+function anchorProfileExpires(a: Anchor): number {
+  try {
+    const xml = execFileSync('security', ['cms', '-D', '-i', join(a.app, 'embedded.mobileprovision')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return Date.parse(/<key>ExpirationDate<\/key>\s*<date>([^<]+)<\/date>/.exec(xml)?.[1] ?? '');
+  } catch { return NaN; }
+}
+// Makes sure the anchor of the WDA build's team is on the phone: builds it when there is no build or its profile has
+// run out, installs it when the phone lacks it (an install needs no trust; reinstalling over it never removes it).
+// Returns one line for the log; never throws (a missing anchor must not stop a run that WDA itself can serve).
+export function ensureAnchor(udid: string | undefined, b: WdaBuild, opts: { force?: boolean; checkOnly?: boolean } = {}): string {
+  if (!udid) return 'trust anchor: not checked (no UDID)';
+  const a = anchorFor(b);
+  try {
+    const onPhone = phoneBundles(udid);
+    const fresh = anchorProfileExpires(a) > Date.now() + 86_400_000;
+    if (onPhone?.includes(a.bundle) && !opts.force) return `trust anchor ${a.bundle} is on the phone`;
+    if (opts.checkOnly) return `trust anchor ${a.bundle}: WARNING not on the phone (the next start or install-wda installs it); until then a failed WDA launch drops the phone's trust`;
+    if (!fresh) {
+      if (!existsSync(WDA_PROJECT)) return `trust anchor: not built (no WebDriverAgent project at ${WDA_PROJECT})`;
+      execFileSync('xcodebuild', ['build', '-project', WDA_PROJECT, '-scheme', 'IntegrationApp', '-destination', 'generic/platform=iOS',
+        '-derivedDataPath', a.dir, `DEVELOPMENT_TEAM=${b.team}`, 'CODE_SIGN_STYLE=Automatic', 'CODE_SIGN_IDENTITY=Apple Development',
+        `PRODUCT_BUNDLE_IDENTIFIER=${a.bundle}`, 'IPHONEOS_DEPLOYMENT_TARGET=15.0', '-allowProvisioningUpdates'], { stdio: 'ignore', timeout: 600_000 });
+    }
+    execFileSync('xcrun', ['devicectl', 'device', 'install', 'app', '--device', udid, a.app], { stdio: 'ignore', timeout: 180_000 });
+    return `trust anchor ${a.bundle} installed (${b.teamName}): a failed WDA launch no longer drops the phone's trust in ${b.signer}`;
+  } catch (e) { return `trust anchor ${a.bundle}: WARNING not installed (${String((e as Error)?.message ?? e).split('\n')[0].slice(0, 160)})`; }
 }
 
 export type WdaChoice = { build?: WdaBuild; why: string; warn?: string; refused: WdaBuild[] };

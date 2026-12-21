@@ -1,16 +1,22 @@
 // Minimal Appium (W3C WebDriver) client for running cases on the real QA iPhone through Appium + WebDriverAgent.
 // Usage: node scripts/device.ts <run dir> <command> [args]
-//   start [udid]              create a session (noReset) and remember it in <run dir>/.session (+ .udid, .wda-started)
+//   start [udid]              create a session (noReset) and remember it in <run dir>/.session (+ .udid, .wda-started).
+//                             WDA owned here (2026-12-21, lib/wda-own.ts): the prebuilt WDA is launched by device.ts and
+//                             Appium gets only appium:webDriverAgentUrl, so it never builds, signs or uninstalls WDA and a
+//                             failed launch keeps the phone's trust (SPEC_AGENT_V2_WDA_APPIUM=1: the old Appium launch)
 //   restart [udid] [--force]  end the session, stop this phone's xcodebuild (the WDA process) and start a fresh one,
 //                             then bring the app back to the front; run it at every segment start so one WDA never
 //                             serves many hours. A live WDA younger than 3 h is kept (the app is only brought back to
-//                             the front); --force restarts it anyway. Each restart rebuilds, re-signs and reinstalls
-//                             WDA, and a launch that fails makes Appium uninstall it, which drops the phone's trust in
-//                             the developer certificate (only the user can restore it on the phone, with the passcode;
-//                             2026-12-09 18:54), so restarts are kept to what a long-lived WDA needs.
+//                             the front); --force restarts it anyway. Under the old Appium launch a failed restart
+//                             made Appium uninstall WDA and the phone dropped its trust (2026-12-09 18:54); with WDA owned
+//                             by device.ts (below) a failed restart uninstalls nothing.
 //                             WDA stays installed: uninstalling it (useNewWDA) drops that trust too.
 //   install-wda [path]        install the WDA build `start` launches (or the .app / derived data folder given) with
 //                             devicectl and leave it installed, so the phone keeps a developer certificate it trusts
+// Trust anchor (2026-12-21, lib/wda-build.ts ensureAnchor): start and install-wda also install <team prefix>.TrustAnchor
+// (WDA's IntegrationApp signed by the WDA build's team, built once into DerivedData/TrustAnchor-<team>), never launched
+// or uninstalled, so the developer keeps an app on the phone when Appium uninstalls WDA after a failed launch and the
+// trust survives; status reports whether it is there.
 // WDA build (2026-12-18, lib/wda-build.ts): start, install-wda and status pick the same DerivedData/WebDriverAgent-*
 // build: SPEC_AGENT_V2_WDA_DERIVED if set, else of the builds whose certificate is not revoked or expired and whose
 // profile is live, the one whose bundle is on the phone, else the newest. An uninstallable build is refused (BLOCKER,
@@ -78,7 +84,7 @@
 //                             「Generation failed, credits returned +60」) into <run dir>/ledger/<ID>-<time>.json and print them
 // The Appium server and WebDriverAgent are shared services: this script never stops them, and `stop` only
 // deletes the session this run created.
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { configForRunDir, productValue } from './lib/feature-config.ts';
@@ -86,7 +92,8 @@ import { look } from './lib/look.ts';
 import { BLOCKER, env, logActivity, onMatches, runRecipe, sleep, stamp, takeOn, webdriver } from './lib/device-common.ts';
 import { armWatch, saveCapture, settledCapture, stateMismatch, waitStill, watchSource } from './lib/design-watch.ts';
 import { appiumServersLine } from './lib/appium-server.ts';
-import { chooseWdaBuild, profileLine, readWdaBuild, refusedLines, type WdaChoice } from './lib/wda-build.ts';
+import { launchOwnedWda, stopOwnedWda, wdaLogFile, type LaunchFailure } from './lib/wda-own.ts';
+import { chooseWdaBuild, ensureAnchor, profileLine, readWdaBuild, refusedLines, type WdaChoice } from './lib/wda-build.ts';
 
 const BASE = process.env.APPIUM_URL ?? 'http://127.0.0.1:4723';
 const [runDir, cmd, ...rest] = process.argv.slice(2);
@@ -148,9 +155,21 @@ function wdaProfileLine(): string {
     return profileLine(c.build) + (c.warn ? `\nWDA WARNING: ${c.warn}` : '');
   } catch (e) { return `WDA profile: not read (${String(e).slice(0, 80)})`; }
 }
+// A launch device.ts made itself failed: nothing was uninstalled, so the phone keeps WDA and its trust (lib/wda-own.ts).
+function ownedBlocker(f: LaunchFailure): never {
+  const log = ` (xcodebuild log: ${wdaLogFile(storedUdid() ?? '')})`;
+  switch (f.kind) {
+    case 'untrusted': blocker(`WDA cannot launch: the phone does not trust the developer certificate. ${f.detail}`, 'On the iPhone: Settings › General › VPN & Device Management › the Developer App certificate › Trust (passcode).');
+    case 'automation': blocker(`WDA cannot launch: 「Timed out while enabling automation mode」. The phone was locked or asleep, or is showing a prompt to allow UI automation.${log}`, 'Unlock the iPhone; if it asks to enable UI Automation, allow it with the passcode.');
+    case 'locked': blocker(`WDA cannot launch: the phone is locked or Xcode holds a "preparation error". ${f.detail}${log}`);
+    case 'revoked': case 'expired': blocker(`WDA cannot launch: ${f.detail}. Nothing was uninstalled.${log}`, REBUILD_FIX);
+    default: blocker(`WDA cannot launch: ${f.detail}${log}. Nothing was uninstalled from the phone.`);
+  }
+}
 const REBUILD_FIX = 'Rebuild WDA with a signing account whose certificate is valid (run-ios.md › The WDA profile lasts 7 days, the xcodebuild build-for-testing command), or set SPEC_AGENT_V2_WDA_DERIVED to a build that is. Nothing was installed or uninstalled on the phone.';
 // The last lines of the Appium server log, when APPIUM_LOG points at it (xcodebuild's own reason for code 70).
-function appiumTail() { try { const f = process.env.APPIUM_LOG; if (!f) return ''; const b = readFileSync(f); return b.subarray(Math.max(0, b.length - 200_000)).toString('utf8'); } catch { return ''; } }
+// Without APPIUM_LOG, the log of the shared server on APPIUM_URL's port (lib/appium-server.ts writes it there).
+function appiumTail() { try { const f = process.env.APPIUM_LOG ?? join(process.env.HOME ?? '', 'Library/Logs', `appium-android-${new URL(BASE).port || '4723'}.log`); if (!existsSync(f)) return ''; const size = statSync(f).size, n = Math.min(size, 200_000), b = Buffer.alloc(n), fd = openSync(f, 'r'); try { readSync(fd, b, 0, n, size - n); } finally { closeSync(fd); } return b.toString('utf8'); } catch { return ''; } }
 // Run another command without its own output (for composite commands).
 async function quiet(c: string, a: string[]) { const o = console.log; console.log = () => {}; try { return await run(c, a); } finally { console.log = o; } }
 
@@ -268,6 +287,23 @@ switch (cmd) {
       blocker(`WDA not launched: ${choice.why}.\n${refusedLines(choice)}`, REBUILD_FIX);
     const wda = choice?.build;
     if (wda) console.error(`WDA build ${wda.dir.split('/').pop()} (${wda.bundle}, ${wda.teamName}): ${choice!.why}${choice!.warn ? `\nWDA WARNING: ${choice!.warn}` : ''}`);
+    // A second app of the same team on the phone, so an uninstall of WDA never costs the trust (2026-12-21).
+    if (wda) console.error(ensureAnchor(udid, wda));
+    // WDA owned by device.ts (2026-12-21, lib/wda-own.ts): launch the prebuilt WDA here and give Appium only its URL, so
+    // Appium never builds, signs, installs or uninstalls it. SPEC_AGENT_V2_WDA_APPIUM=1 lets Appium launch it as before.
+    if (wda?.xctestrun && !preinstalled && env('WDA_APPIUM') !== '1') {
+      const l = await launchOwnedWda(udid, wda);
+      if ('kind' in l) ownedBlocker(l);
+      let r;
+      try {
+        r = await call('POST', '/session', { capabilities: { alwaysMatch: { platformName: 'iOS', 'appium:automationName': 'XCUITest',
+          'appium:udid': udid, 'appium:noReset': true, 'appium:newCommandTimeout': 7200, 'appium:webDriverAgentUrl': l.url } } }, 300_000);
+      } catch (e) { stopOwnedWda(udid); throw e; }
+      writeFileSync(SID, r.value.sessionId); writeFileSync(UDID_FILE, udid); writeFileSync(WDA_FILE, new Date().toISOString());
+      console.log('session', r.value.sessionId, `(WDA launched by device.ts at ${l.url}; Appium never uninstalls it)`);
+      console.log(wdaProfileLine());
+      break;
+    }
     const caps = { platformName: 'iOS', 'appium:automationName': 'XCUITest', 'appium:udid': udid, 'appium:noReset': true,
       'appium:newCommandTimeout': 7200, 'appium:wdaLaunchTimeout': 180000, 'appium:wdaConnectionTimeout': 180000,
       // WDA signing (the QA team's, as the AT_PDRi suite uses it); without it a rebuild fails with "requires a development team".
@@ -324,6 +360,7 @@ switch (cmd) {
       if (d) dev = d.identifier;
     } catch {}
     execFileSync('xcrun', ['devicectl', 'device', 'install', 'app', '--device', dev, app], { stdio: 'inherit' });
+    { const b = rest[0] ? readWdaBuild(rest[0].replace(/\/Build\/Products\/.*$/, '')) : chosenWda(udid).build; if (b) console.log(ensureAnchor(dev, b)); }
     console.log(`installed ${app} — if the phone asks, trust the Developer App certificate (Settings › General › VPN & Device Management)`);
     break;
   }
@@ -353,6 +390,7 @@ switch (cmd) {
     if (existsSync(SID)) { try { await s('GET', '/window/rect'); console.log('session alive', sid()); } catch (e) { console.log('session not alive:', String(e).slice(0, 200)); } }
     if (existsSync(WDA_FILE)) { const h = (Date.now() - Date.parse(readFileSync(WDA_FILE, 'utf8'))) / 3_600_000; console.log(`WDA started ${h.toFixed(1)} h ago${h > 3 ? ' — run `restart` at the next segment start' : ''}`); }
     console.log(wdaProfileLine());
+    { const b = chosenWda().build; if (b) console.log(ensureAnchor(storedUdid(), b, { checkOnly: true })); }
     break;
   }
   case 'design': {
@@ -409,8 +447,12 @@ switch (cmd) {
     for (let i = 0; i < n; i++) acts.push({ type: 'pointerDown', button: 0 }, { type: 'pause', duration: 40 }, { type: 'pointerUp', button: 0 }, { type: 'pause', duration: 90 });
     const b = await beforePress(x, y); await pointer(acts); await logTap('burst', { x, y }, b.el, b); console.log('burst', n, x, y); break;
   }
-  case 'hold': { const { args: r, on } = takeOn(rest); const [x, y] = [+r[0], +r[1]]; const b = await guardedPress(x, y, on);
-    await mobile('touchAndHold', { x, y, duration: +(r[2] ?? 1.5) }); await logTap('hold', { x, y }, b.el, b); console.log('held'); break; }
+  case 'hold': { const { args: r, on } = takeOn(rest); const [x, y] = [+r[0], +r[1]];
+    // Seconds, at most 30 (2026-12-21): `hold x y 2000` held for 33 min and kept WDA busy; a restart then risks the trust.
+    const dur = +(r[2] ?? 1.5);
+    if (!(dur > 0 && dur <= 30)) throw new Error(`hold duration is in seconds (0–30), got ${r[2]}: did you mean ${dur >= 100 ? dur / 1000 : dur}?`);
+    const b = await guardedPress(x, y, on);
+    await mobile('touchAndHold', { x, y, duration: dur }); await logTap('hold', { x, y }, b.el, b); console.log('held'); break; }
   case 'case': {
     // case <ID>: the case now running, so the tap log names it; `case -` clears it
     if (!rest[0] || rest[0] === '-') { try { unlinkSync(join(runDir, '.case')); } catch {} console.log('case cleared'); }
