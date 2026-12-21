@@ -3,7 +3,7 @@
 // Usage:
 //   node scripts/capabilities.ts               every capability: Ready, or what is missing on this computer
 //   node scripts/capabilities.ts <id>          one capability (ids below: table, run-ios, run-android, ebugs, qr, design,
-//                                              figma-data, knowledge, at, dashboard, hub, mui, whats-next, crash, rules, roadmap, upkeep)
+//                                              figma-data, knowledge, at, dashboard, hub, mui, whats-next, crash, cs, rules, roadmap, upkeep)
 //   node scripts/capabilities.ts --json        the same as JSON (for the skill)
 // What each capability needs from the person (files, decisions, sign-ins) is in .claude/skills/capabilities/SKILL.md;
 // this script only answers "is this computer ready".
@@ -73,6 +73,7 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'at', name: 'Convert a table to AT checklist and code; read an AT repo into the AT reference (at-conversion)', need: ['node', 'deps', 'python'], optional: ['atCreds'] },
   { id: 'whats-next', name: 'Refresh the Dashboard\'s To do summary (whats-next)', need: ['node'] },
   { id: 'crash', name: 'Crash rates from iDelphiva, the weekly eBug report and the released versions\' quality, on the Dashboard\'s last two tabs (crash-rate, crash.ts, known-bugs.ts, quality.ts)', need: ['node'], optional: ['ecl'] },
+  { id: 'cs', name: 'Weekly customer-support reports read into the released versions\' CS issues and customer concerns; the suggestion sheet (cs-report, cs.ts)', need: ['node'] },
   { id: 'dashboard', name: 'Page servers: Dashboard, each table\'s pages, Settings, Rules and knowledge (pages.ts)', need: ['node', 'deps'], optional: ['ecl', 'atCreds'] },
   { id: 'hub', name: 'The hub: send this computer\'s files to it, or host it (hub.ts, pages.ts --hub)', need: ['node', 'hubNamed', 'hubSend'], optional: ['hubPages'] },
   { id: 'rules', name: 'Rules and product profiles: see them, add one, add a product (AGENTS.md, preferences/, profile.ts)', need: ['node'] },

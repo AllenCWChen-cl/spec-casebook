@@ -49,6 +49,7 @@ import { crashView } from './lib/crash.ts';
 import { eclProduct, knownBugs, refreshKnownBugs, snapshotTargets, weekDue } from './lib/known-bugs.ts';
 import { token as eclToken } from './lib/ebug-status.ts';
 import { markHotfixes, qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
+import { csPlatforms, csStatus, csView, refreshSuggestions, setCorrection } from './lib/cs.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { withShared } from './lib/page-shared.ts';
@@ -430,7 +431,7 @@ const notAvailable = (c: Child, r: Ref) => `<!doctype html><meta charset="utf-8"
 // `local`: this computer may mark a table as in regression (AT) from the page (POST /regression)
 const refreshing = new Map<string, Promise<Awaited<ReturnType<typeof refreshBugs>>>>();
 const atRefreshing = new Map<string, Promise<Awaited<ReturnType<typeof refreshAt>>>>();
-const boardsData = (local = false) => { const products = listBoards(); return { products, summaries: allSummaries(products), local, refreshing: [...refreshing.keys()], atRefreshing: [...atRefreshing.keys()], trPending: trPending(), live: live().length, idleMinutes: IDLE_MS / 60_000 }; };
+const boardsData = (local = false) => { const products = listBoards(); return { products, cs: csPlatforms(), summaries: allSummaries(products), local, refreshing: [...refreshing.keys()], atRefreshing: [...atRefreshing.keys()], trPending: trPending(), live: live().length, idleMinutes: IDLE_MS / 60_000 }; };
 const loginPage = (next: string, error = '') => withShared(readFileSync(script('login-page.tpl'), 'utf8')).replace('__NEXT__', () => esc(next)).replace('__HIDE__', error ? '' : ' hidden').replace('__ERROR__', () => esc(error));
 const boardsPage = (local: boolean) => withShared(readFileSync(script('boards-page.tpl'), 'utf8')).replace('/*__BAR_CSS__*/', () => barCss.replace(/<\/?style>/g, ''))
   .replace('__NOTE__', () => shareNote()).replace('__DATA__', () => JSON.stringify(boardsData(local)).replace(/</g, '\\u003c'));
@@ -543,7 +544,9 @@ const liveData = (product: string, platform: string, week = '') => ({ product, p
 // their GM, the KPI lights and the open-bug trend, from every bug of the product read from eCL; read again with the
 // Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is set
 // from this computer only, like the AT mark, and kept in the product's library folder.
-const qualityData = (product: string, platform: string) => qualityView(product, platform);
+// with it, what the customer-support weekly reports say (user, 2026-12-21; lib/cs.ts): readings an agent saved, and the
+// suggestion sheet, read again with the Monday snapshot.
+const qualityData = (product: string, platform: string) => ({ ...qualityView(product, platform), cs: csView(product, platform) });
 async function escapeTag(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
   if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can change what is said about an escaped bug.' }); return; }
@@ -557,6 +560,20 @@ async function escapeTag(req: import('node:http').IncomingMessage, res: import('
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
+// A person's correction of a customer-support issue (its version, its category; user, 2026-12-21): from this computer
+// only, kept in the product's library folder like the escaped bugs' tags.
+async function csCorrect(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
+  const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
+  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can correct a customer-support issue.' }); return; }
+  let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
+  try {
+    const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? ''), given = (k: string) => b[k] == null ? undefined : String(b[k]);
+    if (!(PLATFORMS as readonly string[]).includes(platform)) throw new Error('No such platform.');
+    setCorrection(product, String(b.report ?? ''), String(b.key ?? ''), { version: given('version'), category: given('category') }, 'Dashboard');
+    json(200, qualityData(product, platform));
+  } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
+}
+
 // The eBug report's weekly snapshot (user, 2026-12-11): every Monday from 08:00 Taipei, as the team's report runs, one
 // read of eCL per product and platform, one after the other; checked every 10 minutes, so a server started later in
 // the week takes the snapshot then. Reading only. Nothing on the page asks eCL: there is no refresh button.
@@ -566,6 +583,15 @@ async function weeklySnapshots() {
   try { for (const { product, platform } of snapshotTargets()) if (weekDue(product, platform)) { await refreshQuality(product, platform).catch(() => {}); const r = await refreshKnownBugs(product, platform); console.log(`eBug snapshot ${product} ${platform}: ${r.error ? `not read (${r.error})` : `${r.bugs.length} bugs, ${r.week}`}`); } }
   catch (e) { console.log(`eBug snapshot: ${(e as Error).message}`); } finally { snapshotting = false; }
 }
+// The suggestion sheets (user, 2026-12-21; shared by link, so no eCL sign-in is needed): each is read again once its
+// copy is a week old, checked every hour; a read that fails keeps the copy and is tried again the next hour.
+let sheetsReading = false;
+async function weeklySheets() {
+  if (sheetsReading) return; sheetsReading = true;
+  try { for (const x of csStatus()) if (x.kind === 'sheet' && x.due) await refreshSuggestions(x.product).then(p => console.log(`suggestion sheet ${x.product}: ${p.rows.length} requests`), e => console.log(`suggestion sheet ${x.product}: ${(e as Error).message}`)); }
+  finally { sheetsReading = false; }
+}
+setTimeout(weeklySheets, 40_000).unref(); setInterval(weeklySheets, 60 * 60_000).unref();
 setTimeout(weeklySnapshots, 20_000).unref(); setInterval(weeklySnapshots, 10 * 60_000).unref();
 
 // The AT pages of a table (user, 2026-12-01): its converted checklist, how far it covers the chosen cases, and its
@@ -658,6 +684,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
     if (!qualityStore(pr, pl) && eclProduct(pr, pl) && eclToken()) await refreshQuality(pr, pl).catch(() => {});   // nothing read yet: read once now
     sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(qualityData(pr, pl))); return; }
   if (url === '/escapes/tag' && req.method === 'POST') { await escapeTag(req, res); return; }
+  if (url === '/cs/correct' && req.method === 'POST') { await csCorrect(req, res); return; }
   if (url.startsWith('/live.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
     sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(/^[a-z0-9-]+$/.test(pr) && (PLATFORMS as readonly string[]).includes(pl) ? (liveData(pr, pl, /^\d{4}W\d{2}$/.test(u.searchParams.get('week') ?? '') ? u.searchParams.get('week')! : '')) : { error: 'No such product or platform.' })); return; }
   if (url === '/roadmap/refresh' && req.method === 'POST') { await reloadRoadmap(req, res); return; }

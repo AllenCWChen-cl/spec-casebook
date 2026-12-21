@@ -157,5 +157,8 @@ What eCL does not show is a person's to say, on the tab or with `… mark <BugCo
 it escaped; `auto` / `none` take a word back). Mark only what a person told you or a ticket states; never infer a
 forum report or a fix version.
 
+What customers reported after a release (the support team's weekly report: the tab's 「CS issues after release」 and
+「Top customer concerns」) is the `cs-report` skill's, not read here.
+
 **Hotfix versions.** A version that is not on the Kanban roadmap is a hotfix of the Kanban version before it; both
 tabs mark it (`hotfixBase` in `lib/quality.ts`). Nothing in a reading says so: save the versions as they are.

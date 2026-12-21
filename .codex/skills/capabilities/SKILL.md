@@ -57,6 +57,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Design, Figma, AT and pages | Convert a finished table to an AT checklist (team sheet format) and pytest code | `at-conversion` | `at` |
 | Design, Figma, AT and pages | Refresh the Dashboard's 「To do」 summary (done by itself after every test on a device) | `whats-next` | `whats-next` |
 | Design, Figma, AT and pages | Crash rates from iDelphiva and the product's known bugs from eCL, on the Dashboard's last tab | `crash-rate` | `crash` |
+| Design, Figma, AT and pages | The support team's weekly report read into each version's CS issues and the customers' top concerns | `cs-report` | `cs` |
 | Design, Figma, AT and pages | Read a team's AT repo into the product's AT reference; mark a table as AT and read its AT results | `at-conversion`, `scripts/at-reference.ts`, `scripts/regression.ts` | `at` |
 | Design, Figma, AT and pages | Dashboard and pages: Cases, Progress, Results, Coverage, Design, AT, Settings | `node scripts/pages.ts` | `dashboard` |
 | Design, Figma, AT and pages | Start, share on the network, and stop the page servers | `node scripts/pages.ts` | `dashboard` |
@@ -90,6 +91,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 | A TR's bugs verified and its QA Report filed | `qa-report` | the eBug skills (those raise new tickets) |
 | Automated tests from a finished table | `at-conversion` | running the AT suite (done in the team's AT repo) |
 | Crash rates, open eBugs of a product | `crash-rate` | the eBug skills |
+| What customers reported after a release, from the weekly support report | `cs-report` | `crash-rate` (crashes and eBugs) |
 | To see tables, runs and results on this computer | `node scripts/pages.ts` | the hub |
 | One Dashboard with every computer's files | the hub (`hub.ts`) | `pages.ts --lan` (that shows one computer's pages) |
 | To send files to the hub | nothing to choose: `hub.ts push` with the repo's key | a personal key (only for looking after the hub) |
@@ -207,6 +209,12 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Say: "Update the crash rates of <product> <platform>." The eBug report and the Released versions tab update
   themselves every Monday at 08:00; "Say why the escaped bugs of <version> were missed." tags them, and "<BugCode>
   came from the forum and escaped <version>" adds what eCL does not show.
+
+**Customer-support reports** (`cs-report`)
+- Bring: the product and the week's support report (the mail as a file, or its link), or a mail connector whose
+  mailbox receives it. Access: none for the suggestion sheet (shared by link).
+- Stays yours: forwarding the report when your mailbox does not get it; anything sent back to the support team.
+- Say: "Read this week's CS report for <product>." `node scripts/cs.ts due` lists the weeks still missing.
 
 **Starting, sharing and stopping the page servers** (`node scripts/pages.ts`)
 - **Start**: `node scripts/pages.ts` serves everything on `http://127.0.0.1:4386/` (the Dashboard; each table under

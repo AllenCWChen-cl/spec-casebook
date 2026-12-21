@@ -40,6 +40,15 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   filled in (project and title tags, 「Close to build」), the rest is set on the page (source, fix, a bug added by its
   code), kept in git; a bug's menus sit under its title, never in a wide table's last columns. A version that is not
   on the Kanban is marked 「Hotfix」 on the Crash page too (`scripts/PAGES.md`, `lib/quality.ts`).
+- **Customer support on Released versions (2026-12-21).** The tab shows the support team's weekly report beside the
+  escaped eBugs: 「CS issues after release」 per version the report names (the ones CS raises first, counts, trend,
+  fix reach) and 「Top customer concerns」 (CS-raised incidents with no version, the ranking with Top 10 / 15 / All,
+  category and source chips, feature requests from the suggestion sheet apart), a 「CS issues」 column in the table;
+  critical is CS's call, a version only when the report names it, combined platforms shown once, a missing week
+  never zero; the ranking has a period (newest week / last 4 / last 12 weeks read); PC, Mac and a product with no
+  table open on this tab when they have CS data; an issue's version and category can be corrected on the page, kept
+  in git (`cs-corrections.json`); read by an agent with `cs-report`, kept on the pages computer and sent to the hub
+  (`scripts/PAGES.md`, `lib/cs.ts`).
 - **CS tags with a ticket number (2026-12-18).** A title tag that opens with 「[CS」 and goes on with no letter is the
   CS tag (「[AIFound][CS003194680] …」 is a customer-service bug; 「[CSV]」 is not)
   (`lib/quality.ts` `CS_TITLE`; `scripts/PAGES.md`).

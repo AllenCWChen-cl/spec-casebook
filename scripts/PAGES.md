@@ -200,6 +200,40 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   `library/<product>/escapes.<platform>.json` (`reason`, `table`, `source`, `fix`, `version`; also
   `scripts/quality.ts … mark`). The store keeps each bug's build and 「Close to build」 since 2026-12-16; a store read
   before shows the fix after its next read, and the notes say so.
+- **Customer support on Released versions (user, 2026-12-21).** Beside the escaped eBugs, the tab shows what the
+  customer-support team's weekly report says, from `/quality.json` › `cs` (`lib/cs.ts`; readings an agent saves with
+  the `cs-report` skill and `scripts/cs.ts`, kept on the pages computer, never in git). **Two blocks, between the
+  version table and 「Escaped bugs and why they were missed」.** 「CS issues after release」: one line per report with
+  its title, week, dates, what it counted, who read it and when, a warning when the expected week is not read, and
+  the reading's note; then a folded block per version the report names (the newest open on the first visit), its
+  summary the counts (「16.9.0: 2 issues, 2 raised by CS, 1 new, 1 improving」), inside one row per issue: title,
+  a muted line of facts (tickets, store reviews, share, the week before, combined platforms, first reported), the
+  description, then CS's status, cited eBugs and where the fix stands; at the right the tags 「Raised by CS」 (the
+  support team's own call: its summary, watch or incident part), 「Fix not with users」 and how it moves (New,
+  Worsening, Ongoing, Improving, Resolved, Awaiting update). 「Top customer concerns」: the concerns the report ties
+  to no version: those raised by CS first, then the ranking, numbered, with count chips (Show: Top 10 by default /
+  Top 15 / All; Category; Source: CS / Store reviews; each count true to the other choice), then, where the product
+  has a suggestion sheet for the platform, 「Feature requests」 ranked apart (by Cumulative, Last 12 weeks, Last 4
+  weeks or Newest week) so long-standing requests do not bury the week's problems. **The table** gains 「CS
+  issues」 after 「S1+S2 escaped」: the issues tied to that version, red when CS raises one, a link that opens the
+  version's block; 「CS critical」 (S1+S2 eBugs from customers), DRE and the KPI light are unchanged and count none
+  of this. **Rules of the figures:** counts are the report's own, in its unit (tickets, cases, inquiries), tickets
+  and store reviews never added into one figure on the page; an issue belongs to a version only when the report
+  names it, never to the newest by date; an item the report does not split by platform is shown once as combined
+  (「Android + iOS together, Android 43」); a week with no reading is missing, never zero; an issue the newest
+  report no longer mentions is 「Awaiting update」 for eight weeks, never resolved by silence; a fix RD made and a
+  fix users have are told apart. **Period:** the ranking's first chips are 「Newest week (WK50)」, 「Last 4 weeks」 and
+  「Last 12 weeks」; a period sums the weeks read in it per concern, says which weeks those are (「WK48, WK50 (2 of
+  4)」) and how many of them each concern appeared in, and shows a platform's own share of a combined item only when
+  every week gave it. **PC, Mac and a product with no table:** on this tab alone the platform menu also offers the
+  platforms the product has customer-support data for (`product.json` › `cs`; the Dashboard's data carries them as
+  `cs`), so PowerDirector and PhotoDirector on PC and Mac and MyEdit can be opened; with no eCL product name the
+  card says no eBugs are read and shows the two blocks only; leaving the tab goes back to a platform with tables.
+  **Corrections:** under each issue of the newest week, on this computer only, two menus: 「Version」 (as the report
+  says / tied to no version / a version) and 「Category」; the first choice says what the report says and takes the
+  correction back; a corrected issue says 「corrected here」. Kept in git
+  (`library/<product>/cs-corrections.json`, also `scripts/cs.ts <product> correct`), applied to that issue in every
+  week; the readings are never changed, and whether CS raised an issue is not correctable.
 - **AT pages and Confirm (user, 2026-12-01).** A table's conversion lives in `at/<platform>/<product>/<feature>/` at the repo root
   (moved out of the library 2026-12-04). Once its `conversion.json` exists the Dashboard lists the table under Regression (AT) as 「Waiting to be confirmed」
   while it stays under Agentic runs, where its AT cell is 「Confirm AT」 (this computer only): the checklist is
@@ -440,7 +474,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   (the last two from a running `pages.ts`); full at each checkpoint and at the wrap-up (step `hub` of `run-log.ts
   finish`). One push at a time per computer; a background push that fails says so once, and `hub.ts` shows the last
   one. **Also sent:** this computer's readings (eBug statuses, TR details, crash, known-bug and released-version
-  snapshots), which the hub folds into its own (`mergeState`: the newest per bug, the newest file per snapshot);
+  snapshots, the customer-support readings and suggestion sheets), which the hub folds into its own (`mergeState`: the newest per bug, the newest file per snapshot);
   never settings, tokens, the passcode or the To do comments (typed on the hub's pages, kept there). **Removed
   folders:** a run or eBug batch folder its sender no longer has is moved to `<hub folder>/removed/<date>/` unless
   another computer has it (`tidy`); a file is never taken out of a folder that is still there, so the hub keeps the

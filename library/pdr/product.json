@@ -756,5 +756,37 @@
     "stop": [
       "Pool"
     ]
+  },
+  "cs": {
+    "_note": "Customer support on the Dashboard's Released versions tab (user, 2026-12-21). reports: the weekly reports the customer-support team mails, found by subject and read by an agent (cs-report skill, scripts/cs.ts); unit is what the report counts. suggestions: the team's suggestion sheet, shared by link and read by scripts/cs.ts <product> sheet.",
+    "reports": [
+      {
+        "id": "mobile-weekly",
+        "subject": "[PDRM] Weekly Report",
+        "platforms": [
+          "android",
+          "ios"
+        ],
+        "unit": "tickets"
+      },
+      {
+        "id": "desktop-weekly",
+        "subject": "PDR365, PHD365 & MyEdit Product Summary",
+        "platforms": [
+          "pc",
+          "mac"
+        ],
+        "unit": "inquiries"
+      }
+    ],
+    "suggestions": {
+      "sheet_id": "1isB7e19sWB3rjwi3cdm3S5KaXG2eRCRmddRo53IG5xA",
+      "gid": "1366824024",
+      "platforms": [
+        "pc",
+        "mac"
+      ],
+      "url": "https://docs.google.com/spreadsheets/d/1isB7e19sWB3rjwi3cdm3S5KaXG2eRCRmddRo53IG5xA/edit?gid=1366824024"
+    }
   }
 }

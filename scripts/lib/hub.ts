@@ -492,10 +492,10 @@ const newestIn = (dir: string): number => { let n = 0; const walk = (d: string) 
 
 // ---- this computer's readings ------------------------------------------------------------------------------------
 // What the Dashboard reads from outside the repo is kept per computer (eBug statuses, TR details, crash readings, the
-// known-bugs and released-versions snapshots). A push leaves a copy in <hub folder>/state-in/<computer>/; the hub folds
+// known-bugs and released-versions snapshots, the customer-support readings and suggestion sheets). A push leaves a copy in <hub folder>/state-in/<computer>/; the hub folds
 // them into its own state folder: per bug or TR the newest reading, per snapshot file the newest file. Never the
 // settings, a token, a passcode or the To do comments (those are typed on the hub's own pages and stay its own).
-const STATE_FILES = ['ebug-status.json', 'tr-cache.json'], STATE_DIRS = ['crash', 'known-bugs', 'quality'];
+const STATE_FILES = ['ebug-status.json', 'tr-cache.json'], STATE_DIRS = ['crash', 'known-bugs', 'quality', 'cs'];
 const computer = () => hostname().replace(/\.local$/i, '').replace(/[^\w.-]/g, '-');
 function sendState(to: string, sshArgs: string[], state = STATE_HOME) {
   const have = [...STATE_FILES, ...STATE_DIRS.map(d => `${d}/`)].filter(x => existsSync(join(state, x)));
