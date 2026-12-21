@@ -19,6 +19,7 @@ import { networkInterfaces } from 'node:os';
 import { join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { thumbnail } from './lib/thumbs.ts';
+import { sendFile } from './lib/send-file.ts';
 import { thumbOf } from './lib/hub.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
 import { zhCaseText } from './lib/zh.ts';
@@ -207,10 +208,10 @@ if (serve) {
         // the original has not arrived yet: its small copy answers for both sizes
         if (inRuns && !existsSync(p)) {
           const [run, ...rest] = relative(runsDir, p).split(/[\\/]/), small = thumbOf(join(runsDir, run), rest.join('/'));
-          if (rest.length && existsSync(small)) { res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'max-age=60', 'x-small-copy': '1' }); res.end(readFileSync(small)); return; }
+          if (rest.length && existsSync(small)) { sendFile(req, res, small, 'image/jpeg', 'max-age=60', { 'x-small-copy': '1' }); return; }
         }
         if (inRuns && existsSync(p)) {
-          const send = (file: string, type: string) => { res.writeHead(200, { 'content-type': type, 'cache-control': 'max-age=300' }); res.end(readFileSync(file)); };
+          const send = (file: string, type: string) => sendFile(req, res, file, type, 'max-age=300');
           const original = () => send(p, /png$/i.test(p) ? 'image/png' : 'image/jpeg');
           if (/[?&]thumb\b/.test(url)) thumbnail(p).then(t => t ? send(t, 'image/jpeg') : original()).catch(() => { if (!res.headersSent) original(); });
           else original();

@@ -121,6 +121,21 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   it 2026-12-11): its five sections, each with a weekly line chart against the forecast and Current, Others and each
   one's postponed with their eBug lists; bugs new in the current version in no figure; a point a week, each keeping
   its lists (`scripts/known-bugs.ts`, `product.json` › `ecl_projects`, `ecl_report`). Both stay on the pages computer, never in git (`scripts/PAGES.md`).
+- **The pages server restarts itself (2026-12-18).** A change to `pages.ts` or any lib file it imports starts the
+  server again by itself on the same address, passcode kept, after any Save or read under way; nobody is told to quit
+  and start it, on a working computer or the hub (`scripts/PAGES.md` › *Live pages*, `lib/supervise.ts`).
+- **The Dashboard updates by itself (2026-12-18).** It redraws in place when its data changes (library, `at/`, the
+  readings kept on the pages computer), with no reload and no run needed, and never moves the row being read or
+  drops a typed comment, a fold, a selection or a search; the 10 s read during a run stays
+  (`scripts/PAGES.md` › *Live pages*, `redraw` in `scripts/boards-page.tpl`).
+- **A page reloads only for its own script, by itself when safe (2026-12-18).** New page script reloads an open
+  page when its tab comes back into view or after 30 s without input, scroll kept, never over typed text or an open
+  dialog or menu; Cases and Design keep the Reload button; a server restart or another page's change shows no
+  button. The AT pages update in place like the Dashboard (`scripts/PAGES.md` › *Live pages*).
+- **Cases follows its files; an old page cannot save over a newer table (2026-12-21).** With nothing unsaved the
+  Cases page updates in place; with unsaved edits it keeps them and shows the Reload button. A Save from a page
+  built on an older version or older rows is refused and writes nothing; the page offers to drop the edits or keep
+  them for 「Copy decisions」 (`scripts/PAGES.md` › *Live pages*, `scripts/review.ts`).
 - **The hub (2026-12-11).** One computer holds everyone's files and hosts the pages. Files reach it by rsync over
   SSH (`node scripts/hub.ts push`), never by git; it marks itself with `hub.ts on` (its own setting), `hub.json`
   commits only its address, SSH account and folder, and its pages (`hub.ts serve`, or `pages.ts --hub` beside a

@@ -471,6 +471,54 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   a table's Open questions sit on Cases above the table with answer boxes, applied as rulings (`SKILL.md` step 4,
   Question answers). Open pages update only when what they show changed (user, 2026-11-05): Progress, Results, Coverage and
   Design redraw in place, patching only what differs; Cases offers a Reload button (`scripts/pages.ts` header).
+  **The server starts again by itself (user, 2026-12-18).** A running server holds `pages.ts` and every lib file it
+  imports in memory (32 files; `importClosure`), so a change to any of them needs a new process: the first process of
+  a start only keeps the server running (`lib/supervise.ts`), the server ends with code 75 once no Save, other
+  change, roadmap or eCL read or pull is under way (2 minutes at most), and the next one takes over the same port,
+  `--lan` passcode and handed-over run plans, so open pages find it again within seconds and nobody signs in again.
+  New code that does not start is said once and tried again (after 3 s, then every 30 s). Only a change to
+  `lib/supervise.ts` needs Ctrl+C and a new start; `SPEC_AGENT_V2_SUPERVISED=0` runs one plain process as before.
+  **The Dashboard updates by itself (user, 2026-12-18).** It listens to the server's stamps like the table pages
+  (`cbLive`; from another computer `/__stamp` is asked every 3 s): `dash` moves with the library, the repo's `at/`
+  folder and the readings in the state folder (eBug statuses, AT results, TR versions, To do summaries), `crash` and
+  `quality` with what the last two tabs fetch, read again only for the tab that is open. On a new `dash` it asks
+  `/boards.json?v=<its version>` (204 while the list is the same) and redraws inside `cbQuiet`, so only the nodes
+  that differ are touched and focus, selection, a typed comment, folds and the search stay; version sections and
+  feature rows carry ids (`s-…`, `r-…`) so they are kept as nodes, and the first row in view is put back where it was
+  when rows came or went above it (`redraw` in `boards-page.tpl`); an open hover menu is waited for. A hidden tab
+  asks for nothing and catches up when shown. The 10 s read while a run is going stays. **One build for everyone:**
+  the lists are built once and kept until `dash` moves, at most 10 s while a run is going and a minute otherwise
+  (a run going quiet, the day turning over), never while a page is writing a change (`boardsLists` in `pages.ts`):
+  about 130 ms per view became about 4 ms, and a look that finds nothing new about 2 ms.
+  **The AT pages update by themselves too (user, 2026-12-18).** `…/at/data.json?v=` answers 204 while the data is the
+  same; the page asks when the table's files, the repo's `at/` folder or the AT readings moved and redraws with
+  `cbKeep` (in `pages.ts`, shared with the Dashboard and, as `SPEC_AGENT_V2.keep`, the table pages): the row being
+  read stays where it is and every `<details>` stays as the reader left it.
+  **A page reloads only for its own script (user, 2026-12-18).** The stamps carry a short hash per kind of page
+  (`pageCodes`: its template, for Cases the files `lib/render.ts` is made of, the shared styles and script). A page
+  whose hash moved shows the Reload button (the table pages) and reloads by itself once that disturbs nobody: when
+  its tab comes back into view, or after 30 s with no pointer, key or scroll, never while text is being typed or a
+  dialog or menu is open, with the scroll position kept (`cbFresh`, `cbReload`). Cases and Design hold unsaved edits
+  and keep the button (a page can say otherwise with `SPEC_AGENT_V2.busy`); the Dashboard waits for a comment being
+  written. Any other scripts change, and a server that started again, only makes open pages read their data again:
+  no button.
+  **Cases updates in place while nothing is unsaved (user, 2026-12-21).** The page takes new data like the others
+  (`review.ts` `/data.json`, `applyData` in `templates/table.html`), the row being read staying where it is inside
+  the table's own scroll box; with an edit, a deletion or a new-case note not saved yet it changes nothing and the
+  tab bar shows 「Files changed · Reload」 as before. Its own Save coming back is not a change: the button goes on
+  saying 「Saved as version N」. New page script reloads it by itself only while nothing is unsaved.
+  **A Save from a page older than the table is refused (user, 2026-12-21).** Save sends what the page was built from:
+  the approved version of that moment and a hash of the rows file (`src`; edits kept in the browser keep the one they
+  were started on). When the version moved on, the page says to reload (the edits stay in the browser); when the
+  rows themselves changed, it asks whether to drop the edits for the current cases or keep them for 「Copy
+  decisions」. Nothing is written either way (`review.ts` `save`, 409). The template is outside `scripts/`
+  (`templates/table.html`): `pages.ts` watches that folder too.
+  **Images are sent with `sendFile` (2026-12-21).** A page's server sends a screenshot, a board or its small copy
+  with `scripts/lib/send-file.ts`: streamed, with its length and date, and answered 304 with no bytes when the
+  browser's copy is still the file. Never `res.end(readFileSync(image))`. Pages are compressed off the server's own
+  thread (`sendText`). A page's process stops after 10 minutes without a request, 30 on the hub (`--idle`).
+  Measured and left alone: the shared CSS and script as separate cacheable files (about 11 KB of a 129 KB compressed
+  Dashboard, for one more request and a second thing to keep in step).
 - **One pages server, only what is open (user, 2026-11-06).** `node scripts/pages.ts [--lan]` opens a navigation page
   for every table; a page's process starts on its first visit and stops when idle, and what the pages leave on disk
   is cleared (`scripts/pages.ts` header, `lib/housekeeping.ts`). A second start reuses the running server.
@@ -505,8 +553,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   folders:** a run or eBug batch folder its sender no longer has is moved to `<hub folder>/removed/<date>/` unless
   another computer has it (`tidy`); a file is never taken out of a folder that is still there, so the hub keeps the
   originals a computer cleared under the newest-run rule. A file newer on the hub that differs is named in the push's
-  line and kept. The hub's server tidies every 5 minutes and, started by `hub.ts serve`, starts again by itself when
-  a pull changed its own code. Not built yet: a key limited to the hub's folder for the SSH account, a way in from
+  line and kept. The hub's server tidies every 5 minutes and starts again by itself when
+  a pull changed its own code (any file it holds, 2026-12-18: *Live pages*); when the pulled code does not start, it
+  pulls again before each new try, so a fix on main still arrives. Not built yet: a key limited to the hub's folder for the SSH account, a way in from
   outside the office network, a limit on how long the hub keeps originals; and still: the state folder's data (To do
   summaries and comments, crash readings, known bugs, AT and Skip marks) and runs in progress reaching the hub.
 - **Full images where things are compared (user, 2026-11-06).** Coverage boards and Design comparisons stay full quality and

@@ -43,6 +43,7 @@ import { join, relative } from 'node:path';
 import { readRecords } from './lib/csv.ts';
 import { isLocal } from './lib/local.ts';
 import { thumbnail } from './lib/thumbs.ts';
+import { sendFile } from './lib/send-file.ts';
 import { designEbugs, uiFromRuns } from './lib/design-ebugs.ts';
 import { ROOT, arg, assertIds, readManifest, readTable, tableDir } from './lib/library.ts';
 import { activityPoints, localKnown, localRunMessages, syncTokens } from './lib/run-ledger.ts';
@@ -223,9 +224,9 @@ if (serve) {
       if (f) {
         const p = join(ROOT, decodeURIComponent(f[1]));
         if (/\.(png|webp)$/i.test(p) && relative(fdir, p).split(/[\\/]/)[0] !== '..' && existsSync(p)) {
-          const original = () => { res.writeHead(200, { 'content-type': /webp$/i.test(p) ? 'image/webp' : 'image/png', 'cache-control': 'max-age=300' }); res.end(readFileSync(p)); };
+          const original = () => sendFile(req, res, p, /webp$/i.test(p) ? 'image/webp' : 'image/png', 'max-age=300');
           // ?thumb: a small copy for the screen cards and for the moment before the full image arrives; the comparison is always the original
-          if (/[?&]thumb\b/.test(url)) thumbnail(p).then(t => { if (!t) return original(); res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'max-age=300' }); res.end(readFileSync(t)); }).catch(() => { if (!res.headersSent) original(); });
+          if (/[?&]thumb\b/.test(url)) thumbnail(p).then(t => { if (!t) return original(); sendFile(req, res, t, 'image/jpeg', 'max-age=300'); }).catch(() => { if (!res.headersSent) original(); });
           else original();
           return; }
       }

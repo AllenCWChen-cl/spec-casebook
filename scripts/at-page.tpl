@@ -103,7 +103,10 @@ ul.bugs { margin: 0; padding-left: 1.2em } ul.bugs li { margin: 0 0 4px }
 </main>
 <script>
 /*__SHARED_JS__*/
+/*__LIVE_JS__*/
 let D = __DATA__;
+// live updates (user, 2026-12-18): the version of the data this page shows and the stamps of the moment it was built
+const LIVE0 = __LIVE__; let D_V = LIVE0.v;
 let L = 'en'; try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const $ = id => document.getElementById(id), tx = (en, zh) => L === 'zh' ? zh : en, num = n => Number(n).toLocaleString('en-US');
 const ROOT = `/${D.feature}/${D.platform}`, PLAT = { ios: 'iOS', android: 'Android', pc: 'PC', mac: 'Mac' }[D.platform] ?? D.platform;
@@ -335,6 +338,25 @@ function wire() {
   };
 }
 document.querySelectorAll('.cb-lang button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('spec-agent-v2-lang', L); } catch (e) {} render(); });
+// The page follows its files (user, 2026-12-18): when the table's files or the AT readings moved it asks for its data
+// (nothing comes back while it is the same) and redraws in place, the row being read and every open section staying
+// as they are (cbKeep). A hidden tab asks for nothing and catches up when shown. Its own script changing reloads it
+// once that disturbs nobody (cbFresh); nothing on this page is typed and left unsaved.
+let REFRESHING = false, REFRESH_AGAIN = false;
+async function refresh() {
+  if (REFRESHING) { REFRESH_AGAIN = true; return; } REFRESHING = true;
+  try { const r = await fetch(`data.json?v=${encodeURIComponent(D_V)}`, { cache: 'no-store' }); if (r.status === 200) { D = await r.json(); D_V = r.headers.get('x-spec-agent-v2-v') ?? ''; cbKeep(render, '#view [id], #view tr, #view li, #view details, #tiles > *'); } } catch (e) {}
+  REFRESHING = false; if (REFRESH_AGAIN) { REFRESH_AGAIN = false; refresh(); }
+}
+const SEEN = { code: LIVE0.code, dash: LIVE0.dash, stamp: LIVE0.stamp }, fresh = cbFresh(() => false);
+function stamped(s) {
+  if (s.pages && s.pages.at !== LIVE0.page) { fresh(); return; }
+  if (document.hidden) return;
+  const d = s.stamps?.[D.feature] ?? 0;
+  if (s.code > SEEN.code || s.dash > SEEN.dash || d > SEEN.stamp) { SEEN.code = Math.max(SEEN.code, s.code); SEEN.dash = Math.max(SEEN.dash, s.dash); SEEN.stamp = Math.max(SEEN.stamp, d); refresh(); }
+}
+cbLive(stamped);
+addEventListener('visibilitychange', async () => { if (document.hidden) return; try { stamped(await (await fetch('/__stamp', { cache: 'no-store' })).json()); } catch (e) {} });
 render();
 </script>
 </body>

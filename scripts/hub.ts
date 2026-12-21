@@ -28,7 +28,8 @@ import { ROOT, arg } from './lib/library.ts';
 import { DEFAULT_PORT, PUSH_KEY, SYNCED, freeSpace, hubAddress, hubFile, hubFolder, hubPort, hubSetting, hubSsh, installPushKey, isOwnAddress, lastPull, newPushKey, pushKeyInstalled, pushKeyPrint, lastPush, mergeState, ownAddress, pullLine, pullOnce, pushLine, pushMarks, pushOnce,
   recordPull, recordPush, setHub, setupHubFolder, hubPackages, size, tidy, writeHubAddress } from './lib/hub.ts';
 import { settingsFile } from './lib/settings.ts';
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
+import { supervise, supervised } from './lib/supervise.ts';
 import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { STATE_HOME } from './lib/legacy-names.ts';
@@ -112,7 +113,7 @@ if (!cmd) {
   // --quiet (the server's own calls): say only what is new, not the same refusal every 5 minutes
   const before = lastPull(), p = pullOnce(), quiet = process.argv.includes('--quiet'); recordPull(p);
   if (!quiet || (p.state !== 'current' && (p.state === 'updated' || !before || pullLine(before) !== pullLine(p)))) console.log(`Hub: ${pullLine(p)}`);
-  if (p.state === 'updated' && p.scripts) console.log('Hub: the pages server itself changed; stop it and start it again (node scripts/hub.ts serve).');
+  if (p.state === 'updated' && p.scripts) console.log(supervised() ? 'Hub: the pages server itself changed; it starts again by itself.' : 'Hub: the pages server itself changed; if it is running it starts again by itself (started with SPEC_AGENT_V2_SUPERVISED=0: stop it and start it again).');
 } else if (cmd === 'push') {
   const quiet = has('--quiet'), run = arg('run'), dryRun = has('--dry-run');
   const p = pushOnce({ scope: run ? undefined : value, run, tier: has('--light') ? 'light' : 'full', dryRun, check: !quiet, progress: !quiet && !!process.stderr.isTTY });
@@ -166,13 +167,10 @@ if (!cmd) {
   if (!hubSetting().on) { console.error('This computer is not marked as the hub: node scripts/hub.ts on'); process.exit(2); }
   const folder = hubFolder();
   if (!existsSync(join(folder, 'scripts', 'pages.ts'))) { console.error(`${folder} is not made yet: node scripts/hub.ts on`); process.exit(2); }
-  // exit code 75 = "my own code changed in a pull, start me again" (pages.ts › followMain); anything else ends here
-  let child: ReturnType<typeof spawn>, stopping = false;
-  const start = () => {
-    for (const l of hubPackages(folder)) console.log(`Hub: ${l}`);   // also after a pull changed what the pages need
-    child = spawn(process.execPath, [join(folder, 'scripts', 'pages.ts'), '--hub', ...process.argv.slice(3)], { cwd: folder, stdio: 'inherit', env: { ...process.env, SPEC_AGENT_V2_HUB_SERVE: '1' } });
-    child.on('exit', code => { if (code === 75 && !stopping) { console.log('Hub: starting the pages again with the new code.'); setTimeout(start, 1_000); } else process.exit(code ?? 0); });
-  };
-  for (const sig of ['SIGINT', 'SIGTERM'] as const) process.on(sig, () => { stopping = true; child.kill(sig); });
-  start();
+  // the server ends with RESTART when its own code changed in a pull and is started again; when the new code does not
+  // start, pull and try again (lib/supervise.ts): the server that does the pulling is the one that is down
+  supervise({ args: [join(folder, 'scripts', 'pages.ts'), '--hub', ...process.argv.slice(3)], cwd: folder, env: { SPEC_AGENT_V2_HUB_SERVE: '1' },
+    before: () => { for (const l of hubPackages(folder)) console.log(`Hub: ${l}`); },   // also after a pull changed what the pages need
+    onFail: () => { spawnSync(process.execPath, [join(folder, 'scripts', 'hub.ts'), 'pull', '--quiet'], { cwd: folder, stdio: 'inherit', timeout: 150_000 }); },
+    say: l => console.log(l.replace(/^Pages:/, 'Hub: its pages')) });
 } else { console.error('Usage: node scripts/hub.ts [push [<product>[/<feature>] | --run <run dir>] [--light] [--dry-run] | on [--passcode <code>] [--with-pages] | serve | autostart [on|off] | tidy | key [new] | off | address [<url>] | pull]'); process.exit(2); }

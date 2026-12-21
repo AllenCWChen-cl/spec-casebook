@@ -366,7 +366,10 @@ footer { color: var(--muted); font-size: var(--fs-sm); margin-top: 24px }
 <div id="toast" role="status" hidden></div>
 <script>
 /*__SHARED_JS__*/
+/*__LIVE_JS__*/
 let D = __DATA__;
+// live updates (user, 2026-12-18): the version of the list this page shows and the stamps of the moment it was built
+const LIVE0 = __LIVE__; let D_V = LIVE0.v;
 let L = 'en'; try { if (localStorage.getItem('spec-agent-v2-lang') === 'zh') L = 'zh'; } catch (e) {}
 const $ = id => document.getElementById(id), tx = (en, zh) => L === 'zh' ? zh : en;
 const PAGES = [['cases', 'Cases', '案例'], ['progress', 'Progress', '進度'], ['results', 'Results', '結果'], ['coverage', 'Coverage', '覆蓋率'], ['design', 'Design', '設計比對']];
@@ -615,10 +618,10 @@ const groupHtml = (g, s) => { const { key, title, list, gm, gauge, stage, folded
   // column): .tbl takes role table and its lines rows, cells and headers (tableRoles); a folded version keeps a header
   // row that only screen readers see, so its one line is still read with its column names
   const tbl = rows => `<div class="tbl" aria-label="${cbEsc(title)}">${rows}</div>`, hdRow = cls => `<div class="feat hd${cls}"><div class="name">${tx('Feature', '功能')}</div>${headLine()}</div>`;
-  if (folded) return `<section class="folded">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(x => suiteRow(x)).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
-  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : featHref(root, s)}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(shown(p), p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
+  if (folded) return `<section class="folded" id="s-${cbEsc(key)}">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow(' vh')}${suites.length ? suites.map(x => suiteRow(x)).join('') : ''}${list.length ? total(nFeat(list.length)) : suites.length ? '' : `<div class="feat empty"><div class="name">${held.length ? metaLine('', held) : `<small>${tx('Nothing listed', '沒有項目')}</small>`}</div></div>`}`)}</div></section>`;
+  const rows = list.map(({ f, p }) => { const root = `/${f.id}/${p.platform}`; return `<div class="feat" id="r-${cbEsc(f.id)}-${p.platform}"><div class="name"><a href="${AT && p.conversion ? atHref(f, p) : featHref(root, s)}" title="${cbEsc(f.id)}">${cbEsc(f.title)}</a>${AT ? atSubLine(f, p) : subLine(f, p)}${AT ? resultBar(p.at_result, p.at_result?.total, 'skipped', '略過') : resultBar(shown(p), p.version ? p.cases : 0, 'not run', '尚未執行')}</div>${AT ? atLine(f, p) : tableLine(f, p, s)}</div>`; }).join('');
   const none = !list.length && !g.items.length && !suites.length ? `<div class="feat empty"><div class="name"><small>${tx('No feature table for this version yet.', '此版本還沒有功能表格。')}</small></div></div>` : '';
-  return `<section>${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${skipped.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
+  return `<section id="s-${cbEsc(key)}">${head}<div class="card" id="v-${cbEsc(key)}">${tbl(`${hdRow('')}${suites.map(x => suiteRow(x)).join('')}${rows}${items.map(itemLine).join('')}${skipped.map(itemLine).join('')}${none}${list.length > 1 ? total(tx('Total', '合計')) : ''}`)}${AT ? atRefreshHtml(list, suites) : refreshHtml(list)}</div></section>`; };
 function tableRoles(root) {
   for (const t of root.querySelectorAll('.tbl')) { t.setAttribute('role', 'table');
     for (const r of t.querySelectorAll(':scope > .feat')) { const hd = r.classList.contains('hd'); r.setAttribute('role', 'row');
@@ -1506,7 +1509,35 @@ addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 // a version known only from a TR is still being looked up: fetch the list once more when it is in
 let trWait = 0; const trAgain = () => { if (D.trPending && trWait++ < 5) setTimeout(refresh, 3000); };
-async function refresh() { try { const r = await fetch('/boards.json', { cache: 'no-store' }); if (r.ok) { D = await r.json(); render(); trAgain(); } } catch (e) {} }
+// A redraw nobody asked for (the files changed, a run recorded a result) must not move what is being read (user,
+// 2026-12-18): only the nodes that differ are touched (cbQuiet), and the first row in view is put back where it
+// was when rows came or went above it. Rows are known by their id, else by the first link they hold.
+// (cbKeep, shared with the table pages' tab bar and the AT pages: scripts/pages.ts › QUIET_JS).
+const redraw = () => cbKeep(render, '#list [id], #list .feat, #list tr, #list li, #list article');
+// the list again, when it is no longer the one shown (?v: nothing comes back otherwise); one at a time
+let REFRESHING = false, REFRESH_AGAIN = false;
+async function refresh() {
+  if (REFRESHING) { REFRESH_AGAIN = true; return; } REFRESHING = true;
+  try { const r = await fetch(`/boards.json?v=${encodeURIComponent(D_V)}`, { cache: 'no-store' }); if (r.status === 200) { D = await r.json(); D_V = r.headers.get('x-spec-agent-v2-v') ?? ''; redraw(); trAgain(); } } catch (e) {}
+  REFRESHING = false; if (REFRESH_AGAIN) { REFRESH_AGAIN = false; refresh(); }
+}
+// The server says when what this page shows may have changed (cbLive: pushed, or asked every 3 s from another
+// computer): the lists (dash), and what the last two tabs fetched on their own (crash, quality), read again only for
+// the tab that is open. A hidden tab asks for nothing and catches up when it is shown.
+// A change to this page's own script reloads it once that disturbs nobody (cbFresh: back in view, or 30 s with no
+// input), never over a comment being written; other scripts or a server that started again only mean: read again.
+const SEEN = { code: LIVE0.code, dash: LIVE0.dash, crash: LIVE0.crash, quality: LIVE0.quality };
+const fresh = cbFresh(() => Object.values(C_DRAFT).some(Boolean));
+function stamped(s) {
+  if (s.pages && s.pages.boards !== LIVE0.page) { fresh(); return; }
+  if (document.hidden) return;
+  if (s.code > SEEN.code) { SEEN.code = s.code; SEEN.dash = Math.max(SEEN.dash, s.dash); for (const k in LIVE) LIVE[k].got = 0; for (const k in QUAL) QUAL[k].got = 0; refresh(); }
+  if (s.dash > SEEN.dash) { SEEN.dash = s.dash; refresh(); }
+  if (s.crash > SEEN.crash) { SEEN.crash = s.crash; for (const k in LIVE) LIVE[k].got = 0; if (VIEW.tab === 'live') redraw(); }
+  if (s.quality > SEEN.quality) { SEEN.quality = s.quality; for (const k in QUAL) QUAL[k].got = 0; if (VIEW.tab === 'rel') redraw(); }
+}
+cbLive(stamped);
+addEventListener('visibilitychange', async () => { if (document.hidden) return; try { stamped(await (await fetch('/__stamp', { cache: 'no-store' })).json()); } catch (e) {} });
 // while a run is going, its counts are read again every 10 seconds, as Progress does (user, 2026-12-17)
 setInterval(() => { if (!document.hidden && D.products?.some(pr => pr.features.some(f => f.platforms.some(p => p.last?.live)))) refresh(); }, 10000);
 render(); trAgain();

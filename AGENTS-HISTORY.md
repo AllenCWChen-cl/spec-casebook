@@ -647,6 +647,31 @@ belongs to no skill.
   originals at checkpoints; the hub keeps every original (no limit yet); removed folders are moved aside, never
   deleted. Found on the way: this Mac's hub setting was gone and its folder followed the old repository address.
   Left to the user: Remote Login, starting the shared server, `--with-pages` and `autostart`.
+- **The pages server restarts itself (2026-12-18).** User: "some parts of the pages can refresh without reloading
+  the entire page, some parts require reloading the entire page, and some parts require stopping and starting the
+  pages/hub again … is it possible to make it so that the page can refresh without reloading the entire page or
+  quitting and restarting again?" Found: the server held 32 files in memory, its watcher asked for a restart for 2 of
+  them and the hub restarted itself for 3, so the hub served a pulled `boards-page.tpl` with the old `lib/quality.ts`
+  the same afternoon. Phase 1 of the plan agreed that day (branch `pages-live-updates`): every start is supervised
+  and restarts for any file it imports. Phase 2, the same day: the Dashboard listens to the server's stamps (it only
+  refreshed on coming back to the tab, on its own buttons, or every 10 s during a run), the repo's `at/` folder and
+  the state folder's readings are watched (nothing watched them), the lists are built once for every viewer (130 ms
+  per view, each holding the server up), and a background redraw holds the row being read (taken from a second
+  agent's plan the user shared, with the rule that a run going quiet changes the page with no file changing; its
+  worker hot-swap, status light and per-dataset revisions were left out as more than this needs). Cutting repeated
+  file reads in `listBoards` was dropped: once the lists are kept it runs once per change, not per view. Phase 3
+  (2026-12-21): the AT pages update in place; a page is asked to reload only when its own script changed (before,
+  every scripts change and every server restart showed the Reload button), and does so by itself when its tab comes
+  back into view or after 30 s without input (the agent's recommendation, offered with "the button always" as the
+  other choice; the user went on to the phase without choosing). Phase 4 (2026-12-21): Cases takes new data in place while nothing
+  is unsaved, and a Save says what the page was built from. Found on the way: Save had no check at all (a page opened
+  on v3 wrote v5 from v3's rows after someone else's v4), edits kept in the browser were put back over a draft that
+  had changed on disk, and `templates/table.html` was watched by nothing. The refusal asks before dropping edits (a
+  native confirm, the agent's choice: no new control on the page). Phase 5 (2026-12-21): images streamed and
+  answered 304 (`lib/send-file.ts`; the Results page read each 0.7 to 1.4 MB PNG whole into memory and sent it again
+  every five minutes), pages compressed off the server's thread (6 ms for a Dashboard and 20 ms for a Progress page
+  during which nothing else was answered), 30 minutes of idle time on the hub. Shared CSS and script as cacheable
+  files was measured and dropped: about 11 KB of 129 KB.
 - **The hub's push key (2026-12-18).** User asked why a pushing computer must type the hub computer's password
   (`ssh-copy-id`, once per computer) and whether it could go: the repo is only reached by authorized people, and they
   wanted the fewest manual steps, "no putting in passcode or sending files manually", a key in the repo that works

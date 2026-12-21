@@ -238,10 +238,11 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   hub's owner) is a full login to the hub and is only for whoever looks after it. Which to pick, how to set up, check
   and take away each: `references/guides.md` › *hub* › The two keys.
 - **It looks after itself**: a table's pages start on the first visit and stop after 10 idle minutes (`--idle
-  <minutes>`); a change to a script or to the library reaches open pages without a restart (only a change to
-  `pages.ts` itself needs one). A second server for a test goes on its own port (`--port <n>`).
+  <minutes>`); a change to a script or to the library reaches open pages without a restart, and when the
+  server's own code changes (`pages.ts` or a lib file it imports) it starts again by itself on the same address, with
+  nobody signed out (only a change to `lib/supervise.ts` needs Ctrl+C and a new start). A second server for a test goes on its own port (`--port <n>`).
 - **Share on the network**: `--lan` lets other computers open it after a passcode (printed at start; `--passcode
-  <code>` keeps people signed in across restarts). Pages are not encrypted. Saving a review, marking AT and changing
+  <code>` keeps people signed in when the server is stopped and started by hand). Pages are not encrypted. Saving a review, marking AT and changing
   Settings work only on the computer running the server.
 - **Stop**: Ctrl+C in its terminal. The agent stops a server it started for a table once you say you saved, and
   never stops one you started or another feature's without being asked.

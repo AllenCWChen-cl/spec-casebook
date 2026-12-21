@@ -24,6 +24,7 @@ import { STATE_HOME } from './legacy-names.ts';
 import { ROOT } from './library.ts';
 import { makePasscode } from './passcode.ts';
 import { settingsFile } from './settings.ts';
+import { importClosure } from './supervise.ts';
 import { execFileSync, spawn } from 'node:child_process';
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { homedir, hostname, tmpdir, userInfo } from 'node:os';
@@ -142,7 +143,9 @@ export function pullOnce(cwd = ROOT, branch = 'main'): Pull {
       if (roadmap.length) { try { git('stash', 'pop', '--quiet'); } catch {} }
       return { state: 'blocked', why: firstLine(e) };
     }
-    return { state: 'updated', from, to, commits: behind, stashed: roadmap, scripts: [...incoming].some(f => f === 'scripts/pages.ts' || f === 'scripts/lib/boards.ts' || f === 'scripts/lib/hub.ts') };
+    // the server's own code: its script and every lib file it imports, as they are after the pull (lib/supervise.ts)
+    const server = new Set([...importClosure(join(cwd, 'scripts', 'pages.ts'))].map(f => relative(cwd, f).split(sep).join('/')));
+    return { state: 'updated', from, to, commits: behind, stashed: roadmap, scripts: [...incoming].some(f => server.has(f) || f === 'scripts/pages.ts') };
   } catch (e) { return { state: 'failed', why: firstLine(e) }; }
 }
 const firstLine = (e: unknown) => { const x = e as { stderr?: string; message?: string }; return String(x?.stderr || x?.message || e).split('\n').map(s => s.trim()).find(Boolean) ?? 'unknown error'; };

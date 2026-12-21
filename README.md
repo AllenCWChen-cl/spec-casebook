@@ -636,7 +636,8 @@ applies everywhere; in 中文 the case text comes from `cases.zh-Hant.csv` and r
 dropdown opens on hover.
 
 **Sharing on the network.** With `--lan`, other computers enter a passcode once (printed at start, or set it with
-`--passcode <code>` to keep people signed in across restarts). It keeps the network out, but pages aren't encrypted.
+`--passcode <code>` to keep people signed in when you stop and start it; when the server starts again by itself for
+new code, the passcode stays either way). It keeps the network out, but pages aren't encrypted.
 
 **The hub: one computer that holds everyone's files and hosts the pages.** Each working computer sends its files
 straight to the hub with rsync over SSH, so the hub's Dashboard is the complete one; git is not what carries them.
