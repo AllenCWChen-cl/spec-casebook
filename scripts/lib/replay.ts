@@ -13,7 +13,8 @@
 // is asked to look, and `do <flow> --from N` carries on (lib/device-common.ts runRecipe).
 // What a list is made from: the run's activity.log gives the order of every command of the case (between its
 // `case <ID>` and the next one), actions.jsonl gives each recorded command whole with the element it hit (Android;
-// on the iPhone taps.jsonl gives the element). A command the logs show only in part makes the case not replayable.
+// the iPhone from 2026-12-21, device.ts; an iPhone run before that has only taps.jsonl and the first 80 characters
+// of each command, so it gives no list). A command the logs show only in part makes the case not replayable.
 // A case is not replayable when its last passing run:
 //   - sent a command that cannot be checked when played back: a drag, pinch or burst at coordinates, a press with
 //     no element recorded under it;
@@ -73,7 +74,7 @@ export type Replay = { ok: true; steps: string[]; presses: number; shots: number
 /** The replay list of one case from its log, or why it has none. */
 export function buildReplay(id: string, log: CaseLog | undefined): Replay {
   if (!log || !log.lines.length) return { ok: false, why: 'no commands recorded under its case name' };
-  if (log.actions.some(a => a.note === 'ios')) return { ok: false, why: 'the iPhone log keeps only the first 80 characters of a command (no actions.jsonl)' };
+  if (log.actions.some(a => a.note === 'ios')) return { ok: false, why: 'the iPhone run was made before actions.jsonl (2026-12-21): its log keeps only the first 80 characters of a command' };
   if (!log.actions.length) return { ok: false, why: 'its commands were not recorded whole (a run made before actions.jsonl)' };
   // Each recorded action belongs to the last log line of the same command that started before it was written
   // (activity.log stamps a command when it starts, actions.jsonl when it has succeeded).
@@ -155,11 +156,19 @@ export function flows(choices: (Choice & { segment: string })[], startedAt: (c: 
   return out;
 }
 
+/** Needs that keep a row out of a replay list (2026-12-21). Until then every row with a Need was left out, which took
+ *  out a table's whole credit-tagged half although most of those rows only read a balance or press a page's controls.
+ *  A Need says what the run must be able to provide (`phases.json` › `needs`, `unavailable`), not that the row's own
+ *  steps cannot be repeated: what a list cannot repeat is caught command by command in `buildReplay`, and the row's
+ *  Precondition is brought about by hand before its flow. Left out are only the needs whose state is made once, by
+ *  steps outside the app or that cannot be made twice; a table adds its own under `phases.json` › `no_replay_needs`. */
+export const NO_REPLAY_NEEDS = new Set(['purchase', 'new-account', 'fresh-install', 'system-setting', 'app-language']);
+export const needsOf = (v?: string) => (v ?? '').split(/[,;\s]+/).map(x => x.trim()).filter(Boolean);
 export type Choice = { id: string; replay: boolean; why: string; from?: string; built?: Extract<Replay, { ok: true }> };
 const same = (a = '', b = '') => a.replace(/\s+/g, ' ').trim() === b.replace(/\s+/g, ' ').trim();
 /** For every case still Not run: replay it or not, and why. `prev`: its latest record in an earlier run; `logs`: the
  *  case logs of a run folder by name. */
-export function chooseReplays(rows: Record<string, string>[], prev: Map<string, { row: Record<string, string>; run: string }>, logs: (run: string) => Map<string, CaseLog>): Choice[] {
+export function chooseReplays(rows: Record<string, string>[], prev: Map<string, { row: Record<string, string>; run: string }>, logs: (run: string) => Map<string, CaseLog>, noReplay: Set<string> = NO_REPLAY_NEEDS): Choice[] {
   const out: Choice[] = [];
   for (const r of rows) {
     if (r.Result !== 'Not run') continue;
@@ -169,9 +178,93 @@ export function chooseReplays(rows: Record<string, string>[], prev: Map<string, 
     if (!same(p.row.Action, r.Action) || !same(p.row['Expected Result'], r['Expected Result'])) { no('the row changed since it passed'); continue; }
     const b = buildReplay(r.ID, logs(p.run).get(r.ID));
     if (!b.ok && /before actions\.jsonl/.test(b.why)) { no(b.why); continue; }
-    if ((r.Needs ?? '').trim()) { no(`it needs ${r.Needs.trim()}`); continue; }
+    const held = needsOf(r.Needs).filter(n => noReplay.has(n));
+    if (held.length) { no(`it needs ${held.join(', ')}`); continue; }
     if (!b.ok) { no(b.why); continue; }
     out.push({ id: r.ID, replay: true, why: `${b.presses} presses, ${b.shots} screenshots`, from: p.run, built: b });
   }
   return out;
+}
+
+// Last routes (2026-12-21). A row with no list is run by hand, and until now the agent found its way again from the
+// table's words: about nine AI steps a row on a table with few recipes, against three where the way was known. The
+// last pass's commands are still the way, list or not: `buildRoute` writes them down for such a row, as a reference
+// the agent plays in stretches with its own `do "…"` and looks after, never as a list played whole (a drag at
+// coordinates is not checked, a generation is waited for, a log pull is the segment's own). run.md step 3 › *Last route*.
+export type Route = { steps: string[]; presses: number; unchecked: number };
+/** The commands that passed a case last time, in order, for a case that has no replay list; undefined when the run
+ *  recorded none whole. Reads with a filter are kept as `# read:` lines: they show where a value was read. */
+export function buildRoute(id: string, log: CaseLog | undefined): Route | undefined {
+  if (!log || !log.lines.length || !log.actions.length || log.actions.some(a => a.note === 'ios')) return undefined;
+  const of = new Map<Line, Action>(), steps: string[] = [];
+  for (const a of log.actions) {
+    const t = Date.parse(a.at ?? '') + 200; let hit: Line | undefined;
+    for (const l of log.lines) { if (l.t > t) break; if (l.cmd === a.cmd && !of.has(l)) hit = l; }
+    if (hit) of.set(hit, a);
+  }
+  const push = (s: string) => { if (steps[steps.length - 1] !== s) steps.push(s); };
+  let presses = 0, unchecked = 0, shots = 0;
+  for (const l of log.lines) {
+    if (l.cmd === 'shot') { push(`shot ${id}-${++shots}`); continue; }
+    if ((l.cmd === 'els' || l.cmd === 'texts' || l.cmd === 'ledger' || l.cmd === 'logs') && l.rest.trim()) { push(`# read: ${l.cmd} ${l.rest.trim().slice(0, 120)}`); continue; }
+    if (READS.has(l.cmd)) continue;
+    if (OUTSIDE[l.cmd]) { push(`# by hand: ${OUTSIDE[l.cmd]} (${l.cmd} ${l.rest.trim().slice(0, 80)})`.replace(/ \(\S+ \)$/, '')); continue; }
+    if (l.cmd === 'wait' || l.cmd === 'sleep') { push(`wait ${Number(l.rest.trim().split(' ')[0]) || 5}`); continue; }
+    const a = of.get(l); if (!a) continue;
+    const q = a.args.map(quote); if (q.some(x => x === null)) { push(`# by hand: a \`${a.cmd}\` whose argument holds both kinds of quote`); continue; }
+    const on = GUARDED.has(a.cmd) && !a.args.includes('--on') ? guardOf(a.el) : null, onQ = on ? quote(on) : null;
+    const hit = UNCHECKED.has(a.cmd) || (GUARDED.has(a.cmd) && !on && !a.args.includes('--on')) ? `   # at coordinates${guardOf(a.el) ? `, over ${guardOf(a.el)}` : ''}: look after it` : '';
+    if (hit) unchecked++;
+    steps.push(`${a.cmd === 'tapif' ? '?' : ''}${a.cmd} ${q.join(' ')}${onQ ? ` --on ${onQ}` : ''}`.trim() + hit);
+    if (a.cmd !== 'waitfor' && a.cmd !== 'expect' && a.cmd !== 'expect-not' && !(a.cmd === 'tapif' && a.note)) presses++;
+  }
+  return presses ? { steps, presses, unchecked } : undefined;
+}
+/** A segment's routes as one file: a section per case, with why the case has no list. */
+export function routeFile(segment: string, from: string, cases: { id: string; why: string; route: Route }[]): string {
+  return [`# Last routes of segment ${segment || '(none)'}: ${cases.length} row${cases.length === 1 ? '' : 's'} with no replay list, as each passed in ${from}`, '',
+    'A route is the commands that passed the row last time, in order. It is a reference, not a list: do not play the',
+    'file. Bring about the Precondition, then send a stretch of it as one `do "cmd ;; cmd ;; …"` (up to the next line',
+    'marked `# at coordinates`, `# by hand` or a long `waitfor`), look, and go on; where the phone differs, find the way',
+    'as for any row. Take your own screenshots where the Expected Result needs them and judge from this build only',
+    '(run.md step 3, *Last route*).', '',
+    ...cases.flatMap(c => [`## ${c.id}`, `No list: ${c.why}. ${c.route.presses} presses${c.route.unchecked ? `, ${c.route.unchecked} at coordinates` : ''}.`, '```', ...c.route.steps, '```', ''])].join('\n');
+}
+
+// Repeated sequences (2026-12-21). run.md step 3 says a sequence needed a second time becomes a recipe; nothing
+// checked it, and a table of 333 rows had 6 recipes after seven runs. `repeats` finds the stretches of commands a run
+// sent in three or more cases (same commands at the same targets, coordinates aside) that no recipe of the table
+// holds; the wrap-up step `recipes` turns each into a recipe or says why not (`scripts/recipes.ts`).
+export type Repeat = { tokens: string[]; cases: string[]; sample: { id: string; steps: string[] } };
+const KEPT = (cmd: string) => cmd !== 'tapif' && (PLAIN.has(cmd) || GUARDED.has(cmd) || UNCHECKED.has(cmd));
+const KEEP = (a: Action) => KEPT(a.cmd);
+/** `logs`: a run's commands by case; `recipes`: the text of each recipe the table has. Longest stretches first. */
+export function repeats(logs: Map<string, CaseLog>, recipes: string[] = [], min = 4, minCases = 3, max = 60): Repeat[] {
+  const seqs = [...logs].map(([id, l]) => ({ id, acts: l.actions.filter(a => a.note !== 'ios' && KEEP(a)) })).filter(s => s.acts.length >= min).map(s => ({ ...s, toks: s.acts.map(target) }));
+  const recipeToks = recipes.map(t => t.split('\n').map(l => l.trim().replace(/^\?/, '')).filter(l => l && !l.startsWith('#') && KEPT(l.split(/\s+/)[0])).map(l => { const [cmd, ...r] = l.split(/\s+/); return `${cmd} ${GUARDED.has(cmd) || UNCHECKED.has(cmd) ? (/--on\s+("[^"]*"|'[^']*'|\S+)/.exec(l)?.[1] ?? '?').replace(/^["']|["']$/g, '') : (/^("[^"]*"|'[^']*'|\S+)/.exec(r.join(' '))?.[1] ?? '').replace(/^["']|["']$/g, '')}`.trim(); }).join('\n'));
+  const out: Repeat[] = [], taken: string[] = [];
+  for (let n = max; n >= min; n--) {
+    const seen = new Map<string, { cases: Set<string>; id: string; at: number }>();
+    for (const s of seqs) for (let i = 0; i + n <= s.toks.length; i++) {
+      const g = s.toks.slice(i, i + n);
+      if (new Set(g).size < Math.min(3, n) || g.filter(t => /^(tap|hold|drag|fingerdrag|swipe|pinch|burst) \?$/.test(t)).length > n / 2) continue;   // one press over and over, or mostly unnamed spots
+      const k = g.join('\n'), e = seen.get(k); if (e) e.cases.add(s.id); else seen.set(k, { cases: new Set([s.id]), id: s.id, at: i });
+    }
+    for (const [k, e] of [...seen].filter(([, e]) => e.cases.size >= minCases).sort((a, b) => b[1].cases.size - a[1].cases.size)) {
+      if (taken.some(t => t.includes(k)) || recipeToks.some(t => t.includes(k))) continue;
+      // grow the stretch both ways while every case that sent it goes on the same (a stretch longer than `max`)
+      const where = [...e.cases].map(id => { const q = seqs.find(x => x.id === id)!, g = k.split('\n'); let at = -1; for (let i = 0; i + n <= q.toks.length && at < 0; i++) if (g.every((t, j) => q.toks[i + j] === t)) at = i; return { q, at }; });
+      let lo = 0, hi = n; const first = where.find(w => w.q.id === e.id) ?? where[0];
+      while (where.every(w => w.at - lo - 1 >= 0 && w.q.toks[w.at - lo - 1] === first.q.toks[first.at - lo - 1])) lo++;
+      while (where.every(w => w.at + hi < w.q.toks.length && w.q.toks[w.at + hi] === first.q.toks[first.at + hi])) hi++;
+      const toks = first.q.toks.slice(first.at - lo, first.at + hi); e.id = first.q.id; e.at = first.at - lo; const len = toks.length;
+      if (taken.some(t => t.includes(toks.join('\n')))) continue;
+      // a stretch that only shifts a longer one by a step or two is the same repeat
+      if (out.some(o => o.tokens.join('\n').includes(toks.slice(1).join('\n')) || o.tokens.join('\n').includes(toks.slice(0, -1).join('\n')))) continue;
+      taken.push(toks.join('\n'));
+      const s = seqs.find(x => x.id === e.id)!;
+      out.push({ tokens: toks, cases: [...e.cases], sample: { id: e.id, steps: s.acts.slice(e.at, e.at + len).map(a => { const q = a.args.map(quote), on = GUARDED.has(a.cmd) && !a.args.includes('--on') ? guardOf(a.el) : null; return `${a.cmd} ${q.map(x => x ?? '?').join(' ')}${on && quote(on) ? ` --on ${quote(on)}` : ''}`.trim(); }) } });
+    }
+  }
+  return out.sort((a, b) => b.tokens.length * b.cases.length - a.tokens.length * a.cases.length);
 }

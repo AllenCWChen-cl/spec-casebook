@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pageMatch, runRecipe } from '../lib/device-common.ts';
-import { buildReplay, chooseReplays, flowCases, flowFile, flows, guardOf, type Action, type CaseLog, type Choice } from '../lib/replay.ts';
+import { iosActionEl, iosPageIds, pageMatch, runRecipe } from '../lib/device-common.ts';
+import { NO_REPLAY_NEEDS, buildRoute, repeats, routeFile, buildReplay, chooseReplays, flowCases, flowFile, flows, guardOf, type Action, type CaseLog, type Choice } from '../lib/replay.ts';
 
 const T = (s: number) => Date.parse('2026-12-10T00:00:00Z') + s * 1000, iso = (s: number) => new Date(T(s)).toISOString();
 const line = (s: number, cmd: string, rest = '') => ({ t: T(s), cmd, rest });
@@ -41,14 +41,14 @@ test('no list for what cannot be checked or repeated', () => {
   assert.equal(guardOf({ id: 'a', text: 'x|y', desc: 'Close' }), 'Close'); assert.equal(guardOf({ cls: 'View' }), null);
 });
 
-test('chooseReplays: only a row that passed last time, unchanged, with no fixture need', () => {
+test('chooseReplays: only a row that passed last time, unchanged, whose needs a list can meet', () => {
   const row = (ID: string, Result: string, extra: Record<string, string> = {}) => ({ ID, Result, Action: 'tap', 'Expected Result': 'opens', Needs: '', ...extra });
   const log: CaseLog = { lines: [line(1, 'lbl', 'Use')], actions: [act(1.5, 'lbl', ['Use'], { text: 'Use' })] };
-  const logs = () => new Map(['A', 'B', 'C', 'D'].map(id => [id, log]));
-  const prev = new Map(Object.entries({ A: row('A', 'Pass'), B: row('B', 'Fail'), C: row('C', 'Pass', { Action: 'tap once' }), D: row('D', 'Pass') }).map(([k, v]) => [k, { row: v, run: 'r1' }]));
-  const c = Object.fromEntries(chooseReplays([row('A', 'Not run'), row('B', 'Not run'), row('C', 'Not run'), row('D', 'Not run', { Needs: 'video' }), row('E', 'Not run'), row('F', 'Pass')], prev, logs).map(x => [x.id, x]));
+  const logs = () => new Map(['A', 'B', 'C', 'D', 'G', 'H'].map(id => [id, log]));
+  const prev = new Map(Object.entries({ A: row('A', 'Pass'), B: row('B', 'Fail'), C: row('C', 'Pass', { Action: 'tap once' }), D: row('D', 'Pass'), G: row('G', 'Pass'), H: row('H', 'Pass') }).map(([k, v]) => [k, { row: v, run: 'r1' }]));
+  const c = Object.fromEntries(chooseReplays([row('A', 'Not run'), row('B', 'Not run'), row('C', 'Not run'), row('D', 'Not run', { Needs: 'credits, purchase' }), row('E', 'Not run'), row('F', 'Pass'), row('G', 'Not run', { Needs: 'credits c2pa-tool' }), row('H', 'Not run', { Needs: 'own-need' })], prev, logs, new Set([...NO_REPLAY_NEEDS, 'own-need'])).map(x => [x.id, x]));
   assert.equal(c.A.replay, true); assert.equal(c.A.from, 'r1');
-  assert.match(c.B.why, /Fail/); assert.match(c.C.why, /row changed/); assert.match(c.D.why, /needs video/); assert.match(c.E.why, /no earlier record/); assert.equal(c.F, undefined);
+  assert.match(c.B.why, /Fail/); assert.match(c.C.why, /row changed/); assert.match(c.D.why, /needs purchase$/); assert.equal(c.G.replay, true); assert.match(c.H.why, /needs own-need/); assert.match(c.E.why, /no earlier record/); assert.equal(c.F, undefined);
 });
 
 test('a press is checked against the page it was done on, where the last run recorded it', () => {
@@ -82,4 +82,53 @@ test('do --from carries a flow on under the case it stopped in', async () => {
   ran.length = 0; await runRecipe(dir, [file, '--from', '4'], async (c, a) => { ran.push(`${c} ${a.join(' ')}`); }, async () => []);
   assert.deepEqual(ran, ['case B', 'lbl three']);
   assert.match(readFileSync(join(dir, 'activity.log'), 'utf8'), /case A\n.*lbl two/);
+});
+
+test('an iPhone run that records actions.jsonl gives a list, guarded by the label or the accessibility name', () => {
+  const use = iosActionEl({ type: 'Button', name: 'btn_use', label: 'Use', value: '', x: 10, y: 20, w: 100, h: 44 });
+  const bare = iosActionEl({ type: 'Button', name: 'btn_close', label: '', value: '', x: 300, y: 20, w: 44, h: 44 });
+  assert.deepEqual(use, { ios: true, cls: 'XCUIElementTypeButton', type: 'Button', name: 'btn_use', label: 'Use', value: '', box: [10, 20, 100, 44] });
+  assert.equal(guardOf(use), 'Use');
+  assert.equal(guardOf(bare), 'btn_close');
+  const log: CaseLog = {
+    lines: [line(1, 'tap', '60 42'), line(3, 'tap', '322 42'), line(5, 'id', 'btn_ok'), line(6, 'shot', 'TC-1-a')],
+    actions: [{ ...act(1.5, 'tap', ['60', '42'], use), page: ['btn_close', 'btn_use'] }, act(3.5, 'tap', ['322', '42'], bare), act(5.5, 'id', ['btn_ok'], use)],
+  };
+  const r = buildReplay('TC-1', log);
+  assert.ok(r.ok);
+  if (r.ok) assert.deepEqual(r.steps, ['page btn_close,btn_use', 'tap 60 42 --on Use', 'tap 322 42 --on btn_close', 'id btn_ok', 'shot TC-1-replay-1 --settle', 'shot TC-1-replay-2 --settle']);
+  // a run from before the recording: the elements come from taps.jsonl (note 'ios') and there is no list
+  const old = buildReplay('TC-1', { lines: log.lines, actions: [{ ...act(1.5, 'tap', ['60', '42'], use), note: 'ios' }] });
+  assert.match(old.ok ? '' : old.why, /before actions\.jsonl/);
+});
+
+test('the page of an iPhone press is the identifiers on screen, not its words, clock or keyboard', () => {
+  const xml = `<XCUIElementTypeApplication name="PowerDirector" visible="true"><XCUIElementTypeStatusBar name="status" visible="true"/>
+    <XCUIElementTypeStaticText name="12:30" visible="true"/><XCUIElementTypeButton name="btn_use" label="Use" visible="true"/>
+    <XCUIElementTypeButton name="Import a Video" visible="true"/><XCUIElementTypeButton name="btn_hidden" visible="false"/>
+    <XCUIElementTypeKey name="q" visible="true"/><XCUIElementTypeCell name="cell.template" visible="true"/><XCUIElementTypeButton name="btn_use" visible="true"/></XCUIElementTypeApplication>`;
+  assert.deepEqual(iosPageIds(xml), ['btn_use', 'cell.template']);
+});
+
+test('a last route keeps what a list cannot hold, marked', () => {
+  const log: CaseLog = {
+    lines: [line(1, 'lbl', 'Use'), line(2, 'els', 'credit'), line(3, 'drag', '540 1700 540 900'), line(4, 'tap', '10 20'), line(5, 'waitfor', 'View --timeout 400'), line(6, 'pull-logs', 'R1-a'), line(7, 'shot', 'x'), line(8, 'id', 'missing')],
+    actions: [act(1.5, 'lbl', ['Use'], { text: 'Use' }), act(3.5, 'drag', ['540', '1700', '540', '900']), act(4.5, 'tap', ['10', '20'], { text: 'Generate' }), act(5.5, 'waitfor', ['View', '--timeout', '400'], { text: 'View' })],
+  };
+  assert.equal(buildReplay('TC-1', log).ok, false);
+  const r = buildRoute('TC-1', log)!;
+  assert.deepEqual(r.steps, ['lbl Use', '# read: els credit', 'drag 540 1700 540 900   # at coordinates: look after it', 'tap 10 20 --on Generate', 'waitfor View --timeout 400', '# by hand: a log pull (pull-logs R1-a)', 'shot TC-1-1']);
+  assert.equal(r.presses, 3); assert.equal(r.unchecked, 1);
+  assert.match(routeFile('R2-a', 'r1', [{ id: 'TC-1', why: 'it used a log pull', route: r }]), /^# Last routes of segment R2-a: 1 row [\s\S]*\n## TC-1\nNo list: it used a log pull\. 3 presses, 1 at coordinates\.\n```\nlbl Use\n/);
+  assert.equal(buildRoute('TC-1', { lines: log.lines, actions: [] }), undefined);
+});
+
+test('repeats: a stretch three rows sent in the same order, whole, unless a recipe holds it', () => {
+  const seq = (id: string, extra: string[]) => { const cmds = [...extra, 'a', 'b', 'c', 'd', 'e'];
+    return [id, { lines: [], actions: cmds.map((c, i) => ({ at: iso(i), case: id, cmd: 'id', args: [c], el: { id: c } })) }] as [string, CaseLog]; };
+  const logs = new Map([seq('T1', ['x']), seq('T2', ['y', 'z']), seq('T3', []), seq('T4', ['q']).map((v, i) => i ? { lines: [], actions: (v as CaseLog).actions.slice(0, 3) } : v) as [string, CaseLog]]);
+  const r = repeats(logs, [], 4, 3, 4);   // found at 4 commands, grown to the 5 all three share
+  assert.equal(r.length, 1); assert.deepEqual(r[0].tokens, ['id a', 'id b', 'id c', 'id d', 'id e']); assert.deepEqual(r[0].cases.sort(), ['T1', 'T2', 'T3']);
+  assert.deepEqual(r[0].sample.steps, ['id a', 'id b', 'id c', 'id d', 'id e']);
+  assert.equal(repeats(logs, ['# a recipe\nid a\nwait 1\nid b\nshot $1-x\nid c\nid d\nid e\n'], 4, 3, 4).length, 0);
 });

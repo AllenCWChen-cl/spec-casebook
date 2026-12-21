@@ -37,6 +37,28 @@ ol { margin:0; padding:0; display:grid; gap:var(--sp-2); list-style-position:ins
 .methods li::marker { font-weight:700 }
 .impact { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:var(--sp-3) }
 .impact b { margin-top:var(--sp-1) }
+.findings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:var(--sp-3) }
+.findings > div { background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--sp-4) }
+.findings strong { display:block; margin-bottom:var(--sp-2) }
+.breakdown .cb-cluster { margin-top:var(--sp-3) }
+.breakdown .cb-chip { white-space:normal; min-height:var(--tap); max-width:100%; transition-property:border-color }
+.breakdown table { margin-block:var(--sp-3) var(--sp-2) }
+.breakdown th,.breakdown td { padding-block:var(--sp-2) }
+.breakdown th:first-child { width:31% }
+.breakdown b { font-size:var(--fs-md); margin-bottom:0 }
+.breakdown:not(.shares) tbody tr:first-child { background:var(--tint) }
+summary { color:var(--gain); font-weight:600; padding-block:var(--sp-3) }
+.shares { margin-bottom:0 }
+.shares table { font-size:var(--fs-sm) }
+.shares th:first-child { width:36% }
+.share { display:grid; grid-template-columns:1fr 8ch; align-items:center; gap:var(--sp-2); font-weight:600 }
+.track { display:block; height:var(--sp-2); background:var(--tint); border-radius:var(--r-pill) }
+.track i { display:block; height:100%; background:var(--gain); border-radius:inherit }
+.up .track i { background:var(--loss) }
+.assumptions { border-top:1px solid var(--line); margin-bottom:var(--sp-3) }
+.projection .impact b { color:var(--gain); font-size:var(--fs-xl) }
+.breakdown details p { font-size:var(--fs-sm); margin-bottom:var(--sp-3) }
+@media screen { .breakdown caption { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden } }
 .notes { padding-inline-start:var(--sp-4) }
 .notes li + li { margin-top:var(--sp-1) }
 footer { border-top:1px solid var(--line); padding-top:var(--sp-4); margin-top:var(--sp-5) }
@@ -49,7 +71,16 @@ footer { border-top:1px solid var(--line); padding-top:var(--sp-4); margin-top:v
   tr + tr { border-top:1px solid var(--line) }
   tbody th,td { padding:0; border:0; text-align:left }
   tbody th { grid-column:1/-1 }
+  .breakdown th:first-child { width:auto }
+  .breakdown td,.breakdown th { padding-block:0 }
+  .breakdown tr { grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr)); align-items:end; gap:var(--sp-2); padding:var(--sp-3) }
+  .shares tr { grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr)) }
+  .shares td { text-align:left }
+  .share { display:flex; flex-direction:column-reverse; align-items:stretch; gap:var(--sp-1) }
   td::before { display:block; content:attr(data-label); color:var(--muted); font-size:var(--fs-sm) }
+}
+@media (max-width:600px) {
+  .breakdown .cb-chip { flex:1 0 min(100%,max(120px,40%)); justify-content:center }
 }
 @media print { button { display:none } tr { break-inside:avoid } }
 </style>
@@ -68,24 +99,31 @@ footer { border-top:1px solid var(--line); padding-top:var(--sp-4); margin-top:v
     </tr></thead>
     <tbody>__ROWS__</tbody>
   </table>
-  <section>
-    <h2><span lang="en">What changed</span><span lang="zh-Hant">優化方案</span></h2>
-    <ol class="methods">__METHODS__</ol>
-  </section>
+  __FORECAST__
+  __ANALYSIS__
   __IMPACT__
-  <ul class="notes">__NOTES__</ul>
+  __NOTES__
   <footer><div class="cb-meta"><span>__COUNT__</span><span><span class="fact">__PERIOD__</span></span></div>Spec Agent v2</footer>
 </main>
 <script>
-const toggle = document.querySelector('button');
+const toggle = document.querySelector('header button');
 function language(english) {
   document.documentElement.lang = english ? 'en' : 'zh-Hant';
   toggle.textContent = english ? '繁體中文' : 'English';
   toggle.lang = english ? 'zh-Hant-TW' : 'en-US';
   document.title = document.querySelector('h1').innerText;
-  const labels = Array.from(document.querySelectorAll('thead th'), th => th.innerText);
-  document.querySelectorAll('td').forEach(td => td.dataset.label = labels[td.cellIndex]);
+  document.querySelectorAll('table').forEach(table => {
+    const labels = Array.from(table.querySelectorAll('thead th'), th => th.querySelector(english ? '[lang="en"]' : '[lang="zh-Hant"]').textContent);
+    table.querySelectorAll('td').forEach(td => td.dataset.label = labels[td.cellIndex]);
+  });
 }
+const scopes = document.querySelectorAll('.breakdown button');
+scopes.forEach(button => button.addEventListener('click', () => {
+  scopes.forEach(choice => {
+    choice.setAttribute('aria-pressed', String(choice === button));
+    document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+  });
+}));
 toggle.addEventListener('click', () => language(document.documentElement.lang !== 'en'));
 language(true);
 </script>

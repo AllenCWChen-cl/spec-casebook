@@ -69,6 +69,8 @@ Taps are in points (screenshot pixels ÷ 3 on the 3× phones).
 
 - Taps are in **points** (screenshot pixels ÷ 3 on the 3× phones). `els` prints
   `type | name | label | value | x,y,w,h`; `id` takes an accessibility id, `lbl` / `tapif` / `waitfor` match name or label.
+- Every action that succeeds is also written whole to `<run dir>/actions.jsonl` with the element it hit (from
+  2026-12-21), which is what the next run's replay lists are made from: a run made before that gives none.
 - Every press is logged to `<run dir>/taps.jsonl` with the element under it (`run.md` › *Tap log*); the
   `at-conversion` skill reads locators from it, so name every row with `case <ID>` and press by `id` where the
   element has one.

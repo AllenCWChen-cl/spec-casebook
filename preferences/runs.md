@@ -24,6 +24,11 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   scripts/replay.ts <run dir>` after `init` and `carry`; rows that passed are played back as flows in the last run's
   order, one `do` call each, until a page or element that run did not have; there the AI looks and carries on with
   `do <flow> --from N`. Rows are judged from this build's screenshots, never from old ones (`run.md` step 3, *Replay*).
+- **A known way is sent, not found again (2026-12-21).** A Need (credits, a tool, an account state) does not take a
+  row out of a replay flow; a passed row with no flow gets its last route (`replay/routes/<segment>.md`), played in
+  stretches of one `do` each; the wrap-up step `recipes` turns what `node scripts/recipes.ts <run dir>` lists into
+  recipes. About three AI steps a case is a run on known ways; `run-compare.ts` notes six or more (`run.md` step 3,
+  *Replay*, *Last route*, *Scripts over hand-driving*).
 - **Use the wait (2026-12-14).** Where the product profile says a generation goes on after its page is left, a
   segment runs the rows `phases.json` lists under `while_waiting` during the wait and then goes back for the
   result; timing rows and rows on the progress page wait in place (`run.md` step 9, *Use the wait*).

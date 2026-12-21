@@ -142,6 +142,11 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
 
 ### AIGC Watermark runs on Android
 
+- **Known ways (2026-12-21, REQ-057).** R6 and R7 took about nine AI steps a case, three times the Reel Creator
+  tables. From the next run: `credits`, `c2pa-tool`, `share-app` and `observability-asset` rows are in the replay
+  flows like any other, the rows with no flow have their last route, and `recipes/reel-templates-walk.steps` and
+  `recipes/music-controls.steps` are drafts from R7 (read each and finish its comment before its first use). The
+  first run on them is the check: compare it with R7 (`run-compare.ts`).
 - **Use the wait is on (user, 2026-12-18, REQ-039; run step 9).** A segment runs its `phases.json` ›
   `while_waiting` rows (entry-opening and source rows of the next entries) during a generation, then goes back to
   the result. Each AI tool keeps its tasks in its own task list (☰ Menu or Mine › My Artwork › <tool>, or the tool's

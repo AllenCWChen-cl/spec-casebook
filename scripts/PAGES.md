@@ -23,6 +23,23 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   amber for increases and neutral text for incomparable or missing figures. On phones keep the labels with each
   row. Follow with numbered changes, the two conditional impact figures, assumptions and the run count and dates.
   Keep diagnostics in the evidence files. The spec agent v1 coverage comparison has its own format.
+  To explain a measurement caveat below the table, provide `analysis.title` and bilingual `analysis.findings`
+  in the comparison draft. For a savings breakdown, also provide `analysis.activities` and `analysis.basis`. Give each matched
+  run its total `activity.tokens` (input, output, cache writes and cache reads) and disjoint `activity.parts`
+  in `analysis.activities` order. Each part contains its own tokens, estimated weekly percentage points and
+  active minutes. Use the run's Progress estimate in proportion to the part's weighted usage. Keep the same
+  cases in each group before and after, count overlapping activities once, and use `null` on both sides when a
+  group does not apply. Leave unassigned work for the calculated remainder. The combined view sums savings
+  before computing shares. Explain the measurement window and limits in `analysis.basis`. When several changes
+  ran together, report observed shares by activity and avoid claiming an isolated effect for each change.
+  For a manager's test-agent-only comparison, keep the original `weeklyPct` from Progress and supply
+  `testAgents: { weighted, runWeighted }` for each run. Use the matched cases' `weighted` in
+  `run-compare.ts --json` (source `segment agents`) and the same run's `stats.wt` from Progress. This excludes
+  unrelated sessions and final reporting while retaining the Progress calibration. Use that same scope for
+  activity totals. Group overlapping or inseparable work in the remainder. Report the percentage of usage
+  and time savings in each activity, with the details collapsed. The annual scenario uses one round of
+  each projected suite, comparing total new usage with total old usage. Separate cross-plan comparisons
+  keep their full-run estimates and stay outside the projection.
 - **「To do」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
   lands: per product and platform, the tasks to plan or do now. **Named 「To do / 待辦事項」 (user, 2026-12-08)**,
   formerly 「What's next / 下一步」; section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names

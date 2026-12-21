@@ -26,7 +26,24 @@ export function logActivity(runDir: string, cmd: string, args: string[]) {
 // element around a tapped spot). activity.log keeps only the first 80 characters and no element. Recording never fails
 // a command; SPEC_AGENT_V2_NO_ACTION_LOG=1 turns it off. `page` (2026-12-15): the resource ids on screen just before the
 // action, the page it was done on, which a replay flow checks before it repeats the action (lib/replay.ts).
-export type ActionEl = { id?: string; text?: string; desc?: string; cls?: string; box?: number[]; of?: number; index?: number; label?: string; flags?: string; click?: ActionEl };
+export type ActionEl = { id?: string; text?: string; desc?: string; cls?: string; box?: number[]; of?: number; index?: number; label?: string; flags?: string; click?: ActionEl;
+  ios?: boolean; type?: string; name?: string; value?: string };
+// The iPhone's side of the same record (2026-12-21: iOS runs kept only taps.jsonl and the first 80 characters of a
+// command, so no run could be replayed, lib/replay.ts). An element as device.ts reads it (type, accessibility name,
+// label, value, frame in points) in the shape at-convert.ts and replay.ts already read for an iOS element.
+export type IosEl = { type: string; name: string; label: string; value: string; x: number; y: number; w: number; h: number };
+export const iosActionEl = (e: IosEl): ActionEl => ({ ios: true, cls: `XCUIElementType${e.type}`, type: e.type, name: e.name, label: e.label, value: e.value, box: [e.x, e.y, e.w, e.h] });
+/** The page an iOS action is done on: the accessibility names on screen that read as identifiers (one word with a
+ *  letter in it; a clock or a count is not one), as `pageMatch` compares them. */
+export function iosPageIds(xml: string): string[] {
+  const out = new Set<string>();
+  for (const m of xml.matchAll(/<XCUIElementType(\w+)([^>]*)>/g)) {
+    if (/^(Application|Window|Keyboard|Key|StatusBar)$/.test(m[1]) || !/\bvisible="true"/.test(m[2])) continue;
+    const name = /\bname="([^"]*)"/.exec(m[2])?.[1] ?? '';
+    if (/^[\w.:-]+$/.test(name) && /[A-Za-z_]/.test(name)) out.add(name);
+  }
+  return [...out].sort().slice(0, PAGE_IDS);
+}
 export function logAction(runDir: string, cmd: string, args: string[], el?: ActionEl, note?: string, page?: string[]) {
   if (process.env.SPEC_AGENT_V2_NO_ACTION_LOG) return;
   try {

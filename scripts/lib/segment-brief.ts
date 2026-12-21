@@ -170,6 +170,9 @@ export function buildBrief(runDir: string, segment?: string, plan?: string): Bri
     cs.forEach((c, i) => { if (!inFlow.has(c.id)) inFlow.set(c.id, { file: rel(join(flowDir, f)), from: c.from, to: c.to, first: i === 0 }); });
     if (cs.length) flowList.push(`\`${rel(join(flowDir, f))}\` (${cs.map(c => c.id).join(', ')})`);
   }
+  // last routes (lib/replay.ts buildRoute): the rows of this segment that have one
+  const routeDir = join(flowDir, 'routes'), routeFiles = existsSync(routeDir) ? readdirSync(routeDir).filter(f => f.endsWith('.md')).sort() : [], routeOf = new Map<string, string>();
+  for (const f of routeFiles) for (const m of read(join(routeDir, f)).matchAll(/^## (\S+)$/gm)) if (rows.some(r => r.ID === m[1] && r.Result === 'Not run') && !inFlow.has(m[1])) routeOf.set(m[1], rel(join(routeDir, f)));
   const replayOf = (id: string) => { const x = inFlow.get(id); return !x ? '' : x.first ? `\`do ${x.file}${x.from > 1 ? ` --from ${x.from}` : ''}\` starts its flow` : `steps ${x.from}–${x.to} of \`${x.file}\`, played as the flow goes on`; };
   const open = rows.filter(r => r.Result === 'Not run' || r.Result === 'Inconclusive').length;
   const rowText = rows.map(r => {
@@ -177,7 +180,8 @@ export function buildBrief(runDir: string, segment?: string, plan?: string): Bri
     const recorded = r.Result && r.Result !== 'Not run' ? ` · recorded ${r.Result}${r.Disposition ? ` (${r.Disposition})` : ''}${r.Result === 'Inconclusive' ? ': run it again' : ': do not redo'}` : '';
     const field = (name: string, v?: string) => v?.trim() ? `${name}: ${v.includes('\n') ? '\n' : ''}${v.trim()}` : '';
     const marks = [!recorded ? waitMark(r.ID) : '',
-      replayOf(r.ID) && !recorded ? `Replay: ${replayOf(r.ID)} (run step 3, *Replay*).` : ''].filter(Boolean).join(' ');
+      replayOf(r.ID) && !recorded ? `Replay: ${replayOf(r.ID)} (run step 3, *Replay*).` : '',
+      routeOf.has(r.ID) && !recorded ? `Last route: \`${routeOf.get(r.ID)}\` › ${r.ID} (run step 3, *Last route*).` : ''].filter(Boolean).join(' ');
     return [`## ${r.ID} · ${r.Section}${recorded}`, marks, field('Needs', r.Needs), field('Precondition', t.Precondition), field('Action', r.Action || t.Action), field('Expected', r['Expected Result'] || t['Expected Result']),
       field('Notes', t.Notes), recorded && r.Result !== 'Inconclusive' ? field('Seen', (r.Actual ?? '').slice(0, 300)) : ''].filter(Boolean).join('\n');
   }).join('\n\n');
@@ -198,7 +202,8 @@ export function buildBrief(runDir: string, segment?: string, plan?: string): Bri
   if (shown.length || now.length) add('knowledge', kn.join('\n'));
   const replays = rows.filter(r => r.Result === 'Not run' && replayOf(r.ID)).map(r => r.ID);
   const notes = [planned.length ? `Planned waits (the rows named run during that row's generation, in place of sitting through it; every other generation: \`${runLog} wait <ID> start in-place\` after its Generate press and \`… wait <ID> end\` at its result): ${planned.map(p => `${p.g} → ${p.rows.join(', ')}`).join('; ')}.` : '',
-    waitRows.length ? `Rows that may run while a generation is in progress: ${waitRows.join(', ')}.` : '', replays.length ? `Replay flows (each plays its rows in the last run's order, run step 3, *Replay*): ${flowList.join('; ')}.` : ''].filter(Boolean).join('\n');
+    waitRows.length ? `Rows that may run while a generation is in progress: ${waitRows.join(', ')}.` : '', replays.length ? `Replay flows (each plays its rows in the last run's order, run step 3, *Replay*): ${flowList.join('; ')}.` : '',
+    routeOf.size ? `Last routes (${routeOf.size} rows with no list: read ${[...new Set(routeOf.values())].map(f => `\`${f}\``).join(', ')} once before the first of them, and play each row's route in stretches, run step 3, *Last route*).` : ''].filter(Boolean).join('\n');
   add('rows', `# The ${rows.length} rows of segment ${seg}${open < rows.length ? ` (${open} still to run)` : ''}\n\n${notes ? notes + '\n\n' : ''}${rowText}`);
 
   const file = join(dir, 'briefs', `${seg.replace(/[^A-Za-z0-9._-]+/g, '_')}.md`);

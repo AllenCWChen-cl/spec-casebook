@@ -78,7 +78,7 @@ wrap-up needs (`ebugs.md` and the files it names).
 `node scripts/run-log.ts <run dir> finish`. It writes nothing and exits 1 with a list of what the run still lacks;
 the phase is not reported complete while it does, and each item is done, not explained. Before it, in this order:
 1. **Wrap-up steps.** Record each one as it ends: `run-log.ts <run dir> wrapup <step> done` (no arguments lists the
-   steps: logs, ebug-drafts, ebug-dedupe, ebug-review-page, questions, coverage, knowledge, usage, todo, storage). A step that
+   steps: logs, ebug-drafts, ebug-dedupe, ebug-review-page, questions, coverage, knowledge, usage, todo, recipes, storage). A step that
    could not be done (a command a permission refused, a page that could not be opened or looked at) is recorded
    `not-done "<what stopped it>"`, one that does not apply `n/a "<why>"` (→ `<run dir>/wrapup.json`): never only a
    sentence in the report. A step recorded not-done does not fail the check; `finish` prints it, and the reply and
@@ -452,12 +452,22 @@ list in `carry-dry.json`)
      with a screenshot. A sequence needed a second time becomes `library/<product>/<feature>/<platform>/recipes/<name>.steps`
      (one device.ts command per line, `$1`… for arguments, `?` before a line that may fail, a comment saying where
      it starts and ends). Use ids and labels in recipes, coordinates only where nothing else exists.
+     **Checked at the wrap-up (2026-12-21).** `node scripts/recipes.ts <run dir>` lists the stretches of four or more
+     commands that three or more rows of the run sent in the same order and no recipe of the table holds, largest
+     first (it reads actions.jsonl and costs no AI usage). The wrap-up step `recipes` goes through the list: a
+     stretch becomes a recipe (`--write <n> <name>` drafts it from the first row that sent it; put `$1`… where a
+     row's own value stands and finish its comment), part of one, or is left with the reason in the step's note. A
+     table with many rows and few recipes is the sign that every run finds the same ways again.
    - `tapif TEXT` for optional dialogs (「Allow」, intro pages).
    - **Run format (user, 2026-12-10).** A segment drives each case one step at a time, as the case needs: a call
      per step or a short `do` where the sequence is known, a screenshot read where the Expected Result needs it,
      `waitfor` and recipes where they help. There is no per-case call budget, the record of a case is its own call,
      and nothing is reworked to save calls (why: `HISTORY.md`, 2026-12-10). A replay list (below) is not such a
      rework: it is the last run's own steps, and the AI is not asked between them.
+     **One step at a time is for finding a way, not for repeating one (2026-12-21).** Where the way is already
+     written (a recipe, a replay flow, the row's last route, below), send it: the flow or recipe as one `do`, a route
+     in stretches. A row whose way is known takes about three AI steps (set up, play, judge and record); a run that
+     takes six or more a case is finding its ways again, and `run-compare.ts` says so.
    - **Screenshots are read small (2026-12-15).** A screenshot is looked at only through `look NAME [NAME…]` (one
      small JPEG of several screenshots side by side; `--crop Y1-Y2` for a part, `--h PX` for more detail), never by
      opening the PNG and never through a resize of the agent's own. A full-size screenshot costs about four times a
@@ -472,8 +482,12 @@ list in `carry-dry.json`)
      each press the screen is checked against the page the press was made on then (`page <ids>`, from the first run
      whose actions.jsonl records the page) and the press against the element it hit (`--on`). A row has no list
      when its last pass used something a list cannot check or repeat (a drag or pinch at coordinates, a generation
-     wait, a screen recording, Wi-Fi, a language change, a log pull) or when the row needs a fixture; the script
-     says which, and such a row ends the flow before it. The brief names each flow and its rows. For a flow:
+     wait, a screen recording, Wi-Fi, a language change, a log pull); the script says which, and such a row ends
+     the flow before it. **A Need does not take a row out (2026-12-21):** `phases.json` › `needs` says what the run
+     must provide, and the row's Precondition is brought about by hand before its flow, so a row tagged for credits, a
+     tool on the computer or an account state is listed like any other. Only a need whose state is made once, by
+     steps outside the app, keeps its rows out (`purchase`, `new-account`, `fresh-install`, `system-setting`,
+     `app-language`, and what the table lists under `phases.json` › `no_replay_needs`). The brief names each flow and its rows. For a flow:
      1. Bring about the Precondition of its first row as for any row (a flow holds no phone setting, account state
         or helper call), and do the rows the last run did before it that have no list.
      2. `<device script> <run dir> do <run dir>/replay/<flow>.steps`, one call.
@@ -492,6 +506,20 @@ list in `carry-dry.json`)
         Rows of the flow before the stop are judged as in 3; the stopped row's text says 「Replay stopped at step
         N」 and why. A stop is not a defect by itself: the screen may differ for a reason the row allows.
      A row is never recorded from steps that did not play, nor from the last run's screenshots (run step 6).
+   - **Last route (2026-12-21).** A row that passed last time and has no list is still not found again from the
+     table's words. `replay.ts` also writes `<run dir>/replay/routes/<segment>.md`: for each such row the commands
+     that passed it, in order, with why it has no list; a press at coordinates is marked `# at coordinates`, what a
+     list cannot repeat `# by hand` (a log pull, a recording, a Wi-Fi change), and a filtered read of the last pass
+     `# read:` (where a balance or a value was read). The brief names the file under the row. A route is a
+     reference, never played whole and never a replay:
+     1. Read the segment's route file once, before its first such row.
+     2. Bring about the Precondition, then send the route in stretches, each one `do "cmd ;; cmd ;; …"`: up to the
+        next line marked `# at coordinates` or `# by hand`, or the next wait for a generation. Look after each
+        stretch (`shot`, `look`, or the read the route names) before the next; after a press at coordinates always.
+     3. Where the phone differs from the route (a `do` stops, a page the route does not have), find the way as for
+        any row; the difference is looked at against the Expected Result like any other.
+     4. Take this run's own screenshots where the Expected Result needs them, read by hand what they do not show,
+        and judge as strictly as by hand. The result does not say 「Replayed」: the row was run.
    - **Helper scripts (user, 2026-12-09).** When no `device.ts` command or recipe does the job (a loop over many
      similar tasks, a log or memory summary, a pixel measurement on a screenshot, a timed Wi-Fi cut, a wrapper that
      pins a segment to one phone), a short shell or Python helper may be written, under these rules:

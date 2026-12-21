@@ -40,7 +40,9 @@
 //   els [filter]              visible accessible elements: type | name | label | value | x,y,w,h (points)
 //   tap X Y | hold X Y [s]    tap / long-press at points (every press is logged to taps.jsonl, see logTap); [--on A|B]
 //                             presses only when the element under the spot (type, name, label) contains A or B
-//   case ID | case -          name the case now running for the tap log (taps.jsonl), or clear it
+//   case ID | case -          name the case now running for the tap log (taps.jsonl) and the action log
+//                             (actions.jsonl: every action that succeeded, whole, with the element it hit), or clear it
+//   page ID,ID,… [--timeout s]  the screen is the page a press was done on last time (a replay flow's check)
 //                             With a design plan it also arms the automatic design captures (lib/design-watch.ts): the
 //                             page sources this script reads anyway are matched against the Design screens still to
 //                             capture, and a match is saved as `design` would (one `design: captured …` line)
@@ -89,7 +91,7 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { configForRunDir, productValue } from './lib/feature-config.ts';
 import { look } from './lib/look.ts';
-import { BLOCKER, env, logActivity, onMatches, runRecipe, sleep, stamp, takeOn, webdriver } from './lib/device-common.ts';
+import { BLOCKER, env, iosActionEl, iosPageIds, logAction, logActivity, onMatches, pageMatch, runRecipe, sleep, stamp, takeOn, webdriver, type ActionEl } from './lib/device-common.ts';
 import { armWatch, saveCapture, settledCapture, stateMismatch, waitStill, watchSource } from './lib/design-watch.ts';
 import { appiumServersLine } from './lib/appium-server.ts';
 import { launchOwnedWda, stopOwnedWda, wdaLogFile, type LaunchFailure } from './lib/wda-own.ts';
@@ -202,7 +204,16 @@ function elsAt(xml: string, x: number, y: number): El | undefined {
   return hits[0];
 }
 let tapSeq = 0;
+// actions.jsonl (2026-12-21), as device-android.ts keeps it: every press, gesture, text entry, wait and check that
+// succeeded, with its whole arguments, the case running, the element it hit and, for a coordinate press, the
+// identifiers on screen just before it (`page`). It is what a replay list is made from (lib/replay.ts) and what the
+// AT conversion reads first; taps.jsonl stays as the coverage proof. SPEC_AGENT_V2_NO_ACTION_LOG=1 turns it off.
+const RECORDED = new Set(['tap', 'hold', 'burst', 'id', 'lbl', 'tapif', 'drag', 'pinch', 'scrollto', 'type', 'clear', 'setval', 'hidekb',
+  'launch', 'activate', 'terminate', 'waitfor', 'expect', 'expect-not']);
+let hitEl: ActionEl | undefined, hitNote: string | undefined, prePage: string[] | undefined;
 async function logTap(cmd: string, at: { x: number; y: number } | null, el?: El, shotXml?: { png?: string }) {
+  hitEl = el ? iosActionEl(el) : undefined;
+  if (!el && at) hitNote = 'no element under the spot in the page source';
   if (process.env.TAP_LOG === '0') return;
   try {
     const t = new Date().toISOString(), n = `${stamp()}-${String(++tapSeq).padStart(2, '0')}`;
@@ -227,6 +238,7 @@ async function beforePress(x: number, y: number) {
   if (process.env.TAP_LOG === '0') { if (watching()) await pageSource().catch(() => ''); return { el: undefined, png: undefined }; }
   const [xml, png] = await Promise.all([s('GET', '/source').then(r => r.value as string).catch(() => ''), s('GET', '/screenshot').then(r => r.value as string).catch(() => undefined)]);
   if (xml && watching()) await watch(xml, png);
+  if (xml) prePage = iosPageIds(xml);
   return { el: xml ? elsAt(xml, x, y) : undefined, png };
 }
 // `--on A|B` on a coordinate press: press only when the element under the spot (type, name, label) contains A or B;
@@ -264,14 +276,17 @@ function parseEls(xml: string, filter?: string) {
 
 // One automatic WDA restart per command when WDA has gone away; start / restart / stop / status are never retried.
 async function runRecovering(c: string, a: string[]) {
-  try { return await run(c, a); }
+  const record = <T,>(r: T) => { if (RECORDED.has(c)) logAction(runDir, c, a, hitEl, hitNote, prePage); hitEl = hitNote = prePage = undefined; return r; };
+  hitEl = hitNote = prePage = undefined;
+  try { return record(await run(c, a)); }
   catch (e: any) {
+    hitEl = hitNote = prePage = undefined;
     const msg = String(e?.message ?? e);
     if (['start', 'restart', 'stop', 'status'].includes(c) || !WDA_GONE.test(msg) || !existsSync(UDID_FILE)) throw e;
     console.error(`WDA gone (${msg.slice(0, 120)}); restarting it once and retrying "${c}"`);
     logActivity(runDir, 'restart', [`(auto, after: ${msg.slice(0, 60)})`]);
     await run('restart', []);
-    return await run(c, a);
+    return record(await run(c, a));
   }
 }
 async function run(cmd: string, rest: string[]): Promise<string | void> {
@@ -635,11 +650,24 @@ switch (cmd) {
     if (cmd === 'expect-not' && hit) throw new Error(`expect-not: "${hit}" is visible`);
     console.log(`${cmd} ok${hit ? `: ${hit}` : ''}`); return;
   }
+  case 'page': {
+    // page <id,id,…> [--timeout s]: the screen is the page an action was done on last time (a replay flow's check
+    // before each press, lib/replay.ts); waits up to 6 s for it, then fails and nothing after it is pressed.
+    const ti = rest.indexOf('--timeout'), limit = ti >= 0 ? Number(rest[ti + 1]) || 6 : 6, want = (rest[0] ?? '').split(',').filter(Boolean);
+    let m = pageMatch(want, []);
+    for (const end = Date.now() + limit * 1000; ;) {
+      m = pageMatch(want, iosPageIds((await s('GET', '/source')).value));
+      if (m.ok || Date.now() >= end) break; await sleep(0.5);
+    }
+    if (!m.ok) throw new Error(`a page the last run did not have here: ${m.missing.length} of its ${want.length} ids are missing (${m.missing.slice(0, 8).join(', ')}${m.missing.length > 8 ? ', …' : ''}); `
+      + `on screen now and not then: ${m.extra.slice(0, 12).join(', ') || 'nothing'}${m.extra.length > 12 ? ', …' : ''}`);
+    console.log(`page ok (${want.length - m.missing.length}/${want.length} ids)`); return;
+  }
   case 'tapif': {
     // tapif TEXT: tap the visible element whose name or label is exactly TEXT (else contains it); skip if absent.
     const t = rest.join(' ');
     const e = (await visibleIds(exactPred(t)))[0] ?? await visibleContaining(t);
-    if (!e) { console.log(`not present: ${t}`); return; }
+    if (!e) { hitNote = 'not present, nothing tapped'; console.log(`not present: ${t}`); return; }
     const b = await beforeElement(e);
     await s('POST', `/element/${e}/click`, {}); await logTap('tapif', b.at, b.el, b); console.log(`tapped ${t}`); return;
   }

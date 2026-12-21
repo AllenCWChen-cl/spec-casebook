@@ -935,7 +935,8 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `phone-settings.ts <command> <serial> …` | Android notifications, permissions and gallery contents a row needs |
 | `run-log.ts <run dir> <command>` | Results, dispositions, phases, gate, retest queue, known failures carried forward, checkpoints, time summary; `wait <ID> start\|end` (each generation's start and end, for the report's *Generation waits* table); `observe` (an off-case finding with its category, later its outcome), `usage [--write]` (AI usage per segment from both ledgers; adds this computer's Codex sessions to `tokens-codex.jsonl`); at a wrap-up `wrapup` (the steps done or not), `report-tables --write` (the report's tables from the records) and `finish` (what the run still lacks) |
 | `run-watchdog.ts <run dir>` | Background watch that exits on a new checkpoint or a 20-minute stall |
-| `replay.ts <run dir>` | Replay flows for the rows that passed last time, in the last run's order (`--backtest` checks the idea on past runs) |
+| `replay.ts <run dir>` | Replay flows for the rows that passed last time, in the last run's order, and the last route of each passed row that has no flow (`--backtest` checks the idea on past runs) |
+| `recipes.ts <run dir>` | The stretches of commands a run sent in three or more rows that no recipe holds; `--write <n> <name>` drafts one as a recipe (wrap-up step `recipes`) |
 | `carry-check.ts [<feature> <platform>]` | Back-test of carrying known failures forward (`run-log.ts <run dir> carry`) on past runs |
 | `segment-brief.ts <run dir> [<segment>]` | Writes the one brief a segment's agent reads (`<run dir>/briefs/`, local) |
 | `run-compare.ts <run before> [<run after>] [--segments a,d]` | AI usage, phone time and results of the same cases in two runs |
