@@ -236,6 +236,17 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   the critical ones; folded under it, one list of the escaped bugs with chips by who found them and by fix, and those left out. **The menus**
   can be set by anyone who reached the page, with the name typed once (`/escapes/tag` keeps `by`); the hub saves
   nothing (`can_set`).
+- **Compare releases and open a release brief (user, 2026-12-22).** This is the default layout for Released
+  versions, replacing the wide table above. Show the next GM beside the heading. Compare the seven most recent
+  released versions with an option to show all. Keep the GM date, KPI, escaped total, S1+S2, unfixed S1+S2,
+  DRE, crash-free D+7 and CS issues together. Scale all S1+S2 bars to the largest visible count. Rose shows
+  unfixed bugs, green a recorded hotfix or later fix, and stripes an unknown fix version. Keep zero distinct
+  from unavailable data. On a phone keep the version, KPI and three bug counts visible without sideways scrolling.
+  The selected release starts with its breakdown under the comparison. Selecting a version opens its release
+  brief in the same tab, with a version picker, the actual KPI checks and the unfixed critical bugs first
+  when there are any. Both views offer reports, unfixed S1+S2 and all metrics, with links to the full lists.
+  Keep the weekly CS counts separate from eBugs. Compare releases returns to the table. The address keeps
+  `release`, `brief`, `detail` and `releases=all` for this product and platform independently of `ver`.
 - **Customer support on Released versions (user, 2026-12-21).** Beside the escaped eBugs, the tab shows what the
   customer-support team's weekly report says, from `/quality.json` › `cs` (`lib/cs.ts`; readings an agent saves with
   the `cs-report` skill and `scripts/cs.ts`, kept on the pages computer, never in git). **Two blocks, between the

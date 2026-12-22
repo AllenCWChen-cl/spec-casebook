@@ -46,6 +46,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   customer was on; what users reported has a written summary per version, due when newer reports come in
   (`quality.ts … due`); every column says what it means, and anyone who reached the page may set the menus, except on
   the hub (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
+- **Compare releases and release brief (2026-12-22).** Released versions opens on the compact comparison with S1+S2 bars by fix status. Selecting a version opens its brief in the same tab with KPI checks, reports, unfixed critical bugs and all metrics (`scripts/PAGES.md`).
 - **Customer support on Released versions (2026-12-21).** The tab shows the support team's weekly report beside the
   escaped eBugs: 「CS issues after release」 per version the report names (the ones CS raises first, counts, trend,
   fix reach) and 「Top customer concerns」 (CS-raised incidents with no version, the ranking with Top 10 / 15 / All,
