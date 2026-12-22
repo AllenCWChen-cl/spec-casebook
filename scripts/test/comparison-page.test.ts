@@ -126,7 +126,22 @@ test('test-agent comparisons use calibrated shares, aggregate the mix and preser
   assert.match(summary, /37\.5%/); // (1 + 0.5) / (12 − 8)
   assert.match(summary, /62\.5%/);
   assert.match(summary, /50\.0%/);
+  assert.match(summary, /Other checks and work shared by several changes/);
   assert.doesNotMatch(summary, /Tokens saved|&nbsp;pp/);
+});
+
+test('manager reports can explain the comparison and the residual row in both languages', () => {
+  const d = agentComparison();
+  if (!d.analysis || !('activities' in d.analysis)) assert.fail('Expected an activity breakdown');
+  d.analysis.breakdownTitle = { en: 'Savings by activity', zh: '各項活動節省量' };
+  d.analysis.otherWork = { en: 'Screen checks & retries', zh: '畫面檢查與重試' };
+  const html = comparisonPage(d);
+  const start = html.indexOf('class="findings"');
+  assert.ok(start >= 0 && start < html.indexOf('Savings by activity'));
+  assert.match(html, /各項活動節省量/);
+  assert.equal(html.match(/Screen checks &amp; retries/g)?.length, 3);
+  assert.equal(html.match(/畫面檢查與重試/g)?.length, 3);
+  assert.doesNotMatch(html, /Other checks and work shared by several changes/);
 });
 
 test('test-agent comparisons reject partial or impossible weights and repeated projected runs', () => {

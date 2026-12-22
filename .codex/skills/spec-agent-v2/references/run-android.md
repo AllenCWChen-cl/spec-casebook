@@ -46,7 +46,7 @@ settings, app language, Back / Home) · Logs · *Debug controls* and build downl
   (`ffmpeg -i recordings/<ID>-drag.mp4 -vf fps=4 recordings/<ID>-drag-%03d.png`) and compare, frame by frame, the
   time burned into the source video (the fixtures carry one) with the handle's or bubble's time. Record the largest
   gap and how long it lasted in Actual. Pass or Fail against the delay the row names; while the spec states none
-  (an Open question), a visible lag is recorded with the numbers and filed to PM for a decision.
+  record any visible lag with the measurements and queue the threshold as a `[PM]` question.
 - **New messages below the screen (user, 2026-11-06).** A chat that pins the sent message to the
   top and lets the reply and its cards grow below it without following leaves a new card
   or its lower lines off screen and missing from the page source. Every wait or check for something new in such a
@@ -121,3 +121,10 @@ settings, app language, Back / Home) · Logs · *Debug controls* and build downl
   config file on shared storage, a switch), what happens when it is missing and how each server looks on screen is
   in the product profile. Whatever the switch: put it in place **before the first launch** of a fresh install,
   and confirm the server on screen at every segment start and after every (re)install.
+
+## Credits before a run on Android
+
+`node scripts/credits.ts <run dir>` prints what the open rows need (`run.md` › *Before a run* › *Credits*). Read the
+balance in the app; when it is lower, buy packs on the Google Play test sheet with the table's purchase recipe (or by
+hand once, then keep it as a recipe) under the product's purchase rule, and read the balance again. Then
+`node scripts/credits.ts <run dir> --balance <N>` records the check; it exits 1 while the balance is short.

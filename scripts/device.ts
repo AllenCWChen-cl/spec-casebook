@@ -93,7 +93,7 @@ import { configForRunDir, productValue } from './lib/feature-config.ts';
 import { look } from './lib/look.ts';
 import { BLOCKER, env, iosActionEl, iosPageIds, logAction, logActivity, onMatches, pageMatch, runRecipe, sleep, stamp, takeOn, webdriver, type ActionEl } from './lib/device-common.ts';
 import { armWatch, saveCapture, settledCapture, stateMismatch, waitStill, watchSource } from './lib/design-watch.ts';
-import { appiumServersLine } from './lib/appium-server.ts';
+import { appiumServersLine, ensureAppium } from './lib/appium-server.ts';
 import { launchOwnedWda, stopOwnedWda, wdaLogFile, type LaunchFailure } from './lib/wda-own.ts';
 import { chooseWdaBuild, ensureAnchor, profileLine, readWdaBuild, refusedLines, type WdaChoice } from './lib/wda-build.ts';
 
@@ -296,6 +296,10 @@ switch (cmd) {
     if (!udid) throw new Error('Pass the device UDID (xcrun xctrace list devices) or set SPEC_AGENT_V2_UDID.');
     // Refuse an uninstallable WDA build before Appium sees it: its failed install would make Appium uninstall the WDA
     // that is on the phone, and the phone would drop its trust in that developer (2026-12-18, lib/wda-build.ts).
+    // The shared iOS Appium server on BASE's port (2026-12-21): started here when none answers, as device-android.ts
+    // does, so a run never stops on 「fetch failed」 because nobody had started Appium by hand.
+    await ensureAppium(BASE, { label: 'Appium (iOS)', ping: ms => call('GET', '/status', undefined, ms).then(() => true, () => false),
+      log: join(process.env.HOME ?? '', 'Library/Logs', `appium-android-${new URL(BASE).port || '4723'}.log`) });
     const preinstalled = env('WDA_PREINSTALLED') === '1';
     const choice = preinstalled ? undefined : chosenWda(udid);
     if (choice && !choice.build && (choice.refused.length || env('WDA_DERIVED')))

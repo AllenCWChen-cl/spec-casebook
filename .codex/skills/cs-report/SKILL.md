@@ -121,6 +121,22 @@ The view the tab's customer-support sections are built on (`lib/cs.ts` › `csVi
 
 `node scripts/cs.ts <product> show <platform>` prints the view.
 
+## The summary of what users reported (2026-12-22)
+
+The same tab carries, per released version, two or three plain sentences on what users reported (the eBugs from
+customer service and the forum). After saving a report, and when the user asks for it:
+
+1. `node scripts/quality.ts <product> <platform> due` lists the versions with no summary or with newer reports.
+2. `node scripts/quality.ts <product> <platform> escapes <version> --cached` prints that version's bugs; the summary
+   covers only those from `cs` and `forum`, not the ones QA found (they count as escaped too).
+3. Write `{ "<version>": { "en": "…", "zh": "…" } }` outside the repo and save it:
+   `node scripts/quality.ts <product> <platform> summarize <draft.json> --by "<who>"`.
+
+Say what users could not do, the shared cause or feature first, in words anyone can follow; both languages, each its
+own sentence, `zh` in natural Taiwan Traditional Chinese. No counts by source or by fix, no fix status and no eBug
+codes: the page shows them live beside the text and they change after it is written. Two eBugs from one ticket are one
+problem. Say only what the titles or the bugs' own text say.
+
 ## Corrections
 
 What a person says over the report is kept apart from the reading, in git

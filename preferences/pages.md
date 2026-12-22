@@ -40,6 +40,12 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   filled in (project and title tags, 「Close to build」), the rest is set on the page (source, fix, a bug added by its
   code), kept in git; a bug's menus sit under its title, never in a wide table's last columns. A version that is not
   on the Kanban is marked 「Hotfix」 on the Crash page too (`scripts/PAGES.md`, `lib/quality.ts`).
+- **Escaped is one number (2026-12-22).** On Released versions every bug found on a version after its GM counts as
+  escaped, whoever found it (customer service, the forum, QA), in S1+S2 escaped, DRE and the KPI light; who found it is
+  shown on hover and in the version's list, never as a second column. A customer's bug counts for the version the
+  customer was on; what users reported has a written summary per version, due when newer reports come in
+  (`quality.ts … due`); every column says what it means, and anyone who reached the page may set the menus, except on
+  the hub (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
 - **Customer support on Released versions (2026-12-21).** The tab shows the support team's weekly report beside the
   escaped eBugs: 「CS issues after release」 per version the report names (the ones CS raises first, counts, trend,
   fix reach) and 「Top customer concerns」 (CS-raised incidents with no version, the ranking with Top 10 / 15 / All,
@@ -90,6 +96,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   with `summary.ts … owner` winning); the wording is for a
   reader outside QA: no phone nicknames, round names, code lists or session shorthand (`whats-next/SKILL.md`,
   `scripts/PAGES.md`).
+- **To do: a named QA, names from Jira, no folder codes (2026-12-22).** A QA step no table's owner covers goes to the
+  product's `qa_owner` for that platform (none named: 「QA」); PM and RD names come from the item's Jira ticket where
+  the product gives a project; an AT folder is named by what it tests (`whats-next/SKILL.md` › *The draft*).
 - **To do: AT run results go to the AT owner (2026-12-17).** An AT step about the code's run results (a build's
   failed or skipped tests) is owned by that product and platform's AT results owner (`product.json` › `at` ›
   `results_owner`), not by the table's owners; conversions and checklist work keep theirs (`whats-next/SKILL.md` ›
@@ -111,8 +120,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   every session, the preferences by kind of work, each product's rules, which files each skill reads per platform,
   and every knowledge entry with filters by product, platform and kind; it reads the repo and changes nothing
   (`scripts/PAGES.md`, `lib/rules.ts`).
-- **Every table linked to the roadmap (2026-12-09).** A new table gets its platform's `release.json` entry when it is
-  first saved, from that platform's roadmap only; `node scripts/roadmap.ts all links` must show no ERROR after a Save, a
+- **Every table linked to the roadmap (2026-12-09).** A new table gets its platform's `release.json` entry when its
+  draft is created (2026-12-22: `new-draft.ts`, Save and each roadmap read write it themselves when the match is sure,
+  else the agent before the review), from that platform's roadmap only; `node scripts/roadmap.ts all links` must show no ERROR after a Save, a
   roadmap read or a new TR (`scripts/PAGES.md` › *Links checked*).
 - **Crashes & known bugs tab (2026-12-10).** The Dashboard's last tab, right of Regression (AT): the crash rate per
   version, read from iDelphiva by an agent and saved with `scripts/crash.ts` (the `crash-rate` skill; crash rate is

@@ -99,7 +99,7 @@ the phase is not reported complete while it does, and each item is done, not exp
    no next case, and its `| Segment | Cases | Status |` table has a row per segment, each `done`.
 
 `finish` also fails on a case Not run or Inconclusive, an empty Actual, a Fail that does not name each step of a row
-with several steps (run step 2), an Open question with no outcome (`ebugs.md` step 1), an observation with no
+with several steps (run step 2), a device question with no outcome (`ebugs.md` step 1), an observation with no
 category or outcome (run step 5), and AI usage that is in no ledger of the run. A run started before
 2026-12-15 is held to the content only (a hand-written table that names every item counts); `--strict` holds it to
 this rule.
@@ -120,6 +120,21 @@ were filed needs nothing. Before the first segment of a run, `node scripts/summa
 name of whoever is running it and save it (`… owner <feature> "<Name>"`, or `"<Name>, <Name>"`), then start. Ask
 only then: never when a name is on record, and never guess one. A name given by hand stays the owner until it is
 changed; give one too when the filing account is not the person who owns the table.
+
+**Credits (user, 2026-12-22).** A run whose rows use credits starts only when the balance covers all of them, so it
+never runs dry with nobody there. After `run-log.ts init` and before the first segment:
+1. **Figures.** Put what each segment spent last time into `phases.json` › `"credits": { "<segment or case>": <credits>,
+   "default": <per row> }` (the last run plan's Log gives the balance before and after each segment; a segment that is
+   new or cut differently is added up from its rows' prices). A `credits` row with no figure counts as 50.
+   `node scripts/credits.ts <run dir>` prints the need, with a quarter on top for retries and late refunds.
+2. **Balance and top-up.** The platform file has the commands. Buy until the need is covered, on a test purchase sheet
+   only (the product's purchase rule), and note the balance in the plan's Log.
+3. **Short and cannot buy** (the store asks for the account's password, the sheet is not a test purchase): the run does
+   not start. Tell the user at once what the phone shows and how many credits are missing, then repeat the check.
+The check is kept in `<run dir>/credits.jsonl`; `segment-brief.ts` prints `CREDITS NOT CHECKED` or `CREDITS SHORT` until
+one passes (runs started 2026-12-23 or later). Rows that need a low balance (`low-balance`) are planned before the
+top-up. During the run each segment still reads its balance at the start; when it is under what the open rows need
+(`credits.ts <run dir> --balance <N>` exits 1), top up then, before the segment's first charged row.
 
 ## Knowledge during a run
 
@@ -276,7 +291,7 @@ list in `carry-dry.json`)
   segment needs: do not read the skill, run.md, the product profile or the knowledge brief. Do exactly one segment
   and reply with at most 10 lines: tally, next case, blockers." A
   phase's last segment adds the phase wrap-up (summary, `time`, tokens, eBug drafts and review page, report.md, and
-  every Open question settled: determined, filed or not reached, `ebugs.md` step 1), and the run's last log pull
+  every device question accounted for and PM questions tracked separately, `ebugs.md` step 1), and the run's last log pull
   stops the live capture (the platform file, step 7).
   **The wrap-up ends with the check (2026-12-15).** Its last command is `node scripts/run-log.ts <run dir> finish`
   (*What a segment does* › *A run is finished when the check passes*, so every brief carries it), and its reply

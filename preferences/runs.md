@@ -78,6 +78,9 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   needs with no separate go-ahead; a row is never Blocked only to save credits; check every path a bug names. Buying
   credits stays under the product's test-purchase rule. **Buying credits (2026-12-07):** on the QA phones' test accounts
   with a test build, buy credit packs whenever rows need them, no go-ahead, while the store sheet shows a test purchase.
+- **Enough credits before a run starts (user, 2026-12-22).** A run whose rows use credits starts only when the balance
+  covers all of them: work out the need, top up, record the check (`run.md` › *Before a run* › *Credits*; iOS
+  `app-setup.ts <run dir> topup --need auto --confirm`, Android `credits.ts`).
 - **Seat fixed at 6.25× (2026-12-10; replaces *Seat size in Settings*, 2026-11-17).** The team works on 6.25× Team
   seats only: every usage reading is stamped 6.25, no other size is set, asked for or shown, and the orchestrator
   reads usage itself (`get_usage`) at every segment (`run.md` › Time and token summary).

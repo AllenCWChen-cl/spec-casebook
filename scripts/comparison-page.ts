@@ -22,7 +22,9 @@ export type Comparison = {
   scope: string[]; period: string; headline: Copy; summary: Copy;
   runs: Record<string, Run>; comparisons: Pair[];
   methods: { name: Copy; detail: Copy }[];
-  analysis?: Findings | (Findings & { activities: Copy[]; basis: Copy });
+  analysis?: Findings | (Findings & {
+    activities: Copy[]; basis: Copy; breakdownTitle?: Copy; otherWork?: Copy;
+  });
   monthlyUSD?: Record<string, number>;
   annual?: { currency: string; spend: number; testingPct: number };
   notes?: Copy[];
@@ -190,7 +192,12 @@ function savings(data: Comparison, methods: string, agentsOnly: boolean) {
         const relative = sum('before', 0, k) > 0 ? signedPct(-100 * net / sum('before', 0, k)) : '';
         return i === 0 ? cell(value, relative, tone(-change)) : cell(share, value, change < 0 ? 'up' : '');
       }).join('');
-      return `<tr><th scope="row">${label}</th>${cells}</tr>`;
+      const explanation = i === names.length - 1 && agentsOnly
+        ? `<small>${analysis.otherWork ? bi(analysis.otherWork) : tx(
+          'Other checks and work shared by several changes, counted once.',
+          '其他檢查與多項調整重疊的工作，每項只計一次。')}</small>`
+        : '';
+      return `<tr><th scope="row">${label}${explanation}</th>${cells}</tr>`;
     }).join('');
     return `<div id="scope-${index}"${index ? ' hidden' : ''}><table>
       <caption>${name}</caption><thead><tr>
@@ -201,8 +208,8 @@ function savings(data: Comparison, methods: string, agentsOnly: boolean) {
         '負值代表額外工作抵銷了部分節省量，因此其他項目的占比可能超過 100%。')}</small>` : ''}</div>`;
   }).join('');
   if (agentsOnly) {
-    return `<section class="breakdown shares">
-      <h2 id="split-title">${bi(analysis.title)}</h2>
+    return `${analysis.breakdownTitle ? findings : ''}<section class="breakdown shares">
+      <h2 id="split-title">${bi(analysis.breakdownTitle ?? analysis.title)}</h2>
       <p>${bi(analysis.basis)}</p>
       <div class="cb-cluster" role="group" aria-labelledby="split-title">${buttons}</div>
       <div aria-live="polite">${panels}</div>

@@ -159,10 +159,10 @@ test('released versions: before and after GM, DRE, shares, the KPI light, and th
   assert.deepEqual([s.bugs.length, s.complete], [7, true]);
   const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-11T04:00:00Z') });
   const r = v.rows.find(x => x.version === '16.9.0')!;
-  // a rejected or invalid ticket is no defect; a customer-service ticket and a bug filed after the GM day escaped
-  assert.deepEqual([r.released, r.before, r.after, r.cs, r.escapes_s12, r.dre, r.s12_share, r.ai_share], [true, 2, 1, 1, 1, 50, 50, 25]);
+  // a rejected or invalid ticket is no defect; a customer-service ticket escaped; so did a bug QA filed after the GM day (one number, 2026-12-22)
+  assert.deepEqual([r.released, r.before, r.escaped, r.qa, r.cs, r.escapes_s12, r.dre, r.s12_share, r.ai_share], [true, 2, 2, 1, 1, 1, 50, 50, 25]);
   assert.deepEqual(r.escapes.map(e => [e.code, e.cs, e.open]), [['A3', false, true], ['C1', true, true]]);
-  // one S1+S2 escaped against a limit of none: missed; the next version is not judged
+  // one S1+S2 escaped: that threshold is missed; the next version is not judged
   assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s12')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['red', false, false, 'none', false]);
   // open on a Monday = filed by then and not yet closed
   assert.deepEqual(v.trend.slice(-2), [{ monday: '2026-11-30', open: 3, s12: 2 }, { monday: '2026-12-07', open: 4, s12: 3 }]);
@@ -193,11 +193,33 @@ test('released versions: what escaped by where it came from, and where each crit
   await refreshQuality('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], today: '2026-12-11', dir });
   const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-11T04:00:00Z') });
   const r = v.rows.find(x => x.version === '16.8.0')!;
-  assert.deepEqual([r.before, r.escaped, r.cs, 'vip' in r, r.forum, r.after, r.escapes_s12], [1, 3, 1, false, 1, 1, 3]);
-  assert.deepEqual([r.crit_customer, r.crit_hotfix, r.crit_later, r.crit_open, r.crit_unsaid], [2, 1, 1, 0, 0]);
+  assert.deepEqual([r.before, r.escaped, r.cs, 'vip' in r, r.forum, r.qa, r.escapes_s12], [1, 3, 1, false, 1, 1, 3]);
+  assert.deepEqual([r.crit_hotfix, r.crit_later, r.crit_open, r.crit_unsaid], [1, 1, 1, 0]);
   assert.deepEqual(r.escapes.map(e => [e.code, e.source, e.fix, e.fix_version]), [['F1', 'forum', 'hotfix', '16.8.2'], ['C2', 'cs', 'later', '16.9.0'], ['Q2', 'qa', 'open', '']]);
   // a version off the Kanban is a hotfix of the Kanban version before it; one on it, or older than all of it, is not
   const rels = [{ version: '16.8.0' }, { version: '16.8.1' }, { version: '16.9.0' }];
   assert.deepEqual(['16.8.2', '16.8.1', '16.7.9', 'beta'].map(x => hotfixBase(x, rels)), ['16.8.1', '', '', '']);
   assert.deepEqual(markHotfixes('pdr', 'android', { rows: [{ version: '16.8.2' }, { version: '16.8.1' }] }).rows, [{ version: '16.8.2', hotfix_of: '16.8.1' }, { version: '16.8.1' }]);
+});
+
+test('a customer\'s report counts for the version the customer was on, else the one out when its ticket was opened (2026-12-22)', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'quality-'));
+  const row = (BugCode: string, ShortDescription: string, CreateTime: string, over: object = {}) => ({ BugCode, Status: 'Close', ProductName: 'PowerDirector Mobile for Android', ShortDescription, EbugSeverity: 2, CreateTime: `${CreateTime}T10:00:00`, CloseTime: '2026-12-20T10:00:00', TemplateName: 'Generic v17.0', Creator: 'QA_ONE', ...over });
+  const rows = [
+    // eCL holds the version: a hotfix counts for the version it followed
+    row('K1', '_CS: PDRA export fails CS003210000', '2026-11-20', { TemplateName: '[CS] PowerDirector for Android' }),
+    // filed late while 17.0.0 was tested; a higher ticket number was filed on 11-10, so it was reported by then (16.8.0 was out)
+    row('K2', 'PDR-A 17.0.0 - [CS003200000] Captions', '2026-12-18'), row('K3', 'PDR-A 16.8.1 - [CS003200500] Audio', '2026-11-10'),
+    // the same report filed twice counts once
+    row('K4', '_CS: PDRA same words CS003211000', '2026-11-20'), row('K5', '_CS: PDRA same words', '2026-11-21'),
+    // the fix is a build number alone; other titles name that build's version
+    row('K6', '_CS: PDRA fixed by a bare build CS003212000', '2026-11-20', { CloseToBuild: '2612101' }), row('T1', 'PDR-A 17.0.0 - T1', '2026-12-10', { Build: '2612101' }), row('T2', 'PDR-A 17.0.0 - T2', '2026-12-10', { Build: '2612101' })];
+  const asked: string[] = [], version = async (code: string) => { asked.push(code); return code === 'K1' ? '16.7.4' : ''; };
+  const read = () => refreshQuality('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], today: '2026-12-21', dir, version });
+  await read(); await read();
+  assert.deepEqual(asked.sort(), ['K1', 'K4', 'K5', 'K6']);   // only the support team's own bugs, once each
+  const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-21T04:00:00Z') });
+  const where = Object.fromEntries(v.rows.flatMap(r => r.escapes.filter(e => e.counted).map(e => [e.code, r.version])));
+  assert.deepEqual([where.K1, where.K2, where.K4 && !where.K5], ['16.7.0', '16.8.0', true]);
+  const k6 = v.rows.flatMap(r => r.escapes).find(e => e.code === 'K6')!; assert.deepEqual([k6.fix, k6.fix_version], ['later', '17.0.0']);
 });

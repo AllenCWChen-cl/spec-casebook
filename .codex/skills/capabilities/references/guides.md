@@ -47,6 +47,24 @@ Every capability needs the base set-up first:
   - `node scripts/status.ts` lists every table and open draft; `node scripts/export.ts <product>/<feature>
     <platform>` writes Excel and HTML copies.
 
+## pm-questions: Knowledge Center dry run and PM decisions
+
+- **Pick it when** you want to see the questions PM would receive before anyone contacts the team. A missing
+  product rule gets a PM decision. A behavior already specified gets a test. Keep reproducible defects in the
+  eBug workflow.
+- **Set up once** with Node 22.18 or newer and the local library. No network, installer, token or client settings
+  are needed for a dry run. The readiness card only checks that local step.
+- **Use** `node scripts/kc-pm.ts --dry-run` across the library. It uses the latest open draft for each platform
+  when available. For one approved table, use `node scripts/kc-pm.ts <product>/<feature> <platform> --dry-run`.
+  Insert `--draft <id>` before the final flag for a named draft.
+  - Show the project, platform, question ID and proposed `ask_question` text. Keep missing confirmation fields
+    visibly pending. The PM inbox uses `assignedFunction` set to `pm`.
+  - Treat `review` as local material. Check legacy wording, decisions already in the source, duplicates, open
+    eBug drafts, missing evidence and non-PM issues. Report proposed rewrites separately from `previews`.
+    Preserve platform boundaries. When the Dashboard count differs, explain any draft changes.
+  - Do not call KC, change tags or save answers or receipts during a dry run. For a subsequent request to
+    send a specific question, follow `spec-agent-v2/references/pm-questions.md`.
+
 ## run-android, run-ios: run a table on a phone (`spec-agent-v2`, run)
 
 - **Pick it when** a table is approved and you want it executed on a build, case by case, with screenshots and logs.

@@ -60,6 +60,7 @@ import { token as eclToken } from './lib/ebug-status.ts';
 import { markHotfixes, qualityStore, qualityView, refreshQuality, setTag } from './lib/quality.ts';
 import { csPlatforms, csStatus, csView, refreshSuggestions, setCorrection } from './lib/cs.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
+import { autoLinkAll } from './lib/roadmap-links.ts';
 import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { THEME_JS, withShared } from './lib/page-shared.ts';
 import { rulesData } from './lib/rules.ts';
@@ -222,6 +223,7 @@ const roadmaps = async () => {
       if (last && Date.now() - Date.parse(last.at) < wait) continue;
       try {
         const r = await updateRoadmap(p); markChecked(p);
+        for (const l of autoLinkAll(p)) console.log(`Roadmap ${p}: ${l.feature} ${l.platform} linked to ${l.version}`);
         const moved = r.features.filter(f => f.to).map(f => `${f.feature} ${f.platform} → ${f.to}`);
         if (r.changed || r.features.length) console.log(`Roadmap ${p}: ${[r.changed ? 'releases updated' : '', ...r.added.map(x => `+ ${x}`), ...r.moved, ...moved].filter(Boolean).join('; ')}`);
       } catch (e) { markChecked(p, String((e as Error).message)); console.log(`Roadmap ${p}: not read (${(e as Error).message})`); }
@@ -267,7 +269,7 @@ async function reloadRoadmap(req: import('node:http').IncomingMessage, res: impo
     if (!/^[a-z0-9-]+$/.test(product) || !roadmapConfig(product)) { json(400, { error: `No Kanban roadmap for ${product}` }); return; }
     let run = roadmapReading.get(product);
     if (!run) {
-      run = updateRoadmap(product).then(r => { markChecked(product); return r; }, e => { markChecked(product, String((e as Error).message)); throw e; })
+      run = updateRoadmap(product).then(r => { markChecked(product); autoLinkAll(product); return r; }, e => { markChecked(product, String((e as Error).message)); throw e; })
         .finally(() => roadmapReading.delete(product));
       roadmapReading.set(product, run);
     }
@@ -694,21 +696,23 @@ async function refreshEbugs(req: import('node:http').IncomingMessage, res: impor
 const liveData = (product: string, platform: string, week = '') => ({ product, platform, crash: markHotfixes(product, platform, crashView(product, platform)), ecl_product: eclProduct(product, platform), known: knownBugs(product, platform, week) });
 // The Dashboard's 「Released versions」 tab (user, 2026-12-11; lib/quality.ts): the versions' bugs before and after
 // their GM, the KPI lights and the open-bug trend, from every bug of the product read from eCL; read again with the
-// Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is set
-// from this computer only, like the AT mark, and kept in the product's library folder.
+// Monday snapshot, and once when the tab is first opened with nothing read. Why an escaped bug was missed is kept
+// in the product's library folder.
 // with it, what the customer-support weekly reports say (user, 2026-12-21; lib/cs.ts): readings an agent saved, and the
 // suggestion sheet, read again with the Monday snapshot.
-const qualityData = (product: string, platform: string) => ({ ...qualityView(product, platform), cs: csView(product, platform) });
+// Anyone who reached the page may say why a bug escaped (user, 2026-12-22), like a To do comment; the hub saves nothing.
+const mayTag = (req: import('node:http').IncomingMessage) => isLocal(req.socket.remoteAddress) || !hubMode.on;
+const qualityData = (product: string, platform: string, req: import('node:http').IncomingMessage) => ({ ...qualityView(product, platform), cs: csView(product, platform), can_set: mayTag(req) });
 async function escapeTag(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
-  if (!isLocal(req.socket.remoteAddress)) { json(403, { error: 'Only this computer can change what is said about an escaped bug.' }); return; }
+  if (!mayTag(req)) { json(403, { error: 'The hub shows what every computer sent and saves nothing. Set this on your team\'s own pages.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
     const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? '');
     // only the fields the page sent change (why it was missed and its table, its source, where its fix went, the version it escaped)
     const given = (k: string) => b[k] == null ? undefined : String(b[k]);
-    setTag(product, platform, String(b.code ?? '').trim(), { reason: given('reason'), table: given('table'), source: given('source'), fix: given('fix'), version: given('version'), by: 'Dashboard' });
-    json(200, qualityData(product, platform));
+    setTag(product, platform, String(b.code ?? '').trim(), { reason: given('reason'), table: given('table'), source: given('source'), fix: given('fix'), version: given('version'), by: String(b.by ?? '').trim().slice(0, 60) || (isLocal(req.socket.remoteAddress) ? 'Dashboard' : 'someone') });
+    json(200, qualityData(product, platform, req));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
@@ -722,7 +726,7 @@ async function csCorrect(req: import('node:http').IncomingMessage, res: import('
     const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? ''), given = (k: string) => b[k] == null ? undefined : String(b[k]);
     if (!(PLATFORMS as readonly string[]).includes(platform)) throw new Error('No such platform.');
     setCorrection(product, String(b.report ?? ''), String(b.key ?? ''), { version: given('version'), category: given('category') }, 'Dashboard');
-    json(200, qualityData(product, platform));
+    json(200, qualityData(product, platform, req));
   } catch (e: any) { json(400, { error: e?.message ?? String(e) }); }
 }
 
@@ -853,7 +857,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   if (url.startsWith('/quality.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';
     if (!/^[a-z0-9-]+$/.test(pr) || !(PLATFORMS as readonly string[]).includes(pl)) { sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify({ error: 'No such product or platform.' })); return; }
     if (!qualityStore(pr, pl) && eclProduct(pr, pl) && eclToken()) await refreshQuality(pr, pl).catch(() => {});   // nothing read yet: read once now
-    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(qualityData(pr, pl))); return; }
+    sendText(req, res, 200, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(qualityData(pr, pl, req))); return; }
   if (url === '/escapes/tag' && req.method === 'POST') { await escapeTag(req, res); return; }
   if (url === '/cs/correct' && req.method === 'POST') { await csCorrect(req, res); return; }
   if (url.startsWith('/live.json')) { const u = new URL(url, 'http://x'), pr = u.searchParams.get('prod') ?? '', pl = u.searchParams.get('plat') ?? '';

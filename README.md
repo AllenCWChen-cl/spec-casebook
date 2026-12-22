@@ -116,7 +116,7 @@ flowchart LR
 | **Approved table** | `cases.csv`, the feature's correct answer. Changed only through the review page's Save or an explicit request; each Save is a new version. |
 | **Draft** | A proposed change: `draft.csv` with a `Change` column (`new`, `modified`, `removed`, `unchanged`), `requirements.md`, `update-plan.md`. |
 | **Request ledger** | `requests.md` in the feature folder: every request from you, a colleague, a reviewer or RD, numbered `REQ-001`… and re-applied on every draft. |
-| **Open question** | Something the spec leaves undecided (`Q-12`). Each has a row that observes it, and is settled, filed to PM or marked not reached at every phase wrap-up. |
+| **Open question** | A product decision (`Q-12 [PM]`) goes to Knowledge Center. A device question has an observing row and an outcome at wrap-up. |
 | **Control group** | A tappable Design element counted once (the same button on many screens, or a whole choice list). `control-trace.json` names the rows that press it, or why it is excluded. |
 | **Phase / segment** | A run is split into phases (P1 core, P23 regression and flows, …) and each phase into segments of 10–40 cases, one clean agent context per segment. |
 | **Result / disposition** | Pass, Fail, Blocked, Inconclusive or Not run. Every Fail and Blocked carries a disposition: `defect`, `spec-addition`, `question`, `observability` or `test-data`. |
@@ -451,6 +451,7 @@ of the repo.
 | Update for a new spec | "Here's the newest PM spec" (attach it) |
 | Reuse an approved table | Give the same spec files; the agent names the approved version and asks |
 | Add a check or a rule | "Add a check for …", "From now on …" (it goes in the request ledger) |
+| Preview PM questions | "Dry run the existing PM questions and show me what Knowledge Center would receive. Do not post anything." ([Offline review](#previewing-pm-questions-for-knowledge-center)) |
 | Answer open questions | "Q-12: use the newer one" (answers become ledger entries and row changes) |
 | Run a table | "Run the AI Mini Drama Android table on the phone, phase by phase" |
 | Continue a run | "Continue the run" (resumes from the last checkpoint) |
@@ -490,11 +491,41 @@ Before any work on a feature, the agent reads its product's profile (`node scrip
    `annotations.ts` lists every annotation block to trace to requirements.
 4. **Value check**, then the draft (`draft.csv`), built by a `build-draft.ts` kept in the draft folder.
 5. **`check.ts` must pass**: every row traces to a requirement, every arrow is walked, every control pressed (inputs
-   also dismissed), every ledger entry cited, every grid filled, every open question observed by a row.
+   also dismissed), every ledger entry cited, every grid filled, device questions observed by rows and PM decisions queued separately.
 6. **Review** on the Cases tab of the pages server (or `review.ts`). Edit, Keep or Delete rows, add cases in free
    text, then **Save as approved table**. The previous version moves to `history/`.
 7. **Chinese copy**: `zh-copy.ts … export`, translate the batches, `merge`. Only rows the Save changed are translated
    again.
+
+### Previewing PM questions for Knowledge Center
+
+Use an offline dry run before proposing any PM submissions. It needs Node only. It never connects to Knowledge
+Center, asks for a token, edits a case, creates a receipt or sends a question.
+
+```sh
+# Review every feature and platform once, using the newest open draft when available.
+node scripts/kc-pm.ts --dry-run
+
+# Inspect the approved iOS table for one feature.
+node scripts/kc-pm.ts pdr/ai-mini-drama ios --dry-run
+```
+
+For a particular draft, put `--draft <id>` before `--dry-run`. The Dashboard uses the approved table when one
+exists, so its open count may differ from a dry run that includes newer drafts.
+
+| JSON section | How to review it |
+| --- | --- |
+| `previews` | Pending `[PM]` decisions with a mapped project. Inspect the proposed `ask_question` arguments. `assignedFunction` is `pm`. Null fields need real input before delivery. |
+| `review` | Unresolved questions without the marker, including older PM decisions and device checks. `localText` stays local. Check for decisions already recorded in prose and existing eBug drafts. |
+| `held` | Tagged items with an answer, a ticket, a receipt, uncertain delivery or no configured project. |
+| `excluded` | Count of other entries already answered, determined or filed. |
+
+A zero preview count can coexist with a backlog of older questions. For a review of that backlog, ask the agent
+to propose concise, platform-specific wording and to list the source IDs separately. Treat these as suggestions.
+Only confirmed product decisions belong in the draft as `- Q-12 [PM] <question>`. Leave regular device checks
+and approved cases intact. See the [PM workflow](.claude/skills/spec-agent-v2/references/pm-questions.md)
+for search, clarification, spec confirmation, delivery and receipt handling. Sending requires a separate request
+for one question and a final confirmation. Never combine a dry run with a live action.
 
 ### Running a table on a phone
 
@@ -857,7 +888,7 @@ current list.
 
 | Skill | Use |
 | --- | --- |
-| `spec-agent-v2` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs and management comparisons; MUI; reads Jira tickets |
+| `spec-agent-v2` | Spec → reviewed table, updates, reuse; coverage passes, standing inputs, value check; on-device runs and management comparisons; MUI; reads Jira tickets; routes PM questions to [Knowledge Center](.claude/skills/spec-agent-v2/references/pm-questions.md) |
 | `ebug-draft-generator` | eBug drafts from failed cases |
 | `ebug-tr-filer` | Dedupe, format check, review page, filing through the IF3 API, read-back (needs `~/.ecl_token`) |
 | `qa-report` | Verify a TR's bugs on its build and file the QA Report (needs `~/.ecl_token`) |
@@ -903,6 +934,8 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `annotations.ts <feature> <platform> --draft <id>` | Every board's annotation blocks, to trace to requirements |
 | `entry-points.ts <product> fetch` | Reference copy of the product's toolbar sheet (entry points) |
 | `check.ts <feature> <platform> [--draft <id>]` | Validates a table or draft |
+| `kc-pm.ts --dry-run` | [Review the current library offline](#previewing-pm-questions-for-knowledge-center), with older questions separated from pending PM requests. |
+| `kc-pm.ts <feature> <platform> [--draft <id>]` | Offline PM queue. `--check` discovers tools. `--send Q-n` prepares one question for explicit confirmation. `--link Q-n <number>` records a verified KC number locally. |
 | `questions.ts <feature> <platform>` | Reviewers' answers to open questions, typed on the Cases page |
 | `review.ts <feature> <platform> [--draft <id>]` | Review page and Save |
 | `export.ts <feature> <platform>` | Rebuilds `cases.xlsx` / `cases.html` |
@@ -932,7 +965,8 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | --- | --- |
 | `device.ts <run dir> <command>` | iPhone: screenshots, taps, `case`, `scrollto`, `waitfor`, `pink`, recipes, logs, design captures |
 | `device-android.ts <run dir> <command>` | The same on Android, plus `back`, `wifi`, `build`, `logcat`, `pull-logs` |
-| `app-setup.ts <run dir> <command>` | Build check, reinstall, first launch, developer server, log pulls |
+| `app-setup.ts <run dir> <command>` | Build check, reinstall, first launch, developer server, log pulls, sandbox credit top-up (`topup --need auto --confirm`) |
+| `credits.ts <run dir> [--segment <id>] [--balance <N>]` | What the rows still to run need in credits, and whether the balance covers it (checked before a run starts) |
 | `phone-settings.ts <command> <serial> …` | Android notifications, permissions and gallery contents a row needs |
 | `run-log.ts <run dir> <command>` | Results, dispositions, phases, gate, retest queue, known failures carried forward, checkpoints, time summary; `wait <ID> start\|end` (each generation's start and end, for the report's *Generation waits* table); `observe` (an off-case finding with its category, later its outcome), `usage [--write]` (AI usage per segment from both ledgers; adds this computer's Codex sessions to `tokens-codex.jsonl`); at a wrap-up `wrapup` (the steps done or not), `report-tables --write` (the report's tables from the records) and `finish` (what the run still lacks) |
 | `run-watchdog.ts <run dir>` | Background watch that exits on a new checkpoint or a 20-minute stall |
@@ -970,7 +1004,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 | `crash.ts [due] \| <product> <platform> show \| template \| save <draft.json> --by <who>` | Crash rates for the Dashboard's last tab: which readings are missing or over a week old, the draft's shape, and saving what an agent read from iDelphiva (this computer only) |
 | `cs.ts [due] \| <product> show <platform> \| keys <report> \| template <report> \| save <report> <draft.json> --by <who> \| sheet \| correct <report> <key> [--version …] [--category …] --by <who>` | Customer-support readings for the Released versions tab: which weekly reports are missing, the issue keys saved so far, the draft's shape, saving what an agent read from a report, and reading the suggestion sheet (this computer only) |
 | `known-bugs.ts <product> <platform> [--cached] [--json] \| import <weekly.json>` | The product's eBug report, counted as the team's weekly eBug report is (Current, Others and each one's postponed; bugs new in the current version apart): writes this week's point and its list snapshot, prints the figures; `import <weekly.json>` takes in the team's weekly history (reading only) |
-| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> … \| mark <BugCode> [--source …] [--fix …] [--version …]` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |
+| `quality.ts <product> <platform> [--cached] [--json] \| escapes [<version>] \| tag <BugCode> <case\|agent\|scope\|clear> … \| mark <BugCode> [--source …] [--fix …] [--version …] \| due \| summarize <draft.json> --by …` | Quality after release per version of the roadmap (found before GM, escaped, [CS], hotfixes, DRE, shares, crash-free D+7 / D+30, KPI light), the escaped bugs, and why each was missed (kept in `library/<product>/escapes.<platform>.json`) |
 | `summary.ts due \| <product> <platform> facts \| save <draft.json> --by <agent> \| show \| owner <feature> "<Name>, <Name>"` | The Dashboard's 「To do」 summaries: which need writing, today's facts for the agent, and saving its draft |
 | `knowledge.ts <feature> [<platform>] [--for analysis\|run\|ebug\|verify\|at] …` | Merged domain knowledge, validation, inbox |
 | `page-lint.ts` | Holds pages to the shared components and HTML rules |

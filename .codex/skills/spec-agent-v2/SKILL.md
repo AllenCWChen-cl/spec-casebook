@@ -77,6 +77,11 @@ belong. No comparison runs during an analysis or before a proposal.
 **Comparing completed runs?** For a run comparison report, use `references/run-comparison.md` and
 `preferences/pages.md` directly. Use existing evidence. A comparison request alone starts no new run.
 
+**PM clarifications (2026-12-22).** During analysis and every update, route unresolved product decisions to
+Knowledge Center before writing rows. Use `references/pm-questions.md` and mark them `[PM]` in Open questions.
+Run `node scripts/kc-pm.ts <feature> <platform> --draft <id>` to review the offline queue. Do not generate a case,
+run, failure or PM eBug solely for a clarification. Sending a question requires explicit approval for that question.
+
 ### 0. Identify the feature, platform and spec files
 
 **Started with no arguments (user, 2026-10-29).** Ask which feature to work on (offer the features
@@ -168,7 +173,9 @@ node scripts/fingerprint.ts <feature> <platform> <spec files...>
 ### 2. New table
 
 1. `node scripts/new-draft.ts <feature> <platform> --title "<Feature name>" <spec files...>` → copies the spec set to
-   `library/<product>/<feature>/specs/<date>/` (or reuses an identical set) and prints the draft folder.
+   `library/<product>/<feature>/specs/<date>/` (or reuses an identical set) and prints the draft folder. Its output
+   has `roadmap` when it linked the table to the roadmap; without it, write the `release.json` entry now (step 4,
+   *Roadmap link*).
 2. Read every spec file completely, following `references/reading-the-spec.md`, then run the **Coverage passes** and
    apply the **Standing inputs** (`references/analysis.md`). Write `requirements.md` in the draft folder (`references/formats.md`), trace every
    annotation against it (`reading-the-spec.md` step 9).
@@ -242,9 +249,11 @@ and the pass / fail / block reason, and Save works only on this computer:
 - **Save as approved table** writes `cases.csv`, archives the previous version to `history/v<N>.csv`
   (+ its requirements), updates `manifest.json`, and regenerates `cases.xlsx` / `cases.html`. Saving again from
   the same draft overwrites that same version.
-  **Roadmap link (user, 2026-12-09).** The first Save of a platform's table writes that platform's entry in the
-  feature's `release.json` (the version and the item titles as that platform's roadmap gives them, never the other
-  platform's), and every Save, and every run on a TR for a new version, ends with `node scripts/roadmap.ts <product>
+  **Roadmap link (user, 2026-12-09; written by the scripts 2026-12-22).** `new-draft.ts` and every Save write that
+  platform's entry in the feature's `release.json` themselves when it has none and the roadmap surely has its items
+  (the version and the item titles as that platform's roadmap gives them, never the other platform's). When they
+  could not, `check.ts` warns on the draft: write the entry by hand before handing the draft over for review, not
+  after the Save. Every Save, and every run on a TR for a new version, ends with `node scripts/roadmap.ts <product>
   links` showing no ERROR for it, so the Dashboard lists the table under the version its build is for.
 
 After the user says they saved, read `manifest.json` and `cases.csv` to confirm the version and case count, and
@@ -272,8 +281,8 @@ answer) in `new-case-notes.json`, and tell the user which rows each note became.
 the approved table's) in a collapsed panel above the table, **Questions for the team**: each question in plain words,
 the assumption its rows use, its rows and an answer box; each row a question touches shows a small `Q-n ?` marker that
 opens it (no separate tab: the user wants the pages few and easy to read). **Save answers** works apart from the table
-Save and writes `library/<product>/<feature>/question-answers.json` (one file for the feature, each answer carrying its platform, keyed by Q-id, the
-question text kept with each answer, `status: "open"`). Write Open questions so anyone can read them: what is unclear,
+Save and writes `library/<product>/<feature>/question-answers.json` (platform-scoped PM keys such as `<platform>:Q-4`,
+legacy Q-id keys, original text and `status: "open"`). For `[PM]` use `references/pm-questions.md`. For device questions describe what is unclear,
 where the sources differ and what the rows assume, ending `Assumption: …` and the R- and TC- ids (the panel shows
 the ids as row links). Whenever the user says answers are in, and before any other work on the feature, run
 `node scripts/questions.ts <feature> <platform> [--draft <id>]` and settle every open answer as the source it is: an
@@ -296,6 +305,7 @@ CSV rather than asking the user to open the page. Never edit an approved `cases.
 | `references/reading-the-spec.md` | Steps 2–3: rendering, OCR, board notes, arrows, Figma frames, annotation trace (reading steps 1–9), *Figma-only spec*, *No Figma access* |
 | `references/figma-inventory.md` | Reading step 10 (cited as 「`reading-the-spec.md` step 10」): the Figma inventory of screens, controls and arrows, accounts and quota, *Plan, call, save*, board screenshots, *Board warnings* |
 | `references/analysis.md` | Steps 2–3: coverage passes 1–8 (with pointers for 9–12), standing inputs, value check, coverage and verdict rules |
+| `references/pm-questions.md` | Route PM decisions, preview locally, submit a confirmed question and reconcile an answer |
 | `references/analysis-variants.md` | Coverage passes 9, 10 and 10b (cited as 「`analysis.md` pass 9 / 10 / 10b」): hidden clauses, variants, appearances, combinations, control states |
 | `references/analysis-controls.md` | Coverage passes 11 and 12 (cited as 「`analysis.md` pass 11 / 12」): every control traced and pressed, every entry point |
 | `references/spec-agent-v1-comparison.md` | The spec agent v1 comparison, only when the user asks for it |
@@ -330,6 +340,9 @@ mis-written) is a table change: open a draft and send it through review instead 
 
 - `node scripts/check.ts` passes with no errors (warnings explained to the user).
 - Every testable requirement has a case; every case has a Spec Ref.
+- The table is on the roadmap: `node scripts/roadmap.ts <product> links` shows no ERROR for it, **before** the review
+  page is handed over (the user may Save with no agent turn after it), and the Dashboard lists it under that version.
+  When the repo names a hub, `node scripts/hub.ts push <product>/<feature> --light` sends a link written by hand.
 - For updates: no approved row silently disappears — removals are rows marked `removed`.
 - Every Design arrow in `arrows.json` has a requirement; every open table entry of `requests.md` is cited; the
   job-state grid has no empty cell (all three enforced by `check.ts`).

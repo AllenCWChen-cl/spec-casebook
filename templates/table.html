@@ -105,7 +105,7 @@ a.spec:hover{background:var(--edit-soft)}
 .xl{display:flex;flex-wrap:wrap;gap:4px}
 /* Open questions (user, 2026-11-04): one plain panel above the table, and a marker on each row a question touches */
 /* the summary keeps the browser's own marker, like the other panels; the wrapping layout is on the span inside */
-details.qs>summary>.qsum{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;vertical-align:top}
+details.qs>summary>.qsum{display:inline-flex;max-width:calc(100% - 1.5em);flex-wrap:wrap;gap:6px 12px;align-items:baseline;vertical-align:top}
 details.qs>summary .qhint{font-weight:400;font-size:var(--fs-sm);color:var(--muted)}
 .qwrap{padding:0 14px 14px;display:grid;gap:10px}
 .qname{display:flex;gap:8px;align-items:center;font-size:var(--fs-sm);color:var(--muted)}
@@ -240,7 +240,7 @@ function md(src){
   flush();return out.join('');
 }
 // Open questions (user, 2026-11-04): each question of requirements.md with the assumption its rows use and a box for
-// anyone who knows the answer. Answers are saved on their own (POST answers, shared by iOS and Android) and the agent
+// anyone who knows the answer. Answers are saved on their own (POST answers, scoped to this platform) and the agent
 // applies them; they do not need the table to be saved, and typing one is kept in this browser until it is saved.
 let QKEY=KEY+':answers';let qEdits={};try{qEdits=JSON.parse(localStorage.getItem(QKEY)||'{}')}catch(e){}
 const qSaved=id=>(D.answers||{})[id];
@@ -258,7 +258,8 @@ function questions(){
   const qs=D.questions||[];if(!qs.length)return;
   const open=qs.filter(q=>qState(q.id)==='open').length,filed=qs.filter(q=>qSettled(q.id)).length,ans=qs.length-open-filed;
   $('#qBox').hidden=false;
-  const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${filed?` · 已處理 ${filed}`:''}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${filed?` · ${filed} settled`:''}${ans?` · ${ans} answered`:''})</span><span class="qhint">Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.</span>`;
+  const pmHint=qs.some(q=>q.kc)?(L==='zh'?'PM 問題由知識中心追蹤。儲存回答不會送出問題。':'PM questions are tracked separately. Saving answers does not send anything to Knowledge Center.'):'';
+  const qsumText=L==='zh'?`${T('qTitle')} <span class="note">（${T('qOpen')} ${open}${filed?` · 已處理 ${filed}`:''}${ans?` · ${T('qAnswered')} ${ans}`:''}）</span><span class="qhint">${pmHint||T('qHint')}</span>`:`Questions for the team <span class="note">(${open} open${filed?` · ${filed} settled`:''}${ans?` · ${ans} answered`:''})</span><span class="qhint">${pmHint||'Where the spec is unclear the rows follow an assumption. Answer any question you know; leave the rest.'}</span>`;
   $('#qSum').innerHTML=`<span class="qsum">${qsumText}</span>`;
   const unsaved=Object.keys(qEdits).filter(id=>(qEdits[id]||'').trim()!==((qSaved(id)||{}).answer||'')).length;
   let by='';try{by=localStorage.getItem('spec-agent-v2-q-by')||''}catch(e){}
@@ -269,7 +270,8 @@ function questions(){
     const zhHtml=L!=='zh'?'':z?`<div class="qtext zh">${esc(zq)}</div>${za?`<div class="qassume zh"><b>${T('qAssume')}</b>${esc(za)}</div>`:''}`:`<div class="qassume">${T('qNoZh')}</div>`;
     const rowsHtml=q.rows.length?`<div class="qrows"><span>${(T('qRows')??'Rows:').trim()}</span>${q.rows.map(id=>{const r=find(id),pl=r&&!r.added?pageLinks(id):[];
       return `<span class="qrow"><a class="qcase" href="#${esc(id)}" data-case="${esc(id)}">${esc(id)}</a>${pl.join('')}</span>`}).join('')}</div>`:'';
-    return `<div class="qitem" id="q-${esc(q.id)}"><div class="qhead">${esc(q.id)} <span class="qstate ${st}">${st==='open'?T('qStOpen')??'Open':st==='done'?T('qStDone')??'Applied':T('qStWait')??'Answered · waiting for the agent'}</span>${qSet(q.id)?`<span class="qstate answered" title="${esc(qSet(q.id).note)}">${qSet(q.id).state==='filed'?'':qSet(q.id).state==='to-file'?(L==='zh'?'待開單給 PM':'To be filed to PM'):(L==='zh'?'執行未觸及':'Not reached by the run')} · ${esc(qSet(q.id).by)}</span>`:''}</div>
+    const kcLabel=!q.kc?'':q.kc.state==='pm-submitted'?q.kc.reference:st!=='open'?'':q.kc.state==='pm-check'?(L==='zh'?'知識中心 · 請核對紀錄':'Knowledge Center · Verify delivery'):(L==='zh'?'知識中心 · 尚未送出':'Knowledge Center · Unsent');
+    return `<div class="qitem" id="q-${esc(q.id)}"><div class="qhead">${esc(q.id)} <span class="qstate ${st}">${st==='open'?T('qStOpen')??'Open':st==='done'?T('qStDone')??'Applied':T('qStWait')??'Answered · waiting for the agent'}</span>${kcLabel?`<span class="qstate answered">${esc(kcLabel)}</span>`:!q.kc&&qSet(q.id)?`<span class="qstate answered" title="${esc(qSet(q.id).note)}">${qSet(q.id).state==='filed'?'':qSet(q.id).state==='to-file'?(L==='zh'?'待開單給 PM':'To be filed to PM'):(L==='zh'?'執行未觸及':'Not reached by the run')} · ${esc(qSet(q.id).by)}</span>`:''}</div>
       ${zhHtml}<div class="qtext">${esc(text)}</div>${assume?`<div class="qassume"><b>For now the rows assume:</b> ${esc(assume)}</div>`:''}${rowsHtml}
       <textarea data-qa="${esc(q.id)}" placeholder="${T('qPh')??'Your answer, if you know it'}">${esc(v)}</textarea>
       ${a?`<div class="qmeta">Answered ${esc(a.at.slice(0,16).replace('T',' '))}${a.by?' by '+esc(a.by):''} (${esc(a.platform==='ios'?'iOS':'Android')} page)${a.question!==q.text?' · the question has changed since':''}</div>`:''}${a&&a.resolution?`<div class="qres">${esc(a.resolution)}</div>`:''}</div>`}).join('')+

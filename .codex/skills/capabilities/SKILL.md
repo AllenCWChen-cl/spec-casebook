@@ -41,6 +41,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Group | Capability | Skill / page | Script id |
 |---|---|---|---|
 | Tables and analysis | Turn a spec (PM / Design / MX PDF, Figma link or Jira ticket) into a reviewed test-case table per platform; update it for a new spec; reuse an approved one | `spec-agent-v2` | `table` |
+| Tables and analysis | Dry run current PM questions across the library, review one draft, or send one explicitly approved question to Knowledge Center | `spec-agent-v2` (PM questions) | `pm-questions` |
 | Tables and analysis | Answer open questions, add a check or a standing rule, record a ruling | `spec-agent-v2` (request ledger) | `table` |
 | Tables and analysis | Add domain knowledge (terms, product rules, PM decisions, debug menus, quirks) | `domain-knowledge` | `knowledge` |
 | Tables and analysis | Compare the spec agent v2 with another tool's cases (on request only) | `spec-agent-v2` | `table` |
@@ -111,6 +112,16 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Say: "Make the Android and iOS test cases for <feature> from these spec files." or "Run spec agent v2 on
   <Jira ticket link>" (the ticket's PM and Design links, text, attachments and comments are used, for the platform
   of the ticket's project).
+
+**PM decisions** (`spec-agent-v2`, `references/pm-questions.md`)
+- Say "Dry run all existing PM questions and show me the proposed Knowledge Center messages. Do not post."
+- Run `node scripts/kc-pm.ts --dry-run` for the library or put `<product>/<feature> <platform> [--draft <id>]`
+  before `--dry-run` for one source. This uses local files and Node only. Follow the `pm-questions` guide.
+- Report the tagged previews separately from older unmarked questions, settled items and holds. Show proposed
+  wording without invented replies, search results or spec approvals. Send only with explicit approval for one question.
+- Live use also needs the company network, a trusted certificate, the platform's KC project and your account
+  and token entered privately in Terminal. The readiness check covers local preview only.
+- Keep the decision separate from device cases and eBugs. Link the verified KC number and apply the PM reply in review.
 
 **Run on a phone** (`spec-agent-v2`, run)
 - Bring: which table and platform; the build under test or its TR (the build is downloaded from the TR's folder

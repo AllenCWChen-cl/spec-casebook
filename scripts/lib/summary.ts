@@ -69,6 +69,8 @@ export type AtTableFacts = {
 };
 export type Facts = {
   product: string; product_name: string; platform: string; today?: string;
+  /** who takes a QA step no table's owner covers (user, 2026-12-22): product.json › qa_owner › <platform>. Not in the fingerprint. */
+  qa_owner?: string;
   versions: VersionFacts[];
   /** `results_owner` (user, 2026-12-17): who looks after the AT code's run results of this product on this platform
    *  (product.json › at › results_owner › <platform>); an AT step about what the runs show is theirs. Not in the fingerprint. */
@@ -78,6 +80,7 @@ export type Facts = {
 const verKey = (v: string) => v.split('.').map(n => n.padStart(6, '0')).join('.');
 const json = (file: string) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return null; } };
 const memo = new Map<string, { key: string; value: unknown }>();
+// (kept per file, not per reader: `read` must return the same thing for every caller, so pick a platform's part outside it)
 function byFile<V>(file: string, read: () => V): V | null {
   let st; try { st = statSync(file); } catch { return null; }
   const key = `${st.mtimeMs}|${st.size}`, was = memo.get(file);
@@ -105,7 +108,7 @@ export function filersOf(feature: string, platform: string): string[] {
 /** Who tests a table on one platform, and how that is known: the names given by hand (feature.json › owners ›
  *  <platform>; they win), else the people who filed its eBugs, else nobody yet. */
 export function ownersFrom(feature: string, platform: string): { names: string[]; from: 'named' | 'filed' | 'none' } {
-  const file = join(LIBRARY, feature, 'feature.json'), o = byFile(file, () => json(file)?.owners?.[platform]);
+  const file = join(LIBRARY, feature, 'feature.json'), o = byFile(file, () => json(file))?.owners?.[platform];
   const named = Array.isArray(o) ? o.map(n => text(n, 30)).filter(Boolean) : [];
   if (named.length) return { names: named, from: 'named' };
   const filed = filersOf(feature, platform); return { names: filed, from: filed.length ? 'filed' : 'none' };
@@ -120,12 +123,19 @@ export function setOwners(feature: string, platform: string, names: string[]): s
   return clean;
 }
 
+/** Who takes the QA steps of a product on one platform that no table's owner covers (user, 2026-12-22): product.json ›
+ *  qa_owner › <platform>; '' when the product names nobody, and the step then says 「QA」. */
+export function qaOwner(product: string, platform: string): string {
+  const file = join(LIBRARY, product, 'product.json');
+  return text(byFile(file, () => json(file))?.qa_owner?.[platform], 30);
+}
+
 /** Who looks after the AT code's run results of a product on one platform (user, 2026-12-17: a To do step about the
  *  code's running results, many fails and skips, goes to that product and platform's AT owner): product.json › at ›
  *  results_owner › <platform>; '' when the product names nobody. */
 export function atResultsOwner(product: string, platform: string): string {
   const file = join(LIBRARY, product, 'product.json');
-  return text(byFile(file, () => json(file)?.at?.results_owner)?.[platform], 30);
+  return text(byFile(file, () => json(file))?.at?.results_owner?.[platform], 30);
 }
 
 /** Why the table's cases are blocked: each case at its newest result, the blocked ones grouped by the first sentence
@@ -211,8 +221,8 @@ export function summaryFacts(product: string, platform: string, products: any[] 
   // (a table of a version past its GM is still a candidate: AT is where it goes next)
   const candidates = agentic.filter(({ p }) => !p.at && !p.conversion && (p.cases ?? 0) > 0 && p.ran_cases >= p.cases && !p.last?.live)
     .map(({ f, p }) => ({ feature: f.id, title: f.title, version: p.app || '', owners: ownersOf(f.id, platform), cases: p.cases, fail: p.latest?.fail ?? 0, blocked: p.latest?.blocked ?? 0 })).sort((a, b) => a.title.localeCompare(b.title));
-  const resultsOwner = atResultsOwner(product, platform);
-  return { product, product_name: pr.name, platform, today, versions, at: { ...(resultsOwner ? { results_owner: resultsOwner } : {}), tables: atTables, suite, candidates } };
+  const resultsOwner = atResultsOwner(product, platform), qa = qaOwner(product, platform);
+  return { product, product_name: pr.name, platform, today, ...(qa ? { qa_owner: qa } : {}), versions, at: { ...(resultsOwner ? { results_owner: resultsOwner } : {}), tables: atTables, suite, candidates } };
 }
 
 /** The facts without what moves by the calendar alone (today, the days left), hashed: a summary is out of date when
@@ -349,6 +359,13 @@ export function saveSummary(product: string, platform: string, draft: any, by: s
   const missing = facts.versions.filter(v => v.ongoing && !seen.has(v.version)).map(v => v.version);
   if (missing.length) throw new Error(`agentic: every version under way needs an entry; missing ${missing.join(', ')}`);
   const atNext = checkSteps(draft?.at?.next, 'at', features, undefined, 'at'), ro = facts.at.results_owner;
+  // plain words and a name (user, 2026-12-22): a step for 「QA」 goes to the product's named person, and nobody outside
+  // the AT repo can read a folder code
+  const said: [string, Step[]][] = [...versions.map((v: { version: string; next: Step[] }): [string, Step[]] => [v.version, v.next]), ['at', atNext]];
+  for (const [where, list] of said) list.forEach((st, i) => {
+    if (facts.qa_owner && String(st.owner).split(/\s*[\/,、，]\s*/).some(n => n.toUpperCase() === 'QA')) throw new Error(`${where} step ${i + 1}: "owner" says QA; ${facts.qa_owner} takes the QA steps no table's owner covers on this platform ("qa_owner" in the facts)`);
+    const code = [st.do.en, st.do.zh, st.why?.en, st.why?.zh].join(' ').match(/\b\d\d_\d\d_\d\d\b/)?.[0]; if (code) throw new Error(`${where} step ${i + 1}: "${code}" is an AT folder code nobody outside the AT repo can read: say what the folder tests`);
+  });
   // the code's run results have their own owner (user, 2026-12-17): a step that opens the AT results is theirs
   if (ro) atNext.forEach((st, i) => { if (st.link === 'at-results' && !String(st.owner ?? '').split(/\s*[\/,、，]\s*/).some(n => n.toLowerCase() === ro.toLowerCase()))
     throw new Error(`at step ${i + 1}: a step about the AT code's run results (failed or skipped tests of a build; it links "at-results") is owned by ${ro}, who looks after them for this product and platform ("at.results_owner" in the facts), not "${st.owner}"; when the step is not about the run results, link the page it is about`); });

@@ -40,6 +40,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   and time savings in each activity, with the details collapsed. The annual scenario uses one round of
   each projected suite, comparing total new usage with total old usage. Separate cross-plan comparisons
   keep their full-run estimates and stay outside the projection.
+  To show an explanation above the activity chart, set `analysis.title` and `analysis.findings` for the
+  explanation and `analysis.breakdownTitle` for the chart. Use `analysis.otherWork` for a short bilingual
+  example of what remains after the named activities. It appears beside the remainder in every view.
 - **「To do」, the Dashboard's first tab (user, 2026-12-07).** Left of Agentic runs, and where a first visit
   lands: per product and platform, the tasks to plan or do now. **Named 「To do / 待辦事項」 (user, 2026-12-08)**,
   formerly 「What's next / 下一步」; section headings 「Agentic runs: to do」「Regression (AT): to do」; internal names
@@ -64,7 +67,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   2026-12-17:** "if it's related to the code running results (eg. video enhance have a lot of fails and skips), then
   it should go to the respective owner for that product platform combination"**):** an AT step about what the code's
   runs show is owned by the product's `at` › `results_owner` › `<platform>` in `product.json` (in the facts as
-  `at.results_owner`), not by the table's owners; `save` refuses an AT step that links `at-results` under another
+  `at.results_owner`), not by the table's owners; a QA step no table's owner covers by `qa_owner` › `<platform>` (2026-12-22); `save` refuses an AT step that links `at-results` under another
   name. The wording rules for a reader outside QA are in
   `whats-next/SKILL.md` › *Wording*.
   **Next GM by default (user, 2026-12-07):** the same Version menu as Agentic runs, alone in the toolbar: 「Next GM」
@@ -217,6 +220,22 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   `library/<product>/escapes.<platform>.json` (`reason`, `table`, `source`, `fix`, `version`; also
   `scripts/quality.ts … mark`). The store keeps each bug's build and 「Close to build」 since 2026-12-16; a store read
   before shows the fix after its next read, and the notes say so.
+- **Escaped is one number (user, 2026-12-22:** "count all, maybe it should just be one number?"**).** This replaces the
+  two entries above where they differ. **Escaped** = every bug found on a version after its GM, by customer service, the
+  forum or QA, and all of them are in S1+S2 escaped, DRE and the KPI light. There is no second column: hovering the
+  number says who found them, and the version's own block says it in its heading, with what QA's came from (exploration
+  testing, server content, other testing) and the day most were filed when it was one batch. **Which version:** a person's word; else the version eCL holds for a bug filed for
+  the support team (`[CS] …` project or `_CS:` title; read once per bug, `QBug.seen`), a hotfix counting for the
+  version it followed; else the version the title names or the build belongs to, where it was out by the day the
+  customer reported it; else the release out that day. That day comes from the CS ticket number, which rises with time
+  across all products (「reported by 09-14」 on the row), not from the day QA filed the eBug. The same report filed twice
+  under one title counts once. **Fix:** a 「Close to build」 that is a build number alone is matched to its version. DRE is
+  empty where nothing was filed before the GM. **The table** has 「Not fixed yet」 and no longer 「CS critical」; each column has a tooltip, and 「What each figure means」 sits folded under the table.
+  **Per version**, always open: a heading with the counts, the written summary of what users reported (`escapes.<platform>.json` ›
+  `summaries`, with the bugs it was written from, so the page says 「2 reported since this was written」), one line on
+  the critical ones; folded under it, one list of the escaped bugs with chips by who found them and by fix, and those left out. **The menus**
+  can be set by anyone who reached the page, with the name typed once (`/escapes/tag` keeps `by`); the hub saves
+  nothing (`can_set`).
 - **Customer support on Released versions (user, 2026-12-21).** Beside the escaped eBugs, the tab shows what the
   customer-support team's weekly report says, from `/quality.json` › `cs` (`lib/cs.ts`; readings an agent saves with
   the `cs-report` skill and `scripts/cs.ts`, kept on the pages computer, never in git). **Two blocks, between the
@@ -444,6 +463,11 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   version, no items and a `note` saying why. Every roadmap read prints the same list, and `check.ts` warns on the table
   it checks. An item the sheet rewrote is followed when one item alone shares at least three words and 3/4 of the
   shorter title (`findItem`).
+  **Linked by the scripts (user, 2026-12-22):** a table or first draft with no entry gets one from `autoLink`
+  (`new-draft.ts`, Save, every roadmap read) when the match is sure: the items its Jira tickets are named after, else
+  the items holding every telling word of the feature's folder name; items that differ only in a bracket
+  (「… (Portrait)」, 「… (Landscape)」) are one feature. An entry that is there is never changed by it. `links` lists
+  first drafts too.
   An empty figure is 「–」 when it never had a value and 0 when it had one and is now none (questions all settled: 0).
 - **Design tab: filed eBugs where they came from (user, 2026-12-02).** Like Results shows a failed case's eBugs, each
   Design item shows the eBug it became once its batch is filed (「Filed as DRA…」, or 「Already filed as」 the ticket it was
@@ -469,7 +493,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   shared tab bar holding the only language switch. `+ Add case` takes free text; the agent turns open notes into rows
   (`SKILL.md` step 4, New-case notes). No new tabs without asking (user, 2026-11-04: keep the pages few and readable);
   a table's Open questions sit on Cases above the table with answer boxes, applied as rulings (`SKILL.md` step 4,
-  Question answers). Open pages update only when what they show changed (user, 2026-11-05): Progress, Results, Coverage and
+  Question answers). PM questions show their local Knowledge Center delivery state or verified question number
+  here (2026-12-22). A page load or Save never sends a question to Knowledge Center.
+  Open pages update only when what they show changed (user, 2026-11-05): Progress, Results, Coverage and
   Design redraw in place, patching only what differs; Cases offers a Reload button (`scripts/pages.ts` header).
   **The server starts again by itself (user, 2026-12-18).** A running server holds `pages.ts` and every lib file it
   imports in memory (32 files; `importClosure`), so a change to any of them needs a new process: the first process of

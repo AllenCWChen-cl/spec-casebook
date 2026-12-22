@@ -755,3 +755,16 @@ belongs to no skill.
   critical」), the VIP chip and the menu choice are gone. The agent's reading: a [VIP] / [VVIP] title is then read
   like any other bug (a QA bug, escaped only when filed after the GM day and not fixed in that version), not
   dropped and not counted as CS; an older 「vip」 mark is read as not said.
+- **Escaped is what users reported (user, 2026-12-22).** "figure out the escaped bug and after GM etc., are the numbers
+  correct, what does each thing mean, is there a better way to implement that". The sums followed the rules, but QA's own
+  bugs after the GM were 340 of 379 escapes on PowerDirector Android and 262 of 301 on iOS; 74 of 16.9.0's came from one
+  exploration batch filed on 12-04. Four old customer tickets filed again on 12-18 had counted against 17.0.0, two days
+  after its GM. The agent's reading: the user's list of 12-16 named CS and the forum as the sources, so QA's own bugs
+  are listed and not counted.
+- **Escaped is one number (user, 2026-12-22, later the same day).** Shown the split, the user answered 「count all, maybe
+  it should just be one number?」. Every bug found after the GM counts again and the 「QA after GM」 column is gone; the
+  version a customer's bug belongs to, the summaries and the explanations stay. Who found the bugs is a detail.
+- **To do: a named QA (user, 2026-12-22).** Asked who takes QA steps with no tester: PhotoDirector, both platforms,
+  「Willy」; PowerDirector 「for now leave them as QA, there is jira tickets that could be checked」. The Jira look-up gave
+  PM and RD names for the items that have a ticket. The two look-ups of `product.json` first shared one cache entry, so
+  the QA owner read as the AT results owner; table owners had the same fault between platforms.

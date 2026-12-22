@@ -2,7 +2,7 @@
 // what the Dashboard's 「Released versions」 tab shows for a product on one platform. One row per version of the
 // roadmap, read from eCL's bugs and the saved crash readings:
 //  - found before and after its GM (a bug counts for the version its title names, 「PDR-A 16.9.0 - …」; found after the
-//    GM day = it escaped the release), the customer-service tickets (the eCL project named 「[CS] …」; escapes too),
+//    GM day is listed apart, see ESCAPED below), what users reported (the eCL project named 「[CS] …」, the forum),
 //    the hotfixes that followed, and DRE, the defect removal efficiency: found before ÷ (found before + escaped).
 //    A hotfix (user, 2026-12-14: "anything that's on the kanban is not a hotfix") is a later patch version of the
 //    same minor that is NOT on the roadmap, seen in the crash readings or in HOTFIX_MIN_BUGS eBug titles; it is
@@ -19,8 +19,17 @@
 // day. Its source is read where eCL shows it (the 「[CS] …」 project, a 「_CS:」 or [CS] title; a
 // [Forum] title; else QA, when filed after the GM day) and a person corrects it on the page where eCL does not (a
 // forum report has no mark of its own), or leaves a bug out (「Not an escape」), or adds one by its code. A customer's
-// report escaped the release that was out when it was filed, whatever version its title names. A QA bug filed after
+// report escaped a release that was out when it was made (see ESCAPED). A QA bug filed after
 // the GM day whose fix went into a build of that same version did not escape: it was fixed before the release.
+// ESCAPED = ONE NUMBER (user, 2026-12-22: "count all, maybe it should just be one number?"): every bug found on a
+// version after its GM, whoever found it (customer service, the forum, QA), in S1+S2 escaped, DRE and the KPI light.
+// Who found it is a detail of the bug (`source`; `cs`, `forum`, `qa` count them), and for QA's own also the kind of
+// work and the day most were filed, because one exploration batch can be most of a version's number. (For some hours
+// that day only users' reports counted; the user chose the one number.) A customer's report is dated by its CS ticket number, not by the day QA filed the eBug: the numbers run
+// company-wide, so a ticket is no newer than the earliest eBug carrying the same or a higher number (`csReported`);
+// and it belongs to the version eCL says the customer was on (kept for the bugs of a [CS] project, `customerVersion`),
+// else the one its title names or its build belongs to (`buildVersions`), where that was out by then, else the release
+// out that day.
 // Critical = S1 or S2. Each escaped bug also says where its fix went (user, 2026-12-16: fixed by a hotfix and fixed in
 // a later version are listed apart): from eCL's 「Close to build」 (17.0.0.2612151 → 17.0.0; a version off the Kanban
 // is a hotfix), else still open, else for a person to say.
@@ -30,11 +39,11 @@
 // The roadmap keeps a version's GM day, not its FCS day, and no hotfix record: both are said on the page.
 // Read from eCL on request with this computer's token; kept on this computer only (~/.spec-agent-v2/quality/, never
 // committed). Reading only: nothing is written to a ticket. Each platform is its own.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { STATE_HOME } from './legacy-names.ts';
 import { LIBRARY, PLATFORMS } from './library.ts';
-import { eclSearch, isOpenStatus, token } from './ebug-status.ts';
+import { eclQuery, eclSearch, isOpenStatus, token } from './ebug-status.ts';
 import { crashFree, crashView } from './crash.ts';
 import { eclProduct, versionOf } from './known-bugs.ts';
 
@@ -61,11 +70,16 @@ export type QBug = { code: string; short: string; status: string; severity: numb
   ai: boolean; cs: boolean; real: boolean;
   /** taken from the forum (a title tag); the build it was found in and eCL's 「Close to build」
    *  (the build its fix went into, 「17.0.0.2612151」). Absent in a store read before 2026-12-16. */
-  forum?: boolean; build?: string; fixed?: string };
+  forum?: boolean; build?: string; fixed?: string;
+  /** the version the customer was on, eCL's own 「Version」 of a bug in a 「[CS] …」 project; '' when it holds none,
+   *  absent while not read (the bug search does not return it, so it is read once per bug: `customerVersion`) */
+  seen?: string };
 export type QStore = { at: number; ecl_product: string; since: string; complete: boolean; reached: string; bugs: QBug[]; error?: string };
 export type Reason = 'case' | 'agent' | 'scope';
 /** What a person (or an agent) said about one bug: why it was missed and the table that should have caught it, where
  *  it came from when eCL does not show it, where its fix went, and, for a bug added by hand, the version it escaped. */
+/** What an agent wrote about what users reported on one version, with the bugs it was written from. */
+export type Summary = { en: string; zh: string; codes: string[]; by: string; at: string };
 export type Tag = { reason?: Reason; table: string; source?: Source | 'none'; fix?: Fix; version?: string; note?: string; by: string; at: string };
 /** The KPI thresholds: S1+S2 bugs that may escape a release, whether crash-free users over the first 7 days must be
  *  no lower than the release before, and optional floors for DRE and for crash-free users (percent). */
@@ -101,14 +115,19 @@ export const qualityStore = (product: string, platform: string, dir = DIR): QSto
 const busy = new Map<string, Promise<QStore>>();
 /** Read every bug of the product created in the last SINCE_DAYS from eCL, whatever its status. One read at a time per
  *  product and platform; one under a minute old is kept; an error keeps the earlier read and adds the error to it. */
-export function refreshQuality(product: string, platform: string, opts: { search?: typeof eclSearch; today?: string; dir?: string } = {}): Promise<QStore> {
+export function refreshQuality(product: string, platform: string, opts: { search?: typeof eclSearch; today?: string; dir?: string; version?: typeof customerVersion } = {}): Promise<QStore> {
   const k = `${product}/${platform}`, was = opts.search ? null : qualityStore(product, platform);
   if (was && !was.error && Date.now() - was.at < FRESH_MS) return Promise.resolve(was);
   let run = busy.get(k);
   if (!run) { run = read(product, platform, opts).finally(() => busy.delete(k)); busy.set(k, run); }
   return run;
 }
-async function read(product: string, platform: string, opts: { search?: typeof eclSearch; today?: string; dir?: string }): Promise<QStore> {
+/** The app version on a bug's own form. In a customer-service project it is the version the customer was on; on QA's own
+ *  bugs it is only the build QA tested, so those are not asked. The query takes one code at a time. */
+export const customerVersion = async (code: string): Promise<string> => String((await eclQuery('TSR.SP.GetOldEbugData', [{ field: 'BugCode', term: { query: code } }], 1, 1, token(), 'BugCode', false))[0]?.Version ?? '').match(/\d+\.\d+\.\d+/)?.[0] ?? '';
+/** Filed for the support team: a 「[CS] …」 project, or their 「_CS:」 title in another one. */
+const csProject = (b: QBug) => /^\s*\[CS\]/i.test(b.project) || /^\s*_?CS\s*:/i.test(b.short);
+async function read(product: string, platform: string, opts: { search?: typeof eclSearch; today?: string; dir?: string; version?: typeof customerVersion }): Promise<QStore> {
   const name = eclProduct(product, platform), search = opts.search ?? eclSearch, keep = !opts.search || !!opts.dir, dir = opts.dir ?? DIR;
   const since = new Date(Date.parse(`${opts.today ?? taipeiDay()}T00:00:00Z`) - SINCE_DAYS * 86_400_000).toISOString().slice(0, 10);
   const save = (s: QStore) => { if (keep) { mkdirSync(dir, { recursive: true }); writeFileSync(storeFile(product, platform, dir), JSON.stringify(s), { mode: 0o600 }); } return s; };
@@ -123,6 +142,10 @@ async function read(product: string, platform: string, opts: { search?: typeof e
       if (rows.length < PAGE) { complete = true; break; }
       await new Promise(r => setTimeout(r, SPACING_MS));
     }
+    // the version each customer was on: read once per bug and kept; one that fails is asked again at the next read
+    const had = new Map((qualityStore(product, platform, dir)?.bugs ?? []).map(b => [b.code, b.seen])), ask = opts.version ?? (opts.search ? null : customerVersion), todo: QBug[] = [];
+    for (const b of seen.values()) if (csProject(b)) { const v = had.get(b.code); if (v != null) b.seen = v; else todo.push(b); }
+    if (ask) { let misses = 0; await Promise.all([0, 1, 2].map(async () => { for (let b = todo.shift(); b && misses < 5; b = todo.shift()) try { b.seen = await ask(b.code); } catch { misses++; } })); }
     return save({ at: Date.now(), ecl_product: name, since, complete, reached: complete ? since : reached || since, bugs: [...seen.values()] });
   } catch (e: any) { const was = qualityStore(product, platform, dir); return save({ ...(was ?? { at: 0, ecl_product: name, since, complete: false, reached: since, bugs: [] }), error: String(e?.message ?? e).slice(0, 200) }); }
 }
@@ -135,6 +158,24 @@ export function readTags(product: string, platform: string): Record<string, Tag>
   // a source that is no longer one (「vip」, until 2026-12-18) is read as not said: eCL's reading stands
   for (const t of Object.values(tags)) if (t.source && t.source !== 'none' && !SOURCES.includes(t.source)) delete t.source;
   return tags;
+}
+/** Whether a user reported it: what the written summaries are about. */
+const byUser = (e: { source: string }): boolean => e.source === 'cs' || e.source === 'forum';
+/** The written summary of what escaped each version (an agent's, `scripts/quality.ts … summarize`). */
+export const readSummaries = (product: string, platform: string): Record<string, Summary> => idOk(product, platform) ? readJson<any>(tagFile(product, platform), {})?.summaries ?? {} : {};
+const NOTE = 'What was said about each bug that escaped a release: why it was missed (case: no case covered it; agent: a case covered it and the run missed it; scope: outside what the table tests) and the table that should have caught it; where it came from when eCL does not show it (source: cs, forum, qa = found by QA after the GM, or none = not an escape); where its fix went (fix: hotfix, later, open); and, for a bug added by hand, the version it escaped. summaries: what users reported on each version, written by an agent from the bugs in codes. Set on the Dashboard\'s Released versions tab or with scripts/quality.ts.';
+const writeSaid = (product: string, platform: string, tags: Record<string, Tag>, summaries: Record<string, Summary>) => writeFileSync(tagFile(product, platform),
+  `${JSON.stringify({ _note: NOTE, ...(Object.keys(summaries).length ? { summaries } : {}), tags: Object.fromEntries(Object.entries(tags).sort()) }, null, 2)}\n`);
+/** Save the written summaries of some versions; the others stay. Each is stamped with the bugs users reported on that
+ *  version now, so the page can say when newer ones came in since. */
+export function saveSummaries(product: string, platform: string, given: Record<string, { en: string; zh: string }>, by: string, now = new Date()): string[] {
+  const rows = new Map(qualityView(product, platform).rows.map(r => [r.version, r])), all = { ...readSummaries(product, platform) };
+  for (const [version, t] of Object.entries(given)) {
+    const row = rows.get(version); if (!row?.released) throw new Error(`${version} is not a released version on the ${platform} roadmap.`);
+    const en = String(t?.en ?? '').trim(), zh = String(t?.zh ?? '').trim(); if (!en || !zh || en.length > 700 || zh.length > 700) throw new Error(`${version}: a summary needs "en" and "zh", at most 700 characters each.`);
+    all[version] = { en, zh, codes: row.escapes.filter(byUser).map(e => e.code).sort(), by: by.slice(0, 60), at: now.toISOString() };
+  }
+  writeSaid(product, platform, readTags(product, platform), all); return Object.keys(given);
 }
 /** The roadmap's versions of a product on one platform, oldest GM first. */
 export function roadmapOf(product: string, platform: string): { version: string; gm: string }[] {
@@ -171,7 +212,7 @@ export function setTag(product: string, platform: string, code: string, tag: { r
   const tbl = reason ? (table ?? was.table ?? '') : '';
   if (!reason && !source && !fix && !version) delete tags[code];
   else tags[code] = { ...(reason ? { reason } : {}), table: tbl, ...(source ? { source } : {}), ...(fix ? { fix } : {}), ...(version ? { version } : {}), ...(note ? { note } : {}), by: String(tag.by || 'someone').slice(0, 60), at: now.toISOString() };
-  writeFileSync(tagFile(product, platform), `${JSON.stringify({ _note: 'What was said about each bug that escaped a release: why it was missed (case: no case covered it; agent: a case covered it and the run missed it; scope: outside what the table tests) and the table that should have caught it; where it came from when eCL does not show it (source: cs, forum, qa, or none = not an escape); where its fix went (fix: hotfix, later, open); and, for a bug added by hand, the version it escaped. Set on the Dashboard\'s Released versions tab or with scripts/quality.ts.', tags: Object.fromEntries(Object.entries(tags).sort()) }, null, 2)}\n`);
+  writeSaid(product, platform, tags, readSummaries(product, platform));
   return tags;
 }
 /** The product's features with a table on the platform, as <product>/<feature>. */
@@ -190,6 +231,39 @@ const kpiOf = (product: string, platform: string): { kpi: Kpi; set: boolean } =>
   return k && typeof k === 'object' ? { kpi: { ...DEFAULT_KPI, ...Object.fromEntries(Object.entries(k).filter(([n, v]) => ['escapes_s12_max', 'dre_min', 'crash_free_min'].includes(n) ? Number.isFinite(v) : n === 'crash_not_below_previous' && typeof v === 'boolean')) } as Kpi, set: true } : { kpi: DEFAULT_KPI, set: false }; };
 const verKey = (v: string) => v.split('.').map(n => n.padStart(6, '0')).join('.');
 
+// ---- which version a build belongs to, and when a customer's ticket was opened
+const bare = (b: string | undefined) => (b ?? '').trim().match(/^v?(\d{5,})(?:\(\d+\))?$/)?.[1] ?? '';
+/** build number → app version: from eCL's own pairs (「Close to build」 17.0.0.2612151, 20.17.0_v2609301242) first, else the
+ *  version most titles of QA's bugs on that build name (two at least, 60% of them). */
+export function buildVersions(bugs: QBug[]): Map<string, string> {
+  const pairs = new Map<string, Map<string, number>>(), titles = new Map<string, Map<string, number>>();
+  const add = (m: typeof pairs, b: string, v: string) => { const o = m.get(b) ?? new Map<string, number>(); o.set(v, (o.get(v) ?? 0) + 1); m.set(b, o); };
+  for (const b of bugs) { const p = (b.fixed ?? '').trim().match(/^(\d+\.\d+\.\d+)[._ ]+v?(\d{5,})$/); if (p) add(pairs, p[2], p[1]);
+    if (!b.cs && isVersion(b.version) && bare(b.build)) add(titles, bare(b.build), b.version); }
+  const top = (o: Map<string, number>, min: number) => { const e = [...o].sort((a, b) => b[1] - a[1]), n = e.reduce((s, x) => s + x[1], 0); return n >= min && e[0][1] / n >= 0.6 ? e[0][0] : ''; };
+  const out = new Map<string, string>();
+  for (const [b, o] of titles) { const v = top(o, 2); if (v) out.set(b, v); }
+  for (const [b, o] of pairs) { const v = top(o, 1); if (v) out.set(b, v); }
+  return out;
+}
+/** A title's customer-service ticket number, 0 when it has none. */
+export const csNumber = (short: string): number => Number(short.match(/CS[\s-]?0*(\d{6,9})/i)?.[1] ?? 0);
+/** The latest day each CS ticket can have been opened. Ticket numbers rise with time across every product, so a ticket is
+ *  no newer than the earliest eBug that carries the same or a higher number. A number that more than ten lower ones
+ *  were filed after is a typing mistake and dates nothing. */
+export function csReported(bugs: { short: string; created: string }[]): (number: number) => string {
+  const at = bugs.map(b => ({ n: csNumber(b.short), day: b.created })).filter(x => x.n && x.day);
+  const good = at.filter(x => at.filter(y => y.n < x.n && y.day > x.day).length <= 10);
+  return n => good.reduce((m, x) => x.n >= n && (!m || x.day < m) ? x.day : m, '');
+}
+// every product's bugs kept in the folder: the CS numbers are company-wide, so each product helps to date the others'
+const everyStore = (dir = DIR): QBug[] => { try { return readdirSync(dir).filter(f => /^[a-z0-9-]+\.[a-z]+\.json$/.test(f)).flatMap(f => storeOf(join(dir, f))?.bugs ?? []); } catch { return []; } };
+const kept = new Map<string, { key: string; store: QStore | null }>();
+const storeOf = (file: string): QStore | null => { let key = ''; try { const st = statSync(file); key = `${st.mtimeMs}|${st.size}`; } catch { return null; }
+  const was = kept.get(file); if (was?.key === key) return was.store; const store = readJson<QStore | null>(file, null); kept.set(file, { key, store }); return store; };
+/** What kind of work a bug QA filed after a GM came from: an exploration batch, server content, or anything else. */
+const kindOf = (b: QBug | null): 'explore' | 'content' | 'other' => /AIFound|daily/i.test(b?.project ?? '') ? 'explore' : /content from CMS/i.test(b?.project ?? '') ? 'content' : 'other';
+
 /** What the 「Released versions」 tab shows. */
 export function qualityView(product: string, platform: string, opts: { dir?: string; crashDir?: string; now?: number } = {}) {
   const store = qualityStore(product, platform, opts.dir), now = opts.now ?? Date.now(), today = taipeiDay(now);
@@ -204,14 +278,20 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
   // the release that was out on a day: the newest GM before it (the lowest version, where two share a GM day)
   const outOn = (day: string) => { const out = rels.filter(r => r.gm < day && r.gm < today), gm = out.at(-1)?.gm; return out.find(r => r.gm === gm)?.version ?? ''; };
   // the version a bug's fix went into, from eCL's 「Close to build」 (「17.0.0.2612151」)
-  const fixedIn = (b: QBug) => (b.fixed ?? '').match(/^(\d+\.\d+\.\d+)/)?.[1] ?? '';
+  // or a build number alone, matched to its version
+  const builds = buildVersions(every), fixedIn = (b: QBug) => (b.fixed ?? '').trim().match(/^(\d+\.\d+\.\d+)/)?.[1] ?? builds.get(bare(b.fixed)) ?? '';
+  const byNumber = csReported(everyStore(opts.dir));
+  /** the day a customer's report existed by: its ticket's day where that is earlier than the eBug's */
+  const reportedBy = (b: QBug) => { const n = csNumber(b.short), d = n ? byNumber(n) : ''; return d && d < b.created ? d : b.created; };
   // which release each bug escaped, if any. A person's word comes first (a version given by hand; 「Not an escape」
-  // keeps it listed where it was). A customer's report escaped the release that was out when it was filed: the one its
-  // title names when that was out already (a hotfix's title counts for the version the hotfix followed), else the
-  // newest one out. A QA bug escaped the version its title names when it was filed after that GM day, unless its fix
+  // keeps it listed where it was). A customer's report escaped the version eCL says the customer was on (a
+  // hotfix counts for the version it followed; one older than the roadmap is on no row), else the version its title
+  // names or its build belongs to, where that was out by the day it was reported, else the newest one out then. A QA bug escaped the version its title names when it was filed after that GM day, unless its fix
   // went into a build of that same version (fixed before the release).
   const escapedFrom = (b: QBug, source: Source): string => {
-    if (source !== 'qa') { const named = gmOf.has(b.version) ? b.version : hotfixBase(b.version, rels); return named && gmOf.get(named)! < b.created && gmOf.get(named)! < today ? named : outOn(b.created); }
+    if (source !== 'qa' && b.seen) { const v = gmOf.has(b.seen) ? b.seen : hotfixBase(b.seen, rels); if (v ? gmOf.get(v)! < today : verKey(b.seen) < verKey(rels[0]?.version ?? '')) return v; }
+    if (source !== 'qa') { const day = reportedBy(b), out = (v: string) => { const base = gmOf.has(v) ? v : hotfixBase(v, rels); return base && gmOf.get(base)! < day && gmOf.get(base)! < today ? base : ''; };
+      return out(b.version) || out(builds.get(bare(b.build)) ?? '') || outOn(day); }
     const gm = gmOf.get(b.version); if (!gm || gm >= today || b.created <= gm) return '';
     const fv = fixedIn(b); return fv && verKey(fv) <= verKey(b.version) ? '' : b.version;
   };
@@ -221,6 +301,12 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     const v = tag?.version || escapedFrom(b, source === 'none' ? auto : source); if (v) put(v, { bug: b, code: b.code, source, source_auto: auto, tag }); }
   // added by hand: a bug the rules above do not list (rejected in eCL, older than the read, or another product's)
   for (const [code, tag] of Object.entries(tags)) if (tag.version && !escaped.has(code)) { const b = every.find(x => x.code === code) ?? null; put(tag.version, { bug: b, code, source: tag.source ?? (b ? autoSource(b) : 'qa'), source_auto: b ? autoSource(b) : '', tag }); }
+  // one customer report filed twice (the same title but for its ticket number) counts once: the one with the number stays
+  const bareTitle = (b: QBug) => b.short.replace(/CS[\s-]?\d{6,9}/gi, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
+  for (const [v, list] of byVersion) { const seen = new Set<string>();
+    byVersion.set(v, [...list].sort((x, y) => Number(!!y.tag) - Number(!!x.tag) || Number(!!csNumber(y.bug?.short ?? '')) - Number(!!csNumber(x.bug?.short ?? ''))).filter(e => {
+      if (!e.bug || (e.source !== 'cs' && e.source !== 'forum') || e.tag) return true; const t = bareTitle(e.bug); if (seen.has(t)) return false; seen.add(t); return true; })); }
+  const said = readSummaries(product, platform);
   // crash-free users over the first n days from launch: the days' users with no crash ÷ the days' users
   const window = (version: string, n: number) => { const days = crash?.releases.find(r => r.version === version)?.days ?? []; if (!days.length || Math.max(...days.map(d => d.n)) < n - 1) return null;
     const w = days.filter(d => d.n < n), users = w.reduce((s, d) => s + (d.users ?? 0), 0), hit = w.reduce((s, d) => s + (d.affected_users ?? 0), 0); return crashFree({ users, affected_users: hit }) ?? null; };
@@ -230,18 +316,23 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     const fixOf = (e: Esc): { fix: Fix | ''; fix_version: string; fix_auto: boolean } => { const fv = e.bug ? fixedIn(e.bug) : '', auto: Fix | '' = fv ? (hotfixBase(fv, rels) ? 'hotfix' : verKey(fv) > verKey(r.version) ? 'later' : '') : e.bug && !e.bug.closed ? 'open' : '';
       return e.tag?.fix ? { fix: e.tag.fix, fix_version: e.tag.fix === auto ? fv : '', fix_auto: false } : { fix: auto, fix_version: auto && auto !== 'open' ? fv : '', fix_auto: !!auto }; };
     const list = (released ? byVersion.get(r.version) ?? [] : []).map(e => ({ code: e.code, short: e.bug?.short ?? '', status: e.bug?.status ?? '', severity: e.bug?.severity ?? null, created: e.bug?.created ?? '', cs: e.source === 'cs', ai: !!e.bug?.ai, open: e.bug ? !e.bug.closed : false,
-      source: e.source, source_auto: e.source_auto, counted: e.source !== 'none', added: !!e.tag?.version, missing: !e.bug, ...fixOf(e), suggest: e.bug ? suggestTable(e.bug.short, tables) : '', tag: e.tag }))
+      source: e.source, source_auto: e.source_auto, counted: e.source !== 'none', reported: e.bug && e.source !== 'qa' && reportedBy(e.bug) < e.bug.created ? reportedBy(e.bug) : '', kind: kindOf(e.bug), added: !!e.tag?.version, missing: !e.bug, ...fixOf(e), suggest: e.bug ? suggestTable(e.bug.short, tables) : '', tag: e.tag }))
       .sort((a, b) => Number(b.counted) - Number(a.counted) || (a.severity ?? 9) - (b.severity ?? 9) || b.created.localeCompare(a.created));
-    const escapes = list.filter(e => e.counted), n = (src: Source) => escapes.filter(e => e.source === src).length;
+    const escapes = list.filter(e => e.counted), own = list.filter(e => e.source === 'qa'), n = (src: Source) => list.filter(e => e.source === src).length;
     // found before its release: QA's bugs of this version that did not escape it
     const finds = bugs.filter(b => b.version === r.version && autoSource(b) === 'qa' && !escaped.has(b.code));
-    const cust = escapes.filter(e => e.source !== 'qa' && crit(e)), fixed = (f: Fix | '') => cust.filter(e => e.fix === f).length;
-    const all = [...finds, ...escapes];
-    return { version: r.version, gm: r.gm, released, found: all.length, before: finds.length, after: n('qa'), cs: n('cs'), forum: n('forum'), escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
-      // the critical (S1+S2) issues customers reported after the release, by where their fix went
-      crit_customer: cust.length, crit_hotfix: fixed('hotfix'), crit_later: fixed('later'), crit_open: fixed('open'), crit_unsaid: fixed(''),
+    const hard = escapes.filter(crit), fixed = (f: Fix | '') => hard.filter(e => e.fix === f).length;
+    const all = [...finds, ...escapes], days = new Map<string, number>(); for (const e of own) if (e.created) days.set(e.created, (days.get(e.created) ?? 0) + 1);
+    const busy = [...days].sort((a, b) => b[1] - a[1])[0], sum = said[r.version];
+    return { version: r.version, gm: r.gm, released, found: all.length, before: finds.length, qa: own.length, qa_kinds: { explore: own.filter(e => e.kind === 'explore').length, content: own.filter(e => e.kind === 'content').length, other: own.filter(e => e.kind === 'other').length },
+      // the day most of them were filed, when that is most of them: one batch, not a stream of findings
+      qa_batch: busy && busy[1] >= 5 && busy[1] / own.length >= 0.5 ? { day: busy[0], n: busy[1] } : null,
+      summary: sum ? { en: sum.en, zh: sum.zh, by: sum.by, at: sum.at, newer: escapes.filter(e => byUser(e) && !sum.codes.includes(e.code)).length } : null, cs: n('cs'), forum: n('forum'), escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
+      // the critical (S1+S2) ones, by where their fix went
+      crit_hotfix: fixed('hotfix'), crit_later: fixed('later'), crit_open: fixed('open'), crit_unsaid: fixed(''),
       hotfixes: offRoadmap.filter(v => hotfixBase(v, rels) === r.version).sort((a, b) => verKey(a).localeCompare(verKey(b))),
-      dre: released ? pct(finds.length, finds.length + escapes.length) : null, s12_share: pct(all.filter(crit).length, all.length), ai_share: pct(all.filter(b => b.ai).length, all.length),
+      // nothing found before its GM under its number: no share to work out
+      dre: released && finds.length ? pct(finds.length, finds.length + escapes.length) : null, s12_share: pct(all.filter(crit).length, all.length), ai_share: pct(all.filter(b => b.ai).length, all.length),
       d7: window(r.version, 7), d30: window(r.version, 30), escapes: list };
   });
   // the light of each released version: every threshold met, missed, or not yet to be judged

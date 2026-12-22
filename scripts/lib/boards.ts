@@ -101,7 +101,7 @@ function lastActivity(file: string): number {
 export function waiting(feature: string, platform: string, draft?: string) {
   const dir = draft ? join(draftsDir(feature, platform), draft) : tableDir(feature, platform);
   const questions = byFile(join(dir, 'requirements.md'), () => parseQuestions(readFileSync(join(dir, 'requirements.md'), 'utf8')).map(q => q.id)) ?? [];
-  const answers = readAnswers(feature);
+  const answers = readAnswers(feature, platform);
   const allNotes: any[] = byFile(join(tableDir(feature, platform), 'new-case-notes.json'), () => json(join(tableDir(feature, platform), 'new-case-notes.json'))?.notes ?? []) ?? [];
   const notes = allNotes.filter(n => n.status === 'open').length;
   // a question nobody answered and no filed eBug carries is still to be determined; one an eBug carries is filed

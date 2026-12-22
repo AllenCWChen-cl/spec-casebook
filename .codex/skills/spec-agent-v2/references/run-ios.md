@@ -110,8 +110,37 @@ Delete files in sandbox, Reset user default or Trigger Crash, and never capture 
   `build` (installed version and build), `reinstall <version> <build>` (from TestFlight › Previous Builds, verified;
   `--check-only` just confirms TestFlight still offers it), `first-launch` (build notes, tracking → Ask App Not to
   Track, GDPR Get Started, photo access, IAP close, notifications, until the Launcher), `server` (Launcher backend
-  label), `credits`, `claim-daily`, `topup --confirm` (sandbox 2000 pack; taps Purchase only when Apple's sheet says
-  「You will not be charged」, needs the user's go-ahead for the run, stops at a password prompt for the user — never
-  type a password), `devserver` (⋯ debug page: Write Log ON, 「Use developer server:」 ON, 「Server Changed」 › OK,
+  label), `credits`, `claim-daily`, `topup --need auto --confirm` (*Credits before a run*, below), `devserver` (⋯ debug page: Write Log ON, 「Use developer server:」 ON, 「Server Changed」 › OK,
   relaunch, Launcher label check), `fresh` (above). A run's first step is `build` and `reinstall … --check-only` to
   record whether a newer build exists; which build to test is the user's call.
+
+## Credits before a run on iOS
+
+`node scripts/app-setup.ts <run dir> topup --need auto --confirm` is the whole check (`run.md` › *Before a run* ›
+*Credits*): it reads the balance, works out what the open rows need, buys as many sandbox packs of 2000 as that takes
+(none when the balance covers it; the app is relaunched before each purchase), reads the balance back and records the
+check. `--need <N>` sets the figure by hand, `--segment <id>` limits it to one segment, `topup --confirm` alone buys one
+pack. It taps Purchase only on an Apple sheet that says 「You will not be charged」.
+
+**Apple asks for the account's password.** The command prints `WAITING`, waits for the user to answer on the phone
+(`--wait <minutes>`, 10 by default) and goes on by itself; run it in the background and tell the user at once. Exit 3:
+nobody answered; the prompt is still there, so ask the user and run the command again. Never type a password, keep one
+in a file or script one. This is why the packs for the whole run are bought before it starts, while the user is there. After any
+other error, run `credits` and read the balance before buying again: the purchase may have gone through.
+
+## Prompts that need a person, and how to end them
+
+Three different prompts stop an unattended run (user, 2026-12-22). Each has its own fix, made once by the phone's
+owner; the agent never types a passcode or password and never changes these settings itself.
+- **Trust in Settings › General › VPN & Device Management.** It comes with WDA signed by a free Apple team: its
+  profile lasts 7 days, and a revoked certificate or the loss of that developer's last app drops the trust. Fix: build
+  WDA under a paid Apple Developer Program team that has the phone registered (profiles last about a year), then point
+  `SPEC_AGENT_V2_WDA_DERIVED` and `SPEC_AGENT_V2_WDA_BUNDLE` at that build. Until then: the trust anchor, and a rebuild
+  before the profile expires (step 1).
+- **The phone's passcode when a session starts** (UI automation; seen here as 「Timed out while enabling automation
+  mode」). Appium's documented way round it is a phone with no passcode: for a dedicated test phone only, and the
+  owner's decision.
+- **The Apple Account password on a purchase sheet.** No setting is known to end it for beta builds. One answer has
+  covered the packs bought straight after it, so buy ahead while the user is there (`topup --need <N> --confirm`, a
+  figure that covers several runs), or have the product's team add
+  credits on the test server.

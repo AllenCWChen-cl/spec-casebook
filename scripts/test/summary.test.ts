@@ -2,7 +2,10 @@
 // page lists as changed since.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { changesSince, checkSteps, fingerprint, stepKey, type Facts, type TableFacts } from '../lib/summary.ts';
+import { atResultsOwner, changesSince, checkSteps, fingerprint, ownersOf, qaOwner, stepKey, type Facts, type TableFacts } from '../lib/summary.ts';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { LIBRARY } from '../lib/library.ts';
 import { sameItem } from '../lib/skipped.ts';
 
 const table = (over: Partial<TableFacts> = {}): TableFacts => ({ feature: 'x/one', title: 'One', cases: 10, ran: 4, pass: 3, fail: 1, blocked: 0, not_run: 6, last_run: '2026-12-01', tested_on: '1.2.0', running: false,
@@ -84,4 +87,12 @@ test('a skip mark follows its item by title, also once the sheet lengthens it', 
   assert.ok(sameItem('Ultra Subscription Plan', 'Ultra Subscription Plan (Also support 雲控)'));
   assert.ok(!sameItem('Ultra Subscription Plan [Portrait]', 'Ultra Subscription Plan [Landscape]'));
   assert.ok(!sameItem('Fix', 'Fix GettyImage issue'));
+});
+
+test('who takes a step is read per platform and per field, whatever was read first (2026-12-22)', () => {
+  // the look-ups share one kept read per file: the first caller's answer must not become the next one's
+  for (const p of ['pdr', 'phd']) { const j = JSON.parse(readFileSync(join(LIBRARY, p, 'product.json'), 'utf8'));
+    for (const pl of ['android', 'ios']) assert.deepEqual([atResultsOwner(p, pl), qaOwner(p, pl)], [j.at?.results_owner?.[pl] ?? '', j.qa_owner?.[pl] ?? '']); }
+  const f = JSON.parse(readFileSync(join(LIBRARY, 'pdr/reel-creator/feature.json'), 'utf8')).owners;
+  assert.deepEqual(ownersOf('pdr/reel-creator', 'android'), f.android); assert.notDeepEqual(ownersOf('pdr/reel-creator', 'ios'), f.android);
 });

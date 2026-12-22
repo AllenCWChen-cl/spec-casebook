@@ -129,7 +129,9 @@ Several products or platforms due at once: one subagent per product, each replyi
     a step about a table: its `owners` in the facts (who tests that table on this platform: the people who filed its
     eBugs, or the names given by hand; an `Agent` step carries them too, as the people who start the session). For PM, RD and Design: the person the files name (the spec set,
     the question, the eBug's assignee). Never guess a name: when the files name nobody, write the team (「PM」, 「RD」)
-    and say in your reply which tables have no owner. A table gets one by itself once eBugs are filed from it, and a
+    and say in your reply which tables have no owner. **A QA or Agent step no table's owner covers (2026-12-22)** goes
+    to `qa_owner` in the facts, the person the product names for this platform (`product.json` › `qa_owner`); `save`
+    then refuses 「QA」. With no `qa_owner` it stays 「QA」. **Names from Jira:** see below. A table gets one by itself once eBugs are filed from it, and a
     run asks for the name before it starts (`run.md` › *Before a run*); the user can also name one any time
     (`node scripts/summary.ts <product> <platform> owner <feature> "<Name>, <Name>"`).
     **An AT step about the code's run results (2026-12-17)** is owned by `at.results_owner` in the facts, the person
@@ -160,6 +162,11 @@ Several products or platforms due at once: one subagent per product, each replyi
   checklist steps with no code yet; tables in `candidates` that can be converted; tables whose results are not linked
   or not read; the product's own suite when a folder fails heavily. A product with nothing on the AT side says so in
   the headline and lists the conversions that can start.
+- **Names from Jira (2026-12-22).** Where `product.json` › `jira` › `<platform>` gives a project and Jira can be read,
+  look the item up before writing 「PM」 or 「RD」: a ticket's title is close to the roadmap item's, its parent is the
+  version. The reporter is normally the PM (check it is not an RD who filed it for the team); the assignee is whoever
+  holds the current stage, so RD while it is being built and QA while it is being tested. Use a name only when the
+  ticket is clearly the same item. Reading only: never edit or comment on a ticket.
 - Setup the agent does itself during a run is never a step (2026-12-08): restoring the tier or subscription the
   rows need, buying credits, phone settings, signing in with the phone's own account, when the product's profile lets
   the run do it. It belongs inside the run's own step (「Re-run the 39 blocked cases …」), and at most its `why` says the
@@ -174,7 +181,7 @@ Several products or platforms due at once: one subagent per product, each replyi
 - **Everyone can follow it (2026-12-16).** The reader may be a PM, an RD or a manager who never saw the run. In
   `headline`, `do` and `why`: no phone nicknames or model codes (「A55」, 「A53」: say 「the second test phone」 or leave
   the phone out when it does not change the step), no round or batch names (「R2」, 「r6」), no shorthand of the
-  session (a model, a branch, a draft's file name), no list of eBug codes in `do` (say what the bug is; `why` may
+  session (a model, a branch, a draft's file name), no code of an AT folder or test file (say what it tests, 「the portrait retouching tests」; `save` refuses a folder code), no list of eBug codes in `do` (say what the bug is; `why` may
   name one or two codes), and no abbreviation beyond eBug, AT, GM, MUI, PM, RD, QA. One action per step, in about 25
   words; `why` says in plain words what happens to the GM when it waits. The headline says how many things block the
   GM, the biggest one, and who has it.

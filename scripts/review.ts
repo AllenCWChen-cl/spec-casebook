@@ -25,9 +25,11 @@ import { renderPage } from './lib/render.ts';
 import { readZhCopy } from './lib/zh.ts';
 import { exportTable } from './lib/exporter.ts';
 import { writeFeatureIndex } from './lib/feature-index.ts';
+import { autoLink } from './lib/roadmap-links.ts';
 import { kickPush } from './lib/hub.ts';
-import { parseQuestions, readAnswers, readQuestionsZh, readSettled, saveAnswers } from './lib/questions.ts';
+import { isPmQuestion, parseQuestions, readAnswers, readQuestionsZh, readSettled, saveAnswers } from './lib/questions.ts';
 import { isLocal } from './lib/local.ts';
+import { pmStatus } from './lib/pm-questions.ts';
 import { filedQuestions } from './lib/boards.ts';
 
 const [feature, platform] = process.argv.slice(2);
@@ -81,7 +83,8 @@ const pageData = (local: boolean) => ({
   based_on_version: manifest?.version ?? null, version: manifest?.version ?? null, approved_at: manifest?.approved_at ?? null,
   saved_from_draft: !!draftArg && manifest?.draft === draftId,
   spec_files: spec.spec_files, rows, previous: draftArg ? previous : {}, requirements, update_plan: plan, zh,
-  questions: parseQuestions(requirements), answers: readAnswers(feature), questions_zh: qzh, question_bugs: filedQuestions(feature, platform), question_settled: draftDir ? {} : readSettled(table),
+  questions: parseQuestions(requirements).map(q => isPmQuestion(q) ? { ...q, kc: pmStatus(table, q) } : q),
+  answers: readAnswers(feature, platform), questions_zh: qzh, question_bugs: filedQuestions(feature, platform), question_settled: draftDir ? {} : readSettled(table),
 });
 const page = (local: boolean) => renderPage(pageData(local));
 
@@ -133,6 +136,8 @@ async function save(body: { rows: Record<string, string>[]; decisions: unknown[]
   }
   const out = await exportTable(feature, platform);
   writeFeatureIndex(feature);
+  // the Dashboard places the table by its roadmap entry: written here when it has none (a failure never loses a Save)
+  try { const l = autoLink(feature, platform); if (l) console.log(`Linked to the roadmap: ${l.version} 「${l.items.join('」, 「')}」`); } catch (e) { console.error(`Roadmap link not written: ${(e as Error).message}`); }
   return { ...out, version, src: srcNow(), cases: clean.length, csv: join(table, 'cases.csv'), notes: notes.length, notes_file: notes.length ? notesFile : '' };
 }
 

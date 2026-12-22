@@ -19,7 +19,8 @@ import { filedQuestions } from './boards.ts';
 import { CODEX_LEDGER, MODEL_WEIGHTS, codexMessagesForRun, readLedger, runUsage } from './codex-usage.ts';
 import { readRecords } from './csv.ts';
 import { LIBRARY, PLATFORMS, ROOT, runPlanFile } from './library.ts';
-import { parseQuestions, readAnswers, readSettled } from './questions.ts';
+import { isPmQuestion, parseQuestions, readAnswers, readSettled, type Answer } from './questions.ts';
+import { pmStatus } from './pm-questions.ts';
 import { flowCases } from './replay.ts';
 import { hm, runTime, type RunTime } from './run-ledger.ts';
 import { logPulls } from './runs-storage.ts';
@@ -35,7 +36,7 @@ export const WRAPUP_STEPS: { id: string; what: string; since?: string }[] = [
   { id: 'ebug-drafts', what: 'eBug drafts with the reconciliation of every failed case and observation (ebugs.md step 1)' },
   { id: 'ebug-dedupe', what: 'the whole-pool dedupe, every candidate read (ebugs.md step 3)' },
   { id: 'ebug-review-page', what: 'the eBug review page built and looked at, 600 px wide (ebugs.md step 4)' },
-  { id: 'questions', what: 'every Open question settled in question-status.json (ebugs.md step 1)' },
+  { id: 'questions', what: 'device questions settled and PM questions tracked separately for Knowledge Center (ebugs.md step 1)' },
   { id: 'coverage', what: 'the coverage page built, its counts in the report (run.md › Tap log and coverage proof)' },
   { id: 'knowledge', what: 'the knowledge inbox and the observations processed (run.md › Knowledge during a run)' },
   { id: 'usage', what: 'time and AI usage read and written in the report (run.md › Time and token summary)' },
@@ -236,11 +237,16 @@ export function setWrapup(runDir: string, step: string, state: string, note: str
 
 /** The Open questions of a table with their outcome: requirements.md and question-status.json together. */
 export function questionList(table: string, feature: string, platform: string): Question[] {
-  const settled = readSettled(table), asked = parseQuestions(read(join(table, 'requirements.md'))).map(q => q.id);
-  let filed: Record<string, string[]> = {}, answers: Record<string, unknown> = {};
-  if (feature) { try { filed = filedQuestions(feature, platform); } catch {} try { answers = readAnswers(feature); } catch {} }
+  const settled = readSettled(table), qs = parseQuestions(read(join(table, 'requirements.md'))), asked = qs.map(q => q.id);
+  let filed: Record<string, string[]> = {}, answers: Record<string, Answer> = {};
+  if (feature) { try { filed = filedQuestions(feature, platform); } catch {} try { answers = readAnswers(feature, platform); } catch {} }
   return [...new Set([...asked, ...Object.keys(settled)])].filter(id => /^Q-\d+$/.test(id)).sort((a, b) => qn(a) - qn(b)).map(id => {
     const s = settled[id], codes = [...new Set([...(s?.codes ?? []), ...(!s || s.state === 'filed' ? filed[id] ?? [] : [])])];
+    const q = qs.find(item => item.id === id);
+    if (q && isPmQuestion(q)) {
+      const { state, reference } = pmStatus(table, q, answers[id], s, filed[id]);
+      return { id, state, codes, by: state.startsWith('pm-') ? reference : state === 'answered' ? 'question-answers.json' : s?.by ?? '' };
+    }
     return { id, state: s?.state ?? (filed[id]?.length ? 'filed' : answers[id] ? 'answered' : 'open'), codes, by: s?.by ?? (answers[id] && !s ? 'question-answers.json' : '') };
   });
 }

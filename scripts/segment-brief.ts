@@ -11,6 +11,7 @@
 // with `node scripts/run-compare.ts <run before> <run after> --segments <name>`.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, relative } from 'node:path';
+import { creditWarning } from './lib/credits.ts';
 import { ROOT, arg } from './lib/library.ts';
 import { buildBrief } from './lib/segment-brief.ts';
 
@@ -28,5 +29,6 @@ try {
     console.log(`brief ${relative(ROOT, b.file)} · segment ${b.segment}: ${b.rows} rows, ${b.open} to run · ${b.text.length} characters, about ${k(b.text.length)} tokens`);
     console.log(`  ${b.parts.map(p => `${p.name} ${k(p.chars)}`).join(' · ')}`);
     console.log(`  knowledge: ${b.knowledge.full} entries in full, ${b.knowledge.titles} by title`);
+    const credits = creditWarning(runDir); if (credits) console.log(`  ${credits}`);
   }
 } catch (e) { console.error((e as Error).message); process.exit(1); }
