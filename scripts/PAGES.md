@@ -500,8 +500,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   **The server starts again by itself (user, 2026-12-18).** A running server holds `pages.ts` and every lib file it
   imports in memory (32 files; `importClosure`), so a change to any of them needs a new process: the first process of
   a start only keeps the server running (`lib/supervise.ts`), the server ends with code 75 once no Save, other
-  change, roadmap or eCL read or pull is under way (2 minutes at most), and the next one takes over the same port,
-  `--lan` passcode and handed-over run plans, so open pages find it again within seconds and nobody signs in again.
+  change, roadmap or eCL read or pull is under way (2 minutes at most), and the next one takes over the same port and
+  handed-over run plans, so open pages find it again within seconds and nobody signs in again.
   New code that does not start is said once and tried again (after 3 s, then every 30 s). Only a change to
   `lib/supervise.ts` needs Ctrl+C and a new start; `SPEC_AGENT_V2_SUPERVISED=0` runs one plain process as before.
   **The Dashboard updates by itself (user, 2026-12-18).** It listens to the server's stamps like the table pages
@@ -548,8 +548,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
 - **One pages server, only what is open (user, 2026-11-06).** `node scripts/pages.ts [--lan]` opens a navigation page
   for every table; a page's process starts on its first visit and stops when idle, and what the pages leave on disk
   is cleared (`scripts/pages.ts` header, `lib/housekeeping.ts`). A second start reuses the running server.
-- **`--lan` passcode (user, 2026-11-06).** Other computers enter a passcode, made at each start and printed for copying,
-  or set with `--passcode`; this computer needs none (`lib/passcode.ts`).
+- **`--lan` passcode, optional (user, 2026-11-06; no passcode by default 2026-12-22).** Shared pages ask other
+  computers for nothing unless a passcode is set: `--passcode <code>`, or on the hub `hub.ts on --passcode <code>`
+  (`--no-passcode` drops it). This computer never needs one (`lib/passcode.ts`).
 - **The hub (user, 2026-12-11).** One computer holds every computer's files and hosts the pages, so its Dashboard is
   the complete one. **Files travel by rsync over SSH, never by git** (user, the same day: "it shouldn't be using git
   to sync"; expected on the hub: logs, key images, cases, results, design boards): `node scripts/hub.ts push` sends a
@@ -558,9 +559,9 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   `hub.ts` lists. **The hub's folder** (`hub.json` › `folder`, `~/spec-agent-v2-hub`) is its own clone, not a working
   checkout: sparse, with `library/` and `at/` outside git's hands, so git only keeps the code on `origin/main`
   (`lib/hub.ts` › `pullOnce`, fast-forward only, every 5 minutes from the server) and never meets the synced files.
-  **A computer marks itself** (`hub.ts on`: its own `settings.json`, one kept passcode; nothing in git can make a
+  **A computer marks itself** (`hub.ts on`: its own `settings.json`, a passcode only if its owner chose one; nothing in git can make a
   hub); **where the hub is, is committed** (`hub.json`: address, SSH account, folder; never a passcode or key).
-  `hub.ts serve` runs `pages.ts --hub` from the folder: `--lan` with the kept passcode on the address's port, and
+  `hub.ts serve` runs `pages.ts --hub` from the folder: `--lan` (with that passcode, if any) on the address's port, and
   every Save is refused there (the hub shows, working computers save and push). A plain `pages.ts` on the same
   computer stays that checkout's own server on the next port.
   **One start for both, and while a run is going (user, 2026-12-17).** `node scripts/pages.ts --hub` from a working

@@ -23,7 +23,7 @@
 // Coverage and Design redraw in place (keeping filters, open items and scroll); Cases does too while nothing on it is
 // unsaved (2026-12-21) and offers the Reload button otherwise (unsaved review edits are never lost). A change to this file or a lib file it imports starts this server again by
 // itself (user, 2026-12-18; lib/supervise.ts): the first process only keeps the server running, the server ends with
-// RESTART once no save or read is under way, and the next one takes over its port, passcode and run plans, so open
+// RESTART once no save or read is under way, and the next one takes over its port and run plans, so open
 // pages find it again within seconds and nobody signs in again. Only lib/supervise.ts itself needs Ctrl+C and a new start.
 // The Dashboard updates by itself too (user, 2026-12-18): it listens to the same stamps, asks /boards.json?v=<its
 // version> (nothing comes back while the list is the same) and redraws in place, the row being read staying where it
@@ -31,7 +31,7 @@
 // Shared look: scripts/page-shared.css.tpl and page-shared.js.tpl (palette, Taipei times, the usage strip).
 // Each page runs as its own server (review.ts, plan-page.ts --serve, results-page.ts --serve, coverage-page.ts --serve) on a loopback port,
 // and this one forwards to it, adding the tab bar. --lan binds this server to 0.0.0.0, the children stay on 127.0.0.1;
-// other computers enter the passcode first (lib/passcode.ts: printed at start, or --passcode). Review Save is only
+// other computers enter a passcode first only when one is set (--passcode <code>; lib/passcode.ts). Review Save is only
 // accepted from this computer.
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -61,7 +61,7 @@ import { markHotfixes, qualityStore, qualityView, refreshQuality, setTag } from 
 import { csPlatforms, csStatus, csView, refreshSuggestions, setCorrection } from './lib/cs.ts';
 import { markChecked, roadmapChecked, roadmapConfig, updateRoadmap } from './lib/roadmap.ts';
 import { autoLinkAll } from './lib/roadmap-links.ts';
-import { COOKIE, attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
+import { COOKIE, attempts, hasSession, passcodeMatches, safeNext, sessionOf } from './lib/passcode.ts';
 import { THEME_JS, withShared } from './lib/page-shared.ts';
 import { rulesData } from './lib/rules.ts';
 import { SEAT } from './lib/settings.ts';
@@ -70,7 +70,7 @@ import { RESTART, SUPERVISED, carried, handOver, importClosure, standalone, supe
 
 const MAX_LIVE = 12;
 // The hub (user, 2026-12-11; lib/hub.ts): `--hub`, on the computer that marked itself with `hub.ts on` and from the
-// hub's own folder (`hub.ts serve` starts it so), shares on the network with the kept passcode, takes the port of the
+// hub's own folder (`hub.ts serve` starts it so), shares on the network (with the hub's passcode when one is set), takes the port of the
 // committed address, follows origin/main by itself and saves nothing: it shows the files every computer sent.
 // A plain start on the same computer stays that checkout's own server, on the next port.
 // One start for both (user, 2026-12-17): `--hub` from a working checkout, or any start on a hub marked `--with-pages`,
@@ -96,7 +96,7 @@ const plans = new Map<string, { md?: string; draft?: string }>();
 const planOf = (r: Ref) => { const auto = newestPlan(r.feature, r.platform), o = plans.get(`${r.feature}|${r.platform}`); return { md: o?.md ?? auto.md, draft: o?.draft ?? auto.draft }; };
 if (cliFeature && (arg('plan') || arg('plan-draft'))) plans.set(`${cliFeature}|${cliPlatform}`, { md: arg('plan'), draft: arg('plan-draft') });
 // what the server before this one handed over when it ended for new code (lib/supervise.ts): a plan handed to it later wins
-type Carry = { port: number; passcode: string | null; plans: [string, { md?: string; draft?: string }][] };
+type Carry = { port: number; plans: [string, { md?: string; draft?: string }][] };
 const carry = carried<Carry>();
 for (const [k, v] of carry.plans ?? []) plans.set(k, v);
 const cli: Ref | null = cliFeature ? { feature: cliFeature, platform: cliPlatform, draft: arg('draft') } : null;
@@ -206,7 +206,8 @@ if (!arg('port') && !carry.port) {
   if (want !== port) { if (await hubAt(want)) console.log(`Hub: port ${want} of the committed address is taken by another program; listening on ${port} instead, so ${hubAddress()} will not reach these pages.`); else port = want; }
 }
 if (arg('passcode') && !lan) console.log('--passcode only applies with --lan: this server is for this computer alone.');
-const passcode = lan ? arg('passcode') ?? carry.passcode ?? (hubMode.on ? hubMode.passcode : undefined) ?? makePasscode() : null, session = passcode ? sessionOf(passcode) : '', tries = attempts();
+// No passcode unless one is chosen (user, 2026-12-22): --passcode <code>, or on the hub `hub.ts on --passcode <code>`.
+const passcode = lan ? arg('passcode') ?? (hubMode.on ? hubMode.passcode : undefined) ?? null : null, session = passcode ? sessionOf(passcode) : '', tries = attempts();
 const clean = () => { const { files, bytes } = housekeeping(); if (files) console.log(`Cleared ${files} old page files (${Math.round(bytes / 1e6)} MB).`); };
 clean(); setInterval(clean, 24 * 3_600_000).unref();
 // The Kanban roadmap is read again by itself (user, 2026-12-02): every product with product.json › roadmap, when its
@@ -816,7 +817,7 @@ const html200 = (res: import('node:http').ServerResponse, status: number) => res
 const notFound = (req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse, what: string) => sendText(req, res, 404, { 'content-type': 'text/html; charset=utf-8' },
   `<!doctype html><meta charset="utf-8"><title>Not found</title><body style="font:var(--fs-md, 15px) system-ui;padding:24px"><p>${esc(what)}</p><p><a href="/">All features</a></p></body>`);
 const BOARD = new RegExp(`^/([a-z0-9-]+/[a-z0-9-]+)/(${PLATFORM_RE})(?:/draft/([\\w.-]+))?(?:/([a-z]+)(/.*)?|/)?$`);
-// Other computers sign in with the passcode; everything but the sign-in itself waits behind it. Local requests skip it.
+// When a passcode is set, other computers sign in with it; everything but the sign-in itself waits behind it. Local requests skip it.
 async function signIn(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const who = String(req.socket.remoteAddress);
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 2048) break; }
@@ -832,7 +833,7 @@ const server = createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') { writes++; res.once('close', () => writes--); }   // restart waits for these
   handle(req, res).catch(e => failed(res, e));
 });
-const hand = () => handOver({ port, passcode, plans: [...plans] } satisfies Carry);
+const hand = () => handOver({ port, plans: [...plans] } satisfies Carry);
 async function handle(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const url = req.url ?? '/';
   if (passcode && !isLocal(req.socket.remoteAddress)) {
@@ -999,8 +1000,9 @@ server.on('listening', () => {
   if (!lan) return;
   for (const l of lanLines(port)) console.log(l);
   if (hubMode.on) console.log(`  Hub: this computer hosts the pages for everyone${hubAddress() ? ` at ${hubAddress()}` : ''}${isOwnAddress(hubAddress()) && hubPort() === port ? '' : '   (hub.json does not name this address: node scripts/hub.ts)'}; it follows origin/main every 5 minutes.`);
-  console.log(`  Passcode for other computers: ${passcode}${arg('passcode') ? '' : hubMode.on ? '   (kept with this computer\'s hub setting)' : '   (new at each start; --passcode <code> keeps one)'}`);
-  console.log('  This computer needs no passcode. The pages travel unencrypted on the network. Review Save is accepted from this computer only.');
+  console.log(passcode ? `  Passcode for other computers: ${passcode}${arg('passcode') ? '' : '   (kept with this computer\'s hub setting)'}. This computer needs none.`
+    : `  No passcode: anyone on the network with the address can open the pages (${hubMode.on ? 'node scripts/hub.ts on --passcode <code>' : '--passcode <code>'} asks for one).`);
+  console.log('  The pages travel unencrypted on the network. Review Save is accepted from this computer only.');
 });
 server.listen(port, host);
 // the hub's own pages beside this checkout's (withHub above), for a server with no supervisor (SPEC_AGENT_V2_SUPERVISED=0;

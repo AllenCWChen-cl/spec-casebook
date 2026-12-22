@@ -132,7 +132,7 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   one's postponed with their eBug lists; bugs new in the current version in no figure; a point a week, each keeping
   its lists (`scripts/known-bugs.ts`, `product.json` › `ecl_projects`, `ecl_report`). Both stay on the pages computer, never in git (`scripts/PAGES.md`).
 - **The pages server restarts itself (2026-12-18).** A change to `pages.ts` or any lib file it imports starts the
-  server again by itself on the same address, passcode kept, after any Save or read under way; nobody is told to quit
+  server again by itself on the same address, after any Save or read under way; nobody is told to quit
   and start it, on a working computer or the hub (`scripts/PAGES.md` › *Live pages*, `lib/supervise.ts`).
 - **The Dashboard updates by itself (2026-12-18).** It redraws in place when its data changes (library, `at/`, the
   readings kept on the pages computer), with no reload and no run needed, and never moves the row being read or

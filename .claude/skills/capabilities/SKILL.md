@@ -234,7 +234,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   address. One server is enough: a second start prints the running one's address and ends. The agent opens pages
   for you in the browser pane from this server, never as a file.
 - **The hub**: one computer holds everyone's files and hosts the pages. `node scripts/hub.ts` shows it (from
-  `hub.json`) and whether it answers; open its address and enter the passcode its owner gives you. `node
+  `hub.json`) and whether it answers; open its address (it asks for a passcode only if its owner set one). `node
   scripts/hub.ts push [<product>/<feature>]` sends this computer's cases, results, screenshots, logs and design
   files there with rsync over SSH, signed in with the repo's own key (`hub-key/`): nothing is set up or typed first. It also happens by itself:
   the small files and small copies of the screenshots after each recorded case and, while `pages.ts` is open, every
@@ -242,7 +242,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   wrap-up. To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
   --hub` (this checkout's pages and the hub's in one start) or `node scripts/hub.ts serve`; `hub.ts autostart on`
   starts it at login. `node scripts/capabilities.ts hub` says whether this computer is ready for it. Stays yours:
-  which computer is the hub, turning on Remote Login, starting it, the passcode, and who gets a personal key.
+  which computer is the hub, turning on Remote Login, starting it, an optional passcode, and who gets a personal key.
 - **The hub's two keys**: the **repo key** (`hub-key/`, committed) is what every push signs in with; it needs no
   set-up on a sending computer and can only send files into the hub folder's data. A **personal key** (a computer's
   own `~/.ssh` key, added with `ssh-copy-id <the account hub.json names>` and the hub account's password, or by the
@@ -252,8 +252,8 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   <minutes>`); a change to a script or to the library reaches open pages without a restart, and when the
   server's own code changes (`pages.ts` or a lib file it imports) it starts again by itself on the same address, with
   nobody signed out (only a change to `lib/supervise.ts` needs Ctrl+C and a new start). A second server for a test goes on its own port (`--port <n>`).
-- **Share on the network**: `--lan` lets other computers open it after a passcode (printed at start; `--passcode
-  <code>` keeps people signed in when the server is stopped and started by hand). Pages are not encrypted. Saving a review, marking AT and changing
+- **Share on the network**: `--lan` lets other computers on the network open it; it asks them for a passcode only
+  when started with `--passcode <code>`. Pages are not encrypted. Saving a review, marking AT and changing
   Settings work only on the computer running the server.
 - **Stop**: Ctrl+C in its terminal. The agent stops a server it started for a table once you say you saved, and
   never stops one you started or another feature's without being asked.

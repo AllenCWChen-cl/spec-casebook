@@ -33,16 +33,21 @@ test('hub.json holds the address and nothing private', () => {
   assert.equal(isOwnAddress(ownAddress()), true); assert.equal(isOwnAddress('http://some-other-mac.local:4386/'), false);
 });
 
-test('a computer is the hub only by its own setting, and keeps one passcode', () => {
+test('a computer is the hub only by its own setting, with no passcode unless one is chosen', () => {
   assert.equal(isHub(), false);
   mkdirSync(dirname(process.env.SPEC_AGENT_V2_SETTINGS!), { recursive: true });
   writeFileSync(process.env.SPEC_AGENT_V2_SETTINGS!, JSON.stringify({ seats: [{ at: '2026-11-17T00:00:00Z', seat: 6.25 }] }));
-  const a = setHub(true); assert.equal(isHub(), true); assert.match(a.passcode!, /^[a-z0-9]{4}-[a-z0-9]{4}$/);
-  assert.equal(setHub(true).passcode, a.passcode);                       // marked again: the same passcode and date
-  assert.equal(setHub(true).since, a.since);
-  setHub(false); assert.equal(isHub(), false);
-  assert.equal(setHub(true).passcode, a.passcode);                       // off and on again: other computers stay signed in
+  const a = setHub(true); assert.equal(isHub(), true); assert.equal(a.passcode, undefined);   // none by default
+  assert.equal(setHub(true).since, a.since);                             // marked again: the same date
   assert.equal(setHub(true, 'team-pass').passcode, 'team-pass');
+  assert.equal(setHub(true).passcode, 'team-pass');                      // a chosen one is kept
+  setHub(false); assert.equal(isHub(), false);
+  assert.equal(setHub(true).passcode, 'team-pass');                      // off and on again: other computers stay signed in
+  assert.equal(setHub(true, null).passcode, undefined); assert.equal(hubSetting().passcode, undefined);   // --no-passcode drops it
+  // one the code made by itself before 2026-12-22 (no passcodeChosen) is not read
+  const f = process.env.SPEC_AGENT_V2_SETTINGS!, all = JSON.parse(readFileSync(f, 'utf8'));
+  writeFileSync(f, JSON.stringify({ ...all, hub: { ...all.hub, passcode: 'abcd-efgh' } }));
+  assert.equal(hubSetting().passcode, undefined); assert.equal(hubSetting().on, true);
   assert.equal(JSON.parse(readFileSync(process.env.SPEC_AGENT_V2_SETTINGS!, 'utf8')).seats.length, 1);   // other settings kept
   assert.equal(hubSetting().on, true);
 });

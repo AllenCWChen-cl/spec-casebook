@@ -1,7 +1,7 @@
 // Keeps a pages server running across changes to its own code (user, 2026-12-18: no quitting and starting again).
 // A server holds its script and every lib file it imports in memory, so new code only takes effect in a new process:
 // the server ends with RESTART when one of those files changed (`importClosure` says which), and the supervisor that
-// started it starts it again a second later with what the old one handed over (its port, passcode and run plans:
+// started it starts it again a second later with what the old one handed over (its port and run plans:
 // `carry`, sent over the IPC channel, given to the next start in SPEC_AGENT_V2_CARRY). Any other end is final and
 // becomes the supervisor's own exit code, except that a server which had been up and then fails (new code that does
 // not start, a crash) is tried again every RETRY_MS, saying so once, after `onFail` (the hub pulls there, so a fix

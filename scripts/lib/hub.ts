@@ -2,7 +2,7 @@
 //   - Which computer is the hub is that computer's own setting (settings.json › hub, outside the repo): it marks
 //     itself with `node scripts/hub.ts on`, and nothing in git can make a computer a hub.
 //   - Where the hub is, is committed: hub.json at the repo root holds only its address, so every checkout knows it
-//     after a pull. The passcode is never in git; it is kept with the hub's setting and entered once per computer.
+//     after a pull. Its pages ask for no passcode unless the hub's owner chose one (user, 2026-12-22); a chosen one is never in git.
 //   - Sending files asks a pushing computer for nothing (user, 2026-12-18: no password, no passcode, no file to hand
 //     over). One SSH key is committed, hub-key/: every checkout has it after a pull and `hub.ts push` signs in with
 //     it. On the hub it is installed limited to scripts/hub-gate.ts, so it only lets rsync write into the hub
@@ -18,11 +18,10 @@
 //   - The hub keeps them in its own folder (hub.json › folder, under the hub account's home), never in a working
 //     checkout: a clone of this repo whose library/ and at/ git leaves alone (sparse checkout), so git only keeps the
 //     hub's code on origin/main (pullOnce below) and rsync owns the data. The hub's pages server runs from that
-//     folder (`hub.ts serve`): network sharing with the kept passcode, on the address's port, and it saves nothing.
+//     folder (`hub.ts serve`): network sharing (with the hub's passcode when one is chosen), on the address's port, and it saves nothing.
 // SPEC_AGENT_V2_HUB_FILE overrides hub.json's path (tests); the setting follows SPEC_AGENT_V2_SETTINGS.
 import { STATE_HOME } from './legacy-names.ts';
 import { ROOT } from './library.ts';
-import { makePasscode } from './passcode.ts';
 import { settingsFile } from './settings.ts';
 import { importClosure } from './supervise.ts';
 import { execFileSync, spawn } from 'node:child_process';
@@ -87,19 +86,20 @@ export type HubSetting = { on: boolean; passcode?: string; since?: string; withP
 /** This computer's own hub setting. */
 export function hubSetting(): HubSetting {
   const h = json(settingsFile())?.hub;
-  return h && typeof h === 'object' ? { on: h.on === true, passcode: typeof h.passcode === 'string' ? h.passcode : undefined, since: h.since, ...(h.withPages === true ? { withPages: true } : {}) } : { on: false };
+  return h && typeof h === 'object' ? { on: h.on === true, passcode: h.passcodeChosen === true && typeof h.passcode === 'string' ? h.passcode : undefined, since: h.since, ...(h.withPages === true ? { withPages: true } : {}) } : { on: false };
 }
 export const isHub = () => hubSetting().on;
 
-/** Mark (or unmark) this computer as the hub. The passcode is made once and kept, so it survives restarts. */
-export function setHub(on: boolean, passcode?: string, withPages?: boolean): HubSetting {
-  const f = settingsFile(), all = json(f) ?? {}, was = hubSetting(), pages = withPages ?? was.withPages;
+/** Mark (or unmark) this computer as the hub. No passcode unless one is chosen (user, 2026-12-22): a given one is kept
+ *  until `null` drops it. One made by the code before that date (no `passcodeChosen`) is not read. */
+export function setHub(on: boolean, passcode?: string | null, withPages?: boolean): HubSetting {
+  const f = settingsFile(), all = json(f) ?? {}, was = hubSetting(), pages = withPages ?? was.withPages, code = passcode === null ? undefined : passcode ?? was.passcode;
   const next: HubSetting = on
-    ? { on: true, passcode: passcode ?? was.passcode ?? makePasscode(), since: was.on && was.since ? was.since : new Date().toISOString(), ...(pages ? { withPages: true } : {}) }
-    : { on: false, ...(was.passcode ? { passcode: was.passcode } : {}) };
+    ? { on: true, ...(code ? { passcode: code } : {}), since: was.on && was.since ? was.since : new Date().toISOString(), ...(pages ? { withPages: true } : {}) }
+    : { on: false, ...(code ? { passcode: code } : {}) };
   mkdirSync(dirname(f), { recursive: true });
-  writeFileSync(f, JSON.stringify({ ...all, hub: next }, null, 2) + '\n');
-  try { chmodSync(f, 0o600); } catch {}   // it now holds the passcode
+  writeFileSync(f, JSON.stringify({ ...all, hub: { ...next, ...(next.passcode ? { passcodeChosen: true } : {}) } }, null, 2) + '\n');
+  try { chmodSync(f, 0o600); } catch {}   // it may hold a passcode
   return next;
 }
 

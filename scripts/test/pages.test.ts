@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { listBoards } from '../lib/boards.ts';
 import { housekeeping } from '../lib/housekeeping.ts';
-import { attempts, hasSession, makePasscode, passcodeMatches, safeNext, sessionOf } from '../lib/passcode.ts';
+import { attempts, hasSession, passcodeMatches, safeNext, sessionOf } from '../lib/passcode.ts';
 import { cloneGroup, duplicates, logPulls, removeUnzipped, unpack } from '../lib/runs-storage.ts';
 
 test('housekeeping clears only old page files', () => {
@@ -29,8 +29,8 @@ test('every listed table can be opened', () => {
   }
 });
 
-test('passcode: made codes, sessions, tries and where sign-in may lead', () => {
-  const code = makePasscode();
+test('passcode: sessions, tries and where sign-in may lead', () => {
+  const code = 'abcd-2345';
   assert.match(code, /^[a-z2-9]{4}-[a-z2-9]{4}$/);
   assert.ok(passcodeMatches(` ${code.toUpperCase()} `, code), 'spaces and capitals from copying do not matter');
   assert.ok(!passcodeMatches('wrong', code));

@@ -666,9 +666,9 @@ Every case links across tabs (**cases →**, **progress →**, **results →**, 
 applies everywhere; in 中文 the case text comes from `cases.zh-Hant.csv` and run results stay as recorded. Every
 dropdown opens on hover.
 
-**Sharing on the network.** With `--lan`, other computers enter a passcode once (printed at start, or set it with
-`--passcode <code>` to keep people signed in when you stop and start it; when the server starts again by itself for
-new code, the passcode stays either way). It keeps the network out, but pages aren't encrypted.
+**Sharing on the network.** With `--lan`, anyone on the network with the address can open the pages. To ask other
+computers for a passcode once, start it with `--passcode <code>` (on the hub: `node scripts/hub.ts on --passcode
+<code>`, kept until `--no-passcode`). Pages aren't encrypted either way.
 
 **The hub: one computer that holds everyone's files and hosts the pages.** Each working computer sends its files
 straight to the hub with rsync over SSH, so the hub's Dashboard is the complete one; git is not what carries them.
@@ -716,7 +716,7 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
   `at/` git leaves alone, filled first with that computer's own files. Turn on Remote Login in System Settings. The folder gets its own
   packages (`npm install --omit=dev`, by `on` and at every start of `serve` when one is missing or the lock file
   changed): without them a page that needs one does not start.
-  `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network with one kept passcode,
+  `node scripts/hub.ts serve` starts the hub's pages from that folder: shared on the network (no passcode unless one is set),
   on the address's port, following `origin/main` for its code every 5 minutes. They show and never save: review and
   save on your own computer's pages, then push (To do comments are the exception: typed on the hub, kept there).
   `node scripts/pages.ts --hub` starts this checkout's own pages and the hub's in one go (`hub.ts on --with-pages`:
@@ -736,7 +736,7 @@ kind of work, each product's own rules, and which files each skill reads on ever
 **Knowledge** (every domain-knowledge entry by product, then area or feature, with its status and what is parked in
 the inbox). Filter by product, platform and kind, or search.
 
-**Single-page servers.** Each page can also run alone, without a passcode (anyone on the network with the address can
+**Single-page servers.** Each page can also run alone, never with a passcode (anyone on the network with the address can
 read it), so share through `pages.ts` instead. They take the next free port when busy; stop one with Ctrl+C. Don't
 leave a review server running for a draft already saved: saving again overwrites that version.
 
@@ -996,7 +996,7 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 
 | Script | What it does |
 | --- | --- |
-| `pages.ts [--lan] [--passcode <code>] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
+| `pages.ts [--lan [--passcode <code>]] [--port <n>] [--idle <min>]` | The Dashboard, every table's tabs, Settings and Rules and knowledge on one address |
 | `hub.ts [push [<product>[/<feature>]] \| on \| serve \| key [new] \| off \| address [<url>] \| pull]` | The hub: show it, send this checkout's files to it (rsync over SSH), become it, start its pages |
 | `plan-page.ts`, `results-page.ts`, `coverage-page.ts`, `design-page.ts` | Single pages, built or served alone |
 | `roadmap.ts <product\|all> fetch \| show` | Reads the Kanban roadmap into `releases.json` and each `release.json` |

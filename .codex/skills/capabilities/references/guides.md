@@ -233,7 +233,7 @@ Every capability needs the base set-up first:
     By hand: run that command and open `http://127.0.0.1:4386/`.
   - One table: `node scripts/pages.ts <product>/<feature> <platform>` prints its address; its tabs are Cases,
     Progress, Results, Coverage, Design and AT.
-  - For a colleague on the network: `node scripts/pages.ts --lan` prints a passcode they enter once. Saving a
+  - For a colleague on the network: `node scripts/pages.ts --lan` prints the address they open (add `--passcode <code>` to ask them for one). Saving a
     review, marking AT and changing Settings work only on the computer running the server.
   - Stop: Ctrl+C in its terminal. The agent never stops a server you started.
 
@@ -251,7 +251,7 @@ Every capability needs the base set-up first:
   3. Commit and push `hub.json` (and `hub-key/` if `node scripts/hub.ts key new` just made it).
   4. Start its pages: `node scripts/hub.ts serve`, or `node scripts/pages.ts --hub` for this checkout's pages and
      the hub's in one start. `node scripts/hub.ts autostart on` starts them at login.
-  5. Give the passcode `node scripts/hub.ts` prints to the people who open the hub's pages.
+  5. Give the hub's address to the people who open its pages (to ask them for a passcode: `node scripts/hub.ts on --passcode <code>`, and give them that).
 - **Use**:
   - Send: `node scripts/hub.ts push [<product>[/<feature>]]` (`--dry-run` shows what would go). It also happens by
     itself during a run and while the pages are open.
