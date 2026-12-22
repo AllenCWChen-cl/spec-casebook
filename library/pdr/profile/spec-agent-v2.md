@@ -56,9 +56,9 @@ The spec agent v1's cases as an input (REQ-008, REQ-011) and the one Design sour
   screenshots the Launcher; what it removed (local History, Pink toggles) goes in the checkpoint.
 - **No sign-in on iOS; buy sandbox credits as needed (user, 2026-12-16).** PowerDirector iOS runs, rechecks and
   verifies work signed out (`Account: Not signed in (Free)`): a signed-out app is never a blocker and never a user
-  step. When a row needs credits the agent buys the sandbox pack itself (`app-setup.ts <run dir> topup --confirm`,
-  only when Apple's sheet says 「You will not be charged」; it still stops at a password prompt), with no separate
-  go-ahead.
+  step. When a row needs credits the agent buys the sandbox packs itself (`app-setup.ts <run dir> topup --need auto
+  --confirm`, before the run's first segment; only when Apple's sheet says 「You will not be charged」; at
+  Apple's password prompt it waits for the user, then exit 3), with no separate go-ahead.
 - **Segment start.** `device.ts <run dir> restart` brings PowerDirector back in front, with a fresh WDA when the live one is over 3 h old or gone.
 - **Pink debug overlay (run steps 3 and 4).** Fault injection (PDR builds): on the Launcher scrolled to the top,
   `burst 267 95 10` reveals the Pink debug overlay; tap its bubble (37, 95) › ☰ tweaks › `[z] <feature>`. Record

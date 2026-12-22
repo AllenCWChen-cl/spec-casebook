@@ -141,7 +141,7 @@ Whether the AI label on saves is also out of 16.8.6 was not said. iOS only.
 
 ## KF-028 The switch reads On after any reset, with or without Pro
 - kind: fact · platform: android · use: analysis, run, ebug · tags: switch, reset, tier, sign-in
-- source: AIGC Watermark Android run 2026-12-18-r6-full O-17, TC-008 (inbox I-368); KF-014 (2611301, Pro held) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: AIGC Watermark Android run 2026-12-18-r6-full O-17, TC-008 (inbox I-368); KF-014 (2611301, Pro held); AIGC Watermark Android run 2026-12-21-r8-full O-16, TC-008 (Pro recognised at first launch on 2612161; inbox I-389) · verified: 17.0.0 build 2612161 (2026-12-22)
 
 After `pm clear`, 「Remove AIGC Watermark」 reads On both signed out and after Google sign-in, whether the Play Pro
 subscription is recognised (KF-014, 2611301) or has lapsed and the app is Free (2612161). The On default after a reset

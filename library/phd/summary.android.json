@@ -1,21 +1,22 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-21T04:37:26.641Z",
+  "written_at": "2026-12-22T06:31:20.964Z",
   "by": "Claude",
   "fingerprint": "31b950728c0c371c",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "android",
-    "today": "2026-12-21",
+    "today": "2026-12-22",
+    "qa_owner": "Willy",
     "versions": [
       {
         "version": "20.19.7",
         "gm": "2026-12-23",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 2,
+        "days_to_gm": 1,
         "uncovered_items": [
           "Log events: Uma setting adjustment for Mixpanel sunset project"
         ],
@@ -26,7 +27,7 @@
         "gm": "2027-01-13",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 23,
+        "days_to_gm": 22,
         "uncovered_items": [
           "AI Edit Agent (Edit by Chat) Phase 3: guide users to native feature room",
           "Foldable Phone Support: Phase 1 (Google Play Requirement)",
@@ -114,7 +115,7 @@
         "gm": "2027-03-17",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 86,
+        "days_to_gm": 85,
         "uncovered_items": [
           "Makeup: Engine upgrade & content refinement",
           "AI Removal: Add Passerby segmentation",
@@ -519,7 +520,7 @@
               "zh": "要等 RD 的說明，而且已經落後。GM 在 12-23，簡短的檢查清單來得及，完整的測試表來不及。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "now"
           },
@@ -533,7 +534,7 @@
               "zh": "要等 20.19.7 的 build 與檢查清單。這是本版本唯一路線圖項目的唯一測試，沒做完就無法為 12-23 的 GM 簽核。"
             },
             "who": "Agent",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2026-12-22"
@@ -557,7 +558,7 @@
               "zh": "這些項目會隨 20.20.0 上架，卻完全沒有測試案例。Foldable Phone Support 是 Google Play 的要求，還需要折疊手機，準備時間最長。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "now"
           },
@@ -605,7 +606,7 @@
               "zh": "只差那個 build。這些案例從未執行過，而 RD 需要時間在 01-13 GM 前修正執行找到的問題。"
             },
             "who": "Agent",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2027-01-06"
@@ -629,7 +630,7 @@
               "zh": "這些項目會隨 20.21.0 上架，卻沒有測試案例；測試表需要時間撰寫與審查，最好在第一個 20.21.0 build 出來前完成。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2027-02-10"
@@ -661,7 +662,7 @@
               "zh": "要等那個 build；執行與 RD 的修正都要在 03-17 GM 前完成。"
             },
             "who": "Agent",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2027-03-03",
@@ -678,7 +679,7 @@
               "zh": "修好之前，20.21.0 顯示的「沒有測試表的項目」會多算一項。這不影響 GM。"
             },
             "who": "Agent",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": false,
             "when": "now",
             "feature": "phd/ai-creative-studio-inspiration",
@@ -690,8 +691,8 @@
   },
   "at": {
     "headline": {
-      "en": "The product's own AT suite ran build #437 on 12-08 (20.19.5): 1319 of its 3509 tests failed, and five folders alone hold 571 of those failures; Willy looks after these results. Ten tables converted on 12-17 (P1 cases only) still wait to be confirmed, and the Xmas & NY Sale tests only work on the sale's own dates, so they come first.",
-      "zh": "產品本身的 AT 套件在 12-08 跑了 build #437（20.19.5）：3509 個測試中有 1319 個失敗，其中光是五個資料夾就佔了 571 個；這些結果由 Willy 負責。12-17 轉換的十張表（只含 P1 案例）仍在等人確認；Xmas & NY Sale 的測試只能在特賣期間的指定日期執行，所以要最先處理。"
+      "en": "The product's own AT suite ran build #437 on 12-08 (20.19.5): 1319 of its 3509 tests failed, and 571 of those failures are in the tests of just a few editing tools (portrait retouching, quick actions, text and text bubbles); Willy looks after these results. Ten tables converted on 12-17 (P1 cases only) still wait to be confirmed, and the Xmas & NY Sale tests only work on the sale's own dates, so they come first.",
+      "zh": "產品本身的 AT 套件在 12-08 跑了 build #437（20.19.5）：3509 個測試中有 1319 個失敗，其中 571 個集中在少數幾個編輯工具的測試（人像美化、快速操作、文字與對話框）；這些結果由 Willy 負責。12-17 轉換的十張表（只含 P1 案例）仍在等人確認；Xmas & NY Sale 的測試只能在特賣期間的指定日期執行，所以要最先處理。"
     },
     "next": [
       {
@@ -727,12 +728,12 @@
       },
       {
         "do": {
-          "en": "Find why the five worst folders of the AT suite failed on build #437 (05_07_02, 05_01_04, 06_01_01, 05_08_02, 05_08_01) and sort the failures by cause.",
-          "zh": "找出 AT 套件在 build #437 失敗最多的五個資料夾（05_07_02、05_01_04、06_01_01、05_08_02、05_08_01）的失敗原因，並依原因分類。"
+          "en": "Find why the tests of portrait retouching, quick actions, text and text bubbles failed on build #437, and sort the failures by cause",
+          "zh": "找出人像美化、快速操作、文字與對話框的測試在 build #437 失敗的原因，並依原因分類"
         },
         "why": {
-          "en": "These five folders fail on most of their tests (571 of 802), which usually means one shared cause such as a screen that did not open or a missing test file rather than many product bugs; until it is fixed the suite hides real regressions.",
-          "zh": "這五個資料夾大部分測試都失敗（802 個中有 571 個），通常代表是同一個共同原因，例如畫面沒打開或測試檔缺少，而不是很多產品 bug；修好之前，套件會掩蓋真正的回歸問題。"
+          "en": "571 of their 802 tests failed. That many usually means one shared cause, such as a screen that did not open or a missing test file, not many product bugs. Until it is fixed, real new bugs stay hidden among them.",
+          "zh": "這幾項的 802 個測試中有 571 個失敗。這麼多通常代表共同的原因，例如畫面沒打開或缺少測試檔，而不是很多產品 bug；修好之前，真正的新 bug 會被埋在裡面。"
         },
         "who": "QA",
         "owner": "Willy",
@@ -760,11 +761,11 @@
           "zh": "確認轉換後的 AI Replace: Reference image UX 與 My AI Artwork: All categories。"
         },
         "why": {
-          "en": "They are short and no case failed in their last run, so they are the easiest to prove the AT code on. Neither table has a named tester yet.",
-          "zh": "這兩張表很短，上次執行也沒有失敗的案例，最適合先驗證 AT 程式碼。兩張表目前都沒有指定的測試人員。"
+          "en": "They are short and no case failed in their last run, so they are the easiest to prove the AT code on.",
+          "zh": "這兩張表很短，上次執行也沒有失敗的案例，最適合先驗證 AT 程式碼。"
         },
         "who": "QA",
-        "owner": "QA",
+        "owner": "Willy",
         "when": "now"
       },
       {
@@ -818,7 +819,7 @@
           "zh": "要等這五張確認完成。若直接用新檔覆蓋舊檔，原有的測試就會消失。"
         },
         "who": "QA",
-        "owner": "Willy / QA",
+        "owner": "Willy",
         "when": "plan",
         "by": "2027-01-13"
       },
@@ -832,7 +833,7 @@
           "zh": "要等確認與合併完成。程式碼目前只在電腦上檢查過，必須先實際執行一次，結果才可信。"
         },
         "who": "QA",
-        "owner": "Willy / QA",
+        "owner": "Willy",
         "when": "plan",
         "by": "2027-01-13"
       }

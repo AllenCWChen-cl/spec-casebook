@@ -64,7 +64,7 @@ label burned in. When a row needs a non-AI clip, pick a named fixture (`fixtures
 
 ## KP-134 device-android label matches that hit the wrong control
 - kind: quirk · platform: android · use: run · tags: tools, appium, editor, labels
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359); AIGC Watermark Android run 2026-12-21-r8-full O-6, O-7 (type after clear changed a project; lbl Remove Passersby, lbl Pro) · verified: 17.0.0 build 2612161 (2026-12-21)
 
 In the editor `lbl Audio` can hit `[AID]TimeLine_Audio` instead of the Global toolbar's Audio (tap by bounds, ~310,2400
 on the Sony); `lbl Male` matches Female; `lbl Replace` on 「Generate Another Voice?」 hits the tick label (tap
@@ -74,7 +74,9 @@ selected plays only to that clip's end, and on 2612161 starts at that clip's sta
 part of the timeline first to judge the preview from 00:00. On a Pro account `lbl Pro` for the bottom tab (Mine's place) matches other
 elements: tap the tab by position. Also: `lbl Pro` / `lbl Project` match 「New Project」 on the Launcher (tap the tabs by position); `clear editText` can
 close the text editor and send the next `type` to the editor (use `setval`); `waitfor "Saved to Gallery"` can answer
-at once on Produce; `id iv_home` on a My Artwork result page reported a click and stayed.
+at once on Produce; `waitfor` also matches resource ids by substring (`View` answers on `progress_hud_spinnerImageView`:
+wait for a generation with logcat 「applyEffect status: Done|Error」); `lbl Remove Passersby` on Video Edit by Chat matches the
+prompt hint first; `id iv_home` on a My Artwork result page reported a click and stayed.
 
 ## KP-136 Add Media and the New Project picker share one sort setting
 - kind: quirk · platform: android · use: run · tags: add-media, sort, fixtures

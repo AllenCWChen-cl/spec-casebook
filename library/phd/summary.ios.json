@@ -1,27 +1,51 @@
 {
   "product": "phd",
   "platform": "ios",
-  "written_at": "2026-12-17T06:49:04.015Z",
+  "written_at": "2026-12-22T06:31:23.624Z",
   "by": "Claude",
-  "fingerprint": "5118a9114ae710e4",
+  "fingerprint": "1ccc26fe82d14ea2",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "ios",
-    "today": "2026-12-17",
+    "today": "2026-12-22",
+    "qa_owner": "Willy",
     "versions": [
       {
-        "version": "20.16.7",
-        "gm": "2026-12-21",
+        "version": "20.17.0",
+        "gm": "2027-01-27",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 4,
+        "days_to_gm": 36,
         "uncovered_items": [
-          "Xmas & NY Sale",
-          "Log events: AP send data to Uma for Mixpanel sunset project",
-          "AI Enhance: switch default mode to non GAI version",
-          "Remove GAI first time free trial",
-          "Content dialog sunset"
+          "AI Edit Agent (Edit by Chat) Phase 2: Support I2V",
+          "AI Edit Agent: switch I2I model to GPT Image 2.5, IRIS to GPT-6 Luna, Xpromo PDRM (Margin improvement)",
+          "AI Replace: custom prompt upgrade to GPT image 2 (Flux 1 sunset)",
+          "GAI Removal: Upgrade to Flux 2 Klein (Flux 1 sunset)",
+          "AI Removal: Feature room UI Refinement",
+          "AI Enhance: Support 7 Different Scenarios (Margin improvement, GPT Image 2.5)",
+          "AI Enhance: Feature room UI Refinement",
+          "Save Page: Refine social media order & add a \"Photo/ Video Saved\" toast",
+          "Refine Prompt input dialog size and behavior",
+          "Change to support iOS above 17",
+          "AI Creative Studio: support customized age, user name",
+          "AI-Generated Content Labels",
+          "Image to video: new CMS type for template (action ID remote config)",
+          "AI Replace: Ref. Image UX Flow Refinement",
+          "AI Edit Agent: support image tag",
+          "Artwork: update timeout messages for video features",
+          "Cinematic Reel Creator: add photo tips for each template",
+          "Launcher: support customize deeplink of \"view all\"",
+          "Task Center Wording Refinement",
+          "AI Hairstyle: add category",
+          "Image to Video: sample photo support localization",
+          "Filter: UI/UX optimzation",
+          "Image to Video: add info icon (why BGM setting cannot be changed)",
+          "App Verification: Add dialog for users with no UUID detected",
+          "All Feature room：remove top bar feature naming",
+          "GenAI dialog string refinement",
+          "Update Firebase SDK",
+          "I2V & I2I Model List set up free/paid models"
         ],
         "tables": []
       },
@@ -30,7 +54,7 @@
         "gm": "2027-04-14",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 118,
+        "days_to_gm": 113,
         "uncovered_items": [
           "Year End Recap: Creative Reel (Opus 5.5)",
           "AI Transition feature: locate in (Cinematic) Reel Creator room",
@@ -284,101 +308,74 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Six things block the 20.16.7 GM on 12-21: its five roadmap items have no iOS test cases and no written expected behaviour, and none has been checked on the build. The biggest is the Xmas & NY Sale, which has neither iOS cases nor a decision to test it by hand; QA has to decide that now, and PM owes the expected behaviour of the other four items, including the newly added Content dialog sunset.",
-      "zh": "20.16.7 的 GM 改到 12-21，目前有六件事會擋住 GM：五個路線圖項目都沒有 iOS 測試案例，也沒有書面的預期行為，更還沒在 build 上檢查過。最大的一件是 Xmas & NY Sale，既沒有 iOS 案例，也沒有決定是否改為手動測試，QA 現在就要決定；其餘四個項目（包含新加入的 Content dialog sunset）的預期行為則要由 PM 提供。"
+      "en": "Four things block the 20.17.0 GM on 01-27, all for the same reason: none of its 28 roadmap items has an iOS test table. The first is with PM: Jane Lai has to give QA the specs, because RD is already building many of these items.",
+      "zh": "20.17.0 將於 01-27 GM，目前有四件事會擋住 GM，原因相同：28 個路線圖項目都沒有 iOS 測試表。第一件要由 PM 處理：Jane Lai 需要提供 spec 給 QA，因為其中許多項目 RD 已經在開發。"
     },
     "versions": [
       {
-        "version": "20.16.7",
+        "version": "20.17.0",
         "status": {
-          "en": "GM moved from 12-17 to 12-21 and no table covers this version. Its five roadmap items are the Xmas & NY Sale, the app sending its log events to Uma for the Mixpanel sunset, AI Enhance switching its default mode to the non-generative version, the removal of the Gen AI first-time free trial, and Content dialog sunset, which joined the roadmap after 12-16. No iOS spec for any of them is in the repo; for the sale, an iOS table was ruled out on 11-20 because the specs received describe the Google Play store only, and the item is not marked as tested by hand either. What still fits before the GM is short hand checks once PM says what to expect, not a table.",
-          "zh": "GM 從 12-17 改到 12-21，這個版本沒有任何測試表。路線圖上的五個項目是：Xmas & NY Sale、因應 Mixpanel 停用由 App 把 log event 送到 Uma、AI Enhance 預設模式改為非生成式版本、移除 Gen AI 首次免費試用，以及 12-16 之後才加入路線圖的 Content dialog sunset。這五項在 repo 裡都沒有 iOS 的 spec；其中特賣在 11-20 已決定不寫 iOS 的表，因為收到的 spec 只描述 Google Play 商店，但這個項目也沒有標記為手動測試。GM 前還來得及做的，是 PM 說明預期行為後的簡短手動檢查，而不是一張測試表。"
+          "en": "GM is on 01-27 and no table covers this version. Of its 28 roadmap items, the largest are about AI: AI Edit Agent can make videos from photos and moves to new AI models, AI Enhance gets seven scenarios and a new page, and AI Replace and AI Removal change their AI models. In Jira, RD has started on many of them, mainly Laura Kuan and WeiCheng Huang. The version also drops support for iOS versions older than 17, which affects which phones are tested.",
+          "zh": "GM 在 01-27，這個版本沒有任何測試表。28 個路線圖項目中，較大的都與 AI 有關：AI Edit Agent 可以用照片生成影片並改用新的 AI 模型、AI Enhance 新增七種情境並改版頁面，AI Replace 與 AI Removal 更換 AI 模型。Jira 上 RD 已開始開發其中許多項目，主要由 Laura Kuan 與 WeiCheng Huang 負責。這個版本也不再支援 iOS 17 以前的系統，會影響要用哪些手機測試。"
         },
         "next": [
           {
             "do": {
-              "en": "Decide how the Xmas & NY Sale is tested on iOS for 20.16.7: a short check list from an iOS spec of the sale, or marked as tested by hand.",
-              "zh": "決定 20.16.7 的 Xmas & NY Sale 在 iOS 要怎麼測：依 iOS 的特賣 spec 整理簡短檢查清單，或標記為手動測試。"
+              "en": "Give QA the specs of the 28 roadmap items of 20.17.0, starting with AI Edit Agent, AI Enhance and AI Replace",
+              "zh": "提供 20.17.0 的 28 個路線圖項目的 spec 給 QA，先從 AI Edit Agent、AI Enhance 與 AI Replace 開始"
             },
             "why": {
-              "en": "The GM is on 12-21 and the sale has neither iOS cases nor a mark that the team tests it by hand, so today nobody is testing it.",
-              "zh": "12-21 就要 GM，而特賣既沒有 iOS 案例，也沒有標記為團隊手動測試，等於現在沒有人在測。"
+              "en": "No test case can be written without them, and a table, its first run and RD's fixes all have to fit before the GM on 01-27.",
+              "zh": "沒有 spec 就寫不出測試案例，而建表、第一次執行與 RD 的修正都必須在 01-27 GM 前完成。"
+            },
+            "who": "PM",
+            "owner": "Jane Lai",
+            "gm": true,
+            "when": "now"
+          },
+          {
+            "do": {
+              "en": "Decide which of the 28 items get a test table and which are tested by hand",
+              "zh": "決定 28 個項目中哪些要建測試表、哪些以手動測試"
+            },
+            "why": {
+              "en": "Many are small wording or layout changes that a short hand check covers. Deciding now leaves the time for the AI features that need full tables.",
+              "zh": "其中許多只是文字或版面的小調整，簡短的手動檢查就夠。現在決定，才能把時間留給需要完整測試表的 AI 功能。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "now"
           },
           {
             "do": {
-              "en": "Tell QA how AI Enhance should open in 20.16.7: which mode is the default, and whether the generative mode can still be chosen.",
-              "zh": "告訴 QA 20.16.7 的 AI Enhance 進入時應該如何：預設是哪個模式、生成式模式是否仍可選擇。"
+              "en": "Hand the agent the specs that arrived and review the tables it writes",
+              "zh": "把收到的 spec 交給 agent 建表，並審查寫好的測試表"
             },
             "why": {
-              "en": "No spec states the change, so without PM's answer the item cannot be judged on the build before the GM on 12-21.",
-              "zh": "這項改動沒有 spec；沒有 PM 的答案，就無法在 12-21 GM 前於 build 上判斷是否正確。"
+              "en": "It waits on the specs. The tables have to be approved before the first 20.17.0 build can be tested against them.",
+              "zh": "要等 spec。測試表必須先核准，才能用來測試第一個 20.17.0 build。"
             },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Tell QA which features lose the Gen AI first-time free trial in 20.16.7, and what a Free user sees instead.",
-              "zh": "告訴 QA 20.16.7 有哪些功能取消 Gen AI 首次免費試用，以及 Free 使用者改看到什麼。"
-            },
-            "why": {
-              "en": "No spec states it; a wrong result here means Free users are charged or blocked in the wrong place, and it cannot be checked before the GM without the answer.",
-              "zh": "這項改動沒有 spec；若結果不對，Free 使用者會在錯的地方被收費或被擋住，而沒有答案就無法在 GM 前檢查。"
-            },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Give QA the list of log events the app must send to Uma in 20.16.7, with names and parameters, and a way to read them on an iOS build.",
-              "zh": "提供 20.16.7 中 App 必須送到 Uma 的 log event 清單（含名稱與參數）給 QA，以及在 iOS build 上讀取這些事件的方法。"
-            },
-            "why": {
-              "en": "Events cannot be seen on screen; without the list and a way to read them the item ships unchecked, and a missing event only shows up in the data after release.",
-              "zh": "事件在畫面上看不到；沒有清單與讀取方法，這個項目就會沒檢查就上架，漏掉的事件要到上架後才會在數據裡發現。"
-            },
-            "who": "PM",
-            "owner": "PM / RD",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "Tell QA what Content dialog sunset removes in 20.16.7: which dialog goes away, where it used to appear, and what users see in its place.",
-              "zh": "告訴 QA 20.16.7 的 Content dialog sunset 拿掉了什麼：哪個對話框會消失、原本出現在哪裡，以及使用者改看到什麼。"
-            },
-            "why": {
-              "en": "The item was added to the 20.16.7 roadmap after 12-16 and no spec states it, so it cannot be checked on the build before the GM on 12-21 without PM's answer.",
-              "zh": "這個項目是 12-16 之後才加進 20.16.7 路線圖的，也沒有 spec；沒有 PM 的答案，就無法在 12-21 GM 前於 build 上檢查。"
-            },
-            "who": "PM",
-            "owner": "PM",
-            "gm": true,
-            "when": "now"
-          },
-          {
-            "do": {
-              "en": "On the 20.16.7 build, check AI Enhance's default mode, the removed Gen AI free trial and the removed content dialog as a Free user, and the Uma log events against the list.",
-              "zh": "在 20.16.7 的 build 上，以 Free 使用者檢查 AI Enhance 的預設模式、已移除的 Gen AI 免費試用與已拿掉的 content dialog，並依清單檢查送到 Uma 的 log event。"
-            },
-            "why": {
-              "en": "It waits on PM's answers and the 20.16.7 build. These checks are the only test the four items get before the GM on 12-21.",
-              "zh": "要等 PM 的回覆與 20.16.7 的 build。這些檢查是這四個項目在 12-21 GM 前唯一的測試。"
-            },
-            "who": "Agent",
-            "owner": "QA",
+            "who": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
-            "by": "2026-12-21"
+            "by": "2027-01-08"
+          },
+          {
+            "do": {
+              "en": "Run the new tables for the first time on a 20.17.0 build",
+              "zh": "在 20.17.0 的 build 上第一次執行新的測試表"
+            },
+            "why": {
+              "en": "It waits on the tables and the build. RD needs about a week after it to fix what the run finds before the GM on 01-27.",
+              "zh": "要等測試表與 build。執行後 RD 約需一週修正找到的問題，才趕得上 01-27 的 GM。"
+            },
+            "who": "Agent",
+            "owner": "Willy",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-01-18"
           }
         ]
       },
@@ -399,7 +396,7 @@
               "zh": "PM 回覆前，這些案例只能依假設判定；若在第一次執行後才回覆，就得在 04-14 GM 前再跑一次。"
             },
             "who": "PM",
-            "owner": "PM",
+            "owner": "Ike Ai",
             "gm": true,
             "when": "plan",
             "by": "2027-03-03"
@@ -414,7 +411,7 @@
               "zh": "這些項目會隨 20.19.0 上架，卻沒有 iOS 測試案例。Batch Editing 那一項是已有測試表的功能的延伸，新案例可在第一次執行前併入。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2027-03-03"
@@ -429,7 +426,7 @@
               "zh": "372 個案例只等 20.19.0 的 build；執行與 RD 的修正都需要時間，必須在 04-14 GM 前完成。"
             },
             "who": "Agent",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": true,
             "when": "plan",
             "by": "2027-03-31"
@@ -444,7 +441,7 @@
               "zh": "第一次執行應該從最新的表開始。這件事可以等，只要在那次執行開始前完成即可。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": false,
             "when": "now",
             "feature": "phd/batch-editing",
@@ -469,7 +466,7 @@
               "zh": "沒有版本，Dashboard 就無法把它們對到 GM 日期，也沒人知道該用哪個 build 執行。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": false,
             "when": "now"
           },
@@ -483,7 +480,7 @@
               "zh": "這張表還沒有任何核准的案例，草稿儲存之前無法執行。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": false,
             "when": "now",
             "feature": "phd/swipe-collage-custom",
@@ -499,7 +496,7 @@
               "zh": "它同樣還是草稿，沒有核准的案例。"
             },
             "who": "QA",
-            "owner": "QA",
+            "owner": "Willy",
             "gm": false,
             "when": "now",
             "feature": "phd/ai-creative-studio-inspiration",

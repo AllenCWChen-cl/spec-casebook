@@ -1,6 +1,7 @@
 {
   "name": "PhotoDirector",
   "ios": {
+    "kc_project": "photodirector_mobile",
     "bundle_id": "com.cyberlink.photodirector",
     "testflight_name": "PhotoDirector: AI Photo Editor",
     "ecl_product": "PhotoDirector Mobile for iOS",
@@ -78,6 +79,7 @@
     }
   },
   "android": {
+    "kc_project": "photodirector_mobile",
     "package": "com.cyberlink.photodirector",
     "ecl_product": "PhotoDirector Mobile for Android",
     "short_prefix": "PHD-A",
@@ -346,5 +348,14 @@
       ],
       "url": "https://docs.google.com/spreadsheets/d/1isB7e19sWB3rjwi3cdm3S5KaXG2eRCRmddRo53IG5xA/edit?gid=0"
     }
+  },
+  "qa_owner": {
+    "_note": "Who takes the To do steps for QA that no table's owner covers, per platform (user, 2026-12-22; lib/summary.ts qaOwner).",
+    "android": "Willy",
+    "ios": "Willy"
+  },
+  "jira": {
+    "_note": "Jira project per platform, read for who holds a roadmap item when a To do step needs a PM or RD name (whats-next/SKILL.md, Names from Jira). No Android project was found on 2026-12-22.",
+    "ios": "PHDI"
   }
 }

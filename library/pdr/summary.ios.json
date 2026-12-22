@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-21T04:37:13.272Z",
+  "written_at": "2026-12-22T06:32:04.764Z",
   "by": "Claude",
   "fingerprint": "36e017b28e347293",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "ios",
-    "today": "2026-12-21",
+    "today": "2026-12-22",
     "versions": [
       {
         "version": "17.0.0",
         "gm": "2026-12-30",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 9,
+        "days_to_gm": 8,
         "uncovered_items": [
           "Switch data integration from Mixpanel to UMA"
         ],
@@ -61,7 +61,7 @@
         "gm": "2027-04-02",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 102,
+        "days_to_gm": 101,
         "uncovered_items": [
           "AI Assistant (Entry in Timeline, assistant base)",
           "AI Transition in Reel Creator and new templates",
@@ -162,7 +162,7 @@
         "gm": "2027-05-14",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 144,
+        "days_to_gm": 143,
         "uncovered_items": [
           "Story to video",
           "Text to SFX (11Labs)",
@@ -241,7 +241,7 @@
               "zh": "這些答案決定案例的預期結果，例如 Text to Image 是否顯示模型、舊任務要顯示什麼。沒有答案，第一次執行只能依假設判定這些案例。"
             },
             "who": "PM",
-            "owner": "PM",
+            "owner": "Phoebe Chang",
             "gm": true,
             "when": "now",
             "feature": "pdr/recent-task-model-info",
@@ -253,8 +253,8 @@
               "zh": "決定「Switch data integration from Mixpanel to UMA」要建立測試表格，還是以手動測試"
             },
             "why": {
-              "en": "It is the only item on the iOS 17.0.0 roadmap and no table covers it. A table needs its spec now to leave time for a run before the 12-30 GM.",
-              "zh": "這是 iOS 17.0.0 路線圖上唯一的項目，但沒有任何表格涵蓋。若要建表，現在就需要 spec，才來得及在 12-30 GM 前執行。"
+              "en": "No table covers it. A table needs its spec now to leave time for a run before the 12-30 GM; the Jira ticket is with Sean Kao (RD), who can say what changed.",
+              "zh": "目前沒有任何表格涵蓋。若要建表，現在就需要 spec，才來得及在 12-30 GM 前執行；Jira 上這張單由 Sean Kao（RD）負責，可以向對方確認改了什麼。"
             },
             "who": "QA",
             "owner": "QA",
@@ -389,7 +389,7 @@
               "zh": "答案會改變案例的預期結果，所以必須在第一次 iOS 執行前提供。"
             },
             "who": "PM",
-            "owner": "PM",
+            "owner": "Phoebe Chang",
             "gm": true,
             "when": "plan",
             "by": "2027-04-14",
@@ -434,9 +434,24 @@
   },
   "at": {
     "headline": {
-      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. No iOS table is ready for conversion today. AIGC Watermark finished its full iOS run on 12-21 and becomes the first one once that run is closed.",
-      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。今天還沒有可轉換的 iOS 表格。AIGC Watermark 已在 12-21 跑完 iOS 完整輪，該輪結案後就會是第一個可轉換的表格。"
+      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark would be the first: its table was shortened on 12-21 and a full run of the new version is under way, which the conversion will follow.",
+      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。第一個會是 AIGC Watermark：它的表格在 12-21 精簡過，新版本正在完整執行，轉換會依照這次執行的流程。"
     },
-    "next": []
+    "next": [
+      {
+        "do": {
+          "en": "Choose which priorities of AIGC Watermark to convert to AT on iOS, once its current run is finished",
+          "zh": "等 AIGC Watermark 目前的執行完成後，選定要轉成 iOS AT 的優先等級"
+        },
+        "why": {
+          "en": "The conversion follows the steps of a finished run of the current table. It holds no GM, but gives iOS its first repeatable AT checks.",
+          "zh": "轉換要以目前表格完整執行過的流程為基礎。這不會擋任何 GM，但能讓 iOS 有第一批可重複執行的 AT 檢查。"
+        },
+        "who": "QA",
+        "owner": "Ethan",
+        "when": "plan",
+        "by": "2027-01-08"
+      }
+    ]
   }
 }

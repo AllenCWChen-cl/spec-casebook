@@ -56,7 +56,7 @@ user-fixed` (no relaunch): the next request shows the system dialog again.
 
 ## KP-264 Stage marketing pushes can catch a tap on the top bar
 - kind: quirk · platform: android · use: run · tags: notification, push, banner, deep-link, vip, automation
-- source: Reel Creator AI Transition Android run 2026-12-14-r3-full O-8, settled from the R3-c logcat (inbox I-225); Reel Creator AI Transition Android run 2026-12-16-r8-full O-9; AIGC Watermark Android run 2026-12-18-r7-full O-23 · verified: 17.0.0 build 2612161 (2026-12-19)
+- source: Reel Creator AI Transition Android run 2026-12-14-r3-full O-8, settled from the R3-c logcat (inbox I-225); Reel Creator AI Transition Android run 2026-12-16-r8-full O-9; AIGC Watermark Android run 2026-12-18-r7-full O-23; AIGC Watermark Android run 2026-12-21-r8-full O-5 (a push caught the editor's Export tap, TC-086) · verified: 17.0.0 build 2612161 (2026-12-21)
 
 Stage sends marketing pushes during runs (2026-12-14 12:20: 「Check out new VIP exclusive content just for you!👉」,
 `pdr://click_vip_room`). A tap on the top bar (‹ at top-left) while the heads-up banner shows opens the deep link: VIP

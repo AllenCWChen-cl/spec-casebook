@@ -161,7 +161,8 @@ by time and `actionId`, never by balance difference (KP-008).
 A Character Motion Swap upload failure's 39 came back as `returned +39` ~3 h after the charge, and an abandoned AI Anime
 Video task's 40 as `returned +40` ~3 h later, while tool failures are usually returned within 15 s. A refund lands in
 the bonus bucket it came from: 35 of that 40 then expired with the test subscription's bonus (`category=refund,
-categoryWording=Expired`). Wait for the sweep before filing a missing refund (KP-007); AI Storytelling: KP-175.
+categoryWording=Expired`). Wait for the sweep before filing a missing refund (KP-007); AI Storytelling's charges were not
+returned even after 8 h (KP-175).
 
 ## KP-189 Reel Creator's three template families bill as three features
 - kind: fact · platform: android · use: analysis, run, ebug · tags: reel-creator, credits, price, ledger, models, stage

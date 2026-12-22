@@ -1,6 +1,7 @@
 {
   "name": "PowerDirector",
   "ios": {
+    "kc_project": "powerdirector_mobile",
     "bundle_id": "com.cyberlink.ios.powerdirector",
     "testflight_name": "PowerDirector",
     "ecl_product": "PowerDirector Mobile for iOS",
@@ -9,6 +10,7 @@
     "qr_template_id": 19038
   },
   "android": {
+    "kc_project": "powerdirector_mobile",
     "package": "com.cyberlink.powerdirector.DRA140225_01",
     "ecl_product": "PowerDirector Mobile for Android",
     "short_prefix": "PDR-A",
@@ -788,5 +790,10 @@
       ],
       "url": "https://docs.google.com/spreadsheets/d/1isB7e19sWB3rjwi3cdm3S5KaXG2eRCRmddRo53IG5xA/edit?gid=1366824024"
     }
+  },
+  "jira": {
+    "_note": "Jira project per platform, read for who holds a roadmap item when a To do step needs a PM or RD name (whats-next/SKILL.md, Names from Jira).",
+    "android": "PDRA",
+    "ios": "PDRIOS"
   }
 }

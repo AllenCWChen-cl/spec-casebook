@@ -130,9 +130,10 @@ opens Select Voice with the selected title as the script and leaves nothing on c
 
 ## KP-296 Talking Avatar's Voice Changer sheet can open empty after a launch
 - kind: quirk · platform: android · use: run, ebug · tags: talking-avatar, voice-changer, loading
-- source: AIGC Watermark Android run 2026-12-18-r7-full O-16, TC-252 (inbox I-375; eBug draft ISS-AWA-46, ebugs/2026-12-19-r7) · verified: 17.0.0 build 2612161 (2026-12-19)
+- source: AIGC Watermark Android run 2026-12-18-r7-full O-16, TC-252 (inbox I-375; eBug draft ISS-AWA-46, ebugs/2026-12-19-r7); AIGC Watermark Android run 2026-12-21-r8-full O-9, TC-252 (not reproduced; inbox I-387) · verified: 17.0.0 build 2612161 (2026-12-19)
 
 From an audio clip (Step 2), Talking Avatar's Voice Changer sheet opened with no tabs, voices or spinner after a launch
 until the editor's Audio Tools › AI Voice Changer had loaded its list, or for 15–45 s after a relaunch; logcat shows
-only GetVoiceTask 「Voice pagination finished with count: accumulated=183」. R6 on the same build saw it filled at once.
+only GetVoiceTask 「Voice pagination finished with count: accumulated=183」. R6 on the same build saw it filled at once, and so did R8 (2026-12-22, ~3 h after a launch, AI Voice Changer used
+earlier that session): the empty sheet is intermittent.
 Drafted as a defect (ISS-AWA-46); a run waits or opens AI Voice Changer first only when the row is not about it.

@@ -115,10 +115,20 @@ Seedance 2.0, Gemini Omni Flash 1.1, Happy Horse, Kling O3, PixVerse V6. No Flux
 ## KP-083 Model pickers reset
 - kind: quirk · platform: android · use: run · tags: models, image-to-video, text-to-video, video-edit-by-chat
 - source: AIGC Watermark Android run 2026-11-17-r1-full O-7, O-17, O-18; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-9; AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011, also from Editor › AI Magic); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-048: editor Text to Video) · verified: 16.9.0 build 2611301 (2026-12-02); Video Edit by Chat part 2611193 (2026-11-23)
+- status: superseded by KP-304
 
 Image to Video and Text to Video open on 「Kling 4.0」 each time (also after 「Create another one」). On 2611161 Video
 Edit by Chat reset to 「Seedance 2.5」 after a source video was picked; on 2611193 a model picked before the source
 stays selected. Still read the model back right before Generate.
+
+## KP-304 Model pickers: a fresh open resets, 「Create another one」 keeps the model
+- kind: quirk · platform: android · use: run · tags: models, image-to-video, text-to-video, video-edit-by-chat
+- source: KP-083 (2611161–2611301); AIGC Watermark Android run 2026-12-21-r8-full O-4, TC-013 (inbox I-388) · verified: 17.0.0 build 2612161 (2026-12-21)
+
+Text to Video opened afresh (AI Magic › Text To Video › 「Try It Now」) starts on 「Kling 4.0」, but on 2612161 its
+「Create another one」 keeps the last task's model (Kling O3, Seedance 2.0); on 16.9.0 it reset there too. Image to Video
+opened on 「Kling 4.0」 each time on 16.9.0. Video Edit by Chat: 2611161 reset to 「Seedance 2.5」 after a source was
+picked, 2611193 keeps a model picked first. Always read the model back right before Generate.
 
 ## KP-084 Portrait video results can be stored landscape
 - kind: fact · platform: android · use: run · tags: text-to-video, files, orientation
@@ -435,11 +445,13 @@ the selected clip (max 10 s); results go to the task list, My Artwork and the ga
 
 ## KP-175 AI Storytelling can fail on its own polling, unrefunded
 - kind: risk · platform: android · use: analysis, run, ebug · tags: ai-storytelling, credits, refund, logs
-- source: AIGC Watermark Android run 2026-12-01-r5-full O-9 (2 of 2 stories); ledger read at the wrap-up 2026-12-02; AIGC Watermark Android run 2026-12-18-r6-full O-5, TC-032 (2 of 2 again, HTTP 429, 25 each not returned by 10:58) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-9 (2 of 2 stories); ledger read at the wrap-up 2026-12-02; AIGC Watermark Android run 2026-12-18-r6-full O-5, TC-032 (2 of 2 again, HTTP 429, 25 each not returned by 10:58); AIGC Watermark Android run 2026-12-21-r8-full O-3, TC-032 (3 of 3, also with the history page left after Generate; no refund ~8 h later; inbox I-386, I-390) · verified: 17.0.0 build 2612161 (2026-12-22)
 
 The app polls the story's status every 0.5 s; the server answered HTTP 429 `TooManyRequests` and the app logged
 `StoryTellingRepository: executeMyCreationWorkflow: polling failed`, though FCM said the story was almost ready. The card
-offers only 「View Details」 › 「Need Help?」 and Delete, and the 25 credits were never returned (a candidate eBug).
+offers only 「View Details」 › 「Need Help?」 and Delete, and the 25 credits were never returned: R8 (2612161) found no refund
+~8 h after three such charges, so no late sweep comes (unlike KP-174). R8 failed 3 of 3 whether the history page stayed
+open or was left; R7 got a story on the same build. Tickets: DRA262612P0140 (charged, no video), DRA262612P0225 (429 polling).
 
 ## KP-191 Reel Creator's home icon leaves for the Launcher
 - kind: fact · platform: android · use: analysis, run · tags: reel-creator, recent-task, navigation, home · authority: observed
