@@ -39,7 +39,7 @@ try {
       totals: [{ platform: 'all', cs: 0, store: 0 }, ...r.platforms.map(p => ({ platform: p, cs: 0, store: 0 }))],
       items: [{ key: 'lower-case-words', title: { en: '', zh: '' }, summary: { en: '', zh: '' }, platform: `${r.platforms.join(' | ')} | all`, versions: ['16.9.0'], relation: 'introduced | affects',
         flagged: true, category: CATEGORIES.join(' | '), counts: { cs: 0, store: 0, customers: 0 }, before: { cs: 0 }, split: Object.fromEntries(r.platforms.map(p => [p, 0])), share: 0.0,
-        said: TRENDS.join(' | '), cs_status: '', ebugs: [], fix: { version: '', with_users: false } }],
+        entries: [], said: TRENDS.join(' | '), cs_status: '', ebugs: [], fix: { version: '', with_users: false } }],
       note: { en: '', zh: '' } }, null, 2));
     console.log(`\n// ${r.id}: counts are ${r.unit}; platforms ${r.platforms.join(', ')}. Leave out every field the report does not give (only key, title, platform, versions, flagged, category and counts are needed).`); }
   else if (cmd === 'save') {
@@ -50,7 +50,7 @@ try {
     const n = saveCs(product, reading).filter(x => x.report === r.id).length, flagged = reading.items.filter(i => i.flagged), versioned = reading.items.filter(i => i.versions.length);
     console.log(`Saved ${product} ${r.id} ${reading.week} (${reading.period.from} → ${reading.period.to}): ${reading.items.length} concerns, ${flagged.length} raised by CS, ${versioned.length} tied to a version (${[...new Set(versioned.flatMap(i => i.versions))].join(', ') || 'none'}). ${n} ${n === 1 ? 'week' : 'weeks'} of this report kept on this computer.`);
   }
-  else if (cmd === 'sheet') { const p = await refreshSuggestions(product); console.log(`Read the suggestion sheet of ${product}: ${p.rows.length} requests, weekly counts for ${p.weeks[0] ?? '-'} → ${p.weeks.at(-1) ?? '-'}.`); }
+  else if (cmd === 'sheet') { const p = await refreshSuggestions(product); console.log(`Read the suggestion sheet of ${product}: ${p.rows.length} requests, cumulative${p.weeks.length ? ' through ' + p.weeks.at(-1) : ''}.`); }
   else if (cmd === 'correct') { const r = reportOf(a1); if (!a2 || (arg('version') == null && arg('category') == null)) fail(USAGE);
     const all = setCorrection(product, r.id, a2, { version: arg('version'), category: arg('category') }, arg('by') ?? ''), c = all[r.id]?.[a2];
     console.log(c ? `${product} ${r.id} ${a2}: ${c.versions ? `version ${c.versions.join(', ') || 'none'}` : 'version as the report says'}, ${c.category ? `category ${c.category}` : 'category as the report says'} (library/${product}/cs-corrections.json).` : `${product} ${r.id} ${a2}: as the report says again.`); }

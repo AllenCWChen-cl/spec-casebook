@@ -210,7 +210,7 @@ Every capability needs the base set-up first:
   - One feature's failures from a run → `ebugs`.
 - **Set up once**: for crash rates, the company's analytics connector connected in the agent and your account on
   its user list (the team's guide to that connector has the steps); for known bugs, the eCL token (as `ebugs`).
-- **Use**: "Update the crash rates of <product> <platform>." The eBug report and the released-versions figures
+- **Use**: "Update the crash rates of <product> <platform>." The eBug report and the eCL snapshot on CS issues
   refresh themselves weekly.
 
 ## cs: weekly customer-support reports (`cs-report`)
@@ -221,7 +221,9 @@ Every capability needs the base set-up first:
 - **Set up once**: the product's reports named in its `product.json` › `cs` (subject, platforms, unit); a mail
   connector helps only when your mailbox receives the report.
 - **Use**: "Read this week's CS report for <product>." Readings stay on this computer.
-  On Released versions, select a version and open Reports for its weekly issues and separate CS eBug summary.
+  On **CS issues**, select a count in **CS summary** for the email's ticket or review groups and any individual
+  summaries. **Version / GM** opens linked issues and a separate CS eBug summary. **No version specified**
+  lists unassigned concerns and cumulative feature requests.
 
 ## dashboard: the pages (`node scripts/pages.ts`)
 

@@ -1,10 +1,10 @@
 // Customer-support readings (user, 2026-12-21): what customers hit after a version went out, and what they ask about
-// most whatever the version, for the Dashboard's 「Released versions」 tab. Two sources:
+// most whatever the version, for the Dashboard's 「CS issues」 tab. Two sources:
 //  - the weekly reports the customer-support team sends per product family (support tickets and store reviews,
 //    already grouped into concerns and written as prose). A script cannot read a mailbox or judge prose, so, like the
 //    crash rates, an agent reads the week's report and saves it here as a reading (scripts/cs.ts, the cs-report
 //    skill); the page shows what was saved, from which report and when;
-//  - the team's suggestion sheet (feature requests counted per week), shared by link, which this file reads itself.
+//  - the team's suggestion sheet (cumulative feature requests through the stated week), shared by link.
 // A reading is one report of one week for one product. A report often covers several platforms at once (Android and
 // iOS, PC and Mac): each item says its platform, or 'all' when the report does not tell them apart, and such an item
 // is shown once as combined, never copied to each platform. Counts keep the report's own unit (tickets, cases,
@@ -45,6 +45,8 @@ export type Unit = typeof UNITS[number];
 /** cs: support tickets, cases or inquiries (the reading's unit); store: store reviews; customers: distinct people,
  *  where the report counts them apart. */
 export type Counts = { cs?: number; store?: number; customers?: number };
+/** One anonymized summary per source record, only when provided separately. Never expand a group into copies. */
+type CsEntry = { source: 'cs' | 'store'; platform: string; summary: T };
 export type CsItem = {
   /** the issue's name across weeks, e.g. 「export-stops-storage」: the same issue keeps its key in every reading */
   key: string;
@@ -59,6 +61,7 @@ export type CsItem = {
   flagged: boolean;
   category: Category;
   counts: Counts;
+  entries?: CsEntry[];
   /** the counts the report itself gives for the week before, when no reading of that week is saved */
   before?: Counts;
   /** the cs count per platform, for an item of platform 'all' whose report gives the split */
@@ -202,9 +205,27 @@ export function checkCs(draft: any, by: string, report: ReportConfig, now = new 
     if (it?.fix?.with_users != null && typeof it.fix.with_users !== 'boolean') bad.push(`${at}.fix.with_users must be true or false`);
     const fix = it?.fix ? { ...(fixV ? { version: fixV } : {}), ...(typeof it.fix.with_users === 'boolean' ? { with_users: it.fix.with_users } : {}) } : undefined;
     const c = counts(it?.counts, `${at}.counts`), before = it?.before == null ? undefined : counts(it.before, `${at}.before`, ['cs', 'store']);
+    const entries: CsEntry[] = [];
+    if (it?.entries != null && !Array.isArray(it.entries)) bad.push(`${at}.entries must be a list of anonymized summaries`);
+    for (const [j, entry] of (Array.isArray(it?.entries) ? it.entries : []).entries()) {
+      const path = `${at}.entries[${j}]`, source = entry?.source, platform = entry?.platform ?? it.platform;
+      const summary = both(entry?.summary, `${path}.summary`, true);
+      if (source !== 'cs' && source !== 'store') bad.push(`${path}.source must be cs or store`);
+      else if (!places.includes(platform) || (it.platform !== 'all' && platform !== it.platform))
+        bad.push(`${path}.platform must match the issue's platform`);
+      else if (summary) entries.push({ source, platform, summary });
+    }
+    for (const field of ['cs', 'store'] as const) {
+      const n = entries.filter(e => e.source === field).length;
+      if (n > (c[field] ?? 0)) bad.push(`${at}.entries has more ${field} entries than the reported count`);
+    }
+    for (const [p, n] of Object.entries(split ?? {})) {
+      if (entries.filter(e => e.source === 'cs' && e.platform === p).length > n) bad.push(`${at}.entries exceeds split.${p}`);
+    }
     if (title && versions && CATEGORIES.includes(it?.category) && places.includes(it?.platform))
       items.push({ key, title, ...(summary ? { summary } : {}), platform: it.platform, versions: versions.sort((a, b) => verKey(b).localeCompare(verKey(a))), ...(it.relation ? { relation: it.relation } : {}),
-        flagged: it.flagged === true, category: it.category, counts: c, ...(before && Object.keys(before).length ? { before } : {}), ...(split && Object.keys(split).length ? { split } : {}),
+        flagged: it.flagged === true, category: it.category, counts: c, ...(entries.length ? { entries } : {}),
+        ...(before && Object.keys(before).length ? { before } : {}), ...(split && Object.keys(split).length ? { split } : {}),
         ...(share != null ? { share } : {}), ...(it.said ? { said: it.said } : {}), ...(status ? { cs_status: status } : {}), ...(ebugs.length ? { ebugs } : {}), ...(fix && Object.keys(fix).length ? { fix } : {}) });
   }
   const note = both(draft?.note, 'note');
@@ -289,7 +310,7 @@ export function csView(product: string, platform: string, opts: { dir?: string; 
     return { ...rest, ...(relation && v.length ? { relation } : {}), versions: v, category: c.category ?? it.category,
       corrected: { ...(c.versions ? { versions: it.versions } : {}), ...(c.category ? { category: it.category } : {}), by: c.by } }; }) });
   const all = readCs(product, dir).filter(r => r.platforms.includes(platform)).map(fixed);
-  const here = (it: CsItem) => it.platform === platform || it.platform === 'all';
+  const here = (it: { platform: string }) => it.platform === platform || it.platform === 'all';
   type Shown = CsItem & { corrected?: { versions?: string[]; category?: Category; by: string }; report: string; week: string; unit: Unit; level: 'critical' | 'watch'; combined: boolean; own?: number;
     trend: Trend | 'awaiting' | null; was: Counts | null; first_week: string; history: ({ week: string } & Counts)[] };
   // the concerns tied to no version, summed over the weeks read of the last 4 and 12 (a week not read is missing, not 0)
@@ -321,7 +342,8 @@ export function csView(product: string, platform: string, opts: { dir?: string; 
     const find = (r: CsReading | null, key: string) => r?.items.find(x => x.key === key && here(x)) ?? null;
     const shown = (it: CsItem, r: CsReading, trend: Shown['trend'], was: Counts | null): Shown => {
       const seenIn = mine.filter(x => find(x, it.key));
-      return { ...it, report: rc.id, week: r.week, unit: rc.unit, level: it.flagged ? 'critical' : 'watch', combined: it.platform === 'all' && rc.platforms.length > 1,
+      return { ...it, ...(it.entries ? { entries: it.entries.filter(here) } : {}),
+        report: rc.id, week: r.week, unit: rc.unit, level: it.flagged ? 'critical' : 'watch', combined: it.platform === 'all' && rc.platforms.length > 1,
         ...(it.platform === 'all' && it.split?.[platform] != null ? { own: it.split[platform] } : {}), trend, was,
         first_week: seenIn.at(-1)?.week ?? r.week,
         history: seenIn.slice(0, HISTORY_WEEKS).reverse().map(x => { const c = find(x, it.key)!.counts; return { week: x.week, ...c }; }) }; };
@@ -419,12 +441,11 @@ export async function refreshSuggestions(product: string, dir = DIR, now = new D
   return parsed;
 }
 
-/** The sheet's rows as the page ranks them: cumulative, the newest week, the last 4 and the last 12 weeks. */
+/** The date is a cutoff. Use the sheet's cumulative column directly. Its week columns may skip weeks. */
 export function suggestionsView(product: string, opts: { dir?: string; now?: number } = {}) {
   const cfg = csConfig(product).suggestions, j = cfg ? readJson(sheetFile(product, opts.dir ?? DIR)) : null;
   if (!cfg || !Array.isArray(j?.rows)) return cfg ? { read_at: null, latest_week: null, url: cfg.url ?? null, platforms: cfg.platforms, stale: true, rows: [] } : null;
-  const weeks: string[] = j.weeks ?? [], sum = (r: Suggestion, n: number) => weeks.slice(-n).reduce((t, w) => t + (r.weeks?.[w] ?? 0), 0);
-  const rows = (j.rows as Suggestion[]).map(r => ({ title: r.title, cumulative: r.cumulative, week: sum(r, 1), w4: sum(r, 4), w12: sum(r, 12), ...(r.ebug ? { ebug: r.ebug } : {}), ...(r.status ? { status: r.status } : {}), ...(r.est ? { est: r.est } : {}) }))
+  const rows = (j.rows as Suggestion[]).map(({ weeks, ...row }) => row)
     .sort((a, b) => (b.cumulative ?? -1) - (a.cumulative ?? -1) || a.title.localeCompare(b.title));
   return { read_at: j.read_at as string, latest_week: (j.latest_week ?? null) as string | null, url: cfg.url ?? null, platforms: cfg.platforms,
     stale: (opts.now ?? Date.now()) - Date.parse(j.read_at) > SHEET_STALE_DAYS * 86_400_000, rows };

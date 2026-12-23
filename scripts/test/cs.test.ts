@@ -54,6 +54,25 @@ test('an issue is listed under the version the report names, never under the new
   assert.equal(v.incidents.length, 0);
 });
 
+test('individual summaries are optional, scoped to their source and platform, and never used to infer totals', () => {
+  const d = dir();
+  const entry = (source: string, text: string, platform = 'android') => ({ source, summary: T(text), platform });
+  const entries = [entry('cs', 'Cannot export'), entry('store', 'Export stops'), entry('cs', 'Export freezes', 'ios')];
+  const group = { platform: 'all', counts: { cs: 8, store: 2 }, split: { android: 6, ios: 2 } };
+  save(d, '2026W50', [item('export', { ...group, entries }), item('existing', { counts: { cs: 5 } })]);
+  assert.deepEqual(view(d).concerns.find(i => i.key === 'export')?.entries, entries.slice(0, 2));
+  assert.deepEqual(view(d, 'ios').concerns[0].entries, entries.slice(2));
+  assert.deepEqual(view(d).concerns.find(i => i.key === 'export')?.counts, group.counts);
+  assert.equal(view(d).concerns.find(i => i.key === 'existing')?.entries, undefined);
+  const check = (over: object) => checkCs(draft('2026W50', [item('export', { ...group, entries, ...over })]), 'test', REPORT, NOW);
+  assert.throws(() => check({ counts: { cs: 1, store: 2 } }), /more cs entries/);
+  assert.throws(() => check({ split: { android: 0 } }), /exceeds split.android/);
+  assert.throws(() => check({ entries: [entry('store', 'CS123456')] }), /ticket number/);
+  assert.throws(() => check({ entries: [entry('cs', 'a@example.com')] }), /e-mail address/);
+  assert.throws(() => check({ entries: [entry('comment', 'Some text')] }), /source must be/);
+  assert.throws(() => check({ entries: [entry('store', 'Some text', 'pc')] }), /platform must match/);
+});
+
 test('an incident with no version is raised above the ranking', () => {
   const d = dir();
   save(d, '2026W50', [item('ai-job-stuck', { flagged: true, counts: { cs: 6 }, cs_status: 'Urgent: RD' }), item('restore-purchase', { category: 'purchase', counts: { cs: 9 } })]);

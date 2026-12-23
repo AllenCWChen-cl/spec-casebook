@@ -264,6 +264,26 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   scale per report, week and platform scope. Keep the previous reading when available and mark missing data.
   List CS eBugs separately. Reports opens first for a release with weekly issues, otherwise show unfixed
   S1+S2 first if present. Preserve the All metrics view and the read-only hub.
+- **CS issues (user, 2026-12-23).** This is the new name for Released versions. Keep the same `tab=rel` links.
+  Compare releases opens a version from its Version / GM cell. Omit the duplicate row of version buttons.
+  Show one CS eBug total for all severities, separate S1 and S2 counts with fix bars on a common scale,
+  and the remaining severities so the total adds up. Retain the combined critical threshold for the KPI.
+  In the release brief, show CS eBugs first, then the issues linked by the weekly email. The total opens
+  the eCL list and Linked issues opens the email section. In a version's details, Show all
+  and Show fewer keep the picker the same size. Older versions scroll inside it and the selection stays visible.
+  **No version specified** (`issues=unversioned`) shows the weekly concerns without a release. Show each once,
+  with CS highlights first, separate measures for each source and expandable details. Keep report units,
+  combined platform labels and missing weeks. Remember the filters per product and platform in the address.
+  The comparison's product backlog trend stays under its own disclosure.
+- **CS summary and sources (user, 2026-12-23).** Show each email's date range and totals outside individual
+  versions, on Compare releases and No version specified. Email source and coverage identifies the saved
+  reading. A ticket or store review count opens the corresponding issue groups for the latest reading
+  (`cs_list` in the address). Include linked and unassigned groups once each, excluding older issues awaiting
+  an update. Prefer the platform's own count where available and label combined counts. A version's issue
+  counts lead to the matching group. Show individual anonymized summaries only where supplied. The featured
+  groups may cover only part of the total. Keep customer names, contact details and ticket numbers out.
+  Feature requests use the sheet's Cumulative column through the last week indicated. Keep them independent
+  of the weekly email and its period filters. This replaces the sheet's earlier week and period rankings.
 - **Customer support on Released versions (user, 2026-12-21).** Beside the escaped eBugs, the tab shows what the
   customer-support team's weekly report says, from `/quality.json` › `cs` (`lib/cs.ts`; readings an agent saves with
   the `cs-report` skill and `scripts/cs.ts`, kept on the pages computer, never in git). **Two blocks, between the
@@ -277,8 +297,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   Worsening, Ongoing, Improving, Resolved, Awaiting update). 「Top customer concerns」: the concerns the report ties
   to no version: those raised by CS first, then the ranking, numbered, with count chips (Show: Top 10 by default /
   Top 15 / All; Category; Source: CS / Store reviews; each count true to the other choice), then, where the product
-  has a suggestion sheet for the platform, 「Feature requests」 ranked apart (by Cumulative, Last 12 weeks, Last 4
-  weeks or Newest week) so long-standing requests do not bury the week's problems. **The table** gains 「CS
+  has a suggestion sheet for the platform, 「Feature requests」 ranked apart by their cumulative counts
+  so long-standing requests do not bury the week's problems. **The table** gains 「CS
   issues」 after 「S1+S2 escaped」: the issues tied to that version, red when CS raises one, a link that opens the
   version's block; 「CS critical」 (S1+S2 eBugs from customers), DRE and the KPI light are unchanged and count none
   of this. **Rules of the figures:** counts are the report's own, in its unit (tickets, cases, inquiries), tickets
@@ -330,7 +350,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
 - **The name goes home (user, 2026-12-07).** 「Spec Agent v2」 in the Dashboard's top bar is a link to where the
   Dashboard starts: To do, with no version filter or search, on the product and platform shown.
 - **Dashboard (user, 2026-11-25).** The pages server's first page is the Dashboard: To do (2026-12-07, above), then two tabs, Agentic runs (tables
-  waiting for their conversion to AT) and Regression (AT) (converted), then Crashes & known bugs (2026-12-10, above) and Released versions (2026-12-11, above), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
+  waiting for their conversion to AT) and Regression (AT) (converted), then Crashes & known bugs (2026-12-10, above) and CS issues (2026-12-23, above), above them the product switch and then its platform switch (user, 2026-11-26: product first, then platform;
   PowerDirector, PhotoDirector, Promeo, MyEdit Web · PC, Mac, Android, iOS, one without a table dimmed; platforms are
   never listed together), one toolbar (Version, Sort, Search), then per product and app version
   (16.9.0, never the build or the TR, and no build number anywhere on the page) one aligned line per feature: Cases,

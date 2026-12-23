@@ -1,6 +1,6 @@
 ---
 name: cs-report
-description: Read the customer-support team's weekly report for a product (support tickets and store reviews, mailed as prose) and save it as a reading for the Dashboard's 「Released versions」 tab - the issues customers hit after a version went out, the ones the support team raises as critical, the concerns tied to no version, each with its counts, platform, version, status and eBug as the report states them - and refresh the product's suggestion sheet. Use when the user hands over or mentions a weekly CS / support / store-review report, asks to update the CS issues or customer concerns of a product or version, asks what customers reported after a release, or when `node scripts/cs.ts due` lists a report with a week missing. Not for filing or verifying eBugs, and not for the crash rates or the eBug report (crash-rate).
+description: Read the customer-support team's weekly report for a product (support tickets and store reviews, mailed as prose) and save it as a reading for the Dashboard's 「CS issues」 tab - the issues customers hit after a version went out, the ones the support team raises as critical, the concerns tied to no version, each with its counts, platform, version, status and eBug as the report states them - and refresh the product's suggestion sheet. Use when the user hands over or mentions a weekly CS / support / store-review report, asks to update the CS issues or customer concerns of a product or version, asks what customers reported after a release, or when `node scripts/cs.ts due` lists a report with a week missing. Not for filing or verifying eBugs, and not for the crash rates or the eBug report (crash-rate).
 ---
 
 # Weekly customer-support reports
@@ -8,9 +8,12 @@ description: Read the customer-support team's weekly report for a product (suppo
 **Before starting (2026-12-21).** Team preferences: `preferences/pages.md` (repo root; read it first). The product's
 own rules for this skill, when it has any: `node scripts/profile.ts <product> cs-report`.
 
-The Released versions tab shows, beside the eBugs that escaped a version, what customers themselves reported: the
-issues the support team ties to a version, and the concerns tied to none. The support team mails this once a week per
-product family, as prose with tables. A script cannot read a mailbox or judge prose, so an agent reads the week's
+On **CS issues**, **CS summary** shows each email's week, dates and totals across releases. Open the ticket
+or review count for that source's issues and available individual summaries. **Email source and coverage**
+shows the subject, who saved the reading and when. Open **Version / GM** then **CS reports** for the issues
+linked to one version and its separate CS eBug summary. **No version specified** lists the remaining concerns once each, with issues raised
+by the support team first. The support team mails a weekly report for each product family, as prose with tables.
+A script cannot read a mailbox or judge prose, so an agent reads the week's
 report and saves it with `scripts/cs.ts`; the page shows what was saved, from which report, for which week, by whom.
 
 A reading is **one report of one week for one product**. Which reports a product has is its own setting
@@ -69,6 +72,12 @@ when the report does not give it; never work a number out, round one, or carry o
   setting says), `store` its store reviews, `customers` distinct customers where the report counts those. Keep them
   apart; never add tickets and reviews. An approximate figure ("about 23") is saved as the number, and the summary
   says it is approximate.
+- **`entries`** is optional. If the source includes individual tickets or store reviews for an issue, add one
+  anonymized summary per available record, for example
+  `{ "source": "store", "summary": { "en": "Export stops.", "zh": "輸出中斷。" } }`.
+  Use `cs` for a support entry and `store` for a review. An entry inherits the issue's platform. For a combined
+  issue, give the entry's `platform` when stated. Leave entries empty when only a group description is supplied.
+  Never create examples from the count, paste raw messages, or infer totals from individual entries.
 - **One issue, one item.** When a table row is a group that holds an issue you saved on its own (a theme of 11
   tickets of which 8 are the flagged issue), save the issue and say the group's figure in its summary, or in `note`
   for a whole group: the same tickets are never in two items.
@@ -107,7 +116,7 @@ reading saved with a guess is worse than a week that is missing: the page shows 
 The view the tab's customer-support sections are built on (`lib/cs.ts` › `csView`):
 
 - An issue with a version is listed under that version, the flagged ones first as critical, the others as watch.
-- A flagged issue with no version is shown as an incident above the ranking of concerns.
+- A flagged issue with no version appears once at the top of **No version specified**, marked **Raised by CS**.
 - An issue the newest report no longer mentions stays listed as 「awaiting update」 for eight weeks when it was
   flagged; it is never turned into resolved.
 - An `all` item is shown once on each of the report's platforms as combined, with that platform's own figure where
@@ -117,6 +126,8 @@ The view the tab's customer-support sections are built on (`lib/cs.ts` › `csVi
   others point there.
 - Over a period (last 4 or 12 weeks) tickets and reviews are summed; customers are not, since one customer can
   write in two weeks: the highest week is shown.
+- The support team's suggestion sheet is separate. Show **Feature requests** by the sheet's cumulative count
+  from the beginning through the latest week on the sheet. Only saved emails supply weekly issue counts.
 - A report whose settings carry `scope` (「all environments」) is described by those words, not by its platform list.
 
 `node scripts/cs.ts <product> show <platform>` prints the view.

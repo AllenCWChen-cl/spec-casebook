@@ -46,9 +46,12 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   customer was on; what users reported has a written summary per version, due when newer reports come in
   (`quality.ts … due`); every column says what it means, and anyone who reached the page may set the menus, except on
   the hub (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
-- **CS-only release briefs (2026-12-23).** Keep the comparison tabs, restore the brief's version picker, and let
-  Show fewer collapse either list without losing the selected release. Reports shows weekly issues with separate
-  ticket and review bars and only customer-service eBugs. Omit QA and forum findings from the brief and summaries
+- **CS issues (2026-12-23, formerly Released versions).** Compare releases opens versions from Version / GM.
+  Use one CS eBug total, separate S1 and S2 counts and a fixed-size, scrollable version picker in the detail view.
+  Keep the selected release when collapsing. Show CS eBugs above the weekly issues in each release.
+  No version specified shows each unassigned issue once. CS summary
+  shows the email's dates and totals outside the brief. Open tickets or store reviews separately to see the
+  reported issues. The suggestion sheet shows cumulative counts through its latest week. Omit QA and forum findings from the brief and summaries
   (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
 - **Regression (AT) says Broken (2026-12-23).** The AT tab and `regression.ts` show Allure's 「Broken」 where the
   agentic tabs say Blocked; the data key stays `blocked`, agentic results keep Blocked (`scripts/PAGES.md`,
