@@ -121,14 +121,14 @@ The view the tab's customer-support sections are built on (`lib/cs.ts` › `csVi
 
 `node scripts/cs.ts <product> show <platform>` prints the view.
 
-## The summary of what users reported (2026-12-22)
+## CS eBug summaries (2026-12-23)
 
-The same tab carries, per released version, two or three plain sentences on what users reported (the eBugs from
-customer service and the forum). After saving a report, and when the user asks for it:
+Summarize the customer-service eBugs for each release in two or three plain sentences. The weekly report is
+displayed separately. After saving a report, and when the user asks for a summary:
 
-1. `node scripts/quality.ts <product> <platform> due` lists the versions with no summary or with newer reports.
-2. `node scripts/quality.ts <product> <platform> escapes <version> --cached` prints that version's bugs; the summary
-   covers only those from `cs` and `forum`, not the ones QA found (they count as escaped too).
+1. `node scripts/quality.ts <product> <platform> due` lists versions with missing or outdated CS summaries.
+2. `node scripts/quality.ts <product> <platform> escapes <version> --cached` prints the source records.
+   Include only rows marked `cs`. Omit forum, QA and excluded records.
 3. Write `{ "<version>": { "en": "…", "zh": "…" } }` outside the repo and save it:
    `node scripts/quality.ts <product> <platform> summarize <draft.json> --by "<who>"`.
 

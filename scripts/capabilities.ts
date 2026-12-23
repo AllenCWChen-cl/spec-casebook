@@ -74,7 +74,7 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'at', name: 'Convert a table to AT checklist and code; read an AT repo into the AT reference (at-conversion)', need: ['node', 'deps', 'python'], optional: ['atCreds'] },
   { id: 'whats-next', name: 'Refresh the Dashboard\'s To do summary (whats-next)', need: ['node'] },
   { id: 'crash', name: 'Crash rates from iDelphiva, the weekly eBug report and the released versions\' quality, on the Dashboard\'s last two tabs (crash-rate, crash.ts, known-bugs.ts, quality.ts)', need: ['node'], optional: ['ecl'] },
-  { id: 'cs', name: 'Weekly customer-support reports read into the released versions\' CS issues and customer concerns; the suggestion sheet (cs-report, cs.ts)', need: ['node'] },
+  { id: 'cs', name: 'Weekly CS issues, customer concerns, release briefs with CS eBug summaries and the suggestion sheet (cs-report, cs.ts, quality.ts)', need: ['node'] },
   { id: 'dashboard', name: 'Page servers: Dashboard, each table\'s pages, Settings, Rules and knowledge (pages.ts)', need: ['node', 'deps'], optional: ['ecl', 'atCreds'] },
   { id: 'hub', name: 'The hub: send this computer\'s files to it, or host it (hub.ts, pages.ts --hub)', need: ['node', 'hubNamed', 'hubSend'], optional: ['hubPages'] },
   { id: 'rules', name: 'Rules and product profiles: see them, add one, add a product (AGENTS.md, preferences/, profile.ts)', need: ['node'] },

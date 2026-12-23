@@ -46,13 +46,10 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   customer was on; what users reported has a written summary per version, due when newer reports come in
   (`quality.ts … due`); every column says what it means, and anyone who reached the page may set the menus, except on
   the hub (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
-- **Released numbers are customer service's; a tab per version (2026-12-23).** Replaces 「Escaped is one number」 and
-  the brief's version rail: escaped, S1+S2 escaped, the critical fixes, DRE and the KPI light count only eBugs from
-  customer service (the forum's and QA's finds after the GM are listed in the version's tab, in no number). A strip
-  of tabs, 「Compare releases」 then one per version, stays above both views, so a version is one click from anywhere;
-  everything that belongs to one version (brief, its CS issues, the bugs found on it after GM and why) is in its tab,
-  and outside are only the comparison, 「Top customer concerns」 (no version) and the open-bug trend (`scripts/PAGES.md`,
-  `lib/quality.ts`).
+- **CS-only release briefs (2026-12-23).** Keep the comparison tabs, restore the brief's version picker, and let
+  Show fewer collapse either list without losing the selected release. Reports shows weekly issues with separate
+  ticket and review bars and only customer-service eBugs. Omit QA and forum findings from the brief and summaries
+  (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
 - **Regression (AT) says Broken (2026-12-23).** The AT tab and `regression.ts` show Allure's 「Broken」 where the
   agentic tabs say Blocked; the data key stays `blocked`, agentic results keep Blocked (`scripts/PAGES.md`,
   `lib/at-results.ts`).

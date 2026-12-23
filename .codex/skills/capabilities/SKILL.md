@@ -58,7 +58,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Design, Figma, AT and pages | Convert a finished table to an AT checklist (team sheet format) and pytest code | `at-conversion` | `at` |
 | Design, Figma, AT and pages | Refresh the Dashboard's 「To do」 summary (done by itself after every test on a device) | `whats-next` | `whats-next` |
 | Design, Figma, AT and pages | Crash rates from iDelphiva and the product's known bugs from eCL, on the Dashboard's last tab | `crash-rate` | `crash` |
-| Design, Figma, AT and pages | The support team's weekly report read into each version's CS issues and the customers' top concerns | `cs-report` | `cs` |
+| Design, Figma, AT and pages | Weekly CS issues, customer concerns and CS eBug summaries in release briefs | `cs-report` | `cs` |
 | Design, Figma, AT and pages | Read a team's AT repo into the product's AT reference; mark a table as AT and read its AT results | `at-conversion`, `scripts/at-reference.ts`, `scripts/regression.ts` | `at` |
 | Design, Figma, AT and pages | Dashboard and pages: Cases, Progress, Results, Coverage, Design, AT, Settings | `node scripts/pages.ts` | `dashboard` |
 | Design, Figma, AT and pages | Start, share on the network, and stop the page servers | `node scripts/pages.ts` | `dashboard` |
@@ -226,6 +226,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   mailbox receives it. Access: none for the suggestion sheet (shared by link).
 - Stays yours: forwarding the report when your mailbox does not get it; anything sent back to the support team.
 - Say: "Read this week's CS report for <product>." `node scripts/cs.ts due` lists the weeks still missing.
+- Open a version's release brief to compare weekly ticket and review counts. Its eBug summary covers CS entries only.
 
 **Starting, sharing and stopping the page servers** (`node scripts/pages.ts`)
 - **Start**: `node scripts/pages.ts` serves everything on `http://127.0.0.1:4386/` (the Dashboard; each table under

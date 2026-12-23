@@ -12,13 +12,12 @@ function between(start: string, end: string) {
   return page.slice(a, b);
 }
 const helpers = (template('page-shared.js.tpl') + '\n' + page).split('\n')
-  .filter(line => /^const (?:cbEsc|\$|md|metaLine|tt|liveDay|SRC|wk) = /.test(line)).join('\n');
+  .filter(line => /^const (?:cbEsc|cbDate|cbWhen|cbParts|\$|md|metaLine|tt|liveDay|SRC|REASONS|FIX|wk|verKey|platName|signedAs) = /.test(line)).join('\n');
 const render = new Function('Q', 'query', 'L', `
   const D = { local: false };
   ${helpers}
   ${between('const REL_VIEWS =', '// The view is also in the address')}
-  ${between('function csLabels(', 'function csHtml(')}
-  ${between('const qaSay =', 'function relHtml(')}
+  ${between('function csLabels(', 'function relHtml(')}
   const state = readRelease(new URLSearchParams(query)), url = new URLSearchParams();
   writeRelease(url, state);
   return { html: releasePanel(Q, state), url };
@@ -32,7 +31,7 @@ const release = (version: string) => ({
   qa: 5, qa_kinds: { explore: 0, content: 0, other: 5 }, cs: 0, forum: 0, ai_share: null, s12_share: 28.6,
   checks: [{ kpi: 'escapes_s12', value: 4, limit: 2, met: false }, { kpi: 'crash_vs_previous', value: null, limit: null, met: null }],
   escapes: [bug('OPEN', 2, 'open'), bug('HOTFIX', 1, 'hotfix'), bug('LATER', 2, 'later'), bug('UNKNOWN', 1, ''),
-    bug('LOW', 3, 'open'), bug('EXCLUDED', 2, 'open', false), bug('FORUM', 1, 'open')]
+    bug('LOW', 3, 'open'), bug('EXCLUDED', 2, 'open', false), bug('FORUM', 1, 'open'), { ...bug('QA', 2, 'open'), source: 'qa' }]
 });
 const rows = [{ version: '3.0.0', released: false }, ...Array.from({ length: 9 }, (_, i) => release(`2.${8 - i}.0`))];
 
@@ -49,21 +48,29 @@ test('released versions compare seven GMs apart from the next GM, on a shared cr
   assert.match(html, /Show all 10 releases/);
   assert.match(html, /1 unfixed, 2 with a recorded fix, 1 with no fix version" style="width:50%"/);
   assert.match(html, /class="rv-crash"><span class="dim">–/);
-  assert.equal(render(q, 'releases=all').html.match(/class="rv-pick" data-release=/g)?.length, 10);
+  const expanded = render(q, 'releases=all');
+  assert.equal(expanded.html.match(/class="rv-pick" data-release=/g)?.length, 10);
+  assert.match(expanded.html, /aria-expanded="true">Show fewer/);
+  assert.match(html, /aria-expanded="false">Show all/);
+  assert.doesNotMatch(render({ rows: rows.slice(0, 8) }).html, /data-qall/);
 });
 
-test('an older release opens directly in its tab, with only customer service\'s unfixed S1 and S2 and its own KPI checks', () => {
+test('an older release stays selected in a collapsed release brief, with only customer service\'s unfixed S1 and S2 and its own KPI checks', () => {
   const { html, url } = render({ rows }, 'ver=next2&release=2.0.0&brief=1');
   assert.equal(url.toString(), 'release=2.0.0&brief=1');
   assert.match(html, /<h3>2\.0\.0<\/h3>/);
-  assert.match(html, /<button type="button" data-rel-back>Compare releases/);
-  assert.match(html, /data-release="2\.0\.0" title="[^"]*" aria-current="true" aria-label="2\.0\.0, GM [^"]*">2\.0\.0</);
+  assert.match(html, /data-rel-back>‹ Compare releases/);
+  assert.match(html, /Release brief[\s\S]*class="rel-rail"/);
+  assert.match(html, /data-release="2\.0\.0"[^>]*aria-current="true"/);
+  assert.equal(html.match(/data-release=/g)?.length, 7);
+  assert.equal(render({ rows }, 'release=2.0.0&brief=1&releases=all').html.match(/data-release=/g)?.length, 9);
+  assert.match(render({ rows }, 'release=2.0.0&brief=1&releases=all').html, /Show fewer/);
   assert.equal(html.match(/aria-current=/g)?.length, 1);
   assert.doesNotMatch(html, /class="rlt"/);
   assert.match(html, /limit 2/);
   assert.match(html, /No D\+7 crash-free reading/);
   assert.match(html, /FormView\/OPEN/);
-  assert.doesNotMatch(html, /FormView\/(?:HOTFIX|LATER|EXCLUDED|LOW|UNKNOWN|FORUM)|<test>/);
+  assert.doesNotMatch(html, /FormView\/(?:HOTFIX|LATER|EXCLUDED|LOW|UNKNOWN|FORUM|QA)|<test>/);
   assert.match(html, /&lt;test&gt;/);
   const metrics = render({ rows }, 'release=2.0.0&brief=1&detail=metrics', 'zh');
   assert.match(metrics.html, /Hotfix 版本<\/dt><dd>2\.0\.1/);
@@ -75,16 +82,37 @@ test('a zero is distinct from an unavailable metric and CS records keep their ow
   const row = { ...release('2.0.0'), crit_open: 0, crit_later: 0, crit_hotfix: 0, crit_unsaid: 0, escapes_s12: 0,
     escaped: 0, qa: 0, before: 0, escapes: [], dre: null, light: 'amber', checks: [] };
   const cs = { reports: [{ id: 'mobile', latest: { period: { from: '2026-10-01', to: '2026-10-07' } } }],
-    versions: [{ version: row.version, critical: 1, issues: [{ title: { en: 'Example' }, week: '2026W40', report: 'mobile',
+    versions: [{ version: row.version, critical: 1, issues: [{ title: { en: 'Example' }, week: '2026W40', report: 'mobile', versions: [row.version],
       trend: 'new', unit: 'tickets', counts: { cs: 8, store: 2 } }] }] };
   const { html } = render({ rows: [row], cs });
   assert.match(html, /class="rv-total"[^>]*>0<\/td>/);
   assert.match(html, /class="rv-dre"><span class="dim">–/);
   assert.match(html, /data-csv="2.0.0"/);
   const tab = render({ rows: [row], cs }, 'release=2.0.0&brief=1').html;
-  assert.match(tab, /0 escaped eBugs from customer service/);
+  assert.match(tab, /CS eBugs \(0\)/);
   assert.match(tab, /8 tickets/);
   assert.match(tab, /2 store reviews/);
   assert.doesNotMatch(html + tab, /NaN|Infinity|data-rel-esc/);
   assert.match(render({ rows: [rows[0]] }).html, /No released versions/);
+});
+
+test('reports keep CS issues distinct from eBugs and compare each volume with like readings only', () => {
+  const version = '2.8.0';
+  const issue = { title: { en: 'Export fails', zh: '輸出失敗' }, week: '2026W50', report: 'mobile', versions: [version],
+    trend: 'new', level: 'critical', unit: 'tickets', counts: { cs: 8, store: 2 } };
+  const cs = { reports: [{ id: 'mobile', latest: { week: issue.week, period: { from: '2026-12-06', to: '2026-12-12' } } }],
+    versions: [{ version, critical: 2, issues: [issue,
+      { ...issue, title: { en: 'Paid status lost' }, trend: 'improving', counts: { cs: 3, store: 2 }, was: { cs: 6 } },
+      { ...issue, title: { en: 'Other issue' }, level: 'watch', counts: { store: 1 } }] }] };
+  const { html } = render({ rows, cs }, 'release=2.8.0&brief=1');
+  assert.match(html, /Weekly CS report/);
+  assert.match(html, /8 tickets[\s\S]*2 store reviews[\s\S]*?width:25%/);
+  assert.match(html, /3 tickets[\s\S]*6 tickets[\s\S]*width:37\.5%/);
+  assert.match(html, /Other issue[\s\S]*1 store review/);
+  assert.match(html, /CS eBugs \(5\)/);
+  assert.match(html, /FormView\/LOW/);
+  assert.doesNotMatch(html, /FormView\/(?:QA|FORUM|EXCLUDED)|found after GM|0 tickets|data-csfix|data-esc|data-eadd/i);
+  const zh = render({ rows, cs }, 'release=2.8.0&brief=1', 'zh').html;
+  assert.match(zh, /客服週報[\s\S]*輸出失敗/);
+  assert.doesNotMatch(zh, /GM 後發現/);
 });

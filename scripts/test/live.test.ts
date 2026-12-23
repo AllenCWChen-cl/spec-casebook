@@ -6,7 +6,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkCrash, crashView, saveCrash } from '../lib/crash.ts';
-import { hotfixBase, markHotfixes, qualityView, refreshQuality, suggestTable, toQBug } from '../lib/quality.ts';
+import { customerSummary, hotfixBase, markHotfixes, qualityView, refreshQuality, suggestTable, toQBug } from '../lib/quality.ts';
 import { forecastAt, groupOf, importWeekly, isOlderVersion, knownBugs, knownFigures, nextRelease, projectOf, refreshKnownBugs, versionOf, weekDue, weekOf } from '../lib/known-bugs.ts';
 
 const now = new Date('2026-12-10T04:00:00Z');
@@ -145,6 +145,15 @@ test('known bugs: one point a week with the list as it stood, as the team\'s rep
   // the report's forecast: a straight line over its weeks, whole numbers, nothing outside them
   const rep = { start_s1_s2: 40, final_s1_s2: 30, weeks: 11, start_day: '2026-11-30' };
   assert.deepEqual(['2026-11-23', '2026-11-30', '2026-12-07', '2027-02-08', '2027-02-15'].map(d => forecastAt(rep, d)), [null, 40, 39, 30, null]);
+});
+
+test('a release summary can only cover current customer-service eBugs', () => {
+  const saved = { en: 'Export failed', zh: '輸出失敗', codes: ['CS1'], by: 'Test', at: '2026-12-23' };
+  assert.equal(customerSummary(saved, ['CS1'])?.newer, 0);
+  assert.equal(customerSummary(saved, ['CS1', 'CS2'])?.newer, 1);
+  assert.equal(customerSummary({ ...saved, codes: ['CS1', 'forum'] }, ['CS1']), null);
+  assert.equal(customerSummary(saved, []), null);
+  assert.equal(customerSummary(undefined, ['CS1']), null);
 });
 
 test('released versions: before and after GM, DRE, shares, the KPI light, and the open bugs by create and close time', async () => {

@@ -21,19 +21,13 @@
 // forum report has no mark of its own), or leaves a bug out (「Not an escape」), or adds one by its code. A customer's
 // report escaped a release that was out when it was made (see ESCAPED). A QA bug filed after
 // the GM day whose fix went into a build of that same version did not escape: it was fixed before the release.
-// ESCAPED = ONE NUMBER (user, 2026-12-22: "count all, maybe it should just be one number?"): every bug found on a
-// version after its GM, whoever found it (customer service, the forum, QA), in S1+S2 escaped, DRE and the KPI light.
-// Who found it is a detail of the bug (`source`; `cs`, `forum`, `qa` count them), and for QA's own also the kind of
-// work and the day most were filed, because one exploration batch can be most of a version's number. (For some hours
-// that day only users' reports counted; the user chose the one number.) A customer's report is dated by its CS ticket number, not by the day QA filed the eBug: the numbers run
+// The source determines whether an eBug belongs in the release brief. A CS ticket number increases
 // company-wide, so a ticket is no newer than the earliest eBug carrying the same or a higher number (`csReported`);
 // and it belongs to the version eCL says the customer was on (kept for the bugs of a [CS] project, `customerVersion`),
 // else the one its title names or its build belongs to (`buildVersions`), where that was out by then, else the release
 // out that day.
-// THE NUMBERS ARE CUSTOMER SERVICE'S (user, 2026-12-23: "都改成只看CS issue當數字", replacing the one number above): escaped,
-// S1+S2 escaped, where the critical fixes went, DRE and the KPI light count only the bugs whose source is customer
-// service. What the forum and QA found after the GM is still listed under the version (`listed`, `forum`, `qa`,
-// `qa_kinds`) and counts in no number.
+// Release metrics and summaries use customer-service eBugs (2026-12-23). Keep the other sources in the
+// underlying records for corrections and diagnosis, outside the brief.
 // Critical = S1 or S2. Each escaped bug also says where its fix went (user, 2026-12-16: fixed by a hotfix and fixed in
 // a later version are listed apart): from eCL's 「Close to build」 (17.0.0.2612151 → 17.0.0; a version off the Kanban
 // is a hotfix), else still open, else for a person to say.
@@ -163,8 +157,12 @@ export function readTags(product: string, platform: string): Record<string, Tag>
   for (const t of Object.values(tags)) if (t.source && t.source !== 'none' && !SOURCES.includes(t.source)) delete t.source;
   return tags;
 }
-/** Whether a user reported it: what the written summaries are about. */
-const byUser = (e: { source: string }): boolean => e.source === 'cs' || e.source === 'forum';
+/** A saved summary may predate a correction or the CS-only brief. Never present a mixed summary as CS. */
+export function customerSummary(summary: Summary | undefined, codes: string[]) {
+  if (!summary?.codes.length || !summary.codes.every(code => codes.includes(code))) return null;
+  const { en, zh, by, at } = summary;
+  return { en, zh, by, at, newer: codes.filter(code => !summary.codes.includes(code)).length };
+}
 /** The written summary of what escaped each version (an agent's, `scripts/quality.ts … summarize`). */
 export const readSummaries = (product: string, platform: string): Record<string, Summary> => idOk(product, platform) ? readJson<any>(tagFile(product, platform), {})?.summaries ?? {} : {};
 const NOTE = 'What was said about each bug that escaped a release: why it was missed (case: no case covered it; agent: a case covered it and the run missed it; scope: outside what the table tests) and the table that should have caught it; where it came from when eCL does not show it (source: cs, forum, qa = found by QA after the GM, or none = not an escape); where its fix went (fix: hotfix, later, open); and, for a bug added by hand, the version it escaped. summaries: what users reported on each version, written by an agent from the bugs in codes. Set on the Dashboard\'s Released versions tab or with scripts/quality.ts.';
@@ -177,7 +175,7 @@ export function saveSummaries(product: string, platform: string, given: Record<s
   for (const [version, t] of Object.entries(given)) {
     const row = rows.get(version); if (!row?.released) throw new Error(`${version} is not a released version on the ${platform} roadmap.`);
     const en = String(t?.en ?? '').trim(), zh = String(t?.zh ?? '').trim(); if (!en || !zh || en.length > 700 || zh.length > 700) throw new Error(`${version}: a summary needs "en" and "zh", at most 700 characters each.`);
-    all[version] = { en, zh, codes: row.escapes.filter(byUser).map(e => e.code).sort(), by: by.slice(0, 60), at: now.toISOString() };
+    all[version] = { en, zh, codes: row.escapes.filter(e => e.counted && e.source === 'cs').map(e => e.code).sort(), by: by.slice(0, 60), at: now.toISOString() };
   }
   writeSaid(product, platform, readTags(product, platform), all); return Object.keys(given);
 }
@@ -322,9 +320,7 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     const list = (released ? byVersion.get(r.version) ?? [] : []).map(e => ({ code: e.code, short: e.bug?.short ?? '', status: e.bug?.status ?? '', severity: e.bug?.severity ?? null, created: e.bug?.created ?? '', cs: e.source === 'cs', ai: !!e.bug?.ai, open: e.bug ? !e.bug.closed : false,
       source: e.source, source_auto: e.source_auto, counted: e.source !== 'none', reported: e.bug && e.source !== 'qa' && reportedBy(e.bug) < e.bug.created ? reportedBy(e.bug) : '', kind: kindOf(e.bug), added: !!e.tag?.version, missing: !e.bug, ...fixOf(e), suggest: e.bug ? suggestTable(e.bug.short, tables) : '', tag: e.tag }))
       .sort((a, b) => Number(b.counted) - Number(a.counted) || (a.severity ?? 9) - (b.severity ?? 9) || b.created.localeCompare(a.created));
-    // The numbers count customer service's bugs only (user, 2026-12-23: "都改成只看CS issue當數字"): escaped, S1+S2 escaped,
-    // where the critical fixes went, DRE and the KPI light. What the forum and QA found after the GM stays in the
-    // version's list (`after`, `listed`, `forum`, `qa`) and in no number.
+    // Retain raw sources for diagnostics. Only CS eBugs enter the brief and its escape metrics.
     const after = list.filter(e => e.counted), escapes = after.filter(e => e.source === 'cs'), own = list.filter(e => e.source === 'qa'), n = (src: Source) => list.filter(e => e.source === src).length;
     // found before its release: QA's bugs of this version that did not escape it
     const finds = bugs.filter(b => b.version === r.version && autoSource(b) === 'qa' && !escaped.has(b.code));
@@ -334,7 +330,7 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     return { version: r.version, gm: r.gm, released, found: all.length, before: finds.length, qa: own.length, qa_kinds: { explore: own.filter(e => e.kind === 'explore').length, content: own.filter(e => e.kind === 'content').length, other: own.filter(e => e.kind === 'other').length },
       // the day most of them were filed, when that is most of them: one batch, not a stream of findings
       qa_batch: busy && busy[1] >= 5 && busy[1] / own.length >= 0.5 ? { day: busy[0], n: busy[1] } : null,
-      summary: sum ? { en: sum.en, zh: sum.zh, by: sum.by, at: sum.at, newer: after.filter(e => byUser(e) && !sum.codes.includes(e.code)).length } : null, cs: n('cs'), forum: n('forum'), listed: after.length, escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
+      summary: customerSummary(sum, escapes.map(e => e.code)), cs: n('cs'), forum: n('forum'), listed: after.length, escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
       // the critical (S1+S2) ones, by where their fix went
       crit_hotfix: fixed('hotfix'), crit_later: fixed('later'), crit_open: fixed('open'), crit_unsaid: fixed(''),
       hotfixes: offRoadmap.filter(v => hotfixBase(v, rels) === r.version).sort((a, b) => verKey(a).localeCompare(verKey(b))),

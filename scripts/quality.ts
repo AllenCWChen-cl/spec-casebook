@@ -1,6 +1,6 @@
 // Quality after release of a product on one platform (user, 2026-12-11; lib/quality.ts), as the Dashboard's
 // 「Released versions」 tab shows it: a row per version of the roadmap with the bugs found before its GM, the ones
-// found after it (escaped: by customer service, the forum or QA), where each critical one's fix went, hotfixes, DRE, the shares of S1+S2 and of agent-found bugs, crash-free users over
+// CS eBugs that escaped, where each critical fix went, hotfixes, DRE, the shares of S1+S2 and of agent-found bugs, crash-free users over
 // the first 7 and 30 days and the KPI light. Reading only; the bugs read stay on this computer, the reasons are in git.
 // Usage: node scripts/quality.ts <product> <ios|android|pc|mac> [--cached] [--json]     read eCL now (or not) and print the versions
 //        node scripts/quality.ts <product> <platform> escapes [<version>]               the escaped bugs, with the reason each has, and the written summary
@@ -44,8 +44,8 @@ const v = qualityView(product, platform);
 if (!v.read) fail(`No reading of ${product} ${platformName(platform)} on this computer yet: run it without --cached.`);
 if (process.argv.includes('--json')) console.log(JSON.stringify(v, null, 2));   // no process.exit: a piped reader would get the output cut
 else if (cmd === 'due') {
-  const due = v.rows.filter(r => r.cs + r.forum && (!r.summary || r.summary.newer));
-  console.log(due.length ? due.map(r => `${r.version}: ${r.cs + r.forum} reported by users, ${r.summary ? `${r.summary.newer} since the summary was written` : 'no summary yet'}`).join('\n') : 'Every version users reported a bug on has an up-to-date summary.');
+  const due = v.rows.filter(r => r.cs && (!r.summary || r.summary.newer));
+  console.log(due.length ? due.map(r => `${r.version}: ${r.cs} reported by customer service, ${r.summary ? `${r.summary.newer} since the summary was written` : 'no summary yet'}`).join('\n') : 'Every version with CS eBugs has an up-to-date summary.');
 } else if (cmd === 'escapes') {
   for (const r of v.rows.filter(r => r.released && r.escapes.length && (!a || r.version === a))) {
     console.log(`${r.version} (GM ${r.gm}): ${r.escaped} escaped from customer service (also found after GM, in no number: forum ${r.forum}, QA ${r.qa}); S1+S2 escaped ${r.escapes_s12}: ${r.crit_hotfix} fixed by a hotfix, ${r.crit_later} in a later version, ${r.crit_open} not fixed, ${r.crit_unsaid} not said`);

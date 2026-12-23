@@ -221,6 +221,7 @@ Every capability needs the base set-up first:
 - **Set up once**: the product's reports named in its `product.json` › `cs` (subject, platforms, unit); a mail
   connector helps only when your mailbox receives the report.
 - **Use**: "Read this week's CS report for <product>." Readings stay on this computer.
+  On Released versions, select a version and open Reports for its weekly issues and separate CS eBug summary.
 
 ## dashboard: the pages (`node scripts/pages.ts`)
 

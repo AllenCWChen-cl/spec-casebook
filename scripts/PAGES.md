@@ -253,21 +253,17 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   when there are any. Both views offer reports, unfixed S1+S2 and all metrics, with links to the full lists.
   Keep the weekly CS counts separate from eBugs. Compare releases returns to the table. The address keeps
   `release`, `brief`, `detail` and `releases=all` for this product and platform independently of `ver`.
-- **Customer service's numbers and a tab per version (user, 2026-12-23).** Replaces, in the two rules above, the one
-  number counted whoever found the bug and the brief's rail of versions. **Numbers:** escaped, S1+S2 escaped, where
-  the critical fixes went, unfixed S1+S2, DRE and the KPI light count only the eBugs whose source is customer
-  service (`lib/quality.ts`: `escaped` and the `crit_*`; `listed`, `forum` and `qa` still say what else was found
-  after the GM). The Escaped figure's hover and the brief say how many the forum and QA found, 「in no number」, and
-  the comparison's foot says the numbers are customer service's only. **Tabs:** `.rel-tabs`, a strip above both
-  views: 「Compare releases」 first, then one tab per version shown (seven, 「Show all N releases」 at its end), the
-  open one marked `aria-current`; the strip scrolls sideways on a phone and keeps the open tab in sight. A version
-  in the comparison opens its tab; so does a link to a version's CS issues or bugs followed from outside it.
-  **Outside (Compare releases):** the comparison, 「What each figure means」, 「Top customer concerns」 (the concerns
-  the report ties to no version, with the reports read; a version the report names that has no tab is listed under
-  it, folded) and the open-bug trend. **Inside a version's tab:** its brief (KPI checks, Reports / Unfixed S1+S2 /
-  All metrics), 「CS issues after release」 for that version, unfolded, and 「Bugs found after GM and why they were
-  missed」 for that version, its list open the first time. Nothing of one version is shown outside. The address
-  keeps `release`, `brief`, `detail` and `releases=all` as before (`brief=1` = a version's tab).
+- **CS-only release briefs (user, 2026-12-23).** This updates the comparison and release brief rules above.
+  Compare releases keeps the version tabs, the comparison, definitions, unassigned customer concerns and the
+  open-bug trend. A version opens its brief with a left-side picker (a grid on phones). Both views offer Show
+  all and Show fewer for more than seven versions. Collapsing an older release keeps it with the six newest
+  in the picker. Compare releases returns to the latest seven when collapsed.
+  **Inside a brief**, show only customer-service eBugs in the escape counts, critical fixes, issue list, shares
+  and summary. Remove the mixed list of findings after GM. Keep DRE and the existing KPI thresholds. Reports
+  shows the version's weekly issues once, with trends, ticket and review counts on separate bars using one
+  scale per report, week and platform scope. Keep the previous reading when available and mark missing data.
+  List CS eBugs separately. Reports opens first for a release with weekly issues, otherwise show unfixed
+  S1+S2 first if present. Preserve the All metrics view and the read-only hub.
 - **Customer support on Released versions (user, 2026-12-21).** Beside the escaped eBugs, the tab shows what the
   customer-support team's weekly report says, from `/quality.json` › `cs` (`lib/cs.ts`; readings an agent saves with
   the `cs-report` skill and `scripts/cs.ts`, kept on the pages computer, never in git). **Two blocks, between the
