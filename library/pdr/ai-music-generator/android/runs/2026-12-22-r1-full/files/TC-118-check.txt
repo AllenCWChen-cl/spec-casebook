@@ -1,0 +1,5 @@
+length 87.5 s
+language en 0.53, ru 0.08, fr 0.05
+transcribed as en; no_speech 0.00
+lyrics gesagt Thank you. Thank you. I love you.
+pitch median 110 Hz, 25-75 % 83-184 Hz, 20 % voiced

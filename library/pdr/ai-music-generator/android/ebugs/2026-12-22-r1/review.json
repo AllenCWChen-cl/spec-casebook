@@ -1,0 +1,33 @@
+{
+ "tr": "TR261221-0046",
+ "build": "2612211",
+ "trNote": "TR261221-0046 reads 「17.1.0.2612211 (Deluxe) for CyberLink 9L + …」 (ecl_query.py tr, 2026-12-22): the build the R1 run tested.",
+ "lede": "21 cards from the first full run of the new Lyria 3 form on 17.1.0.2612211 (Samsung A53, Stage, Free account). Look first at ISS-AMG-05 (single-digit numbers), 06 (shortest length: a new model limit?), 07 (no tolerance stated for the length), 09 (no spec text for offline) and 21 (basis is the app's own other bubble): the ones most open to a drop. Rows resting only on an open question are listed under Not raised for Knowledge Center.",
+ "why": {
+  "ISS-AMG-01": "TC-001 and the four other entries: the demo page is not in the build; twelve rows hang on it.",
+  "ISS-AMG-02": "TC-010, TC-187: the way back from the primary entry ends in an editor the user never opened.",
+  "ISS-AMG-03": "Five rows and O-21, one cause. Typed text is lost on the generator page.",
+  "ISS-AMG-04": "TC-028: the PM's whole-word rule is not applied when a tag is removed.",
+  "ISS-AMG-05": "TC-030: PM-only mock, cosmetic; drop it if the shared picker's numbers are fine.",
+  "ISS-AMG-06": "TC-046, TC-061, TC-174: the PM board states 10 sec to 3 min; the build starts at 00:30 (Q-2).",
+  "ISS-AMG-07": "O-9, O-15, O-18, O-22: seen by the run outside a row; no tolerance is stated.",
+  "ISS-AMG-08": "TC-062: two identical files in one paid task, 1 of 2 tries.",
+  "ISS-AMG-09": "TC-064: a tap with no reaction is wrong whatever text Q-17 settles on.",
+  "ISS-AMG-10": "TC-065: read four times up to 18:52, still no refund. Read the ledger once more before filing (KP-174).",
+  "ISS-AMG-11": "TC-163: 2 of 2; the right dialog was never seen in this run.",
+  "ISS-AMG-12": "TC-137, O-1: the page promises a year in the cloud.",
+  "ISS-AMG-13": "TC-126, TC-140, TC-179: the Design has four entries, the build three.",
+  "ISS-AMG-14": "O-24, O-34: rename does not reach the file.",
+  "ISS-AMG-15": "TC-132: text stated by the PM board, the app differs.",
+  "ISS-AMG-16": "TC-120, TC-138: the Design draws it dimmed on both empty states.",
+  "ISS-AMG-17": "TC-138: picture and quotation marks differ from the Design.",
+  "ISS-AMG-18": "TC-148: one tap throws the selection away.",
+  "ISS-AMG-19": "TC-154: the Design draws it dimmed.",
+  "ISS-AMG-20": "TC-171: 82 of 86 tags cannot be reached in landscape.",
+  "ISS-AMG-21": "TC-208: the spec draws the bubble, not how it closes."
+ },
+ "related": {
+  "ISS-AMG-02": "DRA252509-0087 (Assigned): the timeline flashes before the feature opens; the way in, not the way out.",
+  "ISS-AMG-09": "DRA262612P0040 (Assigned): Generate does nothing when signed out, on a foldable; another state of the same button."
+ }
+}

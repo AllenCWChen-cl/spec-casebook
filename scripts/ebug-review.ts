@@ -18,7 +18,7 @@
 //
 // Optional `review.json` in the batch folder holds what the drafts do not say (all keys optional):
 //   { "run": false (no run tally / Blocked rows), "tr": "TR261118-0074", "build": "2611181", "trNote": "…", "lede": "extra sentence(s)",
-//     "why": { "ISS-…": "one line on the card" }, "related": { "ISS-…": "context line" } }
+//     "allow_s4": ["ISS-…"] (S4 findings the user named to be filed), "why": { "ISS-…": "one line on the card" }, "related": { "ISS-…": "context line" } }
 // Without it, the TR and build come from the drafts (the **Recheck…** line, else the H1 and **Source:** line).
 import { execFileSync, spawnSync } from 'node:child_process';
 import { PYTHON } from './lib/python.ts';
@@ -57,8 +57,12 @@ const pv = first?.short.match(/^(\S+) (\d+\.\d+\.\d+) -/);
 if (!args.includes('--no-check') && pv) {
   // MUI entries (user, 2026-11-24): the feature's mui.json holds the language tags they may carry
   const mui = join(ROOT, 'library', product, feature, 'mui.json');
+  // no S4 (user, 2026-12-23), but a batch already filed keeps the ones it has; review.json `allow_s4` names one the user asked for
+  const json = (f: string) => existsSync(join(DIR, f)) ? JSON.parse(readFileSync(join(DIR, f), 'utf8')) : {};
+  const keep = new Set<string>([...(json('filed_bugcodes.json').bugs ?? []).map((x: any) => x.iss), ...(json('review.json').allow_s4 ?? [])]);
+  const s4ok = Object.entries(bodies).filter(([, b]) => keep.has(b.iss)).map(([k]) => k);
   const ck = py(join(SKILLS, 'ebug-tr-filer/scripts/check_ebug_format.py'), ['--product', pv[1], '--version', pv[2], '--upload-dir', 'upload',
-    ...(existsSync(mui) ? ['--mui', mui] : []), 'upload/bodies.json']);
+    ...(existsSync(mui) ? ['--mui', mui] : []), ...(s4ok.length ? ['--allow-s4', s4ok.join(',')] : []), 'upload/bodies.json']);
   const tail = (ck.stdout + ck.stderr).trim().split('\n').slice(-3).join('\n');
   writeFileSync(join(DIR, 'check.txt'), tail + '\n');
   if (ck.status !== 0) { console.error(ck.stdout + ck.stderr + '\nFormat check failed: no page built (fix the drafts, or --no-check).'); process.exit(1); }

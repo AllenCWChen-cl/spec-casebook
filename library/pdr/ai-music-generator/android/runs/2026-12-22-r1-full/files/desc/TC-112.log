@@ -1,0 +1,15 @@
+TC-112 form: Female / English / 00:30 / 1 / 5; pill 24141
+TC-112: generation took 48 s; no other row worked on meanwhile
+pressed 16:42:43; totalRemain 24141 -> 24136
+tv_my_music_song_duration 00:59
+tv_my_music_playing_time 00:04
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. An upbeat pop song about a summer trip to the sea with friends. Sing it in Ch.mp3: 1 file pulled, 0 skipped. 29.8 MB/s (1430293 bytes in 0.046s)
+TC-112-1 <- 1. An upbeat pop song about a summer trip to the sea with friends. Sing it in Ch.mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=59.271792 mean_volume: -14.3 dB
+length 59.3 s
+language zh 1.00, en 0.00, ja 0.00
+transcribed as zh; no_speech 0.00
+lyrics 作词 作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛阳光在照守 我们的夏天海边公路 跑车 和少年心情像海风 吹过旧照片这一刻的快乐 谁都看得见我们的相天奔向那狼狩拥抱着海边所有烦恼都留在昨天和最爱的朋友记录着瞬间我们的故事没终点优优独播剧场——YoYo Television Series Exclusive
+pitch median 88 Hz, 25-75 % 87-147 Hz, 17 % voiced
+in words      median 330 Hz, 25-75 % 286-438, <165 9 %, >200 90 %, 373 frames
+between words median 393 Hz, 25-75 % 234-441, <165 11 %, >200 86 %, 271 frames

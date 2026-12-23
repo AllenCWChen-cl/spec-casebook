@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "ios",
-  "written_at": "2026-12-22T06:32:04.764Z",
+  "written_at": "2026-12-23T03:05:37.350Z",
   "by": "Claude",
-  "fingerprint": "36e017b28e347293",
+  "fingerprint": "4e2606905f2e9a62",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "ios",
-    "today": "2026-12-22",
+    "today": "2026-12-23",
     "versions": [
       {
         "version": "17.0.0",
         "gm": "2026-12-30",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 8,
+        "days_to_gm": 7,
         "uncovered_items": [
           "Switch data integration from Mixpanel to UMA"
         ],
@@ -61,7 +61,7 @@
         "gm": "2027-04-02",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 101,
+        "days_to_gm": 100,
         "uncovered_items": [
           "AI Assistant (Entry in Timeline, assistant base)",
           "AI Transition in Reel Creator and new templates",
@@ -162,7 +162,7 @@
         "gm": "2027-05-14",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 143,
+        "days_to_gm": 142,
         "uncovered_items": [
           "Story to video",
           "Text to SFX (11Labs)",
@@ -214,23 +214,51 @@
       "results_owner": "Angol",
       "tables": [],
       "suite": null,
-      "candidates": []
+      "candidates": [
+        {
+          "feature": "pdr/aigc-watermark",
+          "title": "AIGC Watermark",
+          "version": "16.9.0",
+          "owners": [
+            "Ethan"
+          ],
+          "cases": 228,
+          "fail": 10,
+          "blocked": 32
+        }
+      ]
     }
   },
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Five things block the iOS 17.0.0 GM on 12-30. The biggest: none of the 125 cases of Recent Task Model Info has run on iOS, it waits on an iOS 17.0.0 build, and no tester is named for it. PM also has six open questions on it, and the roadmap item 「Switch data integration from Mixpanel to UMA」 has no table.",
-      "zh": "iOS 17.0.0 將於 12-30 GM，目前有 5 件事擋住 GM。最大的一件：Recent Task Model Info 的 125 個案例在 iOS 上一個都還沒跑，要等 iOS 17.0.0 build，也還沒有指定測試負責人。PM 另有 6 個待答問題，路線圖項目「Switch data integration from Mixpanel to UMA」也還沒有表格。"
+      "en": "Six things block the iOS 17.0.0 GM on 12-30. The biggest: none of the 125 cases of Recent Task Model Info has run on iOS, because RD (NeoShen) is still building the feature and QA has no iOS 17.0.0 build. PM also has six open questions on it, no tester is named, and the roadmap item 「Switch data integration from Mixpanel to UMA」 has no table.",
+      "zh": "iOS 17.0.0 將於 12-30 GM，目前有 6 件事擋住 GM。最大的一件：Recent Task Model Info 的 125 個案例在 iOS 上一個都還沒跑，因為 RD（NeoShen）仍在開發，QA 還沒有 iOS 17.0.0 build。另外 PM 有 6 個待答問題、尚未指定測試負責人，路線圖項目「Switch data integration from Mixpanel to UMA」也還沒有表格。"
     },
     "versions": [
       {
         "version": "17.0.0",
         "status": {
-          "en": "GM is on 12-30. Its one table, Recent Task Model Info (125 cases), is written but has no result on iOS: no run has been recorded and no iOS 17.0.0 build with the feature is on record with QA yet. Six PM questions are open, and the design check and the MUI test have not started. The roadmap item 「Switch data integration from Mixpanel to UMA」 has no table. Nobody is named as this table's tester on iOS yet.",
-          "zh": "GM 在 12-30。唯一的表格 Recent Task Model Info（125 個案例）已寫好，但在 iOS 上沒有任何結果：沒有執行紀錄，QA 這邊也還沒有含此功能的 iOS 17.0.0 build。有 6 個 PM 待答問題，設計比對與 MUI 測試都還沒開始。路線圖項目「Switch data integration from Mixpanel to UMA」沒有表格。這個表格在 iOS 上還沒有指定測試負責人。"
+          "en": "GM is on 12-30. Its one table, Recent Task Model Info (125 cases), is written but has no result on iOS: its Jira ticket is still in RD's hands, and the newest iOS builds sent to QA, on 12-22, are still 16.9.0. Six PM questions are open, and the design check and the MUI test have not started. The roadmap item 「Switch data integration from Mixpanel to UMA」 has no table. Nobody is named as this table's tester on iOS yet.",
+          "zh": "GM 在 12-30。唯一的表格 Recent Task Model Info（125 個案例）已寫好，但在 iOS 上沒有任何結果：Jira 上的單仍在 RD 手上，12-22 送到 QA 的最新 iOS build 也還是 16.9.0。有 6 個 PM 待答問題，設計比對與 MUI 測試都還沒開始。路線圖項目「Switch data integration from Mixpanel to UMA」沒有表格。這個表格在 iOS 上還沒有指定測試負責人。"
         },
         "next": [
+          {
+            "do": {
+              "en": "Give QA an iOS 17.0.0 build that contains Recent Task Model Info",
+              "zh": "提供含 Recent Task Model Info 的 iOS 17.0.0 build 給 QA"
+            },
+            "why": {
+              "en": "The first run, the design check and the MUI test all wait on it. Each day it is late leaves less time to find and fix problems before the 12-30 GM.",
+              "zh": "第一次執行、設計比對與 MUI 測試都在等這個 build。每晚一天，12-30 GM 前能找出並修正問題的時間就更少。"
+            },
+            "who": "RD",
+            "owner": "NeoShen",
+            "gm": true,
+            "when": "now",
+            "feature": "pdr/recent-task-model-info",
+            "link": "progress"
+          },
           {
             "do": {
               "en": "Answer the six open questions on Recent Task Model Info",
@@ -274,7 +302,7 @@
             "owner": "QA",
             "gm": true,
             "when": "plan",
-            "by": "2026-12-23",
+            "by": "2026-12-25",
             "feature": "pdr/recent-task-model-info",
             "link": "progress"
           },
@@ -434,23 +462,55 @@
   },
   "at": {
     "headline": {
-      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark would be the first: its table was shortened on 12-21 and a full run of the new version is under way, which the conversion will follow.",
-      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。第一個會是 AIGC Watermark：它的表格在 12-21 精簡過，新版本正在完整執行，轉換會依照這次執行的流程。"
+      "en": "Nothing on iOS is converted to AT yet, so there are no AT run results to look after; once there are, Angol owns them. AIGC Watermark can be the first: all 228 cases of its shortened table have now been run, and the C2PA signing it checks works. Most of its failures are cases whose wording no longer matches the app, so the table should be corrected first.",
+      "zh": "iOS 目前還沒有任何表格轉成 AT，所以也還沒有 AT 執行結果要處理；之後有結果時由 Angol 負責。AIGC Watermark 可以是第一個：精簡後的 228 個案例都已執行完，所檢查的 C2PA 簽署也正常。失敗的案例大多是案例描述與 App 現況不符，所以應先修正表格。"
     },
     "next": [
       {
         "do": {
-          "en": "Choose which priorities of AIGC Watermark to convert to AT on iOS, once its current run is finished",
-          "zh": "等 AIGC Watermark 目前的執行完成後，選定要轉成 iOS AT 的優先等級"
+          "en": "Review the nine unfiled eBug drafts from the AIGC Watermark runs and decide which to file",
+          "zh": "檢視 AIGC Watermark 測試中尚未提交的 9 個 eBug 草稿，決定哪些要提交"
         },
         "why": {
-          "en": "The conversion follows the steps of a finished run of the current table. It holds no GM, but gives iOS its first repeatable AT checks.",
-          "zh": "轉換要以目前表格完整執行過的流程為基礎。這不會擋任何 GM，但能讓 iOS 有第一批可重複執行的 AT 檢查。"
+          "en": "RD cannot fix what is not filed. The most serious of the four new ones: Text to Speech sometimes shows a price of 1 credit and takes 2. The other five are from earlier runs.",
+          "zh": "沒有提交，RD 就無法修正。4 個新草稿中最嚴重的是：Text to Speech 有時顯示 1 點，實際卻扣 2 點。另外 5 個來自先前的測試。"
+        },
+        "who": "QA",
+        "owner": "Ethan",
+        "when": "now",
+        "feature": "pdr/aigc-watermark",
+        "link": "results"
+      },
+      {
+        "do": {
+          "en": "Correct the AIGC Watermark cases whose wording no longer matches the app",
+          "zh": "修正 AIGC Watermark 中與 App 現況不符的案例"
+        },
+        "why": {
+          "en": "For example, songs carry Google's signature by decision, and two tools sit in a different menu, which also keeps 16 cases blocked. An AT made from the old wording would fail each time.",
+          "zh": "例如歌曲已確認使用 Google 的簽署，另有兩個工具位在不同選單，也讓 16 個案例無法執行。依舊描述轉成的 AT 每次都會失敗。"
+        },
+        "who": "Agent",
+        "owner": "Ethan",
+        "when": "now",
+        "feature": "pdr/aigc-watermark",
+        "link": "cases"
+      },
+      {
+        "do": {
+          "en": "Choose which priorities of AIGC Watermark to convert to AT on iOS",
+          "zh": "選定 AIGC Watermark 要轉成 iOS AT 的優先等級"
+        },
+        "why": {
+          "en": "The full run the conversion follows is finished; it only needs the corrected table. It holds no GM, but gives iOS its first repeatable AT checks.",
+          "zh": "轉換所依據的完整執行已經完成，只差修正後的表格。這不會擋任何 GM，但能讓 iOS 有第一批可重複執行的 AT 檢查。"
         },
         "who": "QA",
         "owner": "Ethan",
         "when": "plan",
-        "by": "2027-01-08"
+        "by": "2027-01-08",
+        "feature": "pdr/aigc-watermark",
+        "link": "cases"
       }
     ]
   }

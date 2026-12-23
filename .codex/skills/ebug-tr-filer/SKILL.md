@@ -11,7 +11,7 @@ app's names for screens, and decisions that make a finding not a bug); park any 
 
 1. **The product's own rules:** `node scripts/profile.ts <product>/<feature> ebug-tr-filer` (templates, pools, accounts
    and past filing decisions of that product's team). Where they differ from this skill, they win.
-2. **The shared eBug rules:** `references/spec-agent-v2-overlay.md`, rules 1–8 (one action per step, Spec Link,
+2. **The shared eBug rules:** `references/spec-agent-v2-overlay.md`, rules 1–9 (one action per step, Spec Link,
    attachments and logs, filing account memory, no `[UX]` except a PM decision, no comments on existing tickets,
    dedupe per OS, MUI tags). Nothing that breaks one is filed.
 
@@ -91,7 +91,7 @@ and must never be quietly folded into "not a bug".
 
 | File | Read it for |
 |---|---|
-| `references/spec-agent-v2-overlay.md` | Always first: the shared eBug rules 1–8, also read by `ebug-draft-generator` |
+| `references/spec-agent-v2-overlay.md` | Always first: the shared eBug rules 1–9, also read by `ebug-draft-generator` |
 | `references/filing-run.md` | The run in full: *Order of work* (10 steps), *Spec links* (from Figma in the browser pane), *Traps* |
 | `references/short-description.md` | The Short Description: format, feature name, tags, correcting one after filing (shared with `ebug-draft-generator`) |
 | `references/review-page.md` | Building the review page: the draft file as source, layout, UX entries, the evidence strip |

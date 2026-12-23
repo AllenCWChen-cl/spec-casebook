@@ -1,0 +1,3 @@
+== TC-096-1.mp3
+in words      median 391 Hz, 25-75 % 294-441, <165 2 %, >200 98 %, 320 frames
+between words median 473 Hz, 25-75 % 388-562, <165 5 %, >200 95 %, 60 frames

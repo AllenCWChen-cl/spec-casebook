@@ -1,0 +1,2 @@
+in words      too few frames (13)
+between words median 438 Hz, 25-75 % 382-556, <165 2 %, >200 96 %, 137 frames

@@ -1,0 +1,13 @@
+# Open a project from the Project tab (AIGC Watermark TC-066/069/072/075/078/158). SM-A5560, 17.0.0 (2612161), written
+# 2026-12-22 (R9-g). Starts: the Produce page after an export (home_button) or the editor (btn_home) or a tab page.
+# Ends: the project in the editor, nothing selected. For a name another one begins with (「Project 12-22」 and
+# 「Project 12-22(2)」) open it by hand: lbl takes the first match. Args: $1 = project name as listed.
+?id home_button
+?id btn_home
+wait 2
+?tapif Close
+id layout_project
+wait 2
+scrollto "$1"
+lbl "$1"
+wait 4

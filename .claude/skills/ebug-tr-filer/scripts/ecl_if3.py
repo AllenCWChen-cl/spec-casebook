@@ -268,7 +268,7 @@ def _web_only_todo(codes):
         if missing:
             todo[r["FormCode"]] = missing
     if todo:
-        print("\nRequired fields the API cannot set — fill them on each ticket's web edit form:")
+        print("\nTemplate fields the API cannot set (OS Language stays empty; tick 24 Languages only when a ticket is edited on the web form):")
         for code in codes:
             if code in todo:
                 print(f"  {code}  {'; '.join(todo[code])}")

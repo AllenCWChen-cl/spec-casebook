@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-090-1.mp3
+length 81.9 s
+language ko 0.98, en 0.01, ja 0.00
+transcribed as ko; no_speech 0.00
+lyrics 오여름아 우직 떠낸 창문 너머 펼쳐진 푸른 바다비 우리 노래 맞춰 닮는 하이웨 웃음소리 가득한 이 여름 공기 너와 함께라서 더 특별한 오늘 오 여름 아우지 떠내 맬바뀌 뜨거운 태양 아래 널 달린 밤 우리만의 팬 영원히 빛날 이 순간을 기억해
+pitch median 147 Hz, 25-75 % 147-147 Hz, 7 % voiced

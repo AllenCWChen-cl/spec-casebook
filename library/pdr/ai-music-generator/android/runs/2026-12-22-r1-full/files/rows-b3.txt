@@ -1,0 +1,104 @@
+TC-098 form: A pop song about a summer trip with friends / Female / Thai / 00:30 / 1 / 5; pill 24216
+TC-098: generation took 71 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:52
+tv_my_music_playing_time 00:04
+pressed 16:04:27; totalRemain 24216 -> 24211
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (30).mp3: 1 file pulled, 0 skipped. 27.8 MB/s (1265408 bytes in 0.043s)
+TC-098-1 <- 1. A pop song about a summer trip with friends (30).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=52.401583 mean_volume: -14.3 dB
+TC-098: Inconclusive
+TC-098 | 52.4 s | th 0.97, en 0.02, zh 0.01 | mix median 93 Hz, 25-75 % 83-110 Hz, 19 % voiced
+  words median 328 Hz, 25-75 % 281-371, <165 0 %, >200 100 %, 426 frames
+  between median 419 Hz, 25-75 % 369-556, <165 4 %, >200 91 %, 255 frames
+  เตรียมกลับเป้าแล้วออกเดินทางไปกับเพื่อนเตรียมกลับเป้าแล้วออกเดินทางไปกับเพื่อนเพื่อนกันตลอดไปในสัยสั popping นี้เพื่อนกันตลอดไป...ไปกันเลยเตรียมกระเป๋าแล้วออกเดินทางไปกับเพื่อนดากได้สองฟ้าเป็นใจให้เราจะไปให้สุดท้าวเทลสิครามและหาเสริฟและหาซ้ายที่กวางใหญ่
+TC-099 form: A pop song about a summer trip with friends / Male / Thai / 00:30 / 1 / 5; pill 24211
+TC-099: generation took 61 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:02
+tv_my_music_playing_time 00:04
+pressed 16:06:55; totalRemain 24211 -> 24206
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (31).mp3: 1 file pulled, 0 skipped. 28.7 MB/s (1492987 bytes in 0.050s)
+TC-099-1 <- 1. A pop song about a summer trip with friends (31).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=61.884042 mean_volume: -14.3 dB
+TC-100 form: A pop song about a summer trip with friends / Female / Ukrainian / 00:30 / 1 / 5; pill 24206
+TC-099: Inconclusive
+TC-099 | 61.9 s | th 0.95, en 0.03, zh 0.01 | mix median 92 Hz, 25-75 % 82-123 Hz, 15 % voiced
+  words median 276 Hz, 25-75 % 220-330, <165 21 %, >200 75 %, 419 frames
+  between median 371 Hz, 25-75 % 196-438, <165 21 %, >200 73 %, 192 frames
+  แดดสองลงที่บ่อหลังรถเรากลิ่นไอทะเลที่คุ้นเคยเปิดเพลงดังดังที่รอมานานแซ่นานSummer trip with my bed friendกระโดดลงนานให้ชื่นใจบาสที่ครามณะคืนสัดมารความสุขที่เราไม่เคยลืมกระโดดลงนานให้ชื่นใจฟ้าสิกฟłaมความสุขที่เราไม่เคยลืมเพื่อนรักเพื่อนรักเธะเลยังมีเรา waters
+TC-100: generation took 50 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:51
+tv_my_music_playing_time 00:04
+pressed 16:09:38; totalRemain 24206 -> 24201
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (32).mp3: 1 file pulled, 0 skipped. 27.9 MB/s (1236569 bytes in 0.042s)
+TC-100-1 <- 1. A pop song about a summer trip with friends (32).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=51.199958 mean_volume: -14.3 dB
+TC-100: Inconclusive
+TC-100 | 51.2 s | uk 0.99, ru 0.01, en 0.00 | mix median 110 Hz, 25-75 % 88-220 Hz, 15 % voiced
+  words median 441 Hz, 25-75 % 350-467, <165 0 %, >200 100 %, 127 frames
+  between median 433 Hz, 25-75 % 350-467, <165 3 %, >200 96 %, 309 frames
+  Літо-сонце Літній дарунок щастя-привіт! Друзі поруч, вітер у волосі, найтайкай, Нок щастя-привіт! Літній дарунок щастя-привіт!
+TC-101 form: A pop song about a summer trip with friends / Male / Ukrainian / 00:30 / 1 / 5; pill 24201
+TC-101: generation took 49 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:51
+tv_my_music_playing_time 00:04
+pressed 16:11:36; totalRemain 24201 -> 24196
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (33).mp3: 1 file pulled, 0 skipped. 29.5 MB/s (1227165 bytes in 0.040s)
+TC-101-1 <- 1. A pop song about a summer trip with friends (33).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=50.808125 mean_volume: -14.3 dB
+TC-101: Inconclusive
+TC-101 | 50.8 s | uk 0.98, ru 0.02, en 0.00 | mix median 147 Hz, 25-75 % 82-384 Hz, 7 % voiced
+  words median 332 Hz, 25-75 % 246-416, <165 3 %, >200 90 %, 357 frames
+  between median 330 Hz, 25-75 % 283-393, <165 5 %, >200 88 %, 191 frames
+  Рано кави, старий рюкзак Друзі клич, що є добрий знак Карта в дверях, сонце у вікні Сонце вітром усе зігріто Вони почуття Найкраща мить у нашому життя Найкраща мить у нашому життя О-о-о-о-о-о, черри, виша, води О-о-о-о, черри, спа О-о-о-о-о, літо з нашу життя О-о-о-о, літо з дружди
+TC-102 form: A pop song about a summer trip with friends / Female / Vietnamese / 00:30 / 1 / 5; pill 24196
+TC-102: generation took 49 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:40
+tv_my_music_playing_time 00:04
+pressed 16:13:36; totalRemain 24196 -> 24191
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (34).mp3: 1 file pulled, 0 skipped. 30.1 MB/s (969493 bytes in 0.031s)
+TC-102-1 <- 1. A pop song about a summer trip with friends (34).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=40.071792 mean_volume: -14.3 dB
+TC-102: Inconclusive
+TC-102 | 40.1 s | vi 1.00, en 0.00, zh 0.00 | mix median 349 Hz, 25-75 % 306-415 Hz, 11 % voiced
+  words median 414 Hz, 25-75 % 312-467, <165 4 %, >200 96 %, 572 frames
+  between median 414 Hz, 25-75 % 302-440, <165 0 %, >200 100 %, 16 frames
+  Nắng vàng rơi trên con phố vắng Tiếng cười ta vang khắp nẹo đường Hẹ ơi đến nhanh bỏ lọ âu phía sau Chuyên đi này chỉ có chúng ta Biển xanh thấm cá trắng dưới chân Hẹ rực rỡ trong tim mỗi người Cùng nhau đi Hẹ này rực rỡ Hẹ rực rỡ Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn
+TC-103 form: A pop song about a summer trip with friends / Male / Vietnamese / 00:30 / 1 / 5; pill 24191
+TC-103: generation took 54 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:30
+tv_my_music_playing_time 00:04
+pressed 16:15:41; totalRemain 24191 -> 24186
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (35).mp3: 1 file pulled, 0 skipped. 26.0 MB/s (730002 bytes in 0.027s)
+TC-103-1 <- 1. A pop song about a summer trip with friends (35).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=30.093000 mean_volume: -14.3 dB
+TC-103: Inconclusive
+TC-103 | 30.1 s | vi 1.00, en 0.00, zh 0.00 | mix median 248 Hz, 25-75 % 123-277 Hz, 8 % voiced
+  words median 278 Hz, 25-75 % 233-328, <165 3 %, >200 90 %, 364 frames
+  between median 245 Hz, 25-75 % 207-316, <165 0 %, >200 89 %, 28 frames
+  Hè đến rồi, ba lô trên vai ta đi thôi Nắng vàng rực rỡ, gió hát bên tai tuyệt vời Cùng bạn bè đi, tiếng cười rồn rã ta đi đến chân trời Khoảnh khắc này, bạn và tôi bên nhau Mùa hè ơi, xin đừng trôi quá mau Hát vang lên, yêu thương đông đầy tim này Chuyện đi này Mãi không quên Mãi không quên
+TC-104 form: A pop song about a summer trip with friends / Female / Portuguese / 00:30 / 1 / 5; pill 24186
+TC-104: generation took 50 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:29
+tv_my_music_playing_time 00:05
+pressed 16:17:41; totalRemain 24186 -> 24181
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (36).mp3: 1 file pulled, 0 skipped. 15.5 MB/s (712448 bytes in 0.044s)
+TC-104-1 <- 1. A pop song about a summer trip with friends (36).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=29.361583 mean_volume: -14.3 dB
+TC-104: Inconclusive
+TC-104 | 29.4 s | pt 1.00, en 0.00, es 0.00 | mix median 293 Hz, 25-75 % 277-295 Hz, 9 % voiced
+  words median 330 Hz, 25-75 % 278-391, <165 0 %, >200 100 %, 167 frames
+  between median 371 Hz, 25-75 % 294-447, <165 4 %, >200 93 %, 128 frames
+  Estrada aberta, sol na janela Todo mundo rindo, a vida é bela Verão com vocês é o melhor lugar A gente só para com o som do verão Amigos, viagem, não falta nada Amigos pra sempre Sim!
+TC-105 form: A pop song about a summer trip with friends / Male / Portuguese / 00:30 / 1 / 5; pill 24181
+TC-105: generation took 52 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:30
+tv_my_music_playing_time 00:05
+pressed 16:20:02; totalRemain 24181 -> 24176
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (37).mp3: 1 file pulled, 0 skipped. 29.5 MB/s (730002 bytes in 0.024s)
+TC-105-1 <- 1. A pop song about a summer trip with friends (37).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=30.093000 mean_volume: -14.3 dB
+TC-105: Inconclusive
+TC-105 | 30.1 s | pt 1.00, en 0.00, es 0.00 | mix median 293 Hz, 25-75 % 88-351 Hz, 10 % voiced
+  words median 296 Hz, 25-75 % 261-356, <165 0 %, >200 98 %, 482 frames
+  between median 350 Hz, 25-75 % 346-384, <165 0 %, >200 100 %, 37 frames
+  O carro tá cheio, o sol no horizonte A gente sorrindo, cruzando a ponte, o vento na cara O som no talo, amigos pra sempre, qualquer embalo Verão no asfalto, a vida é agora Deixando os problemas pra fora Com a galera, o mar é o destino Oh, oh, velho divino Oh, oh, oh, oh, oh O fogo do sol é o brilho divino E aí

@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-074-1.mp3
+length 35.5 s
+language de 0.99, en 0.00, nl 0.00
+transcribed as de; no_speech 0.00
+lyrics Fenster runter, wir fahren los, das Gefühl ist riesengroß. Sommersand und Sonnenschein, zusammen wollen wir heut sein. Jeder Moment ein Abenteuer, das Herz brennt wie ein Sommerfeuer. Das Herz brennt wie ein Sommerfeuer, mit euch ist es am Schöntier. Untertitelung des ZDF, 2020
+pitch median 234 Hz, 25-75 % 87-294 Hz, 8 % voiced

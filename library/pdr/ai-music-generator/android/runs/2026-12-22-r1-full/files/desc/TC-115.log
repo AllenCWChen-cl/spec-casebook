@@ -1,0 +1,15 @@
+TC-115 form: Female / English / 00:30 / 1 / 5; pill 24126
+TC-115: generation took 47 s; no other row worked on meanwhile
+pressed 16:49:50; totalRemain 24126 -> 24121
+tv_my_music_song_duration 00:44
+tv_my_music_playing_time 00:04
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends, sung by a male singer with a dee.mp3: 1 file pulled, 0 skipped. 30.1 MB/s (1065414 bytes in 0.034s)
+TC-115-1 <- 1. A pop song about a summer trip with friends, sung by a male singer with a dee.mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=44.068500 mean_volume: -14.3 dB
+length 44.1 s
+language en 0.96, ru 0.01, de 0.01
+transcribed as en; no_speech 0.00
+lyrics Suitcase is the hallway, sun is hittin' the glass Got the keys to the engine, make this moment last Five voices singin' Windome on a Saturday Summer with my friends, yeah we're gone again Chasin' down the horizon, chasin' every grin Dust on the dashboard, golden hour memories everywhere Everywhere Golden hour Yeah, we're gone
+pitch median 75 Hz, 25-75 % 75-75 Hz, 13 % voiced
+in words      median 165 Hz, 25-75 % 164-186, <165 37 %, >200 21 %, 268 frames
+between words median 220 Hz, 25-75 % 147-276, <165 30 %, >200 67 %, 133 frames

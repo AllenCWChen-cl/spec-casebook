@@ -1,0 +1,79 @@
+# AI Style Transfer panel, AI Sketch tab: ⓘ and every style once, nothing kept (AIGC Watermark entry rows TC-288 and the
+# PIP Photo rows). SM-A5560 (1080 x 2340), 17.0.0 (2612161), written 2026-12-22 (R9-l) from R8's route of TC-288.
+# Starts: the panel open on the AI Sketch tab with a photo selected, no style applied. Ends: the same tab scrolled down,
+# Graffiti pressed last. The server can refuse a photo with 「Regeneration needed」 (KP-113): its OK is pressed and the
+# row's reader sees it on that style's screenshot. Args: $1 = tag for the screenshots (the case ID).
+id btn_info
+wait 1
+shot $1-info
+id tv_continue
+wait 1
+tap 147 1750 --on "Oil Painting"
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-oilpainting
+?tapif OK
+tap 409 1750 --on "Intricate"
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-intricate
+?tapif OK
+tap 670 1750 --on "Minimalist"
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-minimalist
+?tapif OK
+tap 932 1750 --on "Lovely"
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-lovely
+?tapif OK
+tap 147 2045 --on "Marker"
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-marker
+?tapif OK
+tap 409 2045 --on "Colorful"
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-colorful
+?tapif OK
+tap 670 2045 --on "Pop"
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-pop
+?tapif OK
+tap 932 2045 --on "Crayon"
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-crayon
+?tapif OK
+fingerdrag 540 2150 540 1650
+wait 1
+shot $1-row3
+lbl Romantic
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-romantic
+?tapif OK
+lbl Sweet
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-sweet
+?tapif OK
+lbl Graffiti
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+wait 1
+shot $1-graffiti
+?tapif OK

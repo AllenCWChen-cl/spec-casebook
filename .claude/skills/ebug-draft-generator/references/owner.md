@@ -31,14 +31,24 @@ A `[UX]` entry is filed only after the reviewer confirms it on the review page
 
 ## Severity
 
-S1–S4, not High / Medium / Low.
+S1–S3, not High / Medium / Low. An S4 is a judgement that the finding is not filed (below).
 
 - **S1** critical and blocking only: a crash, data loss, a flow the user cannot complete. The bar is high; a batch
   with wrong billing and missing buttons can hold no S1. Do not inflate.
-- **S2** important · **S3** moderate · **S4** minor.
+- **S2** important, and **every departure from something the spec defines explicitly (user, 2026-12-23)**: the spec
+  states the value, limit, text, state or behaviour and the app does something else. The entry can quote or point at
+  the line that says it. Small or visual makes no difference once the spec states it.
+- **S3** a confirmed defect whose correct behaviour no spec states outright: it is inferred, or rests on another
+  screen or feature of the same app, or the spec gives no number for it.
+- **S4** minor: no spec states it, the function works and nothing misleads the user; only the look or a small
+  convenience is off. **AI never files an S4 (user, 2026-12-23): RD hardly read them.** It gets no entry and no card;
+  it goes in the Not raised table as 「S4, not filed」 with its case IDs and screenshot. Never call it S3 to get it
+  filed. Only an S4 the user names in chat is filed (`--allow-s4 <key>` on the format check, noted in `decisions.md`).
 
-A word-scale severity from elsewhere maps High / Medium-High → S2, Medium → S3, Low → S4, then each is checked
-against the S1 bar.
+Decide in this order: the S1 bar, then 「does the spec state it?」 (yes → S2), then S3 or S4.
+
+A word-scale severity from elsewhere (High / Medium / Low, major / minor / cosmetic) is only a hint: decide each
+finding by the order above.
 
 ## Owner
 

@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-084-1.mp3
+length 48.6 s
+language en 0.89, hi 0.06, zh 0.01
+transcribed as en; no_speech 0.00
+lyrics The road is open, the road is open We are going to go somewhere The wind comes from the car The old memories are fresh Summer trip This journey is a beautiful journey This is a beautiful journey This is a beautiful journey Summer trip This is a happy journey song summer trip
+pitch median 278 Hz, 25-75 % 110-367 Hz, 15 % voiced

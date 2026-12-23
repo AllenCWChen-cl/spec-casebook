@@ -1,0 +1,4 @@
+# logcat, PowerDirector 17.0.0 (2612161), Samsung SM-A5560, 2026-12-22; purchase 13:04:19 (order and token lines left out)
+2026-12-22 13:04:35.489 12603 13814 D CreditSystemManager: doVerifyPurchase, Exception: java.lang.IllegalStateException: doVerifyPurchase, Exception: java.net.SocketTimeoutException: timeout
+2026-12-22 13:05:43.157 14258 14370 D CreditSystemManager: doVerifyPurchase, Exception: java.lang.IllegalStateException: doVerifyPurchase, Exception: java.net.SocketTimeoutException: timeout
+2026-12-22 13:16:46.301 14258 14369 D CreditSystemManager: doVerifyPurchase, doVerifyPurchaseResponse: GDoVerifyPurchaseResponse(status=OK, errorMsg=null)

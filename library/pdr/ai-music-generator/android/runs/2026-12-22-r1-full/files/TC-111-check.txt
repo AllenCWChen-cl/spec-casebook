@@ -1,0 +1,5 @@
+length 60.3 s
+language en 0.94, ru 0.01, ko 0.01
+transcribed as en; no_speech 0.00
+lyrics Windows down, feel the breeze in the air We're chasing the sun, we're almost there Pack the bags, pack up the bags And a summer state of mind Oh, summer shoreline, feel the salt in the spray We're dancing in the waves With my friends, a state of mind Summer shoreline, feel the salt in the spray With friends by my side, everything's right Summer shoreline, shining so bright Summer shoreline shining so bright Golden hour glow on the sand Hand in hand across the land Summer shoreline Shining, shining so bright Thank you.
+pitch median 147 Hz, 25-75 % 98-295 Hz, 18 % voiced

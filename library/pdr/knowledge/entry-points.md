@@ -33,7 +33,7 @@ On the A53: Reel Creator ~430,2260; main photo clip ~660,1637; overlay clip ~700
 
 ## KP-111 Reaching the editor's second-level tools on Android
 - kind: howto · platform: android · use: run · tags: entry-point, toolbar, editor, audio, style-transfer
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011, I-018, I-020); Recent Task Model Info Android run 2026-11-26-r1-full O-14 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-050) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-011, I-018, I-020); Recent Task Model Info Android run 2026-11-26-r1-full O-14 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-050); AIGC Watermark Android run 2026-12-22-r9-full TC-322 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 Photo and PIP Photo reach 「Tools」 only after swiping the toolbar left past Enhance: Photo Tools = Replace, Cutout
 (Pro), Text to Image; PIP adds Motion Tracking. Video Tools = Replace, Reverse, Freeze Frame, Auto Captions, Cutout
@@ -60,16 +60,17 @@ selection in (KP-171). ‹ keeps the selection (KP-112). After generation, check
 
 ## KP-195 Android's Add Media has no Recents or My Cloud
 - kind: decision · platform: android · use: analysis, run, ebug · tags: add-media, picker, my-cloud, recents
-- source: eCL DRA262612P0084 and DRA262612P0085 closed NAB 2026-12-08 (read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-09-r2-full TC-024, TC-042; Reel Creator Opus Android run 2026-12-10-r3-full TC-024, TC-042; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-025, TC-037, TC-024, Reel Creator AI Transition Android run 2026-12-14-r4-full TC-025, TC-027, TC-037; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-025, TC-027, TC-037; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-025, TC-027, TC-037; Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-16)
+- source: eCL DRA262612P0084 and DRA262612P0085 closed NAB 2026-12-08 (read 2026-12-10, inbox I-147); Reel Creator Opus Android run 2026-12-09-r2-full TC-024, TC-042; Reel Creator Opus Android run 2026-12-10-r3-full TC-024, TC-042; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-025, TC-037, TC-024, Reel Creator AI Transition Android run 2026-12-14-r4-full TC-025, TC-027, TC-037; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-025, TC-027, TC-037; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-025, TC-027, TC-037; Reel Creator Opus Android run 2026-12-15-r4-full; AI Music Generator Android run 2026-12-22-r1-full TC-029 · verified: 17.1.0 build 2612211 (2026-12-22)
 
 The Media Picker's Recents and My Cloud are a PowerDirector iOS-only feature; Android's Add Media is local media (the
 album dropdown 「All ▾」) plus third-party stock (KP-164) by design. A spec drawing them is not asserted on Android.
 
 ## KP-218 iOS editor places that differ from the toolbar sheet
 - kind: fact · platform: ios · use: analysis · tags: entry-point, toolbar, editor
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-25, O-29, TC-192, TC-197 (inbox I-097, I-122, I-123, I-138) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-25, O-29, TC-192, TC-197 (inbox I-097, I-122, I-123, I-138); AIGC Watermark iOS run 2026-12-21-r5-full TC-167, TC-172, TC-192, TC-197 · verified: 16.9.0 build 190163 (2026-12-22)
 
-On 16.8.6: Cinematic Reel Creator is on the photo / PIP photo toolbars' first layer, not under Effects (sheet 7/E);
+On 16.8.6 (the Cinematic Reel Creator and Video Edit by Chat places the same on 190163): Cinematic Reel Creator is on the
+photo / PIP photo toolbars' first layer, not under Effects (sheet 7/E);
 the video toolbars' 「AI Remove」 reads 「Object Removal」 (KP-212); the PIP photo Tools item reads 「Text to Image」 and
 does not take the photo; Video Edit by Chat is the clip toolbar's second first-layer item (not under Effects) and asks
 for a video instead of taking the clip; the audio clip toolbar has Talking Avatar. Global › AI Magic: Image to Video,

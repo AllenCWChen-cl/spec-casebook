@@ -1039,6 +1039,9 @@ Run every script from the repo root with `node scripts/<name>.ts`. `<feature>` i
 - Before changing a page, read [`scripts/PAGES.md`](scripts/PAGES.md).
 - Never edit an approved `cases.csv` by hand; go through a draft and the review page.
 - Keep spec files only under `library/<product>/<feature>/specs/`.
+- People who forked the repo are told of changes by GitHub: once a day, when `main` changed, the *Fork digest*
+  workflow ([`.github/workflows/fork-digest.yml`](.github/workflows/fork-digest.yml)) comments on one pinned issue
+  with the new commits and an @mention of every fork's owner. To stop the mail, unsubscribe from that issue.
 
 ### Before you push or open a PR
 

@@ -51,7 +51,12 @@ summary { color:var(--gain); font-weight:600; padding-block:var(--sp-3) }
 .shares { margin-bottom:0 }
 .shares table { font-size:var(--fs-sm) }
 .shares th:first-child { width:36% }
-.share { display:grid; grid-template-columns:1fr 8ch; align-items:center; gap:var(--sp-2); font-weight:600 }
+.shares .subtotal { background:var(--bg); font-weight:700 }
+.shares .subtotal th,.shares .net th { font-size:var(--fs-md) }
+.shares .net { background:var(--tint); font-size:var(--fs-md); font-weight:700 }
+.shares td { font-variant-numeric:tabular-nums }
+.shares .subtotal ~ tr:not(.subtotal,.net) th { padding-inline-start:var(--sp-6); font-weight:500 }
+.share { display:grid; grid-template-columns:minmax(0,1fr) min(9ch,calc(100% - var(--sp-2))); align-items:center; gap:var(--sp-2); font-size:var(--fs-md); font-weight:600; white-space:nowrap }
 .track { display:block; height:var(--sp-2); background:var(--tint); border-radius:var(--r-pill) }
 .track i { display:block; height:100%; background:var(--gain); border-radius:inherit }
 .up .track i { background:var(--loss) }
@@ -76,6 +81,7 @@ footer { border-top:1px solid var(--line); padding-top:var(--sp-4); margin-top:v
   .breakdown tr { grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr)); align-items:end; gap:var(--sp-2); padding:var(--sp-3) }
   .shares tr { grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr)) }
   .shares td { text-align:left }
+  .shares .subtotal ~ tr:not(.subtotal,.net) th { padding-inline-start:0 }
   .share { display:flex; flex-direction:column-reverse; align-items:stretch; gap:var(--sp-1) }
   td::before { display:block; content:attr(data-label); color:var(--muted); font-size:var(--fs-sm) }
 }

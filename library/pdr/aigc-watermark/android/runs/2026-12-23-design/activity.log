@@ -1,0 +1,342 @@
+2026-12-23T01:01:02.505Z start R5CXA1FBTFJ
+2026-12-23T01:01:06.639Z restart R5CXA1FBTFJ
+2026-12-23T01:01:13.546Z logcat start
+2026-12-23T01:01:13.814Z launch --lang en
+2026-12-23T01:01:14.913Z wait 6
+2026-12-23T01:01:21.146Z texts s01
+2026-12-23T01:01:58.726Z restart R5CXA1FBTFJ
+2026-12-23T01:02:05.734Z build 
+2026-12-23T01:02:05.986Z launch --lang en
+2026-12-23T01:02:06.970Z wait 3
+2026-12-23T01:02:10.158Z lbl Get Started
+2026-12-23T01:02:10.582Z wait 5
+2026-12-23T01:02:15.787Z texts f01
+2026-12-23T01:02:25.091Z wait 3
+2026-12-23T01:02:28.332Z id iv_menu
+2026-12-23T01:02:29.156Z wait 4
+2026-12-23T01:02:33.522Z design 799:8521 Free, signed out, light
+2026-12-23T01:02:38.511Z id btn_preference
+2026-12-23T01:02:39.781Z wait 2
+2026-12-23T01:02:42.020Z lbl Appearance
+2026-12-23T01:02:43.721Z wait 2
+2026-12-23T01:02:45.965Z lbl Dark Mode
+2026-12-23T01:02:47.145Z wait 3
+2026-12-23T01:02:50.354Z texts x
+2026-12-23T01:02:51.729Z wait 2
+2026-12-23T01:02:53.960Z texts x
+2026-12-23T01:02:55.242Z wait 2
+2026-12-23T01:02:57.457Z texts x
+2026-12-23T01:02:58.677Z wait 2
+2026-12-23T01:03:00.904Z design 250:9046 Free, signed out, dark
+2026-12-23T01:03:04.129Z shot f02
+2026-12-23T01:03:04.980Z look f-light f02
+2026-12-23T01:03:24.780Z id get_free_trial_button
+2026-12-23T01:03:25.538Z wait 5
+2026-12-23T01:03:30.727Z texts p01
+2026-12-23T01:03:31.781Z look p01
+2026-12-23T01:03:51.099Z texts p02
+2026-12-23T01:04:00.855Z wait 2
+2026-12-23T01:04:03.065Z texts p03
+2026-12-23T01:04:04.146Z id get_free_trial_button
+2026-12-23T01:04:04.806Z wait 6
+2026-12-23T01:04:11.041Z texts p04
+2026-12-23T01:04:12.528Z look p03 p04
+2026-12-23T01:04:17.260Z lbl Continue
+2026-12-23T01:04:20.201Z wait 7
+2026-12-23T01:04:27.434Z texts play1
+2026-12-23T01:04:28.467Z look p03 play1
+2026-12-23T01:04:34.095Z tap 540 2114 --on 訂閱
+2026-12-23T01:04:34.536Z wait 8
+2026-12-23T01:04:42.759Z texts play2
+2026-12-23T01:04:43.699Z look play1 play2
+2026-12-23T01:04:49.214Z lbl Sign in to CyberLink
+2026-12-23T01:04:50.133Z wait 4
+2026-12-23T01:04:54.377Z tap 413 1375
+2026-12-23T01:04:54.750Z wait 6
+2026-12-23T01:05:00.976Z activate 
+2026-12-23T01:05:01.498Z waitfor You're signed in --timeout 30
+2026-12-23T01:05:01.770Z lbl Continue
+2026-12-23T01:05:02.365Z wait 4
+2026-12-23T01:05:06.604Z texts si
+2026-12-23T01:05:07.300Z look play2 si
+2026-12-23T01:05:10.478Z look si
+2026-12-23T01:05:10.656Z id btn_continue
+2026-12-23T01:05:10.990Z wait 3
+2026-12-23T01:05:14.240Z texts si2
+2026-12-23T01:05:14.907Z look si2
+2026-12-23T01:05:20.385Z tap 540 1257 --on Continue
+2026-12-23T01:05:20.716Z wait 4
+2026-12-23T01:05:24.948Z texts m1
+2026-12-23T01:05:26.294Z look m1
+2026-12-23T01:05:34.771Z design 250:9343 Pro, signed in, dark
+2026-12-23T01:05:38.621Z wait 2
+2026-12-23T01:05:40.830Z design 250:9343 --part 2 Pro, signed in, dark, scrolled to the end
+2026-12-23T01:05:44.725Z wait 2
+2026-12-23T01:05:46.942Z id btn_preference
+2026-12-23T01:05:47.858Z wait 2
+2026-12-23T01:05:50.089Z lbl Appearance
+2026-12-23T01:05:51.302Z wait 2
+2026-12-23T01:05:53.523Z lbl Light Mode
+2026-12-23T01:05:54.581Z wait 3
+2026-12-23T01:05:57.812Z texts x
+2026-12-23T01:05:59.167Z wait 2
+2026-12-23T01:06:01.410Z texts x
+2026-12-23T01:06:02.553Z wait 2
+2026-12-23T01:06:04.766Z texts x
+2026-12-23T01:06:05.886Z design 1516:20630 Pro, signed in, light
+2026-12-23T01:06:09.762Z wait 2
+2026-12-23T01:06:11.989Z design 1516:20630 --part 2 Pro, signed in, light, scrolled to the end
+2026-12-23T01:06:15.082Z look v-1516-20630.p2 v-1516-20630 v-250-9343.p2 v-250-9343
+2026-12-23T01:06:23.857Z launch --lang en
+2026-12-23T01:06:24.561Z wait 3
+2026-12-23T01:06:27.759Z lbl Get Started
+2026-12-23T01:06:28.246Z wait 6
+2026-12-23T01:06:34.487Z texts z1
+2026-12-23T01:06:35.631Z wait 3
+2026-12-23T01:06:38.852Z texts z2
+2026-12-23T01:06:40.538Z id iv_menu
+2026-12-23T01:06:41.419Z wait 3
+2026-12-23T01:06:44.684Z id btn_preference
+2026-12-23T01:06:45.521Z wait 2
+2026-12-23T01:06:47.752Z lbl Appearance
+2026-12-23T01:06:49.011Z wait 2
+2026-12-23T01:06:51.247Z lbl Dark Mode
+2026-12-23T01:06:52.370Z wait 3
+2026-12-23T01:06:55.568Z texts x
+2026-12-23T01:06:56.880Z wait 2
+2026-12-23T01:06:59.102Z texts x
+2026-12-23T01:07:00.260Z wait 2
+2026-12-23T01:07:02.503Z texts x
+2026-12-23T01:07:03.548Z texts z3
+2026-12-23T01:07:04.916Z look z3
+2026-12-23T01:07:12.696Z design 3815:9038 Free, signed out, dark; Play Store off to reach Free
+2026-12-23T01:07:16.746Z id remove_aigc_watermark_info
+2026-12-23T01:07:17.543Z wait 2
+2026-12-23T01:07:19.766Z design 3816:10317 info sheet over the Free menu, dark
+2026-12-23T01:07:22.798Z lbl Got it
+2026-12-23T01:07:23.341Z wait 1
+2026-12-23T01:07:25.027Z wait 3
+2026-12-23T01:07:28.420Z wait 3
+2026-12-23T01:07:31.654Z shot w3
+2026-12-23T01:07:32.343Z look w1 w2 w3
+2026-12-23T01:07:37.060Z launch --lang en
+2026-12-23T01:07:38.211Z wait 6
+2026-12-23T01:07:44.457Z texts y1
+2026-12-23T01:07:46.554Z wait 3
+2026-12-23T01:07:49.797Z id iv_menu
+2026-12-23T01:07:50.074Z wait 4
+2026-12-23T01:07:54.268Z texts y2
+2026-12-23T01:07:55.750Z look y1 y2
+2026-12-23T01:08:03.605Z wait 2
+2026-12-23T01:08:06.159Z texts y3
+2026-12-23T01:08:07.923Z id iv_menu
+2026-12-23T01:08:08.815Z wait 3
+2026-12-23T01:08:12.073Z lbl Sign in to CyberLink
+2026-12-23T01:08:13.205Z wait 4
+2026-12-23T01:08:17.449Z tap 413 1375
+2026-12-23T01:08:17.879Z wait 6
+2026-12-23T01:08:24.137Z activate 
+2026-12-23T01:08:24.839Z waitfor You're signed in --timeout 30
+2026-12-23T01:08:56.507Z tap 540 1257 --on Continue
+2026-12-23T01:08:56.885Z wait 4
+2026-12-23T01:09:01.080Z texts y4
+2026-12-23T01:09:01.935Z look y4
+2026-12-23T01:09:07.745Z tap 413 1327
+2026-12-23T01:09:08.278Z wait 7
+2026-12-23T01:09:15.525Z activate 
+2026-12-23T01:09:16.032Z waitfor You're signed in --timeout 20
+2026-12-23T01:09:16.221Z tap 540 1257 --on Continue
+2026-12-23T01:09:16.401Z wait 4
+2026-12-23T01:09:20.631Z texts y5
+2026-12-23T01:09:21.360Z look y5
+2026-12-23T01:09:24.540Z texts y6
+2026-12-23T01:09:25.253Z tap 540 1257 --on Continue
+2026-12-23T01:09:25.667Z wait 4
+2026-12-23T01:09:29.871Z texts y7
+2026-12-23T01:09:31.157Z look y6 y7
+2026-12-23T01:09:38.163Z design 250:9343 Pro, signed in, dark (retake: the first came out light)
+2026-12-23T01:09:42.508Z wait 2
+2026-12-23T01:09:44.735Z design 250:9343 --part 2 Pro, signed in, dark, scrolled to the end
+2026-12-23T01:09:48.187Z launch --lang en
+2026-12-23T01:09:49.551Z wait 5
+2026-12-23T01:09:54.912Z wait 2
+2026-12-23T01:09:57.137Z id iv_menu
+2026-12-23T01:09:58.051Z wait 3
+2026-12-23T01:10:01.284Z texts r0
+2026-12-23T01:10:07.671Z texts r1
+2026-12-23T01:10:08.561Z id btn_preference
+2026-12-23T01:10:09.228Z wait 2
+2026-12-23T01:10:11.411Z lbl Appearance
+2026-12-23T01:10:12.787Z wait 2
+2026-12-23T01:10:15.154Z wait 1
+2026-12-23T01:10:16.572Z wait 1
+2026-12-23T01:10:17.779Z texts r2
+2026-12-23T01:10:24.245Z texts r3
+2026-12-23T01:10:31.552Z id btn_preference
+2026-12-23T01:10:32.306Z wait 2
+2026-12-23T01:10:34.486Z lbl Appearance
+2026-12-23T01:10:35.647Z wait 2
+2026-12-23T01:10:37.825Z lbl Light Mode
+2026-12-23T01:10:38.711Z wait 3
+2026-12-23T01:10:41.945Z texts x
+2026-12-23T01:10:43.121Z wait 1
+2026-12-23T01:10:44.326Z texts x
+2026-12-23T01:10:45.447Z wait 1
+2026-12-23T01:10:46.644Z texts x
+2026-12-23T01:10:47.528Z texts r4
+2026-12-23T01:10:51.612Z texts r5
+2026-12-23T01:10:52.513Z shot r5
+2026-12-23T01:10:55.408Z texts r6
+2026-12-23T01:10:56.677Z look r4 r6
+2026-12-23T01:11:31.514Z logcat stop
+2026-12-23T01:11:47.850Z restart R5CXA1FBTFJ
+2026-12-23T01:11:55.353Z launch --lang en
+2026-12-23T01:11:56.840Z wait 3
+2026-12-23T01:12:00.054Z lbl Get Started
+2026-12-23T01:12:01.456Z wait 6
+2026-12-23T01:12:07.680Z texts q1
+2026-12-23T01:12:14.563Z wait 3
+2026-12-23T01:12:17.817Z id iv_menu
+2026-12-23T01:12:18.759Z wait 3
+2026-12-23T01:12:21.985Z lbl Sign in to CyberLink
+2026-12-23T01:12:22.808Z wait 8
+2026-12-23T01:12:31.040Z tap 413 1327
+2026-12-23T01:12:31.499Z wait 7
+2026-12-23T01:12:38.716Z activate 
+2026-12-23T01:12:39.213Z waitfor You're signed in --timeout 15
+2026-12-23T01:12:39.405Z wait 2
+2026-12-23T01:12:41.649Z tap 540 1257 --on Continue
+2026-12-23T01:12:41.969Z wait 4
+2026-12-23T01:12:46.196Z texts q2
+2026-12-23T01:12:47.456Z look q2
+2026-12-23T01:01:21.373Z file screenshots/s01.txt
+2026-12-23T01:01:23.038Z file screenshots/s01.png
+2026-12-23T01:02:15.918Z file screenshots/f01.txt
+2026-12-23T01:02:16.652Z file screenshots/f01.png
+2026-12-23T01:02:38.339Z file screenshots/design/799-8521.png
+2026-12-23T01:02:38.339Z file screenshots/design/799-8521.xml
+2026-12-23T01:02:38.350Z file screenshots/design/799-8521.viewdump.json
+2026-12-23T01:02:38.351Z file screenshots/design/799-8521.views.json
+2026-12-23T01:03:03.967Z file screenshots/design/250-9046.png
+2026-12-23T01:03:03.967Z file screenshots/design/250-9046.xml
+2026-12-23T01:03:03.973Z file screenshots/design/250-9046.viewdump.json
+2026-12-23T01:03:03.973Z file screenshots/design/250-9046.views.json
+2026-12-23T01:03:04.821Z file screenshots/f02.png
+2026-12-23T01:03:04.842Z file screenshots/f-light.png
+2026-12-23T01:03:05.089Z file screenshots/look/f-light+f02.jpg
+2026-12-23T01:03:31.215Z file screenshots/p01.txt
+2026-12-23T01:03:31.601Z file screenshots/p01.png
+2026-12-23T01:03:31.878Z file screenshots/look/p01.jpg
+2026-12-23T01:03:51.442Z file screenshots/p02.txt
+2026-12-23T01:03:51.831Z file screenshots/p02.png
+2026-12-23T01:04:03.321Z file screenshots/p03.txt
+2026-12-23T01:04:03.962Z file screenshots/p03.png
+2026-12-23T01:04:11.472Z file screenshots/p04.txt
+2026-12-23T01:04:12.327Z file screenshots/p04.png
+2026-12-23T01:04:12.668Z file screenshots/look/p03+p04.jpg
+2026-12-23T01:04:27.686Z file screenshots/play1.txt
+2026-12-23T01:04:28.268Z file screenshots/play1.png
+2026-12-23T01:04:28.598Z file screenshots/look/p03+play1.jpg
+2026-12-23T01:04:43.047Z file screenshots/play2.txt
+2026-12-23T01:04:43.472Z file screenshots/play2.png
+2026-12-23T01:04:43.860Z file screenshots/look/play1+play2.jpg
+2026-12-23T01:05:06.690Z file screenshots/si.txt
+2026-12-23T01:05:07.097Z file screenshots/si.png
+2026-12-23T01:05:07.402Z file screenshots/look/play2+si.jpg
+2026-12-23T01:05:10.525Z file screenshots/look/si.jpg
+2026-12-23T01:05:14.320Z file screenshots/si2.txt
+2026-12-23T01:05:14.707Z file screenshots/si2.png
+2026-12-23T01:05:14.956Z file screenshots/look/si2.jpg
+2026-12-23T01:05:25.343Z file screenshots/m1.txt
+2026-12-23T01:05:25.823Z file screenshots/m1.png
+2026-12-23T01:05:26.386Z file screenshots/look/m1.jpg
+2026-12-23T01:06:08.956Z file screenshots/design/1516-20630.png
+2026-12-23T01:06:08.956Z file screenshots/design/1516-20630.xml
+2026-12-23T01:06:08.961Z file screenshots/design/1516-20630.viewdump.json
+2026-12-23T01:06:08.961Z file screenshots/design/1516-20630.views.json
+2026-12-23T01:06:14.853Z file screenshots/design/1516-20630.p2.png
+2026-12-23T01:06:14.853Z file screenshots/design/1516-20630.p2.xml
+2026-12-23T01:06:14.856Z file screenshots/design/1516-20630.p2.viewdump.json
+2026-12-23T01:06:14.857Z file screenshots/design/1516-20630.p2.views.json
+2026-12-23T01:06:14.876Z file screenshots/v-1516-20630.p2.png
+2026-12-23T01:06:14.881Z file screenshots/v-1516-20630.png
+2026-12-23T01:06:14.886Z file screenshots/v-250-9046.png
+2026-12-23T01:06:14.891Z file screenshots/v-250-9343.p2.png
+2026-12-23T01:06:14.896Z file screenshots/v-250-9343.png
+2026-12-23T01:06:14.902Z file screenshots/v-799-8521.png
+2026-12-23T01:06:15.288Z file screenshots/look/v-1516-20630.p2+v-1516-20630+v-250-9343.p2+v-250-9343.jpg
+2026-12-23T01:06:34.600Z file screenshots/z1.txt
+2026-12-23T01:06:35.330Z file screenshots/z1.png
+2026-12-23T01:06:39.217Z file screenshots/z2.txt
+2026-12-23T01:06:40.352Z file screenshots/z2.png
+2026-12-23T01:07:03.958Z file screenshots/z3.txt
+2026-12-23T01:07:04.559Z file screenshots/z3.png
+2026-12-23T01:07:04.984Z file screenshots/look/z3.jpg
+2026-12-23T01:07:16.589Z file screenshots/design/3815-9038.png
+2026-12-23T01:07:16.590Z file screenshots/design/3815-9038.xml
+2026-12-23T01:07:16.597Z file screenshots/design/3815-9038.viewdump.json
+2026-12-23T01:07:16.597Z file screenshots/design/3815-9038.views.json
+2026-12-23T01:07:22.631Z file screenshots/design/3816-10317.png
+2026-12-23T01:07:22.631Z file screenshots/design/3816-10317.xml
+2026-12-23T01:07:22.637Z file screenshots/design/3816-10317.viewdump.json
+2026-12-23T01:07:22.638Z file screenshots/design/3816-10317.views.json
+2026-12-23T01:07:24.562Z file screenshots/w1.png
+2026-12-23T01:07:24.566Z file screenshots/w2.png
+2026-12-23T01:07:32.086Z file screenshots/w3.png
+2026-12-23T01:07:32.468Z file screenshots/look/w1+w2+w3.jpg
+2026-12-23T01:07:44.617Z file screenshots/y1.txt
+2026-12-23T01:07:46.206Z file screenshots/y1.png
+2026-12-23T01:07:54.389Z file screenshots/y2.txt
+2026-12-23T01:07:55.489Z file screenshots/y2.png
+2026-12-23T01:07:55.900Z file screenshots/look/y1+y2.jpg
+2026-12-23T01:08:06.635Z file screenshots/y3.txt
+2026-12-23T01:08:07.734Z file screenshots/y3.png
+2026-12-23T01:08:56.352Z file screenshots/waitfor-timeout-20261223-090855.png
+2026-12-23T01:09:01.309Z file screenshots/y4.txt
+2026-12-23T01:09:01.731Z file screenshots/y4.png
+2026-12-23T01:09:02.034Z file screenshots/look/y4.jpg
+2026-12-23T01:09:20.733Z file screenshots/y5.txt
+2026-12-23T01:09:21.147Z file screenshots/y5.png
+2026-12-23T01:09:21.465Z file screenshots/look/y5.jpg
+2026-12-23T01:09:24.649Z file screenshots/y6.txt
+2026-12-23T01:09:25.049Z file screenshots/y6.png
+2026-12-23T01:09:30.470Z file screenshots/y7.txt
+2026-12-23T01:09:30.954Z file screenshots/y7.png
+2026-12-23T01:09:31.229Z file screenshots/look/y6+y7.jpg
+2026-12-23T01:09:41.686Z file screenshots/design/250-9343.png
+2026-12-23T01:09:41.687Z file screenshots/design/250-9343.xml
+2026-12-23T01:09:41.693Z file screenshots/design/250-9343.viewdump.json
+2026-12-23T01:09:41.694Z file screenshots/design/250-9343.views.json
+2026-12-23T01:09:47.860Z file screenshots/design/250-9343.p2.png
+2026-12-23T01:09:47.861Z file screenshots/design/250-9343.p2.xml
+2026-12-23T01:09:47.865Z file screenshots/design/250-9343.p2.viewdump.json
+2026-12-23T01:09:47.866Z file screenshots/design/250-9343.p2.views.json
+2026-12-23T01:10:01.630Z file screenshots/r0.txt
+2026-12-23T01:10:02.053Z file screenshots/r0.png
+2026-12-23T01:10:07.902Z file screenshots/r1.txt
+2026-12-23T01:10:08.360Z file screenshots/r1.png
+2026-12-23T01:10:18.230Z file screenshots/r2.txt
+2026-12-23T01:10:18.670Z file screenshots/r2.png
+2026-12-23T01:10:24.729Z file screenshots/r3.txt
+2026-12-23T01:10:25.196Z file screenshots/r3.png
+2026-12-23T01:10:46.911Z file screenshots/x.txt
+2026-12-23T01:10:47.323Z file screenshots/x.png
+2026-12-23T01:10:47.783Z file screenshots/r4.txt
+2026-12-23T01:10:48.247Z file screenshots/r4.png
+2026-12-23T01:10:51.931Z file screenshots/r5.txt
+2026-12-23T01:10:52.957Z file screenshots/r5.png
+2026-12-23T01:10:55.990Z file screenshots/r6.txt
+2026-12-23T01:10:56.359Z file screenshots/r6.png
+2026-12-23T01:10:56.775Z file screenshots/look/r4+r6.jpg
+2026-12-23T01:11:08.111Z file screenshots/design/799-8521-sheet.png
+2026-12-23T01:11:08.184Z file screenshots/design/250-9046-sheet.png
+2026-12-23T01:11:08.249Z file screenshots/design/250-9343-sheet.png
+2026-12-23T01:11:08.313Z file screenshots/design/1516-20630-sheet.png
+2026-12-23T01:11:08.386Z file screenshots/design/3815-9038-sheet.png
+2026-12-23T01:11:08.458Z file screenshots/design/3816-10317-sheet.png
+2026-12-23T01:11:31.561Z file logs/.live
+2026-12-23T01:12:07.767Z file screenshots/q1.txt
+2026-12-23T01:12:08.674Z file screenshots/q1.png
+2026-12-23T01:12:46.810Z file screenshots/q2.txt
+2026-12-23T01:12:47.287Z file screenshots/q2.png
+2026-12-23T01:12:47.588Z file screenshots/look/q2.jpg

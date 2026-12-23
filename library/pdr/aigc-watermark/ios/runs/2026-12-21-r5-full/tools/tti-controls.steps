@@ -1,0 +1,73 @@
+# tti-controls.steps — R5-k TC-244 (Launcher), TC-249, TC-254: on an open Text to Image page
+# (Sunburst, 1:1, 1K, empty prompt, no reference) presses every model, the first Inspirations card, Clear, every ratio
+# and resolution, and the prompt box, with a screenshot after each price change. Ends on Sunburst 1:1 / 1K, empty
+# prompt, keyboard closed. The reference picker, history and pill are pressed by hand. $1 = screenshot prefix.
+id ttiEntryVC.UIButton.modelList
+wait 1
+id ttiEntryVC.UIView.modelDropDownRow.model_GPT-Image-2_5_Flare
+wait 1
+shot $1-c1-flare
+id ttiEntryVC.UIButton.modelList
+wait 1
+id ttiEntryVC.UIView.modelDropDownRow.model_GPTImage2
+wait 1
+shot $1-c2-gpt2
+id ttiEntryVC.UIButton.modelList
+wait 1
+lbl Nano Banana 2
+wait 2
+tap 110 670
+wait 1
+shot $1-c3-nano-insp
+id ttiPromptPageHeader.UIButton.clearPrompt
+wait 1
+id ttiEntryVC.UIButton.aspectRatio
+wait 1
+id ttiSettingsSheet.UIButton.aspectRatio.9:16
+id ttiSettingsSheet.UIButton.resolution.4K
+wait 1
+id ttiSettingsSheet.UIButton.done
+wait 1
+shot $1-c4-nano4k
+id ttiEntryVC.UIButton.resolution
+wait 1
+id ttiSettingsSheet.UIButton.resolution.2K
+drag 380 732 120 732
+wait 1
+id ttiSettingsSheet.UIButton.aspectRatio.4:3
+id ttiSettingsSheet.UIButton.aspectRatio.3:4
+wait 1
+id ttiSettingsSheet.UIButton.done
+wait 1
+shot $1-c5-nano2k
+id ttiEntryVC.UIButton.modelList
+wait 1
+id ttiEntryVC.UIView.modelDropDownRow.model_GPT-Image-2_5_Flare
+wait 1
+shot $1-c5b-flare2k
+id ttiEntryVC.UIButton.modelList
+wait 1
+id ttiEntryVC.UIView.modelDropDownRow.model_GPTImage2
+wait 1
+shot $1-c5c-gpt2-2k
+id ttiEntryVC.UIButton.modelList
+wait 1
+id ttiEntryVC.UIView.modelDropDownRow.model_GPT-Image-2_5_Sunburst
+wait 1
+shot $1-c6-sun2k
+id ttiEntryVC.UIButton.aspectRatio
+wait 1
+id ttiSettingsSheet.UIButton.aspectRatio.16:9
+id ttiSettingsSheet.UIButton.aspectRatio.1:1
+id ttiSettingsSheet.UIButton.resolution.1K
+wait 1
+id ttiSettingsSheet.UIButton.done
+wait 1
+setval ttiPromptPageHeader.UITextView.prompt White lighthouse on rocky coast at sunset
+wait 1
+shot $1-c7-prompt
+id ttiPromptPageHeader.UIButton.clearPrompt
+wait 1
+tap 200 565
+wait 1
+shot $1-c8-end

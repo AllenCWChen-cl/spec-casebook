@@ -1,0 +1,3 @@
+== TC-068-1.mp3
+in words      median 371 Hz, 25-75 % 330-395, <165 0 %, >200 99 %, 343 frames
+between words median 602 Hz, 25-75 % 589-634, <165 2 %, >200 98 %, 229 frames

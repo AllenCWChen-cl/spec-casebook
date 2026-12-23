@@ -1,0 +1,7 @@
+logcat 14:32:55 - 14:33:35 phone time, airplane mode on, Generate Song tapped at 14:32:59 and 14:33:20; no dialog or toast line
+2026-12-22 14:32:59.896  4719  7786 D CreditSystemManager: getCreditRemain, Exception: java.net.UnknownHostException: Unable to resolve host "credit-stage.cyberlink.com": No address associated with hostname
+2026-12-22 14:32:59.931  4719  7786 D CreditSystemManager: getCreditRemain, Exception: java.net.UnknownHostException: Unable to resolve host "credit-stage.cyberlink.com": No address associated with hostname
+2026-12-22 14:32:59.933  4719  7786 D CreditSystemManager: getCreditStagePublicKey, Exception: java.lang.IllegalStateException: getPublicKey, Exception: java.net.UnknownHostException: Unable to resolve host "credit-stage.cyberlink.com": No 
+2026-12-22 14:33:20.209  4719  7786 D CreditSystemManager: getCreditRemain, Exception: java.net.UnknownHostException: Unable to resolve host "credit-stage.cyberlink.com": No address associated with hostname
+2026-12-22 14:33:20.253  4719  7786 D CreditSystemManager: getCreditRemain, Exception: java.net.UnknownHostException: Unable to resolve host "credit-stage.cyberlink.com": No address associated with hostname
+2026-12-22 14:33:20.257  4719  7786 D CreditSystemManager: getCreditStagePublicKey, Exception: java.lang.IllegalStateException: getPublicKey, Exception: java.net.UnknownHostException: Unable to resolve host "credit-stage.cyberlink.com": No 

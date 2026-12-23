@@ -768,3 +768,16 @@ belongs to no skill.
   「Willy」; PowerDirector 「for now leave them as QA, there is jira tickets that could be checked」. The Jira look-up gave
   PM and RD names for the items that have a ticket. The two look-ups of `product.json` first shared one cache entry, so
   the QA owner read as the AT results owner; table owners had the same fault between platforms.
+- **Spec-defined is S2, S4 is never filed (user, 2026-12-23).** 「讓AI不要發S4, S4的bug RD基本不看」; then, on
+  DRA262612P0259 (the shortest song length is 00:30, the PM board says 10 seconds; filed as S3), 「SPEC有明確定義要發S2」.
+  Until then S3 and S4 had one word each. How S3 is told from S4 is the agent's wording, not the user's.
+- **OS Language (user, 2026-12-23).** 「有需要填的時候(edit bug)填24Language, 沒有必要填的話 (自動api發bug) 就不填」. Replaces asking
+  the user each time (2026-11-06).
+- **Released page and Dashboard notes (user, 2026-12-23).** A pasted list: 「Released page: 外面的點了不會換version，要點進去才能換；
+  都改成只看CS issue當數字；Kpi definition (Google sheet？一個一個問？)；分版本的整進每個版本的tab；外面只放不分版本的top x issue」,
+  「Blocked 改成broken」, 「Github auto email notification to forked users」. Asked which, the user chose: the numbers
+  count escaped eBugs from customer service only (not forum, not QA after GM, not the weekly report's issue count);
+  the KPI thresholds come through a Google Sheet the agent drafts for the team to fill in; Broken on Regression (AT)
+  only (Allure's word), agentic results keep Blocked; fork owners are @mentioned once a day on one issue by a
+  GitHub Action (`.github/workflows/fork-digest.yml`), no SMTP. The tab strip per version is the agent's reading of
+  the first, fourth and fifth notes.

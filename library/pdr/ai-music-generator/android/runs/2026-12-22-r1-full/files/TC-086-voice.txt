@@ -1,0 +1,3 @@
+== TC-086-1.mp3
+in words      median 327 Hz, 25-75 % 275-367, <165 2 %, >200 92 %, 154 frames
+between words median 332 Hz, 25-75 % 298-438, <165 8 %, >200 92 %, 362 frames

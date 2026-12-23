@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-080-1.mp3
+length 29.4 s
+language fr 1.00, en 0.00, es 0.00
+transcribed as fr; no_speech 0.00
+lyrics Le soleil brille sur le capot, on s'en fout du temps Les valises sont prêtes, le cœur léger Rien ne pourra nous arrêter C'est l'été, l'aventure nous attend On vit pour l'instant, la mer bleue, le sable chaud On s'envole vers plus beau On s'envole vers plus beau On s'envole vers plus beau Entre amis On s'envole vers plus beau
+pitch median 394 Hz, 25-75 % 186-439 Hz, 13 % voiced

@@ -17,7 +17,7 @@ It is the write-up step after a spec agent v2 run or a design check. It does not
 
 1. **The product's own rules:** `node scripts/profile.ts <product>/<feature> ebug-draft-generator`. Where they differ
    from this skill, they win.
-2. **The shared eBug rules:** `../ebug-tr-filer/references/spec-agent-v2-overlay.md`, rules 1–8 (one action per step, a
+2. **The shared eBug rules:** `../ebug-tr-filer/references/spec-agent-v2-overlay.md`, rules 1–9 (one action per step, a
    Spec Link and an image on every entry, logs, no `[UX]` except a PM decision, no comments on existing tickets,
    dedupe per OS, MUI tags). The rule numbers are cited across the repo.
 3. **The order of work for a batch:** spec-agent-v2 `references/ebugs.md` (spec basis check, open questions, red
@@ -39,7 +39,8 @@ If the user has not named the feature or run, ask in one line: **which feature /
 - **In:** every confirmed defect: a Fail whose disposition is a bug, an observation the run verified, a design-check
   item decided Bug. Failed cases that share one defect are merged into one entry naming all their case IDs.
 - **Out:** passes, findings a ruling or the knowledge brief makes not a bug, false alarms, findings that did not
-  reproduce, and a same-OS duplicate of an existing ticket (kept only in `dedupe.txt`, overlay rule 7). List every
+  reproduce, a same-OS duplicate of an existing ticket (kept only in `dedupe.txt`, overlay rule 7), and **every S4
+  (user, 2026-12-23; `references/owner.md` › Severity)**. List every
   one of them in the **Not raised** table at the end, so nothing is dropped silently.
 - **Held, not excluded:** a finding with no verdict yet gets its own ⏳ row in the Not raised table, and the header
   says the batch is not closed until it is answered.
@@ -66,7 +67,7 @@ one-line legend for Class, Severity and Owner, then the entries.
 ## An entry
 
 ````
-## N. <ISS-ID> — <short title>  ·  Class: <Functional|UI|UX>  ·  Severity: <S1|S2|S3|S4>  ·  Owner: <RD|PM|PC-Doc>
+## N. <ISS-ID> — <short title>  ·  Class: <Functional|UI|UX>  ·  Severity: <S1|S2|S3>  ·  Owner: <RD|PM|PC-Doc>
 
 **Report step:** <case IDs or finding>  ·  **Reproduce:** <a>/<b>  ·  **Verified on:** <version>.<build>
 

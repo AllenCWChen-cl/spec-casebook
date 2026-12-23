@@ -29,7 +29,9 @@ an explicit old → new table: tables that hold bare numbers are missed by a fin
 
 A table at the end, one row per finding that did not become an entry, with why: passed on re-check, a ruling or
 knowledge entry makes it not a bug, a same-OS duplicate (the matching BugCode stays in `dedupe.txt` only), did not
-reproduce, ⏳ no verdict yet.
+reproduce, ⏳ no verdict yet, or 「S4, not filed」 (user, 2026-12-23) with its case IDs and screenshot. In the
+row-by-row map an S4 reads `not raised (S4)`; its case stays Fail, and an observation's outcome is `none` 「S4, not
+filed」. Say in the hand-over how many S4 were left out, so the reviewer can ask for one.
 
 ## Reconciliation against the report
 
@@ -62,7 +64,7 @@ so the two numbers differ by design. State it rather than reconciling it away.
 
 By script (`SKILL.md` step 7) and, for what the scripts do not cover, a short script of your own over the file:
 
-- every entry is a confirmed defect and not a same-OS duplicate; every excluded finding is in Not raised; every
+- every entry is a confirmed defect, S1 to S3, and not a same-OS duplicate; every excluded finding is in Not raised; every
   failed case and observation is in the reconciliation map;
 - entry numbers are contiguous, no ISS-ID appears twice, and each ISS-ID's number is the same everywhere it
   appears (heading, reconciliation, owner split, filing order);

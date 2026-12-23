@@ -1,0 +1,18 @@
+{
+ "tr": "TR261217-0035",
+ "build": "190163",
+ "trNote": "TR261217-0035 is 16.9.0.190163 (Deluxe), the build this run tested; confirm before filing.",
+ "lede": "Four cards from the R5 full run on PDR-I 16.9.0 (190163), iPhone Air. None is about the C2PA checks. Two are closed tickets whose behaviour is seen again. R3's two cards (ISS-AWA-40, 41) and R4's three (ISS-AWA-47, 48, 49) are still unfiled in their own batches.",
+ "why": {
+  "ISS-AWA-58": "RD, Functional S2: the button quotes 1 credit and 2 are taken. 2 of the 5 openings looked at; closed ticket DRI261864-0023 was the same symptom.",
+  "ISS-AWA-59": "RD, Functional S3: ✕ on the task list closes AI Anime Video (3/3); closed ticket DRI241636-0021 was the same behaviour.",
+  "ISS-AWA-60": "RD, Functional S3: the None button is dead after ⓘ and ✕ while a style is applied (4/4); picking another style brings it back.",
+  "ISS-AWA-61": "RD, Functional S3: tag 「House」 is matched inside 「Tech House」 and cut out of it (4/4 entries). Please confirm that the PM's 「whole match」 means the whole tag."
+ },
+ "related": {
+  "ISS-AWA-58": "O-8, O-25; DRI261864-0023 (Close).",
+  "ISS-AWA-59": "O-15; DRI241636-0021 (Close).",
+  "ISS-AWA-60": "O-17, O-23; R4 O-16.",
+  "ISS-AWA-61": "O-28; DRA262612P0257 is the Android ticket (other OS)."
+ }
+}

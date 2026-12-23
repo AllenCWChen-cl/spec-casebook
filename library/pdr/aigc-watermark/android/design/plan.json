@@ -1,0 +1,372 @@
+{
+  "built_at": "2026-12-23T01:01:33.301Z",
+  "spec_set": "2026-11-17",
+  "file": {
+    "fileKey": "AZLFwVhAzTopBQn3eXMGAF",
+    "page": "134:3058",
+    "url": "https://www.figma.com/design/AZLFwVhAzTopBQn3eXMGAF/Settings?node-id=3815-9037",
+    "account": "qa-dm@cyberlink.com (Dev seat, CyberLink DC)"
+  },
+  "phases": "drafts/20261201-130000/phases.json",
+  "skip": [
+    "3819:9334",
+    "3819:9343",
+    "3819:9344",
+    "3819:9347",
+    "249:8691",
+    "799:8468"
+  ],
+  "skip_reason": null,
+  "skip_reasons": {
+    "3819:9334": "Not an app screen: the AI label artwork and its 12% placement example, tested by the table's label rows on exported files",
+    "3819:9343": "Not an app screen: the AI label artwork and its 12% placement example, tested by the table's label rows on exported files",
+    "3819:9344": "Not an app screen: inner drawing of the AI label artwork",
+    "3819:9347": "Not an app screen: inner drawing of the AI label artwork",
+    "249:8691": "iOS frame (labelled iOS on the board)",
+    "799:8468": "iOS frame (labelled iOS on the board)"
+  },
+  "scope_review": {
+    "at": "2026-12-23",
+    "by": "user",
+    "ids": [
+      "3815:9038",
+      "3816:10317",
+      "249:8691",
+      "250:9046",
+      "250:9343",
+      "799:8468",
+      "799:8521",
+      "1516:20630"
+    ]
+  },
+  "scope_included": [
+    "3815:9038",
+    "3816:10317",
+    "250:9046",
+    "250:9343",
+    "799:8521",
+    "1516:20630"
+  ],
+  "source_gaps": {
+    "unread": [],
+    "incomplete": [],
+    "listed": [
+      {
+        "id": "255:14857",
+        "name": "PM Spec Link"
+      },
+      {
+        "id": "255:6700",
+        "name": "Guideline"
+      },
+      {
+        "id": "267:19535",
+        "name": "Notification"
+      },
+      {
+        "id": "254:5595",
+        "name": "Tutorials & Tips"
+      },
+      {
+        "id": "260:17309",
+        "name": "Demo Videos"
+      },
+      {
+        "id": "263:10648",
+        "name": "Dark"
+      },
+      {
+        "id": "816:9050",
+        "name": "Light"
+      },
+      {
+        "id": "263:10734",
+        "name": "Guideline"
+      },
+      {
+        "id": "316:15581",
+        "name": "Pm spec"
+      },
+      {
+        "id": "263:14286",
+        "name": "Dark"
+      },
+      {
+        "id": "783:20853",
+        "name": "Light"
+      },
+      {
+        "id": "263:14450",
+        "name": "Guideline"
+      },
+      {
+        "id": "2041:7848",
+        "name": "使用 WEB UI"
+      },
+      {
+        "id": "2041:7849",
+        "name": "Link"
+      },
+      {
+        "id": "2173:23886",
+        "name": "Dark"
+      },
+      {
+        "id": "2840:8147",
+        "name": "Light"
+      },
+      {
+        "id": "2523:9595",
+        "name": "PM Spec"
+      },
+      {
+        "id": "267:20507",
+        "name": "About"
+      },
+      {
+        "id": "707:19974",
+        "name": "Menu"
+      }
+    ],
+    "page_listed": true
+  },
+  "not_screens": [],
+  "as_screens": [],
+  "spec_agent_v2": true,
+  "counts": {
+    "screens": 8,
+    "routed": 2,
+    "figma_paths": 0,
+    "gaps": 0,
+    "no_route": 4,
+    "excluded": 2
+  },
+  "by_case": {
+    "TC-003": [
+      "3815:9038",
+      "3816:10317"
+    ]
+  },
+  "screens": [
+    {
+      "id": "3815:9038",
+      "name": "menu",
+      "board": "3815:9037",
+      "board_name": "2608_AIGC Watermark",
+      "abs": [
+        -467,
+        2724,
+        375,
+        812
+      ],
+      "board_box": [
+        -585,
+        2362,
+        2597,
+        1378
+      ],
+      "board_png": "specs/2026-11-17/extracted/figma/aigc-watermark-settings.png",
+      "inventory_screen": "3815:9038",
+      "status": "routed",
+      "route": {
+        "case": "TC-003",
+        "how": "on",
+        "via": "K-271363",
+        "fit": "high",
+        "edge": "round/ic_info",
+        "segment": "R1-a",
+        "section": "Settings entry",
+        "precondition": "1. Signed in with the Free test account (fixtures.md)\n2. Menu › Settings open",
+        "action": "Tap the ⓘ beside 「Remove AIGC Watermark」",
+        "result": "Pass",
+        "run": "2026-12-22-r9-full"
+      },
+      "alternatives": [
+        "TC-004",
+        "TC-006",
+        "TC-087",
+        "TC-088"
+      ],
+      "flags": []
+    },
+    {
+      "id": "3816:10317",
+      "name": "menu",
+      "board": "3815:9037",
+      "board_name": "2608_AIGC Watermark",
+      "abs": [
+        8,
+        2724,
+        375,
+        812
+      ],
+      "board_box": [
+        -585,
+        2362,
+        2597,
+        1378
+      ],
+      "board_png": "specs/2026-11-17/extracted/figma/aigc-watermark-settings.png",
+      "inventory_screen": "3816:10317",
+      "status": "routed",
+      "route": {
+        "case": "TC-003",
+        "how": "on",
+        "via": "K-271363",
+        "fit": "high",
+        "edge": "round/ic_info",
+        "segment": "R1-a",
+        "section": "Settings entry",
+        "precondition": "1. Signed in with the Free test account (fixtures.md)\n2. Menu › Settings open",
+        "action": "Tap the ⓘ beside 「Remove AIGC Watermark」",
+        "result": "Pass",
+        "run": "2026-12-22-r9-full"
+      },
+      "alternatives": [
+        "TC-004",
+        "TC-006",
+        "TC-087",
+        "TC-088"
+      ],
+      "flags": []
+    },
+    {
+      "id": "249:8691",
+      "name": "menu",
+      "board": "254:5592",
+      "board_name": "Dark",
+      "abs": [
+        -244,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -362,
+        -3106,
+        1620,
+        1378
+      ],
+      "board_png": "specs/2026-11-17/extracted/figma/dark.png",
+      "inventory_screen": null,
+      "status": "excluded",
+      "why": "iOS frame (labelled iOS on the board)",
+      "flags": []
+    },
+    {
+      "id": "250:9046",
+      "name": "menu",
+      "board": "254:5592",
+      "board_name": "Dark",
+      "abs": [
+        231,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        -362,
+        -3106,
+        1620,
+        1378
+      ],
+      "board_png": "specs/2026-11-17/extracted/figma/dark.png",
+      "inventory_screen": null,
+      "status": "no-route",
+      "why": "not in inventory.json, and no Design arrow leads to it",
+      "flags": []
+    },
+    {
+      "id": "250:9343",
+      "name": "menu",
+      "board": "254:5592",
+      "board_name": "Dark",
+      "abs": [
+        738,
+        -2856,
+        375,
+        906
+      ],
+      "board_box": [
+        -362,
+        -3106,
+        1620,
+        1378
+      ],
+      "board_png": "specs/2026-11-17/extracted/figma/dark.png",
+      "inventory_screen": null,
+      "status": "no-route",
+      "why": "not in inventory.json, and no Design arrow leads to it",
+      "flags": []
+    },
+    {
+      "id": "799:8468",
+      "name": "menu",
+      "board": "799:8467",
+      "board_name": "Light",
+      "abs": [
+        1426,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        1308,
+        -3106,
+        1620,
+        1378
+      ],
+      "board_png": "specs/2026-11-17/extracted/figma/light.png",
+      "inventory_screen": null,
+      "status": "excluded",
+      "why": "iOS frame (labelled iOS on the board)",
+      "flags": []
+    },
+    {
+      "id": "799:8521",
+      "name": "menu",
+      "board": "799:8467",
+      "board_name": "Light",
+      "abs": [
+        1901,
+        -2856,
+        375,
+        812
+      ],
+      "board_box": [
+        1308,
+        -3106,
+        1620,
+        1378
+      ],
+      "board_png": "specs/2026-11-17/extracted/figma/light.png",
+      "inventory_screen": null,
+      "status": "no-route",
+      "why": "not in inventory.json, and no Design arrow leads to it",
+      "flags": []
+    },
+    {
+      "id": "1516:20630",
+      "name": "menu",
+      "board": "799:8467",
+      "board_name": "Light",
+      "abs": [
+        2408,
+        -2856,
+        375,
+        906
+      ],
+      "board_box": [
+        1308,
+        -3106,
+        1620,
+        1378
+      ],
+      "board_png": "specs/2026-11-17/extracted/figma/light.png",
+      "inventory_screen": null,
+      "status": "no-route",
+      "why": "not in inventory.json, and no Design arrow leads to it",
+      "flags": []
+    }
+  ]
+}

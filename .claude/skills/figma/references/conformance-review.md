@@ -65,7 +65,9 @@ a superseded frame is not the spec, and a conflict is a question (`preferences/a
 - `design.ts … ebugs <run dir>` writes `design/ebug-findings.md`: each ticked bug with the screen, its Figma link, the
   row (or Design path) that reaches it, Figma against the app, both review notes, the build and the sheet. Draft from
   it through spec-agent-v2 `references/ebugs.md` and the spec agent v2 overlay: `[UI]`, owner RD (PM when the spec's own text must change), never
-  `[UX]`; Spec Link = the Figma node; image = the sheet; dedupe per OS. Filing waits for the user.
+  `[UX]`; Spec Link = the Figma node; image = the sheet; dedupe per OS. Filing waits for the user. The check's
+  major / minor / cosmetic is not the eBug severity: overlay rule 9 decides it (S2 when the frame or spec states it;
+  an S4 is not drafted, and the user is told which ticked items that leaves out).
 - **Filed eBugs go back on their items (user, 2026-12-02).** Once the batch is filed, the Design tab shows each item's
   eBug (or the existing ticket it was left off for) and counts them on the screen cards, with nothing recorded by
   hand: `lib/design-ebugs.ts` reads the batch. So each draft entry's `**Report step:**` names its items exactly as

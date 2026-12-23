@@ -75,3 +75,7 @@ Both eBug skills read this file before drafting or filing. Rule numbers are cite
    Each entry has a `MUI: <translation|truncation> — <tags|all>` Note line and the sheet as Spec Link;
    `check_ebug_format.py --mui <mui.json>` enforces it. Owner: a missing, wrong or doubtful translation is BugBelong
    `PC-Doc`, never PM (user, 2026-11-26); truncation and layout stay RD.
+9. **Severity (user, 2026-12-23).** A departure from something the spec defines explicitly is S2. AI never files an
+   S4: it is listed in the drafts' Not raised table, never raised to S3 to get it filed. Definitions:
+   `ebug-draft-generator/references/owner.md` › *Severity*. `check_ebug_format.py` fails an S4, and warns on an S3
+   that carries a `Spec string:`; `--allow-s4 <key>` only for one the user named.

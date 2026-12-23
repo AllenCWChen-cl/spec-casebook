@@ -106,8 +106,8 @@ you do not have in a warning colour with the word *needed* — an unfilled TRCod
 the top, not discovered at filing time.
 
 **Calibration note, right under the tally.** State the Severity distribution from the most recent
-eBug export and what you concluded from it. The reviewer needs to see *why* nothing is proposed at
-Sev 4, and to overrule it if their pool differs.
+eBug export and what you concluded from it. Nothing is proposed at Sev 4: AI does not file S4 (user, 2026-12-23,
+overlay rule 9). The S4 findings are listed under Not raised, where the reviewer can ask for one.
 
 **One card per finding**, in this order:
 1. `F-x` id in the severity colour, title, and status chips (`CONFIRMED`, `Reproduced 3×`,

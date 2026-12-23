@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-096-1.mp3
+length 29.8 s
+language pl 1.00, en 0.00, ru 0.00
+transcribed as pl; no_speech 0.00
+lyrics Słońce już schodzi, ruszamy stąd Wiatry wzywają nas, gubimy ląd To będzie lato, co nie skończy się Z przyjaciółmi w drogę, przyjaciółmi w drogę Tak dobrze nam jest, śpiewamy głośno Każda chwila ma sens, to nasz wakacyjny Magiczny rejs, tak dobrze nam jest
+pitch median 131 Hz, 25-75 % 116-223 Hz, 15 % voiced

@@ -115,7 +115,10 @@ Returns **200** (not 204) with `FormCode` — the new BugCode — and `Href`. Re
    `PC-Doc` / `PC-Art` / `Setup Kit`.
 6. **Create cannot set template fields.** A required one outside its field list stays empty —
    on the mobile app templates seen so far that is **OS Language** (a product's own: its profile). `create` and
-   `readback` list what to fill on each ticket's web edit form (2026-11-03).
+   `readback` list it for information. **Leave OS Language empty on an API filing (user, 2026-12-23):** no ticket is
+   opened just to fill it, and it is no question or To do for the user. Only when a ticket is edited on the web form
+   for another reason, which cannot save without it, tick 「24 Languages」 (`web-form.md` › *Correcting a filed IF3
+   ticket*).
 
 Also: `BugBelong: "RD"` silently sets `NeedCodeReview: true`, and Assign **overwrites** `BugBelong`
 and `Priority` on the ticket — it is not just "add an assignee".

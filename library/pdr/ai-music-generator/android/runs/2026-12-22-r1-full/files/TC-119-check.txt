@@ -1,0 +1,5 @@
+length 85.9 s
+language en 0.63, ru 0.07, fr 0.04
+transcribed as en; no_speech 0.00
+lyrics Thank you. You can make it because you can make it all your expertencey. You can make it all your stuff. You can make it all your stuff. You can make it all your stuff. You can make it all your stuff. You can make it all your stuff. Thank you.
+pitch median 75 Hz, 25-75 % 75-110 Hz, 12 % voiced

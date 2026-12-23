@@ -1,0 +1,20 @@
+# play-export.steps — R5-l apply rows (TC-285 – TC-305): in the editor with a clip selected, deselects (toolbar ‹; the Audio Tool
+# second layer needs one more ‹ first), brings the playhead to 0:00, plays (shots at about 2 s and after the end) and opens Export.
+# $1 = case. Ends on the Produce sheet; read the time printed before Play: it must be 0:00.
+tap 24 823 --on navigateBack
+wait 1
+drag 150 775 400 775
+wait 1
+drag 150 775 400 775
+wait 1
+els UILabel.time
+shot $1-04-start --settle
+id centerControlPanel.UIButton.play
+wait 2
+shot $1-05-play
+wait 7
+els UILabel.time
+shot $1-06-end
+lbl Export
+wait 3
+shot $1-07-export --settle

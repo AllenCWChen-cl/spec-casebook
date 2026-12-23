@@ -1,0 +1,16 @@
+{
+  "route": "rest",
+  "read_at": "2026-12-23T00:59:38.057Z",
+  "file_version": "2434236981151686753",
+  "file_last_modified": "2026-12-18T07:34:58Z",
+  "boards": 3,
+  "changed": [
+    "254:5592",
+    "799:8467"
+  ],
+  "calls": {
+    "rest": 1,
+    "use_figma": 1
+  },
+  "extras": true
+}

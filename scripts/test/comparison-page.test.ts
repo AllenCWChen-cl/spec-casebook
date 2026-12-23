@@ -122,12 +122,61 @@ test('test-agent comparisons use calibrated shares, aggregate the mix and preser
   assert.match(html, /50% more test rounds/);
   assert.match(html, /NT\$200,000–NT\$400,000/);
   const summary = html.split('id="scope-0"')[1].split('</table>')[0];
-  assert.match(summary, /Share of AI savings/);
-  assert.match(summary, /37\.5%/); // (1 + 0.5) / (12 − 8)
-  assert.match(summary, /62\.5%/);
-  assert.match(summary, /50\.0%/);
+  assert.match(summary, /AI usage saved/);
+  assert.match(summary, /12\.50%/); // (1 + 0.5) / 12
+  assert.match(summary, /20\.83%/); // 2.5 / 12
+  assert.match(summary, /7\.78%/);  // 21 / 270
+  assert.match(summary, /33\.33%/);
+  assert.match(summary, /15\.56%/);
+  assert.match(html.split('id="scope-1"')[1].split('</table>')[0], /−3\.33%/);
   assert.match(summary, /Other checks and work shared by several changes/);
   assert.doesNotMatch(summary, /Tokens saved|&nbsp;pp/);
+});
+
+test('a tenth of a 59.1% reduction contributes 5.91% of baseline, including in a single-suite view', () => {
+  const d = agentComparison();
+  d.comparisons = [d.comparisons[0]];
+  for (const [key, total, part] of [['editOld', 10, 1], ['editNew', 4.09, 0.409]] as const) {
+    const r = d.runs[key];
+    r.testAgents = { weighted: 1, runWeighted: 1 };
+    r.weeklyPct = total;
+    r.activity!.parts[0]!.weeklyPct = part;
+  }
+  const scope = comparisonPage(d).split('id="scope-0"')[1].split('</table>')[0];
+  assert.match(scope, /width:5\.91%/);
+  assert.match(scope, />5\.91%</);
+  assert.match(scope, />53\.19%</);
+  assert.match(scope, />59\.10%</);
+});
+
+test('test areas account for the remaining work and keep time increases visible', () => {
+  const d = agentComparison();
+  d.comparisons = [d.comparisons[0]];
+  if (!d.analysis || !('activities' in d.analysis)) assert.fail('Expected activities');
+  d.analysis.remainingAreas = [{ en: 'Preview', zh: '預覽' }];
+  d.runs.editOld.activity!.parts.push({ tokens: 6e6, weeklyPct: 2, activeMinutes: 80 });
+  d.runs.editNew.activity!.parts.push({ tokens: 4e6, weeklyPct: 1, activeMinutes: 64 });
+  const html = comparisonPage(d);
+  assert.equal(html.match(/class="subtotal"/g)?.length, 2);
+  assert.match(html, /Preview/);
+  assert.match(html, /預覽/);
+  assert.doesNotMatch(html, /Other and shared work/);
+  assert.match(html, /−3\.33%/);
+  assert.match(html, /13\.33%/);
+  assert.match(html, /10\.00%/);
+  d.runs.editNew.activity!.parts[1]!.activeMinutes--;
+  assert.throws(() => comparisonPage(d), /account for the full run/);
+});
+
+test('the manager view shows offsetting results even if the net time saving is zero', () => {
+  const d = agentComparison();
+  d.comparisons = [d.comparisons[0]];
+  d.runs.editNew.activeMinutes = 120;
+  const panel = comparisonPage(d).split('id="scope-0"')[1].split('</table>')[0];
+  assert.match(panel, /−3\.33%/);
+  assert.match(panel, />3\.33%</);
+  assert.match(panel, />0\.00%</);
+  assert.doesNotMatch(panel, /Infinity|NaN/);
 });
 
 test('manager reports can explain the comparison and the residual row in both languages', () => {

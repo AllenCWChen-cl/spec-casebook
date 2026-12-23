@@ -1,0 +1,15 @@
+TC-109 form: Female / English / 01:30 / 1 / 5; pill 24156
+TC-109: generation took 51 s; no other row worked on meanwhile
+pressed 16:36:07; totalRemain 24156 -> 24151
+tv_my_music_song_duration 01:26
+tv_my_music_playing_time 00:04
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. 一首開心的流行歌。請使用這些歌詞： 清晨巴士離開小鎮 紙地圖拿反了方向 小梅帶著舊吉他 阿傑替車子取了名 鹹鹹海風配檸檬水 七張明信片沒寄出 數著碼頭上的.mp3: 1 file pulled, 0 skipped. 30.7 MB/s (2078547 bytes in 0.064s)
+TC-109-1 <- 1. 一首開心的流行歌。請使用這些歌詞： 清晨巴士離開小鎮 紙地圖拿反了方向 小梅帶著舊吉他 阿傑替車子取了名 鹹鹹海風配檸檬水 七張明信片沒寄出 數著碼頭上的.mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=86.282375 mean_volume: -14.3 dB
+length 86.3 s
+language zh 1.00, en 0.00, ja 0.00
+transcribed as zh; no_speech 0.00
+lyrics 作词 作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛清晨晨怕是离开小镇置地图那翻了方向置地图那翻了方向小妹带着旧吉他阿姐提车子取了名大街踢车子去了名鲜鲜海风陪临面睡几张明星片没记出数着码头上的灯笼每年都会到这里见鲜鲜海风陪临面睡几张明星片没记出住着马头上的灯笼每年都会到这里见每年都会到这里见
+pitch median 83 Hz, 25-75 % 82-123 Hz, 21 % voiced
+in words      median 313 Hz, 25-75 % 234-419, <165 6 %, >200 88 %, 548 frames
+between words median 371 Hz, 25-75 % 247-416, <165 10 %, >200 83 %, 257 frames

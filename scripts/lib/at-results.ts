@@ -38,6 +38,7 @@
 // Mapping: Allure passed / failed / broken / skipped (+ unknown) → Pass / Fail / Blocked / Skipped (a broken test stopped
 // on an error before its check, so its case was not judged); ReportPortal executions passed / failed / skipped, and what
 // is left of the total (interrupted) → Blocked; JUnit pass / fail / skip (no Blocked).
+// The key stays `blocked`; Regression (AT) and regression.ts show it as 「Broken」, Allure's own word (user, 2026-12-23).
 import { STATE_HOME } from './legacy-names.ts';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';

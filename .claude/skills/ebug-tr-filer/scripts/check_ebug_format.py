@@ -28,6 +28,9 @@ alone on the next line; a URL on the Spec Link line itself is an error.
 [AIAgent][UX] (user, 2026-11-11): a user-experience problem filed to PM for a decision carries [UX] (BugBelong PM);
 spec-driven [UX] owned by anyone else is still an error.
 
+Severity (user, 2026-12-23): an S4 is an error (AI never files one; --allow-s4 <keys> for one the user named), and an
+S3 with a 'Spec string:' line is a warning (what the spec defines explicitly is S2).
+
 UX basis rule (RD, 2026-10-21): [UX] marks a finding with no spec and no in-product reference —
 it rests on another product's behaviour or on nothing, and PM decides. So a [UX] entry needs a
 'Basis: External — …' or 'Basis: None — …' Note line; a finding referenced to another feature of
@@ -467,14 +470,17 @@ def check_desc(key, desc, version, rep, files, upload_dir, tags=None, belong=Non
                     "drop it (keep the recording locally), or re-run with --videos-requested once the user asked")
 
 
-def check_meta(key, e, rep):
+def check_meta(key, e, rep, allow_s4=False):
     sev = e.get("sev")
     if sev not in (1, 2, 3, 4, 5):
         rep.err(key, f"Severity {sev!r} is not 1-5")
     elif sev == 1:
         rep.warn(key, "Severity 1 is crash / data loss / flow-blocking only — confirm it clears that bar")
-    elif sev == 4:
-        rep.warn(key, "Severity 4 is very rare in this pool (1 of 175 in the Sept 2026 export)")
+    elif sev == 4 and not allow_s4:
+        rep.err(key, "Severity 4 is never filed by AI (user, 2026-12-23)",
+                "move it to the Not raised table; S2 if the spec states it; --allow-s4 only for one the user named")
+    elif sev == 3 and re.search(r"^Spec string:", e.get("desc") or "", re.M):
+        rep.warn(key, "Severity 3 with a 'Spec string:' — what the spec defines explicitly is Severity 2 (user, 2026-12-23)")
     belong = e.get("belong")
     if belong in BELONGS_OLD:
         rep.err(key, f"BugBelong {belong!r} matches no web-form option; use {BELONGS_OLD[belong]!r}")
@@ -509,6 +515,8 @@ def main():
                     help="the feature's mui.json: language tags MUI entries may carry (spec-agent-v2 references/mui.md)")
     ap.add_argument("--no-link-ok", default="", type=lambda v: {k for k in v.split(",") if k},
                     help="comma-separated keys the reviewer approved without a Spec Link (record it in decisions.md)")
+    ap.add_argument("--allow-s4", default="", type=lambda v: {k for k in v.split(",") if k},
+                    help="comma-separated keys of S4 findings the user named to be filed (record it in decisions.md)")
     a = ap.parse_args()
 
     if a.mui:
@@ -534,7 +542,7 @@ def main():
         check_desc(key, e.get("desc", ""), a.version, rep, e.get("files"), a.upload_dir,
                    tags=tags, belong=e.get("belong"), allow_agent_ux=a.allow_agent_ux,
                    videos_requested=a.videos_requested, no_link_ok=key in a.no_link_ok)
-        check_meta(key, e, rep)
+        check_meta(key, e, rep, allow_s4=key in a.allow_s4)
         norm = re.sub(r"\s+", " ", short.lower())
         if norm and norm in seen:
             rep.err(key, f"Short Description is identical to {seen[norm]}")

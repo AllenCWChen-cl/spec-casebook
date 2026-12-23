@@ -1,0 +1,19 @@
+# new-project.steps — R5-l entry rows: from the share screen after Produce, reads nothing; goes Home, opens the AI Magic
+# tab (screenshot with the balance pill: $1-credits), then Home › New Project › IMG_2863.MP4 (album AT already chosen) › Next.
+# Ends in the editor, nothing selected, playhead 0:00; screenshot $1-new. Read the balance from $1-credits.
+id ProduceAndShare.UIButton.homeButton
+waitfor launcher.button.aiMagic --timeout 40
+id launcher.button.aiMagic
+wait 3
+els remainCredits
+shot $1-credits --settle
+id launcher.UIButton.homeButton
+wait 1
+lbl New Project
+waitfor IMG_2863 --timeout 30
+tap 74 595 --on IMG_2863
+wait 1
+id mediaItemContainer.UIButton.add
+waitfor Export --timeout 25
+wait 2
+shot $1-new --settle

@@ -40,12 +40,22 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
   filled in (project and title tags, 「Close to build」), the rest is set on the page (source, fix, a bug added by its
   code), kept in git; a bug's menus sit under its title, never in a wide table's last columns. A version that is not
   on the Kanban is marked 「Hotfix」 on the Crash page too (`scripts/PAGES.md`, `lib/quality.ts`).
-- **Escaped is one number (2026-12-22).** On Released versions every bug found on a version after its GM counts as
+- **Escaped is one number (2026-12-22; the numbers are customer service's only since 2026-12-23, above).** On Released versions every bug found on a version after its GM counts as
   escaped, whoever found it (customer service, the forum, QA), in S1+S2 escaped, DRE and the KPI light; who found it is
   shown on hover and in the version's list, never as a second column. A customer's bug counts for the version the
   customer was on; what users reported has a written summary per version, due when newer reports come in
   (`quality.ts … due`); every column says what it means, and anyone who reached the page may set the menus, except on
   the hub (`scripts/PAGES.md`, `lib/quality.ts`, `cs-report/SKILL.md`).
+- **Released numbers are customer service's; a tab per version (2026-12-23).** Replaces 「Escaped is one number」 and
+  the brief's version rail: escaped, S1+S2 escaped, the critical fixes, DRE and the KPI light count only eBugs from
+  customer service (the forum's and QA's finds after the GM are listed in the version's tab, in no number). A strip
+  of tabs, 「Compare releases」 then one per version, stays above both views, so a version is one click from anywhere;
+  everything that belongs to one version (brief, its CS issues, the bugs found on it after GM and why) is in its tab,
+  and outside are only the comparison, 「Top customer concerns」 (no version) and the open-bug trend (`scripts/PAGES.md`,
+  `lib/quality.ts`).
+- **Regression (AT) says Broken (2026-12-23).** The AT tab and `regression.ts` show Allure's 「Broken」 where the
+  agentic tabs say Blocked; the data key stays `blocked`, agentic results keep Blocked (`scripts/PAGES.md`,
+  `lib/at-results.ts`).
 - **Compare releases and release brief (2026-12-22).** Released versions opens on the compact comparison with S1+S2 bars by fix status. Selecting a version opens its brief in the same tab with KPI checks, reports, unfixed critical bugs and all metrics (`scripts/PAGES.md`).
 - **Customer support on Released versions (2026-12-21).** The tab shows the support team's weekly report beside the
   escaped eBugs: 「CS issues after release」 per version the report names (the ones CS raises first, counts, trend,

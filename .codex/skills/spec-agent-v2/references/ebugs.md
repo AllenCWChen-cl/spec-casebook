@@ -61,6 +61,8 @@ controls, and the `decision` entries (Won't Fix, NAB, PM rulings) that make a fi
    - the expectation is the spec's own words, not our paraphrase (`arrows.json` `expected`, requirement wording) and
      not sample AI text; a team rule (wait thresholds, R-1xx user rules) or an 「待 RD 確認」 item is named as such;
    - the Spec Link points at the board that states the rule, not one that matches the app;
+   - **Severity (user, 2026-12-23):** S2 when the spec states it explicitly; an S4 gets no entry and goes in Not raised
+     (overlay rule 9);
    - **MUI findings (user, 2026-11-24)** follow `references/mui.md` §4: `[AIAgent][MUI]` when a translation is
      missing in every implemented language, else `[AIAgent][<LANG>]…` with one bug for the missing translations of
      the same languages and one truncation bug per language; a `MUI:` Note line; the translation sheet as Spec Link;

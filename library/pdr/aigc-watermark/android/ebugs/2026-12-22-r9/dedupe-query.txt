@@ -1,0 +1,82 @@
+
+4 of 12 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+1 candidate(s) were declined (NAB / Won't Fix / Not Reproducible). Resolve each before filing.
+
+[AIGC-Watermark-R9-01] PDR-A 17.0.0 - [AIAgent] Timeline: Clip added to one project also goes into other saved projects
+      feature='Timeline'  terms=['Timeline']  searched 1400 candidate(s)
+    ! 10%  closed    DRA242404-0170  PDR-A 14.0.0 - Timeline : Uploading the "Project" to Google Drive stops at 10% (new acco
+              shares label "project"
+              why Close: old ASP ticket, no comment API — `bug DRA242404-0170 --log`
+
+[AIGC-Watermark-R9-02] PDR-A 17.0.0 - [AIAgent] Talking Avatar: Video saved with the AIGC watermark has darker, redder colors than the result
+      feature='Talking Avatar'  terms=['Talking Avatar']  searched 180 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R9-03] PDR-A 17.0.0 - [AIAgent] Credits: Bought credit pack is missing for 12 minutes and no message is shown
+      feature='Credits'  terms=['Credits']  searched 173 candidate(s)
+    ! 29%  REJECTED  DRA262611P0311  PDR-A 16.9.0 - [AIAgent] New Year Sale (Credit): Pro: New Year 2000-credit pack never of
+              shares phrase "credit pack"
+              ⚠ NotReproducible — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA262611P0311.
+              why NotReproducible: by design / spec  (2 comment(s))
+                ▸ by design / spec: a ruling: drop, unless today's spec contradicts it (then a card citing both)
+                2026-11-27 JANEWC_LEE: spec規定: 未訂閱 Auto Pass 的用戶會看到 Auto Pass 的 Credit Sales；若已訂閱 Auto Pass，則會看到 2000 Credit Pack 的 Credit Sales; ebug 截圖為仍有Auto pass狀態，再請協助確認，謝謝！
+                2026-11-27 ANGOL_HUANG: 在16.9.0.2611251 (R8)補測試： 無Auto Pass時看到的是Auto Pass special pack 有Auto Pass時看到的是Christmas / New Year special pack
+    ! 29%  OPEN      DRA262611P0114  PDR-A 16.9.0 - [AIAgent][UX] AI Video Enhance: Credit-pack purchase returns to My Credit
+              shares phrase "credit pack"
+
+[AIGC-Watermark-R9-04] PDR-A 17.0.0 - [AIAgent] My AI Music: Song paused before leaving the page does not play when the page is reopened
+      feature='My AI Music'  terms=['My AI Music']  searched 3 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R9-05] PDR-A 17.0.0 - [AIAgent] Text to Image (Editor): Back on the history page sometimes closes Text to Image as well
+      feature='Text to Image (Editor)'  terms=['Text to Image (Editor)']  searched 0 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R9-06] PDR-A 17.0.0 - [AIAgent] Image to Video: Active Generate button shows no credit price while the credit server is slow
+      feature='Image to Video'  terms=['Image to Video']  searched 507 candidate(s)
+    ! 22%  closed    DRA262607-0231  PDR-A 16.5.5 - [AIFound][UX] Image to Video(Custom): The Generate button is enabled and 
+              shares phrase "generate button"
+              why Close: old ASP ticket, no comment API — `bug DRA262607-0231 --log`
+    ! 11%  closed    DRA252511-0016  PDR-A 15.9.0 - [New Request] Image to video : When the user taps "Generate", the NSFW ch
+              shares label "generate"
+              why Close: old ASP ticket, no comment API — `bug DRA252511-0016 --log`
+    ! 11%  closed    DRA252504-0104  PDR-A 15.1.1 - Image to Video (Dance Group/Flee): The generated result duration is 5s if
+              shares label "generate"
+              why Close: old ASP ticket, no comment API — `bug DRA252504-0104 --log`
+
+[AIGC-Watermark-R9-07] PDR-A 17.0.0 - [AIAgent] My Artwork (Pro tab): Text to Image thumbnails are blank while AI Magic shows them
+      feature='My Artwork (Pro tab)'  terms=['My Artwork (Pro tab)']  searched 1 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R9-08] PDR-A 17.0.0 - [AIAgent] Reel Creator (Cinematic): Template cover tap opens another template and drops the photo
+      feature='Reel Creator (Cinematic)'  terms=['Reel Creator (Cinematic)']  searched 0 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R9-09] PDR-A 17.0.0 - [AIAgent] AI Music Generator (Editor): Back twice after a song shows an empty generator page
+      feature='AI Music Generator (Editor)'  terms=['AI Music Generator (Editor)', 'Music Generator (Editor)']  searched 0 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R9-10] PDR-A 17.0.0 - [AIAgent] AI Voice Changer: Professional voice file carries no C2PA manifest; sheet says CyberLink-signed
+      feature='AI Voice Changer'  terms=['AI Voice Changer', 'Voice Changer']  searched 161 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R9-11] PDR-A 17.0.0 - [AIAgent] My AI Music: Several rows show the playing state at once after another song is played
+      feature='My AI Music'  terms=['My AI Music']  searched 3 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R9-12] PDR-A 17.0.0 - [AIAgent] Video Edit by Chat: Result page opened from the task list has no Save
+      feature='Video Edit by Chat'  terms=['Video Edit by Chat']  searched 77 candidate(s)
+    ! 33%  OPEN      DRA262611P0203  PDR-A 16.9.0 - [AIFound][UI] Template V2V: Task list titled “Video Edit by Chat” and tas
+              shares phrase "task list"
+    ! 33%  OPEN      DRA262607-0259  PDR-A 16.6.0 - [AIFound][UX] Video Edit by Chat: The result page only shows a single vid
+              shares phrase "result page"
+
+== Open in the pool on 17.0.0: 8 ticket(s) of 2445 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262612P0088  NewCreated   PM   2612041  PDR-A 17.0.0 - [AIAgent][UX] Timeline (Photo/PIP Photo): Reel Creator is on the first layer, not under Effects
+      DRA262612P0211  NewCreated   Marketing 2612111  PDR-A 17.0.0 - [AIFound] MixPanel(Top Banner): Mixpanel attributes Top Banner subscriptions via My Credits to a shortcut
+      DRA262612P0221  TRCreated    RD   2612111  PDR-A 17.0.0 - [AIAgent][UI] Image to Video: Kling 4.0 and Seedance 2.5 show "I2V_3rd_party_flash" instead of "Flash"
+      DRA262612P0222  TRCreated    RD   2612111  PDR-A 17.0.0 - [AIAgent][UI] Image to Video: The New tag is missing from all five models marked new in the Android list
+      DRA262612P0229  Assigned     RD   2612151  PDR-A 17.0.0 - [AIAgent][Functional] Text to Video: Seedance 2.5 Pro uses the 480p Action ID and charges 6 instead of 30 credits per second
+      DRA262612P0239  NewCreated   PM   2612151  PDR-A 17.0.0 - [AIFound] Image to Video (Club Party): Thumbnails and generated videos contain LV, Chanel and YSL logos
+      DRA262612P0240  NewCreated   PM   2612151  PDR-A 17.0.0 - [AIFound] Image to Video (Club Party): Background people in the generated video have no eyes or nose
+      DRA262612P0245  NewCreated   PM   2612161  PDR-A 17.0.0 - [AIFound][UX][CS003196273] Timeline: No frame counter for precise splitting

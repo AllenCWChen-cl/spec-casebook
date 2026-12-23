@@ -1,0 +1,5 @@
+length 45.7 s
+language ru 0.69, en 0.08, zh 0.03
+transcribed as ru; no_speech 0.00
+lyrics Музыка Субтитры создавал DimaTorzok
+pitch median 156 Hz, 25-75 % 99-391 Hz, 10 % voiced

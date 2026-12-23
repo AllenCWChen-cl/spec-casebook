@@ -1,0 +1,5 @@
+length 27.0 s
+language ru 0.45, en 0.21, pl 0.04
+transcribed as ru; no_speech 0.00
+lyrics Музыка
+pitch median 92 Hz, 25-75 % 82-110 Hz, 2 % voiced

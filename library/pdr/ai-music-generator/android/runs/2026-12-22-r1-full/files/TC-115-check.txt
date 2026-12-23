@@ -1,0 +1,5 @@
+length 44.1 s
+language en 0.96, ru 0.01, de 0.01
+transcribed as en; no_speech 0.00
+lyrics Suitcase is the hallway, sun is hittin' the glass Got the keys to the engine, make this moment last Five voices singin' Windome on a Saturday Summer with my friends, yeah we're gone again Chasin' down the horizon, chasin' every grin Dust on the dashboard, golden hour memories everywhere Everywhere Golden hour Yeah, we're gone
+pitch median 75 Hz, 25-75 % 75-75 Hz, 13 % voiced

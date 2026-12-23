@@ -34,12 +34,13 @@ files} }` — and exits non-zero on any error. What it catches:
 | `Device:` line and `<Claude Reviewed>` present; every Note line is Device / Spec Link / Basis / Related / reviewer marker | Note has a fixed content list |
 | Every inline `{filename}` is attached **and exists on disk**; every attachment is referenced | a dangling `{}` reference ships a ticket dev cannot follow |
 | Severity 1–5, BugBelong valid, `ReproduceOut ≤ ReproduceTimes` | catches `2/0` and a free-text BugBelong |
+| **No Severity 4** (`--allow-s4 <key>` only for one the user named; record it in `decisions.md`); an S3 with a `Spec string:` line gets a warning, since a spec-stated finding is S2 | user, 2026-12-23: RD hardly read S4 |
 | No placeholders, no duplicate Short Descriptions in the batch | |
 
 A `Comparison:` block the reviewer asked for (*Writing the body*, `SKILL.md`) is accepted and its rows are not
 counted against the Note cap.
 
-Warnings are advisory (severity 1 and 4 both get one, since both are rare in this pool); `--strict`
+Warnings are advisory (severity 1 gets one, since it is rare in this pool); `--strict`
 makes them fatal. Pass `--features features.txt` with the app's on-screen feature names to have
 invented feature names flagged too.
 

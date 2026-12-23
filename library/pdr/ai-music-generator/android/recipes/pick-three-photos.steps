@@ -1,0 +1,10 @@
+# Adds the first three photos of Add Media as reference images.
+# Starts: the generator page with no reference image. Ends: the same page with 「Import Reference Image(3/10)」.
+# The commands TC-058, TC-216 and TC-158 sent (2026-12-22, A53, 1080 x 2400); not yet played as a recipe.
+id layout_reference_image_empty
+wait 4
+tap 198 830
+tap 540 830
+tap 880 830
+lbl Next
+waitfor "Import Reference Image(3/10)" --timeout 20

@@ -32,8 +32,8 @@ cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S|re.I)
 ```
 
 Use it to calibrate, not just to dedupe. Real distributions beat guesses — in the September 2026
-export of 175 bugs: **Severity was 2 (103) / 3 (71) / 4 (1)**, so proposing sev 4 is nearly always
-wrong; **BugBelong** was PM / RD / PC-Doc / PC-Art (never a bare "Doc"); **Priority** was almost
+export of 175 bugs: **Severity was 2 (103) / 3 (71) / 4 (1)**; AI never files a sev 4 (user,
+2026-12-23, overlay rule 9); **BugBelong** was PM / RD / PC-Doc / PC-Art (never a bare "Doc"); **Priority** was almost
 always N/A. Re-derive these from the current export rather than trusting these numbers.
 
 

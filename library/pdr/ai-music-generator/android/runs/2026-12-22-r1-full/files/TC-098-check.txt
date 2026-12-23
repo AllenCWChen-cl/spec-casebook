@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-098-1.mp3
+length 52.4 s
+language th 0.97, en 0.02, zh 0.01
+transcribed as th; no_speech 0.00
+lyrics เตรียมกลับเป้าแล้วออกเดินทางไปกับเพื่อนเตรียมกลับเป้าแล้วออกเดินทางไปกับเพื่อนเพื่อนกันตลอดไปในสัยสั popping นี้เพื่อนกันตลอดไป...ไปกันเลยเตรียมกระเป๋าแล้วออกเดินทางไปกับเพื่อนดากได้สองฟ้าเป็นใจให้เราจะไปให้สุดท้าวเทลสิครามและหาเสริฟและหาซ้ายที่กวางใหญ่
+pitch median 93 Hz, 25-75 % 83-110 Hz, 19 % voiced

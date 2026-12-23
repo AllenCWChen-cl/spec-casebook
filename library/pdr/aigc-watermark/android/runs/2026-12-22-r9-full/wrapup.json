@@ -1,0 +1,64 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "last pull logs/R9-h-20261222-170753 --end, capture not running",
+   "at": "2026-12-22T09:08:18.007Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "ebugs/2026-12-22-r9: 12 cards (6 new, 1 redrafted, 5 kept), nothing filed",
+   "at": "2026-12-22T09:14:12.176Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "12 entries, whole Android pool, 71 open 17.0.0 tickets read",
+   "at": "2026-12-22T09:14:12.338Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "built, looked at in headless Chrome at 600 px with every section open: nothing past the right edge; not yet opened for the user",
+   "at": "2026-12-22T09:14:12.495Z"
+  },
+  "recipes": {
+   "state": "done",
+   "note": "57 repeats read. Written: reel-generate-one-photo (11, draft). Already held in this run's new recipes or tools: 1 (tools/reel-cine-prices.sh), 2 (reel-controls), 5, 7, 9, 12 (music-controls, finished after TC-342), 6 (editor-preview-record + editor-export-on), 4 (editor-preview-record + editor-export-off after a 3-command Apply). Left: 3 (vec-controls plus tools/vec-models.sh, played by hand from another source clip), 8 (aigc-switch-toggle, then a My Artwork tile whose height changes), 10 (itv-setup-a5560-camera with another prompt and start). The 45 smaller ones are parts of these.",
+   "at": "2026-12-22T09:15:03.797Z"
+  },
+  "coverage": {
+   "state": "done",
+   "note": "coverage.html: controls 8 pressed / 32 n/a / 1 blocked of 41, arrows 9 / 1 blocked of 10, PM notes 32/32",
+   "at": "2026-12-22T09:15:03.966Z"
+  },
+  "storage": {
+   "state": "not-done",
+   "note": "iOS run 2026-12-21-r5-full of the same feature is still being written; run runs-storage.ts logs and dedupe after it. R8's media (2,490 MB) already moved to the Trash",
+   "at": "2026-12-22T09:23:45.259Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "question-status.json: Q-1, Q-10, Q-13, Q-22 still filed, Q-14, Q-16 not reached; 3 PM questions kept for the next draft (O-43, O-54), none sent to Knowledge Center",
+   "at": "2026-12-22T09:15:42.403Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "8h 06m wall and test, 1,871 AI steps / 56.9 M weighted in the segments; weekly 40 % at R9-h start; the end reading of the account card is the orchestrator's",
+   "at": "2026-12-22T09:16:05.574Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-22T09:18:48.342Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-22T09:20:15.324Z"
+  },
+  "hub": {
+   "state": "done",
+   "note": "sent 2351 files (653 MB); 3 files of the live iOS r5 run newer on the hub, kept",
+   "at": "2026-12-22T09:23:40.473Z"
+  }
+ }
+}

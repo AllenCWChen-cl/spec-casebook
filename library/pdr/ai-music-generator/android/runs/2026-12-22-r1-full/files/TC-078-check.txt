@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-078-1.mp3
+length 59.1 s
+language fa 0.99, ar 0.00, en 0.00
+transcribed as fa; no_speech 0.00
+lyrics PYM JBZ دستای همدیگر توی انصافه بهتارین لحظه ها از هم بیخبر تبستون دستان خورشیده نست این اوهنگ ماست با یه ریتیم باست این اوهنگ ماست
+pitch median 291 Hz, 25-75 % 147-295 Hz, 5 % voiced

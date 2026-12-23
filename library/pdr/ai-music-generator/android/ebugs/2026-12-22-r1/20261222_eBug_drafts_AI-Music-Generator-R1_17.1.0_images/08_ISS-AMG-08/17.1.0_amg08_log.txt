@@ -1,0 +1,8 @@
+logcat getCreditHistory (createTime is UTC, phone time = UTC+8): the six-song task of 14:28
+2026-12-22T06:28:12Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:28:13Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator  (x2)
+2026-12-22T06:28:14Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator  (x2)
+2026-12-22T06:28:15Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:28:40Z    5  returned  null                     Generation failed, credits returned
+
+files of the task: song 2 and song 4 are both 3,543,076 bytes, md5 2d9ca3e0... (byte-identical, 02:27)

@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-071-1.mp3
+length 55.1 s
+language ja 1.00, en 0.00, ko 0.00
+transcribed as ja; no_speech 0.00
+lyrics 友達と向かう夏の日 青い空の下で笑おう止まらないこのメルサ 最高の夏が始まった 笑おう止まらないこのメロディ どこのままでも行けるさ最高の夏が始まった 輝く太陽に手を振って思い出を刻もう ずっとこのままで ずっとこのままで夏が終わるまで笑い声
+pitch median 125 Hz, 25-75 % 110-220 Hz, 10 % voiced

@@ -2,11 +2,12 @@
 
 ## KP-055 Completion banner in the editor
 - kind: fact · platform: ios · use: analysis, run · tags: ai-task, banner
-- source: exploration KB ai-task-completion-banner.md (short blind run 2026-09-08, Developer Server; Video Upscaler and Super Slow Motion); AIGC Watermark iOS run 2026-12-09-r2-full O-25 (AI Anime Video banner; not reliable from the editor, KP-211); AIGC Watermark iOS run 2026-12-17-r3-full O-14; AIGC Watermark iOS run 2026-12-18-r4-full O-20 (Image to Video: KP-303) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: exploration KB ai-task-completion-banner.md (short blind run 2026-09-08, Developer Server; Video Upscaler and Super Slow Motion); AIGC Watermark iOS run 2026-12-09-r2-full O-25 (AI Anime Video banner; not reliable from the editor, KP-211); AIGC Watermark iOS run 2026-12-17-r3-full O-14; AIGC Watermark iOS run 2026-12-18-r4-full O-20 (Image to Video: KP-303); AIGC Watermark iOS run 2026-12-21-r5-full O-26, TC-331 – TC-333 · verified: 16.9.0 build 190163 (2026-12-23)
 
 When a background AI task ends, the editor shows 「Good news! Your <Task> task has been completed. Tap here to view your
 results.」 with 「Close」 and 「View」, over the top of the preview. Banners queue: dealing with one shows the next
-finished task. Close was not tested.
+finished task. Close only closes it: the editor is unchanged and
+the result stays in My Artwork (Image to Video, 190163).
 On 16.8.6 it does not show for every editor-started task (KP-211).
 Which editor-started tasks bring it on 16.9.0: KP-211.
 
@@ -67,7 +68,7 @@ Android Reel Creator (17.0.0): the notice comes when the server finishes, before
 
 ## KP-079 Some tools save their result to the gallery by themselves
 - kind: fact · platform: android · use: analysis, run · tags: save, gallery, results
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-13, O-18; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-5; corrected by AIGC Watermark Android run 2026-11-23-r3-full O-1, O-4; AIGC Watermark Android run 2026-11-26-r4-changed O-2, O-5; AIGC Watermark Android run 2026-11-26-e1-entries O-8 (inbox I-014); AIGC Watermark Android run 2026-12-01-r5-full O-17 (inbox I-046); AIGC Watermark Android run 2026-12-18-r6-full O-2, O-4, TC-049, TC-114, TC-235, TC-241 (inbox I-361) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-13, O-18; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-5; corrected by AIGC Watermark Android run 2026-11-23-r3-full O-1, O-4; AIGC Watermark Android run 2026-11-26-r4-changed O-2, O-5; AIGC Watermark Android run 2026-11-26-e1-entries O-8 (inbox I-014); AIGC Watermark Android run 2026-12-01-r5-full O-17 (inbox I-046); AIGC Watermark Android run 2026-12-18-r6-full O-2, O-4, TC-049, TC-114, TC-235, TC-241 (inbox I-361); AIGC Watermark Android run 2026-12-22-r9-full O-6, O-10, TC-114, TC-038, TC-041 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 Video Edit by Chat, AI Anime Video and Talking Avatar write the result to the gallery when the task finishes, with no
 「Save」 tap and before the result is opened (2611193; R2 read Talking Avatar as writing at first open, R3 O-4 saw it
@@ -79,6 +80,8 @@ Video's 「Full Editor」 from a never-saved result. Whether this is
 intended is not in any spec.
 On 2612161: AI Anime Video from the editor wrote its copy at task finish again; Video Edit by Chat wrote its result
 by itself; Text to Image's 「Add to Timeline」 writes a copy even when the result was already saved (2611301: none).
+On 2026-12-22 one Video Edit by Chat task (Gemini Omni Flash 1.1) got no copy and kept an empty thumbnail, though it opened
+and saved normally; the next one, AI Anime Video and Talking Avatar wrote theirs at finish. Cause not known: do not rely on the copy.
 
 ## KP-080 What a second Save does
 - kind: fact · platform: android · use: analysis, run · tags: save, gallery, files
@@ -141,7 +144,7 @@ orientation.
 
 ## KP-085 AI Storytelling results live in its own history
 - kind: fact · platform: android · use: analysis, run · tags: ai-storytelling, my-artwork, tier
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-16, O-17; AIGC Watermark Android run 2026-11-23-r2-changed O-11 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-16, O-17; AIGC Watermark Android run 2026-11-23-r2-changed O-11; AIGC Watermark Android run 2026-12-22-r9-full TC-032 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 AI Storytelling results are not in My Artwork: they are under AI Storytelling › history 「Generated Story」 and are
 exported, not saved. A Free account gets one free story; more need Pro.
@@ -157,10 +160,11 @@ Watermark R-024) applies to AI Art without that step; Text to Image does have it
 
 ## KP-098 Gemini Omni Flash 1.1 in Image to Video always generates sound
 - kind: fact · platform: android · use: analysis, run · tags: image-to-video, models, sound
-- source: AIGC Watermark Android run 2026-11-23-r2-changed TC-098 · verified: 16.9.0 build 2611193 (2026-11-23)
+- source: AIGC Watermark Android run 2026-11-23-r2-changed TC-098; AIGC Watermark Android run 2026-12-22-r9-full TC-098 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 With 「Gemini Omni Flash 1.1」 picked in Image to Video, 「Generate Sound by AI」 is On and its Off is greyed out; the
 result has an audio track (5 s, 25 credits).
+On 2612161 its successor there, 「Gemini Omni Flash 1.2」, does the same (25 credits).
 
 ## KP-099 Cinematic Reel Creator saves into the Video Enhance folder
 - kind: quirk · platform: android · use: run, ebug · tags: cinematic-reel, save, files
@@ -175,7 +179,7 @@ On 2612101 a 「Photos & Videos」 result (Memory Quest) saves as 「ReelCreator
 
 ## KP-100 Source video uploads take minutes
 - kind: quirk · platform: android · use: run · tags: upload, ai-task, timing
-- source: AIGC Watermark Android run 2026-11-23-r2-changed O-7, O-10; AIGC Watermark Android run 2026-11-23-r3-full O-6; Reel Creator AI Transition Android run 2026-12-15-r5-full O-8, TC-056, TC-084, TC-094 (Retry flash; inbox I-254); Reel Creator AI Transition Android run 2026-12-16-r8-full O-3, O-6, O-10 · verified: 16.9.0 build 2611193 (2026-11-23); 17.0.0 build 2612101 (2026-12-16)
+- source: AIGC Watermark Android run 2026-11-23-r2-changed O-7, O-10; AIGC Watermark Android run 2026-11-23-r3-full O-6; Reel Creator AI Transition Android run 2026-12-15-r5-full O-8, TC-056, TC-084, TC-094 (Retry flash; inbox I-254); Reel Creator AI Transition Android run 2026-12-16-r8-full O-3, O-6, O-10; AIGC Watermark Android run 2026-12-22-r9-full O-7, TC-107 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 Tools that upload a source video (AI Anime Video, Character Motion Swap, Video Edit by Chat, Cinematic Reel) show
 「100% Uploading / Please keep the app open」 for 4–8 min with a 10–13 s clip and about 1.5 min with a 5 s clip on the
@@ -186,22 +190,25 @@ itself: not an error unless the screen shows one.
 On 17.0.0 a new Reel Creator card shows 「Retry」 for ~5 s during a photo upload before 「Processing…」 (KF-020); on
 2612101 Micro Cinema (~4 s) and 2 of 5 Travel Recap tasks did it right after Generate and went on by themselves: not a
 failure (DRA262612P0093).
+On 2612161 (SM-A5560) a Character Motion Swap reference video took 2 min and an AI Anime Video source 67 s.
 
 ## KP-102 AI Art 「Try with example」 can fail with 「Session timeout」
 - kind: quirk · platform: android · use: run · tags: ai-art, failure, refund, server
-- source: AIGC Watermark Android run 2026-11-23-r3-full O-2; AIGC Watermark Android run 2026-12-18-r7-full O-11, TC-190 (inbox I-372) · verified: 17.0.0 build 2612161 (2026-12-19)
+- source: AIGC Watermark Android run 2026-11-23-r3-full O-2; AIGC Watermark Android run 2026-12-18-r7-full O-11, TC-190 (inbox I-372); AIGC Watermark Android run 2026-12-22-r9-full O-1, O-28, TC-117, TC-190 (inbox I-392) · verified: 17.0.0 build 2612161 (2026-12-22)
 
 On Stage, AI Art 「Baby Face」 with 「Try with example」 failed twice (the second the banner's retry) with a grey tile and
 「Session timeout. Try again to proceed.」, though upload, apply and polling returned 200. The 6 credits came back about
 20 s later (KP-007). Reuse an earlier AI Art result from My Artwork rather than retrying. On 2612161 it failed twice the
 same way (credits back within seconds) and the third try worked in ~90 s.
+On 2026-12-22 it failed 4 more times (20–24 s each, once 3 in a row), each −6 returned within the minute; the next try worked.
 
 ## KP-103 My Artwork tiles can stay 「Processing...」 after the task finished
 - kind: quirk · platform: android · use: run, ebug · tags: my-artwork, task-list, results
-- source: AIGC Watermark Android run 2026-11-23-r3-full O-5; Reel Creator Opus Android run 2026-12-09-r2-full O-8, TC-075 (Reel Creator row) · verified: 17.0.0 build 2612041 (2026-12-10)
+- source: AIGC Watermark Android run 2026-11-23-r3-full O-5; Reel Creator Opus Android run 2026-12-09-r2-full O-8, TC-075 (Reel Creator row); AIGC Watermark Android run 2026-12-22-r9-full TC-211, TC-364 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 Cinematic Reel Creator and Talking Avatar tiles in My Artwork kept reading 「Processing...」 well after their task lists
 showed 「View」. Each updated only after its tool's task list was opened once and My Artwork reopened.
+On 2612161 the Reel Creator tile and an Image to Video tile did the same.
 
 
 ## KP-295 Task lists opened from My Artwork can stay 「Processing…」 until pulled down
@@ -214,13 +221,14 @@ refreshed it to 「View」. Pull down before judging a task as stuck. The My Art
 
 ## KP-114 Completion banners and notifications on Android
 - kind: fact · platform: android · use: analysis, run · tags: ai-task, banner, notification, logs
-- source: Recent Task Model Info Android run 2026-11-26-r1-full O-4, O-5, O-19 (inbox I-025, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-2, O-16 (inbox I-008, I-011); Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-2 (inbox I-006); Reel Creator Opus Android run 2026-12-09-r2-full TC-074 – TC-076 (「Your Reel Creator task」); AIGC Watermark Android run 2026-12-18-r6-full O-16 (inbox I-367) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: Recent Task Model Info Android run 2026-11-26-r1-full O-4, O-5, O-19 (inbox I-025, I-030); AIGC Watermark Android run 2026-11-26-e1-entries O-2, O-16 (inbox I-008, I-011); Cinematic Reel Recommendation Android run 2026-11-26-e1-entries O-2 (inbox I-006); Reel Creator Opus Android run 2026-12-09-r2-full TC-074 – TC-076 (「Your Reel Creator task」); AIGC Watermark Android run 2026-12-18-r6-full O-16 (inbox I-367); AI Music Generator Android run 2026-12-22-r1-full O-11, TC-056 (none for AI Music Generator) · verified: 17.0.0 build 2612161 (2026-12-18)
 
 Each finished task raises its own 「Good news! Your <tool> task has been completed. Tap here to view your results.」
 banner (Close / View) over any screen, editor and Launcher included, queued one per task; a system notification comes
 with it (not always: none for one Cinematic Reel task). Image to Video holds its banner while its own pages are open.
 Each finish logs FcmInstanceIDService 「key = Msg, value = Good news!…」 with `pdr://click_<tool>?oid=…`, usable to time
 it; the notification's tap deep-links to the result and drops the page stack. Android counterpart of KP-055.
+AI Music Generator on 17.1.0 (2612211) raises none of these when its songs are ready (notifications allowed): no banner, notification or push line.
 
 ## KP-115 Where Back goes from a banner's result page
 - kind: quirk · platform: android · use: run · tags: ai-task, banner, navigation
@@ -255,7 +263,7 @@ bottom sheet opened scrolled to the current model; a downward drag closes it. Se
 
 ## KP-118 Video Edit by Chat rounds the source length up
 - kind: decision · platform: android · use: analysis, run, ebug · tags: video-edit-by-chat, credits, price
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-007); R1 TC-017; eCL DRA262611P0343 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-18 (inbox I-047) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-3 (inbox I-007); R1 TC-017; eCL DRA262611P0343 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-18 (inbox I-047); AIGC Watermark Android run 2026-12-22-r9-full TC-161, TC-167 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 The page shows the source length rounded up to the second and bills each rounded second: 8.28 s reads 「00:09」 (◆126,
 Seedance 2.5), 5.397 s 「00:06」 (◆30, Kling O3). Leaving the page with inputs filled asks 「Leave this page?」. Expected: DRA262611P0343 was Cancelled (2026-12-02). On 2611301 a 3.0 s trim reads 「00:04」 and bills 4 s while the
@@ -296,7 +304,7 @@ On 2612161 (A55): Talking Avatar By Text ~2.3 min, but from an audio clip (6.2 s
 
 ## KP-122 AI Art and Text to Image result pages (2611251)
 - kind: fact · platform: android · use: analysis, run, ebug · tags: ai-art, text-to-image, results, full-editor
-- source: user, 2026-11-18 (eBug review of AIGC Watermark Android R1, F-2, via KP-090); AIGC Watermark Android run 2026-11-26-e1-entries O-7, TC-159 (inbox I-009); AIGC Watermark Android run 2026-12-01-r5-full O-19 (inbox I-047) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: user, 2026-11-18 (eBug review of AIGC Watermark Android R1, F-2, via KP-090); AIGC Watermark Android run 2026-11-26-e1-entries O-7, TC-159 (inbox I-009); AIGC Watermark Android run 2026-12-01-r5-full O-19 (inbox I-047); AIGC Watermark Android run 2026-12-22-r9-full TC-190 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 AI Art results cannot be opened in the editor: no 「Full Editor」 (feedback, share, download, 「Turn the image into a
 video」, which opens Image to Video with the image filled in); a rule naming 「Full Editor」 for every image result
@@ -339,7 +347,7 @@ upload and processing from the task cache (KP-254).
 
 ## KP-126 Talking Avatar's entries and voice check
 - kind: fact · platform: android · use: analysis, run · tags: talking-avatar, entry-point, audio, fixtures
-- source: AIGC Watermark Android run 2026-11-26-e1-entries TC-250–TC-253, O-9 (inbox I-013); AIGC Watermark Android run 2026-12-01-r5-full O-12, O-23 (inbox I-049); AIGC Watermark Android run 2026-12-18-r6-full O-12, TC-246 – TC-253 (inbox I-360) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries TC-250–TC-253, O-9 (inbox I-013); AIGC Watermark Android run 2026-12-01-r5-full O-12, O-23 (inbox I-049); AIGC Watermark Android run 2026-12-18-r6-full O-12, TC-246 – TC-253 (inbox I-360); AIGC Watermark Android run 2026-12-22-r9-full TC-244, TC-250 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 From an audio clip's toolbar it takes that clip as the voice (Step 2 「Edit the Voice and Format」, no By Text / By
 Voice switch). A near-silent voice is refused at Generate with 「Please use speech or spoken audio, not music or singing
@@ -445,13 +453,15 @@ the selected clip (max 10 s); results go to the task list, My Artwork and the ga
 
 ## KP-175 AI Storytelling can fail on its own polling, unrefunded
 - kind: risk · platform: android · use: analysis, run, ebug · tags: ai-storytelling, credits, refund, logs
-- source: AIGC Watermark Android run 2026-12-01-r5-full O-9 (2 of 2 stories); ledger read at the wrap-up 2026-12-02; AIGC Watermark Android run 2026-12-18-r6-full O-5, TC-032 (2 of 2 again, HTTP 429, 25 each not returned by 10:58); AIGC Watermark Android run 2026-12-21-r8-full O-3, TC-032 (3 of 3, also with the history page left after Generate; no refund ~8 h later; inbox I-386, I-390) · verified: 17.0.0 build 2612161 (2026-12-22)
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-9 (2 of 2 stories); ledger read at the wrap-up 2026-12-02; AIGC Watermark Android run 2026-12-18-r6-full O-5, TC-032 (2 of 2 again, HTTP 429, 25 each not returned by 10:58); AIGC Watermark Android run 2026-12-21-r8-full O-3, TC-032 (3 of 3, also with the history page left after Generate; no refund ~8 h later; inbox I-386, I-390); AIGC Watermark Android run 2026-12-22-r9-full O-9, O-11, TC-032 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 The app polls the story's status every 0.5 s; the server answered HTTP 429 `TooManyRequests` and the app logged
 `StoryTellingRepository: executeMyCreationWorkflow: polling failed`, though FCM said the story was almost ready. The card
 offers only 「View Details」 › 「Need Help?」 and Delete, and the 25 credits were never returned: R8 (2612161) found no refund
 ~8 h after three such charges, so no late sweep comes (unlike KP-174). R8 failed 3 of 3 whether the history page stayed
 open or was left; R7 got a story on the same build. Tickets: DRA262612P0140 (charged, no video), DRA262612P0225 (429 polling).
+R9 (2612161) failed 2 of 2 again, with no other generation running, so the run's load is not the cause. On 2026-12-22
+DRA262612P0225 read fixed in 17.1.0.2612211 (not rechecked), DRA262612P0140 (the charge) still Assigned.
 
 ## KP-191 Reel Creator's home icon leaves for the Launcher
 - kind: fact · platform: android · use: analysis, run · tags: reel-creator, recent-task, navigation, home · authority: observed
@@ -464,7 +474,7 @@ result page has a second home icon (`iv_home`), not yet tapped.
 
 ## KP-200 Finished results are written to Photos by themselves on iOS
 - kind: fact · platform: ios · use: analysis, run, ebug · tags: save, gallery, results, photos
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-5, O-8, O-12, O-15, O-21, O-23, O-29, O-31, O-34 (inbox I-076, I-085, I-099, I-124); AIGC Watermark iOS run 2026-12-17-r3-full O-8, TC-097 – TC-114 (inbox I-329, I-331, I-333, I-355); AIGC Watermark iOS run 2026-12-18-r4-full O-4 (Cinematic Reel x4, none to Photos) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-5, O-8, O-12, O-15, O-21, O-23, O-29, O-31, O-34 (inbox I-076, I-085, I-099, I-124); AIGC Watermark iOS run 2026-12-17-r3-full O-8, TC-097 – TC-114 (inbox I-329, I-331, I-333, I-355); AIGC Watermark iOS run 2026-12-18-r4-full O-4 (Cinematic Reel x4, none to Photos); AIGC Watermark iOS run 2026-12-21-r5-full TC-070, TC-097 – TC-114, TC-205, TC-220, TC-230 (copies), TC-110, TC-190 (none) · verified: 16.9.0 build 190163 (2026-12-22)
 
 2–7 s after a task's `cl_myedit … downloadFile` line the result appears in the camera roll with no Save tap: Video
 Edit by Chat, Video Object Removal, Character Motion Swap, Talking Avatar, AI Anime Video and Text to Video every time
@@ -475,7 +485,7 @@ iOS spec states it; count camera-roll files before and after each generation to 
 
 ## KP-282 Only Image to Video stopped writing results to Photos by itself
 - kind: decision · platform: ios · use: analysis, run, ebug · tags: save, gallery, results, photos
-- source: eCL DRI261900P0005 comments, read at the R3 wrap-up 2026-12-18 (RD Sean Kao 2026-12-15; Gary Hsieh 2026-12-15; inbox I-355); AIGC Watermark iOS run 2026-12-17-r3-full O-8 · verified: 16.9.0 build 190163 (2026-12-18)
+- source: eCL DRI261900P0005 comments, read at the R3 wrap-up 2026-12-18 (RD Sean Kao 2026-12-15; Gary Hsieh 2026-12-15; inbox I-355); AIGC Watermark iOS run 2026-12-17-r3-full O-8; AIGC Watermark iOS run 2026-12-21-r5-full TC-096, TC-185, TC-332 (no copy before Save) · verified: 16.9.0 build 190163 (2026-12-23)
 
 DRI261900P0005 (Image to Video results written to Photos with no Save tap) was fixed in 16.9.0.190146 for Image to Video
 only (its in-app completion path skipped the setting). Text to Video, Character Motion Swap, Video Object Removal and
@@ -484,7 +494,7 @@ ticket (as on PDR-A). Gary Hsieh: results should reach Photos only on Save or Sh
 
 ## KP-202 Result pages and their save controls on iOS
 - kind: fact · platform: ios · use: analysis · tags: ai-task, result, save
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-1, O-2, O-10, O-12 (inbox I-071, I-073, I-080, I-084); AIGC Watermark iOS run 2026-12-17-r3-full R3-c (inbox I-329) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-1, O-2, O-10, O-12 (inbox I-071, I-073, I-080, I-084); AIGC Watermark iOS run 2026-12-17-r3-full R3-c (inbox I-329); AIGC Watermark iOS run 2026-12-21-r5-full TC-220, TC-332 · verified: 16.9.0 build 190163 (2026-12-23)
 
 Video results (Image / Text to Video, Video Edit by Chat…) show Share Video, 「Full Editor」, 「Save」
 (`genVideoProduceAndShare.UIButton.save`, then 「Save Successful!」; another tap writes nothing until the page is
@@ -492,19 +502,22 @@ reopened) and Description. Text to Image / AI Art save with a download icon (toa
 opened from My Artwork has 「Add to Timeline」 instead of 「Generate ◆3」 and no Full Editor. Video Object Removal:
 「Save Result」 / 「Add to Timeline」; Cinematic Reel: Quick actions 「Save」 / 「Full Edit」; result ⌂ goes to Launcher Home.
 On 16.9.0 (190163) the video result Save toast read 「Saved to Photos」 once and 「Save Successful!」 six times.
+R5 saw both on one Save: the toast 「Saved to Photos」, then the button reads 「Save Successful!」. Opened over a project,
+the Image to Video page has 「Add to Timeline」 in place of 「Full Editor」.
 
 ## KP-203 Share Video targets on an iOS result page
 - kind: fact · platform: ios · use: analysis · tags: share, result, youtube
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-33, TC-326 – TC-329 (inbox I-160, I-072) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-33, TC-326 – TC-329 (inbox I-160, I-072); AIGC Watermark iOS run 2026-12-21-r5-full O-29, TC-326, TC-329 · verified: 16.9.0 build 190163 (2026-12-23)
 
 YouTube shows 「Before sharing to YouTube」 (OK), saves the result to Photos (labelled when Off; 「Save Successful!」),
 then iOS asks to use google.com to sign in and 「Please Log In」. FB Reels shows 「Before sharing to Facebook」 and TikTok
-goes straight on; either opens the App Store when its app is missing. IG Reels / Instagram ask to open Instagram (on the
+goes straight on; either opens the App Store when its app is missing. IG Reels asks to open
+Instagram; the Instagram target asked on 16.8.6 but opened it at once on 190163, so look before the next press (on the
 QA iPhone Instagram is installed but not signed in). The play button opens a full-screen player; its back shows on a tap.
 
 ## KP-204 Image to Video on iOS
 - kind: fact · platform: ios · use: analysis · tags: image-to-video, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-5, O-6, O-18, O-22, R2-c (inbox I-073, I-100, I-102); AIGC Watermark iOS run 2026-12-17-r3-full O-4, O-22, TC-088 – TC-096, TC-179 – TC-185 (inbox I-328, I-338, I-339); TR261215-0042 verify 2026-12-16 (190146, inbox I-295) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-5, O-6, O-18, O-22, R2-c (inbox I-073, I-100, I-102); AIGC Watermark iOS run 2026-12-17-r3-full O-4, O-22, TC-088 – TC-096, TC-179 – TC-185 (inbox I-328, I-338, I-339); TR261215-0042 verify 2026-12-16 (190146, inbox I-295); AIGC Watermark iOS run 2026-12-21-r5-full O-12, TC-088 – TC-096, TC-179 – TC-185, TC-331 (inbox I-401) · verified: 16.9.0 build 190163 (2026-12-23)
 
 Fifteen models (`i2vModelSheet.UIView.row.Model_<id>`): Kling O3 (default, 25), Pixverse V6 (20), Wan 3.0, Gemini Omni
 Flash 1.1 (25), Happy Horse 1.1, Seedance 2.5, Seedance 2.0 (40), Kling 3.0, Kling 2.6, Kling 2.5 Turbo, Kling O1 (20),
@@ -517,10 +530,13 @@ Gemini Omni Flash may refuse a photo, and on 16.9.0 Veo 3.1 refused an AI Art ch
 Different Content」), refunded; use a non-person image (KP-279).
 The first entry after an update shows an intro sheet 「Make your photos come live!」 (Don't show again / Try it now)
 before the Custom page (190146).
+Option values carry over when another model is picked, so a model's price depends on the models picked before it (190163:
+Kling 3.0 30 with sound On, 20 after a model left it Off; Veo 3.1 20 or 32; Kling 2.6 40 or 25). Compare prices between
+entries only in the same picking order.
 
 ## KP-205 Text to Video on iOS
 - kind: fact · platform: ios · use: analysis · tags: text-to-video, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-13, O-25, R2-e, R2-j (inbox I-083, I-084, I-126); AIGC Watermark iOS run 2026-12-17-r3-full TC-097 – TC-104 (inbox I-333) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-13, O-25, R2-e, R2-j (inbox I-083, I-084, I-126); AIGC Watermark iOS run 2026-12-17-r3-full TC-097 – TC-104 (inbox I-333); AIGC Watermark iOS run 2026-12-21-r5-full TC-097 – TC-104 · verified: 16.9.0 build 190163 (2026-12-21)
 
 Eight models: Wan 3.0 (default), Seedance 2.5, Seedance 2.0, Gemini Omni Flash, Happy Horse 1.1, Wan 2.7, Veo 3.1, Kling
 O3. Settings (Aspect Ratio, Duration, Mode or Resolution, Generate Sound by AI) open from
@@ -531,7 +547,7 @@ O3. Settings (Aspect Ratio, Duration, Mode or Resolution, Generate Sound by AI) 
 
 ## KP-206 Video Edit by Chat on iOS
 - kind: fact · platform: ios · use: analysis, ebug · tags: video-edit-by-chat, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-11, O-19, O-35, TC-159 – TC-161 (inbox I-078, I-097, I-098, I-162); AIGC Watermark iOS run 2026-12-17-r3-full TC-159, TC-163, TC-164 (inbox I-336) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-11, O-19, O-35, TC-159 – TC-161 (inbox I-078, I-097, I-098, I-162); AIGC Watermark iOS run 2026-12-17-r3-full TC-159, TC-163, TC-164 (inbox I-336); AIGC Watermark iOS run 2026-12-21-r5-full TC-111, TC-112, TC-160, TC-163 · verified: 16.9.0 build 190163 (2026-12-22)
 
 Models Happy Horse (1080p only), Kling O3 (1080p, 7 credits/s) and PixVerse V6 (720p, 4/s). Happy Horse is billed 18/s;
 on 16.8.6 its line read 「Charge 8 credits per second」 (a 0:06 clip: 「Generate Video ◆ 108」), on 16.9.0 (190163) it
@@ -552,7 +568,7 @@ Motion Swap's 「Try with example」 inputs: Wan 2.2 Animate 39 credits (~10 min
 
 ## KP-208 Text to Image and AI Art on iOS
 - kind: fact · platform: ios · use: analysis · tags: text-to-image, ai-art, models, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-2, O-3, O-18, O-29 (inbox I-070, I-071, I-100, I-140); AIGC Watermark iOS run 2026-12-17-r3-full O-17, TC-244, TC-249, TC-254 (inbox I-343) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-2, O-3, O-18, O-29 (inbox I-070, I-071, I-100, I-140); AIGC Watermark iOS run 2026-12-17-r3-full O-17, TC-244, TC-249, TC-254 (inbox I-343); AIGC Watermark iOS run 2026-12-21-r5-full TC-115, TC-116, TC-245 · verified: 16.9.0 build 190163 (2026-12-22)
 
 Text to Image: GPT-Image-2.5 Sunburst (default), GPT-Image-2.5 Flare, GPT-Image-2; 1K 3 credits, 2K 6; 1K saves
 800×1424 (9:16), 1424×800 (16:9), 1024×1024. Its result page has an 「Image to Video」 button, no 「You might also
@@ -564,7 +580,7 @@ images (16 for the GPT models) and an Inspirations grid that fills the prompt; e
 
 ## KP-209 AI Anime Video on iOS
 - kind: fact · platform: ios · use: analysis, ebug · tags: ai-anime-video, credits, refund, editor
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-24, O-25, O-26, TC-217 – TC-226 (inbox I-093, I-121, I-137); corrected by AIGC Watermark iOS recheck 2026-12-10 (inbox I-166, I-169; filed DRI261900P0007); AIGC Watermark iOS run 2026-12-17-r3-full O-11, O-13, O-16, TC-113, TC-219 (inbox I-332, I-335, I-340, I-345); AIGC Watermark iOS run 2026-12-18-r4-full O-12, TC-217, TC-220 (inbox I-380) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-24, O-25, O-26, TC-217 – TC-226 (inbox I-093, I-121, I-137); corrected by AIGC Watermark iOS recheck 2026-12-10 (inbox I-166, I-169; filed DRI261900P0007); AIGC Watermark iOS run 2026-12-17-r3-full O-11, O-13, O-16, TC-113, TC-219 (inbox I-332, I-335, I-340, I-345); AIGC Watermark iOS run 2026-12-18-r4-full O-12, TC-217, TC-220 (inbox I-380); AIGC Watermark iOS run 2026-12-21-r5-full O-7, O-14, O-20, TC-070, TC-113, TC-217 – TC-226 (inbox I-404) · verified: 16.9.0 build 190163 (2026-12-22)
 
 「Generate for ◆ 40」 (10 s tier, Vivid) takes the credits before the trim page; a task takes about 13 min. Backing out
 of the trim page (no dialog) charges 40 at `createSession` (session left `status=Init`) and leaves an 「Error / Retry」
@@ -578,10 +594,14 @@ editor, after Terms / Privacy and history visits, 「Generate for」 charged and
 are only using 6 … Continue?」 dialog's Continue is id `videoAnimeTrimmingConfirmationDialog.UIButton.confirm`.
 From the video toolbar › Effects the start page is not stable on 190163: R4 went from 「Generate for ◆ 40」 straight
 to the trim page on the selected clip (no tips sheet, no Select Media), R3 got the tips sheet and Select Media.
+R5 (190163): two charges of 14:07 and 14:12 both came back at 17:20, about 3 h 10 min later, while the tasks showed
+「Error」 at once: read the ledger again after 3 h before calling a refund missing (KP-174, DRI261900P0007). From the
+editor it went tips sheet › style page › trim page on the selected clip. Seen once: after leaving the trim page and
+opening the task list's Retry, the clip was no longer held, and the next Generate charged and asked in Select Media.
 
 ## KP-210 Where iOS AI results are kept
 - kind: fact · platform: ios · use: analysis · tags: my-artwork, results, storytelling
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-10, O-29 (inbox I-079, I-139) · verified: 16.8.6 build 190051 (2026-12-10)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-10, O-29 (inbox I-079, I-139); AIGC Watermark iOS run 2026-12-21-r5-full TC-260, TC-265 · verified: 16.9.0 build 190163 (2026-12-22)
 
 AI Storytelling results are not in My Artwork: they are in AI Storytelling › history, open its edit page and save by
 「Export」 › Produce (it offered 「1 Free Trial」). Talking Avatar results are in My Artwork (talkingAvatar row). AI
@@ -589,18 +609,20 @@ Cartoon / AI Sketch results stay in the editor (export only), never My Artwork. 
 
 ## KP-211 AI tools started from the iOS editor
 - kind: fact · platform: ios · use: analysis · tags: editor, ai-task, banner, timeline
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-25, O-34 (inbox I-093, I-099, I-125); AIGC Watermark iOS run 2026-12-17-r3-full O-11, O-14, TC-154, TC-195 – TC-230, TC-331 (inbox I-335, I-340, I-352); AIGC Watermark iOS run 2026-12-18-r4-full O-20, TC-331 (inbox I-385) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-15, O-25, O-34 (inbox I-093, I-099, I-125); AIGC Watermark iOS run 2026-12-17-r3-full O-11, O-14, TC-154, TC-195 – TC-230, TC-331 (inbox I-335, I-340, I-352); AIGC Watermark iOS run 2026-12-18-r4-full O-20, TC-331 (inbox I-385); AIGC Watermark iOS run 2026-12-21-r5-full O-7, O-26, TC-070, TC-220, TC-230, TC-331 (inbox I-400, I-403) · verified: 16.9.0 build 190163 (2026-12-23)
 
-Generate opens the tool's task list over the editor (✕ back). Results never change the timeline, except that AI Anime
-Video once replaced its source clip on 16.8.6 (R2-g, not R2-j); on 16.9.0 it leaves the clip, and the result goes on
-only by the result page's 「Add to Timeline」 (after the clip). Completion banner (KP-055): on 16.8.6 not reliable; on
+Generate opens the tool's task list over the editor (✕ back). Results do not change the timeline by themselves; they
+go on by the result page's 「Add to Timeline」 (after the clip). AI Anime Video can replace its source clip: once on
+16.8.6 (R2-g, not R2-j), and once on 16.9.0 after View › 「Add to Timeline」 (R5 TC-070: two anime clips, no source clip,
+and a second 0:00 project card with a broken thumbnail; R4's export looks the same). After View and Save only, the clip
+stayed (R5 TC-220). So Add to Timeline probably replaces it; not isolated. Completion banner (KP-055): on 16.8.6 not reliable; on
 16.9.0 (190163) it shows for Cinematic Reel, Video Object Removal, Text to Video, AI Anime Video and Talking Avatar when
-the editor comes back after the task ended (not when shown before), and never for Image to Video from Global › AI Magic.
-Correction (R4): Image to Video from Global › AI Magic does bring it, for 2–4 s on coming back to the editor (KP-303).
+the editor comes back after the task ended (not when shown before), and for Image to Video also in an editor left open,
+until pressed; a page read may hide it, so "no banner" seen while polling with page reads proves nothing (KP-303).
 
 ## KP-212 Video Object Removal on iOS
 - kind: fact · platform: ios · use: analysis · tags: object-removal, editor, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-10, O-25 (inbox I-080, I-123); AIGC Watermark iOS run 2026-12-17-r3-full O-9, TC-107 (inbox I-330) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-10, O-25 (inbox I-080, I-123); AIGC Watermark iOS run 2026-12-17-r3-full O-9, TC-107 (inbox I-330); AIGC Watermark iOS run 2026-12-21-r5-full TC-205, TC-210 · verified: 16.9.0 build 190163 (2026-12-22)
 
 The video / PIP video toolbars' 「Object Removal」 (the sheet's 「AI Remove」) opens a trim page (max 30 s) › Next › the
 removal page (Brush / Erase / Reset / Size, 「Remove ◆ 2」 per second), whose ‹ returns straight to the editor. The
@@ -619,11 +641,12 @@ is enabled; 16.8.6 made the speech by itself when the keyboard closed.
 
 ## KP-278 iOS 16.9.0 refuses any text holding the word 「a」
 - kind: quirk · platform: ios · use: analysis, run, ebug · tags: moderation, prompt, text-to-image, storytelling, text-to-speech
-- source: AIGC Watermark iOS run 2026-12-17-r3-full O-1, O-7, O-20 (inbox I-325, I-348) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-17-r3-full O-1, O-7, O-20 (inbox I-325, I-348); AIGC Watermark iOS run 2026-12-21-r5-full O-21, TC-245, TC-280 (inbox I-405) · verified: 16.9.0 build 190163 (2026-12-22)
 
 Text to Image shows the red 「Some of the text in the description may violate our terms…」 and greys out Generate for
 any prompt with 「a」/「A」 (「A flower」 flagged; 「flower」, 「The flower」 not; its own placeholder starts with 「A」).
-AI Storytelling (its default Video Topic too) and AI Text to Speech (after ~2 min, no cue) end in 「Try Different
+AI Storytelling (its default Video Topic too) and AI Text to Speech (after ~2 min, no cue; from the
+editor's text toolbar after about 4 s, seen once) end in 「Try Different
 Content / … use another photo or video …」, nothing charged. 16.8.6 took the same texts. Write run texts without 「a」.
 Word list: `Library/Application Support/AISticker/unsafe_word_list_en-US.txt`.
 
@@ -758,7 +781,7 @@ preview page shows a 「View photo tips」 chip; the ? icon opens 「What is AI 
 
 ## KP-260 AI Anime Video's tips page is free to reach from the editor
 - kind: howto · platform: android · use: run · tags: ai-anime-video, tips, mui, editor
-- source: TR261211-0046 verify S5, A53 (inbox I-220) · verified: 17.0.0 build 2612111 (2026-12-14)
+- source: TR261211-0046 verify S5, A53 (inbox I-220); AIGC Watermark Android run 2026-12-22-r9-full TC-232, TC-238 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 Select a video clip › Effects › AI Anime Video shows the tips page (`tv_recommendation`, `tv_avoid`, `tv_continue`;
 strings `ai_video_anime_recommendation` / `ai_video_anime_avoid`) with no charge; AI Magic › AI Anime Video › Try it
@@ -817,15 +840,16 @@ empty bar and no 「N minutes left…」 until 「View」 (KP-125). Not a new eB
 
 ## KP-273 The result page hides a share target whose app is not installed
 - kind: decision · platform: android · use: analysis, run, ebug · tags: reel-creator, result-page, share, tiktok, instagram
-- source: RD resolve note on DRA262612P0097 (by design, said of Instagram; read 2026-12-16); Reel Creator Opus Android run 2026-12-16-r4-full TC-077, TC-081; run 2026-12-10-r3-full (A55, TikTok shown) · verified: 17.0.0 build 2612151 (2026-12-16)
+- source: RD resolve note on DRA262612P0097 (by design, said of Instagram; read 2026-12-16); Reel Creator Opus Android run 2026-12-16-r4-full TC-077, TC-081; run 2026-12-10-r3-full (A55, TikTok shown); AIGC Watermark Android run 2026-12-22-r9-full TC-044, TC-045 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 On Reel Creator's result page 「Share to」 leaves out an app that is not on the phone, by design: no store page opens. The A53
 without TikTok reads Shorts, YouTube, IG Reels, Instagram, Facebook, More; the A55 in R3 had TikTok. RD's note names
 Instagram only; TikTok behaving the same is what the runs saw. Install the app before judging a missing target.
+Image to Video's result page does the same: without Instagram it shows YouTube, TikTok, Facebook, More (2612161).
 
 ## KP-283 Models offered on Android (2612161)
 - kind: fact · platform: android · use: analysis, run · tags: models, tier, image-to-video, text-to-video, video-edit-by-chat
-- source: AIGC Watermark Android run 2026-12-18-r6-full O-3, O-6, O-9, O-10, TC-092, TC-101, TC-228 (inbox I-342, I-350, I-358) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: AIGC Watermark Android run 2026-12-18-r6-full O-3, O-6, O-9, O-10, TC-092, TC-101, TC-228 (inbox I-342, I-350, I-358); AIGC Watermark Android run 2026-12-22-r9-full TC-092, TC-101 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 Image to Video (13): Kling 4.0 (default), Kling O3, Pixverse V6, HappyWan, HappyWan Prime, Wan 3.0, Gemini Omni Flash
 1.2, Happy Horse 1.1, Seedance 2.5, Seedance 2.0, Veo 3.1, Vidu Q2, Wan 2.7. Text to Video (11): Kling 4.0 (default),
@@ -861,7 +885,7 @@ name inside it (AIGC Watermark Android run 2026-12-18-r7-full O-18, TC-262, inbo
 
 ## KP-287 Where Back goes from a banner's result page (17.0.0)
 - kind: quirk · platform: android · use: run · tags: ai-task, banner, navigation
-- source: AIGC Watermark Android run 2026-12-18-r6-full O-15, TC-373 (inbox I-366); KP-115 (2611251) and AIGC Watermark Android run 2026-12-01-r5-full O-30 · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: AIGC Watermark Android run 2026-12-18-r6-full O-15, TC-373 (inbox I-366); KP-115 (2611251) and AIGC Watermark Android run 2026-12-01-r5-full O-30; AIGC Watermark Android run 2026-12-22-r9-full TC-374, O-16 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 In the editor: banner 「View」 › result › system Back opens the tool's task list, and the next Back goes to Launcher Home,
 not back to the editor (2612161; once already on 2611301 after a Save). The project is intact: reopen it from the Project
@@ -909,14 +933,35 @@ Launcher about 45 s after a Vidu Q3 Generate, not while the user is in the edito
 accessibility tree: tap View by coordinates within ~1 s (365,208 pt on the iPhone 16 Plus); it opens the downloaded
 result at once. No Image to Video result is written to Photos without Save.
 
-## KP-303 iOS Image to Video's task-done banner: Launcher, and the editor on return
+## KP-303 iOS Image to Video's task-done banner stays up until pressed; watch it by screenshots
 - kind: quirk · platform: ios · use: run · tags: image-to-video, banner, automation, photos
-- source: KP-293 (TR261215-0042 verify 2026-12-16, 190146); AIGC Watermark iOS run 2026-12-18-r4-full O-20, TC-331 – TC-333, Custom 55 – 59 (inbox I-385) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: KP-293 (TR261215-0042 verify 2026-12-16, 190146); AIGC Watermark iOS run 2026-12-18-r4-full O-20, TC-331 – TC-333, Custom 55 – 59 (inbox I-385); AIGC Watermark iOS run 2026-12-21-r5-full O-26, TC-331 – TC-333, Custom 70, 71 (inbox I-403) · verified: 16.9.0 build 190163 (2026-12-23)
 
 「Good news! Your Image to Video task has been completed. Tap here to view your results.」 (Close / View) shows on the
-Launcher about 45 s after a Vidu Q3 Generate (190146), and in the editor (started from Global › AI Magic) only when
-the editor comes back after the task ended elsewhere, about 2–4 s after ‹ ‹ from the task list, then closes by
-itself (190163). It never showed while the editor stayed open or on the task list. It is not in the accessibility
-tree: tap View by coordinates within ~1 s (365,208 pt on the iPhone 16 Plus); `device.ts tap` after a screenshot (2 s,
-4 s) and a tap burst from ~1 s missed it in the editor. No result is written to Photos without Save. Supersedes KP-293.
+Launcher about 45 s after a Vidu Q3 Generate (190146), and in an editor left open (started from Global › AI Magic,
+190163, 2 of 2) 51 s and 55 s after Generate, 3–4 s after the task's `Done` log line. It did not close by itself:
+one stayed 95 s until View was pressed, the other until Close, which leaves the editor unchanged and the result in My Artwork. R5 took only
+screenshots while waiting. R3 and R4 read the page while polling and saw it never, or for 2–4 s on coming back to the
+editor. Likely, not tested: a page read (`els`, `waitfor`, a `tap` look-up) removes it or keeps it from showing.
+It is not in the accessibility tree: press it by coordinates with no look-up, `drag x y x y 30` at View 355,213 / Close
+56,213 pt on the iPhone Air (View 365,208 on the iPhone 16 Plus). No result is written to Photos without Save.
+Supersedes KP-293.
 
+## KP-305 An open Image to Video task list can stay 「Processing…」 after a poll timeout
+- kind: quirk · platform: android · use: run, ebug · tags: image-to-video, task-list, polling, network, logs
+- source: AIGC Watermark Android run 2026-12-22-r9-full O-4, TC-096 (inbox I-391; seen once, Pixverse V6) · verified: 17.0.0 build 2612161 (2026-12-22)
+
+When the list's status poll (ImageToVideoRepository `applyEffect: query`) ends in a `SocketTimeoutException`, no further
+poll follows and the open list keeps 「Processing… 1 minute left…」 although the task finished and its push came.
+Pulling down does not refresh it (unlike KP-295); leaving the list and opening it again shows 「View」 at once. Polls that
+still answer Applying are KP-288.
+
+## KP-306 A failed upload keeps its charge, and its 「Retry」 is free
+- kind: fact · platform: android · use: analysis, run, ebug · tags: ai-task, upload, retry, credits, refund, network
+- source: AIGC Watermark Android run 2026-12-22-r9-full O-7, O-18, O-34, TC-107, TC-083, TC-241 (inbox I-393) · verified: 17.0.0 build 2612161 (2026-12-22)
+
+Character Motion Swap (60), Image to Video (15) and AI Anime Video (40) charge at Generate, before the upload. A hung
+upload ends in 「Uploading Unsuccessful」 or a card on 「Retry」 with no refund at that point; 「Retry」 uploads again with
+no second charge, and the card can keep showing 「Retry」 for minutes meanwhile. If the server then fails the task, the
+credits come back (KP-007). A failed card's 「View Details」 opens 「Need Help?」 with no reason. An upload failure left
+alone was refunded hours later (KP-174); a failed Reel Creator upload is not charged at all (KP-268).

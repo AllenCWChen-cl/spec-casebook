@@ -1,0 +1,64 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "11 container copies, one per segment R5-b – R5-m with the app's logs (devicectl, KP-277), last logs/R5-m-container-20261223-103552; iOS keeps no live capture",
+   "at": "2026-12-23T02:46:46.021Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "ebugs/2026-12-23-r5: 4 entries (ISS-AWA-58 Text to Speech price, ISS-AWA-59 AI Anime task list ✕, ISS-AWA-60 AI Sketch None button, ISS-AWA-61 music tags), every Fail and observation reconciled; format check 0 errors, verify_ebug_drafts all pass, frames red-boxed; nothing filed",
+   "at": "2026-12-23T02:46:46.169Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "ecl_query dedupe on PowerDirector Mobile for iOS, read-only: 783 candidates, 6 open on 16.9.0 read against all 4 entries; no open duplicate; two closed tickets are named on the cards (DRI261864-0023, DRI241636-0021); DRI261900P0007, DRI261886-0063 and DRI261900P0004 cover TC-219 / O-14 / the song rows (dedupe.txt)",
+   "at": "2026-12-23T02:46:46.314Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "ebugs/2026-12-23-r5/20261223_eBug_review_AIGC-Watermark-R5_16.9.0.html (4 cards, TR261217-0035); checked at 600 px with every section open in headless Chrome: nothing past the edge. Opening it for the user is the orchestrator's",
+   "at": "2026-12-23T02:46:46.460Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "18 questions settled: 15 determined, 3 not reached (Q-1, Q-14, Q-16: visible watermark, not in 16.9.0); R5 confirms Q-24 and changes the banner part of Q-22 (question-status.json)",
+   "at": "2026-12-23T02:46:46.605Z"
+  },
+  "coverage": {
+   "state": "done",
+   "note": "ios/coverage.html (--runs 2026-12-21-r5-full, on the approved table): 3,333 taps; controls 1 with proof, 40 n/a; arrows 2 with proof, 2 ran, 6 n/a; notes 32/32 (6 ran, 26 n/a)",
+   "at": "2026-12-23T02:46:46.752Z"
+  },
+  "recipes": {
+   "state": "done",
+   "note": "31 repeats: 6 helpers that were played in the run are now recipes (tti-controls, new-project, play-export, song-save, style-controls, style-project: repeats 5, 7, parts of 4, 15, 18, 26, 29). Left: 1–3, 9, 12–14, 16, 22, 30, 31 loop over tiles or chips, which a recipe cannot (tools/music-chips.sh, music-controls.sh, avc-controls.sh, tts-controls.sh); 8, 10 by i2v-gen.sh and ttv-generate-save.steps; the rest are short or depend on the row's own project",
+   "at": "2026-12-23T02:46:46.896Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "report.md › Time and AI usage: test time 13 h 10 min in 40 h 29 min, Claude only, 2,769 AI steps and 84.8 M weighted when read at the wrap-up (R4: 3,064 steps, 61.2 M)",
+   "at": "2026-12-23T02:47:02.592Z"
+  },
+  "storage": {
+   "state": "done",
+   "note": "R4 media (9,458 files, 2,934 MB) moved to the Trash (run-media-prune-20261223); logs --apply 0 MB, dedupe --apply up to 2,344 MB cloned",
+   "at": "2026-12-23T02:48:15.124Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "I-399 – I-406 closed; KP-211, KP-303 corrected (also KP-055, KP-216, KP-278, KP-174 now both platforms); KP-201, KP-204, KP-209 and others extended; new KP-315, KP-316; R5 verified stamps on used entries; no disputes; check OK. Left open: Android items I-229 – I-238, I-270 – I-274, I-296 – I-322, I-396 – I-398",
+   "at": "2026-12-23T02:49:37.383Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "Saved /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/summary.ios.json: 3 versions (12 steps), 3 AT steps, by Claude.",
+   "at": "2026-12-23T03:05:41.884Z"
+  },
+  "hub": {
+   "state": "done",
+   "note": "sent 3 files (4 MB) to the hub",
+   "at": "2026-12-23T03:06:27.916Z"
+  }
+ }
+}

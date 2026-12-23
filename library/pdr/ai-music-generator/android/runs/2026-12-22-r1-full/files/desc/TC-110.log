@@ -1,0 +1,15 @@
+TC-110 form: Female / Traditional Chinese / 00:30 / 1 / 5; pill 24151
+TC-110: generation took 45 s; no other row worked on meanwhile
+pressed 16:38:30; totalRemain 24151 -> 24146
+tv_my_music_song_duration 00:29
+tv_my_music_playing_time 00:04
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. 請用英文演唱：一首輕快的流行歌，描述和朋友一起去海邊的夏日旅行，歌詞必須是英文.mp3: 1 file pulled, 0 skipped. 25.5 MB/s (708686 bytes in 0.026s)
+TC-110-1 <- 1. 請用英文演唱：一首輕快的流行歌，描述和朋友一起去海邊的夏日旅行，歌詞必須是英文.mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=29.204833 mean_volume: -14.3 dB
+length 29.2 s
+language en 0.93, ru 0.01, ko 0.01
+transcribed as en; no_speech 0.00
+lyrics The windows are down and the radio's high Chasing the blue in the midsummer sky Look at the shoreline, it's coming in view Oh, catching the shoreline, it's come feels brand new Summer vacation with a whole happy crew The sun is descending, the fire is proof Summer vacation with a whole happy crew
+pitch median 220 Hz, 25-75 % 139-278 Hz, 19 % voiced
+in words      median 416 Hz, 25-75 % 279-495, <165 8 %, >200 91 %, 258 frames
+between words median 454 Hz, 25-75 % 441-492, <165 0 %, >200 100 %, 31 frames

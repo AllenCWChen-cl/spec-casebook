@@ -2,7 +2,7 @@
 
 ## KF-004 The 「AI」 badge on previews is an overlay view
 - kind: fact · platform: android · use: analysis, run · tags: badge, preview, player
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-11, O-15; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-4, O-8; corrected by AIGC Watermark Android run 2026-12-01-r5-full O-5, O-14 (inbox I-044) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-11, O-15; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-4, O-8; corrected by AIGC Watermark Android run 2026-12-01-r5-full O-5, O-14 (inbox I-044); AIGC Watermark Android run 2026-12-22-r9-full TC-035 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 The 「AI」 badge on a result's still preview and full-screen player is a view of its own (`aigc_badge_overlay`), not
 part of the file. On 2611193, switch Off, the full-screen player drew it over the
@@ -24,7 +24,7 @@ include an AIGC watermark. To remove the watermark, go to Menu > Settings.」, �
 
 ## KF-006 Automatic gallery copies follow the switch when they are written
 - kind: fact · platform: android · use: analysis, run · tags: save, gallery, switch
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-13; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-5; AIGC Watermark Android run 2026-11-23-r3-full O-1, O-4; AIGC Watermark Android run 2026-11-26-r4-changed O-2, O-5; refined by AIGC Watermark Android run 2026-12-01-r5-full O-17 (inbox I-046); AIGC Watermark Android run 2026-12-18-r6-full O-2, TC-049, TC-235, TC-241 (inbox I-361) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-13; corrected by AIGC Watermark Android run 2026-11-23-r2-changed O-5; AIGC Watermark Android run 2026-11-23-r3-full O-1, O-4; AIGC Watermark Android run 2026-11-26-r4-changed O-2, O-5; refined by AIGC Watermark Android run 2026-12-01-r5-full O-17 (inbox I-046); AIGC Watermark Android run 2026-12-18-r6-full O-2, TC-049, TC-235, TC-241 (inbox I-361); AIGC Watermark Android run 2026-12-22-r9-full TC-049, TC-070 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 A tool that saves its result by itself (KP-079) labels that copy by the switch state when it writes it: Off gives the
 label (Video Edit by Chat, Talking Avatar, AI Anime Video at task finish, but on 2611301 an editor-started task wrote it only when its result was opened, ~5 min later; Text to
@@ -36,7 +36,7 @@ download icon (2611301: no copy then).
 
 ## KF-011 AI Music Generator gets no AIGC dialog and no spoken AI clip
 - kind: decision · platform: both · use: analysis, run, ebug · tags: ai-music, dialog, audio
-- source: eCL DRA262611P0229 / P0222, ended QA Propose Won't Fix (comments read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-15 (inbox I-045, I-053); AIGC Watermark iOS run 2026-12-09-r2-full O-14, TC-054, TC-057 (inbox I-089) · verified: 16.9.0 build 2611301 (2026-12-02); iOS 16.8.6 build 190051 (2026-12-10)
+- source: eCL DRA262611P0229 / P0222, ended QA Propose Won't Fix (comments read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-15 (inbox I-045, I-053); AIGC Watermark iOS run 2026-12-09-r2-full O-14, TC-054, TC-057 (inbox I-089); AIGC Watermark Android run 2026-12-22-r9-full TC-054, TC-343; AIGC Watermark iOS run 2026-12-21-r5-full TC-014, TC-056 – TC-059, TC-310 · verified: 17.0.0 build 2612161 (2026-12-22); iOS 16.9.0 build 190163 (2026-12-23)
 
 The 「AIGC Watermark」 dialog at the music 「Generate for ◆ N」 and the spoken AI clip in songs will not be made:
 「這個的討論結果是不做，需要請PM更新一下spec.」 Do not expect or file them while the spec still states them (PM to update
@@ -141,7 +141,7 @@ Whether the AI label on saves is also out of 16.8.6 was not said. iOS only.
 
 ## KF-028 The switch reads On after any reset, with or without Pro
 - kind: fact · platform: android · use: analysis, run, ebug · tags: switch, reset, tier, sign-in
-- source: AIGC Watermark Android run 2026-12-18-r6-full O-17, TC-008 (inbox I-368); KF-014 (2611301, Pro held); AIGC Watermark Android run 2026-12-21-r8-full O-16, TC-008 (Pro recognised at first launch on 2612161; inbox I-389) · verified: 17.0.0 build 2612161 (2026-12-22)
+- source: AIGC Watermark Android run 2026-12-18-r6-full O-17, TC-008 (inbox I-368); KF-014 (2611301, Pro held); AIGC Watermark Android run 2026-12-21-r8-full O-16, TC-008 (Pro recognised at first launch on 2612161; inbox I-389); AIGC Watermark Android run 2026-12-22-r9-full TC-008 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 After `pm clear`, 「Remove AIGC Watermark」 reads On both signed out and after Google sign-in, whether the Play Pro
 subscription is recognised (KF-014, 2611301) or has lapsed and the app is Free (2612161). The On default after a reset
@@ -149,7 +149,7 @@ does not depend on Pro (Q-1, DRA262611P0227 still reproduces). Set the switch ex
 
 ## KF-029 iOS 16.9.0 from 190130: no switch row and no AI label on saves
 - kind: fact · platform: ios · use: analysis, run, ebug · tags: switch, settings, label, release
-- source: TR261214-0095 verify 2026-12-15, DRI261900P0008 (runs/2026-12-15-tr261214-0095-verify, inbox I-246) · verified: 16.9.0 build 190130 (2026-12-15)
+- source: TR261214-0095 verify 2026-12-15, DRI261900P0008 (runs/2026-12-15-tr261214-0095-verify, inbox I-246); AIGC Watermark iOS run 2026-12-21-r5-full TC-116 (no switch row, no label) · verified: 16.9.0 build 190163 (2026-12-21)
 
 Menu › Settings lists only Preferences and User Sign in (no `settingsAIGCWatermarkCell`; 190090 still had the row,
 KF-016). A switch stored Off by 190090 no longer labels saves: the same Text to Image result saved on 190130 has no

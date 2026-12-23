@@ -1,0 +1,20 @@
+# Record the editor preview from 0:00 (AIGC Watermark editor rows TC-064/066/067/069/070/072/073/075/076/078/158).
+# SM-A5560 (1080 x 2340), 17.0.0 (2612161), written 2026-12-22 (R9-g).
+# Starts: the editor with nothing selected. The first Play closes the full-screen hint of KP-075 when it comes (btn_close,
+# 「Don't show again」 left unticked).
+# Ends: the editor, playback stopped at the end; recordings/$1.mp4 written. Then tools/preview-grid.sh $1.
+# Args: $1 = recording name, $2 = seconds to record from Play (project length + 3).
+# Drags the empty timeline area below the tracks to the right three times to reach 00:00.
+lbl [AID]TimeLine_Play
+wait 2
+?id btn_close
+wait 1
+fingerdrag 300 1950 1000 1950 10
+fingerdrag 300 1950 1000 1950 10
+fingerdrag 300 1950 1000 1950 10
+wait 1
+shot $1-start
+record start
+lbl [AID]TimeLine_Play
+wait $2
+record stop $1

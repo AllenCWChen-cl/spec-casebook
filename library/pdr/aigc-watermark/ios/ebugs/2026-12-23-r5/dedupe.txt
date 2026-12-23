@@ -1,0 +1,11 @@
+# iOS pool (PowerDirector Mobile for iOS), 2026-12-23: `ecl_query.py dedupe upload/bodies.json` (dedupe-query.txt), 783 candidates (Text to Speech 200, AI Anime Video 320, AI Sketch 78, AI Music Generator 186); 6 of them open on 16.9.0, each read against all 4 entries: none covers one. Also searched by hand: Cartoon, Style Transfer, Portrait, Body Effect, None button, genre, chip, description, AI Art, credit text. TR261217-0035 holds none of the 4. Read-only; nothing commented on. Same-OS tickets covering this run's rows:
+DRI261900P0007	AI Anime Video charges at 「Generate for」, before the clip is confirmed, and Retry charges again (Assigned)	TC-219
+DRI261886-0063	AI Anime Video: the media picker cannot be left with its back button (NewCreated, PM)	O-14
+DRI261900P0004	AI Music Generator songs carry Google's C2PA manifest (NAB 2026-12-11: songs are not signed by the app by design)	TC-117, TC-118, TC-310, TC-316, TC-322
+# DRI261864-0023	Text to Speech shows the wrong credit rule on first entry (Close, fixed in 16.6.0.186680): the symptom is back on 16.9.0; ISS-AWA-58 is a new card naming it	O-8, O-25
+# DRI261836-0019	Text to Speech credit text (NAB): no charge above the quoted price in it	O-8
+# DRI241636-0021	Leaving Recent Task from the timeline entry of AI Anime Video returns to the project (Close, fixed in 14.4.0.163804): the behaviour is back; ISS-AWA-59 is a new card naming it	O-15
+# DRI251682-0026, DRI241626-0056, DRI241592-0031, DRI231560-0003, DRI261882-0052	AI Anime Video style page: Recent Task shown, still thumbnails, blank style, demo size, strip position (all Close): not the way back from the task list	O-15
+# DRI261879-0004, DRI261875-0032	「Tech House」 and 「West Coast」 not localized (BugNeedReview, Close): text, not the matching	O-28
+# DRI261901P0005	AI Music Generator: one of two songs fails (Assigned): another matter	O-28
+# DRI251718-0017	AI Art 「Generate for 2」 against 3 (NAB, 2025): not the change of price with a photo; O-11 is not drafted	O-11

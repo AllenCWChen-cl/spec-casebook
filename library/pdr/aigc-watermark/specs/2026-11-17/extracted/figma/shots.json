@@ -53,9 +53,23 @@
   },
   "aigc-watermark-settings.png": {
     "board": "3815:9037",
-    "group": "d-aigc",
-    "hash": "e45b327e",
-    "overlay": "",
-    "captured_at": "2026-11-17T02:24:48.394Z"
+    "group": null,
+    "hash": "2372ab64",
+    "source_hash": "dea604fd",
+    "captured_at": "2026-12-22T09:56:31.656Z"
+  },
+  "dark.png": {
+    "board": "254:5592",
+    "group": null,
+    "hash": null,
+    "source_hash": "891775b3",
+    "captured_at": "2026-12-23T01:00:45.901Z"
+  },
+  "light.png": {
+    "board": "799:8467",
+    "group": null,
+    "hash": null,
+    "source_hash": "018274d8",
+    "captured_at": "2026-12-23T01:00:46.016Z"
   }
 }

@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-073-1.mp3
+length 41.4 s
+language zh 1.00, en 0.00, ja 0.00
+transcribed as zh; no_speech 0.00
+lyrics 窗外的风吹过耳边的小声蓝色的天是我们青春的见证不需要地图只要你在我身旁夏天和朋友一起奔向远方把所有烦恼都丢在太平洋这一刻的光芒比阳光更善良我们这样 一直走下去吧朋友
+pitch median 110 Hz, 25-75 % 93-257 Hz, 13 % voiced

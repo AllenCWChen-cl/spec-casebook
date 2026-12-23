@@ -30,6 +30,10 @@
 // and it belongs to the version eCL says the customer was on (kept for the bugs of a [CS] project, `customerVersion`),
 // else the one its title names or its build belongs to (`buildVersions`), where that was out by then, else the release
 // out that day.
+// THE NUMBERS ARE CUSTOMER SERVICE'S (user, 2026-12-23: "都改成只看CS issue當數字", replacing the one number above): escaped,
+// S1+S2 escaped, where the critical fixes went, DRE and the KPI light count only the bugs whose source is customer
+// service. What the forum and QA found after the GM is still listed under the version (`listed`, `forum`, `qa`,
+// `qa_kinds`) and counts in no number.
 // Critical = S1 or S2. Each escaped bug also says where its fix went (user, 2026-12-16: fixed by a hotfix and fixed in
 // a later version are listed apart): from eCL's 「Close to build」 (17.0.0.2612151 → 17.0.0; a version off the Kanban
 // is a hotfix), else still open, else for a person to say.
@@ -318,16 +322,19 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     const list = (released ? byVersion.get(r.version) ?? [] : []).map(e => ({ code: e.code, short: e.bug?.short ?? '', status: e.bug?.status ?? '', severity: e.bug?.severity ?? null, created: e.bug?.created ?? '', cs: e.source === 'cs', ai: !!e.bug?.ai, open: e.bug ? !e.bug.closed : false,
       source: e.source, source_auto: e.source_auto, counted: e.source !== 'none', reported: e.bug && e.source !== 'qa' && reportedBy(e.bug) < e.bug.created ? reportedBy(e.bug) : '', kind: kindOf(e.bug), added: !!e.tag?.version, missing: !e.bug, ...fixOf(e), suggest: e.bug ? suggestTable(e.bug.short, tables) : '', tag: e.tag }))
       .sort((a, b) => Number(b.counted) - Number(a.counted) || (a.severity ?? 9) - (b.severity ?? 9) || b.created.localeCompare(a.created));
-    const escapes = list.filter(e => e.counted), own = list.filter(e => e.source === 'qa'), n = (src: Source) => list.filter(e => e.source === src).length;
+    // The numbers count customer service's bugs only (user, 2026-12-23: "都改成只看CS issue當數字"): escaped, S1+S2 escaped,
+    // where the critical fixes went, DRE and the KPI light. What the forum and QA found after the GM stays in the
+    // version's list (`after`, `listed`, `forum`, `qa`) and in no number.
+    const after = list.filter(e => e.counted), escapes = after.filter(e => e.source === 'cs'), own = list.filter(e => e.source === 'qa'), n = (src: Source) => list.filter(e => e.source === src).length;
     // found before its release: QA's bugs of this version that did not escape it
     const finds = bugs.filter(b => b.version === r.version && autoSource(b) === 'qa' && !escaped.has(b.code));
     const hard = escapes.filter(crit), fixed = (f: Fix | '') => hard.filter(e => e.fix === f).length;
-    const all = [...finds, ...escapes], days = new Map<string, number>(); for (const e of own) if (e.created) days.set(e.created, (days.get(e.created) ?? 0) + 1);
+    const all = [...finds, ...after], days = new Map<string, number>(); for (const e of own) if (e.created) days.set(e.created, (days.get(e.created) ?? 0) + 1);
     const busy = [...days].sort((a, b) => b[1] - a[1])[0], sum = said[r.version];
     return { version: r.version, gm: r.gm, released, found: all.length, before: finds.length, qa: own.length, qa_kinds: { explore: own.filter(e => e.kind === 'explore').length, content: own.filter(e => e.kind === 'content').length, other: own.filter(e => e.kind === 'other').length },
       // the day most of them were filed, when that is most of them: one batch, not a stream of findings
       qa_batch: busy && busy[1] >= 5 && busy[1] / own.length >= 0.5 ? { day: busy[0], n: busy[1] } : null,
-      summary: sum ? { en: sum.en, zh: sum.zh, by: sum.by, at: sum.at, newer: escapes.filter(e => byUser(e) && !sum.codes.includes(e.code)).length } : null, cs: n('cs'), forum: n('forum'), escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
+      summary: sum ? { en: sum.en, zh: sum.zh, by: sum.by, at: sum.at, newer: after.filter(e => byUser(e) && !sum.codes.includes(e.code)).length } : null, cs: n('cs'), forum: n('forum'), listed: after.length, escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
       // the critical (S1+S2) ones, by where their fix went
       crit_hotfix: fixed('hotfix'), crit_later: fixed('later'), crit_open: fixed('open'), crit_unsaid: fixed(''),
       hotfixes: offRoadmap.filter(v => hotfixBase(v, rels) === r.version).sort((a, b) => verKey(a).localeCompare(verKey(b))),

@@ -24,6 +24,8 @@ export type Comparison = {
   methods: { name: Copy; detail: Copy }[];
   analysis?: Findings | (Findings & {
     activities: Copy[]; basis: Copy; breakdownTitle?: Copy; otherWork?: Copy;
+    // Optional disjoint test areas following the named activities in each run's parts.
+    remainingAreas?: Copy[];
   });
   monthlyUSD?: Record<string, number>;
   annual?: { currency: string; spend: number; testingPct: number };
@@ -136,7 +138,10 @@ function savings(data: Comparison, methods: string, agentsOnly: boolean) {
   if (!analysis || !('activities' in analysis))
     return `${findings}<section><h2>${tx('What changed', '優化方案')}</h2>${methods}</section>`;
   const fields: (keyof Activity)[] = agentsOnly ? ['weeklyPct', 'activeMinutes'] : ['tokens', 'weeklyPct', 'activeMinutes'];
-  const labels = analysis.activities.map(bi);
+  const areas = analysis.remainingAreas ?? [];
+  const labels = [...analysis.activities, ...areas].map(bi);
+  if (areas.length && (!agentsOnly || !analysis.activities.length))
+    throw new Error('Remaining areas require named test-agent activities');
   const seen = new Set<string>(), plans = new Set<string>();
   function values(id: string) {
     const r = data.runs[id], log = r.activity;
@@ -153,6 +158,10 @@ function savings(data: Comparison, methods: string, agentsOnly: boolean) {
       if (remainder[k] < -1e-7) throw new Error('Activity groups exceed the run total');
       if (Math.abs(remainder[k]) < 1e-7) remainder[k] = 0;
     }
+    if (areas.length) {
+      if (Object.values(remainder).some(n => n > 0)) throw new Error('Remaining areas must account for the full run');
+      return [total, ...log.parts];
+    }
     return [total, ...log.parts, remainder];
   }
   const pairs = data.comparisons.filter(p => data.runs[p.before].plan === data.runs[p.after].plan &&
@@ -165,47 +174,61 @@ function savings(data: Comparison, methods: string, agentsOnly: boolean) {
   if (!pairs.length || plans.size !== 1 || !labels.length) throw new Error('Activity breakdown requires one plan and matched runs');
   const scopes = pairs.map(p => ({ name: p.name, items: [p] }));
   if (pairs.length > 1) scopes.unshift({ name: tx('All workflows', '全部流程'), items: pairs });
-  const names = [tx('Net savings', '合計節省'), ...labels, agentsOnly ? tx('Other and shared work', '其他與重疊工作') : tx('Other work and overhead', '其他工作與收尾')];
+  const names = [tx('Net reduction', '淨降幅'), ...labels];
+  if (!areas.length) names.push(agentsOnly ? tx('Other and shared work', '其他與重疊工作') : tx('Other work and overhead', '其他工作與收尾'));
   const buttons = scopes.map(({ name }, i) => `<button class="cb-chip" type="button" aria-controls="scope-${i}" aria-pressed="${!i}">${name}</button>`).join('');
   const panels = scopes.map(({ name, items }, index) => {
     let hasOffset = false;
     const sum = (side: 'before' | 'after', j: number, k: keyof Activity) =>
       items.reduce((s, p) => s + (p[side][j]?.[k] ?? 0), 0);
     const delta = (j: number, k: keyof Activity) => sum('before', j, k) - sum('after', j, k);
-    // When some work takes longer, one activity can account for more than the net saving.
-    const scales = fields.map(k => Math.max(...names.map((_, j) => Math.abs(delta(j, k)))));
-    const rows = names.map((label, i) => {
-      if (agentsOnly && !i) return '';
-      if (!items.some(p => p.before[i])) return '';
-      const cells = fields.map((k, column) => {
-        const net = delta(0, k), change = delta(i, k), abs = Math.abs(change);
-        if (i && !sum('before', i, k) && !sum('after', i, k)) return cell('—');
-        const share = net > 0 ? pct(100 * change / net).replace('-', '−') : '—';
+    // The original total is the common denominator, including for negative or zero net savings.
+    const row = (label: string, indexes: number[], style = '') => {
+      const i = indexes[0];
+      if (!indexes.some(j => items.some(p => p.before[j]))) return '';
+      const cells = fields.map(k => {
+        const net = delta(0, k), change = indexes.reduce((s, j) => s + delta(j, k), 0), abs = Math.abs(change);
+        if (i && !indexes.some(j => sum('before', j, k) || sum('after', j, k))) return cell('—');
         if (agentsOnly) {
-          if (net <= 0) return cell('—');
-          if (change < 0) hasOffset = true;
-          const width = (100 * abs / scales[column]).toFixed(1);
-          return `<td><span class="share ${change < 0 ? 'up' : ''}"><span aria-hidden="true" class="track"><i style="width:${width}%"></i></span>${share}</span></td>`;
+          const baseline = sum('before', 0, k);
+          if (!baseline) return cell('—');
+          const rate = 100 * change / baseline;
+          const rounded = +rate.toFixed(2);
+          const text = (rounded < 0 ? '−' : '') + Math.abs(rounded).toFixed(2) + '%';
+          if (rounded < 0) hasOffset = true;
+          if (style) return `<td class="${rounded < 0 ? 'up' : ''}">${text}</td>`;
+          const width = Math.min(100, Math.abs(rate)).toFixed(2);
+          return `<td><span class="share ${rounded < 0 ? 'up' : ''}"><span aria-hidden="true" class="track"><i style="width:${width}%"></i></span>${text}</span></td>`;
         }
+        const share = net > 0 ? pct(100 * change / net).replace('-', '−') : '—';
         const unit = k === 'tokens' ? (abs / 1e6).toFixed(1) + 'M' : k === 'weeklyPct' ? abs.toFixed(2) + '&nbsp;pp' : minutes(abs);
         const value = (change < 0 ? '−' : '') + unit;
         const relative = sum('before', 0, k) > 0 ? signedPct(-100 * net / sum('before', 0, k)) : '';
         return i === 0 ? cell(value, relative, tone(-change)) : cell(share, value, change < 0 ? 'up' : '');
       }).join('');
-      const explanation = i === names.length - 1 && agentsOnly
+      const explanation = !areas.length && i === names.length - 1 && agentsOnly
         ? `<small>${analysis.otherWork ? bi(analysis.otherWork) : tx(
           'Other checks and work shared by several changes, counted once.',
           '其他檢查與多項調整重疊的工作，每項只計一次。')}</small>`
         : '';
-      return `<tr><th scope="row">${label}${explanation}</th>${cells}</tr>`;
-    }).join('');
+      return `<tr${style ? ` class="${style}"` : ''}><th scope="row">${label}${explanation}</th>${cells}</tr>`;
+    };
+    const ids = names.map((_, j) => j).slice(1);
+    const lines = (indexes: number[]) => indexes.map(j => row(names[j], [j])).join('');
+    const section = (title: string, indexes: number[]) => row(title, indexes, 'subtotal') + lines(indexes);
+    const rows = agentsOnly
+      ? (areas.length
+        ? section(tx('Work using the changes', '採用調整措施的工作'), ids.slice(0, analysis.activities.length))
+          + section(tx('Remaining checks by area', '其餘檢查依測試項目分類'), ids.slice(analysis.activities.length))
+        : lines(ids)) + row(names[0], [0], 'net')
+      : row(tx('Net savings', '合計節省'), [0]) + lines(ids);
     return `<div id="scope-${index}"${index ? ' hidden' : ''}><table>
       <caption>${name}</caption><thead><tr>
       <th scope="col">${tx('Activity', '測試活動')}</th>${agentsOnly ? '' : `<th scope="col">${tx('Tokens saved', '節省的 token')}</th>`}
-      <th scope="col">${agentsOnly ? tx('Share of AI savings', 'AI 用量節省占比') : tx('Est. weekly savings', '每週預估節省額度')}</th><th scope="col">${agentsOnly ? tx('Share of time saved', '時間節省占比') : tx('Time saved', '節省的時間')}</th>
+      <th scope="col">${agentsOnly ? tx('AI usage saved', 'AI 用量節省幅度') : tx('Est. weekly savings', '每週預估節省額度')}</th><th scope="col">${agentsOnly ? tx('Testing time saved', '測試時間節省幅度') : tx('Time saved', '節省的時間')}</th>
       </tr></thead><tbody>${rows}</tbody></table>${hasOffset ? `<small>${tx(
-        'A negative share means extra work offset some savings, so another share can exceed 100%.',
-        '負值代表額外工作抵銷了部分節省量，因此其他項目的占比可能超過 100%。')}</small>` : ''}</div>`;
+        'Negative values show extra usage or time that reduced the overall savings.',
+        '負值代表增加的用量或時間，會抵銷部分節省量。')}</small>` : ''}</div>`;
   }).join('');
   if (agentsOnly) {
     return `${analysis.breakdownTitle ? findings : ''}<section class="breakdown shares">
@@ -213,8 +236,8 @@ function savings(data: Comparison, methods: string, agentsOnly: boolean) {
       <p>${bi(analysis.basis)}</p>
       <div class="cb-cluster" role="group" aria-labelledby="split-title">${buttons}</div>
       <div aria-live="polite">${panels}</div>
-      <small>${tx('The changes ran together. These shares show where the savings occurred. We cannot isolate the effect of each change.',
-        '各項調整同時實施。占比顯示節省量分布，無法單獨判定各項調整的效果。')}</small>
+      <small>${tx('Percentages use the old format’s total usage or time. The changes ran together, so we cannot isolate what each one caused. Rounding may affect totals.',
+        '各列以舊流程的總用量或總時間為基準。多項措施同時實施，無法單獨判定各項成效。四捨五入可能造成合計差異。')}</small>
       <details><summary>${tx('How the changes worked', '四項調整的做法')}</summary>${methods}</details></section>`;
   }
   return `${findings}

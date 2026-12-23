@@ -1,0 +1,64 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "",
+   "at": "2026-12-22T10:52:38.436Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "21 drafts, all filed 2026-12-23 as DRA262612P0254 to P0274",
+   "at": "2026-12-23T01:37:14.625Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "87 AI Music tickets of the Android pool, no duplicate; dedupe.txt",
+   "at": "2026-12-22T11:01:03.846Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "question-status.json: 24 determined, Q-4 and Q-15 not reached; Q-5, Q-8, Q-17, Q-25 and the sort time (TC-143, TC-144) are for PM",
+   "at": "2026-12-22T11:01:03.993Z"
+  },
+  "coverage": {
+   "state": "done",
+   "note": "81 controls and 31 arrows ran, 13 and 3 blocked; 34 controls n/a",
+   "at": "2026-12-22T11:01:04.140Z"
+  },
+  "recipes": {
+   "state": "done",
+   "note": "written: sign-in-after-clear, pick-three-photos (not played yet); left: 1-4 and 6-11 are open-generator + vocal-form plus the row's own menu position, held by tools/vocal-song.sh and tools/desc-song.sh; 5 is controls-pass; 14 is one text of its rows",
+   "at": "2026-12-22T11:01:04.287Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "built and looked at 600 px wide (headless browser): 21 cards, 15 rows listed below",
+   "at": "2026-12-22T11:01:16.532Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "report.md: time and AI usage tables",
+   "at": "2026-12-22T11:01:58.534Z"
+  },
+  "storage": {
+   "state": "done",
+   "note": "logs: 0 MB to clear; dedupe: up to 46 MB of identical files cloned",
+   "at": "2026-12-22T11:02:17.936Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "KP-311 to KP-314 and KF-001 to KF-011 new; KP-086, 087, 096, 097, 133 corrected for 17.1.0; 13 entries added to or stamped; no open inbox item of this feature; check OK",
+   "at": "2026-12-22T11:04:56.973Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "pdr android To do summary saved 2026-12-22 19:06: 2 versions, 13 steps, 9 AT steps; the save check passed",
+   "at": "2026-12-22T11:06:38.470Z"
+  },
+  "hub": {
+   "state": "done",
+   "note": "sent 30 files (6 MB) to the hub",
+   "at": "2026-12-22T11:07:00.817Z"
+  }
+ }
+}

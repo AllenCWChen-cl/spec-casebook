@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-081-1.mp3
+length 50.4 s
+language fr 1.00, en 0.00, es 0.00
+transcribed as fr; no_speech 0.00
+lyrics On roule vers le sud, les vitres baissées Les rires s'envolent, on est tout pressé Le ciel est immense, que cette vie nouvelle C'est l'été, le voyage, nos cœurs au grand jour Une amitié folle, un éternel amour L'été sera beau, on va en profiter L'horizon doré Ensemble on court vers l'horizon doré L'été sera beau, on va en profiter L'horizon doré On va en profiter On va en profiter
+pitch median 280 Hz, 25-75 % 110-369 Hz, 6 % voiced

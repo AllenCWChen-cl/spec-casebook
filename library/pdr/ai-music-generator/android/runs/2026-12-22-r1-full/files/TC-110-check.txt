@@ -1,0 +1,5 @@
+length 29.2 s
+language en 0.93, ru 0.01, ko 0.01
+transcribed as en; no_speech 0.00
+lyrics The windows are down and the radio's high Chasing the blue in the midsummer sky Look at the shoreline, it's coming in view Oh, catching the shoreline, it's come feels brand new Summer vacation with a whole happy crew The sun is descending, the fire is proof Summer vacation with a whole happy crew
+pitch median 220 Hz, 25-75 % 139-278 Hz, 19 % voiced

@@ -1,0 +1,2 @@
+in words      median 313 Hz, 25-75 % 234-419, <165 6 %, >200 88 %, 548 frames
+between words median 371 Hz, 25-75 % 247-416, <165 10 %, >200 83 %, 257 frames

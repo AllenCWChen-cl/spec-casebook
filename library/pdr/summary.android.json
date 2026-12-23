@@ -1,21 +1,21 @@
 {
   "product": "pdr",
   "platform": "android",
-  "written_at": "2026-12-22T06:34:44.441Z",
+  "written_at": "2026-12-23T03:59:40.802Z",
   "by": "Claude",
-  "fingerprint": "6f081be9bbfc6bf8",
+  "fingerprint": "a48f14528b758b43",
   "facts": {
     "product": "pdr",
     "product_name": "PowerDirector",
     "platform": "android",
-    "today": "2026-12-22",
+    "today": "2026-12-23",
     "versions": [
       {
         "version": "17.0.5",
         "gm": "2026-12-30",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 8,
+        "days_to_gm": 7,
         "uncovered_items": [
           "Switch data integration from Mixpanel to UMA",
           "Mariana Project: Lower Media Picker memory use when switching tabs",
@@ -29,7 +29,7 @@
         "gm": "2027-01-13",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 22,
+        "days_to_gm": 21,
         "uncovered_items": [
           "Support foldable UI (EX: Samsung Fold) - Internal develop",
           "(Mini Drama) Update engine to Terra/Luna",
@@ -52,25 +52,25 @@
             "feature": "pdr/ai-music-generator",
             "title": "AI Music Generator (Lyria 3)",
             "cases": 216,
-            "ran": 74,
-            "pass": 47,
-            "fail": 15,
-            "blocked": 12,
-            "not_run": 142,
+            "ran": 208,
+            "pass": 151,
+            "fail": 41,
+            "blocked": 16,
+            "not_run": 8,
             "last_run": "2026-12-22",
             "tested_on": "17.1.0",
-            "running": true,
+            "running": false,
             "drafts": 0,
-            "questions_open": 26,
+            "questions_open": 1,
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
-              "filed": 0,
-              "open": 0
+              "filed": 16,
+              "open": 16
             },
             "design_bugs": {
-              "filed": 0,
-              "open": 0
+              "filed": 5,
+              "open": 5
             },
             "mui_bugs": {
               "filed": 0,
@@ -127,7 +127,7 @@
             "left_out": 5,
             "not_ready": 4
           },
-          "agentic_fail": 44,
+          "agentic_fail": 47,
           "failures": [
             {
               "test": "Test_aigc_watermark_on_my_artwork_results_from_launcher_ai_magic::test_010",
@@ -489,8 +489,8 @@
       {
         "version": "17.0.5",
         "status": {
-          "en": "17.0.5 has four roadmap items and no test table yet, so nothing has been tested for it: the switch of usage data from Mixpanel to UMA, and three Mariana Project fixes (Media Picker memory when switching tabs, safe GIF decoding in the engine, and timeline thumbnails while scrolling and zooming). Separately, the third AIGC Watermark regression run on the 17.0.0 build of 12-16 finished on 12-22: 255 passed, 48 failed and 30 blocked, nearly the same as the run before. Most failures are open PM questions already filed (no AI label in the editor preview, the export manifest, where Video Edit by Chat sits); most blocks are the music watermark dialog that never opens (a known bug RD will not fix), test data the phone lacks (no Instagram, AI models not offered on this build) and AI Storytelling, which failed every time and has not refunded its credits (already filed). Nine bug drafts wait for rev",
-          "zh": "17.0.5 有四個路線圖項目，還沒有任何測試表格，所以尚未測試：使用數據從 Mixpanel 改到 UMA，以及三項 Mariana Project 修正（切換分頁時 Media Picker 的記憶體用量、引擎安全解碼 GIF、捲動與縮放時間軸時的縮圖）。另外，AIGC Watermark 在 12-16 的 17.0.0 build 上的第三次回歸測試已於 12-22 完成：255 通過、48 失敗、30 受阻，與前一次幾乎相同。失敗多半是已提交給 PM 的待決問題（編輯器預覽沒有 AI 標示、輸出檔的內容憑證、Video Edit by Chat 的位置）；受阻多半是音樂的浮水印對話框一直不會出現（RD 已決定不修的已知 bug）、手機缺少測試條件（沒有安裝 Instagram、這個 build 沒有提供部分 AI 模型），以及 AI Storytelling 每次都生成失敗且點數沒有退回（已有 eBug）。共有九張 eBug 草稿等待審閱，其中兩張是新的。"
+          "en": "17.0.5 has four roadmap items and no test table, so nothing has been tested for it: the switch of usage data from Mixpanel to UMA, and three Mariana Project fixes (Media Picker memory, GIF decoding, timeline thumbnails). Separately, the AIGC Watermark regression run on the 17.0.0 build finished on 12-22: 251 passed, 52 failed and 30 blocked. Most failures are questions already filed for PM. Most blocks come from the music watermark dialog that never opens (a known bug proposed as Won't Fix), missing test conditions, and AI Storytelling, which failed every time. Its design check was extended on 12-23 to the whole Menu, in light and dark and for free and paid users: six screens show 24 distinct differences from the Design, plus some questions on what is intended. Twelve bug drafts and these design findings wait for review; none is filed.",
+          "zh": "17.0.5 有四個路線圖項目，還沒有任何測試表格，所以尚未測試：使用數據從 Mixpanel 改到 UMA，以及三項 Mariana Project 修正（切換分頁時 Media Picker 的記憶體用量、引擎安全解碼 GIF、捲動與縮放時間軸時的縮圖）。另外，AIGC Watermark 在 17.0.0 build 上的回歸測試已於 12-22 完成：251 通過、52 失敗、30 受阻。失敗多半是已提交給 PM 的問題（編輯器預覽沒有 AI 標示、輸出檔的內容憑證、部分工具的位置）；受阻多半是音樂的浮水印對話框一直不會出現（已知 bug，已提議不修）、測試條件不具備，以及 AI Storytelling 每次都生成失敗。同一個 build 上的設計檢查在 12-23 擴大到整個選單，涵蓋淺色與深色、免費與付費用戶：六個畫面共找到 24 種與 Design 的差異，另有一些設計意圖不明的問題。目前有十二張 eBug 草稿與這些設計檢查結果等待審閱，都還沒有提交。"
         },
         "next": [
           {
@@ -523,12 +523,12 @@
           },
           {
             "do": {
-              "en": "Review the nine AIGC Watermark bug drafts from the 17.0.0 regression runs and file the ones that hold",
-              "zh": "審閱 AIGC Watermark 在 17.0.0 回歸測試產生的九張 eBug 草稿，並提交確認成立的項目"
+              "en": "Review the twelve AIGC Watermark bug drafts, starting with the clip that also lands in other saved projects, and file the ones that hold",
+              "zh": "審閱 AIGC Watermark 的十二張 eBug 草稿，先看「片段同時加進其他已儲存專案」這一張，並提交確認成立的項目"
             },
             "why": {
-              "en": "Two are new: in Reel Creator, tapping a Cinematic template's cover switches to another template and drops the picked photo; and after a song made from the editor, the app opens My AI Music by itself and Back leads to an empty generator page. The others were seen before. All are minor (S3 or S4), so they do not hold the GM.",
-              "zh": "新的兩張：在 Reel Creator 點 Cinematic 範本的封面，會換成另一個範本並丟掉已選的相片；從編輯器產生歌曲後，App 會自行開啟 My AI Music，按返回後出現空白的生成頁面。其他幾張先前就出現過。全部屬輕微等級（S3 或 S4），不會擋 GM。"
+              "en": "That one is the most serious (S2): a project left through a notification keeps receiving clips added to another project, so saved work changes unnoticed. RD cannot start until it is filed. It was found on 17.0.0, so it is not counted as blocking this GM; the other eleven are S3 or S4.",
+              "zh": "這一張最嚴重（S2）：從通知離開的專案，之後仍會收到加入其他專案的片段，使用者的存檔會在不知情下被改動。提交後 RD 才能開始處理。它是在 17.0.0 發現的，所以不列為擋這次 GM 的項目；其餘十一張是 S3 或 S4。"
             },
             "who": "QA",
             "owner": "Ethan",
@@ -536,62 +536,93 @@
             "when": "now",
             "feature": "pdr/aigc-watermark",
             "link": "results"
+          },
+          {
+            "do": {
+              "en": "Decide which of the 24 design differences found on the AIGC Watermark and Menu screens are bugs, and tick those that need an eBug",
+              "zh": "判定 AIGC Watermark 與選單畫面上找到的 24 種設計差異哪些算 bug，並勾選要開 eBug 的項目"
+            },
+            "why": {
+              "en": "eBug drafts are written only after each finding, including the open questions, is marked Bug, OK or N/A. The most visible one is the sign-in row, whose name differs from the Design; the rest are small spacing, size and colour differences. They were found on 17.0.0, so they do not block this GM.",
+              "zh": "每一項（包括待釐清的問題）都要先標為 Bug、OK 或 N/A，才會開始寫 eBug 草稿。最明顯的是登入那一列的名稱與 Design 不同，其餘多是間距、大小與顏色的小差異。這些是在 17.0.0 發現的，不會擋這次 GM。"
+            },
+            "who": "QA",
+            "owner": "Ethan",
+            "gm": false,
+            "when": "now",
+            "feature": "pdr/aigc-watermark",
+            "link": "design"
           }
         ]
       },
       {
         "version": "17.1.0",
         "status": {
-          "en": "GM is on 01-13. AI Music Generator (Lyria 3) has an approved table of 216 cases, and its first run started on 12-22 and is not finished. So far most failures are about leaving the page: the phone's Back button, or the page's own back arrow, opens an empty video editor and drops what was typed. The demo page also never appears, and the shortest song is 30 seconds instead of the 10 the spec asks for. 26 questions are open with PM, so some of the failures may turn out to be intended. The 15 other roadmap items have no table.",
-          "zh": "GM 在 01-13。AI Music Generator (Lyria 3) 的 216 個案例已核准，第一次執行從 12-22 開始，尚未完成。目前的失敗多半與離開頁面有關：按手機的返回鍵或頁面上的返回箭頭，會開啟空白的影片編輯器，已輸入的內容也會消失。另外，示範頁一直沒有出現，最短的歌曲是 30 秒，而不是 spec 要求的 10 秒。還有 26 個問題待 PM 回覆，所以部分失敗可能其實是預期行為。其餘 15 個路線圖項目都沒有測試表格。"
+          "en": "GM is on 01-13. The first full run of AI Music Generator (Lyria 3) finished on 12-22: of 216 cases, 151 passed, 41 failed, 16 are blocked and 8 wait for a person to listen to the songs. 32 failures are defects and 9 are open questions on what is intended. The largest causes are the demo page, which never opens and blocks seven more cases, and the phone's Back button, which closes the whole page when a menu or dialog is open. All 21 bugs found, seventeen of them S2, were filed on 12-23 and wait for RD; none is fixed yet. Five blocked cases lack test material, such as content the check refuses. The 27 MUI cases have not run. The 15 other roadmap items have no table.",
+          "zh": "GM 在 01-13。AI Music Generator (Lyria 3) 的第一次完整執行已於 12-22 完成：216 個案例中 151 個通過、41 個失敗、16 個受阻，另有 8 個要由人聽過歌曲才能判定。失敗中 32 個是缺陷，9 個是規格未明的問題。最主要的原因是示範頁一直不會開啟（另外擋住七個案例），以及選單或對話框開啟時，按手機的返回鍵會關掉整個頁面。找到的 21 個 bug（其中十七個是 S2）已在 12-23 全部提交，正等待 RD 處理，目前都還沒有修正。受阻案例中有五個缺少測試素材，例如會被內容審查拒絕的內容。27 個 MUI 案例尚未執行。其餘 15 個路線圖項目都沒有測試表格。"
         },
         "next": [
           {
             "do": {
-              "en": "Finish the first run of AI Music Generator",
-              "zh": "完成 AI Music Generator 的第一次執行"
+              "en": "Fix the seventeen S2 bugs of AI Music Generator, starting with the demo page that never opens",
+              "zh": "修正 AI Music Generator 的十七個 S2 bug，先處理一直不會開啟的示範頁"
             },
             "why": {
-              "en": "The run started on 12-22 and most of its cases still have no result. RD needs time to fix what it finds before the GM on 01-13.",
-              "zh": "這次執行從 12-22 開始，多數案例還沒有結果；RD 需要時間在 01-13 GM 前修正找到的問題。"
+              "en": "They were filed on 12-23. Others include Back closing the whole page, credits not returned after a lost connection, and a missing 「Report」. The missing demo page also keeps seven cases from being tested before the GM.",
+              "zh": "這些 bug 已在 12-23 提交，其他還包括返回鍵關掉整個頁面、斷網後點數未退回，以及缺少「Report」。示範頁打不開，也讓七個案例在 GM 前無法測試。"
             },
-            "who": "Agent",
-            "owner": "Ethan Hsu",
+            "who": "RD",
+            "owner": "RD",
             "gm": true,
             "when": "now",
             "feature": "pdr/ai-music-generator",
-            "link": "progress"
+            "link": "results"
           },
           {
             "do": {
-              "en": "Answer the 26 open questions on AI Music Generator",
-              "zh": "回覆 AI Music Generator 的 26 個待答問題"
+              "en": "Send PM the nine open points on how AI Music Generator should behave",
+              "zh": "把 AI Music Generator 九個行為未明的問題送交 PM"
             },
             "why": {
-              "en": "They decide which failures are bugs, for example the shortest song length and the list of vocal languages. Later answers mean running those cases again before the GM.",
-              "zh": "這些答案決定哪些失敗算 bug，例如最短的歌曲長度與演唱語言清單。越晚回覆，就越可能要在 GM 前重跑這些案例。"
-            },
-            "who": "PM",
-            "owner": "William Hsu",
-            "gm": true,
-            "when": "now",
-            "feature": "pdr/ai-music-generator",
-            "link": "cases"
-          },
-          {
-            "do": {
-              "en": "Review the failures of the AI Music Generator run and file the ones that are bugs",
-              "zh": "審閱 AI Music Generator 執行中的失敗項目，並將確認是 bug 的開成 eBug"
-            },
-            "why": {
-              "en": "None is filed yet, so RD cannot start on them. The worst is that going back opens an empty video editor and loses what the user typed.",
-              "zh": "目前都還沒有開 eBug，RD 無法開始處理。最嚴重的是返回時會開啟空白的影片編輯器，使用者輸入的內容也會遺失。"
+              "en": "PM has not received them yet. Examples: whether the app should say when a song is ready, what to show offline, and which date 「Newest」 sorts by.",
+              "zh": "這些問題尚未送給 PM，例如：歌曲完成時是否要通知、離線時該顯示什麼，以及「Newest」依哪個時間排序。"
             },
             "who": "QA",
             "owner": "Ethan Hsu",
             "gm": true,
-            "when": "plan",
-            "by": "2026-12-25",
+            "when": "now",
+            "feature": "pdr/ai-music-generator",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Listen to the songs of the eight undecided AI Music Generator cases, with a Hindi and a Malay speaker for four of them",
+              "zh": "聆聽 AI Music Generator 八個未判定案例的歌曲，其中四個請懂印地語與馬來語的人協助"
+            },
+            "why": {
+              "en": "Only a person can judge them: four on whether the music fits the request, two on Hindi and two on Malay singing. Until then these cases have no result for the GM.",
+              "zh": "這些只能由人判斷：四個確認音樂是否符合要求，兩個確認是否以印地語演唱，兩個確認馬來語。在此之前，這些案例在 GM 前都沒有結果。"
+            },
+            "who": "QA",
+            "owner": "Ethan Hsu",
+            "gm": true,
+            "when": "now",
+            "feature": "pdr/ai-music-generator",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Get the missing test material for five blocked AI Music Generator cases",
+              "zh": "取得 AI Music Generator 五個受阻案例所缺的測試素材"
+            },
+            "why": {
+              "en": "Three need text or an image the content check refuses, which has to come from RD; one needs a picture of a copyrighted character, and one an account with few credits. These cases cannot run before the GM without them.",
+              "zh": "三個需要會被內容審查拒絕的文字或圖片，須由 RD 提供；一個需要受版權保護角色的圖片；一個需要點數不足的帳號。少了這些，案例在 GM 前無法執行。"
+            },
+            "who": "QA",
+            "owner": "Ethan Hsu",
+            "gm": true,
+            "when": "now",
             "feature": "pdr/ai-music-generator",
             "link": "results"
           },
@@ -611,12 +642,29 @@
           },
           {
             "do": {
+              "en": "Answer the nine open points on AI Music Generator",
+              "zh": "回覆 AI Music Generator 的九個待確認問題"
+            },
+            "why": {
+              "en": "Waits for QA to send them. The answers decide which of the nine unclear failures are bugs; late answers leave RD little time to fix them before the GM.",
+              "zh": "需等 QA 送出問題。答案會決定九個未明的失敗中哪些算 bug；太晚回覆，RD 在 GM 前就沒有多少時間修正。"
+            },
+            "who": "PM",
+            "owner": "William Hsu",
+            "gm": true,
+            "when": "plan",
+            "by": "2026-12-30",
+            "feature": "pdr/ai-music-generator",
+            "link": "results"
+          },
+          {
+            "do": {
               "en": "Run the MUI test on AI Music Generator",
               "zh": "對 AI Music Generator 執行 MUI 測試"
             },
             "why": {
-              "en": "The team requires it before the GM. It follows the first run, and translation fixes need time.",
-              "zh": "團隊要求在 GM 前完成。它接在第一次執行之後，而翻譯修正也需要時間。"
+              "en": "The team requires it before the GM and its 27 cases have not run. It starts when Ethan Hsu asks for it; translation fixes need time after it.",
+              "zh": "團隊要求在 GM 前完成，27 個案例都還沒有執行。由 Ethan Hsu 決定何時開始；之後的翻譯修正也需要時間。"
             },
             "who": "Agent",
             "owner": "Ethan Hsu",
@@ -625,6 +673,39 @@
             "by": "2027-01-06",
             "feature": "pdr/ai-music-generator",
             "link": "cases"
+          },
+          {
+            "do": {
+              "en": "Verify RD's fixes for the 21 AI Music Generator bugs on a new build, S2 first, and run the cases the missing demo page blocked",
+              "zh": "在新 build 上驗證 RD 對 AI Music Generator 21 個 bug 的修正，先驗 S2，並執行因示範頁無法開啟而受阻的案例"
+            },
+            "why": {
+              "en": "Waits for RD's fixes. Seven cases about the demo page have never been tested, and no S2 bug should reach the GM without a verified fix.",
+              "zh": "需等 RD 修正。七個與示範頁有關的案例從未測過，S2 bug 也應在 GM 前確認修正有效。"
+            },
+            "who": "Agent",
+            "owner": "Ethan Hsu",
+            "gm": true,
+            "when": "plan",
+            "by": "2027-01-08",
+            "feature": "pdr/ai-music-generator",
+            "link": "results"
+          },
+          {
+            "do": {
+              "en": "Run the four blocked AI Storytelling cases of AIGC Watermark again on the 17.1.0 build",
+              "zh": "在 17.1.0 build 上重跑 AIGC Watermark 中四個受阻的 AI Storytelling 案例"
+            },
+            "why": {
+              "en": "On 17.0.0 every story failed to generate, so its watermark was never checked. The fix is in the 17.1.0 build of 12-21 (DRA262612P0225).",
+              "zh": "在 17.0.0 上每個故事都生成失敗，所以浮水印從未檢查過。修正已包含在 12-21 的 17.1.0 build（DRA262612P0225）。"
+            },
+            "who": "Agent",
+            "owner": "Ethan",
+            "gm": false,
+            "when": "now",
+            "feature": "pdr/aigc-watermark",
+            "link": "results"
           }
         ]
       }

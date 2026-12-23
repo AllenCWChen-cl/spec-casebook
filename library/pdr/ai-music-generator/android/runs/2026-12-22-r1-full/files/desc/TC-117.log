@@ -1,0 +1,15 @@
+TC-117 form: Female / English / 00:30 / 1 / 5; pill 24116
+TC-117: generation took 46 s; no other row worked on meanwhile
+pressed 16:53:46; totalRemain 24116 -> 24111
+tv_my_music_song_duration 00:46
+tv_my_music_playing_time 00:04
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A purely instrumental pop tune about a summer trip, no voice, no singing, no.mp3: 1 file pulled, 0 skipped. 29.1 MB/s (1103658 bytes in 0.036s)
+TC-117-1 <- 1. A purely instrumental pop tune about a summer trip, no voice, no singing, no.mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=45.662000 mean_volume: -14.3 dB
+length 45.7 s
+language ru 0.69, en 0.08, zh 0.03
+transcribed as ru; no_speech 0.00
+lyrics Музыка Субтитры создавал DimaTorzok
+pitch median 156 Hz, 25-75 % 99-391 Hz, 10 % voiced
+in words      median 232 Hz, 25-75 % 186-330, <165 0 %, >200 64 %, 33 frames
+between words median 395 Hz, 25-75 % 330-495, <165 10 %, >200 88 %, 500 frames

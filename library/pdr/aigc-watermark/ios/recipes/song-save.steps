@@ -1,0 +1,17 @@
+# song-save.steps — R5-m TC-310, TC-316, TC-322: on My AI Music, newest song at the top and not playing: ⋮ › Share › Save to Files ›
+# On My iPhone › Save (360,118: drawn there, KP-281). $1 = screenshot prefix (m-310), $2 = y of the song's ⋮ (298).
+tap 393 $2 --on more
+waitfor aIMusicHistorySheetRowView.UIButton.row --timeout 10
+wait 1
+shot $1-more
+tap 80 690 --on Row
+waitfor Save to Files --timeout 20
+wait 2
+shot $1-share
+tap 258 380 --on activityImageView
+wait 6
+shot $1-files
+tap 360 118
+wait 4
+shot $1-saved
+expect My AI Music

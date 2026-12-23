@@ -1,0 +1,43 @@
+
+2 of 4 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+
+[AIGC-Watermark-R5-01] PDR-I 16.9.0 - [AIAgent] Text to Speech: The button shows 1 credit but 2 are charged on the first opening
+      feature='Text to Speech'  terms=['Text to Speech']  searched 200 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R5-02] PDR-I 16.9.0 - [AIAgent] AI Anime Video: Closing the task list leaves the tool instead of returning to the style page
+      feature='AI Anime Video'  terms=['AI Anime Video', 'Anime Video']  searched 320 candidate(s)
+    ! 33%  closed    DRI251682-0026  PDR-I 14.8.3 - AI Anime Video: Show Recent Task on select style page
+              shares phrase "style page"
+              why Close: old ASP ticket, no comment API — `bug DRI251682-0026 --log`
+    ! 33%  closed    DRI241626-0056  PDR-I 14.3.0 - Shortcut(AI Anime Video): When returning from to the "Select Style" page,
+              shares phrase "style page"
+              why Close: old ASP ticket, no comment API — `bug DRI241626-0056 --log`
+    ! 22%  closed    DRI241592-0031  PDR-I 14.0.0 - [UX]Shortcut(AI Anime Video): No any remind message and show blank style 
+              shares phrase "style page"
+              why Close: old ASP ticket, no comment API — `bug DRI241592-0031 --log`
+    ! 22%  closed    DRI231560-0003  PDR-I 13.1.0 - Shortcut(AI Anime Video): The size of demo video in select style page is 
+              shares phrase "style page"
+              why Close: old ASP ticket, no comment API — `bug DRI231560-0003 --log`
+      44%  closed    DRI261882-0052  PDR-I 16.7.5 - [AIFound][UX] AI Anime Video: Returning from the credits page leaves the 
+              why Close: old ASP ticket, no comment API — `bug DRI261882-0052 --log`
+
+[AIGC-Watermark-R5-03] PDR-I 16.9.0 - [AIAgent] AI Sketch: The None button is disabled after closing the info page while a style is applied
+      feature='AI Sketch'  terms=['AI Sketch', 'Sketch']  searched 78 candidate(s)
+      no likely duplicate
+
+[AIGC-Watermark-R5-04] PDR-I 16.9.0 - [AIAgent] AI Music Generator: Tapping tag 「House」 cuts it out of 「Tech House」 in the description
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 186 candidate(s)
+    ! 29%  OPEN      DRI261879-0004  PDR-I 16.7.0 - [MUI] AI Music Generator: The "Tech_House" and the "West Coast" are not l
+              shares label "tech house"
+    ! 29%  closed    DRI261875-0032  PDR-I 16.7.0 - [AT Found][MUI] AI Music Generator: 2 new Genre tags, "AIMusic_Tech House
+              shares phrase "tech house"
+              why Close: old ASP ticket, no comment API — `bug DRI261875-0032 --log`
+
+== Open in the pool on 16.9.0: 6 ticket(s) of 783 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRI261893-0143  NewCreated   PM   189309  PDR-I 16.9.0 - [AIFound][NOR] Text to Speech: Selected language tab "Engelsk (storbritannia)" is truncated
+      DRI261893-0144  NewCreated   PM   189309  PDR-I 16.9.0 - [AIFound][SVE] Text to Speech: Selected language tab "Engelska (storbritannien)" is truncated
+      DRI261893-0147  BugNeedRevie PM   189309  PDR-I 16.9.0 - [AIFound][NOR] Text to Speech: Selected language tab "Engelsk (storbritannia)" is truncated
+      DRI261893-0148  BugNeedRevie PM   189309  PDR-I 16.9.0 - [AIFound][SVE] Text to Speech: Selected language tab "Engelska (storbritannie…" is truncated
+      DRI261894P0021  QA Propose P PM   189463  PDR-I 16.9.0 - [AIFound] AI Mini Drama: credit details list drama charges as Text to Image / Text to Speech
+      DRI261901P0005  Assigned     RD   190163  PDR-I 16.9.0 - [AIFound] AI Music Generator: One of two songs fails in every 2-song batch and the error blames a photo

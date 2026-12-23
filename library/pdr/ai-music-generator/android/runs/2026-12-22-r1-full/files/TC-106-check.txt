@@ -1,0 +1,5 @@
+length 30.0 s
+language zh 1.00, en 0.00, ja 0.00
+transcribed as zh; no_speech 0.00
+lyrics 藍色的天 我們的臉海風吹過 青春的街奔向大海 奔向夢想和朋友們 一起歌唱這歌閃閃發亮 閃閃發亮海邊的約定 永遠不忘字幕志愿者 杨茜茜
+pitch median 218 Hz, 25-75 % 113-331 Hz, 32 % voiced

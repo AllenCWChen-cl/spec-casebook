@@ -42,7 +42,7 @@ Check project lists after AI results and empty projects.
 
 ## KP-075 The full-screen hint covers the first Play of each project
 - kind: quirk · platform: android · use: run · tags: editor, preview, hint
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-26; AIGC Watermark Android run 2026-11-23-r2-changed TC-060; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-088; AIGC Watermark Android run 2026-12-18-r7-full O-8 · verified: 17.0.0 build 2612161 (2026-12-19)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-26; AIGC Watermark Android run 2026-11-23-r2-changed TC-060; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-088; AIGC Watermark Android run 2026-12-18-r7-full O-8; AIGC Watermark Android run 2026-12-22-r9-full TC-017, TC-020, TC-023, TC-026; AI Music Generator Android run 2026-12-22-r1-full TC-135 · verified: 17.1.0 build 2612211 (2026-12-22)
 
 Every time a project opens, its first Play shows 「Double tap on preview to watch your video at full screen.」 while
 playback runs behind it. Close it with X (「Don't show again」 left unticked), seek to 0:00 and play again before
@@ -64,7 +64,7 @@ in the preview and the export; likely EXIF orientation. Use portrait photos with
 
 ## KP-112 AI tools started from the editor leave the timeline alone
 - kind: fact · platform: android · use: analysis, run · tags: editor, entry-point, timeline, ai-task
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-12 (inbox I-007, I-011, I-014); Recent Task Model Info Android run 2026-11-26-r1-full O-13 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-047, I-048, I-049, I-050); Reel Creator Opus Android run 2026-12-04-r1-full TC-090 – TC-097; Reel Creator Opus Android run 2026-12-09-r2-full TC-090, TC-092, TC-095, TC-098; Reel Creator Opus Android run 2026-12-10-r3-full TC-090 – TC-098; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-086 – TC-094; Reel Creator AI Transition Android run 2026-12-14-r3-full O-9, TC-088 – TC-094; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-088, TC-091, TC-094; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-086 – TC-094; Reel Creator Opus Android run 2026-12-16-r4-full TC-090 – TC-098 (Reel Creator); Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612151 (2026-12-16)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-12 (inbox I-007, I-011, I-014); Recent Task Model Info Android run 2026-11-26-r1-full O-13 (inbox I-029); AIGC Watermark Android run 2026-12-01-r5-full (inbox I-047, I-048, I-049, I-050); Reel Creator Opus Android run 2026-12-04-r1-full TC-090 – TC-097; Reel Creator Opus Android run 2026-12-09-r2-full TC-090, TC-092, TC-095, TC-098; Reel Creator Opus Android run 2026-12-10-r3-full TC-090 – TC-098; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-086 – TC-094; Reel Creator AI Transition Android run 2026-12-14-r3-full O-9, TC-088 – TC-094; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-088, TC-091, TC-094; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-086 – TC-094; Reel Creator Opus Android run 2026-12-16-r4-full TC-090 – TC-098 (Reel Creator); Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-22-r9-full TC-166 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 From the editor, Generate in AI Anime Video, Talking Avatar, AI Art, Text to Image, Cinematic Reel Creator or Video
 Edit by Chat goes to the tool's task list or result; results land there and in My Artwork, and Back returns to the
@@ -75,7 +75,7 @@ Editor ⋯ › My Artwork › a result, then system Back ×3, lands on the Launc
 
 ## KP-113 AI Style Transfer on 2611251
 - kind: fact · platform: android · use: analysis, run · tags: editor, style-transfer, ai-cartoon, ai-sketch, tier, credits
-- source: AIGC Watermark Android run 2026-11-26-e1-entries O-11, O-14 (inbox I-015, I-020); AIGC Watermark Android run 2026-12-01-r5-full O-17, O-26 (inbox I-050) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries O-11, O-14 (inbox I-015, I-020); AIGC Watermark Android run 2026-12-01-r5-full O-17, O-26 (inbox I-050); AIGC Watermark Android run 2026-12-22-r9-full O-43, TC-328 – TC-336 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 Photo / PIP Photo › Portrait › 「AI Style Transfer」 is back (2611193 had none): tabs Favorites | AI Anime (Custom =
 description box) / AI Cartoon / AI Sketch ⓘ / Tempo Effects, opening on AI Anime. No price, no charge (Pro); a result
@@ -83,6 +83,8 @@ replaces the photo in place and Undo restores it. Launcher › AI Magic › AI C
 Add Media, then a new project 「AI Cartoon <MM-DD>」 (「…(1)」 next) opens on that panel; results are not in My Artwork.
 On Free one Pro style previewed with 「Pro Only / Upgrade Now」, then even free styles opened 「Upgrade to Pro」. On 2611301 (Photo › Portrait again): 9 cartoon styles (Elf, Police, Princess, Prince, Cowboy, School, Maid, Athlete,
 Warrior), 11 sketch styles, free on Pro; sketch 「Colorful」 once raised 「Regeneration needed」 (terms of service).
+On 2612161 PIP Photo › Portrait shows those 5 tabs, while a main-track Photo shows 8 (also Trending, Body Effect,
+Background); whether they should match is an open PM question. Tempo Effects applies an effect by itself: KP-308.
 
 ## KP-166 The title room's Template tab can hang on its spinner
 - kind: quirk · platform: android · use: run · tags: editor, title, template, loading
@@ -93,7 +95,7 @@ and back to 「Template」 loads it. Retry that way before recording a hang.
 
 ## KP-167 Where editor AI tools keep their assets
 - kind: howto · platform: android · use: run, ebug · tags: editor, assets, files, adb
-- source: AIGC Watermark Android run 2026-12-01-r5-full O-16 (inbox I-046) · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: AIGC Watermark Android run 2026-12-01-r5-full O-16 (inbox I-046); AIGC Watermark Android run 2026-12-22-r9-full TC-123, TC-126, TC-127 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 Under /sdcard/Android/data/<pkg>/files/ (adb pull, no root): AI Anime Video `AIVideoAnime/Cache/<style> - <date> - N -
 <ms>.mp4` (the timeline clip's name), AI Cartoon / AI Sketch `AICartoon|AISketch/Cache/<style> - 1 - <ms>.jpg`, AI Text
@@ -102,7 +104,7 @@ to Speech `TextToSpeechCloud/Cache/1_<ms>.mp3`, AI Voice Changer `AIAudioTools/<
 
 ## KP-171 Editor promotion entries do not take the selected clip
 - kind: decision · platform: android · use: analysis, run, ebug · tags: entry-point, editor, video-edit-by-chat, cinematic-reel
-- source: eCL DRA262611P0342 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-047, I-048); Reel Creator Opus Android run 2026-12-04-r1-full TC-093, TC-096 (Reel Creator); Reel Creator Opus Android run 2026-12-09-r2-full TC-093, TC-096; Reel Creator Opus Android run 2026-12-10-r3-full TC-093, TC-096; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-089 – TC-094, Reel Creator AI Transition Android run 2026-12-14-r4-full TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-089, TC-092; Reel Creator Opus Android run 2026-12-15-r4-full · verified: 17.0.0 build 2612101 (2026-12-16)
+- source: eCL DRA262611P0342 Cancelled (read 2026-12-02); AIGC Watermark Android run 2026-12-01-r5-full O-21 (inbox I-047, I-048); Reel Creator Opus Android run 2026-12-04-r1-full TC-093, TC-096 (Reel Creator); Reel Creator Opus Android run 2026-12-09-r2-full TC-093, TC-096; Reel Creator Opus Android run 2026-12-10-r3-full TC-093, TC-096; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-089 – TC-094, Reel Creator AI Transition Android run 2026-12-14-r4-full TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-089, TC-092; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-089, TC-092; Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-22-r9-full TC-166, TC-173 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 The clip-toolbar entries of Video Edit by Chat and Cinematic Reel Creator are promotion entry points only: they open the
 tool as from the Launcher and leave the selected clip and timeline alone. Expected, not a bug.
@@ -116,7 +118,7 @@ empty untitled editor, so stray empty projects pile up; the real project stays o
 
 ## KP-198 `pm clear` deletes the editor's projects
 - kind: fact · platform: android · use: run · tags: editor, projects, reset, fixtures
-- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-e TC-090 (inbox I-145); Reel Creator AI Transition Android run 2026-12-11-r2-full R2-a resets, TC-086 · verified: 17.0.0 build 2612101 (2026-12-11)
+- source: Reel Creator Opus Android run 2026-12-09-r2-full R2-e TC-090 (inbox I-145); Reel Creator AI Transition Android run 2026-12-11-r2-full R2-a resets, TC-086; AI Music Generator Android run 2026-12-22-r1-full R1-a, R1-k clears · verified: 17.1.0 build 2612211 (2026-12-22)
 
 Projects live in the app's data: 「Project 12-04」 made in R1 was gone after R2's `pm clear` resets. A row that needs a
 project after a reset makes a new one; the app names it 「Project <MM-DD>」, so several can share a name (Reel Creator's
@@ -124,7 +126,7 @@ Full Edit adds more, KF-022).
 
 ## KP-217 AI Style Transfer and AI Voice Changer in the iOS editor
 - kind: fact · platform: ios · use: analysis · tags: style-transfer, voice-changer, editor, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-27, O-29, O-30, O-35 (inbox I-094, I-139, I-142, I-149); AIGC Watermark iOS recheck 2026-12-10 (runs/2026-12-10-recheck; inbox I-165, I-168; filed DRI261900P0006); AIGC Watermark iOS run 2026-12-17-r3-full O-18, O-19, TC-258 – TC-305 (inbox I-344, I-349) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-27, O-29, O-30, O-35 (inbox I-094, I-139, I-142, I-149); AIGC Watermark iOS recheck 2026-12-10 (runs/2026-12-10-recheck; inbox I-165, I-168; filed DRI261900P0006); AIGC Watermark iOS run 2026-12-17-r3-full O-18, O-19, TC-258 – TC-305 (inbox I-344, I-349); AIGC Watermark iOS run 2026-12-21-r5-full O-24, TC-259, TC-285, TC-299, TC-300 · verified: 16.9.0 build 190163 (2026-12-22)
 
 Photo / PIP photo › Portrait › AI Style Transfer opens on the AI Anime tab (Trending, AI Anime, AI Cartoon, AI Sketch,
 Body Effects); the Launcher's AI Cartoon / AI Sketch open the same panel on a new project (AI Sketch after a tips
@@ -135,14 +137,19 @@ Changer (and the denoise tools) only while the playhead is on a clip and works o
 On 16.9.0 (190163) each style first runs an image moderation session (~5 s, twice ~2.2 min; KP-279), then the ani
 session with `consumeTaskId=nil`. An applied style shows a 「Report」 ⓘ (`rendererViewController.UIButton.report`) that
 opens Send Feedback › AI Issues (「AI Style Transfer」 prefilled; ‹ asks 「Are you sure you want to leave?…」): never submit it.
+A style already made for the same photo comes back in about 12 s without 「Working our magic」; pressing the applied style
+again makes it anew (about 35 s).
 
 ## KP-227 New iOS projects can come with an audio track nobody added
 - kind: quirk · platform: ios · use: run · tags: editor, project, audio
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-30, O-35; AIGC Watermark iOS run 2026-12-17-r3-full TC-282 – TC-297 · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-30, O-35; AIGC Watermark iOS run 2026-12-17-r3-full TC-282 – TC-297; AIGC Watermark iOS run 2026-12-21-r5-full O-22, O-27, TC-059, TC-232, TC-292, TC-307 · verified: 16.9.0 build 190163 (2026-12-23)
 
 In R2-l and R2-h every New Project › <video> came with a non-AI audio 「<video>(2)」 on music track 1 (after an
 earlier Extract Audio? not isolated). Check the tracks before judging an export's audio or label.
 On 16.9.0 every new project came with the extracted speech of IMG_2862 (「IMG_2862(3)(n)」) on music track 1.
+Not every time: R5 had it in most new projects of 2026-12-22, but not in TC-059's nor after a relaunch on 2026-12-23.
+Seen once, not reproduced: Extract Audio of another video replaced that stray clip on music track 1 with
+「IMG_2862(3)」 and put the new sound on track 2; one Undo took both back.
 
 ## KP-231 Android's Overlay asks Photo or Video first
 - kind: fact · platform: android · use: run · tags: editor, overlay, pip, add-media
@@ -173,3 +180,38 @@ the time stays put. Judge the time only as "moved from 00:00", not by a fixed va
 Gone on 2612151 (DRA262612P0191 fixed): the time stayed 00:00/00:05 on 3 of 3 returns (Global, Photo, PIP Photo; A53). A
 moved time there is a defect again.
 Still gone in R5 (3 of 3 returns).
+
+## KP-308 The Tempo Effects tab applies 「Electro」 by itself
+- kind: quirk · platform: android · use: run, ebug · tags: editor, style-transfer, tempo-effects, playhead
+- source: AIGC Watermark Android run 2026-12-22-r9-full O-44, TC-336 (inbox I-395) · verified: 17.0.0 build 2612161 (2026-12-22)
+
+Opening Tempo Effects on a freshly opened AI Style Transfer panel applies its first effect, 「Electro」, with no press on
+it and plays the preview, leaving the playhead at about 00:05 (PIP Photo 3 of 3, main-track Photo 1 of 1). It did not
+happen after a style had been applied and cleared with ∅ (0 of 3). No charge; ✕ discards it.
+
+## KP-309 An editor left through a notification stays alive and takes later clips
+- kind: quirk · platform: android · use: run, ebug · tags: editor, project, timeline, notification, banner
+- source: AIGC Watermark Android run 2026-12-22-r9-full O-16, O-25, TC-070, TC-184 (drafted ISS-AWA-52) · verified: 17.0.0 build 2612161 (2026-12-22)
+
+After a push or completion banner takes the app out of an open project (not ⌂), that project also receives clips added
+later to another one, by 「Add to Timeline」 or New Project › Add Media, and is saved with them. Seen with 「Add to
+Timeline」 twice (once on purpose) and with Add Media once. Relaunch the app after leaving an editor this way, and check a project's clips
+before judging its export.
+
+## KP-312 The editor turns to landscape only by its own setting
+- kind: howto · platform: android · use: analysis, run · tags: editor, landscape, rotation, audio, search
+- source: AI Music Generator Android run 2026-12-22-r1-full O-28, O-31, TC-147, TC-185 · verified: 17.1.0 build 2612211 (2026-12-22)
+
+Editor ⋯ › Preferences › 「Change UI Edit Mode」 is Portrait by default; Landscape or Auto-rotate lets the editor turn (set it back after).
+In landscape the Audio library is a panel in the editor with no search box; in portrait it is its own page, and Search Music stays
+portrait. The AI Music Generator pages turn in either mode.
+Over adb `settings put system user_rotation 1` does not turn those pages: use `wm fixed-to-user-rotation enabled` and
+`wm user-rotation lock 1`, then restore with `wm user-rotation lock 0`, `wm fixed-to-user-rotation default` and accelerometer_rotation 1.
+Forced this way, portrait-locked pages are letterboxed, which a turned phone does not do: not a finding.
+
+## KP-313 A project holding only audio shows a total time of 00:00
+- kind: quirk · platform: android · use: run, ebug · tags: editor, audio, timeline, time
+- source: AI Music Generator Android run 2026-12-22-r1-full O-33, TC-135 (checked with another mp3 at the wrap-up) · verified: 17.1.0 build 2612211 (2026-12-22)
+
+With an empty main track the editor's time reads 「00:19/00:00」 while the audio plays, with any audio file, not only generated songs;
+the Project tab shows the right length. Not a defect of the tool the audio came from.

@@ -28,7 +28,7 @@ const fail = (msg: string) => { console.error(msg); process.exit(1); };
 const describe = (f: string, p: string) => {
   const r = readRegression(f)[p], src = atLink(f, p), got = atReading(f, p)?.result;
   const mark = !r ? 'waiting for AT' : isAtMark(r) ? `in regression (AT) since ${r.since}` : `not AT-capable (since ${r.since})`;
-  const job = src ? ` · ${src.folder ? `suite folder ${src.folder}` : `Jenkins ${src.jenkins}`}${got ? ` #${got.build}: ${got.pass} pass, ${got.fail} fail, ${got.blocked ?? '–'} blocked, ${got.skip} skipped` : ''}` : '';
+  const job = src ? ` · ${src.folder ? `suite folder ${src.folder}` : `Jenkins ${src.jenkins}`}${got ? ` #${got.build}: ${got.pass} pass, ${got.fail} fail, ${got.blocked ?? '–'} broken, ${got.skip} skipped` : ''}` : '';
   return `${f} ${p}: ${mark}${r?.note ? ` — ${r.note}` : ''}${job}`;
 };
 
@@ -43,7 +43,7 @@ try {
       if (!readSuites(pr, pl).length) continue;
       const s = await refreshSuites(pr, pl); done.read += s.read; done.errors.push(...s.errors);
       for (const x of readSuites(pr, pl).map(y => suiteOf(pr, pl, y))) { const r = x.result;
-        console.log(`${pr} ${pl} ${x.name}: ${r ? `Jenkins #${r.build}${r.version ? ` on ${r.version}` : ''}: ${r.note ?? `${r.pass} pass, ${r.fail} fail, ${r.blocked ?? '–'} blocked, ${r.skip} skipped of ${r.total}`}` : 'not read'}`); }
+        console.log(`${pr} ${pl} ${x.name}: ${r ? `Jenkins #${r.build}${r.version ? ` on ${r.version}` : ''}: ${r.note ?? `${r.pass} pass, ${r.fail} fail, ${r.blocked ?? '–'} broken, ${r.skip} skipped of ${r.total}`}` : 'not read'}`); }
     }
     for (const e of done.errors) console.error(e);
     process.exit(done.errors.length && !done.read ? 1 : 0);

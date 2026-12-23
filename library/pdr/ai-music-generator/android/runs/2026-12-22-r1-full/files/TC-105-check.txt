@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-105-1.mp3
+length 30.1 s
+language pt 1.00, en 0.00, es 0.00
+transcribed as pt; no_speech 0.00
+lyrics O carro tá cheio, o sol no horizonte A gente sorrindo, cruzando a ponte, o vento na cara O som no talo, amigos pra sempre, qualquer embalo Verão no asfalto, a vida é agora Deixando os problemas pra fora Com a galera, o mar é o destino Oh, oh, velho divino Oh, oh, oh, oh, oh O fogo do sol é o brilho divino E aí
+pitch median 293 Hz, 25-75 % 88-351 Hz, 10 % voiced

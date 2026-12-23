@@ -1,0 +1,5 @@
+length 53.9 s
+language en 0.96, ko 0.01, ja 0.00
+transcribed as en; no_speech 0.00
+lyrics Windows down, we're chasing the light Packed up the dreams for a week and so bright Dancing the song and nothing to fear Endless horizon, the world is our own Best kind of magic we've ever known Let's get started.
+pitch median 131 Hz, 25-75 % 116-174 Hz, 24 % voiced

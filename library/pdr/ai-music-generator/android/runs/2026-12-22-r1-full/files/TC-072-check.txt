@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-072-1.mp3
+length 60.0 s
+language zh 1.00, en 0.00, ja 0.00
+transcribed as zh; no_speech 0.00
+lyrics 陽光曬在臉上行李箱裝滿夢想我們笑著大聲唱奔向遠方那片海洋夏天和你們永遠不分量海風吹過 傾過這回雨最美的風景 是我們在一起最美的風景 是我們在一起夏天不結束 夏天不結束
+pitch median 124 Hz, 25-75 % 98-147 Hz, 15 % voiced

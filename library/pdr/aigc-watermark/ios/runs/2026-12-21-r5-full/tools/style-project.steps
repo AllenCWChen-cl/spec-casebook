@@ -1,0 +1,21 @@
+# style-project.steps — R5-g TC-076 (as TC-073): from the share screen or the Project tab's New Project, makes a project of IMG_2862.MP4 + IMG_0085.JPG (album AT already chosen),
+# selects the photo and brings Portrait into view on the Photo toolbar. Ends with the photo selected; tap Portrait next. $1 = screenshot prefix.
+tap 388 94
+waitfor New Project --timeout 40
+lbl New Project
+waitfor IMG_2862 --timeout 30
+id mediaRoom.collectionViewCell.fileName="IMG_2862.MP4"
+wait 1
+tap 141 158
+waitfor IMG_0085 --timeout 30
+id mediaRoom.collectionViewCell.fileName="IMG_0085.JPG"
+wait 1
+lbl Next
+waitfor Export --timeout 25
+tap 403 625
+wait 2
+drag 380 815 80 815
+drag 330 822 180 822
+drag 330 822 180 822
+drag 330 822 230 822
+shot $1-01-photo --settle

@@ -1,0 +1,28 @@
+# AI Cartoon / AI Sketch from the AI Magic tab: leave the intro page, then the photo step, with one exit control
+# (AIGC Watermark TC-284 / 285 / 290 / 291). SM-A5560, 17.0.0 (2612161), written 2026-12-22 (R9-l).
+# Starts: a Launcher tab. Ends: Launcher (the editor that the photo step's exit lands in is left with ⌂). The exits are
+# ‹ on both pages (iv_back, top_toolbar_back); for system Back use launcher-style-exit.steps. Args: $1 = tool, $2 = card x (290 | 757), $3 = tag.
+lbl "AI Magic"
+wait 2
+scrollto "$1"
+wait 1
+tap $2 1260 --on $1
+wait 1
+shot $3-intro
+id iv_back
+wait 2
+shot $3-after-intro
+scrollto "$1"
+wait 1
+tap $2 1260 --on $1
+wait 1
+id btn_try_it_now
+wait 3
+shot $3-photostep
+id top_toolbar_back
+wait 3
+shot $3-after-photostep
+?id btn_home
+wait 2
+?tapif Close
+shot $3-end

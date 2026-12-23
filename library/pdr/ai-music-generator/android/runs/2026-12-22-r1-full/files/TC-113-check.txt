@@ -1,0 +1,5 @@
+length 60.3 s
+language zh 0.72, ko 0.20, en 0.03
+transcribed as zh; no_speech 0.00
+lyrics 蓝色的天我们的夏天向着海边出发的瞬间微风吹过脸庞的笑脸奔向大海拥抱着蔚蓝我们的友谊快乐到无限这个夏天就在海岸线啦啦啦啦我们的海边永远的夏天不обыflunct this time谢谢大家
+pitch median 147 Hz, 25-75 % 110-237 Hz, 17 % voiced

@@ -1,0 +1,5 @@
+length 59.3 s
+language zh 1.00, en 0.00, ja 0.00
+transcribed as zh; no_speech 0.00
+lyrics 作词 作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛作曲 李宗盛阳光在照守 我们的夏天海边公路 跑车 和少年心情像海风 吹过旧照片这一刻的快乐 谁都看得见我们的相天奔向那狼狩拥抱着海边所有烦恼都留在昨天和最爱的朋友记录着瞬间我们的故事没终点优优独播剧场——YoYo Television Series Exclusive
+pitch median 88 Hz, 25-75 % 87-147 Hz, 17 % voiced

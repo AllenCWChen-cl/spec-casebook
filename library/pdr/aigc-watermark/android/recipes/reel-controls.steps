@@ -1,0 +1,103 @@
+# Reel Creator: press every control of the Home, the template preview, Add Media and the media page once, prices
+# excepted (tools/reel-cine-prices.sh) (AIGC Watermark entry rows TC-198 / TC-204 / TC-210). SM-A5560 (1080 x 2340),
+# 17.0.0 (2612161), written 2026-12-22 (R9-j) from R8's routes. Starts and ends on the Reel Creator Home at its top.
+# Nothing is generated. Rows: Trending, Year-End Recap, Cinematic, Transitions, Daily, Sport. The template cover of the
+# media page is not pressed (it opens another template's page, ISS-AWA-50). Args: $1 = case ID for the screenshots.
+waitfor Trending --timeout 8
+id iv_tutorial
+wait 1
+shot $1-tutorial
+id iv_close
+wait 1
+id iv_history
+wait 3
+shot $1-history
+back
+wait 1
+id layout_credit
+waitfor "Buy More" --timeout 15
+shot $1-credits
+back
+wait 1
+# Trending: volume twice, More
+tap 214 660 --on image_template_card
+waitfor Use --timeout 10
+shot $1-trending
+id iv_volume
+wait 1
+shot $1-vol1
+id iv_volume
+wait 1
+shot $1-vol2
+?tapif More
+tap 714 2025
+wait 1
+shot $1-more
+id iv_back
+wait 1
+# Year-End Recap
+tap 214 1440 --on image_template_card
+waitfor Use --timeout 10
+shot $1-yearend
+id iv_back
+wait 1
+# Transitions
+drag 540 1700 540 900
+wait 1
+tap 214 1808 --on image_template_card
+waitfor Use --timeout 10
+shot $1-transitions
+id iv_back
+wait 1
+# Daily and Sport
+drag 540 1900 540 700
+wait 1
+shot $1-rows
+tap 214 1060 --on image_template_card
+waitfor Use --timeout 10
+shot $1-daily
+id iv_back
+wait 1
+tap 214 1830 --on image_template_card
+waitfor Use --timeout 10
+shot $1-sport
+id iv_back
+wait 1
+drag 540 700 540 2000
+drag 540 700 540 2000
+drag 540 700 540 2000
+# Cinematic: Add Media's album list, a pick, the media page's thumbnail and ✕, both ‹
+drag 540 1700 540 900
+wait 1
+tap 214 1031 --on image_template_card
+waitfor Use --timeout 10
+shot $1-cinematic
+id tv_use
+waitfor "Add Media" --timeout 10
+wait 1
+id album_text
+wait 1
+shot $1-albums
+back
+wait 1
+tap 199 1095 --on source_image_view
+waitfor Generate --timeout 10
+shot $1-media
+id reelCreatorPreviewMediaThumbnail
+wait 1
+shot $1-thumb
+id reelCreatorPreviewMediaDelete
+wait 1
+shot $1-removed
+waitfor "Add Media" --timeout 8
+tap 199 1095 --on source_image_view
+waitfor Generate --timeout 10
+id iv_back
+waitfor "Add Media" --timeout 8
+id top_toolbar_back
+waitfor Use --timeout 8
+id iv_back
+wait 1
+drag 540 700 540 2000
+drag 540 700 540 2000
+shot $1-end

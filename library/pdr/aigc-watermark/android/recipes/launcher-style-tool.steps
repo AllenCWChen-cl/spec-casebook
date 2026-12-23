@@ -1,0 +1,26 @@
+# Open AI Cartoon or AI Sketch from the Launcher's AI Magic tab up to the AI Style Transfer panel with the camera photo
+# 20261013_145707.jpg (AIGC Watermark TC-280 – TC-291). SM-A5560 (1080 x 2340), 17.0.0 (2612161), written 2026-12-22
+# (R9-l). Starts: the editor with no toolbar submenu open (left with ⌂; KP-199) or a Launcher tab. Ends: a new project 「<tool> MM-DD(n)」 in the editor, the
+# panel on the tool's tab, no style applied. Leaves 「Don't show again」 unticked.
+# Args: $1 = AI Cartoon | AI Sketch, $2 = the card's x (290 | 757), $3 = tag for the screenshots.
+?id btn_home
+wait 2
+?tapif Close
+lbl "AI Magic"
+wait 1
+?tap 145 205 --on "AI Magic"
+wait 1
+scrollto "$1"
+wait 1
+shot $3-tab
+tap $2 1260 --on $1
+wait 1
+id btn_try_it_now
+wait 2
+id album_text
+wait 1
+lbl Camera
+wait 2
+tap 520 760 --on source_image_view
+wait 4
+shot $3-panel --settle

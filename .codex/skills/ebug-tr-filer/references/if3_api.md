@@ -194,7 +194,7 @@ System-generated, do not send: `BugCode` (`<ProductCode><yymmdd>P<4-digit>`), `I
 **Failures:** 400 `{"errors":{"Creator":["The Creator field is required."]}}` (missing/mistyped
 required field) · 401 `Request Unauthorized.` · 500 (Creator not found, IF3 flow failed to start).
 
-⚠ **Create cannot set template fields.** It takes only the fields above. A required template field outside them stays empty: on the mobile app templates seen so far that is **OS Language** (`OSLanguage`, a required checkbox; a product's own field and its options are in its profile). It was missing on 121 of 148 API-filed tickets (2026-11-03). `ecl_if3.py create` and `readback` list each ticket's missing required fields, to be filled on its web edit form. `ProblemType` is left to RD by design (API doc section 7).
+⚠ **Create cannot set template fields.** It takes only the fields above. A required template field outside them stays empty: on the mobile app templates seen so far that is **OS Language** (`OSLanguage`, a required checkbox; a product's own field and its options are in its profile). It was missing on 121 of 148 API-filed tickets (2026-11-03). `ecl_if3.py create` and `readback` list each ticket's missing required fields; OS Language stays empty until a ticket is edited on the web form, then 「24 Languages」 (user, 2026-12-23). `ProblemType` is left to RD by design (API doc section 7).
 
 ⚠ **`Version` may silently not persist** — a create with `"Version":"1.0"` read back as `null` while
 `BuildNo` was fine. **Re-query after every create.**

@@ -1,0 +1,158 @@
+{
+  "Q-1": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "19 languages, as the PM update of 0819; the Chinese entry reads 「Traditional Chinese」 (TC-041)."
+  },
+  "Q-2": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Upper end 03:00. The lower end is 00:30, not the PM board's 10 sec: ISS-AMG-06 (TC-046)."
+  },
+  "Q-3": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Up to 6 songs (TC-047)."
+  },
+  "Q-4": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "The two Jira pictures need a Jira sign-in; not opened in this run."
+  },
+  "Q-5": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "No message, banner or notification when the music is ready (TC-056). Whether one is wanted is for PM: next draft / Knowledge Center."
+  },
+  "Q-6": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Copy & Generate of a 17.0.0 task shows 「English」 once Vocal is on, on an English phone (TC-160)."
+  },
+  "Q-7": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "No: images alone or spaces only leave Generate Song disabled (TC-035, TC-013)."
+  },
+  "Q-8": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Neither: the whole text is kept, the count turns red, 「Description exceeds 5000 character limit.」 shows and Generate is disabled (TC-014, TC-027). PM to confirm: next draft / Knowledge Center."
+  },
+  "Q-9": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "No leading comma; the comma goes with the tag (TC-022, TC-023)."
+  },
+  "Q-10": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "The build shows no demo page from any entry: ISS-AMG-01 (TC-001, 201, 205, 209, 213)."
+  },
+  "Q-11": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "「Cancel」 only hides the dialog: the task goes on and is charged (TC-053, TC-192)."
+  },
+  "Q-12": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Only on 「Favorite」, in portrait and landscape (TC-147)."
+  },
+  "Q-13": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Landscape reads 「1 song selected」, as portrait (TC-181)."
+  },
+  "Q-14": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "No download control. 「Share」 saves a copy; the app also writes each song to the phone's Music folder and removes it with the song (TC-128, O-26)."
+  },
+  "Q-15": {
+    "state": "not-reached",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "「Report」 is missing from the menu (ISS-AMG-13), so what it opens was not seen (TC-134 Blocked)."
+  },
+  "Q-16": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "ⓘ opens the same error dialog as 「View Details」 (TC-162)."
+  },
+  "Q-17": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Offline before Generate: no message at all, ISS-AMG-09 (TC-064). Lost during: failed and not refunded, ISS-AMG-10 (TC-065). The message text is for PM: next draft / Knowledge Center."
+  },
+  "Q-18": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "The inputs are not kept. The home icon leads to the Launcher's AI Magic tab (TC-010, TC-122). ‹ from AI Magic lands in an empty editor: ISS-AMG-02."
+  },
+  "Q-19": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Neither index number nor ⓘ, as the Design (TC-032, TC-037)."
+  },
+  "Q-20": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "「Your generated music is here!」 once (TC-067). 「Start creating with Lyria 3」 once per app data, ISS-AMG-21 for its closing (TC-208). Search Music notice: TC-212."
+  },
+  "Q-21": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "The Vocal switch comes back, the reference images do not (TC-156, TC-157)."
+  },
+  "Q-22": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "No title in portrait (TC-007)."
+  },
+  "Q-23": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "At the playhead of an open project (TC-203); from AI Magic at 00:00 of a new one (TC-135)."
+  },
+  "Q-24": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Yes: enabled with a description, as in portrait (TC-170)."
+  },
+  "Q-25": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Recorded, one song each: the setting won for a description merely written in another language, Vocal off and the length (TC-106, 107, 116, 118, 119) and rewrote typed English lyrics (TC-108); the description won when it names a language or asks for no voice (TC-110, 112, 117) and with typed Chinese lyrics (TC-109). Not consistent. For PM: next draft / Knowledge Center."
+  },
+  "Q-26": {
+    "state": "determined",
+    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
+    "at": "2026-12-22",
+    "note": "Empty or spaces only keeps the old name; no length limit seen up to 299 characters (TC-131)."
+  }
+}

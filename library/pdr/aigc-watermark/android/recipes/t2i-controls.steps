@@ -1,0 +1,110 @@
+# Text to Image page: press every control once, nothing generated (AIGC Watermark entry rows TC-264 / TC-270 / TC-276).
+# SM-A5560 (1080 x 2340), 17.0.0 (2612161), written 2026-12-22 (R9-l) from TC-264's actions in R9-k.
+# Starts and ends on the Text to Image page, prompt empty, model GPT-Image-2.6 Sunburst, 1:1 · 1K. After each model
+# `texts` prints its prompt limit and price. Not pressed: ‹ and Generate. The model rows' positions hold while the
+# dropdown is scrolled to its start. Args: $1 = tag for the screenshots (the case ID).
+id tv_model_name
+wait 1
+scrollto "GPT-Image-2.6 Sunburst" 540 500 900
+shot $1-list
+tap 424 554 --on "GPT-Image-2.6 Sunburst"
+wait 1
+texts
+id tv_model_name
+wait 1
+tap 388 761 --on "GPT-Image-2.6 Flare​"
+wait 1
+texts
+id tv_model_name
+wait 1
+tap 345 968 --on "Kling Image 4.0"
+wait 1
+shot $1-kling
+texts
+id tv_model_name
+wait 1
+tap 330 1175 --on "Seedream 5.5"
+wait 1
+shot $1-seedream
+texts
+id tv_model_name
+wait 1
+tap 424 1382 --on "GPT-Image-2.5 Sunburst​"
+wait 1
+texts
+id tv_model_name
+wait 1
+tap 388 1589 --on "GPT-Image-2.5 Flare​"
+wait 1
+texts
+id tv_model_name
+wait 1
+tap 323 1796 --on GPT-Image-2
+wait 2
+shot $1-gpt2
+texts
+# the first Inspirations card fills the prompt; its expand icon opens and closes the full prompt
+tap 440 1560
+wait 1
+shot $1-insp
+tap 949 697 --on iv_expand_text
+wait 1
+shot $1-expand
+tap 954 192 --on iv_prompt_collapse
+wait 1
+id tv_clear
+id tv_model_name
+wait 1
+tap 456 2003 --on "Nano Banana 2 (Gemini 3.1)"
+wait 2
+shot $1-nano
+texts
+id tv_model_name
+wait 1
+scrollto "GPT-Image-2.6 Sunburst" 540 500 900
+tap 424 554 --on "GPT-Image-2.6 Sunburst"
+wait 1
+# settings sheet
+tap 540 1885 --on "Aspect Ratio"
+waitfor Apply
+shot $1-sheet
+tap 208 1776 --on 9:16
+tap 523 1776 --on 16:9
+fingerdrag 950 1776 200 1776
+wait 1
+tap 625 1776 --on 4:3
+tap 940 1776 --on 3:4
+tap 540 2027 --on 2K
+shot $1-34-2k
+tap 975 1510 --on Apply
+wait 1
+shot $1-price-2k
+tap 540 1885 --on "Aspect Ratio"
+waitfor Apply
+tap 839 1776 --on 1:1
+tap 208 2027 --on 1K
+tap 975 1510 --on Apply
+wait 1
+# prompt box, Clear, reference images, credit pill, history
+setval et_prompt "A lighthouse on a rocky coast at sunset, photo"
+hidekb
+wait 1
+shot $1-prompt
+id tv_clear
+id btn_add_reference_photo
+waitfor "Add Media"
+shot $1-refimg
+back
+wait 1
+id iv_credit
+waitfor "My Credits"
+wait 1
+shot $1-credits
+back
+wait 1
+id iv_history
+wait 3
+shot $1-history
+back
+wait 2
+shot $1-end

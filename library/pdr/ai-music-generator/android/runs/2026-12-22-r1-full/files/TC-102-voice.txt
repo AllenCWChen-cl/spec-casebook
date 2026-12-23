@@ -1,0 +1,3 @@
+== TC-102-1.mp3
+in words      median 414 Hz, 25-75 % 312-467, <165 4 %, >200 96 %, 572 frames
+between words median 414 Hz, 25-75 % 302-440, <165 0 %, >200 100 %, 16 frames

@@ -1,0 +1,9 @@
+# logcat, PowerDirector 17.0.0 (2612161), Samsung SM-A5560, 2026-12-22; paused 11:19:35, page left 11:19:37, Play tapped again 11:19:43 (no start line follows)
+2026-12-22 11:19:35.485 20307 28956 V MediaPlayer-JNI: pause
+2026-12-22 11:19:35.485 20307 28956 V MediaPlayerNative: pause
+2026-12-22 11:19:35.491 20307 28956 V MediaPlayer-JNI: pause
+2026-12-22 11:19:35.491 20307 28956 V MediaPlayerNative: pause
+2026-12-22 11:19:37.193 20307 28956 V MediaPlayer-JNI: stop
+2026-12-22 11:19:37.194 20307 28956 V MediaPlayerNative: stop
+2026-12-22 11:19:37.199 20307 28956 V MediaPlayer-JNI: release
+2026-12-22 11:19:43.016 20307 20317 V MediaPlayer-JNI: release

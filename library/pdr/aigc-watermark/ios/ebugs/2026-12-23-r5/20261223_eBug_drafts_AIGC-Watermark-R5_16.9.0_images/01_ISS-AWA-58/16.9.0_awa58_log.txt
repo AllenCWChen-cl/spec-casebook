@@ -1,0 +1,19 @@
+# PDR-I 16.9.0 (190163), iPhone Air iOS 26.2.1. Local time (UTC+8). Session tokens and ids removed.
+## 2026-12-23: first opening after the app was started at 09:00:50. The button read 1 (「1 credit = 1,000 characters」); Generate tapped 09:03:39.
+2026-12-23 09:03:27:658 [CreditServerAPI] [#61] query feature list: eTag: Optional("6994800fb8508ce67770661f441cc3d4")
+2026-12-23 09:03:28:651 [CreditServerAPI] [#82] queryFeatureList: 200
+2026-12-23 09:03:39:786 [CreditServerAPI] [#61] query feature list: eTag: Optional("6994800fb8508ce67770661f441cc3d4")
+2026-12-23 09:03:40:107 [CreditServerAPI] [#82] queryFeatureList: 200
+2026-12-23 09:03:40:926 [MyEditServerAPI] [#1040] 28811095 apply, category: ttsp, session: MyEditServerSession(sToken: <removed>, pToken: nil, sID: Optional("28811095"), aesKey: <removed>, mediaId: nil, pKeyStr: nil, pIvStr: nil, pKey: nil, pIv: nil, mediaInfo: nil, encryptAlgo: nil), params: ["multitexts": "[{\"vendor\":\"CL\",\"voice_name\":\"en-US-Sophie\",\"language\":\"en_US\",\"voice_style\":\"Default\",\"text\":\"Hello there, this is one short voice test.\"}]", "voice_style": "Default", "file_format": "mp3", "voice_name": "en-US-Sophie", "effect": "TextToSpeech"], extraParams: Optional(["consumptionText": "{\"member_token\":\"<removed>\",\"unique_id\":\"<removed>\",\"feature_id\":\"TextToSpeech\",\"total_credit\":2,\"unit\":1,\"action_id\":\"gen-aud_1000_char\",\"cl_sid\":\"<removed>\"}"]), maskData: nil
+2026-12-23 09:03:41:937 [MyEditServerAPI] [#1126] 28811095 apply, httpResponse: 200
+2026-12-23 09:03:41:937 [MyEditServerAPI] [#1145] 28811095 apply result, taskId=1, consumeTaskId=91817412, estimatedTime=nil, pollingDelay=1.0, pollingFreq=1.0
+# Balance read on screen: 11388 before, 11386 after. The page opened again in the same session read 2.
+## 2026-12-22: the button read 1; Generate tapped 10:44:04.
+2026-12-22 10:43:54:795 [CreditServerAPI] [#61] query feature list: eTag: Optional("6994800fb8508ce67770661f441cc3d4")
+2026-12-22 10:43:55:408 [CreditServerAPI] [#82] queryFeatureList: 200
+2026-12-22 10:44:04:372 [CreditServerAPI] [#61] query feature list: eTag: Optional("6994800fb8508ce67770661f441cc3d4")
+2026-12-22 10:44:04:610 [CreditServerAPI] [#82] queryFeatureList: 200
+2026-12-22 10:44:05:165 [MyEditServerAPI] [#1040] 28792610 apply, category: ttsp, session: MyEditServerSession(sToken: <removed>, pToken: nil, sID: Optional("28792610"), aesKey: <removed>, mediaId: nil, pKeyStr: nil, pIvStr: nil, pKey: nil, pIv: nil, mediaInfo: nil, encryptAlgo: nil), params: ["file_format": "mp3", "effect": "TextToSpeech", "voice_style": "Default", "voice_name": "en-US-Sophie", "multitexts": "[{\"language\":\"en_US\",\"text\":\"Hello there, this is one short voice test.\",\"voice_name\":\"en-US-Sophie\",\"vendor\":\"CL\",\"voice_style\":\"Default\"}]"], extraParams: Optional(["consumptionText": "{\"member_token\":\"<removed>\",\"unique_id\":\"<removed>\",\"feature_id\":\"TextToSpeech\",\"total_credit\":2,\"unit\":1,\"action_id\":\"gen-aud_1000_char\",\"cl_sid\":\"<removed>\"}"]), maskData: nil
+2026-12-22 10:44:05:630 [MyEditServerAPI] [#1126] 28792610 apply, httpResponse: 200
+2026-12-22 10:44:05:630 [MyEditServerAPI] [#1145] 28792610 apply result, taskId=1, consumeTaskId=91812735, estimatedTime=nil, pollingDelay=1.0, pollingFreq=1.0
+# Balance read on screen: 11762 before, 11760 after; Credits > Details: 'Text to Speech -2' 2026-12-22 10:44.

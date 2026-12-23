@@ -1,0 +1,7 @@
+# logcat, PowerDirector 17.0.0 (2612161), Samsung SM-A5560, 2026-12-22; Custom tapped 12:41:10
+2026-12-22 12:41:22.807  5964  5964 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: java.net.SocketTimeoutException: timeout
+2026-12-22 12:41:22.830  5964  5964 D CreditSystemManager: checkTaskEventBonus, Exception: java.lang.IllegalStateException: checkTaskEventBonus, Exception: java.net.SocketTimeoutException: timeout
+2026-12-22 12:41:22.833  5964  6242 D CreditSystemManager: getCreditRemain, Exception: java.net.SocketTimeoutException: timeout
+2026-12-22 12:41:25.503  5964  5964 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: java.net.SocketTimeoutException: timeout
+2026-12-22 12:41:25.552  5964  5964 D CreditSystemManager: checkTaskEventBonus, Exception: java.lang.IllegalStateException: checkTaskEventBonus, Exception: java.net.SocketTimeoutException: timeout
+2026-12-22 12:41:32.080  5964  5964 D CreditSystemManager: checkFeatureCredit, Exception: java.lang.IllegalStateException: getCreditSystemFeatureListByFeature, Exception: java.net.SocketTimeoutException: timeout

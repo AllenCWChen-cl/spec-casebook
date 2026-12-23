@@ -1,0 +1,10 @@
+# Export the open project when no AIGC dialog is expected (switch On, or no AI content): 「Export」, 「Produce」 (AIGC
+# Watermark TC-066/069/072/075/078/082/158). SM-A5560, 17.0.0 (2612161), written 2026-12-22 (R9-g) from R8's routes.
+# Starts: the editor. Ends: the Produce page with 「Saved to Gallery」 (leave with `id home_button`). It stops at
+# `lbl Produce` when the AIGC dialog came instead. Look at $1-export. Args: $1 = case ID.
+id btn_save_menu
+wait 2
+shot $1-export
+lbl Produce
+waitfor "Saved to Gallery|Error|failed|missing" --timeout 120
+shot $1-saved

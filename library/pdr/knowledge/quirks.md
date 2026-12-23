@@ -35,7 +35,7 @@ After any hung command, restart (or use `adb shell input`) before judging the ap
 
 ## KP-105 17F_QA_Wifi_5G drops packets and breaks uploads
 - kind: quirk · platform: android · use: run, ebug · tags: network, wifi, upload
-- source: AIGC Watermark Android run 2026-11-23-r3-full O-10; Video Enhance Android run 2026-11-24-r3-full O-6, O-13 (also the MUI phase, 2026-11-24 15:16–15:36); AIGC Watermark Android run 2026-12-01-r5-full O-7; Reel Creator AI Transition Android run 2026-12-15-recheck-tc058 O-2 (SM-A5560: two Reel Creator uploads failed on 17F_QA_Wifi_5G with ping 3/3, the third passed; read as the network, not proven; KP-268); Reel Creator Opus Android run 2026-12-16-r4-full O-1 – O-3, TC-002, TC-006, TC-012 (slow downloads) · verified: 16.9.0 build 2611301 (2026-12-02); 17.0.0 build 2612151 (2026-12-16)
+- source: AIGC Watermark Android run 2026-11-23-r3-full O-10; Video Enhance Android run 2026-11-24-r3-full O-6, O-13 (also the MUI phase, 2026-11-24 15:16–15:36); AIGC Watermark Android run 2026-12-01-r5-full O-7; Reel Creator AI Transition Android run 2026-12-15-recheck-tc058 O-2 (SM-A5560: two Reel Creator uploads failed on 17F_QA_Wifi_5G with ping 3/3, the third passed; read as the network, not proven; KP-268); Reel Creator Opus Android run 2026-12-16-r4-full O-1 – O-3, TC-002, TC-006, TC-012 (slow downloads); AIGC Watermark Android run 2026-12-22-r9-full O-34, TC-241 (SM-A5560); AI Music Generator Android run 2026-12-22-r1-full O-4 · verified: 17.1.0 build 2612211 (2026-12-22)
 
 On the SM-A5360, 「17F_QA_Wifi_5G」 at times loses 50–80% of pings and breaks S3 uploads (`unexpected end of stream`,
 `Broken pipe`, `SocketTimeoutException`, CONNECT 502): 4 of 18 Video Enhance uploads in one evening, while later
@@ -46,6 +46,9 @@ task stayed listed, 「Create another one」 only flashed 「Uploading Unsuccess
 It can also be only slow: on 2026-12-16 (A53) ping lost 0% while ~86 kB/s arrived, so Reel Creator card images timed out
 (Glide SocketTimeoutException) and example videos stalled 5–7 s; on 17F-QAAPP-2.4G they played steadily. A clean ping does
 not clear this network: recheck on the other one.
+On the SM-A5560 (2612161) an AI Anime Video upload failed twice on it (S3 `upload response code->400`) with 0% ping loss but
+35–450 ms; after Wi-Fi off / on the phone joined CL-WiFi and the next Retry uploaded in 2 s.
+On 2026-12-22 (A53, 2612211) it was slow again (~140 KB/s): AI Magic pictures took over a minute; 17F-QAAPP-2.4G was fine.
 
 ## KP-109 Launcher CMS texts stay in the last walked language after a locale reset
 - kind: quirk · platform: android · use: run · tags: mui, locale, launcher, cms
@@ -64,7 +67,7 @@ label burned in. When a row needs a non-AI clip, pick a named fixture (`fixtures
 
 ## KP-134 device-android label matches that hit the wrong control
 - kind: quirk · platform: android · use: run · tags: tools, appium, editor, labels
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359); AIGC Watermark Android run 2026-12-21-r8-full O-6, O-7 (type after clear changed a project; lbl Remove Passersby, lbl Pro) · verified: 17.0.0 build 2612161 (2026-12-21)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359); AIGC Watermark Android run 2026-12-21-r8-full O-6, O-7 (type after clear changed a project; lbl Remove Passersby, lbl Pro); AIGC Watermark Android run 2026-12-22-r9-full O-12, O-23, O-36, O-51, TC-258, TC-172; AI Music Generator Android run 2026-12-22-r1-full R1-b (run-state.md) · verified: 17.1.0 build 2612211 (2026-12-22)
 
 In the editor `lbl Audio` can hit `[AID]TimeLine_Audio` instead of the Global toolbar's Audio (tap by bounds, ~310,2400
 on the Sony); `lbl Male` matches Female; `lbl Replace` on 「Generate Another Voice?」 hits the tick label (tap
@@ -77,6 +80,9 @@ close the text editor and send the next `type` to the editor (use `setval`); `wa
 at once on Produce; `waitfor` also matches resource ids by substring (`View` answers on `progress_hud_spinnerImageView`:
 wait for a generation with logcat 「applyEffect status: Done|Error」); `lbl Remove Passersby` on Video Edit by Chat matches the
 prompt hint first; `id iv_home` on a My Artwork result page reported a click and stayed.
+Also on 2612161: `lbl Male` hit Female on AI Art too (tap the tab by position); `scrollto` with a clip selected drags the clip out
+of the preview frame (drag along the clip toolbar instead; Undo restores it).
+On 2612211 `lbl Male` hits Female in AI Music Generator's Vocal Gender menu too: tap the row by position.
 
 ## KP-136 Add Media and the New Project picker share one sort setting
 - kind: quirk · platform: android · use: run · tags: add-media, sort, fixtures
@@ -188,7 +194,7 @@ leaving the editor.
 
 ## KP-215 AI Music Generator's Vocal Gender ⓘ lies under 「Generate Song」 on iOS
 - kind: quirk · platform: ios · use: analysis, run · tags: ai-music, layout, credits
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-32, TC-310 (inbox I-157); AIGC Watermark iOS run 2026-12-18-r4-full O-21, TC-310, TC-316, TC-322 (inbox I-381) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-32, TC-310 (inbox I-157); AIGC Watermark iOS run 2026-12-18-r4-full O-21, TC-310, TC-316, TC-322 (inbox I-381); AIGC Watermark iOS run 2026-12-21-r5-full TC-014 · verified: 16.9.0 build 190163 (2026-12-21)
 
 With Vocal On and the form not scrolled, the fixed 「Generate Song」 button half covers the Vocal Gender ⓘ, so a tap on
 the ⓘ starts a generation and takes credits: scroll the form up first. The description keyboard closes only when the
@@ -206,12 +212,13 @@ clear it, set the text, then close the keyboard with a tap on the header before 
 
 ## KP-298 iOS Text to Image's prompt keyboard does not close
 - kind: quirk · platform: ios · use: run · tags: keyboard, automation, text-to-image
-- source: AIGC Watermark iOS run 2026-12-18-r4-full O-1, O-13, TC-116, TC-245 (inbox I-382) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: AIGC Watermark iOS run 2026-12-18-r4-full O-1, O-13, TC-116, TC-245 (inbox I-382); AIGC Watermark iOS run 2026-12-21-r5-full O-1, TC-116 · verified: 16.9.0 build 190163 (2026-12-21)
 
 After `setval` on the prompt the keyboard (no Done; return adds a newline) stays up: `device.ts hidekb` prints
 「keyboard hidden」 without closing it, taps on labels do nothing, and the first tap on 「Generate Image」 may only
 refocus the prompt (no generation, no charge). Open history and come back with ‹ (prompt kept); a tap on the empty
 page area (200,560 on the iPhone Air) worked once. Check a charge or task before assuming Generate ran.
+The tap above the keyboard (200,565) closed it again in R5; (200,640) hit a key and typed a 「t」.
 
 ## KP-222 iOS editor toolbar cells carry several tools' names
 - kind: quirk · platform: ios · use: run · tags: editor, toolbar, automation
@@ -223,13 +230,14 @@ with `--on <label>`.
 
 ## KP-223 iOS sheets, lists and the timeline under device.ts
 - kind: quirk · platform: ios · use: run · tags: automation, scroll, timeline
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-7, R2-g, R2-h (inbox I-095, I-163); AIGC Watermark iOS run 2026-12-18-r4-full O-3, TC-089 (inbox I-383) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-7, R2-g, R2-h (inbox I-095, I-163); AIGC Watermark iOS run 2026-12-18-r4-full O-3, TC-089 (inbox I-383); AIGC Watermark iOS run 2026-12-21-r5-full O-30 · verified: 16.9.0 build 190163 (2026-12-23)
 
 The Image to Video model sheet closes when a drag starts near its top or under `scrollto` (that once picked the wrong
 model): scroll it with short drags from y≈450 to 750. `scrollto` misses Project tab rows: page with `drag 210 750 …`.
 On the timeline a drag under ~16 pt does not move the playhead, ~15 pt of each drag is lost, ~21.5 pt per second.
 On 16.9.0 `scrollto` again swiped the model sheet closed. `scrollto` for an old item in Add Media Recents (~1,800
 newer items) ran past 120 s: reach a non-AI clip by an album or Search instead.
+After AI Magic is used the Global toolbar stays scrolled: drag 100,850 → 380,850 first.
 
 ## KP-299 iOS `lbl` can press a same-label text or a dismissed dialog's element
 - kind: quirk · platform: ios · use: run · tags: automation, device.ts, dialogs
@@ -251,11 +259,12 @@ the screen changed. Toolbar cells: KP-222.
 
 ## KP-301 A sideways drag on the iOS editor's text toolbar can move the title
 - kind: quirk · platform: ios · use: run · tags: automation, editor, title, toolbar
-- source: AIGC Watermark iOS run 2026-12-18-r4-full O-17, TC-277, TC-280 (inbox I-383) · verified: 16.9.0 build 190163 (2026-12-21)
+- source: AIGC Watermark iOS run 2026-12-18-r4-full O-17, TC-277, TC-280 (inbox I-383); AIGC Watermark iOS run 2026-12-21-r5-full O-9, TC-076 · verified: 16.9.0 build 190163 (2026-12-22)
 
 With a title selected, `device.ts drag 380,820 → 60,820` on the text clip toolbar moved the title below the frame: the
 preview and export then showed no title. Not seen by hand. With a text selected use a short, slow toolbar swipe, or
 `scrollto` and tap the item.
+`scrollto` in the editor did the same to a selected photo once (its drag column crosses the preview); Undo brings it back.
 
 ## KP-224 Tips and slow taps in the iOS editor
 - kind: quirk · platform: ios · use: run · tags: editor, tips, automation
@@ -267,7 +276,7 @@ cancel n). Select Voice's ⓘ tip covers the language tabs until ⓘ is pressed 
 
 ## KP-225 Getting saved files off the QA iPhone
 - kind: howto · platform: ios · use: run · tags: photos, files, c2pa, automation
-- source: AIGC Watermark iOS run 2026-12-09-r2-full O-4, O-14, R2-b, R2-c (inbox I-072, I-073, I-088); AIGC Watermark iOS run 2026-12-17-r3-full TC-117, TC-310 – TC-322 (inbox I-353) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-09-r2-full O-4, O-14, R2-b, R2-c (inbox I-072, I-073, I-088); AIGC Watermark iOS run 2026-12-17-r3-full TC-117, TC-310 – TC-322 (inbox I-353); AIGC Watermark iOS run 2026-12-21-r5-full O-6, TC-014, TC-117 · verified: 16.9.0 build 190163 (2026-12-23)
 
 Photos: AFC with appium-ios-device (`services.startAfcService(udid)`, `listDirectory('/DCIM/104APPLE')`,
 `createReadStream`); Appium `pullFolder` on /DCIM/ hangs and ImageCaptureCore sees no device. App container (songs):
@@ -275,6 +284,8 @@ Photos: AFC with appium-ios-device (`services.startAfcService(udid)`, `listDirec
 (TestFlight build). Photos opened over Appium asks about iCloud Photos once (Not Now); an mp3 tapped in Files opens
 Filmora, so use long-press › Quick Look.
 Saving a song to Files from My AI Music: KP-281.
+Copying the whole songs folder failed twice in R5 (「No such file or directory」, NSPOSIXErrorDomain 2); copying each song
+by its full file name worked.
 
 ## KP-280 Every row of the iOS Image to Video task list says 「View」
 - kind: quirk · platform: ios · use: run · tags: automation, task-list, image-to-video
@@ -285,7 +296,7 @@ Tap the newest row's View by position (357,257 on the iPhone Air) and check the 
 
 ## KP-281 The Files 「Save to Files」 picker's Save sits lower than WDA says
 - kind: quirk · platform: ios · use: run · tags: automation, files, ai-music
-- source: AIGC Watermark iOS run 2026-12-17-r3-full TC-310, TC-316, TC-322 (inbox I-353) · verified: 16.9.0 build 190163 (2026-12-18)
+- source: AIGC Watermark iOS run 2026-12-17-r3-full TC-310, TC-316, TC-322 (inbox I-353); AIGC Watermark iOS run 2026-12-21-r5-full TC-310, TC-316 · verified: 16.9.0 build 190163 (2026-12-23)
 
 In the picker opened from My AI Music › ⋮ › Share › 「Save to Files」, WDA reports Save at y≈42 pt while it is drawn at
 y≈118 pt: tap (360, 118); `lbl Save` hits the share sheet's 「Save to Files」 cell behind it. A Files copy cannot be
@@ -330,7 +341,7 @@ then one system prompt 「Allow PowerDirector to access photos and media on your
 
 ## KP-235 `launch --lang` sets a per-app language on the A55
 - kind: quirk · platform: android · use: run · tags: mui, locale, device-android, automation
-- source: Reel Creator AI Transition Android run 2026-12-10-mui MUI-CHT-KOR (SM-A5560, Android 17; inbox I-174); AIGC Watermark Android run 2026-12-18-r6-full R6-l (inbox I-363); AIGC Watermark Android run 2026-12-18-r7-full O-1, O-17, O-20 (inbox I-376) · verified: 17.0.0 build 2612161 (2026-12-19)
+- source: Reel Creator AI Transition Android run 2026-12-10-mui MUI-CHT-KOR (SM-A5560, Android 17; inbox I-174); AIGC Watermark Android run 2026-12-18-r6-full R6-l (inbox I-363); AIGC Watermark Android run 2026-12-18-r7-full O-1, O-17, O-20 (inbox I-376); AIGC Watermark Android run 2026-12-22-r9-full O-21 · verified: 17.0.0 build 2612161 (2026-12-22)
 
 On the SM-A5560 `launch --lang <tag>` sets PowerDirector's per-app language, while `device-android.ts locale status`
 keeps printing the phone's system locale (zh-Hant-TW). Confirm the language on screen, not from the status line.
@@ -410,3 +421,25 @@ On the Sony XQ-BT52 a `fingerdrag` does not swipe PowerDirector away in the rece
 TestFlight › PowerDirector › Previous Builds installs an earlier build of the same version over a newer one with no
 uninstall, app data kept. This is how a setting only an older build shows (KF-029) can be stored before the newer
 build is installed back over it.
+
+## KP-314 `device-android.ts type` drops the end of a long text
+- kind: quirk · platform: android · use: run · tags: tools, appium, typing, keyboard
+- source: AI Music Generator Android run 2026-12-22-r1-full O-30, TC-170 (A53) · verified: 17.1.0 build 2612211 (2026-12-22)
+
+Of 374 characters only 323–331 arrived. Type in parts of about 100, or use `setval`, and check the count on screen. One call failed with
+HTTP 500 at the keyboard switch and left Appium's UnicodeIME selected and the Samsung keyboard disabled: restore it with
+`ime enable` and `ime set com.samsung.android.honeyboard/.service.HoneyBoardService`.
+
+## KP-315 iOS Text to Image's download icon is there while the image is still being drawn
+- kind: quirk · platform: ios · use: run · tags: automation, text-to-image, wait
+- source: AIGC Watermark iOS run 2026-12-21-r5-full O-1, TC-116 · verified: 16.9.0 build 190163 (2026-12-21)
+
+The result page's `genImageBrowserVC.UIButton.ttiDownload` exists (greyed) during the drawing, so a `waitfor` on it ended
+after 2 s of a 45 s generation. Wait until `generationLoading` is gone instead.
+
+## KP-316 iOS page reads that hang or come back cut
+- kind: quirk · platform: ios · use: run · tags: automation, add-media, text, device.ts
+- source: AIGC Watermark iOS run 2026-12-21-r5-full O-18, O-30 · verified: 16.9.0 build 190163 (2026-12-23)
+
+A page read on Add Media's Recents album hangs: open the AT album instead, and tap a photo by its coordinates (a press by
+its id does nothing). A page read cuts a text field's value at 500 characters: compare the field's counter, not the text.

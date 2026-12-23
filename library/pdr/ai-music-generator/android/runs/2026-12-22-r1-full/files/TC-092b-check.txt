@@ -1,0 +1,6 @@
+== files/TC-092b-1.mp3
+length 39.3 s
+language id 0.96, ms 0.03, en 0.01
+transcribed as id; no_speech 0.00
+lyrics Jalan-jalan kita semua buka tingkap rasa bayu hati riang ketau gembira Gembara kita baru bermula Oh musim panas di hujung sana bersama temen kemana saja Kenan indah kita yang punya Kita yang punya Gembara kita Kita yang punya Yeah, gembara kita Yeah, kita yang punya Gembara kita
+pitch median 291 Hz, 25-75 % 261-351 Hz, 30 % voiced

@@ -1,0 +1,38 @@
+[
+ {
+  "time": "2026-12-22 17:37",
+  "credits": "-2",
+  "feature": "Text to Speech",
+  "product": "PowerDirector (iOS)"
+ },
+ {
+  "time": "2026-12-22 17:27",
+  "credits": "-2",
+  "feature": "Text to Speech",
+  "product": "PowerDirector (iOS)"
+ },
+ {
+  "time": "2026-12-22 17:20",
+  "credits": "+40",
+  "feature": "Generation failed, credits returned",
+  "product": "PowerDirector (iOS)"
+ },
+ {
+  "time": "2026-12-22 17:20",
+  "credits": "+40",
+  "feature": "Generation failed, credits returned",
+  "product": "PowerDirector (iOS)"
+ },
+ {
+  "time": "2026-12-22 17:13",
+  "credits": "-2",
+  "feature": "Text to Speech",
+  "product": "PowerDirector (iOS)"
+ },
+ {
+  "time": "2026-12-22 16:30",
+  "credits": "-3",
+  "feature": "Text to Image",
+  "product": "PowerDirector (iOS)"
+ }
+]

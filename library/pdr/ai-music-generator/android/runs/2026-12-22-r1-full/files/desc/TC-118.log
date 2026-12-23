@@ -1,0 +1,15 @@
+TC-118 form:  /  / 01:30 / 1 / 5; pill 24111
+TC-118: generation took 54 s; no other row worked on meanwhile
+pressed 16:55:43; totalRemain 24111 -> 24106
+tv_my_music_song_duration 01:27
+tv_my_music_playing_time 00:04
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A cheerful pop song. Lyrics Morning bus is leaving town Paper maps are upside.mp3: 1 file pulled, 0 skipped. 30.1 MB/s (2106760 bytes in 0.067s)
+TC-118-1 <- 1. A cheerful pop song. Lyrics Morning bus is leaving town Paper maps are upside.mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=87.457917 mean_volume: -14.3 dB
+length 87.5 s
+language en 0.53, ru 0.08, fr 0.05
+transcribed as en; no_speech 0.00
+lyrics gesagt Thank you. Thank you. I love you.
+pitch median 110 Hz, 25-75 % 83-184 Hz, 20 % voiced
+in words      median 552 Hz, 25-75 % 369-556, <165 9 %, >200 74 %, 23 frames
+between words median 294 Hz, 25-75 % 214-443, <165 17 %, >200 76 %, 876 frames

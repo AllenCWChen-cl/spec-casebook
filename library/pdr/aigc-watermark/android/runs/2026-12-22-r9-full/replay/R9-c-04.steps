@@ -1,0 +1,80 @@
+# Replay flow R9-c-04: TC-094 … TC-097 (3 rows: TC-094, TC-096, TC-097), the commands that passed them in 2026-12-21-r8-full,
+# played back with `do` in the order that run did them (run.md step 3, *Replay*). Before a press the screen is checked
+# against the page it was pressed on then (`page`, where that run recorded it) and the press against the element it
+# hit (--on). It stops at the first step that does not find them, pressing nothing: look at the screen, then carry on
+# with `do <this file> --from N` as the stop says. Judge each row from its own screenshots (<ID>-replay-1 …).
+case TC-094
+page action_bar_root,back_button,btn_file_location,btn_save_to_camera_roll,btn_share,button_area,content,description_area,description_content,description_title,edit_another_button,full_editor_button,home_button,icon_share,preview_area,preview_button,preview_image,regenerate_area,regenerate_button,report_button,save_button,saved_area,scroll_content,scroll_view,shareText,shareVideoButtons,text_share
+back
+page action_bar_root,btnBack,btnHome,btnMultiselect,btn_action,btn_action_container,btn_edit_another,content,create_time,hint,iv_media_type,recent_task_title,style_name,task_area,task_recycler_view,thumbnail_background,thumbnail_icon,tv_model,video_thumbnail
+back
+page action_bar_root,btnClear,btnCredit,btnGenerate,btnMyPrompt,content,contentScroll,customRoot,etPrompt,fragment_container,generateBar,hostRoot,importTile,itvBodyContainer,ivBack,ivCredit,ivGenerateCredit,ivHistory,ivHistoryRedDot,ivImportBadge,ivImportedImage,ivInspiration,ivModelChevron,ivModelLogo,ivQualityInfo,modelRow,qualityChips,qualityGroup,rvInspirations,tabSwitch,topNav,tvCounter,tvCredit,tvGenerateAmount,tvGenerateLabel,tvModelName,tvTabCustom,tvTabTemplate
+id tvModelName
+wait 2
+page action_bar_root,container,content,coordinator,design_bottom_sheet,ivModelLogo,iv_new,modelRowItem,modelSheetRoot,rvModels,touch_outside,tvModelDesc,tvModelName
+scrollto "Vidu Q2"
+page action_bar_root,container,content,coordinator,design_bottom_sheet,ivModelLogo,iv_new,modelRowItem,modelSheetRoot,rvModels,touch_outside,tvModelDesc,tvModelName
+lbl "Vidu Q2"
+wait 2
+expect "Vidu Q2"
+shot TC-094-replay-1 --settle
+page action_bar_root,btnClear,btnCredit,btnGenerate,btnMyPrompt,content,contentScroll,customRoot,etPrompt,fragment_container,generateBar,hostRoot,importTile,itvBodyContainer,ivBack,ivCredit,ivGenerateCredit,ivHistory,ivHistoryRedDot,ivImportBadge,ivImportedImage,ivInspiration,ivModelChevron,ivModelLogo,ivQualityInfo,modelRow,qualityChips,qualityGroup,rvInspirations,tabSwitch,topNav,tvCounter,tvCredit,tvGenerateAmount,tvGenerateLabel,tvModelName,tvTabCustom,tvTabTemplate
+id tvGenerateLabel
+?tapif Close
+page action_bar_root,btnBack,btnHome,btnMultiselect,btn_action,btn_action_container,btn_edit_another,content,create_time,hint,iv_media_type,recent_task_title,style_name,task_area,task_recycler_view,thumbnail_background,thumbnail_icon,tv_model,video_thumbnail
+id btn_action
+page action_bar_root,back_button,btn_share,button_area,content,description_area,description_content,description_title,edit_another_button,full_editor_button,home_button,icon_share,preview_area,preview_button,preview_image,regenerate_area,regenerate_button,report_button,save_button,scroll_content,scroll_view,shareText,shareVideoButtons,text_share
+id save_button
+waitfor "Save Successful" --timeout 60
+shot TC-094-replay-2 --settle
+shot TC-094-replay-3 --settle
+case TC-096
+page action_bar_root,back_button,btn_file_location,btn_save_to_camera_roll,btn_share,button_area,content,description_area,description_content,description_title,edit_another_button,full_editor_button,home_button,icon_share,preview_area,preview_button,preview_image,regenerate_area,regenerate_button,report_button,save_button,saved_area,scroll_content,scroll_view,shareText,shareVideoButtons,text_share
+back
+page action_bar_root,btnBack,btnHome,btnMultiselect,btn_action,btn_action_container,btn_edit_another,content,create_time,hint,iv_media_type,recent_task_title,style_name,task_area,task_recycler_view,thumbnail_background,thumbnail_icon,tv_model,video_thumbnail
+back
+page action_bar_root,btnClear,btnCredit,btnGenerate,btnMyPrompt,content,contentScroll,customRoot,etPrompt,fragment_container,generateBar,hostRoot,importTile,itvBodyContainer,ivBack,ivCredit,ivGenerateCredit,ivHistory,ivHistoryRedDot,ivImportBadge,ivImportedImage,ivInspiration,ivModelChevron,ivModelLogo,ivQualityInfo,modelRow,qualityChips,qualityGroup,rvInspirations,tabSwitch,topNav,tvCounter,tvCredit,tvGenerateAmount,tvGenerateLabel,tvModelName,tvTabCustom,tvTabTemplate
+id tvModelName
+wait 2
+page action_bar_root,container,content,coordinator,design_bottom_sheet,ivModelLogo,iv_new,modelRowItem,modelSheetRoot,rvModels,touch_outside,tvModelDesc,tvModelName
+scrollto "Pixverse V6"
+page action_bar_root,container,content,coordinator,design_bottom_sheet,ivModelLogo,iv_new,modelRowItem,modelSheetRoot,rvModels,touch_outside,tvModelDesc,tvModelName
+lbl "Pixverse V6"
+wait 2
+expect "Pixverse V6"
+shot TC-096-replay-1 --settle
+page action_bar_root,btnClear,btnCredit,btnGenerate,btnMyPrompt,content,contentScroll,customRoot,durationChips,etPrompt,fragment_container,generateBar,hostRoot,importTile,itvBodyContainer,ivBack,ivCredit,ivGenerateCredit,ivHistory,ivHistoryRedDot,ivImportBadge,ivImportedImage,ivInspiration,ivModelChevron,ivModelLogo,modelRow,rvInspirations,tabSwitch,topNav,tvCounter,tvCredit,tvGenerateAmount,tvGenerateLabel,tvModelName,tvTabCustom,tvTabTemplate
+id tvGenerateLabel
+?tapif Close
+page action_bar_root,btnBack,btnHome,btnMultiselect,btn_action,btn_action_container,btn_edit_another,content,create_time,hint,iv_media_type,recent_task_title,style_name,task_area,task_recycler_view,thumbnail_background,thumbnail_icon,tv_model,video_thumbnail
+id btn_action
+page action_bar_root,back_button,btn_share,button_area,content,description_area,description_content,description_title,edit_another_button,full_editor_button,home_button,icon_share,preview_area,preview_button,preview_image,regenerate_area,regenerate_button,report_button,save_button,scroll_content,scroll_view,shareText,shareVideoButtons,text_share
+id save_button
+waitfor "Save Successful" --timeout 60
+shot TC-096-replay-2 --settle
+shot TC-096-replay-3 --settle
+case TC-097
+page action_bar_root,back_button,btn_file_location,btn_save_to_camera_roll,btn_share,button_area,content,description_area,description_content,description_title,edit_another_button,full_editor_button,home_button,icon_share,preview_area,preview_button,preview_image,regenerate_area,regenerate_button,report_button,save_button,saved_area,scroll_content,scroll_view,shareText,shareVideoButtons,text_share
+back
+page action_bar_root,btnBack,btnHome,btnMultiselect,btn_action,btn_action_container,btn_edit_another,content,create_time,hint,iv_media_type,recent_task_title,style_name,task_area,task_recycler_view,thumbnail_background,thumbnail_icon,tv_model,video_thumbnail
+back
+page action_bar_root,btnClear,btnCredit,btnGenerate,btnMyPrompt,content,contentScroll,customRoot,durationChips,etPrompt,fragment_container,generateBar,hostRoot,importTile,itvBodyContainer,ivBack,ivCredit,ivGenerateCredit,ivHistory,ivHistoryRedDot,ivImportBadge,ivImportedImage,ivInspiration,ivModelChevron,ivModelLogo,modelRow,rvInspirations,tabSwitch,topNav,tvCounter,tvCredit,tvGenerateAmount,tvGenerateLabel,tvModelName,tvTabCustom,tvTabTemplate
+id tvModelName
+wait 2
+page action_bar_root,container,content,coordinator,design_bottom_sheet,ivModelLogo,iv_new,modelRowItem,modelSheetRoot,rvModels,touch_outside,tvModelDesc,tvModelName
+scrollto "Wan 2.7"
+page action_bar_root,container,content,coordinator,design_bottom_sheet,ivModelLogo,iv_new,modelRowItem,modelSheetRoot,rvModels,touch_outside,tvModelDesc,tvModelName
+lbl "Wan 2.7"
+wait 2
+expect "Wan 2.7"
+shot TC-097-replay-1 --settle
+page action_bar_root,btnClear,btnCredit,btnGenerate,btnMyPrompt,content,contentScroll,customRoot,durationChips,etPrompt,fragment_container,generateBar,hostRoot,importTile,itvBodyContainer,ivBack,ivCredit,ivGenerateCredit,ivHistory,ivHistoryRedDot,ivImportBadge,ivImportedImage,ivInspiration,ivModelChevron,ivModelLogo,modelRow,rvInspirations,tabSwitch,topNav,tvCounter,tvCredit,tvGenerateAmount,tvGenerateLabel,tvModelName,tvTabCustom,tvTabTemplate
+id tvGenerateLabel
+?tapif Close
+page action_bar_root,btnBack,btnHome,btnMultiselect,btn_action,btn_action_container,btn_edit_another,content,create_time,hint,iv_media_type,recent_task_title,style_name,task_area,task_recycler_view,thumbnail_background,thumbnail_icon,tv_model,video_thumbnail
+id btn_action
+page action_bar_root,back_button,btn_share,button_area,content,description_area,description_content,description_title,edit_another_button,full_editor_button,home_button,icon_share,preview_area,preview_button,preview_image,regenerate_area,regenerate_button,report_button,save_button,scroll_content,scroll_view,shareText,shareVideoButtons,text_share
+id save_button
+waitfor "Save Successful" --timeout 60
+shot TC-097-replay-2 --settle
+shot TC-097-replay-3 --settle

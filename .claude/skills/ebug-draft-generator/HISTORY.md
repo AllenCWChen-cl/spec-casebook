@@ -19,3 +19,4 @@ looks arbitrary or someone proposes dropping one. Add a line here, not in the in
 | — | `Device:` is the phone, never the host | A 16.7.0 batch stamped 24 iOS bugs with the Mac that drove the phone |
 | — | S1 bar | A 24-entry batch with wrong billing, missing buttons and absent controls held no S1 |
 | 2026-12-01 | `verify_ebug_drafts.py` skips the sheet-index checks when there is no `Figma/_index/` folder | Every spec agent v2 batch failed with 「unknown sheet」 lines the skill said to ignore, hiding real failures; a missing images folder was a traceback |
+| 2026-12-23 | Severity defined: spec-stated is S2, S4 is not drafted | User: 「讓AI不要發S4, S4的bug RD基本不看」 and 「SPEC有明確定義要發S2」, the latter on DRA262612P0259 (shortest song 00:30, spec 「10 sec to 3 min」), filed as S3 |

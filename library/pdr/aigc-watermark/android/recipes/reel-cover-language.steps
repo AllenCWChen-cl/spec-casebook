@@ -1,0 +1,29 @@
+# Reel Creator media page: press the template cover (it opens Cover Story's page, ISS-AWA-50), that page's Language list
+# and +, then go back (AIGC Watermark TC-198 / TC-204 / TC-210). SM-A5560, 17.0.0 (2612161), written 2026-12-22 (R9-j).
+# Starts on the Reel Creator Home with the Cinematic row's cards at y ≈ 1031 (one drag 540 1700 → 540 900 from the
+# top). Ends on the Home, same place. Nothing is generated. Args: $1 = case ID for the screenshots.
+tap 214 1031 --on image_template_card
+waitfor "Micro Cinema" --timeout 10
+id tv_use
+waitfor "Add Media" --timeout 10
+wait 1
+tap 199 1095 --on source_image_view
+waitfor Generate --timeout 10
+id reelCreatorPreviewCover
+wait 2
+shot $1-cover
+id reelCreatorDropdownSelectBox
+wait 1
+lbl "日本語 (日本)"
+wait 1
+shot $1-language
+id reelCreatorPreviewAddCell
+waitfor "Add Media" --timeout 10
+back
+wait 1
+back
+wait 1
+back
+wait 1
+back
+waitfor Cinematic --timeout 10

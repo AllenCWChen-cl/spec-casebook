@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-102-1.mp3
+length 40.1 s
+language vi 1.00, en 0.00, zh 0.00
+transcribed as vi; no_speech 0.00
+lyrics Nắng vàng rơi trên con phố vắng Tiếng cười ta vang khắp nẹo đường Hẹ ơi đến nhanh bỏ lọ âu phía sau Chuyên đi này chỉ có chúng ta Biển xanh thấm cá trắng dưới chân Hẹ rực rỡ trong tim mỗi người Cùng nhau đi Hẹ này rực rỡ Hẹ rực rỡ Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn
+pitch median 349 Hz, 25-75 % 306-415 Hz, 11 % voiced

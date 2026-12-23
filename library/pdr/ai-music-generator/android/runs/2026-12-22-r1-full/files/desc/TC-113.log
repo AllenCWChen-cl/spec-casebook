@@ -1,0 +1,15 @@
+TC-113 form: Female / Traditional Chinese / 00:30 / 1 / 5; pill 24136
+TC-113: generation took 50 s; no other row worked on meanwhile
+pressed 16:44:59; totalRemain 24136 -> 24131
+tv_my_music_song_duration 01:00
+tv_my_music_playing_time 00:04
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. An upbeat pop song about a summer trip to the sea with friends. Sing it in Ch (1).mp3: 1 file pulled, 0 skipped. 26.9 MB/s (1454116 bytes in 0.052s)
+TC-113-1 <- 1. An upbeat pop song about a summer trip to the sea with friends. Sing it in Ch (1).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=60.264417 mean_volume: -14.3 dB
+length 60.3 s
+language zh 0.72, ko 0.20, en 0.03
+transcribed as zh; no_speech 0.00
+lyrics 蓝色的天我们的夏天向着海边出发的瞬间微风吹过脸庞的笑脸奔向大海拥抱着蔚蓝我们的友谊快乐到无限这个夏天就在海岸线啦啦啦啦我们的海边永远的夏天不обыflunct this time谢谢大家
+pitch median 147 Hz, 25-75 % 110-237 Hz, 17 % voiced
+in words      median 433 Hz, 25-75 % 328-443, <165 8 %, >200 90 %, 338 frames
+between words median 374 Hz, 25-75 % 363-556, <165 4 %, >200 94 %, 272 frames

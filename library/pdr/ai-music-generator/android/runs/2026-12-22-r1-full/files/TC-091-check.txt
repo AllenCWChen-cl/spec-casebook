@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-091-1.mp3
+length 29.7 s
+language ko 0.99, en 0.01, ja 0.00
+transcribed as ko; no_speech 0.00
+lyrics 창문 너머 펼쳐진 푸른 바다빛 웃음소리 가득한 우리들의 여름 Oh summer trip with friends 눈부신 태양 아래 영원할 기억 끝없이 달리는 이 기분 너와 함께 우리 함께한 이 여름 Let's go 아멘
+pitch median 165 Hz, 25-75 % 83-216 Hz, 17 % voiced

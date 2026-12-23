@@ -1,0 +1,20 @@
+{
+ "tr": "TR261216-0056",
+ "build": "2612161",
+ "trNote": "TR261216-0056 is the TR of 17.0.0.2612161, the build the R9 run tested.",
+ "lede": "Twelve cards from the R9 full run on 17.0.0.2612161 (Samsung SM-A5560, Stage). This batch replaces the R6, R7 and R8 batches on the same build (none reviewed). New: ISS-AWA-52 to ISS-AWA-57; read ISS-AWA-52 first, it changes saved projects. Three PM questions (Video Edit by Chat placement, songs without C2PA, style tabs from PIP Photo) are no longer cards: they go to Knowledge Center. Every other failure is cited against an open Android ticket or dropped by a ruling.",
+ "why": {
+  "ISS-AWA-52": "Saved projects change without the user knowing. Reproduced on purpose once, seen twice more.",
+  "ISS-AWA-53": "TC-042: measured on two runs' files; only the 512 x 512 Talking Avatar result is affected.",
+  "ISS-AWA-54": "Seen once, after a server timeout. The credits did arrive; the defect is that nothing is said.",
+  "ISS-AWA-55": "2 of 2. Music tool, outside the watermark tool list: move it if you prefer.",
+  "ISS-AWA-56": "Intermittent, 3 of 20 over two runs. RD may ask for a surer repro.",
+  "ISS-AWA-57": "Only while the credit server times out. S4: drop it if too minor.",
+  "ISS-AWA-42": "TC-368: now with its cause in the log (missing local cache files).",
+  "ISS-AWA-50": "Seen again, 7 of 7 in all. Reel Creator's own behaviour: move it if you prefer.",
+  "ISS-AWA-51": "Seen again, 6 of 6 in all. Music tool.",
+  "ISS-AWA-32": "TC-126: the C2PA sheet says CyberLink signs this file. Seen on five runs.",
+  "ISS-AWA-45": "Seen again, S4. Music tool: drop it if out of scope.",
+  "ISS-AWA-44": "Only seen on R6; later runs did not try this path. Recheck first if you want a newer sighting."
+ }
+}

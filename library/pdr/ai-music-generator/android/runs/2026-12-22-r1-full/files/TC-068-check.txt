@@ -1,0 +1,6 @@
+== library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/files/TC-068-1.mp3
+length 52.5 s
+language en 0.81, ru 0.04, ja 0.03
+transcribed as en; no_speech 0.00
+lyrics Maps on the dash and the windows down Leaving behind the noise of the town Sun on the glass, just the radio hum Waiting for the best part of summer to come Oh, we're chasing the sun till the light starts to fade Best road trip, rhythm in a golden haze We could stay here for a thousand days The best days, best times Don't ever let the light go Yeah, we're gone
+pitch median 198 Hz, 25-75 % 124-248 Hz, 21 % voiced

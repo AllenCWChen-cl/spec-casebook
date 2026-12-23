@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-077-1.mp3
+length 52.0 s
+language es 1.00, en 0.00, pt 0.00
+transcribed as es; no_speech 0.00
+lyrics Música Maletas listas bajo el sol radiante El mapa indica un camino emocionante Amigos riendo, nada nos detiene Este viaje es lo que lo lapier Un paraíso que sabe a miel
+pitch median 93 Hz, 25-75 % 83-131 Hz, 15 % voiced

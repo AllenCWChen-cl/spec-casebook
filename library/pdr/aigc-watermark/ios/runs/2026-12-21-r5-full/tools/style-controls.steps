@@ -1,0 +1,22 @@
+# style-controls.steps — R5-l TC-299, TC-304: on the editor's AI Style Transfer panel with a style applied and the list at its end:
+# compare (tap only, never hold: KP-300), Report › ‹ › Leave (nothing sent), the heart of the style at x $2 on and off.
+# Tabs and ⌀ are done after it by hand. $1 = case, $2 = x of a heart in the row at y 846 (94, 193, 291, 390).
+id rendererViewController.UIButton.compareBtn
+wait 1
+shot $1-c1-compare
+id rendererViewController.UIButton.report
+wait 3
+shot $1-c2-report --settle
+id feedbackVC.UIButton.close
+wait 2
+shot $1-c3-leave --settle
+tap 285 513 --on Leave
+wait 2
+tap $2 846
+wait 1
+shot $1-c4-heart
+wait 4
+tap $2 846
+wait 1
+shot $1-c5-unheart
+wait 3

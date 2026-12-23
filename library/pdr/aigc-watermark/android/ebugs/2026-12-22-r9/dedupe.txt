@@ -1,0 +1,30 @@
+# AIGC Watermark Android, round R9 (17.0.0 2612161), dedupe, Android pool only (per OS, user 2026-10-28), 2026-12-22
+# `ecl_query.py dedupe upload/bodies.json --product "PowerDirector Mobile for Android"` (dedupe-query.txt): 12 entries searched (Timeline 1400, Talking Avatar 180, Credits 173, My AI Music 3, Text to Image (Editor) 0, Image to Video 507, My Artwork (Pro tab) 1, Reel Creator (Cinematic) 0, AI Music Generator (Editor) 0, AI Voice Changer 161, My AI Music 3, Video Edit by Chat 77);
+# plus `bugs --text` on the core names, since a name with brackets searches 0: credit, project, Text to Image, Avatar, My AI Music, color, price, Artwork, Timeline, Notification; and the 71 open tickets of version 17.0.0, read against every entry.
+# Statuses of the cited tickets read 2026-12-22 with `ecl_query.py bug`. Changed since R8: P0225 RDResolved to TRCreated (fixed in 17.1.0.2612211). Nothing commented on.
+
+# Drafted (no same-OS duplicate):
+# ISS-AWA-52 (O-16, O-25): no ticket on clips landing in another project; DRA262611P0100 (Timeline task result makes a new project) and DRA262611P0368 are other points.
+# ISS-AWA-53 (TC-042): no saved-colour ticket for Talking Avatar; DRA252507-0198 (HDR source exported in another tone, Close, 15.6) is another cause.
+# ISS-AWA-54 (O-29, O-31): DRA262611P0114 (page shown after a purchase), DRA262606-0068 (already owned, Close) and DRA262611P0311 (pack offered) are other points.
+# ISS-AWA-55 (O-14): none among the My AI Music tickets.
+# ISS-AWA-56 (O-38, O-39): DRA262611P0353 (closing an item opened from My Artwork, Close, verified on 2612021) is another path.
+# ISS-AWA-57 (O-26): DRA262610P0281 (Kling 4.0 price, CMS action id), DRA262612P0226 (HappyWan), DRA262609P0044 (Text to Image, Close) and DRA262607-0231 (empty prompt, Close) are other causes.
+# ISS-AWA-42 (TC-368): no blank-thumbnail ticket among 72 My Artwork tickets; DRA262611P0351 is the page margin.
+# ISS-AWA-50, 51, 32, 45, 44: as judged on R8 (2026-12-21-r8/dedupe.txt), no new ticket since.
+
+# Left off the drafts (same-OS ticket):
+DRA262612P0225	AI Storytelling fails on its own 0.5 s polling (TRCreated, fixed in 17.1.0.2612211); 2/2 on 2612161 in R9	TC-032, TC-033, TC-034, TC-110
+DRA262612P0140	AI Storytelling charged tasks open support instead of a playable video (Assigned); covers the 2 x 25 not returned (O-9, O-11)	TC-032, TC-033, TC-034, TC-110
+DRA262612P0088	Q-22 Reel Creator on the Photo / PIP Photo first layer, not under Effects (NewCreated, PM)	TC-202, TC-208
+DRA262611P0224	Q-10 no AI label in the editor preview (NewCreated, PM)	TC-064, TC-067, TC-070, TC-073, TC-076, TC-295, TC-301, TC-307, TC-313, TC-319, TC-325, TC-331, TC-337
+DRA262611P0322	Q-13 editor exports carry one CyberLink manifest Off and On (NewCreated, PM)	TC-157
+DRA262611P0227	Q-1 switch On after a reset (NewCreated, PM)	TC-008
+DRA262611P0345	Text to Image from Photo / PIP Photo Tools drops the photo selection (NewCreated); carried, not run	TC-272, TC-273, TC-278, TC-279
+DRA262611P0346	AI Cartoon / AI Sketch results not in My Artwork (NewCreated, PM)	TC-283, TC-289
+DRA262611P0347	Leaving AI Cartoon / AI Sketch at the photo step opens an empty editor (NewCreated, PM)	TC-284, TC-285, TC-290, TC-291
+DRA262611P0348	Leaving Text to Speech keeps the added title (NewCreated, PM)	TC-296, TC-297, TC-302, TC-303
+DRA262611P0349	Leaving Global Audio AI Voice Changer leaves the clip selected (NewCreated, PM)	TC-314, TC-315
+DRA262611P0350	Back from Menu My Artwork lands on Home (NewCreated, PM)	TC-367
+DRA262611P0229	Music Generate opens no AIGC dialog: QA Propose Won't Fix, a ruling (KF-011); dropped	TC-054, TC-057, TC-343, TC-351, TC-359, TC-055, TC-056, TC-128, TC-344, TC-345, TC-352, TC-353, TC-360, TC-361
+DRA262611P0342	Clip-toolbar entries do not take the selected clip: Cancelled as expected (ruling, KP-171); dropped	TC-173, TC-179, TC-203, TC-209

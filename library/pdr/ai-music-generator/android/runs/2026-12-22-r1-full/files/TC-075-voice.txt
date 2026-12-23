@@ -1,0 +1,3 @@
+== TC-075-1.mp3
+in words      median 242 Hz, 25-75 % 186-330, <165 14 %, >200 70 %, 279 frames
+between words median 388 Hz, 25-75 % 324-549, <165 1 %, >200 96 %, 180 frames

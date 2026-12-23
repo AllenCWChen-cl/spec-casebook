@@ -1,0 +1,13 @@
+logcat getCreditHistory (createTime is UTC, phone time = UTC+8): the song cut off at 14:33:53 has no returned line
+2026-12-22T06:30:12Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:30:13Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator  (x2)
+2026-12-22T06:30:14Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:31:42Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:33:53Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:37:09Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:38:21Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:38:53Z    5  returned  null                     Generation failed, credits returned
+2026-12-22T06:39:09Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:40:03Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:41:11Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator
+2026-12-22T06:42:27Z   -5  consume   genaudio_1_music_google_lyria3pro_none AI Music Generator

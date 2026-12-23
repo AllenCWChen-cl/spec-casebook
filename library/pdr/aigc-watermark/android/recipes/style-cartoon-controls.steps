@@ -1,0 +1,44 @@
+# AI Style Transfer panel, AI Cartoon tab: press every control once, nothing kept (AIGC Watermark entry rows TC-282 and
+# the PIP Photo rows). SM-A5560 (1080 x 2340), 17.0.0 (2612161), written 2026-12-22 (R9-l) from R8's route of TC-282.
+# Starts: the panel open on the AI Cartoon tab with a photo selected, no style applied (after 「Try It Now」 and a photo).
+# Ends: the same panel, Elf applied, AI Cartoon tab scrolled to its start. Compare is held by hand afterwards (a
+# screenshot is needed while it is held). No price on Pro. Args: $1 = tag for the screenshots (the case ID).
+tap 147 1750 --on Elf
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-elf
+tap 409 1750 --on Police
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-police
+tap 670 1750 --on Princess
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-princess
+tap 932 1750 --on Prince
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-prince
+tap 147 2045 --on Cowboy
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-cowboy
+tap 409 2045 --on School
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-school
+tap 670 2045 --on Maid
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-maid
+tap 932 2045 --on Athlete
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-athlete
+fingerdrag 540 2150 540 1750
+wait 1
+shot $1-row3
+lbl Warrior
+?waitfor "Working our magic" --timeout 4
+waitfor "Working our magic" --gone --timeout 90 --every 2
+shot $1-warrior

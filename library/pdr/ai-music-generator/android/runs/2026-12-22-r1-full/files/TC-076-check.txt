@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-076-1.mp3
+length 36.5 s
+language es 0.99, en 0.01, pt 0.00
+transcribed as es; no_speech 0.00
+lyrics Maletas listas, el sol ya salió, la ruta espera, el motor se encendió Con mis amigos y esta canción, sigue el ritmo de mi corazón De mi corazón, verano eterno, no pares de bailar Bajo el cielo azul, frente a Liz por siempre, risa sin fin Este viaje es para ti, para mí Fotos y sueños que da, risa sin fin Este viaje es para ti, para mí Si para no hacerlo
+pitch median 111 Hz, 25-75 % 92-277 Hz, 24 % voiced

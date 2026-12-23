@@ -1,0 +1,14 @@
+# AI Music Generator Android, round R1 (17.1.0 2612211), dedupe, Android pool only (per OS), 2026-12-22
+# `ecl_query.py dedupe upload/bodies.json --product "PowerDirector Mobile for Android"` (dedupe-query.txt): 21 entries against 87 AI Music tickets; 0 open tickets on 17.1.0; TR261221-0046 holds none of ours.
+# Also `bugs --text` "AI Music", "Music Generator", "My AI Music", "Lyria": no ticket on any 17.x build. The status of every ticket cited was read today; nothing commented on.
+
+# Drafted (no same-OS duplicate): ISS-AMG-01 to ISS-AMG-21.
+# ISS-AMG-01 (demo page): DRA252502-0091 (NewCreated) is 「Enable all tips」 not bringing the page back; DRA252503-0292 (NotReproducible) and DRA252505-0042 (closed) open My AI Music first. Other points.
+# ISS-AMG-02 (way back to an empty editor): DRA252509-0087 (Assigned) is the timeline flashing on the way in; DRA252512-0114 (NeedCodeReview) a ghost image on the Music page tab. Other points; the first is named in the QA note.
+# ISS-AMG-06 (shortest length): DRA242412-0114 (closed) is the default value.
+# ISS-AMG-09 (offline): DRA262612P0040 (Assigned) is Generate with no reaction when signed out, on a foldable: another state, perhaps the same missing message. Fix one, check the other.
+# ISS-AMG-14 (renamed song): DRA252502-0112 (NewCreated, PM) is two tasks with the same song name.
+# ISS-AMG-16, 17, 19 (empty states, sort): DRA262607-0285 (QA Propose Wont Fix) is the 「Favorite」 text of 16.6.0, which is right now; DRA262607-0286 (QA Propose Wont Fix) asks for a sort on 「Generated」; DRA252503-0324 (Postpone) is the font size of the old hint. Other points.
+# ISS-AMG-20 (landscape tags): DRA262612P0060 and DRA262612P0061 (Assigned) are the portrait tag box on foldables hiding the Theme section.
+
+# Left off the drafts (same-OS ticket): none.

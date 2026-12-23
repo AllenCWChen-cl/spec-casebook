@@ -28,6 +28,11 @@ Pointers: *overlay* = `ebug-tr-filer/references/spec-agent-v2-overlay.md`; `conf
 - **eBug owner and type (RD, 2026-10-21; revertible).** Spec Agent v2 findings are `[AIAgent]` Functional or `[UI]`, owner
   RD, never `[UX]`; a finding with no spec basis goes to PM for a decision; exploration (`[AIFound]`) keeps `[UX]`.
   The 2026-10-20 rule and how to restore it: `AGENTS-HISTORY.md` (same title, "Revert") and overlay rule 5.
+- **Spec-defined is S2, S4 is never filed (2026-12-23).** A departure from what the spec states explicitly is S2; an S4
+  is only listed under Not raised, never raised to S3 to file it (`owner.md` › Severity, overlay rule 9,
+  `check_ebug_format.py`).
+- **OS Language (2026-12-23).** Left empty on an API filing, with no question or To do for it; when a ticket is edited
+  on the web form, which requires it, tick 「24 Languages」 (`web-form.md` › *Correcting a filed IF3 ticket*).
 - **Text bugs go to RD or PM (2026-11-11).** RD when the spec states the text and the app shows something else; PM
   when the spec's own text must change (wrong, unclear, sheets disagree, none states it) (`owner.md`, overlay rule 5).
 - **Translation problems go to PC-Doc (2026-11-26).** Anything fixed by rewording a translated string is BugBelong

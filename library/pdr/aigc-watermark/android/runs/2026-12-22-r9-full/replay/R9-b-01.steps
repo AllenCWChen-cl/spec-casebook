@@ -1,0 +1,37 @@
+# Replay flow R9-b-01: TC-050 … TC-049 (2 rows: TC-050, TC-049), the commands that passed them in 2026-12-21-r8-full,
+# played back with `do` in the order that run did them (run.md step 3, *Replay*). Before a press the screen is checked
+# against the page it was pressed on then (`page`, where that run recorded it) and the press against the element it
+# hit (--on). It stops at the first step that does not find them, pressing nothing: look at the screen, then carry on
+# with `do <this file> --from N` as the stop says. Judge each row from its own screenshots (<ID>-replay-1 …).
+case TC-050
+page action_bar_root,btn_add_to_timeline,btn_image_to_video,card_view,content,displayed_img,fragment_container,iv_close,iv_download,iv_home,iv_report,iv_share,iv_sticker,layout_action_buttons,layout_action_icons,layout_bottom_panel,layout_normal,layout_toolbar,rv_thumbnail,scroll_description,tv_description_content,tv_description_title,view_is_selected
+id iv_download
+shot TC-050-replay-1 --settle
+shot TC-050-replay-2 --settle
+case TC-049
+page action_bar_root,btn_add_to_timeline,btn_image_to_video,card_view,content,displayed_img,fragment_container,iv_close,iv_download,iv_home,iv_report,iv_share,iv_sticker,layout_action_buttons,layout_action_icons,layout_bottom_panel,layout_normal,layout_toolbar,rv_thumbnail,scroll_description,tv_description_content,tv_description_title,view_is_selected
+back
+page action_bar_root,btn_copy,card_view,content,fragment_container,iv_close,iv_home,iv_sticker,layout_normal,layout_toolbar,ll_button_container,rv_image,tv_hint,tv_hint_description,tv_prompt,tv_select_top
+back
+page action_bar_root,ai_magic_title_view,artwork_recycler_view,card_view,card_view_date,child_container,content,credit_icon,credit_point_textview,credit_remain_area,full_layout_container,iv_ai_magic,iv_ai_magic_title_select,iv_home,iv_media_type,iv_my_artwork_title_select,iv_premium,iv_sticker,iv_thumbnail,layout_ai_magic,layout_container,layout_home,layout_normal,layout_premium,layout_project,layout_tabs,layout_template,my_artwork_category,my_artwork_title_view,recent_container,root_container,rv_recent,rv_result,selection_view,tv_ai_magic,tv_ai_magic_title,tv_category,tv_date,tv_home,tv_my_artwork_title,tv_premium,tv_recent,view_bottom_bg,view_bottom_divider
+lbl "AI Magic"
+page action_bar_root,ai_magic_recycler_view,ai_magic_title_view,card_view,content,credit_icon,credit_point_textview,credit_remain_area,full_layout_container,iv_ai_magic,iv_ai_magic_title_select,iv_home,iv_my_artwork_title_select,iv_premium,iv_sticker,layout_ai_magic,layout_ai_tools,layout_container,layout_home,layout_normal,layout_premium,layout_project,layout_tabs,layout_template,my_artwork_title_view,tv_ai_magic,tv_ai_magic_title,tv_home,tv_my_artwork_title,tv_premium,tv_subtitle,tv_title,view_bottom_bg,view_bottom_divider
+lbl "My Artwork"
+shot TC-049-replay-1 --settle
+page action_bar_root,ai_magic_title_view,artwork_recycler_view,card_view,card_view_date,child_container,content,credit_icon,credit_point_textview,credit_remain_area,full_layout_container,iv_ai_magic,iv_ai_magic_title_select,iv_home,iv_media_type,iv_my_artwork_title_select,iv_premium,iv_sticker,iv_thumbnail,layout_ai_magic,layout_container,layout_home,layout_normal,layout_premium,layout_project,layout_tabs,layout_template,my_artwork_category,my_artwork_title_view,recent_container,root_container,rv_recent,rv_result,selection_view,tv_ai_magic,tv_ai_magic_title,tv_category,tv_date,tv_home,tv_my_artwork_title,tv_premium,tv_recent,view_bottom_bg,view_bottom_divider
+tap 300 1040 --on layout_normal
+page action_bar_root,btn_copy,card_view,content,fragment_container,iv_close,iv_home,iv_sticker,layout_normal,layout_toolbar,ll_button_container,rv_image,tv_hint,tv_hint_description,tv_prompt,tv_select_top
+tap 290 535 --on card_view
+shot TC-049-replay-2 --settle
+page action_bar_root,btn_add_to_timeline,btn_image_to_video,card_view,content,displayed_img,fragment_container,iv_close,iv_download,iv_home,iv_report,iv_share,iv_sticker,layout_action_buttons,layout_action_icons,layout_bottom_panel,layout_normal,layout_toolbar,rv_thumbnail,scroll_description,tv_description_content,tv_description_title,view_is_selected
+lbl "Add to Timeline"
+shot TC-049-replay-3 --settle
+page action_bar_root,adjustable_parameter_block,aspect_ratio_frame,boundary_constraint_layout,boundary_container,btn_add_music,btn_fullScreen,btn_home,btn_play,btn_redo,btn_save_menu,btn_setting,btn_timeline_expander,btn_timeline_expander_hz_bottom,btn_timeline_expander_hz_top,btn_undo,color_dropper_roi_view,container_of_tracks,container_timeline_expander,content,dummy_seekbar_view,edit_action_bar,editor_control_movie_view_left_anchor_view,editor_preview_screen,effect_adjust_view_switcher,fragment_audio_ducking_tutorial,fragment_container_font,fragment_container_shift_or_push_clips,header_container_of_not_main,ic_popup,icon,icon_import_vp_pinned,intro_video_entry,intro_video_icon,intro_video_text,item_view_beat_dot,item_view_border,item_view_thumbnail_view,item_view_type_icon,iv_add_music,label,layout_editor_actual_view,layout_editor_all,layout_import_vp_pinned,layout_timeline_container,layout_timeline_expander,layout_timeline_header,libraryEntryList,master_mute_entry,master_mute_icon,master_mute_text,motion_tracker_view,movie_view,movie_view_container,movie_view_layout,outro_video_entry,outro_video_icon,outro_video_text,playActionBar,playingTime
+tap 540 1408 --on [AID]TimeLine_Play
+shot TC-049-replay-4 --settle
+page btn_close,content,help_not_show_tip_again,help_view_text
+id btn_close
+page action_bar_root,adjustable_parameter_block,aspect_ratio_frame,boundary_constraint_layout,boundary_container,btn_add_music,btn_fullScreen,btn_home,btn_play,btn_redo,btn_save_menu,btn_setting,btn_timeline_expander,btn_timeline_expander_hz_bottom,btn_timeline_expander_hz_top,btn_undo,color_dropper_roi_view,container_of_tracks,container_timeline_expander,content,dummy_seekbar_view,edit_action_bar,editor_control_movie_view_left_anchor_view,editor_preview_screen,effect_adjust_view_switcher,fragment_audio_ducking_tutorial,fragment_container_font,fragment_container_shift_or_push_clips,header_container_of_not_main,ic_popup,icon,icon_import_vp_pinned,intro_video_entry,intro_video_icon,intro_video_text,item_view_beat_dot,item_view_border,item_view_thumbnail_view,item_view_type_icon,iv_add_music,label,layout_editor_actual_view,layout_editor_all,layout_import_vp_pinned,layout_timeline_container,layout_timeline_expander,layout_timeline_header,libraryEntryList,master_mute_entry,master_mute_icon,master_mute_text,motion_tracker_view,movie_view,movie_view_container,movie_view_layout,outro_video_entry,outro_video_icon,outro_video_text,playActionBar,playingTime
+tap 540 1408 --on [AID]TimeLine_Play
+shot TC-049-replay-5 --settle
+shot TC-049-replay-6 --settle

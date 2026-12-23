@@ -1,0 +1,6 @@
+== /Users/ethanhsu/Desktop/pdr-spec-casebook/library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/tools/../files/TC-088-1.mp3
+length 57.5 s
+language it 1.00, en 0.00, es 0.00
+transcribed as it; no_speech 0.00
+lyrics Finestre giù, la musica che va, sabbia e sale, libertà Corriamo forte verso il mare, blon guardiamo mai più indietro Questa estate non finisce ma... Sotto il sole, fino al tramonto, un viaggio che non ha mai fine Non ha mai fine Sempre con mondo Un viaggio che Non ha mai fine Non ha mai fine Oh, oh, oh Addio estate Addio estate Grazie a tutti.
+pitch median 248 Hz, 25-75 % 98-293 Hz, 10 % voiced

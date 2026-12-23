@@ -1,0 +1,11 @@
+# Renames one song of My AI Music from its ⋮ sheet. $1 = y of the song's ⋮ button, $2 = the new name (quoted).
+# Starts: My AI Music, 「Favorite」 or 「Generated」, the song in view, nothing selected. Ends: the same page, song renamed.
+# The ⋮ sheet's rows are not in the page source: 「Rename」 is pressed by position (1080 x 2400).
+tap 1012 $1
+wait 1.5
+tap 250 1964
+waitfor "OK" --timeout 10
+clear et_rename_title
+type $2
+id btn_rename_ok
+wait 1.5

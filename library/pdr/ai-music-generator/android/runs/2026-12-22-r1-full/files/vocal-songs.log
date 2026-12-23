@@ -1,0 +1,289 @@
+TC-068 form: A pop song about a summer trip with friends / Female / English / 00:30 / 1 / 5; pill 24366
+TC-068: generation took 48 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:53
+pressed 14:50:24; totalRemain 24366 -> 24361
+TC-069 form: A pop song about a summer trip with friends / Male / English / 00:30 / 1 / 5; pill 24361
+TC-069: generation took 78 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:11
+tv_my_music_playing_time 00:04
+pressed 14:52:40; totalRemain 24361 -> 24356
+TC-069-1 <- 1. A pop song about a summer trip with friends (1).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=70.817917 mean_volume: -14.3 dB
+TC-070 form: A pop song about a summer trip with friends / Female / Japanese / 00:30 / 1 / 5; pill 24356
+TC-070: generation took 46 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:29
+tv_my_music_playing_time 00:04
+pressed 14:55:52; totalRemain 24356 -> 24351
+TC-070-1 <- 1. A pop song about a summer trip with friends (2).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=29.178708 mean_volume: -14.3 dB
+TC-071 form: A pop song about a summer trip with friends / Male / Japanese / 00:30 / 1 / 5; pill 24351
+TC-071: generation took 48 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:55
+tv_my_music_playing_time 00:05
+pressed 14:57:30; totalRemain 24351 -> 24346
+TC-071-1 <- 1. A pop song about a summer trip with friends (3).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=55.144417 mean_volume: -14.3 dB
+TC-072 form: A pop song about a summer trip with friends / Female / Traditional Chinese / 00:30 / 1 / 5; pill 24346
+TC-072: generation took 48 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:00
+tv_my_music_playing_time 00:04
+pressed 14:59:05; totalRemain 24346 -> 24341
+TC-072-1 <- 1. A pop song about a summer trip with friends (4).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=60.003208 mean_volume: -14.3 dB
+TC-073 form: A pop song about a summer trip with friends / Male / Traditional Chinese / 00:30 / 1 / 5; pill 24341
+TC-073: generation took 47 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:41
+tv_my_music_playing_time 00:04
+pressed 15:00:46; totalRemain 24341 -> 24336
+TC-073-1 <- 1. A pop song about a summer trip with friends (5).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=41.351792 mean_volume: -14.3 dB
+TC-074 form: A pop song about a summer trip with friends / Female / German / 00:30 / 1 / 5; pill 24336
+TC-074: generation took 49 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:36
+tv_my_music_playing_time 00:04
+pressed 15:05:32; totalRemain 24336 -> 24331
+TC-074-1 <- 1. A pop song about a summer trip with friends (6).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=35.500333 mean_volume: -14.3 dB
+TC-075 form: A pop song about a summer trip with friends / Male / German / 00:30 / 1 / 5; pill 24331
+TC-075: generation took 47 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:58
+tv_my_music_playing_time 00:04
+pressed 15:07:13; totalRemain 24331 -> 24326
+TC-075-1 <- 1. A pop song about a summer trip with friends (7).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=57.887292 mean_volume: -14.3 dB
+TC-076 form: A pop song about a summer trip with friends / Female / Spanish / 00:30 / 1 / 5; pill 24326
+TC-076: generation took 45 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:37
+tv_my_music_playing_time 00:05
+pressed 15:08:50; totalRemain 24326 -> 24321
+TC-076-1 <- 1. A pop song about a summer trip with friends (8).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=36.519125 mean_volume: -14.3 dB
+TC-077 form: A pop song about a summer trip with friends / Male / Spanish / 00:30 / 1 / 5; pill 24321
+TC-077: generation took 48 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:52
+tv_my_music_playing_time 00:05
+pressed 15:10:28; totalRemain 24321 -> 24316
+TC-077-1 <- 1. A pop song about a summer trip with friends (9).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=51.957500 mean_volume: -14.3 dB
+TC-078 form: A pop song about a summer trip with friends / Female / Persian / 00:30 / 1 / 5; pill 24316
+TC-078: generation took 56 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:59
+tv_my_music_playing_time 00:04
+pressed 15:12:06; totalRemain 24316 -> 24311
+TC-078-1 <- 1. A pop song about a summer trip with friends (10).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=59.062792 mean_volume: -14.3 dB
+TC-079 form: A pop song about a summer trip with friends / Male / Persian / 00:30 / 1 / 5; pill 24311
+TC-079: generation took 47 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:00
+tv_my_music_playing_time 00:04
+pressed 15:13:58; totalRemain 24311 -> 24306
+TC-079-1 <- 1. A pop song about a summer trip with friends (11).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=59.872583 mean_volume: -14.3 dB
+TC-080 form: A pop song about a summer trip with friends / Female / French / 00:30 / 1 / 5; pill 24306
+TC-080: generation took 46 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:29
+tv_my_music_playing_time 00:04
+pressed 15:16:46; totalRemain 24306 -> 24301
+TC-080-1 <- 1. A pop song about a summer trip with friends (12).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=29.439958 mean_volume: -14.3 dB
+TC-081 form: A pop song about a summer trip with friends / Male / French / 00:30 / 1 / 5; pill 24301
+TC-081: generation took 46 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:50
+tv_my_music_playing_time 00:04
+pressed 15:18:25; totalRemain 24301 -> 24296
+TC-081-1 <- 1. A pop song about a summer trip with friends (13).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=50.442375 mean_volume: -14.3 dB
+TC-082 form: A pop song about a summer trip with friends / Female / Hebrew / 00:30 / 1 / 5; pill 24296
+TC-082: generation took 49 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:00
+tv_my_music_playing_time 00:04
+pressed 15:20:00; totalRemain 24296 -> 24291
+TC-082-1 <- 1. A pop song about a summer trip with friends (14).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=60.029333 mean_volume: -14.3 dB
+TC-083 form: A pop song about a summer trip with friends / Male / Hebrew / 00:30 / 1 / 5; pill 24291
+TC-083: generation took 46 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:35
+tv_my_music_playing_time 00:04
+pressed 15:21:43; totalRemain 24291 -> 24286
+TC-083-1 <- 1. A pop song about a summer trip with friends (15).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=35.082375 mean_volume: -14.3 dB
+TC-084 form: A pop song about a summer trip with friends / Female / Hindi / 00:30 / 1 / 5; pill 24286
+TC-084: generation took 47 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:49
+tv_my_music_playing_time 00:05
+pressed 15:23:19; totalRemain 24286 -> 24281
+TC-084-1 <- 1. A pop song about a summer trip with friends (16).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=48.613833 mean_volume: -14.3 dB
+TC-085 form: A pop song about a summer trip with friends / Male / Hindi / 00:30 / 1 / 5; pill 24281
+TC-085: generation took 49 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:00
+tv_my_music_playing_time 00:04
+pressed 15:24:59; totalRemain 24281 -> 24276
+TC-085-1 <- 1. A pop song about a summer trip with friends (17).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=60.107708 mean_volume: -14.3 dB
+TC-086 form: A pop song about a summer trip with friends / Female / Indonesian / 00:30 / 1 / 5; pill 24276
+TC-086: generation took 65 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:59
+tv_my_music_playing_time 00:04
+pressed 15:26:41; totalRemain 24276 -> 24271
+TC-086-1 <- 1. A pop song about a summer trip with friends (18).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=59.271792 mean_volume: -14.3 dB
+TC-087 form: A pop song about a summer trip with friends / Male / Indonesian / 00:30 / 1 / 5; pill 24271
+TC-087: generation took 72 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:52
+tv_my_music_playing_time 00:04
+pressed 15:29:01; totalRemain 24271 -> 24266
+TC-087-1 <- 1. A pop song about a summer trip with friends (19).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=52.062000 mean_volume: -14.3 dB
+TC-088 form: A pop song about a summer trip with friends / Female / Italian / 00:30 / 1 / 5; pill 24266
+TC-088: generation took 59 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:57
+tv_my_music_playing_time 00:04
+pressed 15:41:52; totalRemain 24266 -> 24261
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (20).mp3: 1 file pulled, 0 skipped. 30.3 MB/s (1387661 bytes in 0.044s)
+TC-088-1 <- 1. A pop song about a summer trip with friends (20).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=57.495458 mean_volume: -14.3 dB
+TC-089 form: A pop song about a summer trip with friends / Male / Italian / 00:30 / 1 / 5; pill 24261
+TC-089: generation took 66 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:36
+tv_my_music_playing_time 00:04
+pressed 15:44:13; totalRemain 24261 -> 24256
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (21).mp3: 1 file pulled, 0 skipped. 27.6 MB/s (882348 bytes in 0.031s)
+TC-089-1 <- 1. A pop song about a summer trip with friends (21).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=36.440750 mean_volume: -14.3 dB
+TC-090 form: A pop song about a summer trip with friends / Female / Korean / 00:30 / 1 / 5; pill 24256
+TC-090: generation took 59 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:22
+tv_my_music_playing_time 00:04
+pressed 15:47:05; totalRemain 24256 -> 24251
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (22).mp3: 1 file pulled, 0 skipped. 30.0 MB/s (1972595 bytes in 0.063s)
+TC-090-1 <- 1. A pop song about a summer trip with friends (22).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=81.867708 mean_volume: -14.3 dB
+TC-091 form: A pop song about a summer trip with friends / Male / Korean / 00:30 / 1 / 5; pill 24251
+TC-091: generation took 53 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:30
+tv_my_music_playing_time 00:04
+pressed 15:49:29; totalRemain 24251 -> 24246
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (23).mp3: 1 file pulled, 0 skipped. 26.2 MB/s (719971 bytes in 0.026s)
+TC-091-1 <- 1. A pop song about a summer trip with friends (23).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=29.675042 mean_volume: -14.3 dB
+TC-092 form: A pop song about a summer trip with friends / Female / Malay / 00:30 / 1 / 5; pill 24246
+TC-092: generation took 57 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:59
+tv_my_music_playing_time 00:05
+pressed 15:51:34; totalRemain 24246 -> 24241
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (24).mp3: 1 file pulled, 0 skipped. 28.1 MB/s (1434054 bytes in 0.049s)
+TC-092-1 <- 1. A pop song about a summer trip with friends (24).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=59.428500 mean_volume: -14.3 dB
+TC-093 form: A pop song about a summer trip with friends / Male / Malay / 00:30 / 1 / 5; pill 24241
+TC-093: generation took 48 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:52
+tv_my_music_playing_time 00:04
+pressed 15:53:40; totalRemain 24241 -> 24236
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (25).mp3: 1 file pulled, 0 skipped. 27.4 MB/s (1260392 bytes in 0.044s)
+TC-093-1 <- 1. A pop song about a summer trip with friends (25).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=52.192583 mean_volume: -14.3 dB
+TC-094 form: A pop song about a summer trip with friends / Female / Dutch / 00:30 / 1 / 5; pill 24236
+TC-094: generation took 46 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:36
+tv_my_music_playing_time 00:04
+pressed 15:55:26; totalRemain 24236 -> 24231
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (26).mp3: 1 file pulled, 0 skipped. 28.4 MB/s (861032 bytes in 0.029s)
+TC-094-1 <- 1. A pop song about a summer trip with friends (26).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=35.552583 mean_volume: -14.3 dB
+TC-095 form: A pop song about a summer trip with friends / Male / Dutch / 00:30 / 1 / 5; pill 24231
+TC-095: generation took 47 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:30
+tv_my_music_playing_time 00:04
+pressed 15:57:20; totalRemain 24231 -> 24226
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (27).mp3: 1 file pulled, 0 skipped. 30.2 MB/s (718717 bytes in 0.023s)
+TC-095-1 <- 1. A pop song about a summer trip with friends (27).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=29.622792 mean_volume: -14.3 dB
+TC-096 form: A pop song about a summer trip with friends / Female / Polish / 00:30 / 1 / 5; pill 24226
+TC-096: generation took 55 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:30
+tv_my_music_playing_time 00:04
+pressed 15:59:10; totalRemain 24226 -> 24221
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (28).mp3: 1 file pulled, 0 skipped. 26.2 MB/s (723106 bytes in 0.026s)
+TC-096-1 <- 1. A pop song about a summer trip with friends (28).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=29.805667 mean_volume: -14.3 dB
+TC-097 form: A pop song about a summer trip with friends / Male / Polish / 00:30 / 1 / 5; pill 24221
+TC-097: generation took 54 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:00
+tv_my_music_playing_time 00:04
+pressed 16:01:28; totalRemain 24221 -> 24216
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (29).mp3: 1 file pulled, 0 skipped. 30.2 MB/s (1442831 bytes in 0.046s)
+TC-097-1 <- 1. A pop song about a summer trip with friends (29).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=59.794208 mean_volume: -14.3 dB
+TC-098 form: A pop song about a summer trip with friends / Female / Thai / 00:30 / 1 / 5; pill 24216
+TC-098: generation took 71 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:52
+tv_my_music_playing_time 00:04
+pressed 16:04:27; totalRemain 24216 -> 24211
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (30).mp3: 1 file pulled, 0 skipped. 27.8 MB/s (1265408 bytes in 0.043s)
+TC-098-1 <- 1. A pop song about a summer trip with friends (30).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=52.401583 mean_volume: -14.3 dB
+TC-099 form: A pop song about a summer trip with friends / Male / Thai / 00:30 / 1 / 5; pill 24211
+TC-099: generation took 61 s; no other row worked on meanwhile
+tv_my_music_song_duration 01:02
+tv_my_music_playing_time 00:04
+pressed 16:06:55; totalRemain 24211 -> 24206
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (31).mp3: 1 file pulled, 0 skipped. 28.7 MB/s (1492987 bytes in 0.050s)
+TC-099-1 <- 1. A pop song about a summer trip with friends (31).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=61.884042 mean_volume: -14.3 dB
+TC-100 form: A pop song about a summer trip with friends / Female / Ukrainian / 00:30 / 1 / 5; pill 24206
+TC-100: generation took 50 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:51
+tv_my_music_playing_time 00:04
+pressed 16:09:38; totalRemain 24206 -> 24201
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (32).mp3: 1 file pulled, 0 skipped. 27.9 MB/s (1236569 bytes in 0.042s)
+TC-100-1 <- 1. A pop song about a summer trip with friends (32).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=51.199958 mean_volume: -14.3 dB
+TC-101 form: A pop song about a summer trip with friends / Male / Ukrainian / 00:30 / 1 / 5; pill 24201
+TC-101: generation took 49 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:51
+tv_my_music_playing_time 00:04
+pressed 16:11:36; totalRemain 24201 -> 24196
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (33).mp3: 1 file pulled, 0 skipped. 29.5 MB/s (1227165 bytes in 0.040s)
+TC-101-1 <- 1. A pop song about a summer trip with friends (33).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=50.808125 mean_volume: -14.3 dB
+TC-102 form: A pop song about a summer trip with friends / Female / Vietnamese / 00:30 / 1 / 5; pill 24196
+TC-102: generation took 49 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:40
+tv_my_music_playing_time 00:04
+pressed 16:13:36; totalRemain 24196 -> 24191
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (34).mp3: 1 file pulled, 0 skipped. 30.1 MB/s (969493 bytes in 0.031s)
+TC-102-1 <- 1. A pop song about a summer trip with friends (34).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=40.071792 mean_volume: -14.3 dB
+TC-103 form: A pop song about a summer trip with friends / Male / Vietnamese / 00:30 / 1 / 5; pill 24191
+TC-103: generation took 54 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:30
+tv_my_music_playing_time 00:04
+pressed 16:15:41; totalRemain 24191 -> 24186
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (35).mp3: 1 file pulled, 0 skipped. 26.0 MB/s (730002 bytes in 0.027s)
+TC-103-1 <- 1. A pop song about a summer trip with friends (35).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=30.093000 mean_volume: -14.3 dB
+TC-104 form: A pop song about a summer trip with friends / Female / Portuguese / 00:30 / 1 / 5; pill 24186
+TC-104: generation took 50 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:29
+tv_my_music_playing_time 00:05
+pressed 16:17:41; totalRemain 24186 -> 24181
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (36).mp3: 1 file pulled, 0 skipped. 15.5 MB/s (712448 bytes in 0.044s)
+TC-104-1 <- 1. A pop song about a summer trip with friends (36).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=29.361583 mean_volume: -14.3 dB
+TC-105 form: A pop song about a summer trip with friends / Male / Portuguese / 00:30 / 1 / 5; pill 24181
+TC-105: generation took 52 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:30
+tv_my_music_playing_time 00:05
+pressed 16:20:02; totalRemain 24181 -> 24176
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (37).mp3: 1 file pulled, 0 skipped. 29.5 MB/s (730002 bytes in 0.024s)
+TC-105-1 <- 1. A pop song about a summer trip with friends (37).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=30.093000 mean_volume: -14.3 dB
+TC-092b form: A pop song about a summer trip with friends / Female / Malay / 00:30 / 1 / 5; pill 24176
+TC-092: generation took 46 s; no other row worked on meanwhile
+tv_my_music_song_duration 00:39
+tv_my_music_playing_time 00:04
+pressed 16:22:23; totalRemain 24176 -> 24171
+/sdcard/Music/cyberlink/PowerDirector/AI Music Generator/1. A pop song about a summer trip with friends (38).mp3: 1 file pulled, 0 skipped. 27.1 MB/s (950685 bytes in 0.033s)
+TC-092b-1 <- 1. A pop song about a summer trip with friends (38).mp3
+codec_name=mp3 sample_rate=44100 channels=2 format_name=mp3 duration=39.288125 mean_volume: -14.3 dB

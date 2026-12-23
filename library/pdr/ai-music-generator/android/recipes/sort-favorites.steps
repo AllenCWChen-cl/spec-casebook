@@ -1,0 +1,15 @@
+# Sets 「Sort By」 on the 「Favorite」 tab of My AI Music and opens the panel again to read which order is selected.
+# $1 = y of the order: Newest 1687, Oldest 1826, Name (A → Z) 1966, Name (Z → A) 2104. $2 = screenshot prefix (the case ID).
+# Starts: 「Favorite」 with two or more songs. Ends: the panel open again (tap 540 900 closes it; never Back, TC-199); screenshots $2-sorted, $2-panel.
+# The panel is not in the page source: its rows and ✓ are pressed by position (1080 x 2400).
+id iv_my_music_sort
+wait 1.5
+tap 200 $1
+wait 1
+shot $2-picked
+tap 1000 1550
+wait 2
+shot $2-sorted
+id iv_my_music_sort
+wait 1.5
+shot $2-panel

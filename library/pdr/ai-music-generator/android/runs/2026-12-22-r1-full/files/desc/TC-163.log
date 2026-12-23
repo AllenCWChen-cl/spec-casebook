@@ -1,0 +1,5 @@
+TC-163 form: Female / English / 01:30 / 1 / 5; pill 24101
+TC-163: generation took 43 s; no other row worked on meanwhile
+pressed 17:04:32; totalRemain 24101 -> 24101
+STOP TC-163: generation failed: TextView | tv_my_music_header_date | Dec 22 - Failed |  | 45,506,279,57
+ImageView | iv_my_music_song_warning |  |  | 53,631,68,68

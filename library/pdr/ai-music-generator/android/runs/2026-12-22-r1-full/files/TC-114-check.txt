@@ -1,0 +1,5 @@
+length 45.9 s
+language en 0.91, ru 0.02, ko 0.01
+transcribed as en; no_speech 0.00
+lyrics Windows down, the coffee's cold Stories that we haven't just the map and the highway signs Leaving all the stress behind Oh, we're chasing the sun and the light Driving through the knee of my best friends by my side What a wild, amazing ride Yeah, we're chasing the sun With my best friends by my side What a wild, amazing ride Ooh, yeah, we're chasing the sun Summer nights, we've just begun Summer nights Ooh, yeah Ooh, ooh, ooh
+pitch median 175 Hz, 25-75 % 131-349 Hz, 18 % voiced

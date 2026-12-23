@@ -1,0 +1,10 @@
+# Signs in to the account whose password the phone fills in by itself, from the Launcher after an app-data clear.
+# Starts: Launcher Home, signed out, app in English, first-launch dialogs closed. Ends: 「Sign In」 pressed (read the account in Mine after it).
+# The commands TC-001, TC-137 and TC-208 sent (2026-12-22, A53, 1080 x 2400); not yet played as a recipe. Never types a password:
+# when the fields are empty, stop and ask the user. 「Sign In」 is tapped by position because the page is a web view.
+id layout_premium
+waitfor "User Sign in" --timeout 15
+lbl "User Sign in"
+waitfor "Forgot Password" --timeout 50
+wait 2
+tap 414 1355

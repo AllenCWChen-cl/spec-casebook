@@ -1,0 +1,10 @@
+# DRAFT, not yet played as a recipe: Reel Creator, start one reel from a one-photo Cinematic template (AIGC Watermark
+# TC-199 / TC-205 / TC-211, the commands those rows sent in 2026-12-22-r9-full). SM-A5560 (1080 x 2340), 17.0.0 (2612161).
+# Starts: the template's preview page (「Use」 shown), Add Media on the Camera album. Ends: just after the Generate press.
+# Charges the template's price (Micro Cinema 48): read the balance before, `run-log.ts <run dir> wait <ID> start` right after.
+# 199 1095 is the first tile of the Camera album (the pink bottle, a non-AI photo).
+id tv_use
+waitfor "Add Media" --timeout 10
+tap 199 1095 --on source_image_view
+waitfor Generate --timeout 10
+id reelCreatorPreviewGenerateButton

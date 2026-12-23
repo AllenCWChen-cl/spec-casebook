@@ -1,0 +1,6 @@
+== library/pdr/ai-music-generator/android/runs/2026-12-22-r1-full/files/TC-069-1.mp3
+length 70.8 s
+language en 0.94, ru 0.01, de 0.01
+transcribed as en; no_speech 0.00
+lyrics Passport and a heavy bag Yellow lines upon the map Yeah, my life was a pool of rats Yeah, we're chasing the sun till it drops in the sea Running wild on a Saturday night Everything's gonna be alright Just let it begin Sun poured in a heavy bag Yellow lines upon the map Windows down and the air is thick Windows down and the air is thick Yeah, we're chasing the sun till it drops in the sea Running wild on a Saturday night Everything's gonna be alright Just let it begin
+pitch median 147 Hz, 25-75 % 98-147 Hz, 16 % voiced

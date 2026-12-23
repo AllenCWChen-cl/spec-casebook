@@ -159,11 +159,11 @@ test('released versions: before and after GM, DRE, shares, the KPI light, and th
   assert.deepEqual([s.bugs.length, s.complete], [7, true]);
   const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-11T04:00:00Z') });
   const r = v.rows.find(x => x.version === '16.9.0')!;
-  // a rejected or invalid ticket is no defect; a customer-service ticket escaped; so did a bug QA filed after the GM day (one number, 2026-12-22)
-  assert.deepEqual([r.released, r.before, r.escaped, r.qa, r.cs, r.escapes_s12, r.dre, r.s12_share, r.ai_share], [true, 2, 2, 1, 1, 1, 50, 50, 25]);
+  // a rejected or invalid ticket is no defect; the customer-service ticket is the escaped number; the bug QA filed after the GM day is listed and in no number (2026-12-23)
+  assert.deepEqual([r.released, r.before, r.escaped, r.listed, r.qa, r.cs, r.escapes_s12, r.dre, r.s12_share, r.ai_share], [true, 2, 1, 2, 1, 1, 0, 66.7, 50, 25]);
   assert.deepEqual(r.escapes.map(e => [e.code, e.cs, e.open]), [['A3', false, true], ['C1', true, true]]);
-  // one S1+S2 escaped: that threshold is missed; the next version is not judged
-  assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s12')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['red', false, false, 'none', false]);
+  // customer service's one is S3 and QA's own S2 does not count: that threshold is met, the crash one cannot be judged; the next version is not judged
+  assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s12')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['amber', true, false, 'none', false]);
   // open on a Monday = filed by then and not yet closed
   assert.deepEqual(v.trend.slice(-2), [{ monday: '2026-11-30', open: 3, s12: 2 }, { monday: '2026-12-07', open: 4, s12: 3 }]);
 });
@@ -193,8 +193,9 @@ test('released versions: what escaped by where it came from, and where each crit
   await refreshQuality('pdr', 'android', { search: async (_c, page) => page === 1 ? rows : [], today: '2026-12-11', dir });
   const v = qualityView('pdr', 'android', { dir, crashDir: mkdtempSync(join(tmpdir(), 'nocrash-')), now: Date.parse('2026-12-11T04:00:00Z') });
   const r = v.rows.find(x => x.version === '16.8.0')!;
-  assert.deepEqual([r.before, r.escaped, r.cs, 'vip' in r, r.forum, r.qa, r.escapes_s12], [1, 3, 1, false, 1, 1, 3]);
-  assert.deepEqual([r.crit_hotfix, r.crit_later, r.crit_open, r.crit_unsaid], [1, 1, 1, 0]);
+  // the numbers are customer service's only (2026-12-23); the forum's and QA's are listed
+  assert.deepEqual([r.before, r.escaped, r.listed, r.cs, 'vip' in r, r.forum, r.qa, r.escapes_s12], [1, 1, 3, 1, false, 1, 1, 1]);
+  assert.deepEqual([r.crit_hotfix, r.crit_later, r.crit_open, r.crit_unsaid], [0, 1, 0, 0]);
   assert.deepEqual(r.escapes.map(e => [e.code, e.source, e.fix, e.fix_version]), [['F1', 'forum', 'hotfix', '16.8.2'], ['C2', 'cs', 'later', '16.9.0'], ['Q2', 'qa', 'open', '']]);
   // a version off the Kanban is a hotfix of the Kanban version before it; one on it, or older than all of it, is not
   const rels = [{ version: '16.8.0' }, { version: '16.8.1' }, { version: '16.9.0' }];

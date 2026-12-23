@@ -1,0 +1,1098 @@
+{
+ "screens": {
+  "3815:9038": {
+   "copy:I3815:10240;22664:330": {
+    "verdict": "n/a",
+    "note": "The 「AI」 is drawn inside the row's icon, not a text. The app has the same icon; it was compared with the 「Preferences」 row by mistake.",
+    "note_zh": "「AI」是該列圖示裡的圖形，不是文字。App 有相同的圖示；這裡誤與「Preferences」列比對。"
+   },
+   "position:3815:10242": {
+    "verdict": "ok",
+    "note": "The label starts at 54 dp (Figma 57.4 pt), in line with every other row of the Android Menu. The indent of the whole list is reported on the general Menu screens, not on this row.",
+    "note_zh": "文字從 54 dp 開始（Figma 57.4 pt），與 Android 選單其他各列對齊。整個清單的縮排問題列在一般選單畫面，不在此列重複。"
+   },
+   "unspecced:iv_back": {
+    "verdict": "n/a",
+    "note": "Other feature: the Menu's back arrow, which Figma also draws in the header.",
+    "note_zh": "其他功能：選單的返回箭頭，Figma 的頁首也有畫。"
+   },
+   "unspecced:join_organization": {
+    "verdict": "n/a",
+    "note": "Other feature: the 「Join an Organization」 row, hidden at the bottom edge of this capture.",
+    "note_zh": "其他功能：「Join an Organization」列，在此截圖中位於畫面底部之外。"
+   },
+   "colour:3815:9047": {
+    "verdict": "n/a",
+    "note": "Other feature: the Menu's own 「Settings」 heading. Its darker grey is reported on the general Menu screens in dark mode.",
+    "note_zh": "其他功能：選單本身的「Settings」標題。顏色偏深的問題列在深色的一般選單畫面。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      245,
+      662,
+      23,
+      20
+     ]
+    },
+    "problem": "info-icon-gap",
+    "note": "The info icon looks detached from its label: 20 dp from the last letter to the circle, Figma about 5 pt. It should follow 「Remove AIGC Watermark」 closely.",
+    "note_zh": "資訊圖示與文字脫開：最後一個字母到圓圈為 20 dp，Figma 約 5 pt。圖示應緊接在「Remove AIGC Watermark」之後。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      250,
+      664,
+      16,
+      16
+     ]
+    },
+    "problem": "info-icon-colour",
+    "note": "The info icon is light grey #CCD5E1; Figma draws it white #FFFFFF, like the label and the row's icon.",
+    "note_zh": "資訊圖示為淺灰 #CCD5E1；Figma 為白色 #FFFFFF，與文字和該列圖示相同。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "ok",
+    "figma": {
+     "box": [
+      20,
+      660,
+      24,
+      24
+     ]
+    },
+    "note": "The row's icon is the same drawing in white and about the same size.",
+    "note_zh": "該列圖示圖形相同，為白色，大小也相近。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      323,
+      662,
+      36,
+      20
+     ]
+    },
+    "problem": "menu-switch-shape",
+    "note": "The switch is wider with a smaller knob than Design's: 40 × 20 dp with a 14 dp knob, Figma 36 × 20 pt with a 16 pt knob. The colours match. The Menu's switches all share this drawing.",
+    "note_zh": "開關比設計寬、圓鈕較小：App 為 40 × 20 dp、圓鈕 14 dp，Figma 為 36 × 20 pt、圓鈕 16 pt。顏色相符。選單上的開關都是同一個樣式。"
+   }
+  },
+  "3816:10317": {
+   "copy:I3816:10328;673:1343": {
+    "verdict": "n/a",
+    "note": "Menu content behind the sheet, not part of the sheet. It is judged on the general Menu screens.",
+    "note_zh": "這是面板後方的選單內容，不屬於面板，在一般選單畫面判定。"
+   },
+   "copy:I3816:10338;673:1343": {
+    "verdict": "n/a",
+    "note": "Menu content behind the sheet, not part of the sheet. It is judged on the general Menu screens.",
+    "note_zh": "這是面板後方的選單內容，不屬於面板，在一般選單畫面判定。"
+   },
+   "position:I3816:10320;673:1343": {
+    "verdict": "n/a",
+    "note": "Menu content behind the sheet, not part of the sheet. It is judged on the general Menu screens.",
+    "note_zh": "這是面板後方的選單內容，不屬於面板，在一般選單畫面判定。"
+   },
+   "position:I3816:10321;673:1343": {
+    "verdict": "n/a",
+    "note": "Menu content behind the sheet, not part of the sheet. It is judged on the general Menu screens.",
+    "note_zh": "這是面板後方的選單內容，不屬於面板，在一般選單畫面判定。"
+   },
+   "colour:3816:10326": {
+    "verdict": "n/a",
+    "note": "Menu content behind the sheet, not part of the sheet. It is judged on the general Menu screens.",
+    "note_zh": "這是面板後方的選單內容，不屬於面板，在一般選單畫面判定。"
+   },
+   "padding:3816:10326": {
+    "verdict": "n/a",
+    "note": "Menu content behind the sheet, not part of the sheet. It is judged on the general Menu screens.",
+    "note_zh": "這是面板後方的選單內容，不屬於面板，在一般選單畫面判定。"
+   },
+   "padding:I3816:10328;673:1343": {
+    "verdict": "n/a",
+    "note": "Menu content behind the sheet, not part of the sheet. It is judged on the general Menu screens.",
+    "note_zh": "這是面板後方的選單內容，不屬於面板，在一般選單畫面判定。"
+   },
+   "missing:I3816:10331;22664:330": {
+    "verdict": "n/a",
+    "note": "The 「AI」 is part of a Menu row icon that the sheet covers, in Figma and in the app.",
+    "note_zh": "「AI」是選單列圖示的一部分，在 Figma 與 App 中都被面板蓋住。"
+   },
+   "copy:I3816:10890;510:5055": {
+    "verdict": "ok",
+    "note": "The wording is identical; Figma's text only ends with an invisible character.",
+    "note_zh": "文字完全相同；Figma 的文字只是結尾多了一個看不見的字元。"
+   },
+   "size:I3816:10890;510:5054": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "sheet-title-size",
+    "note": "The title is about 3 sp larger than designed, so it dominates the short text below it.",
+    "note_zh": "標題比設計大約 3 sp，相對下方短短的內文過於醒目。"
+   },
+   "weight:I3816:10890;510:5054": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "sheet-title-weight",
+    "note": "The title is Medium; Design uses Regular, which stays Regular on Android. With the larger size it looks much stronger than drawn.",
+    "note_zh": "標題為 Medium；設計為 Regular，在 Android 上也應為 Regular。加上字級偏大，比設計醒目許多。"
+   },
+   "radius:3816:10890": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "sheet-corner-radius",
+    "note": "The sheet's top corners are visibly tighter than designed.",
+    "note_zh": "面板上方的圓角明顯比設計小。"
+   },
+   "colour:I3816:10890;510:5885": {
+    "verdict": "ok",
+    "note": "The 「Got it」 button is the same blue as Figma, #2589FE. The dark colour listed belongs to a Menu row behind the sheet.",
+    "note_zh": "「Got it」按鈕的藍色與 Figma 相同，為 #2589FE。列出的深色屬於面板後方的選單列。"
+   },
+   "padding:I3816:10890;510:5054": {
+    "verdict": "n/a",
+    "note": "These distances were taken from a Menu area behind the sheet. The title's real distance to the sheet's top edge is its own item.",
+    "note_zh": "這些距離量自面板後方的選單區域。標題到面板上緣的實際距離另列一項。"
+   },
+   "align:I3816:10890;510:5885;315:7352": {
+    "verdict": "ok",
+    "note": "「Got it」 is centred in its button both ways. The offset listed was measured against a Menu row behind the sheet.",
+    "note_zh": "「Got it」在按鈕中水平與垂直都置中。列出的偏移是與面板後方的選單列比較所得。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      121,
+      568,
+      133,
+      42
+     ]
+    },
+    "problem": "sheet-title-top",
+    "note": "The title is too close to the top of the sheet: 19 dp from the edge to its letters, Figma 28.5 pt.",
+    "note_zh": "標題離面板上緣太近：上緣到字母為 19 dp，Figma 為 28.5 pt。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      24,
+      609,
+      327,
+      17
+     ]
+    },
+    "problem": "sheet-title-body-gap",
+    "note": "The gap between the title and the text is about twice Figma's: 36 dp between the letters, Figma about 17 pt. The title no longer reads as belonging to the text.",
+    "note_zh": "標題與內文的間距約為 Figma 的兩倍：字母之間為 36 dp，Figma 約 17 pt，標題與內文顯得分離。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      24,
+      622,
+      327,
+      72
+     ]
+    },
+    "problem": "sheet-body-colour",
+    "note": "The text is pure white #FFFFFF; Figma uses light grey #CCD5E1 to keep it quieter than the title.",
+    "note_zh": "內文為純白 #FFFFFF；Figma 使用淺灰 #CCD5E1，讓內文比標題低調。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      24,
+      694,
+      327,
+      24
+     ]
+    },
+    "problem": "sheet-body-button-gap",
+    "note": "The button is too close to the text: 18 dp from the text block to the button, Figma 24 pt.",
+    "note_zh": "按鈕離內文太近：文字區塊到按鈕為 18 dp，Figma 為 24 pt。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      24,
+      718,
+      327,
+      44
+     ]
+    },
+    "problem": "sheet-button-size",
+    "note": "The 「Got it」 button is larger than drawn: 16 dp side margins instead of 24 pt, so it runs wider than the text, and 48 dp high instead of 44 pt.",
+    "note_zh": "「Got it」按鈕比設計大：左右邊距 16 dp，設計為 24 pt，因此比內文還寬；高度 48 dp，設計為 44 pt。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      0,
+      0,
+      375,
+      568
+     ]
+    },
+    "problem": "sheet-dim",
+    "note": "The Menu behind the sheet is dimmed less than drawn: 60% black, Figma 70%.",
+    "note_zh": "面板後方的選單變暗程度不足：黑色 60%，Figma 為 70%。"
+   }
+  },
+  "250:9046": {
+   "copy:I250:9057;673:1343": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "remove-watermark-case",
+    "note": "The second word is in lower case, unlike 「Remove AIGC Watermark」 right below it. Design capitalises both words here and on the newer AIGC Watermark board.",
+    "note_zh": "第二個字為小寫，與正下方的「Remove AIGC Watermark」不一致。設計在這裡和較新的 AIGC Watermark 稿都是兩個字首大寫。"
+   },
+   "copy:I250:9059;673:1343": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "sign-in-row-name",
+    "note": "The app names the sign-in row differently. The newer AIGC Watermark board and the PM's Menu page also say 「User Sign in」, so no spec has the app's wording.",
+    "note_zh": "App 的登入列用了不同的名稱。較新的 AIGC Watermark 稿與 PM 的選單頁也都寫「User Sign in」，沒有任何規格使用 App 的文字。"
+   },
+   "missing:I976:26805;3559:11831": {
+    "verdict": "n/a",
+    "note": "The capture is not in the drawn state: this phone's Play account has already used its free trial, so the banner offers 「Upgrade」 with no trial line. Check the trial wording with an account that can still have the trial.",
+    "note_zh": "擷取畫面不是 Design 所畫的狀態：這支手機的 Play 帳號已用過免費試用，所以橫幅顯示「Upgrade」且沒有試用說明。試用文案需改用仍可試用的帳號確認。"
+   },
+   "missing:I976:26805;3559:11832;1979:8552": {
+    "verdict": "n/a",
+    "note": "The capture is not in the drawn state: this phone's Play account has already used its free trial, so the banner offers 「Upgrade」 with no trial line. Check the trial wording with an account that can still have the trial.",
+    "note_zh": "擷取畫面不是 Design 所畫的狀態：這支手機的 Play 帳號已用過免費試用，所以橫幅顯示「Upgrade」且沒有試用說明。試用文案需改用仍可試用的帳號確認。"
+   },
+   "missing:I976:26805;3559:11835;14982:1690": {
+    "verdict": "ok",
+    "note": "The 「AD」 is part of the icon, and the app's icon shows it.",
+    "note_zh": "「AD」是圖示的一部分，App 的圖示也有畫出來。"
+   },
+   "copy:I976:26805;3559:11836": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "ad-free-case",
+    "note": "Design writes 「AD」 in capitals, as in the icon above it.",
+    "note_zh": "設計的「AD」為全大寫，與上方圖示一致。"
+   },
+   "position:I250:9050;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I250:9051;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I250:9053;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I250:9058;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I976:26805;3559:11830": {
+    "verdict": "ok",
+    "note": "The name keeps its place at the top left of the banner, beside the crown. Only the phone's status bar height differs.",
+    "note_zh": "名稱在橫幅左上角、皇冠旁的位置相符，只有手機狀態列高度不同。"
+   },
+   "position:I976:26805;3559:11836": {
+    "verdict": "ok",
+    "note": "It sits higher only because the banner has no trial line in this state. Its place across the banner matches.",
+    "note_zh": "位置較高只是因為此狀態的橫幅沒有試用文字；左右位置相符。"
+   },
+   "position:I976:26805;3559:11839": {
+    "verdict": "ok",
+    "note": "It sits higher only because the banner has no trial line in this state. Its place across the banner matches.",
+    "note_zh": "位置較高只是因為此狀態的橫幅沒有試用文字；左右位置相符。"
+   },
+   "position:I976:26805;3559:11842": {
+    "verdict": "ok",
+    "note": "It sits higher only because the banner has no trial line in this state. Its place across the banner matches.",
+    "note_zh": "位置較高只是因為此狀態的橫幅沒有試用文字；左右位置相符。"
+   },
+   "position:I976:26805;3559:11845": {
+    "verdict": "ok",
+    "note": "It sits higher only because the banner has no trial line in this state. Its place across the banner matches.",
+    "note_zh": "位置較高只是因為此狀態的橫幅沒有試用文字；左右位置相符。"
+   },
+   "position:I250:9090;716:3002": {
+    "verdict": "ok",
+    "note": "The title is right; only the height of the phone's status bar differs from the iPhone's in the drawing.",
+    "note_zh": "標題正確；只是手機狀態列的高度與設計稿中的 iPhone 不同。"
+   },
+   "unspecced:remove_aigc_watermark_info": {
+    "verdict": "n/a",
+    "note": "The info icon of the 「Remove AIGC Watermark」 row, which the newer AIGC Watermark board draws. It is judged there.",
+    "note_zh": "這是「Remove AIGC Watermark」列的資訊圖示，較新的 AIGC Watermark 稿有畫，在該畫面判定。"
+   },
+   "unspecced:join_organization": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "join-organization-row",
+    "note": "The Menu has a 「Join an Organization」 row under the account row that no Design board read for this feature draws. Should Design add it to the Menu boards, or should it not be shown? The Pro Menu has it too.",
+    "note_zh": "選單在帳號列下方有「Join an Organization」列，此功能讀過的設計稿都沒有畫。設計稿是否應補上，或 App 不該顯示？Pro 的選單也有這一列。"
+   },
+   "padding:I976:26805;3559:11830": {
+    "verdict": "n/a",
+    "note": "The top inset matches within 2 dp. The rest differs only because the trial line is absent in this state, which makes the banner shorter.",
+    "note_zh": "上方內距相差在 2 dp 內。其餘差異只因此狀態沒有試用文字，橫幅因而較矮。"
+   },
+   "padding:I976:26805;3559:11836": {
+    "verdict": "n/a",
+    "note": "The bottom inset matches. The top differs only because the trial line is absent in this state, which makes the banner shorter.",
+    "note_zh": "下方內距相符。上方差異只因此狀態沒有試用文字，橫幅因而較矮。"
+   },
+   "colour:250:9055": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "menu-heading-colour",
+    "note": "The section heading is a duller, darker grey than Design's bluish light grey, and harder to read on the dark Menu. 「Settings」 and 「Information」 are the same in dark mode; light mode matches.",
+    "note_zh": "區段標題的灰色比設計的偏藍淺灰更暗沉，在深色選單上較不易閱讀。深色模式的「Settings」與「Information」都一樣；淺色模式則相符。"
+   },
+   "border:976:26805": {
+    "verdict": "ok",
+    "note": "The banner does have the pale gradient border; in the app it is part of the banner picture.",
+    "note_zh": "橫幅確實有淺色漸層邊框；在 App 中是橫幅圖片的一部分。"
+   },
+   "colour:I976:26805;3559:11832": {
+    "verdict": "ok",
+    "note": "The button is black in the app as in Figma. The yellow listed is the banner beside it.",
+    "note_zh": "App 的按鈕與 Figma 一樣是黑色。列出的黃色是旁邊的橫幅。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      264,
+      240,
+      280
+     ]
+    },
+    "problem": "menu-row-indent",
+    "note": "The row icons start flush with the left end of the divider (18 dp from the screen edge); Design indents them by 4 pt (22 pt). The labels move left with them by about 3 dp, while the arrows on the right keep Design's inset, so the rows look uneven. Every row of the Menu is the same.",
+    "note_zh": "各列圖示貼齊分隔線左端（距螢幕邊緣 18 dp）；設計內縮 4 pt（22 pt）。文字也跟著左移約 3 dp，右側箭頭則維持設計的內縮，整列看起來左右不平衡。選單每一列都一樣。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      240,
+      343,
+      56
+     ]
+    },
+    "problem": "menu-list-top-gap",
+    "note": "The list starts 8 dp too low: 20 dp between the banner and the first row, Figma 12 pt. The Pro Menu has the same extra 8 dp under its header.",
+    "note_zh": "清單起點低了 8 dp：橫幅與第一列之間為 20 dp，Figma 為 12 pt。Pro 選單的頁首下方也同樣多出 8 dp。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      292,
+      176,
+      24,
+      24
+     ]
+    },
+    "problem": "premium-crown-colour",
+    "note": "The crown above 「Premium Assets」 is a washed-out dark brown-grey (#4D4835), while the other three icons are black. Design draws all four in black #000000.",
+    "note_zh": "「Premium Assets」上方的皇冠是偏淡的深褐灰（#4D4835），其他三個圖示則是黑色。設計的四個圖示都是黑色 #000000。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      232,
+      124,
+      111,
+      30
+     ]
+    },
+    "problem": "banner-button-weight",
+    "note": "The banner button's label is Bold; Design's Semibold becomes Medium on Android, as in the 「PowerDirector Pro」 title beside it.",
+    "note_zh": "橫幅按鈕的文字為 Bold；設計的 Semibold 在 Android 應為 Medium，如旁邊的「PowerDirector Pro」標題。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "verdict": "question",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      232,
+      124,
+      111,
+      76
+     ]
+    },
+    "problem": "banner-no-trial-spacing",
+    "note": "Without the trial line, the 「Upgrade」 button nearly touches the crown icon below it (9 dp apart; 26 pt in the drawn trial state). Design does not draw the banner without a trial: what spacing should it have?",
+    "note_zh": "沒有試用文字時，「Upgrade」按鈕幾乎碰到下方的皇冠圖示（相距 9 dp；設計稿的試用狀態為 26 pt）。設計沒有畫無試用的橫幅：間距應為多少？"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      323,
+      606,
+      36,
+      20
+     ]
+    },
+    "problem": "menu-switch-shape",
+    "note": "The switch is wider with a smaller knob than Design's: 40 × 20 dp with a 14 dp knob, Figma 36 × 20 pt with a 16 pt knob. The colours match. The Menu's switches all share this drawing.",
+    "note_zh": "開關比設計寬、圓鈕較小：App 為 40 × 20 dp、圓鈕 14 dp，Figma 為 36 × 20 pt、圓鈕 16 pt。顏色相符。選單上的開關都是同一個樣式。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "verdict": "question",
+    "severity": "major",
+    "figma": {
+     "box": [
+      16,
+      780,
+      343,
+      32
+     ]
+    },
+    "problem": "rate-this-app-row",
+    "note": "Design's Free Menu has a 「Rate this App」 row first under 「Information」 (below the visible part of the frame). The app goes straight to 「FAQ & Send Feedback」. Was the row removed on purpose on Android?",
+    "note_zh": "設計的 Free 選單在「Information」下第一列是「Rate this App」（在畫框可見範圍之下）。App 則直接是「FAQ & Send Feedback」。Android 是否刻意移除這一列？"
+   }
+  },
+  "250:9343": {
+   "copy:I250:9354;673:1343": {
+    "verdict": "n/a",
+    "note": "This older board is out of date here. The PM's newer paid Menu has no 「Remove Watermark」 row on Pro, only 「Remove AIGC Watermark」, and the app follows it. The two rows were compared by mistake; Design should update this frame.",
+    "note_zh": "這張較舊的設計稿在此已過時。PM 較新的付費選單在 Pro 沒有「Remove Watermark」列，只有「Remove AIGC Watermark」，App 與之相符。這裡誤把兩列互相比對；設計稿應更新。"
+   },
+   "copy:I1516:20870;673:1343": {
+    "verdict": "ok",
+    "note": "The account name is sample content. The app shows the signed-in account's name here.",
+    "note_zh": "帳號名稱是範例內容，App 在此顯示登入帳號的名稱。"
+   },
+   "copy:I1516:20870;848:3581": {
+    "verdict": "ok",
+    "note": "The account ID is sample content. The app shows the signed-in account's e-mail here.",
+    "note_zh": "帳號 ID 是範例內容，App 在此顯示登入帳號的電子郵件。"
+   },
+   "copy:I250:9361;673:1343": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "send-feedback-name",
+    "note": "The app adds 「FAQ &」 to the row's name. The PM's Menu page also says 「Send Feedback」. Is the new name intended, so that Design should update its boards?",
+    "note_zh": "App 在此列名稱前加了「FAQ &」。PM 的選單頁也寫「Send Feedback」。新名稱是否為預期，並由設計更新稿件？"
+   },
+   "position:I250:9347;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I250:9355;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I250:9362;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I250:9363;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I250:9364;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "unspecced:remove_aigc_watermark_info": {
+    "verdict": "n/a",
+    "note": "The info icon of the 「Remove AIGC Watermark」 row, which the newer AIGC Watermark board draws. It is judged there.",
+    "note_zh": "這是「Remove AIGC Watermark」列的資訊圖示，較新的 AIGC Watermark 稿有畫，在該畫面判定。"
+   },
+   "colour:250:9352": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "menu-heading-colour",
+    "note": "The section heading is a duller, darker grey than Design's bluish light grey, and harder to read on the dark Menu. 「Settings」 and 「Information」 are the same in dark mode; light mode matches.",
+    "note_zh": "區段標題的灰色比設計的偏藍淺灰更暗沉，在深色選單上較不易閱讀。深色模式的「Settings」與「Information」都一樣；淺色模式則相符。"
+   },
+   "colour:250:9358": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "menu-heading-colour",
+    "note": "The section heading is a duller, darker grey than Design's bluish light grey, and harder to read on the dark Menu. 「Settings」 and 「Information」 are the same in dark mode; light mode matches.",
+    "note_zh": "區段標題的灰色比設計的偏藍淺灰更暗沉，在深色選單上較不易閱讀。深色模式的「Settings」與「Information」都一樣；淺色模式則相符。"
+   },
+   "padding:I1516:20870;673:1343": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "account-row-indent",
+    "note": "The account name and e-mail start about 4 dp further left than the labels of the other rows (49 dp against 53 dp from the screen edge). Design lines them all up.",
+    "note_zh": "帳號名稱與電子郵件比其他列的文字偏左約 4 dp（距螢幕邊緣 49 dp，其他列 53 dp）。設計中全部對齊。"
+   },
+   "border:1516:20870": {
+    "verdict": "ok",
+    "note": "There is no border around the row: both draw only the thin divider lines between rows.",
+    "note_zh": "這一列沒有外框：兩邊都只有列與列之間的細分隔線。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      92,
+      240,
+      280
+     ]
+    },
+    "problem": "menu-row-indent",
+    "note": "The row icons start flush with the left end of the divider (18 dp from the screen edge); Design indents them by 4 pt (22 pt). The labels move left with them by about 3 dp, while the arrows on the right keep Design's inset, so the rows look uneven. Every row of the Menu is the same.",
+    "note_zh": "各列圖示貼齊分隔線左端（距螢幕邊緣 18 dp）；設計內縮 4 pt（22 pt）。文字也跟著左移約 3 dp，右側箭頭則維持設計的內縮，整列看起來左右不平衡。選單每一列都一樣。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      80,
+      343,
+      68
+     ]
+    },
+    "problem": "menu-list-top-gap",
+    "note": "The list starts 8 dp too low: 8 dp between the header and the first row, Figma none. The Free Menu has the same extra 8 dp under its banner.",
+    "note_zh": "清單起點低了 8 dp：頁首與第一列之間為 8 dp，Figma 沒有間距。Free 選單的橫幅下方也同樣多出 8 dp。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      528,
+      343,
+      56
+     ]
+    },
+    "problem": "account-row-height",
+    "note": "The account row is much taller than the others: 75 dp, Figma 56 pt like every other row. The extra space is above the name and below the e-mail (16 dp each, Figma 11 pt), plus larger text lines.",
+    "note_zh": "帳號列比其他列高很多：75 dp，Figma 與其他列一樣為 56 pt。多出的空間在名稱上方與電子郵件下方（各 16 dp，Figma 11 pt），加上較高的文字行。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      56,
+      559,
+      267,
+      14
+     ]
+    },
+    "problem": "account-id-size",
+    "note": "The second line of the account row is 13 sp; Design uses 12 pt. The weight and colour match.",
+    "note_zh": "帳號列第二行為 13 sp，設計為 12 pt。字重與顏色相符。"
+   },
+   "extra:join an organization": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "join-organization-row",
+    "note": "The Menu has a 「Join an Organization」 row under the account row that no Design board read for this feature draws. Should Design add it to the Menu boards, or should it not be shown? The Free Menu has it too.",
+    "note_zh": "選單在帳號列下方有「Join an Organization」列，此功能讀過的設計稿都沒有畫。設計稿是否應補上，或 App 不該顯示？Free 的選單也有這一列。"
+   }
+  },
+  "799:8521": {
+   "copy:I799:8532;673:1343": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "remove-watermark-case",
+    "note": "The second word is in lower case, unlike 「Remove AIGC Watermark」 right below it. Design capitalises both words here and on the newer AIGC Watermark board.",
+    "note_zh": "第二個字為小寫，與正下方的「Remove AIGC Watermark」不一致。設計在這裡和較新的 AIGC Watermark 稿都是兩個字首大寫。"
+   },
+   "copy:I799:8534;673:1343": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "sign-in-row-name",
+    "note": "The app names the sign-in row differently. The newer AIGC Watermark board and the PM's Menu page also say 「User Sign in」, so no spec has the app's wording.",
+    "note_zh": "App 的登入列用了不同的名稱。較新的 AIGC Watermark 稿與 PM 的選單頁也都寫「User Sign in」，沒有任何規格使用 App 的文字。"
+   },
+   "missing:I976:27022;3511:11674": {
+    "verdict": "n/a",
+    "note": "The capture is not in the drawn state: this phone's Play account has already used its free trial, so the banner offers 「Upgrade」 with no trial line. Check the trial wording with an account that can still have the trial.",
+    "note_zh": "擷取畫面不是 Design 所畫的狀態：這支手機的 Play 帳號已用過免費試用，所以橫幅顯示「Upgrade」且沒有試用說明。試用文案需改用仍可試用的帳號確認。"
+   },
+   "missing:I976:27022;3511:11675;1979:8552": {
+    "verdict": "n/a",
+    "note": "The capture is not in the drawn state: this phone's Play account has already used its free trial, so the banner offers 「Upgrade」 with no trial line. Check the trial wording with an account that can still have the trial.",
+    "note_zh": "擷取畫面不是 Design 所畫的狀態：這支手機的 Play 帳號已用過免費試用，所以橫幅顯示「Upgrade」且沒有試用說明。試用文案需改用仍可試用的帳號確認。"
+   },
+   "missing:I976:27022;3511:11678;14982:1690": {
+    "verdict": "ok",
+    "note": "The 「AD」 is part of the icon, and the app's icon shows it.",
+    "note_zh": "「AD」是圖示的一部分，App 的圖示也有畫出來。"
+   },
+   "copy:I976:27022;3511:11679": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "ad-free-case",
+    "note": "Design writes 「AD」 in capitals, as in the icon above it.",
+    "note_zh": "設計的「AD」為全大寫，與上方圖示一致。"
+   },
+   "position:I799:8524;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I799:8525;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I799:8532;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:799:8530": {
+    "verdict": "ok",
+    "note": "The heading starts at the left margin and keeps Design's 24 pt gap to the list above. The shift listed comes from the position reading.",
+    "note_zh": "標題對齊左邊界，與上方清單維持設計的 24 pt 間距。列出的偏移來自位置量測。"
+   },
+   "position:I799:8533;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I976:27022;3511:11673": {
+    "verdict": "ok",
+    "note": "The name keeps its place at the top left of the banner, beside the crown. Only the phone's status bar height differs.",
+    "note_zh": "名稱在橫幅左上角、皇冠旁的位置相符，只有手機狀態列高度不同。"
+   },
+   "position:I976:27022;3511:11679": {
+    "verdict": "ok",
+    "note": "It sits higher only because the banner has no trial line in this state. Its place across the banner matches.",
+    "note_zh": "位置較高只是因為此狀態的橫幅沒有試用文字；左右位置相符。"
+   },
+   "position:I976:27022;3511:11682": {
+    "verdict": "ok",
+    "note": "It sits higher only because the banner has no trial line in this state. Its place across the banner matches.",
+    "note_zh": "位置較高只是因為此狀態的橫幅沒有試用文字；左右位置相符。"
+   },
+   "position:I976:27022;3511:11685": {
+    "verdict": "ok",
+    "note": "It sits higher only because the banner has no trial line in this state. Its place across the banner matches.",
+    "note_zh": "位置較高只是因為此狀態的橫幅沒有試用文字；左右位置相符。"
+   },
+   "position:I976:27022;3511:11688": {
+    "verdict": "ok",
+    "note": "It sits higher only because the banner has no trial line in this state. Its place across the banner matches.",
+    "note_zh": "位置較高只是因為此狀態的橫幅沒有試用文字；左右位置相符。"
+   },
+   "position:I799:8547;716:3002": {
+    "verdict": "ok",
+    "note": "The title is right; only the height of the phone's status bar differs from the iPhone's in the drawing.",
+    "note_zh": "標題正確；只是手機狀態列的高度與設計稿中的 iPhone 不同。"
+   },
+   "unspecced:remove_aigc_watermark_info": {
+    "verdict": "n/a",
+    "note": "The info icon of the 「Remove AIGC Watermark」 row, which the newer AIGC Watermark board draws. It is judged there.",
+    "note_zh": "這是「Remove AIGC Watermark」列的資訊圖示，較新的 AIGC Watermark 稿有畫，在該畫面判定。"
+   },
+   "unspecced:join_organization": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "join-organization-row",
+    "note": "The Menu has a 「Join an Organization」 row under the account row that no Design board read for this feature draws. Should Design add it to the Menu boards, or should it not be shown? The Pro Menu has it too.",
+    "note_zh": "選單在帳號列下方有「Join an Organization」列，此功能讀過的設計稿都沒有畫。設計稿是否應補上，或 App 不該顯示？Pro 的選單也有這一列。"
+   },
+   "padding:I976:27022;3511:11673": {
+    "verdict": "n/a",
+    "note": "The top inset matches within 2 dp. The rest differs only because the trial line is absent in this state, which makes the banner shorter.",
+    "note_zh": "上方內距相差在 2 dp 內。其餘差異只因此狀態沒有試用文字，橫幅因而較矮。"
+   },
+   "padding:I976:27022;3511:11679": {
+    "verdict": "n/a",
+    "note": "The bottom inset matches. The top differs only because the trial line is absent in this state, which makes the banner shorter.",
+    "note_zh": "下方內距相符。上方差異只因此狀態沒有試用文字，橫幅因而較矮。"
+   },
+   "colour:976:27022": {
+    "verdict": "ok",
+    "note": "The banner is a multi-tone yellow gradient in both, and the app's looks the same. The colour listed for Figma is only the base under the gradient.",
+    "note_zh": "兩邊的橫幅都是多層次的黃色漸層，App 看起來相同。Figma 列出的顏色只是漸層下的底色。"
+   },
+   "colour:I976:27022;3511:11675": {
+    "verdict": "ok",
+    "note": "The button is black in the app as in Figma. The yellow listed is the banner beside it.",
+    "note_zh": "App 的按鈕與 Figma 一樣是黑色。列出的黃色是旁邊的橫幅。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      264,
+      240,
+      280
+     ]
+    },
+    "problem": "menu-row-indent",
+    "note": "The row icons start flush with the left end of the divider (18 dp from the screen edge); Design indents them by 4 pt (22 pt). The labels move left with them by about 3 dp, while the arrows on the right keep Design's inset, so the rows look uneven. Every row of the Menu is the same.",
+    "note_zh": "各列圖示貼齊分隔線左端（距螢幕邊緣 18 dp）；設計內縮 4 pt（22 pt）。文字也跟著左移約 3 dp，右側箭頭則維持設計的內縮，整列看起來左右不平衡。選單每一列都一樣。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      240,
+      343,
+      56
+     ]
+    },
+    "problem": "menu-list-top-gap",
+    "note": "The list starts 8 dp too low: 20 dp between the banner and the first row, Figma 12 pt. The Pro Menu has the same extra 8 dp under its header.",
+    "note_zh": "清單起點低了 8 dp：橫幅與第一列之間為 20 dp，Figma 為 12 pt。Pro 選單的頁首下方也同樣多出 8 dp。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      292,
+      176,
+      24,
+      24
+     ]
+    },
+    "problem": "premium-crown-colour",
+    "note": "The crown above 「Premium Assets」 is a washed-out dark brown-grey (#4D4835), while the other three icons are black. Design draws all four in black #000000.",
+    "note_zh": "「Premium Assets」上方的皇冠是偏淡的深褐灰（#4D4835），其他三個圖示則是黑色。設計的四個圖示都是黑色 #000000。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      232,
+      124,
+      111,
+      30
+     ]
+    },
+    "problem": "banner-button-weight",
+    "note": "The banner button's label is Bold; Design's Semibold becomes Medium on Android, as in the 「PowerDirector Pro」 title beside it.",
+    "note_zh": "橫幅按鈕的文字為 Bold；設計的 Semibold 在 Android 應為 Medium，如旁邊的「PowerDirector Pro」標題。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "verdict": "question",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      232,
+      124,
+      111,
+      76
+     ]
+    },
+    "problem": "banner-no-trial-spacing",
+    "note": "Without the trial line, the 「Upgrade」 button nearly touches the crown icon below it (9 dp apart; 26 pt in the drawn trial state). Design does not draw the banner without a trial: what spacing should it have?",
+    "note_zh": "沒有試用文字時，「Upgrade」按鈕幾乎碰到下方的皇冠圖示（相距 9 dp；設計稿的試用狀態為 26 pt）。設計沒有畫無試用的橫幅：間距應為多少？"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      323,
+      606,
+      36,
+      20
+     ]
+    },
+    "problem": "menu-switch-shape",
+    "note": "The switch is wider with a smaller knob than Design's: 40 × 20 dp with a 14 dp knob, Figma 36 × 20 pt with a 16 pt knob. The colours match. The Menu's switches all share this drawing.",
+    "note_zh": "開關比設計寬、圓鈕較小：App 為 40 × 20 dp、圓鈕 14 dp，Figma 為 36 × 20 pt、圓鈕 16 pt。顏色相符。選單上的開關都是同一個樣式。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "verdict": "question",
+    "severity": "major",
+    "figma": {
+     "box": [
+      16,
+      780,
+      343,
+      32
+     ]
+    },
+    "problem": "rate-this-app-row",
+    "note": "Design's Free Menu has a 「Rate this App」 row first under 「Information」 (below the visible part of the frame). The app goes straight to 「FAQ & Send Feedback」. Was the row removed on purpose on Android?",
+    "note_zh": "設計的 Free 選單在「Information」下第一列是「Rate this App」（在畫框可見範圍之下）。App 則直接是「FAQ & Send Feedback」。Android 是否刻意移除這一列？"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      335,
+      280,
+      24,
+      24
+     ]
+    },
+    "problem": "menu-arrow-colour-light",
+    "note": "The arrows on the right are close to black (#323233); Design uses dark grey #454B55, softer than the labels. Every arrow of the Menu in light mode is the same.",
+    "note_zh": "右側箭頭接近黑色（#323233）；設計為深灰 #454B55，比文字柔和。淺色模式的選單箭頭都一樣。"
+   }
+  },
+  "1516:20630": {
+   "copy:I1516:20642;673:1343": {
+    "verdict": "n/a",
+    "note": "This older board is out of date here. The PM's newer paid Menu has no 「Remove Watermark」 row on Pro, only 「Remove AIGC Watermark」, and the app follows it. The two rows were compared by mistake; Design should update this frame.",
+    "note_zh": "這張較舊的設計稿在此已過時。PM 較新的付費選單在 Pro 沒有「Remove Watermark」列，只有「Remove AIGC Watermark」，App 與之相符。這裡誤把兩列互相比對；設計稿應更新。"
+   },
+   "copy:I1516:20885;673:1343": {
+    "verdict": "ok",
+    "note": "The account name is sample content. The app shows the signed-in account's name here.",
+    "note_zh": "帳號名稱是範例內容，App 在此顯示登入帳號的名稱。"
+   },
+   "copy:I1516:20885;848:3581": {
+    "verdict": "ok",
+    "note": "The account ID is sample content. The app shows the signed-in account's e-mail here.",
+    "note_zh": "帳號 ID 是範例內容，App 在此顯示登入帳號的電子郵件。"
+   },
+   "copy:I1516:20649;673:1343": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "send-feedback-name",
+    "note": "The app adds 「FAQ &」 to the row's name. The PM's Menu page also says 「Send Feedback」. Is the new name intended, so that Design should update its boards?",
+    "note_zh": "App 在此列名稱前加了「FAQ &」。PM 的選單頁也寫「Send Feedback」。新名稱是否為預期，並由設計更新稿件？"
+   },
+   "position:I1516:20634;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I1516:20636;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I1516:20637;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:I1516:20638;673:1343": {
+    "verdict": "ok",
+    "note": "The label is in the right row and in line with the other labels; Android's narrower letters and the position reading account for the rest. The list's left indent is its own item.",
+    "note_zh": "文字在正確的列上，並與其他文字對齊；其餘差異來自 Android 較窄的字型與位置量測。清單左側的縮排另列一項。"
+   },
+   "position:1516:20640": {
+    "verdict": "ok",
+    "note": "The heading starts at the left margin and keeps Design's 24 pt gap to the list above. The shift listed comes from the position reading.",
+    "note_zh": "標題對齊左邊界，與上方清單維持設計的 24 pt 間距。列出的偏移來自位置量測。"
+   },
+   "position:1516:20646": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I1516:20656;716:3002": {
+    "verdict": "ok",
+    "note": "The title is right; only the height of the phone's status bar differs from the iPhone's in the drawing.",
+    "note_zh": "標題正確；只是手機狀態列的高度與設計稿中的 iPhone 不同。"
+   },
+   "position:I1516:20643;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I1516:20650;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I1516:20651;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "position:I1516:20652;673:1343": {
+    "verdict": "n/a",
+    "note": "It only sits elsewhere because rows were added or removed above it (「Remove AIGC Watermark」 among them), which this older board does not draw. The rows' own height is 55 dp, Figma 56 pt.",
+    "note_zh": "位置不同只是因為上方增減了列（包括「Remove AIGC Watermark」），這張較舊的設計稿沒有畫。各列本身高 55 dp，Figma 為 56 pt。"
+   },
+   "unspecced:remove_aigc_watermark_info": {
+    "verdict": "n/a",
+    "note": "The info icon of the 「Remove AIGC Watermark」 row, which the newer AIGC Watermark board draws. It is judged there.",
+    "note_zh": "這是「Remove AIGC Watermark」列的資訊圖示，較新的 AIGC Watermark 稿有畫，在該畫面判定。"
+   },
+   "padding:I1516:20885;673:1343": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "account-row-indent",
+    "note": "The account name and e-mail start about 4 dp further left than the labels of the other rows (49 dp against 53 dp from the screen edge). Design lines them all up.",
+    "note_zh": "帳號名稱與電子郵件比其他列的文字偏左約 4 dp（距螢幕邊緣 49 dp，其他列 53 dp）。設計中全部對齊。"
+   },
+   "border:1516:20885": {
+    "verdict": "ok",
+    "note": "There is no border around the row: both draw only the thin divider lines between rows.",
+    "note_zh": "這一列沒有外框：兩邊都只有列與列之間的細分隔線。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      92,
+      240,
+      280
+     ]
+    },
+    "problem": "menu-row-indent",
+    "note": "The row icons start flush with the left end of the divider (18 dp from the screen edge); Design indents them by 4 pt (22 pt). The labels move left with them by about 3 dp, while the arrows on the right keep Design's inset, so the rows look uneven. Every row of the Menu is the same.",
+    "note_zh": "各列圖示貼齊分隔線左端（距螢幕邊緣 18 dp）；設計內縮 4 pt（22 pt）。文字也跟著左移約 3 dp，右側箭頭則維持設計的內縮，整列看起來左右不平衡。選單每一列都一樣。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      80,
+      343,
+      68
+     ]
+    },
+    "problem": "menu-list-top-gap",
+    "note": "The list starts 8 dp too low: 8 dp between the header and the first row, Figma none. The Free Menu has the same extra 8 dp under its banner.",
+    "note_zh": "清單起點低了 8 dp：頁首與第一列之間為 8 dp，Figma 沒有間距。Free 選單的橫幅下方也同樣多出 8 dp。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      528,
+      343,
+      56
+     ]
+    },
+    "problem": "account-row-height",
+    "note": "The account row is much taller than the others: 75 dp, Figma 56 pt like every other row. The extra space is above the name and below the e-mail (16 dp each, Figma 11 pt), plus larger text lines.",
+    "note_zh": "帳號列比其他列高很多：75 dp，Figma 與其他列一樣為 56 pt。多出的空間在名稱上方與電子郵件下方（各 16 dp，Figma 11 pt），加上較高的文字行。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      56,
+      559,
+      267,
+      14
+     ]
+    },
+    "problem": "account-id-size",
+    "note": "The second line of the account row is 13 sp; Design uses 12 pt. The weight and colour match.",
+    "note_zh": "帳號列第二行為 13 sp，設計為 12 pt。字重與顏色相符。"
+   },
+   "extra:join an organization": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "join-organization-row",
+    "note": "The Menu has a 「Join an Organization」 row under the account row that no Design board read for this feature draws. Should Design add it to the Menu boards, or should it not be shown? The Free Menu has it too.",
+    "note_zh": "選單在帳號列下方有「Join an Organization」列，此功能讀過的設計稿都沒有畫。設計稿是否應補上，或 App 不該顯示？Free 的選單也有這一列。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      335,
+      108,
+      24,
+      24
+     ]
+    },
+    "problem": "menu-arrow-colour-light",
+    "note": "The arrows on the right are close to black (#323233); Design uses dark grey #454B55, softer than the labels. Every arrow of the Menu in light mode is the same.",
+    "note_zh": "右側箭頭接近黑色（#323233）；設計為深灰 #454B55，比文字柔和。淺色模式的選單箭頭都一樣。"
+   }
+  }
+ }
+}

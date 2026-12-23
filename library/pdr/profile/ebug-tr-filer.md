@@ -19,8 +19,9 @@ Read with `ebug-tr-filer` (`node scripts/profile.ts pdr ebug-tr-filer`).
   pool).
 - **First status:** a bug lands as **BugNeedReview**, not NewCreated, in the AIFound pool.
 - **Template field Create cannot set:** on the PDR Mobile templates that is **OS Language** (`OSLanguage`, a required
-  checkbox: Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean). When a filed ticket is
-  corrected the user says which to tick (2026-11-06, DRA262610P0416: 「9 Languages」).
+  checkbox: Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean). Left
+  empty on an API filing; when a ticket is edited, tick 「24 Languages」 (user, 2026-12-23; replaces asking each time,
+  2026-11-06).
 
 ## Spec links
 
