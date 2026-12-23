@@ -778,6 +778,6 @@ belongs to no skill.
   「Blocked 改成broken」, 「Github auto email notification to forked users」. Asked which, the user chose: the numbers
   count escaped eBugs from customer service only (not forum, not QA after GM, not the weekly report's issue count);
   the KPI thresholds come through a Google Sheet the agent drafts for the team to fill in; Broken on Regression (AT)
-  only (Allure's word), agentic results keep Blocked; fork owners are @mentioned once a day on one issue by a
+  only (Allure's word), agentic results keep Blocked; fork owners are @mentioned on one issue, every weekday at 08:00 Taipei (「8am taiwan time every weekday」, the same day; first set to daily 09:00), by a
   GitHub Action (`.github/workflows/fork-digest.yml`), no SMTP. The tab strip per version is the agent's reading of
   the first, fourth and fifth notes.
