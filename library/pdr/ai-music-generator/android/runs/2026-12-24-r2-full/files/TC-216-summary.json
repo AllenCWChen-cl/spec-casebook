@@ -1,0 +1,42 @@
+{
+  "source": "actions.jsonl (btn_generate to first tv_my_music_playing_time), TC-216-*-times.jsonl observed by tools/observe-music-timing.py",
+  "upload": "No UPLOADING state, separate image upload start/end or log entry. First GENERATING includes session setup. Not an isolated upload measurement.",
+  "trials": [
+    {
+      "trial": 1,
+      "pressedUtc": "2026-12-24T02:23:33.445000+00:00",
+      "observedGeneratingS": 2.343,
+      "observedDoneS": 44.737,
+      "observedPlaybackS": 49.32
+    },
+    {
+      "trial": 2,
+      "pressedUtc": "2026-12-24T02:24:35.285000+00:00",
+      "observedGeneratingS": 1.27,
+      "observedDoneS": 43.78,
+      "observedPlaybackS": 50.666
+    },
+    {
+      "trial": 3,
+      "pressedUtc": "2026-12-24T02:25:34.133000+00:00",
+      "observedGeneratingS": 1.275,
+      "observedDoneS": 43.862,
+      "observedPlaybackS": 49.591
+    },
+    {
+      "trial": 4,
+      "pressedUtc": "2026-12-24T02:26:36.897000+00:00",
+      "observedGeneratingS": 1.327,
+      "observedDoneS": 43.296,
+      "observedPlaybackS": 49.89
+    },
+    {
+      "trial": 5,
+      "pressedUtc": "2026-12-24T02:27:41.434000+00:00",
+      "observedGeneratingS": 1.267,
+      "observedDoneS": 43.132,
+      "observedPlaybackS": 49.818
+    }
+  ],
+  "meanPlaybackS": 49.857
+}

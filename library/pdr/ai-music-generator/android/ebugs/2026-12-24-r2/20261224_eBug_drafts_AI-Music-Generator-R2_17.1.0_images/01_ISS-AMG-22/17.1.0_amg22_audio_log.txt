@@ -1,0 +1,24 @@
+AI Music Generator | Android 17.1.0.2612211 | 2026-12-24 | Stage
+One task, two songs, 00:30, Vocal off. Times below use UTC+8.
+13:05:35.004 Generate Song pressed.
+13:06:20.267 Play button available.
+
+TC-121 logcat excerpt, balance only
+[logcat-live] 2026-12-24 13:05:35.747 19659 21460 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=24316 …
+[logcat-live] 2026-12-24 13:06:18.609 19659 22889 D CreditSystemManager: getMemberCreditRemain, gGetMemberRemainResponse: GGetMemberRemainResponse(totalRemain=24306 …
+
+Both songs finished. No generation failure appeared in the TC-121 log slice.
+The following measurements come from the two saved MP3 files.
+Times are seconds from the start of each file.
+
+Song 1 | duration 39.863 s
+  Silence 31.155 to 38.737 (7.582 s), then 1.126 s of audio.
+  Both channels exactly zero from 31.397 to 38.609 (7.212 s).
+Song 2 | duration 57.391 s
+  Silence 24.101 to 31.981 (7.880 s), then 25.410 s of audio.
+  Both channels exactly zero from 26.512 to 31.856 (5.344 s).
+
+FFmpeg silencedetect=n=-55dB:d=1 measures quiet intervals.
+Exact-zero spans use the decoded 44.1 kHz stereo float samples before resampling.
+The first track's waveform in My AI Music shows the gap followed by a short burst.
+Listening to each file confirmed that the music returned after the silence.

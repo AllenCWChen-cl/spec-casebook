@@ -1,9 +1,9 @@
 {
   "Q-1": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "19 languages, as the PM update of 0819; the Chinese entry reads 「Traditional Chinese」 (TC-041)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-041 showed 19 languages, including Traditional Chinese. Arabic and Russian were absent."
   },
   "Q-2": {
     "state": "determined",
@@ -13,9 +13,9 @@
   },
   "Q-3": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Up to 6 songs (TC-047)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-047 reached six songs at 30 credits and stayed at six when dragged past the right edge."
   },
   "Q-4": {
     "state": "not-reached",
@@ -25,63 +25,63 @@
   },
   "Q-5": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "No message, banner or notification when the music is ready (TC-056). Whether one is wanted is for PM: next draft / Knowledge Center."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-056 saw no banner or notification with permission granted. The song was available in My AI Music. The intended notification policy remains a PM question."
   },
   "Q-6": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Copy & Generate of a 17.0.0 task shows 「English」 once Vocal is on, on an English phone (TC-160)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-160 copied a 17.0.0 task on an English phone. Enabling Vocal showed Female and English."
   },
   "Q-7": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "No: images alone or spaces only leave Generate Song disabled (TC-035, TC-013)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-035 and TC-013 confirmed that images alone and whitespace alone both leave Generate Song disabled."
   },
   "Q-8": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Neither: the whole text is kept, the count turns red, 「Description exceeds 5000 character limit.」 shows and Generate is disabled (TC-014, TC-027). PM to confirm: next draft / Knowledge Center."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-014 and TC-027 kept the entire paste or tag above 5,000 characters, displayed a red warning and disabled generation. Confirm the intended limit handling with PM."
   },
   "Q-9": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "No leading comma; the comma goes with the tag (TC-022, TC-023)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-022 and TC-023 showed no leading comma for the first tag and removed the separator on deselection."
   },
   "Q-10": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "The build shows no demo page from any entry: ISS-AMG-01 (TC-001, 201, 205, 209, 213)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-003 opened the generator directly on fresh app data. R1 established the missing demo across the five entries (ISS-AMG-01). TC-001, TC-201, TC-205, TC-209 and TC-213 were carried from R1."
   },
   "Q-11": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "「Cancel」 only hides the dialog: the task goes on and is charged (TC-053, TC-192)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "Cancel and system Back hid the progress dialog. Both tasks completed with one charge each (TC-053 and TC-192)."
   },
   "Q-12": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Only on 「Favorite」, in portrait and landscape (TC-147)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-147 found Sort By only on Favorite in portrait and landscape. Newest and Oldest followed the time added to Favorite (TC-143 and TC-144). PM confirmation of the intended timestamp is pending."
   },
   "Q-13": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Landscape reads 「1 song selected」, as portrait (TC-181)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-181 showed 「1 song selected」 in landscape. TC-180 was carried as Blocked and did not establish Manage availability during generation."
   },
   "Q-14": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "No download control. 「Share」 saves a copy; the app also writes each song to the phone's Music folder and removes it with the song (TC-128, O-26)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-128 found no download control. Songs appeared in Music automatically. TC-127 saved a byte-identical copy through Share. TC-155 confirmed that deleting both generated songs removed their Music files."
   },
   "Q-15": {
     "state": "not-reached",
@@ -91,9 +91,9 @@
   },
   "Q-16": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "ⓘ opens the same error dialog as 「View Details」 (TC-162)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-162 opened the same server error dialog through ⓘ and View Details on the failed TC-073 song."
   },
   "Q-17": {
     "state": "determined",
@@ -103,56 +103,56 @@
   },
   "Q-18": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "The inputs are not kept. The home icon leads to the Launcher's AI Magic tab (TC-010, TC-122). ‹ from AI Magic lands in an empty editor: ISS-AMG-02."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-122 confirmed that Home returns to the AI Magic tab. R1 established that leaving the generator discards the inputs and Back opens an empty editor (TC-010, ISS-AMG-02). TC-010 was carried."
   },
   "Q-19": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Neither index number nor ⓘ, as the Design (TC-032, TC-037)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-032 thumbnails had no added index. TC-037 found no ⓘ, consistent with the Design. The hint could not be opened."
   },
   "Q-20": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "「Your generated music is here!」 once (TC-067). 「Start creating with Lyria 3」 once per app data, ISS-AMG-21 for its closing (TC-208). Search Music notice: TC-212."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-066 and TC-067 saw the history hint only on the first return. In TC-212, Close dismissed the Search Music notice and it stayed hidden on reopening. R1 observed the Lyria 3 hint once per app data reset (TC-208, ISS-AMG-21, carried)."
   },
   "Q-21": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "The Vocal switch comes back, the reference images do not (TC-156, TC-157)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-156 restored Vocal on, Male and Japanese. TC-157 restored the description and settings without the three reference images."
   },
   "Q-22": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "No title in portrait (TC-007)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-007 showed no portrait title. TC-169 showed AI Music Generator in landscape."
   },
   "Q-23": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "At the playhead of an open project (TC-203); from AI Magic at 00:00 of a new one (TC-135)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-203 inserted a song at 00:03 in the open 01:30 project without a range prompt because it fit. TC-135 opened a new audio-only project at 00:00 from AI Magic."
   },
   "Q-24": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Yes: enabled with a description, as in portrait (TC-170)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-170 enabled the blue Generate Song button with a 374-character description in landscape."
   },
   "Q-25": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Recorded, one song each: the setting won for a description merely written in another language, Vocal off and the length (TC-106, 107, 116, 118, 119) and rewrote typed English lyrics (TC-108); the description won when it names a language or asks for no voice (TC-110, 112, 117) and with typed Chinese lyrics (TC-109). Not consistent. For PM: next draft / Knowledge Center."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-106–119 and O-17 recorded mixed precedence. The language setting won for plain prompts. Explicit language instructions took priority. English lyrics were translated to Mandarin and Chinese lyrics stayed in Mandarin. Vocal off and the selected duration prevailed. The voice selections appeared to prevail by ear. PM precedence remains open."
   },
   "Q-26": {
     "state": "determined",
-    "by": "R1 (2026-12-22-r1-full, 17.1.0)",
-    "at": "2026-12-22",
-    "note": "Empty or spaces only keeps the old name; no length limit seen up to 299 characters (TC-131)."
+    "by": "R2 (2026-12-24-r2-full, 17.1.0.2612211, A53)",
+    "at": "2026-12-24",
+    "note": "TC-131 retained the old name after empty or spaces-only input. A long title was accepted and shortened on screen. R1 reached 299 characters. No upper bound or uniqueness rule was established."
   }
 }

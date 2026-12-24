@@ -1,0 +1,10 @@
+# Starts immediately after Generate and the in-place wait start, with an original vocal test prompt.
+# Enters My AI Music and waits for the new song. Check active Play and the new file before playback.
+# $1 = attempt name (TC-068 or TC-068-b). Stop for consent. Check the newest header for errors only, as older failed tasks may be visible.
+waitfor "btn_go_to_my_ai_music|iv_my_music_back" --fail "AIGC Watermark|Failed" --timeout 90
+shot $1-task
+?tapif "Go to My AI Music"
+waitfor iv_my_music_back --timeout 12
+waitfor "A pop song about a summer trip with friends" --timeout 12
+shot $1-list
+waitfor "Generating..." --gone --timeout 180 --every 1

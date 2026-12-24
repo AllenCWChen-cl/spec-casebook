@@ -200,7 +200,7 @@ before judging its export.
 
 ## KP-312 The editor turns to landscape only by its own setting
 - kind: howto · platform: android · use: analysis, run · tags: editor, landscape, rotation, audio, search
-- source: AI Music Generator Android run 2026-12-22-r1-full O-28, O-31, TC-147, TC-185 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-28, O-31, TC-147, TC-185 / AI Music Generator Android A53 2026-12-24-r2-full TC-185 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 Editor ⋯ › Preferences › 「Change UI Edit Mode」 is Portrait by default; Landscape or Auto-rotate lets the editor turn (set it back after).
 In landscape the Audio library is a panel in the editor with no search box; in portrait it is its own page, and Search Music stays
@@ -211,7 +211,7 @@ Forced this way, portrait-locked pages are letterboxed, which a turned phone doe
 
 ## KP-313 A project holding only audio shows a total time of 00:00
 - kind: quirk · platform: android · use: run, ebug · tags: editor, audio, timeline, time
-- source: AI Music Generator Android run 2026-12-22-r1-full O-33, TC-135 (checked with another mp3 at the wrap-up) · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-33, TC-135 (checked with another mp3 at the wrap-up) / AI Music Generator Android A53 2026-12-24-r2-full TC-135 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 With an empty main track the editor's time reads 「00:19/00:00」 while the audio plays, with any audio file, not only generated songs;
 the Project tab shows the right length. Not a defect of the tool the audio came from.

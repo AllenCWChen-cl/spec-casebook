@@ -1,0 +1,427 @@
+{
+ "start": "2026-12-24T01:11:11.000Z",
+ "notes": [
+  "Cumulative snapshots. Never sum snapshots. Raw tokens count unique responses in this run’s root and descendants.",
+  "Time and tokens follow case switches and result records, including repeat visits. Intervals can be disjoint. Overlapping workers share the same timeline.",
+  "Run active uses the 15-minute gap rule. Outside covers setup and wrap-up beyond the activity log. Wait and partial device seconds overlap wall and each other.",
+  "Account readings are shared, as observed at or before each boundary, starting at the first available sample. Changes count once at observation, separately per reset window. NA means no measurement."
+ ],
+ "samples": [
+  {
+   "through": "2026-12-24T01:16:01.019Z",
+   "threads": 5,
+   "responses": 100,
+   "rawTokens": 7665517,
+   "wallS": 290.019,
+   "activeS": 197.353,
+   "idleS": 0,
+   "outsideS": 92.666,
+   "measuredDeviceS": 46.211,
+   "matched": 19,
+   "unmatched": 0,
+   "waitS": null,
+   "closed": 0,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T01:15:59.036Z",
+     "first": 28,
+     "last": 29
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T01:17:17.349Z",
+   "threads": 5,
+   "responses": 136,
+   "rawTokens": 11276641,
+   "wallS": 366.349,
+   "activeS": 269.886,
+   "idleS": 0,
+   "outsideS": 96.463,
+   "measuredDeviceS": 58.189,
+   "matched": 26,
+   "unmatched": 0,
+   "waitS": null,
+   "closed": 0,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T01:17:17.049Z",
+     "first": 28,
+     "last": 29
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T01:37:57.515Z",
+   "threads": 5,
+   "responses": 314,
+   "rawTokens": 33353824,
+   "wallS": 1606.515,
+   "activeS": 1474.598,
+   "idleS": 0,
+   "outsideS": 131.917,
+   "measuredDeviceS": 341.904,
+   "matched": 278,
+   "unmatched": 7,
+   "waitS": 41.838,
+   "closed": 1,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T01:37:51.168Z",
+     "first": 28,
+     "last": 30
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T01:53:31.953Z",
+   "threads": 6,
+   "responses": 440,
+   "rawTokens": 45147592,
+   "wallS": 2540.953,
+   "activeS": 2430.833,
+   "idleS": 0,
+   "outsideS": 110.12,
+   "measuredDeviceS": 512.011,
+   "matched": 463,
+   "unmatched": 10,
+   "waitS": 41.838,
+   "closed": 1,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T01:53:17.200Z",
+     "first": 28,
+     "last": 31
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T02:30:28.177Z",
+   "threads": 8,
+   "responses": 690,
+   "rawTokens": 77765508,
+   "wallS": 4757.177,
+   "activeS": 4617.821,
+   "idleS": 0,
+   "outsideS": 139.356,
+   "measuredDeviceS": 1342.101,
+   "matched": 734,
+   "unmatched": 11,
+   "waitS": 1000.857,
+   "closed": 17,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T02:30:18.458Z",
+     "first": 28,
+     "last": 32
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T03:26:08.901Z",
+   "threads": 9,
+   "responses": 832,
+   "rawTokens": 93232072,
+   "wallS": 8097.901,
+   "activeS": 7940.843,
+   "idleS": 0,
+   "outsideS": 157.058,
+   "measuredDeviceS": 2655.599,
+   "matched": 1344,
+   "unmatched": 11,
+   "waitS": 1970.68,
+   "closed": 38,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T03:26:05.601Z",
+     "first": 28,
+     "last": 33
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T04:18:45.988Z",
+   "threads": 10,
+   "responses": 932,
+   "rawTokens": 103637307,
+   "wallS": 11254.988,
+   "activeS": 11153.147,
+   "idleS": 0,
+   "outsideS": 101.841,
+   "measuredDeviceS": 3914.898,
+   "matched": 1939,
+   "unmatched": 11,
+   "waitS": 2803.39,
+   "closed": 56,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T04:18:41.395Z",
+     "first": 28,
+     "last": 33
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T05:04:09.683Z",
+   "threads": 11,
+   "responses": 1057,
+   "rawTokens": 119022723,
+   "wallS": 13978.683,
+   "activeS": 13872.461,
+   "idleS": 0,
+   "outsideS": 106.222,
+   "measuredDeviceS": 4953.097,
+   "matched": 2347,
+   "unmatched": 14,
+   "waitS": 3517.656,
+   "closed": 71,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T05:03:59.937Z",
+     "first": 28,
+     "last": 34
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T05:22:45.629Z",
+   "threads": 12,
+   "responses": 1202,
+   "rawTokens": 135475749,
+   "wallS": 15094.629,
+   "activeS": 14993.766,
+   "idleS": 0,
+   "outsideS": 100.863,
+   "measuredDeviceS": 5291.737,
+   "matched": 2604,
+   "unmatched": 15,
+   "waitS": 3661.194,
+   "closed": 74,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T05:22:42.315Z",
+     "first": 28,
+     "last": 35
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T05:36:25.259Z",
+   "threads": 14,
+   "responses": 1402,
+   "rawTokens": 158858917,
+   "wallS": 15914.259,
+   "activeS": 15803.395,
+   "idleS": 0,
+   "outsideS": 110.864,
+   "measuredDeviceS": 5434.167,
+   "matched": 2799,
+   "unmatched": 15,
+   "waitS": 3661.194,
+   "closed": 74,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T05:36:21.863Z",
+     "first": 28,
+     "last": 36
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T05:56:21.609Z",
+   "threads": 15,
+   "responses": 1558,
+   "rawTokens": 176623158,
+   "wallS": 17110.609,
+   "activeS": 17012.9,
+   "idleS": 0,
+   "outsideS": 97.709,
+   "measuredDeviceS": 5767.581,
+   "matched": 3144,
+   "unmatched": 16,
+   "waitS": 3749.454,
+   "closed": 76,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T05:56:17.706Z",
+     "first": 28,
+     "last": 37
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T06:09:48.133Z",
+   "threads": 16,
+   "responses": 1658,
+   "rawTokens": 187523740,
+   "wallS": 17917.133,
+   "activeS": 17785.945,
+   "idleS": 0,
+   "outsideS": 131.188,
+   "measuredDeviceS": 5970.946,
+   "matched": 3322,
+   "unmatched": 17,
+   "waitS": 3749.454,
+   "closed": 76,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T06:09:32.532Z",
+     "first": 28,
+     "last": 37
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T06:19:41.849Z",
+   "threads": 18,
+   "responses": 1750,
+   "rawTokens": 196855641,
+   "wallS": 18510.849,
+   "activeS": 18384.473,
+   "idleS": 0,
+   "outsideS": 126.376,
+   "measuredDeviceS": 6150.342,
+   "matched": 3411,
+   "unmatched": 17,
+   "waitS": 3837.779,
+   "closed": 78,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T06:19:41.670Z",
+     "first": 28,
+     "last": 38
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T06:23:05.801Z",
+   "threads": 19,
+   "responses": 1837,
+   "rawTokens": 212124785,
+   "wallS": 18714.801,
+   "activeS": 18451.198,
+   "idleS": 0,
+   "outsideS": 263.603,
+   "measuredDeviceS": 6150.342,
+   "matched": 3411,
+   "unmatched": 17,
+   "waitS": 3837.779,
+   "closed": 78,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T06:23:04.927Z",
+     "first": 28,
+     "last": 38
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T06:24:26.466Z",
+   "threads": 19,
+   "responses": 1855,
+   "rawTokens": 215340530,
+   "wallS": 18795.466,
+   "activeS": 18451.198,
+   "idleS": 0,
+   "outsideS": 344.268,
+   "measuredDeviceS": 6150.342,
+   "matched": 3411,
+   "unmatched": 17,
+   "waitS": 3837.779,
+   "closed": 78,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T06:24:25.332Z",
+     "first": 28,
+     "last": 39
+    }
+   ]
+  },
+  {
+   "through": "2026-12-24T06:25:12.706Z",
+   "threads": 19,
+   "responses": 1865,
+   "rawTokens": 217506896,
+   "wallS": 18841.706,
+   "activeS": 18451.198,
+   "idleS": 0,
+   "outsideS": 390.508,
+   "measuredDeviceS": 6150.342,
+   "matched": 3411,
+   "unmatched": 17,
+   "waitS": 3837.779,
+   "closed": 78,
+   "open": 0,
+   "windows": [
+    {
+     "minutes": 10080,
+     "reset": 1798363601,
+     "from": "2026-12-24T01:11:20.755Z",
+     "to": "2026-12-24T06:25:08.397Z",
+     "first": 28,
+     "last": 39
+    }
+   ]
+  }
+ ]
+}

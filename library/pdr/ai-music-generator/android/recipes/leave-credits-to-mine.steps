@@ -1,0 +1,5 @@
+# Start on Credit Details opened via Mine. End on Mine, with no offer open.
+back
+waitfor btn_detail --timeout 8
+back
+waitfor Mine --timeout 12

@@ -1,0 +1,14 @@
+# AI Music Generator R2 · Android · 2026-12-24 · Stage · 17.1.0.2612211 · TR261221-0046
+# ecl_query.py dedupe upload/bodies.json --product "PowerDirector Mobile for Android"
+# ISS-AMG-22: 108 candidates across AI Music Generator and Music Generator. The independent Music Generator search returned 108.
+# Reviewed all 21 open feature tickets on 17.1.0, including the duration and naming tickets below. No match for silence within a track followed by additional audio.
+# The only other open Android 17.1.0 ticket concerned Image to Video. Alternate terms AI Music (118), My AI Music (6) and Lyria (1) added no continuity match.
+# O-7: a short 01:30 result is related duration evidence only. The ticket on overlong 00:30 songs does not explicitly cover shorter songs.
+# Additional observations on this build only. Carried cases are reconciled in the draft.
+DRA262612P0254	The generator opens directly after fresh setup, blocking the three demo controls.	TC-003, TC-004, TC-005
+DRA262612P0260	O-10, O-13, O-16, O-18 (track 4 duration only), O-20. Songs requested at 00:30 run long. Cases below include a song over 40 s.	TC-068, TC-069, TC-070, TC-071, TC-072, TC-073, TC-074, TC-076, TC-077, TC-078, TC-079, TC-080, TC-082, TC-084, TC-086, TC-087, TC-090, TC-092, TC-093, TC-096, TC-098, TC-100, TC-101, TC-103, TC-104, TC-106, TC-107, TC-111, TC-113, TC-117, TC-121, TC-167
+DRA262612P0267	O-22. After Rename, Android Share still offers the original filename. The editor also used the original title for the renamed picnic track.	TC-131, TC-135
+# Later segments: R-076 states no sorting timestamp. The closed landscape issues concern a different entry, startup destination or scrolling. None addresses Search availability or the Samsung Rename keyboard.
+DRA262612P0265	The same Stage account shows no earlier songs after clearing app data and signing back in.	TC-178
+DRA262612P0269	Manage is absent from both empty tabs in landscape.	TC-178
+DRA262612P0270	The empty Favorite tab reuses the headphones and omits quotes around Favorite.	TC-178

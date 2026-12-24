@@ -67,7 +67,7 @@ label burned in. When a row needs a non-AI clip, pick a named fixture (`fixtures
 
 ## KP-134 device-android label matches that hit the wrong control
 - kind: quirk · platform: android · use: run · tags: tools, appium, editor, labels
-- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359); AIGC Watermark Android run 2026-12-21-r8-full O-6, O-7 (type after clear changed a project; lbl Remove Passersby, lbl Pro); AIGC Watermark Android run 2026-12-22-r9-full O-12, O-23, O-36, O-51, TC-258, TC-172; AI Music Generator Android run 2026-12-22-r1-full R1-b (run-state.md) · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AIGC Watermark Android run 2026-11-26-e1-entries (inbox I-021); Recent Task Model Info Android run 2026-11-26-r1-full (inbox I-029); Christmas & New Year Sales Android run 2026-11-26 R4-b O-7 (inbox I-033); AIGC Watermark Android run 2026-12-01-r5-full O-4, O-21, O-26, O-27; Reel Creator AI Transition Android run 2026-12-15-r5-full TC-069, TC-079; AIGC Watermark Android run 2026-12-18-r6-full R6-g TC-073, R6-k (inbox I-351, I-359); AIGC Watermark Android run 2026-12-21-r8-full O-6, O-7 (type after clear changed a project; lbl Remove Passersby, lbl Pro); AIGC Watermark Android run 2026-12-22-r9-full O-12, O-23, O-36, O-51, TC-258, TC-172; AI Music Generator Android run 2026-12-22-r1-full R1-b (run-state.md) / AI Music Generator Android A53 2026-12-24-r2-full TC-040 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 In the editor `lbl Audio` can hit `[AID]TimeLine_Audio` instead of the Global toolbar's Audio (tap by bounds, ~310,2400
 on the Sony); `lbl Male` matches Female; `lbl Replace` on 「Generate Another Voice?」 hits the tick label (tap
@@ -424,9 +424,9 @@ build is installed back over it.
 
 ## KP-314 `device-android.ts type` drops the end of a long text
 - kind: quirk · platform: android · use: run · tags: tools, appium, typing, keyboard
-- source: AI Music Generator Android run 2026-12-22-r1-full O-30, TC-170 (A53) · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-30, TC-170 (A53) / AI Music Generator Android A53 2026-12-24-r2-full TC-170 · verified: 17.1.0 build 2612211 (2026-12-24)
 
-Of 374 characters only 323–331 arrived. Type in parts of about 100, or use `setval`, and check the count on screen. One call failed with
+Of 374 characters only 323–331 arrived in R1 and 307 or 313 in R2. Type in parts of about 100, or use `setval`, and check the count on screen. One call failed with
 HTTP 500 at the keyboard switch and left Appium's UnicodeIME selected and the Samsung keyboard disabled: restore it with
 `ime enable` and `ime set com.samsung.android.honeyboard/.service.HoneyBoardService`.
 
@@ -443,3 +443,10 @@ after 2 s of a 45 s generation. Wait until `generationLoading` is gone instead.
 
 A page read on Add Media's Recents album hangs: open the AT album instead, and tap a photo by its coordinates (a press by
 its id does nothing). A page read cuts a text field's value at 500 characters: compare the field's counter, not the text.
+
+## KP-317 Appium recording can fail after Samsung Screen recorder on the A53
+- kind: quirk · platform: android · use: run · tags: recording, appium, samsung, tools
+- source: AI Music Generator Android A53 2026-12-24-r2-full O-5, O-24, TC-056, TC-177, TC-203 · verified: 17.1.0 build 2612211 (2026-12-24)
+
+After Samsung recording with media audio, Appium recording start returned HTTP 500 with 「killall: screenrecord: No such process」.
+Restarting UiAutomator2 did not help. Normal actions and Samsung Screen recorder still worked. Its toolbar can cover the history icon.

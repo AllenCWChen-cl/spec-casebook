@@ -1,0 +1,9 @@
+# Immediately after one QA Generate press with original text, enter Generated and wait.
+# $1 = attempt name. Verify the top title and count of new files before any playback.
+waitfor "btn_go_to_my_ai_music|iv_my_music_back" --fail "AIGC Watermark|Failed" --timeout 90
+shot $1-task
+?tapif "Go to My AI Music"
+waitfor iv_my_music_back --timeout 12
+waitfor tv_my_music_header_date --timeout 12
+shot $1-list
+waitfor "Generating..." --gone --timeout 180 --every 1

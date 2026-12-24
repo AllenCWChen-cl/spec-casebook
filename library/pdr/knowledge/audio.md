@@ -15,7 +15,7 @@ setting gives 10.9–11.9 s songs, ready within ~20 s. The credit pill opens My 
 
 ## KP-087 Generated songs are written to Music by themselves
 - kind: fact · platform: android · use: run · tags: ai-music, files, save
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-19; AIGC Watermark Android run 2026-11-23-r2-changed TC-059, TC-119; AIGC Watermark Android run 2026-12-01-r5-full (inbox I-045); AIGC Watermark Android run 2026-12-18-r6-full O-7, TC-059; AIGC Watermark Android run 2026-12-22-r9-full TC-059, TC-119, TC-343; AI Music Generator Android run 2026-12-22-r1-full O-11, O-25, O-26, TC-126 – TC-128, TC-132, TC-133 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-19; AIGC Watermark Android run 2026-11-23-r2-changed TC-059, TC-119; AIGC Watermark Android run 2026-12-01-r5-full (inbox I-045); AIGC Watermark Android run 2026-12-18-r6-full O-7, TC-059; AIGC Watermark Android run 2026-12-22-r9-full TC-059, TC-119, TC-343; AI Music Generator Android run 2026-12-22-r1-full O-11, O-25, O-26, TC-126 – TC-128, TC-132, TC-133 / AI Music Generator Android A53 2026-12-24-r2-full O-22, TC-131, TC-133, TC-135, TC-155 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 My AI Music rows offer play, favourite and + (add to timeline), no Download: every finished song is written to
 /sdcard/Music/cyberlink/PowerDirector/AI Music Generator/ (same bytes as the app's copy). Older songs from other runs
@@ -23,7 +23,7 @@ share the folder; match by time.
 On 2612161 each row adds ⋮ (`btn_more`) whose sheet holds only 「Report」 (still no Download); a song whose name exists
 is written with a 「 (1)」 suffix.
 On 17.1.0 (2612211) the songs are `.mp3` (KP-096) and ⋮ holds 「Share」 / 「Rename」 / 「Delete」, no 「Report」 (drafted ISS-AMG-13).
-Renaming a song leaves the file's old name (also in Share and on the timeline, ISS-AMG-14). Deleting a song in the app deletes its
+Renaming a song leaves the file's old name (also in Share and on the timeline, DRA262612P0267). Deleting a song in the app deletes its
 file from this folder too: only a copy saved with 「Share」 stays, so pull songs before a delete row.
 
 ## KP-088 AI Voice Changer on a Free account
@@ -46,15 +46,15 @@ player (com.sec.android.app.voicenote/.activity.QuickPlayerActivity), which play
 YouTube Music are installed there (2026-12-19) a plain VIEW opens the system chooser instead; name the component
 (`am start -a android.intent.action.VIEW -n com.sec.android.app.voicenote/.activity.QuickPlayerActivity -d <uri>`).
 
-## KP-097 Adding a song from My AI Music depends on where it was opened
+## KP-097 Adding a song depends on the entry and the remaining project length
 - kind: fact · platform: android · use: run · tags: ai-music, editor, audio
-- source: AIGC Watermark Android run 2026-11-23-r2-changed O-19, TC-060; AI Music Generator Android run 2026-12-22-r1-full O-35, TC-135, TC-203 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AIGC Watermark Android run 2026-11-23-r2-changed O-19, TC-060; AI Music Generator Android run 2026-12-22-r1-full O-35, TC-135, TC-203 / AI Music Generator Android A53 2026-12-24-r2-full O-25, TC-135, TC-203 (I-414) · verified: 17.1.0 build 2612211 (2026-12-24)
 
 Add Music › AI Music Generator › My AI Music › + opens 「Select Range」 (default 00:00–00:10, 「Import Full Song」
 unticked); ✓ puts that range on the audio track. Tick 「Import Full Song」 for the whole song.
-On 2612211, opened inside a project, + shows 「Processing audio...please wait.」, then 「Select Range」 (start 00:00, no longer than what is
-left of the project); ✓ puts the song at the playhead. Opened from the AI Magic tab, + makes a new 16:9 project 「Project <MM-DD>」 with
-the whole song at 00:00 and no 「Select Range」.
+On 2612211 inside a project, + shows 「Processing audio...please wait.」. In R1 a song longer than the remaining video opened
+「Select Range」 starting at 00:00 and limited to the remaining video. In R2 a 01:26 song fit at 00:03 of 01:30 and went straight onto the audio track.
+Both inserted at the playhead. From the AI Magic tab, + creates a new 16:9 project 「Project <MM-DD>」 with the whole song at 00:00.
 
 ## KP-104 A Pro AI Voice Changer voice makes the project fail to produce
 - kind: quirk · platform: android · use: run, ebug · tags: voice-changer, produce, export
@@ -152,7 +152,7 @@ Drafted as a defect (ISS-AWA-46); a run waits or opens AI Voice Changer first on
 
 ## KP-311 AI Music Generator on Android from 17.1.0
 - kind: fact · platform: android · use: analysis, run · tags: ai-music, credits, price, entry-point, add-media
-- source: AI Music Generator Android run 2026-12-22-r1-full O-2, O-7, O-11, TC-001, TC-007, TC-014, TC-029 – TC-031, TC-035, TC-041, TC-046, TC-047, TC-053, TC-056, TC-187, TC-201 – TC-216; replaces KP-086 for 17.1.0 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AI Music Generator Android run 2026-12-22-r1-full O-2, O-7, O-11, TC-001, TC-007, TC-014, TC-029 – TC-031, TC-035, TC-041, TC-046, TC-047, TC-053, TC-056, TC-187, TC-201 – TC-216; replaces KP-086 for 17.1.0 / AI Music Generator Android A53 2026-12-24-r2-full TC-007, TC-029, TC-031, TC-035, TC-053, TC-056, TC-192, TC-206 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 One Lyria 3 form: description (5000 characters; tags are written into it), Vocal (off by default; Female / Male, 19 languages), Genre /
 Mood / Theme, up to 10 reference images, length 00:30–03:00 (default 01:30), 1–6 songs (default 2) at 5 credits each whatever the

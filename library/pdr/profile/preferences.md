@@ -55,4 +55,8 @@ this file.
   and the rows run on Pro, the run buys it again itself before those rows, on the same test sheet. Restoring Pro is
   never a task for QA or the user: no run plan, Dashboard To do step or blocked case asks for it
   (`profile/spec-agent-v2.md` › *Android tier*).
+- **Android test purchases: buy whatever the run needs (user, 2026-12-24).** Reconfirmed for Android tests: the agent
+  buys the credit packs (and test subscription) its rows need, any size and as often as needed, without asking, while
+  the Google Play sheet shows 「Test card, always approves」 (「測試卡片，一律核准」) and the 「This is a test order」
+  no-charge line. Any other payment method, or a password prompt, still stops for the user.
 - **MUI languages (user, 2026-11-24).** every feature is tested in the 26 languages of `library/pdr/product.json` › `mui` (tags ENU…UKR); there is no translation sheet, so the run judges each translation, files the doubts it has a better wording for (2026-11-30, above) and lists the rest on the eBug review page for the user to file or accept.

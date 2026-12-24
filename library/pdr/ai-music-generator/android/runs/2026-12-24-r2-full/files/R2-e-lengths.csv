@@ -1,0 +1,19 @@
+Case,Duration s,Silence below -55 dB for >=1 s (start to end in s)
+TC-088,34.325,none
+TC-089,29.989,none
+TC-090,65.045,none
+TC-091,37.146,none
+TC-092,64.94,none
+TC-093,62.537,none
+TC-094,29.962,none
+TC-095,33.75,none
+TC-096,55.171,none
+TC-097,29.858,none
+TC-098,40.202,none
+TC-099,30.041,none
+TC-100,55.458,none
+TC-101,59.037,none
+TC-102,30.145,none
+TC-103,57.652,none
+TC-104,58.227,none
+TC-105,36.284,none

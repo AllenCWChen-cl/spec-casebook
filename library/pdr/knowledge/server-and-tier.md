@@ -58,7 +58,7 @@ On 2026-12-22 it had lapsed at two segment starts (bought again 13:03 and 17:01)
 
 ## KP-093 Sign-in after `pm clear` on Stage
 - kind: quirk · platform: android · use: run, ebug · tags: server, sign-in, credits, reset
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-27, O-29; Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-9; corrected by AIGC Watermark Android run 2026-11-23-r3-full O-11; inbox I-004 (Video Enhance Android Q1 run 2026-11-26-q1-questions O-1); Video Enhance Android run 2026-11-26-r4-full O-27; Reel Creator AI Transition Android run 2026-12-16-r8-full O-2; AIGC Watermark Android run 2026-12-21-r8-full O-16 (signed in with no password, bindMemberSuccess 0, +30; inbox I-389); AI Music Generator Android run 2026-12-22-r1-full TC-001, TC-137, TC-208 (three clears) · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-27, O-29; Christmas & New Year Sales Android run 2026-11-23-r1-christmas O-9; corrected by AIGC Watermark Android run 2026-11-23-r3-full O-11; inbox I-004 (Video Enhance Android Q1 run 2026-11-26-q1-questions O-1); Video Enhance Android run 2026-11-26-r4-full O-27; Reel Creator AI Transition Android run 2026-12-16-r8-full O-2; AIGC Watermark Android run 2026-12-21-r8-full O-16 (signed in with no password, bindMemberSuccess 0, +30; inbox I-389); AI Music Generator Android run 2026-12-22-r1-full TC-001, TC-137, TC-208 (three clears) / AI Music Generator Android A53 2026-12-24-r2-full R2-a and TC-178 (I-413) · verified: 17.1.0 build 2612211 (2026-12-24)
 
 On 2611161 (R1), after `adb shell pm clear` on Stage (testserver.config kept), the app showed 「Account Not Found」
 (only 「Switch Account」) and stayed signed out; logcat: `bindMember … 403 {"detail":"invalid device identity"}`.
@@ -68,7 +68,9 @@ On 2611193 (SM-A5360, R3) the same reset signed in: Google via Chrome (no passwo
 signed in. On 2611201 (Christmas & New Year Sales R1 O-9) it stayed signed
 out again, this time with no message at all (Mine still 「User Sign in」). Still run signed-in rows before a `pm clear` and check the log.
 On 2612101, 「Account Not Found」 cleared after 「Switch Account」 and selecting the same Google account again.
-On 2612211 (A53) three clears each signed in again to a CyberLink account whose password the phone fills in (`bindMemberSuccess: 0`).
+On 2612211 (A53) the phone restored a saved CyberLink account after three R1 clears. R2 Google sign-in sometimes showed 「Account Not Found」.
+「Switch Account」 › 「Tap to Retry」 › same Google account › Chrome success › Back › 「Continue」 restored it.
+Confirm the original balance in Mine. Never type credentials.
 
 ## KP-137 Screens after `pm clear` on a Play account holding Pro
 - kind: fact · platform: android · use: run · tags: reset, first-launch, sign-in, tier

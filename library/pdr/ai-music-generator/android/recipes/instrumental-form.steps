@@ -1,0 +1,11 @@
+# Start on a fresh English generator form, Vocal off, 01:30, two songs, portrait A53 1080 x 2400.
+# $1 is a single-line QA prompt and $2 is an evidence prefix. End before Generate.
+# Verify the prompt, 00:30, one song and 5 credits from the final screenshot.
+waitfor "Charge 5 credits per song" --timeout 60
+setval et_prompt "$1"
+hidekb
+wait 1
+fingerdrag 230 1735 30 1735
+wait 1
+fingerdrag 380 1554 30 1554
+shot $2-form --settle

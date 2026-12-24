@@ -1,0 +1,12 @@
+{
+  "tr": "TR261221-0046",
+  "build": "2612211",
+  "trNote": "The Android TR header confirms 17.1.0.2612211, the build tested on the Galaxy A53.",
+  "lede": "One new finding came from listening to both songs in a single request. The 41 failures include 32 carried from R1 and 9 product questions. The red box marks the silence and the final burst. A sample of 600 Android tickets on December 24 included 2 S1, 218 S2, 377 S3 and 3 S4.",
+  "why": {
+    "ISS-AMG-22": "Both saved files contain the gap. In song 2, 25.41 seconds of music follow 7.88 seconds of silence. The specification gives no silence limit, so QA proposes S3."
+  },
+  "related": {
+    "ISS-AMG-22": "No matching Android ticket among 108 Music Generator results, including 21 open on 17.1.0. The existing duration ticket covers the total length. This finding concerns audio within a song."
+  }
+}

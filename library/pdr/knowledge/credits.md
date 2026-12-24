@@ -2,7 +2,7 @@
 
 ## KP-007 A failed generation refunds its credits
 - kind: rule · platform: both · use: analysis, run, ebug · tags: credits, refund · authority: team
-- source: run.md step 8 (user, 2026-10-19); AIGC Watermark Android run 2026-11-17-r1-full O-7; AIGC Watermark Android run 2026-11-23-r2-changed O-7; AIGC Watermark Android run 2026-12-01-r5-full O-8, O-19, O-22; Reel Creator Opus Android run 2026-12-09-r2-full O-10, O-11 (moderation failures refunded +36); AIGC Watermark iOS run 2026-12-09-r2-full O-3, O-25, O-26 (AI Art +6, Image / Text to Video +25, AI Anime Video +40 after ~3 h, inbox I-070, I-102, I-137); Reel Creator AI Transition Android run 2026-12-15-r5-full O-6 (+70 after an ApplyFail); AIGC Watermark iOS run 2026-12-17-r3-full O-16, O-22 (AI Anime Video +40 after ~3.5 h; Vidu failures refunded at once; inbox I-345); AI Music Generator Android run 2026-12-22-r1-full TC-062, TC-065, TC-216 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: run.md step 8 (user, 2026-10-19); AIGC Watermark Android run 2026-11-17-r1-full O-7; AIGC Watermark Android run 2026-11-23-r2-changed O-7; AIGC Watermark Android run 2026-12-01-r5-full O-8, O-19, O-22; Reel Creator Opus Android run 2026-12-09-r2-full O-10, O-11 (moderation failures refunded +36); AIGC Watermark iOS run 2026-12-09-r2-full O-3, O-25, O-26 (AI Art +6, Image / Text to Video +25, AI Anime Video +40 after ~3 h, inbox I-070, I-102, I-137); Reel Creator AI Transition Android run 2026-12-15-r5-full O-6 (+70 after an ApplyFail); AIGC Watermark iOS run 2026-12-17-r3-full O-16, O-22 (AI Anime Video +40 after ~3.5 h; Vidu failures refunded at once; inbox I-345); AI Music Generator Android run 2026-12-22-r1-full TC-062, TC-065, TC-216 / AI Music Generator Android A53 2026-12-24-r2-full O-12, TC-073, TC-167 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 A failed item costs nothing net; a partial failure costs only the items that succeeded. A missing or wrong refund is
 a defect with its own eBug, even when the failure itself is already filed. A refund can arrive hours late (KP-174): read the ledger again before filing a missing one.
@@ -10,7 +10,7 @@ AI Music Generator (2612211) returned a failed song's 5 credits within about 30 
 
 ## KP-008 Reading the credits ledger
 - kind: howto · platform: both · use: run · tags: credits, refund, ledger
-- source: run.md step 8 (user, 2026-10-19); Video Enhance Android run 2026-11-10-r1-full O-16, O-17, O-25; Reel Creator AI Transition Android run 2026-12-04-r1-full O-10b (Image To Video -25 from another device); AIGC Watermark iOS run 2026-12-09-r2-full (ledger reads after each segment); Reel Creator AI Transition Android run 2026-12-11-r2-full O-7, TC-084, TC-094 (ledger matched by time; the Free pill stayed 262 through a charge and refund); Reel Creator AI Transition Android run 2026-12-15-recheck-tc058 O-3, O-4 (ledger matched by time; inbox I-245); AI Music Generator Android run 2026-12-22-r1-full TC-051, TC-053, TC-062 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: run.md step 8 (user, 2026-10-19); Video Enhance Android run 2026-11-10-r1-full O-16, O-17, O-25; Reel Creator AI Transition Android run 2026-12-04-r1-full O-10b (Image To Video -25 from another device); AIGC Watermark iOS run 2026-12-09-r2-full (ledger reads after each segment); Reel Creator AI Transition Android run 2026-12-11-r2-full O-7, TC-084, TC-094 (ledger matched by time; the Free pill stayed 262 through a charge and refund); Reel Creator AI Transition Android run 2026-12-15-recheck-tc058 O-3, O-4 (ledger matched by time; inbox I-245); AI Music Generator Android run 2026-12-22-r1-full TC-051, TC-053, TC-062 / AI Music Generator Android A53 2026-12-24-r2-full TC-053, TC-054, TC-067, O-16 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 Mine › Credits › Details lists charge rows by tool (Text to Image / Text to Speech / AI Video Generator / Video
 Enhancer) with the platform (「PowerDirector (Android)」) and a refund row 「Generation failed, credits returned +N」.
@@ -40,7 +40,7 @@ On 2612151 (Free) the claim on My Credits gave +3 (ledger 「Daily Credit Bonus 
 
 ## KP-067 Credits can read 「--」 or 0 right after a launch
 - kind: quirk · platform: android · use: run · tags: credits, billing, logs, launch
-- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101); Reel Creator AI Transition Android run 2026-12-15-r5-full TC-007; Reel Creator AI Transition Android 2026-12-15-r6-full TC-008 O-2; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-007; Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-18-r6-full O-13, TC-277 (inbox I-362) · verified: 17.0.0 build 2612161 (2026-12-18)
+- source: Video Enhance Android run 2026-11-10-r1-full O-1; AIGC Watermark Android run 2026-11-17-r1-full O-1, O-20 (seen without a purchase: corrected); AIGC Watermark Android run 2026-11-26-e1-entries O-4 (inbox I-012); Recent Task Model Info Android run 2026-11-30-mui O-7; Reel Creator Opus Android run 2026-12-04-r1-full O-2, TC-055 / TC-057; Reel Creator AI Transition Android run 2026-12-04-r1-full O-8 (corrected: only CreativeReel fails); Reel Creator Opus Android run 2026-12-09-r2-full O-2, TC-007, TC-055, TC-064; Reel Creator Opus Android run 2026-12-10-r3-full O-4, TC-007, TC-055; Reel Creator AI Transition Android run 2026-12-11-r2-full TC-007, TC-052 (pill 「--」 after an offline launch until a relaunch; corrected: CreativeReel generates on 2612101); Reel Creator AI Transition Android run 2026-12-15-r5-full TC-007; Reel Creator AI Transition Android 2026-12-15-r6-full TC-008 O-2; Reel Creator AI Transition Android run 2026-12-16-r7-full TC-007; Reel Creator Opus Android run 2026-12-15-r4-full; AIGC Watermark Android run 2026-12-18-r6-full O-13, TC-277 (inbox I-362) / AI Music Generator Android A53 2026-12-24-r2-full O-15, O-19 (pre-generation log messages) · verified: 17.1.0 build 2612211 (2026-12-24)
 
 At some launches (right after a Google Play purchase, but also after a plain relaunch or a `locale reset`),
 CreditSystemManager logs `getCreditRemain error, creditSystemUUID is null`, `refreshMemberToken error` and
@@ -53,7 +53,8 @@ An offline launch also leaves the pill at 「--」 after Wi-Fi returns (25 s, an
 relaunch (2612041). `checkFeatureCredit … getCreditSystemFeatureListByFeature … JsonSyntaxException` is logged at every Reel Creator
 preview open and Generate (2612041, 2612101) and stops nothing by itself: every template family generates after it on
 2612101 (on 2612041 CreativeReel's 「An error has occurred」, DRA262612P0080, was a build defect, KP-189). Do not
-relaunch for that line.
+relaunch for that line. In AI Music Generator on 2612211, two CreditSystemManager `JsonSyntaxException` messages
+preceded Generate even when every song and charge succeeded. Check the task and ledger before attributing a failure to them.
 After an offline launch and an online relaunch, the first My Credits popup read 「-- free credits are available daily.
 Remember to check back tomorrow!」 even with 184 credits shown. Check the daily allowance separately from the balance.
 On 2612161 (Stage, 17:03–17:40) refreshMemberToken / getMemberAuthServerKey 「Unsuccessful response」 then
@@ -62,15 +63,14 @@ On 2612161 (Stage, 17:03–17:40) refreshMemberToken / getMemberAuthServerKey �
 before judging a dead Generate; the silent Generate itself is a finding (O-13).
 
 
-## KP-070 Credit Details drops the current month after local midnight
+## KP-070 Credit Details can omit the current month even during the day
 - kind: quirk · platform: android · use: run, ebug · tags: credits, ledger, date
-- source: Video Enhance Android run 2026-11-18-r2-full O-25, O-31; Video Enhance Android run 2026-11-24-r3-full O-17; Video Enhance Android run 2026-11-26-r4-full O-25; Video Enhance Android run 2026-12-01-r5-full O-17; AI Music Generator Android run 2026-12-22-r1-full O-10 · verified: 16.9.0 build 2611301 (2026-12-02)
+- source: Video Enhance Android run 2026-11-18-r2-full O-25, O-31; Video Enhance Android run 2026-11-24-r3-full O-17; Video Enhance Android run 2026-11-26-r4-full O-25; Video Enhance Android run 2026-12-01-r5-full O-17; AI Music Generator Android run 2026-12-22-r1-full O-10 / AI Music Generator Android A53 2026-12-24-r2-full O-14, TC-105 · verified: 17.1.0 build 2612211 (2026-12-24)
 
 Between local midnight (UTC+8) and the server's UTC date change, Mine › Credits › Details opened on the previous
 month's group with no current-month group, also after a relaunch, while logcat `getCreditHistory` listed the new
-charges; before midnight they showed. Read ledger rows in daytime or from logcat; recheck across a month boundary
-before filing.
-Once in the daytime too (2612211, 2026-12-22 14:44): the list began at 2026-11 and showed 2026-12 when opened again.
+charges. On 2612211 this also occurred at 14:44 on December 22 and 12:16 on December 24. Both times the list began at 2026-11
+and reopening Details restored 2026-12. Reopen Details and check the history log before treating a charge as missing.
 
 ## KP-071 Buying credits is followed by an offer and a backup dialog
 - kind: fact · platform: android · use: analysis, run · tags: credits, buy-more, dialog
@@ -106,10 +106,10 @@ Omni Flash 1.1 5 s 25. Prices are server-set: recheck on each build (Image / Tex
 
 ## KP-092 Reading the balance from the Android log
 - kind: howto · platform: android · use: run · tags: credits, logs
-- source: AIGC Watermark Android run 2026-11-17-r1-full O-1, O-7, O-18, O-25; AIGC Watermark Android run 2026-11-23-r2-changed; AI Music Generator Android run 2026-12-22-r1-full TC-055, TC-096, TC-192 · verified: 17.1.0 build 2612211 (2026-12-22)
+- source: AIGC Watermark Android run 2026-11-17-r1-full O-1, O-7, O-18, O-25; AIGC Watermark Android run 2026-11-23-r2-changed; AI Music Generator Android run 2026-12-22-r1-full TC-055, TC-096, TC-192 / AI Music Generator Android A53 2026-12-24-r2-full TC-053, TC-054, TC-067 · verified: 17.1.0 build 2612211 (2026-12-24)
 
-CreditSystemManager logs `totalRemain=<n>` after each launch and each charge; it matched the credit pill every time,
-so a charge can be checked by clock time in logcat without opening Mine › Credits.
+CreditSystemManager logs `totalRemain=<n>` after launch and charges. Match it to the press time. The pill can lag behind
+the log by a charge on 2612211. For overlapping tasks, confirm the amounts and times in Credit Details (KP-008).
 
 ## KP-095 The credit-history log line names each charge's model
 - kind: howto · platform: android · use: run, ebug · tags: credits, logs, models, cinematic-reel

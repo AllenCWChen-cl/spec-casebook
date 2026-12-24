@@ -1,0 +1,64 @@
+{
+ "steps": {
+  "logs": {
+   "state": "done",
+   "note": "A53 UID logs pulled and sliced by segment, including pre-clear R2-k-reset-20261224-141054. Final R2-k-20261224-141900 used --end. logcat status confirmed not running. Both final charges matched Credit Details and totalRemain. The TC-067 failure match came from a credit-history response.",
+   "at": "2026-12-24T06:19:22.597Z"
+  },
+  "usage": {
+   "state": "done",
+   "note": "usage-by-case.csv and usage-baselines.json start at setup and include recovery and wrap-up. Use Codex-only R2 counts. The default combined ledger also picked up references from a concurrent A55 session. Weekly readings are account-wide, no 5-hour counter.",
+   "at": "2026-12-24T06:19:52.534Z"
+  },
+  "storage": {
+   "state": "not-done",
+   "note": "A separate A55 R3 run is writing to this feature. Deferred feature-wide log cleanup, deduplication and older-media pruning. Moved 0 files and freed 0 MB.",
+   "at": "2026-12-24T06:19:52.707Z"
+  },
+  "coverage": {
+   "state": "done",
+   "note": "R2-only screenshots/coverage.html. 81/94 controls, 4/4 input dismissals, 31/34 arrows by linked results. Restricting to this run’s non-carried Pass/Fail rows gives 65, 4 and 21. Android records actions.jsonl, so no taps.jsonl proof. Checked both languages and themes in Chrome at 320, 375, 760 and 1100 px.",
+   "at": "2026-12-24T06:20:26.664Z"
+  },
+  "recipes": {
+   "state": "done",
+   "note": "Reviewed all repeats. Added generator setup (instrumental-form), credits-from-history and credits-from-mine, leave-credits-to-mine and reopen-my-music. Existing music-form.ts, vocal and description recipes and tools/vocal-check.sh cover the language and audio sequences. Entry, controls and picker paths are in open-generator, controls-pass and pick-three-photos. Keep Generate separate for price review and wait logging. Relaunch differs by locale. Samsung recorder placement and media scope require a visual check.",
+   "at": "2026-12-24T06:20:50.352Z"
+  },
+  "knowledge": {
+   "state": "done",
+   "note": "A53 R2 I-409 through I-414 and O-1 through O-25 reviewed. Added KF-012–015 and KP-317, updated related entries. KF-012 disputed pending PM on favorite sorting. 330 entries validated. Preserved 45 unrelated inbox items.",
+   "at": "2026-12-24T06:22:21.269Z"
+  },
+  "ebug-drafts": {
+   "state": "done",
+   "note": "One local RD S3 draft ISS-AMG-22 for O-23 with O-11 and O-18. Reconciled 216 rows and 25 observations. Strict format passed with zero warnings. Secondary verifier accepts only Claude and flags two GPT attribution checks. Independently verified reviewer, attachments and mapping. No filing.",
+   "at": "2026-12-24T06:22:54.908Z"
+  },
+  "ebug-dedupe": {
+   "state": "done",
+   "note": "Android search covered 108 Music Generator candidates and all 21 open on 17.1.0. No match for internal silence followed by resumed music. Separate duration, filename, demo and empty-state evidence in ebugs/2026-12-24-r2/dedupe.txt. Carried cases excluded.",
+   "at": "2026-12-24T06:22:55.059Z"
+  },
+  "ebug-review-page": {
+   "state": "done",
+   "note": "Generated the R2 review page from the draft. One card, two screenshots, sanitized log and file timings. Chrome checked all sections expanded at 320, 375, 600, 760 and 1100 px, light and dark, English UI with bilingual results. No overflow. Keyboard evidence navigation, 200% CSS zoom, input labels, base text contrast and page-lint passed.",
+   "at": "2026-12-24T06:22:55.209Z"
+  },
+  "questions": {
+   "state": "done",
+   "note": "26 device questions accounted for. 24 determined by device evidence including prior valid R1 outcomes. Q-4 Jira images and Q-15 Report remain not reached. Seven decisions cover nine question failures. See pm-questions.md for all unsent PM follow-ups. Approved table preview has zero tagged PM questions.",
+   "at": "2026-12-24T06:23:23.319Z"
+  },
+  "todo": {
+   "state": "done",
+   "note": "Saved library/pdr/summary.android.json: 2 versions (14 steps), 9 AT steps, by Codex.",
+   "at": "2026-12-24T06:24:25.548Z"
+  },
+  "hub": {
+   "state": "done",
+   "note": "Hub: sent 70 files (29 MB) to the hub. Kept the three newer R3 files on the hub (actions.jsonl, activity.log and results.csv).",
+   "at": "2026-12-24T06:24:54.846Z"
+  }
+ }
+}

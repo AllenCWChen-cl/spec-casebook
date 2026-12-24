@@ -1,0 +1,7 @@
+# Start inside My AI Music with finished songs. Return to the generator and reopen My AI Music.
+# $1 is the evidence prefix. Check the active tab, order and saved state on the reopened list.
+id iv_my_music_back
+waitfor "Charge 5 credits per song" --timeout 12
+id iv_history
+waitfor Manage --timeout 12
+shot $1-reopened --settle

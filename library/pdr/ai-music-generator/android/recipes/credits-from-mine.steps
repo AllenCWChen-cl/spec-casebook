@@ -1,0 +1,9 @@
+# Start on Mine with the current balance loaded. Open Credit Details and capture the latest rows.
+# $1 is the evidence prefix. Check the date, amounts and any refunds in the screenshot before leaving.
+# On first use, dismiss the daily credits offer with Back if shown and resume at step 3.
+waitfor credit_point_textview --timeout 10
+id credit_point_textview
+waitfor btn_detail --timeout 15
+id btn_detail
+waitfor creditAmount --timeout 20
+shot $1-ledger --settle

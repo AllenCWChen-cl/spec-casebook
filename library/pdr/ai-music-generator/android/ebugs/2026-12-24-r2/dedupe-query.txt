@@ -1,0 +1,27 @@
+
+[AI-Music-Generator-R2-01] PDR-A 17.1.0 - [AIAgent] AI Music Generator: music resumes after nearly eight seconds of silence in a saved song
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 108 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 17.1.0: 21 ticket(s) of 108 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262612P0254  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: demo page never opens, every entry goes straight to the generator page
+      DRA262612P0255  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: leaving the page opened from AI Magic lands in an empty video editor
+      DRA262612P0256  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: system Back closes the whole page instead of the open menu, sheet or dialog
+      DRA262612P0257  NeedCodeRevi RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: unselecting tag 「Drill」 also breaks 「Sexy Drill」 into 「Sexy」
+      DRA262612P0258  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: picked reference photos are numbered 「1」 「2」 instead of 「01」 「02」
+      DRA262612P0259  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Estimated song length」 cannot go below 00:30, spec says 10 seconds
+      DRA262612P0260  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: a song set to 00:30 comes out up to 02:24 long
+      DRA262612P0261  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: one task returns the same song twice and charges both
+      DRA262612P0262  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Generate Song」 does nothing and shows no message while offline
+      DRA262612P0263  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: song failed by a network loss is not refunded
+      DRA262612P0264  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UX] AI Music Generator: refused content shows 「Server error. Try again」, not 「Try Different Content」
+      DRA262612P0265  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「My AI Music」 is empty after clearing app data and signing in again
+      DRA262612P0266  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Report」 is missing from the ⋮ menu of a song in My AI Music
+      DRA262612P0267  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: renamed song is shared and added to the timeline under its old name
+      DRA262612P0268  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Permanently Delete」 dialog text differs from the spec
+      DRA262612P0269  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Manage」 is missing, not dimmed, when My AI Music is empty
+      DRA262612P0270  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: empty 「Favorite」 tab shows the headphones picture and a hint without quotes
+      DRA262612P0271  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Copy & Generate」 stays active in 「Manage」 and leaves the selection
+      DRA262612P0272  NeedCodeRevi RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: sort icon of 「Favorite」 disappears in 「Manage」 instead of being dimmed
+      DRA262612P0273  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: [Landscape] each tag box shows only its first tag, the rest are lost
+      DRA262612P0274  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] Music (AI Music Generator): bubble 「Start creating with Lyria 3」 stays open on a tap elsewhere

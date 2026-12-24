@@ -1,0 +1,10 @@
+# Start on My AI Music with no menu open. Return to the generator and open Credit Details.
+# $1 is the evidence prefix. Check the date, amounts and any refunds in the screenshot before leaving.
+# On first use, dismiss the daily credits offer with Back if shown and resume at step 4.
+back
+waitfor "Charge 5 credits per song" --timeout 30
+id layout_credit
+waitfor btn_detail --timeout 15
+id btn_detail
+waitfor creditAmount --timeout 20
+shot $1-ledger --settle

@@ -1,0 +1,6 @@
+# My AI Music, Generated, first song verified as this attempt, playable and stopped.
+# $1 = attempt name. Play it and capture the waveform, then pause.
+id iv_my_music_song_play
+wait 3
+shot $1-play
+id iv_my_music_song_play
