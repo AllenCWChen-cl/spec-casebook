@@ -22,6 +22,9 @@ when their section says so.
    (Windows: `py -3 -m venv .venv`, `.venv\Scripts\pip install -r requirements.txt`).
 3. `node scripts/capabilities.ts` to see what is ready.
 
+Steps 1 and 2 in one go, once Node runs: `node scripts/install.ts base --apply` (the `install` skill; `install`
+below). For one capability's software: `node scripts/install.ts <its id> --apply`.
+
 ## table: a test-case table from a spec (`spec-agent-v2`)
 
 - **Pick it when** you have a spec (PM, Design or MX files, a Figma link, a Jira ticket link) and want test cases, or
@@ -348,13 +351,37 @@ when their section says so.
     browser's appearance, language, name and remembered views.
   - Stop: Ctrl+C in its terminal. The agent never stops a server you started.
 
+## install: the software a computer lacks (`install`, `install.ts`)
+
+- **Pick it when** a new computer is made ready for the repo, a capability shows a tool missing, or a script
+  stopped because a program is not on the computer.
+  - Only to see what is missing, changing nothing → `node scripts/capabilities.ts`.
+  - An account, a token, a connector, a sign-in → `guides-accounts.md`. A phone's own settings → the phone guide.
+- **Set up once**: Node 22.18 or newer (the script is run by it): macOS `brew install node`, Windows
+  `winget install -e --id OpenJS.NodeJS.LTS`, then a new terminal. Homebrew on a Mac, winget on Windows.
+- **Use**:
+  - "/install", or "Install everything this computer needs": every part this OS can use.
+  - "Install what <part> needs": only that part. Parts are the ids on this page (`hub`, `run-android`, `ebugs`,
+    `dashboard` …), a skill's name, or `base`, `sync`, `android`, `ios`, `phones`, `pages`.
+    `node scripts/install.ts --list` shows each part's tools.
+  - A part that runs on either phone (`qr`, `design`, `mui`) gets both phones' tools on a Mac. For one phone only:
+    `node scripts/install.ts qr --platform android` (or `--platform ios`).
+  - By hand: `node scripts/install.ts [<part> …]` prints the plan and changes nothing; add `--apply` to install.
+    Only missing tools are installed; nothing already there is upgraded or removed.
+  - A licence is accepted only on your yes (`--accept-licenses`). A system permission prompt, a password and an
+    Apple ID are yours. The result lists what is left for you to do by hand, and the accounts still missing.
+  - What a new computer of another OS would get: `node scripts/install.ts <part> --os win32` (it never installs).
+
 ## hub: one computer with everyone's files and pages (`hub.ts`, `pages.ts --hub`)
 
 - **Pick it when** several computers run tests and you want one Dashboard that has all of it, or want your run's
   files visible to others while it is going.
   - Showing your own computer's pages to one colleague for a moment → `dashboard` with `--lan`.
-- **Set up once, on a computer that sends files**: nothing. After `git pull`, pushes sign in with the repo's own key.
+- **Set up once, on a computer that sends files**: nothing on a Mac. After `git pull`, pushes sign in with the repo's own key.
   `node scripts/capabilities.ts hub` says whether the hub answers from here (you must be on its network).
+  - On Windows, once: `node scripts/install.ts hub --apply`. Windows has no rsync; this installs MSYS2 with rsync
+    and the ssh that belongs to it. Nothing is added to PATH: `hub.ts` finds it there. Then
+    `node scripts/hub.ts push <product> --dry-run` shows it signs in (nothing is sent).
 - **Set up once, on the computer that is to be the hub**:
   1. `node scripts/hub.ts on`: marks it, writes `hub.json`, makes the hub's folder and installs the repo's key for
      sending files only.

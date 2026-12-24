@@ -16,6 +16,10 @@ For a QA Report, design check or full MUI phase, use `node scripts/capabilities.
 
 ## On the computer, once (Mac)
 
+In one go: `node scripts/install.ts run-android --apply` (the `install` skill) does steps 1, 3 and 4 for whatever is
+missing; the licences of step 3 are accepted only on your yes. Step 2 is needed only when your tools are somewhere
+else than the places below. By hand:
+
 1. Android tools and Java:
    `brew install --cask android-platform-tools android-commandlinetools`, then `brew install openjdk@17`.
 2. Point the tools at them (put this in your shell profile):
@@ -25,8 +29,9 @@ For a QA Report, design check or full MUI phase, use `node scripts/capabilities.
 4. For phone work, run `npm install -g appium`, then `appium driver install uiautomator2`.
    Check that `appium driver list --installed` shows `uiautomator2`.
 
-On Windows: `adb` from Android Studio's SDK Manager or `winget install Google.PlatformTools`, Java 17 (`JAVA_HOME`),
-`ANDROID_HOME`, and the same Appium driver.
+On Windows: `node scripts/install.ts run-android --apply` installs the platform-tools, Java 17, Appium and its
+Android driver; the SDK's build-tools come from Android Studio's SDK Manager, and `JAVA_HOME` and `ANDROID_HOME`
+are set by you (the plan says so).
 
 ## On the phone, once (your part: these are system settings)
 

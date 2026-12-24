@@ -24,6 +24,7 @@ The repo is self-contained: a table, a run or a filing needs no other QA reposit
 
 > **Ask anything about this repo** with `/capabilities` followed by a question. Ask why a number changed,
 > where to find a file, how a rule works or what to check after an error. Use `/capabilities` alone for the menu.
+> **`/install`** installs the software this computer lacks, for everything the repo can use or for one part.
 
 ---
 
@@ -171,6 +172,26 @@ git clone -c core.autocrlf=false git@github.com:ethan-hsu-cl/spec-agent-v2.git
 
 You need **Node 22.18 or newer** (it runs the TypeScript directly), **Git** and **Python 3**.
 
+**In one go.** With Node installed, one script installs the rest, on macOS (Homebrew) and Windows (winget). It
+shows its plan first and changes nothing until `--apply`:
+
+```bash
+node scripts/install.ts
+```
+
+```bash
+node scripts/install.ts --apply
+```
+
+That is everything the repo can use on this OS: the base below, the phone tools of Setup 4 and 4b, rsync for the
+hub, ffmpeg. For one part only, name it: `node scripts/install.ts hub --apply`, `… run-android --apply`, `… ebugs
+--apply` (`--list` shows the parts and each one's tools; `base` is this section alone). Only what is missing is
+installed: nothing already there is upgraded or removed. A licence is accepted only with `--accept-licenses`; what
+needs your password, your Apple ID or a system prompt is listed for you to do. In the agent: **`/install`**, or
+"install what the hub needs". Sign-ins and tokens are not software: Setup 5 to 6.
+
+**By hand**, the base is:
+
 ```bash
 npm install
 ```
@@ -204,6 +225,7 @@ runs:
 | iPhone runs (`device.ts`, `app-setup.ts`) | ✓ | ✗ |
 | Android runs (`device-android.ts`) | ✓ | ✓ |
 | eBug drafts, format check, filing, QA Reports | ✓ | ✓ |
+| Sending files to the hub (`hub.ts push`) | ✓ | ✓ once rsync is installed: `node scripts/install.ts hub --apply` |
 
 <details>
 <summary><b>Windows notes</b></summary>
@@ -215,6 +237,11 @@ runs:
 - Python is usually `python` or `py -3`; use that wherever the skills write `python3`.
 - `~` in these docs is your user folder (`%USERPROFILE%`).
 - Set a variable for the session with `$env:NAME = "value"` (PowerShell) or `export NAME=value` (Git Bash).
+- **Sending files to the hub needs rsync, and Windows has none.** `node scripts/install.ts hub --apply` installs
+  MSYS2 (`winget install -e --id MSYS2.MSYS2`) and, in it, rsync with the ssh that belongs to it (`pacman -S rsync
+  openssh`). Nothing is added to PATH: `hub.ts` finds `C:\msys64\usr\bin\rsync.exe` itself and runs it with its own
+  ssh (Windows' own ssh cannot carry it). Elsewhere: set `SPEC_AGENT_V2_RSYNC` to `rsync.exe`. Check with
+  `node scripts/hub.ts push <product> --dry-run`, which signs in and sends nothing.
 
 </details>
 
@@ -286,7 +313,9 @@ The run folder remembers the UDID in `.udid`. The older `PDR_*` spellings still 
 
 ### 4b. Android phone (for Android runs)
 
-`scripts/device-android.ts` (Appium + UiAutomator2) takes the same commands as `device.ts`. One-time setup on a Mac:
+`scripts/device-android.ts` (Appium + UiAutomator2) takes the same commands as `device.ts`. One-time setup on a Mac,
+which `node scripts/install.ts run-android --apply` does for whatever is missing (the SDK licences only with
+`--accept-licenses`); by hand:
 
 ```bash
 brew install --cask android-platform-tools android-commandlinetools
@@ -309,7 +338,8 @@ appium driver install uiautomator2
 ```
 
 On Windows, get `adb` from Android Studio's SDK Manager or `winget install Google.PlatformTools`, plus Java 17
-(`JAVA_HOME`), `ANDROID_HOME` and the same Appium driver.
+(`JAVA_HOME`), `ANDROID_HOME` and the same Appium driver. `node scripts/install.ts run-android --apply` installs the
+platform-tools, Java 17, Appium and the driver; the SDK's build-tools and the two variables stay yours.
 
 On the phone (your part; these are system settings): Developer options › **USB debugging** on, accept 「Allow USB
 debugging?」 with *Always allow from this computer*, a screen lock of None or Swipe (a PIN stops the script), and
@@ -474,6 +504,7 @@ For machine readiness, name a workflow or request a full setup check.
 | You want to… | Say something like… |
 | --- | --- |
 | See what the repo can do, where things are kept, how to start the pages | `/capabilities` (covers every part of the repo) |
+| Install what this computer lacks | `/install` (everything this OS can use), or "Install what the hub needs", "Install what Android runs need" (only that part) |
 | Make a new table | "Make the test cases for AI Mini Drama from these spec files" (attach files, a Figma link or a Jira ticket link) |
 | Make a table from a Jira ticket | "Run spec agent v2 on <ticket link>" (the ticket's PM and Design links, text, attachments and comments are the spec, for its project's platform only) |
 | Read a Kanban ticket (`jira`) | "Summarize PDRA-700's scope, status and Figma links. Leave the ticket and tables unchanged." |
@@ -741,7 +772,8 @@ straight to the hub with rsync over SSH, so the hub's Dashboard is the complete 
 - **Sending** (any computer): `node scripts/hub.ts push [<product>[/<feature>]] [--dry-run]` sends this checkout's
   `library/` and `at/`: cases, results, run screenshots, logs, design boards and captures, committed or not. Nothing
   is deleted on the hub, and a file that is newer there is never replaced (the push's line names it). Nothing is
-  set up or typed on a sending computer: the push signs in with the repo's own key (`hub-key/`, below).
+  set up or typed on a sending computer: the push signs in with the repo's own key (`hub-key/`, below). A Windows
+  computer needs rsync once (`node scripts/install.ts hub --apply`, [Windows notes](#2-install)).
 - **The push key** (2026-12-18): one SSH key pair is committed in `hub-key/`, so having the repo is what lets a
   computer send. The hub installs it by itself (at `on`, and within 5 minutes of the pull that brings a new one),
   limited to `scripts/hub-gate.ts`: the key can only let rsync write into the hub folder's `library/`, `at/`,
@@ -971,6 +1003,7 @@ current list.
 | `crash-rate` | Crash rates from the connected iDelphiva account and open eBugs from eCL on Crashes & known bugs. CS issues shows the D+7 and D+30 readings by version and checks S1 CS eBugs and D+7 crash-free users. Hub sync can include these readings. |
 | `cs-report` | CS summary opens ticket groups by default. Browse store reviews, linked issues, CS eBugs, unassigned issues and cumulative feature requests. Hub sync can include these readings. |
 | `capabilities` | [Ask anything about the repo](#what-to-ask-for), diagnose a problem, choose a workflow or check this computer. See the [guides](.claude/skills/capabilities/references/guides.md) for actions, phone setup and access. |
+| `install` | `/install`: installs the software this computer lacks (macOS and Windows), everything the repo can use on this OS or only what a named part needs; plan first, only what is missing, licences and anything with a password stay yours (`scripts/install.ts`) |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
 so a run segment doesn't load the analysis rules. **Products and platforms are kept apart the same way:** a skill
@@ -998,6 +1031,7 @@ files by default. The internal helpers below are called by their owners.
 | --- | --- |
 | `status.ts` | Every approved table and open draft |
 | `capabilities.ts [<id>] [--platform ios\|android] [--json]` | Check readiness and see what is missing. Choose a platform for `qr`, `mui` or `design`, or see both. |
+| `install.ts [<part> …] [--apply] [--accept-licenses] [--skip <tool>,…] [--platform ios\|android] [--json] [--os <os>] \| --list` | The software this computer lacks, for everything or for the parts named: the plan, and with `--apply` the install (only what is missing) |
 | `profile.ts <product> [<skill>] [--platform p] \| --list` | A product's own rules (with `--platform`, only that platform's file) |
 | `fingerprint.ts <feature> <platform> <files…>` | Spec files vs the approved table: NEW, SAME or CHANGED |
 | `add-spec.ts <feature> <files…>` | Copies a spec set into `specs/<date>/` |

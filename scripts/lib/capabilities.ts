@@ -31,6 +31,7 @@ export const CAPS: Capability[] = [
   { id: 'rules', name: 'Rules and product profiles: see them, add one, add a product (AGENTS.md, preferences/, profile.ts)', need: ['node'] },
   { id: 'roadmap', name: 'Roadmap and entry points from the team\'s sheets (roadmap.ts, entry-points.ts); skip a roadmap item (skip.ts)', need: ['node'] },
   { id: 'upkeep', name: 'Upkeep: disk use, pre-push checks, skill sync, catalog, reference and command checks (runs-storage.ts, pr-check.ts, skill-lint.ts)', need: ['node', 'deps'] },
+  { id: 'install', name: 'Install the software this computer lacks, for everything or for the parts named (install, install.ts)', need: ['node'] },
 ];
 
 // what presence cannot show: a token may have expired, and an agent's connectors and browser sign-ins are out of a script's reach

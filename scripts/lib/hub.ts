@@ -24,10 +24,11 @@ import { STATE_HOME } from './legacy-names.ts';
 import { ROOT } from './library.ts';
 import { settingsFile } from './settings.ts';
 import { importClosure } from './supervise.ts';
+import { RSYNC_MISSING, findRsync, rsyncEnv, sshPath } from './rsync.ts';
 import { execFileSync, spawn } from 'node:child_process';
-import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { homedir, hostname, tmpdir, userInfo } from 'node:os';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
 export const DEFAULT_PORT = 4386;
 export const hubFile = () => process.env.SPEC_AGENT_V2_HUB_FILE || join(ROOT, 'hub.json');
@@ -230,6 +231,9 @@ function pushKeyArg(from = ROOT): string {
     const to = join(stateDir(), 'hub-push-key');
     if (text(to) !== want) { mkdirSync(dirname(to), { recursive: true }); rmSync(to, { force: true }); writeFileSync(to, want, { mode: 0o600 }); }
     chmodSync(to, 0o600);
+    // Windows (2026-12-24): the ssh that comes with rsync there has its own home folder, so `~` is not this account's;
+    // the full path goes in, with forward slashes, quoted when it holds a space (lib/rsync.ts)
+    if (process.platform === 'win32') { const p = sshPath(to); return p ? ` -i ${p}` : ''; }
     // rsync splits its -e string at spaces: a path under the home folder is given as ~/…, which ssh opens itself
     const named = to.startsWith(homedir() + sep) ? `~/${relative(homedir(), to).split(sep).join('/')}` : to;
     return /\s/.test(named) ? '' : ` -i ${named}`;
@@ -275,6 +279,11 @@ const EXCLUDE = ['.DS_Store', 'node_modules/', '__pycache__/', '*.pyc', '.sessio
 const MEDIA = ['*.png', '*.jpg', '*.jpeg', '*.heic', '*.gif', '*.mp4', '*.mov', '*.m4a', '*.wav', '*.mp3', '*.zip', '*.pdf', '*.key', '*.pptx', '*.fig'];
 const LIGHT = ['--include', '.thumbs/***', '--include', 'ebugs/***', ...[...MEDIA, 'logs/', 'recordings/'].flatMap(x => ['--exclude', x]), '--max-size=4m'];
 export type Tier = 'light' | 'full';
+/** Start rsync: the one this computer has, with the ssh that belongs to it (lib/rsync.ts). */
+function rsync(args: string[], opt: { cwd?: string; timeout?: number; maxBuffer?: number; quiet?: boolean }): string {
+  const tool = findRsync(); if (!tool) throw new Error(RSYNC_MISSING);
+  return execFileSync(tool.bin, args, { cwd: opt.cwd, timeout: opt.timeout, maxBuffer: opt.maxBuffer, encoding: 'utf8', windowsHide: true, env: rsyncEnv(tool), stdio: opt.quiet ? 'ignore' : ['ignore', 'pipe', 'pipe'] }) ?? '';
+}
 export type Push = { ok: boolean; to: string; local: boolean; dryRun: boolean; tier: Tier; files?: number; bytes?: number; error?: string; busy?: boolean;
   thumbs?: number; newer?: string[]; moved?: string[] };
 
@@ -348,6 +357,7 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
   const filters = [...EXCLUDE.flatMap(x => ['--exclude', x]), ...(tier === 'light' ? LIGHT : ['--exclude', '.thumbs/'])];
   const args = ['-a', '-u', '-R', '--stats', ...(dryRun ? ['-n'] : []), ...sshArgs, ...filters];
   const progress = !!opt.progress && process.platform !== 'win32', say = (line: string) => { if (progress) process.stderr.write(`  ${line}\n`); };
+  if (!findRsync()) return fail(RSYNC_MISSING);
   if (!dryRun && !lock()) return fail('another push from this computer is still going; this one was skipped.', true);
   try {
     // the small copies first, for the runs this push covers and that changed in the last day
@@ -365,16 +375,16 @@ export function pushOnce(opt: { scope?: string; run?: string; tier?: Tier; dryRu
       const names = sentNames(live('scan', [...args, '-n']));
       const tmp = mkdtempSync(join(tmpdir(), 'hub-push-')), list = join(tmp, 'files.tsv');
       writeFileSync(list, names.map(n => { let s = 0; try { s = statSync(join(from, n)).size; } catch {} return `${s}\t${n}\n`; }).join(''));
-      try { out = names.length ? live('send', args, list) : execFileSync('rsync', [...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe'] }); }
+      try { out = names.length ? live('send', args, list) : rsync([...args, ...sources, `${to}/`], run); }
       finally { rmSync(tmp, { recursive: true, force: true }); }
-    } else out = progress ? live('scan', args) : execFileSync('rsync', [...args, ...sources, `${to}/`], { ...run, stdio: ['ignore', 'pipe', 'pipe'] });
+    } else out = progress ? live('scan', args) : rsync([...args, ...sources, `${to}/`], run);
     const num = (re: RegExp) => { const m = out.match(re); return m ? Number(m[1].replace(/[,.]/g, '')) : undefined; };
     const done: Push = { ok: true, to, local, dryRun, tier, files: num(/Number of (?:regular )?files transferred: ([\d,.]+)/), bytes: num(/Total transferred file size: ([\d,.]+)/), ...(thumbs ? { thumbs } : {}) };
     if (dryRun) return done;
     // what the hub kept because its copy is newer and differs: said, never replaced (another computer sent it later)
     if (opt.check) say('checking for files that are newer on the hub...');
     if (opt.check) try {
-      const diff = execFileSync('rsync', ['-n', '-a', '-R', '-i', '--existing', ...sshArgs, ...EXCLUDE.flatMap(x => ['--exclude', x]), ...LIGHT, ...sources, `${to}/`], { cwd: from, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 << 20, timeout: 600_000 });
+      const diff = rsync(['-n', '-a', '-R', '-i', '--existing', ...sshArgs, ...EXCLUDE.flatMap(x => ['--exclude', x]), ...LIGHT, ...sources, `${to}/`], { cwd: from, maxBuffer: 256 << 20, timeout: 600_000 });
       const newer = diff.split('\n').map(l => l.match(/^[<>]f[.c]s\S*\s+(.+)$/)?.[1]).filter((x): x is string => !!x);
       if (newer.length) done.newer = newer;
     } catch {}
@@ -507,8 +517,10 @@ function sendState(to: string, sshArgs: string[], state = STATE_HOME) {
   try {
     // through a staging folder so the path on the hub is state-in/<computer>/…
     const stage = join(tmp, 'state-in', computer()); mkdirSync(stage, { recursive: true });
-    execFileSync('rsync', ['-a', '--exclude', '.DS_Store', ...have.map(x => join(state, x).replace(/\/$/, '')), `${stage}/`], { stdio: 'ignore', timeout: 120_000 });
-    execFileSync('rsync', ['-a', '-u', '-R', ...sshArgs, 'state-in/', `${to}/`], { cwd: tmp, stdio: 'ignore', timeout: 600_000 });
+    // copied by Node, not rsync (2026-12-24): rsync reads an absolute Windows path (C:\…) as a host named C, and the
+    // readings of a Windows computer never left it. The files keep their times: the hub takes the newest by time
+    for (const x of have) cpSync(join(state, x), join(stage, x), { recursive: true, preserveTimestamps: true, filter: f => basename(f) !== '.DS_Store' });
+    rsync(['-a', '-u', '-R', ...sshArgs, 'state-in/', `${to}/`], { cwd: tmp, quiet: true, timeout: 600_000 });
   } catch {} finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 /** On the hub: fold what the other computers sent into this computer's own state folder. Returns how many files changed. */
@@ -545,7 +557,7 @@ export function kickPush(opt: { scope?: string; run?: string; tier?: Tier; gapMs
   all[key] = Date.now();
   try { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, JSON.stringify(all)); } catch {}
   const args = [join(ROOT, 'scripts', 'hub.ts'), 'push', ...(run ? ['--run', run] : opt.scope ? [opt.scope] : []), ...(tier === 'light' ? ['--light'] : []), '--quiet'];
-  try { spawn(process.execPath, args, { cwd: ROOT, detached: true, stdio: 'ignore' }).unref(); return true; } catch { return false; }
+  try { spawn(process.execPath, args, { cwd: ROOT, detached: true, stdio: 'ignore', windowsHide: true }).unref(); return true; } catch { return false; }
 }
 /** The feature (`<product>/<feature>`) a run folder belongs to, or undefined. */
 export const featureOf = (runDir: string): string | undefined => relative(ROOT, resolve(runDir)).split(sep).join('/').match(/^library\/([a-z0-9-]+\/[a-z0-9-]+)\//)?.[1];
@@ -579,7 +591,7 @@ function mark(to: string, local: boolean, sshArgs: string[], scope: string | und
     mkdirSync(join(tmp, 'pushes'));
     writeFileSync(join(tmp, 'pushes', `${name}.json`), JSON.stringify({ computer: name, at: new Date().toISOString(), scope: scope ?? 'everything', tier: p.tier, files: p.files, bytes: p.bytes, running: runningNow(from) }, null, 1));
     if (sent) writeFileSync(join(tmp, 'pushes', `${name}.folders.json`), JSON.stringify(sent));
-    execFileSync('rsync', ['-a', '-R', ...sshArgs, 'pushes/', `${to}/`], { cwd: tmp, stdio: 'ignore', timeout: 60_000 });
+    rsync(['-a', '-R', ...sshArgs, 'pushes/', `${to}/`], { cwd: tmp, quiet: true, timeout: 60_000 });
   } catch {} finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 export type PushMark = { computer: string; at: string; scope: string; tier?: Tier; files?: number; bytes?: number; running?: Running[] };

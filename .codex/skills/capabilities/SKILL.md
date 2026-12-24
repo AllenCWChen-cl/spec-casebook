@@ -38,6 +38,7 @@ Use just the relevant section. For other questions, follow the source lookup bel
 | What runs automatically, on which machine and when? | [Automation and schedules](references/automation-and-schedules.md) |
 | What changed recently? Where would I implement or test a change? How do forks and PRs work? | [Development](references/development.md) |
 | How do I set up access or a phone? | [Accounts](references/guides-accounts.md), [Android](references/guides-android.md) or [iPhone](references/guides-ios.md) |
+| A program is missing ("command not found", `ENOENT`), or a new computer needs the repo's software? | The `install` skill: `node scripts/install.ts` shows the plan for this computer |
 
 For a question outside this list, search the checkout for the exact UI label, error, identifier, command
 or file name. Trace the caller to the implementation, its tests and the records it reads. Consult the
@@ -65,6 +66,8 @@ language, English or Traditional Chinese.
    Overall readiness means at least one platform is ready. Show required and optional gaps separately with
    the fix. Include `confirm`, which names device conditions, connector access and sign-ins still to verify.
    Ready means the checked prerequisites are present. It does not establish that a live operation will succeed.
+   For a program that is not on the computer, offer the `install` skill for that capability
+   (`node scripts/install.ts <id>` shows what it would install, and changes nothing).
 4. **For an action**, consult the product's applicable profile and knowledge brief before feature work.
    Follow the named skill and its platform guide. If the person only asked which workflow fits, offer to start.
 
@@ -110,6 +113,7 @@ language, English or Traditional Chinese.
 | Knowledge, rules and upkeep | Disk used by run folders and safe clean-ups; what stays local | `scripts/runs-storage.ts` | `upkeep` |
 | Knowledge, rules and upkeep | Check before a commit or push; keep skills and pages to their rules | `scripts/pr-check.ts`, `skill-lint.ts`, `page-lint.ts`, `npm test` | `upkeep` |
 | Knowledge, rules and upkeep | Check this computer's setup, and fix what is missing | `scripts/capabilities.ts`, README › Setup | (all) |
+| Knowledge, rules and upkeep | Install the software this computer lacks: everything this OS can use, or only what one part needs | `install`, `scripts/install.ts` | `install` |
 | Knowledge, rules and upkeep | Set up, test or renew an account, connector or token | `references/guides-accounts.md` | (all) |
 
 ## Which one to pick
@@ -142,6 +146,8 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 | To see tables, runs and results on this computer | `node scripts/pages.ts` | the hub |
 | One Dashboard with every computer's files | the hub (`hub.ts`) | `pages.ts --lan` (that shows one computer's pages) |
 | To send files to the hub | nothing to choose: `hub.ts push` with the repo's key | a personal key (only for looking after the hub) |
+| A program this computer lacks, or a new computer made ready | `install` (software only) | `guides-accounts.md` (accounts, tokens, sign-ins), the phone guides (a phone's own settings) |
+| To know what is missing, without changing anything | `node scripts/capabilities.ts` | `install` (that one installs) |
 
 ## What each one needs
 
@@ -333,7 +339,8 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - One computer holds everyone's files and hosts the pages. `node scripts/hub.ts` shows it (from
   `hub.json`) and whether it answers; open its address (it asks for a passcode only if its owner set one). `node
   scripts/hub.ts push [<product>/<feature>]` sends this computer's cases, results, screenshots, logs and design
-  files there with rsync over SSH, signed in with the repo's own key (`hub-key/`): nothing is set up or typed first. It also happens by itself:
+  files there with rsync over SSH, signed in with the repo's own key (`hub-key/`): nothing is set up or typed first
+  (a Windows computer gets rsync once, with `node scripts/install.ts hub --apply`: it has none of its own). It also happens by itself:
   the small files and small copies of the screenshots after each recorded case and, while `pages.ts` is open, every
   10 minutes for a running feature and every hour for everything; the originals and logs at each checkpoint and
   wrap-up. To make a computer the hub: `node scripts/hub.ts on`, turn on Remote Login, then `node scripts/pages.ts
@@ -429,6 +436,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   Python, the eCL token, the Figma and Atlassian servers, each phone's tools, AT credentials, and for the hub:
   whether one is named, whether this computer can send to it or hosts it, whether its pages answer).
   Sign-ins and tokens are yours to do; the agent walks you through each and never prints a token.
+- The software itself is the next card: the `install` skill.
 - **Accounts, connectors and tokens** (GitHub, eCL, Figma, Atlassian, Jenkins / ReportPortal, iDelphiva, mail,
   Knowledge Center, the browser pane's sign-ins): `references/guides-accounts.md` says which ones each kind of work
   needs, and for each how to get, keep, test and renew it. Read only the sections the person needs. For "set up
@@ -436,6 +444,25 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   requested. Knowledge Center prompts privately in the person's own terminal.
 - Say: "Set up my accounts for filing eBugs." or "Test my tokens."
 - Say: "Is this computer ready for Android runs?"
+
+**Installing what this computer lacks** (`install`, `scripts/install.ts`)
+- What it is: one script that knows every program the repo uses and how each is installed on macOS and on Windows
+  (on Linux most steps are by hand). With nothing named it covers everything this OS can use; with a part named
+  (a capability id above, a skill's name, or `base`, `sync`, `android`, `ios`, `phones`, `pages`) only what that
+  part needs. `node scripts/install.ts --list` shows each part's tools. For a part that runs on either phone
+  (`qr`, `design`, `mui`), `--platform ios` or `--platform android` keeps it to that phone's tools.
+- Bring: which part, or nothing for everything. Node 22.18 or newer must already run (the script is run by it).
+- Access: the OS's package manager (Homebrew on a Mac, winget on Windows), npm and pip. No account.
+- What happens: the plan first (`node scripts/install.ts [<part> …]`: what is here, what is missing, the command
+  for each, and nothing is changed), then `--apply`. Only missing tools are installed: nothing already there is
+  upgraded or removed.
+- Stays yours: a licence (the agent asks once, then passes `--accept-licenses`), a permission prompt of the system,
+  anything with a password or an Apple ID, and what the plan lists as yours to do by hand; every sign-in and
+  token (those are in `references/guides-accounts.md`).
+- A Windows computer that sends files to the hub needs it once: Windows has no rsync (`install.ts hub`).
+- Makes: nothing in the repo except `node_modules/` and `.venv/` (both git-ignored).
+- Say: "/install", "Install everything this computer needs.", "Install what sending files to the hub needs.",
+  "What would a new Windows computer need for Android runs?"
 
 ## Where things are
 
@@ -460,7 +487,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 ## Rules this skill keeps
 
 - Reading only: `capabilities.ts` checks presence, never values; nothing is installed, signed in on or changed
-  without the person asking.
+  without the person asking. Installing is the `install` skill, on the person's word.
 - When a capability is missing something, give the fix from the script (or README › Setup) and let the person choose
   whether to set it up now.
 - Every capability has a guide (user, 2026-12-18): a section in `references/guides.md` under its script id with
@@ -475,3 +502,5 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   Link every question guide from this file. Use relative Markdown links to the code, rules and tests.
   Run `node scripts/skill-lint.ts` to check the catalog, references, links, script index and command examples.
   Each ID gets one guide, even when IDs share a section or several menu items use the same ID.
+- A program the repo starts to use is added to the installer the same day (user, 2026-12-24): its entry in
+  `scripts/install.ts`, under the check or capability that needs it (`install/SKILL.md` › Keeping it true).

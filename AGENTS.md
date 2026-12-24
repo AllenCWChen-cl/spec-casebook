@@ -4,7 +4,8 @@ This repo turns CyberLink product feature specs (PowerDirector first, any produc
 Follow the skill in `.claude/skills/spec-agent-v2/SKILL.md` and the `references/` file it names for the task. The
 repo also carries its own `ebug-draft-generator` and `ebug-tr-filer` skills for filing failures found while running a
 table; their spec agent v2 overlay (`ebug-tr-filer/references/spec-agent-v2-overlay.md`) comes first. A finished table is turned
-into an AT checklist and AT code with the `at-conversion` skill. Edit skills only under
+into an AT checklist and AT code with the `at-conversion` skill. A program a script needs and the computer lacks
+is installed with the `install` skill (`node scripts/install.ts <part>`), not by hand. Edit skills only under
 `.claude/skills/`, then run `node scripts/sync-skills.ts` to copy them to `.codex/skills/` (`check.ts` warns when the
 two differ).
 

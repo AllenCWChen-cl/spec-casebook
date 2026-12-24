@@ -10,6 +10,7 @@ For a QA Report, design check or MUI phase, use `node scripts/capabilities.ts qr
    signs WebDriverAgent (WDA). README › Setup 4 names the default team.
 2. Install Appium and its iOS driver with `npm install -g appium`, then `appium driver install xcuitest`.
    Check that `appium driver list --installed` shows `xcuitest`.
+   `node scripts/install.ts run-ios --apply` installs whichever of the two is missing.
 3. Prepare a signed WDA build with an `.xctestrun` in `~/Library/Developer/Xcode/DerivedData/WebDriverAgent-*`.
    Xcode 27 requires a prebuild with `IPHONEOS_DEPLOYMENT_TARGET=15.0`. Use the `xcodebuild build-for-testing`
    command in [run-ios.md, step 1](../../spec-agent-v2/references/run-ios.md#step-1-the-device-session-and-wda)
