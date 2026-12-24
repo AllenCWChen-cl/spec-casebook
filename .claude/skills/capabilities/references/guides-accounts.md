@@ -18,6 +18,9 @@ the hub's keys are in `guides.md` › *hub*.
 | For | Needed | Helps |
 |---|---|---|
 | Tables from a spec | nothing (PDF-only works) | Figma servers, Atlassian |
+| Live Jira inspection | Atlassian for the ticket, Jira in the browser for attachments | Pasted text and links for an offline summary |
+| Figma changes | `figma-design` for Design, `figma-pm` for PM and MX | |
+| Saved run analysis, replay previews, credit estimates and offline Android strings | No sign-in | |
 | Runs on a phone | the phone's set-up; company OneDrive in the browser pane when the build comes from a TR's folder | |
 | Drafting and filing eBugs, known bugs | eCL token | |
 | QA Reports; filing on an old-ASP TR | eCL token, and eCL in the browser pane | |
@@ -73,8 +76,8 @@ connector (the scripts use the eCL token; `ebug-tr-filer/references/if3_api.md` 
   3. `/mcp` › `figma-design` › **Authenticate**, as the Design account.
   4. `/mcp` › `figma-pm` › **Authenticate**. Switch account on Figma's page first, or use a private window.
   5. `/exit`, then start a new desktop session: one already open does not see them.
-- **Test**: ask "Call whoami on figma-design and figma-pm". Each must name its own account. The same account twice
-  means step 4 did not switch.
+- **Test** the servers used by the task with `whoami` in the active agent. For Design alone, check `figma-design`.
+  When using both servers, each must name its own account. The same account twice means step 4 did not switch.
 - **Renew**: an expired sign-in is steps 2–5 again. README › Setup 5 has the Codex commands and the CLI's path.
 
 ## Figma REST token

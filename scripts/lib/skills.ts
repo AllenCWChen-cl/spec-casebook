@@ -33,6 +33,41 @@ export function skillDiffs(): string[] {
   return out;
 }
 
+// A capability can appear on several menu rows. It has one guide, which may be shared by multiple IDs.
+export function capabilityProblems(
+  ids: readonly string[],
+  skill = readFileSync(join(CLAUDE_SKILLS, 'capabilities', 'SKILL.md'), 'utf8'),
+  guides = readFileSync(join(CLAUDE_SKILLS, 'capabilities', 'references', 'guides.md'), 'utf8'),
+): string[] {
+  const problems: string[] = [];
+  const menu = skill.split(/^## Capabilities\s*$/m)[1]?.split(/^## /m)[0] ?? '';
+  const rows = menu.split('\n').filter(row => row.trimStart().startsWith('|')).map(row => row.split(/(?<!\\)\|/));
+  const column = rows[0]?.findIndex(cell => cell.trim() === 'Script id') ?? -1;
+  if (column < 0) problems.push('SKILL.md menu: missing Script id column');
+  const menuIds = new Set<string>();
+  for (const row of rows.slice(2)) {
+    const cell = row[column]?.trim();
+    if (!cell || cell === '(all)') continue;
+    for (const id of cell.split(/[,/]/)) menuIds.add(id.replaceAll('`', '').trim());
+  }
+  function unique(source: string, values: readonly string[]) {
+    const seen = new Set<string>();
+    for (const id of values) {
+      if (seen.has(id)) problems.push(`${source}: duplicate capability "${id}"`);
+      seen.add(id);
+    }
+    return seen;
+  }
+  const registered = unique('CAPS', ids);
+  const headings = [...guides.matchAll(/^## ([^:\r\n]+):/gm)].flatMap(m => m[1].split(',').map(id => id.trim()));
+  const guideIds = unique('guides.md', headings);
+  for (const [source, found] of [['SKILL.md menu', menuIds], ['guides.md', guideIds]] as const) {
+    for (const id of registered) if (!found.has(id)) problems.push(`${source}: missing capability "${id}"`);
+    for (const id of found) if (!registered.has(id)) problems.push(`${source}: unknown capability "${id}"`);
+  }
+  return problems;
+}
+
 // Product-neutral skills (user, 2026-12-01): a skill file names no product, feature, ticket or request; what one
 // product does differently lives in library/<product>/profile/ (lib/profile.ts). The lint counts the lines that still
 // do, per file, against a committed baseline that may only go down (scripts/skill-lint.ts).

@@ -2,7 +2,7 @@
 // (lib/known-bugs.ts): the open bugs of the current version's project and of the other recent projects, each one's
 // postponed apart, without the bugs new in the current version; as the Dashboard's last tab shows it.
 // Each read writes this week's point and the list as it stands (the snapshot); earlier weeks stay as they were.
-// Reading only; the readings stay on this computer.
+// The readings can sync to the hub (lib/hub.ts). No ticket is changed.
 // Usage: node scripts/known-bugs.ts <product> <ios|android|pc|mac> [--json]            read eCL now and print the figures
 //        node scripts/known-bugs.ts all snapshot                                       the Monday snapshot of every product, where this week's is due
 //        node scripts/known-bugs.ts <product> <platform> import <weekly.json>          take in the team's own weekly history

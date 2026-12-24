@@ -11,7 +11,11 @@ Read the section for the capability the person chose, not the whole file. Phone 
 `guides-android.md` and `guides-ios.md`; read only the one for the phone in question. Every account, connector and
 token (how to get, keep, test and renew it) is in `guides-accounts.md`: read the section a *Set up once* names.
 
-Every capability needs the base set-up first:
+Use the requirements for the chosen ID. For `qr`, `design` and `mui`, select the phone with
+`node scripts/capabilities.ts <id> --platform ios` or `--platform android`. With no selection, check
+each platform separately. A configured server in the repo still needs to be available in the active agent.
+The usual setup for a full checkout is below. Local reports, estimates and dry runs can use Node alone
+when their section says so.
 
 1. Node 22.18 or newer, Git and Python 3.
 2. In the repo folder: `npm install`, then `python3 -m venv .venv` and `.venv/bin/pip install -r requirements.txt`
@@ -35,18 +39,45 @@ Every capability needs the base set-up first:
   - A new PDF set is read on a Mac (`xcode-select --install` for the text recognition); other computers pull the
     committed text.
 - **Use**:
-  1. Say "Make the test cases for <feature> from these spec files" and attach the files, or give the Figma or
-     ticket link. Name the platform if you want only one; otherwise both tables of the pair are made, each on its
-     own.
+  1. Say "Make the test cases for <feature> from these spec files" and attach the files or provide a link.
+     Only a new feature without a platform scope defaults to both tables of the pair. A ticket follows its
+     project's platform. An update or ruling applies only to the platform it came from.
   2. The agent reads the spec, writes the requirements, builds a draft and checks it. A large PDF takes up to an
      hour and runs in the background.
-  3. It opens the draft on the Cases page. Edit, keep or delete rows, add cases in your own words, answer the open
-     questions, then press **Save as approved table**. Saving is always yours.
+  3. On Cases, edit, keep or delete rows. **Save answers** records replies separately. **Add case** records
+     a note when you save the table. The agent reviews that note for the next draft. Press **Save as approved
+     table** to approve the rows. A new draft advances the version. Saving that same draft again keeps it.
+     For conflicts, see [troubleshooting](troubleshooting.md).
   4. The approved table is `library/<product>/<feature>/<platform>/cases.csv`, with a Chinese reading copy.
   - Later: "Here's the newest PM spec" updates it; "Q-12: use the newer one" answers a question; "Add a check for
     …" adds rows. Each request is kept in the feature's request ledger.
   - `node scripts/status.ts` lists every table and open draft; `node scripts/export.ts <product>/<feature>
     <platform>` writes Excel and HTML copies.
+
+## jira: inspect a Jira or Kanban ticket
+
+- **Pick it when** you want scope, status, decisions or spec links. Pick `table` to start drafting cases.
+- **Set up once** with your Atlassian account (see `guides-accounts.md` under Atlassian). A pasted description
+  and links also work for a summary. Identify any fields you could not see.
+- **Use** "Summarize this ticket and its spec links" with the key or URL. Follow the ticket read in
+  `spec-agent-v2/references/reading-the-spec.md`. Read all fields and relevant comments. After the lookup,
+  `node scripts/jira-ticket.ts <KEY>` summarizes the saved reply locally. It makes no Jira request.
+  Report the platform, status, scope and links by role. Flag unknown roles and unread attachments.
+  Stop at the summary. Leave the ticket, drafts and tables unchanged.
+
+## figma-changes: compare boards and wording with the last read
+
+- **Pick it when** a feature already has a Figma inventory and you want to see what changed. Use `figma-data`
+  for full Design data or `table` for a first analysis or a table update.
+- **Set up once** with the saved spec set and Figma access (see `guides-accounts.md`). Verify the account for
+  each file. Design uses `figma-design`, PM and MX use `figma-pm`.
+- **Use** "What changed in Figma for <feature> on <platform>?" Follow the Figma check in `spec-agent-v2` step 0.
+  Run `node scripts/figma-check.ts <product>/<feature>`, make its printed read calls, then run the same
+  command with `--save` and again with `--compare`. A first baseline cannot reveal earlier changes.
+  Report new, removed and changed boards and any missed arrows. For wording, re-read the affected groups
+  with the printed plan and run `node scripts/figma-text.ts <product>/<feature>` to find changed lines
+  and linked requirements. Both comparisons use exit 10 for changes. The check saves inventory data
+  and comparisons in the spec set. Leave the table alone and reserve `--accept` for an approved update.
 
 ## pm-questions: Knowledge Center dry run and PM decisions
 
@@ -87,7 +118,18 @@ Every capability needs the base set-up first:
   5. "Continue the run" resumes from the last checkpoint after a stop.
   6. The result is the run folder (`results.csv`, screenshots, logs, `report.md`) and the **Results** page. The To do
      summary refreshes by itself.
-  - Next: failures → `ebugs`; a finished run → `at` or `run-comparison`.
+  - For remaining app credits use `credits`. For routes from previous runs use `replay`. For time and tokens
+    use `run-analysis`. A finished run can also lead to `ebugs`, `at` or `run-comparison`.
+
+## mui-strings: check Android translations offline
+
+- **Pick it when** you have an Android build and only need its translated strings. Pick `mui` for on-screen
+  truncation or an iPhone language walk.
+- **Set up once** with Node and the Android build tools in `guides-android.md`. Use the feature or product
+  language list. This route needs no phone, Appium, sign-in or credits.
+- **Use** "Check the translations in this Android build offline." Follow the command in `guides-android.md`.
+  Review the flags in `mui-strings.md` and the actual strings in `mui-strings.json` in the chosen output folder.
+  A flag needs review before it becomes a defect. Only the selected feature's resources are covered.
 
 ## mui: translations and truncation per language (`spec-agent-v2`, MUI)
 
@@ -125,9 +167,65 @@ Every capability needs the base set-up first:
   the browser pane*).
 - **Use**:
   1. "/qa-report <TR code>". Say which phone if several are connected.
-  2. The agent downloads the TR's build, reads RD's notes, and verifies every bug in one ordered journey.
-  3. It shows the report on a review page: OK or Fail per bug, with the evidence. You approve it.
-  4. The evidence is uploaded to each bug and the report is filed once and read back.
+  2. The agent reads RD's notes and checks the bugs in scope on the TR's build in one ordered journey.
+     By default those are the tester's own bugs. Check the request and product profile for exceptions.
+  3. Review the evidence and approve the exact revision. Incomplete checks stay on Hold in the draft.
+  4. Only approved OK and Fail rows receive uploads and enter the filed report. Hold stays unverified.
+     The agent submits once, checks the saved report and records the receipt. See [QA Report](../../qa-report/SKILL.md).
+
+## run-analysis: usage, time and results by case or segment
+
+- **Pick it when** you need one run's breakdown or a focused comparison. Use `run-comparison` to prepare
+  a management report, or `credits` for in-app spending.
+- **Set up once** with Node and the saved run folders. Use the results, activity log, token ledgers and any
+  saved account readings. No device, sign-in or new run is needed.
+- **Use** "Which cases took the most time and tokens?" Give the run and optional case or segment IDs.
+  1. Read the saved report and `node scripts/run-log.ts <run dir> usage` for segment and run totals.
+     Keep Claude's `tokens.jsonl` and Codex's `tokens-codex.jsonl` separate. Raw totals count cached input once
+     and include reasoning within output. Identify the covered interval, including setup, review, retries,
+     recovery and wrap-up when recorded. Flag gaps in older runs.
+  2. Use `node scripts/run-compare.ts <run dir> [<second run dir>] --ledger --json`. Filter with
+     `--segments a,d` or `--cases TC-001,TC-002`. For an individual case, use its ID alone and read the
+     filtered totals. Use matching cases and the same usage source on both sides. Separate work after the last
+     case. For a strictly read-only review, use saved evidence and leave ledger refreshes to the run workflow.
+  3. Show elapsed wall time, active time, idle gaps, measured device time and waits where known. A wait can
+     overlap active work. Show how much overlapped when recorded. Label time and tokens assigned by case
+     boundaries as estimates. Mark unavailable counters explicitly.
+  4. Keep measured tokens, weighted estimates and account-wide percentages distinct. Claude estimates use
+     the fixed 6.25× Team seat calibration. Codex estimates use its own model rates when available.
+     Weighted tokens alone establish neither a bill nor a plan percentage. Preserve each provider's starting
+     readings and reset boundaries for the five-hour and weekly windows. Account-wide deltas include other
+     work. Never add overlapping workers' percentages or assign a shared delta to a single test.
+  5. For "Why so many tool calls?", use `node scripts/run-calls.ts <run dir>` with local Claude transcripts.
+     Limit the window with `--since <ISO> --until <ISO>` where needed. Check per-case calls, repeated device
+     starts, full-image reads and fixed waits. Potentially mergeable calls are an estimate. The script
+     cannot reconstruct a missing transcript from a token ledger. See [run-calls.ts](../../../../scripts/run-calls.ts).
+
+## replay: preview repeat runs and check known failures
+
+- **Pick it when** you want to know which actions could be reused or which changes a skipped test might hide.
+  To continue the current run from its checkpoint, use the phone run guide.
+- **Set up once** with Node, the earlier results and recorded actions. A preview uses an initialized repeat run.
+  These local checks need no phone or live eCL access.
+- **Use** "Which routes can we replay and what might carrying failures forward miss?"
+  1. `node scripts/replay.ts <run dir> --dry` lists eligible flows for unchanged cases that previously passed,
+     exclusions and how many other cases have a route available. It executes no actions.
+  2. `node scripts/replay.ts --backtest <product>/<feature> <platform>` checks whether later runs followed
+     the same route. Only a run on the new build can verify the outcome. Judge fresh evidence for each case.
+  3. `node scripts/carry-check.ts <product>/<feature> <platform> --cases` compares possible carry decisions
+     with later results. Missing historical eBug statuses can overstate misses. During an authorized repeat
+     run, follow `run.md` for live status and eligibility. Never carry failures into rechecks, verification,
+     MUI runs or release candidates. A carried failure was not tested again.
+
+## credits: estimate in-app spending
+
+- **Pick it when** you need the balance required for remaining cases. Use `run-analysis` for AI plan usage.
+- **Set up once** with Node and an initialized run folder. Use its results and the cost entries in the phases
+  file named by `run-state.md`, when present.
+- **Use** "How many credits do the remaining cases need?" Run `node scripts/credits.ts <run dir>` or add
+  `--segment <id>`. Report the estimate, the required balance including the 25% margin, and how many rows
+  used a default cost. Compare with a supplied balance in chat. Omit `--balance` for a preview because it
+  records a check. Leave purchases and balance changes to a requested run under the product's rules.
 
 ## run-comparison: completed runs compared for managers (`spec-agent-v2`)
 
@@ -148,7 +246,11 @@ Every capability needs the base set-up first:
   (`guides-android.md` or `guides-ios.md`), and optionally the Figma REST token, which reads the Design in fewer
   calls (same section).
 - **Use**:
-  1. "Does the <feature> <platform> app match the Design?"
+  1. "Does the <feature> <platform> app match the Design?" With a table, reuse routes and existing captures.
+     Without one, provide a Design link including the page or section node, the platform and the build.
+     Follow the `figma` skill for a standalone check. `node scripts/figma-source.ts <product>/<feature> init "<Design link>"`
+     records the link or identifies the existing feature. Read the source, plan routes from its arrows and
+     confirm the scope of shared screens. A standalone check needs no approved table and writes no test cases.
   2. `node scripts/design.ts <product>/<feature> <platform> status` always names the next step: plan, capture
      (automatic during a run; a design pass alone walks only what the runs left), check, review, settle.
   3. On the **Design** page you mark each item Bug, OK or N/A with a reason.
@@ -191,7 +293,7 @@ Every capability needs the base set-up first:
 - **Set up once**: the base set-up only.
 - **Use**:
   - Add: "Remember that …" or hand over notes or a document. Each fact is filed at the right scope (every product,
-    one product, one feature) with its platforms; originals stay on this computer.
+    one product, one feature) with its platforms. Git excludes originals. Review [hub sharing](data-and-sharing.md).
   - See: "Show me the knowledge page" (Settings › Rules and knowledge), or "What do you know about <topic> on
     <product>?" From a terminal: `node scripts/knowledge.ts <product>/<feature> <platform> --ids`, `--grep <word>`,
     `inbox`.
@@ -200,8 +302,8 @@ Every capability needs the base set-up first:
 
 ## whats-next: the Dashboard's To do summary (`whats-next`)
 
-- **Pick it when** the To do summary is out of date and you do not want to wait: it refreshes by itself after every
-  test on a device, a Save, a filing and an AT conversion.
+- **Pick it when** you want the agent to update a stale To do summary. The server displays the last saved
+  text alongside the current figures. For the triggering events see [automation](automation-and-schedules.md).
 - **Set up once**: the base set-up only.
 - **Use**: "Refresh the dashboard summary." A reader can also press 「Ask for an update」 on the page; the next
   session picks it up.
@@ -224,7 +326,8 @@ Every capability needs the base set-up first:
   - Crash rates and open eBugs → `crash`. Filing what a report describes as a bug → `ebugs`.
 - **Set up once**: the product's reports named in its `product.json` › `cs` (subject, platforms, unit); a mail
   connector helps only when your mailbox receives the report (`guides-accounts.md` › *Mail connector*).
-- **Use**: "Read this week's CS report for <product>." Readings stay on this computer.
+- **Use** "Read this week's CS report for <product>." Git excludes the readings. A remote hub push can
+  copy the saved CS readings and suggestion sheets to the hub. See [data and sharing](data-and-sharing.md).
   **CS summary** on **Compare releases** opens tickets by default. Select a count for review groups and any individual
   summaries. **Version / GM** opens linked issues and a separate CS eBug summary. **No version specified**
   lists unassigned concerns and cumulative feature requests.
@@ -236,12 +339,13 @@ Every capability needs the base set-up first:
   - The complete picture across everyone's computers is on the hub's pages → `hub`.
 - **Set up once**: the base set-up. Optional: the eCL token and the AT credentials refresh eBug and AT figures.
 - **Use**:
-  - "Open the dashboard." The agent starts `node scripts/pages.ts` if none runs and opens it in the browser pane.
-    By hand: run that command and open `http://127.0.0.1:4386/`.
+  - "Open the dashboard." The agent starts `node scripts/pages.ts` if needed and opens the printed address
+    in the browser pane. The default is `http://127.0.0.1:4386/`. Other checkouts may use another port.
   - One table: `node scripts/pages.ts <product>/<feature> <platform>` prints its address; its tabs are Cases,
     Progress, Results, Coverage, Design and AT.
-  - For a colleague on the network: `node scripts/pages.ts --lan` prints the address they open (add `--passcode <code>` to ask them for one). Saving a
-    review, marking AT and changing Settings work only on the computer running the server.
+  - For a colleague on the network, `node scripts/pages.ts --lan` prints the address they open. A passcode
+    is optional. Saving a review or marking AT requires the working host. Visitors can change their own
+    browser's appearance, language, name and remembered views.
   - Stop: Ctrl+C in its terminal. The agent never stops a server you started.
 
 ## hub: one computer with everyone's files and pages (`hub.ts`, `pages.ts --hub`)
@@ -263,7 +367,8 @@ Every capability needs the base set-up first:
   - Send: `node scripts/hub.ts push [<product>[/<feature>]]` (`--dry-run` shows what would go). It also happens by
     itself during a run and while the pages are open.
   - Look: `node scripts/hub.ts` shows the hub, whether it answers and the last push; open the address it prints.
-  - Save on your own computer's pages, then push: the hub's pages save nothing.
+  - Save table edits on the working computer and then push. The hub accepts To do comments, step marks
+    and update requests. Keep passcodes private. Older server output may include credentials.
 - **The two keys** (which to pick, how to set each up):
 
   | | Repo key (the default) | Personal key |

@@ -1,7 +1,7 @@
 // Customer-support readings for the Dashboard's 「Released versions」 tab (user, 2026-12-21). The weekly reports of
 // the customer-support team are mail written as prose: an agent reads the week's report and saves it here (the
-// cs-report skill). The suggestion sheet is shared by link, so this script reads it itself. Kept on this computer
-// only (lib/cs.ts).
+// cs-report skill). The suggestion sheet is shared by link, so this script reads it itself. Remote hub sync can copy the saved
+// readings and sheet (lib/hub.ts).
 // Usage: node scripts/cs.ts                                   every report and sheet set up: its newest week, or none
 //        node scripts/cs.ts due                               the reports with a week missing, the sheets not read for a week
 //        node scripts/cs.ts <product> show <platform>         what the page shows for that platform (JSON)

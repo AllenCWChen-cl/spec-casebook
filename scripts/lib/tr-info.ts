@@ -2,7 +2,7 @@
 // version). The TR comes from the table's own files: run-state.md and run folder names under runs/, and the top-level
 // files of each ebugs/ batch; the newest TR code wins (codes are dated, TRyymmdd-nnnn). Its line comes from the IF3
 // REST query TR.SP.GetOldTRData with the filing token (ECL_TOKEN, else ~/.ecl_token; never logged), looked up in the
-// background and kept on this computer only (~/.spec-agent-v2/tr-cache.json, never committed). The token reads every
+// background and cached for the Dashboard and hub sync (~/.spec-agent-v2/tr-cache.json, never committed). The token reads every
 // ticket with no permission filter, so only the TR's own short fields are kept.
 import { STATE_HOME } from './legacy-names.ts';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';

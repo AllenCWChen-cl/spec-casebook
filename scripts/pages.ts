@@ -71,7 +71,7 @@ import { RESTART, SUPERVISED, carried, handOver, importClosure, standalone, supe
 const MAX_LIVE = 12;
 // The hub (user, 2026-12-11; lib/hub.ts): `--hub`, on the computer that marked itself with `hub.ts on` and from the
 // hub's own folder (`hub.ts serve` starts it so), shares on the network (with the hub's passcode when one is set), takes the port of the
-// committed address, follows origin/main by itself and saves nothing: it shows the files every computer sent.
+// committed address and follows origin/main by itself. Table saves stay on the working checkout. The hub keeps its own To do feedback.
 // A plain start on the same computer stays that checkout's own server, on the next port.
 // One start for both (user, 2026-12-17): `--hub` from a working checkout, or any start on a hub marked `--with-pages`,
 // keeps this checkout's own server and starts the hub's beside it (`hub.ts serve`, stopped with this one).
@@ -193,8 +193,12 @@ if (!arg('port') && !carry.port) {
   if (found) {
     if (cli && (arg('plan') || arg('plan-draft'))) await hubAt(found.p, `?${new URLSearchParams({ feature: cli.feature, platform: cli.platform, plan: arg('plan') ?? '', planDraft: arg('plan-draft') ?? '' })}`);
     console.log(`Spec Agent v2 pages are already running: http://127.0.0.1:${found.p}${cli ? `${base(cli)}/cases/` : '/'}`);
-    if (found.hub.lan) { for (const l of lanLines(found.p)) console.log(l); if (found.hub.passcode) console.log(`  Passcode for other computers: ${found.hub.passcode}`); }
-    if (arg('passcode') && arg('passcode') !== found.hub.passcode) console.log('  --passcode ignored: the running server keeps its own. Stop it and start again to change it.');
+    if (found.hub.lan) {
+      for (const l of lanLines(found.p)) console.log(l);
+      // Older servers included the value in their local reply. Never echo it.
+      console.log(found.hub.passcodeRequired || found.hub.passcode ? '  Other computers need a passcode.' : '  No passcode is set.');
+    }
+    if (arg('passcode')) console.log('  --passcode ignored. The running server keeps its existing settings.');
     process.exit(0);
   }
   // the first port nothing answers on: listening alone is not enough, macOS lets 127.0.0.1:<port> sit beside a --lan
@@ -701,12 +705,12 @@ const liveData = (product: string, platform: string, week = '') => ({ product, p
 // in the product's library folder.
 // with it, what the customer-support weekly reports say (user, 2026-12-21; lib/cs.ts): readings an agent saved, and the
 // suggestion sheet, read again with the Monday snapshot.
-// Anyone who reached the page may say why a bug escaped (user, 2026-12-22), like a To do comment; the hub saves nothing.
+// Working pages accept reader tags. On the hub the tagging route requires a local request.
 const mayTag = (req: import('node:http').IncomingMessage) => isLocal(req.socket.remoteAddress) || !hubMode.on;
 const qualityData = (product: string, platform: string, req: import('node:http').IncomingMessage) => ({ ...qualityView(product, platform), cs: csView(product, platform), can_set: mayTag(req) });
 async function escapeTag(req: import('node:http').IncomingMessage, res: import('node:http').ServerResponse) {
   const json = (status: number, body: unknown) => sendText(req, res, status, { 'content-type': 'application/json', 'cache-control': 'no-store' }, JSON.stringify(body));
-  if (!mayTag(req)) { json(403, { error: 'The hub shows what every computer sent and saves nothing. Set this on your team\'s own pages.' }); return; }
+  if (!mayTag(req)) { json(403, { error: 'Remote viewers cannot tag bugs on the hub. Use your team\'s working pages.' }); return; }
   let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) break; }
   try {
     const b = JSON.parse(raw), product = String(b.product ?? ''), platform = String(b.platform ?? '');
@@ -882,7 +886,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
       const c = children.get(`plan|${feature}|${platform}|`); if (c) stopChild(c);
       hand();
     }
-    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ spec_agent_v2: true, lan, hub_computer: hubMode.on, ...(isLocal(req.socket.remoteAddress) ? { root: ROOT } : {}), live: live().map(c => c.key), ...(passcode && isLocal(req.socket.remoteAddress) ? { passcode } : {}) })); return;
+    res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ spec_agent_v2: true, lan, hub_computer: hubMode.on, ...(isLocal(req.socket.remoteAddress) ? { root: ROOT, passcodeRequired: !!passcode } : {}), live: live().map(c => c.key) })); return;
   }
   if (url === '/settings' || url === '/settings/') { if (url === '/settings') { res.writeHead(301, { location: '/settings/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, settingsPage(isLocal(req.socket.remoteAddress))); return; }
   if (url === '/settings/rules' || url === '/settings/rules/') { if (url === '/settings/rules') { res.writeHead(301, { location: '/settings/rules/' }); res.end(); return; } sendText(req, res, 200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, rulesPage()); return; }
@@ -931,7 +935,7 @@ async function handle(req: import('node:http').IncomingMessage, res: import('nod
   }
   // the child sees every request as local, so the Save rule is enforced here
   if (req.method !== 'GET' && hubMode.on) {
-    res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'The hub shows the files every computer sent and saves nothing. Save on your own computer\'s pages (node scripts/pages.ts), then send: node scripts/hub.ts push.' })); return;
+    res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'The hub cannot save table changes. Save on your own computer\'s pages (node scripts/pages.ts), then send the changes with node scripts/hub.ts push.' })); return;
   }
   if (req.method !== 'GET' && !isLocal(req.socket.remoteAddress)) {
     res.writeHead(403, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Save works only on the computer running scripts/pages.ts.' })); return;
@@ -1000,9 +1004,9 @@ server.on('listening', () => {
   if (!lan) return;
   for (const l of lanLines(port)) console.log(l);
   if (hubMode.on) console.log(`  Hub: this computer hosts the pages for everyone${hubAddress() ? ` at ${hubAddress()}` : ''}${isOwnAddress(hubAddress()) && hubPort() === port ? '' : '   (hub.json does not name this address: node scripts/hub.ts)'}; it follows origin/main every 5 minutes.`);
-  console.log(passcode ? `  Passcode for other computers: ${passcode}${arg('passcode') ? '' : '   (kept with this computer\'s hub setting)'}. This computer needs none.`
+  console.log(passcode ? '  Other computers need a passcode. This computer needs none.'
     : `  No passcode: anyone on the network with the address can open the pages (${hubMode.on ? 'node scripts/hub.ts on --passcode <code>' : '--passcode <code>'} asks for one).`);
-  console.log('  The pages travel unencrypted on the network. Review Save is accepted from this computer only.');
+  console.log('  The pages travel unencrypted on the network. ' + (hubMode.on ? 'Save reviews in your working checkout.' : 'Review Save is accepted from this computer only.'));
 });
 server.listen(port, host);
 // the hub's own pages beside this checkout's (withHub above), for a server with no supervisor (SPEC_AGENT_V2_SUPERVISED=0;

@@ -74,8 +74,8 @@ crashes on an old version does not read as the worst problem. A reading with no 
 shows, by its crash rate alone. There is no target line: the threshold is the team's to give (then it goes in the
 product's profile and on the page).
 
-The readings stay on the computer that serves the pages (`~/.spec-agent-v2/crash/`, never committed): what the
-connector returns is what the signed-in person may read. Nothing of them goes into a table, an eBug or the repo.
+The pages computer caches readings in `~/.spec-agent-v2/crash/`. Git excludes them. A remote push can
+copy the readings to the hub. Keep them out of case tables and eBugs. See [data sharing](../capabilities/references/data-and-sharing.md).
 
 ### Sources
 

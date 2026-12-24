@@ -27,7 +27,7 @@
 //    taken in (`importWeekly`): figures only, for the weeks no read made a point. The report's forecast (a straight
 //    line from start_s1_s2 to final_s1_s2 over `weeks` weeks from `start_day`) is product.json › <platform> ›
 //    ecl_report.
-// Read from eCL on request with this computer's token (lib/ebug-status.ts). Kept on this computer only
+// Read from eCL on request with this computer's token (lib/ebug-status.ts). Cached for the Dashboard and hub sync
 // (~/.spec-agent-v2/known-bugs/, never committed): the token reads every ticket with no permission filter.
 // Reading only: nothing is written to a ticket (AGENTS.md, No comments on existing eBugs).
 // Each platform is its own: its own eCL product, version and project, its own readings.

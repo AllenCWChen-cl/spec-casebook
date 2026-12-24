@@ -35,7 +35,7 @@
 // open on that Monday, whatever its status was then (eCL keeps no status history), so it is not the eBug report's
 // count and is drawn apart from it.
 // The roadmap keeps a version's GM day, not its FCS day, and no hotfix record: both are said on the page.
-// Read from eCL on request with this computer's token; kept on this computer only (~/.spec-agent-v2/quality/, never
+// Read from eCL on request with this computer's token; cached for the Dashboard and hub sync (~/.spec-agent-v2/quality/, never
 // committed). Reading only: nothing is written to a ticket. Each platform is its own.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

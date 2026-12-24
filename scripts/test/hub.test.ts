@@ -1,7 +1,7 @@
 // The hub (lib/hub.ts): the committed address, this computer's own setting, and the fast-forward that never discards.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -31,6 +31,23 @@ test('hub.json holds the address and nothing private', () => {
   writeHubAddress(ownAddress()); assert.match(hubSsh()!, /^[\w.-]+@[\w.-]+$/);                       // this computer: its own account
   assert.throws(() => writeHubAddress('ftp://x'));
   assert.equal(isOwnAddress(ownAddress()), true); assert.equal(isOwnAddress('http://some-other-mac.local:4386/'), false);
+});
+
+test('hub status reports whether a passcode is set without printing it or changing the setting', () => {
+  const home = join(tmp, 'status-home'), settings = join(home, 'settings.json');
+  mkdirSync(home, { recursive: true });
+  // No hub address, so status cannot send a request. Keep settings and all paths inside this fixture.
+  const env = { ...process.env, HOME: home, USERPROFILE: home, SPEC_AGENT_V2_SETTINGS: settings, SPEC_AGENT_V2_HUB_FILE: join(home, 'absent.json') };
+  for (const enabled of [true, false]) {
+    const passcode = 'fixture-only-value';
+    const source = JSON.stringify({ hub: { on: true, passcode, passcodeChosen: enabled } });
+    writeFileSync(settings, source);
+    const result = spawnSync(process.execPath, [join(import.meta.dirname, '..', 'hub.ts')], { cwd: home, env, encoding: 'utf8' });
+    assert.equal(result.status, 0);
+    assert.ok(!result.stdout.includes(passcode) && !result.stderr.includes(passcode));
+    assert.match(result.stdout, enabled ? /Passcode enabled for other computers/ : /No passcode/);
+    assert.equal(readFileSync(settings, 'utf8'), source);
+  }
 });
 
 test('a computer is the hub only by its own setting, with no passcode unless one is chosen', () => {

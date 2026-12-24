@@ -17,7 +17,7 @@
 // What a person corrects (user, 2026-12-21: QA can correct an issue's version and category) is a judgement, kept in
 // git like the escaped bugs' tags: library/<product>/cs-corrections.json, per report and issue key, applied to that
 // issue in every week. The readings themselves are never changed by a correction.
-// Kept on this computer only (~/.spec-agent-v2/cs/<product>.json, never committed): the reports are internal mail.
+// Cached in ~/.spec-agent-v2/cs/<product>.json outside Git. Hub sync can copy these readings (hub.ts).
 // Readings hold concerns and counts, never a customer's name, address or ticket number (checkCs refuses them).
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

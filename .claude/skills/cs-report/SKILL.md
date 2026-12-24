@@ -154,5 +154,6 @@ What a person says over the report is kept apart from the reading, in git
 (`library/<product>/cs-corrections.json`): the version an issue belongs to and its category, set on the tab or with
 `node scripts/cs.ts <product> correct <report> <key> [--version <x.y.z|none|auto>] [--category <c|auto>] --by "<who>"`
 (`auto` takes a correction back). It applies to that issue in every week. Record one only when a person tells you
-to: a draft is never bent to fit a correction, and whether the support team raised an issue is not correctable. Readings are kept on this computer
-only (never committed): the reports are internal mail.
+to: a draft is never bent to fit a correction, and whether the support team raised an issue is not correctable.
+Git excludes the saved readings. A remote push can copy the readings and suggestion sheets to the hub.
+Keep the original mail private. See [data sharing](../capabilities/references/data-and-sharing.md).

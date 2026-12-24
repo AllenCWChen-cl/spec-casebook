@@ -18,7 +18,7 @@
 //   - The hub keeps them in its own folder (hub.json › folder, under the hub account's home), never in a working
 //     checkout: a clone of this repo whose library/ and at/ git leaves alone (sparse checkout), so git only keeps the
 //     hub's code on origin/main (pullOnce below) and rsync owns the data. The hub's pages server runs from that
-//     folder (`hub.ts serve`): network sharing (with the hub's passcode when one is chosen), on the address's port, and it saves nothing.
+//     folder (`hub.ts serve`). The hub refuses table saves and keeps its own To do feedback.
 // SPEC_AGENT_V2_HUB_FILE overrides hub.json's path (tests); the setting follows SPEC_AGENT_V2_SETTINGS.
 import { STATE_HOME } from './legacy-names.ts';
 import { ROOT } from './library.ts';

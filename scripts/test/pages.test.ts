@@ -1,7 +1,7 @@
 // The pages server's own upkeep: what it clears from disk, and which drafts the navigation page offers.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -42,6 +42,38 @@ test('passcode: sessions, tries and where sign-in may lead', () => {
   const t = attempts(3, 1000);
   t.failed('a', 0); t.failed('a', 0); assert.ok(!t.locked('a', 0));
   t.failed('a', 0); assert.ok(t.locked('a', 500) && !t.locked('b', 500) && !t.locked('a', 1500));
+});
+
+test('page startup and local discovery expose only whether a passcode is set', t => {
+  const root = mkdtempSync(join(tmpdir(), 'pages-discovery-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  // A temporary checkout has no actual hub, cached readings, thumbnails or library to refresh.
+  cpSync(join(import.meta.dirname, '..'), join(root, 'scripts'), { recursive: true });
+  writeFileSync(join(root, 'package.json'), '{"type":"module"}');
+  const code = 'fixture-private-value';
+  // Exercise the LAN startup path but bind only to an ephemeral loopback port.
+  const probe = `
+    import { Server } from 'node:http';
+    const listen = Server.prototype.listen;
+    Server.prototype.listen = function () {
+      this.once('listening', async () => {
+        const r = await fetch('http://127.0.0.1:' + this.address().port + '/__hub');
+        console.log(await r.text());
+        process.exit(r.ok ? 0 : 1);
+      });
+      return listen.call(this, 0, '127.0.0.1');
+    };
+    await import('./scripts/pages.ts');
+  `;
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e', probe, 'pages.ts', '--lan', '--passcode', code, '--port', '0'],
+    { cwd: root, encoding: 'utf8', timeout: 10_000, env: { ...process.env, HOME: root, USERPROFILE: root, TMPDIR: root,
+      SPEC_AGENT_V2_SUPERVISED: '0', SPEC_AGENT_V2_HUB_FILE: join(root, 'none.json'), SPEC_AGENT_V2_SETTINGS: join(root, 'settings.json') } });
+  assert.ok(!result.stdout.includes(code) && !result.stderr.includes(code));
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Other computers need a passcode/);
+  const status = JSON.parse(result.stdout.trim().split('\n').at(-1)!);
+  assert.equal(status.passcodeRequired, true);
+  assert.ok(!('passcode' in status));
 });
 
 test('run storage: an unzipped copy goes only when the zips hold all of it, and comes back', () => {

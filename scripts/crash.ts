@@ -1,6 +1,6 @@
 // Crash rates for the Dashboard's 「Crashes & known bugs」 tab (user, 2026-12-10). The figures come from iDelphiva,
 // an MCP connector of the agent's session (not something a script can call): the agent reads them there and saves
-// them here (the crash-rate skill). Kept on this computer only (lib/crash.ts).
+// them here (the crash-rate skill). The local readings can sync to the hub (lib/hub.ts).
 // Usage: node scripts/crash.ts                                  every product and platform: its newest reading, or none
 //        node scripts/crash.ts due                              those with no reading, or one older than a week
 //        node scripts/crash.ts <product> <platform> show        the newest reading as the page shows it (JSON)

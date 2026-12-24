@@ -2,7 +2,7 @@
 // (Athena and GA4 behind eCL sign-in). iDelphiva is an MCP connector of a Claude session, not something this server
 // can call: so, like the 「To do」 summaries, an agent with the connector reads the figures and saves them with
 // scripts/crash.ts, and the Dashboard's 「Crashes & known bugs」 tab shows what was saved and when (the crash-rate
-// skill). Kept on this computer only (~/.spec-agent-v2/crash/<product>.<platform>.json, never committed): what the
+// skill). Cached for hub sync (~/.spec-agent-v2/crash/<product>.<platform>.json, never committed). What the
 // connector returns is what the signed-in person may read.
 // A reading is one period's figures, a row per app version (and build, where the source has it). The crash rate of a
 // row is `rate` (percent, as the source gives it) or crashes ÷ sessions. Readings are kept newest first, so a row can

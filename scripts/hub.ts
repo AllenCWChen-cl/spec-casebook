@@ -37,6 +37,8 @@ import { join, relative } from 'node:path';
 
 const [cmd, value] = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--passcode' && all[i - 1] !== '--run');
 const has = (flag: string) => process.argv.includes(flag);
+// Keep the passcode out of status, setup and logs. Only its presence is public.
+const passcodeStatus = (enabled: boolean) => enabled ? 'Passcode enabled for other computers.' : 'No passcode. Anyone on the network with the address can open the pages.';
 
 const answers = async (address: string): Promise<string> => {
   try {
@@ -76,7 +78,7 @@ if (!cmd) {
   console.log(`Hub (hub.json, committed): ${!a ? 'none named. On the computer that is to be the hub: node scripts/hub.ts on' : `${a}${isOwnAddress(a) ? ' (this computer)' : ''}`}`);
   if (a) console.log(`  ${await answers(a)}`);
   if (a && !s.on) console.log(`  Files go to ${hubSsh() ?? '(no ssh account in hub.json)'} with: node scripts/hub.ts push   (${existsSync(join(ROOT, PUSH_KEY)) ? 'signed in with the repo\'s own key, hub-key/: nothing to set up' : 'this checkout has no push key yet: git pull'})`);
-  console.log(`This computer: ${s.on ? `is the hub (since ${s.since?.slice(0, 10) ?? '?'}); ${s.passcode ? `passcode for other computers: ${s.passcode}` : 'no passcode (node scripts/hub.ts on --passcode <code> sets one)'}` : 'is not the hub'}   (${settingsFile()})`);
+  console.log(`This computer: ${s.on ? `is the hub (since ${s.since?.slice(0, 10) ?? '?'}). ${passcodeStatus(!!s.passcode)}` : 'is not the hub'}   (${settingsFile()})`);
   if (s.on) {
     if (!isOwnAddress(a)) console.log(`  hub.json does not name this computer (${ownAddress(hubPort() ?? DEFAULT_PORT)}): node scripts/hub.ts address, then commit hub.json.`);
     const f = hubFolder();
@@ -99,7 +101,7 @@ if (!cmd) {
   else if (!hubSsh()) { writeHubAddress(hubAddress()!); console.log(`${relative(process.cwd(), hubFile())}: added where files are sent (${hubSsh()}). Commit and push it.`); }
   const folder = hubFolder();
   for (const l of [...setupHubFolder(folder), ...seed(folder), ...installPushKey(folder)]) console.log(`  ${l}`);
-  console.log(`This computer is the hub. Folder: ${folder}. ${s.passcode ? `Passcode for other computers: ${s.passcode}   (--no-passcode drops it)` : 'No passcode: anyone on the network with the address can open its pages (--passcode <code> sets one).'}`);
+  console.log(`This computer is the hub. Folder: ${folder}. ${passcodeStatus(!!s.passcode)} Use ${s.passcode ? '--no-passcode to remove it' : '--passcode <code> to set one'}.`);
   console.log(`Other computers send files over SSH: turn on Remote Login here (System Settings › General › Sharing). They sign in with the repo's own key (hub-key/)${pushKeyInstalled(folder) ? ', which this computer now accepts for sending files only' : existsSync(join(ROOT, PUSH_KEY)) ? ': commit and push it, and this computer accepts it after its next pull' : ': make it with node scripts/hub.ts key new'}; nothing is typed on them.`);
   console.log(s.withPages ? 'The hub\'s pages start with every node scripts/pages.ts on this computer.' : 'Start the hub\'s pages: node scripts/hub.ts serve   (or with this checkout\'s own pages: node scripts/pages.ts --hub; always so: node scripts/hub.ts on --with-pages)');
 } else if (cmd === 'off') {

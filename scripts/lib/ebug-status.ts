@@ -1,7 +1,7 @@
 // The current status of eBugs the spec agent v2 filed, read from eCL on request (user, 2026-11-25: the Dashboard shows the
 // bugs still open beside the ones filed, with a Refresh button). One IF3 REST query per bug code (TSR.EbugSearch,
 // BugCode term; the endpoint takes no list of codes) with the filing token (ECL_TOKEN, else ~/.ecl_token; never
-// logged). Only the status is kept, on this computer (~/.spec-agent-v2/ebug-status.json, never committed): the token reads
+// logged). Status is cached for the Dashboard and hub sync (~/.spec-agent-v2/ebug-status.json, never committed): the token reads
 // every ticket with no permission filter. Reading only: nothing is written to a ticket (AGENTS.md, No comments on
 // existing eBugs).
 import { STATE_HOME } from './legacy-names.ts';

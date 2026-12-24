@@ -6,14 +6,17 @@
 // It also keeps one platform's device detail out of a skill's shared files (user, 2026-12-08): what only iOS or only
 // Android tooling does goes in that platform's file (run-ios.md, code-android.md …), so a run reads only its own.
 // scripts/skill-platform-baseline.json holds the lines the shared files still have; it too may only go down.
+// The capabilities menu, guides and README must cover the registry and scripts with working references and examples.
 // Usage:
-//   node scripts/skill-lint.ts              fail (exit 1) when a file holds more product-specific lines than its baseline
+//   node scripts/skill-lint.ts              fail (exit 1) on baseline regressions or capability ID mismatches
 //   node scripts/skill-lint.ts --report     every file's count against its baseline, and the total
 //   node scripts/skill-lint.ts --show <file>   the product-specific lines of one file (path under .claude/skills/)
 //   node scripts/skill-lint.ts --update     lower the baseline to today's counts (after moving rules to a profile);
 //                                           it never raises one: a raise is an edit of the baseline file, in review
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CAPS } from './lib/capabilities.ts';
+import { capabilityDocProblems } from './lib/capability-docs.ts';
 import { CLAUDE_SKILLS, LINT_BASELINE, PLATFORM_BASELINE, isPlatformFile, lintRegressions, platformLines, platformMentions, platformRegressions, skillMentions, specificLines } from './lib/skills.ts';
 
 const argv = process.argv.slice(2);
@@ -43,6 +46,9 @@ if (argv[0] === '--show') {
   console.log(`${total(now)} product-specific line(s) now, ${total(base)} allowed.`);
 } else {
   const bad = lintRegressions(), badPlatform = platformRegressions();
+  const catalog = capabilityDocProblems(CAPS.map(c => c.id));
+  for (const problem of catalog) console.error(`capabilities: ${problem}`);
+  if (!catalog.length) console.log(`Capabilities menu and guides cover all ${CAPS.length} registered IDs. References, links, script index and example checks passed.`);
   for (const b of badPlatform) {
     console.log(`${b.file}: ${b.now} line(s) of one platform's tooling in a shared file, ${b.allowed} allowed`);
     console.log(`  node scripts/skill-lint.ts --show ${b.file}   (move them to the skill's <name>-ios.md / <name>-android.md)`);
@@ -55,5 +61,5 @@ if (argv[0] === '--show') {
     ? `Move the new product, feature or ticket mentions to library/<product>/profile/<skill>.md (or write the rule without them).`
     : `Skills product-neutral within the baseline (${total(now)} of ${total(base)} allowed line(s) left to move).`);
   if (!badPlatform.length) console.log(`Shared references platform-neutral within the baseline (${total(platformMentions())} one-platform line(s) left to move).`);
-  process.exit(bad.length || badPlatform.length ? 1 : 0);
+  process.exit(bad.length || badPlatform.length || catalog.length ? 1 : 0);
 }

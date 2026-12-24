@@ -1,7 +1,7 @@
 // Quality after release of a product on one platform (user, 2026-12-11; lib/quality.ts), as the Dashboard's
 // 「Released versions」 tab shows it: a row per version of the roadmap with the bugs found before its GM, the ones
 // CS eBugs that escaped, where each critical fix went, hotfixes, DRE, the shares of S1+S2 and of agent-found bugs, crash-free users over
-// the first 7 and 30 days and the KPI light. Reading only; the bugs read stay on this computer, the reasons are in git.
+// the first 7 and 30 days and the KPI light. Cached readings can sync to the hub. Git keeps the reasons.
 // Usage: node scripts/quality.ts <product> <ios|android|pc|mac> [--cached] [--json]     read eCL now (or not) and print the versions
 //        node scripts/quality.ts <product> <platform> escapes [<version>]               the escaped bugs, with the reason each has, and the written summary
 //        node scripts/quality.ts <product> <platform> due                               the versions whose written summary is missing or older than their newest report

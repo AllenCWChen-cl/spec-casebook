@@ -605,7 +605,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   is cleared (`scripts/pages.ts` header, `lib/housekeeping.ts`). A second start reuses the running server.
 - **`--lan` passcode, optional (user, 2026-11-06; no passcode by default 2026-12-22).** Shared pages ask other
   computers for nothing unless a passcode is set: `--passcode <code>`, or on the hub `hub.ts on --passcode <code>`
-  (`--no-passcode` drops it). This computer never needs one (`lib/passcode.ts`).
+  (`--no-passcode` drops it). This computer never needs one (`lib/passcode.ts`). Startup and discovery
+  report only whether a passcode is required. Keep its value out of logs and status responses.
 - **The hub (user, 2026-12-11).** One computer holds every computer's files and hosts the pages, so its Dashboard is
   the complete one. **Files travel by rsync over SSH, never by git** (user, the same day: "it shouldn't be using git
   to sync"; expected on the hub: logs, key images, cases, results, design boards): `node scripts/hub.ts push` sends a
@@ -617,7 +618,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   **A computer marks itself** (`hub.ts on`: its own `settings.json`, a passcode only if its owner chose one; nothing in git can make a
   hub); **where the hub is, is committed** (`hub.json`: address, SSH account, folder; never a passcode or key).
   `hub.ts serve` runs `pages.ts --hub` from the folder: `--lan` (with that passcode, if any) on the address's port, and
-  every Save is refused there (the hub shows, working computers save and push). A plain `pages.ts` on the same
+  table saves are refused there. The hub stores its own To do comments, requests and step marks. A plain `pages.ts` on the same
   computer stays that checkout's own server on the next port.
   **One start for both, and while a run is going (user, 2026-12-17).** `node scripts/pages.ts --hub` from a working
   checkout on the hub computer keeps that checkout's own pages and starts the hub's beside them (`hub.ts on

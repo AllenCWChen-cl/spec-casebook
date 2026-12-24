@@ -14,7 +14,7 @@
 // flagged string). Judging the wording (doubts) is the run's job: read the JSON per language against the English.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { aapt2Path } from './lib/android-sdk.ts';
 import { join, resolve } from 'node:path';
 import { parseCsv } from './lib/csv.ts';
 import { ROOT } from './lib/library.ts';
@@ -36,11 +36,8 @@ function findApk(p: string): string {
 const apk = findApk(resolve(opt('--apk')!)) || die(`No .apk under ${opt('--apk')}`);
 
 // aapt2 from the newest build-tools
-const sdk = [process.env.ANDROID_HOME, process.env.ANDROID_SDK_ROOT, join(homedir(), 'Library', 'Android', 'sdk')].find(d => d && existsSync(join(d, 'build-tools')))
-  || die('No Android SDK build-tools (ANDROID_HOME, ANDROID_SDK_ROOT or ~/Library/Android/sdk)');
-const bt = readdirSync(join(sdk, 'build-tools')).filter(v => existsSync(join(sdk, 'build-tools', v, 'aapt2'))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).pop()
-  || die('No aapt2 in build-tools');
-const dump = execFileSync(join(sdk, 'build-tools', bt, 'aapt2'), ['dump', 'resources', apk], { maxBuffer: 1 << 30, encoding: 'utf8' });
+const aapt2 = aapt2Path() ?? die('No aapt2 in Android SDK build-tools (ANDROID_HOME, ANDROID_SDK_ROOT or ~/Library/Android/sdk)');
+const dump = execFileSync(aapt2, ['dump', 'resources', apk], { maxBuffer: 1 << 30, encoding: 'utf8' });
 
 // languages
 const prodMui = JSON.parse(readFileSync(join(ROOT, 'library', product, 'product.json'), 'utf8')).mui ?? {};
