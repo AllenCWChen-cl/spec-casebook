@@ -49,12 +49,21 @@ Taps are in points (screenshot pixels ÷ 3 on the 3× phones).
   xcodebuild fails (code 65, reported like an untrusted certificate), WDA ends up uninstalled, and the old build
   cannot go back on ("This provisioning profile has expired"). Before a run and at each segment start, read the expiry `device.ts <dir> status` prints for the newest build (it
   warns within 24 h); `start` asks Appium to let xcodebuild renew it (`allowProvisioningUpdates`).
-  Within a day of it, rebuild (renews the profile through the Apple developer account signed in to Xcode; the phone
-  need not be connected), from `~/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent`:
+  Within a day of it, rebuild the build `status` names, with its own team, bundle and DerivedData folder (the phone
+  need not be connected; the Apple account must be signed in to Xcode), from
+  `~/.appium/node_modules/appium-xcuitest-driver/node_modules/appium-webdriveragent`:
   `xcodebuild build-for-testing -project WebDriverAgent.xcodeproj -scheme WebDriverAgentRunner -destination
-  'generic/platform=iOS' -allowProvisioningUpdates DEVELOPMENT_TEAM=LR55RBG94F CODE_SIGN_STYLE=Automatic
-  "CODE_SIGN_IDENTITY=Apple Development" PRODUCT_BUNDLE_IDENTIFIER=com.cyberlinkqa1-4.WebDriverAgentRunner
-  IPHONEOS_DEPLOYMENT_TARGET=15.0 -derivedDataPath ~/Library/Developer/Xcode/DerivedData/WebDriverAgent-spec-agent-v2`. Since Xcode 27 the
+  'generic/platform=iOS' -allowProvisioningUpdates DEVELOPMENT_TEAM=<team ID> CODE_SIGN_STYLE=Automatic
+  "CODE_SIGN_IDENTITY=Apple Development" PRODUCT_BUNDLE_IDENTIFIER=<bundle from status>
+  IPHONEOS_DEPLOYMENT_TARGET=15.0 -derivedDataPath ~/Library/Developer/Xcode/DerivedData/<that build's folder>`.
+  **A rebuild alone does not renew a profile that is still valid (2026-12-23):** Xcode re-signs with the cached one
+  and the expiry stays. First move that bundle's cached profile out of
+  `~/Library/Developer/Xcode/UserData/Provisioning Profiles/` to the Trash (find it by `Name` with
+  `security cms -D -i <file>`), then build; check the new `ExpirationDate` of the app's `embedded.mobileprovision`,
+  and put the build on the phone with `device.ts <dir> restart <udid>` (installs over, no trust prompt). **The trust
+  anchor has its own 7-day profile** and `start` does not renew one already on the phone: renew it the same way
+  (its cached profile to the Trash, `xcodebuild build -scheme IntegrationApp` with `<team prefix>.TrustAnchor` into
+  `DerivedData/TrustAnchor-<team>`, then `xcrun devicectl device install app` over it; never uninstall). Since Xcode 27 the
   project's own target (12.0) does not build, so Appium cannot build WDA itself: `device.ts start` launches this
   build prebuilt whenever its folder holds an `.xctestrun` (2026-12-14). If WDA is missing from the phone,
   `device.ts <dir> install-wda` installs the build `start` would launch (SPEC_AGENT_V2_UDID set when the run folder has no `.udid`),

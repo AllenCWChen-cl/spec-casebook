@@ -936,7 +936,7 @@ https://www.figma.com/design/800JBuZzygF16uBSMQB9wQ/AI-Music-Generator?node-id=2
 
 ---
 
-## 21. ISS-AMG-21 — The bubble 「Start creating with Lyria 3」 does not close on a tap elsewhere  ·  Class: Functional  ·  Severity: S4  ·  Owner: RD
+## 21. ISS-AMG-21 — The bubble 「Start creating with Lyria 3」 does not close on a tap elsewhere  ·  Class: Functional  ·  Severity: S3  ·  Owner: RD
 
 **Report step:** TC-208 (Q-20)  ·  **Reproduce:** 2/2  ·  **Verified on:** 17.1.0.2612211
 

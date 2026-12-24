@@ -598,7 +598,7 @@
       "bugcode": "DRA262612P0274",
       "short": "PDR-A 17.1.0 - [AIAgent] Music (AI Music Generator): bubble 「Start creating with Lyria 3」 stays open on a tap elsewhere",
       "status": "BugNeedReview",
-      "severity": 4,
+      "severity": 3,
       "priority": 5,
       "belong": "RD",
       "creator": "ETHAN_HSU",
