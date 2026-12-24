@@ -1,14 +1,14 @@
 {
   "product": "phd",
   "platform": "ios",
-  "written_at": "2026-12-22T06:31:23.624Z",
+  "written_at": "2026-12-23T06:38:53.914Z",
   "by": "Claude",
-  "fingerprint": "1ccc26fe82d14ea2",
+  "fingerprint": "41863d1b81f87147",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "ios",
-    "today": "2026-12-22",
+    "today": "2026-12-23",
     "qa_owner": "Willy",
     "versions": [
       {
@@ -16,7 +16,7 @@
         "gm": "2027-01-27",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 36,
+        "days_to_gm": 35,
         "uncovered_items": [
           "AI Edit Agent (Edit by Chat) Phase 2: Support I2V",
           "AI Edit Agent: switch I2I model to GPT Image 2.5, IRIS to GPT-6 Luna, Xpromo PDRM (Margin improvement)",
@@ -54,7 +54,7 @@
         "gm": "2027-04-14",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 113,
+        "days_to_gm": 112,
         "uncovered_items": [
           "Year End Recap: Creative Reel (Opus 5.5)",
           "AI Transition feature: locate in (Cinematic) Reel Creator room",
@@ -129,7 +129,7 @@
             "tested_on": "",
             "running": false,
             "drafts": 2,
-            "questions_open": 11,
+            "questions_open": 17,
             "answers_to_apply": 0,
             "notes_open": 0,
             "bugs": {
@@ -382,14 +382,14 @@
       {
         "version": "20.19.0",
         "status": {
-          "en": "GM is on 04-14. Four tables are written and none has been run, because no 20.19.0 iOS build has been tested yet: Scrollable Collage (151 cases), Batch Editing (125), AI Background (49, moved here from 20.18.0 with its roadmap item) and Image to Video Reuse (47). 62 PM questions are open between them, and the design check is due on Scrollable Collage, Batch Editing and AI Background. Batch Editing has two drafts waiting for review: the Curve and HSL panels keeping their values when folded and opened again, Next with no photo ticked, and the ruling that ✕ or Back on the AI Enhance page asks to discard changes once an edit was made. 24 roadmap items have no iOS table, among them the Batch Editing item that adds text, filter, background and stickers, the Xmas & NY Sale, AI Hair Color custom and the Cutout reset, undo and redo buttons.",
-          "zh": "GM 在 04-14。四張測試表已寫好但都還沒執行，因為還沒有在 20.19.0 的 iOS build 上測過：Scrollable Collage（151 個案例）、Batch Editing（125 個）、AI Background（49 個，隨路線圖項目從 20.18.0 移到這個版本）與 Image to Video Reuse（47 個）。合計 62 個問題等 PM 回覆，Scrollable Collage、Batch Editing、AI Background 的設計比對也還沒做。Batch Editing 有兩份草稿待審：Curve 與 HSL 面板收合後再打開要保留數值、沒勾選照片時點 Next，以及「在 AI Enhance 頁做過編輯後按 ✕ 或返回要詢問是否捨棄變更」的裁定。有 24 個路線圖項目沒有 iOS 的測試表，包括加入文字、濾鏡、背景、貼圖的 Batch Editing 項目、Xmas & NY Sale、AI Hair Color 自訂，以及 Cutout 的重設、復原、重做按鈕。"
+          "en": "GM is on 04-14. Four tables are written and none has been run, because no 20.19.0 iOS build has been tested yet: Scrollable Collage (151 cases), Batch Editing (125), AI Background (49, moved here from 20.18.0 with its roadmap item) and Image to Video Reuse (47). 68 PM questions are open between them (17 on Batch Editing, none answered for iOS yet), and the design check is due on Scrollable Collage, Batch Editing and AI Background. Batch Editing has two drafts waiting for review: the Curve and HSL panels keeping their values when folded and opened again, Next with no photo ticked, and the ruling that ✕ or Back on the AI Enhance page asks to discard changes once an edit was made. 24 roadmap items have no iOS table, among them the Batch Editing item that adds text, filter, background and stickers, the Xmas & NY Sale, AI Hair Color custom and the Cutout reset, undo and redo buttons.",
+          "zh": "GM 在 04-14。四張測試表已寫好但都還沒執行，因為還沒有在 20.19.0 的 iOS build 上測過：Scrollable Collage（151 個案例）、Batch Editing（125 個）、AI Background（49 個，隨路線圖項目從 20.18.0 移到這個版本）與 Image to Video Reuse（47 個）。合計 68 個問題等 PM 回覆（Batch Editing 有 17 個，iOS 的都還沒有回覆），Scrollable Collage、Batch Editing、AI Background 的設計比對也還沒做。Batch Editing 有兩份草稿待審：Curve 與 HSL 面板收合後再打開要保留數值、沒勾選照片時點 Next，以及「在 AI Enhance 頁做過編輯後按 ✕ 或返回要詢問是否捨棄變更」的裁定。有 24 個路線圖項目沒有 iOS 的測試表，包括加入文字、濾鏡、背景、貼圖的 Batch Editing 項目、Xmas & NY Sale、AI Hair Color 自訂，以及 Cutout 的重設、復原、重做按鈕。"
         },
         "next": [
           {
             "do": {
-              "en": "Answer the open questions of Scrollable Collage (21), Image to Video Reuse (16), AI Background (14) and Batch Editing (11).",
-              "zh": "回覆這四張表的待解問題：Scrollable Collage（21 個）、Image to Video Reuse（16 個）、AI Background（14 個）、Batch Editing（11 個）。"
+              "en": "Answer the open questions of Scrollable Collage (21), Batch Editing (17), Image to Video Reuse (16) and AI Background (14).",
+              "zh": "回覆這四張表的待解問題：Scrollable Collage（21 個）、Batch Editing（17 個）、Image to Video Reuse（16 個）、AI Background（14 個）。"
             },
             "why": {
               "en": "Until PM answers, those cases are judged against assumptions; answers after the first run mean running them again before the GM on 04-14.",

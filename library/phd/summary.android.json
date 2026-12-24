@@ -1,14 +1,14 @@
 {
   "product": "phd",
   "platform": "android",
-  "written_at": "2026-12-22T06:31:20.964Z",
+  "written_at": "2026-12-23T06:40:09.416Z",
   "by": "Claude",
-  "fingerprint": "31b950728c0c371c",
+  "fingerprint": "d0b8214a0f57bf55",
   "facts": {
     "product": "phd",
     "product_name": "PhotoDirector",
     "platform": "android",
-    "today": "2026-12-22",
+    "today": "2026-12-23",
     "qa_owner": "Willy",
     "versions": [
       {
@@ -16,7 +16,7 @@
         "gm": "2026-12-23",
         "stage": "next",
         "ongoing": true,
-        "days_to_gm": 1,
+        "days_to_gm": 0,
         "uncovered_items": [
           "Log events: Uma setting adjustment for Mixpanel sunset project"
         ],
@@ -27,7 +27,7 @@
         "gm": "2027-01-13",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 22,
+        "days_to_gm": 21,
         "uncovered_items": [
           "AI Edit Agent (Edit by Chat) Phase 3: guide users to native feature room",
           "Foldable Phone Support: Phase 1 (Google Play Requirement)",
@@ -115,7 +115,7 @@
         "gm": "2027-03-17",
         "stage": "later",
         "ongoing": true,
-        "days_to_gm": 85,
+        "days_to_gm": 84,
         "uncovered_items": [
           "Makeup: Engine upgrade & content refinement",
           "AI Removal: Add Passerby segmentation",
@@ -436,46 +436,46 @@
       ],
       "suite": {
         "name": "GenAI SFT suite + Editor SFT suite",
-        "build": 437,
-        "build_on": "2026-12-08",
-        "version": "20.19.5",
-        "tests": 3509,
-        "pass": 2040,
-        "fail": 1319,
-        "skip": 34,
+        "build": 440,
+        "build_on": "2026-12-18",
+        "version": "20.19.7",
+        "tests": 3510,
+        "pass": 3237,
+        "fail": 156,
+        "skip": 31,
         "launch": {
           "name": "",
-          "tests": 3509,
-          "pass": 2040,
-          "fail": 1319,
-          "blocked": 116,
-          "skip": 34
+          "tests": 3510,
+          "pass": 3237,
+          "fail": 156,
+          "blocked": 86,
+          "skip": 31
         },
         "worst": [
           {
-            "folder": "05_07_02",
-            "fail": 184,
-            "tests": 248
+            "folder": "G03_01",
+            "fail": 17,
+            "tests": 211
           },
           {
-            "folder": "05_01_04",
-            "fail": 110,
-            "tests": 196
+            "folder": "G02_02_11",
+            "fail": 13,
+            "tests": 35
           },
           {
-            "folder": "06_01_01",
-            "fail": 106,
-            "tests": 141
+            "folder": "G01_01_06",
+            "fail": 12,
+            "tests": 14
           },
           {
-            "folder": "05_08_02",
-            "fail": 97,
-            "tests": 112
+            "folder": "06_01_02",
+            "fail": 12,
+            "tests": 57
           },
           {
-            "folder": "05_08_01",
-            "fail": 74,
-            "tests": 105
+            "folder": "05_01_01",
+            "fail": 11,
+            "tests": 87
           }
         ]
       },
@@ -485,15 +485,15 @@
   "comments_read": [],
   "agentic": {
     "headline": {
-      "en": "Three things block the 20.19.7 GM on 12-23, all for its one roadmap item, the Uma setting adjustment for retiring Mixpanel, which has no test cases. The first is with RD: nobody has told QA which setting changes, so the build cannot be checked. For 20.20.0 (GM on 01-13), 179 written cases have never run and nine roadmap items have no table.",
-      "zh": "20.19.7 將於 12-23 GM，目前有三件事會擋住 GM，都屬於同一個路線圖項目：為了停用 Mixpanel 而調整 Uma 設定，這個項目還沒有任何測試案例。第一件要由 RD 處理：QA 還不知道改的是哪個設定，因此無法檢查 build。20.20.0（01-13 GM）有 179 個已寫好的案例從未執行，另有九個路線圖項目沒有測試表。"
+      "en": "Three things block the 20.19.7 GM on 12-23, all for its one roadmap item, the Uma setting adjustment for retiring Mixpanel, which still has no test cases. The first is with RD: nobody has told QA which setting changes, so the build cannot be checked. For 20.20.0 (GM on 01-13), 179 written cases have never run and nine roadmap items have no table.",
+      "zh": "20.19.7 的 GM 在 12-23，目前有三件事會擋住 GM，都屬於同一個路線圖項目：為了停用 Mixpanel 而調整 Uma 設定，這個項目到現在還沒有任何測試案例。第一件要由 RD 處理：QA 還不知道改的是哪個設定，因此無法檢查 build。20.20.0（01-13 GM）有 179 個已寫好的案例從未執行，另有九個路線圖項目沒有測試表。"
     },
     "versions": [
       {
         "version": "20.19.7",
         "status": {
-          "en": "GM is on 12-23 and no table covers this version. The roadmap has reworded its only item: it is now an adjustment of the Uma setting for the Mixpanel sunset project. No spec in the repo says which setting changes, which log events it affects, or whether Mixpanel should stop logging in this version. The app writes both kinds of event to the phone's log, so a log capture on the build can show the result without access to a data dashboard.",
-          "zh": "GM 在 12-23，這個版本沒有任何測試表。路線圖改寫了唯一的項目，現在是「為停用 Mixpanel 專案調整 Uma 設定」。repo 裡沒有 spec 說明改哪個設定、影響哪些 log event，以及這個版本的 Mixpanel 是否要停止記錄。App 會把這兩種事件都寫進手機的 log，所以在 build 上抓 log 就能看出結果，不需要數據後台的權限。"
+          "en": "GM is on 12-23 and no table covers this version. Its only roadmap item is an adjustment of the Uma setting for the Mixpanel sunset project. No spec in the repo says which setting changes, which log events it affects, or whether Mixpanel should stop logging in this version, so the item is still untested. A 20.19.7 build exists: the AT suite ran on one on 12-18. The app writes both kinds of event to the phone's log, so a log capture on the build can show the result without access to a data dashboard.",
+          "zh": "GM 在 12-23，這個版本沒有任何測試表。唯一的路線圖項目是「為停用 Mixpanel 專案調整 Uma 設定」。repo 裡沒有 spec 說明改哪個設定、影響哪些 log event，以及這個版本的 Mixpanel 是否要停止記錄，所以這個項目到現在還沒測。20.19.7 的 build 已經有了：AT 套件在 12-18 就在這個版本的 build 上跑過。App 會把這兩種事件都寫進手機的 log，所以在 build 上抓 log 就能看出結果，不需要數據後台的權限。"
         },
         "next": [
           {
@@ -516,8 +516,8 @@
               "zh": "把 RD 的說明當成 spec 交給 agent，整理成 Uma 設定調整的簡短檢查清單。"
             },
             "why": {
-              "en": "It waits on RD's answer and is already late. With the GM on 12-23 a short check list fits; a full table would not be ready in time.",
-              "zh": "要等 RD 的說明，而且已經落後。GM 在 12-23，簡短的檢查清單來得及，完整的測試表來不及。"
+              "en": "It waits on RD's answer and is already late. With the GM on 12-23 only a short check list fits; a full table would not be ready in time.",
+              "zh": "要等 RD 的說明，而且已經落後。GM 在 12-23，只來得及做簡短的檢查清單，完整的測試表來不及。"
             },
             "who": "QA",
             "owner": "Willy",
@@ -530,14 +530,13 @@
               "zh": "在 20.19.7 的 build 上操作主要功能並錄下手機 log，確認清單上的每個事件都照 RD 說明的方式記錄。"
             },
             "why": {
-              "en": "It waits on the 20.19.7 build and the check list. It is the only test of this version's one roadmap item, so the GM on 12-23 cannot be signed off without it.",
-              "zh": "要等 20.19.7 的 build 與檢查清單。這是本版本唯一路線圖項目的唯一測試，沒做完就無法為 12-23 的 GM 簽核。"
+              "en": "A 20.19.7 build already exists, so it waits only on the check list and is already late. It is the only test of this version's one roadmap item, so the GM on 12-23 cannot be signed off without it.",
+              "zh": "20.19.7 的 build 已經有了，只差檢查清單，而且已經落後。這是本版本唯一路線圖項目的唯一測試，沒做完就無法為 12-23 的 GM 簽核。"
             },
             "who": "Agent",
             "owner": "Willy",
             "gm": true,
-            "when": "plan",
-            "by": "2026-12-22"
+            "when": "now"
           }
         ]
       },
@@ -568,14 +567,13 @@
               "zh": "回覆 Swipe Collage Custom 的 12 個待解問題。"
             },
             "why": {
-              "en": "Until PM answers, those cases are judged against assumptions; an answer after the first run means running them again before the GM on 01-13.",
-              "zh": "PM 回覆前，這些案例只能依假設判定；若在第一次執行後才回覆，就得在 01-13 GM 前再跑一次。"
+              "en": "Until PM answers, those cases are judged against assumptions; an answer after the first run means running them again before the GM on 01-13. The date set for these answers, 12-23, has come.",
+              "zh": "PM 回覆前，這些案例只能依假設判定；若在第一次執行後才回覆，就得在 01-13 GM 前再跑一次。原訂的回覆日期 12-23 已到。"
             },
             "who": "PM",
             "owner": "PM",
             "gm": true,
-            "when": "plan",
-            "by": "2026-12-23",
+            "when": "now",
             "feature": "phd/swipe-collage-custom",
             "link": "cases"
           },
@@ -591,8 +589,7 @@
             "who": "PM",
             "owner": "PM",
             "gm": true,
-            "when": "plan",
-            "by": "2026-12-23",
+            "when": "now",
             "feature": "phd/batch-editing-phase2",
             "link": "cases"
           },
@@ -691,8 +688,8 @@
   },
   "at": {
     "headline": {
-      "en": "The product's own AT suite ran build #437 on 12-08 (20.19.5): 1319 of its 3509 tests failed, and 571 of those failures are in the tests of just a few editing tools (portrait retouching, quick actions, text and text bubbles); Willy looks after these results. Ten tables converted on 12-17 (P1 cases only) still wait to be confirmed, and the Xmas & NY Sale tests only work on the sale's own dates, so they come first.",
-      "zh": "產品本身的 AT 套件在 12-08 跑了 build #437（20.19.5）：3509 個測試中有 1319 個失敗，其中 571 個集中在少數幾個編輯工具的測試（人像美化、快速操作、文字與對話框）；這些結果由 Willy 負責。12-17 轉換的十張表（只含 P1 案例）仍在等人確認；Xmas & NY Sale 的測試只能在特賣期間的指定日期執行，所以要最先處理。"
+      "en": "The product's own AT suite ran build #440 on 12-18 (20.19.7): of the launch's 3510 tests, 3237 passed, 156 failed, 86 were blocked and 31 skipped, far fewer failures than on the build before. The failures now sit in a few features, most of all AI Background, where 12 of 14 tests failed; Willy looks after these results. Ten tables converted on 12-17 (P1 cases only) still wait to be confirmed, and the Xmas & NY Sale tests only work on the sale's own dates, so they come first.",
+      "zh": "產品本身的 AT 套件在 12-18 跑了 build #440（20.19.7）：整次執行的 3510 個測試中，3237 個通過、156 個失敗、86 個受阻、31 個略過，失敗數比上一個 build 少很多。失敗現在集中在少數幾個功能，最明顯的是 AI Background，14 個測試有 12 個失敗；這些結果由 Willy 負責。12-17 轉換的十張表（只含 P1 案例）仍在等人確認；Xmas & NY Sale 的測試只能在特賣期間的指定日期執行，所以要最先處理。"
     },
     "next": [
       {
@@ -728,12 +725,25 @@
       },
       {
         "do": {
-          "en": "Find why the tests of portrait retouching, quick actions, text and text bubbles failed on build #437, and sort the failures by cause",
-          "zh": "找出人像美化、快速操作、文字與對話框的測試在 build #437 失敗的原因，並依原因分類"
+          "en": "Find why 12 of the 14 AI Background tests failed on build #440, then sort the other failed tests by cause.",
+          "zh": "找出 AI Background 的 14 個測試在 build #440 有 12 個失敗的原因，再把其餘失敗的測試依原因分類。"
         },
         "why": {
-          "en": "571 of their 802 tests failed. That many usually means one shared cause, such as a screen that did not open or a missing test file, not many product bugs. Until it is fixed, real new bugs stay hidden among them.",
-          "zh": "這幾項的 802 個測試中有 571 個失敗。這麼多通常代表共同的原因，例如畫面沒打開或缺少測試檔，而不是很多產品 bug；修好之前，真正的新 bug 會被埋在裡面。"
+          "en": "When nearly every test of one feature fails, one shared cause is likely. The other clusters are AI Creative Studio (13 of 35 failed), My AI Artwork (17 of 211), the cutout and pen tool tests (12 of 57) and the Removal and adjustment tests (11 of 87). The build is 20.19.7, whose GM is on 12-23, so a real product bug among the 156 failures matters now.",
+          "zh": "一個功能的測試幾乎全部失敗，多半是同一個原因。其他集中的地方有 AI Creative Studio（35 個中 13 個失敗）、My AI Artwork（211 個中 17 個）、去背與筆刷工具的測試（57 個中 12 個），以及 Removal 與調整工具的測試（87 個中 11 個）。這個 build 是 20.19.7，GM 在 12-23，所以 156 個失敗裡若有真正的產品 bug，現在就要知道。"
+        },
+        "who": "QA",
+        "owner": "Willy",
+        "when": "now"
+      },
+      {
+        "do": {
+          "en": "Check why 86 tests were blocked and 31 skipped on build #440, and run them again once the cause is fixed.",
+          "zh": "確認 build #440 有 86 個測試受阻、31 個略過的原因，原因排除後重新執行這些測試。"
+        },
+        "why": {
+          "en": "A blocked or skipped test checked nothing, so those parts of the app have no result on this build. Most sit beside the failures: 20 in My AI Artwork and 7 in AI Creative Studio.",
+          "zh": "受阻或略過的測試等於沒有檢查，App 的這些部分在這個 build 上沒有結果。它們大多和失敗的測試在同一處：My AI Artwork 有 20 個、AI Creative Studio 有 7 個。"
         },
         "who": "QA",
         "owner": "Willy",
