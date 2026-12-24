@@ -2,7 +2,7 @@
  "_note": "The GM date of each app version per platform and its roadmap items (priority, category, title as on the sheet), read from the Kanban roadmap by scripts/roadmap.ts (user, 2026-12-02; the pages server re-reads it every few hours). Items are kept for releases whose GM is at most 90 days past, releases up to a year past. Do not edit by hand: the next read replaces it.",
  "source": "Kanban App Compiled Roadmap (Google Sheets 17ohWkcbvz9qhg-ZoYImtGWFcAxti4myKib4ePd1b74Q)",
  "tab": "PDRM Roadmap",
- "read": "2026-12-22",
+ "read": "2026-12-24",
  "releases": [
   {
    "platform": "android",
@@ -67,36 +67,7 @@
   {
    "platform": "android",
    "version": "16.7.0",
-   "gm": "2026-09-24",
-   "items": [
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Text to Image support model list (Gemini, ChatGPT-2)"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "Text to Image support ref. images"
-    },
-    {
-     "category": "Feature",
-     "title": "Text to video support model list"
-    },
-    {
-     "category": "Feature",
-     "title": "Text to video support ref. images/videos"
-    },
-    {
-     "category": "Feature",
-     "title": "Text to video inspiration with ref. image"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "In-app dialogue for app rating after exporting a project"
-    }
-   ]
+   "gm": "2026-09-24"
   },
   {
    "platform": "android",
@@ -226,7 +197,7 @@
     },
     {
      "category": "MX",
-     "title": "Christmas & New Year Sales"
+     "title": "Christmas & New Year Sales (12/11– 12/27,12/28– 01/05)"
     },
     {
      "category": "RD excellent",
@@ -374,10 +345,6 @@
     },
     {
      "category": "Content",
-     "title": "Title Animation: Loop >> Other (7)"
-    },
-    {
-     "category": "Content",
      "title": "Title Animation: Loop >> Basic (1)"
     }
    ]
@@ -418,6 +385,10 @@
     {
      "category": "UX",
      "title": "(TTS) Filter支援語言及年紀"
+    },
+    {
+     "category": "UX",
+     "title": "(Storytelling) 支援在大量素材中能夠指出哪些video/image含有名人畫面"
     },
     {
      "category": "UX",
@@ -495,6 +466,46 @@
      "title": "Motion Tracking quality improvement"
     },
     {
+     "category": "UI",
+     "title": "Make reset button style consistent"
+    },
+    {
+     "category": "UI",
+     "title": "Refine Text animation duration adjustment UI"
+    },
+    {
+     "category": "UI",
+     "title": "Resize the framework for the GDPR (dark/light mode) [Landscape]"
+    },
+    {
+     "category": "UX",
+     "title": "Filter/Effect Overlay(Decor)/ Background support my favorite"
+    },
+    {
+     "category": "UX",
+     "title": "OK/Cancel button and category list are each on a separate line in the UI"
+    },
+    {
+     "category": "UX",
+     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
+    },
+    {
+     "category": "UX",
+     "title": "Cannot apply Motion for video/photo at master track"
+    },
+    {
+     "category": "UX",
+     "title": "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page"
+    },
+    {
+     "category": "UX",
+     "title": "Soundstripe unlock 15 songs for free user"
+    },
+    {
+     "category": "UX",
+     "title": "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動"
+    },
+    {
      "category": "Content",
      "title": "T2V Inspiration (10)"
     },
@@ -524,6 +535,50 @@
     {
      "category": "Feature",
      "title": "Text to SFX (11Labs)"
+    },
+    {
+     "category": "UX",
+     "title": "Support AI Art/TTI produce page can add to timeline directly"
+    },
+    {
+     "category": "UX",
+     "title": "Add Cutout Photo in Sticker"
+    },
+    {
+     "category": "UX",
+     "title": "Refine My Artwork Flow"
+    },
+    {
+     "category": "UX",
+     "title": "Linked behavior for multi-layered content(fire)"
+    },
+    {
+     "category": "UI",
+     "title": "local project list refinement & My Artwork tab in AI Magic"
+    },
+    {
+     "category": "UX",
+     "title": "The default should enable “Swap master clips by dragging thumbnails.”"
+    },
+    {
+     "category": "UX",
+     "title": "Add Trim hint for first creating project"
+    },
+    {
+     "category": "UX",
+     "title": "Support 120 FPS option available"
+    },
+    {
+     "category": "UX",
+     "title": "Support protrait in photo media picker"
+    },
+    {
+     "category": "UX",
+     "title": "(Timeline) Master support Opacity"
+    },
+    {
+     "category": "UX",
+     "title": "Support adjusting single character for a text (Static only)"
     },
     {
      "category": "Content",
@@ -561,6 +616,53 @@
      "title": "AI Video Generator (Video Extend)(Makes video longer)"
     },
     {
+     "category": "UI",
+     "title": "Transition settings show floating slider should change to panel"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Should auto sync. captions and video after adjusting video speed"
+    },
+    {
+     "category": "UX",
+     "title": "Select the object on preview directly, even it’s covered by another object"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Template page support category"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Add model information in recent task (I2V/T2V/TTI)"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Result video, image with AIGC Watermark (visible) + 掛上 meta data"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Auto Captions UIUX Revamp"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Expand caption translation & to all supported UI languages"
+    },
+    {
+     "category": "UX",
+     "title": "MGT: Text Color and Graphics Color panel layouts should be consistent"
+    },
+    {
      "category": "Content",
      "title": "Video Effect: Nature (10)"
     },
@@ -595,6 +697,38 @@
     {
      "category": "Feature",
      "title": "Auto Reframe"
+    },
+    {
+     "category": "UX",
+     "title": "Support title template can save custom title setting"
+    },
+    {
+     "category": "UX",
+     "title": "Give more space to the content panel"
+    },
+    {
+     "category": "UX",
+     "title": "Support Live Photo imported (May ask video or photo)"
+    },
+    {
+     "category": "UX",
+     "title": "Add Trim hint for first creating project"
+    },
+    {
+     "category": "UX",
+     "title": "Support user to adjust detailed position/scale/rotate of object"
+    },
+    {
+     "category": "UX",
+     "title": "Text (In/Out/Overall Animation): The animation cannot be applied to all text at once"
+    },
+    {
+     "category": "UI",
+     "title": "Transition settings show floating slider should change to panel"
+    },
+    {
+     "category": "UI",
+     "title": "Add + after credit number for better CTA"
     },
     {
      "category": "Feature",
@@ -716,56 +850,7 @@
   {
    "platform": "ios",
    "version": "16.8.0",
-   "gm": "2026-09-24",
-   "items": [
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "AI Music Generator using Lyria3 (Portrait)"
-    },
-    {
-     "priority": "1",
-     "category": "Feature",
-     "title": "AI Music Generator using Lyria3 (Landscape)"
-    },
-    {
-     "category": "Feature",
-     "title": "Text to video inspiration with ref. image"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
-    },
-    {
-     "priority": "1",
-     "category": "UX",
-     "title": "Add recommendation page for Cinemantic Reel Creeator"
-    },
-    {
-     "category": "Engine",
-     "title": "mini drama"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Launcher banner supports remote config (雲控) + Halloween content promote"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "New Installer 3 Day Free Premium Access"
-    },
-    {
-     "priority": "1",
-     "category": "MX",
-     "title": "Remove TBB Dialog when using premium features"
-    },
-    {
-     "category": "MX",
-     "title": "Seedance 2.5 & 2.0 Exclusive to Subscribers"
-    }
-   ]
+   "gm": "2026-09-24"
   },
   {
    "platform": "ios",
@@ -829,18 +914,7 @@
     },
     {
      "category": "MX",
-     "title": "Christmas & New Year Sales"
-    }
-   ]
-  },
-  {
-   "platform": "ios",
-   "version": "17.0.0",
-   "gm": "2026-12-30",
-   "items": [
-    {
-     "category": "MX",
-     "title": "Switch data integration from Mixpanel to UMA"
+     "title": "Christmas & New Year Sales (12/11– 12/27,12/28– 01/05)"
     }
    ]
   },
@@ -874,6 +948,10 @@
     {
      "category": "UI",
      "title": "AI-Generated Content Labels"
+    },
+    {
+     "category": "MX",
+     "title": "Switch data integration from Mixpanel to UMA"
     },
     {
      "category": "Content",
@@ -929,18 +1007,6 @@
     {
      "category": "MX",
      "title": "IAP Page Refinement: Price Cache"
-    },
-    {
-     "category": "Content",
-     "title": "Video Effect: Highlight (8)"
-    },
-    {
-     "category": "Content",
-     "title": "Title Animation: Out >> Bounce & Drop, Glow & Glitter (8)"
-    },
-    {
-     "category": "Content",
-     "title": "Video Effect: Light (7)"
     }
    ]
   },
@@ -1063,6 +1129,46 @@
      "title": "Stylized Text (花字) with new templates"
     },
     {
+     "category": "UI",
+     "title": "Make reset button style consistent"
+    },
+    {
+     "category": "UI",
+     "title": "Refine Text animation duration adjustment UI"
+    },
+    {
+     "category": "UI",
+     "title": "Resize the framework for the GDPR (dark/light mode) [Landscape]"
+    },
+    {
+     "category": "UX",
+     "title": "Filter/Effect Overlay(Decor)/ Background support my favorite"
+    },
+    {
+     "category": "UX",
+     "title": "OK/Cancel button and category list are each on a separate line in the UI"
+    },
+    {
+     "category": "UX",
+     "title": "Make Tasks in My Artwork Easier to Manage (batch delete)"
+    },
+    {
+     "category": "UX",
+     "title": "Cannot apply Motion for video/photo at master track"
+    },
+    {
+     "category": "UX",
+     "title": "Standardize Global Trim Component across Motion Swap, Slow Motion, Upscaler, Media Picker Trim Page"
+    },
+    {
+     "category": "UX",
+     "title": "Soundstripe unlock 15 songs for free user"
+    },
+    {
+     "category": "UX",
+     "title": "(Beats Marker) PiP 對齊bearts marker時，要能snap/震動"
+    },
+    {
      "priority": "1",
      "category": "RD excellent",
      "title": "Credit security enhancement"
@@ -1101,6 +1207,50 @@
     {
      "category": "Feature",
      "title": "AI Video Generator (Video Extend)(Makes video longer)"
+    },
+    {
+     "category": "UX",
+     "title": "Support AI Art/TTI produce page can add to timeline directly"
+    },
+    {
+     "category": "UX",
+     "title": "Add Cutout Photo in Sticker"
+    },
+    {
+     "category": "UX",
+     "title": "Refine My Artwork Flow"
+    },
+    {
+     "category": "UX",
+     "title": "Linked behavior for multi-layered content(fire)"
+    },
+    {
+     "category": "UI",
+     "title": "local project list refinement & My Artwork tab in AI Magic"
+    },
+    {
+     "category": "UX",
+     "title": "The default should enable “Swap master clips by dragging thumbnails.”"
+    },
+    {
+     "category": "UX",
+     "title": "Add Trim hint for first creating project"
+    },
+    {
+     "category": "UX",
+     "title": "Support 120 FPS option available"
+    },
+    {
+     "category": "UX",
+     "title": "Support protrait in photo media picker"
+    },
+    {
+     "category": "UX",
+     "title": "(Timeline) Master support Opacity"
+    },
+    {
+     "category": "UX",
+     "title": "Support adjusting single character for a text (Static only)"
     }
    ]
   },
@@ -1125,6 +1275,53 @@
     {
      "category": "Feature",
      "title": "Auto Reframe"
+    },
+    {
+     "category": "UI",
+     "title": "Transition settings show floating slider should change to panel"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Should auto sync. captions and video after adjusting video speed"
+    },
+    {
+     "category": "UX",
+     "title": "Select the object on preview directly, even it’s covered by another object"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Template page support category"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Add model information in recent task (I2V/T2V/TTI)"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Result video, image with AIGC Watermark (visible) + 掛上 meta data"
+    },
+    {
+     "priority": "1",
+     "category": "UI",
+     "title": "Storytelling template selection relayout for better understanding (to increase user retention)"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Auto Captions UIUX Revamp"
+    },
+    {
+     "priority": "1",
+     "category": "UX",
+     "title": "Expand caption translation & to all supported UI languages"
+    },
+    {
+     "category": "UX",
+     "title": "MGT: Text Color and Graphics Color panel layouts should be consistent"
     }
    ]
   }
